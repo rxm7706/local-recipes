@@ -1,0 +1,39 @@
+---
+id: 5
+type: story
+title: "A replay's versions never become latest, count for the last N or feed the next run"
+parent: epic-django-kedro-replay-a-run-and-see-what-changed
+covers: [DJKDRO-CAP-20, E07-L05]
+invariants: [INV-13]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html]
+after: [2, '187.12', '187.14']
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product
+---
+
+# A replay's versions never become latest, count for the last N or feed the next run
+
+## Description
+
+What a replay writes stays apart: it is never the latest version, it counts for no number of kept versions, and an ordinary run does not read it by itself.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a replay of an old run pass (this Story's part of `P0-022`); after an old run is replayed, the next ordinary run still reads the newest version (E07-L05, `django-kedro:AD-32`); a replay's versions load by their exact id, and the dataset page says that a replay wrote them; they count for no number of kept versions, and no answer to which version was in use on a day names one; the same holds for rows and for files; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-replay-a-run-and-see-what-changed/epic-django-kedro-replay-a-run-and-see-what-changed.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E07: Replay a run and see what changed, line 5
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-32` and `django-kedro:AD-34`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-022`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Repeat: E04, E05, E07, E17
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section State Patterns, *A replay*
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, the tokens and section Components
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html, the state `replayed`
+
+## Notes
+
+- The part on the views of reporting tools comes with `E13`.

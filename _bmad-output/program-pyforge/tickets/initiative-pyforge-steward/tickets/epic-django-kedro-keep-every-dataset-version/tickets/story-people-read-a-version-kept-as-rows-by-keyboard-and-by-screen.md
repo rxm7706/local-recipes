@@ -1,0 +1,37 @@
+---
+id: 20
+type: story
+title: "People read a version kept as rows by keyboard and by screen reader"
+parent: epic-django-kedro-keep-every-dataset-version
+covers: [DJKDRO-CAP-11]
+invariants: [INV-19]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html]
+after: [8, 16, 17]
+refined: false
+hitl: true
+risk: medium
+flag-exempt: standalone-product
+---
+
+# People read a version kept as rows by keyboard and by screen reader
+
+## Description
+
+Every step on the pages that show a version of rows can be finished by keyboard and by screen reader. People walk them and sign the record, and what they find is fixed here.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault that a walk finds gets a test (this Story's part of `P0-003`); on the page of a version of rows, of a pruned one and of a run that a limit on rows stopped, the scan finds nothing in either theme, and a keyboard walk finishes every step (INV-19); a walk with NVDA in Firefox and one with VoiceOver in Safari (proposed) hear the columns with their types, the row count and the run that wrote the version; each walk leaves a signed record with its commit, date, pages and result, and none names a fault that is still open (gate `QG-006`); the pages work with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-keep-every-dataset-version/epic-django-kedro-keep-every-dataset-version.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-003`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Exit Criteria, `QG-006`
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html, the states `one` and `pruned`
+
+## Notes
+
+- Unknown: the operator says who lends a Windows machine and a Mac for the screen-reader walks; steward says which accessibility scanner joins the library catalog

@@ -1,0 +1,321 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Revisit release Repeat before any of it is built"
+description = "A person reads each epic and Story of release Repeat against what releases Run and Watch showed and against the proof that the PRD's Releases table asks, and updates or drops them. Until that person says continue, nothing of the release is built."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test, because a person reads plans and changes no code. A dated record, which names no person and no machine, says for each epic and each Story of release Repeat, in Epics 187 to 190, whether it stands, was changed or was dropped, and why, as what releases Run and Watch showed asks; it says for the proof that the PRD's Releases table asks before Repeat, the store trial, that 187.2 to 187.4 carry it, and which of its rows releases Run or Watch have already shown; it records the answer, or a new date, for each open question in the Notes of the four epics; it says what the test design, looked at again for this release (ruling 69), changes, and which sketches are redrawn as each epic is taken up (ruling 46); it records whether the estate's identity provider gives offline access or 188.1 is still to show it, and who runs the second machine of the load test; each changed Story is written again before its build, with the decision on its epic's memlog; a person has said \"continue\" before any Story that waits for this one starts"
+covers = ["DJKDRO-CAP-18"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md", "docs/dreams/django-kedro.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"]
+after = ["186.12"]
+hitl = true
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the Releases table, the rows Run, Watch and Repeat", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Deferred decisions and risks, *Decisions someone must take*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, section E05: Give each person the access they need, section E07: Replay a run and see what changed and section E17: See and switch the parts", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What must be proved first and section Explicitly deferred decisions", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Exit Criteria, `QG-011`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Repeat: E04, E05, E07, E17", "dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), rulings 25, 27, 28, 43, 46, 55 and 69"]
+notes = ["These Stories are drafts, cut before release Run is built. This Story is the check that they still hold.", "The lead's wait on release Watch stands on this Story, so every Story of release Repeat waits on Watch through it.", "Decision points that fall by the end of Repeat stand in the PRD's decision table: outside evidence (operator), and the stop rule on Started here (ruling 43), which is read after Repeat."]
+refine = true
+done_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A store dataset's rows reach PostgreSQL through the door, as the store trial needs them"
+description = "The first form of the path that keeps rows: a node saves a dataset of the product's own class, the rows cross the run's door and stand in PostgreSQL as one version, and a later node loads them. It goes only as far as the store trial needs; the Stories after the trial meet the numbered lines."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a save and a load through the door pass (this Story's part of `P0-006`); a sample node saves a mixed-type table through the product's dataset class, and a later node of the run loads it; the class ships in the client package, which takes Kedro and pandas from the project and needs nothing else beyond the standard library (`django-kedro:AD-28`); the run sends its rows to its door and holds no database login (INV-4, `django-kedro:AD-30`); the gateway supplies version id and row number, counts the rows and writes them with `COPY`; a version is pending until its node is done or the run succeeds, and held from then on (`django-kedro:AD-31`); the row table holds one JSON array for each row, and the ledger row holds the column names and types (`django-kedro:AD-33`), behind the five calls of a storage backend (`django-kedro:AD-35`); the sample runs from an ordinary node and from a generator node under Kedro's sequential, thread and parallel runners; every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "REPEAT-R01"]
+invariants = ["INV-4", "INV-13"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [1, "174.11", "174.18", "174.21", "178.1"]
+hitl = false
+risk = "high"
+unknown = "the architect says which of the two private places of `django-kedro:AD-20` the client listens to, or whether release Watch has already chosen one for `E02`"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, Delivers", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-28`, `django-kedro:AD-30`, `django-kedro:AD-31`, `django-kedro:AD-33` and `django-kedro:AD-35`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What must be proved first, *The store trial*", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Dependencies & Test Blockers, *The trials: pass line, fail line, what falls*, *Store trial*"]
+notes = ["It is the thin path of the store trial, as release Run had one for its trials. It claims no numbered line.", "Stories of other epics that this one names: 174.11, *A job speaks to the service through one door, under checked names*; 174.18, *An unchanged Kedro pipeline runs in its container and says when it has ended*; 174.21, *What a run writes is sent, and kept or dropped by its class*; 178.1, *A run leaves one version of each dataset it finished, and none of the rest*."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "The store trial says what rows cost and which values come back changed"
+description = "The store trial runs on the first form of the row path. A results file in the product's folder gives the measured value and pass or fail for each row of the trial, and a person reads it."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the trial's harness pass: a planted slow save, a planted changed value and a planted partial part are each reported as failed (this Story's part of `P0-006`); tables of 10,000, 100,000 and 1,000,000 rows, whose columns hold not-a-number, infinities and missing values, are saved and loaded from an ordinary and a generator node, under all three of Kedro's runners, alone and four at once; both private places that `django-kedro:AD-20` names are listened to, and the results say which hears every finished node; then each failure case of the spine's *The store trial* runs, one at a time; the results give for each row of the test design's store-trial table its measured value, its pass line (proposed) and pass or fail, and for the killed gateway the result against the pass line that the test design proposes; they propose, from the three sizes, at which dataset sizes a save warns and refuses (`E04` line 15); they name the commit and the lock digest of the release under test, and no person and no machine; the whole trial runs on the virtual machine alone, marked disposable, and never on the workstation; every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "REPEAT-R02"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [2]
+hitl = true
+risk = "high"
+unknown = "the architect says how the trial tries a replay before `E07` has built one, since the trial comes before `E04`"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the Releases table, the row Repeat", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 15", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What must be proved first, *The store trial*", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Dependencies & Test Blockers, *The trials: pass line, fail line, what falls*, *Store trial*", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-19` and `django-kedro:AD-20`"]
+notes = ["The thresholds are the ones that the spine and the test design mark *proposed*; this Story sets no new one."]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "The store trial is read, and each failed row has its replacement"
+description = "The operator reads each row of the store trial and decides what falls where a row failed. The spine, the PRD and each Story that rests on a changed decision are brought to match before the rest of release Repeat is built."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. It adds no test: a person reads the results and changes the spine, the PRD and tickets, and no code. Each failed row of the store trial has the operator's decision with its date, and the spine's decision that the row names reads as the replacement and no longer as before; where no row failed, the spine says that the trial has been read and passed; if the save was too slow or held another door too long, the operator was asked whether `E15` moves before `E07`, and the answer stands in the Dream as a ruling; the closed list of logical types, polars beside pandas, an index that is not a range, the sizes at which rows warn and refuse and the partitions of the row table each have an answer or a new date (spine, *Explicitly deferred decisions*); each Story that rests on a changed decision has been written again before its build, with the decision on its epic's memlog; a person has said \"continue\" before any Story that waits for this one starts"
+covers = ["DJKDRO-CAP-18", "REPEAT-R03"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "docs/dreams/django-kedro.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"]
+after = [3]
+hitl = true
+risk = "high"
+references = ["architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What must be proved first, *The store trial*, the columns *This falls* and *Then*", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Explicitly deferred decisions", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Dependencies & Test Blockers, *Store trial*", "dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), rulings 20, 25, 27 and 55"]
+notes = ["It changes the spine, the PRD, tickets and, where the operator rules anew, the Dream, and no code.", "Operator, ruling 27, on `E04` in release Repeat: \"Keep E04 in Repeat\"."]
+refine = true
+done_checkpoint = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A dataset takes a new shape with no change to the database, and a broken save leaves no row"
+description = "A dataset whose columns changed is saved as it is, and the database keeps its schema. The rows of one save go in as one transaction, so a save that breaks leaves nothing of itself."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of two shapes of one dataset and of a save broken halfway pass (this Story's part of `P0-021`); two versions of one dataset with different columns are saved and loaded, and the database schema is the same before and after (E04-L01); the rows of one save are written in one transaction, in chunks of 50,000 rows by default (E04-L02); a save broken halfway, once by the connection cut and once by the gateway killed, leaves no row of it; a save that is sent again changes nothing (`django-kedro:AD-31`); where the registry names a flag for keeping rows in PostgreSQL, that call answers `capability_off` while the flag is off; every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "E04-L01", "E04-L02"]
+invariants = ["INV-13"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [4]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, lines 1 and 2", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What the storage specification becomes, requirements 1 and 2", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-30` and `django-kedro:AD-31`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-021`"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "A dataset saved in several parts is one version, and a failed node leaves none of it"
+description = "A generator node that saves a dataset part by part makes one version for the run. A node that fails after some of its saves leaves no version at all."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a dataset saved in parts and of a node that fails at a later part pass (this Story's part of `P0-021`); a generator node that saves ten parts makes one ledger row, whose rows are the ten parts in order (E04-L14); a generator node that fails at its third part leaves no version of that dataset, and the run record names what was dropped (E04-L03); a run that ends any other way than well keeps only the versions of nodes that were heard as done (`django-kedro:AD-20`, `django-kedro:AD-31`); a project that turns Kedro's own log messages off keeps every version of a run that succeeds; only the run itself reads a pending version; every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "E04-L03", "E04-L14"]
+invariants = ["INV-13"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [5]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, lines 3 and 14", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-20` and `django-kedro:AD-31`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-021`"]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "A loaded version has what was saved, or the save is refused by column"
+description = "A project that loads a version gets back the values, the order, the names, the types and the missing values that it saved. Where the store cannot give a column back unchanged, it refuses the save and names the column."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a typed round trip and of each refused column pass (this Story's part of `P0-006`); a generated test over every type on the store's list gives back the saved values, row order, column names, column order, types and missing values, with not-a-number and missing kept apart (E04-L07); it passes with pandas 2 and pandas 3, and under each of Kedro's three runners; the column descriptor and the canonical rows are written down as `columns.schema.json` (`django-kedro:AD-33`); a column of a type that is not on the list, two columns of one name, a name that is neither text nor a whole number and text with a zero character are each refused, and the refusal names the column and one next act (E04-L08, INV-30); a mixed-type table of 100,000 rows (proposed; the store trial sets the size) comes back with the same values, row order, column names and types; where the registry names a flag for keeping rows in PostgreSQL, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-18", "E04-L07", "E04-L08"]
+invariants = ["INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md"]
+after = [5]
+hitl = false
+risk = "high"
+unknown = "the epic's owner says the closed list of logical types, whether polars stands beside pandas and whether an index that is not a range is kept, once the store trial ends"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, Done when, and lines 7 and 8", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-33`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Explicitly deferred decisions, the row on the closed list of logical types", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-006`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Repeat: E04, E05, E07, E17"]
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "A version's ledger row says what made it and what it holds, an empty one too"
+description = "Each version of rows has one ledger row that says who made it and what it holds, and its page shows that. A dataset saved empty is a version with no rows and all its columns."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the ledger row of a version of rows and of an empty save pass (this Story's part of `P0-001`); for one version, the ledger row holds the run or the upload, the project, the dataset, the row count, the columns and types, the digest, the commit and the tags, and the version's page and the API show each (E04-L04, INV-13); a run that saves five store datasets, one of them empty, adds five ledger rows that name that run; an empty dataset is a version with zero rows and its columns, and it loads back as an empty table with those columns (E04-L05); the version's page says that the rows are held in PostgreSQL; where the registry names a flag for reading datasets and versions, that call answers `capability_off` while the flag is off; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-11", "DJKDRO-CAP-18", "E04-L04", "E04-L05"]
+invariants = ["INV-13", "INV-19", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html"]
+after = [5, "178.3"]
+hitl = false
+risk = "medium"
+unknown = "the product manager, with the architect, says whether an owner's upload can give a version of rows to a store dataset, and from which forms of file"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, lines 4 and 5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-31` and `django-kedro:AD-33`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, sections Optional Parts and Find the run behind a version", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, the tokens and section Components", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html, the states `one` and `all`"]
+notes = ["Tags come to a request with `E03` line 7, in release Watch.", "Stories of other epics that this one names: 178.3, *A dataset's page lists its versions and the run that made each*."]
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "One table has one digest, however it was saved"
+description = "The store computes a version's digest from its columns, its values and their order. The same table gives the same digest whether it was saved whole or in parts."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the digest of rows pass (this Story's part of `P0-006`); one table saved whole and in ten parts has one digest (E04-L16); the digest is taken over the column descriptor and the canonical text of the rows in order (`django-kedro:AD-33`), by one function that knows no backend; two tables that differ in one value, in row order, in column order or in one type have different digests; a digest of rows and a digest of files carry different names, and nothing compares the two; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "E04-L16"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [6, 7]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 16", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-33`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-006`"]
+notes = ["The same table in two backends is checked from `E15` on."]
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "A load gets the run's own write or its pinned version, and a pinned input is not saved over"
+description = "Inside a run, a load gives the run's own write where there is one, and else the version that its request names. A save to a dataset that the request pins as an input is refused."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a load of the run's own write, of a pinned version and of a refused save pass (this Story's part of `P0-022`); a first run with no older version loads what one of its own earlier nodes wrote, and so does a run with an older version present (E04-L18); a load of a dataset that the run did not write returns the version that its request names, although a newer one was held since; a load for which the record names no version is refused with its reason and one next act (`django-kedro:AD-19`); a run whose code saves to a dataset that its request pins as an input has the save refused, and the pinned version stays as it was (E04-L10); a request whose pinned input holds no version is refused before anything runs (INV-2); where the registry names a flag for keeping rows in PostgreSQL, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-18", "E04-L10", "E04-L18"]
+invariants = ["INV-2", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [6, "174.17", "178.2"]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, lines 10 and 18", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-2", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-15` and `django-kedro:AD-19`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-022`"]
+notes = ["Stories of other epics that this one names: 174.17, *A requested run is fixed first, and then claimed by memory*; 178.2, *A run finds the fixed version of each input at its usual path*."]
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "A project loads the latest, every, a tagged or one named version"
+description = "A project's catalog entry can ask for the latest version of a store dataset, for all of them, for those with given tags, or for one by its id."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of one load of each kind pass; through the product's dataset class, one load each gives the latest version, all versions, the versions that carry given tags, and one named version (E04-L09); a load of the latest with tags takes it among the versions that carry those tags (`django-kedro:AD-32`); a version of a failed run loads by its id; a load of a pruned version is refused by name, with one next act; where the registry names a flag for keeping rows in PostgreSQL, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-18", "E04-L09"]
+invariants = ["INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [8, 10]
+hitl = false
+risk = "medium"
+unknown = "the architect says in which shape a load of all versions, or of several tagged ones, reaches a node"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 9", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-32`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What the storage specification becomes, requirement 4"]
+notes = ["Tags come to a request with `E03` line 7, in release Watch."]
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "Latest is never a failed run or a replay"
+description = "The store takes as latest the newest held version of a run here that succeeded and is no replay, or of an upload, and by nothing else."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of which version is latest pass (this Story's part of `P0-022`); a failed run, a replay and an upload in turn leave the latest version as the line says (E04-L19); the test suite marks the replay's version itself, because no replay exists before `E07`; of two runs of one pipeline that end in another order than they started, the version that was held last is latest (`django-kedro:AD-32`); the dataset page answers the question which version was the latest on a day for rows as it does for files; where the registry names a flag for keeping rows in PostgreSQL, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "E04-L19"]
+invariants = ["INV-13"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md"]
+after = [11, "178.4"]
+hitl = false
+risk = "high"
+unknown = "the product manager, with the architect, says whether an owner's upload can give a version of rows to a store dataset, and from which forms of file"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 19", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-32`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-022`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Repeat: E04, E05, E07, E17"]
+notes = ["189.5, *A replay's versions never become latest, count for the last N or feed the next run*, shows the same with a real replay.", "Stories of other epics that this one names: 178.4, *A person asks which version was the latest on a day*."]
+refine = true
+
+[[entry]]
+id = 13
+type = "story"
+title = "Every process of a run reaches the store, and the run holds no database login"
+description = "Under each of Kedro's three runners, every process of a run saves and loads through the run's door. Nothing in the run can reach the database."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of one sample under three runners pass (this Story's part of `P0-006`); one sample under Kedro's sequential, thread and parallel runners gives one digest (E04-L12); each worker process of the parallel runner finds the door by the one environment variable that holds its path (`django-kedro:AD-19`); a search of the run's environment, files and job spec finds no database login, address or password, and a sample that tries to reach the database from its container fails (INV-4, `django-kedro:AD-30`); every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "E04-L12"]
+invariants = ["INV-4"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [6, 10]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 12", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-19` and `django-kedro:AD-30`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-006`"]
+refine = true
+
+[[entry]]
+id = 14
+type = "story"
+title = "Keeping the last N counts versions of the same tags and leaves replays out"
+description = "Where a project keeps the last N versions of a dataset, only versions with the same tags count, and a replay's versions do not."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the count of kept versions pass (this Story's part of `P0-022`); ten test runs and a replay, which the test suite marks itself, remove no production version (E04-L11); the count is taken among versions with the same tags; the owner's setting in the service wins over a number in the project's catalog (`django-kedro:AD-34`); a version that a waiting or a live run has fixed is not removed (`E19` line 8); each removed version keeps its ledger row, marked as pruned (INV-15); where the registry names a flag for pruning, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18", "E04-L11"]
+invariants = ["INV-15"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [12, "178.8"]
+hitl = false
+risk = "medium"
+unknown = "the product manager says whether a number of versions to keep removes rows by itself or only when an owner orders a prune, and where an owner sets that number"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 11", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E19: Keep the files a run reads and writes, lines 8 and 12", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-32` and `django-kedro:AD-34`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-022`"]
+notes = ["Stories of other epics that this one names: 178.8, *An owner prunes versions after seeing what will go*."]
+refine = true
+
+[[entry]]
+id = 15
+type = "story"
+title = "The command line lists a dataset's versions and orders their prune"
+description = "An owner lists the versions of a dataset and orders a prune from the command line, for files and for rows, under the same grants and the same record as the console."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list and of the prune from the command line pass (this Story's part of `P1-017`); the command lists the versions of a dataset and orders a prune by count, by age or of one named version, on files and on rows (E04-L13); it goes through the API, so the same grant and the same audit event apply; it shows what will go before anything goes, then removes that and nothing else, and each ledger row stays (INV-15); a caller without the owner's right is refused with the reason and one next act (INV-30); the record of a run that wrote a pruned version still opens; where the registry names a flag for pruning, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-18", "E04-L13"]
+invariants = ["INV-8", "INV-15", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "docs/dreams/django-kedro.md"]
+after = [14]
+hitl = false
+risk = "medium"
+unknown = "the architect says which package brings the command `pyforge-pipeline-workbench`, the product's own or the client's, and under which names the two are imported"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 13", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What the storage specification becomes, requirement 8", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Open questions, the row on the client package and the command", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P1-017`", "dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), ruling 67"]
+refine = true
+
+[[entry]]
+id = 16
+type = "story"
+title = "The store warns above one dataset size and refuses above another"
+description = "A dataset that grows past one size is saved with a warning, and past a second size it is refused, with the advice to keep it as a file."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a save on each side of each of the two sizes pass (this Story's part of `P2-002`); with the sizes that the store trial set, a save above the first goes on and is warned about, where the answer to the open question says the warning shows; a save above the second is refused, and the refusal names one next act: keep the dataset as a file (`E19`) (E04-L15, INV-30); where the registry names a flag for keeping rows in PostgreSQL, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-18", "E04-L15"]
+invariants = ["INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [6]
+hitl = false
+risk = "medium"
+unknown = "the product manager says where the warning shows; the product manager, with the architect, says how the size that refuses a save stands to the limit on the rows of a run (`E01` line 18, `django-kedro:AD-60`)"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 15", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Explicitly deferred decisions, the row on the sizes at which rows warn and refuse", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P2-002`"]
+refine = true
+
+[[entry]]
+id = 17
+type = "story"
+title = "A run that sends more rows than its limits allow is stopped"
+description = "A run that sends the store more rows, or bigger ones, than its limits allow is stopped, and its page names the limit. The service and the other runs go on."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the state `stopped` with the name of each limit on rows pass (this Story's part of `P1-010`); one sample passes each quota of `django-kedro:AD-60` that rows meet (values proposed; the store trial sets the rows of one version): the rows of one version, the bytes of one row and the kept bytes with rows included; each such run ends as `stopped`, and the page and the API name the limit and one next act (PRD `E01` line 18, INV-30); an administrator can change each value; while each sample floods, another run saves and ends as `succeeded`; every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-6", "DJKDRO-CAP-10", "E01-L18.2"]
+invariants = ["INV-5", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [6, "176.11"]
+hitl = false
+risk = "high"
+unknown = "the product manager, with the architect, says whether a run that passes its limit on rows is stopped, as PRD `E01` line 18 says, or its save is refused so that its node fails, as `django-kedro:AD-60` says"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E01: Run a pipeline from a page, line 18", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-60`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P1-010`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section State Patterns"]
+notes = ["176.11 built the line but for rows, which no run could send before `E04`, and left this part to be written here.", "Stories of other epics that this one names: 176.11, *A run that floods the service is stopped, and the others go on*."]
+refine = true
+
+[[entry]]
+id = 18
+type = "story"
+title = "A run outside the product loads a store dataset and stops before it would save"
+description = "A person runs a pipeline on their own machine. With a token it loads store datasets from the service. Where a store dataset is among the outputs, the run stops before its first node and names it."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a laptop run that loads and of one that would save pass (this Story's part of `P1-029`); a run outside the product with a store dataset among its inputs loads it with a token that may load, and keeps that one version for the whole Kedro run (`django-kedro:AD-29`); a run outside the product with a store dataset among its outputs stops before its first node, names the dataset and points to an override in `conf/local` (E04-L17); no token scope allows a save, and the API has no route for one (ruling 12); a token without the right to load is refused with its reason and one next act; where the registry names a flag for loading from outside the product, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-18", "E04-L17"]
+invariants = ["INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "docs/dreams/django-kedro.md"]
+after = [12, "175.13", "177.3"]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, Delivers, Done when, and line 17", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-28`, `django-kedro:AD-29` and `django-kedro:AD-44`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P1-029`", "dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), ruling 12"]
+notes = ["Operator, ruling 12, on runs outside the product: \"Load only\".", "Stories of other epics that this one names: 175.13, *A person makes, lists and ends API tokens that reach no further than their own rights*; 177.3, *A run in a terminal reports itself once its project has set an address and a token*."]
+refine = true
+
+[[entry]]
+id = 19
+type = "story"
+title = "A project cannot read, overwrite or prune the rows of another"
+description = "The walls between projects hold for rows as they do for files: a project whose catalog names another project's dataset is refused, and a process outside the run decides."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the refusals on rows pass (this Story's part of `P0-026`); a catalog that writes another project's name into a store dataset is refused a load without a grant, and a save and a prune with or without one (INV-14); the gateway decides, from the door that asks, and nothing that the run sends can change who it is (`django-kedro:AD-30`); the same cases on files, which 178.9 built, stay green; every sample of this Story that fills a disk, floods, forks, kills, reads the host or reaches outside runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-18"]
+invariants = ["INV-14"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [11, "178.9"]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-14", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-30`, `django-kedro:AD-44` and `django-kedro:AD-61`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-026`"]
+notes = ["The read that a grant allows is 188.10, *An owner lets another project read a dataset, and nothing more*.", "Stories of other epics that this one names: 178.9, *A project cannot read, overwrite or prune what belongs to another*."]
+refine = true
+
+[[entry]]
+id = 20
+type = "story"
+title = "People read a version kept as rows by keyboard and by screen reader"
+description = "Every step on the pages that show a version of rows can be finished by keyboard and by screen reader. People walk them and sign the record, and what they find is fixed here."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault that a walk finds gets a test (this Story's part of `P0-003`); on the page of a version of rows, of a pruned one and of a run that a limit on rows stopped, the scan finds nothing in either theme, and a keyboard walk finishes every step (INV-19); a walk with NVDA in Firefox and one with VoiceOver in Safari (proposed) hear the columns with their types, the row count and the run that wrote the version; each walk leaves a signed record with its commit, date, pages and result, and none names a fault that is still open (gate `QG-006`); the pages work with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-11"]
+invariants = ["INV-19"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html"]
+after = [8, 16, 17]
+hitl = true
+risk = "medium"
+unknown = "the operator says who lends a Windows machine and a Mac for the screen-reader walks; steward says which accessibility scanner joins the library catalog"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-003`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Exit Criteria, `QG-006`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html, the states `one` and `pruned`"]
+refine = true

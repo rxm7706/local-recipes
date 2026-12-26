@@ -1,0 +1,35 @@
+---
+id: 2
+type: spike
+title: "Can DuckLake write, read and prune one dataset of the reference project?"
+parent: epic-django-kedro-run-a-pipeline-that-keeps-no-data
+covers: [DJKDRO-CAP-31, E31-R01]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, docs/reference/library-llms-full.md]
+after: [1]
+refined: false
+hitl: true
+risk: medium
+---
+
+# Can DuckLake write, read and prune one dataset of the reference project?
+
+## Description
+
+A small trial writes, reads and prunes one dataset of the reference project in DuckLake, before any session's lake is built on it. It yields a record and no product code.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. It adds no test: the record is the measurement, and a row that fails is an answer and no failing test. A record in `trials/` of the unit's folder `django-kedro/` says, for one dataset of the reference project, whether it was written, read and pruned (E31-R01); on which DuckDB and DuckLake versions; how long opening a lake with 1,000 versions took, set against 1 second (proposed); whether a prune left a file, from a listing of the files after it; whether saves at the same moment failed or only waited; and, where one of the three fails, that the shape which `django-kedro:AD-66` gives falls, with what the architect puts in its place. No extension is downloaded while it runs (`django-kedro:AD-66`). The record names no person and no machine
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-run-a-pipeline-that-keeps-no-data/epic-django-kedro-run-a-pipeline-that-keeps-no-data.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E31: Run a pipeline that keeps no data, Needs
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E15: Keep large datasets in DuckLake, Known before the start
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-66`
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-67`
+
+## Notes
+
+- Unknown: the keeper of the reference project says which DuckDB the project keeps beside its Ibis (PRD, decision DuckDB and Ibis); the architect says which DuckDB and DuckLake versions the trial uses, since the spine read them on 2026-12-24
+- The PRD names this spike as `E15`'s, and release Grow, which holds `E15`, comes after this release. It stands here so that this release can wait on it. Where the epic of `E15` cuts the same spike, one of the two is dropped and `E15` waits on the other.

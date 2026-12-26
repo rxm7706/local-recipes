@@ -1,0 +1,62 @@
+[[entry]]
+id = 1
+type = "story"
+title = "An Airflow 3 takes a whole run through the same calls as Dagster"
+description = "An administrator turns the Airflow part on and a project owner picks it. A run asked for on a page then executes in Airflow, with a record that names what Airflow does not give."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the executor protocol pass for the Airflow part, the same suite as for the other places, against a real Airflow 3. An administrator turns the part on by the address of an Airflow, on a listed host, and anyone else is refused; an owner picks Airflow for a project; a request is checked, fixed, sent for approval where the project asks and audited before it is handed over, and one Airflow task calls the client's `run` command with the dispatch id for the whole run (E24-R01); the part's `poll`, `cancel` and `link` answer; the run is tagged as handed to Airflow, and its record names each guarantee given up, with one sentence for each on the run page (INV-25); a part that is off or does not answer refuses the act with the reason and one next act, and nothing runs elsewhere (INV-26); the service loads no library of Airflow; where the registry names a flag for an act of the Airflow part, that call answers `capability_off` while the flag is off; the scan of each page, in both themes, finds nothing and the keyboard walk ends; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-32", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "E24-R01"]
+invariants = ["INV-24", "INV-25", "INV-26", "INV-30", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html", "docs/reference/library-llms-full.md"]
+after = ["202.4"]
+hitl = false
+risk = "high"
+unknown = "steward says how the tests get an Airflow 3, which the library catalog does not list; the architect says which Airflow versions are supported, how the task reaches the team's Airflow and how the service signs in to it"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E24: Run a pipeline in Airflow", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-26`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-7`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Optional Parts", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the states turnon and parts"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A cancelled Airflow run reads as cancelled, and the page says that Airflow lists it as failed"
+description = "A person cancels a run that Airflow executes. The product shows it as cancelled and says that Airflow lists it as failed, because Airflow has no cancelled state."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a cancel of such a run pass, against a real Airflow 3. A person cancels one from the page, and the service shows it as cancelled and says that Airflow lists it as failed, because Airflow has no cancelled state (E24-L01); the API's answer and each export of the run say the same; the cancel leaves an audit event, and a person without the right is refused; a task that Airflow fails by itself still reads as failed; the scan of the page, in both themes, finds nothing and the keyboard walk ends; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-32", "DJKDRO-CAP-11", "E24-L01"]
+invariants = ["INV-19", "INV-24", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E24: Run a pipeline in Airflow, line 1", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-26`"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A timer, a part turned off and a replay behave on Airflow as they do on Dagster"
+description = "A team on Airflow gets what a team on Dagster gets: its timers move over with no start lost, stay paused when the part goes off, and a replay runs in the product's own container."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests that hold the checks of `E23` pass against a real Airflow 3 (E24-R01). A timer keeps firing here until Airflow confirms its own schedule, and a hand-over that fails loses no start and doubles none; turning the part off leaves its timers paused, and a person turns each on; a replay of a run that executed in Airflow runs in the product's own container and says that the original did not run there; each sample that stops Airflow runs on the virtual machine, marked disposable, and never on the workstation; the scan and the keyboard walk of each page that changes pass; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-32", "E24-R01"]
+invariants = ["INV-25", "INV-26"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [1, "202.6", "202.8"]
+hitl = false
+risk = "high"
+unknown = "the architect says how a timer's schedule is made in Airflow (spine, Explicitly deferred decisions); the product manager says which of `E23`'s checks hold for Airflow, since its line 4 speaks of Dagster's web server alone"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E24: Run a pipeline in Airflow, Delivers and Done when", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E23: Run a pipeline in Dagster, lines 1 to 3", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-26`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Timers"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "An outside team's own Airflow passes the checks of the hand-over"
+description = "A team outside the estate that runs Airflow installs the product and hands it its Airflow. The checks of the hand-over pass there, on the team's own install."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a check finds a fault, because it is a team's own install, which no test lane holds; each fix made here comes with a test. On the team's own install, a run asked for on a page executes in its Airflow and its record names each guarantee that Airflow does not give; a handed-over timer starts its pipeline once each time and never twice; a part that is turned off leaves its timers paused; a replay runs in the product's container and says so; a cancel reads as E24-L01 has it (E24-R01); people walk the pages of the Airflow part by keyboard and by screen reader and sign; each result stands in a signed record with commit, date and result, which names no person, team or machine; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-32", "DJKDRO-CAP-11", "E24-R01"]
+invariants = ["INV-19", "INV-25"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [2, 3]
+hitl = true
+risk = "medium"
+unknown = "the operator says which outside team that runs Airflow will try it; the estate has none"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E24: Run a pipeline in Airflow, Done when", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the Releases table of the later releases", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 15"]
+refine = true

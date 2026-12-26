@@ -1,0 +1,35 @@
+---
+id: 6
+type: story
+title: "People start a project from a template by keyboard and by screen reader"
+parent: epic-django-kedro-start-a-project-from-a-template
+covers: [DJKDRO-CAP-11]
+invariants: [INV-19]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
+after: [2, 4]
+refined: false
+hitl: true
+risk: medium
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# People start a project from a template by keyboard and by screen reader
+
+## Description
+
+People walk the pages that start a project from a template by keyboard and by screen reader and sign the record, and what they find is fixed.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, because what it checks is what people find on the pages; each fault is fixed here and gets a test; the pages are the list of projects with its button, the choice of a template, its questions and the page that says where the pull request stands or why it was refused; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, with no trap; a screen-reader walk is made with NVDA in Firefox and with VoiceOver in Safari (proposed), and every step can be finished; each walk leaves a signed record with commit, date, pages and result, and none names a fault that is still open; the pages work with scripts off; no request of the console leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-start-a-project-from-a-template/epic-django-kedro-start-a-project-from-a-template.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section The bar for the interface
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor
+
+## Notes
+
+- Unknown: steward says which accessibility scanner joins the library catalog; the operator says who lends a Windows machine and a Mac for the screen-reader walks

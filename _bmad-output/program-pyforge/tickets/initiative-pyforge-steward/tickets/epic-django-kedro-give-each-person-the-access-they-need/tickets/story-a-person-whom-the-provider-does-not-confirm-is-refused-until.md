@@ -1,0 +1,33 @@
+---
+id: 7
+type: story
+title: "A person whom the provider does not confirm is refused until it does"
+parent: epic-django-kedro-give-each-person-the-access-they-need
+covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, E05-L07]
+invariants: [INV-30]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
+after: [2, 6]
+refined: false
+hitl: false
+risk: medium
+flag-exempt: standalone-product
+---
+
+# A person whom the provider does not confirm is refused until it does
+
+## Description
+
+While the identity provider does not confirm a person, the service refuses that person and says so. Runs go on, and the recovery account still gets in.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a provider that does not answer pass (this Story's part of `P1-012`); with the stub provider switched off, runs that go on keep going, and people whom it cannot confirm are refused until it answers again (E05-L07); the page says that the identity provider did not confirm the person and that runs go on, with the one act to try again, as the design words it; the API's answer carries a reason and one next act (INV-30); the recovery administrator still signs in; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-give-each-person-the-access-they-need/epic-django-kedro-give-each-person-the-access-they-need.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E05: Give each person the access they need, line 7
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-43`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P1-012`
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section State Patterns, *A page*, The identity provider does not confirm
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, the tokens and section Components

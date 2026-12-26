@@ -1,0 +1,204 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Revisit release Prove before any of it is built"
+description = "A person reads each epic and Story of release Prove against what releases Run, Watch and Repeat showed and against the proof that the PRD asks before Prove starts, and updates or drops them. Nothing of the release is built before."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test: it changes tickets and, where a source changes, the PRD, the spine or the design, and no code; a record with date and commit says that a restore on a clean machine (`E21`) passed, which the PRD's Releases table asks before Prove starts (test design, *Restore on a clean machine*); each epic and each Story of the release carries a mark, kept, updated or dropped, with the reason on the ticket's memlog; each open question in the Notes of the two epics has its answer or a new date, and no Story still carries an `unknown` whose answer was given; each numbered line of the PRD under `E08` and `E06` is still held by a Story, or the PRD says why not; a person has said \"continue\" before any Story that waits for this one starts"
+covers = ["DJKDRO-CAP-22"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "docs/dreams/django-kedro.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"]
+after = ["190.7"]
+hitl = true
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the table of the four releases, the row Prove", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E06: Install on one machine, with or without the internet", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Sprint 0 and the proofs before a stage, the row *Restore on a clean machine*", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 25", "ticket — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Notes, the open questions on `django-kedro`"]
+notes = ["The lead adds the wait on release Repeat.", "`E08` needs what `E05` and `E07` build, and `E06` needs `E08` and `E21` (PRD, the two epics). The revisit reads what those releases in fact built."]
+refine = true
+done_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A reviewer exports a run as one file of its record, events and package list"
+description = "From a run's receipt a person who may read it makes one bundle that holds the run record, its OpenLineage events, the list of the environment's packages and a digest of each part. The service builds it from only what that person may read."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the export document, of the parts of a bundle, of a refused export and of its audit event pass (this Story's part of `P1-020` and `P2-001`); from a receipt, Export opens a page that lists what the bundle holds and each format, and one press makes one ZIP file with the run record, as JSON and as a page to print, the OpenLineage events made from the record, the CycloneDX list of the environment's packages and `SHA256SUMS`, whose digests `sha256sum` confirms (E08-L01); the supervisor builds the export document with only what the asker may read, and an `export` job with no network and no project code renders it (`django-kedro:AD-49`); the first page of the bundle names the runs and dataset versions that it was made from (INV-27); the export leaves one audit event that says who and when, and the file is kept for 24 hours for the person who asked (`django-kedro:AD-49`); a person without a grant on the project, whom the suite makes, is refused by the page and through the API, as for a thing that does not exist (INV-7); the same bundle is made through the API (INV-22); where the registry names a flag for the export, that call answers `capability_off` while the flag is off, and no control for it is shown; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "DJKDRO-CAP-10", "E08-L01"]
+invariants = ["INV-7", "INV-27", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "the product manager says which project role may export a run's bundle: line 4 of `E05` speaks of who may see a dataset and says nothing of a run"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 1", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-27", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-37`, `django-kedro:AD-49`, `django-kedro:AD-50`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, rows P1-020 and P2-001", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Prove: E08, E06", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, the row Export, and section Exports, Lineage and Meaning", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the state evidence"]
+notes = ["The designer redraws the sketch of the export page when this epic is taken up (ruling 46)."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "The bundle holds what changed since the original or the run before"
+description = "The bundle of a replay holds the comparison with its original, and the bundle of another run holds the comparison with the run before it. It is the comparison that the service already makes."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the comparison in a bundle pass (this Story's part of `P2-001`); the bundle of a replay holds the comparison with its original, and the bundle of another run the comparison with the run before it, each as `E07` makes it: each output equal, different with the changes in rows and columns, or not comparable with the reason (E08-L01); a run with no run before it says so in its bundle; the comparison is made once, by the job that `E07` built, and not a second way here; a person who may not read the rows of an output gets no row of it in the bundle (E08-L02); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-L01", "E08-L02"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [2]
+hitl = false
+risk = "medium"
+unknown = "the product manager says which run counts as the run before, and whether the changed rows of a comparison are dataset rows that line 2 holds back"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, lines 1 and 2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E07: Replay a run and see what changed", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-49`, `django-kedro:AD-50`, `django-kedro:AD-63`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, the row Export"]
+notes = ["The comparison is `E07`'s, of release Repeat.", "The sketch of the export page offers the comparison as a choice. Line 1 puts it in every bundle, and the Story follows the line."]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Rows, files and the log go into a bundle only when a reader asks"
+description = "A bundle holds no dataset row, no file and no log unless the person who exports it may read them and asks for them. A person who may not read them gets a bundle without them, which says so."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of an export with and without the request, by one who may read and one who may not, pass (this Story's part of `P1-028`); a bundle made without asking holds no dataset row, no file and no log (E08-L02); a person who may read them and asks gets the rows, the files and the log, and `SHA256SUMS` covers each; a person who may not read a dataset, whom the suite makes, gets a bundle with none of its rows or files, and the bundle says which are not in it; a value that masking hides in the log, and the value of a sensitive parameter, are no more readable in the bundle than in the record (INV-12); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-L02"]
+invariants = ["INV-7", "INV-12", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [2]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-7 and INV-12", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-44`, `django-kedro:AD-49`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P1-028", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the state evidence"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "The install signs each bundle, and another machine checks it"
+description = "Each bundle carries a manifest that the install signs with a key of its own. A reviewer checks it on another computer with common tools."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the signature and of the check on a second machine pass (this Story's part of `P0-009`); each bundle holds a manifest that the supervisor signs in the format of `ssh-keygen -Y sign` with a key that the install made (E08-L08, `django-kedro:AD-50`); on another machine `sha256sum` and `ssh-keygen -Y verify` pass for an untouched bundle; they fail for a bundle that was edited and given fresh digests, and for one that was signed with another key; no account but the supervisor's can read the signing key (`django-kedro:AD-59`); the key that signs a bundle is not the key that signs a release; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-L08"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md"]
+after = [2]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 8 and Done when", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-50`, `django-kedro:AD-59`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-009", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Prove: E08, E06"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Every signed-in person can read the signing key's fingerprint"
+description = "The service shows the public half of its signing key and the key's fingerprint to every signed-in person. The bundle tells its reader to get the fingerprint from the install or its administrator, and not from the bundle."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of who sees the key and of a bundle signed with another key pass (this Story's part of `P0-009`); one operation shows the public half and the fingerprint to every signed-in person, in the console and through the API, and refuses an anonymous caller (E08-L11); the first page of a bundle tells the reader to get the fingerprint from the install or its administrator, and not from the bundle; on another machine a bundle that was signed with another key, and that carries that key, fails against the fingerprint that the install shows; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-L11"]
+invariants = ["INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [5]
+hitl = false
+risk = "medium"
+unknown = "the designer says on which page a signed-in person reads the key and its fingerprint"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 11", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-50`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-009"]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "An administrator replaces the signing key, and older bundles still check"
+description = "An administrator can replace the signing key and say whether the old one was retired or lost. The service keeps each former public key with the dates of its use and that reason."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a replaced key pass (this Story's part of `P0-009`); when an administrator replaces the key and names the reason, retired or lost (proposed), the service keeps the former public key with the dates of its use and the reason, and shows it beside the current one (E08-L12); a bundle that was signed before the change still passes on another machine; a bundle that was signed with a key that was reported lost is named as doubtful, in the way that the open question on it was answered; the next bundle is signed with the new key; a person who is no administrator is refused, and the change leaves one audit event; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-L12"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [6]
+hitl = false
+risk = "high"
+unknown = "the product manager, with the architect, says where a bundle is named as doubtful when the check runs on another machine with `sha256sum` and `ssh-keygen` alone; the architect says by which act an administrator replaces the key, by command or on a page"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 12", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-50`, `django-kedro:AD-55`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-009"]
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "The bundle's first page says what it does not prove"
+description = "The first page of a bundle tells its reader what was only reported, what was unpinned, whether the project asked for an approval and what the bundle does not prove."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the first page, with a run that holds a reported fact and an unpinned input, pass (this Story's part of `P1-020` and `P2-001`); the first page names what was only reported, what was unpinned and what the bundle does not prove (E08-L09); each fact in the bundle's record carries `observed` or `reported` (INV-24); the page says whether the project asked for an approval, and that no project can ask for one until `E09` (E08-L07); it shows the latest hash of the audit chain and says that a database superuser can rewrite the chain (`django-kedro:AD-45`); it says that the signature tells which install made the bundle, and not that nobody had taken over a part of that install (`django-kedro:AD-50`); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-L07", "E08-L09"]
+invariants = ["INV-24", "INV-27"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md"]
+after = [2]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, lines 7 and 9", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-24", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-45`, `django-kedro:AD-50`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P2-001", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Prove: E08, E06"]
+notes = ["Story 193.8, of release Ask, changes the sentence on approval."]
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Records and audit events stay until an administrator sets a period"
+description = "Run records and audit events are kept for as long as nobody has set a retention period. Once an administrator sets one, only an event whose date has passed is removed, and the chain still checks."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of retention, with the clock moved on by a test, pass (this Story's part of `P1-028` and `P0-009`); with no period set, after a simulated year no run record and no audit event has gone (E08-L03); once a period is set, a daily job of the `install` account removes audit events from the oldest end only, each once its date has passed, and leaves the last removed hash, so that the chain still checks (`django-kedro:AD-45`); no role of the service can change or delete an event before its date, through any way in (INV-16); only an administrator sets the period, the act leaves one audit event, and the page shows the period that holds; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-4", "E08-L03"]
+invariants = ["INV-16", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "the architect says which clock a test moves for a simulated year (test design, blocker 2); the product manager says what retention takes of a run record, and what it leaves for the ledger rows and versions that name the run"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 3", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-16", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-45`, `django-kedro:AD-65`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-009 and P1-028", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, the row Administration"]
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "A shorter period reaches only later events, and a short one warns"
+description = "An administrator who shortens the retention period changes nothing about events that are already kept. A period under six months brings a warning."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a shortened period and of the warning pass (this Story's part of `P1-028`); after the period is shortened an older event keeps its date, and a later event gets the new one (E08-L04); a period of five months is saved with a warning that names the reason and one next act, and a period of six months brings none, six months being what the PRD takes from Articles 19 and 26 of the EU AI Act (E08-L05); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-4", "E08-L04", "E08-L05"]
+invariants = ["INV-16", "INV-30", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [9]
+hitl = false
+risk = "medium"
+unknown = "the product manager says whether a shorter period reaches run records that are already kept; the architect says whether an event under a shorter period stays until every older event has passed its date, as removal from the oldest end makes it"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, lines 4 and 5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-45`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P1-028"]
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "An administrator exports the audit events of a period"
+description = "An administrator names a period and takes away the audit events of it."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the export of audit events pass (this Story's part of `P1-028`); an administrator names a period and gets each audit event of it, with who, when, on whose behalf and its hash, and none from outside the period (E08-R01); a person who is no administrator is refused, through every way in; the export is itself recorded as an audit event; the same export is made through the API (INV-22); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-4", "E08-R01"]
+invariants = ["INV-7", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [9]
+hitl = false
+risk = "medium"
+unknown = "the product manager says in which format the events leave, whether the file is signed, and what it shows of a project on which the administrator holds no grant (INV-7)"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, Delivers", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-7 and INV-16", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-45`"]
+notes = ["No numbered line of `E08` holds this. It stands under *Delivers*."]
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "People finish the export and retention pages by keyboard and by screen reader"
+description = "People walk every page of this epic by keyboard and by screen reader and sign the record, and what they find is fixed."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault is fixed here and gets a test; the tests of `P0-003` for the epic's pages stay green; the pages are Export, the signing key and the retention and audit part of Administration; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, and a screen-reader walk is made on both pairs of the test design, and every step can be finished; each walk leaves a signed record with commit, date, pages and result, and none names a failure (`QG-006`); each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-11"]
+invariants = ["INV-19", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [2, 3, 4, 6, 7, 8, 10, 11]
+hitl = true
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-003, and Exit Criteria, gate QG-006", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor"]
+refine = true
+
+[[entry]]
+id = 13
+type = "story"
+title = "Three reviewers answer five questions from a bundle alone"
+description = "Reviewers who had no part in a run get only its bundle and say who asked, who approved, what code, what data and what changed. The minutes go on record."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a session finds a fault, and each fix made here comes with a test; before the release that ships the bundle, 3 reviewers who had no part in the run each get only the bundle and are asked who asked, who approved, what code, what data and what changed; a signed record with commit, date, bundle and result gives the minutes of each reviewer beside the bands of OKR-6 (proposed) (E08-M1), and names no person; a question that a reviewer cannot answer from the bundle is named with the part that is missing; while the estate is the only user the result is a finding and fails no build; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-22", "E08-M1"]
+okrs = ["OKR-6"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [12]
+hitl = true
+risk = "low"
+unknown = "the operator says who the three reviewers are"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the row OKR-6 and What counts while the estate is the only user", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P2-001, and Measures", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Read a finished run as a receipt"]
+refine = true
