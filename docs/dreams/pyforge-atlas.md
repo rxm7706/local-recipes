@@ -31,7 +31,7 @@ checkpointing, TTL, validation, lineage, and scheduling for free.
   bullet.)*
 - **The station has grown well past the migration** *(added 2026-09-09, fleet
   readiness pass)*: **94 story keys across 24 epics**
-  (`sprint-status-ledger.yaml`; 142 ledger rows once the epic and
+  (142 ledger rows once the epic and
   retrospective rows are counted), adding the query-plane faces (Epic 20),
   catalog expansion and self-containment (21), Vizro identity parity (22),
   the complete zero-deferred export (23), the MCP face (24) and the
@@ -113,10 +113,9 @@ third initiative below, remains genuinely untouched.
   before anyone files an issue. Re-grounded 2026-07-25 in Atlas's shipped
   Kedro dataflow after the legacy phase-based design
   (`docs/specs/trendshift-conda-forge.md`) was superseded by the migration.
-  Earliest-stage of the three: a Spec only (`status: draft`,
-  `specs/spec-upstream-discovery/SPEC.md`), no PRD, no Architecture, zero
-  implementation — six open questions remain, including which of Atlas's 7
-  closed pipelines should host it.
+  Its five capabilities are `ATLAS-CAP-53`..`ATLAS-CAP-57` of Atlas's
+  initiative ticket, and its epic, *Upstream discovery — what to package
+  next*, is `done` with its five Stories.
 
 ## Remaining
 
@@ -185,7 +184,7 @@ third initiative below, remains genuinely untouched.
   and the Vizro board all run. Two body claims are behind the station and are corrected here
   rather than silently: (1) "38/38 stories, 100%" (§ What is real) is a correct historical
   statement about the **Kedro/Dagster/DuckDB migration only** — the station now carries **94
-  story keys across 24 epics** (`sprint-status-ledger.yaml`; 142 ledger rows once the epic and
+  story keys across 24 epics** (142 ledger rows once the epic and
   retrospective rows are counted — a distinction worth keeping, since the readiness pass and
   the decision batch both quote the row count as a story count), adding the query-plane faces
   (20), catalog expansion and self-containment (21), Vizro identity parity (22), the complete
@@ -921,7 +920,7 @@ third initiative below, remains genuinely untouched.
   (spec-pyforge-steward:CAP-184, amended). **For atlas:** this entry binds `spec-pyforge-atlas` (the Vizro boards,
   CAP-69, realized with no text change) and decomposes as Epic 54, one story: a meta-test holds
   `__main__.EXIT_USAGE` to the `atlas` domain; the factory-status page reads the tracked
-  `sprint-status-ledger.yaml`, the same shape, and labels its rows with the file it read; and `admission.py` names
+  ledger, the same shape, and labels its rows with the file it read; and `admission.py` names
   the tools without a count. **Constraints:** no exit number changes; no flag. Owner
   `spec-pyforge-atlas`.
 - **2026-11-28 (the sample's skill-description finding reaches atlas) — Found:** the 2026-11-28 sample accepted S60:
@@ -941,7 +940,7 @@ third initiative below, remains genuinely untouched.
   realized with no text change — and decomposes as Epic 56. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-atlas`.
+  open; no hand edit of the initiative ticket or a Story's status; no flag. Owner `spec-pyforge-atlas`.
 
 ## 2026-09-17 — One-chain fold (atlas, CAP-3)
 
@@ -2481,7 +2480,7 @@ Atlas is done when:
 > builds. This started 2026-08-02 as a dream-level-only consolidation, then was **upgraded the same day to a full
 > chain consolidation by explicit user decision**, overriding this repo's default dream-level-only convention: Unity's
 > own contract (9 capabilities, FR-1–60) is no longer a standalone Spec — it was folded verbatim into
-> `spec-pyforge-atlas/SPEC.md` as `## Satellite: Unity Data Stack`, with its capabilities renumbered
+> the `spec-pyforge-atlas` Spec as `## Satellite: Unity Data Stack`, with its capabilities renumbered
 > `CAP-18`..`CAP-26`; its PRD was folded into `prds/prd-pyforge-atlas-2026-07-17/prd.md`; its Architecture spine was
 > folded into `architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md` with its invariants
 > renumbered `AD-24`..`AD-46`. It is also still **not** "the work is done" — epics/stories are deliberately not yet
@@ -2541,7 +2540,7 @@ enterprise-airgap (the deployment posture) · packaging-factory
 > intelligence signals). This is a dream-level consolidation only: the
 > project's own contract — 5 capabilities, re-grounded in Atlas's shipped
 > Kedro dataflow after the legacy phase-based design was superseded by the
-> migration — still lives at `spec-upstream-discovery/SPEC.md`; it is not
+> migration — still lives in the `spec-upstream-discovery` Spec; it is not
 > touched by this consolidation. It is honestly the earliest-stage of
 > Atlas's three satellites and **not** "the work is done": the Spec itself is
 > `status: draft`, with no PRD, no Architecture, and zero implementation —
@@ -2706,8 +2705,8 @@ code before drafting" discipline)
   for a multi-node target the storage class that provides it. `pyforge-unifying-strategy.md:406-408`
   is unambiguous and was re-affirmed on 2026-09-05: "No MinIO as a fourth core kind … Lane 1 media
   is RWX, and a multi-node target names its RWX-capable storage class" — and Wagtail *is* Lane 1,
-  exactly the case that ruling anticipates. `spec-wagtail-corporate-brain/SPEC.md:24`, `:135` and
-  `:137` re-render accordingly. The Never is **not** re-opened and no scoped exemption is granted;
+  exactly the case that ruling anticipates. Three lines of the `spec-wagtail-corporate-brain` Spec
+  re-render accordingly. The Never is **not** re-opened and no scoped exemption is granted;
   DW-H1 itself stays `open` and ATTENDED — only the storage kind it names is corrected. Neither
   this Dream's status nor the Spec's changes: the readiness pass re-confirmed this pair as an
   exemplar (Epic 16 `done`, DW-H3 still `open`, and the Spec correctly refusing to read `shipped`
@@ -2726,7 +2725,7 @@ code before drafting" discipline)
 > was **upgraded the same day to a full chain consolidation by explicit user decision**, overriding this repo's
 > default dream-level-only convention: this project's own contract (5 capabilities, FR-1–17, honestly narrowed from
 > its founding gist's broader claim) is no longer a standalone Spec — it was folded verbatim into
-> `spec-pyforge-atlas/SPEC.md` as `## Satellite: Wasm Analytics Stack`, with its capabilities renumbered
+> the `spec-pyforge-atlas` Spec as `## Satellite: Wasm Analytics Stack`, with its capabilities renumbered
 > `CAP-27`..`CAP-31`; its PRD was folded into `prds/prd-pyforge-atlas-2026-07-17/prd.md`; its Architecture spine was
 > folded into `architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md` with its invariants
 > renumbered `AD-47`..`AD-56`. It is also still **not** "the work is done" — epics/stories are deliberately not yet

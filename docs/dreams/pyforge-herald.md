@@ -691,7 +691,7 @@ factory-console (the stage Herald proclaims from).
   `prd-pyforge-herald-2026-08-01/prd.md` (now also carrying the Moments 2–4 PRD as a
   Satellite section), `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md` (now
   also carrying the Moments 2–4 architecture as AD-11..AD-20), and
-  `spec-pyforge-herald/SPEC.md` (now also carrying `spec-herald-pitch`'s CAP-1..7 as
+  the `spec-pyforge-herald` Spec (now also carrying `spec-herald-pitch`'s CAP-1..7 as
   HER-4..10 and `spec-herald-moments-2-4`'s CAP-1..3 as HER-11..13). Epics were
   deliberately left untouched by this pass (still Moments-2-4-only; see the note in "What
   is real" above).
@@ -699,7 +699,7 @@ factory-console (the stage Herald proclaims from).
 - **2026-09-09 (fleet readiness pass — body re-grounded, status held)** — § *What is real*
   and § *The frontier* were both frozen at 2026-08-02 and understated the station by roughly
   sixty stories; both are corrected above with their superseded wording quoted. Herald now
-  carries 18 epics and 64 story keys in `sprint-status-ledger.yaml`, all `done` except the
+  carries 18 epics and 64 story keys in its ledger, all `done` except the
   `epic-18` roll-up row, which reads `backlog` while 18-1/18-2/18-3 are each `done` — a
   ledger roll-up defect, not outstanding work (folded into steward 48.1). **Status held at
   `realized`** for Moment 1 and the bridge. Three satellite Dreams do *not* clear the
@@ -1089,7 +1089,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   realized with no text change — and decomposes as Epic 70. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`.
+  open; no hand edit of the initiative ticket or a Story's status; no flag. Owner `spec-pyforge-herald`.
 
 - **2026-12-03 (a stale bytecode directory does not fail the retired-transport test) — Ruled:** the
   steward effort of the same day found `test_herald_has_no_design_transport_left_to_construct` red on a
@@ -1102,7 +1102,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   realized with no text change — and decomposes as Epic 71, one story (71.1). **Constraints:** the test
   judges importable source (a `.py` module or package), never leftover bytecode, and still fails when a
   transport module or package is present; only the test changes; no flag (a fix); no hand edit of
-  the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-herald`.
+  the initiative ticket or a Story's status. Owner `spec-pyforge-herald`.
 - **2026-12-05 (herald's test builds stop repeating a build they already made) — Found and ruled:** a profile of
   `pyforge-herald-live-test` alone on `52e5953e03` (2026-12-05, eight workers) took 121 s of wall and about 1,510
   CPU-seconds. Astro builds of the docs site took 797 to 825 of them (57%), and the steps each build runs (pagefind,
@@ -1209,7 +1209,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
     id; the check stays advisory and doctor judges it; herald plans no detector and changes no file another station's
     Spec governs; a refresh run is reviewed once by a human, and publishing to claude.ai stays the operator's act; no
     generated page is regenerated before its Story; no hand edit of the initiative ticket or
-    `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request. **Ruled later the same
+    a Story's status; no flag, since ruling (d) lands the move in one pull request. **Ruled later the same
     day** (steward's entry "The operator rules how the move's Stories are built, landed and judged", which records the
     operator's rulings (l) to (p)): Epic 74 is built under (m), "Attended on the branch (Recommended)": each Story in
     its own worktree cut from the integration branch, by one session, reviewed by a separate session, merged on the
@@ -1377,7 +1377,7 @@ memory.**
 |---|---|
 | Fourteen of fifteen deck folders carry a standalone poster; **eleven are July stubs** — 14–48 KB, zero inline SVGs, zero act bands | `presentations/*/project/*Infographic standalone.html`; `git log -1` per file: 2026-07-24/25 |
 | Only three are at exemplar depth — warden 412 KB / 18 sections / 15 SVGs / no acts; marshal 91 KB / 19 / 3 / six acts; unifying-strategy 129 KB / 21 / 9 / six acts | same files, measured by `<section` / `<svg` / `ACT I..VI` counts |
-| **The deep ones are stale too.** Marshal quotes `bmad-method 6.10.0`, `bmad-loop 0.9.0`, "128/333 fleet-wide", "Herald 4/27", "Mason 4/48", "Doctor 5/18", "Scribe 2/13", "Steward 3/26" | `presentations/pyforge-marshal/project/*.html`; live: BMAD core 6.12.0, and every station's ledger at or near complete (`fleet-picture`) |
+| **The deep ones are stale too.** Marshal quotes an earlier `bmad-method` build, `bmad-loop 0.9.0`, "128/333 fleet-wide", "Herald 4/27", "Mason 4/48", "Doctor 5/18", "Scribe 2/13", "Steward 3/26" | `presentations/pyforge-marshal/project/*.html`; live: BMAD core 6.12.0, and every station's ledger at or near complete (`fleet-picture`) |
 | Main has moved **4,414 commits** since the family-wide sync of 2026-07-24/25 | `git rev-list --count --since=2026-07-24 main` |
 | The Design side holds nothing newer to pull: Unity Data Stack's Infographic head and standalone are the 2026-07-25 six-section stub, body-identical to disk; the Warden project's file set is unchanged since July | DesignSync `list_files` / `get_file`, 2026-09-13, projects `0494e2b0` and `100ca8cc` |
 | `herald deck status` reports **all fifteen decks `linked: false`** — no `.herald/bridge-state.json` exists, and every README `## Design project` section predates the canonical two-line shape (DW-1-5-1) | `pixi run -e pyforge-herald herald deck status --repo-root .` |
@@ -1396,7 +1396,7 @@ memory.**
 - **A fact ledger per deck.** `presentations/<slug>/facts.yaml` lists every count, version,
   status and date the poster shows, each with the command or file it was derived from, its value,
   and the date derived. A derivation step re-emits it from live sources (`fleet-picture`, the
-  tracked `sprint-status-ledger.yaml` files, each station's `pyproject.toml`, the BMAD manifest,
+  tracked Story statuses, each station's `pyproject.toml`, the BMAD manifest,
   the initiative ticket capability tables, `bmad-groundtruth`); the deck README ledger summarizes it; a check
   reds when a rendered fact disagrees with its ledger row.
 - **Every PyForge-branded poster rebuilt to the standard from its ledger** — the eight station
@@ -1897,7 +1897,7 @@ stepping stone, not the destination.
 Nothing built yet toward the live-backend shape. What *is* real, as of 2026-08-08: the
 scaled-down first pass of Epics 8-10 (local JSON/SQLite storage, CLI-triggered record
 creation, the web tabs reading local data) -- tracked under the existing Epics 8/9/10
-story numbers in `sprint-status-ledger.yaml`, which this Dream does not duplicate or
+story numbers, which this Dream does not duplicate or
 supersede.
 
 ### What it looks like when real
