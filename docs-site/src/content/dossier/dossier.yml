@@ -981,20 +981,20 @@ sections:
   - type: prose
     body:
     - 'Marshal supervises the engines below, and neither wraps the other. For **bmad-loop** its job is thin: render
-      the policy file whole each time (the file is ignored by git and never edited by hand), rejoin a run, and read
-      its journals. **bmad-agent-dev** in auto mode supervises nothing itself, so Marshal carries the supervision
+      the policy file whole each time (the file is ignored by git and never edited by hand), start or rejoin the
+      run, and read its journals. **bmad-agent-dev** in auto mode supervises nothing itself, so Marshal carries the supervision
       for it: detecting completion, verifying, landing, saving unfinished work, and dispatching across the fleet.
       A **harness** is the coding-agent command line a session runs in.'
   - type: engines
     engines:
     - name: bmad-loop
-      verb: '`factory attach / resume`'
+      verb: '`factory loop / attach / resume / checkpoint`'
       body:
       - 'A separate program with its own review, retry and landing. Marshal renders its policy and reads its journals.
-        Both verbs are parked with the loop homes, and refuse before any launch, until a released bmad-loop reads
-        the ticket tree and drives `bmad-agent-dev`.'
+        `loop`, `attach` and `resume` are parked with the loop homes: each refuses with `MRS-LOOP-019` and exit 2
+        until a released bmad-loop reads the ticket tree and drives `bmad-agent-dev`.'
     - name: bmad-agent-dev
-      verb: '`factory dispatch / dispatch-attach / dispatch-resume / drain / checkpoint`'
+      verb: '`factory dispatch / dispatch-attach / dispatch-resume / drain`'
       body:
       - 'Not a program: a workflow prompt given to a harness, chosen from the profiles for claude, cursor, copilot,
         gemini and devin in policy order. Each candidate''s login is checked before it is used.'
