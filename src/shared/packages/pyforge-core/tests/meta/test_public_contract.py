@@ -1,7 +1,6 @@
 """Meta test -- the leaf's public contract and its source agree, both ways (Story 117.4, CORE-CAP-12).
 
-``contract.md`` (in the ``pyforge-core`` folder of marshal's initiative, where the v7 move folded the Spec folder that
-held it) names every module of ``pyforge.core`` with the
+``contract.md`` (in the ``pyforge-core`` folder of marshal's initiative) names every module of ``pyforge.core`` with the
 capability that governs it, every public name a station may import, every environment variable the leaf reads or
 sets, every feature-flag key it reads, every exit code it defines, its entry points and its Python floor, so a second
 root can rebuild the leaf from Dream, memlog and Spec. This module derives each inventory from the source (an AST
@@ -34,8 +33,8 @@ of the table rows under ``## Environment variables`` (variable, role, modules), 
 modules), ``## Exit codes`` (name, value, modules) and ``## Entry points`` (group, name, target); the backticked
 ``>=`` token under ``## Python floor``. Every module section opens a ``Governed by:`` paragraph, and every
 ``spec-<x>:<PREFIX>-CAP-n`` or ``fnd:<PREFIX>-CAP-n`` the contract cites must be a capability some initiative ticket of
-the program store defines as a ``- <PREFIX>-CAP-n:`` requirement line (the v7 move folded each Spec into its initiative
-and gave every capability a prefixed id; green-fix g7 restated the citation check for it). An estate-bound
+the program store defines as a ``- <PREFIX>-CAP-n:`` requirement line (each Spec is folded into its initiative,
+and every capability has a prefixed id). An estate-bound
 constant must be a public name of its module. Other prose is not read.
 
 The module reads the contract file (and, for the citations, the initiative tickets), so it is ``live_tree``; both directions are

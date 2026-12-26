@@ -1,7 +1,7 @@
 """Story 118.1 / TEST-CAP-6 (FR-253): the kit's public surface is written down, and this holds it.
 
-The contract is the Spec companion ``contract.md`` in the ``pyforge-testing-charter`` folder of marshal's initiative
-(the v7 move folded the ``spec-pyforge-testing-charter`` Spec folder into that initiative). This test derives the kit side from
+The contract is the Spec companion ``contract.md`` in the ``pyforge-testing-charter`` folder of marshal's initiative.
+This test derives the kit side from
 the source with ``ast`` (nothing is imported) and from the kit's ``pyproject.toml``, reads the contract side from the
 companion, and fails naming each item one side has and the other lacks:
 

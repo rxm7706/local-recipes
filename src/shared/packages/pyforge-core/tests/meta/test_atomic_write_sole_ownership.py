@@ -50,12 +50,10 @@ nodes only -- dynamic dispatch (``getattr(os, "replace")(...)``) is out of
 scope, matching every sibling meta-test's stated limitation. Indirection
 through a callback PARAMETER (a function that takes a ``write_fn`` argument
 and calls it, with the real write-open call living in the CALLER's lambda,
-not in the scanned function's own body) is also out of scope -- measured
-against ``datasets/refresh.py``'s pre-retirement ``_atomic_write(target,
-write_fn)``, which this detector does not flag for exactly this reason. That
-shape is retired by this same story regardless; the detector's job is to
-catch a FUTURE second implementation, most of which (per this session's own
-census) open the temp file directly rather than through a passed-in callback.
+not in the scanned function's own body) is also out of scope: a helper shaped
+``_atomic_write(target, write_fn)`` is not flagged, for exactly this reason.
+The detector's job is to catch a second implementation, most of which open
+the temp file directly rather than through a passed-in callback.
 The ``<name>.replace(...)`` receiver heuristic is deliberately narrow (name
 must look temp-path-shaped) rather than firing on EVERY ``.replace(...)``
 call -- a broader match would flag ordinary ``str.replace(old, new)`` calls

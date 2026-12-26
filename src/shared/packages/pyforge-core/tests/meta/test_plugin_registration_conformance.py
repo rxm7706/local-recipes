@@ -12,7 +12,7 @@ groups such as pytest/django plugin entry points.
 Non-vacuous proof: a synthetic ``pyforge.warden.hooks`` table IS flagged;
 ``pyforge.core.hooks`` and ``pytest11`` are not.
 
-Names (steward Story 146.1, UNIFY-CAP-18, amended 2026-11-26): every name a package
+Names (steward Story 146.1, UNIFY-CAP-18): every name a package
 registers on ``pyforge.core.hooks`` starts with its package token and a hyphen (``pyforge-mason`` registers
 ``mason-...``; ``pyforge-core`` registers ``core-...``), and no name is registered twice across the packages. The
 registry never selects by this name (a station selects by an attribute such as ``plugin_id`` or ``engine_name``), so

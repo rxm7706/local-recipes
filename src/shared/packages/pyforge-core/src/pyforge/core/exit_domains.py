@@ -16,7 +16,7 @@ and several names may share one code. The numbers are the ones each module alrea
 used; declaring them changed none.
 
 ``mason``, ``herald``, ``steward``, ``scribe`` and ``atlas`` have no verdict module
-(steward Story 142.1, CAP-184 as amended 2026-11-26): each spells its own numbers, and a
+(steward Story 142.1, CAP-184): each spells its own numbers, and a
 meta-test in its own suite holds them to this table. ``steward`` names the codes
 steward itself decides: ``keys exec`` and ``deploy nic`` return a child's code unchanged.
 

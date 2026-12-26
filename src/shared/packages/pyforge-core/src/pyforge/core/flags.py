@@ -33,7 +33,7 @@ evaluation through OpenFeature; neither changes what is stated here).
   returns its own usage code (2 for steward), so no station's frozen exit-code
   domain changes and this module defines no exit code.
 
-* **The environment** (Story 76.1, ``canopy:AD-11`` amended 2026-09-28). ``PYFORGE_ENVIRONMENT``
+* **The environment** (Story 76.1, ``canopy:AD-11``). ``PYFORGE_ENVIRONMENT``
   names one of ``dev`` / ``staging`` / ``production`` (``dev`` when unset, for local
   development); anything else is a named :class:`UnknownEnvironmentError`, never a read that
   falls back to ``default``. A ``flag-overlays.json`` document beside the resolved tree is
