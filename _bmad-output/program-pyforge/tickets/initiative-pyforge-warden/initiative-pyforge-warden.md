@@ -172,7 +172,7 @@ covers-dreams:
 ## Notes
 
 - This contract is written in the present tense, as a standing description of what ships, not a plan.
-- Assumption: `tests/conformance/` was renamed `tests/integration/` on 2026-09-07 (`aec4c74f6e`, one test-suite vocabulary across the stations), so a story spec written before that date cites the old path; each such module now lives under `tests/integration/`.
+- Assumption: Warden's integration tests live under `tests/integration/` (one test-suite vocabulary across the stations); a story spec written before 2026-09-07 cites `tests/conformance/` for the same modules.
 - Assumption: Each capability's proving test modules, their lane and the command that runs them are in `proof-map.md`, beside this file, because WARDEN-CAP-1..WARDEN-CAP-22's success clauses predate the 2026-11-01 rule that a success names its command and exit code (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 2) and name none inline.
 - Assumption: The competitive wedge — pre-build source-manifest scanning plus conda dependency hygiene, where every incumbent requires an installed environment — is **time-bound**, grounded by a dated spike to be re-run before any external release. If parity arrives, the hygiene-plus-security unification and the honest-coverage contract survive it, and conda dependency hygiene still has zero incumbents.
 - Assumption: The engines' output formats are a contract Warden is hostage to. The tested version range plus engine-output shape validation are the mitigations, so a working-but-drifted engine surfaces as a typed error rather than a false-green.

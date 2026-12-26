@@ -15,7 +15,7 @@ the code (the parser `cli._build_parser()` builds, `config._RECOGNIZED_KEYS` and
 schema, an AST scan of the kernel and of `django-warden` for flag constants and environment reads and sets, the
 `@server.tool()` functions of `mcp_asgi.py` and the files under `management/commands/`) and compares it both ways with
 the tables below: an item the code has and this file does not list fails as unlisted, and a row naming something the
-code no longer has fails as a stale row. A change that adds a flag, key, rung, error kind, feature flag, variable, tool
+code does not have fails as a stale row. A change that adds a flag, key, rung, error kind, feature flag, variable, tool
 or command adds its row here in the same change.
 
 How the test reads this file: only the table rows under the eleven headings of sections 1 to 7, which must stay

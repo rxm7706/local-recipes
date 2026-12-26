@@ -2,7 +2,7 @@
 title: 'Product Brief: Warden (pyforge-warden)'
 status: complete
 created: 2026-07-25
-updated: "2026-11-26"   # RE-STAMPED 2026-11-26 (the tag rule reaches station source): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-12: RE-STAMPED 2026-11-12 (the cutover readiness close, warden Story 25.2): chain-currency cascade (research -> brief) for _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/cutover-readiness-audit-2026-11-10.md; no CAP, FR or AD is minted here. See § Currency reconciliation — 2026-11-10. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"
+updated: "2026-11-26"
 inputs:
   - 'docs/dreams/pyforge-warden.md'
   - 'docs/dreams/pyforge-charter.md § 4 Warden'
@@ -322,8 +322,8 @@ The station's audit record joins this brief's inputs: `_bmad-output/program-pyfo
 ## Currency reconciliation — 2026-11-10
 
 *Trigger: the chain-currency `research→brief` edge. `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/cutover-readiness-audit-2026-11-10.md`, warden's report
-of the 2026-11-10 cutover readiness audit, is dated 2026-11-10 while this brief sat at 2026-11-05. Re-stamped by Story
-25.2, the change's closer.* The body and the sections above stay as written.
+of the 2026-11-10 cutover readiness audit, is dated 2026-11-10 while this brief sat at 2026-11-05. Story
+25.2, the change's closer, set its date.* The body and the sections above stay as written.
 
 **1. The research.** A read-only audit at main `82a2b18828` found that `spec-pyforge-warden` resolves against the tree
 (no dead path, test, flag or environment variable) but was not ready for a rebuild from Frame + Spec. It named none of
