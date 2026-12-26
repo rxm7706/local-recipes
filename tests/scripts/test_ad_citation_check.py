@@ -540,13 +540,12 @@ def test_the_committed_dated_forms_are_what_the_step_derives_from_the_remode_tab
 
 
 def test_each_row_baselined_as_a_dated_record_s_undefined_id_names_its_line_and_its_reason() -> None:
-    """22 rows joined the CAP baseline once: 13 of the 4 forms no capability carries (`daf:CAP-2`, `fnr:CAP-6`,
-    `spec-foundry-regenerate-not-fold CAP-7`, `spec-foundry-capability-ledger:CAP-4`) and 9 ids no requirement line
-    defines. Each has the file:line of its first citation, which still holds the token, and one reason."""
+    """A row with a reason is one of the 4 forms no capability carries, or an id no requirement line defines. Each has
+    the file:line of its first citation, which still holds the token, and one reason; their number only shrinks."""
     baseline = json.loads((REPO_ROOT / "scripts" / ".cap-citation-baseline.json").read_text(encoding="utf-8"))
     reasons = baseline["reasons"]
     assert set(reasons) <= set(baseline["known"])
-    assert len(reasons) == 22
+    assert len(reasons) <= 22
     forms = set()
     for row, why in reasons.items():
         assert why["reason"] == NO_TARGET, row
@@ -555,10 +554,9 @@ def test_each_row_baselined_as_a_dated_record_s_undefined_id_names_its_line_and_
         forms.add(token)
         assert row.split(": ", 1)[1].startswith(file), row
         assert token in (REPO_ROOT / file).read_text(encoding="utf-8").splitlines()[int(line) - 1], row
-    assert {t for t in forms if not t.startswith(("CAP-", "STW-"))} == {
+    assert {t for t in forms if not t.startswith(("CAP-", "STW-"))} <= {
         "daf:CAP-2", "fnr:CAP-6", "spec-foundry-regenerate-not-fold CAP-7", "spec-foundry-capability-ledger:CAP-4",
     }
-    assert len([t for t in forms if t.startswith(("CAP-", "STW-"))]) == 9
 
 
 def test_writing_the_cap_baseline_keeps_the_reasons_of_the_rows_still_found(
@@ -572,7 +570,25 @@ def test_writing_the_cap_baseline_keeps_the_reasons_of_the_rows_still_found(
     path.write_text(json.dumps({"recorded": "2026-01-01", "known": known, "reasons": {known[0]: why, "a row since fixed": why}}),
                     encoding="utf-8")
     assert m.main() == 0
-    assert json.loads(path.read_text(encoding="utf-8"))["reasons"] == {known[0]: why}
+    kept = json.loads(path.read_text(encoding="utf-8"))["reasons"]
+    assert {row: held["reason"] for row, held in kept.items()} == {known[0]: NO_TARGET}
+
+
+def test_writing_the_cap_baseline_gives_each_kept_reason_the_line_its_citation_stands_on(
+    store: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A reworded file moves its citations: the re-stamp reads the line again, and an id that begins like the cited one
+    (`CAP-778`) or that a prefix makes another (`MARSHL-CAP-77`) is not the citation."""
+    plan = _plan(store, "CAP-778 and MARSHL-CAP-77 come first.\nThen CAP-77.\nAnd CAP-77 again.\n")
+    rel = plan.relative_to(store.parents[3]).as_posix()
+    monkeypatch.setattr(sys, "argv", ["ad_citation_check.py", "--write-cap-baseline"])
+    assert m.main() == 0
+    path = m._CAP_BASELINE_PATH
+    row = next(r for r in json.loads(path.read_text(encoding="utf-8"))["known"] if " cites bare CAP-77," in r)
+    stamped = {"recorded": "2026-01-01", "known": [row], "reasons": {row: {"at": f"{rel}:9", "reason": NO_TARGET}}}
+    path.write_text(json.dumps(stamped), encoding="utf-8")
+    assert m.main() == 0
+    assert json.loads(path.read_text(encoding="utf-8"))["reasons"] == {row: {"at": f"{rel}:2", "reason": NO_TARGET}}
 
 
 # --- marshal Story 123.1: station source is held to the same rule as planning prose -------------------------------

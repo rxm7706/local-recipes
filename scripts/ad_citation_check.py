@@ -132,10 +132,22 @@ _CAP_BASELINE_PATH = ROOT / "scripts" / ".cap-citation-baseline.json"
 
 
 def _today() -> str:
-    """The date a baseline is stamped with. Was two hard-coded literals
-    ("2026-09-08" / "2026-09-10") until 2026-09-14, so every later re-stamp
-    still claimed those dates (Story 43.1)."""
+    """The date a baseline is stamped with: the day of the stamp, never a literal (Story 43.1)."""
     return datetime.date.today().isoformat()
+
+
+def _cited_at(row: str) -> str | None:
+    """Where the citation of a CAP finding first stands, ``<file>:<line>``, or None when no line of the file holds it.
+    ``row`` is the finding's own text, ``<project>: <file> cites [bare ]<token>, <what is wrong>``."""
+    head, _, rest = row.partition(" cites ")
+    rel = head.partition(": ")[2]
+    token = rest.removeprefix("bare ").split(", ", 1)[0]
+    cited = re.compile(rf"(?<![A-Za-z0-9_-]){re.escape(token)}(?![0-9])")
+    try:
+        lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return None
+    return next((f"{rel}:{number}" for number, line in enumerate(lines, start=1) if cited.search(line)), None)
 
 #: Citations to a THIRD-PARTY tool's own documented ADs. These can never
 #: resolve against a spine in this fleet, because the tool that defines them
@@ -757,12 +769,12 @@ def main() -> int:
 
     if "--write-cap-baseline" in sys.argv:
         stamped: dict = {"recorded": _today(), "known": cap_findings}
-        # the reason a row is debt and the line it stands on survive a re-stamp for as long as the row is found
+        # the reason a row is debt survives a re-stamp for as long as the row is found; its line is read again
         try:
             kept = json.loads(_CAP_BASELINE_PATH.read_text(encoding="utf-8")).get("reasons", {})
         except (OSError, ValueError):
             kept = {}
-        if reasons := {row: why for row, why in kept.items() if row in cap_findings}:
+        if reasons := {row: {**why, "at": _cited_at(row) or why["at"]} for row, why in kept.items() if row in cap_findings}:
             stamped["reasons"] = reasons
         _CAP_BASELINE_PATH.write_text(json.dumps(stamped, indent=1) + "\n", encoding="utf-8")
         print(f"[cap-citation] baseline written: {len(cap_findings)} known issue(s)")
