@@ -343,15 +343,15 @@ evidence = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py"
 touch = "reads"
 handling = "degrades"
-entry = "the recall plugin of a loop home (resolve_loop_home_station_slug)"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py:1282 -- readlink of the home's implementation-artifacts link in try/except OSError; an absent link gives no station slug"
+entry = "marshal factory attach | resume (parked)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py:1282 -- reads the loop home's top-level link to name its station; an absent or other link gives None"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py"
 touch = "writes"
 handling = "creates"
 entry = "marshal adapters smoke"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1913 -- fs.ensure_dir(impl_dir) builds <throwaway home>/_bmad-output/implementation-artifacts; ensure_dir is mkdir(parents=True)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1912 -- _materialize_smoke_scaffold makes the folder (ensure_dir) in the ephemeral smoke home before it writes the feed and the spec there"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/benchmark.py"
@@ -386,14 +386,14 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py"
 touch = "reads"
 handling = "degrades"
 entry = "marshal factory dispatch"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1779 -- named hits: _iter_spin_run_dirs glob in try/except OSError (:2572-2580) and docstring :3052; iter_dispatch_run_dirs returns () when runs dir absent (:1779); dispatch creates what it writes (core/dispatch.py:209)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1779 -- iter_dispatch_run_dirs returns () when runs dir absent (:1779), and so does _iter_loop_run_dirs (:2560); dispatch creates what it writes (core/dispatch.py:209)"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py"
 touch = "both"
 handling = "degrades"
 entry = "marshal init | homes | preflight | teardown"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:727 -- init creates the canonical folder (ensure_dir) before it links to it; the abandonment journal makes its runs folder (:2089); a parked home has no story feed to read (:1536); a homes state is a fact, not an error"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:733 -- init creates the folder (ensure_dir :733), the abandonment journal mkdirs (:2159); preflight reads no story feed it cannot read (:1265), and reads none while LOOP_HOMES_PARKED; homes states are facts, not errors"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py"
@@ -406,9 +406,9 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py:
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
 touch = "both"
 handling = "repaired"
-story = "marshal 139.7 (loop, attach and resume are parked and refuse before this read)"
-entry = "marshal factory loop | attach | resume; the run folder that gate, land, retire and status read"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1056 -- a loop home without its Tier-3 backlink is an MRS-LOOP-002 error that names the path; the run folder globs read an absent folder as empty (:669, :809)"
+story = "marshal 139.7 (loop, attach and resume are parked and refuse before this read; the proof of factory loop in one home that ends the park re-judges it)"
+entry = "marshal factory loop | attach | resume"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1865 -- a loop home without its Tier-3 backlink is an MRS-LOOP-002 error naming the path (resume :2588); dormant while core/status.py:359 parks the homes"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py"
@@ -569,7 +569,7 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__mai
 touch = "both"
 handling = "degrades"
 entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory loop | resume)"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir spin made"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir loop or resume made"
 
 [[reader]]
 path = "src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py"
