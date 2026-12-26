@@ -24,8 +24,9 @@ covers = ["HERALD-CAP-68", "HERALD-REQ-66"]
 after = [1]
 hitl = false
 risk = "low"
+unknown = "the operator says whether herald's surfaces for this product may show the name before a trademark search has cleared it, and if not, what they call the product"
 references = ["guide — docs/how-to/presentation-deck.md, section Author a deck in the repository", "standard — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "stress test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prfaq-django-kedro-2026-12-23/prfaq-django-kedro.md", "capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md, section HERALD-CAP-68"]
-notes = ["gated: the product's name (operator ruling 5 of docs/dreams/django-kedro.md: \"A new brand, not `django-kedro`. None is chosen.\"); the slides and the prototype's file name carry it", "the deck states the present, so its first form is a plan deck; the refresh after the product's Run stage is a refresh run of its own", "`PITCH_TITLES` in `scripts/fleet_scan.py` gives a deck outside the station family its title; without a row the deck reads \"PyForge Django-kedro\""]
+notes = ["gated: the operator's word; the slides and the prototype's file name carry the product's name, PyForge Pipeline Workbench (operator rulings 65 to 68 of docs/dreams/django-kedro.md), and no trademark search has cleared it yet", "the deck states the present, so its first form is a plan deck; the refresh after the product's Run stage is a refresh run of its own", "`PITCH_TITLES` in `scripts/fleet_scan.py` gives a deck outside the station family its title; without a row the deck reads \"PyForge Django-kedro\"; its row reads as the answer to the open question of Epic 76 on its name says"]
 refine = true
 
 [[entry]]
@@ -39,7 +40,7 @@ after = [2]
 hitl = false
 risk = "low"
 references = ["guide — docs/how-to/presentation-deck.md, section Write the poster", "standard — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md", "capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md, section HERALD-CAP-68"]
-notes = ["gated: the product's name (operator ruling 5 of docs/dreams/django-kedro.md: \"A new brand, not `django-kedro`. None is chosen.\"); the poster's masthead and file name carry it", "the poster joins the Pages gallery only if the operator says so (the epic's open question)"]
+notes = ["gated: the operator's word; the poster's masthead and file name carry the product's name, PyForge Pipeline Workbench (operator rulings 65 to 68 of docs/dreams/django-kedro.md), and no trademark search has cleared it yet", "the poster joins the Pages gallery only if the operator says so (the epic's open question)"]
 refine = true
 
 [[entry]]
@@ -53,7 +54,7 @@ after = [3]
 hitl = false
 risk = "medium"
 references = ["guide — docs/how-to/presentation-deck.md, section Standard export set", "guide — docs/how-to/presentation-deck.md, section Write the summary and the Marp sources", "capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md, section HERALD-CAP-68"]
-notes = ["gated: the product's name (operator ruling 5 of docs/dreams/django-kedro.md: \"A new brand, not `django-kedro`. None is chosen.\"); the summary and each Marp source carry it", "publishing the deck and the poster as artifacts is the operator's act and no part of this Story"]
+notes = ["gated: the operator's word; the summary and each Marp source carry the product's name, PyForge Pipeline Workbench (operator rulings 65 to 68 of docs/dreams/django-kedro.md), and no trademark search has cleared it yet", "publishing the deck and the poster as artifacts is the operator's act and no part of this Story"]
 refine = true
 
 [[entry]]
@@ -61,11 +62,12 @@ id = 5
 type = "story"
 title = "two docs pages and a dossier entry explain the product and its plan"
 description = "The docs site gains one explanation of what the product is and why, and one how-to for reading its planning set, each registered in `docs/map.yaml`. The dossier says in one entry, inside a section it already has, that the product is planned and that nothing of it is built."
-verify = "`pixi run -e site pages-check` exits 0 on a build that holds both pages, each in the sidebar once, and the entry; each page names its `sources:` and its `verified:` date; no page and no entry types a count, and each calls `django-kedro` a working name; `pixi run -e pyforge-herald pyforge-herald-live-test` exits 0, the tests that close the dossier's section list and resolve its claims among them; a reader who follows the how-to finds the product's rulings, its requirements and its open questions"
+verify = "`pixi run -e site pages-check` exits 0 on a build that holds both pages, each in the sidebar once, and the entry; each page names its `sources:` and its `verified:` date; no page and no entry types a count, and each names the product as the answer to the open question of Epic 76 on its name says; `pixi run -e pyforge-herald pyforge-herald-live-test` exits 0, the tests that close the dossier's section list and resolve its claims among them; a reader who follows the how-to finds the product's rulings, its requirements and its open questions"
 covers = ["HERALD-CAP-68", "HERALD-REQ-69"]
 after = []
 hitl = false
 risk = "low"
+unknown = "the operator says whether herald's surfaces for this product may show the name before a trademark search has cleared it, and if not, what they call the product"
 references = ["dream — docs/dreams/django-kedro.md", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md, section HERALD-CAP-64", "capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md, section HERALD-CAP-68"]
-notes = ["the pages use the working name, so this Story does not wait on the product's name; the refresh after the name is chosen changes it", "a page is public on GitHub Pages as soon as `main` deploys"]
+notes = ["what the pages call the product is as the answer to the open question of Epic 76 on its name says, so this Story waits for that answer", "a page is public on GitHub Pages as soon as `main` deploys"]
 refine = true

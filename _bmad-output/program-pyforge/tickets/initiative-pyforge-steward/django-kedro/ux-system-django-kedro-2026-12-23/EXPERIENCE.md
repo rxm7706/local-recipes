@@ -1,5 +1,5 @@
 ---
-name: '[NAME] console'
+name: 'PyForge Pipeline Workbench console'
 status: draft
 updated: "2026-12-25"
 sources:
@@ -10,7 +10,7 @@ sources:
   - ../../../../../../docs/reference/library-llms-full.md
 ---
 
-# [NAME] console: how it behaves
+# PyForge Pipeline Workbench console: how it behaves
 
 For the person who builds the first release. Tokens and looks are in [DESIGN.md](DESIGN.md); names in braces, such as
 `{components.fixed-four}`, are defined there. This file and DESIGN.md win over any sketch.
@@ -154,12 +154,12 @@ rest are linked where they are described.
 ## Voice and Tone
 
 Plain, exact, unhurried. The product says what happened, why, and what to do next. It does not praise, apologise or
-joke. A sentence names who did a thing: Ana, the timer, Dagster, [NAME].
+joke. A sentence names who did a thing: Ana, the timer, Dagster, PyForge Pipeline Workbench.
 
 | Write | Not |
 |---|---|
 | This commit cannot run. It holds no package lock, so nobody could repeat the run. | Error: missing lockfile! |
-| The run passed its memory limit of 4 GB. [NAME] stopped it. | Oops, something went wrong |
+| The run passed its memory limit of 4 GB. PyForge Pipeline Workbench stopped it. | Oops, something went wrong |
 | Succeeded, as Dagster reports | Success |
 | No rows were kept. | Unfortunately, data is unavailable |
 | 1 thing changed before the run, and 3 of 4 outputs differ. | Changes detected |
@@ -224,7 +224,7 @@ Behaviour only. Looks are in [DESIGN.md](DESIGN.md#components); all sixteen are 
 | `cancelled` | Cancelled, by whom | Change and run |
 | `cancelled`, by a block | Cancelled before it started, because Mirela blocked commit 8e35b31 at 10:02 | Choose another commit |
 | `lost` | Lost, its processes are gone, and when they were last seen | See which versions were finished |
-| `lost`, a reported run | Lost, last heard at 10:11:19. Nobody told [NAME] how it ended | See what it reported until then |
+| `lost`, a reported run | Lost, last heard at 10:11:19. Nobody told PyForge Pipeline Workbench how it ended | See what it reported until then |
 | `lost`, then a late report | Lost, last heard at 10:11:19. At 10:21:40 it reported that it had succeeded | Read both. The state stays Lost |
 
 IF the service or its machine was down, THEN the receipt of a lost run shall give two times: when the run was last seen, and
@@ -259,7 +259,7 @@ stays. Unpinned: the store was only told where it is, and it may have changed si
 |---|---|---|---|
 | Started and run here | none | Fixed at 09:41:07, before anything ran | Nothing |
 | Handed to an orchestrator | On Dagster | Fixed at 09:41:07, then handed to Dagster | Limits, the log and the end are Dagster's; the page links there |
-| Started elsewhere, reported by the hook | Reported | Reported by the run, not fixed by [NAME] | No cancel, no exact replay, no log; outputs are unpinned |
+| Started elsewhere, reported by the hook | Reported | Reported by the run, not fixed by PyForge Pipeline Workbench | No cancel, no exact replay, no log; outputs are unpinned |
 
 On the receipt of a reported run each line carries "Checked" or "Reported". Checked means that the service compared it
 with something it holds: the commit is in the repository, the store served the input. WHILE a reported run is going, the
@@ -385,8 +385,8 @@ come together, with the first part that a team chooses (`E17`). Until then no pa
 administrator lists them and turns one on or off on the command line. This is what waits: the foot of every page names
 the parts that are on and links to "What is on here", which says in one line what each changes for the reader. An
 administrator turns one on at *Administration, Parts*: read what it changes, give its address, check the connection,
-turn it on. The page holds a table of what [NAME] can promise in each place a run can execute. Turning one off first
-names the projects that depend on it.
+turn it on. The page holds a table of what PyForge Pipeline Workbench can promise in each place a run can execute.
+Turning one off first names the projects that depend on it.
 Sketches, held with the page: [Parts](wireframes/the-rest-of-the-map.html#state=parts),
 [turn one on](wireframes/the-rest-of-the-map.html#state=turnon),
 [turn one off](wireframes/the-rest-of-the-map.html#state=turnoff),
@@ -470,8 +470,8 @@ nothing else: no waiting for another pipeline, no past dates filled in.
   next, whose rights, how the last one ended, the tray, and the times that did not start. Two failures in a row put a notice on
   that page and on the project.
 - **When an orchestrator takes over.** The row says "Every weekday at 02:00, kept by Dagster", gives the next time as
-  Dagster tells it, and links there. [NAME]'s own timer is off, so nothing runs twice. When the project comes back, its
-  timer returns paused.
+  Dagster tells it, and links there. PyForge Pipeline Workbench's own timer is off, so nothing runs twice. When the
+  project comes back, its timer returns paused.
 
 Sketches: [set a timer](wireframes/the-rest-of-the-map.html#state=timer), [all timers](wireframes/the-rest-of-the-map.html#state=timers).
 
@@ -524,8 +524,8 @@ and it owns every project. Four places show what that one account needs:
 - **Tokens.** A person makes, lists and ends API tokens on *Your page* (`E22`, line 14); an owner does so with a
   project's reporting tokens on *Access* (`E16`, line 10). A row gives the name, what the token may do, which is never
   more than its holder may, and the day it expires, one year ahead at most, with "End it". A new token is shown once,
-  as a copyable id under "Copy it now. [NAME] cannot show it again". A reporting token adds "Keep it out of the
-  repository. It can report runs of churn, and nothing else" (`E16`, line 2).
+  as a copyable id under "Copy it now. PyForge Pipeline Workbench cannot show it again". A reporting token adds "Keep it
+  out of the repository. It can report runs of churn, and nothing else" (`E16`, line 2).
 - **Seeing agent work.** Runs can be filtered by "Asked by: agents". The state word an agent receives is the word on the
   page.
 - **Approving (E09).** "Waiting for you" lists requests. One request is one page: who asks, in whose name; the strip of

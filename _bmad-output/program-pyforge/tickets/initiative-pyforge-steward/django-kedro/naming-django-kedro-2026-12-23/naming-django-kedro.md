@@ -9,7 +9,8 @@ status: proposal
 # Name and positioning study
 
 > A second round, of 2026-12-25, stands at [the end of this file](#second-round-2026-12-25). The operator had
-> read the first round and asked for other words.
+> read the first round and asked for other words. The operator took none of the names of the two rounds. What was
+> ruled in their place is in [the last section](#the-name-that-was-chosen-2026-12-25).
 
 **My pick is Cuelight.** It is the backstage lamp that tells a crew to stand by, then to go. It shows the two things a user sees most: a run happening, and a run waiting for approval. It does not say "proof", so the tagline has to. Nothing here is decided, and no name is cleared for use.
 
@@ -435,3 +436,49 @@ If only the game studio stands in the way, `pipemill` keeps the idea, but it sit
 - Domains, and a plain web search.
 - How each word sounds to speakers of other languages. I flagged Cupola and Pulpit from memory only.
 - The origin of Kedro's name, if Corebox is ever chosen and its story used.
+
+## The name that was chosen, 2026-12-25
+
+**The product is PyForge Pipeline Workbench, and its package is `pyforge-pipeline-workbench`.** The operator took none of the names of the two rounds, and ruled a descriptive name under the estate's own brand. The rulings are 65 to 68 of [the Dream](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23).
+
+### What the operator ruled
+
+The long sentence under 65 is the operator's own. Each other answer in quotation marks is the operator's choice among two options that were offered.
+
+- **A rule for every product, and this name** (65): "i want to label products with the prefix of the brand pyforge - so I am leaning towards - pyforge-knowledge-packs for the other product - so here it would be pyforge-pipeline-workbench or pyforge-data-pipeline-workbench". Asked which of the two: "pyforge-pipeline-workbench".
+- **The folder and the tag of a release** (66): "With prefix (Recommended)".
+- **The command** (67): "Package name (Recommended)".
+- **In a title and on a page** (68): "PyForge Pipeline Workbench (Recommended)".
+
+### What the name does for the six promises
+
+It says what the product is, a bench for work on pipelines, and whose it is. It does not carry the first three promises of [section 1](#1-what-the-name-has-to-carry): nothing in it says watch, repeat or prove, so those stay with the tagline, and no tagline is chosen for this name yet. The other three it meets in part. A bench is a place where a person and an agent can both work, and it sounds neither locked nor paid. It is plain, but it is not short: 26 characters to type, where the words of the two rounds had 5 to 11 letters. The second round set aside every name built on "forge", because to forge also means to fake, and that remark still holds for a product that offers honest records. The tagline has to answer it too.
+
+### What the lookups found
+
+The lead session looked up words in public registries on 2026-12-25, without an account. "Free" means what it means in [section 2](#2-six-territories). A dash means that no result was written down.
+
+| Name | PyPI | conda-forge | npm |
+|---|---|---|---|
+| `pyforge-pipeline-workbench` | free | free | free |
+| pipeworks | taken: 0.0.3, pipe hydraulics | – | – |
+| sightglass | taken: 0.7.0, live dashboards for a running program | – | – |
+| cupola | free | free | – |
+| corebox | free | free | – |
+| runtrue | free | free | – |
+| pulpit | free | free | – |
+| `pyforge`, the bare word | taken: 1.3.0, a mocking framework by another author | – | – |
+
+So all six names of the second round were looked up on PyPI, and both of its picks are taken there. No lookup on GitHub was written down. Three words outside the study were free on PyPI and conda-forge as well: casthouse, runworks and castline. A web search for "PyForge" found projects for modding Minecraft and no data tool. Another found no trademark record for "PyForge" and no product called "Pipeline Workbench". A web search is no clearance.
+
+### Sibling products
+
+Each round proposed a rule for the names of sibling products. Ruling 65 takes the place of both: a product's package has the prefix `pyforge-`, and the words after it are its own. [Steward's Dream](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--every-products-package-folder-and-release-tag-carry-the-brands-prefix) holds the rule for every product.
+
+### Still to check
+
+- Trademark registers in the intended markets, for software in particular: the whole name, and the word PyForge by itself. None was searched. The PRD's decision *Name* asks for it before the first code.
+- Domains. None was checked.
+- The bare name `pyforge` on PyPI. It is another author's, so the estate does not hold it there, and whoever installs it by mistake gets that author's package.
+- The name of the client's package, which nobody has chosen, and the import names. The spine asks the architect for them.
+- GitHub, and how the name sounds to speakers of other languages.

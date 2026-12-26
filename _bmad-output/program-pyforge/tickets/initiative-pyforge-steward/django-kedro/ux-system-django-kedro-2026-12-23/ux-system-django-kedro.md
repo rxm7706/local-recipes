@@ -2,7 +2,7 @@
 title: "The console: user-experience system"
 template: ux-system
 label: "System UX Design"
-version: 1.2.0
+version: 1.3.0
 category: ux-product
 status: draft
 created: "2026-12-23"
@@ -31,7 +31,8 @@ This page is the way in. The rules are in two companion files, and they win over
 - [DESIGN.md](DESIGN.md): how it looks. Tokens, sixteen components, contrast figures.
 - [EXPERIENCE.md](EXPERIENCE.md): how it behaves. The map, the states, live updates, six flows, tests.
 
-To see it, open [all sketches](mockups/index.html) from disk. The product has no name yet, so it is written `[NAME]`.
+To see it, open [all sketches](mockups/index.html) from disk. The product is PyForge Pipeline Workbench (ruling 68). The
+sketches still say `[NAME]`, because each one is redrawn when its epic is taken up (ruling 46).
 
 ## Table of Contents
 
@@ -55,9 +56,10 @@ Dream's [operator rulings](../../../../../../docs/dreams/django-kedro.md#operato
 Version 1.2.0 adds who may change a project's repository address (ruling 44) and says when a sketch is redrawn (ruling
 46). It says that the operator has taken the design's one direction as the look for the first pages, and looks again
 (ruling 47). It follows the PRD on two points more: a queued run waits for memory (`E01`, line 13), and an import counts
-as latest (`E04`, line 19). The design keeps two things of its own: the word "Checked" for what the PRD calls observed,
-and five [slots](EXPERIENCE.md#optional-parts) for its six points. Neither version redraws a
-[sketch](#artifacts-and-handoffs).
+as latest (`E04`, line 19). Version 1.3.0 writes the product's name, which ruling 68 gives, and says that the [brand
+slot](DESIGN.md#brand--style) does not fit it as drawn. The design keeps two things of its own: the word "Checked" for
+what the PRD calls observed, and five [slots](EXPERIENCE.md#optional-parts) for its six points. No version since 1.0.0
+redraws a [sketch](#artifacts-and-handoffs).
 
 **The job.** The operator wants "a modern UI / intuitive User Experience" to be a selling point. The design takes that to
 mean five moments: fill in a typed form, watch the graph and the log together, read a finished run as a receipt, lay two
@@ -87,8 +89,9 @@ A well-kept logbook: ink on pale paper, ruled lines, figures in columns.
 | Motion | Two short movements, no loop | A live page must stay calm |
 | Light and dark | Same names, both checked against AA | The lowest text contrast is 5.6 in light and 6.7 in dark |
 
-The brand slot takes a mark and a name of 5 to 11 letters, so any of the five shortlisted names fits. The tokens are in
-[DESIGN.md](DESIGN.md#colors), and [the component sheet](mockups/components.html) draws them.
+The brand slot takes a mark and a name of 5 to 11 letters. The product's name has 24, so the slot does not fit it as
+drawn ([open questions](#open-questions)). The tokens are in [DESIGN.md](DESIGN.md#colors), and [the component
+sheet](mockups/components.html) draws them.
 
 ## Information architecture
 
@@ -150,7 +153,7 @@ each. The eighth waits with the Parts page.
 
 | File | What it shows |
 |---|---|
-| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.2.0 |
+| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.3.0 |
 | [mockups/run-form.html](mockups/run-form.html) | Fill in a typed form, 10 states |
 | [mockups/watch.html](mockups/watch.html) | Watch the graph and the log, 15 states; one of them plays |
 | [mockups/receipt.html](mockups/receipt.html) | Read a finished run as a receipt, 10 states |
@@ -159,7 +162,7 @@ each. The eighth waits with the Parts page.
 | [mockups/components.html](mockups/components.html) | The sixteen components in their states |
 | [wireframes/the-rest-of-the-map.html](wireframes/the-rest-of-the-map.html) | 34 screens for the other places, later ones marked |
 
-**Sketches that are behind.** Neither version 1.1.0 nor 1.2.0 redraws a sketch. Each one is redrawn when its epic is
+**Sketches that are behind.** No version since 1.0.0 redraws a sketch. Each one is redrawn when its epic is
 taken up (ruling 46). Until then these show the earlier design, and the text wins:
 
 | Sketch | What it still shows | What holds |
@@ -215,6 +218,7 @@ eleven, and the last column says what the design does now.
 | Question | The design assumes | Who decides | When |
 |---|---|---|---|
 | The look, a second time: is the one direction right for more pages? The first pages are built in it (ruling 47) | It stands | Operator | When the first real page of `E16` exists, before more pages follow |
+| How does the brand slot hold PyForge Pipeline Workbench? And may a sentence on a page use a shorter form of the name? Ruling 68 gives one form, for a title and for a page. Four sentences of `EXPERIENCE.md` that name the product now run from 60 to 81 characters | The slot is not redrawn, and every sentence has the ruled form | Designer; the operator for a shorter form | Before the first page is built (Story 175.3) |
 | Does a handed-over run also send its log? | No, the page links to it | Architect | When Dagster is plugged in |
 | What does a timed run do in a project that asks for approval? | Each one waits | `E09` owner | `E09` |
 | Is anyone told by mail when a timed run fails? | No. The timers page and the project page say so | Product Manager | After the first release |

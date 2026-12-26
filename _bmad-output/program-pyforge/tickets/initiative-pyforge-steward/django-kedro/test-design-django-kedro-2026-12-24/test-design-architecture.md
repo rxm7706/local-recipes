@@ -20,14 +20,14 @@ inputDocuments:
   - docs/reference/library-llms-full.md
 ---
 
-# Test Design for Architecture: django-kedro (working name)
+# Test Design for Architecture: PyForge Pipeline Workbench
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.10.0, spine 1.3.0, the design's version 1.2.0 and rulings 27 to 64
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.11.0, spine 1.4.0, the design's version 1.3.0 and rulings 27 to 68
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
-**Project:** django-kedro (working name; the product has no name yet)
+**Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
 **PRD Reference:** [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md)
 **ADR Reference:** [Architecture spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md)
 
@@ -617,8 +617,8 @@ grants (ruling 29).
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine, version 1.3.0, is the architecture to be built; its table of differences holds no row on PRD
-   1.10.0 since ruling 52]`
+1. `[ASSUMPTION: the spine, version 1.4.0, is the architecture to be built; its table of differences holds no row on PRD
+   1.11.0 since ruling 52]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
 3. `[ASSUMPTION: the product's test lanes are defined in its folder, which stands in this public repository until it moves to the foundry (ruling 57, django-kedro:AD-56)]`
 

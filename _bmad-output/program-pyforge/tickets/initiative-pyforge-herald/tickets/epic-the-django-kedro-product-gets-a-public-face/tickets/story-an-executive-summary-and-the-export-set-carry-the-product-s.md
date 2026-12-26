@@ -30,5 +30,5 @@ Verify: a test is red first and green after: `deck-export` writes the band of th
 
 ## Notes
 
-- gated: the product's name (operator ruling 5 of docs/dreams/django-kedro.md: "A new brand, not `django-kedro`. None is chosen."); the summary and each Marp source carry it
+- gated: the operator's word; the summary and each Marp source carry the product's name, PyForge Pipeline Workbench (operator rulings 65 to 68 of docs/dreams/django-kedro.md), and no trademark search has cleared it yet
 - publishing the deck and the poster as artifacts is the operator's act and no part of this Story

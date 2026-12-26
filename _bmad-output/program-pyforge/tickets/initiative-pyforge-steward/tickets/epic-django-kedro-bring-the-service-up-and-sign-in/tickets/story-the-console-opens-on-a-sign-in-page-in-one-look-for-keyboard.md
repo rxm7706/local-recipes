@@ -39,6 +39,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the product manager says how INV-18, INV-21, INV-23 and INV-31 are checked; steward says which accessibility scanner joins the library catalog; the designer says what the top bar and the list of projects show in release Run
+- Unknown: the product manager says how INV-18, INV-21, INV-23 and INV-31 are checked; steward says which accessibility scanner joins the library catalog; the designer says what the top bar and the list of projects show in release Run; the designer says how the brand slot holds the product's name, and the operator says whether a sentence on a page may use a shorter form of it
 - Operator, ruling 46: "Re-render pages, sketches per epic". The designer redraws the sketches that the epic names when the epic is taken up; until then the text of EXPERIENCE.md wins, and the sketch of sign-in still shows an identity provider that comes with `E05`.
 - The check that only the design's tokens style a page is built here; the comparison of images waits for the receipt (176.5, *A finished run reads as a receipt of all that it was given*).
