@@ -106,6 +106,16 @@ reason = "the skill's changelog, kept at the end of its body"
 
 # One line of one file that holds a tool's own words. A `state_only` term is not judged on it.
 [[check.quote]]
+path = "presentations/pyforge-steward/src/slides/manifest.json"
+text = "nothing it no longer needs stays privileged"
+reason = "steward's creed, in the words of its Dream: a rule of least privilege, not a story"
+
+[[check.quote]]
+path = "presentations/pyforge-steward/src/slides/fragments/10-keep-the-lights-on.html"
+text = "Nothing it no longer needs"
+reason = "steward's creed, in the words of its Dream: a rule of least privilege, not a story"
+
+[[check.quote]]
 path = "src/platform/compose/dbgpt/Containerfile"
 text = "falls back to the legacy behavior of splitting"
 reason = "a line of DB-GPT's own alembic.ini, written out as its publisher ships it"

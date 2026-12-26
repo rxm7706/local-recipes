@@ -56,7 +56,7 @@
   {
     "id": "10-the-check",
     "label": "The check",
-    "notes": "The check judges structural drift only: a command, flag or path a page cites that the tree no longer has, a roster or verb list that moved, a retired capability shown live, a history marker, a derived file whose inputs changed. A count that moves with every merge is reported, never judged. It needs only the standard library and PyYAML, so it runs from a blobless clone; doctor runs it from its own checkout and holds the verdict.",
+    "notes": "The check judges structural drift only: a command, flag or path a page cites that the tree does not have, a roster or verb list that moved, a retired capability shown live, a history marker, a derived file whose inputs changed. A count that moves with every merge is reported, never judged. It needs only the standard library and PyYAML, so it runs from a blobless clone; doctor runs it from its own checkout and holds the verdict.",
     "bg": "#f3f2f2"
   },
   {
