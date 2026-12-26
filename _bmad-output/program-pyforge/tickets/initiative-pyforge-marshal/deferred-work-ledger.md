@@ -8092,19 +8092,19 @@ status: open
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-a-resumed-run-escalates-against-the-ceilings-it-plan.md`
   summary: A chained resume judges a story deferred during an earlier resume against the launch run's recorded ceilings, not the ceilings that resume ran under.
   evidence: Only the run-launch intent records `limits` (read back by `_launch_limits_for_resume`); the run-resume intent records none. If policy.toml is re-rendered between the launch and the first resume, a story that defers during that resume has counters accrued under the re-rendered ceilings but is judged against the launch's. Unverified: whether `bmad-loop resume` re-reads `.bmad-loop/policy.toml` or reuses the run's own policy snapshot. Settle by reading bmad_loop's resume path, or by a live two-resume run with a ceiling re-rendered between the resumes.
-  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:2240
-  origin: spec-deferred 16d5628b6224 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:2313
+  origin: spec-deferred 28e0db7d918a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
 
-### DW-marshal-82-6-2: `run_spin` still writes the wire-layer profile overlay inside `_resolve_model_tiering`, before the launch intent and the in-flight guard.
+### DW-marshal-82-6-2: `run_loop` still writes the wire-layer profile overlay inside `_resolve_model_tiering`, before the launch intent and the in-flight guard.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-a-resumed-run-escalates-against-the-ceilings-it-plan.md`
-  summary: `run_spin` still writes the wire-layer profile overlay inside `_resolve_model_tiering`, before the launch intent and the in-flight guard.
-  evidence: `attempt_spin_wire_layer` runs at the end of `_resolve_model_tiering`, ahead of `mint_run_id`, run-directory creation and the intent append. A failed intent append or a refused spin guard leaves that overlay rewritten with no journal record: the DW-3-12-3 pattern for a different file. Pre-existing, and outside this story's policy.toml scope; moving it after the intent changes when `data["wire"]` is set for the outcome payload, which the wire-layer capability's own contract owns.
-  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:875
-  origin: spec-deferred 9a017541a31e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  summary: `run_loop` still writes the wire-layer profile overlay inside `_resolve_model_tiering`, before the launch intent and the in-flight guard.
+  evidence: `attempt_loop_wire_layer` runs at the end of `_resolve_model_tiering`, ahead of `mint_run_id`, run-directory creation and the intent append. A failed intent append or a refused launch guard leaves that overlay rewritten with no journal record: the DW-3-12-3 pattern for a different file. Pre-existing, and outside this story's policy.toml scope; moving it after the intent changes when `data["wire"]` is set for the outcome payload, which the wire-layer capability's own contract owns.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:917
+  origin: spec-deferred bd6638bc5f1c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10227,7 +10227,7 @@ status: open
 
 ### DW-marshal-139-7: `marshal adapters smoke` still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there; it is the one writer of a bmad-loop policy this Story does not park.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-loop-refuses-by-name-and-the-loop-homes-plan.md`
   summary: `marshal adapters smoke` still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there; it is the one writer of a bmad-loop policy this Story does not park.
   evidence: 2026-12-12, read on `v7-w2-marshal-c` at `5149873414`: `cli/adapters.py:1931` calls `harness.run_smoke(...)`, `adapters/harness_bmadloop.py:1910`. `cli/adapters.py` is not on Story 139.7's Surface. The CAP-309 intent says no verb writes a bmad-loop policy whose `[stories] source` names a feed that no longer exists. Closes when the smoke refuses with `MRS-LOOP-019` while `core.status.LOOP_HOMES_PARKED` holds, shown red first, or when a ruling keeps it as the one probe of a released bmad-loop. The separate review of Story 139.7 (D5, medium) names the same writer at `cli/adapters.py:1753` (`write_policy_toml`) and at `adapters/harness_bmadloop.py:822`. The lead session decided on 2026-12-12 that the smoke stays unparked: the un-park condition (1) is a released bmad-loop whose ticket mode marshal has verified against its harness range, and the smoke is the tool that verifies it. It is named in the operator's wave report.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1931
@@ -10240,7 +10240,7 @@ status: open
 
 ### DW-marshal-139-7-2: Steward reads a parked home's preflight as "ok (with warnings)" and does not read the new `home_state` field.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-loop-refuses-by-name-and-the-loop-homes-plan.md`
   summary: Steward reads a parked home's preflight as "ok (with warnings)" and does not read the new `home_state` field.
   evidence: 2026-12-12. `pyforge.steward.upgrade.run_loop_home_gate` (`upgrade.py:4008` at `b04c01cc82`) passes `clean` and `warn`; `_homes_tally` (`upgrade.py:4123`) counts a parked home as ok with warnings; `MarshalLoopHome` (`upgrade.py:3774`) has no `home_state`. Steward's to decide; marshal's side is built. Closes when steward reports a parked home as parked, or rules that the warning tally is enough. Read again at the close, 2026-12-12: the lines moved when `upgrade.py` was rewritten; `run_loop_home_gate` is at line 2766, `_homes_tally` at line 2881 and `MarshalLoopHome` at line 2532, and none of them reads `home_state`.
   location: src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:2766
@@ -10252,7 +10252,7 @@ status: open
 
 ### DW-marshal-139-7-3: Doctor's test of the Tier-3 shapes no longer sees the `sessions` segment of marshal's scan, because marshal's `_tier3_path` helpers now return through `execution_dir`; doctor's scan must resolve `execution_dir`.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-loop-refuses-by-name-and-the-loop-homes-plan.md`
   summary: Doctor's test of the Tier-3 shapes no longer sees the `sessions` segment of marshal's scan, because marshal's `_tier3_path` helpers now return through `execution_dir`; doctor's scan must resolve `execution_dir`.
   evidence: 2026-12-12, the separate review of Story 139.7 (D1, medium). `test_marshal_ast_scan_covers_expected_segments` in `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py` fails at line 749 with "scan no longer sees: ['sessions']". The cause is the three helpers `_tier3_path` in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (line 1042), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` (line 725) and `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py` (line 192). One new red id in the live half of doctor's suite when this lane lands. Owner: doctor Story 83.8 (its Surface holds the test file; the running notes say the id is also in the brief of its builder).
   location: src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py:749
@@ -10264,7 +10264,7 @@ status: open
 
 ### DW-marshal-139-7-4: The text forms of `marshal homes` and `marshal status` do not show a parked home as parked; only the JSON forms carry `home_state: "parked"`.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-loop-refuses-by-name-and-the-loop-homes-plan.md`
   summary: The text forms of `marshal homes` and `marshal status` do not show a parked home as parked; only the JSON forms carry `home_state: "parked"`.
   evidence: 2026-12-12, the separate review of Story 139.7 (D4, medium). `_render_text_homes` in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py` (from line 1142) prints a home's slug, path, branch, active project and desynced flag (lines 1148 to 1151) and no `home_state`; the state text of `marshal status` is set from `home["state"]`, the run state, at line 2753 of `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`. The Then of this Story asks only for `homes --format json`, which holds. The lead session sent the deferral to Story 139.18 (fleet-picture, watch and status read the ticket tree), whose Then now asks for the text forms.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:1148
@@ -10276,15 +10276,15 @@ status: open
 
 ### DW-marshal-139-7-5: The compiled marshal skill still cites `cli/loop_run.py` at lines that moved, and still describes `factory loop` as a launch.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-loop-refuses-by-name-and-the-loop-homes-plan.md`
   summary: The compiled marshal skill still cites `cli/loop_run.py` at lines that moved, and still describes `factory loop` as a launch.
   evidence: 2026-12-12, the separate review of Story 139.7 (D7, low). `.agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md` line 119 holds `[SRC:src/pyforge/marshal/cli/loop_run.pyL1249]`, which was not moved, and lines 3, 113 and 114 still describe `factory loop` as a launch. Owner: Story 139.20 (marshal's skill and persona read v7), whose And names both.
   location: .agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md:119
-  origin: spec-deferred 39d290d3c37a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 0fdda14527dd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by marshal Story 139.20 (done): the active skill (`.agents/skills/pyforge-marshal/active` names 0.1.5) describes `factory loop`, `attach` and `resume` as parked, each refusing with `MRS-LOOP-019` (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:121), and its `cli/loop_run.py` anchor lands on `run_loop` (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:209; src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py), held by `src/shared/packages/pyforge-marshal/tests/meta/test_skill_follows_the_v7_store.py::test_the_active_skill_describes_the_loop_homes_as_parked` and `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py::test_ast_anchors_land_on_a_def_or_class`.
+  resolution: 2026-12-18 — already fixed by marshal Story 139.20 (done): the active skill (`.agents/skills/pyforge-marshal/active` names 0.1.5) describes `factory loop`, `attach` and `resume` as parked, each refusing with `MRS-LOOP-019` (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:82), and its `cli/loop_run.py` anchor lands on `run_loop` (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:173; src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py), held by `src/shared/packages/pyforge-marshal/tests/meta/test_skill_follows_the_v7_store.py::test_the_active_skill_describes_the_loop_homes_as_parked` and `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py::test_ast_anchors_land_on_a_def_or_class`.
 
 
 ### DW-marshal-139-18-3: The spec-surface allowlist's reason for fleet_picture.py still says it reads the tracked sprint ledgers; the two scripts move to this Spec's surface in the lead's reconcile, which removes or rewrites both rows
@@ -11650,7 +11650,7 @@ status: open
   summary: The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_loop`, `run_resume` and `run_attach` as parked.
   evidence: 2026-12-18. `context-snippet.md` carries "run from repo root under -e pyforge-guild; challenge is a paid session behind egm_* switches" (the gotchas the export resolved from the skill): an agent that reads only AGENTS.md's Skill Forge row is not told that `factory loop`, `attach` and `resume` refuse with MRS-LOOP-019. The listing's first sentences are the source docstrings, which do not say it. Both are generated: the next export or a docstring change closes them.
   location: .agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/context-snippet.md:3
-  origin: spec-deferred edfe2660ad4b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 134a06c8c31e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
