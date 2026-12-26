@@ -76,7 +76,7 @@ when a section or a schema field goes missing.
 | fixing commit | `208093926d3` (PR #661) |
 | pinning fixture | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_dream_chain.py::test_markdown_without_a_leading_frontmatter_fence_is_absent_not_unparseable` (named `…_surfaces_unparseable` until Story 28.1) |
 
-Superseded 2026-09-19 for the displaced-block shape by Story 28.1 (next entry): a complete `---`/YAML/`---` block below prose is absent metadata, so the verdict is now `dream-without-spec` with owner `(none)` — a finding, not silence; the fixture was renamed to the `…_is_absent_not_unparseable` name the table above carries. The refusal semantics survive for an unclosed fence and for an attempted-but-unbounded opener (glued `---title:`, ` ---`, `----`).
+Superseded 2026-09-19 for the displaced-block shape by Story 28.1 (next entry): a complete `---`/YAML/`---` block below prose is absent metadata, so the verdict is now `dream-without-spec` with owner `(none)` — a finding, not silence; the fixture is `…_is_absent_not_unparseable`, as the table above carries. The refusal semantics survive for an unclosed fence and for an attempted-but-unbounded opener (glued `---title:`, ` ---`, `----`).
 
 ### 2026-09-19 — chain frontmatter reader split at the first dashes, not the fence (CAP-81 / Story 28.1)
 

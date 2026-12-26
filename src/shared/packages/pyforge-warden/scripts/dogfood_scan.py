@@ -1,4 +1,4 @@
-"""Dogfood scan (Story 5.2, epics.md AC3): Warden scanning its OWN package
+"""Dogfood scan (Story 5.2, AC3): Warden scanning its OWN package
 manifest. The ``pyforge-warden-dogfood`` pixi task and ``tests/conformance/
 test_dogfood.py`` both use this module's ``stage_dogfood_copy`` /
 ``BASELINE_PATH`` rather than duplicating the staging logic.

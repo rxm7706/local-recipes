@@ -1,8 +1,6 @@
 """Re-export Marshal's four mock families from the shared kit (Story 19.2).
 
-The archived Marshal mocks under
-``archive/_bmad-output/projects/pyforge-marshal/tests/mocks/`` seeded
-``pyforge-testing-kit``. This module is the station-local re-export so
+This module is the station-local re-export of ``pyforge-testing-kit`` so
 Marshal tests import the shared kit rather than a local duplicate.
 """
 

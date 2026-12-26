@@ -125,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     # with its own suppression silently lifted. Restore what was there.
     previous_disable = logging.root.manager.disable
     if args.json:
-        # `--json` promises a byte-for-byte-parseable envelope on stdout (SPEC.md's
+        # `--json` promises a byte-for-byte-parseable envelope on stdout (the Spec's
         # CAP-3 success signal: "JSON output validates against a documented schema").
         # `query_trending_candidates` bootstraps a real Kedro session, which installs
         # its own rich console handler AS PART OF that bootstrap

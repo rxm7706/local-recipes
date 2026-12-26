@@ -113,8 +113,8 @@ def test_read_symlink_target_none_for_a_real_file(fs, tmp_path):
 
 def test_read_symlink_target_returns_raw_relative_target(fs, tmp_path):
     link = tmp_path / "link"
-    os.symlink(Path("projects/acme/planning-artifacts"), link)
-    assert fs.read_symlink_target(link) == Path("projects/acme/planning-artifacts")
+    os.symlink(Path("projects/acme/implementation-artifacts"), link)
+    assert fs.read_symlink_target(link) == Path("projects/acme/implementation-artifacts")
 
 
 # --- repoint_symlink_atomic -----------------------------------------------------
@@ -122,7 +122,7 @@ def test_read_symlink_target_returns_raw_relative_target(fs, tmp_path):
 
 def test_repoint_symlink_atomic_creates_a_new_symlink(fs, tmp_path):
     link = tmp_path / "link"
-    target = Path("projects/acme/planning-artifacts")
+    target = Path("projects/acme/implementation-artifacts")
     fs.repoint_symlink_atomic(link, target)
     assert link.is_symlink()
     assert Path(os.readlink(link)) == target
@@ -130,20 +130,20 @@ def test_repoint_symlink_atomic_creates_a_new_symlink(fs, tmp_path):
 
 def test_repoint_symlink_atomic_repoints_an_existing_symlink(fs, tmp_path):
     link = tmp_path / "link"
-    os.symlink(Path("projects/old/planning-artifacts"), link)
-    fs.repoint_symlink_atomic(link, Path("projects/new/planning-artifacts"))
-    assert Path(os.readlink(link)) == Path("projects/new/planning-artifacts")
+    os.symlink(Path("projects/old/implementation-artifacts"), link)
+    fs.repoint_symlink_atomic(link, Path("projects/new/implementation-artifacts"))
+    assert Path(os.readlink(link)) == Path("projects/new/implementation-artifacts")
 
 
 def test_repoint_symlink_atomic_creates_parent_dirs(fs, tmp_path):
     link = tmp_path / "nested" / "deeper" / "link"
-    fs.repoint_symlink_atomic(link, Path("projects/acme/planning-artifacts"))
+    fs.repoint_symlink_atomic(link, Path("projects/acme/implementation-artifacts"))
     assert link.is_symlink()
 
 
 def test_repoint_symlink_atomic_leaves_no_temp_symlink_behind(fs, tmp_path):
     link = tmp_path / "link"
-    fs.repoint_symlink_atomic(link, Path("projects/acme/planning-artifacts"))
+    fs.repoint_symlink_atomic(link, Path("projects/acme/implementation-artifacts"))
     leftovers = [p for p in tmp_path.iterdir() if p.name != "link"]
     assert leftovers == []
 
@@ -153,7 +153,7 @@ def test_repoint_symlink_atomic_refuses_a_real_directory(fs, tmp_path):
     link.mkdir()
     (link / "real-content.txt").write_text("keep me", encoding="utf-8")
     with pytest.raises(FsError):
-        fs.repoint_symlink_atomic(link, Path("projects/acme/planning-artifacts"))
+        fs.repoint_symlink_atomic(link, Path("projects/acme/implementation-artifacts"))
     # the real directory and its content must survive the refusal
     assert (link / "real-content.txt").read_text(encoding="utf-8") == "keep me"
 
@@ -162,7 +162,7 @@ def test_repoint_symlink_atomic_refuses_a_real_file(fs, tmp_path):
     link = tmp_path / "link"
     link.write_text("real content", encoding="utf-8")
     with pytest.raises(FsError):
-        fs.repoint_symlink_atomic(link, Path("projects/acme/planning-artifacts"))
+        fs.repoint_symlink_atomic(link, Path("projects/acme/implementation-artifacts"))
     assert link.read_text(encoding="utf-8") == "real content"
 
 
@@ -177,7 +177,7 @@ def test_repoint_symlink_atomic_wraps_an_unsearchable_ancestor(fs, tmp_path):
     parent.chmod(0o000)
     try:
         with pytest.raises(FsError):
-            fs.repoint_symlink_atomic(link, Path("projects/acme/planning-artifacts"))
+            fs.repoint_symlink_atomic(link, Path("projects/acme/implementation-artifacts"))
     finally:
         parent.chmod(0o755)
 
@@ -187,7 +187,7 @@ def test_repoint_symlink_atomic_wraps_an_unsearchable_ancestor(fs, tmp_path):
 
 def test_remove_symlink_removes_an_existing_symlink(fs, tmp_path):
     link = tmp_path / "link"
-    os.symlink(Path("projects/acme/planning-artifacts"), link)
+    os.symlink(Path("projects/acme/implementation-artifacts"), link)
     assert fs.remove_symlink(link) is True
     assert not link.is_symlink()
     assert not link.exists()
@@ -285,10 +285,10 @@ def test_remove_empty_dir_removes_a_real_empty_dir(fs, tmp_path):
 def test_remove_empty_dir_leaves_a_real_nonempty_dir_untouched(fs, tmp_path):
     target = tmp_path / "implementation-artifacts"
     target.mkdir()
-    (target / "sprint-status.yaml").write_text("x", encoding="utf-8")
+    (target / "run.log").write_text("x", encoding="utf-8")
     assert fs.remove_empty_dir(target) is False
     assert target.is_dir()
-    assert (target / "sprint-status.yaml").read_text(encoding="utf-8") == "x"
+    assert (target / "run.log").read_text(encoding="utf-8") == "x"
 
 
 def test_remove_empty_dir_raises_fs_error_when_path_is_missing(fs, tmp_path):

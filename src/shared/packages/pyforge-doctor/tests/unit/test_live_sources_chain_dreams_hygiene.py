@@ -59,14 +59,7 @@ def test_live_tree_specified_spec_not_ready_count() -> None:
 
 
 def test_live_tree_kinship_wikilink_dead_count() -> None:
-    """Measured live 2026-10-26: 0 -- doctor Story 51.1 moved the 158 archived
-    Dreams to ``archive/docs/dreams/`` (CHNSTN-CAP-11) and a
-    wikilink naming one now resolves there (``_archived_dream_slugs``); before
-    that, doctor Story 30.4 retargeted each dead Kinship wikilink under
-    ``docs/dreams/`` to the Dream that absorbed its target, or turned it into
-    plain text or a plain link where no Dream did (0 on 2026-10-24; 32 on
-    2026-10-04 after Story 41.3 repaired the 34 glued-opener Dreams; 30 on
-    2026-09-25)."""
+    """Every Kinship wikilink under ``docs/dreams/`` names a Dream that is there."""
     repo_root = _require_repo_root()
     findings = chain.gather_dreams_hygiene(repo_root)
     dead = [f for f in findings if f.check == "kinship-wikilink-dead"]

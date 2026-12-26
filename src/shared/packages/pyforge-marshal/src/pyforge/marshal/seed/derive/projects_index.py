@@ -9,26 +9,18 @@ table's body (wired into ``verbs.adopt._default_commit``'s and
 ``verbs.update``'s ``projects-table`` region), so the table is derived, not
 typed.
 
-**Where the rows come from (marshal Story 139.17).** After the move to
-BMAD v7 a project is an initiative of the program: one ``[[initiative]]``
+**Where the rows come from (marshal Story 139.17).** A
+project is an initiative of the program: one ``[[initiative]]``
 table of the program's ``tickets/tickets.toml``, found through
 ``pyforge.core.planning_store.store_root`` (the estate's one resolver of
 the store's paths, never a path of this module's own). A row is the
 initiative's slug, the ``status`` of the initiative's own ticket file
 (``tickets/<slug>/<slug>.md``), and the entry's ``description`` (its
-``title`` when the description is empty). The v6 source, one row per
-``_bmad-output/projects/*/.bmad-config.toml``, is no longer read.
-
-**What left with the move.** This module also managed the active-project
-marker (``resolve_active_project``) and the two top-level BMAD artifact
-links (``ensure_symlinks``, ``detect_symlink_desync``). v7 has no
-``planning_artifacts`` key and selects a project by ``BMAD_ACTIVE_PROJECT``
-alone, so nothing read either, and marshal Story 139.17 removed them with
-the ``seed.fs.symlink`` primitive they alone used.
+``title`` when the description is empty).
 
 **Why ``tomllib``, not a third-party TOML library.** The stdlib parser, no
 new dependency, matching every other ``.toml``-reading module in this
-package (``cli/config.py``, ``cli/spin.py``, ``cli/init.py``).
+package (``cli/config.py``, ``cli/loop_run.py``, ``cli/init.py``).
 
 **Inherited limitation (review finding, pass 2): the table is re-derived
 only when a verb rewrites the region.** ``detect/inventory.py``'s

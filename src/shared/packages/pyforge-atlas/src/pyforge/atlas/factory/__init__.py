@@ -1,6 +1,6 @@
 """The AI Software Factory layer — Wave H (§ 7, FR-22, AD-22).
 
-The factory maps the ``cf_atlas`` data layer onto the 4-Layer AI Software Factory blueprint
+The factory maps the ``conda_forge_atlas`` data layer onto the 4-Layer AI Software Factory blueprint
 (§ 7): a **workforce** of five personas (:mod:`.personas`) drives crews that read pipeline
 outputs and maintain the **Karpathy wiki** (:mod:`.wiki`) — a strict ``raw/ -> compiled/ ->
 outputs/`` knowledge tree backed by conda-forge MinIO/PostgreSQL (:mod:`.storage`).

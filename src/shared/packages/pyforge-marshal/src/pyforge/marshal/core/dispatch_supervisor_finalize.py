@@ -26,7 +26,6 @@ _HARNESS_DONE_MARKERS: tuple[str, ...] = (
     "story complete",
     "all acceptance criteria",
     "bmad-agent-dev",
-    "bmad-build-auto",
 )
 
 

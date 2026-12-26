@@ -192,7 +192,7 @@ def test_a_baselined_subset_still_prints_every_remaining_new_row(isolated: Path,
     assert len(cap_rows) == 14
 
 
-# --- marshal Story 139.19: ids and names resolve after the fold --------------------------------------------------
+# --- marshal Story 139.19: ids and names resolve in the planning store --------------------------------------------------
 
 
 @pytest.fixture
@@ -217,7 +217,7 @@ def test_the_fixture_store_is_green(store: Path, capsys: pytest.CaptureFixture[s
 def test_a_folded_id_resolves_bare_or_parenthesised_in_its_initiative(
     store: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """The fold wrote `R<n> (CAP-n)` before its repair: a bare or parenthesised id resolves against the requirement
+    """A record may write `R<n> (CAP-n)`: a bare or parenthesised id resolves against the requirement
     lines of every Spec the table gives the initiative, the second Spec's `CORE-CAP-2` among them."""
     _plan(store, "R1 (CAP-1) and the kernel's CAP-2 resolve; a dated record keeps both as written.\n")
     assert m.main() == 0, capsys.readouterr().out
@@ -384,17 +384,12 @@ def test_an_unreadable_id_map_cannot_run(store: Path, capsys: pytest.CaptureFixt
 
 
 def test_the_committed_baselines_only_shrink() -> None:
-    """The fold re-keyed both baselines to the paths it moved their files to, and neither grew: seven AD rows were
-    recorded before it. The CAP baseline was re-based ONCE, in the fix after Story 139.19's review: the check read
-    no qualified or prefixed id before the fold, so 22 rows of two classes it reads for the first time joined the
-    4 it holds from the fold's re-key (14 were recorded before it; mason's ten healed): 13 rows of 4 forms no
-    capability carries and 9 ids no requirement line defines, each a dated record citing an id its Spec never
-    defined, each with its file:line and that reason in `reasons`. They are first reads of new classes, not re-keyed
-    rows. From this count on the baseline only shrinks."""
+    """Seven AD rows and 26 CAP rows were recorded, and from these counts on each baseline only shrinks. A CAP row is
+    a citation of a form no capability carries or of an id no requirement line defines; one that names a dated
+    record's citation has its file:line and its reason in `reasons`."""
     for name, before in ((".ad-citation-baseline.json", 7), (".cap-citation-baseline.json", 26)):
         known = json.loads((REPO_ROOT / "scripts" / name).read_text(encoding="utf-8"))["known"]
         assert len(known) <= before, name
-        assert all("/planning-artifacts/" not in row for row in known), name
 
 
 # --- marshal Story 139.19, fix after its review: the forms a dated record cites that no row can carry ---------------
@@ -537,52 +532,6 @@ def test_a_dated_form_resolves_only_while_its_id_is_a_row_of_the_map(
     assert f"cannot run: {MAP} is unreadable" in capsys.readouterr().err
 
 
-def _tree(root: Path) -> dict[str, bytes]:
-    return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted((root / "_bmad-output").rglob("*")) if p.is_file()}
-
-
-@pytest.mark.parametrize("held_in", ["dated_forms", "cited_as"])
-def test_the_folds_repair_and_write_map_keep_the_dated_forms_and_rewrite_no_dated_record(
-    unifying: Path, monkeypatch: pytest.MonkeyPatch, held_in: str
-) -> None:
-    """Run on a scratch tree. The forms live in ``dated_forms``, outside every row's ``cited_as``: ``--repair`` reads
-    only ``cited_as`` and ``write_map`` keeps the head of the map. The control plants the same forms into
-    ``cited_as``, where the review found ``--repair`` rewrites the dated records that hold them."""
-    import bmad_v7_fold as fold  # noqa: PLC0415  (scripts/ is on sys.path above)
-
-    steward = planning_store.initiative_dir(unifying, "steward")
-    plan = steward / "tickets" / "epic-x" / "tickets" / "story-y-plan.md"
-    plan.parent.mkdir(parents=True)
-    plan.write_text("---\nspec: spec-pyforge-unifying-strategy\n---\n\nThe board is pap:CAP-7 in the dated ledger.\n", encoding="utf-8")
-    frontmatter = unifying / fold.FRONTMATTER_PY
-    frontmatter.parent.mkdir(parents=True)
-    frontmatter.write_bytes((REPO_ROOT / fold.FRONTMATTER_PY).read_bytes())
-    if held_in == "dated_forms":
-        assert _step(monkeypatch) == 0
-    else:
-        path = unifying / MAP
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        for row in data["capabilities"]:
-            if row["id"].startswith("UNIFY-CAP-"):
-                row["cited_as"].append(f"pap:CAP-{row['n']}")
-        path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
-    before, map_before = _tree(unifying), (unifying / MAP).read_text(encoding="utf-8")
-
-    result = fold.repair(unifying, ["steward"])
-    rewritten = sorted(rel for rel, held in _tree(unifying).items() if before.get(rel) != held)
-    if held_in == "cited_as":
-        assert result["changed"] > 0 and any(rel.endswith(REMODE) for rel in rewritten), result
-        return
-    assert result["changed"] == 0 and rewritten == [], (result, rewritten)
-
-    rows = [row for row in yaml.safe_load(map_before)["capabilities"] if row["id"].startswith("UNIFY-CAP-")]
-    fold.write_map(unifying, rows)
-    after = (unifying / MAP).read_text(encoding="utf-8")
-    assert yaml.safe_load(after)["dated_forms"] == yaml.safe_load(map_before)["dated_forms"]
-    assert after.index("\ndated_forms:") < after.index("\ncapabilities:")
-    assert _tree(unifying) == before
-
-
 def test_the_committed_dated_forms_are_what_the_step_derives_from_the_remode_table() -> None:
     """Never typed by hand: the map's key equals the derivation, and it holds exactly the 14 `pap:CAP-7..20` rows."""
     forms = m._read_id_map(REPO_ROOT)["dated_forms"]
@@ -591,13 +540,12 @@ def test_the_committed_dated_forms_are_what_the_step_derives_from_the_remode_tab
 
 
 def test_each_row_baselined_as_a_dated_record_s_undefined_id_names_its_line_and_its_reason() -> None:
-    """22 rows joined the CAP baseline once: 13 of the 4 forms no capability carries (`daf:CAP-2`, `fnr:CAP-6`,
-    `spec-foundry-regenerate-not-fold CAP-7`, `spec-foundry-capability-ledger:CAP-4`) and 9 ids no requirement line
-    defines. Each has the file:line of its first citation, which still holds the token, and one reason."""
+    """A row with a reason is one of the 4 forms no capability carries, or an id no requirement line defines. Each has
+    the file:line of its first citation, which still holds the token, and one reason; their number only shrinks."""
     baseline = json.loads((REPO_ROOT / "scripts" / ".cap-citation-baseline.json").read_text(encoding="utf-8"))
     reasons = baseline["reasons"]
     assert set(reasons) <= set(baseline["known"])
-    assert len(reasons) == 22
+    assert len(reasons) <= 22
     forms = set()
     for row, why in reasons.items():
         assert why["reason"] == NO_TARGET, row
@@ -606,10 +554,9 @@ def test_each_row_baselined_as_a_dated_record_s_undefined_id_names_its_line_and_
         forms.add(token)
         assert row.split(": ", 1)[1].startswith(file), row
         assert token in (REPO_ROOT / file).read_text(encoding="utf-8").splitlines()[int(line) - 1], row
-    assert {t for t in forms if not t.startswith(("CAP-", "STW-"))} == {
+    assert {t for t in forms if not t.startswith(("CAP-", "STW-"))} <= {
         "daf:CAP-2", "fnr:CAP-6", "spec-foundry-regenerate-not-fold CAP-7", "spec-foundry-capability-ledger:CAP-4",
     }
-    assert len([t for t in forms if t.startswith(("CAP-", "STW-"))]) == 9
 
 
 def test_writing_the_cap_baseline_keeps_the_reasons_of_the_rows_still_found(
@@ -623,7 +570,25 @@ def test_writing_the_cap_baseline_keeps_the_reasons_of_the_rows_still_found(
     path.write_text(json.dumps({"recorded": "2026-01-01", "known": known, "reasons": {known[0]: why, "a row since fixed": why}}),
                     encoding="utf-8")
     assert m.main() == 0
-    assert json.loads(path.read_text(encoding="utf-8"))["reasons"] == {known[0]: why}
+    kept = json.loads(path.read_text(encoding="utf-8"))["reasons"]
+    assert {row: held["reason"] for row, held in kept.items()} == {known[0]: NO_TARGET}
+
+
+def test_writing_the_cap_baseline_gives_each_kept_reason_the_line_its_citation_stands_on(
+    store: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A reworded file moves its citations: the re-stamp reads the line again, and an id that begins like the cited one
+    (`CAP-778`) or that a prefix makes another (`MARSHL-CAP-77`) is not the citation."""
+    plan = _plan(store, "CAP-778 and MARSHL-CAP-77 come first.\nThen CAP-77.\nAnd CAP-77 again.\n")
+    rel = plan.relative_to(store.parents[3]).as_posix()
+    monkeypatch.setattr(sys, "argv", ["ad_citation_check.py", "--write-cap-baseline"])
+    assert m.main() == 0
+    path = m._CAP_BASELINE_PATH
+    row = next(r for r in json.loads(path.read_text(encoding="utf-8"))["known"] if " cites bare CAP-77," in r)
+    stamped = {"recorded": "2026-01-01", "known": [row], "reasons": {row: {"at": f"{rel}:9", "reason": NO_TARGET}}}
+    path.write_text(json.dumps(stamped), encoding="utf-8")
+    assert m.main() == 0
+    assert json.loads(path.read_text(encoding="utf-8"))["reasons"] == {row: {"at": f"{rel}:2", "reason": NO_TARGET}}
 
 
 # --- marshal Story 123.1: station source is held to the same rule as planning prose -------------------------------

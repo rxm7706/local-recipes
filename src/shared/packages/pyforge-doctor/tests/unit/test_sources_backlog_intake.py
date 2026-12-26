@@ -142,7 +142,7 @@ def test_entry_naming_both_epic_and_story_yields_exactly_one_finding(
         "doctor",
         "## DW-11-8-1: split out of Epic 11\n"
         "summary: the capability re-emerged and Epic 13 / Story 13.1 in "
-        "`epics.md`, cleared to dispatch.\n"
+        "`tickets.toml`, cleared to dispatch.\n"
         "status: resolved -- closes once Story 13.1 lands.\n",
     )
 

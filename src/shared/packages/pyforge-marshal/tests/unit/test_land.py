@@ -23,7 +23,7 @@ from pyforge.marshal.adapters.fs_local import FsError, LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs, VcsCommandError
 from pyforge.marshal.cli import deploy as deploy_module
 from pyforge.marshal.cli import land as land_module
-from pyforge.marshal.cli import spin as spin_module
+from pyforge.marshal.cli import loop_run as loop_run_module
 from pyforge.marshal.core.identity import StoryKey, render_merge_subject
 from pyforge.marshal.core.journal import JournalEntryId, Phase, build_entry, prepare_for_write
 from pyforge.marshal.core.model import Finding, Severity
@@ -1238,15 +1238,15 @@ class _ExplosiveProcess:
 
 def _land_outcome_line(run_id: str, *, pid: int, harness_run_id: str, ts: str = "2026-08-09T00:00:00.000Z") -> str:
     """A minimal, valid ``phase: outcome`` ``run-launch`` journal line --
-    the SAME shape ``cli/spin.py`` itself journals, mirroring
+    the SAME shape ``cli/loop_run.py`` itself journals, mirroring
     ``test_status.py::_outcome_line``'s identical shape."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 1),
+        id=JournalEntryId("loop-1", 1),
         ts=ts,
         run_id=run_id,
         kind="run-launch",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -1276,16 +1276,16 @@ def _seed_land_run_journal(tmp_path: Path, *, run_id: str, lines: list[str]) -> 
 
 
 def _stub_land_latest_run_dir(monkeypatch, run_dir_map: dict[str, Path | None]) -> None:
-    """Stubs ONLY ``cli/spin.py``'s own ``_latest_run_dir`` -- mirrors
+    """Stubs ONLY ``cli/loop_run.py``'s own ``_latest_run_dir`` -- mirrors
     ``test_status.py::_stub_latest_run_dir``'s identical per-module-
     attribute patching (``cli/land.py`` imports it LOCALLY inside
-    ``run_land``, so the live function is re-resolved off ``spin_module``
+    ``run_land``, so the live function is re-resolved off ``loop_run_module``
     at call time)."""
 
     def _latest_run_dir(home, slug):
         return run_dir_map.get(slug)
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _latest_run_dir)
 
 
 def _live_snapshot(*, finished: bool = False, tasks: tuple[TaskPhaseSnapshot, ...] = ()) -> RunStatusSnapshot:
@@ -1545,7 +1545,7 @@ def test_override_flag_short_circuits_the_liveness_gather_even_when_not_live(tmp
     def _explosive_latest_run_dir(home, slug):
         raise AssertionError("the liveness gate must never be consulted when --retire-live-branch is passed")
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _explosive_latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _explosive_latest_run_dir)
 
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
@@ -1595,7 +1595,7 @@ def test_policy_already_off_skips_liveness_gather_entirely(tmp_path, capsys, mon
             "policy already has landing_branch_retirement=False"
         )
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _explosive_latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _explosive_latest_run_dir)
 
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
@@ -1909,7 +1909,7 @@ def test_resync_off_or_non_merge_strategy_never_gathers_liveness(tmp_path, capsy
     def _explosive_latest_run_dir(home, slug):
         raise AssertionError("liveness must not be gathered when the resync would not act")
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _explosive_latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _explosive_latest_run_dir)
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
         wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),
@@ -2510,12 +2510,12 @@ def test_promote_deferred_work_multiple_stories_in_one_wave(tmp_path, capsys, mo
     assert payload["data"]["subject"] == expected_subject
 
 
-def test_promote_writes_the_tracked_ledger_in_the_initiative_folder_and_nothing_at_the_pre_move_place(
+def test_promote_writes_the_tracked_ledger_in_the_initiative_folder_and_nothing_elsewhere(
     tmp_path, capsys, monkeypatch
 ):
     """Marshal Story 139.6: the Tier-3 deferral is read under ``planning_store.execution_dir`` and promoted into the
-    tracked ``deferred-work-ledger.md`` that ``planning_store.initiative_dir`` names; nothing is written under the
-    station's pre-move ``planning-artifacts`` folder."""
+    tracked ``deferred-work-ledger.md`` that ``planning_store.initiative_dir`` names; nothing is written under
+    ``_bmad-output/projects/<slug>``."""
     policy_path = _write_project_policy(tmp_path, _rule_policy(required_check=None))
     _patch_repo(monkeypatch, tmp_path, policy_path=policy_path)
     _tier3_path, tracked_path = _write_deferred_work_fixtures(
@@ -2534,7 +2534,8 @@ def test_promote_writes_the_tracked_ledger_in_the_initiative_folder_and_nothing_
     assert payload["data"]["deferred_work_promoted"] == ["DW-FU-4-4"]
     assert "### DW-FU-4-4:" in tracked_path.read_text(encoding="utf-8")
     assert [paths for _root, paths, _msg in vcs.commit_paths_calls] == [(tracked_path,)]
-    assert not (tmp_path / "_bmad-output" / "projects" / _DW_SLUG / "planning-artifacts").exists()
+    project = tmp_path / "_bmad-output" / "projects" / _DW_SLUG
+    assert [path.name for path in project.iterdir()] == ["implementation-artifacts"]
 
 
 def test_promote_reports_a_slug_that_names_no_station_instead_of_doing_nothing(tmp_path, capsys, monkeypatch):
@@ -2542,9 +2543,9 @@ def test_promote_reports_a_slug_that_names_no_station_instead_of_doing_nothing(t
     so (``MRS-LAND-010`` WARN) and writes nothing, never a silent no-op."""
     policy_path = _write_project_policy(tmp_path, _rule_policy(required_check=None))
     _patch_repo(monkeypatch, tmp_path, policy_path=policy_path)
-    pre_move = tmp_path / "_bmad-output" / "projects" / "acme" / "implementation-artifacts" / "deferred-work.md"
-    pre_move.parent.mkdir(parents=True)
-    pre_move.write_text(_TIER3_DEFERRAL_TEXT, encoding="utf-8")
+    tier3_path = tmp_path / "_bmad-output" / "projects" / "acme" / "implementation-artifacts" / "deferred-work.md"
+    tier3_path.parent.mkdir(parents=True)
+    tier3_path.write_text(_TIER3_DEFERRAL_TEXT, encoding="utf-8")
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
         wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),
@@ -2559,7 +2560,9 @@ def test_promote_reports_a_slug_that_names_no_station_instead_of_doing_nothing(t
     [warn] = [f for f in payload["findings"] if f["code"] == "MRS-LAND-010"]
     assert "'acme'" in warn["message"] and "no station" in warn["message"]
     assert vcs.commit_paths_calls == []
-    assert not (tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts").exists()
+    assert [path.name for path in (tmp_path / "_bmad-output" / "projects" / "acme").iterdir()] == [
+        "implementation-artifacts"
+    ]
 
 
 # --- Marshal Story 139.6 (CAP-229): a wave's landing marks each ticket's plan done; no ledger is read or written --
@@ -2578,22 +2581,9 @@ def _record_marks(monkeypatch, result=None) -> list[tuple[Path, str, str]]:
     return calls
 
 
-def _seed_v6_ledger_and_feed(tmp_path: Path) -> tuple[Path, Path]:
-    """A pre-move ledger and feed beside the checkout: the landing must leave both byte for byte as they were."""
-    base = tmp_path / "_bmad-output" / "projects" / "acme"
-    ledger = base / "planning-artifacts" / "sprint-status-ledger.yaml"
-    feed = base / "implementation-artifacts" / "sprint-status.yaml"
-    for path in (ledger, feed):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("development_status:\n  4-4-batch: review\n  4-5-other: review\n", encoding="utf-8")
-    return ledger, feed
-
-
 def test_land_marks_each_wave_ticket_done_on_the_merge_path(tmp_path, capsys, monkeypatch):
     policy_path = _write_project_policy(tmp_path, _rule_policy(required_check=None))
     _patch_repo(monkeypatch, tmp_path, policy_path=policy_path)
-    ledger, feed = _seed_v6_ledger_and_feed(tmp_path)
-    before = (ledger.read_bytes(), feed.read_bytes())
     marks = _record_marks(monkeypatch)
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
@@ -2610,13 +2600,10 @@ def test_land_marks_each_wave_ticket_done_on_the_merge_path(tmp_path, capsys, mo
     assert payload["data"]["plans_marked_done"] == ["4.4", "4.5"]
     assert "sprint_ledger_promoted" not in payload["data"]
     assert vcs.isolated_promote_calls == [], "no ledger twin is published"
-    assert (ledger.read_bytes(), feed.read_bytes()) == before
 
 
 def test_land_marks_each_wave_ticket_done_on_the_already_landed_path(tmp_path, capsys, monkeypatch):
     _patch_repo(monkeypatch, tmp_path)
-    ledger, feed = _seed_v6_ledger_and_feed(tmp_path)
-    before = (ledger.read_bytes(), feed.read_bytes())
     marks = _record_marks(monkeypatch)
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
@@ -2633,7 +2620,6 @@ def test_land_marks_each_wave_ticket_done_on_the_already_landed_path(tmp_path, c
     assert payload["data"]["plans_marked_done"] == ["4.4"]
     assert "sprint_ledger_promoted" not in payload["data"]
     assert vcs.isolated_promote_calls == []
-    assert (ledger.read_bytes(), feed.read_bytes()) == before
 
 
 def test_land_reports_a_failed_mark_as_an_error_and_marks_the_rest(tmp_path, capsys, monkeypatch):
@@ -2778,7 +2764,7 @@ _STATION_WAVE_4_4 = "Merge bmad-loop/run-1/4-4-batch into loop/pyforge-marshal (
 
 
 def _station_tickets(root: Path, status: str) -> None:
-    entry = Entry(4, "Batch", v6_key="4-4-batch", plan=Plan(status))
+    entry = Entry(4, "Batch", ledger_key="4-4-batch", plan=Plan(status))
     build_store(root, [Initiative("marshal", epics=(Epic(4, "The landing", entries=(entry,)),))])
 
 

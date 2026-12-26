@@ -1,9 +1,8 @@
 """steward Story 170.3 (STEWRD-CAP-210): the team's build settings reach ``bmad-agent-dev``.
 
-BMAD v7.3.0 builds through ``bmad-agent-dev`` (Amelia); ``bmad-build`` and ``bmad-build-auto`` are deprecated aliases
-that read their own overrides, and the estate carries neither since steward Story 170.5. Amelia reads none of those
-overrides, so each setting the team wrote for the two Build skills is restated in ``_bmad/custom/bmad-agent-dev.toml`` under the key v7.3.0 declares for it: the activation steps
-and the session facts under ``[agent]``, the commit behaviour and the two review lenses under ``[workflow]``.
+BMAD builds through ``bmad-agent-dev`` (Amelia). Each setting the team wrote for a build is in
+``_bmad/custom/bmad-agent-dev.toml`` under the key the skill declares for it: the activation steps and the session
+facts under ``[agent]``, the commit behaviour and the two review lenses under ``[workflow]``.
 
 Each case renders the installed skill with this checkout's ``_bmad/scripts/render_skill.py`` and the tracked
 overrides, the command the skill's ``SKILL.md`` gives a session, with ``workflow.interactive=false`` (auto mode, the
@@ -93,7 +92,7 @@ def test_compression_runs_first_and_retrieval_runs_before_the_dispatch(session: 
 
 
 def test_the_recipe_principles_name_recipe_work(session: tuple[str, Path]) -> None:
-    """Amelia builds every Story now, so a principle written for conda-forge recipes must say so: an unscoped one
+    """Amelia builds every Story, so a principle written for conda-forge recipes must say so: an unscoped one
     tells a PyForge code build that it is done when ``submit_pr(dry_run=True)`` passes."""
     workflow, _snapshot = session
     start, end = workflow.find("**Principles:**"), workflow.find("Run first in order:")

@@ -7,7 +7,7 @@ tree's own ``tickets.py mark``); a failed mark is ``MRS-DISP-071`` and exit 1. T
 fast-forwarded when it is a clean ``main``, the landed ticket's recommended follow-up review and the initiative's
 deferrals (a plan's ``deferred:`` entries, the ``## Follow-ups`` bullets a v7.3.0 build leaves and the bullets of its
 ``deferred-work.md``) reach its ``deferred-work-ledger.md``, and the run is journaled under
-``pyforge.core.planning_store.execution_dir``. No sprint ledger, feed, story spec or ``epics.md`` is read or written.
+``pyforge.core.planning_store.execution_dir``. It reads and writes the ticket tree only.
 """
 
 from __future__ import annotations
@@ -453,7 +453,7 @@ def _local_spec_rel_path(root: Path, worktree: Path | None, project_slug: str, k
     """Story 66.1 (Story 79.1): the landed story's plan path, repo-relative, resolved against ``root`` and then the
     dispatch ``worktree`` -- the primary's local tree may not hold a plan the merged PR added until the resync later in
     a finalize run. ``None`` when neither does. Marshal Story 139.6: on the ticket tree it is the ticket's plan
-    (``pyforge.core.ticket_tree``); a checkout from before the move resolves its tracked v6 spec as before."""
+    (``pyforge.core.ticket_tree``); for a project with no ticket breakdown, its story file."""
     for base in (root, worktree):
         if base is None:
             continue

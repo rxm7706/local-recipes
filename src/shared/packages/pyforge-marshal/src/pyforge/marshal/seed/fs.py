@@ -67,13 +67,8 @@ own. ``replace_span`` reads with ``path.read_bytes()`` -- never
 corrupting the byte offsets ``RegionSpan.body_span`` promises (S-8.2's own
 byte-not-character discipline, mirrored here).
 
-**No symlink primitive (marshal Story 139.17).** Story 11.2 added a fourth
-guarded primitive, ``symlink()``, for the one exception to "no real V1
-target artifact is itself expected to be a symlink": the two top-level BMAD
-artifact links that tracked the active project. Nothing reads those links
-after the move to BMAD v7, so the primitive, its named
-``SymlinkTargetOccupiedError`` and the guard's ``resolve_leaf`` carve-out
-that existed only for it were removed with them; every primitive here now
+**No symlink primitive (marshal Story 139.17).** No target artifact is
+itself a symlink, so there is no such primitive, and every primitive here
 guards the path resolved in full.
 
 This module imports ``pyforge.core.atomic_write.atomic_write_bytes`` and

@@ -12,11 +12,8 @@ scrub (``GIT_DIR``/``GIT_WORK_TREE`` inherited from a nested worktree's own
 environment would otherwise point every fixture repo's ``git`` calls at
 THIS repo instead of the tmp one).
 
-The two live-repo tests (zero false positives against warden; the five
-orphans doctor Story 30.4 cited stay cited by their records -- until
-2026-10-24 the second asserted a live true positive) run ``gather`` against
-this repository's own root, so they run in ``test_live_sources_hygiene.py``
-(Doctor Story 58.1).
+The live-repo tests run ``gather`` against this repository's own root, so
+they run in ``test_live_sources_hygiene.py`` (Doctor Story 58.1).
 """
 
 from __future__ import annotations
@@ -179,7 +176,7 @@ def test_a_plan_with_no_readable_status_is_the_hollow_status_warn_and_one_with_a
     hygiene._check_hollow_plan_status(tmp_path, "mason", findings)
 
     assert [(f.check, f.evidence["path"]) for f in findings] == [
-        (HygieneFindingKind.HOLLOW_SPRINT_STATUS.value, hollow.relative_to(tmp_path).as_posix())
+        (HygieneFindingKind.HOLLOW_PLAN_STATUS.value, hollow.relative_to(tmp_path).as_posix())
     ]
     assert findings[0].status is DoctorStatus.WARN
 
@@ -300,13 +297,12 @@ def test_orphan_file_with_no_inbound_references_resolves_true_not_a_warn(
     assert finding.evidence["path"] == f"{mason}/orphan-notes.md"
 
 
-def test_the_ticket_tree_s_own_names_and_the_archive_are_no_orphan_candidates(tmp_path: Path) -> None:
+def test_the_ticket_tree_s_own_names_are_no_orphan_candidates(tmp_path: Path) -> None:
     """Doctor Story 83.8: the orphan class reads the tree's names. The ticket tree, the initiative ticket and its
-    memlog, a companion run folder's document named for its folder and the archived v6 records are conventional;
-    a file of no convention beside them is still a candidate."""
+    memlog and a companion run folder's document named for its folder are conventional; a file of no convention
+    beside them is still a candidate."""
     built = _build(tmp_path, _clean("mason"))
     mason = built.initiatives["mason"]
-    _write(mason / "archive-v6" / "notes-nobody-cites.md", "archived\n")
     _write(mason / "prd-mason-2026-07-25" / "prd-mason-2026-07-25.md", "prd\n")
     _write(mason / ".memlog.md", "memlog\n")
     _write(mason / "loose-notes.md", "loose\n")

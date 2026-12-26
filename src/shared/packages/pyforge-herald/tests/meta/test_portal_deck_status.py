@@ -1,10 +1,8 @@
 """Story 17.2: the herald portal reaches herald through ``PortalClient`` only.
 
-The portal's home used to invoke ``herald deck status pyforge-herald``; that verb retired with the Claude Design
-bridge on 2026-11-28 (HERALD-CAP-4, herald Story 67.3), and steward Story 152.2 takes the call and its
-``herald-deck-status`` section off the home. What stays true here before and after that story: the portal imports no
-``pyforge.*`` and no raw HTTP client outside its deck-export projection, the deck-export refresh reaches herald through
-``PortalClient``, the home is a chrome projection, and no herald portal test under ``src/platform`` imports ``pyforge``.
+The portal imports no ``pyforge.*`` and no raw HTTP client outside its deck-export projection, the deck-export refresh
+reaches herald through ``PortalClient``, the home is a chrome projection, and no herald portal test under
+``src/platform`` imports ``pyforge``.
 """
 
 from __future__ import annotations

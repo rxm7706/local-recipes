@@ -57,7 +57,7 @@ def test_the_real_recipe_resolves_through_the_github_fallback(
     assert seen == [f"https://api.github.com/repos/{owner_repo}/releases/latest"]
 
 
-# --- doctor Story 83.9: the check reads this tree's lock, not the v6 manifest ----
+# --- doctor Story 83.9: the check reads this tree's lock ----
 
 
 def test_the_check_on_this_tree_reads_the_skills_lock_and_names_no_manifest_yaml(

@@ -35,7 +35,7 @@ _ROOT_FILES = (
     planning_store.tickets_script(Path()).as_posix(),
 )
 _PERSONAL = "_bmad/custom/config.user.toml"
-_SPEC_REL = f"_bmad-output/projects/{_SLUG}/planning-artifacts/specs/spec-1-1.md"
+_SPEC_REL = f"_bmad-output/projects/{_SLUG}/specs/spec-1-1.md"
 _SPEC = (
     '---\nstatus: ready-for-dev\ndifficulty: medium\nsurface: ["src/one.py"]\n---\n# 1.1\n'
     "\n## Verification\n\n**Commands:**\n\n**Manual checks:**\n- none\n"
@@ -44,10 +44,8 @@ _PLAN_NAME = "story-one-plan.md"
 _IGNORES = (
     ".worktrees/\n"
     "_bmad-output/projects/*/implementation-artifacts/\n"
-    "_bmad-output/planning-artifacts\n"
     "_bmad-output/implementation-artifacts\n"
     "_bmad/custom/*.user.toml\n"
-    "_bmad/custom/.active-project\n"
     "_bmad/render/\n"
     ".codegraph/\n"
 )

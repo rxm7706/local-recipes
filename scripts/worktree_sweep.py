@@ -19,7 +19,7 @@ A story's status is read from its station's initiative in the ticket tree
 (``pyforge.core.ticket_tree``) and judged through marshal's status table
 (``pyforge.marshal.core.ticket_status``): "ledger-``done``" below means a status
 the table counts as done, and "live" one it counts as not started, in flight,
-built or blocked (marshal Story 139.18; the v6 ledger twins before). A station
+built or blocked (marshal Story 139.18). A station
 whose tree cannot be read has no statuses, so its worktrees with unmerged commits or tracked edits (lock and
 manifest churn aside) go to INSPECT.
 
@@ -304,7 +304,7 @@ class Ledgers(dict[str, dict[str, str]]):
 
 def load_ledgers() -> Ledgers:
     """Each station's story statuses keyed ``<epic>-<entry>``, read from its initiative in the ticket tree (marshal
-    Story 139.18; the v6 ledger twins before -- the name stays, as the verdicts' wording does). A station whose
+    Story 139.18). A station whose
     initiative folder or ticket list (``tickets/tickets.toml``) the checkout lacks, or whose tree cannot be read, has no
     map; it is named on stderr and in ``unreadable``. Without its list a station would read as holding no key (doctor
     bug 89.6)."""

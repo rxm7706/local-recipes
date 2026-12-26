@@ -11,7 +11,7 @@ marshal's, the guild's and warden's epics each hold one plan.
 Scribe's initiative also holds the parts the compile reads beside the tickets: a memlog on the initiative and on its
 epic folder, the epic's retrospective, a PRD run folder (its main file, and an addendum that is no pointer), a research
 run folder that is no pointer, a dated retro in the initiative's own ``retros/`` folder that is no epic's
-retrospective, and an ``archive-v6/`` folder with a memlog and a retro the compile never reads. The guild's initiative
+retrospective, and an ``archive/`` folder with a memlog and a retro the compile never reads. The guild's initiative
 holds a memlog too.
 
 Scribe's initiative also holds a capabilities companion of three sections (the third starts past the first 20,000
@@ -60,7 +60,7 @@ COMPANION_AFTER_MARKER = "COMPANIONAFTERMARKERUNIQUE"
 WARDEN_COMPANION_FOLDER = "capabilities-warden"
 WARDEN_COMPANION_MARKER = "WARDENCOMPANIONMARKERUNIQUE"
 #: Text the compile must never read: the archive's memlog and retro, and the parts of a run folder that are no pointer.
-ARCHIVE_MARKER = "ARCHIVEVSIXMARKERUNIQUE"
+ARCHIVE_MARKER = "ARCHIVEDMARKERUNIQUE"
 UNREAD_MARKER = "UNREADPARTMARKERUNIQUE"
 
 
@@ -130,8 +130,8 @@ def build_fixture_store(root: Path) -> FixtureStore:
                     f"{PRD_FOLDER}/addendum.md": f"# Addendum\n\nFR-2. {UNREAD_MARKER}\n",
                     "research-scribe/research-scribe.md": f"# Research\n\n{UNREAD_MARKER}\n",
                     "retros/retro-2026-01-01.md": f"# A dated station retro\n\n{UNREAD_MARKER}\n",
-                    "archive-v6/.memlog.md": f"# archived memlog\n\n- {ARCHIVE_MARKER}\n",
-                    "archive-v6/retros/retro-2025-01-01.md": f"# archived retro\n\n{ARCHIVE_MARKER}\n",
+                    "archive/.memlog.md": f"# archived memlog\n\n- {ARCHIVE_MARKER}\n",
+                    "archive/retros/retro-2025-01-01.md": f"# archived retro\n\n{ARCHIVE_MARKER}\n",
                 },
                 epics=[
                     kit.Epic(

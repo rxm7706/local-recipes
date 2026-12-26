@@ -1,20 +1,18 @@
 """Unit tests for ``sources.capability_effect`` verified-line pass (Story 21.10).
 
-Every test reads an initiative ticket's requirement lines, the one place a capability line lives since doctor Story
-83.3: each tree is a v7 program store built by the testing kit's builder. Doctor Story 84.5 removed the v6 ``SPEC.md``
-reader and restated its tests over the ticket tree.
+Every test reads an initiative ticket's requirement lines, the one place a capability line lives (doctor Story 83.3):
+each tree is a program store built by the testing kit's builder.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
 from pyforge.core import planning_store
 from pyforge.testing_kit import ticket_store as kit
 
 from pyforge.doctor.models import DoctorStatus, Source
-from pyforge.doctor.sources import board, capability_effect
+from pyforge.doctor.sources import capability_effect
 
 
 def _doctor_store(root: Path, *, status: str, requirements: str) -> Path:
@@ -176,27 +174,6 @@ def test_multi_cap_spec_parses_each_block_independently(tmp_path: Path):
     findings = capability_effect.missing_verified_findings(rows, source=Source.CAPABILITY_EFFECT)
     assert len(findings) == 1
     assert findings[0].evidence["cap_n"] == 2
-
-
-@pytest.mark.parametrize(
-    "name",
-    [
-        "parse_spec_capability_verified_rows",
-        "_parse_spec_frontmatter_status",
-        "_capabilities_section_body",
-        "_parse_cap_blocks",
-        "_SPEC_STATUS_RE",
-        "_CAP_SECTION_HEADING_RE",
-        "_CAP_DECL_LINE_RE",
-        "_HEADING_RE",
-    ],
-)
-def test_the_v6_spec_md_reader_is_gone(name: str):
-    """Doctor Story 84.5 (DW-doctor-83-15-2): no source reads a v6 ``SPEC.md`` since doctor Story 83.3 moved the
-    verified-line read to the initiative ticket, so neither ``capability_effect`` nor ``board``, which held its heading
-    patterns, keeps the reader."""
-    assert not hasattr(capability_effect, name), f"capability_effect.{name} reads a v6 SPEC.md"
-    assert not hasattr(board, name), f"board.{name} is a pattern of the v6 SPEC.md reader"
 
 
 def test_gather_verified_line_is_read_only(tmp_path: Path):

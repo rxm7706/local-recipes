@@ -3,8 +3,7 @@
 ``compute_effective_surface``/``check_scope``, the AD-27 intersection-only
 meta-test, and the AD-26 direct-read-fails-a-meta-test guard.
 
-Named ``test_scope.py`` per epics.md's own ``Surface:`` field for this
-story, even though both functions under test live in ``core/gate.py`` --
+Named ``test_scope.py`` per the story's own ``Surface:`` field, even though both functions under test live in ``core/gate.py`` --
 their own home module's tests live in ``test_gate.py``, but this story's
 own surface gets its own file per the spec's explicit Code Map.
 """
@@ -31,7 +30,7 @@ from pyforge.marshal.core.verdict import classify
 def test_default_epic_surface_covers_package_tree_specs_impl_artifacts_and_bookkeeping():
     assert gate.default_epic_surface("acme") == (
         "src/shared/packages/acme/**",
-        "_bmad-output/projects/acme/planning-artifacts/specs/**",
+        "_bmad-output/projects/acme/specs/**",
         "_bmad-output/projects/acme/implementation-artifacts/**",
         ".gitignore",
         "pixi.toml",
@@ -41,12 +40,12 @@ def test_default_epic_surface_covers_package_tree_specs_impl_artifacts_and_bookk
     )
 
 
-def test_default_epic_surface_does_not_grant_the_full_planning_artifacts_tree():
+def test_default_epic_surface_does_not_grant_the_whole_project_folder():
     """Review pass 1: the default must NOT let an unconfigured epic touch
-    governance files like marshal-policy.toml/epics.md/PRD.md -- only the
-    narrower planning-artifacts/specs/** subtree is in the default."""
+    governance files like marshal-policy.toml or a PRD -- only the
+    narrower specs/** subtree is in the default."""
     default = gate.default_epic_surface("acme")
-    assert "_bmad-output/projects/acme/planning-artifacts/**" not in default
+    assert "_bmad-output/projects/acme/**" not in default
 
 
 def test_default_epic_surface_depends_on_nothing_but_the_slug_argument():

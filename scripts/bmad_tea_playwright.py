@@ -11,8 +11,8 @@ Produces ``test-architecture.md`` in each station's initiative folder of the pla
 * the initiative's epic table (``tickets/tickets.toml``), for each epic's title
 * the live test inventory under ``src/shared/packages/pyforge-<slug>/tests/``
 * ``docs/foundry/capability-id-map.yaml``, where the tree has one: an epic's or ticket's title that cites a capability
-  by its Spec (``spec-<slug> CAP-n``, ``<qualifier>:CAP-n``) is written with the prefixed id the move gave it
-  (``spec-<slug> STEWRD-CAP-n``; operator ruling 2026-12-17 (ch)), so a regenerated matrix keeps the ids the fold wrote
+  by its Spec (``spec-<slug> CAP-n``, ``<qualifier>:CAP-n``) is written with the prefixed id the map gives it
+  (``spec-<slug> STEWRD-CAP-n``; operator ruling 2026-12-17 (ch)), so a regenerated matrix keeps its prefixed ids
 
 It lives in ``scripts/``, not ``_bmad/scripts/``, where v7 setup deletes every file it does not ship (marshal Story
 139.16, TEST-CAP-2). ``--all`` covers the eight stations and then every other initiative of
@@ -132,17 +132,16 @@ class CheckResult:
 
 # -- the capability ids a title cites ----------------------------------------------------------------------------
 
-# The epic table and the tickets carry the titles the v6 epics file gave them, which cite a capability as v6 did. The
-# move wrote each such citation as ``<PREFIX>-CAP-n`` from the id map's ``cited_as`` forms (``scripts/bmad_v7_fold.py``,
-# its citation rules: a qualifier, or a list continued after one); the generator reads those forms and writes a title
-# the same way. A bare ``CAP-n`` is left as written: the title does not say whose number it is (epic 34's ``CAP-19`` is
-# the unifying strategy's, not the station Spec's), and the fold lists such ids rather than guess.
+# A title of the epic table or of a ticket may cite a capability by a form of the id map's ``cited_as`` list (a
+# qualifier, or a list continued after one); the generator reads those forms and writes the ``<PREFIX>-CAP-n`` id. A
+# bare ``CAP-n`` is left as written: the title does not say whose number it is (epic 34's ``CAP-19`` is the unifying
+# strategy's, not the station Spec's).
 # The script runs where PyYAML is not installed (pyforge-ci), so the map is read as the text it is: one
 # ``  - id: "<PREFIX>-CAP-n"`` line and one ``    cited_as: [...]`` flow list of double-quoted strings per row.
 _MAP_ID = re.compile(r'^  - id: "([A-Z][A-Z0-9]{0,5}-CAP-\d+)"\s*$')
 _MAP_CITED = re.compile(r"^    cited_as: (\[.*\])\s*$")
 _CAP = re.compile(r"(?<![A-Za-z0-9_-])CAP-(\d+)(?![0-9]|-[A-Za-z0-9])")
-# a citation's qualifier, as the fold reads it back: ``spec-<slug>`` (a colon, a space or a possessive between) or a
+# a citation's qualifier: ``spec-<slug>`` (a colon, a space or a possessive between) or a
 # short ``<word>:``; ``spec-<digit>...`` is a story spec's file name, never a qualifier
 _QUAL_SPEC = re.compile(r"(?<![A-Za-z0-9_-])(spec-[a-z][a-z0-9]*(?:-[a-z0-9]+)*)[`*]*(?:'s|\u2019s)?[`*]*(?::|\s)\s*[`*(\[]*$")
 _QUAL_WORD = re.compile(r"(?<![A-Za-z0-9_-])([a-z][a-z0-9]*(?:-[a-z0-9]+)*):[`*]*$")

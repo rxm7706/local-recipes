@@ -132,8 +132,7 @@ class CommitPort(Protocol):
         NAMES THE STORY in it. The adapter then (1) refuses, before any
         write or fetch, a written path that is not a normalized path under a
         station's initiative folder (``pyforge.core.planning_store.
-        initiative_dir``; marshal Story 139.6 retired the pre-move
-        ``planning-artifacts/`` place), and
+        initiative_dir``), and
         (2) refuses, after building the commit and before any push, a commit
         that names any path outside the written set. Only a commit that
         passes both is pushed with the hook's journaled opt-out

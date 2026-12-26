@@ -1288,7 +1288,7 @@ def test_projects_table_region_is_derived_from_the_planning_store_initiatives_vi
     manifest_previously_refused_unconditionally``'s own skip-everything-
     except-one-entry pattern): a real ``run_adopt`` call derives
     ``projects-table``'s body from the planning store's initiatives (marshal
-    Story 139.17; the v6 per-project ``.bmad-config.toml`` files before it)
+    Story 139.17)
     -- not a static fragment -- while the hand-written prose elsewhere in
     ``PROJECTS.md`` survives untouched."""
     (clean_repo / "_bmad-output").mkdir()

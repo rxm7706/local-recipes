@@ -18,11 +18,9 @@ banner sitting BETWEEN act/section
 elements (e.g. a mid-deck "doctrine" band) is neither a masthead, a closing
 band, nor a numbered section, and produces no slide.
 
-The Design-wrapped Infographic head (``<Persona> - Infographic.dc.html``, the
-``x-dc`` wrapper with the styles in its helmet) retired with the Claude Design
-bridge (HERALD-CAP-20 as amended, HERALD-CAP-4; herald Story 67.7): it
-existed to carry the poster into Design, and the standalone is the poster. The
-verb writes no head, and ``--head`` is an unknown flag.
+The standalone is the poster: the verb writes no wrapped Infographic head
+(``<Persona> - Infographic.dc.html``), and ``--head`` is an unknown flag
+(HERALD-CAP-20; herald Story 67.7).
 
 The Deck is a pure function of the standalone's current bytes and the tools that
 lay it out: an unchanged standalone produces byte-identical output on rerun, and

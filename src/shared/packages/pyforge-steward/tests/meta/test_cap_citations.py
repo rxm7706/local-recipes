@@ -2,18 +2,18 @@
 three package-data files cite today's capability ids.
 
 The Specs steward absorbed on 2026-09-17 kept their own numbering in steward's strings: `steward --help` named pin
-fan-out and prove-landed by the core-upgrade Spec's ids four and five, which ``SPEC.md`` now calls
+fan-out and prove-landed by the core-upgrade Spec's ids four and five, where the ids are
 ``spec-pyforge-steward CAP-12`` and ``spec-pyforge-steward CAP-13``, and report, journal and PR-body strings did the
 same, so a reader who looked an id up landed on another capability (today's ``spec-pyforge-steward CAP-4`` is the
 budget duty, not pin fan-out). Help and output are public contract (CAP-179). This module holds every capability id in
 steward's non-docstring string constants to today's ids, and fails, naming the module, the line and the id, when:
 
-* a bare ``CAP-n`` (or one qualified with ``spec-pyforge-steward``) is not an id ``SPEC.md`` defines, or is not in
+* a bare ``CAP-n`` (or one qualified with ``spec-pyforge-steward``) is not an id steward's ticket defines, or is not in
   the citing module's allowed set: the capabilities whose ``oracle-map.md`` row names that module among its source
   modules (Story 123.1, spec-pyforge-steward:CAP-181);
-* a qualified id names no live Spec: ``spec-<x>:CAP-n`` (or ``spec-<x> CAP-n``) needs a ``spec-<x>/SPEC.md`` outside
-  ``archive/``, and ``<prefix>:CAP-n`` needs a prefix ``CHAIN-STANDARD.md`` § 0 lists or one a live Spec declares
-  for its own ids (``cite this Spec's ids as `fnd:CAP-N```);
+* a qualified id names no live Spec: ``spec-<x>:CAP-n`` (or ``spec-<x> CAP-n``) needs a row of the prefix table of
+  ``docs/foundry/capability-id-map.yaml``, and ``<prefix>:CAP-n`` needs a prefix ``CHAIN-STANDARD.md`` § 0 lists or one
+  a row of that table is cited by (``fnd``);
 * a ``_HELP`` string in ``cli.py`` cites a capability that no ``contract.md`` row of that duty carries;
 * a line changed on the branch (``origin/main...HEAD`` plus the working tree, under the steward package) re-keys an
   id other than by the Spec's provenance map: a re-key from ``CAP-old`` to ``CAP-new`` is valid only when the
@@ -25,11 +25,11 @@ steward's non-docstring string constants to today's ids, and fails, naming the m
   id qualified, same number, with the Spec it always named (the atomic write's bare id becomes
   ``spec-pyforge-core CAP-2``); a run of adjacent ids that all re-key to one of today's ids, written once (an
   absorbed id beside its new id, ``spec-<absorbed> CAP-old / spec-pyforge-steward CAP-new``, becomes
-  ``spec-pyforge-steward CAP-new``); a form of before the move written as the prefixed id
+  ``spec-pyforge-steward CAP-new``); an unprefixed form written as the prefixed id
   ``docs/foundry/capability-id-map.yaml`` gives it (``pyforge-atlas:CAP-1`` or ``fnd:CAP-9`` becomes ``ATLAS-CAP-1`` or
   ``CUTOVR-CAP-9``; the map's ``cited_as``, ``ledger`` and ``dated_forms`` are the pairs, and a form it writes as one
   id and a line that writes it as another is a finding; a line may list the renamed ids sorted, the order the
-  prefixed ids sort in, where the forms of before were not, and in no other order); and a line that only gained or
+  prefixed ids sort in, where the unprefixed forms were not, and in no other order); and a line that only gained or
   only lost its citations (a citation turned into prose, a reworded docstring), which moves no id to another. A
   qualifier the map holds no Spec for, written as a prefix its table lacks (a fixture's own ``pyforge-demo:CAP-1`` and
   ``DEMO-CAP-1``), names no capability to re-key. Story 165.13 rewrote thousands of steward lines, so two lines pair
@@ -39,7 +39,7 @@ steward's non-docstring string constants to today's ids, and fails, naming the m
 
 Story 122.4 adds the comment and docstring domain: every comment (read with ``tokenize``) and every docstring (read
 with ``ast``) of every ``.py`` under the package's ``src`` and ``tests``. There a bare ``CAP-n`` is the module's own
-capability: one ``SPEC.md`` defines and the module's allowed set holds (for a source module its oracle-map source
+capability: one steward's ticket defines and the module's allowed set holds (for a source module its oracle-map source
 modules, as above; for a test module the capabilities whose oracle-map row names it under *Tests*). A comment that
 cites another capability qualifies it, ``spec-pyforge-steward CAP-n``, which needs only to be defined; a range's end
 takes its start's qualifier (``spec-pyforge-steward CAP-9..CAP-13``). Qualified ids of other Specs and prefixes are
@@ -47,19 +47,19 @@ held as in string constants.
 
 Story 136.2 adds three package-data files (``DATA_FILE_CAPABILITIES``): the ledger-query schema, the measure catalog
 config and the estate catalog declaration, which cited the absorbed Specs' ids. Each line of each file is read as
-text: a steward id must be one ``SPEC.md`` defines, another Spec's id must resolve as above (an absorbed Spec is not
+text: a steward id must be one steward's ticket defines, another Spec's id must resolve as above (an absorbed Spec is not
 live, so citing one again is a finding), and the file must cite its own capability qualified with steward's Spec.
 
-Story 165.13 (STEWRD-CAP-195) reads the prefixed form beside the earlier ones: the move writes each live citation as
-its Spec's prefix and number (``STEWRD-CAP-12``, ``MARSHL-CAP-12``), the prefix table of
+Story 165.13 (STEWRD-CAP-195) reads the prefixed form beside the qualified ones: a live citation is written as its
+Spec's prefix and number (``STEWRD-CAP-12``, ``MARSHL-CAP-12``), the prefix table of
 ``docs/foundry/capability-id-map.yaml`` saying which Spec a prefix names. A steward id so written is qualified (it
 needs only to be defined, by a requirement line of steward's initiative ticket); another Spec's id must be a row of the
 map; a prefix the table lacks is a finding. A short qualifier the table lists (``fnd:``, ``daf:``) is declared, as the
 map is now the one place a qualifier is given. A file the citation list ``scripts/cap_citation_files.toml`` keeps
-whole quotes the forms as its subject (the fold's tests plant them) and is not read for comments and docstrings.
+whole quotes the forms as its subject (the id map writer's tests plant them) and is not read for comments and docstrings.
 
-The ``fires`` tests plant one fault each and prove the checker names it. The module reads ``SPEC.md``,
-``contract.md``, ``oracle-map.md``, ``CHAIN-STANDARD.md`` and the live Specs, so it is a live-tree test; the repository
+The ``fires`` tests plant one fault each and prove the checker names it. The module reads the id map,
+steward's ticket, ``contract.md``, ``oracle-map.md`` and ``CHAIN-STANDARD.md``, so it is a live-tree test; the repository
 root is found inside a function, never at import.
 """
 
@@ -84,22 +84,16 @@ pytestmark = pytest.mark.live_tree
 STEWARD_PACKAGE = "src/shared/packages/pyforge-steward"
 SOURCE_ROOT = f"{STEWARD_PACKAGE}/src/pyforge/steward"
 STEWARD_SPEC = "spec-pyforge-steward"
-# Story 165.5: the steward Spec's companions sit where the fold (Story 164.4) left them, in the initiative's
-# ``pyforge-steward/`` folder; its ``SPEC.md`` is archived there byte for byte. Story 165.13: the capabilities steward
-# defines are the requirement lines of its initiative ticket (``STEWARD_TICKET``). Steward Story 165.9: the
-# provenance arrows, which no requirement line carries, are the ``provenance`` of each steward row of the id map
-# (``ID_MAP``), no longer read from the archived copy.
+# Story 165.5: the steward Spec's companions sit in the initiative's ``pyforge-steward/`` folder. Story 165.13: the
+# capabilities steward defines are the requirement lines of its initiative ticket (``STEWARD_TICKET``). Steward Story
+# 165.9: the provenance arrows, which no requirement line carries, are the ``provenance`` of each steward row of the id
+# map (``ID_MAP``).
 _STEWARD_INITIATIVE = planning_store.initiative_dir(Path(), "steward").as_posix()
 STEWARD_SPEC_DIR = f"{_STEWARD_INITIATIVE}/pyforge-steward"
 STEWARD_TICKET = f"{_STEWARD_INITIATIVE}/{Path(_STEWARD_INITIATIVE).name}.md"
 #: The tracked list of which files cite a capability as live text (Story 165.13); a file it keeps whole is not read.
 CITATION_LIST = "scripts/cap_citation_files.toml"
 CHAIN_STANDARD = f"{planning_store.initiative_dir(Path(), 'guild').as_posix()}/one-chain-per-station/CHAIN-STANDARD.md"
-#: Where a live Spec's ``SPEC.md`` sits: since the fold, each Spec lives on in its initiative and its ``SPEC.md`` is
-#: archived there byte for byte (``archive-v6/specs/``); a Spec under a v6 ``archive/`` folder is not live.
-LIVE_SPEC_GLOBS: tuple[str, ...] = (
-    f"{planning_store.store_root(Path()).as_posix()}/tickets/*/archive-v6/specs/spec-*/SPEC.md",
-)
 ORIGIN_MAIN = "refs/remotes/origin/main"
 #: How alike two rewritten lines must be, citations masked (``difflib`` ratio), to be read as one line changed and
 #: not as one line replaced by another. On the branch, the closest wholesale rewrite that held ids on both sides
@@ -147,7 +141,6 @@ MODULE_FAMILIES: dict[str, tuple[str, ...]] = {
     "src/pyforge/steward/sprint_ledger_query.py": ("spec-sprint-ledger-query-module",),
     "src/pyforge/steward/sync.py": ("spec-jira-github-projects-sync",),
     "src/pyforge/steward/workspace.py": ("spec-scratch-worktree-lifecycle", "spec-multi-repo-workspaces"),
-    "src/pyforge/steward/data/bmad_core_releases/*.yaml": ("spec-bmad-method-core-upgrade",),
     "src/pyforge/steward/data/track.schema.json": ("spec-intelligence-hub",),
     "src/pyforge/steward/data/sprint-ledger-query.schema.json": ("spec-sprint-ledger-query-module",),
     "measures/measures.yaml": ("spec-build-league-scorecard",),
@@ -195,7 +188,6 @@ _CITATION = re.compile(
 _AD_CITATION = re.compile(r"(?<![\w-])(?:[a-z]+:)?AD-\d+(?!\d)")
 _REQUIREMENT = re.compile(r"^- (?P<pid>[A-Z][A-Z0-9]{0,5})-CAP-(?P<number>\d+):", re.MULTILINE)
 _PROVENANCE = re.compile(r"^(spec-[a-z0-9-]+) CAP-(\d+)(?!\d)")
-_DECLARED_ALIAS = re.compile(r"ids as `?([a-z]+):CAP-")
 _CONTRACT_ID = re.compile(r"(?<![\w-])(?:(spec-[a-z0-9-]+):)?CAP-(\d+)(?!\d)")
 _TICK = re.compile(r"`([^`]+)`")
 _HEADING = re.compile(r"^## (.+?)\s*$")
@@ -206,13 +198,13 @@ _HUNK = re.compile(r"^@@ ")
 # --------------------------------------------------------------------------- where things are
 
 
-#: The fold's capability id map: each prefix with the Spec it names (Story 164.4).
+#: The capability id map: each prefix with the Spec it names.
 ID_MAP = "docs/foundry/capability-id-map.yaml"
 _PREFIXED_ID = re.compile(r"(?:(spec-[a-z0-9-]+):)?([A-Z]+)-CAP-(\d+)(?!\d)")
 
 
 def _unprefixed(text: str) -> str:
-    """Companion text with the fold's prefixed ids read back as the ids the code cites until Story 165.13: steward's
+    """Companion text with its prefixed ids read back as unprefixed ones: steward's
     ``STEWRD-CAP-n`` as ``CAP-n``, another Spec's ``spec-x:PREFIX-CAP-n`` or bare ``PREFIX-CAP-n`` as
     ``spec-x:CAP-n`` (Story 165.5)."""
     import yaml
@@ -284,7 +276,7 @@ def _prefix_specs() -> dict[str, str]:
 
 
 def _renames(id_map: dict | None = None) -> dict[str, str]:
-    """Each form of before the move, as ``Citation.text`` writes it, -> the prefixed id the map gives it: the map's
+    """Each unprefixed form, as ``Citation.text`` writes it, -> the prefixed id the map gives it: the map's
     ``cited_as`` and ``ledger`` forms of every capability and its ``dated_forms`` (``id_map`` is the live map unless
     a test plants one). Read from the map, never derived from a prefix, because one Spec holds more than one id
     space (``pap:CAP-1`` is ``PLTFRM-CAP-1`` and ``spec-pyforge-unifying-strategy CAP-1`` is ``UNIFY-CAP-1``)."""
@@ -390,7 +382,7 @@ class Spec:
     duty_capabilities: dict[str, frozenset[str]]
     tested: dict[str, frozenset[int]]
     map_ids: frozenset[str] = frozenset()
-    #: A form of before the move as ``Citation.text`` writes it -> the prefixed id the map gives it.
+    #: An unprefixed form as ``Citation.text`` writes it -> the prefixed id the map gives it.
     renames: dict[str, str] = field(default_factory=dict)
 
     def allowed_for(self, module: str) -> frozenset[int]:
@@ -501,24 +493,10 @@ def chain_standard_prefixes(text: str) -> frozenset[str]:
     return frozenset()
 
 
-def live_spec_texts() -> dict[str, str]:
-    """Live Spec name -> its ``SPEC.md`` text (never a Spec under ``archive/``)."""
-    root = _repo_root()
-    found: dict[str, str] = {}
-    for pattern in LIVE_SPEC_GLOBS:
-        for path in sorted(root.glob(pattern)):
-            found[path.parent.name] = path.read_text(encoding="utf-8")
-    return found
-
-
 @functools.cache
 def live_spec() -> Spec:
     map_text = _unprefixed(_read(f"{STEWARD_SPEC_DIR}/oracle-map.md"))
-    specs = live_spec_texts()
     aliases: dict[str, str] = {}
-    for name, text in specs.items():
-        for prefix in _DECLARED_ALIAS.findall(text):
-            aliases.setdefault(prefix, name)
     # Story 165.13: the map's table is the one place a qualifier is given; a short one (`fnd`, `daf`) is declared there.
     for row in _id_map()["prefixes"]:
         for word in row.get("cited_by") or ():
@@ -539,7 +517,7 @@ def live_spec() -> Spec:
             and match.group(1) != STEWARD_SPEC
         },
         allowed=allowed_sets(map_text),
-        live_specs=frozenset(specs),
+        live_specs=frozenset(_prefix_specs().values()),
         prefixes=chain_standard_prefixes(_read(CHAIN_STANDARD)),
         aliases=aliases,
         duty_capabilities=duty_capabilities(_unprefixed(_read(f"{STEWARD_SPEC_DIR}/contract.md"))),
@@ -574,7 +552,7 @@ def citation_findings(module: str, source: str, spec: Spec) -> list[str]:
             where = f"{module}:{line}: `{citation.text()}`"
             if citation.steward:
                 if citation.number not in spec.defined:
-                    findings.append(f"{where} is not an id SPEC.md defines")
+                    findings.append(f"{where} is not an id steward's ticket defines")
                 elif citation.number not in allowed:
                     findings.append(f"{where} is not in {module}'s allowed set (no oracle-map.md row names it)")
             else:
@@ -595,7 +573,7 @@ def comment_findings(path: str, source: str, spec: Spec) -> list[str]:
             where = f"{path}:{line}: `{citation.text()}`"
             if citation.steward:
                 if citation.number not in spec.defined:
-                    findings.append(f"{where} is not an id SPEC.md defines")
+                    findings.append(f"{where} is not an id steward's ticket defines")
                 elif citation.spec is None and citation.pid is None and citation.number not in allowed:
                     findings.append(
                         f"{where} is not in {path}'s allowed set (no oracle-map.md row names it); "
@@ -619,7 +597,7 @@ def data_file_findings(path: str, text: str, spec: Spec, own: int) -> list[str]:
             where = f"{path}:{line}: `{citation.text()}`"
             if citation.steward:
                 if citation.number not in spec.defined:
-                    findings.append(f"{where} is not an id SPEC.md defines")
+                    findings.append(f"{where} is not an id steward's ticket defines")
                 cites_own = cites_own or (
                     citation.spec == STEWARD_SPEC and citation.number == own
                 )  # qualified or prefixed
@@ -728,7 +706,7 @@ def shape(line: str) -> str:
 def rekey_pairs(hunk: Hunk) -> list[tuple[str, str]]:
     """The (old, new) line pairs of a hunk: lines whose text is unchanged once every citation is masked, and,
     between those, a run of rewritten lines that keeps its line count, paired in order when the two are the same line
-    reworded (``SAME_LINE``); a line the move replaced by another is not paired with it."""
+    reworded (``SAME_LINE``); a line replaced by another is not paired with it."""
     shapes_old = [shape(line) for line in hunk.old]
     shapes_new = [shape(line) for line in hunk.new]
     pairs: list[tuple[str, str]] = []
@@ -756,7 +734,7 @@ def invented(old: Citation, new: Citation, spec: Spec) -> bool:
 def rekey_fault(old: Citation, new: Citation, spec: Spec, module: str) -> str | None:
     """Why rewriting ``old`` as ``new`` is off the Spec's provenance map within ``module``'s family, or None when it
     holds. A bare id qualified, same number, with another Spec is not a re-key: the qualified id is judged where it
-    stands (the live-Spec rule). A form of before the move (``pyforge-atlas:CAP-1``, ``fnd:CAP-9``) written as a
+    stands (the live-Spec rule). An unprefixed form (``pyforge-atlas:CAP-1``, ``fnd:CAP-9``) written as a
     prefixed id holds only as the id the map gives that form."""
     pair = f"({old.text()}, {new.text()})"
     if invented(old, new, spec):
@@ -799,7 +777,7 @@ def collapses(old_ids: list[Citation], new_ids: list[Citation], spec: Spec, modu
 
 def renamed_in_sorted_order(old_ids: list[Citation], new_ids: list[Citation], spec: Spec) -> bool:
     """True when the new ids are the prefixed ids the map gives the old forms, listed in the order prefixed ids sort
-    in (prefix, then number): the move wrote ``["pyforge-unifying-strategy:CAP-1", "pap:CAP-1"]`` as
+    in (prefix, then number): a branch may write ``["pyforge-unifying-strategy:CAP-1", "pap:CAP-1"]`` as
     ``["PLTFRM-CAP-1", "UNIFY-CAP-1"]``. Any other new order, or an id the map does not rename, is judged id by id,
     so ids that swap what they stand for (``CAP-4 reads, CAP-5 writes`` written ``CAP-5 reads, CAP-4 writes``) are
     a re-key."""
@@ -910,7 +888,7 @@ def test_comments_and_docstrings_cite_todays_ids() -> None:
     modules = package_modules()
     assert any(path.startswith("src/") for path in modules) and any(path.startswith("tests/") for path in modules)
     read = {p: s for p, s in modules.items() if not kept_whole_by_the_citation_list(f"{STEWARD_PACKAGE}/{p}")}
-    assert "tests/unit/test_bmad_v7_fold.py" not in read and "src/pyforge/steward/cli.py" in read
+    assert "tests/unit/test_capability_id_map.py" not in read and "src/pyforge/steward/cli.py" in read
     findings = [finding for path, source in read.items() for finding in comment_findings(path, source, spec)]
     assert not findings, _report("steward comments and docstrings cite ids that are not today's", findings)
 
@@ -951,7 +929,7 @@ def test_rekey_pairs_follow_the_provenance_map() -> None:
 
 def test_fires_on_an_undefined_id() -> None:
     findings = citation_findings("suite.py", 'X = "see CAP-9999 for the rest"\n', live_spec())
-    assert findings == ["suite.py:1: `CAP-9999` is not an id SPEC.md defines"]
+    assert findings == ["suite.py:1: `CAP-9999` is not an id steward's ticket defines"]
 
 
 def test_fires_on_an_id_outside_the_modules_allowed_set() -> None:
@@ -978,7 +956,7 @@ def test_fires_on_a_docstring_citing_an_undefined_id_a_dead_spec_or_an_unlisted_
     source = '"""See CAP-9999.\n\n(Story 61.4, spec-work-passports-dated-extracts CAP-4; Story 53.3 / hub:CAP-3)."""\n'
     findings = comment_findings("src/pyforge/steward/track.py", source, live_spec())
     assert findings == [
-        "src/pyforge/steward/track.py:1: `CAP-9999` is not an id SPEC.md defines",
+        "src/pyforge/steward/track.py:1: `CAP-9999` is not an id steward's ticket defines",
         "src/pyforge/steward/track.py:3: `spec-work-passports-dated-extracts CAP-4` names no live Spec",
         "src/pyforge/steward/track.py:3: `hub:CAP-3`: the prefix `hub:` is neither in CHAIN-STANDARD.md nor declared",
     ]
@@ -1002,7 +980,7 @@ def test_fires_on_a_data_file_citing_an_absorbed_spec_an_undefined_id_or_not_its
         f"{path} does not cite its own capability as `STEWRD-CAP-45`",
     ]
     assert data_file_findings(path, "# spec-pyforge-steward:CAP-45\nkey: 1  # CAP-9999\n", spec, 45) == [
-        f"{path}:2: `CAP-9999` is not an id SPEC.md defines"
+        f"{path}:2: `CAP-9999` is not an id steward's ticket defines"
     ]
     assert data_file_findings(path, "# Config (Story 62.2, CAP-45).\n", spec, 45) == [
         f"{path} does not cite its own capability as `STEWRD-CAP-45`"
@@ -1070,7 +1048,7 @@ def test_a_prefixed_id_is_read_and_held_to_the_map() -> None:
     assert comment_findings(path, held, spec) == []
     planted = '"""See STEWRD-CAP-9999, MARSHL-CAP-9999 and NOPE-CAP-1."""\n'
     assert comment_findings(path, planted, spec) == [
-        f"{path}:1: `STEWRD-CAP-9999` is not an id SPEC.md defines",
+        f"{path}:1: `STEWRD-CAP-9999` is not an id steward's ticket defines",
         f"{path}:1: `MARSHL-CAP-9999` is no row of {ID_MAP}",
         f"{path}:1: `NOPE-CAP-1`: the prefix `NOPE` is not in the table of {ID_MAP}",
     ]
@@ -1135,14 +1113,14 @@ def test_a_form_of_before_the_move_is_renamed_by_the_map_and_by_no_other_id() ->
 
 
 def test_a_rewritten_line_is_not_read_as_a_rekey_of_the_ids_it_held() -> None:
-    """The move rewrote whole lines that held a citation (a docstring reworded, a comment moved, a citation turned
+    """A branch may rewrite whole lines that held a citation (a docstring reworded, a comment moved, a citation turned
     into prose). Lines pair only when their text, citations masked, is the same line; a line that only gained or
     only lost its citations moves no id to another, and a re-key beside a rewritten line is still found."""
     spec, module = live_spec(), "src/pyforge/steward/upgrade.py"
     rewritten = _planted_diff(
         module,
         [
-            '"""``{module name: source}`` from ``_bmad/_config/manifest.yaml`` (CAP-15).',
+            '"""``{module name: source}`` from the install record (CAP-15).',
             "return layers_ok_env, tuple(notes)",
         ],
         [
@@ -1205,7 +1183,7 @@ def test_a_rewritten_line_is_not_read_as_a_rekey_of_the_ids_it_held() -> None:
 
 
 def test_the_renames_read_each_form_the_map_holds() -> None:
-    """A form of before the move is renamed as the map writes it: by a capability's ``cited_as`` (``spec-x:CAP-n``
+    """An unprefixed form is renamed as the map writes it: by a capability's ``cited_as`` (``spec-x:CAP-n``
     read as ``spec-x CAP-n``), by its ``ledger`` form, or, for a form no row carries, by ``dated_forms``."""
     planted = {
         "capabilities": [

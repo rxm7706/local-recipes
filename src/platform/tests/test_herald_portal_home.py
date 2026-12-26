@@ -1,9 +1,7 @@
 """Story 17.2, narrowed by steward Story 152.2: the herald home is a chrome projection.
 
-The home used to ask herald for a deck's Claude Design link through ``PortalClient``.
-That verb retired with the Design bridge (herald Story 67.3), and Story 152.2 takes the
-call and its section off the home. What stays: the home answers 200 for the herald
-station role and 403 without it.
+The home asks herald for nothing: it answers 200 for the herald station role and 403
+without it.
 """
 
 from __future__ import annotations

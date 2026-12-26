@@ -20,7 +20,7 @@ is?" (AD-16).
 **The 4-layer precedence (as of Story 1.10):** ``DEFAULT_POLICY`` (code) ->
 ``repo_defaults`` (tracked at `_bmad-output/policy-defaults.toml`, for repo-wide
 decisions like ``max_followup_reviews``) -> ``project`` (tracked per-station,
-like `_bmad-output/projects/pyforge-marshal/planning-artifacts/marshal-policy.toml`)
+the `marshal-policy.toml` of its initiative folder)
 -> ``flags`` (invocation ``--set``). A layer is only consulted if it provides a
 value for a key; if its value is malformed, that layer is skipped for that key
 and the previous (better) layer's value stands.
@@ -59,8 +59,8 @@ STATIC for the identical structural-declaration reason ``epic_surfaces``/
 runtime by a journal entry. Absent, or a layer omitted from the declared
 mapping, means that layer is OFF -- ``resolve_context_layers()`` below is
 the ONE place that expands a possibly-partial declaration into all 6 layer
-states, so ``adapters/harness_bmadloop.py::render_policy_toml`` (bmad-loop
-spin) and ``cli/dispatch.py::dispatch_once`` (factory dispatch) resolve the
+states, so ``adapters/harness_bmadloop.py::render_policy_toml`` (the bmad-loop
+policy render) and ``cli/dispatch.py::dispatch_once`` (factory dispatch) resolve the
 identical payload from the identical function rather than each re-deriving
 "layer absent = off" on its own. Four of the six layers are load-bearing
 today: ``wire`` (Story 28.2, the harness-seam wrapper), ``output``/
@@ -89,7 +89,7 @@ CAP-11's declared price table (seed snapshot in ``model-economics.md``),
 STATIC for the identical structural-declaration reason ``context`` is:
 declared policy data, never fetched live, never narrowed at runtime by a
 journal entry. 17
-fields are SEED -- epics.md's own named examples ("frozen surfaces, gate
+fields are SEED ("frozen surfaces, gate
 mode, attempt counts"): ``gate_mode``, ``frozen_surfaces``,
 ``max_dev_attempts``, ``max_review_cycles``, ``max_followup_reviews``,
 (Story 3.5) ``idle_threshold_minutes``, (Story 3.6) the 4 budget
@@ -1677,8 +1677,8 @@ def _valid_positive_number(value: object) -> int | float | None:
     # digits of, while the four new keys are TOKEN COUNTS -- exactly the kind
     # of knob an operator sets to "effectively unlimited" by mashing digits.
     #
-    # The consequence is worst in `cli/spin.py::run_spin`, which calls
-    # `compose()` only AFTER `harness.spin()` has already launched the run
+    # The consequence is worst in `cli/loop_run.py::run_loop`, which calls
+    # `compose()` only AFTER `harness.launch_loop()` has already launched the run
     # and journaled its `run-launch` outcome: the traceback leaves a LIVE,
     # UNSUPERVISED harness and exits non-zero, which invites the caller to
     # retry and double-dispatch the very story the live run is already
@@ -1697,7 +1697,7 @@ def _valid_positive_number(value: object) -> int | float | None:
     # `inf` -- a value that is finite here, composes cleanly, renders as the
     # effective policy, and is then rejected by the supervisor's own
     # `threshold_s` guard one process later. The sidecar exits 1 immediately
-    # and silently (its stderr goes only to `supervisor.log`), while `spin`
+    # and silently (its stderr goes only to `supervisor.log`), while `loop`
     # has already printed a `supervisor_pid` and exited 0 -- so the operator
     # is told the run is supervised when nothing is watching it. Rejecting
     # it HERE turns that into the ordinary malformed-value finding the
@@ -1960,8 +1960,7 @@ def _base_worktree_seed_paths(project_slug: str | None) -> tuple[str, ...]:
     than generated around a bad slug, so a ``projects//`` or
     traversal-shaped path can never enter a composed policy.
 
-    Marshal Story 139.17 (CAP-278): the active-project marker left the base
-    -- after the move to BMAD v7 nothing reads it -- so the base is the
+    Marshal Story 139.17 (CAP-278): the base is the
     project's Tier-3 path alone, and nothing without a valid slug."""
     if project_slug is None:
         return ()
@@ -2193,8 +2192,8 @@ def resolve_context_layers(effective: EffectivePolicy) -> dict[str, dict[str, ob
     is ``{}``, so a policy with no declaration at all resolves every layer
     off here).
 
-    Both ``adapters/harness_bmadloop.py::render_policy_toml`` (bmad-loop
-    spin's ``policy.toml`` render) and ``cli/dispatch.py::dispatch_once``
+    Both ``adapters/harness_bmadloop.py::render_policy_toml`` (the bmad-loop
+    ``policy.toml`` render) and ``cli/dispatch.py::dispatch_once``
     (factory dispatch's launch data/journal) call this SAME function rather
     than each re-deriving "layer absent = off" independently.
 

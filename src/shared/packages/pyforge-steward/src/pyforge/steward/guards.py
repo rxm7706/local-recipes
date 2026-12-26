@@ -2,7 +2,7 @@
 
 The paper's seven categories, mapped to live PyForge surfaces. Source-Grounding
 is the first category added *as a library check* (copy of scribe recall AD-8).
-Outcome stays absent until ``build-league-scorecard``'s measure set exists.
+Outcome stays absent until the Build League measure set exists.
 
 No Guard here is a PR verdict. Warden stays the sole gate; doctor stays
 advisory. This duty is not a ``detectors`` / ``detectors-ci`` member.
@@ -89,7 +89,7 @@ LIBRARY: dict[str, GuardEntry] = {
         category="outcome",
         in_library=False,
         surfaces=(),
-        blocked_on="archive/docs/dreams/build-league-scorecard.md",
+        blocked_on="docs/dreams/pyforge-steward.md § Build League and Balanced Product Scorecard",
     ),
 }
 

@@ -420,7 +420,7 @@ def test_a_locked_skill_whose_link_is_untracked_is_named(
 def test_a_planted_folder_under_a_retired_name_is_named(
     tree: Path, rel: str, name: str
 ) -> None:
-    _write(tree, f"{rel}/SKILL.md", f"---\nname: {name}\ndescription: v6\n---\n")
+    _write(tree, f"{rel}/SKILL.md", f"---\nname: {name}\ndescription: d\n---\n")
     _assert_names(tree, name, "retired")
 
 
@@ -433,7 +433,7 @@ def test_a_retired_name_on_the_estate_list_is_still_named(tree: Path) -> None:
     _write(
         tree,
         ".claude/skills/gone-skill/SKILL.md",
-        "---\nname: gone-skill\ndescription: v6\n---\n",
+        "---\nname: gone-skill\ndescription: d\n---\n",
     )
     _assert_names(tree, "gone-skill", "retired")
 

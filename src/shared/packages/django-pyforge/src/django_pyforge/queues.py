@@ -103,7 +103,7 @@ def queue_for(station: str, tool: str) -> str:
 
 
 def _supervised_run_target(args: Any, kwargs: Any) -> tuple[str, str] | None:
-    """``(station, tool)`` from a supervised-run publish, however it was called."""
+    """``(station, tool)`` from a supervised-run publish, whichever way its arguments came."""
     station: Any = None
     tool: Any = None
     if isinstance(kwargs, dict):

@@ -186,7 +186,7 @@ def apply_dispatch_retry_floor_raise(
     """Floor-raise a dispatch launch model from dev to review tier.
 
     Returns ``(model, escalated, from_model, to_model)`` -- detail fields
-    are populated only when ``escalated`` is ``True``, matching spin resume's
+    are populated only when ``escalated`` is ``True``, matching a loop run's resume
     journal shape (Story 3.12 / Story 33.6).
     """
     if not isinstance(from_model, str) or not from_model:

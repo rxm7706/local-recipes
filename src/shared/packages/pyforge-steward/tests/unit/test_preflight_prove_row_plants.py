@@ -1,4 +1,4 @@
-"""Prove-rows after the fold moved the ledgers: the station scope, a move commit that also fixes a row, and a moved row that gains a second fixed line (the green-g2 review's plants, kept as tests)."""
+"""Prove-rows where a branch moves the ledgers: the station scope, a move commit that also fixes a row, and a moved row that gains a second fixed line (the green-g2 review's plants, kept as tests)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pyforge.steward import prove_row
 _BETA_LEDGER = "/".join(
     ("_bmad-output", "program-pyforge", "tickets", "initiative-pyforge-beta", "deferred-work-ledger.md")
 )
-_BETA_V6 = "/".join(("_bmad-output", "projects", "pyforge-beta", "planning-artifacts", "deferred-work-ledger.md"))
+_BETA_OUTER = "/".join(("_bmad-output", "projects", "pyforge-beta", "deferred-work-ledger.md"))
 _FIXED_LINE = f"2026-12-01 — fixed: `{T._ALPHA}/core.py:3`; `tests/test_core.py::test_answer`"
 
 
@@ -39,7 +39,7 @@ class _Cross(T._Fix):
 
 
 class _CrossV6(_Cross):
-    beta_path = _BETA_V6
+    beta_path = _BETA_OUTER
 
 
 def test_plant_row_new_in_this_station_but_fixed_in_another_stations_base_ledger_is_judged(tmp_path: Path) -> None:
@@ -99,12 +99,12 @@ def test_plant_second_fixed_line_added_to_a_moved_held_row_is_judged(tmp_path: P
     assert sorted(rows) == ["DW-v-held"], report["message"]
 
 
-def test_plant_row_fixed_on_v6_ledger_inside_range_then_moved(tmp_path: Path) -> None:
+def test_plant_row_fixed_inside_the_range_before_its_ledger_moved(tmp_path: Path) -> None:
     """decision 2: the known limit. Record what the lane says (must not be a silent exit 0 with the row skipped)."""
     fix = T._Moved(tmp_path, ("DW-v-held", "DW-v-late"), fixed_at_base=("DW-v-held",))
     fix.put({T._CORE_PY: T._OTHER_FIXED, T._TESTS_PY: T._TEST_OTHER})
     fix.close("DW-v-late", "test_other")
-    fix.commit("fix on the v6 ledger")  # still at the v6 path
+    fix.commit("fix on the outer ledger")  # not moved yet
     fix.move()
     report, rows = T._lane(fix)
     print(

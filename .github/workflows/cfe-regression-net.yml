@@ -10,8 +10,7 @@ name: CFE regression net
 # two compiled Skill-Forge mirror packages (`cfe-recipe-generation`,
 # `cfe-recipe-lifecycle`) were retired — zero callers ever
 # flipped to either, and every CFE release paid a recurring byte-re-port tax
-# into both for zero behavioral change (see campaign-state.yaml and
-# spec-conda-forge-expert-rebuild/SPEC.md's "Endgame declared" section). The
+# into both for zero behavioral change (see mason's campaign-state.yaml). The
 # equivalence-harness concern this workflow used to also cover (divergence
 # between the live skill and a parallel compiled replacement) is retired
 # along with the mirrors and their `test_slice{1,2}_equivalence.py` tests.
@@ -47,7 +46,7 @@ name: CFE regression net
 # path filters below stay: they decide which pull requests get the meta lane.
 #
 # This net is NEW GROUND on top of the existing offline pyforge-mason-test /
-# platform-ci.yml jobs (SPEC.md: "the test net is the safety rail") — it
+# platform-ci.yml jobs ("the test net is the safety rail") — it
 # replaces and narrows nothing that already runs elsewhere.
 
 on:
@@ -65,7 +64,6 @@ on:
       # Repo-root scripts the CFE meta tests load by path (steward Story 104.1). Kept in step with the tests by
       # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
       - 'scripts/fleet_picture.py'
-      - 'scripts/fleet_scan.py'
       - 'scripts/loop_stall_check.py'
       - 'scripts/spec_surface_check.py'
       - 'scripts/unpushed_work_check.py'
@@ -87,7 +85,6 @@ on:
       # Repo-root scripts the CFE meta tests load by path (steward Story 104.1). Kept in step with the tests by
       # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
       - 'scripts/fleet_picture.py'
-      - 'scripts/fleet_scan.py'
       - 'scripts/loop_stall_check.py'
       - 'scripts/spec_surface_check.py'
       - 'scripts/unpushed_work_check.py'

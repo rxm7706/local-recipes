@@ -363,10 +363,10 @@ def test_a_first_stamp_given_a_reason_still_names_the_count(
     assert "1 governed file(s)" in text
 
 
-def test_a_v6_key_is_unknown_to_a_scoped_stamp(
+def test_a_key_of_another_form_is_unknown_to_a_scoped_stamp(
     script: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """``--spec`` takes ``<initiative>/<spec slug>``; a v6 ``<project>/spec-<slug>`` key names nothing."""
+    """``--spec`` takes ``<initiative>/<spec slug>``; a ``<project>/spec-<slug>`` key names nothing."""
     repo = tmp_path / "repo"
     _drifted_repo(repo)
 

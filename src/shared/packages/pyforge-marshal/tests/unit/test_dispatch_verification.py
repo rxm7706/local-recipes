@@ -83,7 +83,7 @@ def test_compose_dispatch_policy_reads_a_real_project_toml(tmp_path: Path) -> No
     returns -- a live TypeError crashed the dispatch supervisor for any
     project with a real `marshal-policy.toml` (2026-08-29, atlas Story 21.1's
     dispatch)."""
-    project_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts"
+    project_dir = tmp_path / "_bmad-output" / "projects" / "acme"
     project_dir.mkdir(parents=True)
     (project_dir / "marshal-policy.toml").write_text('gate_mode = "none"\n', encoding="utf-8")
     effective = compose_dispatch_policy("acme", tmp_path)
@@ -92,7 +92,7 @@ def test_compose_dispatch_policy_reads_a_real_project_toml(tmp_path: Path) -> No
 
 
 def test_compose_dispatch_policy_degrades_on_a_malformed_toml(tmp_path: Path) -> None:
-    project_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts"
+    project_dir = tmp_path / "_bmad-output" / "projects" / "acme"
     project_dir.mkdir(parents=True)
     (project_dir / "marshal-policy.toml").write_text("not = [valid toml", encoding="utf-8")
     effective = compose_dispatch_policy("acme", tmp_path)

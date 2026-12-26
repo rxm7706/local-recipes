@@ -17,7 +17,7 @@ _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -69,7 +69,7 @@ def _init_repo(repo: Path) -> None:
 
 
 def _write_ledger(repo: Path, project: str, statuses: dict[str, str]) -> Path:
-    """``statuses`` (a v6 ledger's rows) written as ``project``'s plans (doctor Story 83.5)."""
+    """``statuses`` (``<epic>-<seq>-<slug>`` keys and their statuses) written as ``project``'s plans."""
     return ROWS.write(repo, project, statuses)
 
 
@@ -235,12 +235,12 @@ def test_agreement_is_ok(tmp_path: Path) -> None:
     assert findings[0].source == Source.LEDGER_DIRECTION
 
 
-def test_never_reads_tier3_feed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """FR-138: the oracle is merge history + tracked twin, never the feed."""
+def test_never_reads_a_tier3_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """FR-138: the oracle is merge history and the plans' statuses, never a Tier-3 file."""
     repo = tmp_path / "r"
     _init_repo(repo)
     _write_ledger(repo, "pyforge-marshal", {"1-1-demo": "done"})
-    feed = repo / "_bmad-output" / "projects" / "pyforge-marshal" / "implementation-artifacts" / "sprint-status.yaml"
+    feed = repo / "_bmad-output" / "projects" / "pyforge-marshal" / "implementation-artifacts" / "statuses.yaml"
     feed.parent.mkdir(parents=True, exist_ok=True)
     feed.write_text("development_status:\n  1-1-demo: done\n", encoding="utf-8")
     _commit(repo, "seed")
@@ -260,7 +260,7 @@ def test_never_reads_tier3_feed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr(Path, "read_text", _tracking_read)
     ledger.gather_direction(repo)
 
-    assert not any(p.name == "sprint-status.yaml" for p in reads)
+    assert not any(p.name == "statuses.yaml" for p in reads)
 
 
 def test_bmadloop_merge_subject_scoped_to_project(tmp_path: Path) -> None:

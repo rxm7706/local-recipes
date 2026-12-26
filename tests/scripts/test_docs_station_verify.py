@@ -127,12 +127,12 @@ def test_a_pipe_in_a_command_does_not_break_the_table(tmp_path: Path):
 
 def test_only_initiatives_holding_a_policy_file_are_listed(tmp_path: Path):
     """Doctor Story 83.8: the policy is read beside each initiative ticket the resolver names; an initiative with
-    none is not listed, and a policy left at the retired v6 path is not read."""
+    none is not listed, and a policy file in a project folder is not read."""
     _write_policies(tmp_path)
     planning_store.initiative_dir(tmp_path, "herald").mkdir(parents=True)
-    retired = tmp_path / "_bmad-output" / "projects" / "pyforge-herald" / "planning-artifacts" / m.POLICY_NAME
-    retired.parent.mkdir(parents=True)
-    retired.write_text('verify_commands = ["x"]\n', encoding="utf-8")
+    stray = tmp_path / "_bmad-output" / "projects" / "pyforge-herald" / m.POLICY_NAME
+    stray.parent.mkdir(parents=True)
+    stray.write_text('verify_commands = ["x"]\n', encoding="utf-8")
 
     assert list(m.station_commands(tmp_path)) == ["atlas", "doctor"]
 

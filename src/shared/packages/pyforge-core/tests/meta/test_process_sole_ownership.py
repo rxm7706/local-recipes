@@ -145,8 +145,8 @@ _OUT_OF_SCOPE_STATIONS = frozenset(
 # `os.environ` exactly, by design) and captures to strings, never a file;
 # `spawn_detached` redirects to a file but likewise offers no `env=`
 # override. Mutating process-global `os.environ` as a workaround would race
-# a concurrent dispatch for a different project -- the class of bug the
-# "never scripts/bmad-switch" convention exists to avoid. cli/dispatch.py's
+# a concurrent dispatch for a different project -- the class of bug naming
+# the project on each call exists to avoid. cli/dispatch.py's
 # `marshal attach` keeps its one `os.execvp` call: it REPLACES this
 # process's own image with `tail -F` so the user's terminal follows the
 # live dispatch log directly -- `ProcessPort` launches and either waits or

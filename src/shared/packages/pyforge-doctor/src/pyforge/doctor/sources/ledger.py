@@ -1,5 +1,5 @@
-"""The ledger-regression gather filter -- Doctor's verdict on the tracked
-sprint ledger's own regression-freedom (Story 6.4, FR-15).
+"""The ledger-regression gather filter -- Doctor's verdict that no commit
+un-finishes a story in its plan's status (Story 6.4, FR-15).
 
 **Why this module exists, and why it is HERE rather than in ``pyforge.marshal``.**
 
@@ -23,7 +23,7 @@ whole revision range, including regressions that already landed on a branch. Nei
 supersedes the other; a regression could in principle be caught by only one
 depending on when it is measured.
 
-The pair does NOT currently agree on the "I cannot see any ledger at all" case:
+The pair does NOT currently agree on the "I cannot see any plan at all" case:
 the sibling reports WARN (``check="ledger-inventory"``), this module reports OK.
 That divergence is recorded in ``deferred-work.md`` rather than resolved here —
 named in this paragraph because this paragraph exists precisely so a maintainer
@@ -31,8 +31,8 @@ comparing the two guards is not surprised by them.
 
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS — tracked ledgers at two revisions,
-    via ``git show``/``git ls-tree`` — and never imports ``pyforge.marshal`` (or
+    This module reads the DURABLE ARTIFACTS — tracked plans at two revisions,
+    through git — and never imports ``pyforge.marshal`` (or
     any other station package).
 
 Mirrors ``sources/marshal.py``'s own independence rationale exactly: a regression
@@ -66,7 +66,7 @@ from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..refs import MAIN, ORIGIN_MAIN, display_ref
 from ..rekey import RekeyMap, parse_rekey
 from . import store
-from .feed_status import TERMINAL, is_epic_aggregate_key
+from .story_status import TERMINAL, is_epic_aggregate_key
 
 __all__ = ("gather", "gather_direction")
 
@@ -190,8 +190,8 @@ def epic_ids(target: Path) -> dict[str, dict[str, str]]:
 
 
 def plan_key(plan: store.PlanAtRevision, ids: dict[str, str]) -> str:
-    """The key a plan is judged under (doctor Story 83.5): its ``story`` (the v6 ledger key the conversion carried),
-    else ``<epic id>-<ticket>``, else its path. The v6 key is what merge subjects, harness records and re-key maps
+    """The key a plan is judged under (doctor Story 83.5): its ``story`` (the Story's ``<epic>-<seq>-<slug>`` key),
+    else ``<epic id>-<ticket>``, else its path. That key is what merge subjects, harness records and re-key maps
     name, and what Story 41.2's rename continuity reads."""
     if plan.story:
         return plan.story
@@ -726,8 +726,8 @@ def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tupl
 
 # --- gather_direction (Story 15.2 / marshal FR-137, FR-138) ---------------
 #
-# Standalone check: tracked ledger vs. git merge history, WITH DIRECTION.
-# Never reads the Tier-3 sprint-status.yaml feed (FR-138). Independence:
+# Standalone check: the plans' statuses vs. git merge history, WITH DIRECTION.
+# Never reads a Tier-3 file (FR-138). Independence:
 # never imports ``pyforge.marshal`` — merge-subject patterns are restated
 # here so Doctor keeps judging Marshal without Marshal's own code. Story
 # 27.1 adds the templated-merge-subject shape, station-scoped via each
@@ -916,7 +916,7 @@ def _rekey_sid_maps(target: Path, rev: str) -> tuple[dict[str, list[_DatedSidMap
 
     Story 27.6: a map renames only the merges that predate it, one hop per map.
     Applying every map to every merge read atlas's new Story 25.2 (landed
-    2026-10-05) as the old 25-2 its 2026-09-17 fold renamed to 24-2, and walking
+    2026-10-05) as the old 25-2 its 2026-09-17 fold re-keyed to 24-2, and walking
     entries to a fixed point carried a shift map's ``13-1 -> 12-1`` on through
     ``12-1 -> 11-1``.
 
@@ -1012,7 +1012,7 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
     Per initiative that holds entries (each entry's status is its plan's, read through the store adapter):
 
     * ``landed-but-unpromoted`` — a story id appears in ``main``'s merge
-      subjects for this station, under its ``v6_key`` or its ticket ref, but its plan does not read ``done``
+      subjects for this station, under its ``ledger_key`` or its ticket ref, but its plan does not read ``done``
       (FAIL): the landing's plan mark failed (MRS-DISP-071) or has not run yet (an open plan-mark intent,
       MRS-DEPLOY-021). A plan that reads ``built`` is not ``done`` (ruling (aw)); one that reads ``dropped`` asks no
       landing evidence (ruling (af)).
@@ -1114,7 +1114,7 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
         if not working:
             working.update(plan_statuses_at(target, None, ids) or {})
         held = working.get(initiative, {})
-        for key in (entry.v6_key, f"{entry.epic.id}-{entry.id}"):
+        for key in (entry.ledger_key, f"{entry.epic.id}-{entry.id}"):
             if key and key in held:
                 return held[key][1]
         return None
@@ -1141,18 +1141,18 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
         settled_ids: set[str] = set()
         raw_by_id: dict[str, str] = {}
         entry_by_id: dict[str, store.EntryTicket] = {}
-        # A done entry is landed when a merge or the plans at base_ref name it under any of its ids: its v6 key's,
-        # which a merge from before the move names, or its ticket's (doctor Story 83.5).
+        # A done entry is landed when a merge or the plans at base_ref name it under any of its ids: its Story key's
+        # or its ticket's (doctor Story 83.5).
         done_entries: list[tuple[str, frozenset[str]]] = []
         for entry in listed:
-            sids = frozenset(sid for sid in (_story_id(t) for t in (entry.v6_key, entry.ref) if t) if sid)
+            sids = frozenset(sid for sid in (_story_id(t) for t in (entry.ledger_key, entry.ref) if t) if sid)
             if entry.status in TERMINAL and sids:
-                done_entries.append((min(sids, key=lambda sid: (sid != _story_id(entry.v6_key or ""), sid)), sids))
-            for token in (entry.v6_key, entry.ref):
+                done_entries.append((min(sids, key=lambda sid: (sid != _story_id(entry.ledger_key or ""), sid)), sids))
+            for token in (entry.ledger_key, entry.ref):
                 sid = _story_id(token) if token else None
                 if sid is None:
                     continue
-                raw_by_id.setdefault(sid, entry.v6_key or entry.ref)
+                raw_by_id.setdefault(sid, entry.ledger_key or entry.ref)
                 entry_by_id.setdefault(sid, entry)
                 if entry.status in TERMINAL or entry.status == _DROPPED:
                     settled_ids.add(sid)

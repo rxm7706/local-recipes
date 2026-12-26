@@ -248,7 +248,7 @@ document_output_language = "English"
 output_folder = "{project-root}/_bmad-output"
 
 [modules.bmm]
-planning_artifacts = "{project-root}/_bmad-output/planning-artifacts"
+planning_folder = "{project-root}/_bmad-output/planning"
 implementation_artifacts = "{project-root}/_bmad-output/implementation-artifacts"
 project_knowledge = "{project-root}/docs"
 
@@ -307,36 +307,32 @@ _REAL_BMAD_CUSTOM_CONFIG_TOML = """\
 # [agents.bmad-agent-pm]
 # description = "Prefers short, bulleted PRDs over narrative drafts."
 
-# BMAD 6.11 upgrade (a7547d7c03) dropped `communication_language` and
-# `user_skill_level` from `_bmad/config.toml`'s [core] table; render_skill.py's
-# load_central_config() merges only the four `_bmad/config*.toml` /
-# `_bmad/custom/config*.toml` layers, so skills that render (bmad-build,
-# bmad-build-auto, ...) HALT with "missing config value" without a tracked pin
-# (the installer's `_bmad/config.user.toml` is gitignored — a fresh clone has
-# no user layer at all).
+# `_bmad/config.toml`'s [core] table holds no `communication_language` and no
+# `user_skill_level`; render_skill.py's load_central_config() merges only the
+# four `_bmad/config*.toml` / `_bmad/custom/config*.toml` layers, so a skill
+# that renders HALTs with "missing config value" without a tracked pin (the
+# installer's `_bmad/config.user.toml` is gitignored — a fresh clone has no
+# user layer at all).
 #
 # NOTE: render_skill.py's `_find_config_values()` scans the merged tree for the
 # bare key and raises "ambiguous config value" when the SAME key sits at two
-# different paths. The 6.12 installer writes `user_skill_level` under
+# different paths. The installer writes `user_skill_level` under
 # [modules.bmm] and `communication_language` under [core] in its regenerated
 # `_bmad/config.user.toml` — so these pins MUST sit at those exact paths
-# (same path = merge; a different path = HALT, seen live 2026-09-06 when the
-# 6.11-era `[core] user_skill_level` pin collided with the regenerated user
-# layer). Values mirror `_bmad/bmm/config.yaml`.
+# (same path = merge; a different path = HALT, seen live 2026-09-06).
 [core]
 communication_language = "English"
 
 [modules.bmm]
 user_skill_level = "intermediate"
 
-# skf (bmad-module-skill-forge) install answers, pinned. The 6.12 core update
-# regenerated `_bmad/config.toml`'s [modules.skf] block from module.yaml
+# skf (bmad-module-skill-forge) install answers, pinned. A core update
+# regenerates `_bmad/config.toml`'s [modules.skf] block from module.yaml
 # defaults (and a literal "{project-root}/{value}" for the prompt:false
 # sidecar key); base/user tomls are "regenerated on every install", this file
 # is the pin layer. The skf skills themselves read `_bmad/skf/config.yaml`,
 # which the STEWRD-CAP-15 reconcile restores from git after every apply —
-# keep the two in step. Recorded answers: _bmad/_config/skf-manifest.yaml
-# (forge_data_folder, 2026-07-17) and commit d9017e368c (export targets).
+# keep the two in step.
 [modules.skf]
 sidecar_path = "{project-root}/_bmad/_memory/forger-sidecar"
 skills_output_folder = "{project-root}/.claude/skills"

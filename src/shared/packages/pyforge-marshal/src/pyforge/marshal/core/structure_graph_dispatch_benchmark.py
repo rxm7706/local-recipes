@@ -4,7 +4,7 @@ Pure comparison and artifact shaping for the dispatch-worktree spike:
 measure ``codegraph init -y`` wall-clock and index size against the
 estimated token cost of file navigation without a graph for the same
 representative story. The recommendation — build per-worktree, share a
-repo-level index via ``init``/``sync``, or stay spin-only — is derived
+repo-level index via ``init``/``sync``, or stay loop-home-only — is derived
 from the comparison, not assumed.
 
 Follows Story 28.5's benchmark-artifact discipline (pinned inputs,
@@ -31,17 +31,17 @@ CHARS_PER_TOKEN = 4
 # Agents re-read, grep, and partially scan — multiplier on manifest bytes.
 NAVIGATION_OVERHEAD_FACTOR = 1.5
 
-Recommendation = Literal["build-per-worktree", "share-repo-level-index", "spin-only"]
+Recommendation = Literal["build-per-worktree", "share-repo-level-index", "loop-home-only"]
 
 # Marshal's initiative folder, repo-relative, through the one resolver (marshal Story 139.13).
 _MARSHAL_INITIATIVE = planning_store.initiative_dir(Path(), "marshal")
-# The epic folder the conversion left Stories 28.5, 28.31 and 28.33's plans in.
+# The epic folder that holds Stories 28.5, 28.31 and 28.33's plans.
 _TOKEN_ECONOMY_TICKETS = (
     _MARSHAL_INITIATIVE / "tickets" / "epic-token-economy-the-loop-reads-less-says-less-and" / "tickets"
 )
 
-# Files a dispatch agent reads when implementing Story 28.31 without codegraph: the three story plans where the
-# conversion left them and the Spec companion where the fold put the Spec's folder (steward Story 164.4).
+# Files a dispatch agent reads when implementing Story 28.31 without codegraph: the three story plans
+# and the Spec companion.
 REPRESENTATIVE_NAVIGATION_PATHS: tuple[str, ...] = (
     (_TOKEN_ECONOMY_TICKETS / "story-structure-graph-codegraph-for-dispatch-provision-plan.md").as_posix(),
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py",
@@ -49,7 +49,7 @@ REPRESENTATIVE_NAVIGATION_PATHS: tuple[str, ...] = (
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py",
     "src/shared/packages/pyforge-marshal/tests/unit/test_seed_kit.py",
     (_TOKEN_ECONOMY_TICKETS / "story-the-pinned-wrapped-vs-unwrapped-benchmark-plan.md").as_posix(),
-    (_TOKEN_ECONOMY_TICKETS / "story-the-structure-graph-reference-is-wired-for-spin-plan.md").as_posix(),
+    (_TOKEN_ECONOMY_TICKETS / "story-the-structure-graph-reference-is-wired-for-loop-plan.md").as_posix(),
     (_MARSHAL_INITIATIVE / "pyforge-marshal" / "integration-layers.md").as_posix(),
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/token_economy_benchmark.py",
 )
@@ -168,7 +168,7 @@ def derive_recommendation(
 
     if estimated_savings_tokens < 5000:
         return (
-            "spin-only",
+            "loop-home-only",
             "Estimated navigation cost without a graph is below 5k tokens "
             f"({navigation.estimated_tokens} with overhead) — not enough to "
             f"justify even a {init_seconds:.1f}s index build for a single "
@@ -207,9 +207,9 @@ def derive_recommendation(
         )
 
     return (
-        "spin-only",
+        "loop-home-only",
         "Provisioning cost and navigation savings are inconclusive on the "
-        "conservative model — keep structure-graph spin-only for dispatch until "
+        "conservative model — keep structure-graph loop-home-only for dispatch until "
         "a live dispatch session records actual graph-hit telemetry.",
     )
 
@@ -248,7 +248,7 @@ def build_artifact(
 
 
 def default_artifact_path(project_root: Path, project_slug: str) -> Path:
-    """The tracked artifact in the station's initiative folder, ``benchmarks/``, where the conversion left it
+    """The tracked artifact in the station's initiative folder, ``benchmarks/``
     (marshal Story 139.13); ``PlanningStoreError`` for a slug that names no initiative."""
     return (
         planning_store.initiative_dir(project_root, project_slug) / "benchmarks" / "structure-graph-dispatch-28-31.json"

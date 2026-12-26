@@ -179,7 +179,7 @@ def test_a_verify_config_change_clears_the_spec_binding_block(tmp_path: Path) ->
 
 def test_a_ticket_s_fingerprint_reads_its_story_file_and_its_plan(tmp_path: Path) -> None:
     """Marshal Story 139.28: on the ticket tree a ticket's fingerprint is its story file and its plan, never
-    ``spec:missing`` (the v6 story-spec glob finds nothing for a ticket); an edit of either changes it."""
+    ``spec:missing``; an edit of either changes it."""
     built = kit.build_store(
         tmp_path,
         [

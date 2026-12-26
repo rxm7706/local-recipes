@@ -249,7 +249,7 @@ def test_ac4_spec_surface_memlog_stamp_no_bare_baseline(tmp_path: Path) -> None:
         "pyforge-steward/spec-b": "spec-b",
         "pyforge-guild/spec-c": "spec-c",
     }
-    # Story 165.5: each Spec's memlog is its initiative's (the fold of Story 164.4); `pyforge-guild` keys the guild's.
+    # Story 165.5: each Spec's memlog is its initiative's; `pyforge-guild` keys the guild's.
     seed = "---\ntopic: test\n---\n\n- (note) seed\n"
     built = kit.build_store(root, [kit.Initiative("steward", memlog=seed), kit.Initiative("guild", memlog=seed)])
 
@@ -374,7 +374,7 @@ def test_docs_map_is_a_watched_path() -> None:
 def test_ac6_reconcile_journals_bmad_suite_report(tmp_path: Path) -> None:
     root = _root(tmp_path)
     journal = json.loads((root / ".steward/estate-refresh/2026-10-13.json").read_text())
-    journal["moves"] = [{"package": "bmad-method", "feature": "*", "from": "6.12.0", "to": "6.12.2"}]
+    journal["moves"] = [{"package": "bmad-method", "feature": "*", "from": "7.2.1", "to": "7.3.0"}]
     jpath = root / ".steward/estate-refresh/2026-10-13.json"
     jpath.write_text(json.dumps(journal), encoding="utf-8")
     report = {
@@ -384,8 +384,8 @@ def test_ac6_reconcile_journals_bmad_suite_report(tmp_path: Path) -> None:
         "members": [
             {
                 "name": "bmad-method",
-                "floor_before": "6.12.0",
-                "floor": "6.12.2",
+                "floor_before": "7.2.1",
+                "floor": "7.3.0",
                 "source": "batch-move",
             }
         ],
@@ -406,7 +406,7 @@ def test_ac6_reconcile_journals_bmad_suite_report(tmp_path: Path) -> None:
     assert result.ok
     saved = json.loads(jpath.read_text())
     assert saved["reconcile"]["bmad_suite"]["version"] == "2026.10.14"
-    assert "bmad-method 6.12.0 -> 6.12.2 [batch-move]" in result.summary
+    assert "bmad-method 7.2.1 -> 7.3.0 [batch-move]" in result.summary
     # Story 152.3: the generator gets the absolute journal path; the tracked journal records it relative to the root
     # and the interpreter from `.pixi` on (or its basename), never a path on the machine that ran it.
     bmad_call = next(argv for argv in runner.calls if "bmad_suite_metapackage.py" in " ".join(argv))
@@ -675,7 +675,7 @@ def test_108_1_ac4_a_failed_check_alone_keeps_its_message(tmp_path: Path) -> Non
 def test_108_1_ac5_generate_bmad_suite_still_stops_and_names_an_earlier_failure(tmp_path: Path) -> None:
     root = _root(tmp_path)
     journal = json.loads(_journal_path(root).read_text(encoding="utf-8"))
-    journal["moves"] = [{"package": "bmad-method", "feature": "*", "from": "6.12.0", "to": "6.12.2"}]
+    journal["moves"] = [{"package": "bmad-method", "feature": "*", "from": "7.2.1", "to": "7.3.0"}]
     _journal_path(root).write_text(json.dumps(journal), encoding="utf-8")
     matrix = _argv_of(root, "env-matrix")
     suite = _argv_of(root, "generate-bmad-suite")
@@ -734,7 +734,7 @@ def _all_generators(root: Path) -> list[tuple[str, list[str], str | None]]:
     journal = {
         "moves": [
             {"package": "pixi", "feature": "*", "from": "0.80", "to": "0.81"},
-            {"package": "bmad-method", "feature": "*", "from": "6.12.0", "to": "6.12.2"},
+            {"package": "bmad-method", "feature": "*", "from": "7.2.1", "to": "7.3.0"},
         ]
     }
     return _build_generators(journal, root, journal_path=_journal_path(root))
@@ -792,7 +792,7 @@ def test_108_1_review_a_module_generator_in_the_duty_s_interpreter_resolves_its_
 
 def _suite_fails_with(root: Path, stderr: str):
     journal = json.loads(_journal_path(root).read_text(encoding="utf-8"))
-    journal["moves"] = [{"package": "bmad-method", "feature": "*", "from": "6.12.0", "to": "6.12.2"}]
+    journal["moves"] = [{"package": "bmad-method", "feature": "*", "from": "7.2.1", "to": "7.3.0"}]
     _journal_path(root).write_text(json.dumps(journal), encoding="utf-8")
     suite = _argv_of(root, "generate-bmad-suite")
 

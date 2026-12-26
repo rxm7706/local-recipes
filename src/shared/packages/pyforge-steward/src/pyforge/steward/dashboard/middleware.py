@@ -96,12 +96,8 @@ class UntrustedIngressError(Exception):
     policy, not this module's: some abort the connection, others render a
     generic 500. Guaranteeing a specific on-the-wire outcome end-to-end is
     the deployment perimeter's job (Story 9.5) and the proof suite's to
-    demonstrate (Story 9.6); see the deferred-work ledger — drafted run-local
-    and promoted into
-    ``_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md``
-    when this story lands, as this package's `__init__` docstring explains
-    (review pass 4: naming only the tracked path asserted the entries were
-    already there, and they are not yet).
+    demonstrate (Story 9.6); see the deferred-work ledger (this package's
+    `__init__` docstring says where it is).
 
     The message names the offending peer but deliberately NOT the declared
     ingress list, and the ambiguity subclass reports a count rather than the

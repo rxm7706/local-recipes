@@ -4,7 +4,7 @@ name: Detectors
 #
 # WHY THIS FILE DID NOT EXIST UNTIL 2026-07-31, which is the point of it: this
 # repo had NINE detectors, seven pixi tasks, three rows on the dashboard, and
-# ZERO automatic invocations. `EXEMPLAR-STANDARD.md` says of `dream_chain_check`
+# ZERO automatic invocations. `dream_chain_check` says of itself
 # that it "exits non-zero so it gates CI" — it gated nothing, because nothing
 # ran it. Every green anyone reported was hand-run, by whoever remembered.
 #
@@ -21,14 +21,14 @@ name: Detectors
 # (dashboard-drift-check, loop-stall-check) reads gitignored Tier-3 sprint
 # feeds, tmux, and ~/.bmad-loops. None of that exists on a runner. Those
 # detectors observe what the factory DID, and the factory has no durable
-# observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
+# observation plane yet. Their absence
 # here is that gap, surfacing as a deployment constraint.
 #
 # ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH FOUR SCOPED
 # EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
 # (1) Story 12.2, pyforge-mason, 2026-08-27: `cfe_rebuild_guard_check`. The
 # CFE-rebuild campaign's re-scope gate named CI enforcement as pre-condition (a)
-# for continuing to slice 2, and SPEC.md's CAP-3 promises a detector that
+# for continuing to slice 2, and its CAP-3 promises a detector that
 # "fails CI". (2) Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16): Doctor's
 # durability verdict on Marshal's row — `ledger-regression`. Charter §6 makes
 # Doctor the judge of Marshal so Marshal never grades itself, and §5 assumes
@@ -60,12 +60,12 @@ name: Detectors
 # block a merge.
 #
 # State that plainly rather than letting the green tick imply more than it means:
-# this is FAST FEEDBACK, not a gate. archive/docs/dreams/fidelity-enforcement.md holds
-# that "a contract that nothing can fail against is a plan", and by its own test
+# this is FAST FEEDBACK, not a gate. "A contract that nothing can fail against is
+# a plan", and by that test
 # an advisory check is the weaker thing. It is still a large step up from what
 # preceded it — nothing ran these at all, and PR #170 merged a real
 # spec_surface_check break unnoticed — but it is deliberately short of a gate,
-# and the Dream records that as an open decision rather than a settled one.
+# and that is an open decision rather than a settled one.
 #
 # To make it gate later: delete the `|| true`, drop the annotation plumbing, and
 # let the runner's exit code stand (0 pass · 1 findings · 2 could-not-run — 2
@@ -93,7 +93,7 @@ env:
 jobs:
   # tests/scripts is the detectors' own test suite (scripts/detectors.py's
   # Doctor-registry integration, the spec-surface / deferred-work / mirror /
-  # bmad-switch scripts). Until 2026-09-05 no workflow ran it and 24 stale
+  # hook scripts). Until 2026-09-05 no workflow ran it and 24 stale
   # tests had rotted on main unnoticed. It runs in the `pyforge-ci` env the
   # `pyforge-doctor-scripts-test` task was written for, which is stdlib-only
   # (steward Story 103.3; the definition is the comment above `pyforge-ci = …`

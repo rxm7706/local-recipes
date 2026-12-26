@@ -543,7 +543,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert CONTENT_SKILL_MD in customize
     assert "pyforge herald" in customize
     assert MCP_PATH in customize
-    assert "bmad-build" not in customize
 
 
 _DJANGO_HERALD_PREFIX = "src/shared/packages/django-herald/"

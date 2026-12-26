@@ -2438,7 +2438,7 @@ def test_commit_paths_onto_remote_tip_does_not_touch_operator_checkout(vcs, repo
     dirty.write_text("uncommitted\n", encoding="utf-8")
     before_head = _git(repo, "rev-parse", "HEAD").stdout.strip()
     before_branch = _git(repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
-    rel = "_bmad-output/projects/acme/planning-artifacts/sprint-status-ledger.yaml"
+    rel = "_bmad-output/projects/acme/deferred-work-ledger.md"
     sha = vcs.commit_paths_onto_remote_tip(
         repo,
         remote=VcsRef("origin"),
@@ -2631,29 +2631,29 @@ def test_a_publish_with_a_reason_but_no_env_utility_runs_the_preflight(vcs, repo
     "bad_path",
     [
         "src/pyforge/marshal/cli/land.py",
-        "_bmad-output/projects/acme/implementation-artifacts/sprint-status.yaml",
-        "_bmad-output/projects/acme/planning-artifacts/../../../../escape.txt",
-        "_bmad-output/projects/acme/planning-artifacts/./sprint-status-ledger.yaml",
-        "_bmad-output/projects//planning-artifacts/sprint-status-ledger.yaml",
-        "_bmad-output/projects/acme/planning-artifacts/",
-        "_bmad-output/projects/acme/planning-artifacts",
-        "/etc/planning-artifacts/x.yaml",
-        "_bmad-output\\projects\\acme\\planning-artifacts\\x.yaml",
-        "_bmad-output/projects/acme/planning-artifacts/tab\tname.yaml",
-        "_bmad-output/projects/acme/planning-artifacts/line\nbreak.yaml",
-        "_bmad-output/projects/acme/planning-artifacts/.git/config",
-        # Marshal Story 139.6: the pre-move place is no longer admitted.
-        "_bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml",
-        "_bmad-output/projects/acme/planning-artifacts/deferred-work-ledger.md",
+        "_bmad-output/projects/acme/implementation-artifacts/run.json",
+        "_bmad-output/projects/acme/specs/../../../../escape.txt",
+        "_bmad-output/projects/acme/specs/./deferred-work-ledger.md",
+        "_bmad-output/projects//deferred-work-ledger.md",
+        "_bmad-output/projects/acme/specs/",
+        "_bmad-output/projects/acme/specs",
+        "/etc/specs/x.yaml",
+        "_bmad-output\\projects\\acme\\specs\\x.yaml",
+        "_bmad-output/projects/acme/specs/tab\tname.yaml",
+        "_bmad-output/projects/acme/specs/line\nbreak.yaml",
+        "_bmad-output/projects/acme/specs/.git/config",
+        # Marshal Story 139.6: a station's files are in its initiative folder.
+        "_bmad-output/projects/pyforge-marshal/deferred-work-ledger.md",
+        "_bmad-output/projects/acme/deferred-work-ledger.md",
         f"{_INITIATIVE_REL}/../escape.txt",
         f"{_INITIATIVE_REL}/.git/config",
         "",
     ],
 )
-def test_a_reason_refuses_a_written_path_outside_planning_artifacts_before_any_fetch_or_write(
+def test_a_reason_refuses_a_written_path_outside_the_planning_store_before_any_fetch_or_write(
     vcs, repo, remote, monkeypatch, bad_path
 ):
-    """AC 2 / I/O matrix 'path outside planning-artifacts': refused before any fetch, write or push
+    """AC 2 / I/O matrix 'path outside the planning store': refused before any fetch, write or push
     -- a `../` path would otherwise be written before the post-commit check ever saw it."""
     _publish_setup(repo, remote)
     _skip_log, seen_log = _install_pre_push_hook(repo, sleeps=False)
@@ -2823,7 +2823,7 @@ def test_a_reason_is_one_line_however_the_caller_wrote_it(vcs, repo, remote):
 @pytest.mark.parametrize(
     ("rel", "expected"),
     [
-        # Marshal Story 139.6: a station's initiative folder is the one place; the pre-move place is refused.
+        # Marshal Story 139.6: a station's initiative folder is the one place.
         (f"{_INITIATIVE_REL}/deferred-work-ledger.md", True),
         (
             f"{planning_store.initiative_dir(Path('.'), 'steward').as_posix()}/tickets/epic-x/tickets/story-y-plan.md",
@@ -2833,21 +2833,21 @@ def test_a_reason_is_one_line_however_the_caller_wrote_it(vcs, repo, remote):
         (f"{_INITIATIVE_REL}/./x.md", False),
         # The guild initiative is no station's: a landing never writes there.
         (f"{planning_store.initiative_dir(Path('.'), 'guild').as_posix()}/x.md", False),
-        ("_bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml", False),
-        ("_bmad-output/projects/acme/planning-artifacts/specs/spec-1-1.md", False),
-        ("_bmad-output/projects/acme/planning-artifacts/deferred-work-ledger.md", False),
-        ("_bmad-output/projects/acme/planning-artifacts", False),
-        ("_bmad-output/projects/acme/planning-artifacts/", False),
+        ("_bmad-output/projects/pyforge-marshal/deferred-work-ledger.md", False),
+        ("_bmad-output/projects/acme/specs/spec-1-1.md", False),
+        ("_bmad-output/projects/acme/deferred-work-ledger.md", False),
+        ("_bmad-output/projects/acme/specs", False),
+        ("_bmad-output/projects/acme/specs/", False),
         ("_bmad-output/projects/acme/implementation-artifacts/x.md", False),
-        ("_bmad-output/projects/../planning-artifacts/x.md", False),
-        ("_bmad-output/projects/./planning-artifacts/x.md", False),
-        ("_bmad-output/planning-artifacts/x.md", False),
-        ("_bmad-output/projects/acme/planning-artifacts/../x.md", False),
-        ("./_bmad-output/projects/acme/planning-artifacts/x.md", False),
-        ("/_bmad-output/projects/acme/planning-artifacts/x.md", False),
-        ("_bmad-output/projects/acme/planning-artifacts/x.md\x00", False),
-        ("_bmad-output/projects/acme/planning-artifacts/.GIT/x", False),
-        ("src/planning-artifacts/x.md", False),
+        ("_bmad-output/projects/../specs/x.md", False),
+        ("_bmad-output/projects/./specs/x.md", False),
+        ("_bmad-output/specs/x.md", False),
+        ("_bmad-output/projects/acme/specs/../x.md", False),
+        ("./_bmad-output/projects/acme/specs/x.md", False),
+        ("/_bmad-output/projects/acme/specs/x.md", False),
+        ("_bmad-output/projects/acme/specs/x.md\x00", False),
+        ("_bmad-output/projects/acme/specs/.GIT/x", False),
+        ("src/specs/x.md", False),
         ("", False),
     ],
 )

@@ -1,8 +1,7 @@
-"""Marshal Story 139.17 (MARSHL-CAP-201): this checkout's seeded regions and seed state after the move.
+"""Marshal Story 139.17 (MARSHL-CAP-201): this checkout's seeded regions and seed state.
 
 After ``marshal seed update`` the ``model-ignores`` region of ``.gitignore`` and the ``model-badge`` region of
-``README.md`` equal their packaged templates, and ``.marshal/seed-state.yml`` records no artifact the manifest retired
-(the switch launcher's record goes with the launcher). The state's skips stay as they were, so the five instruction
+``README.md`` equal their packaged templates, and ``.marshal/seed-state.yml`` records no artifact the manifest does not declare. The state's skips stay as they were, so the five instruction
 files and ``_bmad-output/PROJECTS.md`` they name stay outside the tool's writes.
 
 Marked ``live_tree``: it reads this checkout's ``.gitignore``, ``README.md`` and seed state.
@@ -25,7 +24,7 @@ pytestmark = pytest.mark.live_tree
 
 REPO_ROOT = Path(__file__).resolve().parents[6]
 
-# The skips the state recorded at adoption (Story 86.2) and still records: the move changes none of them.
+# The skips the state records (Story 86.2).
 _RECORDED_SKIPS = (
     ".cursor/rules/specs.mdc",
     ".github/copilot-instructions.md",
@@ -34,7 +33,6 @@ _RECORDED_SKIPS = (
     "GEMINI.md",
     "_bmad-output/PROJECTS.md",
     "_bmad-output/implementation-artifacts",
-    "_bmad-output/planning-artifacts",
     "docs/specs/",
 )
 

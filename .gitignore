@@ -1,4 +1,4 @@
-# marshal-seed:begin region=model-ignores model-version=1.0.0 sha=4d1c8fdb
+# marshal-seed:begin region=model-ignores model-version=1.0.0 sha=ae3e0959
 # BMAD: personal config (user-scoped) and per-developer artifacts.
 # Note: the planning store (`_bmad-output/program-*/`, `_bmad-output/initiative-*/`,
 # `_bmad-output/backlog/`) is committed team work.
@@ -11,11 +11,7 @@ _bmad-output/projects/*/implementation-artifacts/
 # No trailing slash = matches the symlink too.
 _bmad-output/projects/*/implementation-artifacts
 
-# A parked loop home keeps what `marshal init` wrote before the move to BMAD v7:
-# the active-project marker and the two root artifact links. Nothing reads them
-# after the move; they stay ignored so such a home stays clean.
-_bmad/custom/.active-project
-_bmad-output/planning-artifacts
+# The top-level link `marshal init` writes into a loop home.
 _bmad-output/implementation-artifacts
 # Personal per-project config.
 _bmad-output/projects/*/.bmad-config.user.toml
@@ -29,7 +25,7 @@ _bmad-output/projects/*/.bmad-config.user.toml
 # repo permanently dirty -- the same failure the symlink rule above prevents.
 .bmad-loop/policy.toml
 # Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
-# wire-compression bmad-loop profile overlay `factory spin` writes per
+# wire-compression bmad-loop profile overlay `factory loop` writes per
 # adapter when the `wire` layer is on. Untracked and not ignored, it makes
 # `bmad-loop run` refuse the loop home with "git worktree is not clean" --
 # the same failure shape `.bmad-loop/policy.toml` above already exists to
@@ -47,7 +43,6 @@ _bmad-output/projects/*/.bmad-config.user.toml
 # `.marshal/` directory: `.marshal/seed-state.yml` is git-tracked (AD-52).
 .marshal/plan.json
 # marshal-seed:end region=model-ignores
-django-kedro-src/
 pypi_source_distribution/
 pypi_built_distribution/
 output/
@@ -822,25 +817,11 @@ data.locks/
 # the skills, the per-machine output SKF's own pipelines read after an export. Never tracked.
 .agents/skills/export-skill-result-*.json
 
-# pyforge-marshal: advisory-lock sidecar files (Story 4.9, AD-42) --
-# `marshal deploy promote`'s FsPort.acquire_advisory_lock creates
-# `planning-artifacts/specs.lock` to serialize concurrent promotions;
-# release_advisory_lock best-effort removes it, but a crashed holder can
-# leave it behind (harmless -- its mere existence never blocks a later
-# acquire, only a live flock hold does), so it's ignored rather than
-# tracked either way. `deploy promote` still locks that v6 folder.
-_bmad-output/projects/*/planning-artifacts/specs.lock
-# Story 136.7 (AD-42): every other marshal lock's sidecar; release removes each, so only a crashed holder leaves one.
-# After the move to BMAD v7 the one left is beside an initiative's deferral ledger in the planning store, the store's
-# only untracked file besides the migration backup below (steward Story 165.8, STEWRD-CAP-194).
+# pyforge-marshal: the advisory-lock sidecar beside an initiative's deferral ledger (Stories 4.9 and 136.7, AD-42).
+# Release removes it, so only a crashed holder leaves one; its mere existence blocks no later acquire (steward Story
+# 165.8, STEWRD-CAP-194).
 _bmad-output/program-pyforge/tickets/initiative-*/deferred-work-ledger.md.lock
 /.marshal-kit.lock
-
-# The BMAD v6-to-v7 migration's backup of `_bmad/` and the output folder
-# (`migrate_v6.py --clean`, the method migration): never committed, and it
-# writes its own `.gitignore` holding `*`; named here too so a copy without
-# that file stays out (steward Story 165.8, STEWRD-CAP-194).
-/.v6-v7-migration-backup-*/
 
 # spec_surface_check.py --write-baseline (Story 12.5, DW-13-5-2/-3): the
 # advisory-flock sidecar (deliberately never unlinked) and the atomic-replace
@@ -857,7 +838,7 @@ _bmad/config.user.toml
 # Junie: personal config (user-scoped) and per-developer artifacts.
 .junie/
 
-# kedro-viz session store / stats (prototypes/cf-atlas-kedro-viz; build/ is
+# kedro-viz session store / stats (prototypes/conda-forge-atlas-kedro-viz; build/ is
 # already covered by the global build/ rule above)
 .viz/
 # `bmad-loop clean`'s default (non---hard) sweep archives concluded runs here
@@ -894,9 +875,9 @@ claude_hash.txt
 # tracked (same precedent as .bmad-loop/policy.toml above).
 .bmad-loop/skill-projection.json
 # Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
-# wire-compression bmad-loop profile overlay `factory spin` writes per
+# wire-compression bmad-loop profile overlay `factory loop` writes per
 # adapter when the `wire` layer is on
-# (adapters/harness_bmadloop.py::write_spin_wire_profile_overlay). Live gap
+# (adapters/harness_bmadloop.py::write_loop_wire_profile_overlay). Live gap
 # found 2026-09-10: untracked and not ignored, it made `bmad-loop run`
 # refuse pyforge-marshal's own loop home with "git worktree is not clean" --
 # the same failure shape `.bmad-loop/policy.toml` above already exists to
@@ -1036,11 +1017,6 @@ _bmad-output/projects/*/_root-fallback-fork-*/
 .steward/preflight/
 .steward/estate-verify/
 .steward/workspace-archive/
-# The machine-local baseline the retired steward `deck-drift` duty wrote
-# (Story 59.4; retired with the Design bridge by Story 152.1). Nothing writes
-# or reads it now; a machine that ran the duty may still hold one, so it
-# stays ignored until its owner deletes it -- host-scratch, not repo content.
-.steward/deck-integrity-baseline.json
 .steward/ci-vars.json
 .steward/ci-status.json
 
@@ -1091,15 +1067,15 @@ docs/dashboard/vizro/
 # the Vizro export's staging and swap-aside siblings (.vizro-*, .vizro-old-*), left only by a killed run
 docs/dashboard/.vizro-*/
 
-# Story 43.7 retired docsite/: a checkout that merged the deletion keeps its ignored leftovers (__pycache__/, the
-# old build inputs under docsite/content/), which stay out of sight here instead of showing as untracked files.
+# No tracked file lives under docsite/. What an older checkout still holds there (__pycache__/, build inputs)
+# stays out of sight in place of showing as untracked files.
 /docsite/
 
 # Story 42.1: the fleet board's build input, written by a Guild step of steward's Pages workflow
 # (docs-site/src/lib/status.ts reads it); a fixture lives under pyforge-herald's tests/fixtures/.
 # Story 43.6 (CAP-61): the changes page's and the runs page's build inputs, written by Guild steps
 # of steward's Pages workflow (absent is a normal build; docs-site/src/lib/agent-surface.ts).
-# Story 43.7 moved all four beside the generator's committed content (docs-site/src/content/).
+# All four sit beside the generator's committed content (docs-site/src/content/).
 docs-site/src/content/fleet-status.json
 docs-site/src/content/changes.json
 docs-site/src/content/marshal-status.json

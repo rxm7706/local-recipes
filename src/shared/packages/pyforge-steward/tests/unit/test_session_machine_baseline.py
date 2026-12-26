@@ -148,7 +148,7 @@ def test_the_dirty_machine_is_reported_by_name_under_its_rows_in_text(
     for row in _THREE:
         assert any(line.startswith(f"  WARN {row}: ") for line in lines), row
     assert "       - Antigravity ~/.gemini/antigravity-cli/settings.json: command(git push origin main)" in out
-    assert 'Bash(pkill -f "tail -f")' in out and "Bash(scripts/bmad-switch pyforge-herald *)" in out
+    assert 'Bash(pkill -f "tail -f")' in out and "Bash(scripts/shared-launcher pyforge-herald *)" in out
     assert "       - folder trust (Claude Code): this checkout is not trusted" in out
     assert "operator step: start Claude Code here and accept its trust prompt" in out
     assert "       - attribution (Claude Code): the harness adds its own commit and pull-request attribution" in out

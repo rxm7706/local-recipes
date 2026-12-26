@@ -38,7 +38,6 @@ LENS_SKILL = "bmad-tea-test-review"
 DEPARTED_COMMANDS = frozenset(
     {
         "bmad-builder-install",
-        "bmad-cis-install",
         "bmad-dashboard-install",
         "bmad-labs-skills-install",
         "bmad-manticore-install",

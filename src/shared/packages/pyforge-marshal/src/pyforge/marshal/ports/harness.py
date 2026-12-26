@@ -26,9 +26,6 @@ second independent notion of any of these facts):
   (``bmad_loop.adapters.profile.get_profile``, packaged TOML overlaid by the
   project's own ``.bmad-loop/profiles/*.toml``). Raise ``HarnessError`` for
   an unknown adapter name or an unimportable ``bmad_loop``.
-- ``story_feed_error`` -- ``None`` when ``project``'s configured
-  ``sprint-status.yaml`` resolves and parses, else the harness's own error
-  text (never raises -- the message text IS the return value FR-52 needs).
 
 Beyond the Code Map's plain enumeration (``binary_present``,
 ``harness_version``, ``multiplexer_backend_available``,
@@ -42,7 +39,7 @@ PATH check with no adapter-specific branching -- so resolving the binary
 NAME needs its own seam, symmetric with ``adapter_seed_files``/
 ``adapter_first_run_note``.
 
-Story 3.3 (``marshal factory spin``/``attach``, FR-9/FR-17, AD-3/AD-22/
+Story 3.3 (``marshal factory loop``/``attach``, FR-9/FR-17, AD-3/AD-22/
 AD-25/AD-38) adds four more methods -- the first ones that actually LAUNCH
 the harness rather than merely probing it:
 
@@ -62,7 +59,7 @@ the harness rather than merely probing it:
   misreport a real read failure as "zero non-empty records" -- AD-8) for
   any failure a caller reaches it despite that gate (a TOCTOU window, or a
   caller that skips the gate).
-- ``spin`` -- the ONE detached-launch primitive (AD-3, AD-22): builds
+- ``launch_loop`` -- the ONE detached-launch primitive (AD-3, AD-22): builds
   ``["bmad-loop", "run"]`` plus ``--epic``/``--story``/``--max-stories``
   when given, launches it detached (new session, ``stdin`` closed, both
   streams redirected to ``log_path``), and returns immediately without
@@ -79,9 +76,9 @@ the harness rather than merely probing it:
   for a signal-killed child (the shell's ``128 + N`` convention -- a raw
   negative ``returncode`` would be OS-truncated by ``sys.exit``). Callers
   that surface it to a shell project it further through
-  ``core.verdict.relay_exit_code``; see ``cli/spin.py``.
+  ``core.verdict.relay_exit_code``; see ``cli/loop_run.py``.
   Raises ``HarnessError`` only when the process could not be LAUNCHED at
-  all -- the SAME split ``spin`` uses, deliberately distinct from every
+  all -- the SAME split ``launch_loop`` uses, deliberately distinct from every
   OTHER method on this Protocol, which never raises for anything but an
   unimportable ``bmad_loop`` or a resolution failure (see
   ``ports/process.py::ProcessPort.run``'s identical convention, which this
@@ -92,12 +89,12 @@ the harness rather than merely probing it:
   the spec's own Always bullet requires ``--foreground`` to call "a
   synchronous, stdio-inheriting HarnessPort path INSTEAD OF the detached
   one" (explicitly two distinct paths) and "relay its exit code" --
-  language ``spin``'s own always-detached, always-``SpinResult``-returning
+  language ``launch_loop``'s own always-detached, always-``LoopLaunchResult``-returning
   contract cannot satisfy no matter how it is called. Mirrors ``attach``'s
   shape exactly (inherits stdio, blocks, returns the real exit code, raises
   ``HarnessError`` only on a launch failure) but drives ``bmad-loop run``
   instead of ``bmad-loop attach``, with the SAME ``--epic``/``--story``/
-  ``--max-stories`` selector flags ``spin`` accepts. AD-3 requires every
+  ``--max-stories`` selector flags ``launch_loop`` accepts. AD-3 requires every
   invocation of ``bmad-loop run`` -- detached or foreground alike -- to
   funnel through this one module; a second, CLI-side subprocess call would
   violate that as surely as skipping the seam entirely.
@@ -148,9 +145,8 @@ different bmad-loop-owned artifact:
   intent-contract literally could not satisfy without it: resolving an
   escalation's resolution marker requires calling
   ``bmad_loop.resolve.resolution_path``, and AD-3 confines every
-  ``bmad_loop`` import to this one module, so ``cli/spin.py``'s own
-  ``marshal factory resume`` cannot make that call directly (a genuine
-  intent-contract inaccuracy -- see the spec's own Spec Change Log). Never
+  ``bmad_loop`` import to this one module, so ``cli/loop_run.py``'s own
+  ``run_resume`` cannot make that call directly. Never
   raises: an unimportable ``bmad_loop`` or any failure resolving/probing
   the path degrades to ``None``, the same "no marker recorded" shape a
   genuinely absent one produces.
@@ -212,12 +208,12 @@ HarnessRunTerminalVerdict = Literal["terminal", "non_terminal", "unknown"]
 
 
 @dataclass(frozen=True)
-class SpinResult:
-    """The result of a detached ``HarnessPort.spin`` launch (Story 3.3,
+class LoopLaunchResult:
+    """The result of a detached ``HarnessPort.launch_loop`` launch (Story 3.3,
     AD-25): mirrors ``ports/process.py``'s ``ProcessResult`` -- a plain,
     frozen value type carrying only facts the caller could not have known in
     advance. ``pid`` is the spawned process's OS process id (always known --
-    a constructed ``SpinResult`` always represents a launch that actually
+    a constructed ``LoopLaunchResult`` always represents a launch that actually
     started; a launch that could not start raises ``HarnessError`` instead
     and never produces one). ``harness_run_id`` is the harness's own
     self-minted run identifier, recovered from its redirected log within a
@@ -258,7 +254,7 @@ class LayerSavings:
 class UsageSnapshot:
     """One tick's worth of adapter-reported usage (Story 3.6, AD-9/AD-32) --
     a plain, frozen value type ``HarnessPort.usage_snapshot`` returns,
-    mirroring ``SpinResult``'s own "facts the caller could not have known in
+    mirroring ``LoopLaunchResult``'s own "facts the caller could not have known in
     advance" convention. ``story_key`` is the sole ``StoryTask`` with
     ``not task.terminal`` in bmad-loop's own ``state.json``, or ``None``
     when zero or more than one such task exists (the run is between
@@ -276,8 +272,7 @@ class UsageSnapshot:
     its own freshness via ``SessionObserverPort.mtime`` -- never a freshness
     notion this dataclass carries itself.
 
-    Corrected (review finding): the wording here used to claim Story 3.6's
-    staleness gate consumes this field. It does not -- ``supervisor/
+    Story 3.6's staleness gate does not consume this field: ``supervisor/
     __main__.py`` recomputes the same path from ``home``/``harness_run_id``,
     because it must stat the sample even on a tick where ``usage_snapshot``
     returned ``None`` and there is no snapshot to read a path off. The two
@@ -606,7 +601,7 @@ class HarnessPort(Protocol):
         ...
 
     def story_feed_error(self, project: Path) -> str | None:
-        """``None`` if ``project``'s configured ``sprint-status.yaml``
+        """``None`` if ``project``'s configured story feed
         resolves and parses; otherwise the harness's own error text (a
         missing config, a missing feed file, or invalid YAML/shape). Never
         raises."""
@@ -623,34 +618,30 @@ class HarnessPort(Protocol):
         gate."""
         ...
 
-    def ledger_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
-        """Every ``(raw_key, raw_status)`` pair in the ``development_status``
-        map of the sprint-status-shaped YAML file at ``path`` (Story 5.4,
-        FR-39/FR-40), in file order -- bmad_loop's own
-        ``SprintStatus.stories[*].(key, status)``, reusing the SAME
-        ``bmad_loop.sprintstatus.load`` parser ``story_feed_keys``/
-        ``story_feed_error`` already import.
-
-        Unlike those two methods, ``path`` is an EXPLICIT file path, never
-        resolved via ``bmad_loop.bmadconfig.load_paths(project)``: the
-        caller (``marshal status --reconcile-ledger``) reads the TRACKED
-        ``sprint-status-ledger.yaml`` twin at its own fixed, conventional
-        location (``_bmad-output/projects/<slug>/planning-artifacts/
-        sprint-status-ledger.yaml``), never a loop home's own configured
-        Tier-3 feed -- there is no ``project`` directory to resolve a
-        config from. Returns each story's RAW key/status verbatim (never
-        Marshal's own normalized ``StoryKey`` -- that conversion belongs to
-        ``core.identity.normalize``, per AD-3/AD-4's layering: this
-        Protocol lives in ``ports/``, which never imports ``core``, and
-        must not duplicate that conversion here either).
-
-        Raises ``HarnessError`` for any read/parse failure (a missing file,
-        invalid YAML, or a document with no ``development_status`` map) --
-        mirrors ``story_feed_keys``'s own "no silent empty" convention;
-        never returns ``()`` to mean "could not be read"."""
+    def story_feed_path(self, project: Path, implementation_artifacts: Path) -> Path:
+        """The file ``bmad-loop run`` reads its story feed from in a project whose
+        ``implementation_artifacts`` folder is the one given, as ``bmad_loop``
+        itself names it. Raises ``HarnessError`` for an unimportable
+        ``bmad_loop``."""
         ...
 
-    def spin(
+    def feed_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
+        """Every ``(raw_key, raw_status)`` pair of the story feed at ``path``,
+        in file order -- bmad_loop's own ``SprintStatus.stories[*].(key,
+        status)``, through the SAME ``bmad_loop.sprintstatus.load`` parser
+        ``story_feed_keys``/``story_feed_error`` use. Unlike those two methods,
+        ``path`` is an EXPLICIT file path (``story_feed_path`` names it), never
+        resolved from a project's BMAD config. Returns each story's RAW
+        key/status verbatim (never Marshal's own normalized ``StoryKey`` --
+        that conversion belongs to ``core.identity.normalize``, per AD-3/AD-4's
+        layering).
+
+        Raises ``HarnessError`` for any read/parse failure (a missing file,
+        invalid YAML, or a document with no story map) -- never returns ``()``
+        to mean "could not be read"."""
+        ...
+
+    def launch_loop(
         self,
         project: Path,
         *,
@@ -658,13 +649,13 @@ class HarnessPort(Protocol):
         story: str | None,
         max_count: int | None,
         log_path: Path,
-    ) -> SpinResult:
+    ) -> LoopLaunchResult:
         """Detach-launch ``bmad-loop run`` against ``project`` (``--epic``/
         ``--story``/``--max-stories`` appended when given), redirecting both
         streams to ``log_path`` and closing stdin -- new session, never
         waited on, returns as soon as the process starts. Makes a bounded,
         best-effort attempt to recover the harness's own self-minted run id
-        from ``log_path`` before returning; ``SpinResult.harness_run_id`` is
+        from ``log_path`` before returning; ``LoopLaunchResult.harness_run_id`` is
         ``None`` if that window elapses first. Raises ``HarnessError`` when
         the process could not be LAUNCHED at all (missing binary, a
         launch-time ``OSError``) and when it was spawned but exited before
@@ -690,9 +681,9 @@ class HarnessPort(Protocol):
         max_count: int | None,
     ) -> int:
         """Run ``bmad-loop run`` against ``project`` (the SAME selector flags
-        ``spin`` accepts) synchronously, inheriting this process's own stdio,
+        ``launch_loop`` accepts) synchronously, inheriting this process's own stdio,
         and return its exit code once it exits -- the ``--foreground``
-        counterpart to ``spin``'s always-detached launch. Raises
+        counterpart to ``launch_loop``'s always-detached launch. Raises
         ``HarnessError`` only when the process could not be LAUNCHED at
         all."""
         ...
@@ -701,7 +692,7 @@ class HarnessPort(Protocol):
         """The idle ladder's ``stop-and-retry`` first half (Story 3.5,
         AD-9/AD-20): synchronously run ``bmad-loop stop <run_id>`` against
         ``project`` (``run_id`` is the HARNESS's own self-minted run id --
-        ``SpinResult.harness_run_id``/the run-launch outcome entry's field of
+        ``LoopLaunchResult.harness_run_id``/the run-launch outcome entry's field of
         the same name -- never Marshal's own journal ``run_id``). Confirmed
         live as the intended hard-stop primitive against an unresponsive
         engine: it SIGTERMs then force-kills the engine and tears down its
@@ -713,7 +704,7 @@ class HarnessPort(Protocol):
         ordinary answer" split every other method on this Protocol not
         documented to raise for it uses. Raises ``HarnessError`` only when
         the process could not be LAUNCHED (or run to completion) at all,
-        mirroring ``spin``'s own convention."""
+        mirroring ``launch_loop``'s own convention."""
         ...
 
     def resume(self, project: Path, run_id: str, *, log_path: Path) -> int:
@@ -721,7 +712,7 @@ class HarnessPort(Protocol):
         AD-9/AD-20): detach-launch ``bmad-loop resume <run_id>`` against
         ``project`` (the SAME ``run_id`` ``stop`` was given), redirecting
         both streams to ``log_path`` and closing stdin -- new session, never
-        waited on, mirroring ``spin``'s own detached-launch recipe exactly
+        waited on, mirroring ``launch_loop``'s own detached-launch recipe exactly
         (this is a resumed engine run, which the installed 0.9.0
         ``_resume_paused_run`` drives exactly like a fresh ``bmad-loop run``
         -- synchronous and unbounded in the child, so it must never be
@@ -729,14 +720,14 @@ class HarnessPort(Protocol):
         primitive: it re-derives the run's state from ``run_id`` alone and
         self-clears any stale tmux session left behind by ``stop``, so it
         needs no other input from this call. ``log_path`` is APPENDED to,
-        never truncated (review finding): unlike ``spin``'s own brand-new
+        never truncated (review finding): unlike ``launch_loop``'s own brand-new
         log, the file this method is given is the WEDGED run's existing
         ``harness.log``, whose accumulated content is the only evidence of
         why the run stopped producing output -- and a one-line boundary
         marker is written ahead of the resumed child's own output (review
         finding), so the two attempts' streams are separable rather than
         byte-concatenated. Returns the newly spawned process's pid. Raises ``HarnessError`` only when the process could
-        not be LAUNCHED at all -- the SAME split ``spin``/``attach``/
+        not be LAUNCHED at all -- the SAME split ``launch_loop``/``attach``/
         ``run_foreground`` share."""
         ...
 
@@ -837,7 +828,7 @@ class HarnessPort(Protocol):
         """Drive ONE bounded ``bmad-loop run --story <story> --max-stories
         1`` attempt against ``adapter_name`` inside ``project`` (Story 6.5,
         FR-44/AD-37) -- redirecting both streams to ``log_path`` (mirrors
-        ``spin``'s own log-redirection recipe) and bounded by ``timeout_s``
+        ``launch_loop``'s own log-redirection recipe) and bounded by ``timeout_s``
         (there is no supervisor watching this unattended, ephemeral run).
         Raises ``HarnessError`` for an unknown ``adapter_name`` or an
         unimportable ``bmad_loop`` -- the SAME contract ``adapter_probe``/

@@ -104,8 +104,7 @@ def spec_fingerprint(repo_root: Path, slug: str, story: str) -> str:
     """Glob/read-free spec presence fingerprint for one story.
 
     Marshal Story 139.28: on the ticket tree a ticket is fingerprinted by its story file and its plan (each
-    ``_file_stamp``), so an edit of either changes it; the tracked v6 story spec is read only on a checkout whose
-    initiative holds no breakdown, and a story no ticket answers stays ``spec:missing``."""
+    ``_file_stamp``), so an edit of either changes it; a project with no ticket breakdown has its story file, and a story no ticket answers stays ``spec:missing``."""
     if dispatch_core.ticket_initiative(repo_root, slug) is not None:
         row = dispatch_core.ticket_row(repo_root, slug, story)
         if row is None:

@@ -51,7 +51,7 @@ Ownership decisions recorded:
   cycle-free leaf ``models.py``, so ``interfaces.py`` can import this
   module normally at module top with zero lazy-import ceremony.
 * The ``dep001-block-confidence`` key is TOML-only by design — no CLI flag
-  exists for it (epics.md's AC spells CLI flags for exactly ``--fail-on``/
+  exists for it (the Story's AC spells CLI flags for exactly ``--fail-on``/
   ``--fail-under-coverage``); ``ConfigLoader.load`` has no
   ``cli_dep001_block_confidence`` parameter to match.
 * ``waiver-default-expiry-days`` (Story 3.2, FR24) is likewise TOML-only —
@@ -60,7 +60,7 @@ Ownership decisions recorded:
   waiver's default expiry window.
 * ``fail-on-kev`` (Story 6.4, FR36/FR18's default-gate role) is likewise
   TOML-only, no CLI flag — same treatment as ``dep001-block-confidence``
-  (epics.md's retired-flag-family note: only ``--fail-on``/
+  (the epics' retired-flag-family note: only ``--fail-on``/
   ``--fail-under-coverage`` ever get a CLI flag). Defaults ``true``: a
   CISA-KEV-listed advisory blocks by default, matching every other v1
   default-on gate. ``interfaces.DefaultPolicy.evaluate`` threads
@@ -70,7 +70,7 @@ Ownership decisions recorded:
 * ``allow-licenses``/``deny-licenses`` (Story 6.2, FR-33's v1 gate-activation
   rule) DO get CLI flags (``--allow-licenses``/``--deny-licenses``) — unlike
   ``dep001-block-confidence``/``fail-on-kev`` above, these two ARE part of
-  epics.md's spelled-out v1 CLI surface. Both accept a comma-separated
+  the epics' spelled-out v1 CLI surface. Both accept a comma-separated
   string OR a TOML list of strings (``_coerce_allow_licenses``/
   ``_coerce_deny_licenses``); CLI wins over either TOML file, same
   last-applied precedence as ``fail-on``/``fail-under-coverage``.
@@ -87,7 +87,7 @@ Ownership decisions recorded:
   single writer of the two-mode semantics; the rung only reads).
 * ``--max-lag``/``--require-lts``/``--fail-on-eol`` (Story 6.3, FR-35's v1
   gate-activation rule) mirror ``--allow-licenses``/``--deny-licenses``'s
-  treatment exactly: all three ARE part of epics.md's spelled-out v1 CLI
+  treatment exactly: all three ARE part of the epics' spelled-out v1 CLI
   surface, all three CLI-override either TOML file (same last-applied
   precedence). ``max_lag`` goes through ``_max_lag_type`` at the argparse
   layer (mirrors ``cli._coverage_floor``'s ``type=`` callback — a malformed

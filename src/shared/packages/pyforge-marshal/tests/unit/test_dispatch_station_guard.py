@@ -11,7 +11,6 @@ from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL as _BV
 from pyforge.core.process import ProcessResult
 from pyforge.testing_kit import ticket_store as kit
 from pyforge.testing_kit.flags import flag_states, flagd_tree
-from scope_triangle import point_scope_triangle
 
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.cli.dispatch import (
@@ -424,7 +423,7 @@ def test_surface_overlap_refuses_second_dispatch(tmp_path: Path) -> None:
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
     live_spec = specs / "spec-22-1-live.md"
     live_spec.write_text(
@@ -575,7 +574,6 @@ def test_cross_station_dispatch_allowed_when_other_station_busy(
 
     import os
 
-    point_scope_triangle(tmp_path, free_slug)
     os.environ["BMAD_ACTIVE_PROJECT"] = free_slug
     args = argparse.Namespace(slug=free_slug, story=story, format="json")
     monkeypatch.chdir(tmp_path)
@@ -612,7 +610,6 @@ def test_a_stale_run_on_the_station_warns_mrs_disp_065_and_dispatch_proceeds(
         '---\ndifficulty: medium\nsurface: ["src/free/**"]\n---\n' + _BV,
         encoding="utf-8",
     )
-    point_scope_triangle(tmp_path, slug)
     monkeypatch.setenv("BMAD_ACTIVE_PROJECT", slug)
     monkeypatch.chdir(tmp_path)
 
@@ -796,7 +793,6 @@ def test_overlap_advisory_is_warn_and_dispatch_proceeds(tmp_path: Path, monkeypa
 
     import os
 
-    point_scope_triangle(tmp_path, slug_b)
     os.environ["BMAD_ACTIVE_PROJECT"] = slug_b
     args = argparse.Namespace(slug=slug_b, story=requested_story, format="json")
     monkeypatch.chdir(tmp_path)
@@ -984,7 +980,7 @@ def test_refused_story_with_open_pr_blocks_overlapping_dispatch(tmp_path: Path) 
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
 
     # Create spec for refused story
@@ -1043,7 +1039,7 @@ def test_held_for_review_story_with_open_pr_does_not_block_overlapping_dispatch(
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
 
     held_spec = specs / "spec-83-18-held.md"
@@ -1095,7 +1091,7 @@ def test_refused_story_with_closed_pr_allows_overlapping_dispatch(tmp_path: Path
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
 
     # Create spec for refused story
@@ -1160,7 +1156,7 @@ def test_refused_story_with_disjoint_surfaces_allows_dispatch(tmp_path: Path) ->
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
 
     # Create spec for refused story
@@ -1219,7 +1215,7 @@ def test_verification_refused_without_landing_does_not_block_overlapping_dispatc
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
     cand_spec = specs / "spec-82-8-candidate.md"
     cand_spec.write_text(
@@ -1284,7 +1280,7 @@ def test_serial_station_refused_landing_disjoint_does_not_mrs_disp_021(tmp_path:
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
     (specs / "spec-82-4-refused.md").write_text(
         '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
@@ -1333,7 +1329,7 @@ def test_two_refused_landing_open_pr_stories_do_not_hold_each_other(tmp_path: Pa
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
     shared_surface = '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV + _BV
     (specs / "spec-82-4-refused.md").write_text(shared_surface, encoding="utf-8")
@@ -1398,7 +1394,7 @@ class _TicketLiveVcs(FakeVcs):
 
 def _two_tickets(tmp_path: Path, candidate_surface: str) -> kit.BuiltStore:
     """Two kit-built tickets of one station: 7.1 declares ``_TICKET_SRC`` and 7.2 ``candidate_surface``, each in its
-    story file; no tracked v6 story spec exists."""
+    story file."""
     return kit.build_store(
         tmp_path,
         [
@@ -1443,7 +1439,7 @@ def _ticket_conflict(tmp_path: Path, candidate_surface: str):
 
 def test_a_ticket_whose_surface_overlaps_an_in_flight_ticket_is_refused_mrs_disp_034(tmp_path: Path) -> None:
     """Marshal Story 139.28 (DW-marshal-139-2-2): the in-flight ticket's surface is read from its story file, as the
-    launch reads the candidate's; the v6 story-spec glob found nothing for a ticket, so the guard never fired."""
+    launch reads the candidate's."""
     conflict = _ticket_conflict(tmp_path, _TICKET_CLI)
 
     assert conflict is not None

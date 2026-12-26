@@ -530,15 +530,15 @@ class Story:
     status: str
     flag_key: str
     exempt: str = ""  # the spec's ``flag-exempt:`` value, or ``""``
-    v6_key: str = ""  # the entry's ``v6_key`` (doctor Story 83.6), or ``""``
+    ledger_key: str = ""  # the entry's ledger key (doctor Story 83.6), or ``""``
 
 
 def story_key(rel: str) -> str:
-    """The story's key: its entry's ``v6_key`` (the ledger key before the move), else its file's name without
+    """The story's key: its entry's ledger key (``ledger_key``), else its file's name without
     ``.md`` and a ``spec-`` prefix (doctor Story 83.6)."""
     subject = flag_gate_check.subject_of(rel)
-    if subject is not None and subject.v6_key:
-        return subject.v6_key
+    if subject is not None and subject.ledger_key:
+        return subject.ledger_key
     return PurePosixPath(rel).name.removesuffix(".md").removeprefix("spec-")
 
 
@@ -768,7 +768,7 @@ def build_reports(root: Path) -> dict[str, str]:
                 status or UNKNOWN,
                 _flag_key(frontmatter),
                 _exempt_value(frontmatter),
-                getattr(flag_gate_check.subject_of(rel), "v6_key", ""),
+                getattr(flag_gate_check.subject_of(rel), "ledger_key", ""),
             )
         )
         for finding in flag_gate_check.judge_one(root, inputs, rel, env_default_targets=env_targets):

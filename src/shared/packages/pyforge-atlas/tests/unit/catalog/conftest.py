@@ -5,8 +5,7 @@ inputs (story Dev Notes "Domain-prefix rule": the chosen prefix->pipeline
 map is declared ONCE here so the checks are deterministic, not
 red-by-construction):
 
-- ``PREFIX_TO_PIPELINE``  — catalog-name prefix -> archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 5.2
-  pipeline.
+- ``PREFIX_TO_PIPELINE``  — catalog-name prefix -> pipeline.
 - ``EXPECTED_PIPELINE_COUNTS`` — per-pipeline entry counts (35 sources +
   38 outputs = 73 total; recorded in the A2 Dev Agent Record).
 - ``FLIP_LIST``           — the TTL-gated entries Story A3 flips to

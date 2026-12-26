@@ -10,10 +10,10 @@ from pyforge.marshal.core import planning_graph as planning
 
 class TestParseRecallOutput:
     def test_grounded_answer_with_citation(self):
-        parsed = planning.parse_recall_output("Epic 28 token economy goals.\n[source: epics.md:L42]\n")
+        parsed = planning.parse_recall_output("Epic 28 token economy goals.\n[source: epic-28.md:L42]\n")
         assert parsed.grounded is True
         assert parsed.text == "Epic 28 token economy goals."
-        assert parsed.citation == "epics.md:L42"
+        assert parsed.citation == "epic-28.md:L42"
 
     def test_explicit_miss(self):
         parsed = planning.parse_recall_output("no grounded answer found\n")
@@ -50,11 +50,11 @@ class TestResolveRetrievalMode:
 
 class TestWholesaleDocGuard:
     def test_epics_and_prd_are_wholesale(self):
-        assert planning.is_wholesale_planning_doc("_bmad-output/projects/x/planning-artifacts/epics.md")
-        assert planning.is_wholesale_planning_doc("_bmad-output/projects/x/planning-artifacts/PRD.md")
+        assert planning.is_wholesale_planning_doc("tickets/epic-token-economy/epic-token-economy.md")
+        assert planning.is_wholesale_planning_doc("planning/PRD.md")
 
     def test_architecture_is_not_wholesale(self):
-        assert not planning.is_wholesale_planning_doc("_bmad-output/projects/x/planning-artifacts/architecture.md")
+        assert not planning.is_wholesale_planning_doc("planning/architecture.md")
 
 
 class TestTokenSavings:

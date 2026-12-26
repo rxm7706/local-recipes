@@ -478,7 +478,7 @@ def test_a_card_links_the_documents_the_mount_does_not_carry_and_the_sibling_car
     card = render_skill_card(row)
     assert f'<a href="{REPOSITORY_BLOB_URL}/docs/foundry/marketplace/README.md">README</a>' in card
     assert f'<a href="{REPOSITORY_BLOB_URL}/docs/foundry/marketplace/MANUAL-CHECKLIST.md">Round 0</a>' in card
-    # Story 165.5: the matrix link names the companion where the fold left it, through the resolver.
+    # Story 165.5: the matrix link names the companion through the resolver.
     assert f'<a href="{REPOSITORY_BLOB_URL}/{TOOL_MATRIX_RELATIVE}">tool matrix</a>' in card
     assert TOOL_MATRIX_RELATIVE.endswith("design-thinking-bmad-marketplace-2026-10-20/tool-support-matrix.md")
     assert '<h2>Related</h2><ul><li><a href="../warden/scan.html">@warden/scan</a></li><li>a note</li></ul>' in card

@@ -72,10 +72,8 @@ def test_the_project_flag_adds_layers_five_and_six(tmp_path: Path) -> None:
     assert out["active_project"] == "pyforge-x"
 
 
-def test_the_flag_beats_the_environment_which_beats_the_marker(tmp_path: Path) -> None:
+def test_the_flag_beats_the_environment(tmp_path: Path) -> None:
     root = _tree(tmp_path)
-    (root / "_bmad" / "custom" / ".active-project").write_text("pyforge-x\n", encoding="utf-8")
-    assert _json(_run(root))["active_project"] == "pyforge-x"
     assert _json(_run(root, env_project="pyforge-y"))["active_project"] == "pyforge-y"
     assert _json(_run(root, "--project", "pyforge-x", env_project="pyforge-y"))["active_project"] == "pyforge-x"
 

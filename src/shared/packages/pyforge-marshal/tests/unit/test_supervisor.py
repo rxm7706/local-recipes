@@ -9,11 +9,11 @@ treats one ``sleep`` call as one tick's worth of elapsed wall-clock time),
 and ``FakeProcess.is_alive`` bounds every loop deterministically -- neither
 mechanism ever needs a real 60s tick.
 
-This module cannot import ``cli/spin.py``'s own ``FakeFs``/journal-line
+This module cannot import ``cli/loop_run.py``'s own ``FakeFs``/journal-line
 helpers (the AD-9 contract this story adds forbids ``supervisor`` from
 importing ``pyforge.marshal.cli``, and the fakes below stand in for
-``run_supervisor``'s OWN collaborators, not ``run_spin``'s) -- defined here
-independently, mirroring ``test_spin.py``'s own per-story-scoped fake
+``run_supervisor``'s OWN collaborators, not ``run_resume``'s) -- defined here
+independently, mirroring ``test_loop_run.py``'s own per-story-scoped fake
 convention.
 """
 
@@ -79,7 +79,7 @@ class FakeFs:
     ``observation``/``intent``/``outcome`` entry), and
     ``write_text_atomic`` (the sidecar branch, unreachable by this story's
     own small payloads but implemented for completeness, mirroring
-    ``test_spin.py``'s own ``FakeFs``)."""
+    ``test_loop_run.py``'s own ``FakeFs``)."""
 
     def __init__(
         self,
@@ -97,7 +97,7 @@ class FakeFs:
         self.written_texts: dict[Path, str] = {}
         self.fail_read_text: Exception | None = None
         # 1-indexed across every append_line call this fake sees (mirrors
-        # test_spin.py's own FakeFs.fail_append_line_on_call convention).
+        # test_loop_run.py's own FakeFs.fail_append_line_on_call convention).
         self.fail_append_line_on_call: int | None = None
         # Story 82.4: every append from call N on fails -- an unwritable
         # journal, where `fail_append_line_on_call` models one transient error.
@@ -330,7 +330,7 @@ class FakeObserver:
         # A real, CONSTANT float by default -- never `None` (review
         # finding). This fake used to return `None` from `mtime`
         # unconditionally, which no production run can ever do:
-        # `cli/spin.py` opens `harness.log` before it spawns the supervisor
+        # `cli/loop_run.py` opens `harness.log` before it spawns the supervisor
         # at all, so `mtime()` always finds the file. That single hardcoded
         # `None` is what let a dead "unobservable" guard -- one that
         # demanded pane AND mtime both be `None` -- pass three consecutive
@@ -562,24 +562,24 @@ _SESSION_NAME = f"bmad-loop-{_HARNESS_RUN_ID}"
 def _launch_outcome_line(run_id: str, *, watched_pid: int = 4242, harness_run_id: str | None = _HARNESS_RUN_ID) -> str:
     """A minimal, valid ``phase: outcome, kind: "run-launch"`` journal
     line -- the ONE entry ``run_supervisor``'s own inert-check looks for,
-    matching ``cli/spin.py``'s own real payload shape (``{pid,
+    matching ``cli/loop_run.py``'s own real payload shape (``{pid,
     harness_run_id}``). Defaults to a REAL ``harness_run_id`` so the idle
     ladder is active by default (Story 3.5) -- pass ``harness_run_id=None``
     to exercise the "unavailable" scenario instead."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 1),
+        id=JournalEntryId("loop-1", 1),
         ts="2026-08-03T05:45:00.000Z",
         run_id=run_id,
         kind="run-launch",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": watched_pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
 
 
 def _resume_outcome_line(run_id: str, *, watched_pid: int = 4242, harness_run_id: str | None = _HARNESS_RUN_ID) -> str:
-    """The ``cli/spin.py::run_resume`` counterpart to ``_launch_outcome_line``
+    """The ``cli/loop_run.py::run_resume`` counterpart to ``_launch_outcome_line``
     above -- a ``phase: outcome, kind: "run-resume"`` journal line, same
     ``{pid, harness_run_id}`` payload shape. Review finding (Story 3.7 pass
     1): a supervisor spawned by ``run_resume`` journals ONLY this kind, never
@@ -587,12 +587,12 @@ def _resume_outcome_line(run_id: str, *, watched_pid: int = 4242, harness_run_id
     ``_resolve_harness_run_id`` must recognize it or a resumed run's own
     supervisor is permanently inert."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 1),
+        id=JournalEntryId("loop-1", 1),
         ts="2026-08-03T05:45:00.000Z",
         run_id=run_id,
         kind="run-resume",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": watched_pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -818,8 +818,8 @@ def test_inert_when_the_journal_does_not_exist_at_all():
 
 def test_attaches_when_the_journal_has_only_an_intent_entry_and_no_outcome_yet():
     """Review finding: checking ONLY the outcome entry meant that when
-    ``cli/spin.py``'s own outcome-journal append itself fails
-    (``MRS-SPIN-006`` -- a live harness process already exists, but its
+    ``cli/loop_run.py``'s own outcome-journal append itself fails
+    (``MRS-LOOP-006`` -- a live harness process already exists, but its
     outcome never made it to disk), this run's own journal carries an
     ``intent`` for ``run-launch`` but no matching ``outcome`` -- and the
     OLD inert-check read that as "not started by Marshal", silently
@@ -830,7 +830,7 @@ def test_attaches_when_the_journal_has_only_an_intent_entry_and_no_outcome_yet()
     the intent entry carries no ``harness_run_id`` field at all, the ladder
     is ALSO unavailable here (Story 3.5's own MRS-SUPV-003 scenario)."""
     intent_entry = build_entry(
-        id=JournalEntryId("spin-1", 0),
+        id=JournalEntryId("loop-1", 0),
         ts="2026-08-03T05:45:00.000Z",
         run_id="acme-run-1",
         kind="run-launch",
@@ -869,12 +869,12 @@ def test_attaches_when_the_journal_has_only_an_intent_entry_and_no_outcome_yet()
 
 def _big_intent_prepared(run_id: str, *, stories: int = 200):
     """A ``phase: intent, kind: "run-launch"`` entry whose payload is big
-    enough to be SIDECAR-REFERENCED -- ``cli/spin.py`` puts one rendered
+    enough to be SIDECAR-REFERENCED -- ``cli/loop_run.py`` puts one rendered
     feed key per RESOLVED story into ``preview``, so the payload grows with
     the project and crosses ``core.journal.SIDECAR_THRESHOLD_BYTES`` at
     roughly 150 stories."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 0),
+        id=JournalEntryId("loop-1", 0),
         ts="2026-08-03T05:45:00.000Z",
         run_id=run_id,
         kind="run-launch",
@@ -896,7 +896,7 @@ def _big_intent_prepared(run_id: str, *, stories: int = 200):
 def test_attaches_when_the_only_run_launch_entry_is_sidecar_referenced():
     """Follow-up review finding, reproduced live. ``run_supervisor`` used to
     call ``fold(lines)`` with NO ``sidecars`` mapping, on the module
-    docstring's stated ground that both ``cli/spin.py`` payloads are
+    docstring's stated ground that both ``cli/loop_run.py`` payloads are
     "always small enough to inline". False for the INTENT payload: its
     ``preview`` list is unbounded (one key per resolved story), so a
     large-enough project writes it as a ``{"sidecar_ref": ...}``
@@ -904,7 +904,7 @@ def test_attaches_when_the_only_run_launch_entry_is_sidecar_referenced():
     (``MRS-JOURNAL-002``), ``by_kind("run-launch")`` comes back EMPTY, and
     the sidecar exits inert.
 
-    That is exactly the ``MRS-SPIN-006`` state the phase-widening exists to
+    That is exactly the ``MRS-LOOP-006`` state the phase-widening exists to
     serve -- the outcome append failed, so the sidecar-referenced intent is
     the ONLY ownership proof on disk -- meaning the largest projects lost
     supervision precisely when their outcome could not be journaled. No
@@ -1005,7 +1005,7 @@ def test_sidecar_refs_rejects_any_ref_that_walks_out_of_the_run_directory():
     ]
     assert supervisor_main._sidecar_refs([_line(ref) for ref in hostile]) == ()
     # ...while the one real shape prepare_for_write emits is accepted.
-    assert supervisor_main._sidecar_refs([_line("blobs/spin-1-0.json")]) == ("blobs/spin-1-0.json",)
+    assert supervisor_main._sidecar_refs([_line("blobs/loop-1-0.json")]) == ("blobs/loop-1-0.json",)
 
 
 def test_sidecar_refs_skips_unparseable_and_non_placeholder_lines():
@@ -1822,7 +1822,7 @@ def test_an_unobservable_session_is_never_treated_as_idle():
     clock = AdvancingClock()
     # `pane=None` with the fake's DEFAULT constant mtime float -- which is
     # what a real run looks like when tmux is unreachable (review finding).
-    # `cli/spin.py` creates `harness.log` before spawning the supervisor, so
+    # `cli/loop_run.py` creates `harness.log` before spawning the supervisor, so
     # `mtime()` always finds it; the pane is the only channel that can
     # actually go dark, and it is the only one that observes the agent.
     observer = FakeObserver(pane=None)
@@ -3509,7 +3509,7 @@ def test_budget_usage_journals_the_canonical_feed_key_not_the_harness_slug():
     bmad-loop's OWN key spelling verbatim -- the full slug, verified live as
     e.g. ``"3-6-budget-ceilings-and-the-heaviest-story-advisory"`` -- while
     every other story identifier Marshal writes goes through
-    ``render_feed_key`` (the dot form; see ``cli/spin.py``'s own
+    ``render_feed_key`` (the dot form; see ``cli/loop_run.py``'s own
     ``data["preview"]``). Journaling the raw form put the SAME story under
     two identities in ONE run's evidence, so a consumer joining per-story
     cost back to the launch preview by exact match found nothing.
@@ -3883,7 +3883,7 @@ def test_story_transition_with_zero_weighted_tokens_journals_a_null_cost_estimat
 
 
 def test_single_story_run_with_no_transition_still_journals_one_budget_usage_entry():
-    """Review finding: a `marshal factory spin --story <key>` launch (a
+    """Review finding: a `marshal factory loop --story <key>` launch (a
     common, single-story invocation) NEVER observes a story-key transition
     -- the run's only story is current from the first tick to the process's
     own exit. Before the run-end flush fix, this shape produced ZERO
@@ -4447,7 +4447,7 @@ def test_an_unresolved_escalation_journals_notifies_and_sets_the_detach_reason()
     assert len(notify.notify_file_calls) == 1
     marker_path, marker_payload = notify.notify_file_calls[0]
     assert marker_path == supervisor_main._run_dir(_HOME, "acme", "acme-run-1") / "ESCALATION"
-    # "story_key" is renamed to "story" for the REDACTED notify payload
+    # "story_key" is spelled "story" in the REDACTED notify payload
     # (mirrors core.egress.build_gate_record's own rename: `to_redacted`
     # treats any "*_key"-suffixed field NAME as secret-shaped and would
     # otherwise replace the story identifier's own VALUE outright).
@@ -5167,7 +5167,7 @@ def test_main_rejects_a_slug_that_escapes_the_run_directory(capsys):
     the journal (``slug``, ``run_id``) entirely unvalidated. ``_run_dir``
     composes them straight into a path, and ``FsPort.append_line`` opens
     ``O_CREAT`` -- so a traversing slug pointed this sidecar's reads and
-    appends outside the run directory. ``cli/spin.py`` refuses a malformed
+    appends outside the run directory. ``cli/loop_run.py`` refuses a malformed
     slug via this same ``core.policy.is_valid_project_slug`` before ANY
     filesystem touch; this second entry point re-derives the identical paths
     and now applies the identical gate."""
@@ -5213,9 +5213,9 @@ def test_main_rejects_a_run_id_that_escapes_the_run_directory(capsys):
         assert "invalid run id" in capsys.readouterr().err.lower()
 
 
-def test_main_accepts_a_real_spin_minted_run_id(monkeypatch):
+def test_main_accepts_a_real_loop_minted_run_id(monkeypatch):
     """Negative control for the two guards above -- the real ``run_id``
-    shape ``cli/spin.py`` mints (``<slug>-<timestamp>-<suffix>``) must still
+    shape ``cli/loop_run.py`` mints (``<slug>-<timestamp>-<suffix>``) must still
     pass, or the guards would have broken every genuine invocation."""
     calls: list[str] = []
 
@@ -5582,7 +5582,7 @@ def test_a_journal_with_neither_a_launch_entry_nor_a_quarantined_line_stays_iner
     no quarantined line, proves nothing and invites nothing -- inert with no
     journal write, exactly as before."""
     stray = build_entry(
-        id=JournalEntryId("spin-1", 0),
+        id=JournalEntryId("loop-1", 0),
         ts="2026-08-03T05:45:00.000Z",
         run_id="acme-run-1",
         kind="gate-record",
@@ -7596,7 +7596,7 @@ def test_real_fs_a_torn_last_line_is_terminated_so_the_attach_entry_is_not_swall
     home = tmp_path / "loop-home"
     journal = supervisor_main._run_dir(home, "acme", "acme-run-1") / supervisor_main._JOURNAL_FILENAME
     journal.parent.mkdir(parents=True)
-    fragment = '{"id": {"writer_id": "spin-1", "counter": 0}, "kind": "run-launch", "ph'
+    fragment = '{"id": {"writer_id": "loop-1", "counter": 0}, "kind": "run-launch", "ph'
     journal.write_text(fragment, encoding="utf-8")  # NO trailing newline
     harness = FakeHarness()
 

@@ -1,14 +1,8 @@
 """Meta test -- the derived-context layer's contract with the build session (Story 28.8, SPEC-marshal-token-economy
-CAP-5; restated by marshal Story 139.9, MARSHL-CAP-310).
+CAP-5; marshal Story 139.9, MARSHL-CAP-310).
 
-Under v6 the build skill's step 1 compiled an epic-context distill (``compile-epic-context.md``) and asked
-``marshal context refresh`` whether the cached copy and its previous-story extract were fresh, so this module held the
-skill's text to what marshal shipped. Under v7 the build skill is installed from a pinned source with no
-``compile-epic-context.md``: the session reads the ticket's story file and its epic file, and the epic-context cache
-retires (MARSHL-CAP-178 as amended; ``docs/governance/bmad-override-dispositions.toml`` rows
-``build-auto-step-01-epic-context-freshness`` and ``build-auto-compile-epic-context``). The contract that is left is
-that no part of the rendered session compiles, reads or refreshes the distill, so marshal's freshness answer has no
-reader in the session; marshal's own declarations follow in Story 139.13.
+The build session reads the ticket's story file and its epic file and keeps no epic-context cache (MARSHL-CAP-178 as
+amended): no part of the rendered session compiles, reads or refreshes a distill.
 
 This contract reads the workflow ``render_skill.py`` prints and the snapshot it renders
 (``tests/_support/build_session_render.py``), never a file of the installed skill. Story 116.1

@@ -25,7 +25,7 @@ _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -90,7 +90,7 @@ def _init_repo(repo: Path) -> None:
 
 
 def _write_ledger(repo: Path, project: str, statuses: dict[str, str]) -> Path:
-    """``statuses`` (a v6 ledger's rows) written as ``project``'s plans (doctor Story 83.5)."""
+    """``statuses`` (``<epic>-<seq>-<slug>`` keys and their statuses) written as ``project``'s plans."""
     return ROWS.write(repo, project, statuses)
 
 
@@ -710,7 +710,7 @@ def test_ok_finding_reports_how_many_ledgers_were_compared(tmp_path: Path) -> No
 # --- Story 25.3: the fold PR's re-key map ------------------------------------
 #
 # CHNSTN-CAP-3(g): a station fold renumbers every key and
-# ships planning-artifacts/rekey-<date>.md. A `done` row whose key moves per
+# ships rekey-<date>.md beside its ticket. A `done` row whose key moves per
 # the map -- INCLUDING a slug change, which `_tail` continuity cannot see --
 # is the same row; a status flip through the map is still a regression; a map
 # line naming a key that exists on neither side is dangling.

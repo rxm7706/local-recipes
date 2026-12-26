@@ -1,9 +1,9 @@
 """Story 121.6 (CAPBLT-CAP-1 and CAPBLT-CAP-2): the capability ledger's check refuses a row that contradicts its
 capability or the written rules of ``modes.md``, and writes nothing.
 
-Story 165.7 (STEWRD-CAP-198) moved the check to the v7 store: the fixture is a kit-built store whose atlas initiative
-holds the requirement lines, a fixture id map, the archived v6 ``epics.md`` and the entries whose plans carry the
-statuses; ``ATLAS`` still describes each capability as the v6 heading it was.
+The fixture is a kit-built store whose atlas initiative holds the requirement lines and the entries whose plans carry
+the statuses, with a fixture id map (Story 165.7, STEWRD-CAP-198); ``ATLAS`` writes its capabilities in
+``cutover_ledger_testkit``'s notation.
 
 Every tree here is a fixture under ``tmp_path`` and every flag tree is passed by path: this module never reads the
 repository, so it runs in steward's package half.
@@ -12,13 +12,13 @@ repository, so it runs in steward's package half.
 from __future__ import annotations
 
 import json
-import re
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 import pytest
 import yaml
+from cutover_ledger_testkit import capabilities
 from pyforge.core import planning_store
 from pyforge.core.cutover_root import CutoverRootError
 from pyforge.testing_kit import ticket_store as kit
@@ -29,8 +29,6 @@ from pyforge.steward.cutover_ledger import (
     MODES,
     STATES,
     CutoverLedgerError,
-    cap_id,
-    extract_caps,
 )
 from pyforge.steward.cutover_ledger_check import (
     CASE_LIST,
@@ -39,7 +37,6 @@ from pyforge.steward.cutover_ledger_check import (
     CheckReport,
     case_ids,
     check,
-    citing_stories,
     covering_stories,
     expiry_form_problem,
     why_not_shipped,
@@ -51,14 +48,9 @@ LEDGER = Path("docs", "foundry", "capability-ledger.yaml")
 ID_MAP = Path("docs", "foundry", "capability-id-map.yaml")
 PROJECT = "pyforge-atlas"
 INITIATIVE = "atlas"
-#: The prefix the fixture map gives a heading of the atlas Spec: its own, or the one of a `daf:` heading.
+#: The prefix the fixture map gives a capability of the atlas Spec, by its id space.
 PREFIXES = {"": "ATLAS", "daf": "ADAF"}
-ARCHIVED_EPICS = Path("archive-v6", "epics.md")
 CASE = "k-core-cutover-default"
-_STATUS_WORD = re.compile(r"\((?:ready|shipped|retired|minted|unbuilt|deleted|never built)\b[^)]*\)?", re.IGNORECASE)
-_LEGACY = re.compile(r"RETIRED \d{4}-\d{2}-\d{2}")
-#: The fold's marker: a line's first pinned group wins over any other status word (bmad_v7_fold.status_marker).
-_PINNED = re.compile(r"\((?:ready|shipped|retired) \d{4}-\d{2}-\d{2}[^)]*\)")
 
 
 def _ticket_path(root: Path) -> Path:
@@ -75,12 +67,9 @@ ATLAS = (
 )
 HEADINGS = {1: "the DAG is the orchestrator", 2: "all IO is catalog-declared", 3: "the old board"}
 
-EPICS = (
-    "# Epics\n\n## Epic 2: Catalog IO\n\n### Story 2.1: The catalog declares the IO\n\n"
-    "**Type:** feature • **Effort:** S • **FR/AD:** spec-pyforge-atlas CAP-2 (FR-1) • AD-1\n"
-    "**Flag:** none\n"
-)
-SPRINT = {"2-1-the-catalog-declares-the-io": "done"}
+#: The ready ATLAS-CAP-2 is half built: of the two Stories that cover it, one reads done.
+COVERS = {1: ["ATLAS-CAP-2"], 2: ["ATLAS-CAP-2"]}
+STATUSES: dict[int, str | None] = {1: "done", 2: "in-progress"}
 
 CELL = {
     "id": "cell:conda-forge-expert/skill",
@@ -150,11 +139,13 @@ def _tree(
     rows: list[dict[str, Any]] | None = None,
     cells: list[dict[str, Any]] | None = None,
     body: str = ATLAS,
-    epics: str = EPICS,
-    sprint: dict[str, str] | None = None,
+    covers: dict[int, list[str]] = COVERS,
+    statuses: dict[int, str | None] = STATUSES,
+    others: tuple[kit.Initiative, ...] = (),
+    requirements: tuple[str, ...] = (),
     **header: Any,
 ) -> Path:
-    _store(root, body, epics, SPRINT if sprint is None else sprint)
+    _store(root, body, covers, statuses, others, requirements)
     _write(
         root,
         CASE_LIST.as_posix(),
@@ -163,73 +154,41 @@ def _tree(
     return _ledger(root, rows, cells, **header)
 
 
-def _marker_text(line: str) -> str:
-    hit = _PINNED.search(line) or _STATUS_WORD.search(line) or _LEGACY.search(line)
-    return hit.group(0) if hit else ""
-
-
-def _epics_of(sprint: dict[str, str]) -> list[kit.Epic]:
-    """One entry for each v6 key, in the epic its key's first number names; its plan carries the status (a
-    ``backlog`` one is a story file with no status, as the conversion leaves an unstarted Story; a ``planned`` one has
-    neither a story file nor a plan, which the ticket tree reads as ``planned``)."""
-    epics: dict[int, list[kit.Entry]] = {}
-    for n, (key, status) in enumerate(sprint.items()):
-        hit = re.match(r"^(\d+)-(\d+)-", key)
-        epic = int(hit.group(1)) if hit else 2
-        used = {entry.id for entry in epics.get(epic, [])}
-        number = int(hit.group(2)) if hit and int(hit.group(2)) not in used else 100 + n
-        held = kit.Entry(
-            id=number,
-            title=key,
-            v6_key=key,
-            story={} if status == "backlog" else None,
-            plan=None if status in ("backlog", "planned") else kit.Plan(status=status),
-        )
-        epics.setdefault(epic, []).append(held)
-    return [kit.Epic(id=epic, title=f"Epic {epic}", entries=tuple(held)) for epic, held in sorted(epics.items())]
-
-
 def _covering(n: int, ids: tuple[str, ...], status: str | None) -> kit.Entry:
-    plan = None if status is None else kit.Plan(status=status)
-    return kit.Entry(id=n, title=f"covers {n}", covers=ids, plan=plan)
+    """Entry ``n``, whose plan reads ``status``. A ``backlog`` one is a story file with no plan, and ``None`` has
+    neither, which the ticket tree reads as ``planned``."""
+    plan = None if status in (None, "backlog") else kit.Plan(status=status)
+    return kit.Entry(id=n, title=f"covers {n}", covers=ids, story={} if status == "backlog" else None, plan=plan)
 
 
 def _store(
     root: Path,
-    body: str,
-    epics: str | None,
-    sprint: dict[str, str],
-    covers: dict[int, list[str]] | None = None,
-    statuses: dict[int, str | None] | None = None,
+    body: str = ATLAS,
+    covers: dict[int, list[str]] = COVERS,
+    statuses: dict[int, str | None] = STATUSES,
     others: tuple[kit.Initiative, ...] = (),
     requirements: tuple[str, ...] = (),
 ) -> None:
-    """The atlas initiative of a kit-built store: its requirement lines and the id map from ``body``'s v6 headings,
-    the archived ``epics.md`` (``None`` writes none) and the entries ``sprint`` gives; ``covers`` adds an epic 7 whose
-    entry ``n`` covers the ids given, its plan ``done`` or as ``statuses`` gives it (``None``: no plan, which the
-    ticket tree reads as ``planned``). ``others`` are further initiatives of the store, and ``requirements`` lines
-    written after the capability lines."""
-    caps = extract_caps(body)
-    lines = [
-        f"- {PREFIXES[cap.prefix]}-CAP-{cap.n}: {cap.heading or 'a capability'}. Success: it holds." for cap in caps
-    ]
+    """The atlas initiative of a kit-built store: its requirement lines and the id map from ``body``'s capabilities, and
+    an epic 7 whose entry ``n`` covers the ids ``covers`` gives it, with the status ``statuses`` gives it (``done``
+    when it gives none). ``others`` are further initiatives of the store, and ``requirements`` lines written after the
+    capability lines."""
+    caps = capabilities(body)
+    lines = [f"- {PREFIXES[cap.space]}-CAP-{cap.n}: {cap.handle} Success: it holds." for cap in caps]
     lines.extend(requirements)
     rows = [
         {
-            "id": f"{PREFIXES[cap.prefix]}-CAP-{cap.n}",
+            "id": f"{PREFIXES[cap.space]}-CAP-{cap.n}",
             "spec": PROJECT,
             "n": str(cap.n),
             "initiative": f"initiative-{PROJECT}",
-            "ledger": cap_id(PROJECT, cap.n, cap.prefix),
-            "handle": cap.heading,
-            "marker": _marker_text(cap.line),
+            "ledger": cap.ledger(PROJECT),
+            "handle": cap.handle,
+            "marker": cap.marker,
         }
         for cap in caps
     ]
-    epic_list = _epics_of(sprint)
-    if covers:
-        entries = tuple(_covering(n, tuple(ids), (statuses or {}).get(n, "done")) for n, ids in covers.items())
-        epic_list.append(kit.Epic(id=7, title="Epic 7", entries=entries))
+    entries = tuple(_covering(n, tuple(ids), statuses.get(n, "done")) for n, ids in covers.items())
     kit.build_store(
         root,
         [
@@ -237,8 +196,7 @@ def _store(
                 name=INITIATIVE,
                 frontmatter={"status": "ready"},
                 body="## Requirements\n\n" + "\n".join(lines) + "\n",
-                epics=tuple(epic_list),
-                files={} if epics is None else {ARCHIVED_EPICS.as_posix(): epics},
+                epics=(kit.Epic(id=7, title="Epic 7", entries=entries),) if entries else (),
             ),
             *others,
         ],
@@ -299,7 +257,7 @@ def test_an_absolute_ledger_path_is_read_as_given(tmp_path: Path) -> None:
 
 
 def test_the_codes_are_the_written_set() -> None:
-    assert len(FINDING_CODES) == len(set(FINDING_CODES)) == 28
+    assert len(FINDING_CODES) == len(set(FINDING_CODES)) == 27
     assert len(WARNING_CODES) == len(set(WARNING_CODES)) == 3
     assert not set(FINDING_CODES) & set(WARNING_CODES)
 
@@ -342,125 +300,68 @@ def test_an_unreadable_ticket_tree_is_a_named_error(tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_rebuild_never_built_fires_when_the_only_citing_story_is_blocked(tmp_path: Path) -> None:
-    _tree(tmp_path, sprint={"2-1-the-catalog-declares-the-io": "blocked"})
+@pytest.mark.parametrize(
+    ("status", "read"), [("blocked", "blocked"), ("backlog", "backlog"), (None, "planned")], ids=str
+)
+def test_rebuild_never_built_settles_b_only_when_a_live_story_carries_it(
+    tmp_path: Path, status: str | None, read: str
+) -> None:
+    # modes.md rule 7: a blocked, a backlog and a planned Story are live, so each carries the row to B-only.
+    _tree(tmp_path, covers={1: ["ATLAS-CAP-2"]}, statuses={1: status})
     report = check(tmp_path, LEDGER)
     assert _codes(report.findings) == [("rebuild-never-built", "ATLAS-CAP-2")]
     message = report.findings[0][2]
-    assert "2.1 (blocked)" in message
-    assert "B-only (carried by 2.1)" in message
-
-
-def test_rebuild_never_built_is_silent_when_one_citing_story_is_done(tmp_path: Path) -> None:
-    epics = EPICS + (
-        "\n### Story 2.2: The catalog checks the IO\n\n**Type:** feature • **FR/AD:** spec-pyforge-atlas CAP-2 • AD-1\n"
-    )
-    sprint = {"2-1-the-catalog-declares-the-io": "blocked", "2-2-the-catalog-checks-the-io": "done"}
-    _tree(tmp_path, epics=epics, sprint=sprint)
-    assert check(tmp_path, LEDGER) == CheckReport()
-
-
-def test_rebuild_never_built_settles_b_only_when_a_backlog_story_carries_it(tmp_path: Path) -> None:
-    # modes.md rule 7: a backlog Story is live, as a blocked one is, so it carries the row to B-only.
-    _tree(tmp_path, sprint={"2-1-the-catalog-declares-the-io": "backlog"})
-    report = check(tmp_path, LEDGER)
-    assert _codes(report.findings) == [("rebuild-never-built", "ATLAS-CAP-2")]
-    message = report.findings[0][2]
-    assert "2.1 (backlog)" in message
-    assert "B-only (carried by 2.1)" in message
-
-
-def test_rebuild_never_built_settles_b_only_when_a_planned_story_carries_it(tmp_path: Path) -> None:
-    """DW-steward-165-7-4: a story waiting as `planned` is live as a blocked or a backlog one is; only the finding's
-    message changes with it."""
-    _tree(tmp_path, sprint={"2-1-the-catalog-declares-the-io": "planned"})
-    report = check(tmp_path, LEDGER)
-    assert _codes(report.findings) == [("rebuild-never-built", "ATLAS-CAP-2")]
-    message = report.findings[0][2]
-    assert "2.1 (planned)" in message
-    assert "B-only (carried by 2.1)" in message
+    assert f"atlas 7.1 ({read})" in message
+    assert "B-only (carried by atlas 7.1)" in message
 
 
 def test_rebuild_never_built_settles_retire_when_no_live_story_carries_it(tmp_path: Path) -> None:
-    _tree(tmp_path, sprint={"2-1-the-catalog-declares-the-io": "in-progress"})
+    _tree(tmp_path, covers={1: ["ATLAS-CAP-2"]}, statuses={1: "in-progress"})
     report = check(tmp_path, LEDGER)
     assert _codes(report.findings) == [("rebuild-never-built", "ATLAS-CAP-2")]
     assert "retire, marker (retired <date>: never built)" in report.findings[0][2]
 
 
-def test_rebuild_never_built_fires_when_no_story_cites_the_capability(tmp_path: Path) -> None:
-    _tree(tmp_path, epics="# Epics\n")
+def test_rebuild_never_built_fires_when_no_story_covers_the_capability(tmp_path: Path) -> None:
+    _tree(tmp_path, covers={1: ["ATLAS-CAP-1"]})
     report = check(tmp_path, LEDGER)
     assert _codes(report.findings) == [("rebuild-never-built", "ATLAS-CAP-2")]
-    assert "citing: none" in report.findings[0][2]
+    assert "covering: none" in report.findings[0][2]
 
 
-def test_rebuild_never_built_names_a_story_with_no_ledger_key(tmp_path: Path) -> None:
-    _tree(tmp_path, sprint={})
-    message = check(tmp_path, LEDGER).findings[0][2]
-    assert "2.1 (no ticket)" in message
+def test_rebuild_never_built_reads_an_initiative_with_no_entries(tmp_path: Path) -> None:
+    _tree(tmp_path, covers={})
+    assert _findings(tmp_path) == [("rebuild-never-built", "ATLAS-CAP-2")]
 
 
-def test_rebuild_never_built_reads_done_among_several_keys_of_one_story(tmp_path: Path) -> None:
-    # Two ledger keys share the 2-1- prefix; the first one read is blocked, the other done: done wins. An epic key
-    # names no story and is skipped.
-    sprint = {"2-1-a-stale-slug": "blocked", "2-1-the-catalog-declares-the-io": "done", "epic-2": "in-progress"}
-    _tree(tmp_path, sprint=sprint)
+def test_rebuild_never_built_is_silent_when_one_covering_story_is_done(tmp_path: Path) -> None:
+    _tree(tmp_path, statuses={1: "blocked", 2: "done"})
     assert check(tmp_path, LEDGER) == CheckReport()
 
 
-def test_rebuild_never_built_judges_each_ready_row_of_one_station(tmp_path: Path) -> None:
+def test_rebuild_never_built_reads_a_story_that_covers_the_capability_through_a_requirement(tmp_path: Path) -> None:
+    line = "- ATLAS-REQ-1 (FR-1): All IO shall be declared. ← ATLAS-CAP-2"
+    covers, statuses = {1: ["ATLAS-REQ-1"], 2: ["ATLAS-CAP-2"]}, {1: "done", 2: "blocked"}
+    _tree(tmp_path, covers=covers, statuses=statuses)
+    assert _findings(tmp_path) == [("rebuild-never-built", "ATLAS-CAP-2")]
+    _tree(tmp_path, covers=covers, statuses=statuses, requirements=(line,))
+    assert check(tmp_path, LEDGER) == CheckReport()
+
+
+def test_rebuild_never_built_judges_each_ready_row(tmp_path: Path) -> None:
     body = ATLAS + "- **CAP-4 — a second ready capability.** (ready 2026-10-18)\n"
-    epics = EPICS.replace("CAP-2 (FR-1)", "CAP-2 and CAP-4 (FR-1)")
     rows = [*_rows(), _row(4, heading="a second ready capability")]
-    _tree(tmp_path, body=body, epics=epics, rows=rows, sprint={"2-1-the-catalog-declares-the-io": "backlog"})
+    _tree(tmp_path, body=body, rows=rows, covers={1: ["ATLAS-CAP-2", "ATLAS-CAP-4"]}, statuses={1: "backlog"})
     assert _findings(tmp_path) == [
         ("rebuild-never-built", "ATLAS-CAP-2"),
         ("rebuild-never-built", "ATLAS-CAP-4"),
     ]
 
 
-def test_rebuild_never_built_names_a_citing_story_when_the_initiative_has_no_ticket_for_it(tmp_path: Path) -> None:
-    _tree(tmp_path, sprint={"9-9-another-story": "done"})
-    report = check(tmp_path, LEDGER)
-    assert _codes(report.findings) == [("rebuild-never-built", "ATLAS-CAP-2")]
-    assert "2.1 (no ticket)" in report.findings[0][2]
-
-
-def test_rebuild_never_built_reads_an_initiative_with_no_archived_epics_or_entries(tmp_path: Path) -> None:
-    _tree(tmp_path, epics=None, sprint={})
-    assert _findings(tmp_path) == [("rebuild-never-built", "ATLAS-CAP-2")]
-
-
-def test_rebuild_never_built_reads_an_entry_that_covers_the_capability(tmp_path: Path) -> None:
-    """Story 165.7: a Story minted after the move cites a capability by its entry's ``covers``."""
-    _tree(tmp_path, epics="# Epics\n")
-    assert _findings(tmp_path) == [("rebuild-never-built", "ATLAS-CAP-2")]
-    _store(tmp_path, ATLAS, "# Epics\n", SPRINT, covers={3: ["ATLAS-CAP-2"]})
-    assert "rebuild-never-built" not in {code for code, _ in _findings(tmp_path)}
-
-
-def test_an_archived_citation_is_read_through_the_map(tmp_path: Path) -> None:
-    """The v6 FR/AD line names `ATLAS-CAP-2`; the map gives it ATLAS-CAP-2, whose citing story is done."""
-    _tree(tmp_path, sprint={"2-1-the-catalog-declares-the-io": "done"})
+def test_rebuild_never_built_reads_only_a_ready_rebuild_row(tmp_path: Path) -> None:
+    # ATLAS-CAP-1 reads (shipped and no Story covers it: a shipped capability was built.
+    _tree(tmp_path, covers={}, rows=[_row(1), _row(2, "B-only"), _row(3, "retire")])
     assert check(tmp_path, LEDGER) == CheckReport()
-    rows = yaml.safe_load((tmp_path / ID_MAP).read_text(encoding="utf-8"))["capabilities"]
-    for row in rows:
-        row["ledger"] = ""
-    _write(tmp_path, ID_MAP.as_posix(), yaml.safe_dump({"capabilities": rows}, sort_keys=False))
-    assert _findings(tmp_path) == [("rebuild-never-built", "ATLAS-CAP-2")]
-
-
-def test_rebuild_never_built_reads_only_a_ready_heading(tmp_path: Path) -> None:
-    # ATLAS-CAP-1 reads (shipped and no story cites it: a shipped capability was built.
-    _tree(tmp_path, epics="# Epics\n", rows=[_row(1), _row(2, "B-only"), _row(3, "retire")])
-    assert check(tmp_path, LEDGER) == CheckReport()
-
-
-def test_rebuild_never_built_reads_a_parent_line(tmp_path: Path) -> None:
-    epics = "### Story 2.1: The catalog declares the IO\n\nParent: spec-pyforge-atlas CAP-2\n"
-    _tree(tmp_path, epics=epics, sprint={"2-1-the-catalog-declares-the-io": "blocked"})
-    assert "B-only (carried by 2.1)" in check(tmp_path, LEDGER).findings[0][2]
 
 
 # ---------------------------------------------------------------------------
@@ -471,14 +372,13 @@ def test_rebuild_never_built_reads_a_parent_line(tmp_path: Path) -> None:
 def _covered(root: Path, *stories: str | None, marker: str = "(ready 2026-10-18)", steward: str | None = None) -> None:
     """A clean ledger tree whose ATLAS-CAP-2 carries ``marker``; atlas entry 7.n covers it with the n-th of ``stories``
     as its status, and with ``steward`` steward's entry 4.1 covers it with that one."""
-    body = ATLAS.replace("(ready 2026-10-18)", marker)
-    _tree(root, body=body)
     others = ()
     if steward is not None:
         epic = kit.Epic(id=4, title="Epic 4", entries=(_covering(1, ("ATLAS-CAP-2",), steward),))
         others = (kit.Initiative(name="steward", epics=(epic,)),)
     statuses = dict(enumerate(stories, start=1))
-    _store(root, body, EPICS, SPRINT, {n: ["ATLAS-CAP-2"] for n in statuses}, statuses, others)
+    covers = {n: ["ATLAS-CAP-2"] for n in statuses}
+    _tree(root, body=ATLAS.replace("(ready 2026-10-18)", marker), covers=covers, statuses=statuses, others=others)
 
 
 def test_a_ready_marker_whose_covering_stories_all_read_done_is_a_finding(tmp_path: Path) -> None:
@@ -502,11 +402,10 @@ def test_a_covering_story_of_another_initiative_counts(tmp_path: Path) -> None:
     assert _findings(tmp_path) == [("stale-ready-marker", "ATLAS-CAP-2")]
 
 
-def test_a_ready_capability_no_entry_covers_keeps_the_marker_its_spec_gave_it(tmp_path: Path) -> None:
-    """Its archived citing Story 2.1 reads ``done`` (``EPICS``), and an archived citation is not a covering Story."""
+def test_a_ready_capability_no_entry_covers_is_not_stale(tmp_path: Path) -> None:
     _covered(tmp_path)
     assert covering_stories(tmp_path) == {}
-    assert check(tmp_path, LEDGER) == CheckReport()
+    assert _findings(tmp_path) == [("rebuild-never-built", "ATLAS-CAP-2")]
 
 
 @pytest.mark.parametrize(
@@ -528,23 +427,13 @@ def test_a_ready_marker_with_other_text_after_its_date_is_stale(tmp_path: Path) 
     assert _findings(tmp_path) == [("stale-ready-marker", "ATLAS-CAP-2")]
 
 
-def test_a_covering_status_is_read_by_the_entrys_own_reference(tmp_path: Path) -> None:
-    """Entry 7.1 is in progress. Entry 2.1, given a v6 key that opens ``7-1-``, is done and is another Story."""
-    _covered(tmp_path, "in-progress")
-    (toml,) = [path for path in tmp_path.rglob("tickets.toml") if 'v6_key = "2-1-' in path.read_text(encoding="utf-8")]
-    toml.write_text(toml.read_text(encoding="utf-8").replace('v6_key = "2-1-', 'v6_key = "7-1-'), encoding="utf-8")
-    assert covering_stories(tmp_path) == {"ATLAS-CAP-2": (("atlas 7.1", "in-progress"),)}
-    assert "stale-ready-marker" not in {code for code, _ in _findings(tmp_path)}
-
-
 def _covered_through(root: Path, status: str, *lines: str, steward: str = "") -> None:
     """A clean ledger tree whose ready ATLAS-CAP-2 is named by the ``covers`` of the done entry 7.1; entry 7.2, of
     ``status``, covers ATLAS-REQ-1 alone. ``lines`` are written under atlas's ``## Requirements``, and ``steward`` under
     steward's."""
-    _tree(root)
     covers, statuses = {1: ["ATLAS-CAP-2"], 2: ["ATLAS-REQ-1"]}, {1: "done", 2: status}
     others = (kit.Initiative(name="steward", body=f"## Requirements\n\n{steward}\n"),) if steward else ()
-    _store(root, ATLAS, EPICS, SPRINT, covers, statuses, others, lines)
+    _tree(root, covers=covers, statuses=statuses, others=others, requirements=lines)
 
 
 def test_a_story_that_covers_a_requirement_whose_line_names_the_capability_covers_it(tmp_path: Path) -> None:
@@ -596,9 +485,8 @@ def test_a_requirement_line_of_another_initiative_counts(tmp_path: Path) -> None
 
 
 def test_a_story_that_covers_the_capability_both_ways_is_named_once(tmp_path: Path) -> None:
-    _tree(tmp_path)
     line = "- ATLAS-REQ-1: IO is declared. ← ATLAS-CAP-2"
-    _store(tmp_path, ATLAS, EPICS, SPRINT, {1: ["ATLAS-REQ-1", "ATLAS-CAP-2"]}, requirements=(line,))
+    _tree(tmp_path, covers={1: ["ATLAS-REQ-1", "ATLAS-CAP-2"]}, statuses={}, requirements=(line,))
     assert covering_stories(tmp_path)["ATLAS-CAP-2"] == (("atlas 7.1", "done"),)
 
 
@@ -654,76 +542,6 @@ def test_why_not_shipped(marker: str, stories: tuple[tuple[str, str], ...], why:
 
 
 # ---------------------------------------------------------------------------
-# Citing stories: the FR/AD or Parent line of a `### Story E.S` block
-# ---------------------------------------------------------------------------
-
-
-def test_citing_stories_reads_prefixes_specs_ranges_and_the_station_default() -> None:
-    epics = (
-        "### Story 121.6: The check\n\n"
-        "**Type:** feature • **FR/AD:** spec-foundry-capability-ledger fcl:CAP-1 and fcl:CAP-2 • fnd:AD-25\n"
-        "### Story 121.7: The modes\n\n"
-        "**FR/AD:** spec-pyforge-atlas CAP-18..CAP-20 and spec-pyforge-mason CAP-8 to CAP-9 • pap:CAP-1\n"
-        "### Story 121.8: The station's own\n\n"
-        "**Parent:** CAP-4–5 and spec-pyforge-core:CAP-13\n"
-    )
-    cites = citing_stories(epics, "pyforge-steward")
-    assert cites == {
-        "fcl:CAP-1": ("121.6",),
-        "fcl:CAP-2": ("121.6",),
-        "pyforge-atlas:CAP-18": ("121.7",),
-        "pyforge-atlas:CAP-19": ("121.7",),
-        "pyforge-atlas:CAP-20": ("121.7",),
-        "pyforge-mason:CAP-8": ("121.7",),
-        "pyforge-mason:CAP-9": ("121.7",),
-        "pap:CAP-1": ("121.7",),
-        "pyforge-steward:CAP-4": ("121.8",),
-        "pyforge-steward:CAP-5": ("121.8",),
-        "pyforge-core:CAP-13": ("121.8",),
-    }
-
-
-def test_citing_stories_reads_past_a_bullet_inside_the_label() -> None:
-    epics = (
-        "### Story 9.1: A fix\n\n"
-        "**Type:** fix • **FR/AD:** — (a `fix`, so no new CAP) • spec-pyforge-atlas CAP-8 (the read surface) • AD-11\n"
-    )
-    assert citing_stories(epics, PROJECT) == {"pyforge-atlas:CAP-8": ("9.1",)}
-
-
-def test_citing_stories_reads_only_the_fr_ad_and_parent_labels() -> None:
-    epics = (
-        "### Story 3.1: Elsewhere\n\n"
-        "**Type:** feature • **Surface:** CAP-7 • **FR/AD:** spec-pyforge-atlas CAP-2 • **Flag:** CAP-8\n"
-        "**Given** CAP-9 has no judge\n"
-        "## Epic 4\n\n**FR/AD:** spec-pyforge-atlas CAP-10\n"
-    )
-    assert citing_stories(epics, PROJECT) == {"pyforge-atlas:CAP-2": ("3.1",)}
-
-
-def test_citing_stories_continues_a_wrapped_label() -> None:
-    epics = "### Story 3.1: Wrapped\n\n**FR/AD:** spec-pyforge-atlas CAP-2 and\n  CAP-3 (the rest)\n\n**Flag:** none\n"
-    assert citing_stories(epics, PROJECT) == {"pyforge-atlas:CAP-2": ("3.1",), "pyforge-atlas:CAP-3": ("3.1",)}
-
-
-def test_citing_stories_keeps_file_order_and_names_a_story_once() -> None:
-    epics = "### Story 5.2: Second\n\n**FR/AD:** CAP-1 • **Parent:** CAP-1\n### Story 5.1: First\n\n**FR/AD:** CAP-1\n"
-    assert citing_stories(epics, PROJECT) == {"pyforge-atlas:CAP-1": ("5.2", "5.1")}
-
-
-def test_citing_stories_reads_a_bare_cap_only_after_a_spec_off_station() -> None:
-    epics = "### Story 1.1: Governance\n\n**FR/AD:** CAP-1 and spec-one-chain-per-station CAP-5\n"
-    assert citing_stories(epics, "governance") == {"one-chain-per-station:CAP-5": ("1.1",)}
-
-
-@pytest.mark.parametrize("span", ["CAP-9..CAP-3", "CAP-1..CAP-500"])
-def test_citing_stories_reads_an_impossible_range_as_its_start(span: str) -> None:
-    epics = f"### Story 1.1: Range\n\n**FR/AD:** {span}\n"
-    start = span.split("..")[0]
-    assert citing_stories(epics, PROJECT) == {f"pyforge-atlas:{start}": ("1.1",)}
-
-
-# ---------------------------------------------------------------------------
 # The rows against the live Specs
 # ---------------------------------------------------------------------------
 
@@ -736,12 +554,6 @@ def test_unclassified_live_capability_with_no_row(tmp_path: Path) -> None:
 def test_orphan_row_with_no_live_capability(tmp_path: Path) -> None:
     _tree(tmp_path, rows=[*_rows(), _row(9)])
     assert _findings(tmp_path) == [("orphan-row", "ATLAS-CAP-9")]
-
-
-def test_archived_spec_row_is_refused_not_orphaned(tmp_path: Path) -> None:
-    archived = _row(1, id="hub:CAP-1", path="archive/_bmad-output/projects/pyforge-old/specs/spec-hub/SPEC.md")
-    _tree(tmp_path, rows=[*_rows(), archived])
-    assert _findings(tmp_path) == [("archived-spec-row", "hub:CAP-1")]
 
 
 def test_heading_drift_from_the_spec_title(tmp_path: Path) -> None:
@@ -1044,7 +856,7 @@ def test_retire_without_marker(tmp_path: Path) -> None:
     assert _findings(tmp_path) == [("retire-without-marker", "ATLAS-CAP-1")]
 
 
-def test_retire_without_marker_accepts_the_legacy_retired_form(tmp_path: Path) -> None:
+def test_retire_without_marker_accepts_the_bare_retired_form(tmp_path: Path) -> None:
     body = ATLAS + "- **CAP-4 — RETIRED 2026-11-10 the old export.**\n"
     _tree(tmp_path, body=body, rows=[*_rows(), _row(4, "retire", heading="RETIRED 2026-11-10 the old export")])
     assert check(tmp_path, LEDGER) == CheckReport()
@@ -1092,20 +904,20 @@ def test_no_marker_on_a_retire_row_is_also_retire_without_marker(tmp_path: Path)
     assert _codes(report.warnings) == [("no-marker", "ATLAS-CAP-4")]
 
 
-# steward Story 164.4 (operator ruling 2026-12-10 (bn)): a `daf:` heading is a live capability like any other.
-DAF = "\n## Absorbed\n\n### `daf:CAP-1` — the accelerator contract\n\n*Intent.* one shape.\n"
+# Operator ruling 2026-12-10 (bn): a `daf:` capability is a live one like any other.
+DAF = "- **daf:CAP-1 — the accelerator contract**\n"
 
 
 def _daf_row(n: int) -> dict[str, Any]:
     return _row(n, "A-only", id=f"ADAF-CAP-{n}", heading="the accelerator contract", expiry="steward:121.5")
 
 
-def test_a_daf_heading_with_no_row_is_unclassified(tmp_path: Path) -> None:
+def test_a_daf_capability_with_no_row_is_unclassified(tmp_path: Path) -> None:
     _tree(tmp_path, body=ATLAS + DAF)
     assert _findings(tmp_path) == [("unclassified", "ADAF-CAP-1")]
 
 
-def test_a_daf_row_that_no_heading_defines_is_an_orphan_row(tmp_path: Path) -> None:
+def test_a_daf_row_that_no_capability_holds_is_an_orphan_row(tmp_path: Path) -> None:
     _tree(tmp_path, body=ATLAS + DAF, rows=[*_rows(), _daf_row(1), _daf_row(2)])
     assert _findings(tmp_path) == [("orphan-row", "ADAF-CAP-2")]
 
@@ -1115,7 +927,7 @@ def test_a_daf_row_that_no_heading_defines_is_an_orphan_row(tmp_path: Path) -> N
 # ---------------------------------------------------------------------------
 
 
-def test_a_row_id_in_the_form_of_before_the_move_is_unprefixed(tmp_path: Path) -> None:
+def test_a_row_written_without_its_prefix_is_unprefixed(tmp_path: Path) -> None:
     _tree(tmp_path, rows=[_row(1, id="pyforge-atlas:CAP-1"), _row(2), _row(3, "retire")])
     report = check(tmp_path, LEDGER)
     assert _codes(report.findings) == [("unclassified", "ATLAS-CAP-1"), ("unprefixed-id", "pyforge-atlas:CAP-1")]
@@ -1123,8 +935,7 @@ def test_a_row_id_in_the_form_of_before_the_move_is_unprefixed(tmp_path: Path) -
 
 
 def test_a_row_whose_path_is_not_the_ticket_drifts(tmp_path: Path) -> None:
-    gone = "/".join(("_bmad-output", "projects", PROJECT, "x", "SPEC.md"))
-    _tree(tmp_path, rows=[_row(1, path=gone), _row(2), _row(3, "retire")])
+    _tree(tmp_path, rows=[_row(1, path="gone/ticket.md"), _row(2), _row(3, "retire")])
     report = check(tmp_path, LEDGER)
     assert _codes(report.findings) == [("path-drift", "ATLAS-CAP-1")]
     assert TICKET_PATH in report.findings[0][2]
@@ -1154,9 +965,3 @@ def test_a_map_row_whose_ledger_row_is_missing_fails(tmp_path: Path) -> None:
 def test_a_ledger_row_whose_id_the_map_lacks_is_an_orphan_row(tmp_path: Path) -> None:
     _tree(tmp_path, rows=[*_rows(), _row(1, id="NOMAP-CAP-1")])
     assert _findings(tmp_path) == [("orphan-row", "NOMAP-CAP-1")]
-
-
-def test_a_row_under_an_archive_v6_folder_is_an_archived_row(tmp_path: Path) -> None:
-    archived = _row(1, id="ATLAS-CAP-9", path=f"{TICKET_PATH.rsplit('/', 1)[0]}/archive-v6/specs/spec-x/SPEC.md")
-    _tree(tmp_path, rows=[*_rows(), archived])
-    assert _findings(tmp_path) == [("archived-spec-row", "ATLAS-CAP-9")]

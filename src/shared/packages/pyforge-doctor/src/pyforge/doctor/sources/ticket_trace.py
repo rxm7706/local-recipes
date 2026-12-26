@@ -42,7 +42,6 @@ from __future__ import annotations
 import json
 import sys
 from collections.abc import Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -60,9 +59,8 @@ __all__ = ("gather",)
 _TRACE = "trace"
 _STATUS = "status"
 _OPT_ROOT = "--project-root"
-#: Seconds one run of the script may take, and how many run at once.
+#: Seconds one run of the script may take.
 _TIMEOUT = 120.0
-_WORKERS = 4
 #: Gaps kept in a WARN's evidence, and named in its message.
 _EVIDENCE_MAX = 20
 _MESSAGE_MAX = 3
@@ -154,8 +152,9 @@ def _read(target: Path) -> tuple[_Trace, ...]:
     script = store.checkout_tickets_script()
     folders = {name: store.initiative_folder(root, name) for name in names}
     jobs = [(name, command) for name in names for command in (_TRACE, _STATUS)]
-    with ThreadPoolExecutor(max_workers=min(_WORKERS, len(jobs))) as pool:
-        outputs = dict(zip(jobs, pool.map(lambda job: _run(script, root, folders[job[0]], job[1]), jobs), strict=True))
+    # One at a time: the script holds its store's lock for its whole run and gives up on it after 30 seconds, so runs
+    # started together only wait on one another, and a slow machine starves one of them.
+    outputs = {(name, command): _run(script, root, folders[name], command) for name, command in jobs}
 
     parsed: dict[str, _Parsed | str] = {}
     lines: dict[str, int] = {}

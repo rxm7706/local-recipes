@@ -1,7 +1,7 @@
 """The SINGLE Agent-to-Agent payload schema family (Story E1, FR-11, AD-20).
 
 AD-20 makes the ``a2a/`` module the **sole** structured inter-agent channel between
-the ``cf_atlas`` analytical agent and the ``conda-forge-expert`` authoring agent, and
+the ``conda_forge_atlas`` analytical agent and the ``conda-forge-expert`` authoring agent, and
 the **single schema source** for BOTH alerts and insights. The architecture review
 warned explicitly against *two competing alert dialects*; the answer is exactly ONE
 payload family declared here, discriminated by ``kind``:

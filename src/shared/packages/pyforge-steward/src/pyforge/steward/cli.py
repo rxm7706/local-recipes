@@ -57,7 +57,7 @@ _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 # The first eight duties, by the epic that built each (`DUTIES` below names every one). `keys` (Epic 1), `deploy`
 # (Epic 2), `provision` (Epic 3), `budget` (Epic 4, complete as of Story 4.3),
 # `sync` (Epic 8, Story 8.1), `workspace` (Epic 13, Stories 13.1–13.2),
-# `upgrade` (Epic 14, Stories 14.1–14.5, on v7 since 165.1 — pre-flight + apply + CAP-11 custom gate + CAP-12 pin fan-out + CAP-13 prove-landed),
+# `upgrade` (Epic 14, Stories 14.1–14.5 — pre-flight + apply + CAP-11 custom gate + CAP-12 pin fan-out + CAP-13 prove-landed),
 # `suite` (Epic 15, Story 15.1 — CAP-21 pipeline-truth report),
 # `init`/`shell-init`/`setup`/`initrepo`/`validate-fast` (Epic 17 — machine bootstrap),
 # `revoke` (Epic 42, Story 42.2 — stop one runaway subject),
@@ -238,7 +238,7 @@ _HELP = {
 # Story 31.1 / STEWRD-CAP-27: how each piece of the BMAD suite is installed is in install-class-playbook.md, which this
 # text points at and does not repeat; native commands live there (and in install-matrix.md), never invented here. It
 # names no piece: which are module-set rows changes, and the module set says it (Story 173.3).
-# The companion sits where the fold (Story 164.4) left it: the initiative's ``pyforge-steward/`` folder (Story 165.5).
+# The companion sits in the initiative's ``pyforge-steward/`` folder (Story 165.5).
 INSTALL_CLASS_PLAYBOOK = (
     planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "install-class-playbook.md"
 ).as_posix()
@@ -1021,7 +1021,7 @@ def _add_guards_subparsers(guards_parser: argparse.ArgumentParser) -> None:
         "--spec",
         default=None,
         metavar="PATH",
-        help="SPEC.md with a hub_guards: list; omit to list library gaps",
+        help="a ticket or a companion with a hub_guards: list; omit to list library gaps",
     )
     ground = guards_subs.add_parser(
         "source-ground",
@@ -1187,8 +1187,8 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
     `--list [--json]` / `--verify` shape verbatim.
     """
     # A module is its row in the module set (Story 165.3), so the help names that file and no list of names,
-    # which would age; `--list-modules` prints the rows. The 6.x names and the conda packages' installers
-    # they ran are gone (Story 173.2).
+    # which would age; `--list-modules` prints the rows, each with the state its install record and the lock
+    # give it.
     provision_parser.add_argument(
         "--list-modules",
         action="store_true",
@@ -1637,7 +1637,7 @@ def _add_session_subparsers(session_parser: argparse.ArgumentParser) -> None:
 
 
 def _add_upgrade_subparsers(upgrade_parser: argparse.ArgumentParser) -> None:
-    """Add ``bmad-core`` (14.1–14.3, on v7 since 165.1), ``pin-fan-out`` (14.4), ``prove-landed`` (14.5)."""
+    """Add ``bmad-core`` (14.1–14.3), ``pin-fan-out`` (14.4), ``prove-landed`` (14.5)."""
     upgrade_subs = upgrade_parser.add_subparsers(
         dest="upgrade_verb", metavar="{bmad-core,pin-fan-out,prove-landed,verify}"
     )

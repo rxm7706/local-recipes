@@ -256,19 +256,19 @@ ALPHA = """
 id = 1
 type = "story"
 title = "Planned, a plan says done"
-v6_key = "1-1-done"
+ledger_key = "1-1-done"
 
 [[entry]]
 id = 2
 type = "story"
 title = "A story file, no plan"
-v6_key = "1-2-backlog"
+ledger_key = "1-2-backlog"
 
 [[entry]]
 id = 3
 type = "story"
 title = "Neither file"
-v6_key = "1-3-planned"
+ledger_key = "1-3-planned"
 """
 
 BETA = """
@@ -276,7 +276,7 @@ BETA = """
 id = 1
 type = "spike"
 title = "Blocked by its plan"
-v6_key = "2-1-blocked"
+ledger_key = "2-1-blocked"
 """
 
 
@@ -316,7 +316,7 @@ def test_read_statuses_gives_one_row_per_ticket_with_the_plans_status_backlog_an
             ref="1.1",
             title="Planned, a plan says done",
             type="story",
-            v6_key="1-1-done",
+            ledger_key="1-1-done",
             status="done",
             story=alpha / "story-planned-a-plan-says-done.md",
             plan=alpha / "story-planned-a-plan-says-done-plan.md",
@@ -325,16 +325,16 @@ def test_read_statuses_gives_one_row_per_ticket_with_the_plans_status_backlog_an
             ref="1.2",
             title="A story file, no plan",
             type="story",
-            v6_key="1-2-backlog",
+            ledger_key="1-2-backlog",
             status="backlog",
             story=alpha / "story-a-story-file-no-plan.md",
         ),
-        TicketRow(ref="1.3", title="Neither file", type="story", v6_key="1-3-planned", status="planned"),
+        TicketRow(ref="1.3", title="Neither file", type="story", ledger_key="1-3-planned", status="planned"),
         TicketRow(
             ref="2.1",
             title="Blocked by its plan",
             type="spike",
-            v6_key="2-1-blocked",
+            ledger_key="2-1-blocked",
             status="blocked",
             plan=beta / "spike-blocked-by-its-plan-plan.md",
         ),
@@ -391,7 +391,7 @@ def test_a_story_file_no_entry_lists_is_a_row_after_the_entries(tree, no_process
     _story(alpha, "story-unlisted.md", 7, "Unlisted")
     _story(alpha, "story-no-id.md", None, "No id")
     rows = ticket_tree.read_statuses(tree, "marshal")
-    assert [(row.ref, row.v6_key, row.status) for row in rows[3:5]] == [
+    assert [(row.ref, row.ledger_key, row.status) for row in rows[3:5]] == [
         ("1.7", None, "backlog"),
         ("story-no-id.md", None, "backlog"),
     ]
@@ -483,9 +483,13 @@ def test_a_plan_with_no_status_and_no_story_file_reads_backlog(tree, no_process)
     assert ticket_tree.read_statuses(tree, "marshal")[2].status == "backlog"
 
 
-def test_an_empty_v6_key_reads_as_none(tmp_path, no_process):
+def test_an_empty_ledger_key_reads_as_none(tmp_path, no_process):
     _epic(_initiative(tmp_path, "marshal", EPICS), "epic-1-alpha", ALPHA.replace('"1-2-backlog"', '""'))
-    assert [row.v6_key for row in ticket_tree.read_statuses(tmp_path, "marshal")] == ["1-1-done", None, "1-3-planned"]
+    assert [row.ledger_key for row in ticket_tree.read_statuses(tmp_path, "marshal")] == [
+        "1-1-done",
+        None,
+        "1-3-planned",
+    ]
 
 
 def test_a_single_quoted_value_reads_a_doubled_quote_as_one(tree, no_process):
@@ -493,11 +497,11 @@ def test_a_single_quoted_value_reads_a_doubled_quote_as_one(tree, no_process):
     assert ticket_tree.read_statuses(tree, "marshal")[1].title == "It's done"
 
 
-# -- v6_keys -------------------------------------------------------------------------------------------------------
+# -- ledger_keys -------------------------------------------------------------------------------------------------------
 
 
-def test_v6_keys_maps_each_key_to_its_reference(tree, no_process):
-    assert ticket_tree.v6_keys(tree, "marshal") == {
+def test_ledger_keys_maps_each_key_to_its_reference(tree, no_process):
+    assert ticket_tree.ledger_keys(tree, "marshal") == {
         "1-1-done": "1.1",
         "1-2-backlog": "1.2",
         "1-3-planned": "1.3",
@@ -506,20 +510,20 @@ def test_v6_keys_maps_each_key_to_its_reference(tree, no_process):
     assert no_process.calls == []
 
 
-def test_v6_keys_raises_on_a_key_two_entries_share(tree, no_process):
+def test_ledger_keys_raises_on_a_key_two_entries_share(tree, no_process):
     beta = planning_store.initiative_dir(tree, "marshal") / "tickets" / "epic-2-beta" / "tickets"
     _write(beta / "tickets.toml", BETA.replace('"2-1-blocked"', '"1-2-backlog"'))
     with pytest.raises(TicketTreeError, match=r"'1-2-backlog' is on two entries: 1\.2 and 2\.1"):
-        ticket_tree.v6_keys(tree, "marshal")
+        ticket_tree.ledger_keys(tree, "marshal")
 
 
-def test_v6_keys_leaves_out_a_ticket_with_no_key(tmp_path, no_process):
-    """An entry without ``v6_key``, one whose key is empty and a story file no entry lists have no old key to
+def test_ledger_keys_leaves_out_a_ticket_with_no_key(tmp_path, no_process):
+    """An entry without ``ledger_key``, one whose key is empty and a story file no entry lists have no old key to
     resolve, so none is in the map, under ``None`` or any other text."""
-    alpha = ALPHA.replace('v6_key = "1-2-backlog"\n', "").replace('"1-3-planned"', '""')
+    alpha = ALPHA.replace('ledger_key = "1-2-backlog"\n', "").replace('"1-3-planned"', '""')
     directory = _epic(_initiative(tmp_path, "marshal", EPICS), "epic-1-alpha", alpha)
     _story(directory, "story-unlisted.md", 7, "Unlisted")
-    assert ticket_tree.v6_keys(tmp_path, "marshal") == {"1-1-done": "1.1"}
+    assert ticket_tree.ledger_keys(tmp_path, "marshal") == {"1-1-done": "1.1"}
 
 
 # -- by path, with no installed package -----------------------------------------------------------------------------
@@ -575,7 +579,7 @@ def test_a_row_gives_the_path_of_its_story_file_and_of_the_plan_joined_to_it(ref
 def test_a_row_built_with_its_first_five_fields_has_no_story_and_no_plan():
     row = TicketRow("1.1", "Title", "story", None, "planned")
     assert (row.story, row.plan) == (None, None)
-    assert row == TicketRow(ref="1.1", title="Title", type="story", v6_key=None, status="planned", story=None)
+    assert row == TicketRow(ref="1.1", title="Title", type="story", ledger_key=None, status="planned", story=None)
 
 
 # -- an entry's notes, after and description (marshal Story 139.27) ---------------------------------------------------
@@ -636,4 +640,4 @@ def test_a_row_whose_after_holds_an_item_the_script_refuses_still_hashes(tmp_pat
 def test_a_row_built_with_its_first_seven_fields_has_no_notes_after_or_description():
     row = TicketRow("1.1", "Title", "story", None, "planned", None, None)
     assert (row.notes, row.after, row.description) == ((), (), "")
-    assert row == TicketRow(ref="1.1", title="Title", type="story", v6_key=None, status="planned")
+    assert row == TicketRow(ref="1.1", title="Title", type="story", ledger_key=None, status="planned")

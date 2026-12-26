@@ -273,8 +273,8 @@ def test_json_flag_is_honored_on_the_internal_error_path(clean_repo, monkeypatch
 
 
 def test_an_unanticipated_failure_from_the_verb_is_never_a_traceback(clean_repo, monkeypatch, capsys):
-    """Review finding: ``_run_check_verb(...)`` was previously called OUTSIDE
-    the ``try``/``except`` block, so any exception raised deep in the call
+    """Review finding: ``_run_check_verb(...)`` runs INSIDE
+    the ``try``/``except`` block: any exception raised deep in the call
     chain (a ``SeedError``, or an unguarded OS-level failure such as a
     missing ``git`` executable) escaped ``main.py``'s dispatcher uncaught --
     it only catches ``SystemExit``/``KeyboardInterrupt``. Simulates the
@@ -420,24 +420,6 @@ def test_the_env_supplies_the_slug_without_project(demo_repo, monkeypatch, capsy
     assert [f["type"] for f in _findings_at(result, "docs/dreams/demo.md")] == ["artifact-missing"]
     for rendered in _TEMPLATED_RENDERED_FOR_DEMO[1:]:
         assert not [f for f in _findings_at(result, rendered) if f["type"] == "artifact-missing"], rendered
-
-
-def test_a_parked_homes_active_project_marker_supplies_no_slug(demo_repo, monkeypatch, capsys):
-    """marshal Story 139.17: the active-project marker retired with the move to
-    BMAD v7. A parked loop home keeps the one `marshal init` wrote, but `seed
-    check` no longer reads it: with no `--project` and no
-    `BMAD_ACTIVE_PROJECT`, the templated entries stay `slug-unresolved`, and no
-    remedy names the marker."""
-    monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
-    marker = demo_repo / "_bmad" / "custom" / ".active-project"
-    marker.parent.mkdir(parents=True)
-    marker.write_text("demo\n", encoding="utf-8")
-
-    _code, result = _check_json(demo_repo, capsys)
-
-    unresolved = [finding for finding in result["findings"] if finding["type"] == "slug-unresolved"]
-    assert len(unresolved) == len(_TEMPLATED_IDS)
-    assert not [finding for finding in result["findings"] if ".active-project" in json.dumps(finding)]
 
 
 def test_a_project_that_renders_a_refused_path_is_a_usage_error_naming_the_slug(demo_repo, capsys):

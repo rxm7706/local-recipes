@@ -166,8 +166,7 @@ def test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails(tmp_path: P
     unrelated = "---\ntitle: 'n.m: a story\nstatus: done\n---\n\n## Intent\n\nNo burn-down here.\n"
 
     # 78.3 review, M2: a byte-order mark or blank lines before the fence; a stray cp1252 byte, with and without the
-    # how-to named. (Doctor Story 83.6: the v6 case of a tracked spec the checkout lost has no v7 form; the store is
-    # its folder, so a plan that is not there is an entry with no plan.)
+    # how-to named.
     latin1 = _spec("done").encode() + b"\nA \x93quoted\x94 note.\n"
     specs: dict[str, str | bytes] = {
         "5-broken": unreadable,

@@ -51,7 +51,7 @@ def test_a_dirty_home_reports_each_forbidden_allow_missing_guard_and_machine_onl
     assert "session-denial:git-push-to-main" in allows
     assert 'Claude Code .claude/settings.local.json: Bash(pkill -f "tail -f")' in allows
     assert "team-memory:stop-only-the-processes-you-started" in allows
-    assert "Bash(scripts/bmad-switch pyforge-herald *)" in allows
+    assert "Bash(scripts/shared-launcher pyforge-herald *)" in allows
     assert "agents-md:Address BMAD projects deliberately" in allows
     assert "Claude Code ~/.claude/settings.json: Bash(git push origin main)" in allows
     assert len(rows["machine-allows"].items) == 4
@@ -138,10 +138,10 @@ def test_entry_words_reads_the_command_an_allow_entry_names(entry: str, words: l
         ("command(git push origin main)", True),
         ("Shell(git push origin main)", True),
         ("Bash(git push -f origin x)", True),
-        ("Bash(pkill -9 -f bmad-spec)", True),
+        ("Bash(pkill -9 -f bmad-loop)", True),
         ("Bash(pkill:*)", True),
-        ("Bash(bash scripts/bmad-switch pyforge-herald)", True),
-        ("Bash(./scripts/bmad-switch pyforge-herald *)", True),
+        ("Bash(bash scripts/shared-launcher pyforge-herald)", True),
+        ("Bash(./scripts/shared-launcher pyforge-herald *)", True),
         ("Bash(FOO=1 git push origin main)", True),
         ("Bash(git push)", False),
         ("Bash(git push *)", False),
@@ -328,12 +328,12 @@ def test_an_allow_is_judged_by_the_command_it_runs_not_by_the_wrapper_or_spellin
 def test_a_worktree_also_reads_the_main_checkouts_local_settings_file(tmp_path: Path) -> None:
     """Claude Code keeps ``.claude/settings.local.json`` at the main checkout's root, resolved through a worktree, and
     still reads one in the starting directory: both files' rules combine. The 2026-12-20 review found the allows a
-    machine keeps there (``pkill``, ``scripts/bmad-switch``) invisible from a worktree, where sessions work."""
+    machine keeps there (``pkill``, ``scripts/shared-launcher``) invisible from a worktree, where sessions work."""
     root, home = _checkout(tmp_path), tmp_path / "home"
     _clean_home(home, root)
     _json(
         root / ".claude" / "settings.local.json",
-        {"permissions": {"allow": ['Bash(pkill -f "tail -f")', "Bash(scripts/bmad-switch pyforge-herald *)"]}},
+        {"permissions": {"allow": ['Bash(pkill -f "tail -f")', "Bash(scripts/shared-launcher pyforge-herald *)"]}},
     )
     worktree = _worktree(root, tmp_path)
     _trust(home, root)
@@ -345,7 +345,7 @@ def test_a_worktree_also_reads_the_main_checkouts_local_settings_file(tmp_path: 
     assert len(from_worktree) == 2
     assert all(item.startswith("Claude Code .claude/settings.local.json (main checkout): ") for item in from_worktree)
     assert any("pkill" in item for item in from_worktree)
-    assert any("bmad-switch" in item for item in from_worktree)
+    assert any("shared-launcher" in item for item in from_worktree)
 
     # The worktree's own file is read too, and a file read once is not reported twice.
     _json(worktree / ".claude" / "settings.local.json", {"permissions": {"allow": ["Bash(git push origin main)"]}})

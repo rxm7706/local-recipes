@@ -29,8 +29,7 @@ SCOPE, declared by each detector rather than inferred here:
 
 The split is not an inconvenience to route around. It is the factory's missing
 observation plane showing up as a deployment constraint: the runtime detectors
-are precisely the ones with nowhere to run, which is the gap
-archive/docs/dreams/fidelity-enforcement.md exists to close.
+are precisely the ones with nowhere to run.
 
 EXIT CODES, and the rule that governs them:
 
@@ -329,9 +328,6 @@ _DOCTOR_SOURCE_TASKS: tuple[tuple[str, str], ...] = (
     # an unfolded station both pass (eventual consistency).
     ("chain-sprawl", "chain-sprawl-check"),
     ("fr-without-cap", "fr-without-cap-check"),
-    # Story 36.1 (CHNSTN-CAP-11): a fold is complete
-    # before its file moves -- offline, deterministic, read-only.
-    ("fold-complete", "fold-complete-check"),
     # Story 30.1 (DOCTOR-CAP-83): docs/MAP.md vs the four
     # Diátaxis quadrants -- missing link FAIL, unmapped page WARN.
     ("docs-map-hygiene", "docs-map-hygiene-check"),

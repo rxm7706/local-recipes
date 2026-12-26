@@ -66,7 +66,7 @@ Ownership decisions recorded:
   depth over. ``deps_total``/``deps_assessed`` need no separate override:
   the D2(c) condition already implies ``inventory.count == 0``, so they
   are already the honest 0/0 without this flag's help. This is the
-  mechanical realization of epics.md story 1.9's AC text "the exit
+  mechanical realization of Story 1.9's AC text "the exit
   downgrades to 0 with ``coverage: none`` recorded". The default ``False``
   preserves every pre-1.9 caller/test byte-for-byte.
 * ``applied_waivers`` (Story 3.2, additive/defaulted) -- ``render_text``

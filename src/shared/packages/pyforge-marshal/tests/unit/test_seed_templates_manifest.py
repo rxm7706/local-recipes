@@ -46,29 +46,10 @@ from pyforge.marshal.seed.state import (
     write_state,
 )
 
-# The spec's Boundaries section, as corrected by review: 16 referenced,
-# 5 copied-managed, 5 copied-seeded, 9 generated-derived (review moved
-# `.bmad-loop/policy.toml` here from copied-seeded -- it is rendered whole
-# on every `marshal config --write-harness-policy` run, Story 1.10/AD-12/
-# AD-35, not a repo-owned seed; Story 11.2 later moves `projects-index` OUT
-# to hybrid-managed-region -- see below), 5 hybrid-managed-region,
-# 3 unclassified-deferred -- 43 entries total.
-#
-# Story 97.1 (operator ruling 2026-10-12) moves `detector-registry`,
-# `dreams-readme` and `detectors-ci-workflow` from copied-managed to
-# copied-seeded: the repo owns those three files and hand-edits them, so no
-# hash guard may refuse them. Counts become 2 copied-managed (the switch
-# launcher and `bmad-loop-worktree`) and 8 copied-seeded; the total stays 43.
-#
-# Marshal Story 139.17 follows the BMAD v7 store: the switch launcher leaves
-# copied-managed, the v6 specs README copied-seeded, the two top-level artifact
-# links generated-derived, and six suite members the referenced set -- 33
-# entries: 10 referenced, 1 copied-managed, 7 copied-seeded, 7
-# generated-derived, 5 hybrid-managed-region, 3 unclassified-deferred.
-#
-# Steward Story 173.2 (STEWRD-CAP-214, operator ruling of 2026-12-24) took the
-# conda packages of TEA and manticore out of the lock, so both leave the
-# referenced set -- 31 entries, 8 of them referenced.
+# The classes of the shipped set. `.bmad-loop/policy.toml` is generated-derived: it is rendered whole on every
+# `marshal config --write-harness-policy` run (Story 1.10/AD-12/AD-35), not a repo-owned seed. The repo owns
+# `detector-registry`, `dreams-readme` and `detectors-ci-workflow` and hand-edits them, so they are copied-seeded and
+# no hash guard refuses them (Story 97.1, operator ruling 2026-10-12).
 EXPECTED_CLASS_COUNTS = {
     ArtifactClass.REFERENCED: 8,
     ArtifactClass.COPIED_MANAGED: 1,
@@ -86,8 +67,7 @@ _EXPECTED_ENTRY_COUNT = 31
 EXPECTED_COVERAGE_COUNTS = {artifact_class.value: count for artifact_class, count in EXPECTED_CLASS_COUNTS.items()}
 
 # The spec's Always bullet: exactly 9 never-write patterns. Marshal Story
-# 139.17 names the v7 planning store where the set named the v6
-# `**/planning-artifacts/**`; Tier 3 stays.
+# 139.17 names the planning store, and Tier 3.
 EXPECTED_NEVER_WRITE = (
     "docs/dreams/*.md",
     "_bmad-output/program-*/**",
@@ -550,8 +530,7 @@ def test_bmad_loop_policy_is_the_one_entry_required_in_loop_homes_only(manifest)
 
 def test_the_packaged_templated_entries_are_the_four_check_renders(manifest):
     """The four `{{ slug }}` entries `seed check` judges at the project it
-    resolves (and reports `slug-unresolved` for when it resolves none); the v6
-    specs README left with marshal Story 139.17."""
+    resolves (and reports `slug-unresolved` for when it resolves none)."""
     templated = {entry.id: entry.path for entry in manifest.entries if entry.is_slug_templated}
     assert templated == {
         "starter-dream": "docs/dreams/{{ slug }}.md",

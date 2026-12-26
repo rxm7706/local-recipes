@@ -2,7 +2,7 @@
 five ``hygiene_definitions`` predicates (Story 9.2, CAP-8).
 
 **Why this module exists.** Story 9.1 landed five pure classification
-predicates (``is_dead_test_scaffolding``, ``is_hollow_sprint_status``,
+predicates (``is_dead_test_scaffolding``, ``is_hollow_plan_status``,
 ``is_orphan_file``, ``is_readme_placeholder``, ``is_stale_dream_status``) with
 zero production callers -- nothing gathered evidence for them across the
 fleet, so CAP-8's own promise (reproduce warden's five finding classes,
@@ -81,10 +81,6 @@ __all__ = ("gather",)
 #: ``tests/`` directory existing alongside them -- a test-runner config with
 #: no real test tree at all is itself the shape this class names.
 _TEST_MARKER_FILES = ("pytest.ini", "playwright.config.ts")
-
-#: What no hygiene class reads: the v6 records the conversion archived beside an initiative ticket (doctor Story
-#: 83.8).
-_ARCHIVE = "archive-v6"
 
 
 def _evidence_path(project_dir: Path, target: Path, *suffix: str) -> str:
@@ -228,16 +224,15 @@ def _check_dead_test_scaffolding(target: Path, project_dir: Path, station: str, 
 
 
 def _check_hollow_plan_status(target: Path, initiative: str, findings: list[Finding]) -> None:
-    """Doctor Story 83.8: the ticket tree's form of the hollow-status class. Each entry whose plan carries no
-    readable ``status`` (``is_hollow_plan_status``) is one WARN naming the plan; an entry with no plan is not
-    judged. The check code is the v6 class's, which other readers parse."""
+    """Doctor Story 83.8: each entry whose plan carries no readable ``status`` (``is_hollow_plan_status``) is one
+    WARN naming the plan; an entry with no plan is not judged."""
     for entry in store.entries(target, initiative):
         if entry.plan is None or not is_hollow_plan_status(entry.plan_frontmatter):
             continue
         findings.append(
             Finding(
                 source=Source.BMAD_OUTPUT_HYGIENE,
-                check=HygieneFindingKind.HOLLOW_SPRINT_STATUS.value,
+                check=HygieneFindingKind.HOLLOW_PLAN_STATUS.value,
                 status=DoctorStatus.WARN,
                 message=f"{initiative}: the plan of entry {entry.ref} carries no readable status",
                 evidence={
@@ -282,8 +277,7 @@ def _dream_frontmatter_status(dream_path: Path) -> str | None:
 def _all_entries_done(target: Path, initiative: str) -> bool:
     """``True`` iff the initiative's ticket tree holds at least one entry and
     every entry reads ``done`` (doctor Story 83.8: the statuses the store
-    adapter reads, a plan's before a story file's, in place of the retired v6
-    ledger).
+    adapter reads, a plan's before a story file's).
 
     No entry returns ``False``, not a vacuous ``True`` -- an initiative with no
     recorded stories yet has not demonstrated "all done," so it must never read
@@ -320,18 +314,13 @@ def _check_stale_dream_status(target: Path, initiative: str, findings: list[Find
 
 def _orphan_file_candidates(home: Path, *, recurse: bool) -> list[Path]:
     """Every candidate file of one home (doctor Story 83.8): every file under an
-    initiative folder except its ``archive-v6/`` records, which no source reads,
-    and a ``tests/`` tree, which the dead-test class judges (``recurse``), or the
-    direct files of a station's project folder -- never
+    initiative folder except a ``tests/`` tree, which the dead-test class judges
+    (``recurse``), or the direct files of a station's project folder -- never
     its gitignored Tier-3 folder."""
     if not recurse:
         return [path for path in sorted(home.iterdir()) if path.is_file()]
-    skipped = (home / _ARCHIVE, home / "tests")
-    return [
-        path
-        for path in sorted(home.rglob("*"))
-        if path.is_file() and not any(path.is_relative_to(folder) for folder in skipped)
-    ]
+    tests = home / "tests"
+    return [path for path in sorted(home.rglob("*")) if path.is_file() and not path.is_relative_to(tests)]
 
 
 def _grep_other_paths(

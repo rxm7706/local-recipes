@@ -11,7 +11,7 @@
 # registry (core/model.py, core/findings.py, core/verdict.py), and a
 # --version/--help-only CLI. bmad-loop wrapping, gates, supervision, and the
 # remaining ports/adapters land story-by-story against
-# _bmad-output/projects/pyforge-marshal/planning-artifacts/.
+# marshal's initiative (_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/).
 
 [package]
 name = "pyforge-marshal"
@@ -33,10 +33,8 @@ pyyaml = ">=6.0"
 tomlkit = ">=0.13,!=0.13.3,<1"
 psutil = ">=7.2.2"
 jsonschema = ">=4.25"
-# Story 1.7: adapters/harness_bmadloop.py now lazily imports bmad_loop's own
-# multiplexer/profile/bmadconfig/sprintstatus modules -- see pyproject.toml's
-# matching entry for the range's history (0.9.x hardcodes /bmad-dev-auto and
-# stalls unattended on BMAD >=6.11, so the floor is 0.11.0).
+# Story 1.7: adapters/harness_bmadloop.py lazily imports bmad_loop's own
+# modules -- see pyproject.toml's matching entry for the range.
 # 2026-09-26: cap widened <0.12 -> <0.13 — bmad-loop 0.12.0 verified (modules
 # marshal lazily imports still shipped; suite green); DW-marshal-bmad-loop-0-12-cap-2026-09-26.
 # 2026-12-06: cap widened <0.13 -> <0.14 — bmad-loop 0.13.2 verified (Story 1.13).

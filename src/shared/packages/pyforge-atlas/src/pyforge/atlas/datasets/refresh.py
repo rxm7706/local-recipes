@@ -1,6 +1,6 @@
 """External-refresh assets for the three § 3.4 separately-built stores (Story B5).
 
-The migration's boundary (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.4 / §5.2 / §5.4) brings three
+The dataflow's boundary brings three
 out-of-pipeline stores into scope as **scheduled external-refresh assets** in their domain pipelines:
 
 - AppThreat vdb (``vulnerability_vdb_store``, FLIP(B5)) — refreshed by the ``vdb-refresh``
@@ -78,8 +78,7 @@ from .vdb_boundary import coerce_cvss_score
 logger = logging.getLogger(__name__)
 
 # One week in seconds — the cadence all three refresh assets share
-# (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4:
-# "vdb-refresh / update-cve-db / update-mapping-cache weekly").
+# (vdb-refresh, update-cve-db and update-mapping-cache, weekly).
 WEEKLY_SECONDS = 604_800
 
 # One day in seconds — the discovery cadence added by Story 13.1 (``trending_candidates``
@@ -100,14 +99,11 @@ DEFAULT_REFRESH_MAX_RETRIES = 3
 # block by tests/unit/pipelines/test_refresh_schedule_fixtures.py.
 LEGACY_REFRESH_TTLS: dict[str, int] = {
     # vdb-refresh: the AppThreat vdb is rebuilt on the weekly bootstrap cadence
-    # (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4; conda-forge-expert `vdb-refresh` pixi task,
-    # vuln-db env).
+    # (conda-forge-expert `vdb-refresh` pixi task, vuln-db env).
     "vulnerability_vdb_store": WEEKLY_SECONDS,
-    # update-cve-db: cve_manager.CVE_TTL_DAYS = 7 (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4;
-    # conf `ttls` mirror).
+    # update-cve-db: cve_manager.CVE_TTL_DAYS = 7 (conf `ttls` mirror).
     "vulnerability_osv_offline_store": WEEKLY_SECONDS,
     # update-mapping-cache: mapping_manager.MAPPING_TTL_DAYS = 7
-    # (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4).
     "pypi_conda_map_store": WEEKLY_SECONDS,
 }
 

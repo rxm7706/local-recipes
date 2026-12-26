@@ -11,7 +11,7 @@ or whose plan's, is ``done`` or ``dropped``, and lists it under ``files_skipped`
 reads no result file, so for a story, spike or bug whose status sits in one (BMAD v7.3.0's build writes it in a plan's
 place) Doctor applies the same rule (doctor Story 88.2, DOCTOR-CAP-115): a ticket whose result file reads ``done`` or
 ``dropped`` is not handed to the linter and is listed under ``files_skipped`` beside the linter's own. Doctor filters no
-other ticket by status. It passes no plan, no result file, no file under ``archive-v6/``, no deferred-work ledger, no
+other ticket by status. It passes no plan, no result file, no deferred-work ledger, no
 research and no companion folder. Which files it passes is this plan's reading, not the operator's words; what ruling
 (am) asks beyond the linter's reach is the operator's open question.
 

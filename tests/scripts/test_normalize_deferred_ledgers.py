@@ -1,6 +1,6 @@
 """``scripts/normalize_deferred_ledgers.py`` reads each initiative's ledger (steward Story 165.11, STEWRD-CAP-197).
 
-The tracked deferred-work ledgers moved from the v6 projects into the initiatives of the v7 program store. The
+The tracked deferred-work ledgers are in the initiatives of the program store. The
 script finds them through ``pyforge.core.planning_store``; this test builds the store with the testing kit and runs
 the script on it, a dry run and then ``--write``.
 """

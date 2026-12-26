@@ -66,7 +66,7 @@ def test_resolve_context_reads_the_conventional_policy_path(tmp_path, monkeypatc
     from pyforge.marshal.cli.main import _resolve_context
 
     monkeypatch.setattr(config_module, "repo_root", lambda: tmp_path)
-    policy_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts"
+    policy_dir = tmp_path / "_bmad-output" / "projects" / "acme"
     policy_dir.mkdir(parents=True)
     (policy_dir / "marshal-policy.toml").write_text('verify_commands = ["true"]\n', encoding="utf-8")
 

@@ -347,8 +347,6 @@ def test_a_link_to_an_ordinary_missing_file_is_not_this_sources_business(tmp_pat
 def _record_files() -> dict[str, str]:
     cite = f"A note in {_TILDE}notes/plan.md and [[" + "feedback_" + "keep_the_rule]].\n"
     return {
-        "archive/docs/old/page.md": cite,
-        "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/archive-v6/notes.md": cite,
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/.memlog.md": "- (event) " + cite,
         "docs/dreams/pyforge-x.md": (
             "---\ntitle: X\n---\n\n# X\n\nThe header names no home path.\n\n## 2026-12-19 — A dated entry\n\n" + cite
@@ -370,15 +368,14 @@ def test_a_citation_in_a_record_is_counted_and_not_judged(tmp_path: Path) -> Non
     assert _fails(findings) == [], [f.message for f in findings]
     summary = _summary(findings)
     assert summary.status is DoctorStatus.OK
-    # Each of the six records holds two citations (the home path and the wiki link).
-    assert summary.evidence["records_counted"] == 12
+    # Each of the four records holds two citations (the home path and the wiki link).
+    assert summary.evidence["records_counted"] == 8
     assert summary.evidence["records_by_class"] == {
-        "archive": 4,
         "memlog": 2,
         "dated-dream-entry": 2,
         "done-plan": 4,  # the plan's two and the result file's two (doctor Story 88.1)
     }
-    assert "12 citation" in summary.message
+    assert "8 citation" in summary.message
 
 
 def test_a_done_story_file_whose_slug_ends_in_result_is_judged(tmp_path: Path) -> None:

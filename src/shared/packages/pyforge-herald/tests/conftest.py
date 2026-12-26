@@ -26,10 +26,6 @@ never unpatches:
   that maps connection failures to a tidy "unreachable" error by catching
   ``OSError`` broadly would otherwise swallow the denial, and the escape
   hatch would look exactly like a passing test.
-
-The ``live`` carve-out, the ``HERALD_DESIGN_CREDENTIALS`` guard and the
-``FakeCaller``/``credentials_file`` fixtures retired with the Claude Design
-transport (HERALD-CAP-4, HERALD-CAP-25; herald Story 67.3).
 """
 
 from __future__ import annotations

@@ -54,7 +54,6 @@ DETECTORS_CI_NAMES: tuple[str, ...] = (
     "capability-ledger",
     "chain-sprawl",
     "fr-without-cap",
-    "fold-complete",
     "docs-map-hygiene",
     "docs-shelf-occupancy",
     "live-proof-surface",

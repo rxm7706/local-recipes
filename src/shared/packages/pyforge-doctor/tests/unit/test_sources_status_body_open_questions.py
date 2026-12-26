@@ -19,7 +19,7 @@ _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -33,7 +33,7 @@ ROWS = _rows()
 
 
 def _open_questions_repo(tmp_path: Path) -> Path:
-    """Three Specs and their memlogs, each an initiative ticket (doctor Story 83.5; ``docs/governance`` before it)."""
+    """Three Specs and their memlogs, each an initiative ticket (doctor Story 83.5)."""
     for name, station in (
         ("spec-charter-mismatch", "warden"),
         ("spec-charter-closed", "mason"),
@@ -43,7 +43,7 @@ def _open_questions_repo(tmp_path: Path) -> Path:
         ROWS.write_ticket(
             tmp_path,
             station,
-            (_FIXTURES / name / "SPEC.md").read_text(encoding="utf-8"),
+            (_FIXTURES / name / "ticket.md").read_text(encoding="utf-8"),
             memlog.read_text(encoding="utf-8") if memlog.is_file() else None,
         )
     return tmp_path

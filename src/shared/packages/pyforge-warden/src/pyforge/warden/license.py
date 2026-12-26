@@ -217,7 +217,7 @@ _SPDX_FAMILY: dict[str, str] = {
 # Fix 6 (review finding, 2026-07-18): the generic "License :: OSI Approved ::
 # BSD License" classifier is DELIBERATELY absent -- it does not disambiguate
 # BSD-2-Clause/BSD-3-Clause/0BSD/etc, so mapping it to a specific guess
-# (formerly "BSD-3-Clause") contradicted this module's own stated principle
+# (such as "BSD-3-Clause") contradicts this module's own stated principle
 # (module docstring) that an unrecognized/ambiguous expression degrades to
 # ``unknown`` rather than being confidently (and possibly wrongly)
 # classified -- an absent entry here falls through to unknown via

@@ -24,7 +24,7 @@ already places in ``entry.path`` for its own home-state reads).
 
 **Per-project evidence gathering reads ``TaskPhaseSnapshot`` directly.** The
 read sequence (``_latest_run_dir``/``_resolve_harness_run_id_for_resume``,
-imported from ``cli/spin.py`` locally, to avoid the documented
+imported from ``cli/loop_run.py`` locally, to avoid the documented
 ``cli.deploy``/``cli.init`` load-order cycle) is the one Story 4.5's feed
 refresh first used -- reused here, not reimplemented. That refresh's
 ``ClaimedCommit`` projection dropped ``TaskPhaseSnapshot.branch``, so this
@@ -193,7 +193,7 @@ def _tier3_path(root: Path, slug: str) -> Path:
     try:
         return execution_dir(root, slug)
     except PlanningStoreError:
-        # Story 139.7: a slug that names no station (a fixture's) keeps the pre-move place.
+        # Story 139.7: a slug that names no station (a fixture's) has its folder under projects/.
         return root / "_bmad-output" / "projects" / slug / "implementation-artifacts"
 
 
@@ -257,8 +257,8 @@ def run_retire(
     # Local imports -- `cli/init.py` imports `from . import deploy`, so the
     # `cli.deploy` <-> `cli.init` load order (the rationale the retired
     # `_gather_claimed_commits` of `cli/deploy.py` once documented) keeps
-    # `cli/spin.py` from being imported at module level by a sibling module.
-    from .spin import _latest_run_dir, _resolve_harness_run_id_for_resume
+    # `cli/loop_run.py` from being imported at module level by a sibling module.
+    from .loop_run import _latest_run_dir, _resolve_harness_run_id_for_resume
 
     vcs = vcs if vcs is not None else GitVcs()
     fs = fs if fs is not None else LocalFs()

@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import ast
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -29,8 +27,8 @@ from pyforge.steward.suite import (
     read_recipe_version,
 )
 
-# Steward Story 164.6: the move to BMAD v7 leaves six members active (operator rulings 2026-12-07 (aq) and (ar), and the
-# second 2026-12-06 Dream entry's ruling (b)); the seven that left keep their rows, as the manifest keeps its rows.
+# Steward Story 164.6: six members are active (operator rulings 2026-12-07 (aq) and (ar), and the second 2026-12-06
+# Dream entry's ruling (b)); the seven deprecated ones keep their rows, as the manifest keeps its rows.
 _ACTIVE_SIX = (
     "bmad-method",
     "bmad-loop",
@@ -39,7 +37,7 @@ _ACTIVE_SIX = (
     "bmad-eval-quality",
     "bmad-manticore",
 )
-_LEFT_AT_THE_MOVE = {
+_DEPRECATED = {
     "bmad-builder",
     "bmad-creative-intelligence-suite",
     "bmad-utility-skills",
@@ -55,7 +53,7 @@ def test_suite_roster_keeps_thirteen_rows_and_six_are_active():
     assert len(BASELINE_2026_08_22) == 13
     assert {p.name for p in SUITE_PACKAGES} == set(BASELINE_2026_08_22)
     assert tuple(p.name for p in ACTIVE_SUITE_PACKAGES) == _ACTIVE_SIX
-    assert {p.name for p in SUITE_PACKAGES if p.deprecated} == _LEFT_AT_THE_MOVE
+    assert {p.name for p in SUITE_PACKAGES if p.deprecated} == _DEPRECATED
 
 
 def _offline_hooks() -> ProbeHooks:
@@ -221,11 +219,11 @@ def test_suite_duty_lists_verb_when_bare():
 def test_name_drifts_channel_and_wired():
     pkg = PackageTruth(
         name="x",
-        upstream_npm=StageProbe("6.11.0", True),
-        upstream_github=StageProbe("6.11.0", True),
-        recipe=StageProbe("6.11.0", True),
-        channel=StageProbe("6.3.0", True),
-        installed=StageProbe("6.11.0", True),
+        upstream_npm=StageProbe("7.2.1", True),
+        upstream_github=StageProbe("7.2.1", True),
+        recipe=StageProbe("7.2.1", True),
+        channel=StageProbe("7.1.0", True),
+        installed=StageProbe("7.2.1", True),
         wired=StageProbe("unwired", True),
     )
     assert name_drifts(pkg) == ("channel", "wired")
@@ -273,9 +271,10 @@ def test_name_drifts_wired_when_probe_failed():
 def test_wired_census_detects_bmad_dirs(tmp_path: Path):
     from pyforge.steward.suite import probe_wired
 
-    (tmp_path / "_bmad" / "core").mkdir(parents=True)
-    (tmp_path / "_bmad" / "bmm").mkdir(parents=True)
-    pkg = SuitePackageDef(name="bmad-method", wire_bmad_dirs=("core", "bmm"))
+    (tmp_path / "_bmad" / "one").mkdir(parents=True)
+    pkg = SuitePackageDef(name="bmad-demo", wire_bmad_dirs=("one", "two"))
+    assert probe_wired(tmp_path, pkg).value == "unwired"
+    (tmp_path / "_bmad" / "two").mkdir()
     assert probe_wired(tmp_path, pkg).value == "wired"
 
 
@@ -322,12 +321,12 @@ def test_fetch_github_latest_non_dict_body_fail_open(monkeypatch):
 
 
 # ── Story 46.9: installer-tree `installed` stage reads the APPLIED core ────
-# Story 165.3: the applied core is read from the v7 install record (the module record that lists the `bmad` skill, and
-# the lock), never from the 6.x manifest; these tests plant the record.
+# Story 165.3: the applied core is read from the install record (the module record that lists the `bmad` skill, and the
+# lock); these tests plant the record.
 
 
 def _write_core_record(repo: Path, version: str, *, lock_ref: str | None = None) -> None:
-    """The v7 record of an installed core: `bmod-core-tools` lists `bmad`, whose folder and lock entry are there."""
+    """The record of an installed core: `bmod-core-tools` lists `bmad`, whose folder and lock entry are there."""
     skills = repo / ".agents" / "skills"
     (skills / "bmod-core-tools").mkdir(parents=True, exist_ok=True)
     (skills / "bmod-core-tools" / "bmod.toml").write_text(
@@ -477,27 +476,26 @@ def test_installer_tree_installed_stage_falls_back_when_the_record_is_absent(tmp
         name_drifts,
     )
 
-    _write_conda_meta(tmp_path, "6.12.0")
+    _write_conda_meta(tmp_path, "7.3.0")
     stage = _installer_tree_installed_stage(tmp_path, "bmad-method", hooks=ProbeHooks())
-    assert stage.value == "6.12.0"
+    assert stage.value == "7.3.0"
     assert stage.ok is True
     assert stage.detail is None
 
     pkg = PackageTruth(
         name="bmad-method",
-        upstream_npm=StageProbe("6.12.0", True),
-        upstream_github=StageProbe("6.12.0", True),
-        recipe=StageProbe("6.12.0", True),
-        channel=StageProbe("6.12.0", True),
+        upstream_npm=StageProbe("7.3.0", True),
+        upstream_github=StageProbe("7.3.0", True),
+        recipe=StageProbe("7.3.0", True),
+        channel=StageProbe("7.3.0", True),
         installed=stage,
         wired=StageProbe("present", True),
     )
     assert "core_applied_env_drift" not in name_drifts(pkg)
 
 
-def test_cli_pipeline_truth_json_exits_as_today_on_a_tree_with_no_6x_manifest(tmp_path: Path, monkeypatch, capsys):
-    """Then (Story 165.3): `steward suite pipeline-truth --json` exits as it does today on a v7 tree, which holds no
-    6.x manifest; the applied core and the method's wired stage come from the install record."""
+def test_cli_pipeline_truth_json_reads_the_core_from_the_install_record(tmp_path: Path, monkeypatch, capsys):
+    """Story 165.3: the applied core and the method's wired stage come from the install record."""
     _write_core_record(tmp_path, "7.2.1")
     monkeypatch.setattr(suite_module, "repo_root", lambda: tmp_path)
     monkeypatch.setattr(
@@ -512,88 +510,11 @@ def test_cli_pipeline_truth_json_exits_as_today_on_a_tree_with_no_6x_manifest(tm
     method = next(p for p in json.loads(capsys.readouterr().out)["packages"] if p["name"] == "bmad-method")
     assert method["installed"]["value"] == "7.2.1"
     assert method["wired"]["value"] == "present"
-    assert not any(p.name == "manifest.yaml" for p in tmp_path.rglob("*"))
-
-
-#: The 6.x manifest's folder, spelled in parts so that no string constant of this file holds it.
-_SIX_X_CONFIG_DIR = "_" + "config"
-
-
-def _folded(node: ast.AST) -> str | None:
-    """The text of a string constant, or of strings joined with ``+``; ``None`` for anything computed at run time."""
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        return node.value
-    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
-        left, right = _folded(node.left), _folded(node.right)
-        if left is not None and right is not None:
-            return left + right
-    return None
-
-
-def _six_x_manifest_plants(source: str) -> list[str]:
-    """Each string constant of ``source`` that can plant the 6.x manifest: one with the manifest's folder as a path
-    segment (the folder's name alone is a path built in components), or one that holds both the folder's name and the
-    manifest's file name. Strings joined with ``+`` are judged whole (DW-steward-165-3-10), except the folder's name
-    alone, which is how this file spells it. The file name alone stays legal, so a test may assert that no such file
-    exists."""
-    tree = ast.parse(source)
-    parts = {id(part) for node in ast.walk(tree) if _folded(node) is not None for part in ast.iter_child_nodes(node)}
-    found = []
-    for node in ast.walk(tree):
-        text = _folded(node)
-        if text is None or id(node) in parts:
-            continue
-        if isinstance(node, ast.BinOp) and text == _SIX_X_CONFIG_DIR:
-            continue
-        if _SIX_X_CONFIG_DIR in re.split(r"[/\\]", text) or (_SIX_X_CONFIG_DIR in text and "manifest.yaml" in text):
-            found.append(f"line {node.lineno}: {text!r}")
-    return found
-
-
-def test_the_pipeline_truth_and_session_tests_plant_no_6x_manifest():
-    """Then (Story 165.3): their tests plant no 6.x manifest, whether the path is one literal or built in parts."""
-    here = Path(__file__).parent
-    for name in ("test_suite_pipeline_truth.py", "test_session.py"):
-        assert _six_x_manifest_plants((here / name).read_text(encoding="utf-8")) == [], name
-
-
-# The 6.x plant this file held before Story 165.3 (`git show b04c01cc82:` this file, its `_write_manifest` helper and
-# the malformed-manifest test), with the folder written as a placeholder so that this constant holds no plant itself.
-_THE_OLD_PLANT = """
-def _write_manifest(repo: Path, version: str) -> None:
-    manifest = repo / "_bmad" / "@CFG@" / "manifest.yaml"
-    manifest.parent.mkdir(parents=True, exist_ok=True)
-    manifest.write_text(f"installation:\\n  version: {version}\\n", encoding="utf-8")
-
-
-def test_read_applied_core_version_malformed_yaml_fails_open(tmp_path: Path):
-    manifest = tmp_path / "_bmad" / "@CFG@" / "manifest.yaml"
-    manifest.parent.mkdir(parents=True)
-    manifest.write_text("installation: [this is not a mapping\\n", encoding="utf-8")
-"""
-
-
-def test_the_no_plant_guard_finds_the_old_helper_and_a_one_literal_path():
-    old = _THE_OLD_PLANT.replace("@CFG@", _SIX_X_CONFIG_DIR)
-    assert _six_x_manifest_plants(old) == [f"line 3: {_SIX_X_CONFIG_DIR!r}", f"line 9: {_SIX_X_CONFIG_DIR!r}"]
-    literal = "_bmad/" + _SIX_X_CONFIG_DIR + "/manifest.yaml"
-    assert _six_x_manifest_plants(f"path = {literal!r}\n") == [f"line 1: {literal!r}"]
-    assert _six_x_manifest_plants('assert not any(p.name == "manifest.yaml" for p in tmp_path.rglob("*"))\n') == []
-
-
-def test_the_no_plant_guard_finds_a_manifest_path_joined_with_plus():
-    """DW-steward-165-3-10: a path split across `+` constants (neither holds the folder) is folded and judged whole; the
-    folder's name joined alone, as this file spells it, is no path."""
-    folded = "_bmad/" + _SIX_X_CONFIG_DIR + "/manifest.yaml"
-    assert _six_x_manifest_plants('path = "_bmad/" + "_conf" + "ig/manifest.yaml"\n') == [f"line 1: {folded!r}"]
-    assert _six_x_manifest_plants('path = "_bmad/_con" + "fig"\n') == [f"line 1: {'_bmad/' + _SIX_X_CONFIG_DIR!r}"]
-    assert _six_x_manifest_plants('name = "_" + "config"\n') == []
-    assert _six_x_manifest_plants('name = "manifest" + ".yaml"\n') == []
 
 
 def test_installer_tree_installed_stage_live_repo_follows_the_trees_two_reads():
     """The installer-tree `installed` stage, on THIS repository's real tree, is
-    the stage that follows from the tree's two reads: the tracked v7 install
+    the stage that follows from the tree's two reads: the tracked install
     record (applied; Story 165.3) and the newest ``bmad-method``
     conda-meta record under this checkout's own, untracked ``.pixi/envs/*``
     (env). Which reads exist is a fact about the machine, not about the repo,
@@ -642,11 +563,10 @@ def test_build_package_truth_installer_tree_class_uses_new_helper(tmp_path: Path
         build_package_truth,
     )
 
-    _write_core_record(tmp_path, "6.11.0")
-    _write_conda_meta(tmp_path, "6.12.0")
+    _write_core_record(tmp_path, "7.2.1")
+    _write_conda_meta(tmp_path, "7.3.0")
     pkg = SuitePackageDef(
         name="bmad-method",
-        wire_bmad_dirs=("core", "bmm"),
         install_class=INSTALL_CLASS_INSTALLER_TREE,
     )
     offline_hooks = ProbeHooks(
@@ -655,5 +575,5 @@ def test_build_package_truth_installer_tree_class_uses_new_helper(tmp_path: Path
         channel=lambda _p: None,
     )
     truth = build_package_truth(tmp_path, pkg, hooks=offline_hooks)
-    assert truth.installed.value == "6.11.0"
+    assert truth.installed.value == "7.2.1"
     assert "core_applied_env_drift" in truth.drifts

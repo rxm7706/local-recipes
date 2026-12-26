@@ -737,33 +737,15 @@ def test_spec_surface_module_invocation_bare_write_baseline_denied(fake_repo: Pa
 # --------------------------------------------------------------------------
 
 
-#: Steward Story 165.8: the store's archive of the v6 records, an archived `SPEC.md` in it, and the id map.
+#: The planning store, and the capability id map (steward Story 165.8).
 _STORE = Path("_bmad-output") / "program-pyforge"
-_ARCHIVED_SPEC = _STORE / "tickets" / "initiative-pyforge-x" / "archive-v6" / "specs" / "spec-y" / "SPEC.md"
 _ID_MAP = Path("docs") / "foundry" / "capability-id-map.yaml"
-
-
-def test_direct_write_to_an_archived_spec_md_denied(fake_repo: Path) -> None:
-    result = _run(_claude_write(str(fake_repo / _ARCHIVED_SPEC), fake_repo), fake_repo)
-    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "archive")
-
-
-def test_direct_write_to_any_file_of_an_archive_denied(fake_repo: Path) -> None:
-    target = fake_repo / _STORE / "tickets" / "initiative-pyforge-x" / "archive-v6" / "epics.md"
-    result = _run(_claude_write(str(target), fake_repo), fake_repo)
-    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "archive")
 
 
 def test_direct_write_to_the_capability_id_map_denied(fake_repo: Path) -> None:
     _track_file(fake_repo, _ID_MAP.as_posix(), "maps: {}\n")
     result = _run(_claude_write(str(fake_repo / _ID_MAP), fake_repo), fake_repo)
     assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "id_map")
-
-
-def test_direct_write_to_an_archive_folder_outside_the_store_allowed(fake_repo: Path) -> None:
-    result = _run(_claude_write(str(fake_repo / "docs" / "archive-v6" / "SPEC.md"), fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
 
 
 _TICKET_DIR = _STORE / "tickets" / "initiative-pyforge-x"
@@ -881,19 +863,10 @@ def test_direct_write_to_ordinary_file_allowed(fake_repo: Path) -> None:
     assert result.stdout.strip() == ""
 
 
-def test_direct_write_to_unrelated_spec_md_allowed(fake_repo: Path) -> None:
-    """A file named exactly `SPEC.md` outside the store's archive is not governed -- basename alone is not
-    enough."""
-    target = str(fake_repo / "src" / "SPEC.md")
-    result = _run(_claude_write(target, fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-def test_notebook_edit_to_spec_md_denied(fake_repo: Path) -> None:
+def test_notebook_edit_to_the_id_map_denied(fake_repo: Path) -> None:
     """`NotebookEdit` (carries `notebook_path`, not `file_path`) must be
     covered the same as Edit/Write."""
-    target = str(fake_repo / _ARCHIVED_SPEC)
+    target = str(fake_repo / _ID_MAP)
     payload = {
         "hook_event_name": "PreToolUse",
         "tool_name": "NotebookEdit",
@@ -901,7 +874,7 @@ def test_notebook_edit_to_spec_md_denied(fake_repo: Path) -> None:
         "cwd": str(fake_repo),
     }
     result = _run(payload, fake_repo)
-    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "archive")
+    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "id_map")
 
 
 # --------------------------------------------------------------------------
@@ -913,7 +886,7 @@ def test_real_roster_protected_refs_shape() -> None:
     data = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
     assert "protected_ref_prefixes" not in data
     refs = data["protected_refs"]
-    assert len(refs) == 7
+    assert len(refs) == 6
     by_ref = {entry["refname"]: entry for entry in refs}
     assert by_ref["refs/heads/loop/"]["kind"] == "operational-branch"
     # Story 118.9 (STEWRD-CAP-178): nic's GitOps branch, written by its deploy key alone.
@@ -924,14 +897,6 @@ def test_real_roster_protected_refs_shape() -> None:
     assert by_ref["refs/tags/preserve/"]["kind"] == "preserve-tag"
     assert by_ref["refs/tags/archive/"]["kind"] == "archive-tag"
     assert by_ref["refs/tags/rescue/"]["kind"] == "legacy"
-    # Story 165.9 (STEWRD-CAP-199; operator ruling 2026-12-07 (at)): the tag on main at the last v6 commit, one exact
-    # ref (no trailing slash), never moved or deleted.
-    assert by_ref["refs/tags/pre-bmad-v7"]["kind"] == "cutover-tag"
-    assert by_ref["refs/tags/pre-bmad-v7"]["rules"] == [
-        "deletion",
-        "update",
-        "non_fast_forward",
-    ]
     for entry in refs:
         assert entry["scope"] in ("origin", "local", "both")
         assert "rules" in entry and entry["rules"]
@@ -1185,34 +1150,6 @@ def test_unreachable_ref_deletion_allows_tag_on_main(fake_repo: Path) -> None:
     _git(["tag", "feature-tag", main_tip], fake_repo)
     result = _run(_claude_bash("git tag -d feature-tag", fake_repo), fake_repo)
     assert result.returncode == 0
-
-
-@pytest.mark.parametrize(
-    "command",
-    [
-        "git tag -d pre-bmad-v7",
-        "git push origin :refs/tags/pre-bmad-v7",
-        "gh api -X DELETE repos/o/r/git/refs/tags/pre-bmad-v7",
-    ],
-)
-def test_the_cutover_tag_cannot_be_deleted(fake_repo: Path, command: str) -> None:
-    """Story 165.9 (STEWRD-CAP-199; ruling (at)): `pre-bmad-v7` joins protected_refs, so the hook refuses its
-    deletion even where the tag sits on main, which the unreachable-ref rule alone would allow."""
-    main_tip = _ensure_origin_main(fake_repo)
-    _git(["tag", "pre-bmad-v7", main_tip], fake_repo)
-    reason = _claude_deny_reason(_run(_claude_bash(command, fake_repo), fake_repo))
-    assert reason == _real_protected_ref_deletion_reason()
-
-
-def test_a_tag_that_only_starts_with_the_cutover_tag_s_name_is_not_protected(
-    fake_repo: Path,
-) -> None:
-    """The entry is one exact ref, not a prefix: a sibling tag on main deletes as any tag on main does."""
-    main_tip = _ensure_origin_main(fake_repo)
-    _git(["tag", "pre-bmad-v7-scratch", main_tip], fake_repo)
-    result = _run(_claude_bash("git tag -d pre-bmad-v7-scratch", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert _claude_deny_reason(result) is None
 
 
 def test_unreachable_ref_deletion_fetch_remedy_without_remote_tracking(fake_repo: Path) -> None:
@@ -1629,13 +1566,13 @@ def test_cursor_before_shell_execution_allow_is_silent(fake_repo: Path) -> None:
 
 
 def test_cursor_after_file_edit_warns_not_denies(fake_repo: Path) -> None:
-    target = str(fake_repo / _ARCHIVED_SPEC)
+    target = str(fake_repo / _ID_MAP)
     result = _run(_cursor_after_edit(target, fake_repo), fake_repo)
     # No output-based deny/message capability on afterFileEdit -- the signal
     # is stderr + non-zero exit, never a blocking stdout decision.
     assert result.stdout.strip() == ""
     assert result.returncode == 1
-    assert _real_rule_reason("direct-write-governed-path", "archive") in result.stderr
+    assert _real_rule_reason("direct-write-governed-path", "id_map") in result.stderr
 
 
 def test_cursor_after_file_edit_ordinary_file_is_silent(fake_repo: Path) -> None:
@@ -1860,7 +1797,7 @@ def test_in_process_runs_match_the_real_process(
     Steward Story 117.56: the same holds for what `_hook_child` judges -- one denied command per roster rule its
     tests judge and one allowed command, each in Claude's, Cursor's shell and Cursor's captured shape, an MCP
     submission in each MCP envelope, Antigravity's captured, uncaptured and fail-closed calls, and the loop home."""
-    spec_md = str(fake_repo / _ARCHIVED_SPEC)
+    spec_md = str(fake_repo / _ID_MAP)
     flipped = {"PYFORGE_FLAGS_PATH": str(_flag_tree(tmp_path / "flipped", "foundry"))}
     cases: list[tuple[dict[str, Any], Path, Optional[dict[str, str]], Path]] = [
         (_claude_bash("gh pr merge 1 --squash", fake_repo), fake_repo, None, HOOK),
@@ -2136,18 +2073,8 @@ def test_slug_parity_hook_reads_core_forge_slugs(hook_module) -> None:
 # --------------------------------------------------------------------------
 
 
-#: What the move to BMAD v7 retired (steward Story 165.8): the v6 store's folder, its epics file and sprint ledger,
-#: the Spec rule's v6 writers and the governance Spec folders; no denial may name one. A repository path a denial
-#: names must also exist, which holds a removed script (the project switch among them) to the same rule.
-_RETIRED_NAMES = (
-    "planning-artifacts",
-    "epics.md",
-    "sprint-status-ledger.yaml",
-    "sprint-ledger-sync",
-    "memlog.py",
-    "docs/governance/spec-",
-    "_bmad/bmm/config.yaml",
-)
+#: A repository path a denial names (steward Story 165.8): it must exist, so a denial never sends a session to a
+#: script that is gone.
 _ROSTER_PATH_RE = re.compile(r"(?<![\w./-])((?:scripts|docs|src|tests|\.claude|_bmad)/[A-Za-z0-9_./-]*[A-Za-z0-9_])")
 
 
@@ -2157,14 +2084,13 @@ def _denial_texts(rule: dict[str, Any]) -> list[str]:
     return [str(rule.get("trigger", "")), *(str(r) for r in reasons)]
 
 
-def test_no_denial_trigger_or_reason_names_a_retired_file() -> None:
-    """Steward Story 165.8's Then: a test reads the roster and fails when a `trigger` or a `reason` names a retired
-    file -- one of the names the move retired, or a repository path that no longer exists."""
+def test_no_denial_trigger_or_reason_names_a_path_that_does_not_exist() -> None:
+    """Steward Story 165.8's Then: a test reads the roster and fails when a `trigger` or a `reason` names a
+    repository path that does not exist."""
     roster = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
     named: list[tuple[str, str]] = []
     for rule in roster["session_denials"]:
         for text in _denial_texts(rule):
-            named += [(rule["id"], name) for name in _RETIRED_NAMES if name in text]
             named += [
                 (rule["id"], path)
                 for path in _ROSTER_PATH_RE.findall(text)
@@ -2173,10 +2099,9 @@ def test_no_denial_trigger_or_reason_names_a_retired_file() -> None:
     assert named == []
 
 
-def test_the_retired_file_check_reads_a_planted_retired_name(tmp_path: Path) -> None:
-    rule = {"id": "x", "trigger": "a write to epics.md", "reason": {"a": "run `scripts/gone.py`"}}
+def test_the_path_check_reads_a_planted_path(tmp_path: Path) -> None:
+    rule = {"id": "x", "trigger": "a write to a ticket", "reason": {"a": "run `scripts/gone.py`"}}
     texts = _denial_texts(rule)
-    assert [n for t in texts for n in _RETIRED_NAMES if n in t] == ["epics.md"]
     assert [p for t in texts for p in _ROSTER_PATH_RE.findall(t)] == ["scripts/gone.py"]
 
 
@@ -2907,7 +2832,7 @@ def _cursor_captured(key: str, workspace: Path, **fill: Any) -> dict[str, Any]:
 
 
 def _governed(repo: Path) -> str:
-    return str(repo / _ARCHIVED_SPEC)
+    return str(repo / _ID_MAP)
 
 
 @pytest.mark.parametrize("tool_name", ["Write", "StrReplace", "Delete"])
@@ -2920,7 +2845,7 @@ def test_cursor_pre_tool_use_edit_of_a_governed_path_is_denied(fake_repo: Path, 
     reason = _cursor_deny_reason(result)
     real = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))["session_denials"]
     (rule,) = [r for r in real if r["id"] == "direct-write-governed-path"]
-    assert reason == rule["reason"]["archive"], result
+    assert reason == rule["reason"]["id_map"], result
     assert result.returncode == 0
 
 
@@ -3700,7 +3625,7 @@ def _assert_antigravity_allowed(payload: dict[str, Any], cwd: Path) -> None:
 
 
 def test_158_2_antigravity_governed_write_denied_with_its_reason(fake_repo: Path) -> None:
-    reason = _real_rule_reason("direct-write-governed-path", "archive")
+    reason = _real_rule_reason("direct-write-governed-path", "id_map")
     governed = _governed(fake_repo)
     for key, args in (
         ("PreToolUse:write_file", {"Path": governed}),
@@ -3761,7 +3686,7 @@ def test_158_2_antigravity_read_ordinary_write_and_dry_run_allowed(fake_repo: Pa
 
 
 def test_158_2_antigravity_event_name_when_present_must_be_pretooluse(fake_repo: Path) -> None:
-    reason = _real_rule_reason("direct-write-governed-path", "archive")
+    reason = _real_rule_reason("direct-write-governed-path", "id_map")
     payload = _antigravity_captured("PreToolUse:write_file", fake_repo, Path=_governed(fake_repo))
     _assert_antigravity_denied(reason, payload, fake_repo)
     older = dict(payload)
@@ -3822,7 +3747,7 @@ def test_158_2_review_m1_unverified_agy_tools_fail_closed_naming_the_tool(fake_r
 
 
 def test_158_2_review_m1_unverified_agy_tools_read_a_path_or_command_they_carry(fake_repo: Path) -> None:
-    spec_md = _real_rule_reason("direct-write-governed-path", "archive")
+    spec_md = _real_rule_reason("direct-write-governed-path", "id_map")
     for name in ("sed_file", "notebook_edit"):
         _assert_antigravity_denied(spec_md, _antigravity_uncaptured(name, fake_repo, {"Path": _governed(fake_repo)}), fake_repo)
         _assert_antigravity_allowed(

@@ -28,9 +28,8 @@ from .egress import to_redacted_text
 from .model import Finding, Severity
 
 # Story 139.21: the skill is a real folder under the real tree since steward Story 164.9; each harness folder holds
-# one tracked link to it, on the surface as one file (git names no path below a link). Steward Story 164.11 moved the
-# kit's definitions on 2026-12-12; these follow them. The harness links and the skill's folder before the move are
-# joined from their segments: they name a link, or a commit made before the move, never a path git names today.
+# one tracked link to it, on the surface as one file (git names no path below a link). The harness links are joined
+# from their segments: they name a link, or a path an older commit holds, never a path git names today.
 _SKILL = "conda-forge-expert"
 _CLAUDE_LINK = "/".join((".claude", "skills", _SKILL))
 _DEVIN_LINK = "/".join((".devin", "skills", _SKILL))
@@ -38,11 +37,11 @@ _DEVIN_LINK = "/".join((".devin", "skills", _SKILL))
 #: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_CHANGELOG_PATH``.
 CFE_CHANGELOG_PATH = ".agents/skills/conda-forge-expert/CHANGELOG.md"
 
-#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_PRE_MOVE_PREFIX``: the skill's folder before the move.
+#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_PRE_MOVE_PREFIX``: the skill's harness folder, as an older commit names it.
 CFE_PRE_MOVE_PREFIX = _CLAUDE_LINK + "/"
 
-#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_CHANGELOG_PATHS``: a retro commit made before the move moved the
-#: changelog in the skill's old folder, and the guard accepts it there too.
+#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_CHANGELOG_PATHS``: an older retro commit holds the
+#: changelog in the skill's harness folder, and the guard accepts it there too.
 CFE_CHANGELOG_PATHS: tuple[str, ...] = (CFE_CHANGELOG_PATH, CFE_PRE_MOVE_PREFIX + "CHANGELOG.md")
 
 #: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_SURFACE_PREFIXES``.
@@ -51,14 +50,13 @@ CFE_SURFACE_PREFIXES: tuple[str, ...] = (
     ".agents/scripts/conda-forge-expert/",
 )
 
-#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_SURFACE_FILES`` (steward Story 168.1 moved the server from
-#: ``.claude/tools/`` to ``.agents/mcp/``).
+#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_SURFACE_FILES``.
 CFE_SURFACE_FILES: frozenset[str] = frozenset(
     {".agents/mcp/conda_forge_server.py", ".agents/mcp/mcp_call.py", _CLAUDE_LINK, _DEVIN_LINK}
 )
 
-#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_PRE_MOVE_FILES``: where a commit made before the move names the
-#: server. Joined from its segments: it names a commit made before the move, never a path git names today.
+#: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_PRE_MOVE_FILES``: where an older commit names the
+#: server. Joined from its segments: git names no such path today.
 CFE_PRE_MOVE_FILES: frozenset[str] = frozenset({"/".join((".claude", "tools", "conda_forge_server.py"))})
 
 #: Mirror of ``pyforge.testing_kit.cfe_surface.CFE_GIT_PATHSPECS`` (``git log`` / ``git diff``).

@@ -9,7 +9,7 @@ and the git index only.
 What is read. Every tracked ``.md``, ``.mdc``, ``.toml``, ``.yaml``, ``.yml`` and ``.json`` file under the skills
 (the one real skill tree, ``skill_tree.SKILLS_ROOT``; the harness folders hold only links to it; not a skill
 that ``skills-lock.json`` installs, below), the planning store (``store.store_rel()``), ``docs/``, team memory
-(``.agents/memory/``), the Cursor rules, ``archive/``, and the root instruction files. Recipe folders, scripts, tests and
+(``.agents/memory/``), the Cursor rules, and the root instruction files. Recipe folders, scripts, tests and
 the package sources are outside it. A symlink is not read (its target is read where it is tracked), and a file that is
 not UTF-8 is skipped.
 
@@ -45,8 +45,8 @@ What is not (each is the plan's own reading, and each has a test):
 A skill the repository's ``skills-lock.json`` installs (a BMAD, SKF or Skills CLI skill) is the vendor's text, held by the
 lock's hash: a one-line edit of it fails the estate's lock checks, so it is outside the scope and counted as skipped.
 
-Records that are never rewritten are counted, not judged, and the count is reported on the summary row: anything under
-``archive/`` (or an ``archive-*`` folder), a memlog (``.memlog.md``), a dated entry of a Dream (from the first
+Records that are never rewritten are counted, not judged, and the count is reported on the summary row: a memlog
+(``.memlog.md``), a dated entry of a Dream (from the first
 ``## YYYY-MM-DD`` heading of a ``docs/dreams/`` file), and a plan or a result file (doctor Story 88.1) at ``done``,
 both counted as ``done-plan``.
 
@@ -83,7 +83,6 @@ _SCOPE_ROOTS = (
     ".agents/memory/",
     ".cursor/rules/",
     "docs/",
-    "archive/",
 )
 _SKILLS_PREFIX = f"{SKILLS_ROOT_REL}/"
 _LOCK_REL = "skills-lock.json"
@@ -219,10 +218,7 @@ def _scan(rel: str, text: str, tracked: frozenset[str], *, first_line: int = 1) 
 
 def _record_class(rel: str, text: str) -> str | None:
     """The class of never-rewritten record the whole file ``rel`` is, or ``None``."""
-    parts = rel.split("/")
-    if any(part == "archive" or part.startswith("archive-") for part in parts):
-        return "archive"
-    if parts[-1] == ".memlog.md":
+    if posixpath.basename(rel) == ".memlog.md":
         return "memlog"
     if rel.endswith(store.PLAN_SUFFIXES):
         front = _FRONTMATTER_RE.match(text)

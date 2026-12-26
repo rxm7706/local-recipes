@@ -4,8 +4,8 @@
 ``DOCTOR-CAP-95``'s row checks (Spec, heading, path, mode and the expiry clock). Every test builds
 the tree it reads under ``tmp_path``: a v7 program store written by the testing kit's builder (marshal Story 139.3),
 an id map in the tracked map's shape and a ledger, with made-up Spec names and an injected clock, so this module runs
-in the package half on any root (doctor Story 83.3 restated the trees, which were v6 ``SPEC.md`` files and sprint
-ledgers). The one read of this repository's own case list lives in ``test_live_capability_ledger_case_list.py``.
+in the package half on any root (doctor Story 83.3). The one read of this repository's own case list lives in
+``test_live_capability_ledger_case_list.py``.
 """
 
 from __future__ import annotations
@@ -202,7 +202,7 @@ def _tree(root: Path, rows: list[dict], *, cells: list[dict] | None = None) -> P
 
 
 def _write_station_ledger(root: Path, station: str, statuses: dict[str, str]) -> None:
-    """Give ``station``'s initiative an entry per v6 key (``<E>-<S>-<slug>``), its plan at the key's status; the tree
+    """Give ``station``'s initiative an entry per Story key (``<E>-<S>-<slug>``), its plan at the key's status; the tree
     is written by ``_tree``."""
     held = _state(root)["stations"].setdefault(station, {})
     for key, status in statuses.items():
@@ -508,14 +508,6 @@ def test_heading_drift_on_a_missing_heading_is_a_fail(tmp_path: Path):
     del row["heading"]
     _tree(tmp_path, [row])
     assert _kinds(_judge(tmp_path)) == [(DoctorStatus.FAIL, "heading-drift")]
-
-
-def test_archived_spec_row_is_a_fail(tmp_path: Path):
-    archived = "archive/_bmad-output/program-pyforge/tickets/initiative-pyforge-fixture/initiative-pyforge-gone.md"
-    _tree(tmp_path, [_row(), _row(id="fixture-gone:CAP-1", spec="fixture-gone", path=archived)])
-    findings = _not_ok(_judge(tmp_path))
-    assert [(f.status, f.evidence["kind"]) for f in findings] == [(DoctorStatus.FAIL, "archived-spec-row")]
-    assert findings[0].evidence["path"] == archived
 
 
 def test_orphan_row_is_a_fail(tmp_path: Path):

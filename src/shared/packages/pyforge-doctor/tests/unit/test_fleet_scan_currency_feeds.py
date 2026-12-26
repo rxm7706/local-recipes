@@ -3,7 +3,7 @@
 Retired 2026-09-04 (PR #1043). The tracked sprint ledger is a GENERATED twin of the
 gitignored Tier-3 feed: no frontmatter, so ``_artifact_dates`` falls through to git
 last-touch, and ``sprint-ledger-sync`` writes nothing when no status changed. On an
-idle station the ledger therefore cannot move, and a currency-only ``epics.md``
+idle station the ledger therefore cannot move, and a currency-only epics
 re-stamp produced a permanent "epics newer than sprint" finding that no honest act
 could clear (scribe, 2026-09-04). "Did the ledger follow the epics?" is answered by
 content by chain-completeness INV-B (epics story ids == ledger keys), so the
@@ -163,6 +163,8 @@ def test_memlog_contract_date_uses_blame_when_trailing_bookkeeping(
         check=True,
         capture_output=True,
     )
+    # A line a root commit wrote has no date, so the contract entry comes with a later commit.
+    subprocess.run(["git", "commit", "--allow-empty", "-m", "root"], cwd=repo, check=True, capture_output=True)
     mem = repo / "spec" / ".memlog.md"
     mem.parent.mkdir(parents=True)
     mem.write_text(

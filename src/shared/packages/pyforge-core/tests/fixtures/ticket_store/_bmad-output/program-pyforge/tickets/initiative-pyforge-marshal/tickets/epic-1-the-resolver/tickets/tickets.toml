@@ -2,13 +2,13 @@
 id = 1
 type = "story"
 title = "Build the resolver"
-v6_key = "1-1-build-the-resolver"
+ledger_key = "1-1-build-the-resolver"
 
 [[entry]]
 id = 2
 type = "story"
 title = "Build the reader"
-v6_key = "1-2-build-the-reader"
+ledger_key = "1-2-build-the-reader"
 
 [[entry]]
 id = 3

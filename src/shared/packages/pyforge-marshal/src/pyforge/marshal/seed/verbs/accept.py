@@ -5,7 +5,7 @@ claimed file no longer hashes to the value state recorded, and nothing used to
 record an edit the operator MEANT: ``--force`` skips rung 6 and records
 nothing, and ``update --force`` recopies from a template that ships no payload
 for any ``copied-managed`` file. This verb is the sanctioned writer of that
-re-record -- and so the one thing that keeps ``SPEC.md:287``'s "state is never
+re-record -- and so the one thing that keeps the rule "state is never
 hand-edited" true.
 
 ``accept <artifact-id>[#<region>]`` resolves the manifest entry and its state

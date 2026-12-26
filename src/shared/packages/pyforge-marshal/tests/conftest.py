@@ -65,7 +65,7 @@ def _off_tree(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
 
 @pytest.fixture
 def off_tree_checkout_anchor() -> bool:
-    """Whether an armed test's ``repo_root()`` and ``checkout_root()`` answer the bare checkout. A module that moves
+    """Whether an armed test's ``repo_root()`` answers the bare checkout. A module that moves
     ``cli/config.py``'s checkout anchor itself overrides this fixture with ``False``."""
     return True
 
@@ -77,7 +77,7 @@ def _package_half_off_the_tree(
     """An armed test runs as it would off the tree: code under test finds no checkout to fall back to.
 
     Two fallbacks reach the repository at run time: ``pyforge.core``'s flag tree, found by walking up from the
-    working directory, and ``cli/config.py``'s ``repo_root()`` and ``checkout_root()``, anchored on that module's
+    working directory, and ``cli/config.py``'s ``repo_root()``, anchored on that module's
     ``__file__`` through ``_editable_checkout_root()``. The test starts in a working directory outside the
     repository, and ``_editable_checkout_root()`` answers the bare checkout. ``config.__file__`` itself is never
     rebound: coverage.py names a traced file by its frame's ``__file__``, so a rebound one files ``config.py``'s

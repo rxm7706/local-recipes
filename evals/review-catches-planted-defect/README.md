@@ -40,6 +40,4 @@ measurement harness, not a PR gate -- never wired into `detectors`/`detectors-ci
 The clean arm is a reproducible false-positive source in live testing: `edge-case-hunter`'s
 exhaustive-enumeration methodology reliably finds a *different* real boundary concern (float
 rounding, NaN handling, etc.) at the same `pkg/discount.py:17`, which the `covers-by-key` oracle's
-file:line-only matching cannot distinguish from a true catch. See
-`archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-eval-quality/.memlog.md`
-for the full empirical record.
+file:line-only matching cannot distinguish from a true catch.

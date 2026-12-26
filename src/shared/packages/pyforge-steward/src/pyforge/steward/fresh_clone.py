@@ -31,7 +31,7 @@ from .suite import (
     repo_root as suite_repo_root,
 )
 
-# The fold (Story 164.4) wrote the heading with the prefixed id; Story 165.5 reads it as written.
+# The heading carries the prefixed id, read as written (Story 165.5).
 FRESH_CLONE_HEADING = "## Fresh-clone class-path (STEWRD-CAP-29)"
 #: A native command in a code span: each must be cited in install-matrix.md. The matrix names no package runner, so one
 #: written here is a failure of the proof (steward Story 173.3). The recipe build is the dashboards' native command.

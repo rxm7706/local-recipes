@@ -42,10 +42,7 @@ def test_the_real_register_content_round_trips(capsys):
     cleanly.
 
     Asserts the register CONTAINS its founding five and that the landed entry
-    is still flagged, rather than pinning an exact set. The exact-set form was
-    renamed from `..._five_entry_...` on 2026-08-09, when the seam review added
-    three genuine bmad-loop gaps and the test failed for being right about a
-    number that was never the contract. A register that must not grow is not a
+    is still flagged, rather than pinning an exact set. A register that must not grow is not a
     register; what must hold is that entries round-trip and a landed gap still
     reports MRS-UPSTREAM-002."""
     real_text = _tracked_register_text()
@@ -56,7 +53,7 @@ def test_the_real_register_content_round_trips(capsys):
     assert {
         "idle-strand-detection",
         "per-story-model-tiering",
-        "hardcoded-planning-artifacts-composition",
+        "one-artifact-folder-per-checkout",
         "acp-evaluation",
         "non-posix-multiplexer-support",
     } <= ids, "the founding five must survive every later addition"

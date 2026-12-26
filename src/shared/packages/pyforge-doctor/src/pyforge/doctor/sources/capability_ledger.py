@@ -2,9 +2,8 @@
 
 ``docs/foundry/capability-ledger.yaml`` (schema ``pyforge.capability-ledger/v1``; the one definition is
 ``modes.md`` § Schema v1, a companion of ``spec-foundry-capability-ledger``, written by steward Story 120.2) is
-judged against the capabilities of the nine initiative tickets (``CAPBLT-CAP-2``, Story 55.2;
-doctor Story 83.3 moved the read to the BMAD v7 store). Through the store adapter (``sources/store.py``) a capability
-is a requirement line ``- <PREFIX>-CAP-<n>: <text>``; a line the fold left as ``R<n> (CAP-<n>)``, or a ``CAP-<n>`` with
+judged against the capabilities of the nine initiative tickets (``CAPBLT-CAP-2``, Story 55.2). Through the store
+adapter (``sources/store.py``) a capability is a requirement line ``- <PREFIX>-CAP-<n>: <text>``; a line the fold left as ``R<n> (CAP-<n>)``, or a ``CAP-<n>`` with
 no prefix, FAILs as unrepaired (``unrepaired-capability-line``). A row's id, in the ledger's form
 (``pyforge-doctor:CAP-104``, ``fnd:CAP-1``) or the prefixed one, resolves through the prefix table of the id map
 (``docs/foundry/capability-id-map.yaml``, steward Story 164.4), and its heading is compared with the heading that map
@@ -13,15 +12,14 @@ keeps for the capability. Two rules run side by side in this one source:
 * **Row truth and time** (``DOCTOR-CAP-95``, Story 56.2; the mechanism of
   ``CAPBLT-CAP-2`` and ``spec-foundry-capability-ledger:CAP-4``). Each row of
   ``capabilities``: an id no live capability holds is FAIL ``orphan-row``; a ``heading`` other than the one
-  ``extract_caps`` reads is FAIL ``heading-drift``; a ``path`` under ``archive/`` is FAIL ``archived-spec-row``; a
+  ``extract_caps`` reads is FAIL ``heading-drift``; a
   ``mode`` of ``pending`` is one WARN (``mode-pending``) and one outside rebuild, retire, A-only and B-only
   (``CAPBLT-CAP-1``) FAIL ``bad-mode``. Every ``A-only`` row and ``A-only`` ``cells:``
   entry is judged by its expiry, with an injected clock: a date 30 days ahead or less WARNs ``a-only-expiring``
   and one already past FAILs ``a-only-expired``; a Story expiry, the quoted, qualified ``"<station>:<E>.<S>"``,
-  resolves against that station's ``sprint-status-ledger.yaml`` key prefix ``<E>-<S>-`` and FAILs when the key is
-  ``done`` (``a-only-expiry-lapsed``) or absent (``a-only-expiry-unresolved``), as does a string of no known form,
-  a bare ``<E>.<S>`` included (doctor Story 83.3: the key is the status the store adapter gives entry ``<E>.<S>``
-  of that station's initiative); ``"flip"`` FAILs once ``pyforge.core.cutover_root.root_of_record`` reads the root
+  resolves against the status the store adapter gives entry ``<E>.<S>`` of that station's initiative (doctor Story
+  83.3) and FAILs when it is ``done`` (``a-only-expiry-lapsed``) or there is no such entry
+  (``a-only-expiry-unresolved``), as does a string of no known form, a bare ``<E>.<S>`` included; ``"flip"`` FAILs once ``pyforge.core.cutover_root.root_of_record`` reads the root
   of record as ``foundry`` (``a-only-expiry-flipped``) -- this source only reports after the flag reads foundry,
   it never decides when the flag flips -- and a flag tree that raises ``CutoverRootError`` is one cannot-evaluate
   WARN for the ``flip`` rows only; a value that is not a quoted string FAILs ``a-only-expiry-unquoted`` (YAML reads
@@ -31,8 +29,7 @@ keeps for the capability. Two rules run side by side in this one source:
 * **The post-PIN rule and the verified claims** (``DOCTOR-CAP-87``, Story 35.1, unchanged): an
   unclassified live ``CAP-N`` and ``A-only`` without an expiry are HARD, as is a ``verified-in-foundry`` claim
   without a 54.1 case-list id; ``--append`` (WARN) names a live capability added after the ledger ``source_sha``,
-  which on the converted store is a capability the id map does not carry (the map holds every capability the fold
-  carried). For heading, Spec, mode and expiry the HARD findings point at ``DOCTOR-CAP-95``.
+  which is a capability the id map does not carry. For heading, Spec, mode and expiry the HARD findings point at ``DOCTOR-CAP-95``.
 
 A missing ledger, or one with no ``capabilities`` list, is one cannot-evaluate WARN (``capability-ledger-unevaluable``,
 evidence ``unevaluable: true``), never an OK (``spec-pyforge-doctor:AD-15``).
@@ -50,7 +47,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any, NamedTuple
 
 import yaml
@@ -76,7 +73,6 @@ _CHECK = "capability-ledger"
 _CHECK_UNEVALUABLE = f"{_CHECK}-unevaluable"
 _LEDGER = Path("docs") / "foundry" / "capability-ledger.yaml"
 _LEDGER_SHOWN = "docs/foundry/capability-ledger.yaml"
-_ARCHIVE = "archive"
 #: The 54.1 thin-oracle case list: a companion of the Spec the prefix table gives ``REGEN`` (doctor Story 83.3).
 _CASE_LIST_SPEC = "foundry-regenerate-not-fold"
 _CASE_LIST_NAME = "case-list.md"
@@ -212,7 +208,7 @@ def extract_caps(text: str) -> list[CapHeading]:
 
 def _intent_and_success(text: str) -> tuple[str, str]:
     """A capability's text split at its ``Success:`` clause, as the fold writes ``<intent>. Success: <success>``: the
-    text of its line, or, once the rewrite of converted history has shortened the line to one intent clause, the former
+    text of its line, or, for a line of one intent clause, the full
     text its initiative's capabilities companion keeps (``store.capability_companion``)."""
     parts = _SUCCESS_SPLIT_RE.split(text, maxsplit=1)
     return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
@@ -467,38 +463,29 @@ def _row_findings(row: dict, row_id: str, caps: dict[str, CapExtract], resolved:
     ``resolved`` is the prefixed id the row's id names through the prefix table, or ``None``."""
     found: list[Finding] = []
     path = str(row.get("path") or "").replace("\\", "/")
-    if _ARCHIVE in PurePosixPath(path).parts:
+    cap = caps.get(resolved) if resolved is not None else None
+    if cap is None:
         found.append(
             _finding(
                 DoctorStatus.FAIL,
-                f"{row_id}: {path} is under archive/ -- the folded station row is the record",
-                {"kind": "archived-spec-row", "id": row_id, "path": path},
+                f"{row_id}: no capability line of an initiative ticket holds this id",
+                {"kind": "orphan-row", "id": row_id, "resolved": resolved, "path": path},
             )
         )
-    else:
-        cap = caps.get(resolved) if resolved is not None else None
-        if cap is None:
-            found.append(
-                _finding(
-                    DoctorStatus.FAIL,
-                    f"{row_id}: no capability line of an initiative ticket holds this id",
-                    {"kind": "orphan-row", "id": row_id, "resolved": resolved, "path": path},
-                )
+    elif row.get("heading") != cap.heading:
+        found.append(
+            _finding(
+                DoctorStatus.FAIL,
+                f"{row_id}: heading {row.get('heading')!r}, the Spec reads {cap.heading!r}",
+                {
+                    "kind": "heading-drift",
+                    "id": row_id,
+                    "heading": row.get("heading"),
+                    "spec_heading": cap.heading,
+                    "path": cap.path,
+                },
             )
-        elif row.get("heading") != cap.heading:
-            found.append(
-                _finding(
-                    DoctorStatus.FAIL,
-                    f"{row_id}: heading {row.get('heading')!r}, the Spec reads {cap.heading!r}",
-                    {
-                        "kind": "heading-drift",
-                        "id": row_id,
-                        "heading": row.get("heading"),
-                        "spec_heading": cap.heading,
-                        "path": cap.path,
-                    },
-                )
-            )
+        )
     mode = row.get("mode")
     if mode == _PENDING:
         found.append(

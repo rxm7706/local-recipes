@@ -1,10 +1,9 @@
 """Unit tests for ``sources.capability_effect`` caller reach (Story 21.9).
 
-Doctor Story 83.3 restated the trees: each is a v7 program store built by the testing kit's builder. A capability is a
+Each tree is a program store built by the testing kit's builder (doctor Story 83.3). A capability is a
 requirement line of the doctor initiative's ticket; an entry of an epic's ``tickets.toml`` covers it by its prefixed
 id, and the entry's ``Surface`` is its plan's ``surface``, else its story file's, else the ``**Surface:**`` field its
-``description`` carries from v6. Doctor Story 83.15 made that join the one the flag inventory reads too
-(``_initiative_capabilities``) and removed the v6 text joins over ``epics.md`` blocks and story specs.
+``description`` holds. The flag inventory reads the same join (``_initiative_capabilities``, doctor Story 83.15).
 """
 
 from __future__ import annotations
@@ -60,7 +59,7 @@ def _entry(
     description: str | None = None,
 ) -> kit.Entry:
     """Entry ``n`` covering ``covers``, whose plan holds ``surface`` and whose story file holds ``story_surface``
-    (each written only when given) and whose ``description`` is the v6 story text the conversion carries."""
+    (each written only when given) and whose ``description`` is ``description``."""
     return kit.Entry(
         id=n,
         title=f"Story {n}",
@@ -90,8 +89,8 @@ def _store(
 
 
 def test_document_surface_reports_not_applicable(tmp_path: Path) -> None:
-    # The entry's description is the v6 story text; its ``**Surface:**`` field names a Markdown file.
-    description = (_FIXTURES / "epics-doc-surface.md").read_text(encoding="utf-8")
+    # The entry's description holds a ``**Surface:**`` field that names a Markdown file.
+    description = (_FIXTURES / "entry-doc-surface.md").read_text(encoding="utf-8")
     _store(tmp_path, _entry(1, description=description))
 
     findings = capability_effect.gather_caller_reach(tmp_path)
@@ -267,7 +266,7 @@ def test_double_colon_symbol_suffix_resolves_path(tmp_path: Path) -> None:
 
 
 def test_document_suffix_with_annotation_is_not_absent_path(tmp_path: Path) -> None:
-    # The description's ``**Surface:**`` field keeps the v6 form: a backticked file, then its ``(...)`` annotation.
+    # The description's ``**Surface:**`` field: a backticked file, then its ``(...)`` annotation.
     _store(
         tmp_path,
         _entry(1, description="**Surface:** `install-matrix.md` (installed-stage caveat retired)\n"),

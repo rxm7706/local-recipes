@@ -158,7 +158,7 @@ def estate(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]
     homes = []
     for n in range(HOMES):
         home = loops / f"pyforge-{n}"
-        write(home, {".bmad-loop/policy.toml": "[limits]\n", "_bmad/_config/manifest.yaml": "installation: {}\n"})
+        write(home, {".bmad-loop/policy.toml": "[limits]\n", "_bmad/config.toml": "[core]\n"})
         homes.append(home)
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(loops))
     listing = {
@@ -230,7 +230,7 @@ def test_the_gate_exits_0_on_a_v7_tree_with_every_home_parked_and_says_how_many(
 def test_a_planted_lock_mismatch_fails_the_lock_row(estate, capsys) -> None:
     repo, _loops = estate
     skills = read_lock(repo)
-    skills["bmad-help"]["ref"] = "v7.2.0"
+    skills["bmad-delta"]["ref"] = "v7.2.0"
     write_lock(repo, skills)
     git(repo, "commit", "-q", "-am", "the lock disagrees with the module set")
 
@@ -240,7 +240,7 @@ def test_a_planted_lock_mismatch_fails_the_lock_row(estate, capsys) -> None:
     marks = _rows(text)
     assert marks[upgrade_gate.LOCK_ROW] == "FAIL"
     assert marks[upgrade_gate.OVERRIDE_ROW] == marks[upgrade_gate.STORE_ROW] == "ok"
-    assert "bmad-help" in next(line for line in text.splitlines() if f"] {upgrade_gate.LOCK_ROW}:" in line)
+    assert "bmad-delta" in next(line for line in text.splitlines() if f"] {upgrade_gate.LOCK_ROW}:" in line)
 
 
 def test_a_planted_halting_render_fails_the_override_row(estate, capsys) -> None:

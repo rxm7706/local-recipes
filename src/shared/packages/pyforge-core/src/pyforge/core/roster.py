@@ -1,14 +1,10 @@
 """pyforge.core.roster -- the one Guild station roster (Story 59.6,
 STEWRD-CAP-137 / spec-vocabulary-one-name-one-job CAP-7).
 
-Four Python-level ``STATIONS``-shaped constants disagreed with each other
-(measured 2026-09-14, ``archive/docs/dreams/vocabulary-one-name-one-job.md``):
-three distinct member orders, and marshal's ``DREAM_STATIONS`` silently
-omitted ``doctor`` and ``scribe`` entirely. This module is the one
-declared list every station package imports rather than keeping its own
-copy -- the operator ruling (Ruling 18) that resolved the omission was
-"collapse the four disagreeing STATIONS lists", not "fix each list's
-membership independently".
+This module is the one declared list every station package imports rather
+than keeping its own copy (the operator's Ruling 18: "collapse the four
+disagreeing STATIONS lists"), so no two packages can disagree on the members
+or their order.
 
 ``docs/governance/guild-roster.json``'s ``stations`` key carries the same
 eight names in the same order and remains the canonical SHORT-form

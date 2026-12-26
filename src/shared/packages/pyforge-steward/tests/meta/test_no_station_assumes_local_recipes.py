@@ -150,14 +150,12 @@ _BLOCK_KEY = re.compile(r"\benvironments?\s*:\s*(?:[>|][-+]?)?\s*$")
 #: The environment's name as one word of such a block (`local-recipes`, `- local-recipes`).
 _BLOCK_ENV = re.compile(r"^\s*(?:-\s*)?[\"']?local-recipes[\"']?\s*$")
 _SCANNED_SUFFIXES = frozenset({".py", ".sh", ".bash", ".yml", ".yaml", ".toml", ".json", ".cfg", ".ini"})
-#: Not executable or configuration text the estate runs: archives, Tier-2 planning artifacts, harness-owned operator
-#: records, frozen skill snapshots, decks, and generated locks.
+#: Not executable or configuration text the estate runs: the planning store, harness-owned operator records, decks and
+#: generated locks.
 _NOT_SCANNED_PREFIXES = (
-    "archive/",
     "_bmad-output/",
     ".bmad-loop/",
     "presentations/",
-    ".agents/skills/cf-atlas-legacy/",
 )
 _NOT_SCANNED_FILES = frozenset({"pixi.lock", "environment.yaml"})
 #: Files that name the environment on purpose, each with its reason. Nothing else may.

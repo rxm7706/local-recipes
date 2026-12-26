@@ -1,7 +1,7 @@
 # A Story's spec for `python scripts/mint_story.py <this file>` (marshal Story 139.30). One file per Story.
 # Every value is one line of the entry unless it says otherwise; quote a value YAML would read as a number or a
 # boolean (`expect: "139.30"` is the string, `expect: 139.30` the number 139.3). The command refuses any other key,
-# among them `status`, `blocked`, `id` and `v6_key`: it writes none of them and never marks a ticket.
+# among them `status`, `blocked`, `id` and `ledger_key`: it writes none of them and never marks a ticket.
 
 station: marshal                 # a station of the roster, short form or `pyforge-` form
 epic: 139                        # the epic's id in that initiative's tickets.toml, or its slug

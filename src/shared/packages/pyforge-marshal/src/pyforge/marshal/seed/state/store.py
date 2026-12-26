@@ -8,8 +8,7 @@ Genesis had no state before this module. ``detect/hashes.py``'s
 ``.marshal/seed-state.yml``", and ``StateInvalid`` (exit 5) had no raise
 site anywhere under ``seed/``. Without a tool-owned, schema-validated state
 file, the repo and Genesis's belief about it can silently disagree -- the
-exact failure class AR-6/P-08 are written against, and one this repo has
-already lived through once with the v6 active-project marker.
+exact failure class AR-6/P-08 are written against.
 
 **Eleven required keys, and one optional twelfth.** ``model_version``, ``seed_model_version``,
 ``adopted_at``, ``last_update``, ``mode``, ``agents``, ``managed``,

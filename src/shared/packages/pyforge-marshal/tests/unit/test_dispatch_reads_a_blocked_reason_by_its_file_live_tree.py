@@ -77,7 +77,7 @@ def test_the_drain_plan_gives_the_reason_of_either_file(
     _init_git_repo(root)
     monkeypatch.chdir(root)
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
-    entry = kit.Entry(1, "Ready one", v6_key="7-1-ready-one", story=_SURFACE)
+    entry = kit.Entry(1, "Ready one", ledger_key="7-1-ready-one", story=_SURFACE)
     built = kit.build_store(
         root, [kit.Initiative("marshal"), kit.Initiative(_STEWARD, [kit.Epic(7, "Steward", [entry])])]
     )

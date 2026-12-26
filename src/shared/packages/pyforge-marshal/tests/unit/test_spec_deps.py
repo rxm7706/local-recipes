@@ -7,36 +7,9 @@ import pytest
 from pyforge.marshal.core import spec_deps
 from pyforge.marshal.core.identity import normalize, render_feed_key
 from pyforge.marshal.core.spec_deps import (
-    parse_deps_text,
     ready_backlog,
-    story_deps_from_epics,
     story_transitively_depends_on,
 )
-
-
-def test_parse_deps_text_reads_bare_story_keys() -> None:
-    assert parse_deps_text("28.12") == (normalize("28.12"),)
-    assert parse_deps_text("S-28.12, 22.1") == (
-        normalize("28.12"),
-        normalize("22.1"),
-    )
-    assert parse_deps_text("—") == ()
-    assert parse_deps_text("") == ()
-
-
-def test_story_deps_from_epics_extracts_per_story_deps() -> None:
-    epics = """
-### Story 28.16: Parallel fan-out
-**Type:** feature • **Effort:** M • **Deps:** 28.12
-
-### Story 28.12: Ordering
-**Type:** feature • **Effort:** M • **Deps:** —
-"""
-    graph = story_deps_from_epics(epics)
-    key_28_16 = render_feed_key(normalize("28.16"))
-    key_28_12 = render_feed_key(normalize("28.12"))
-    assert graph[key_28_16] == (normalize("28.12"),)
-    assert graph[key_28_12] == ()
 
 
 def test_ready_backlog_filters_unmet_dependencies() -> None:
@@ -97,7 +70,7 @@ def test_a_needs_line_that_names_no_ticket_raises(line: str) -> None:
 
 def test_only_needs_lines_among_the_notes_are_dependencies_and_an_unreadable_one_is_kept() -> None:
     needs, unreadable = spec_deps.ticket_needs(
-        ["v6 Deps names 21.7, which is no story of this station", "needs: steward:164.3", "needs: steward 1.1", 7]
+        ["names 21.7, which is no story of this station", "needs: steward:164.3", "needs: steward 1.1", 7]
     )
     assert [need.target for need in needs] == ["steward:164.3"]
     assert unreadable == ("needs: steward 1.1",)

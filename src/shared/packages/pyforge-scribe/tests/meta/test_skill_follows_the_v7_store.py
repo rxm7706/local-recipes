@@ -1,4 +1,4 @@
-"""The compiled scribe skill, its brief and scribe's policy describe the tree the BMAD v7 move left (Story 44.11).
+"""The compiled scribe skill, its brief and scribe's policy describe the tree as it is (Story 44.11).
 
 SCRIBE-CAP-2, -16 and -32. The compiled skill is the version under ``.agents/skills/pyforge-scribe/`` that ``active``
 names; it is rebuilt with ``skf-update-skill`` and ``skf-export-skill`` (never edited by hand) and this check holds
@@ -6,9 +6,8 @@ what the rebuild must leave:
 
 * every ``[SRC:<path>:L<m>(-L<n>)]`` citation names a file of the package and lines that exist (the
   ``[AST:...]`` anchors are held by ``test_skf_skill_ownership.py``);
-* the skill and its brief name the station contract where the conversion left it (the initiative's ``contract.md``,
-  read through ``pyforge.core.planning_store``), name no ``planning-artifacts`` path and no source the v7 catalog
-  stopped reading, and write no skill path under a harness folder;
+* the skill and its brief name the station contract where it is (the initiative's ``contract.md``, read through
+  ``pyforge.core.planning_store``) and write no skill path under a harness folder;
 * the brief's ``version`` is the active version's, the one ``metadata.json`` records;
 * the body of ``SKILL.md`` fits skill-check's limits (500 lines, 5000 whitespace-split tokens) because the detail
   lives in ``references/*.md``, each linked from the body, and the citations of a reference are held as the body's are;
@@ -42,11 +41,7 @@ _SRC_CITATION = re.compile(r"\[SRC:(?P<path>[^\]:]+):L(?P<first>\d+)(?:-L(?P<las
 _CONTRACT_PATH = re.compile(r"`(?P<path>_bmad-output/[^`\s]*contract\.md)`")
 #: Spelled in two pieces, as test_no_harness_skill_path.py does, so this module names none.
 _HARNESS_SKILL_PATH = re.compile(r"\.(?:" + "claude" + "|" + "devin" + ")/" + "skil" + "ls/")
-#: Sources the v6 estate catalog read and the v7 one does not (Story 44.3): a skill that still says so is stale.
-RETIRED_SOURCES = ("bmad-help.csv", "skill-manifest.csv", "files-manifest.csv")
-_PLANNING = "-".join(("planning", "artifacts"))
 _HARNESS = "." + "claude"
-_V6_STORE = re.compile(_PLANNING)
 
 
 def _repo_root() -> Path:
@@ -125,19 +120,13 @@ def contract_problems(text: str, root: Path, station: str = "scribe") -> list[st
     return problems
 
 
-def stale_text_problems(text: str) -> list[str]:
-    """Each line of ``text`` that names a v6 planning path, a retired catalog source or a harness skill path."""
-    problems: list[str] = []
-    for n, line in enumerate(text.splitlines(), start=1):
-        if _V6_STORE.search(line):
-            problems.append(f"line {n} names a v6 planning path")
-        if _HARNESS_SKILL_PATH.search(line):
-            problems.append(f"line {n} names a skill path under a harness folder")
-        problems += [
-            f"line {n} names {source}, which the v7 catalog no longer reads"
-            for source in RETIRED_SOURCES
-            if source in line
-        ]
+def harness_path_problems(text: str) -> list[str]:
+    """Each line of ``text`` that names a skill path under a harness folder."""
+    problems = [
+        f"line {n} names a skill path under a harness folder"
+        for n, line in enumerate(text.splitlines(), start=1)
+        if _HARNESS_SKILL_PATH.search(line)
+    ]
     return problems
 
 
@@ -226,29 +215,20 @@ def test_the_brief_names_the_contract_where_the_conversion_left_it() -> None:
     text = (_skill_dir(root) / "skill-brief.yaml").read_text(encoding="utf-8")
     expected = (initiative_dir(root, "scribe") / "contract.md").relative_to(root).as_posix()
     assert f"url: {expected}" in text
-    assert _V6_STORE.search(text) is None
 
 
-def test_the_active_skill_names_no_stale_path_or_source() -> None:
+def test_the_active_skill_names_no_skill_path_under_a_harness_folder() -> None:
     root = _repo_root()
-    package = _active_package(root)
-    texts = {
-        **_skill_texts(package),
-        "context-snippet.md": (package / "context-snippet.md").read_text(encoding="utf-8"),
-    }
-    for name, text in texts.items():
-        found = stale_text_problems(text)
-        if name == "context-snippet.md":
-            # Skill Forge writes the snippet's root through the harness link (snippet_skill_root_override); it names
-            # no v6 path and no retired source.
-            found = [problem for problem in found if "harness folder" not in problem]
+    # Skill Forge writes context-snippet.md's root through the harness link (snippet_skill_root_override).
+    for name, text in _skill_texts(_active_package(root)).items():
+        found = harness_path_problems(text)
         assert found == [], f"{name}: {found}"
 
 
-def test_the_brief_names_no_harness_skill_path_and_no_retired_source() -> None:
+def test_the_brief_names_no_harness_skill_path() -> None:
     root = _repo_root()
     text = (_skill_dir(root) / "skill-brief.yaml").read_text(encoding="utf-8")
-    assert [problem for problem in stale_text_problems(text) if "v6 planning path" not in problem] == []
+    assert harness_path_problems(text) == []
 
 
 def test_the_brief_version_is_the_active_version() -> None:
@@ -301,32 +281,22 @@ def test_a_citation_past_the_end_or_in_a_missing_file_is_named(tmp_path: Path) -
     ]
 
 
-def test_a_contract_named_at_the_v6_place_is_named(tmp_path: Path) -> None:
+def test_a_contract_named_at_another_place_is_named(tmp_path: Path) -> None:
     root = _repo_root()
     expected = (initiative_dir(root, "scribe") / "contract.md").relative_to(root).as_posix()
-    v6_path = f"_bmad-output/projects/x/{_PLANNING}/specs/spec-x/contract.md"
-    v6 = f"`{v6_path}`"
+    other = "_bmad-output/projects/x/contract.md"
     assert contract_problems(f"The contract is `{expected}`.", root) == []
-    assert contract_problems(f"The contract is {v6}.", root) == [
-        f"names a contract at {v6_path}, not at {expected}",
+    assert contract_problems(f"The contract is `{other}`.", root) == [
+        f"names a contract at {other}, not at {expected}",
         f"does not name the contract at {expected}",
     ]
     assert contract_problems("No contract here.", root) == [f"does not name the contract at {expected}"]
 
 
-def test_a_stale_line_is_named() -> None:
-    planted = (
-        "clean\n"
-        f"see `_bmad-output/projects/x/{_PLANNING}/specs/contract.md`\n"
-        "reads the installed manifests and bmad-help.csv\n"
-        f"each directory of `{_HARNESS}/skills/` git lists\n"
-    )
-    assert stale_text_problems(planted) == [
-        "line 2 names a v6 planning path",
-        "line 3 names bmad-help.csv, which the v7 catalog no longer reads",
-        "line 4 names a skill path under a harness folder",
-    ]
-    assert stale_text_problems("reads `skills-lock.json` and `.agents/skills/`\n") == []
+def test_a_line_that_names_a_harness_skill_path_is_named() -> None:
+    planted = f"clean\neach directory of `{_HARNESS}/skills/` git lists\n"
+    assert harness_path_problems(planted) == ["line 2 names a skill path under a harness folder"]
+    assert harness_path_problems("reads `skills-lock.json` and `.agents/skills/`\n") == []
 
 
 _QUICK_START_ROWS = (

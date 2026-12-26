@@ -1,7 +1,6 @@
 """Marshal Story 61.1 (CAP-271): marshal's repo-root scripts read its local branches by full ref.
 
 Story 61.1 review 1 probed each: with a tag named like the branch on another commit,
-`scripts/fleet_scan.py` read the tag's history (landed stories dropped out of the dashboard),
 `scripts/bmad-loop-worktree` attached a loop home DETACHED at a same-named tag or refused to mint
 from `main` as ambiguous, `scripts/fleet_picture.py` counted the primary checkout behind a remote
 it matched, and `scripts/unpushed_work_check.py` reported a fully pushed branch as absent from
@@ -61,14 +60,6 @@ def clone(tmp_path: Path) -> tuple[Path, str, str]:
     _git(repo, "push", "-q", "origin", "main")
     _git(repo, "tag", "main", base)  # the trap
     return repo, base, landed
-
-
-def test_fleet_scan_reads_the_landings_on_the_branch_not_the_tag(clone, monkeypatch) -> None:
-    repo, _base, _landed = clone
-    fleet_scan = _load("fleet_scan_61_1", SCRIPTS / "fleet_scan.py", monkeypatch)
-    monkeypatch.chdir(repo)  # done_ids_from_git runs git in the working directory
-
-    assert "61.1" in fleet_scan.done_ids_from_git("main", ("marshal",))["marshal"]
 
 
 def test_fleet_picture_counts_the_primary_checkout_current_beside_a_tag_named_main(clone, monkeypatch) -> None:
@@ -137,9 +128,8 @@ def test_bmad_loop_worktree_mints_the_branch_when_only_a_tag_carries_its_name(cl
 def test_bmad_loop_worktree_lays_the_homes_tier3_backlink_and_no_marker_or_top_level_link(
     clone, tmp_path, monkeypatch
 ) -> None:
-    """The switch launcher that provisioned the nested Tier-3 link retired with the move to BMAD v7;
-    the loader lays the link itself, and the home holds no active-project marker and no top-level
-    artifact link."""
+    """The loader lays the nested Tier-3 link itself, and the home holds no active-project marker and
+    no top-level artifact link."""
     repo, _base, _landed = clone
     worktree, _homes = _provision(repo, tmp_path, monkeypatch)
     _commit(repo, "stub.txt", "the project dirs")
@@ -150,10 +140,8 @@ def test_bmad_loop_worktree_lays_the_homes_tier3_backlink_and_no_marker_or_top_l
     tier3 = home / "_bmad-output" / "projects" / "acme" / "implementation-artifacts"
     canonical = repo / "_bmad-output" / "projects" / "acme" / "implementation-artifacts"
     assert tier3.is_symlink() and tier3.resolve() == canonical.resolve()
-    assert not (home / "_bmad" / "custom" / ".active-project").exists()
-    for name in ("planning-artifacts", "implementation-artifacts"):
-        assert not (home / "_bmad-output" / name).is_symlink()
-        assert not (home / "_bmad-output" / name).exists()
+    assert not (home / "_bmad" / "custom").exists()
+    assert sorted(path.name for path in (home / "_bmad-output").iterdir()) == ["projects"]
     assert worktree.provision(repo, "acme") == home  # idempotent on a reused home
 
 

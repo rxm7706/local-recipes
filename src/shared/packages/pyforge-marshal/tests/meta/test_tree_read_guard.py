@@ -275,7 +275,7 @@ def test_this_process_runs_under_the_conftest_s_guard_armed_for_this_test() -> N
 
 def test_an_armed_test_starts_off_the_tree() -> None:
     """The conftest's ``_package_half_off_the_tree``: an armed test's working directory is outside the repository,
-    and ``repo_root()`` and ``checkout_root()`` name a bare checkout holding no planning tree and no scripts.
+    and ``repo_root()`` names a bare checkout holding no planning tree and no scripts.
     ``config.__file__`` is never rebound for it: coverage.py files a traced line under its frame's ``__file__``,
     so a rebound one drops ``cli/config.py`` from the coverage report."""
     from pyforge.marshal.cli import config
@@ -292,7 +292,6 @@ def test_an_armed_test_starts_off_the_tree() -> None:
 
     assert not Path.cwd().is_relative_to(repository)
     assert not root.is_relative_to(repository)
-    assert config.checkout_root() == root
     assert sorted(path.name for path in root.iterdir()) == ["src"]
     assert (root / _PACKAGE / "src").is_dir()
 

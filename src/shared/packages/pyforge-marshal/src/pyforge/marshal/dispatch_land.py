@@ -1617,9 +1617,9 @@ def execute_dispatch_land(
 
     git_repo_root = dispatch_core.canonical_repo_root(repo_root)
     # Marshal Story 139.6 (CAP-229): on the ticket tree the landing reads the ticket's plan in the dispatch worktree
-    # (through `pyforge.core.ticket_tree`) for what it read from a v6 story spec, refuses a ticket it may not land
-    # before anything is pushed, and judges `origin/main` by the plan there. A checkout from before the move (no
-    # breakdown in the station's initiative) has no plan and reads its tracked v6 spec as before.
+    # (through `pyforge.core.ticket_tree`), refuses a ticket it may not land
+    # before anything is pushed, and judges `origin/main` by the plan there. A project with no ticket breakdown has
+    # no plan and reads its story file.
     ticket_ref = str(key)
     ticket_mode = dispatch_core.ticket_initiative(repo_root, project_slug) is not None
     plan_row = ticket_plan_row(worktree, project_slug, ticket_ref) if ticket_mode else None

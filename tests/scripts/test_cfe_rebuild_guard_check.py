@@ -1382,7 +1382,7 @@ def test_a_retro_made_before_the_move_still_counts(tmp_path: Path) -> None:
 
 def test_the_campaign_state_is_the_mason_initiatives_companion() -> None:
     """Steward Story 165.11 (STEWRD-CAP-197): the detector reaches the campaign state through the store's resolver, in
-    the mason initiative where the fold left the Spec's companions, never by a v6 path it builds itself."""
+    the mason initiative that holds the Spec's companions, never by a path it builds itself."""
     from pyforge.core import planning_store
 
     assert planning_store.initiative_dir(m.ROOT, "mason") / "campaign-state.yaml" == m.CAMPAIGN_STATE_PATH

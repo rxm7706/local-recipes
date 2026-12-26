@@ -72,7 +72,7 @@ def test_the_four_entries_read_done_built_blocked_and_no_plan(program: Path) -> 
         ("1.4", "backlog"),
     ]
     assert [e.plan is not None for e in entries] == [True, True, True, False]
-    assert [e.v6_key for e in entries] == [
+    assert [e.ledger_key for e in entries] == [
         "1-1-a-story-that-is-done",
         "1-2-a-story-that-is-built",
         "1-3-a-story-that-is-blocked",
@@ -248,7 +248,7 @@ def test_entries_without_their_joins_and_epic_statuses_read_no_plan_or_story_fil
 
     monkeypatch.setattr(store, "_frontmatter_of", _never)
     bare = store.entries(program, "doctor", joins=False)
-    assert [(e.ref, e.status, e.v6_key) for e in bare] == [(e.ref, e.status, e.v6_key) for e in joined]
+    assert [(e.ref, e.status, e.ledger_key) for e in bare] == [(e.ref, e.status, e.ledger_key) for e in joined]
     assert all(e.plan is None and e.story_file is None for e in bare)
     assert store.epic_statuses(program, "doctor") == expected
     assert store.epic_statuses(program, "doctor", listed=bare) == expected
@@ -926,11 +926,10 @@ def test_the_ticket_tree_script_is_named_relative_to_a_checkout_root() -> None:
 
 
 def test_the_linter_is_handed_every_ticket_file_and_nothing_else_beside_the_ticket(tmp_path: Path) -> None:
-    """The initiative ticket, each listed epic's ticket and each story file, whatever its status; no plan, nothing under
-    ``archive-v6/``, no ledger, no memlog, no research and no companion folder."""
+    """The initiative ticket, each listed epic's ticket and each story file, whatever its status; no plan, no ledger,
+    no memlog, no research and no companion folder."""
     fixture = _fixture()
     files = {
-        "archive-v6/archived.md": "# An archived copy\n",
         "research/notes.md": "# Research\n",
         "prd-doctor-2026-07-25/prd-doctor-2026-07-25.md": "# PRD\n",
         "architecture-doctor-2026-07-25/architecture-doctor-2026-07-25.md": "# Architecture\n",

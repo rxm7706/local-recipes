@@ -706,7 +706,7 @@ def test_a_slug_the_resolver_does_not_know_admits_nothing_of_the_store_and_raise
     tmp_path: Path, scope: str
 ) -> None:
     citations = [f"{_initiative_prefix(tmp_path, name)}tickets/a-plan.md" for name in planning_store.initiatives()]
-    citations.append("/".join(("_bmad-output", "projects", scope, "planning-artifacts", "notes.md")))
+    citations.append("/".join(("_bmad-output", "projects", scope, "implementation-artifacts", "notes.md")))
 
     assert [citation for citation in citations if _citation_in_scope(citation, scope)] == []
 
@@ -750,8 +750,8 @@ def test_a_scoped_recall_resolves_the_scope_prefix_once_and_not_for_each_node(
     assert resolved == [_scope_of(name)]
 
 
-def test_the_v6_project_prefix_is_no_longer_in_scope() -> None:
-    citation = "/".join(("_bmad-output", "projects", "pyforge-scribe", "planning-artifacts", "notes.md"))
+def test_a_stations_project_folder_is_not_in_its_scope() -> None:
+    citation = "/".join(("_bmad-output", "projects", "pyforge-scribe", "implementation-artifacts", "notes.md"))
 
     assert not _citation_in_scope(citation, "pyforge-scribe")
 
@@ -820,7 +820,8 @@ def test_scribe_recall_planning_scope_prints_a_source_under_the_stations_initiat
     assert f"[source: {_initiative_prefix(root, 'scribe')}" in scoped.output
 
 
-_V6_PROJECTS = "/".join(("_bmad-output", "projects"))
+#: The folder of the stations' project folders: recall reads the store the resolver names, never this one.
+_PROJECTS = "/".join(("_bmad-output", "projects"))
 
 
 def _folded(node: ast.expr) -> str:
@@ -832,38 +833,38 @@ def _folded(node: ast.expr) -> str:
     return ""
 
 
-def _v6_project_constants(source: str, filename: str) -> list[str]:
+def _project_folder_constants(source: str, filename: str) -> list[str]:
     """`<file>:<line>` for each string constant (an f-string's literal parts among them) or sum of constants that names
-    the v6 tree, by the line that starts it."""
+    the project folders, by the line that starts it."""
     lines = {
         node.lineno
         for node in ast.walk(ast.parse(source))
-        if isinstance(node, (ast.Constant, ast.BinOp)) and _V6_PROJECTS in _folded(node)
+        if isinstance(node, (ast.Constant, ast.BinOp)) and _PROJECTS in _folded(node)
     }
-    return [f"{filename}:{line}: a string constant names {_V6_PROJECTS!r}" for line in sorted(lines)]
+    return [f"{filename}:{line}: a string constant names {_PROJECTS!r}" for line in sorted(lines)]
 
 
-def test_recall_module_names_no_v6_project_path() -> None:
+def test_recall_module_names_no_project_folder() -> None:
     path = Path(recall_module.__file__)
 
-    assert _v6_project_constants(path.read_text(encoding="utf-8"), path.name) == []
+    assert _project_folder_constants(path.read_text(encoding="utf-8"), path.name) == []
 
 
 @pytest.mark.parametrize(
     "line",
     [
-        f"PREFIX = {_V6_PROJECTS + '/'!r}",
-        f'PREFIX = f"{_V6_PROJECTS}/{{scope}}/"',
-        f'"""Admits the {_V6_PROJECTS}/<scope>/ tree."""',
+        f"PREFIX = {_PROJECTS + '/'!r}",
+        f'PREFIX = f"{_PROJECTS}/{{scope}}/"',
+        f'"""Admits the {_PROJECTS}/<scope>/ tree."""',
         'PREFIX = "_bmad-output/" + "projects/"',
         'PREFIX = "_bmad-output/" + "pro" + "jects"',
     ],
     ids=["a-constant", "an-f-string", "a-docstring", "a-sum-of-two", "a-sum-of-three"],
 )
-def test_the_v6_constant_check_names_the_line_of_a_planted_constant(line: str) -> None:
+def test_the_constant_check_names_the_line_of_a_planted_constant(line: str) -> None:
     source = f'"""recall."""\n\nX = 1\n{line}\n'
 
-    assert _v6_project_constants(source, "recall.py") == [f"recall.py:4: a string constant names {_V6_PROJECTS!r}"]
+    assert _project_folder_constants(source, "recall.py") == [f"recall.py:4: a string constant names {_PROJECTS!r}"]
 
 
 def test_default_recall_omits_code_even_when_it_is_the_only_overlap(

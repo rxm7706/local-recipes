@@ -187,10 +187,8 @@ _SMOKE_STATE_FILENAME = "adapter-smoke.json"
 _SMOKE_LOCK_TIMEOUT_S = 5.0
 
 # The sibling marker file naming an ephemeral home (AD-37: "a flag only
-# this command may set") -- deliberately NOT a field folded into the
-# BMAD-owned `.active-project` marker `cli/init.py::run_init` manages (see
-# the spec's own Design Notes): the smoke's own scaffold is not a real
-# registered BMAD project at all.
+# this command may set"): the smoke's own scaffold is not a real registered
+# BMAD project at all.
 _SMOKE_MARKER_FILENAME = ".marshal-ephemeral"
 
 # The canonical smoke story's own target file and marker line -- Marshal-
@@ -200,21 +198,20 @@ _SMOKE_TARGET_FILENAME = "SMOKE.md"
 _SMOKE_MARKER_LINE = "marshal-conformance-smoke: ok"
 
 # No supervisor watches an ephemeral smoke run (unlike `marshal factory
-# spin`'s own sidecar) -- this is the hard ceiling on the bounded
+# loop`'s own sidecar) -- this is the hard ceiling on the bounded
 # `bmad-loop run` subprocess call.
 _SMOKE_DEFAULT_TIMEOUT_S = 900.0
 
-# The synthetic, one-story sprint-status.yaml this command materializes
-# fresh inside the ephemeral home on every run -- `development_status`'s
-# own documented shape (bmad_loop.sprintstatus.STORY_RE: `<epic>-<num>-
-# <slug>`).
+# The synthetic, one-story feed this command materializes fresh inside the
+# ephemeral home on every run, in the shape `bmad-loop run` parses
+# (`<epic>-<num>-<slug>` under `development_status`).
 _SMOKE_STORY_KEY = "1-1-marshal-conformance-smoke"
-_SMOKE_SPRINT_STATUS = f"development_status:\n  {_SMOKE_STORY_KEY}: ready-for-dev\n"
+_SMOKE_FEED = f"development_status:\n  {_SMOKE_STORY_KEY}: ready-for-dev\n"
 _SMOKE_SPEC_FILENAME = f"spec-{_SMOKE_STORY_KEY}.md"
 
 
 def _now_utc() -> datetime:
-    """Mirrors `cli/spin.py`'s/`cli/retire.py`'s own identically-named,
+    """Mirrors `cli/loop_run.py`'s/`cli/retire.py`'s own identically-named,
     un-injected helper -- no `ClockPort` precedent exists in this file, and
     Story 6.6 does not introduce one."""
     return datetime.now(timezone.utc)
@@ -246,8 +243,8 @@ a real project's own work.
 
 def add_adapters_subparser(subparsers: argparse._SubParsersAction) -> None:
     """Register the ``adapters`` subcommand on ``main.py``'s subparser
-    tree, with a nested ``sync`` action (mirrors ``cli/spin.py``'s own
-    ``factory``/``spin``/``attach`` nested-action shape). ``probe``/
+    tree, with a nested ``sync`` action (mirrors ``cli/loop_run.py``'s own
+    ``factory``/``loop``/``attach`` nested-action shape). ``probe``/
     ``conform``/``matrix``/``check`` are later stories' own additions to
     this SAME nested parser."""
     parser = subparsers.add_parser(
@@ -985,9 +982,9 @@ def run_adapters_sync(
     context: MarshalContext | None = None,
 ) -> int:
     # Story 5.6's own "resolved once at the front door, accepted but
-    # deliberately unused" precedent (see cli/spin.py::run_spin) -- this
+    # deliberately unused" precedent (see cli/loop_run.py::run_loop) -- this
     # command identifies its project via a positional slug, exactly like
-    # factory spin/land, not via --project.
+    # factory loop/land, not via --project.
     del context
     fs = fs if fs is not None else LocalFs()
     harness = harness if harness is not None else resolve_loop_runner()
@@ -1088,7 +1085,7 @@ def run_adapters_sync(
     new_projected: dict[str, object] = dict(manifest.get("projected", {}))
 
     # Story 139.21: a tree the repository tracks whole is git's; sync adds no link there, removes none, and drops the
-    # record a home parked before the move kept of it.
+    # record a parked home keeps of it.
     for tree in plan.tracked:
         projections.append(
             {
@@ -1895,21 +1892,19 @@ def _add_smoke_worktree(vcs: VcsPort, repo_root: Path, adapter_name: str) -> tup
     return home, branch
 
 
-def _materialize_smoke_scaffold(fs: FsPort, home: Path, adapter_name: str) -> None:
+def _materialize_smoke_scaffold(fs: FsPort, harness: HarnessPort, home: Path, adapter_name: str) -> None:
     """Step TWO of provisioning, run INSIDE an already-created worktree
     (Story 6.5): the ``.marshal-ephemeral`` sibling marker (AD-37's "a flag
     only this command may set"), a synthetic BMAD scaffold (a real
     ``_bmad-output/implementation-artifacts`` directory -- never a symlink:
-    a smoke home is made by ``add_worktree`` alone, never by ``marshal init``,
-    so nothing gives it the top-level link ``init`` creates since Story 136.8;
-    ``tests/integration/test_init_worktree.py::_seed_bmad_config_and_sprint_status``
-    took the same shape before that story), and a rendered
+    a smoke home is made by ``add_worktree`` alone, never by ``marshal init``)
+    holding the one-story feed where the harness reads it
+    (``HarnessPort.story_feed_path``), and a rendered
     ``.bmad-loop/policy.toml`` forcing ``[adapter].name`` to
     ``adapter_name`` (the new ``write_policy_toml(..., adapter=...)``
     parameter). Raises ``_SmokeProvisionError`` on any failure -- the
     CALLER is responsible for tearing down the worktree either way (this
-    function never does; it never touches ``VcsPort``). Never touches this
-    repo's own active-project marker/symlink pair or any real project's
+    function never does; it never touches ``VcsPort``). Never touches any real project's
     Tier-3 store."""
     slug = home.name
     try:
@@ -1917,15 +1912,12 @@ def _materialize_smoke_scaffold(fs: FsPort, home: Path, adapter_name: str) -> No
 
         impl_dir = home / "_bmad-output" / "implementation-artifacts"
         fs.ensure_dir(impl_dir)
-        fs.write_text_atomic(impl_dir / "sprint-status.yaml", _SMOKE_SPRINT_STATUS)
+        fs.write_text_atomic(harness.story_feed_path(home, impl_dir), _SMOKE_FEED)
         fs.write_text_atomic(impl_dir / _SMOKE_SPEC_FILENAME, _SMOKE_SPEC_CONTENT)
-
-        planning_dir = home / "_bmad-output" / "planning-artifacts"
-        fs.ensure_dir(planning_dir)
 
         effective, _policy_findings = policy.compose(project_slug=slug, project={}, flags={})
         write_policy_toml(effective, home, adapter=adapter_name)
-    except (FsError, HarnessPolicyWriteError) as exc:
+    except (FsError, HarnessError, HarnessPolicyWriteError) as exc:
         raise _SmokeProvisionError(f"cannot materialize the ephemeral smoke scaffold in {home}: {exc}") from exc
 
 
@@ -2067,7 +2059,7 @@ def run_adapters_smoke(
     # no residue afterwards").
     try:
         try:
-            _materialize_smoke_scaffold(fs, home, adapter_name)
+            _materialize_smoke_scaffold(fs, harness, home, adapter_name)
         except _SmokeProvisionError as exc:
             findings.append(Finding(code="MRS-SMOKE-002", severity=Severity.ERROR, message=str(exc)))
             smoke_result = None

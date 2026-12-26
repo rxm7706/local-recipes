@@ -95,12 +95,11 @@ _STORE = planning_store.store_root(Path()).as_posix()
 _INITIATIVE_PREFIX = planning_store.initiative_dir(Path(), "steward").as_posix().removesuffix("steward")
 #: A station's deferred-work ledger: ``deferred-work-ledger.md`` in its initiative; group 1 is the station's short name.
 _LEDGER_RE = re.compile("^" + re.escape(_INITIATIVE_PREFIX) + r"([a-z][a-z0-9-]*)/deferred-work-ledger\.md$")
-#: The planning output folder the store sits in. A ledger before the store sat in it too: the conversion (Story 164.3)
-#: moved each station's v6 project ledger whole into the station's initiative.
+#: The planning output folder the store sits in. A range that moves a ledger moves it within this folder, so every
+#: ledger under it is read, wherever it sits.
 _OUTPUT = PurePosixPath(_STORE).parent.as_posix()
 _LEDGER_NAME = "deferred-work-ledger.md"
-#: The station of a ledger under ``_OUTPUT`` in either layout: group 1 of its first ``pyforge-<station>`` folder (a
-#: v6 project's, or an initiative's, whose prefix ends in ``pyforge-``).
+#: The station of a ledger under ``_OUTPUT``: group 1 of its first folder whose name ends in ``pyforge-<station>``.
 _STATION_DIR_RE = re.compile(r"(?:^|[/-])pyforge-([a-z][a-z0-9-]*)/")
 _ENTRY_RE = re.compile(r"^#{2,4}\s+(DW-[A-Za-z0-9][A-Za-z0-9-]*)", re.M)
 _RESOLUTION_RE = re.compile(r"^[ \t]*(?:-[ \t]+)?resolution:[ \t]*(.*)$")
@@ -453,15 +452,15 @@ def _adds_fixed(git: _Git, commit: str, ledger: str, ident: str) -> bool:
 
 
 def _ledger_station(ledger: str) -> str:
-    """The station package of a ledger under ``_OUTPUT``, in the store or in the layout before it."""
+    """The station package of a ledger under ``_OUTPUT``."""
     match = _STATION_DIR_RE.search(ledger)
     return f"pyforge-{match.group(1)}" if match else ""
 
 
 def _held_fixed(git: _Git, rev: str) -> dict[tuple[str, str], set[str]]:
     """``{(row, station package): its fixed values}`` over every deferred-work ledger tracked under ``_OUTPUT`` at
-    ``rev``, in the store or in the layout before it, read once a ``rev``. The conversion (Story 164.3) moved each
-    station's ledger whole, so a ``fixed`` value a ledger of the row's station held at ``rev`` is no fix after it."""
+    ``rev``, read once a ``rev``. A ledger may move whole within the folder, so a ``fixed`` value that any ledger of the
+    row's station held at ``rev`` is no fix after it."""
     if rev not in git.held:
         held: dict[tuple[str, str], set[str]] = {}
         listing = git.run("ls-tree", "-r", "--name-only", rev, "--", _OUTPUT, check=False)

@@ -6,7 +6,7 @@ import json
 import time
 from pathlib import Path
 
-import yaml
+import pytest
 from pyforge.core.process import ProcessError
 
 from pyforge.marshal.seed.detect.findings import FindingType, Severity
@@ -82,22 +82,6 @@ def test_satisfied_pin_produces_no_finding(tmp_path: Path, monkeypatch):
     findings = referenced_dep_findings(manifest, tmp_path)
 
     assert findings == ()
-
-
-def test_bmad_method_reads_manifest_yaml(tmp_path: Path, monkeypatch):
-    monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    config_dir = tmp_path / "_bmad" / "_config"
-    config_dir.mkdir(parents=True)
-    (config_dir / "manifest.yaml").write_text(
-        yaml.safe_dump({"installation": {"version": "6.10.0"}}),
-        encoding="utf-8",
-    )
-    manifest = _manifest(_referenced("bmad-method", ">=6.11.0"))
-
-    findings = referenced_dep_findings(manifest, tmp_path)
-
-    assert len(findings) == 1
-    assert findings[0].path == "bmad-method"
 
 
 def test_doctor_delegation_when_json_returned(tmp_path: Path, monkeypatch):
@@ -321,11 +305,11 @@ def test_bmad_method_missing_manifest_yaml(tmp_path: Path, monkeypatch):
     assert "not installed" in findings[0].message
 
 
-def test_bmad_method_rejects_non_dict_manifest(tmp_path: Path, monkeypatch):
+@pytest.mark.parametrize("text", ["bmod = 1\n", "[bmod\n"])
+def test_bmad_method_rejects_a_record_with_no_module_table(tmp_path: Path, monkeypatch, text: str):
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    config_dir = tmp_path / "_bmad" / "_config"
-    config_dir.mkdir(parents=True)
-    (config_dir / "manifest.yaml").write_text("just-a-scalar\n", encoding="utf-8")
+    _module_record(tmp_path, "7.3.0")
+    (tmp_path / ".agents" / "skills" / "bmod-method" / "bmod.toml").write_text(text, encoding="utf-8")
     manifest = _manifest(_referenced("bmad-method", ">=6.0.0"))
 
     findings = referenced_dep_findings(manifest, tmp_path)
@@ -336,12 +320,7 @@ def test_bmad_method_rejects_non_dict_manifest(tmp_path: Path, monkeypatch):
 
 def test_bmad_method_invalid_version_treated_as_below_floor(tmp_path: Path, monkeypatch):
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    config_dir = tmp_path / "_bmad" / "_config"
-    config_dir.mkdir(parents=True)
-    (config_dir / "manifest.yaml").write_text(
-        yaml.safe_dump({"installation": {"version": "not-a-pep440-version"}}),
-        encoding="utf-8",
-    )
+    _module_record(tmp_path, "not-a-pep440-version")
     manifest = _manifest(_referenced("bmad-method", ">=6.0.0"))
 
     findings = referenced_dep_findings(manifest, tmp_path)
@@ -435,35 +414,35 @@ def test_doctor_payload_skips_malformed_items(tmp_path: Path, monkeypatch):
     assert findings[0].path == "pixi"
 
 
-def _v7_module_record(root: Path, version: str) -> None:
+def _module_record(root: Path, version: str) -> None:
     record = root / ".agents" / "skills" / "bmod-method"
     record.mkdir(parents=True)
     (record / "bmod.toml").write_text(f'[bmod]\ncode = "method"\nversion = "{version}"\n', encoding="utf-8")
 
 
-def test_on_a_v7_tree_bmad_method_and_its_skills_read_the_method_module_record(tmp_path: Path, monkeypatch):
-    """DW-marshal-139-17-5: a v7 tree holds no ``_bmad/_config/manifest.yaml``; the method module's record
-    ``.agents/skills/bmod-method/bmod.toml`` carries the installed version."""
+def test_bmad_method_and_its_skills_read_the_method_module_record(tmp_path: Path, monkeypatch):
+    """DW-marshal-139-17-5: the method module's record ``.agents/skills/bmod-method/bmod.toml`` carries the installed
+    version."""
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    _v7_module_record(tmp_path, "7.3.0")
+    _module_record(tmp_path, "7.3.0")
     manifest = _manifest(_referenced("bmad-method", ">=7.3.0,<8"), _referenced("bmad-installed-skills", ">=7.3.0,<8"))
 
     assert referenced_dep_findings(manifest, tmp_path) == ()
 
 
-def test_on_a_v7_tree_a_method_record_below_the_floor_is_drift(tmp_path: Path, monkeypatch):
+def test_a_method_record_below_the_floor_is_drift(tmp_path: Path, monkeypatch):
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    _v7_module_record(tmp_path, "7.1.0")
+    _module_record(tmp_path, "7.1.0")
 
     (finding,) = referenced_dep_findings(_manifest(_referenced("bmad-method", ">=7.3.0,<8")), tmp_path)
 
     assert finding.path == "bmad-method" and "not installed" not in finding.message, finding
 
 
-def test_on_a_v7_tree_skill_forge_reads_its_own_module_record(tmp_path: Path, monkeypatch):
+def test_skill_forge_reads_its_own_module_record(tmp_path: Path, monkeypatch):
     """Steward Story 173.1: Skill Forge is a module of the lock, so its record folder ``bmod-skf`` holds its version."""
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    _v7_module_record(tmp_path, "7.2.1")
+    _module_record(tmp_path, "7.2.1")
     record = tmp_path / ".agents" / "skills" / "bmod-skf"
     record.mkdir(parents=True)
     (record / "bmod.toml").write_text('[bmod]\ncode = "skf"\nversion = "14.2.0"\n', encoding="utf-8")

@@ -44,8 +44,8 @@ _CFE_SCRIPT = "/".join((".agents", "scripts", "conda-forge-expert", "native-buil
 _CFE_TOOL = "/".join((".agents", "mcp", "conda_forge_server.py"))
 _STORY_FILE = "src/story.py"
 _CFE_RENAME_SRC = ".agents/skills/conda-forge-expert/helper.py"
-# Story 139.21: a skill's changelog in its folder before steward Story 164.9 moved it (a branch cut before the move).
-_CFE_PRE_MOVE_CHANGELOG = "/".join((".claude", "skills", "conda-forge-expert", "CHANGELOG.md"))
+# Story 139.21: a skill's changelog through its harness folder, as an older branch holds it.
+_CFE_HARNESS_CHANGELOG = "/".join((".claude", "skills", "conda-forge-expert", "CHANGELOG.md"))
 _CFE_RENAME_DST = "src/helper.py"
 
 
@@ -152,7 +152,7 @@ def test_marshal_retro_subject_is_branch_diff_guards() -> None:
         ".agents/skills/conda-forge-expert-fork/SKILL.md",
         ".claude/skills/conda-forge-expert",
         ".devin/skills/conda-forge-expert",
-        _CFE_PRE_MOVE_CHANGELOG,
+        _CFE_HARNESS_CHANGELOG,
         ".agents/mcp/conda_forge_server.py.bak",
         ".agents/mcp/mcp_call.py",
         pytest.param("/".join((".claude", "tools", "conda_forge_server.py")), id="server-before-its-move"),
@@ -196,11 +196,11 @@ def _scenario_changelog_without_retro_subject(repo: Path) -> None:
     _commit_all(repo, "Bump the CFE changelog")
 
 
-def _scenario_retro_with_the_pre_move_changelog(repo: Path) -> None:
-    """Story 139.21: a retro made before the move moved the changelog in the skill's old folder; the kit's guard
+def _scenario_retro_with_the_harness_folder_changelog(repo: Path) -> None:
+    """Story 139.21: a retro may hold the changelog in the skill's harness folder; the kit's guard
     accepts it at either path (steward Story 164.11), so marshal's mirror must too."""
-    _write(repo, _CFE_PRE_MOVE_CHANGELOG, "# Changelog\n\n## 8.9.9\n")
-    _commit_all(repo, "retro(cfe): v8.9.9 before the move")
+    _write(repo, _CFE_HARNESS_CHANGELOG, "# Changelog\n\n## 8.9.9\n")
+    _commit_all(repo, "retro(cfe): v8.9.9 in the harness folder")
 
 
 def _scenario_scripts_and_tool(repo: Path) -> None:
@@ -231,7 +231,7 @@ _SCENARIOS = {
     "retro-without-changelog": _scenario_retro_without_changelog,
     "changelog-without-retro-subject": _scenario_changelog_without_retro_subject,
     "scripts-and-tool": _scenario_scripts_and_tool,
-    "retro-with-the-pre-move-changelog": _scenario_retro_with_the_pre_move_changelog,
+    "retro-with-the-harness-folder-changelog": _scenario_retro_with_the_harness_folder_changelog,
     "uncommitted": _scenario_uncommitted,
     "sanctioned-retro-through-a-merge": _scenario_sanctioned_retro_through_a_merge,
 }
@@ -244,7 +244,7 @@ _EXPECTED_UNSANCTIONED = {
     "retro-without-changelog": ["retro(cfe): forgot the changelog"],
     "changelog-without-retro-subject": ["Bump the CFE changelog"],
     "scripts-and-tool": ["Touch the CFE MCP server", "Touch the CFE scripts tree"],
-    "retro-with-the-pre-move-changelog": [],
+    "retro-with-the-harness-folder-changelog": [],
     # git lists the dirty paths in byte order: the wrappers' folder (`.agents/scripts`) sorts before the skill's (`.agents/skills`).
     "uncommitted": [f"uncommitted: {_CFE_SCRIPT}, {_CFE_TEST}"],
     "sanctioned-retro-through-a-merge": [],

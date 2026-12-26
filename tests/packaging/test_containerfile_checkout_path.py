@@ -7,9 +7,8 @@ panic: `pixi-build-backends`' `crates/pixi-build-backend/src/tools.rs::
 output_directory` does an unchecked `usize` subtraction that underflows once
 `<workspace-root>` plus a per-package build-dir suffix exceeds 255 bytes, which
 empirically panics around a ~173-byte workspace root for this repo's
-package-name lengths (see `_bmad-output/projects/pyforge-steward/
-planning-artifacts/research/technical-steward-pixi-workspace-member-research-
-2026-07-25.md` § A3.1).
+package-name lengths (see `technical-steward-pixi-workspace-member-research-
+2026-07-25.md` § A3.1, in steward's initiative).
 
 That rationale is documented as a comment in the Containerfile itself (Story
 7.2), but a comment does not stop a future edit from lengthening the path or

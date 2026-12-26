@@ -1228,27 +1228,13 @@ def test_context_layers_come_from_the_target_repo_not_the_install_location(home,
     assert layers["output"]["enabled"] is False
 
 
-def test_a_parked_homes_active_project_marker_supplies_no_project(home, monkeypatch):
-    """marshal Story 139.17: a parked loop home keeps the marker `marshal init`
-    wrote, but nothing reads it after the move to BMAD v7 -- automation names
-    its project with `BMAD_ACTIVE_PROJECT` or `--project`."""
-    monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
-    _declare_layers(home, "pyforge-marshal", wire=True)
-    (home / "_bmad" / "custom").mkdir(parents=True)
-    (home / "_bmad" / "custom" / ".active-project").write_text("pyforge-marshal\n", encoding="utf-8")
-
-    layers = seed_cli.resolve_context_layers(home, None)
-
-    assert all(entry["enabled"] is False for entry in layers.values())
-
-
-def test_a_stations_v6_policy_path_is_not_read(home, monkeypatch):
-    """A station's policy is read in its initiative folder only: a file left at
-    the v6 `projects/<slug>/planning-artifacts/` path declares nothing."""
+def test_a_stations_policy_outside_its_initiative_folder_is_not_read(home, monkeypatch):
+    """A station's policy is read in its initiative folder only: a file at
+    `projects/<slug>/` declares nothing."""
     monkeypatch.setenv("BMAD_ACTIVE_PROJECT", "pyforge-marshal")
-    v6 = home / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts"
-    v6.mkdir(parents=True)
-    (v6 / "marshal-policy.toml").write_text(_policy_body(wire=True) + "\n", encoding="utf-8")
+    elsewhere = home / "_bmad-output" / "projects" / "pyforge-marshal"
+    elsewhere.mkdir(parents=True)
+    (elsewhere / "marshal-policy.toml").write_text(_policy_body(wire=True) + "\n", encoding="utf-8")
 
     layers = seed_cli.resolve_context_layers(home, None)
 

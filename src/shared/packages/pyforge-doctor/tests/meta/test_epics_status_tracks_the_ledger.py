@@ -1,19 +1,15 @@
-"""An epic ticket's ``status:`` does not contradict the Stories it holds (Story 41.2, DW-FU-23-6; restated on the BMAD v7
-ticket tree by the review fix of doctor Story 83.12).
+"""An epic ticket's ``status:`` does not contradict the Stories it holds (Story 41.2, DW-FU-23-6).
 
-Before the move, the tracked ``sprint-status-ledger.yaml`` was the source of truth for a Story's status and
-``epics.md`` carried a ``**Status:**`` line on some Stories that lagged it (19 mismatches at the 2026-10-01 triage).
-Both are dated records now, under ``archive-v6/`` (a Story's status is its plan's ``status:``, which upstream's
-``tickets.py mark`` writes). What still carries a second statement of status is each epic ticket: ``<epic>.md``, whose
-frontmatter ``status:`` is written by hand beside the Stories' plans. This test pairs the two, for doctor's own
-initiative, and names an epic whose status contradicts its Stories in one of the two ways a claim can be plainly wrong:
+A Story's status is its plan's ``status:``, which upstream's ``tickets.py mark`` writes. What carries a second
+statement of status is each epic ticket: ``<epic>.md``, whose frontmatter ``status:`` is written by hand beside the
+Stories' plans. This test pairs the two, for doctor's own initiative, and names an epic whose status contradicts its
+Stories in one of the two ways a claim can be plainly wrong:
 
 * the epic reads ``done`` while a Story of it is not ``done`` or ``dropped``;
 * the epic reads ``backlog`` or ``planned`` while a Story of it has moved past ``planned``, ``backlog`` and ``blocked``.
 
 An epic that reads ``in-progress`` with every Story ``done`` is not a contradiction (an epic closes at its retrospective,
-after its last Story), and an epic ticket with no ``status:`` asserts nothing and is not checked, as a Story with no
-``**Status:**`` line asserted nothing before. The vocabulary is ``pyforge.doctor.sources.store``'s (``_ENTRY_TERMINAL``
+after its last Story), and an epic ticket with no ``status:`` asserts nothing and is not checked. The vocabulary is ``pyforge.doctor.sources.store``'s (``_ENTRY_TERMINAL``
 and ``_ENTRY_UNSTARTED``), spelled out here so a change to it shows as a change to this test.
 """
 

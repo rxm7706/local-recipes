@@ -506,7 +506,7 @@ def test_fixture_a_name_that_exists_resolves(roster_template: dict[str, Any]) ->
             "id": "fixture-present",
             "applies_to": "edit_write",
             "trigger": "x",
-            "reason": "Run `scripts/bmad_v7_fold.py`, ask `bmad-agent-po`, append to `.memlog.md`.",
+            "reason": "Run `scripts/worktree_sweep.py`, ask `bmad-agent-po`, append to `.memlog.md`.",
         }
     ]
     assert verify_session_denials(roster_template) == []

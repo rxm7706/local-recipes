@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Memlog fidelity: the foundry seed is whole (Epic 44.13; re-pointed to the v7 store by steward Story 165.7,
-STEWRD-CAP-198).
+"""Memlog fidelity: the foundry seed is whole (Epic 44.13; steward Story 165.7, STEWRD-CAP-198).
 
 The seed B is rebuilt from is the Dream, the station's initiative ticket and that ticket's `.memlog.md` (operator
-ruling 2026-12-07 (as)), with the memlogs archived before the move (`archive/**/.memlog.md`), which stay in it as
-they are; an archived `SPEC.md` is history, not seed. A Spec's capabilities are requirement lines of the ticket
-since the fold (steward Story 164.4), so nothing is re-rendered from a memlog any more: a capability changes by its
-decision on the initiative's `.memlog.md` first, then its requirement line through `bmad-agent-po` (operator ruling
-2026-12-06 (n)).
+ruling 2026-12-07 (as)). A Spec's capabilities are requirement lines of the ticket, so nothing is rendered from a
+memlog: a capability changes by its decision on the initiative's `.memlog.md` first, then its requirement line
+through `bmad-agent-po` (operator ruling 2026-12-06 (n)).
 
 This tool checks the deterministic half: for each of the nine initiatives (`pyforge.core.planning_store`) the ticket
 exists, its `.memlog.md` sits beside it and every Dream its frontmatter's `owner-dream` names exists (a station's own
 Dream, `docs/dreams/pyforge-<station>.md`, when it names none); and each dated architecture spine of an initiative
-(`architecture-<name>-<YYYY-MM-DD>/`, the v6 spine folders the conversion carried) keeps its `.memlog.md`. With
+(`architecture-<name>-<YYYY-MM-DD>/`) keeps its `.memlog.md`. With
 `--compare` it diffs a scratch copy of each inventoried file against the live one. It does not judge currency or
 capability coverage; those are scribe's and doctor's.
 
@@ -57,7 +54,7 @@ DETECTOR = {"scope": "repo"}
 ROOT = Path(__file__).resolve().parent.parent
 MEMLOG = ".memlog.md"
 DREAMS = Path("docs/dreams")
-#: A dated architecture folder: the v6 spine folders (`architecture/<name>-<date>/`) the conversion carried.
+#: A dated architecture folder, which holds one spine.
 _SPINE_DIR = re.compile(r"^architecture-.+-\d{4}-\d{2}-\d{2}$")
 _FENCE = "---"
 _OWNER_DREAM = re.compile(r"^owner-dream:[ \t]*$")

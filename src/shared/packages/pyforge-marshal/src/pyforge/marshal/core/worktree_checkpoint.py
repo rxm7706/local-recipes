@@ -1,4 +1,4 @@
-"""Story 34.2: local-only worktree auto-checkpoints for dispatch/spin sessions."""
+"""Story 34.2: local-only worktree auto-checkpoints for dispatch and loop-home sessions."""
 
 from __future__ import annotations
 

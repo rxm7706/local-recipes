@@ -257,7 +257,7 @@ def test_no_terminalize_without_git_progress() -> None:
 
 def test_spec_fingerprint_missing_when_no_spec(tmp_path: Path) -> None:
     slug = "pyforge-marshal"
-    (tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "specs").mkdir(parents=True)
+    (tmp_path / "_bmad-output" / "projects" / slug / "specs").mkdir(parents=True)
     assert re_preflight.spec_fingerprint(tmp_path, slug, "22-7-fleet") == "spec:missing"
 
 
@@ -461,13 +461,13 @@ def test_expected_story_spec_glob_names_the_tracked_specs_path(tmp_path: Path) -
     slug = "pyforge-marshal"
     glob = dispatch_core.expected_story_spec_glob(tmp_path, slug, "22.7")
     assert glob is not None
-    assert glob.endswith("/planning-artifacts/specs/spec-22-7-*.md")
+    assert glob.endswith("/specs/spec-22-7-*.md")
 
 
 def _missing_spec_campaign(tmp_path: Path, plan_status: str | None) -> dict:
     """Story 28.19's MRS-DISP-005 campaign block for story 22.7, over a kit-built store whose ticket 22.7 has a story
     file and, when ``plan_status`` is given, a plan at that status (marshal Story 139.18: the backlog is the ticket
-    tree's not-started tickets, read through the status table; the v6 ledger twin before)."""
+    tree's not-started tickets, read through the status table)."""
     from pyforge.testing_kit import ticket_store as kit
 
     from pyforge.marshal.adapters.fs_local import LocalFs

@@ -45,13 +45,13 @@ MARSHAL = Initiative(
                 Entry(
                     1,
                     "Build the resolver",
-                    v6_key="1-1-build-the-resolver",
+                    ledger_key="1-1-build-the-resolver",
                     risk="low",
                     notes=("needs: doctor:1.1",),
                     story={"surface": ["src/a.py", "src/b.py"], "difficulty": "high", "flag": FLAG},
                     plan=Plan("done", {"surface": ["src/a.py"], "difficulty": "high", "flag": FLAG}),
                 ),
-                Entry(2, "Build the reader", after=(1,), v6_key="1-2-build-the-reader", story={}),
+                Entry(2, "Build the reader", after=(1,), ledger_key="1-2-build-the-reader", story={}),
                 Entry(3, "Wire the guard", after=(1, "2.1")),
             ),
         ),
@@ -63,7 +63,7 @@ MARSHAL = Initiative(
                 Entry(
                     1,
                     "Park the loop homes",
-                    v6_key="2-1-park-the-loop-homes",
+                    ledger_key="2-1-park-the-loop-homes",
                     plan=Plan("blocked", {"blocked_at": "2026-12-12", "blocked_reason": "waits on a ticket mode"}),
                 ),
             ),
@@ -133,7 +133,7 @@ def test_an_initiative_with_no_epic_has_no_breakdown(built):
     assert not (built.initiatives["guild"] / "tickets" / "tickets.toml").exists()
 
 
-def test_an_entry_carries_its_after_risk_notes_and_v6_key(built):
+def test_an_entry_carries_its_after_risk_notes_and_ledger_key(built):
     epic = built.initiatives["marshal"] / "tickets" / "epic-the-resolver"
     entries = _toml(epic / "tickets" / "tickets.toml")["entry"]
     assert entries[0] == {
@@ -142,11 +142,11 @@ def test_an_entry_carries_its_after_risk_notes_and_v6_key(built):
         "title": "Build the resolver",
         "risk": "low",
         "notes": ["needs: doctor:1.1"],
-        "v6_key": "1-1-build-the-resolver",
+        "ledger_key": "1-1-build-the-resolver",
     }
     assert entries[1]["after"] == [1]
     assert entries[2]["after"] == [1, "2.1"]
-    assert "v6_key" not in entries[2]
+    assert "ledger_key" not in entries[2]
 
 
 def test_a_story_file_carries_the_keys_pull_writes_then_the_chosen_ones(built):
@@ -202,13 +202,13 @@ def test_only_the_files_asked_for_are_written(built):
 
 def test_the_core_reader_reads_the_built_store(built, tmp_path):
     rows = ticket_tree.read_statuses(tmp_path, "marshal")
-    assert [(r.ref, r.status, r.v6_key) for r in rows] == [
+    assert [(r.ref, r.status, r.ledger_key) for r in rows] == [
         ("1.1", "done", "1-1-build-the-resolver"),
         ("1.2", "backlog", "1-2-build-the-reader"),
         ("1.3", "planned", None),
         ("2.1", "blocked", "2-1-park-the-loop-homes"),
     ]
-    assert ticket_tree.v6_keys(tmp_path, "marshal")["1-2-build-the-reader"] == "1.2"
+    assert ticket_tree.ledger_keys(tmp_path, "marshal")["1-2-build-the-reader"] == "1.2"
     assert ticket_tree.read_statuses(tmp_path, "guild") == []
 
 
@@ -269,11 +269,11 @@ def test_a_store_the_script_would_refuse_is_refused_before_it_is_written(tmp_pat
 
 def test_a_string_with_quotes_and_newlines_reads_back(tmp_path, no_process):
     title = 'A "quoted" title\\ with\ta tab and é'
-    epic = Epic(1, "One", entries=(Entry(1, title, notes=("line one\nline two",), v6_key="k\x7f"),))
+    epic = Epic(1, "One", entries=(Entry(1, title, notes=("line one\nline two",), ledger_key="k\x7f"),))
     build_store(tmp_path, [Initiative("marshal", epics=(epic,))])
     folder = planning_store.initiative_dir(tmp_path, "marshal") / "tickets" / "epic-one" / "tickets"
     (entry,) = _toml(folder / "tickets.toml")["entry"]
-    assert (entry["title"], entry["notes"], entry["v6_key"]) == (title, ["line one\nline two"], "k\x7f")
+    assert (entry["title"], entry["notes"], entry["ledger_key"]) == (title, ["line one\nline two"], "k\x7f")
 
 
 def test_install_tickets_script_copies_the_script_and_its_folder(tmp_path):

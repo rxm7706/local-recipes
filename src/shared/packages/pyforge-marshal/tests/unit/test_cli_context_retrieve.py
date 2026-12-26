@@ -3,7 +3,7 @@ retrieve`` and the scribe recall seam.
 
 Marshal Story 139.13 (MARSHL-CAP-179 as amended 2026-12-06): a retrieval answers for one ticket,
 ``<station>:<epic>.<entry>``, from the station's initiative folder, and its fallback names the ticket's story file and
-its epic file, never ``epics.md`` or an epic-context file. The store is built with ``pyforge.testing_kit``; the scribe
+its epic file, never an epic-context file. The store is built with ``pyforge.testing_kit``; the scribe
 seam is a ``ScribeCli`` over a fake process."""
 
 from __future__ import annotations
@@ -83,8 +83,8 @@ def _epic_file(store: kit.BuiltStore) -> str:
     return _rel(store, folder / f"{folder.name}.md")
 
 
-#: An epic-context distill (``epic-<N>-context.md``) or the wholesale ``epics.md``, named anywhere in an output.
-_V6_PLANNING_NAME = re.compile(r"epics\.md|epic-\d+-context\.md|epic-context file")
+#: An epic-context distill (``epic-<N>-context.md``), named anywhere in an output.
+_EPIC_CONTEXT_NAME = re.compile(r"epic-\d+-context\.md|epic-context file")
 
 
 def _declare_layer(repo: Path, *, enabled: bool) -> None:
@@ -199,7 +199,7 @@ class TestContextRetrieveCli:
         argv = process.calls[0][0]
         assert "marshal:139.13" in argv[argv.index("recall") + 1]
         assert argv[-2:] == ("--scope", _SLUG)
-        assert _V6_PLANNING_NAME.search(out) is None
+        assert _EPIC_CONTEXT_NAME.search(out) is None
 
     def test_the_fallback_names_the_tickets_story_file_and_its_epic_file(self, store: kit.BuiltStore, capsys):
         repo = store.root
@@ -214,7 +214,7 @@ class TestContextRetrieveCli:
             "ticket": "marshal:139.13",
             "reads": [_rel(store, store.story_files["marshal:139.13"]), _epic_file(store)],
         }
-        assert _V6_PLANNING_NAME.search(out) is None
+        assert _EPIC_CONTEXT_NAME.search(out) is None
 
     def test_the_fallback_of_an_epic_names_its_epic_file(self, store: kit.BuiltStore, capsys):
         repo = store.root
@@ -223,14 +223,14 @@ class TestContextRetrieveCli:
         assert payload["data"]["ticket"] == "marshal:139"
         assert payload["data"]["fallback"] == {"ticket": "marshal:139", "reads": [_epic_file(store)]}
 
-    def test_the_text_fallback_names_the_files_and_no_v6_planning_document(self, store: kit.BuiltStore, capsys):
+    def test_the_text_fallback_names_the_files_and_no_epic_context_file(self, store: kit.BuiltStore, capsys):
         repo = store.root
         context_cli.run_context_retrieve(_args(repo, epic="139", story="13"))
         out = capsys.readouterr().out
         assert "ticket=marshal:139.13" in out
         assert f"reads: {_rel(store, store.story_files['marshal:139.13'])}" in out
         assert f"reads: {_epic_file(store)}" in out
-        assert _V6_PLANNING_NAME.search(out) is None
+        assert _EPIC_CONTEXT_NAME.search(out) is None
 
     def test_stale_only_miss_falls_back_with_warn(self, repo: Path, capsys):
         _declare_layer(repo, enabled=True)
@@ -250,7 +250,7 @@ class TestContextRetrieveCli:
         payload = json.loads(out)
         assert payload["data"]["mode"] == planning.MODE_EPIC_CONTEXT_FALLBACK
         assert any(f["code"] == "MRS-PLAN-001" for f in payload["findings"])
-        assert _V6_PLANNING_NAME.search(out) is None
+        assert _EPIC_CONTEXT_NAME.search(out) is None
 
     def test_grammar_failure_falls_back(self, store: kit.BuiltStore, capsys):
         repo = store.root
@@ -264,7 +264,7 @@ class TestContextRetrieveCli:
         payload = json.loads(out)
         assert payload["data"]["mode"] == planning.MODE_EPIC_CONTEXT_FALLBACK
         assert _rel(store, store.story_files["marshal:139.13"]) in payload["data"]["fallback"]["reads"]
-        assert _V6_PLANNING_NAME.search(out) is None
+        assert _EPIC_CONTEXT_NAME.search(out) is None
 
     def test_a_station_with_no_initiative_folder_is_unevaluable_and_calls_no_scribe(self, repo: Path, capsys):
         policy_path = repo / REPO_POLICY_DEFAULTS_RELPATH

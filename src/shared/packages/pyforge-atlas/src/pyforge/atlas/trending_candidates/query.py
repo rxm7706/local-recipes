@@ -286,7 +286,7 @@ def query_trending_candidates(
     capped = _narrow_integral_floats(df.head(top))
     # NaN survives to_dict() as the Python float `nan`, which `json.dumps` renders as
     # the bare, non-RFC-8259-conformant token `NaN` — breaking CAP-3's own literal
-    # success signal ("JSON output validates against a documented schema", SPEC.md).
+    # success signal ("JSON output validates against a documented schema").
     #
     # `.astype(object)` FIRST is what makes the replacement actually take effect
     # (review finding, Story 13.3: verified live). On a float64 column,

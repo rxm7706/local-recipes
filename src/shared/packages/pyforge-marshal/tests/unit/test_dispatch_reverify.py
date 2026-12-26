@@ -73,8 +73,8 @@ from pyforge.marshal.dispatch_verify import (
 _SLUG = "pyforge-marshal"
 _RUN_ID = "pyforge-marshal-20261015T120000000Z-102abcde"
 #: Marshal Story 139.2: planning is the program folder ``pyforge.core.planning_store`` names. The memlog sits in the
-#: guild initiative, so this scratch repository holds no initiative of its own station: the story keeps the tracked
-#: story spec of a checkout from before the move, which ``dispatch_core.resolve_story_spec_path`` finds.
+#: guild initiative, so this scratch repository holds no initiative of its own station: the story has the
+#: story file of a project with no ticket breakdown, which ``dispatch_core.resolve_story_spec_path`` finds.
 _PROGRAM = planning_store.store_root(Path()).as_posix()
 _MEMLOG = (planning_store.initiative_dir(Path(), "guild") / "spec-pyforge-guild" / ".memlog.md").as_posix()
 _PLAN_REL = (
@@ -84,7 +84,7 @@ _BASELINE = "/".join(("scripts", ".spec-surface-baseline.json"))
 _STORY_FILE = "src/app/core.py"
 _OTHER_FILE = "src/app/other.py"
 #: The story's own tracked spec, written by the story's change (``dispatch_core.resolve_story_spec_path`` finds it).
-_SPEC_REL = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-102-1-the-story.md"
+_SPEC_REL = "_bmad-output/projects/pyforge-marshal/specs/spec-102-1-the-story.md"
 #: A station policy under the program folder is still never planning (it declares the verify commands).
 _POLICY_REL = (planning_store.initiative_dir(Path(), "steward") / "marshal-policy.toml").as_posix()
 #: A gate digest for the tests that drive ``attempt_verdict_reuse`` directly.
@@ -368,9 +368,9 @@ def test_a_policy_or_story_spec_change_is_never_a_planning_change(scratch: Scrat
         (_PLAN_REL, True),
         (f"{_PROGRAM}/tickets/initiative-pyforge-steward/tickets/epic-x/tickets/tickets.toml", True),
         (f"{_PROGRAM}/tickets/initiative-pyforge-doctor/deferred-work-ledger.md", True),
-        # Marshal Story 139.2: the v6 store and the governance folder are no planning roots of their own.
+        # Marshal Story 139.2: a project folder and the governance folder are no planning roots.
         ("docs/governance/spec-one-chain-per-station/.memlog.md", False),
-        ("_bmad-output/projects/pyforge-steward/planning-artifacts/epics.md", False),
+        ("_bmad-output/projects/pyforge-steward/specs/notes.md", False),
         ("docs/dreams/pyforge-marshal.md", True),
         (".agents/memory/MEMORY.md", True),
         (_BASELINE, True),
@@ -1087,7 +1087,7 @@ def test_a_merge_of_a_commit_off_main_s_first_parent_line_re_verifies(scratch: S
 def test_a_conftest_under_a_nested_planning_artifacts_directory_re_verifies(scratch: Scratch) -> None:
     """Review fix 4 (probe 7)."""
     verified = scratch.story_verified()
-    scratch.write("_bmad-output/projects/x/tests/planning-artifacts/conftest.py", "raise SystemExit\n")
+    scratch.write("_bmad-output/projects/x/tests/specs/conftest.py", "raise SystemExit\n")
     scratch.commit_all("planning?")
 
     decision = _judge(scratch, verified, story_spec_rel=_SPEC_REL)
@@ -1098,9 +1098,9 @@ def test_a_conftest_under_a_nested_planning_artifacts_directory_re_verifies(scra
 @pytest.mark.parametrize(
     ("path", "planning"),
     [
-        ("_bmad-output/projects/x/tests/planning-artifacts/conftest.py", False),
-        ("_bmad-output/projects/x/tests/planning-artifacts/notes.md", False),
-        ("_bmad-output/projects/x/planning-artifacts/sub/notes.md", False),
+        ("_bmad-output/projects/x/tests/specs/conftest.py", False),
+        ("_bmad-output/projects/x/tests/specs/notes.md", False),
+        ("_bmad-output/projects/x/specs/sub/notes.md", False),
         (f"{_PROGRAM}/sub/conftest.py", False),
         (f"{_PROGRAM}/sub/notes.md", True),
         (_PROGRAM, False),

@@ -173,7 +173,7 @@ def test_a_workflow_that_fires_on_a_harness_link_fires_on_the_real_folder() -> N
     [
         (".claude/skills/conda-forge-expert/**", True),
         (".claude/skills/pyforge-*/**", True),
-        (".devin/skills/bmad-build/SKILL.md", True),
+        (".devin/skills/bmad-review/SKILL.md", True),
         ('  ".claude/skills/conda-forge-expert/SKILL.md",', True),
         ("  # its retro is under .claude/skills/conda-forge-expert/** above", True),
         (".claude/skills/conda-forge-expert", False),

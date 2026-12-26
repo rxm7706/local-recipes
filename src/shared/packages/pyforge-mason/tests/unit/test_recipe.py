@@ -1551,11 +1551,9 @@ def test_scan_raises_before_any_subprocess_spawns_against_a_real_unresolved_root
     mock_run.assert_not_called()
 
 
-# Story 3.1 note: this section formerly carried a REAL, unmocked
-# `sys.executable`-probe counterpart to `test_scan_is_rejected_when_only_
-# one_relevant_floor_entry_is_missing` above (the spec's own empirical note:
-# the lean `pyforge-mason` pixi env genuinely lacked `requests`/`pyyaml`).
-# That precondition is now permanently gone: `twine` (`requests`) and
+# Story 3.1 note: `test_scan_is_rejected_when_only_one_relevant_floor_entry_
+# is_missing` above has no unmocked `sys.executable`-probe counterpart: no
+# environment this suite runs in lacks the floor. `twine` (`requests`) and
 # `conda-lock` (`pyyaml`/`ruamel.yaml`) are `pyforge-mason` conda
 # run-dependencies as of this same story, pulling both into `sys.executable`
 # -- the SAME shared pixi environment this suite runs under -- for good.

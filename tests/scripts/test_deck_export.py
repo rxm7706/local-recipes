@@ -3,7 +3,7 @@ derived export artifacts (standalone HTML + two PPTX targets) from its Marp
 ``.md`` sources via ``marp``, plus Story 21.5's exec/marp ledger-band
 stamping from ``facts.yaml`` (CAP-3).
 
-Fixture style for the Story 23.3 (formerly 23.5) coverage below mirrors
+Fixture style for the Story 23.3 coverage below mirrors
 tests/scripts/test_deck_trio.py: a synthetic repo root under tmp_path (also
 a real, throwaway git repo -- Story 23.3's ``stamps.write_stamp`` shells
 real ``git``), the module reached through sys.path since scripts/ has no

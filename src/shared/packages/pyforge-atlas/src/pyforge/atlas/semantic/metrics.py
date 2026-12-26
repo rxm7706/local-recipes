@@ -144,7 +144,7 @@ def ci_red(t: Any) -> Any:
         p.gh_default_branch_status IN ('failure', 'error')
 
     Declared over the migrated ``core_feedstock_health.ci_status`` column, which the
-    B-wave shape port renamed from ``gh_default_branch_status``. The value DOMAIN is
+    B-wave shape port fills from ``gh_default_branch_status``. The value DOMAIN is
     ASSUMED identical ({'failure','error',...}) and FLAGGED for legacy recapture — the
     migrated node is a shape port (§ PARITY_NOTES B-seeds), so this is anchored to the
     migrated column, not a credentialed legacy capture.

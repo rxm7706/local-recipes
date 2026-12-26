@@ -181,9 +181,9 @@ class BuildHarnessPort(Protocol):
         Marshal Story 139.2 (MARSHL-CAP-159): ``ticket`` is a
         ticket's reference on the ticket tree. The prompt then names the
         ticket by the worktree's initiative folder and that reference (and
-        ``spec_path``, the ticket's plan, only once the plan exists), and no
-        path under a v6 ``planning-artifacts/`` folder; ``None`` keeps the
-        story-spec prompt of a checkout from before the move."""
+        ``spec_path``, the ticket's plan, only once the plan exists);
+        ``None`` keeps the story-spec prompt of a project with no ticket
+        breakdown."""
         ...
 
     def list_hooks(self, worktree: Path, *, resolution: HarnessResolution) -> HookListingResult:

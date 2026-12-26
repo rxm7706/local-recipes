@@ -1,7 +1,7 @@
 """Parses a tracked story spec's own Success signal (Story 2.7, AD-4/AD-49).
 
-Every spec authored under ``planning-artifacts/specs/`` this project has
-produced already carries a ``## Verification`` section with a
+Every story spec this project has
+produced carries a ``## Verification`` section with a
 ``**Commands:**`` sub-list, in exactly this shape (verified live against
 ``spec-3-7-escalation-deferral-and-resume.md``/
 ``spec-3-8-stage-bound-durability-and-fleet-launch-wiring.md``, the two

@@ -247,7 +247,7 @@ def test_links_escaping_docs_are_ignored(tmp_path: Path):
         "reference/developer-guide.md",
         "explanation/the-detector-framework.md",
         "../README.md",
-        "../archive/docs/specs/gone.md",
+        "../elsewhere/docs/gone.md",
         "../../outside-the-repo.md",
         extra="\n[Diátaxis](https://diataxis.fr/) [ext md](https://example.org/x.md)\n",
     )

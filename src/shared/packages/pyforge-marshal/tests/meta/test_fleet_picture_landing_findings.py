@@ -50,8 +50,8 @@ _LEDGER_ROW = re.compile(r"^\s+(\d+)-(\d+[a-z]?)-[^:]*:\s*(\S+)\s*$")
 
 
 def _seed_marshal_tree(repo: Path, ledger: str) -> None:
-    """The marshal initiative of a kit-built ticket tree holding the stories ``ledger`` lists in the v6 ledger's
-    shape (marshal Story 139.18: fleet-picture reads the ticket tree, the v6 ledger twin before). A ``backlog``
+    """The marshal initiative of a kit-built ticket tree holding the stories ``ledger`` lists as
+    ``<key>: <status>`` lines (marshal Story 139.18: fleet-picture reads the ticket tree). A ``backlog``
     story has a story file and no plan; any other status is its plan's."""
     epics: dict[int, list] = {}
     for line in ledger.splitlines():

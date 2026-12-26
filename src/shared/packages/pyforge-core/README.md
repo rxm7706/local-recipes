@@ -53,7 +53,7 @@ reds a file that does.
 - `pyforge.core.planning_store`: `store_root`, `initiative_dir`, `initiatives`, `active_station`, `tickets_script`,
   `execution_dir`, and `PlanningStoreError` for a name that is no initiative. It reads one environment variable,
   `BMAD_ACTIVE_PROJECT` (`read`), in `active_station`, and opens no file.
-- `pyforge.core.ticket_tree`: `read_statuses` and `v6_keys`, which start no process, return `TicketRow`s and a map;
+- `pyforge.core.ticket_tree`: `read_statuses` and `ledger_keys`, which start no process, return `TicketRow`s and a map;
   `status`, `next_tickets`, `find`, `trace`, `mark` and `program_status`, which run the script v7 ships through
   `uv`; `TicketStoreRefused` (the script's exit 2) and `TicketTreeError` (any other failure).
 

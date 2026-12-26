@@ -559,7 +559,7 @@ def test_marshal_native_merged_keys_recognizes_the_bmadloop_native_form():
 def test_marshal_native_merged_keys_excludes_the_github_pr_form():
     """The one real-world regression this function exists to prove: a
     real GitHub PR-merge subject (this repo's own actually-observed shape
-    for a bmad-quick-dev-completed story landed by hand) is EXCLUDED --
+    for a story built and landed by hand) is EXCLUDED --
     that route is not Marshal-driven, and is the whole reason Story 5.9
     exists."""
     subjects = (_REAL_SUBJECT_2_3, _REAL_SUBJECT_3_8)
@@ -746,7 +746,7 @@ def test_set_spec_status_refuses_a_value_that_would_corrupt_the_frontmatter(bad)
 
 def test_pre_done_and_terminal_spec_statuses_are_disjoint_and_pre_done_is_every_status_a_landing_advances():
     # Marshal Story 139.11 (CAP-312): both sets are the status table's -- every spelling it reads whose row is not
-    # `final`, and every one whose row is -- so v7's `built`, the board states and the v6 words `drafted` and
+    # `final`, and every one whose row is -- so v7's `built`, the board states and the aliases `drafted` and
     # `contexted` join the first, and v7's `dropped` the second.
     assert PRE_DONE_SPEC_STATUSES == {
         "planned",

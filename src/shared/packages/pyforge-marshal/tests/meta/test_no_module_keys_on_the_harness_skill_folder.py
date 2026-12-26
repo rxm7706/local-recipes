@@ -88,7 +88,7 @@ def test_the_scan_names_a_match_and_accepts_only_a_dated_comment(tmp_path: Path)
         f'"""Docstring naming {LITERAL}."""\n'
         f'TREE = "{LITERAL}"\n'
         f"# names {LITERAL} with no date\n"
-        f"# 2026-12-16: the canonical tree was {LITERAL} before the move\n",
+        f"# 2026-12-16: the canonical tree was {LITERAL} that day\n",
         encoding="utf-8",
     )
     (tmp_path / "manifest.yaml").write_text(

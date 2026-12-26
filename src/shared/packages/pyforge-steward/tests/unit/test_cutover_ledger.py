@@ -1,10 +1,10 @@
 """Story 121.1 (CUTOVR-CAP-9, CAPBLT-CAP-1): the capability ledger's generator derives its rows from the live
 capabilities and keeps every decided field.
 
-Story 165.7 (STEWRD-CAP-198) moved the extract to the v7 store: a live capability is a requirement line
-(``- <PREFIX>-CAP-<n>:``) of a live initiative ticket, joined to its Spec, handle and marker by the capability id map;
-a row's id is the map's prefixed id and its ``path`` the ticket. The fixtures here still describe a capability as the
-v6 Spec heading it was (``_spec``), and fold it into a kit-built store and a fixture id map the way the move did.
+A live capability is a requirement line (``- <PREFIX>-CAP-<n>:``) of a live initiative ticket, joined to its Spec,
+handle and marker by the capability id map; a row's id is the map's prefixed id and its ``path`` the ticket (Story
+165.7, STEWRD-CAP-198). A fixture writes its capabilities in ``cutover_ledger_testkit``'s notation, and ``_spec`` puts
+them in a kit-built store and a fixture id map.
 
 Every tree here is a fixture under ``tmp_path``: this module never reads the repository, so it runs in steward's
 package half.
@@ -12,7 +12,6 @@ package half.
 
 from __future__ import annotations
 
-import re
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -20,6 +19,7 @@ from typing import Any
 
 import pytest
 import yaml
+from cutover_ledger_testkit import capabilities
 from pyforge.core import planning_store
 from pyforge.core.process import ProcessError, ProcessResult
 from pyforge.testing_kit import ticket_store as kit
@@ -29,8 +29,6 @@ from pyforge.steward.cutover_ledger import (
     CutoverLedgerError,
     LedgerReport,
     append,
-    cap_id,
-    extract_caps,
     live_caps,
     live_specs,
     marker,
@@ -46,7 +44,7 @@ SHA = "0123abcd"
 LEDGER = Path("docs", "foundry", "capability-ledger.yaml")
 ID_MAP = Path("docs", "foundry", "capability-id-map.yaml")
 
-#: The fixture map's prefix table: (Spec, the v6 heading's prefix) -> the Spec's prefix.
+#: The fixture map's prefix table: (Spec, id space) -> prefix.
 PREFIX = {
     ("pyforge-atlas", ""): "ATLAS",
     ("pyforge-scribe", ""): "SCRIBE",
@@ -63,10 +61,6 @@ PREFIX = {
     ("a-spec", "pap"): "SHARED",
     ("b-spec", "pap"): "SHARED",
 }
-_STATUS_WORD = re.compile(r"\((?:ready|shipped|retired|minted|unbuilt|deleted|never built)\b[^)]*\)?", re.IGNORECASE)
-_LEGACY = re.compile(r"RETIRED \d{4}-\d{2}-\d{2}")
-#: The fold's marker: a line's first pinned group wins over any other status word (bmad_v7_fold.status_marker).
-_PINNED = re.compile(r"\((?:ready|shipped|retired) \d{4}-\d{2}-\d{2}[^)]*\)")
 _TREES: dict[Path, dict[str, Any]] = {}
 
 
@@ -84,12 +78,6 @@ def _initiative(project: str) -> str:
 def _ticket(root: Path, initiative: str) -> Path:
     folder = planning_store.initiative_dir(root, initiative)
     return folder / f"{folder.name}.md"
-
-
-def _marker_text(line: str) -> str:
-    """The dated marker the fold carried into the map: the heading's first status group (or the legacy form)."""
-    hit = _PINNED.search(line) or _STATUS_WORD.search(line) or _LEGACY.search(line)
-    return hit.group(0) if hit else ""
 
 
 def _build(root: Path) -> None:
@@ -113,25 +101,25 @@ def _build(root: Path) -> None:
 
 
 def _spec(root: Path, project: str, slug: str, body: str, status: str = "status: ready") -> str:
-    """Fold a v6 Spec's capability headings into the fixture store: each heading is a requirement line of the
-    project's initiative ticket and a row of the id map (its handle, its marker and its id before the move). Returns
-    the ticket's repository-relative path, the ``path`` of each of its rows."""
+    """Put a Spec's capabilities into the fixture store: each is a requirement line of the project's initiative ticket
+    and a row of the id map (its handle, its marker and its unprefixed ledger id). Returns the ticket's
+    repository-relative path, the ``path`` of each of its rows."""
     tree = _TREES.setdefault(root, {"initiatives": {}, "map": []})
     initiative = _initiative(project)
     held = tree["initiatives"].setdefault(initiative, {"status": status, "lines": []})
     held["status"] = status
-    for cap in extract_caps(body):
-        row_id = f"{PREFIX[(slug, cap.prefix)]}-CAP-{cap.n}"
-        held["lines"].append(f"- {row_id}: {cap.intent or cap.heading or 'a capability'}. Success: it holds.")
+    for cap in capabilities(body):
+        row_id = f"{PREFIX[(slug, cap.space)]}-CAP-{cap.n}"
+        held["lines"].append(f"- {row_id}: {cap.handle} Success: it holds.")
         tree["map"].append(
             {
                 "id": row_id,
                 "spec": slug,
                 "n": str(cap.n),
                 "initiative": f"initiative-pyforge-{initiative}",
-                "ledger": cap_id(slug, cap.n, cap.prefix),
-                "handle": cap.heading,
-                "marker": _marker_text(cap.line),
+                "ledger": cap.ledger(slug),
+                "handle": cap.handle,
+                "marker": cap.marker,
             }
         )
     _build(root)
@@ -160,8 +148,6 @@ def _regen(root: Path) -> LedgerReport:
 
 ATLAS = (
     "- **CAP-1 — the DAG is the orchestrator.** (shipped 2026-09-09)\n"
-    "  - **intent:** one plane.\n"
-    "  - **success:** it runs.\n"
     "- **CAP-2 — all IO is catalog-declared.** (ready 2026-10-18)\n"
 )
 
@@ -212,10 +198,10 @@ def test_regenerate_adds_a_missing_row_defaulted_rebuild_planned(tmp_path: Path)
     assert ("defaulted-row", "ATLAS-CAP-2") in report.events
 
 
-def test_a_row_of_before_the_move_is_rekeyed_by_the_map_and_keeps_its_decided_fields(tmp_path: Path) -> None:
+def test_a_row_written_unprefixed_is_rekeyed_by_the_map_and_keeps_its_decided_fields(tmp_path: Path) -> None:
     """Story 165.7: a row keeps its Spec and its number, and only the written form of its id changes."""
     rel = _spec(tmp_path, "pyforge-atlas", "pyforge-atlas", ATLAS)
-    old_path = "/".join(("_bmad-output", "projects", "pyforge-atlas", "x", "SPEC.md"))
+    old_path = "gone/ticket.md"
     _ledger(
         tmp_path,
         [
@@ -241,7 +227,7 @@ def test_a_row_of_before_the_move_is_rekeyed_by_the_map_and_keeps_its_decided_fi
     assert _regen(tmp_path) == LedgerReport(changed=False)
 
 
-def test_a_row_already_prefixed_wins_over_its_form_of_before_the_move(tmp_path: Path) -> None:
+def test_a_prefixed_row_wins_over_its_unprefixed_one(tmp_path: Path) -> None:
     _spec(tmp_path, "pyforge-atlas", "pyforge-atlas", ATLAS)
     _ledger(
         tmp_path,
@@ -252,7 +238,7 @@ def test_a_row_already_prefixed_wins_over_its_form_of_before_the_move(tmp_path: 
     assert _rows(tmp_path)["ATLAS-CAP-1"]["mode"] == "retire"
 
 
-def test_prefixed_heading_takes_the_pap_id(tmp_path: Path) -> None:
+def test_a_capability_of_an_id_space_takes_that_spaces_prefix(tmp_path: Path) -> None:
     body = (
         "- **pap:CAP-1 — The host renders from the accelerator shape.**\n"
         "- **CAP-1 — `django-pyforge`, the shared chrome.**\n"
@@ -267,12 +253,11 @@ def test_prefixed_heading_takes_the_pap_id(tmp_path: Path) -> None:
     assert row["heading"] == "The host renders from the accelerator shape"
 
 
-def test_unifying_id_is_the_spec_slug_for_an_unprefixed_heading(tmp_path: Path) -> None:
+def test_the_unprefixed_ledger_id_is_the_maps(tmp_path: Path) -> None:
     _spec(tmp_path, "pyforge-steward", "pyforge-unifying-strategy", "- **CAP-20 — A start tool does the work.**\n")
     assert [(cap.id, cap.ledger) for cap in live_caps(tmp_path)] == [
         ("UNIFY-CAP-20", "pyforge-unifying-strategy:CAP-20")
     ]
-    assert cap_id("pyforge-unifying-strategy", 20) == "pyforge-unifying-strategy:CAP-20"
 
 
 def test_commented_status_reads_as_ready(tmp_path: Path) -> None:
@@ -336,21 +321,20 @@ def test_retired_marker_remodes_a_row_to_retire(tmp_path: Path) -> None:
     assert ("remoded-by-marker", "ATLAS-CAP-18") in report.events
 
 
-def test_archive_ignored_and_an_archived_row_leaves(tmp_path: Path) -> None:
+def test_only_the_initiative_ticket_is_read_and_a_row_of_another_file_leaves(tmp_path: Path) -> None:
+    """A copy of the ticket in a folder beside it holds no live capability."""
     _spec(tmp_path, "pyforge-atlas", "pyforge-atlas", ATLAS)
     initiative = planning_store.initiative_dir(tmp_path, "atlas")
-    archived = initiative / "archive-v6" / "specs" / "spec-pyforge-atlas" / "SPEC.md"
-    archived.parent.mkdir(parents=True)
-    archived.write_text("---\nstatus: ready\n---\n\n- **CAP-9 — lockstep.** (shipped 2026-09-01)\n", "utf-8")
-    old = initiative / "archive-v6" / "initiative-pyforge-atlas.md"
-    old.write_text("---\nstatus: ready\n---\n\n## Requirements\n\n- ATLAS-CAP-9: old. Success: x.\n", "utf-8")
-    rel = archived.relative_to(tmp_path).as_posix()
+    copy = initiative / "kept" / f"{initiative.name}.md"
+    copy.parent.mkdir()
+    copy.write_text("---\nstatus: ready\n---\n\n## Requirements\n\n- ATLAS-CAP-9: old. Success: x.\n", "utf-8")
+    rel = copy.relative_to(tmp_path).as_posix()
     _ledger(tmp_path, [{"id": "deck-lockstep:CAP-1", "path": rel, "mode": "rebuild"}])
     assert [spec.slug for spec in live_specs(tmp_path)] == ["pyforge-atlas"]
     assert [cap.id for cap in live_caps(tmp_path)] == ["ATLAS-CAP-1", "ATLAS-CAP-2"]
     report = _regen(tmp_path)
     assert report.dropped == ("deck-lockstep:CAP-1",)
-    assert "archive" not in (tmp_path / LEDGER).read_text(encoding="utf-8")
+    assert "kept" not in (tmp_path / LEDGER).read_text(encoding="utf-8")
 
 
 def test_orphan_dropped_by_regenerate_but_kept_by_append(tmp_path: Path) -> None:
@@ -372,135 +356,46 @@ def test_orphan_dropped_by_regenerate_but_kept_by_append(tmp_path: Path) -> None
 # ---------------------------------------------------------------------------
 
 
-def test_extract_caps_reads_the_three_heading_forms() -> None:
-    text = (
-        "- **CAP-1 — em dash title.** (shipped 2026-09-09)\n"
-        "* **CAP-2 – en dash title** (ready 2026-10-01)\n"
-        "  - **CAP-3 - hyphen title.***\n"
-        "- **CAP-4** — plain title ← spec-x CAP-4 (shipped 2026-09-09)\n"
-        "- **CAP-5** — plain with marker (minted 2026-09-19)\n"
-        "- **CAP-6** (shipped 2026-09-09)\n"
-        "**pap:CAP-7 — prefixed, no bullet.**\n"
-    )
-    caps = extract_caps(text)
-    assert [(cap.prefix, cap.n, cap.heading) for cap in caps] == [
-        ("", 1, "em dash title"),
-        ("", 2, "en dash title"),
-        ("", 3, "hyphen title"),
-        ("", 4, "plain title"),
-        ("", 5, "plain with marker"),
-        ("", 6, ""),
-        ("pap", 7, "prefixed, no bullet"),
-    ]
-    assert caps[0].tail == " (shipped 2026-09-09)"
-    assert caps[3].tail.startswith(" — plain title")
-
-
-def test_extract_caps_ignores_bold_that_is_not_a_heading() -> None:
-    text = (
-        "- **CAP-62:** which duty moves the row?\n"
-        "- **CAP-81 keeps the refusal semantics** of Story 17-1.\n"
-        "- **CAP-5 (tasks move, never duplicate):** a task name exists once.\n"
-        "Prose naming **CAP-9 — not at the line start**.\n"
-    )
-    assert extract_caps(text) == ()
-
-
-def test_extract_caps_takes_intent_and_success_before_the_next_heading() -> None:
-    text = (
-        "- **CAP-1 — one.** (shipped 2026-09-09)\n"
-        "  - **intent:** the first intent.\n"
-        "  - **success:** the first success.\n"
-        "  - **intent:** a second intent is not taken.\n"
-        "- **CAP-2 — two.** (ready 2026-09-09)\n"
-        "  - **intent:** the second intent.\n"
-        "\n## Constraints\n\n"
-        "- **success:** a Constraint bullet is not CAP-2's success.\n"
-    )
-    first, second = extract_caps(text)
-    assert (first.intent, first.success) == ("the first intent.", "the first success.")
-    assert (second.intent, second.success) == ("the second intent.", "")
-
-
-def test_extract_caps_keeps_the_first_heading_of_a_number() -> None:
-    text = "- **CAP-1 — first.** (shipped 2026-09-09)\n- **CAP-1 — second.** (ready 2026-09-09)\n"
-    (cap,) = extract_caps(text)
-    assert cap.heading == "first"
-
-
 @pytest.mark.parametrize(
-    ("spec", "n", "prefix", "expected"),
+    ("text", "expected"),
     [
-        ("python-foundry-cutover", 9, "", "fnd:CAP-9"),
-        ("foundry-regenerate-not-fold", 2, "", "fnr:CAP-2"),
-        ("foundry-capability-ledger", 1, "", "fcl:CAP-1"),
-        ("pyforge-unifying-strategy", 3, "pap", "pap:CAP-3"),
-        ("pyforge-atlas", 68, "", "pyforge-atlas:CAP-68"),
-        ("one-chain-per-station", 5, "", "one-chain-per-station:CAP-5"),
-    ],
-)
-def test_cap_id_follows_the_id_rule(spec: str, n: int, prefix: str, expected: str) -> None:
-    assert cap_id(spec, n, prefix) == expected
-
-
-def test_cap_id_refuses_any_other_short_prefix() -> None:
-    with pytest.raises(ValueError, match="no short prefix 'hub'"):
-        cap_id("intelligence-hub", 1, "hub")
-
-
-@pytest.mark.parametrize(
-    ("line", "expected"),
-    [
-        ("- **CAP-1 — t.** (ready 2026-11-10)", ("ready", "2026-11-10")),
-        ("- **CAP-1 — t.** (ready 2026-11-10; not met: a run, DW-x-1)", ("ready", "2026-11-10")),
-        ("- **CAP-1 — t.** ← spec-x CAP-1 (shipped 2026-09-09)", ("shipped", "2026-09-09")),
-        ("- **CAP-1 — t.** (retired 2026-11-10: never built)", ("retired", "2026-11-10")),
-        ("- **CAP-1 — t.** (retired 2026-08-21)", ("retired", "2026-08-21")),
-        ("- **CAP-7 — RETIRED 2026-09-25 Archive.**", ("retired", "2026-09-25")),
-        ("- **CAP-1 — t.** (minted 2026-09-19 (evening); x) (shipped 2026-09-20)", ("shipped", "2026-09-20")),
-        ("- **CAP-1** — plain (shipped 2026-09-09)", ("shipped", "2026-09-09")),
         ("(ready 2026-11-10)", ("ready", "2026-11-10")),
+        ("(ready 2026-11-10; not met: a run, DW-x-1)", ("ready", "2026-11-10")),
+        ("(shipped 2026-09-09)", ("shipped", "2026-09-09")),
+        ("(retired 2026-11-10: never built)", ("retired", "2026-11-10")),
+        ("(retired 2026-08-21)", ("retired", "2026-08-21")),
+        ("RETIRED 2026-09-25", ("retired", "2026-09-25")),
+        ("(minted 2026-09-19 (evening); x) (shipped 2026-09-20)", ("shipped", "2026-09-20")),
     ],
 )
-def test_marker_reads_the_pinned_forms(line: str, expected: tuple[str, str]) -> None:
-    assert marker(line) == expected
+def test_marker_reads_the_pinned_forms(text: str, expected: tuple[str, str]) -> None:
+    assert marker(text) == expected
 
 
 @pytest.mark.parametrize(
-    ("line", "text"),
+    ("text", "group"),
     [
-        (
-            "- **CAP-1 — t.** (minted 2026-09-19 (evening); extends CAP-71)",
-            "(minted 2026-09-19 (evening); extends CAP-71)",
-        ),
-        ("- **CAP-1 — t.** (unbuilt)", "(unbuilt)"),
-        ("- **CAP-1 — t.** (deleted 2026-10-01)", "(deleted 2026-10-01)"),
-        ("- **CAP-1 — t.** (never built)", "(never built)"),
-        ("- **CAP-1 — t.** (retired)", "(retired)"),
-        ("- **CAP-1 — t.** (shipped; restored 2026-10-25: x)", "(shipped; restored 2026-10-25: x)"),
-        ("- **CAP-1 — t.** (Shipped 2026-09-09)", "(Shipped 2026-09-09)"),
-        ("- **CAP-1 — t.** (minted 2026-09-19 and never closed", "(minted 2026-09-19 and never closed"),
+        ("x (minted 2026-09-19 (evening); extends CAP-71)", "(minted 2026-09-19 (evening); extends CAP-71)"),
+        ("(unbuilt)", "(unbuilt)"),
+        ("(deleted 2026-10-01)", "(deleted 2026-10-01)"),
+        ("(never built)", "(never built)"),
+        ("(retired)", "(retired)"),
+        ("(shipped; restored 2026-10-25: x)", "(shipped; restored 2026-10-25: x)"),
+        ("(Shipped 2026-09-09)", "(Shipped 2026-09-09)"),
+        ("(minted 2026-09-19 and never closed", "(minted 2026-09-19 and never closed"),
     ],
 )
-def test_marker_names_any_other_status_word_unknown(line: str, text: str) -> None:
-    assert marker(line) == ("unknown", text)
+def test_marker_names_any_other_status_word_unknown(text: str, group: str) -> None:
+    assert marker(text) == ("unknown", group)
 
 
-@pytest.mark.parametrize(
-    "line",
-    [
-        "- **CAP-1 — Open foundry (Phase 0).**",
-        "- **CAP-1 — t.** ← Dream entry 2026-11-10 (The shared floor says what it is)",
-        "- **CAP-1 — t (ready check).**",
-        "- **CAP-1 — t.**",
-    ],
-)
-def test_marker_is_none_without_a_status(line: str) -> None:
-    assert marker(line) is None
+@pytest.mark.parametrize("text", ["", "(Phase 0)", "2026-11-10 (The shared floor says what it is)"])
+def test_marker_is_none_without_a_status(text: str) -> None:
+    assert marker(text) is None
 
 
 # ---------------------------------------------------------------------------
-# The scope (extract.md § Scope, as Story 165.7 re-points it)
+# The scope (extract.md § Scope)
 # ---------------------------------------------------------------------------
 
 
@@ -803,13 +698,11 @@ def test_the_report_names_each_row_it_moved() -> None:
     assert report.as_dict() == {"changed": True, "added": ["a:CAP-1"], "dropped": ["b:CAP-2"], "remoded": ["c:CAP-3"]}
 
 
-# steward Story 164.4 (operator ruling 2026-12-10 (bn)): extract.md § Heading forms reads `daf:CAP-n` under its own
-# Markdown heading, the id in a code span and the title after the dash.
-DAF = "\n## Absorbed\n\n### `daf:CAP-1` — the accelerator contract\n\n*Intent.* one shape.\n"
-
-
-def test_a_daf_heading_takes_the_daf_id_and_its_title(tmp_path: Path) -> None:
-    body = "- **pap:CAP-1 — The host renders from the accelerator shape.**\n" + DAF
+def test_two_id_spaces_of_one_spec_are_two_capabilities(tmp_path: Path) -> None:
+    """Operator ruling 2026-12-10 (bn): a ``daf:`` capability is a live one like any other."""
+    body = (
+        "- **pap:CAP-1 — The host renders from the accelerator shape.**\n- **daf:CAP-1 — the accelerator contract**\n"
+    )
     _spec(tmp_path, "pyforge-steward", "pyforge-unifying-strategy", body)
     caps = live_caps(tmp_path)
     assert [cap.id for cap in caps] == ["ACCEL-CAP-1", "PLTFRM-CAP-1"]  # the extract sorts by path, prefix and number
@@ -820,4 +713,3 @@ def test_a_daf_heading_takes_the_daf_id_and_its_title(tmp_path: Path) -> None:
         "pyforge-steward",
         "the accelerator contract",
     )
-    assert cap_id("pyforge-unifying-strategy", 1, "daf") == "daf:CAP-1"

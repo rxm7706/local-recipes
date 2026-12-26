@@ -15,12 +15,10 @@ run is offline and independent of the live tree.
 from __future__ import annotations
 
 import ast
-import importlib.util
-import itertools
 import shlex
 import sys
 from pathlib import Path
-from types import ModuleType, SimpleNamespace
+from types import SimpleNamespace
 
 import pytest
 import tomllib
@@ -367,7 +365,7 @@ def test_a_fleet_total_sums_every_initiative_the_program_holds(root):
     assert rows["fleet_stories_done_total"]["source"] == planning_store.store_root(root).relative_to(root).as_posix()
 
 
-def test_the_header_names_the_companion_catalog_where_the_conversion_carried_it(root):
+def test_the_header_names_the_companion_catalog_where_it_is(root):
     deck_facts.main(["pyforge-atlas"])
     text = (root / "presentations/pyforge-atlas/facts.yaml").read_text()
     assert f"# Shape + source catalog: {_folder(root, 'herald')}/facts-ledger.md\n" in text
@@ -389,30 +387,6 @@ def test_the_deriver_imports_no_fleet_scan_and_nothing_beyond_the_two_store_modu
     beyond = sorted(n for n in names if n.split(".")[0] not in sys.stdlib_module_names and n not in allowed)
     assert beyond == []
     assert "fleet_scan" not in (_SCRIPTS_DIR / "deck_facts.py").read_text(encoding="utf-8")
-
-
-# The v6 files a ledger row's ``source`` must not name after the move (herald Story 74.3).
-V6_SOURCES = ("sprint-status-ledger.yaml", "SPEC.md", "planning-artifacts/", ".claude/skills/")
-
-
-def v6_sources(path: Path) -> list[str]:
-    """``<file>: <id> sources <v6 name>`` for each row of a ``facts.yaml`` whose ``source`` names a v6 file."""
-    doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return [f"{path.name}: {row['id']} sources {name}" for row in doc.get("facts") or []
-            for name in V6_SOURCES if name in str(row.get("source", ""))]
-
-
-def test_no_deck_ledger_sources_a_v6_file():
-    ledgers = sorted((REPO_ROOT / "presentations").glob("pyforge-*/facts.yaml"))
-    assert len(ledgers) == 10
-    assert [line for path in ledgers for line in v6_sources(path)] == []
-
-
-@pytest.mark.parametrize("name", V6_SOURCES)
-def test_a_row_sourcing_a_v6_file_is_named(tmp_path, name):
-    path = tmp_path / "facts.yaml"
-    path.write_text(yaml.safe_dump({"facts": [{"id": "x", "source": f"a/{name}b"}]}), encoding="utf-8")
-    assert v6_sources(path) == [f"facts.yaml: x sources {name}"]
 
 
 def test_a_click_station_records_its_commands_section(root):
@@ -453,157 +427,28 @@ def test_genesis_rows_and_omissions_for_a_non_station_deck(root, capsys):
     assert "spec_status" not in rows
 
 
-# --- a deck's own Dream under the archive (herald Story 48.1; CHNSTN-CAP-11)
+# --- a deck's own Dream
 
 
-def test_deck_dream_status_is_read_under_the_archive(root):
-    """CHAIN-STANDARD section 11: when a deck's Dream has moved to ``archive/docs/dreams/``,
-    ``dream_status`` is still derived, from the archive copy, and its source names that path."""
-    live = root / "docs/dreams/pyforge-atlas.md"
-    archived = root / "archive/docs/dreams/pyforge-atlas.md"
-    archived.parent.mkdir(parents=True, exist_ok=True)
-    live.rename(archived)
-    assert deck_facts.main(["pyforge-atlas"]) == 0
-    rows = _rows(root, "pyforge-atlas")
-    assert rows["dream_status"]["value"] == "dreamt"
-    assert rows["dream_status"]["source"] == "archive/docs/dreams/pyforge-atlas.md"
-
-
-def test_deck_dream_live_copy_wins_over_the_archive(root):
-    """A slug in both homes reads from ``docs/dreams/`` (the live copy), as the genesis counts do."""
-    archived = root / "archive/docs/dreams/pyforge-atlas.md"
-    _write(archived, "---\ntitle: a\nstatus: archived\n---\n")
-    assert deck_facts.main(["pyforge-atlas"]) == 0
-    rows = _rows(root, "pyforge-atlas")
-    assert rows["dream_status"]["value"] == "dreamt"
-    assert rows["dream_status"]["source"] == "docs/dreams/pyforge-atlas.md"
-
-
-def test_deck_dream_absent_from_both_homes_is_omitted(root):
+def test_a_deck_whose_dream_is_absent_omits_its_status(root):
     (root / "docs/dreams/pyforge-atlas.md").unlink()
     assert deck_facts.main(["pyforge-atlas"]) == 0
     rows = _rows(root, "pyforge-atlas")
     assert "dream_status" not in rows
 
 
-# --- pyforge-genesis Dream archive (herald Story 33.1; CHAIN-STANDARD §11)
-
-_ARCHIVED_AT_75_1 = {
-    "deckcraft",
-    "design-code-bridge",
-    "herald-pitch-deck-family-expansion",
-    "modernist-identity",
-    "pyforge-genesis",
-    "video-scripts",
-}
-_ARCHIVE_READ = "    if archive.is_dir():"
-_LIVE_ONLY = "    if False:  # archive read removed for mutation test"
-_DF_NAMES = itertools.count()
+# --- the Dream tier of the pyforge-genesis deck (herald Story 33.1)
 
 
-def _load_deck_facts(path: Path, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
-    name = f"_deck_facts_archive_{next(_DF_NAMES)}"
-    spec = importlib.util.spec_from_file_location(name, path)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    monkeypatch.setattr(sys, "path", list(sys.path))
-    monkeypatch.setitem(sys.modules, name, module)
-    spec.loader.exec_module(module)
-    return module
-
-
-def _live_only_deck_facts_source() -> str:
-    source = (REPO_ROOT / "scripts/deck_facts.py").read_text(encoding="utf-8")
-    assert source.count(_ARCHIVE_READ) == 1, "archive read moved; update the mutation anchor"
-    return source.replace(_ARCHIVE_READ, _LIVE_ONLY)
-
-
-def _genesis_dream_rows(root: Path) -> dict[str, dict]:
+def test_genesis_counts_each_dream_by_its_frontmatter_status(root):
+    _write(root / "docs/dreams/old-idea.md", "---\ntitle: Old\nstatus: archived\n---\n")
+    _write(root / "docs/dreams/straggler.md", "---\ntitle: S\nstatus: specified\n---\n")
+    _write(root / "docs/dreams/no-status.md", "# no frontmatter\n")
+    assert deck_facts.genesis_dream_status_counts(root) == {"dreamt": 1, "archived": 1, "specified": 1}
     deck_facts.main(["pyforge-genesis"])
-    return _rows(root, "pyforge-genesis")
-
-
-def _assert_moved_dream_keeps_genesis_counts(df: ModuleType, root: Path) -> None:
-    _write(
-        root / "docs/dreams/old-idea.md",
-        "---\ntitle: Old\nstatus: archived\n---\n",
-    )
-    before = df.genesis_dream_status_counts(root)
-    moved = root / "archive/docs/dreams/old-idea.md"
-    moved.parent.mkdir(parents=True, exist_ok=True)
-    (root / "docs/dreams/old-idea.md").rename(moved)
-    assert df.genesis_dream_status_counts(root) == before
-
-
-def test_genesis_todays_tree_keeps_live_buckets_and_adds_archive_as_archived() -> None:
-    archive = REPO_ROOT / "archive/docs/dreams"
-    if not archive.is_dir():
-        pytest.skip("archive/docs/dreams/ not present")
-    live_stems = {p.stem for p in (REPO_ROOT / "docs/dreams").glob("*.md")}
-    archive_only = [
-        p.stem
-        for p in sorted(archive.glob("*.md"))
-        if p.stem not in live_stems and deck_facts.frontmatter_scalar(p, "status")
-    ]
-    assert _ARCHIVED_AT_75_1 <= set(archive_only)
-    live_only = {}
-    for md in sorted((REPO_ROOT / "docs/dreams").glob("*.md")):
-        st = deck_facts.frontmatter_scalar(md, "status")
-        if st:
-            live_only[st] = live_only.get(st, 0) + 1
-    full = deck_facts.genesis_dream_status_counts(REPO_ROOT)
-    assert sum(full.values()) == sum(live_only.values()) + len(archive_only)
-    for st, n in live_only.items():
-        if st == "archived":
-            assert full[st] == n + len(archive_only)
-        else:
-            assert full[st] == n
-
-
-def test_genesis_moved_archived_dream_keeps_counts(root):
-    _assert_moved_dream_keeps_genesis_counts(deck_facts, root)
-
-
-def test_genesis_archive_dream_without_status_is_not_counted(root):
-    _write(root / "archive/docs/dreams/no-status.md", "# no frontmatter\n")
-    rows = _genesis_dream_rows(root)
-    assert rows["dreams_total"]["value"] == "1"
-    assert "dreams_archived" not in rows
-
-
-def test_genesis_archive_dream_counts_as_archived_not_its_frontmatter_status(root):
-    _write(
-        root / "archive/docs/dreams/straggler.md",
-        "---\ntitle: S\nstatus: specified\n---\n",
-    )
-    rows = _genesis_dream_rows(root)
-    assert rows["dreams_total"]["value"] == "2"
-    assert rows["dreams_archived"]["value"] == "1"
-    assert "dreams_specified" not in rows
-
-
-def test_genesis_slug_in_both_directories_is_counted_once_from_live(root):
-    _write(
-        root / "docs/dreams/twin.md",
-        "---\ntitle: Live\nstatus: dreamt\n---\n",
-    )
-    _write(
-        root / "archive/docs/dreams/twin.md",
-        "---\ntitle: Archive\nstatus: archived\n---\n",
-    )
-    counts = deck_facts.genesis_dream_status_counts(root)
-    assert counts == {"dreamt": 2}  # pyforge-atlas + twin, archive copy ignored
-
-
-def test_genesis_mutation_removing_archive_read_fails_moved_dream_check(
-    tmp_path, monkeypatch, root
-):
-    script = tmp_path / "deck_facts.py"
-    script.write_text(_live_only_deck_facts_source(), encoding="utf-8")
-    df = _load_deck_facts(script, monkeypatch)
-    monkeypatch.setattr(df, "ROOT", root)
-    with pytest.raises(AssertionError):
-        _assert_moved_dream_keeps_genesis_counts(df, root)
+    rows = _rows(root, "pyforge-genesis")
+    assert rows["dreams_total"]["value"] == "3"
+    assert {row["source"] for key, row in rows.items() if key.startswith("dreams_")} == {"docs/dreams/*.md"}
 
 
 def test_unsourceable_facts_are_omitted_and_named_on_stderr(root, capsys):
@@ -627,19 +472,9 @@ def test_ambiguous_bmad_loop_lock_is_omitted_naming_both_versions(root, capsys):
 
 
 def test_the_bmad_core_version_is_the_locked_bmad_method_package(root):
-    # The v7 install keeps no `_bmad/_config/manifest.yaml`; the estate pins bmad-method in the lock (herald Story 74.3).
+    # The estate pins bmad-method in the lock (herald Story 74.3).
     lock = root / "pixi.lock"
     lock.write_text(lock.read_text().replace("bmad-method-6.12.0-", "bmad-method-7.2.1-"))
-    deck_facts.main(["pyforge-atlas"])
-    row = _rows(root, "pyforge-atlas")["bmad_core_version"]
-    assert (row["value"], row["source"]) == ("7.2.1", "pixi.lock")
-
-
-def test_a_v6_install_manifest_is_not_read_for_the_bmad_core_version(root):
-    # A tree that still holds the v6 manifest (a clone's stale copy) never speaks for the version the lock pins.
-    lock = root / "pixi.lock"
-    lock.write_text(lock.read_text().replace("bmad-method-6.12.0-", "bmad-method-7.2.1-"))
-    _write(root / "_bmad/_config/manifest.yaml", "installation:\n  version: 6.10.0\n")
     deck_facts.main(["pyforge-atlas"])
     row = _rows(root, "pyforge-atlas")["bmad_core_version"]
     assert (row["value"], row["source"]) == ("7.2.1", "pixi.lock")

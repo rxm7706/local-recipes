@@ -148,7 +148,7 @@ def test_a_target_outside_the_repo_keeps_every_read_deny(tmp_path: Path) -> None
         ("AGENTS.md", True),
         ("CLAUDE.md", True),
         ("src/shared/packages/pyforge-atlas/AGENTS.md", True),
-        ("archive/x/CLAUDE.md", True),
+        ("docs/x/CLAUDE.md", True),
         ("_bmad-output/program-p/tickets/initiative-p/.memlog.md", True),
         (".agents/memory/MEMORY.md", True),
         (".agents/memory/feedback/x.md", True),

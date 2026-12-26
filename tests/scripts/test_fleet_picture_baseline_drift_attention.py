@@ -95,11 +95,11 @@ def _seed_loop_home(
 
 def _seed_ticket_tree(repo: Path) -> None:
     """Marshal's initiative under a fake REPO, its one story done (steward Story 165.11: the drift check reads the
-    v7 ticket tree, where the entry keeps the story's v6 ledger key)."""
+    ticket tree, where the entry keeps the story's ledger key)."""
     entry = kit.Entry(
         1,
         "Plan and action types",
-        v6_key=STORY_KEY,
+        ledger_key=STORY_KEY,
         story={},
         plan=kit.Plan(status="done"),
     )
@@ -138,7 +138,6 @@ def test_needs_lines_name_story_run_baselines_and_preserve_ref():
     assert PRESERVE_REF in line
     assert "recover from:" in line
     assert "pixi run -e pyforge-guild baseline-drift-check" in line
-    assert "archive/docs/dreams/bmad-loop-baseline-drift.md" in line
 
 
 def test_needs_lines_name_the_preserve_tag_before_the_scratch_branch():
@@ -402,8 +401,7 @@ def test_main_attention_watches_a_warn_mode_scope_advisory(monkeypatch, capsys, 
 
     fleet = _load_fleet()
     _stub_fleet_main_ambient(fleet, monkeypatch, tmp_path)
-    # Marshal Story 139.18: the station's row comes from its initiative in the ticket tree (an empty one here; the v6
-    # ledger twin before).
+    # Marshal Story 139.18: the station's row comes from its initiative in the ticket tree (an empty one here).
     kit.build_store(tmp_path / "empty-repo", [kit.Initiative("marshal", [])])
     monkeypatch.setattr(
         fleet,

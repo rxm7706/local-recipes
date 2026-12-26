@@ -3,11 +3,8 @@
 Story 9.1: identity extraction at the ASGI boundary (`middleware.py`), the
 declaration schema an adopter fills in instead of hand-writing filtering
 (`declarations.py`), and the single-flight cache invariant over Django's own
-cache framework (`cache.py`) — see the story spec's `<intent-contract>` for
-the full contract (
-``_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-9-1-identity-at-the-boundary-declared-isolation-and-the-cache-invariant.md``,
-the tracked source of record the run-local implementation-artifacts draft is
-promoted into once the story merges).
+cache framework (`cache.py`) — see the Story's plan in steward's initiative for
+the full contract.
 
 Ships ONLY behind the `pyforge-steward[dashboard]` optional extra, never a
 base dependency. This module deliberately imports nothing from `django` or
@@ -46,16 +43,8 @@ nothing failing first to say why) — rather than leaving it to these
 docstrings.
 
 **Where the deferrals live.** Several docstrings in this package defer a
-question to "the deferred-work ledger". That ledger follows the same
-two-stage path as this story's spec: entries are drafted into the run-local,
-gitignored ``_bmad-output/…/implementation-artifacts/deferred-work.md`` while
-the story is in flight, and are promoted into the tracked
-``_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md``
-when the story lands. Review pass 3 repointed those docstrings from the
-run-local path (absent from every clone) to the tracked one; review pass 4
-found the tracked ledger carries no Story 9.1 entries *yet*, so naming it
-alone stated something a reader could check and find false. Both halves are
-named here instead, and the promotion is itself recorded on the ledger.
+question to "the deferred-work ledger": steward's tracked
+``deferred-work-ledger.md``, beside its initiative ticket.
 """
 
 from __future__ import annotations

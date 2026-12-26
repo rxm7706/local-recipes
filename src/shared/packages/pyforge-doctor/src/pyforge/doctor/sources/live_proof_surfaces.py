@@ -12,7 +12,7 @@ across two 2.x breaking renames (``streamablehttp_client`` ->
 ``streamable_http_client``, a different call signature;
 ``CallToolResult.isError`` -> ``.is_error``) — caught by neither review nor
 the test suite nor a dev pass's own self-report, only a real live
-push-then-read-back against Claude Design. Nothing read that catalog or
+round trip against the service. Nothing read that catalog or
 surfaced it to a reviewer until this module.
 
 **Amendment (2026-09-20) — matching input is the catalog's OWN glob column,

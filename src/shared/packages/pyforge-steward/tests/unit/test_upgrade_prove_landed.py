@@ -1009,7 +1009,7 @@ def test_the_override_check_child_is_launched_through_core_process_never_the_raw
 def test_every_home_marshal_reports_parked_is_counted_parked_and_the_gate_passes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
-    """The 2026-12 shape: the eight homes parked while `factory spin` is off. None is refreshed or asked, none passes,
+    """The eight homes parked while `factory loop` is off. None is refreshed or asked, none passes,
     none fails, and the report says how many are parked."""
     repo = _repo(tmp_path)
     homes = _make_homes(tmp_path / "loops")
@@ -1213,8 +1213,8 @@ def test_the_relay_refresh_writes_in_a_judged_home_and_never_in_a_parked_one(
 def test_the_help_of_the_prove_landed_verbs_names_the_gates_it_runs_now(
     verb: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """DW-steward-165-2-4: the gate runs the lock check, the override check, the ticket store and the loop homes; its
-    help named the 6.x drift integrity check and the CFE meta-tests it no longer runs."""
+    """DW-steward-165-2-4: the gate runs the lock check, the override check, the ticket store and the loop homes, and its
+    help names those alone."""
     assert main(["upgrade", verb, "--help"]) == EXIT_OK
     help_text = " ".join(capsys.readouterr().out.split())
 

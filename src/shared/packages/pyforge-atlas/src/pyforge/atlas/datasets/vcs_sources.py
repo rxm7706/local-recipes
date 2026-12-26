@@ -1,4 +1,4 @@
-"""VCS + registry raw-source datasets (Story 21.2 — cf_atlas.db seed removal).
+"""VCS + registry raw-source datasets (Story 21.2 — conda_forge_atlas.db seed removal).
 
 Two catalog families own the Phase K/L live-fetch shape (mechanically repeated, not
 10 bespoke designs — GET the wired base URL + a per-package identifier, extract one

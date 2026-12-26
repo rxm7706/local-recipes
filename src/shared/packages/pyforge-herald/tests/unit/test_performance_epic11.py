@@ -1,6 +1,5 @@
 """Story 11.4: performance testing, scaled to what is actually
-CLI-testable in this architecture (see
-``archive/docs/dreams/herald-moments-2-4-live-backend.md``).
+CLI-testable in this architecture.
 
 The original AC has four bullets:
 

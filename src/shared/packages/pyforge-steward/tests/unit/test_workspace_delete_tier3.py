@@ -438,7 +438,7 @@ def test_start_links_each_tier3_folder_the_main_checkout_holds_and_no_other_path
     _write(steward_main / "runs" / "r0" / "journal.jsonl", "r0\n")
     marshal_main.mkdir(parents=True)
     # DW-steward-165-8-4: Tier-3 folders `execution_dir` names for no station are in the main checkout too (the guild's,
-    # a name no station has, and the v6 root folder), and none of them is linked.
+    # a name no station has, and one at the root), and none of them is linked.
     elsewhere = (
         "_bmad-output/projects/pyforge-guild/implementation-artifacts",
         "_bmad-output/projects/not-a-station/implementation-artifacts",

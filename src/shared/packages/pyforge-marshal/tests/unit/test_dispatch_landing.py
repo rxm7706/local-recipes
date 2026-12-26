@@ -632,16 +632,6 @@ def test_an_initiative_folder_change_is_not_a_touch_of_a_no_baseline_spec(tmp_pa
     assert vcs.committed == []
 
 
-def test_a_v6_spec_folder_path_is_not_a_touch_of_a_no_baseline_spec(tmp_path: Path, monkeypatch) -> None:
-    """The v6 form of a Spec's own folder (``_bmad-output/projects/<project>/planning-artifacts/specs/<slug>/``) names
-    nothing in the v7 tree, so a path under it is no touch of the Spec."""
-    v6 = "/".join(("_bmad-output", "projects", "marshal", "planning-artifacts", "specs", "gamma", "SPEC.md"))
-    outcome, vcs, process = _no_baseline_landing(tmp_path, monkeypatch, "marshal/gamma", (v6,))
-    assert outcome.finding is None
-    assert outcome.refuse is False
-    assert process.calls == []
-
-
 @pytest.mark.parametrize("spec", ["nowhere/gamma", "marshal", "marshal/"])
 def test_a_no_baseline_key_that_names_no_spec_folder_refuses(tmp_path: Path, monkeypatch, spec: str) -> None:
     """A never-baselined key whose initiative the store does not hold, or that names no slug, has no folder to judge a
@@ -1952,9 +1942,7 @@ def test_execute_dispatch_land_heals_ledger_only_conflict(tmp_path: Path) -> Non
     assert "28-20-y: backlog" in written
 
 
-_MEMLOG_REL = "/".join(
-    ("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "specs", "spec-pyforge-marshal", ".memlog.md")
-)
+_MEMLOG_REL = "/".join(("_bmad-output", "projects", "pyforge-marshal", "specs", "spec-pyforge-marshal", ".memlog.md"))
 
 
 def _memlog_text(*entries: str, updated: str) -> str:
@@ -2361,7 +2349,7 @@ def test_a_normal_landing_hands_finalize_the_same_argv_as_before(tmp_path: Path)
 
 _FRR_STORY_KEY = "51-2-the-landing-record"
 _FRR_LEDGER_REL = _DW_LEDGER_REL
-_FRR_SPEC_REL = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-51-2-the-landing-record.md"
+_FRR_SPEC_REL = "_bmad-output/projects/pyforge-marshal/specs/spec-51-2-the-landing-record.md"
 _FRR_SPEC_TEXT = "---\nstatus: done\nfollowup_review_recommended: true\n---\n\nbody\n"
 _FRR_ROW_ID = "DW-FRR-51-2"
 
@@ -3970,7 +3958,7 @@ def test_mutation_without_the_heals_wait_a_red_union_head_lands(tmp_path: Path, 
 
 
 def _seed_hold_spec(worktree: Path, *, landing_review: str = "required") -> None:
-    specs = worktree / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    specs = worktree / "_bmad-output/projects/pyforge-marshal/specs"
     specs.mkdir(parents=True)
     (specs / "spec-83-18-hold-fixture.md").write_text(
         f"---\nlanding_review: {landing_review}\nstatus: in-progress\n---\n\nbody\n",
@@ -4053,7 +4041,7 @@ def _hold_land(
     if spec_body is None:
         _seed_hold_spec(worktree, landing_review=landing_review)
     else:
-        specs = worktree / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+        specs = worktree / "_bmad-output/projects/pyforge-marshal/specs"
         specs.mkdir(parents=True)
         (specs / "spec-83-18-hold-fixture.md").write_text(spec_body, encoding="utf-8")
     return execute_dispatch_land(

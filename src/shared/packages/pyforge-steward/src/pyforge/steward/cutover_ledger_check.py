@@ -1,5 +1,4 @@
-"""The capability ledger's check (Story 121.6; CAPBLT-CAP-1 and CAPBLT-CAP-2; re-pointed to the v7 store by steward
-Story 165.7, STEWRD-CAP-198).
+"""The capability ledger's check (Story 121.6; CAPBLT-CAP-1 and CAPBLT-CAP-2; steward Story 165.7, STEWRD-CAP-198).
 
 ``check(root, ledger)`` judges ``docs/foundry/capability-ledger.yaml`` against the live capabilities and the written
 rules of ``modes.md`` (the capability-ledger Spec's companion in the steward initiative: section *Schema v1*,
@@ -7,19 +6,16 @@ rules of ``modes.md`` (the capability-ledger Spec's companion in the steward ini
 ``.warnings``, each reported and never refused; every one is a ``(code, id, message)`` triple. The inventory is the
 generator's (``cutover_ledger.live_caps``, Story 121.1), so the generator and the check read one extract.
 
+* A capability's covering Stories are the entries of the ticket tree, of any initiative, whose ``covers`` names it or a
+  requirement whose line names it after its arrow, each with the status the tree gives it (``covering_stories``).
 * ``rebuild-never-built`` is ruling 3 as ``modes.md`` rule 7 writes it: a ``rebuild`` row whose marker reads
-  ``(ready`` and none of whose citing stories reads ``done``. A citing story is a Story of the row's initiative whose
-  v6 FR/AD or Parent line names the capability (a ``### Story E.S`` block of the initiative's archived ``epics.md``,
-  the history the conversion kept, its ids read through the map) or an entry whose ``covers`` names it; its status is
-  the ticket tree's (``pyforge.core.ticket_tree.read_statuses``: the entry's ``v6_key`` ``E-S-`` or its reference).
-  The message names how the second addendum settles the row.
+  ``(ready`` and none of whose covering Stories reads ``done``. The message names how the second addendum settles the
+  row.
 * ``stale-ready-marker`` (steward Story 179.1, STEWRD-REQ-87) is a live capability whose id-map marker reads
-  ``(ready`` while each of its covering Stories reads ``done``. A covering Story is an entry of the live ticket tree, of
-  any initiative, whose ``covers`` names the capability or a requirement whose line names it after its arrow
-  (``covering_stories``); a capability with none is not reported, nor is one whose marker says ``not met`` or
-  ``operator act open``. ``why_not_shipped`` is the rule, and ``scripts/bmad_v7_fold.py --ship`` moves a marker by the
-  same function.
-* A row's id is the map's prefixed id: a row written with the id of before the move is ``unprefixed-id``, a
+  ``(ready`` while each of its covering Stories reads ``done``; a capability with none is not reported, nor is one
+  whose marker says ``not met`` or ``operator act open``. ``why_not_shipped`` is the rule, and
+  ``scripts/capability_id_map.py --ship`` moves a marker by the same function.
+* A row's id is the map's prefixed id: a row written with its unprefixed ledger id is ``unprefixed-id``, a
   requirement line the map lacks and a map row no ticket holds are ``unmapped-capability``, and a row whose ``path``
   is not the ticket that holds its capability is ``path-drift``.
 * An expiry is judged by its form only (``"<station>:<E>.<S>"``, ``"YYYY-MM-DD"`` or ``"flip"``): dates and Story keys
@@ -48,7 +44,6 @@ from pyforge.core.cutover_root import root_of_record
 from pyforge.core.roster import STATIONS
 
 from .cutover_ledger import (
-    CUTOVER_PREFIXES,
     DEFAULT_LEDGER,
     EXTRACT_PATH,
     FROZEN_STATES,
@@ -60,7 +55,6 @@ from .cutover_ledger import (
     CutoverLedgerError,
     LiveCap,
     MapRow,
-    cap_id,
     id_map,
     live_caps,
     marker,
@@ -74,7 +68,6 @@ FINDING_CODES: tuple[str, ...] = (
     "stale-ready-marker",
     "unclassified",
     "orphan-row",
-    "archived-spec-row",
     "heading-drift",
     "duplicate-cap-id",
     "bad-header",
@@ -114,7 +107,6 @@ __all__ = (
     "Issue",
     "case_ids",
     "check",
-    "citing_stories",
     "covering_stories",
     "expiry_form_problem",
     "why_not_shipped",
@@ -127,20 +119,13 @@ CASE_LIST = planning_store.initiative_dir(Path(), "steward") / "foundry-regenera
 FLIP = "flip"
 _FOUNDRY = "foundry"
 _HEADER_ID = "header"
-# Each initiative's archived v6 epics file: the citations of the Stories written before the move (history).
-_ARCHIVED_EPICS = Path("archive-v6", "epics.md")
 _TICKETS = "tickets"
 _BREAKDOWN = "tickets.toml"
-_STATION_PREFIX = "pyforge-"
-_GOVERNANCE_STATION = "governance"
-_GUILD = "guild"
 _DONE = "done"
 _LIVE_STORY = frozenset({"blocked", "backlog", "planned"})
 _RETIRED = "retired"
 _READY = "ready"
 _UNKNOWN = "unknown"
-_ARCHIVE_PART = "archive"
-_ARCHIVE_PREFIX = "archive-"
 
 # modes.md § Header: the values every v1 header carries.
 _HEADER_VALUES: Mapping[str, Any] = {
@@ -159,20 +144,6 @@ _CASE_ID_RE = re.compile(r"^\|\s*(k-[a-z0-9-]+)\s*\|", re.MULTILINE)
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _STORY_EXPIRY_RE = re.compile(r"^(?P<station>[a-z]+):\d+\.\d+$")
 
-# A citing story: a `### Story E.S` block whose FR/AD or Parent line names the capability.
-_STORY_RE = re.compile(r"^###[ \t]+Story[ \t]+(?P<epic>\d+)\.(?P<story>\d+)\b")
-_BLOCK_END_RE = re.compile(r"^#{1,3}[ \t]")
-_LABEL_RE = re.compile(r"\*\*(?:FR/AD|Parent):\*\*|^[ \t]*Parent:")
-# A label runs to the next bold label: a bullet separates the items inside it as well as the fields around it.
-_NEXT_LABEL_RE = re.compile(r"\*\*[A-Za-z][^*\n]{0,40}:\*\*")
-_RANGE = r"(?:[ \t]*(?:\.\.|–|—|\bto\b)[ \t]*(?:[a-z][a-z0-9-]*:)?(?:CAP-)?(?P<{0}>\d+))?"
-_REF_RE = re.compile(
-    r"\bspec-(?P<spec>[a-z0-9]+(?:-[a-z0-9]+)*)(?::CAP-(?P<sn>\d+)" + _RANGE.format("sto") + r")?"
-    r"|\b(?P<pfx>[a-z][a-z0-9]*(?:-[a-z0-9]+)*):CAP-(?P<pn>\d+)" + _RANGE.format("pto") + r"|\bCAP-(?P<n>\d+)"
-    r"" + _RANGE.format("to")
-)
-_MAX_RANGE = 100
-_LEDGER_KEY_RE = re.compile(r"^(?P<epic>\d+)-(?P<story>\d+)-")
 # What a ready marker says when a clause of the success, or an act of the operator, is still open (chain standard § 4).
 _STILL_OPEN_RE = re.compile(r"\b(?:not met|operator act open)\b", re.IGNORECASE)
 _NO_TICKET = "no ticket"
@@ -180,9 +151,6 @@ _NO_TICKET = "no ticket"
 # chain-completeness reads the same trace (`_traced_capabilities`), every capability id after that arrow.
 _TRACE_RE = re.compile(r"^-[ \t]+(?P<id>[A-Z][A-Z0-9]*-REQ-\d+)\b.*(?:←|<-)(?P<trace>.*)$")
 _CAPABILITY_RE = re.compile(r"\b[A-Z][A-Z0-9]*-CAP-\d+\b")
-# A short prefix that names a Spec of its own (extract.md § Id rule); `pap` names a heading, not a Spec context.
-_SHORT_PREFIX_SPEC: Mapping[str, str] = {prefix: spec for spec, prefix in CUTOVER_PREFIXES.items()}
-_HEADING_PREFIX = "pap"
 
 
 @dataclass(frozen=True)
@@ -237,86 +205,6 @@ def _load(path: Path) -> dict[str, Any]:
     return data
 
 
-def _segments(lines: list[str]) -> Iterator[str]:
-    """The text of every FR/AD or Parent label in a story block, up to the next label; a wrapped line continues it."""
-    for idx, line in enumerate(lines):
-        for label in _LABEL_RE.finditer(line):
-            text = line[label.end() :]
-            nxt = idx + 1
-            while _NEXT_LABEL_RE.search(text) is None and nxt < len(lines):
-                follow = lines[nxt].strip()
-                if not follow or follow.startswith(("**", "#")):
-                    break
-                text = f"{text} {follow}"
-                nxt += 1
-            end = _NEXT_LABEL_RE.search(text)
-            yield text[: end.start()] if end else text
-
-
-def _span(start: int, to: str | None) -> range:
-    stop = int(to) if to else start
-    if stop < start or stop - start > _MAX_RANGE:
-        stop = start
-    return range(start, stop + 1)
-
-
-def _named_caps(segment: str, default_spec: str | None) -> set[str]:
-    """The ledger ids a FR/AD or Parent segment names; a bare ``CAP-n`` takes the last Spec named before it."""
-    named: set[str] = set()
-    context = default_spec
-    for hit in _REF_RE.finditer(segment):
-        if hit.group("spec") is not None:
-            context = hit.group("spec")
-            if hit.group("sn") is not None:
-                named.update(cap_id(context, n) for n in _span(int(hit.group("sn")), hit.group("sto")))
-        elif hit.group("pfx") is not None:
-            prefix = hit.group("pfx")
-            numbers = _span(int(hit.group("pn")), hit.group("pto"))
-            if prefix == _HEADING_PREFIX:
-                named.update(f"{prefix}:CAP-{n}" for n in numbers)
-                continue
-            context = _SHORT_PREFIX_SPEC.get(prefix, prefix)
-            named.update(cap_id(context, n) for n in numbers)
-        elif context is not None:
-            named.update(cap_id(context, n) for n in _span(int(hit.group("n")), hit.group("to")))
-    return named
-
-
-def citing_stories(epics_text: str, station: str) -> dict[str, tuple[str, ...]]:
-    """Each ledger id the stories of a station's ``epics.md`` name, mapped to the citing ``E.S`` keys in file order.
-
-    A bare ``CAP-n`` with no Spec named before it on its line is the station's own Spec (``spec-<station>``).
-    """
-    default_spec = station if station.startswith(_STATION_PREFIX) else None
-    cites: dict[str, list[str]] = {}
-    lines = epics_text.splitlines()
-    idx = 0
-    while idx < len(lines):
-        head = _STORY_RE.match(lines[idx])
-        if head is None:
-            idx += 1
-            continue
-        key = f"{head.group('epic')}.{head.group('story')}"
-        end = idx + 1
-        while end < len(lines) and not _BLOCK_END_RE.match(lines[end]):
-            end += 1
-        for segment in _segments(lines[idx + 1 : end]):
-            for row_id in _named_caps(segment, default_spec):
-                keys = cites.setdefault(row_id, [])
-                if key not in keys:
-                    keys.append(key)
-        idx = end
-    return {row_id: tuple(keys) for row_id, keys in cites.items()}
-
-
-def _initiative(station: str) -> str | None:
-    """The initiative a row's station reads: ``guild`` for ``governance``, ``<s>`` for ``pyforge-<s>``."""
-    if station == _GOVERNANCE_STATION:
-        return _GUILD
-    short = station.removeprefix(_STATION_PREFIX)
-    return short if short in STATIONS else None
-
-
 def _read_toml(path: Path) -> dict[str, Any]:
     try:
         return tomllib.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
@@ -363,9 +251,8 @@ def covering_stories(root: Path) -> dict[str, tuple[tuple[str, str], ...]]:
     its covering Stories: a ``(reference, status)`` for each, the reference ``<initiative> <epic id>.<entry id>`` and
     the status the ticket tree gives that reference. A Story that covers a requirement covers each capability the
     requirement's line names after its arrow too. An entry of any initiative counts, since a Story of one station may
-    build part of another's capability; a citation in an archived ``epics.md`` does not. Three covers are not read: one
-    a story file alone holds, one of an entry at initiative level, and one in an epic folder the initiative's
-    ``tickets.toml`` does not list."""
+    build part of another's capability. Three covers are not read: one a story file alone holds, one of an entry at
+    initiative level, and one in an epic folder the initiative's ``tickets.toml`` does not list."""
     found: dict[str, list[tuple[str, str]]] = {}
     traces: list[tuple[str, list[str]]] = []
     for initiative in planning_store.initiatives():
@@ -391,8 +278,8 @@ def why_not_shipped(marker_text: str, stories: Sequence[tuple[str, str]]) -> str
     """Why a capability's id-map marker does not move from ``ready`` to ``shipped``, or ``None`` when it does.
 
     ``stories`` are its covering Stories (``covering_stories``). This is the one rule of the ``stale-ready-marker``
-    finding, which reports a marker this gives ``None`` for, and of ``scripts/bmad_v7_fold.py --ship``, which moves one
-    and refuses any other with the reason given here."""
+    finding, which reports a marker this gives ``None`` for, and of ``scripts/capability_id_map.py --ship``, which
+    moves one and refuses any other with the reason given here."""
     read = marker(marker_text)
     if read is None:
         return "its row carries no marker"
@@ -405,67 +292,6 @@ def why_not_shipped(marker_text: str, stories: Sequence[tuple[str, str]]) -> str
         return "no Story of the live ticket tree covers it"
     left = [f"{story} ({status})" for story, status in stories if status != _DONE]
     return f"covering Story not done: {', '.join(left)}" if left else None
-
-
-class _Stations:
-    """Each initiative's citing stories and ticket statuses, read once per check; ``table`` maps a ledger id of before
-    the move to its prefixed id (the id map's ``ledger`` column)."""
-
-    def __init__(self, root: Path, table: Mapping[str, str]) -> None:
-        self._root = root
-        self._table = table
-        self._cites: dict[str, dict[str, tuple[str, ...]]] = {}
-        self._statuses: dict[str, dict[str, list[str]]] = {}
-
-    def citing(self, station: str, row_id: str) -> tuple[str, ...]:
-        if station not in self._cites:
-            self._cites[station] = self._read_cites(station)
-        return self._cites[station].get(row_id, ())
-
-    def status(self, station: str, story: str) -> str:
-        if station not in self._statuses:
-            self._statuses[station] = self._read_statuses(station)
-        found = self._statuses[station].get(story, [])
-        if _DONE in found:
-            return _DONE
-        return found[0] if found else _NO_TICKET
-
-    def _folder(self, station: str) -> Path | None:
-        initiative = _initiative(station)
-        if initiative is None:
-            return None
-        folder = planning_store.initiative_dir(self._root, initiative)
-        return folder if folder.is_dir() else None
-
-    def _read_cites(self, station: str) -> dict[str, tuple[str, ...]]:
-        folder = self._folder(station)
-        if folder is None:
-            return {}
-        cites: dict[str, list[str]] = {}
-        archived = folder / _ARCHIVED_EPICS
-        text = archived.read_text(encoding="utf-8", errors="replace") if archived.is_file() else ""
-        for old, keys in citing_stories(text, station).items():
-            held = cites.setdefault(self._table.get(old, old), [])
-            held.extend(key for key in keys if key not in held)
-        for cap, refs in _covers(folder).items():
-            held = cites.setdefault(cap, [])
-            held.extend(ref for ref in refs if ref not in held)
-        return {row_id: tuple(keys) for row_id, keys in cites.items()}
-
-    def _read_statuses(self, station: str) -> dict[str, list[str]]:
-        folder = self._folder(station)
-        initiative = _initiative(station)
-        if folder is None or initiative is None:
-            return {}
-        statuses: dict[str, list[str]] = {}
-        for row in _ticket_rows(self._root, initiative):
-            statuses.setdefault(row.ref, []).append(row.status)
-            hit = _LEDGER_KEY_RE.match(row.v6_key or "")
-            if hit:
-                key = f"{hit.group('epic')}.{hit.group('story')}"
-                if key != row.ref:
-                    statuses.setdefault(key, []).append(row.status)
-        return statuses
 
 
 # ---------------------------------------------------------------------------
@@ -600,11 +426,12 @@ def _judge_markers(caps: Mapping[str, LiveCap], out: _Out) -> None:
             out.find("unknown-marker", cap.id, f"{cap.path}: {cap.marker[1]} is not a pinned marker form")
 
 
-def _judge_stale_ready(root: Path, caps: Mapping[str, LiveCap], table: Mapping[str, MapRow], out: _Out) -> None:
-    ready = [cap for cap in caps.values() if cap.marker is not None and cap.marker[0] == _READY]
-    if not ready:
-        return
-    covering = covering_stories(root)
+def _judge_stale_ready(
+    ready: Sequence[LiveCap],
+    covering: Mapping[str, Sequence[tuple[str, str]]],
+    table: Mapping[str, MapRow],
+    out: _Out,
+) -> None:
     for cap in ready:
         stories = covering.get(cap.id, ())
         if why_not_shipped(table[cap.id].marker, stories) is None:
@@ -613,30 +440,28 @@ def _judge_stale_ready(root: Path, caps: Mapping[str, LiveCap], table: Mapping[s
                 "stale-ready-marker",
                 cap.id,
                 f"reads (ready and its covering Stories are done ({done}): "
-                f"python scripts/bmad_v7_fold.py --root . --ship {cap.id} moves it, "
+                f"python scripts/capability_id_map.py --root . --ship {cap.id} moves it, "
                 "or its marker says what is not met with the DW row (modes.md § Marker tokens)",
             )
 
 
-def _never_built(row_id: str, cap: LiveCap, stations: _Stations, out: _Out) -> None:
-    cites = stations.citing(cap.station, row_id)
-    statuses = [(story, stations.status(cap.station, story)) for story in cites]
-    if any(status == _DONE for _, status in statuses):
+def _never_built(row_id: str, stories: Sequence[tuple[str, str]], out: _Out) -> None:
+    if any(status == _DONE for _, status in stories):
         return
-    live = [story for story, status in statuses if status in _LIVE_STORY]
+    live = [story for story, status in stories if status in _LIVE_STORY]
     settles = f"B-only (carried by {', '.join(live)})" if live else "retire, marker (retired <date>: never built)"
-    named = ", ".join(f"{story} ({status})" for story, status in statuses) or "none"
+    named = ", ".join(f"{story} ({status})" for story, status in stories) or "none"
     out.find(
         "rebuild-never-built",
         row_id,
-        f"reads (ready and no citing story of {cap.station} is done (citing: {named}); rule 7 settles it {settles}",
+        f"reads (ready and no covering Story is done (covering: {named}); rule 7 settles it {settles}",
     )
 
 
 def _judge_spec_rows(
     rows: list[dict[str, Any]],
     caps: Mapping[str, LiveCap],
-    stations: _Stations,
+    covering: Mapping[str, Sequence[tuple[str, str]]],
     out: _Out,
 ) -> None:
     prefixed = {cap.ledger: cap.id for cap in caps.values() if cap.ledger}
@@ -644,17 +469,11 @@ def _judge_spec_rows(
         row_id = row["id"]
         mode = row.get("mode")
         cap = caps.get(row_id)
-        parts = Path(str(row.get("path") or "")).parts
-        if any(part == _ARCHIVE_PART or part.startswith(_ARCHIVE_PREFIX) for part in parts):
-            out.find(
-                "archived-spec-row", row_id, f"{row.get('path')} is archived: the folded station row is the record"
-            )
-            continue
         if cap is None and row_id in prefixed:
             out.find(
                 "unprefixed-id",
                 row_id,
-                f"written in the form of before the move: the capability id map gives {prefixed[row_id]}",
+                f"written without its prefix: the capability id map gives {prefixed[row_id]}",
             )
             continue
         if cap is None:
@@ -670,7 +489,7 @@ def _judge_spec_rows(
         if mode != "retire" and retired:
             out.find("marker-contradicts-mode", row_id, f"{cap.path}: the heading reads retired, the row {mode!r}")
         if mode == "rebuild" and cap.marker is not None and cap.marker[0] == _READY:
-            _never_built(row_id, cap, stations, out)
+            _never_built(row_id, covering.get(row_id, ()), out)
 
 
 def _cycles(graph: Mapping[str, list[str]]) -> list[tuple[str, ...]]:
@@ -744,10 +563,10 @@ def check(root: Path, ledger: Path = DEFAULT_LEDGER, *, flags_path: Path | str |
     for item_id, why in unmapped(root):
         out.find("unmapped-capability", item_id, why)
     _judge_markers(caps, out)
-    mapped = id_map(root)
-    _judge_stale_ready(root, caps, mapped, out)
-    table = {row.ledger: row.id for row in mapped.values() if row.ledger}
-    _judge_spec_rows(rows, caps, _Stations(root, table), out)
+    ready = [cap for cap in caps.values() if cap.marker is not None and cap.marker[0] == _READY]
+    covering = covering_stories(root) if ready else {}
+    _judge_stale_ready(ready, covering, id_map(root), out)
+    _judge_spec_rows(rows, caps, covering, out)
     flips: list[str] = []
     case_list = case_ids(root)
     for row in rows:

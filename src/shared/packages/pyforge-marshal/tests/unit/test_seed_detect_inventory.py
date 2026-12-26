@@ -698,7 +698,7 @@ def test_canonical_specs_dir_legacy_worked_example(tmp_path):
             "specs-dir-legacy",
             "docs/specs/",
             ArtifactClass.GENERATED_DERIVED,
-            legacy_of="planning-artifacts-symlink",
+            legacy_of="tiers",
         )
     )
     inventory = classify(manifest, tmp_path)
@@ -707,7 +707,7 @@ def test_canonical_specs_dir_legacy_worked_example(tmp_path):
     assert finding.severity == Severity.INFO
     assert finding.type == FindingType.LEGACY_PRESENT
     assert finding.path == "docs/specs/"
-    assert finding.message == ("docs/specs/: superseded by 'planning-artifacts-symlink'; preserved, never modified")
+    assert finding.message == ("docs/specs/: superseded by 'tiers'; preserved, never modified")
 
 
 def test_manifest_with_no_legacy_entries_yields_empty_legacy_and_empty_findings(tmp_path):
@@ -769,12 +769,9 @@ def test_writable_exemptions_excludes_every_other_artifact_class(tmp_path):
 
 
 def test_writable_exemptions_exempt_no_generated_derived_entry_by_id(tmp_path):
-    """Story 82.11 (DW-FU-7-5-5) exempted the two top-level BMAD artifact link
-    entries by id. marshal Story 139.17 retired both links with the move to
-    BMAD v7, and their exemption with them: a ``generated-derived`` entry is
-    never exempted, whatever its id -- the retired ids included."""
+    """Marshal Story 139.17: a ``generated-derived`` entry is never exempted,
+    whatever its id."""
     manifest = _manifest(
-        _whole_file("planning-artifacts-symlink", "_bmad-output/planning-artifacts", ArtifactClass.GENERATED_DERIVED),
         _whole_file(
             "implementation-artifacts-symlink", "_bmad-output/implementation-artifacts", ArtifactClass.GENERATED_DERIVED
         ),

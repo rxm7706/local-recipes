@@ -245,24 +245,12 @@ def test_api_error_exits_two() -> None:
 
 def test_the_protected_ref_list_is_declared_once_in_the_roster() -> None:
     """Story 85.2: the list lives in guild-roster.json only. A copy in marshal-policy.toml duplicated it and
-    broke marshal's strict policy loader, which refuses unknown top-level keys. The policy file moved from
-    ``projects/pyforge-marshal/planning-artifacts`` into marshal's initiative folder of the v7 planning store, so the
-    test asks ``planning_store`` for it."""
+    broke marshal's strict policy loader, which refuses unknown top-level keys. The policy file is in
+    marshal's initiative folder of the planning store, so the test asks ``planning_store`` for it."""
     import tomllib
 
     policy = planning_store.initiative_dir(REPO_ROOT, "marshal") / "marshal-policy.toml"
     assert "protected_refs" not in tomllib.loads(policy.read_text(encoding="utf-8"))
-
-
-def test_the_cutover_tag_is_one_exact_ref_in_the_tag_ruleset() -> None:
-    """Story 165.9 (STEWRD-CAP-199; operator ruling 2026-12-07 (at)): the tag `pre-bmad-v7` joins protected_refs, and
-    the tracked tag ruleset names it as the one ref, not as a namespace (`refs/tags/pre-bmad-v7/**` would leave the
-    tag itself unprotected on GitHub). Applying the ruleset on GitHub is the operator's act."""
-    tracked = json.loads(DOCUMENT_PATH.read_text(encoding="utf-8"))
-    tags = next(rs for rs in tracked["rulesets"] if rs["name"] == "protected-refs-tags")
-    include = tags["conditions"]["ref_name"]["include"]
-    assert "refs/tags/pre-bmad-v7" in include
-    assert "refs/tags/pre-bmad-v7/**" not in include
 
 
 def test_an_entry_without_a_trailing_slash_renders_as_the_exact_ref() -> None:

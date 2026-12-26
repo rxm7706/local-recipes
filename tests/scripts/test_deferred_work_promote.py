@@ -339,8 +339,8 @@ def test_clean_batch_promotes_real_orphans_and_writes_once(tmp_path: Path):
 
 
 def test_clean_batch_against_a_fresh_project_with_no_pre_existing_tracked_ledger(tmp_path: Path):
-    """The doctor fixture has NO planning-artifacts/deferred-work-ledger.md
-    at all before the run -- exercises the fresh-file write path."""
+    """The doctor fixture's initiative holds NO deferred-work-ledger.md before
+    the run -- exercises the fresh-file write path."""
     repo = _fixture_repo(tmp_path)
     promoter = _patched_promoter(repo)
     assert _tracked_text(repo, "pyforge-doctor") is None

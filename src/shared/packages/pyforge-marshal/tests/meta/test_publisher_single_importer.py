@@ -44,7 +44,7 @@ def test_exactly_one_pyforge_core_client_importer_for_publishing() -> None:
 
 
 #: The live model-list seam (Story 84.1): the adapter and the HTTP transport
-#: it wraps. Dispatch, drain, spin and policy load never read a live list,
+#: it wraps. Dispatch, drain and policy load never read a live list,
 #: so outside the seam itself only ``cli/adapters.py`` may import either.
 LIVE_LIST_MODULE = "pyforge.marshal.adapters.model_list_live"
 LIVE_LIST_HTTP_MODULE = "pyforge.marshal.adapters.model_list_http"

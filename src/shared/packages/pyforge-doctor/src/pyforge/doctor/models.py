@@ -67,17 +67,17 @@ class Source(StrEnum):
     MARSHAL_DURABILITY = "marshal-durability"
     ADOPTION = "adoption"
     # Story 6.4 (FR-15): the closed taxonomy EXTENDED again -- Doctor's
-    # verdict on the tracked sprint ledger's own regression-freedom (ported
-    # from scripts/ledger_regression_check.py) and on the Tier-3 sprint-status
-    # feed's false-green stories (ported from scripts/story_status_check.py).
+    # verdict on the plans' statuses: none un-finishes a story (ported
+    # from scripts/ledger_regression_check.py), and none reads done with no
+    # landing evidence (ported from scripts/story_status_check.py).
     # Both judge a Marshal-produced artifact; see sources/ledger.py and
     # sources/marshal.py's gather_story_status for the independence rationale.
     LEDGER_REGRESSION = "ledger-regression"
     STORY_STATUS = "story-status"
     # Story 15.2 (marshal FR-137/FR-138): standalone ledger-vs-git drift with
     # DIRECTION — landed-but-unpromoted (merged in git, not done in the
-    # tracked twin) and the converse. Reads merge history + tracked ledgers
-    # only; never the Tier-3 feed. See sources/ledger.py::gather_direction.
+    # plan) and the converse. Reads merge history + the plans' statuses
+    # only; never a Tier-3 file. See sources/ledger.py::gather_direction.
     LEDGER_DIRECTION = "ledger-direction"
     # Story 6.5 (FR-15): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the fleet-status board's own truthfulness: every open Spec a
@@ -94,7 +94,7 @@ class Source(StrEnum):
     CHECK_LAYOUT = "check-layout"
     # Story 6.6 (FR-15): the closed taxonomy EXTENDED a further time -- Doctor's
     # verdict on the Dream-to-Code chain itself: every Spec links a Dream and
-    # every Dream has a Spec in its owner's project, using the 6.10 sharded
+    # every Dream has a Spec in its owner's project, using the sharded
     # planning tree (ported from scripts/dream_chain_check.py); every tracked
     # file is governed by a spec surface or an allowlist entry, and a governed
     # file's content has not drifted out from under its spec's contract
@@ -107,10 +107,10 @@ class Source(StrEnum):
     DEFERRED_WORK = "deferred-work"
     # Story 6.7 (FR-15): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the one defect bmad-loop's own picker is blind to: a story
-    # whose documented **Deps:** names a story in a LATER epic, which the
+    # whose ``after`` names a story in a LATER epic, which the
     # engine's strict within-epic file-order scan cannot see (ported from
     # scripts/forward_dependency_check.py). Judges a Marshal-produced artifact
-    # (each station's epics doc + tracked ledger); see sources/deps.py for the
+    # (each station's ticket tree); see sources/deps.py for the
     # independence rationale and AD-13 for why it restates the harness's
     # ACTIONABLE_STATUSES rather than importing it.
     FORWARD_DEPENDENCY = "forward-dependency"
@@ -127,7 +127,7 @@ class Source(StrEnum):
     BMAD_DRIFT = "bmad-drift"
     # Story 9.2 (CAP-8): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the fleet's OWN planning-artifact hygiene: Story 9.1's five
-    # pure predicates (dead test scaffolding, a hollow Tier-3 sprint-status,
+    # pure predicates (dead test scaffolding, a plan with no readable status,
     # an orphan planning-artifact, a README still carrying its unfilled
     # template stub, a Dream's status lagging its station's own completed
     # work) given production evidence by sources/hygiene.py, which walks all
@@ -149,7 +149,7 @@ class Source(StrEnum):
     DUE_FOR_VERIFICATION = "due-for-verification"
     # Story 10.1 (Epic 10/CAP-1): the closed taxonomy EXTENDED once more --
     # Doctor's verdict on whether the INSTALLED BMAD-METHOD framework version
-    # (`_bmad/_config/manifest.yaml`'s `installation.version`) meets
+    # (the refs `skills-lock.json` locks its skills at) meets
     # `pixi.toml`'s own declared `bmad-method` floor. Distinct from the
     # existing BMAD_DRIFT above: that member judges `pyforge-marshal`'s own
     # project-doc currency (skill version, schema version, MCP tool counts,
@@ -305,7 +305,7 @@ class Source(StrEnum):
     FROZEN_PATH_CHANGED = "frozen-path-changed"
     # Story 21.10 (Epic 21 / spec-capability-effect-check CAP-2): read-only
     # realized-versus-verified column from each CAP's optional ``verified:``
-    # line in ``SPEC.md``; WARN when a ``shipped``/``realized`` Spec's CAP
+    # line; WARN when a ``shipped``/``realized`` Spec's CAP
     # carries none. Story 21.9 (CAP-1 caller reach) and Story 21.11
     # (detectors / fleet-picture wiring) extend the same module and member.
     CAPABILITY_EFFECT = "capability-effect"
@@ -341,10 +341,6 @@ class Source(StrEnum):
     # resolved against CAP definition lines, ids hyphenated, defined once).
     CHAIN_SPRAWL = "chain-sprawl"
     FR_WITHOUT_CAP = "fr-without-cap"
-    # Story 36.1 (CHNSTN-CAP-11, doctor Epic 36): an
-    # archived Dream's body is proven verbatim in its station Dream before
-    # its file moves to archive/docs/dreams/ (sources/one_chain.py).
-    FOLD_COMPLETE = "fold-complete"
     # Story 30.1 (DOCTOR-CAP-83): the closed taxonomy EXTENDED
     # once more -- docs/MAP.md vs the four Diátaxis quadrant directories
     # (docs/tutorials, docs/how-to, docs/reference, docs/explanation) it
@@ -377,11 +373,11 @@ class Source(StrEnum):
     # degrades to one WARN via degrade_on_exception). See
     # sources/docs_currency.py for the independence rationale.
     DOCS_CURRENCY = "docs-currency"
-    # Story 42.1 (DOCTOR-CAP-81 / DOCTOR-CAP-86): a tracked story spec
+    # Story 42.1 (DOCTOR-CAP-81 / DOCTOR-CAP-86): a plan or story file
     # must not repeat a frontmatter key -- PyYAML last-wins and marshal's
     # scalar reader first-wins disagree, so the source refuses the block.
-    # Reads only ``planning-artifacts/specs/spec-*.md`` paths from
-    # ``git ls-files``; duplicate key FAIL, unreadable block WARN.
+    # Reads the store adapter's ticket files; duplicate key FAIL,
+    # unreadable block WARN.
     FRONTMATTER_DUPLICATE_KEYS = "frontmatter-duplicate-keys"
     # Story 56.5 (DOCTOR-CAP-100): the branch half of the chain-write
     # guard CUTOVR-CAP-8 names. The root of record is read at the

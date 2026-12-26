@@ -132,7 +132,7 @@ def test_doctor_unconfigured_osv_db_env_exits_2_naming_the_problem(monkeypatch, 
     """No ``OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY`` at all — the ambient
     fixture's own ``setenv`` is overridden here (composes with, and wins
     over, the autouse fixture per ``tests/conftest.py``'s own documented
-    precedent). Renamed from "unreadable" (review finding 2026-07-24): this
+    precedent). This
     exercises the env-unset branch of ``_doctor_check_osv_db``, not the
     present-but-unusable one — that branch has its own test below."""
     monkeypatch.delenv("OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY", raising=False)

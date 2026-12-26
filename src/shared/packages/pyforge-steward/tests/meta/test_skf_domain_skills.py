@@ -56,9 +56,6 @@ def test_proof_station_had_no_skill_is_scribe_not_atlas():
     root = _repo_root()
     assert (_repo_root() / "src" / "shared" / "packages" / f"pyforge-{PROOF_STATION}").is_dir()
     assert _skill_package(root).is_dir()
-    atlas_legacy = root / ".agents" / "skills" / "cf-atlas-legacy"
-    assert atlas_legacy.is_dir()
-    assert SKILL_NAME != "cf-atlas-legacy"
     # No SKF flat package for atlas: the path is absent, or it is scribe Story 43.3's depth-1 link to the
     # SKILL.md behind atlas's `active` link. A regular file, or a link that resolves elsewhere, is a flat package.
     flat = root / ".agents" / "skills" / "pyforge-atlas" / "SKILL.md"

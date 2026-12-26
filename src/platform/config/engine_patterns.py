@@ -1,8 +1,8 @@
 """AD-17 -- the per-engine integration-pattern registry (spec-python-agent-
 platform, Story 11.2).
 
-AD-14 established two named integration patterns for the agentic engines
-this platform hosts (`archive/docs/dreams/db-gpt-django-plugin.md`):
+AD-14 establishes two named integration patterns for the agentic engines
+this platform hosts:
 
 - Pattern A -- in-process ASGI mount + schema isolation (Langflow, Story
   11.1: `langflow_integration/asgi.py`, mounted by `config/asgi.py`).
@@ -17,10 +17,9 @@ Switching an engine's pattern is meant to be a config change here, never a
 code fork: the same dispatcher/routing code paths serve both patterns,
 branching only on this registry.
 
-First triggered by DB-GPT's own Pattern-B deviation (dated in
-`archive/docs/dreams/db-gpt-django-plugin.md`'s 2026-08-21 AD-14 entry) after the
-`dbgpt-app` / `langflow-base` `fastapi` pin conflict -- see that entry for
-the full citation, not re-derived here.
+DB-GPT is Pattern B because of the `dbgpt-app` / `langflow-base` `fastapi`
+pin conflict (`src/platform/compose/dbgpt/Containerfile`'s top-of-file
+comment).
 """
 
 from __future__ import annotations

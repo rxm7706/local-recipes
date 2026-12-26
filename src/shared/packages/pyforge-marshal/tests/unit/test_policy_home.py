@@ -65,21 +65,21 @@ def test_a_station_composes_its_project_layer_from_the_initiative_folder(tmp_pat
     assert payload["data"]["policy"]["verify_commands"]["value"] == ["true"]
 
 
-def test_a_station_policy_left_at_the_pre_move_place_is_not_read(tmp_path, monkeypatch, capsys):
+def test_a_station_policy_outside_its_initiative_folder_is_not_read(tmp_path, monkeypatch, capsys):
     root = _root(tmp_path, monkeypatch)
-    old = root / "_bmad-output" / "projects" / "pyforge-doctor" / "planning-artifacts" / _POLICY
-    _plant(old, 'verify_commands = ["true"]\n')
+    elsewhere = root / "_bmad-output" / "projects" / "pyforge-doctor" / _POLICY
+    _plant(elsewhere, 'verify_commands = ["true"]\n')
 
     payload = _config_json(capsys, "--project", "pyforge-doctor")
 
     assert payload["data"]["policy"]["verify_commands"]["layer"] != "project"
 
 
-def test_a_slug_that_names_no_station_keeps_its_pre_move_place(tmp_path, monkeypatch):
-    """Reading 3 of the plan: only the eight stations have an initiative, so only their policies moved."""
+def test_a_slug_that_names_no_station_reads_its_project_folder(tmp_path, monkeypatch):
+    """Reading 3 of the plan: only the eight stations have an initiative, so only their policies sit in one."""
     root = _root(tmp_path, monkeypatch)
     assert config_module.conventional_project_policy_path("acme") == (
-        root / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / _POLICY
+        root / "_bmad-output" / "projects" / "acme" / _POLICY
     )
 
 
@@ -172,17 +172,17 @@ def test_a_station_policy_that_resolves_into_another_initiative_is_refused(tmp_p
     assert not marker.exists()
 
 
-def test_a_station_policy_that_resolves_to_its_pre_move_place_is_refused(tmp_path, monkeypatch, capsys):
-    """The old project folder is outside the initiative folder: the fence is the initiative folder."""
+def test_a_station_policy_that_resolves_outside_its_initiative_folder_is_refused(tmp_path, monkeypatch, capsys):
+    """The project folder is outside the initiative folder: the fence is the initiative folder."""
     root = _root(tmp_path, monkeypatch)
-    marker = tmp_path / "old-place-ran"
-    old = _plant(
-        root / "_bmad-output" / "projects" / "pyforge-herald" / "planning-artifacts" / _POLICY,
+    marker = tmp_path / "elsewhere-ran"
+    elsewhere = _plant(
+        root / "_bmad-output" / "projects" / "pyforge-herald" / _POLICY,
         f'verify_commands = ["touch {marker}"]\n',
     )
     link = initiative_dir(root, "herald") / _POLICY
     link.parent.mkdir(parents=True)
-    link.symlink_to(old)
+    link.symlink_to(elsewhere)
 
     exit_code = main(["gate", "evaluate", "--project", "pyforge-herald", "--format", "json"])
     payload = json.loads(capsys.readouterr().out)
@@ -216,7 +216,6 @@ def test_the_default_epic_surface_names_the_ticket_tree_and_the_tier3_folder():
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
         "_bmad-output/projects/pyforge-scribe/implementation-artifacts/**",
     )
-    assert not any("planning-artifacts" in glob for glob in surface)
 
 
 def test_the_default_epic_surface_leaves_a_station_governance_files_outside():
@@ -240,7 +239,7 @@ def test_the_default_epic_surface_leaves_a_station_governance_files_outside():
 def test_the_default_epic_surface_of_a_slug_that_names_no_station_is_unchanged():
     assert default_epic_surface("acme")[:3] == (
         "src/shared/packages/acme/**",
-        "_bmad-output/projects/acme/planning-artifacts/specs/**",
+        "_bmad-output/projects/acme/specs/**",
         "_bmad-output/projects/acme/implementation-artifacts/**",
     )
 

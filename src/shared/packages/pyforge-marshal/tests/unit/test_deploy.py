@@ -159,8 +159,8 @@ def _args(*, project: str = "acme", format: str = "json") -> argparse.Namespace:
 
 
 def _write_tier3_spec(tmp_path, slug: str, filename_key: str, text: str) -> None:
-    """A spec a pre-move session left in the station's Tier-3 folder: nothing under test reads it since marshal Story
-    139.25, and a test writes one to show that it stays untouched."""
+    """A spec file a session left in the station's Tier-3 folder: nothing under test reads it (marshal Story
+    139.25), and a test writes one to show that it stays untouched."""
     tier3_dir = tmp_path / "_bmad-output" / "projects" / slug / "implementation-artifacts"
     tier3_dir.mkdir(parents=True, exist_ok=True)
     (tier3_dir / f"spec-{filename_key}.md").write_text(text, encoding="utf-8")
@@ -398,7 +398,7 @@ def _land_world(tmp_path, monkeypatch, *, provision_home: bool) -> Path:
     for module in (deploy_module, gate_module, config_module):
         monkeypatch.setattr(module, "repo_root", lambda: tmp_path)
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(tmp_path / "loop-homes"))
-    project_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts"
+    project_dir = tmp_path / "_bmad-output" / "projects" / "acme"
     (project_dir / "specs").mkdir(parents=True)
     (project_dir / "marshal-policy.toml").write_text('verify_commands = ["true"]\n', encoding="utf-8")
     (project_dir / "specs" / "spec-4-3.md").write_text(
@@ -1994,9 +1994,9 @@ class _NoHarness:
 
 
 def _rc_store(tmp_path: Path, *tickets: tuple[int, str, str | None]) -> None:
-    """The marshal initiative with epic 5 holding ``(entry id, v6_key, plan status)`` tickets, ``None`` = no plan."""
+    """The marshal initiative with epic 5 holding ``(entry id, ledger_key, plan status)`` tickets, ``None`` = no plan."""
     entries = tuple(
-        Entry(n, f"Ticket {key}", v6_key=key, plan=None if status is None else Plan(status))
+        Entry(n, f"Ticket {key}", ledger_key=key, plan=None if status is None else Plan(status))
         for n, key, status in tickets
     )
     build_store(tmp_path, [Initiative("marshal", epics=(Epic(5, "Hand-landed work", entries=entries),))])
@@ -2043,9 +2043,6 @@ def test_reconcile_completions_marks_a_hand_landed_ticket_done_and_writes_no_led
     assert payload["data"]["advanced"] == ["5.9"]
     assert "promoted" not in payload["data"]
     assert payload["data"]["missing_from_ledger"] == []
-    projects = tmp_path / "_bmad-output" / "projects" / _RC_SLUG
-    assert not (projects / "planning-artifacts" / "sprint-status-ledger.yaml").exists()
-    assert not (projects / "implementation-artifacts" / "sprint-status.yaml").exists()
     entries = _find_land_journal_lines(tmp_path, _RC_SLUG)
     marks_journaled = [e for e in entries if e["kind"] == "deploy-reconcile-plan-mark"]
     assert [e["phase"] for e in marks_journaled] == ["intent", "outcome"]
@@ -2087,8 +2084,8 @@ class _RecordingFs(LocalFs):
 @pytest.mark.parametrize("status", ["in-review", "built"])
 def test_reconcile_completions_marks_the_plan_and_promotes_no_tier3_spec(tmp_path, capsys, monkeypatch, status):
     """Marshal Story 139.25: a ticket landed by hand whose Tier-3 spec still exists is marked ``done`` through the
-    landing's one status write, and the run makes no write and no commit under ``planning-artifacts``: the plan is
-    tracked in the ticket tree, so there is no second commit that promotes a spec."""
+    landing's one status write, and the run writes no spec copy and makes no second commit: the plan is
+    tracked in the ticket tree."""
     _rc_store(tmp_path, (9, "5-9-title", status))
     _write_tier3_spec(tmp_path, _RC_SLUG, "5-9-title", _VALID_SPEC)
     marks = _record_marks(monkeypatch)
@@ -2102,7 +2099,7 @@ def test_reconcile_completions_marks_the_plan_and_promotes_no_tier3_spec(tmp_pat
     assert exit_code == 0, payload["findings"]
     assert marks == [(tmp_path, _RC_SLUG, "5.9")]
     assert payload["data"]["advanced"] == ["5.9"]
-    assert [path for path in fs.written if "planning-artifacts" in path.parts] == []
+    assert [path for path in fs.written if path.name.startswith("spec-")] == []
     assert vcs.commit_calls == []
 
 
@@ -2237,7 +2234,7 @@ def test_reconcile_completions_excludes_a_marshal_native_landed_key(tmp_path, ca
 
 def test_reconcile_completions_git_match_for_a_key_no_ticket_carries_is_silent(tmp_path, capsys, monkeypatch):
     """Marshal Story 139.25: the plan's join corroborates a merge; a merged key that no ticket of the station
-    carries (another station's, or history from before the move) is neither marked nor reported."""
+    carries (another station's, or older history) is neither marked nor reported."""
     _rc_store(tmp_path, (1, "5-1-title", "in-review"))
     marks = _record_marks(monkeypatch)
 
@@ -2312,7 +2309,7 @@ def test_a_retired_deploy_verb_is_refused_as_an_unknown_verb(argv, monkeypatch, 
 
 def test_unreachable_promotions_for_slug_reads_nothing_unreachable(tmp_path):
     """Marshal Story 139.25: teardown's AD-29 seam answers ``()`` -- a plan is tracked in the ticket tree, so a
-    merged story whose pre-move Tier-3 spec was never promoted is not a paper trail a teardown can lose -- and it
+    merged story whose Tier-3 spec was never promoted is not a paper trail a teardown can lose -- and it
     makes no git call to say so."""
     _write_tier3_spec(tmp_path, "acme", "1-2-title", _VALID_SPEC)
     vcs = _FakeVcs(main_subjects=("Merge acme/1-2 into main",), main_raises=True)

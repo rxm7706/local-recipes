@@ -21,13 +21,6 @@
       {
         "severity": "HARD",
         "type": "artifact-missing",
-        "path": "_bmad-output/projects/{{ slug }}/planning-artifacts/specs/README.md",
-        "message": "_bmad-output/projects/{{ slug }}/planning-artifacts/specs/README.md: 'specs-readme' is declared by the manifest but absent from the repo",
-        "remedy": "Run `marshal seed adopt --apply` (or `init`, for a first-ever install) to materialize it."
-      },
-      {
-        "severity": "HARD",
-        "type": "artifact-missing",
         "path": "presentations/{{ slug }}/",
         "message": "presentations/{{ slug }}/: 'deck-scaffolding' is declared by the manifest but absent from the repo",
         "remedy": "Run `marshal seed adopt --apply` (or `init`, for a first-ever install) to materialize it."
@@ -37,20 +30,6 @@
         "type": "artifact-missing",
         "path": ".bmad-loop/policy.toml",
         "message": ".bmad-loop/policy.toml: 'bmad-loop-policy' is declared by the manifest but absent from the repo",
-        "remedy": "Run `marshal seed adopt --apply` (or `init`, for a first-ever install) to materialize it."
-      },
-      {
-        "severity": "HARD",
-        "type": "artifact-missing",
-        "path": "_bmad-output/planning-artifacts",
-        "message": "_bmad-output/planning-artifacts: 'planning-artifacts-symlink' is declared by the manifest but absent from the repo",
-        "remedy": "Run `marshal seed adopt --apply` (or `init`, for a first-ever install) to materialize it."
-      },
-      {
-        "severity": "HARD",
-        "type": "artifact-missing",
-        "path": "_bmad-output/implementation-artifacts",
-        "message": "_bmad-output/implementation-artifacts: 'implementation-artifacts-symlink' is declared by the manifest but absent from the repo",
         "remedy": "Run `marshal seed adopt --apply` (or `init`, for a first-ever install) to materialize it."
       },
       {

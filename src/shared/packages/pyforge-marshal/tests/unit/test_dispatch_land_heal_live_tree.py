@@ -28,7 +28,7 @@ def _repo_root() -> Path:
 
 
 def _live_ledger_path() -> Path:
-    """Marshal's own ledger in the initiative folder (the v7 move took it out of the v6 ``planning-artifacts/``)."""
+    """Marshal's own ledger in the initiative folder ."""
     return _repo_root() / planning_store.initiative_dir(Path(), "marshal") / "deferred-work-ledger.md"
 
 

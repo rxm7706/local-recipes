@@ -126,9 +126,8 @@ def test_derive_projects_table_reads_no_status_through_a_slug_that_leaves_the_st
     assert all("leaked" not in row for row in rows)
 
 
-def test_derive_projects_table_reads_no_v6_project_config(tmp_path):
-    """The table no longer comes from `_bmad-output/projects/*/.bmad-config.toml`: a v6 project folder alone
-    contributes no row."""
+def test_derive_projects_table_reads_no_project_config(tmp_path):
+    """A folder under `_bmad-output/projects/` alone contributes no row."""
     config = tmp_path / "_bmad-output" / "projects" / "pyforge-atlas" / ".bmad-config.toml"
     config.parent.mkdir(parents=True)
     config.write_text('[project]\nslug = "pyforge-atlas"\nstatus = "active"\n', encoding="utf-8")

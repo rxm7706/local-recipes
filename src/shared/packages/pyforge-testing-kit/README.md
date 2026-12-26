@@ -72,7 +72,7 @@ from pyforge.testing_kit.ticket_store import Entry, Epic, Initiative, Plan, buil
 store = build_store(tmp_path, [
     Initiative("marshal", epics=(
         Epic(1, "The resolver", entries=(
-            Entry(1, "Build the resolver", v6_key="1-1-build-the-resolver",
+            Entry(1, "Build the resolver", ledger_key="1-1-build-the-resolver",
                   story={"surface": ["src/a.py"], "difficulty": "high"}, plan=Plan("done")),
             Entry(2, "Build the reader", after=(1,), notes=("needs: doctor:1.1",)),
         )),
@@ -98,7 +98,7 @@ build_store(tmp_path, [
         frontmatter={"status": "in-progress", "surface": {"spec-pyforge-doctor": ["src/a.py"]}},
         body="## Requirements\n\n- DOCTOR-CAP-1: one\n  verified: 2026-12-12 `src/a.py:1`\n",
         memlog="- (decision) one adapter.\n", deferred_work="# Deferred Work\n",
-        files={"archive-v6/epics.md": "# v6\n", "spec-pyforge-doctor/contract.md": "# Contract\n"},
+        files={"research/notes.md": "# Notes\n", "spec-pyforge-doctor/contract.md": "# Contract\n"},
         epics=(
             Epic(1, "Readers", slug="epic-readers", covers=("DOCTOR-CAP-1",),
                  frontmatter={"status": "in-progress"}, body="## Description\n\nThe readers.\n",
@@ -110,7 +110,7 @@ build_store(tmp_path, [
                      Entry(9, "Gone", plan=Plan("done"), listed=False),  # a plan no entry names
                  )),
         )),
-], files={"migration-v6-v7/migration-v6-v7.md": "# Migration\n"})
+], files={"roadmap/roadmap.md": "# Roadmap\n"})
 ```
 
 An epic's `covers` lands in its `[[epic]]` table and its file; an entry's

@@ -1,17 +1,17 @@
 # Which tracked files outside the store that cite a capability are live, and which are not (steward Story 165.13,
 # STEWRD-CAP-195). Read by `scripts/cap_citation_rewrite.py`, which rewrites the live ones to the prefixed id the map
-# gives, and by `scripts/cap_citation_check.py`, which holds that no live file cites a capability in a form of before
-# the move. A judgment, the operator's to review: `python scripts/cap_citation_rewrite.py --list` prints each file
+# gives, and by `scripts/cap_citation_check.py`, which holds that no live file cites a capability in another form
+# than the prefixed id. A judgment, the operator's to review: `python scripts/cap_citation_rewrite.py --list` prints each file
 # that holds such a form with the judgment this file gives it.
 #
 # A key is a path or a glob (`**` for any folders); an exact path wins over a glob, and among either `[live]` wins over
 # `[dated]`, `[elsewhere]` and `[kept]`, in that order. Every file no key names is live.
 #
 # [live]       a file a dated glob would catch by its name that is live all the same.
-# [dated]      a dated record: it stays as written, and the map is how a reader resolves an earlier form in it.
+# [dated]      a dated record: it stays as written, and the map is how a reader resolves another form in it.
 # [elsewhere]  a file another Story or the operator rewrites; the value names who. This script leaves it.
-# [kept]       a file whose text names the forms of before the move as its subject (the map, the checks and
-#              converters that read the forms, their tests, stamped data): a string sets the whole file aside; a table
+# [kept]       a file whose text names the other forms as its subject (the map, the checks
+#              that read the forms, their tests, stamped data): a string sets the whole file aside; a table
 #              `{ reason = "...", lines = ["..."] }` keeps only the lines that hold one of `lines`, and the rest of
 #              the file is live.
 # [unresolved] per live file, a qualified citation the map holds no row for (`form` as written = why): it stays as
@@ -25,8 +25,6 @@
 [dated]
 "docs/dreams/**" = "a Dream: its entries are dated"
 "**/*.memlog.md" = "a memlog"
-"**/archive/**" = "an archive copy"
-"**/archive-*/**" = "an archive copy (an initiative's archive-v6 among them)"
 "**/retros/**" = "a retro"
 "**/CHANGELOG*" = "a change log"
 "**/*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*" = "a file named by its date"
@@ -67,26 +65,18 @@
 ".vscode/settings.json" = "the operator's: an editor's settings"
 
 [kept]
-"docs/foundry/capability-id-map.yaml" = "the map: its `cited_as` forms are the forms of before the move, read and never rewritten"
-"docs/governance/bmad-v7-conversion-judgments.toml" = "the conversion's and the fold's judgments: each quotes the forms it decided"
+"docs/foundry/capability-id-map.yaml" = "the map: its `cited_as` forms are the other forms, read and never rewritten"
 "scripts/ad_citation_check.py" = "marshal Story 139.19's citation check: its text names the forms it resolves"
 "scripts/.ad-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"
 "scripts/.cap-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"
 "tests/scripts/test_ad_citation_check.py" = "marshal Story 139.19's tests: they plant the forms the check resolves"
-"src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_*.py" = "the conversion's and the fold's tests: they plant the forms the fold reads"
+"scripts/capability_citations.py" = "the tokenizer: its text names the forms it reads"
+"src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py" = "the id map writer's tests: a row's cited forms are what they read back"
 "scripts/cap_citation_*.py" = "this Story's rewrite and check: their text names the forms they read"
 "scripts/cap_citation_files.toml" = "this list: it names the forms it judges"
 "tests/scripts/test_cap_citation_*.py" = "this Story's tests: they plant the forms"
 "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py" = "steward's citation test: its text names the forms it reads"
 "tests/durations/*.json" = "test durations, keyed by test id: the timing tool writes them"
-
-[kept."scripts/bmad_v7_fold_guild.py"]
-reason = "the guild fold: its comments show a list a Spec's name at a line's end begins, and the bare form judgment G03 reads"
-lines = ["`spec-pyforge-testing-charter` at a line's end qualifies the `CAP-4` that starts the next", "a bare `CAP-n` right after a word that names another Spec (`doctor CAP-92`, `vocabulary CAP-6`)"]
-
-[kept."scripts/bmad_v7_fold.py"]
-reason = "the fold: its judgment F11 comment shows the form the fold writes inside the store, qualifier and prefixed id"
-lines = ["the qualifier stays as written and the id after it takes the prefix (`fcl:CAPBLT-CAP-2`)"]
 
 [kept."scripts/deck_currency.py"]
 reason = "the deck currency check's comment names the qualifier it never reads"
@@ -107,10 +97,6 @@ lines = ["in the ledger's form (``pyforge-doctor:CAP-104``)"]
 [kept."src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py"]
 reason = "the capability-effect source: its docstring shows how a provenance line is read"
 lines = ["``spec-pyforge-steward CAP-107 (<- spec-scratch-worktree-lifecycle CAP-4, CAP-5)``", "``spec-pyforge-unifying-strategy CAP-10 over the CAP-6 seam"]
-
-[kept."src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py"]
-reason = "the ledger generator: its comment names the heading form the unifying-strategy Spec wrote"
-lines = ["the heading form the unifying-strategy Spec writes `daf:CAP-1` in"]
 
 [kept."src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py"]
 reason = "scribe's parity test: its comments show the colon and slug forms its patterns read"

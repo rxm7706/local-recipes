@@ -31,8 +31,8 @@ def _write_trap5_repo(
     *,
     loop_from: str = "0.10.0",
     loop_to: str = "0.11.0",
-    method_from: str = "6.10.0",
-    method_to: str = "6.11.0",
+    method_from: str = "7.2.1",
+    method_to: str = "7.3.0",
     move_root_loop: bool = False,
     move_marshal: bool = True,
 ) -> Path:
@@ -222,8 +222,8 @@ def test_bmad_method_package_sites(tmp_path: Path):
     report = build_pin_fan_out_report(
         repo=repo,
         package="bmad-method",
-        from_version="6.10.0",
-        to_version="6.11.0",
+        from_version="7.2.1",
+        to_version="7.3.0",
         loops_home=tmp_path / "loops",
     )
     ids = {s.site_id for s in report.sites}
@@ -237,10 +237,10 @@ def test_bmad_method_package_sites(tmp_path: Path):
 @pytest.mark.parametrize(
     ("refs", "status", "current"),
     [
-        (("v6.11.0", "v6.11.0"), "moved", "v6.11.0"),
-        (("v6.10.0", "v6.10.0"), "not_moved", "v6.10.0"),
-        (("v6.9.0", "v6.9.0"), "not_moved", "v6.9.0"),
-        (("v6.10.0", "v6.11.0"), "unknown", "v6.10.0, v6.11.0"),
+        (("v7.3.0", "v7.3.0"), "moved", "v7.3.0"),
+        (("v7.2.1", "v7.2.1"), "not_moved", "v7.2.1"),
+        (("v7.2.0", "v7.2.0"), "not_moved", "v7.2.0"),
+        (("v7.2.1", "v7.3.0"), "unknown", "v7.2.1, v7.3.0"),
         (("main", "main"), "unknown", "main"),
     ],
 )
@@ -249,11 +249,11 @@ def test_the_module_set_ref_is_a_bmad_method_pin_site(tmp_path: Path, refs: tupl
     path = repo / "docs/governance/bmad-module-set.toml"
     text = path.read_text(encoding="utf-8")
     for ref in refs:
-        text = text.replace('ref = "v6.11.0"', f'ref = "{ref}x"', 1)
+        text = text.replace('ref = "v7.3.0"', f'ref = "{ref}x"', 1)
     path.write_text(text.replace('x"', '"'), encoding="utf-8")
 
     report = build_pin_fan_out_report(
-        repo=repo, package="bmad-method", from_version="6.10.0", to_version="6.11.0", loops_home=tmp_path / "loops"
+        repo=repo, package="bmad-method", from_version="7.2.1", to_version="7.3.0", loops_home=tmp_path / "loops"
     )
 
     site = {s.site_id: s for s in report.sites}["module-set-ref:bmad-method"]

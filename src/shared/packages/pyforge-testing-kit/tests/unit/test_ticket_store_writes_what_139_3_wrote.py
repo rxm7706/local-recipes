@@ -40,7 +40,7 @@ def _review_store(m: ModuleType) -> tuple[list, dict]:
                             m.Entry(
                                 1,
                                 "Build the resolver",
-                                v6_key="1-1-build-the-resolver",
+                                ledger_key="1-1-build-the-resolver",
                                 risk="low",
                                 notes=("needs: doctor:1.1",),
                                 story={"surface": ["src/a.py", "src/b.py"], "difficulty": "high", "flag": FLAG},
@@ -71,7 +71,7 @@ def _odd_strings(m: ModuleType) -> tuple[list, dict]:
         type="bug",
         after=("2.1", 3),
         notes=("line one\nline two",),
-        v6_key="k\x7f",
+        ledger_key="k\x7f",
         story={"surface": [], "hitl": True, "after": [], "status": "in-review", "nested": {"a": {"b": [1, "x"]}}},
         body="Prose.\n\nMore prose.\n",
         plan=m.Plan(),

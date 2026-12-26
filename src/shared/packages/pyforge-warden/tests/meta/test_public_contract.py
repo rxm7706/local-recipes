@@ -1,6 +1,6 @@
 """Story 26.1 (WARDEN-CAP-28, FR-45; decision D1): warden's public contract is one companion.
 
-``contract.md``, beside ``SPEC.md``, lists every surface a caller of warden reaches. Sections 1 to 7 are
+``contract.md``, beside warden's initiative ticket, lists every surface a caller of warden reaches. Sections 1 to 7 are
 this test's (sections 8 to 12 are ``test_contract_surface.py``'s, Story 26.3). Each inventory is derived
 from the code, never from a hand list, and compared both ways with its ``contract.md`` table: a code item
 with no row is ``unlisted``, a row naming something the code no longer has is a ``stale row``.

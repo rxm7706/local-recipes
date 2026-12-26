@@ -231,37 +231,25 @@ def test_genesis_recorded_skip_artifact_ids_are_manifest_backed():
         assert reason.strip()
 
 
-#: The per-checkout paths `.marshal/seed-state.yml` still records as skips (Story 86.2 genesis). marshal Story 139.17
-#: retired the two link entries they belonged to and leaves the skips unchanged.
-_RECORDED_LINK_SKIPS = ("_bmad-output/planning-artifacts", "_bmad-output/implementation-artifacts")
-_RETIRED_LINK_IDS = frozenset({"planning-artifacts-symlink", "implementation-artifacts-symlink"})
+#: The per-checkout path `.marshal/seed-state.yml` records as a skip (Story 86.2) and the manifest does not name.
+_RECORDED_LINK_SKIP = "_bmad-output/implementation-artifacts"
 
 
 def _link_bmad_artifacts(repo_root: Path) -> None:
-    """Both v6 per-checkout links, as a pre-move checkout or a parked loop home still holds them."""
-    for link_path in _RECORDED_LINK_SKIPS:
-        link = repo_root / link_path
-        target = Path("projects") / "demo" / link.name
-        (link.parent / target).mkdir(parents=True)
-        link.symlink_to(target, target_is_directory=True)
+    """The per-checkout link, as a loop home holds it."""
+    link = repo_root / _RECORDED_LINK_SKIP
+    target = Path("projects") / "demo" / link.name
+    (link.parent / target).mkdir(parents=True)
+    link.symlink_to(target, target_is_directory=True)
 
 
-def test_the_retired_link_entries_left_the_manifest_and_the_recorded_skips_do_not_name_one():
-    by_id = {entry.id: entry for entry in _load_packaged_manifest().entries}
-    assert not _RETIRED_LINK_IDS & set(by_id)
-    assert not {entry.path for entry in by_id.values()} & set(_RECORDED_LINK_SKIPS)
-    assert not _RETIRED_LINK_IDS & set(LOCAL_RECIPES_GENESIS_RECORDED_SKIP_ARTIFACTS)
-
-
-@pytest.mark.parametrize("shape", ["fresh-clone", "pre-move-checkout"])
-def test_update_plans_and_skips_nothing_for_the_recorded_link_paths_in_either_checkout_shape(
-    tmp_path: Path, shape: str
-):
-    """marshal Story 139.17: the state keeps its two recorded link-path skips, the manifest names neither path, so
-    ``run_update`` plans nothing and skips nothing for them whether the links exist or not."""
+@pytest.mark.parametrize("shape", ["fresh-clone", "loop-home"])
+def test_update_plans_and_skips_nothing_for_the_recorded_link_path_in_either_checkout_shape(tmp_path: Path, shape: str):
+    """marshal Story 139.17: the state records the link path as a skip, the manifest does not name it, so
+    ``run_update`` plans nothing and skips nothing for it whether the link exists or not."""
     # Rung 1 needs a git repo even for a dry run; rung 2 (a clean tree) does not.
     subprocess.run(["git", "-C", str(tmp_path), "init", "-q", "-b", "main"], check=True, capture_output=True)
-    if shape == "pre-move-checkout":
+    if shape == "loop-home":
         _link_bmad_artifacts(tmp_path)
     packaged = _load_packaged_manifest()
     manifest = Manifest(
@@ -279,7 +267,7 @@ def test_update_plans_and_skips_nothing_for_the_recorded_link_paths_in_either_ch
             mode="adopt",
             agents=(),
             managed=(),
-            skips=(*_RECORDED_LINK_SKIPS, ".gitignore"),
+            skips=(_RECORDED_LINK_SKIP, ".gitignore"),
             legacy=(),
             migrations_applied=(),
             opted_out=(),

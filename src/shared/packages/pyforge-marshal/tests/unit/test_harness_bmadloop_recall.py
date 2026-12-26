@@ -8,7 +8,7 @@ Story 47.1 covers all four rows of the dev-pass I/O & Edge-Case Matrix:
 2. grounded miss -> empty string written, ``injected=False``, ``ok=True``.
 3. scribe CLI unavailable/non-zero/timeout -> ``ok=False`` with a reason,
    dispatch proceeds unaffected (this module only reports the degradation;
-   ``cli/spin.py`` decides what to do with it).
+   ``cli/loop_run.py`` decides what to do with it).
 4. no resolvable station slug -> the recall query is skipped entirely --
    zero fs calls, zero scribe calls, ``attempted=False``.
 """
@@ -66,7 +66,7 @@ class _FakeFs:
 
 class _FakeScribeCli:
     """A ``ScribeCli`` double: records the exact keyword arguments
-    ``recall`` was called with and returns a canned ``ScribeRecallOutcome``."""
+    ``recall`` receives and returns a canned ``ScribeRecallOutcome``."""
 
     def __init__(self, outcome: ScribeRecallOutcome) -> None:
         self.outcome = outcome

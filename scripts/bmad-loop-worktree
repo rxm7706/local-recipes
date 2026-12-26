@@ -8,7 +8,6 @@ adds the missing layer — one worktree per *loop home* — so loops for differe
 BMAD projects run concurrently on one machine. A loop home names its project
 per invocation with `BMAD_ACTIVE_PROJECT`.
 
-Spec: archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-multi-loop-isolation/
 Owner Dream: docs/dreams/pyforge-marshal.md (regenerable-factory Wave 0).
 
 What provisioning does:
@@ -17,10 +16,7 @@ What provisioning does:
   2. Lays the worktree's gitignored Tier-3 dir,
      `_bmad-output/projects/<slug>/implementation-artifacts`, as a backlink to
      the main checkout's canonical one, so sprint feeds and journals stay
-     single-sourced. Since marshal Story 139.17 this script lays that link
-     itself: the switch launcher that used to (and the active-project marker
-     and the two top-level artifact links it also wrote) retired with the move
-     to BMAD v7, where nothing reads the marker or the links.
+     single-sourced.
   3. Prints the launch line and the publish line. Loops publish by pushing the
      loop branch and opening a PR — NOT by pushing to `main`.
 

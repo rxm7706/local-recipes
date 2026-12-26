@@ -12,7 +12,7 @@ The spec's keys are in ``scripts/mint_story_template.yaml``. Everything that can
 is written (exit 2, one JSON object on stderr naming each problem), against the store's own answers (``tickets.py
 status`` and ``trace``, through ``pyforge.core.ticket_tree``) and the specs of the same run, in order:
 
-* a spec has an unknown key (``status``, ``blocked``, ``id`` and ``v6_key`` are none of the command's), a missing key
+* a spec has an unknown key (``status``, ``blocked``, ``id`` and ``ledger_key`` are none of the command's), a missing key
   or a value of the wrong shape;
 * the epic is no epic of the station's initiative, or ``expect`` is not the ref the epic's next id gives;
 * a ``covers`` id is not one the epic declares (``trace``'s ``declared_ids``, a sub-id as ``tickets.py`` resolves it);
@@ -70,7 +70,7 @@ _LEAF_TYPES = ("story", "spike", "bug")
 _RISKS = ("low", "medium", "high")
 _SUB_ID = re.compile(r"^(.+)\.[0-9]+$")  # tickets.py SUB_ID_RE: `MARSHL-CAP-307.2` resolves as `MARSHL-CAP-307`
 _STORY_LINES = ("as", "want", "so")
-_NOT_THE_COMMANDS = ("status", "blocked", "id", "v6_key", "hitl", "plan", "mark")
+_NOT_THE_COMMANDS = ("status", "blocked", "id", "ledger_key", "hitl", "plan", "mark")
 _ONE_LINE = (
     "station",
     "epic",

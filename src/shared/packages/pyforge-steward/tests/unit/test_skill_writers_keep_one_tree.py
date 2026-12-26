@@ -355,14 +355,13 @@ def test_provisioning_writes_the_real_tree_and_makes_both_links(
 def test_provisioning_a_module_by_its_row_writes_the_real_tree_and_makes_both_links(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Story 165.3: `--module utility-skills`, the 6.x name of the utility row, installs that row through the Skills
-    CLI; the layout check exits 0 after it."""
+    """Story 165.3: `--module utility` installs that row through the Skills CLI; the layout check exits 0 after it."""
     root = _one_tree(tmp_path / "repo", rows=("utility",))
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
     monkeypatch.setattr(provision, "repo_root", lambda: root)
 
-    result = provision.ProvisionDuty().run(argparse.Namespace(module="utility-skills"))
+    result = provision.ProvisionDuty().run(argparse.Namespace(module="utility"))
 
     assert result.ok, result.summary
 
@@ -379,7 +378,7 @@ def test_provisioning_tea_by_its_row_holds_the_store_answer_and_leaves_one_tree(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Story 165.3: `--module tea` installs the tea row through the Skills CLI and holds TEA's `test_artifacts` answer
-    at the program folder, as Story 164.3's conversion pinned it; the layout check exits 0 after it."""
+    at the program folder; the layout check exits 0 after it."""
     import tomllib
 
     root = _one_tree(tmp_path / "repo", rows=("tea",))

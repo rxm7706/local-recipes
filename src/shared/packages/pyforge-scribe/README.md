@@ -67,4 +67,4 @@ initiative's `capabilities-` companion (Story 45.4: where each capability's
 ticket and the main file of each `brief-`, `prd-` and `architecture-` run folder
 and for the ticket index (the numbered parts of one pointer, `part:<n>/<total>`,
 when its titles pass the pointer bound, Story 44.12).
-It builds no path to the store itself, and its walks skip `archive-v6/`.
+It builds no path to the store itself, and its walks skip every folder named `archive`.

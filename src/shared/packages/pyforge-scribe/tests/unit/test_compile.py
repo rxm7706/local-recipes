@@ -1239,7 +1239,6 @@ def test_compile_module_does_not_import_the_cocoindex_extra() -> None:
     """The cocoindex incremental extra lives entirely in `cli.py`'s `index
     refresh` verb (see this module's own docstring) -- `compile.py` has no
     import of it at all."""
-    import ast
 
     tree = ast.parse(compile_module.__file__ and Path(compile_module.__file__).read_text())
     for node in ast.walk(tree):
@@ -1567,7 +1566,7 @@ def test_active_dreams_compile_inactive_are_skipped(tmp_path: Path, memory_root:
 # --- the planning store as the v7 ticket tree (Story 44.1; CAP-2, CAP-10, CAP-12, CAP-13, CAP-20) ------------------
 #
 # Every ticket tree below is written by the testing kit's builder (`scribe_ticket_tree_fixture.py`). Where the kit
-# cannot yet write a part (a ticket's `.memlog.md`, an epic retrospective, a companion run folder, an `archive-v6/`
+# cannot yet write a part (a ticket's `.memlog.md`, an epic retrospective, a companion run folder, an `archive/`
 # folder, an initiative ticket's `status`), the reading code is tested against text the test writes into `tmp_path`
 # outside any ticket tree, and the fixture case waits on marshal Story 139.23 (the Story 44.1 plan names each).
 
@@ -1669,15 +1668,13 @@ def test_each_epic_ticket_is_one_pointer_never_a_story_body(tmp_path: Path, memo
     assert EPIC_DESCRIPTION_MARKER not in text
 
 
-def test_no_node_of_the_ticket_tree_cites_an_archive_or_a_v6_or_tier3_segment(
-    tmp_path: Path, memory_root: Path
-) -> None:
+def test_no_node_of_the_ticket_tree_cites_an_archive_or_tier3_segment(tmp_path: Path, memory_root: Path) -> None:
     capture(memory_root, "feedback", "content")
     build_fixture_store(tmp_path)
 
     store, _ = _compile_tree(tmp_path, memory_root)
 
-    forbidden = {"archive-v6", "planning-artifacts", "implementation-artifacts"}
+    forbidden = {"archive", "implementation-artifacts"}
     nodes = list(store.iter_nodes())
     assert nodes
     assert not [n.citation for n in nodes if forbidden & set(n.citation.split("/"))]
@@ -1726,7 +1723,6 @@ def test_fixture_initiative_that_reads_done_yields_no_spec_node(tmp_path: Path, 
     }
     scribe = _initiative(tmp_path, "scribe")
     assert tickets == {_rel(scribe / f"{scribe.name}.md", tmp_path)}, "in-progress compiles, done does not"
-    assert not any(n.citation.endswith("SPEC.md") for n in store.iter_nodes())
     assert _store_warnings(result) == []
 
 
@@ -1846,7 +1842,7 @@ def test_fixture_closed_initiatives_companion_compiles_no_node(tmp_path: Path, m
     assert _store_warnings(result) == []
 
 
-def test_fixture_archive_v6_is_never_cited(tmp_path: Path, memory_root: Path) -> None:
+def test_fixture_archive_is_never_cited(tmp_path: Path, memory_root: Path) -> None:
     capture(memory_root, "feedback", "content")
     build_fixture_store(tmp_path)
 
@@ -1854,7 +1850,7 @@ def test_fixture_archive_v6_is_never_cited(tmp_path: Path, memory_root: Path) ->
 
     nodes = list(store.iter_nodes())
     assert nodes
-    assert not [n.citation for n in nodes if "archive-v6" in n.citation.split("/")]
+    assert not [n.citation for n in nodes if "archive" in n.citation.split("/")]
     assert not [n.citation for n in nodes if ARCHIVE_MARKER in n.text]
     assert _store_warnings(result) == []
 
@@ -2262,13 +2258,12 @@ def test_missing_store_adds_no_ticket_tree_nodes_or_warning(tmp_path: Path, memo
     assert _store_warnings(result) == []
 
 
-def test_memlogs_under_a_folder_skip_archive_v6_and_the_excluded_trees(tmp_path: Path) -> None:
+def test_memlogs_under_a_folder_skip_the_excluded_trees(tmp_path: Path) -> None:
     folder = tmp_path / "init-a"
     for rel in (
         ".memlog.md",
         "tickets/epic-x/.memlog.md",
         "spec-demo/.memlog.md",
-        "archive-v6/spec-old/.memlog.md",
         "archive/spec-older/.memlog.md",
         "implementation-artifacts/.memlog.md",
         "tests/.memlog.md",
@@ -2333,7 +2328,7 @@ def test_companion_run_folders_yield_one_pointer_each_with_ids_not_the_body(tmp_
         "research/research.md": "# Research\nFR-88\n",
         "retros/retros.md": "# Retros\n",
         "spec-demo/spec-demo.md": "# Spec\nFR-77\n",
-        "archive-v6/prd-old/prd-old.md": "# Old PRD\nFR-66\n",
+        "archive/prd-old/prd-old.md": "# Old PRD\nFR-66\n",
         "tickets/prd-in-tickets/prd-in-tickets.md": "# not a run folder\n",
         "prd-without-main/other.md": "# no main file\n",
     }
@@ -2367,7 +2362,7 @@ def test_capability_sections_come_from_each_direct_capabilities_run_folder_alone
         "capabilities-demo/addendum.md": "## DEMO-CAP-9\n\nADDENDUMMARKER\n",
         "capabilities-empty/capabilities-empty.md": "# No section\n\nEMPTYMARKER\n",
         "capabilities-nomain/other.md": "## DEMO-CAP-8\n\nNOMAINMARKER\n",
-        "archive-v6/capabilities-old/capabilities-old.md": "## DEMO-CAP-7\n\nOLDMARKER\n",
+        "archive/capabilities-old/capabilities-old.md": "## DEMO-CAP-7\n\nOLDMARKER\n",
         "prd-demo/prd-demo.md": "## DEMO-CAP-6\n\nPRDMARKER\n",
     }
     for rel, text in files.items():
@@ -2399,31 +2394,6 @@ def test_a_capability_section_is_cut_at_a_doc_nodes_bound_alone(tmp_path: Path) 
 
     assert len(first.text) == compile_module._MAX_DOC_TEXT_CHARS
     assert second.text == "## DEMO-CAP-2\n\nShort."
-
-
-_RETIRED_PLANNING_NAMES = ("planning-artifacts", "sprint-status-ledger.yaml", "epics.md", "SPEC.md")
-
-
-def _retired_planning_constants(source: str, filename: str) -> list[str]:
-    """Each string constant (a docstring among them) that names a v6 tracking artifact, as `<file>:<line>: ...`."""
-    return [
-        f"{filename}:{node.lineno}: a string constant names {name!r}"
-        for node in ast.walk(ast.parse(source))
-        if isinstance(node, ast.Constant) and isinstance(node.value, str)
-        for name in _RETIRED_PLANNING_NAMES
-        if name in node.value
-    ]
-
-
-def test_compile_module_names_no_v6_tracking_artifact() -> None:
-    path = Path(compile_module.__file__)
-    assert _retired_planning_constants(path.read_text(encoding="utf-8"), path.name) == []
-
-
-@pytest.mark.parametrize("name", _RETIRED_PLANNING_NAMES)
-def test_the_constant_check_names_the_line_of_a_planted_constant(name: str) -> None:
-    planted = f'"""Module."""\n\nX = 1\nY = "a/{name}/b"\n'
-    assert _retired_planning_constants(planted, "compile.py") == [f"compile.py:4: a string constant names {name!r}"]
 
 
 def test_named_docs_compile_how_tos_and_catalog_extract_not_docs_tree(tmp_path: Path, memory_root: Path) -> None:

@@ -45,16 +45,8 @@ from pyforge.marshal.ports.forge import ForgeCommandError, PrInfo
 # fixture path or a value the code under test names, never a read of the tracked tree.
 
 
-def test_the_retired_sprint_ledger_is_no_mechanical_conflict() -> None:
-    """Marshal Story 139.6: there is no sprint ledger to union; its pre-move path is no mechanical conflict."""
-    path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "sprint-status-ledger.yaml"))
-    assert not is_mechanical_conflict_path(path)
-    assert not is_mechanical_conflict_path(path, deferred_work_rel=_LEDGER)
-    assert not is_mechanical_conflict_path("src/pyforge/marshal/foo.py")
-
-
 def test_unknown_conflict_paths_filters_mechanical_only() -> None:
-    ledger = "_bmad-output/projects/acme/planning-artifacts/deferred-work-ledger.md"
+    ledger = "_bmad-output/projects/acme/deferred-work-ledger.md"
     unknown = unknown_conflict_paths((ledger, "recipes/foo/recipe.yaml"))
     assert unknown == ("recipes/foo/recipe.yaml",)
 
@@ -590,10 +582,8 @@ def test_mechanical_paths_given_the_project_ledger_are_that_ledger_only() -> Non
 
 # --- Story 78.1 (CAP-283): a landing unions append-only memlogs ------------------------------------
 
-_MEMLOG = "/".join(
-    ("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "specs", "spec-pyforge-marshal", ".memlog.md")
-)
-_CO_MEMLOG = "_bmad-output/projects/pyforge-core/planning-artifacts/specs/spec-pyforge-core/.memlog.md"
+_MEMLOG = "/".join(("_bmad-output", "projects", "pyforge-marshal", "specs", "spec-pyforge-marshal", ".memlog.md"))
+_CO_MEMLOG = "_bmad-output/projects/pyforge-core/specs/spec-pyforge-core/.memlog.md"
 _T0, _T1, _T2 = "2026-09-30T10:00", "2026-09-30T11:00", "2026-09-30T12:00"
 
 
@@ -1104,19 +1094,15 @@ def test_real_heal_merges_the_union_head_once_await_checks_clears_it(tmp_path: P
 
 
 def test_is_deferred_work_path_recognizes_deferred_work_ledger() -> None:
-    assert is_deferred_work_path(
-        "/".join(("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "deferred-work-ledger.md"))
-    )
-    assert is_deferred_work_path("_bmad-output/projects/pyforge-core/planning-artifacts/deferred-work-ledger.md")
+    assert is_deferred_work_path("/".join(("_bmad-output", "projects", "pyforge-marshal", "deferred-work-ledger.md")))
+    assert is_deferred_work_path("_bmad-output/projects/pyforge-core/deferred-work-ledger.md")
     assert not is_deferred_work_path("src/pyforge/marshal/foo.py")
     assert not is_deferred_work_path("deferred-work.md")
 
 
 def test_mechanical_conflict_path_recognizes_deferred_work_ledger() -> None:
     dw_path = _LEDGER
-    ledger_path = "/".join(
-        ("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "sprint-status-ledger.yaml")
-    )
+    ledger_path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "sprint-status-ledger.yaml"))
 
     assert is_mechanical_conflict_path(dw_path, deferred_work_rel=dw_path)
     assert not is_mechanical_conflict_path(ledger_path)  # marshal Story 139.6: no sprint ledger is mechanical
@@ -1306,9 +1292,7 @@ def test_mutation_union_deferred_work_texts_stub_none_refuses_append() -> None:
 def test_unknown_conflict_paths_filters_deferred_work() -> None:
     """Test that unknown_conflict_paths properly filters deferred work ledgers."""
     dw_path = _LEDGER
-    ledger_path = "/".join(
-        ("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "sprint-status-ledger.yaml")
-    )
+    ledger_path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "sprint-status-ledger.yaml"))
     unknown_path = "src/pyforge/marshal/foo.py"
 
     unknown = unknown_conflict_paths((dw_path, ledger_path, unknown_path), deferred_work_rel=dw_path)
@@ -1439,9 +1423,7 @@ def test_heal_escalates_other_projects_deferred_work_ledger(tmp_path: Path) -> N
     """Test that conflicts in another project's deferred work ledger are escalated."""
     worktree = tmp_path / "wt"
     worktree.mkdir()
-    foreign_dw_rel = "/".join(
-        ("_bmad-output", "projects", "pyforge-steward", "planning-artifacts", "deferred-work-ledger.md")
-    )
+    foreign_dw_rel = "/".join(("_bmad-output", "projects", "pyforge-steward", "deferred-work-ledger.md"))
 
     vcs = FakeVcsHeal(conflict_paths=(foreign_dw_rel,))
     forge = FakeForgeHeal()
@@ -1479,7 +1461,7 @@ def test_is_team_memory_index_path_recognizes_memory_md() -> None:
 
 
 def test_mechanical_conflict_path_recognizes_team_memory_index() -> None:
-    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "deferred-work-ledger.md"))
+    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "deferred-work-ledger.md"))
     assert is_mechanical_conflict_path(TEAM_MEMORY_INDEX_REL, deferred_work_rel=dw)
     assert not is_mechanical_conflict_path("src/pyforge/marshal/foo.py", deferred_work_rel=dw)
 
@@ -1550,7 +1532,7 @@ def test_mutation_union_team_memory_index_reconstruction_removed() -> None:
 
 def test_mutation_mechanical_set_includes_team_memory_index() -> None:
     """Removing `.agents/memory/MEMORY.md` from the mechanical set breaks this test."""
-    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "deferred-work-ledger.md"))
+    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "deferred-work-ledger.md"))
     assert is_mechanical_conflict_path(TEAM_MEMORY_INDEX_REL, deferred_work_rel=dw)
 
 
@@ -1723,10 +1705,8 @@ def test_heal_escalates_a_hub_whose_line_was_edited(tmp_path: Path) -> None:
 _SPEC_A = "pyforge-marshal/spec-pyforge-marshal"
 _SPEC_B = "pyforge-steward/spec-pyforge-steward"
 _SPEC_C = "pyforge-core/spec-pyforge-core"
-_MEMLOG_A = "/".join(
-    ("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "specs", "spec-pyforge-marshal", ".memlog.md")
-)
-_MEMLOG_C = "_bmad-output/projects/pyforge-core/planning-artifacts/specs/spec-pyforge-core/.memlog.md"
+_MEMLOG_A = "/".join(("_bmad-output", "projects", "pyforge-marshal", "specs", "spec-pyforge-marshal", ".memlog.md"))
+_MEMLOG_C = "_bmad-output/projects/pyforge-core/specs/spec-pyforge-core/.memlog.md"
 
 
 def _baseline_entry(memlog: str = "aaa") -> dict[str, object]:
@@ -1751,13 +1731,13 @@ def test_specs_whose_baseline_entries_differ_names_changed_specs_only() -> None:
 
 
 def test_mechanical_conflict_path_recognizes_spec_surface_baseline() -> None:
-    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "deferred-work-ledger.md"))
+    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "deferred-work-ledger.md"))
     assert is_mechanical_conflict_path(SPEC_SURFACE_BASELINE_REL, deferred_work_rel=dw)
 
 
 def test_mutation_mechanical_set_includes_spec_surface_baseline() -> None:
     """Removing the baseline from the mechanical set breaks this test (Story 22.18 AC)."""
-    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "planning-artifacts", "deferred-work-ledger.md"))
+    dw = "/".join(("_bmad-output", "projects", "pyforge-marshal", "deferred-work-ledger.md"))
     assert is_mechanical_conflict_path(SPEC_SURFACE_BASELINE_REL, deferred_work_rel=dw)
 
 

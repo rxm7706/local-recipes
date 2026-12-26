@@ -1132,7 +1132,7 @@ def test_watch_json_shows_built_awaiting_landing_blocked_with_its_reason_and_don
 
 
 def test_the_queue_is_the_board_s_unfinished_tickets_in_build_order(tmp_path: Path, capsys, monkeypatch):
-    """Restated from the v6 reader (`epics.md` headings minus the ledger's `done`): not started or in flight, in the
+    """Not started or in flight, in the
     board's order; `built`, `done` and `blocked` are not queued."""
     _kit_store(tmp_path)
     _run(tmp_path, _args(project=_STATION), _board_ports(tmp_path, monkeypatch))
@@ -1365,7 +1365,7 @@ def test_default_ports_discover_projects_and_leave_the_queue_to_the_board(tmp_pa
     (projects / "alpha").mkdir()
     (projects / "stray-file.md").write_text("x", encoding="utf-8")
     assert ports.discover_projects() == ["alpha", "zeta"]
-    # Marshal Story 139.18: no `epics.md` reader; the queue is the station's board (`_ticket_queue`).
+    # Marshal Story 139.18: the queue is the station's board (`_ticket_queue`).
     assert ports.load_queue is None
 
 

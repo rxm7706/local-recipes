@@ -70,7 +70,7 @@ ROWS_158_6 = {
     "loop-homes": ("configuration", "operator"),
     "tmux": ("software", "operator"),
 }
-CFE_DATA = ("cf_atlas.db", "cf_atlas_meta.json")
+CFE_DATA = ("conda_forge_atlas.db", "conda_forge_atlas_meta.json")
 #: Words that would make a probe a write: no row's command may carry one as its verb.
 WRITE_VERBS = frozenset(
     {

@@ -61,7 +61,7 @@ by definition, so a run-directory collision is a hard finding, never an
 append.
 
 Story 4.9 (AD-42's second half -- an advisory lock serializes concurrent
-writes to the shared, git-tracked ``planning-artifacts/specs/`` store) adds
+writes to a shared, git-tracked store) adds
 ``acquire_advisory_lock``/``release_advisory_lock``: a plain acquire/release
 pair, not a ``contextlib`` context manager (no context manager exists
 anywhere else in ``ports/``/``adapters/``, and this story does not introduce

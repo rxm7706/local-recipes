@@ -101,7 +101,7 @@ def test_advance_dry_run_chain_tag_mode_never_merges(tmp_path: Path):
     recipe_dir = repo / "recipes" / "bmad-method"
     recipe_dir.mkdir(parents=True)
     (recipe_dir / "recipe.yaml").write_text(
-        "context:\n  version: '6.11.0'\nabout:\n  cfe-source-kind: github-tag\n",
+        "context:\n  version: '7.2.1'\nabout:\n  cfe-source-kind: github-tag\n",
         encoding="utf-8",
     )
     calls: list[str] = []
@@ -149,7 +149,7 @@ def test_advance_head_mode_for_commit_pinned_recipe(tmp_path: Path):
     recipe_dir = repo / "recipes" / "bmad-method"
     recipe_dir.mkdir(parents=True)
     (recipe_dir / "recipe.yaml").write_text(
-        "context:\n  version: '6.12.0.dev0'\n  commit: deadbeefcafebabe\nabout:\n  cfe-source-kind: github-commit\n",
+        "context:\n  version: '7.3.0.dev0'\n  commit: deadbeefcafebabe\nabout:\n  cfe-source-kind: github-commit\n",
         encoding="utf-8",
     )
     seen_modes: list[str] = []
@@ -206,7 +206,7 @@ def test_advance_refuses_open_pr_hook_that_claims_merge(tmp_path: Path):
     recipe_dir = repo / "recipes" / "bmad-method"
     recipe_dir.mkdir(parents=True)
     (recipe_dir / "recipe.yaml").write_text(
-        "context:\n  version: '6.11.0'\nabout:\n  cfe-source-kind: github-tag\n",
+        "context:\n  version: '7.2.1'\nabout:\n  cfe-source-kind: github-tag\n",
         encoding="utf-8",
     )
 
@@ -280,7 +280,7 @@ def test_format_advance_report_json_roundtrip(tmp_path: Path):
     recipe_dir = repo / "recipes" / "bmad-method"
     recipe_dir.mkdir(parents=True)
     (recipe_dir / "recipe.yaml").write_text(
-        "context:\n  version: '6.11.0'\nabout:\n  cfe-source-kind: github-tag\n",
+        "context:\n  version: '7.2.1'\nabout:\n  cfe-source-kind: github-tag\n",
         encoding="utf-8",
     )
     report = run_advance(repo, "bmad-method", dry_run=True, baseline=True, hooks=_success_hooks())
@@ -299,7 +299,7 @@ def test_suite_roster_still_thirteen():
 # tmp_path; no runner reaches a subprocess, the network or gh: each is handed a recording stand-in.
 # ---------------------------------------------------------------------------
 
-_TAG_RECIPE = "context:\n  version: '6.11.0'\nabout:\n  cfe-source-kind: github-tag\n"
+_TAG_RECIPE = "context:\n  version: '7.2.1'\nabout:\n  cfe-source-kind: github-tag\n"
 
 
 def _stale_repo(tmp_path: Path, recipe: str | None = _TAG_RECIPE) -> Path:
@@ -448,7 +448,7 @@ def test_default_autotick_runs_the_updater_on_the_recipe_and_reads_its_json(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
     repo = _stale_repo(tmp_path)
-    runs = _Runs(stdout='progress\n{"version": "6.12.0"}\n')
+    runs = _Runs(stdout='progress\n{"version": "7.3.0"}\n')
     _patch_runs(monkeypatch, runs)
     payload = sa._default_autotick(repo, "bmad-method", "head", True)
     ((cmd, kwargs),) = runs.calls
@@ -461,7 +461,7 @@ def test_default_autotick_runs_the_updater_on_the_recipe_and_reads_its_json(
     ]
     assert kwargs["cwd"] == repo
     assert payload["ok"] is True
-    assert payload["result"] == {"version": "6.12.0"}
+    assert payload["result"] == {"version": "7.3.0"}
     assert payload["mode"] == "head"
     assert payload["dry_run"] is True
 
@@ -513,11 +513,11 @@ def test_default_test_publish_and_listing_stages(tmp_path: Path, monkeypatch: py
     assert "operator credentials" in publish["error"]
 
     asked: list[str] = []
-    versions = {"bmad-method": "6.12.0"}
+    versions = {"bmad-method": "7.3.0"}
     monkeypatch.setattr(sa, "fetch_channel_version", lambda package: asked.append(package) or versions.get(package))
     assert sa._default_listing(tmp_path, "bmad-method", True) == skipped
     assert asked == []
-    assert sa._default_listing(tmp_path, "bmad-method", False) == {"ok": True, "channel_version": "6.12.0"}
+    assert sa._default_listing(tmp_path, "bmad-method", False) == {"ok": True, "channel_version": "7.3.0"}
     assert sa._default_listing(tmp_path, "bmad-loop", False) == {"ok": False, "channel_version": None}
     assert asked == ["bmad-method", "bmad-loop"]
 

@@ -65,12 +65,8 @@ steward-deploy-jira = "pyforge.steward.deploy_profiles:JiraDeployPlugin"
 [tool.hatch.build.targets.wheel]
 packages = ["src/pyforge"]
 
-# Story 14.1: release catalogs (X.Y.Z.yaml) ship beside the upgrade duty. The
-# directory carries an __init__.py, so hatchling already packages it through
-# `packages = ["src/pyforge"]` above. A `force-include` of the same path used to
-# sit here; current hatchling rejects the duplicate ("A second file is being added
-# to the wheel archive at the same path"), which broke every pip install of this
-# package (pyforge-steward-fresh-clone / five-tier CI, 2026-09-04).
+# The packaged data (`pyforge/steward/data/`, the JSON schemas) ships through `packages` above: hatchling rejects a
+# `force-include` of a path it already holds ("A second file is being added to the wheel archive at the same path").
 
 # Story 66.1 (STEWRD-CAP-153, 2026-09-20): the lint gate `pixi run -e pyforge-guild ruff`
 # / `ruff-format` reads THIS block (run from inside the package). Line width is ruff format's job;

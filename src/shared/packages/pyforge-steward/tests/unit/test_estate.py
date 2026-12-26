@@ -105,7 +105,7 @@ class RecordingRunner:
 
 _LOCKED = {
     "bmad": {"source": "bmad-code-org/BMAD-METHOD", "ref": "v7.2.1", "commit": "5b9138e6"},
-    "bmad-help": {"source": "bmad-code-org/BMAD-METHOD", "ref": "v7.2.1", "commit": "5b9138e6"},
+    "bmad-party-mode": {"source": "bmad-code-org/BMAD-METHOD", "ref": "v7.2.1", "commit": "5b9138e6"},
     "bmad-loop-resolve": {"source": "bmad-code-org/bmad-loop", "ref": "v0.13.2", "commit": "0123abcd"},
 }
 _MODULE_SET = (
@@ -125,8 +125,7 @@ def _fixture_root(tmp_path: Path) -> Path:
         encoding="utf-8",
     )
     (root / "scripts").mkdir()
-    # The v7 install record (Story 165.2): the core-tools skill's ``bmod.toml``, the lock and the module set; v7 writes
-    # no ``_bmad/_config/manifest.yaml``.
+    # The install record (Story 165.2): the core-tools skill's ``bmod.toml``, the lock and the module set.
     (root / ".agents" / "skills" / "bmod-core-tools").mkdir(parents=True)
     (root / ".agents" / "skills" / "bmod-core-tools" / "bmod.toml").write_text(
         '[bmod]\ncode = "core-tools"\nversion = "7.2.1"\n', encoding="utf-8"
@@ -334,7 +333,7 @@ def test_ac5_status_and_duty_count(tmp_path: Path) -> None:
                 "fan_out": {"ok": True, "findings": []},
                 "realize_due": [],
                 "transitive": False,
-                "bmad": {"pinned": "6.12.2", "installed": "6.12.0", "latest": "unknown", "applied": False},
+                "bmad": {"pinned": "7.3.0", "installed": "7.2.1", "latest": "unknown", "applied": False},
                 "steps": [],
                 "realize": {},
                 "reconcile": {},
@@ -426,12 +425,10 @@ def test_165_2_the_plan_bmad_table_shows_the_pin_the_locked_ref_and_upstreams_la
     assert "bmad-method\tpinned=7.2.1\tinstalled=7.2.1\tlocked=v7.2.1\tlatest=7.3.0" in text.splitlines()
 
 
-def test_165_2_installed_is_the_core_record_else_the_locked_ref_and_never_the_6x_manifest(tmp_path: Path) -> None:
+def test_165_2_installed_is_the_core_record_else_the_locked_ref(tmp_path: Path) -> None:
     """The applied core version is ``[bmod] version`` of the core-tools record (Story 165.3's reading), else the lock's
-    BMAD-METHOD ref; a 6.x ``_bmad/_config/manifest.yaml`` left on the tree is not read."""
+    BMAD-METHOD ref."""
     root = _fixture_root(tmp_path)
-    (root / "_bmad" / "_config").mkdir(parents=True)
-    (root / "_bmad" / "_config" / "manifest.yaml").write_text("installation:\n  version: 6.12.0\n", encoding="utf-8")
 
     def core() -> dict[str, str]:
         plan = run_plan(_deps(root, RecordingRunner()), json_out=True, due_only=False).details["plan"]
@@ -442,11 +439,11 @@ def test_165_2_installed_is_the_core_record_else_the_locked_ref_and_never_the_6x
     locked = {
         **_LOCKED,
         "bmad": {**_LOCKED["bmad"], "ref": "v7.2.0"},
-        "bmad-help": {**_LOCKED["bmad-help"], "ref": "v7.2.0"},
+        "bmad-party-mode": {**_LOCKED["bmad-party-mode"], "ref": "v7.2.0"},
     }
     (root / "skills-lock.json").write_text(json.dumps({"version": 1, "skills": locked}), encoding="utf-8")
     assert (core()["installed"], core()["locked"]) == ("7.2.0", "v7.2.0")
-    locked["bmad-help"]["ref"] = "v7.2.1"
+    locked["bmad-party-mode"]["ref"] = "v7.2.1"
     (root / "skills-lock.json").write_text(json.dumps({"version": 1, "skills": locked}), encoding="utf-8")
     assert (core()["installed"], core()["locked"]) == ("unknown", "mixed")
 
@@ -620,9 +617,9 @@ def test_next_journal_path_and_days_since(tmp_path: Path) -> None:
     assert days == 2  # noqa: PLR2004
 
 
-def test_the_register_row_of_bmad_method_runs_the_v7_checks_and_each_is_a_task_estate_verify_can_place() -> None:
-    """DW-steward-165-2, operator ruling 2026-12-18 (do): the row's tests are the lock check and the override check, not
-    the 6.x drift and estate checks, and each is a pixi task some environment holds (`estate verify` runs it there)."""
+def test_the_register_row_of_bmad_method_names_two_checks_estate_verify_can_place() -> None:
+    """DW-steward-165-2, operator ruling 2026-12-18 (do): the row's tests are the lock check and the override check,
+    and each is a pixi task some environment holds (`estate verify` runs it there)."""
     import tomllib
 
     import yaml
@@ -647,7 +644,7 @@ def test_refresh_realize_due_and_fan_json_fallback(tmp_path: Path) -> None:
     runner.responses["upgrade"] = FakeProc(
         [],
         0,
-        json.dumps({"packages": [{"name": "bmad-method", "old": "6.12.0", "new": "6.12.2"}]}),
+        json.dumps({"packages": [{"name": "bmad-method", "old": "7.2.1", "new": "7.3.0"}]}),
         "",
     )
     runner.responses["--diff"] = FakeProc([], 0, "[]", "")
@@ -850,7 +847,7 @@ def test_reconcile_duty_wires_real_memlog_add_and_stamp_seams(tmp_path: Path, mo
     ns = argparse.Namespace(duty="estate", estate_verb="reconcile", _estate_deps=_deps(root, runner))
     EstateDuty().run(ns)
     rdeps = seen["rdeps"]
-    memlog = root / "_bmad-output/projects/p/planning-artifacts/specs/spec-x/.memlog.md"
+    memlog = root / "store/spec-x/.memlog.md"
     rdeps.memlog_append(memlog, "Surface reconcile")
     rdeps.git_add(root, ["pkg/generated.txt"])
     rdeps.stamp_spec(root, "p/spec-x")

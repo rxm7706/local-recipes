@@ -76,10 +76,9 @@ def _transport_sources(search_path: list[str]) -> list[Path]:
     )
 
 
-def test_herald_has_no_design_transport_left_to_construct():
-    """HERALD-CAP-4/HERALD-CAP-25 retired 2026-11-28: ``deck qa`` (and
-    every other verb) runs locally, and there is no Claude Design transport
-    in the package for any of them to reach."""
+def test_herald_has_no_transport_to_construct():
+    """``deck qa`` (and every other verb) runs locally: the package holds no
+    transport for any of them to reach."""
     import pyforge.herald as herald_package
 
     assert not hasattr(cli, "McpTransport")

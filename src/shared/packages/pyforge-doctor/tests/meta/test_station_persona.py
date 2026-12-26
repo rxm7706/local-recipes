@@ -289,7 +289,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert CONTENT_SKILL_MD in customize
     assert "pyforge doctor" in customize
     assert MCP_PATH in customize
-    assert "bmad-build" not in customize
     assert "advisory" in customize.lower()
 
 
@@ -319,12 +318,12 @@ def test_story_does_not_add_pyforge_under_src_platform():
 # Doctor Story 83.12: the persona's activation is v7's, as steward Story 165.6 made warden's, atlas's, mason's and
 # steward's. The customization call passes `--project-root`, the configuration is loaded through
 # `_bmad/scripts/resolve_config.py` (the form v7's installed personas use, `.agents/skills/bmad-agent-pm/SKILL.md`),
-# and no v6 module `config.yaml` (removed by steward Story 164.2) or harness-folder skill path is named.
+# and no module `config.yaml` or harness-folder skill path is named.
 _V7_CUSTOMIZATION_CALL = (
     '_bmad/scripts/resolve_customization.py" --skill "{skill-root}" --project-root "{project-root}" --key agent'
 )
 _V7_CONFIG_CALL = '_bmad/scripts/resolve_config.py" --project-root "{project-root}"'
-_V6_MODULE_CONFIG = re.compile(r"_bmad/[\w-]+/config\.yaml")
+_MODULE_CONFIG = re.compile(r"_bmad/[\w-]+/config\.yaml")
 _HARNESS_SKILL_PATH = re.compile(r"\.(?:claude|devin)/skills/[\w./-]*")
 
 
@@ -334,7 +333,7 @@ def v7_activation_problems(text: str) -> list[str]:
         problems.append("the customization call is not v7's: it must pass --project-root")
     if _V7_CONFIG_CALL not in text:
         problems.append("the configuration is not loaded through _bmad/scripts/resolve_config.py")
-    problems += [f"names a v6 module config: {found}" for found in _V6_MODULE_CONFIG.findall(text)]
+    problems += [f"names a module config: {found}" for found in _MODULE_CONFIG.findall(text)]
     problems += [f"names a skill through a harness folder: {found}" for found in _HARNESS_SKILL_PATH.findall(text)]
     return problems
 
@@ -347,23 +346,23 @@ def test_live_persona_activation_is_v7():
         assert problems == [], (name, problems)
 
 
-def test_a_planted_v6_activation_is_named():
+def test_a_planted_activation_of_another_form_is_named():
     live = (_persona_dir(_repo_root()) / "SKILL.md").read_text(encoding="utf-8")
     planted = live + (
         "\nRun: `uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent`\n"
-        "Load config from `{project-root}/_bmad/bmm/config.yaml` and resolve `{user_name}`.\n"
+        "Load config from `{project-root}/_bmad/some-module/config.yaml` and resolve `{user_name}`.\n"
         "Consult `.claude/skills/pyforge-doctor/active/pyforge-doctor/SKILL.md`.\n"
     )
     assert v7_activation_problems(planted) == [
-        "names a v6 module config: _bmad/bmm/config.yaml",
+        "names a module config: _bmad/some-module/config.yaml",
         "names a skill through a harness folder: .claude/skills/pyforge-doctor/active/pyforge-doctor/SKILL.md",
     ]
-    v6 = (
+    other = (
         "Run: `uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent`\n"
-        "Load config from `{project-root}/_bmad/bmm/config.yaml` and resolve `{user_name}`.\n"
+        "Load config from `{project-root}/_bmad/some-module/config.yaml` and resolve `{user_name}`.\n"
     )
-    assert v7_activation_problems(v6) == [
+    assert v7_activation_problems(other) == [
         "the customization call is not v7's: it must pass --project-root",
         "the configuration is not loaded through _bmad/scripts/resolve_config.py",
-        "names a v6 module config: _bmad/bmm/config.yaml",
+        "names a module config: _bmad/some-module/config.yaml",
     ]

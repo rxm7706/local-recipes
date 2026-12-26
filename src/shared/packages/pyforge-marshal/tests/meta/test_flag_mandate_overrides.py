@@ -4,18 +4,11 @@ Parses `_bmad/custom/bmad-{agent-po,agent-dev,tea}.toml`, asserts each mandate s
 the table its skill's `customize.toml` declares, and asserts no leaf key collides with
 `_bmad/custom/config.toml` at a different path (render_skill.py's ambiguous-config HALT).
 
-Restated for BMAD v7 (steward Story 164.2, green-fix g7): v7 removed `bmad-spec`, so the Architect's mandate is the
-Product Owner's persistent fact (`bmad-agent-po.toml`, `[agent]`), and `bmad-build` has lenses in place of
-`review_layers`, so the `flag-mandate` layer is one lens in each of `quick_lenses` and `thorough_lenses`
-(`docs/governance/bmad-override-dispositions.toml` records where each 6.x key went).
+The Architect's mandate is the Product Owner's persistent fact (`bmad-agent-po.toml`, `[agent]`).
 
 Marshal Story 141.1 (MARSHL-CAP-313): a dispatch launches `bmad-agent-dev`, the skill BMAD v7.3.0 builds with, so
-its override carries the Builder's mandate too: the fact under `[agent]`, where v7.3.0 declares `persistent_facts`,
+its override carries the Builder's mandate, its one home (Story 141.3): the fact under `[agent]`, where v7.3.0 declares `persistent_facts`,
 and the `flag-mandate` check as one entry of `workflow.extra_review_lenses`.
-
-Marshal Story 141.3 (steward Story 170.5, STEWRD-CAP-211): the estate carries neither `bmad-build` nor
-`bmad-build-auto`, and their two override files left with them. The Builder's mandate has one home, the developer
-override, and this module reads no file of the two skills.
 """
 
 from __future__ import annotations

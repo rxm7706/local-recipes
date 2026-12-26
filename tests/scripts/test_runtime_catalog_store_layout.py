@@ -1,17 +1,15 @@
-"""The platform's runtime catalog reads the BMAD v7 store the resolver lays (steward Story 165.11, STEWRD-CAP-197).
+"""The platform's runtime catalog reads the planning store the resolver lays (steward Story 165.11, STEWRD-CAP-197).
 
 ``src/platform/`` imports no ``pyforge.*`` (the import-linter contract in ``src/platform/pyproject.toml``), so
 ``platformapp/front_door/runtime_catalog.py`` holds the store's layout as data. This test is where that data meets
-the one resolver: the testing kit builds a store whose every path comes from ``pyforge.core.planning_store``, the
-fold's own archive folder name is read from ``scripts/bmad_v7_fold.py``, and the catalog must list what was built.
-A change of the store's layout reds this test, never the console view in silence.
+the one resolver: the testing kit builds a store whose every path comes from ``pyforge.core.planning_store``, and
+the catalog must list what was built. A change of the store's layout reds this test, never the console view in silence.
 
 The module is loaded by its file path, so neither Django nor the platform's package is imported here.
 """
 
 from __future__ import annotations
 
-import ast
 import importlib.util
 import sys
 from pathlib import Path
@@ -25,7 +23,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CATALOG = (
     REPO_ROOT / "src" / "platform" / "platformapp" / "front_door" / "runtime_catalog.py"
 )
-FOLD = REPO_ROOT / "scripts" / "bmad_v7_fold.py"
 
 
 def _catalog() -> ModuleType:
@@ -35,19 +32,6 @@ def _catalog() -> ModuleType:
     sys.modules["runtime_catalog_under_test"] = module
     spec.loader.exec_module(module)
     return module
-
-
-def _fold_constant(name: str) -> str:
-    """A string constant of the fold script, read from its text (the script imports PyYAML; pyforge-ci has none)."""
-    for node in ast.parse(FOLD.read_text(encoding="utf-8")).body:
-        if isinstance(node, ast.Assign) and any(
-            isinstance(t, ast.Name) and t.id == name for t in node.targets
-        ):
-            assert isinstance(node.value, ast.Constant) and isinstance(
-                node.value.value, str
-            )
-            return node.value.value
-    raise AssertionError(f"{FOLD.name} defines no {name}")
 
 
 def test_each_initiative_folder_is_the_one_the_resolver_names(tmp_path: Path) -> None:
@@ -61,8 +45,6 @@ def test_each_initiative_folder_is_the_one_the_resolver_names(tmp_path: Path) ->
 def test_the_catalog_lists_the_specs_ledgers_and_story_tickets_of_a_kit_built_store(
     tmp_path: Path,
 ) -> None:
-    archive = _fold_constant("ARCHIVE")
-    ledger = _fold_constant("DEFERRED")
     steward = kit.Initiative(
         "steward",
         epics=[
@@ -79,18 +61,8 @@ def test_the_catalog_lists_the_specs_ledgers_and_story_tickets_of_a_kit_built_st
             )
         ],
         deferred_work="# Deferred work\n",
-        files={
-            f"{archive}/specs/{name}/SPEC.md": "# Spec\n"
-            for name in ("spec-pyforge-steward",)
-        },
     )
-    guild = kit.Initiative(
-        "guild",
-        files={
-            f"{archive}/specs/{name}/SPEC.md": "# Spec\n"
-            for name in ("spec-one-chain-per-station",)
-        },
-    )
+    guild = kit.Initiative("guild")
     doctor = kit.Initiative(
         "doctor",
         epics=[
@@ -103,14 +75,10 @@ def test_the_catalog_lists_the_specs_ledgers_and_story_tickets_of_a_kit_built_st
     built = kit.build_store(tmp_path, [steward, guild, doctor])
     catalog = _catalog()
 
-    assert catalog.catalog_entries("specs", tmp_path) == [
-        "spec-one-chain-per-station",
-        "spec-pyforge-steward",
-    ]
-    with_ledger = sorted(
-        path.name for path in built.initiatives.values() if (path / ledger).is_file()
+    assert catalog.catalog_entries("specs", tmp_path) == sorted(
+        path.name for path in built.initiatives.values()
     )
-    assert with_ledger == [
+    with_ledger = [
         planning_store.initiative_dir(tmp_path, s).name for s in ("doctor", "steward")
     ]
     assert catalog.catalog_entries("backlog", tmp_path) == with_ledger

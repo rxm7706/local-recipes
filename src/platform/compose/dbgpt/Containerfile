@@ -14,8 +14,7 @@
 # `fastapi >=0.135.0,<1.0.0` floor (Story 11.1). The two ranges are
 # disjoint -- confirmed live by attempting to add `dbgpt-app` to
 # `python-agent-platform` and watching the solve fail with exactly this
-# conflict -- which is the demonstrated pluggability failure
-# `archive/docs/dreams/db-gpt-django-plugin.md`'s 2026-08-21 AD-14 entry records.
+# conflict -- which is the demonstrated pluggability failure AD-14 names.
 # See `pixi.toml`'s own `[feature.dbgpt-sidecar]` comment for the full
 # citation; not re-derived here.
 #

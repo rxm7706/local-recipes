@@ -4,7 +4,7 @@ A caller with neither ``uv`` nor an installed ``pyforge-core`` (herald's page an
 ``site`` environment or from a blobless clone) reads statuses this way: it puts the leaf's ``src`` on ``sys.path``
 and loads ``pyforge.core.planning_store`` and ``pyforge.core.ticket_tree`` from the tree. This script does the same
 on the fixture tree tracked beside it (``tests/fixtures/ticket_store/``, a checkout root holding a program store) and
-prints one line per ticket, ``<initiative> <ref> <status> <v6_key or ->``, for each initiative the fixture holds.
+prints one line per ticket, ``<initiative> <ref> <status> <ledger_key or ->``, for each initiative the fixture holds.
 
     pixi run --frozen -e site python src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py
     python -S -I src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py
@@ -41,7 +41,7 @@ def main() -> int:
         if not rows:
             print(f"{name} (no tickets)")
         for row in rows:
-            print(f"{name} {row.ref} {row.status} {row.v6_key or '-'}")
+            print(f"{name} {row.ref} {row.status} {row.ledger_key or '-'}")
     if read == 0:
         print(f"no initiative found under {planning_store.store_root(FIXTURE_ROOT)}", file=sys.stderr)
         return 1

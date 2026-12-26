@@ -51,9 +51,8 @@ def _locked_skill_names(repo: Path, source_name: str) -> set[str]:
 
 
 def test_the_lock_holds_exactly_the_ten_utility_skills():
-    """DW-FU-15-3-4 (utility-skills half; the CIS half already closed by Story 46.8): the ten `bmad-os-*` utility
-    skills are exactly these names, so an upstream skill added or removed fails here loudly. Since the move to BMAD v7
-    they come from the committed Skills CLI lock (Story 164.1; operator ruling 2026-12-07 (ar)), not from a Guild
-    share tree: the lock's entries from the utility source are exactly the ten. `bmad-os-docs-audit` is the estate's
+    """DW-FU-15-3-4 (utility half; the CIS half already closed by Story 46.8): the ten `bmad-os-*` utility
+    skills are exactly these names, so an upstream skill added or removed fails here loudly. They
+    come from the committed Skills CLI lock (Story 164.1; operator ruling 2026-12-07 (ar)): the lock's entries from the utility source are exactly the ten. `bmad-os-docs-audit` is the estate's
     own skill, on the estate's list, and has no lock entry."""
     assert _locked_skill_names(_live_repo(), "utility") == _UTILITY_SKILLS_EXPECTED_NAMES

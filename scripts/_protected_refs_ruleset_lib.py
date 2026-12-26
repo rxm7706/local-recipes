@@ -52,7 +52,7 @@ GITOPS_BYPASS_REFNAME = "refs/heads/gitops/"
 
 def _glob_from_prefix(prefix: str) -> str:
     """``refs/heads/loop/`` -> ``refs/heads/loop/**``; an entry with no trailing ``/`` is one exact ref
-    (``refs/tags/pre-bmad-v7``, steward Story 165.9) and is named as itself, since its ``/**`` would leave the ref
+    and is named as itself, since its ``/**`` would leave the ref
     unprotected."""
     if prefix.endswith("/"):
         return prefix + "**"

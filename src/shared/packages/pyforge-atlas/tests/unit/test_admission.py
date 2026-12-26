@@ -1424,7 +1424,7 @@ def test_the_ticket_registry_does_not_grow_one_dead_key_per_run(tmp_path):
 
 
 def test_locks_never_silently_downgrade_to_a_soft_lock(tmp_path):
-    """D5, the spine and SPEC.md all rest on one sentence: *the kernel drops the flock when
+    """D5, the spine and the Spec all rest on one sentence: *the kernel drops the flock when
     its owner dies*. On a filesystem whose ``flock`` returns ``ENOSYS`` (9p, some FUSE/bind
     mounts) filelock 3.32 REWRITES ITS OWN CLASS to ``SoftFileLock`` behind a
     ``UserWarning``, moving mutual exclusion onto ``O_CREAT|O_EXCL`` and holder liveness onto

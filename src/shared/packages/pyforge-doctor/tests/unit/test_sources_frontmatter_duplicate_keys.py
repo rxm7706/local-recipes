@@ -180,12 +180,12 @@ def test_ac2_banner_topped_block_is_read(tmp_path: Path) -> None:
 
 def test_ac3_the_subject_is_every_plan_and_story_file_and_nothing_else_of_the_store(tmp_path: Path) -> None:
     """Doctor Story 83.6: the source reads the plans and story files the store adapter lists, tracked or not; the
-    initiative ticket, a Spec folder's file, the archived v6 epics file and the ledger are not read."""
+    initiative ticket, a companion folder's file and the ledger are not read."""
     repo = tmp_path / "repo"
     _init_repo(repo)
     plan = _write_story_spec(repo, "pyforge-doctor", "spec-clean.md", "---\nstatus: draft\n---\n\n# Clean\n")
     initiative = plan.parents[3]
-    for rel in ("spec-pyforge-doctor/SPEC.md", "archive-v6/epics.md", "deferred-work-ledger.md"):
+    for rel in ("spec-pyforge-doctor/contract.md", "research/notes.md", "deferred-work-ledger.md"):
         outside = initiative / rel
         outside.parent.mkdir(parents=True, exist_ok=True)
         outside.write_text("---\nstatus: a\nstatus: b\n---\n", encoding="utf-8")

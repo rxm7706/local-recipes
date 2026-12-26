@@ -6,9 +6,9 @@ its install, the suite roster, steward's adoption register, the pins, the harnes
 so the tests prove the readers, the disagreement rendering, the structured digests and the CLI exit codes without
 touching the live tree or the network.
 
-Story 44.3 moved the installed picture off the v6 manifest and help table: the modules, their versions and their
-skills come from the records, each skill's source, ref and content hash from the lock, a skill's phase from its own
-record, and the skills from every git-listed ``SKILL.md`` under ``.agents/skills/``. A record with ``[bmod]`` and no
+Story 44.3: the modules, their versions and their skills come from the records, each skill's source, ref and content
+hash from the lock, a skill's phase from its own record, and the skills from every git-listed ``SKILL.md`` under
+``.agents/skills/``. A record with ``[bmod]`` and no
 ``skills`` key is a module whose one skill is the folder that holds it (upstream's ``member_names``); a record folder
 that is not one of its module's skills is the module's record, never a skill.
 """
@@ -50,7 +50,7 @@ _LOCKED: dict[str, tuple[str, str]] = {
     "bmad-review": (_BMAD_METHOD, "v7.2.1"),
     "bmod-core-tools": (_BMAD_METHOD, "v7.2.1"),
     "bmad-agent-dev": (_BMAD_METHOD, "v7.2.1"),
-    "bmad-build": (_BMAD_METHOD, "v7.2.1"),
+    "bmad-eval": (_BMAD_METHOD, "v7.2.1"),
     "bmod-method": (_BMAD_METHOD, "v7.2.1"),
     "bmad-creative-agent-director": (_BMAD_METHOD, "v7.2.1"),
     "bmad-tea": (_TEA_REPO, "v4.10.3"),
@@ -98,13 +98,13 @@ _RECORDS: dict[str, str] = {
     "bmod-method": (
         '[bmod]\ncode = "method"\nversion = "7.2.1"\n'
         'update_source = "github:bmad-code-org/BMAD-METHOD/skills/method"\n'
-        'skills = ["bmad-agent-dev", "bmad-build"]\n'
+        'skills = ["bmad-agent-dev", "bmad-eval"]\n'
     ),
     "bmad-agent-dev": (
         '[skill]\nbmod = "bmod-method"\nsource = "github:bmad-code-org/BMAD-METHOD/skills/method"\n\n'
         '[skill.help]\npersona = "Amelia, Developer"\nphase = "implement"\n'
     ),
-    "bmad-build": (
+    "bmad-eval": (
         '[skill]\nbmod = "bmod-method"\nsource = "github:bmad-code-org/BMAD-METHOD/skills/method"\n\n'
         '[skill.help]\nphase = "implement"\nafter = ["bmad-agent-po", "bmad-agent-architect"]\n'
     ),
@@ -222,7 +222,14 @@ bmad-oops = "echo not-a-pin"
 bmad-ui = { features = ["bmad-ui"], no-default-feature = true }
 """
 
-_MODULE_SKILLS = ("bmad", "bmad-review", "bmad-agent-dev", "bmad-build", "bmad-creative-agent-director", "bmad-tea")
+_MODULE_SKILLS = (
+    "bmad",
+    "bmad-review",
+    "bmad-agent-dev",
+    "bmad-eval",
+    "bmad-creative-agent-director",
+    "bmad-tea",
+)
 _RECORD_FOLDERS = ("bmod-core-tools", "bmod-method", "bmod-tea")
 
 
@@ -267,7 +274,7 @@ def estate_root(tmp_path: Path) -> Path:
     _skill(root, "bmad", "The BMad Agent.")
     _skill(root, "bmad-review", "Runs review lenses.")
     _skill(root, "bmad-agent-dev", "Amelia, the developer.")
-    _skill(root, "bmad-build", '"Turns work into reviewed code."')
+    _skill(root, "bmad-eval", '"Turns work into reviewed code."')
     _skill(root, "bmad-creative-agent-director", "Clio, the Creative Director.")
     _skill(root, "bmad-tea", "Murat, the test architect.")
     _skill(root, "bmad-loop-setup", "Set up a bmad-loop run.")
@@ -327,10 +334,10 @@ def test_a_record_with_no_skills_key_is_a_module_whose_one_skill_is_its_own_fold
     assert creative.refs == ("v7.2.1",)
     director = _by_name(estate)["bmad-creative-agent-director"]
     assert (director.owner, director.membership) == ("creative", catalog.MEMBERSHIP_RECORD_FOLDER)
-    assert _by_name(estate)["bmad-build"].membership == catalog.MEMBERSHIP_LISTED
+    assert _by_name(estate)["bmad-eval"].membership == catalog.MEMBERSHIP_LISTED
     text = catalog.render(estate, today=date(2026, 12, 12))
     assert "| `bmad-creative-agent-director` | the record's own folder |" in text
-    assert "| `bmad-build` | the `skills` list |" in text
+    assert "| `bmad-eval` | the `skills` list |" in text
 
 
 def test_a_module_record_folder_is_read_as_a_record_and_never_listed_as_a_skill(estate_root: Path) -> None:
@@ -345,20 +352,20 @@ def test_a_module_record_folder_is_read_as_a_record_and_never_listed_as_a_skill(
 
 def test_each_module_skill_carries_its_module_its_lock_entry_and_its_phase(estate_root: Path) -> None:
     estate = catalog.derive(estate_root)
-    build = _by_name(estate)["bmad-build"]
+    build = _by_name(estate)["bmad-eval"]
     assert (build.kind, build.owner) == (catalog.KIND_MODULE, "method")
-    assert (build.source, build.ref, build.content_hash) == (_BMAD_METHOD, "v7.2.1", _hash("bmad-build"))
+    assert (build.source, build.ref, build.content_hash) == (_BMAD_METHOD, "v7.2.1", _hash("bmad-eval"))
     assert build.description == "Turns work into reviewed code."
-    assert build.path == f"{catalog.SKILLS_RELPATH.as_posix()}/bmad-build/SKILL.md"
+    assert build.path == f"{catalog.SKILLS_RELPATH.as_posix()}/bmad-eval/SKILL.md"
     phases = {row.skill: row for row in estate.phase_rows}
-    assert (phases["bmad-build"].module, phases["bmad-build"].phase) == ("method", "implement")
-    assert phases["bmad-build"].after == ("bmad-agent-po", "bmad-agent-architect")
+    assert (phases["bmad-eval"].module, phases["bmad-eval"].phase) == ("method", "implement")
+    assert phases["bmad-eval"].after == ("bmad-agent-po", "bmad-agent-architect")
     assert phases["bmad-creative-agent-director"].module == "creative"
     assert phases["bmad-tea"].phase == ""
     assert set(phases) == set(_MODULE_SKILLS)
     text = catalog.render(estate, today=date(2026, 12, 12))
-    assert "| `bmad-build` | `method` | implement | `bmad-agent-po`, `bmad-agent-architect` |" in text
-    assert f"| `bmad-build` | the `skills` list | `v7.2.1` | `{_hash('bmad-build')[:12]}` |" in text
+    assert "| `bmad-eval` | `method` | implement | `bmad-agent-po`, `bmad-agent-architect` |" in text
+    assert f"| `bmad-eval` | the `skills` list | `v7.2.1` | `{_hash('bmad-eval')[:12]}` |" in text
 
 
 def test_a_locked_skill_with_no_module_record_is_a_plain_tracked_skill_under_its_source(estate_root: Path) -> None:
@@ -450,13 +457,17 @@ def test_a_skill_whose_record_names_a_module_the_tree_lacks_is_shown_under_that_
 
 def test_a_modules_skill_count_is_of_the_names_the_tree_holds(estate_root: Path) -> None:
     """Upstream filters a record's `skills` to the names present: a listed name with no folder is no skill."""
-    _record(estate_root, "bmod-method", _RECORDS["bmod-method"].replace('"bmad-build"]', '"bmad-build", "bmad-ghost"]'))
+    _record(
+        estate_root,
+        "bmod-method",
+        _RECORDS["bmod-method"].replace('"bmad-eval"]', '"bmad-eval", "bmad-ghost"]'),
+    )
     estate = catalog.derive(estate_root)
     method = next(module for module in estate.modules if module.code == "method")
     assert "bmad-ghost" in method.members and "bmad-ghost" not in _by_name(estate)
     row = next(line for line in catalog.render(estate, today=date(2026, 12, 12)).splitlines() if "| `method` |" in line)
     held = [skill.name for skill in estate.skills if skill.owner == "method"]
-    assert held == ["bmad-agent-dev", "bmad-build"]
+    assert held == ["bmad-agent-dev", "bmad-eval"]
     assert row.split("|")[-2].strip() == str(len(held))
 
 
@@ -468,7 +479,7 @@ def test_a_skill_outside_every_module_is_kept_out_of_the_phase_table_though_its_
     estate = catalog.derive(estate_root)
     assert _by_name(estate)["bmad-os-changelog"].kind != catalog.KIND_MODULE
     assert "bmad-os-changelog" not in {row.skill for row in estate.phase_rows}
-    assert {row.skill for row in estate.phase_rows} >= {"bmad", "bmad-build"}
+    assert {row.skill for row in estate.phase_rows} >= {"bmad", "bmad-eval"}
 
 
 def test_a_second_record_of_one_module_code_is_set_aside_never_listed_as_a_skill(estate_root: Path) -> None:
@@ -501,12 +512,11 @@ def test_links_in_a_harness_folder_beside_the_real_tree_list_each_skill_once(est
     assert Counter(rows) == counts
 
 
-def test_the_render_names_no_retired_source_and_no_harness_folder(estate_root: Path) -> None:
+def test_the_render_names_no_install_manifest_and_no_harness_folder(estate_root: Path) -> None:
     text = catalog.render(catalog.derive(estate_root), today=date(2026, 12, 12))
-    # The v6 manifest is the file named exactly `manifest.yaml`; Skill Forge's own record stays a source (CAP-32).
+    # An installer's manifest is the file named exactly `manifest.yaml`; Skill Forge's own record is a source (CAP-32).
     assert not re.search(r"(?<![\w-])manifest\.yaml", text)
-    for retired in ("bmad-help.csv", "installShims", "/".join((".claude", "skills"))):
-        assert retired not in text, retired
+    assert "/".join((".claude", "skills")) not in text
     tree_names = {entry.name for entry in (estate_root / catalog.SKILLS_RELPATH).iterdir()}
     lock_names = set(_LOCKED)
     assert set(_skill_rows(text)) <= (tree_names | lock_names)
@@ -522,7 +532,7 @@ def test_section_sources_name_the_lock_and_the_records() -> None:
     assert records in catalog.SECTION_SOURCES["phases"]
     assert lock in catalog.SECTION_SOURCES["suite"]
     joined = " ".join(source for sources in catalog.SECTION_SOURCES.values() for source in sources)
-    assert "bmad-help.csv" not in joined and not re.search(r"(?<![\w-])manifest\.yaml", joined)
+    assert not re.search(r"(?<![\w-])manifest\.yaml", joined)
 
 
 # --- Story 44.3: a record or lock the catalog cannot read stops it (exit 2), never a false green -------------------
@@ -545,8 +555,8 @@ def test_a_present_but_unreadable_skills_key_is_could_not_run(estate_root: Path,
 
 
 def test_a_record_that_is_not_toml_is_could_not_run(estate_root: Path) -> None:
-    _record(estate_root, "bmad-build", "[skill\nbmod = ")
-    with pytest.raises(catalog.CatalogSourceError, match=r"bmad-build/bmod\.toml is not valid TOML"):
+    _record(estate_root, "bmad-eval", "[skill\nbmod = ")
+    with pytest.raises(catalog.CatalogSourceError, match=r"bmad-eval/bmod\.toml is not valid TOML"):
         catalog.derive(estate_root)
 
 
@@ -1066,8 +1076,7 @@ def test_read_skills_falls_back_to_disk_walk_when_git_fails(
 
 def test_the_register_and_the_cadence_are_steward_s_companions_in_the_steward_initiative() -> None:
     """Steward Story 165.11 (STEWRD-CAP-197): the adoption register and the release cadence are companions of steward's
-    Spec, which the fold left in the steward initiative; the catalog reaches them through the store's resolver, never by
-    the v6 path, so `bmad-estate-check` can run on the converted tree."""
+    initiative ticket; the catalog reaches them through the store's resolver."""
     from pyforge.core import planning_store
 
     companions = planning_store.initiative_dir(Path(), "steward") / "pyforge-steward"

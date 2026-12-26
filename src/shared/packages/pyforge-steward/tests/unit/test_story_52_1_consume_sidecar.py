@@ -14,17 +14,13 @@ from pyforge.steward.provision import ProvisionDuty
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
 pytestmark = pytest.mark.live_tree
 
-# Story 165.5: the companion sits where the fold (Story 164.4) left it, reached through the resolver.
+# Story 165.5: the companion is reached through the resolver.
 REGISTER_RELATIVE = (
     planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "adoption-register.md"
 ).as_posix()
-#: The steward Spec, which absorbed the lifecycle Spec: its text lives on in the initiative ticket.
 STEWARD_INITIATIVE_TICKET = (
     planning_store.initiative_dir(Path(), "steward") / "initiative-pyforge-steward.md"
 ).as_posix()
-LIFECYCLE_SPEC = (
-    "archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/SPEC.md"
-)
 
 
 def _repo_root() -> Path:
@@ -69,12 +65,8 @@ def test_register_row_13_is_consume_sidecar() -> None:
 
 
 def test_lifecycle_nongoals_name_authoring_tool_and_consume_sidecar() -> None:
-    """SPEC.md was absorbed into spec-pyforge-steward (2026-09-17); nongoals
-    live on the absorbing Spec + the adoption-register companion that stayed."""
+    """The non-goals of the suite's lifecycle live in steward's initiative ticket and the adoption register."""
     root = _repo_root()
-    stub = (root / LIFECYCLE_SPEC).read_text(encoding="utf-8")
-    assert "status: absorbed" in stub
-    assert "absorbed-into: spec-pyforge-steward" in stub
     parent = (root / STEWARD_INITIATIVE_TICKET).read_text(encoding="utf-8")
     register = (root / REGISTER_RELATIVE).read_text(encoding="utf-8")
     corpus = parent + "\n" + register

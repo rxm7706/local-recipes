@@ -69,10 +69,9 @@ def test_every_tracked_story_spec_binds_the_same_with_lint_types_widened() -> No
 
     Story 83.2: extends to include the new whole-tree check commands.
 
-    Green-fix g7 (BMAD v7 move): a story spec is now the build's plan,
+    A story spec is the build's plan,
     ``<initiative folder>/tickets/**/*-plan.md``, and the station's policy sits
-    in the initiative folder (the v6 ``projects/*/planning-artifacts/specs/``
-    folders are gone). The rule it guards is the same."""
+    in the initiative folder."""
     repo_root = Path(__file__).resolve().parents[6]
     plans: list[tuple[str, Path, Path]] = []
     for station in planning_store.initiatives():

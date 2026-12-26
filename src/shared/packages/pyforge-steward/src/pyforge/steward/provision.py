@@ -41,14 +41,7 @@ Module provisioning (`--module`, Epic 6; the present mechanism is Story
 through the Skills CLI the locked `bmad-method` package carries. Steward
 never reimplements that installer (AD-1).
 
-Story 173.2 (STEWRD-CAP-214) RETIRED the mechanism before it: the setup-skill
-scripts of `bmad-builder` (Story 6.1), the `*-install` entry points of the TEA,
-CIS, utility-skills and manticore conda packages (Story 15.3), the code that
-wrote the 6.x roster in `_bmad/custom/config.toml` and read it back (its tables
-stay there), and the copy of a labs skill out of its conda package (Story 46.5).
-No locked package holds those installers since the bmad packages that only
-SelfExplainML holds left the lock, so the backends are deleted rather than left
-to fail, as `--runner`'s was. A tree with no module set is refused by name.
+A tree with no module set is refused by name (Story 173.2, STEWRD-CAP-214).
 
 `--list-modules` (Story 6.2): `module_install_states`, a read-only reading of
 the tree's v7 install record, and `format_module_states`, which mirrors
@@ -258,8 +251,7 @@ def _run_verify(ns: argparse.Namespace) -> DutyResult:  # noqa: ARG001 -- no fla
 # ── Module and plugin provisioning (Story 165.3, STEWRD-CAP-196) ────────────
 #
 # A module is provisioned by its row in the module set, through the Skills CLI the locked `bmad-method` carries (see
-# `provision_row` below). The 6.x way, a conda package's own installer or setup scripts run by steward, left with those
-# packages (Story 173.2, STEWRD-CAP-214): no locked package holds them, so a tree with no module set is refused.
+# `provision_row` below), so a tree with no module set is refused (Story 173.2, STEWRD-CAP-214).
 
 # Story 46.5: the operator's 2026-09-06 consent decision (adoption-register.md row 10 and its § 2) -- exactly these four
 # of the skills `bmad-labs/skills` ships. A fixed constant, never derived from the row or from upstream's folder
@@ -285,8 +277,8 @@ _SKILLS_RELATIVE_PATH = skill_tree.CANONICAL
 _GUILD_ENV_RELATIVE_PATH = Path(".pixi/envs/pyforge-guild")
 
 # TEA's own default (`"{output_folder}/test-artifacts"`) is overridden -- stored as an UNRESOLVED template string, never
-# a pre-resolved absolute path. Story 165.3: the answer follows Story 164.3's config change (judgment J22), the planning
-# store's program folder under `{project-root}`, read from `pyforge.core.planning_store`.
+# a pre-resolved absolute path. The answer is the planning store's program folder under `{project-root}`, read from
+# `pyforge.core.planning_store`.
 _TEST_ARTIFACTS_ANSWER_OVERRIDE = "{project-root}/" + planning_store.store_root(Path()).as_posix()
 _TEST_ARTIFACTS_ANSWER_KEY = "test_artifacts"
 
@@ -321,8 +313,8 @@ def _format_called_process_error(exc: subprocess.CalledProcessError) -> str:
 
 
 def _run_module(ns: argparse.Namespace) -> DutyResult:
-    """`provision --module <name>`: the module set's row of that name, or the row a 6.x module name became."""
-    return _run_row(ns, "--module", _V6_MODULE_NAMES.get(ns.module, ns.module), root=repo_root(), only=None)
+    """`provision --module <name>`: the module set's row of that name."""
+    return _run_row(ns, "--module", ns.module, root=repo_root(), only=None)
 
 
 def _run_plugin(ns: argparse.Namespace) -> DutyResult:
@@ -353,17 +345,14 @@ def _run_plugin(ns: argparse.Namespace) -> DutyResult:
 
 # ── The v7 install record (Story 165.3, STEWRD-CAP-196 and STEWRD-CAP-191) ──────────────────────────────────
 #
-# On BMAD v7 there is no `_bmad/_config/manifest.yaml`: what is installed is the lock the Skills CLI writes
-# (`skills-lock.json`) and each installed module's own record, the `bmod.toml` in the real tree, read the way upstream's
-# `bmad` skill reads it (`.agents/skills/bmad/scripts/setup.py`, `discover_installation` and `member_names`): a
+# What is installed is the lock the Skills CLI writes (`skills-lock.json`) and each installed module's own record, the
+# `bmod.toml` in the real tree, read the way upstream's `bmad` skill reads it (`.agents/skills/bmad/scripts/setup.py`, `discover_installation` and `member_names`): a
 # `bmod.toml` with a `[bmod]` table that holds a `code` is a module record; its skills are its `skills` list, else the
 # folder that holds it when the file also holds a `[skill]` table (a module of one skill); a skill whose `[skill] bmod`
 # names a folder with no record, a skill its named record does not list, and a listed skill with no folder are the
 # partial install upstream warns of ("a record without its skills, or skills without their record").
 
 _MODULE_RECORD_NAME = "bmod.toml"
-#: The module set's rows that a 6.x module name installed (`--module utility-skills` laid the utility skills).
-_V6_MODULE_NAMES: dict[str, str] = {"utility-skills": "utility"}
 
 
 @dataclass(frozen=True)
@@ -612,15 +601,13 @@ def skills_cli_command(source: str, *, cwd: str | Path) -> str:
 
 def module_provision_hint(code: str, *, cwd: str | Path) -> str | None:
     """The ``steward provision --module`` command that installs the module ``code`` on the tree at ``cwd``: a module is
-    its row in the module set, so the command names the row ``code`` is (a 6.x name by the row it became), and there is
-    none when no row is, or when the tree has no module set."""
-    row = _V6_MODULE_NAMES.get(code, code)
+    its row in the module set, so there is none when no row is named ``code``, or when the tree has no module set."""
     try:
         rows = _read_module_set(Path(cwd)).get("source", ()) or ()
     except RuntimeError:
         return None
-    named = any(isinstance(r, dict) and r.get("name") == row for r in rows)
-    return f"steward provision --module {row}" if named else None
+    named = any(isinstance(r, dict) and r.get("name") == code for r in rows)
+    return f"steward provision --module {code}" if named else None
 
 
 def _row_source(row: dict[str, object]) -> str:
@@ -749,8 +736,8 @@ def _foreign_folders(record: InstallRecord, row: dict[str, object], names: tuple
     return foreign
 
 
-#: TEA's `test_artifacts` answer: the program folder of the planning store, as Story 164.3's conversion pinned it in
-#: `_bmad/custom/config.toml` (judgment J22), unresolved, so BMAD resolves `{project-root}` per checkout.
+#: TEA's `test_artifacts` answer: the program folder of the planning store, as `_bmad/custom/config.toml` pins it,
+#: unresolved, so BMAD resolves `{project-root}` per checkout.
 _TEA_ROW = "tea"
 
 

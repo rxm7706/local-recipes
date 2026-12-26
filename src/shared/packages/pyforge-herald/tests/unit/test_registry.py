@@ -2,10 +2,7 @@
 § *PowerPoint template* section (Story 23.3).
 
 Every case writes a real file via ``tmp_path`` / ``Path.write_text`` --
-``registry.py`` never assumes a cwd, so no test here may either. The
-§ *Design project* section, the push-and-prove Ledger rows and the
-excluded-projects list retired with the Claude Design bridge
-(HERALD-CAP-4, HERALD-CAP-29, HERALD-CAP-34; herald Story 67.3).
+``registry.py`` never assumes a cwd, so no test here may either.
 """
 
 from __future__ import annotations

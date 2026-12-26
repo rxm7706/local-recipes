@@ -17,7 +17,6 @@ import pytest
 
 from pyforge.steward import suite
 from pyforge.steward.suite import (
-    _bmad_config_keys,
     _fail_open_get_json,
     _pixi_task_declared,
     _skills_census,
@@ -103,10 +102,10 @@ def test_fetch_npm_latest_reads_version_and_quotes_scoped_names(monkeypatch: pyt
 
     def _open(request, timeout=None):  # noqa: ARG001
         seen.append(request.full_url)
-        return _Resp(b'{"version": "6.12.0"}')
+        return _Resp(b'{"version": "7.3.0"}')
 
     monkeypatch.setattr("pyforge.steward.suite.urllib.request.urlopen", _open)
-    assert fetch_npm_latest("@bmad/method") == "6.12.0"
+    assert fetch_npm_latest("@bmad/method") == "7.3.0"
     assert seen == ["https://registry.npmjs.org/%40bmad%2Fmethod/latest"]
 
 
@@ -117,8 +116,8 @@ def test_fetch_npm_latest_fails_open(route, body: object) -> None:
 
 
 def test_fetch_channel_version_reads_latest_version(route) -> None:
-    route({"api.anaconda.org/package/SelfExplainML/bmad-method": {"latest_version": "6.12.0"}})
-    assert fetch_channel_version("bmad-method") == "6.12.0"
+    route({"api.anaconda.org/package/SelfExplainML/bmad-method": {"latest_version": "7.3.0"}})
+    assert fetch_channel_version("bmad-method") == "7.3.0"
 
 
 @pytest.mark.parametrize("body", [[], {}], ids=["non-dict", "no-latest"])
@@ -131,8 +130,8 @@ def test_fetch_channel_version_fails_open(route, body: object) -> None:
 
 
 def test_fetch_github_latest_strips_the_leading_v_from_a_release_tag(route) -> None:
-    route({"/releases/latest": {"tag_name": "v6.12.0"}})
-    assert fetch_github_latest("bmad-code-org/BMAD-METHOD") == "6.12.0"
+    route({"/releases/latest": {"tag_name": "v7.3.0"}})
+    assert fetch_github_latest("bmad-code-org/BMAD-METHOD") == "7.3.0"
 
 
 def test_fetch_github_latest_falls_back_to_the_newest_parseable_tag_on_404(route) -> None:
@@ -182,8 +181,8 @@ def test_fetch_github_latest_is_none_without_a_parseable_tag(route, tags: object
 
 def test_read_installed_version_picks_the_newest_across_envs(tmp_path: Path) -> None:
     for env, files in {
-        "pyforge-guild": ["bmad-method-6.11.0-h1234_0.json", "bmad-method-6.12.0-h1234_0.json", "other-1.0.0-h_0.json"],
-        "local-recipes": ["bmad-method-6.9.0-h1234_0.json", "bmad-method-notes.txt", "bmad-method-6.10.0-h.json.bak"],
+        "pyforge-guild": ["bmad-method-7.2.1-h1234_0.json", "bmad-method-7.3.0-h1234_0.json", "other-1.0.0-h_0.json"],
+        "local-recipes": ["bmad-method-7.0.0-h1234_0.json", "bmad-method-notes.txt", "bmad-method-7.1.0-h.json.bak"],
         "broken": [],
     }.items():
         meta = tmp_path / ".pixi" / "envs" / env / "conda-meta"
@@ -193,7 +192,7 @@ def test_read_installed_version_picks_the_newest_across_envs(tmp_path: Path) -> 
             (tmp_path / ".pixi" / "envs" / env).mkdir(parents=True)  # no conda-meta -> skipped
         for name in files:
             (meta / name).write_text("{}", encoding="utf-8")
-    assert read_installed_version(tmp_path, "bmad-method") == "6.12.0"
+    assert read_installed_version(tmp_path, "bmad-method") == "7.3.0"
     assert read_installed_version(tmp_path, "absent") is None
 
 
@@ -204,18 +203,12 @@ def test_read_installed_version_without_envs_dir_is_none(tmp_path: Path) -> None
 # ── wiring probes fail open ─────────────────────────────────────────────────
 
 
-def test_skills_census_and_config_keys_fail_open(tmp_path: Path) -> None:
+def test_skills_census_fails_open(tmp_path: Path) -> None:
     assert _skills_census(tmp_path) == set()
-    assert _bmad_config_keys(tmp_path) == set()
-    (tmp_path / "_bmad").mkdir()
-    (tmp_path / "_bmad" / "config.yaml").write_text("- a list\n", encoding="utf-8")
-    assert _bmad_config_keys(tmp_path) == set()
-    (tmp_path / "_bmad" / "config.yaml").write_text("bmm: {}\ncore: {}\n", encoding="utf-8")
-    assert _bmad_config_keys(tmp_path) == {"bmm", "core"}
     skills = tmp_path / ".agents" / "skills"
-    (skills / "bmad-spec").mkdir(parents=True)
+    (skills / "bmad-review").mkdir(parents=True)
     (skills / "stray.md").write_text("", encoding="utf-8")
-    assert _skills_census(tmp_path) == {"bmad-spec"}
+    assert _skills_census(tmp_path) == {"bmad-review"}
 
 
 def test_pixi_task_declared_reads_the_root_and_feature_task_tables(tmp_path: Path) -> None:

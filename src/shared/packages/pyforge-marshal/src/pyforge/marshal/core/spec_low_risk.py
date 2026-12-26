@@ -1,8 +1,8 @@
 """The plan's ``risk:`` frontmatter reader (Story 33.5, spec-risk-tiered-review-depth enablement; marshal Story 139.9,
 MARSHL-CAP-310).
 
-A plan that a build before BMAD v7.3.0 wrote carries ``risk: low | medium | high``; the review-weight classifier
-(``core/gate.py::classify_review_tier``) reads it in place of v6's own low-risk declaration. v7.3.0 ships no plan
+A plan may carry ``risk: low | medium | high``, which the review-weight classifier
+(``core/gate.py::classify_review_tier``) reads. BMAD v7.3.0 ships no plan
 template, and the result file its ``bmad-agent-dev`` writes has no ``risk``: ``None`` here, and so the full review
 (marshal Story 142.2, MARSHL-REQ-268). ``parse_plan_risk`` mirrors ``core/spec_difficulty.py`` and
 ``core/spec_surface.py``'s established frontmatter discipline: a minimal, dependency-free parser over the

@@ -10,7 +10,7 @@ absence reporting, per-project isolation, the checkout-script loader and the
 git date index.
 
 Doctor Story 83.10 (DOCTOR-CAP-22): the fixture trees are v7 program stores the testing kit
-writes (``pyforge.testing_kit.ticket_store``, marshal Story 139.3), never a v6 ``planning-artifacts`` folder; a
+writes (``pyforge.testing_kit.ticket_store``, marshal Story 139.3); a
 station's stages are the ones its initiative holds (the initiative ticket and its memlog for the Spec, the companion
 folders for the brief, the PRD and the architecture, the ticket tree for the epics), and a feeds edge is judged only
 where both of its ends are files of their own (operator ruling 2026-12-07 (al)). Most fixture initiatives hold epics
@@ -506,8 +506,8 @@ def test_the_probe_runs_when_the_loader_resolves_from_target(tmp_path: Path, mon
 
 
 def test_the_loader_points_every_data_path_at_the_target_not_the_checkout(tmp_path: Path) -> None:
-    """`fleet_scan.py` fixes `ARCHIVE_DREAMS_DIR` (like `DREAMS_DIR`) at import from the
-    checkout's own root; left alone, auditing another tree reads the checkout's archived Dreams."""
+    """`fleet_scan.py` fixes `DREAMS_DIR` at import from the checkout's own root; left alone,
+    auditing another tree reads the checkout's Dreams."""
     target = tmp_path / "target"
     target.mkdir()
     checkout = _repo_root()
@@ -517,9 +517,7 @@ def test_the_loader_points_every_data_path_at_the_target_not_the_checkout(tmp_pa
     root = target.resolve()
     assert gen.REPO_ROOT == root
     assert gen.DREAMS_DIR == root / "docs" / "dreams"
-    assert gen.ARCHIVE_DREAMS_DIR == root / "archive" / "docs" / "dreams"
-    assert gen.ARCHIVE_DREAMS_DIR.is_relative_to(root)
-    assert not gen.ARCHIVE_DREAMS_DIR.is_relative_to(checkout)
+    assert not gen.DREAMS_DIR.is_relative_to(checkout)
 
 
 def test_no_checkout_script_is_unevaluable_and_never_falls_back_to_target(

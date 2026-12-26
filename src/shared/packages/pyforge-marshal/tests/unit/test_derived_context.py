@@ -1,10 +1,8 @@
 """Story 28.8 (SPEC-marshal-token-economy CAP-5) -- the pure half of the
 ``derived-context`` layer.
 
-Marshal Story 139.13 (MARSHL-CAP-178 as amended 2026-12-06): v7's build compiles no epic-context
-distill and keeps no continuity extract, so the layer declares nothing. The declaration over a listing of the v6
-``planning-artifacts/`` folder, its source vocabulary and the freshness mapping went with it, and so did their
-tests (twenty-one ids). What stays is pinned here: the layer's name and reads, the mode ``refresh`` reports, the
+Marshal Story 139.13 (MARSHL-CAP-178 as amended 2026-12-06): the build compiles no epic-context
+distill and keeps no continuity extract, so the layer declares nothing. Pinned here: the layer's name and reads, the mode ``refresh`` reports, the
 manifest shape the bundle hashes, the scribe grammar's argv and report parser, and the two Tier-3 paths doctor's
 Tier-3 table cites.
 """
@@ -27,21 +25,6 @@ def test_layer_name_is_a_member_of_the_closed_context_vocabulary():
 
 def test_the_mode_refresh_reports_is_none_declared():
     assert getattr(derived, "MODE_NONE_DECLARED", None) == "none-declared"
-
-
-def test_the_module_declares_nothing_from_the_v6_planning_folder():
-    """No reader of ``planning-artifacts/`` is left to declare a distill's sources from."""
-    gone = (
-        "planning_artifacts_relpath",
-        "planning_specs_relpath",
-        "declare_derived_context",
-        "select_sources",
-        "EPIC_CONTEXT_SOURCE_PATTERNS",
-        "continuity_source_pattern",
-        "resolve_freshness",
-    )
-    assert [name for name in gone if hasattr(derived, name)] == []
-    assert [name for name in gone if name in derived.__all__] == []
 
 
 class TestTier3Paths:

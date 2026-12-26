@@ -115,7 +115,7 @@ def test_a_plan_s_name_changes_nothing_before_a_launch() -> None:
         assert named == prelaunch.spec_binding_findings(text, _POLICY) != ()
 
 
-# --- find_ticket_prose_park (steward Story 165.9 moved these off the v6 variant) ---------------
+# --- find_ticket_prose_park ---------------------------------------------------
 
 _STEWARD_BLOCK = (
     "### Story 44.4: Fold the packages\n\n"
@@ -337,35 +337,6 @@ Epic 45 preamble that also says parked.
 
 Nothing here.
 """
-
-
-def test_blocks_split_on_story_headings_and_carry_the_heading_line() -> None:
-    blocks = prelaunch.story_epics_blocks(_EPICS)
-    assert set(blocks) == {normalize("44.3"), normalize("44.4"), normalize("45.1")}
-    assert blocks[normalize("44.3")].startswith("### Story 44.3: Kernel")
-    assert "44.4" not in blocks[normalize("44.3")]
-
-
-def test_the_last_story_of_an_epic_stops_at_the_next_epic_heading() -> None:
-    blocks = prelaunch.story_epics_blocks(_EPICS)
-    assert "do **not** dispatch" in blocks[normalize("44.4")]
-    assert "Epic 45 preamble" not in blocks[normalize("44.4")]
-    assert (
-        prelaunch.find_ticket_prose_park(
-            story="45-1-x", station_skips={}, entry_text=blocks[normalize("45.1")], story_file_text=None
-        )
-        is None
-    )
-    assert (
-        prelaunch.find_ticket_prose_park(
-            story="44-3-x", station_skips={}, entry_text=blocks[normalize("44.3")], story_file_text=None
-        )
-        is None
-    )
-
-
-def test_a_document_with_no_story_headings_has_no_blocks() -> None:
-    assert prelaunch.story_epics_blocks("# Title\n\nJust prose.\n") == {}
 
 
 # --- inert_override_keys -------------------------------------------------------

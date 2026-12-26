@@ -88,7 +88,7 @@ def test_happy_path_emits_one_record_never_a_recipe_or_pr(seed_catalog):
     assert record["health_screen"] == {"verdict": "pass", **_EVIDENCE}
     assert record["provenance"]["kind"] == "unavailable"  # MemoryDataset -> unavailable
     assert isinstance(record["handed_off_at"], int)
-    # Never a recipe, never a PR (SPEC.md CAP-5's own non-goal) — the record carries
+    # Never a recipe, never a PR (ATLAS-CAP-57's own non-goal) — the record carries
     # no such keys at all.
     assert "recipe" not in record
     assert "pr_url" not in record

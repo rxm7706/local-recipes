@@ -196,14 +196,13 @@ def test_catalog_pages_scan_tracked_files(client: Client) -> None:
     assert "pyforge-steward" in body or "pyforge" in body
     specs = client.get("/console/specs/")
     assert specs.status_code == HTTPStatus.OK
-    assert "<li>spec-one-chain-per-station</li>" in specs.content.decode()
+    assert "<li>initiative-pyforge-guild</li>" in specs.content.decode()
     assert client.get("/console/story-specs/").status_code == HTTPStatus.OK
     assert client.get("/console/guild/").status_code == HTTPStatus.OK
     assert client.get("/console/backlog/").status_code == HTTPStatus.OK
     assert client.get("/console/open-work/").status_code == HTTPStatus.OK
     archived = client.get("/console/archived/")
     assert archived.status_code == HTTPStatus.OK
-    assert "<li>deckcraft</li>" in archived.content.decode()
     programs = client.get("/console/programs/")
     assert programs.status_code == HTTPStatus.OK
     assert "pyforge-steward" in programs.content.decode()
@@ -233,30 +232,22 @@ def _write(path: Path, text: str = "") -> Path:
 
 
 def _initiative(root: Path, name: str) -> Path:
-    """An initiative's folder in the BMAD v7 program store under ``root``."""
+    """An initiative's folder in the program store under ``root``."""
     tickets = root / "_bmad-output" / "program-pyforge" / "tickets"
     return tickets / f"initiative-pyforge-{name}"
 
 
-def _archived_spec(root: Path, initiative: str, name: str) -> Path:
-    """A Spec the fold archived in an initiative, with its ``SPEC.md``."""
-    folder = _initiative(root, initiative) / "archive-v6" / "specs" / name
-    return _write(folder / "SPEC.md")
-
-
-def test_catalog_specs_lists_the_specs_folded_into_each_initiative(
-    tmp_path: Path,
-) -> None:
+def test_catalog_specs_lists_the_ticket_of_each_initiative(tmp_path: Path) -> None:
     """Story 165.11: the Specs home reads the initiatives, the guild's among them."""
-    _archived_spec(tmp_path, "doctor", "spec-pyforge-doctor")
-    _archived_spec(tmp_path, "guild", "spec-coverage-gate")
-    (_initiative(tmp_path, "doctor") / "archive-v6" / "specs" / "spec-empty").mkdir()
-    _write(_initiative(tmp_path, "doctor") / "archive-v6" / "specs" / "spec-77-1.md")
+    for name in ("doctor", "guild"):
+        folder = _initiative(tmp_path, name)
+        _write(folder / f"{folder.name}.md")
+    _write(_initiative(tmp_path, "atlas") / "README.md")
     _write(_initiative(tmp_path, "doctor") / "pyforge-doctor" / "contract.md")
     _write(tmp_path / "docs" / "specs" / "flyte-conda-forge.md")
     assert catalog_entries("specs", tmp_path) == [
-        "spec-coverage-gate",
-        "spec-pyforge-doctor",
+        "initiative-pyforge-doctor",
+        "initiative-pyforge-guild",
     ]
 
 
@@ -290,31 +281,18 @@ def test_catalog_backlog_lists_each_initiative_with_a_deferral_ledger(
     )
 
 
-def test_catalog_archived_unions_archive_home_and_marked_dreams(
-    tmp_path: Path,
-) -> None:
+def test_catalog_archived_lists_the_marked_dreams(tmp_path: Path) -> None:
     dreams = tmp_path / "docs" / "dreams"
-    _write(tmp_path / "archive" / "docs" / "dreams" / "deckcraft.md", "# Deck\n")
     _write(dreams / "live-dream.md", "---\nstatus: dreamt\n---\n# Live\n")
     _write(dreams / "old-dream.md", "---\nstatus: archived\n---\n# Old\n")
     commented = "---\ntitle: T\nstatus: 'archived'   # 2026-09-16 folded\n---\n"
     _write(dreams / "commented-dream.md", commented)
-    assert catalog_entries("archived", tmp_path) == [
-        "commented-dream",
-        "deckcraft",
-        "old-dream",
-    ]
+    assert catalog_entries("archived", tmp_path) == ["commented-dream", "old-dream"]
     assert catalog_entries("dreams", tmp_path) == [
         "commented-dream",
         "live-dream",
         "old-dream",
     ]
-
-
-def test_catalog_archived_lists_a_slug_in_both_places_once(tmp_path: Path) -> None:
-    _write(tmp_path / "archive" / "docs" / "dreams" / "twin.md")
-    _write(tmp_path / "docs" / "dreams" / "twin.md", "---\nstatus: archived\n---\n")
-    assert catalog_entries("archived", tmp_path) == ["twin"]
 
 
 def test_catalog_archived_ignores_malformed_frontmatter(tmp_path: Path) -> None:

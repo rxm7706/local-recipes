@@ -1,7 +1,7 @@
 """Story 123.1 (STEWRD-CAP-181, FR-55): every capability names its source modules and the tests that
 prove it, and every test names a capability.
 
-The map is ``spec-pyforge-steward/oracle-map.md`` beside the archived ``SPEC.md``: one table row per capability or
+The map is ``oracle-map.md``, a companion of steward's initiative ticket: one table row per capability or
 contiguous range (``STEWRD-CAP-9..STEWRD-CAP-13``), naming the steward source modules that realize it, where its proof
 runs and the test files or globs that prove it, a second table for the capabilities of other Specs this package realizes, and an *Unmapped* table
 for a test module no capability claims. This module holds the map total and true to the tree, and fails, naming the
@@ -40,10 +40,9 @@ from pyforge.core import planning_store
 
 pytestmark = pytest.mark.live_tree
 
-# Story 165.5: the steward Spec's companions sit where the fold (Story 164.4) left them, in the initiative's
-# ``pyforge-steward/`` folder; its ``SPEC.md`` is archived there byte for byte. Steward Story 165.9: the capabilities
-# steward defines are the requirement lines of the initiative ticket (``STEWARD_TICKET``), as in
-# ``test_cap_citations.py``, so a capability added after the move is read here too.
+# Story 165.5: the steward Spec's companions sit in the initiative's ``pyforge-steward/`` folder. Steward Story 165.9: the
+# capabilities steward defines are the requirement lines of the initiative ticket (``STEWARD_TICKET``), as in
+# ``test_cap_citations.py``.
 _STEWARD_INITIATIVE = planning_store.initiative_dir(Path(), "steward").as_posix()
 STEWARD_SPEC_DIR = f"{_STEWARD_INITIATIVE}/pyforge-steward"
 STEWARD_TICKET = f"{_STEWARD_INITIATIVE}/{Path(_STEWARD_INITIATIVE).name}.md"
@@ -77,13 +76,13 @@ _GLOB_CHARS = frozenset("*?[")
 # --------------------------------------------------------------------------- where things are
 
 
-#: The fold's capability id map: each prefix with the Spec it names (Story 164.4).
+#: The capability id map: each prefix with the Spec it names.
 ID_MAP = "docs/foundry/capability-id-map.yaml"
 _PREFIXED_ID = re.compile(r"(?:(spec-[a-z0-9-]+):)?([A-Z]+)-CAP-(\d+)(?!\d)")
 
 
 def _unprefixed(text: str) -> str:
-    """Companion text with the fold's prefixed ids read back as the ids the code cites until Story 165.13: steward's
+    """Companion text with its prefixed ids read back as unprefixed ones: steward's
     ``STEWRD-CAP-n`` as ``CAP-n``, another Spec's ``spec-x:PREFIX-CAP-n`` or bare ``PREFIX-CAP-n`` as
     ``spec-x:CAP-n`` (Story 165.5)."""
     import yaml

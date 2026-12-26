@@ -3,10 +3,9 @@ states: a change under the frozen paths of a capability the ledger marks
 ``rebuilding`` is a named FAIL (``DOCTOR-CAP-94``, Story 56.1;
 first built by Story 20.3).
 
-**The rule.** ``fnd:AD-22`` (the steward spine,
-``_bmad-output/projects/pyforge-steward/planning-artifacts/architecture/
-architecture-pyforge-steward-2026-07-25/ARCHITECTURE-SPINE.md``, as steward
-Story 120.3 amends it): each capability row carries its own ``state`` and its
+**The rule.** ``fnd:AD-22`` (the steward spine, the
+``architecture-pyforge-steward-2026-07-25`` companion of steward's initiative
+ticket): each capability row carries its own ``state`` and its
 ``frozen_paths``; a capability entering ``rebuilding`` freezes its
 ``frozen_paths`` in ``local-recipes`` at once, and the freeze is this source's
 to judge, keyed by ledger state, never by the root-of-record flag.

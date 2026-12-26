@@ -2,8 +2,7 @@
 AD-4/AD-9/AD-34) -- ``MultiplexerObserver``.
 
 ``pane_content``/``send_text`` monkeypatch ``subprocess.run`` directly (the
-SAME technique ``test_harness_bmadloop_spin.py`` uses for ``spin``/
-``attach``/``run_foreground``) rather than requiring a real ``tmux`` binary
+SAME technique ``test_harness_bmadloop_launch.py`` uses for ``attach``) rather than requiring a real ``tmux`` binary
 on the test host -- this package's own pixi environment does not provision
 one, unlike the sibling ``local-recipes`` environment. ``mtime`` is
 exercised against a real ``tmp_path`` file -- no adapter or binary

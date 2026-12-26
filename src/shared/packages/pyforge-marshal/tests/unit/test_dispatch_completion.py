@@ -557,7 +557,7 @@ def test_merge_subject_ref_reads_nothing_for_a_follow_up_whose_intent_recorded_n
     assert merge_subject_ref("refs/remotes/origin/main", followup_review=FollowupReview(dw_id="DW-FRR-51-2")) is None
 
 
-_SPEC_REL = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-51-2-x.md"
+_SPEC_REL = "_bmad-output/projects/pyforge-marshal/specs/spec-51-2-x.md"
 
 
 def test_narration_spec_path_keeps_the_path_for_a_normal_run_and_drops_it_for_a_follow_up() -> None:

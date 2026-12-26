@@ -3,9 +3,6 @@
 One test per mapped family plus the unmapped fallback -- the I/O matrix's
 dispatch rows exercise the same map through ``cli.dispatch``
 (``test_cli_dispatch.py``); this file asserts the projection in isolation.
-The transport branch and the seed/pull/export conflict errors (exit codes 4
-and 3) retired with the Claude Design bridge (HERALD-CAP-4;
-herald Story 67.3).
 """
 
 from __future__ import annotations

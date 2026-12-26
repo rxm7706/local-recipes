@@ -3,7 +3,7 @@
 Every skill is a real folder under ``.agents/skills/``; ``.claude/skills/`` and ``.devin/skills/`` hold only relative
 links to it (steward Story 164.9, operator ruling 2026-12-07 (bd): 'One real tree for everything'). Git matches no path
 below a link, and ``Path.rglob``, ``os.walk`` and a ``**`` glob do not enter one, so a reader names the real folder.
-``tests/meta/test_no_reader_reaches_a_skill_through_a_harness_folder.py`` holds that no reader of Doctor's spells a harness
+``tests/meta/test_doctor_spells_no_path_another_module_owns.py`` holds that no reader of Doctor's spells a harness
 folder.
 """
 
