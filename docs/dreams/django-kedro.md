@@ -384,6 +384,17 @@ names under which the packages are imported, and a shorter form of the name for 
 68. **The name in a title and on a page.** "PyForge Pipeline Workbench (Recommended)". The package stays
     lowercase with hyphens.
 
+69. **Every release is planned now.** On 2026-12-25 the operator was asked how far "all planning complete"
+    should reach, of three offered: "Run ready", "Whole first release" and "Every PRD epic". The operator
+    answered: "All of it - I want to reach a point where the entire product and all releases and planning
+    complete - we can always edit and enhance as we progress and check / refine with every release - e.g revisit
+    at run ready". So every epic of the PRD is cut into Stories now, and each release's epics and Stories are
+    revisited before any of it is built. The lead session reads this as changing ruling 25's "Sofia slices Run
+    first", and the rule drawn from it that a stage is sliced when the one before it is in use. The order of the
+    stages stands. What "planning complete" holds is the lead session's reading: for every epic its requirement
+    lines, its Stories with their checks, and its open questions, each with who answers and when. The sketches
+    are still redrawn epic by epic (ruling 46), and the test design is looked at again with each release.
+
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
 the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
