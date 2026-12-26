@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-71", "STEWRD-CAP-72"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-the-translator-wraps-a-factory-tool-over-stdio-and-never-claims-to-be-the-crc-fix"
+ledger_key = "38-1-the-translator-wraps-a-factory-tool-over-stdio-and-never-claims-to-be-the-crc-fix"

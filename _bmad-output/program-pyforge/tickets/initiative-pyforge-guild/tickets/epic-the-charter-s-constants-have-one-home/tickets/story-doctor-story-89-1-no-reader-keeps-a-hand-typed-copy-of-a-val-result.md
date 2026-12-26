@@ -14,6 +14,6 @@ No guild work was built for this entry: the guild initiative builds nothing itse
 - That Story's result file: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md` (its status reads `done`).
 - The work that enforces the rule: Each reader of a roster list takes it from `docs/governance/guild-roster.json` or from core's recorded copy, or keeps a copy that a test holds to the roster, and a test scans the tracked Python for any other literal equal to a roster list.
 
-## Covers (v7 ids)
+## Covers
 
 - GLDCHR-CAP-3: Every reader of a value the Charter fixes (stations, `guild` Dreams, Dream statuses, types) shall take it from `docs/governance/guild-roster.json`.

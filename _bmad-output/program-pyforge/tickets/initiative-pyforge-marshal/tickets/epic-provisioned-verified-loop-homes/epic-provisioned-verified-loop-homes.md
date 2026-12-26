@@ -34,7 +34,7 @@ Goal: the operator can stand up an isolated loop home for any project in one ide
 - MARSHL-REQ-83 (FR-54): Marshal shall show the operator the effective policy and where each value came from ← MARSHL-CAP-7
 - MARSHL-REQ-80 (FR-51): Marshal shall select a story's model tier from its declared difficulty, without a between-batch config edit ← MARSHL-CAP-7
 - MARSHL-REQ-1 (FR-1): Marshal shall create an isolated loop home for a project slug with one command ← MARSHL-CAP-1
-- MARSHL-REQ-2 (FR-2): Marshal shall give each loop home its own BMAD active-project marker and planning-artifact symlinks, independent of every other home ← MARSHL-CAP-1
+- MARSHL-REQ-2 (FR-2): Marshal shall give each loop home its own Tier-3 backlink and name its project per run with `BMAD_ACTIVE_PROJECT`, independent of every other home ← MARSHL-CAP-1
 - MARSHL-REQ-3 (FR-3): Marshal shall resolve a loop home's `implementation-artifacts` to the main checkout's canonical directory, so every consumer sees one Tier-3 store ← MARSHL-CAP-1
 - MARSHL-REQ-4 (FR-4): Marshal shall let the operator assert that two or more loop homes are isolated ← MARSHL-CAP-1
 - MARSHL-REQ-8 (FR-8): Marshal shall list all loop homes with each home's resolved active project ← MARSHL-CAP-1
@@ -57,4 +57,3 @@ Goal: the operator can stand up an isolated loop home for any project in one ide
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

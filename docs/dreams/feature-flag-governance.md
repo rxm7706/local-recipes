@@ -12,10 +12,11 @@ fold-exemption: governance   # a gate over every Smith's stories: Charter §5 as
 
 # Every capability ships behind a flag
 
-> **Seed Dream.** Triaged on 2026-09-28 from the intake
-> `archive/docs/intake/bmad_feature_flag_governance_prompt.md`, under four operator rulings made the
-> same day. The intake is a system prompt for BMAD's Architect, Builder and Test Architect (TEA). It
-> says every new capability must go behind a feature flag, with no exceptions, and it gives a spec
+> **Seed Dream.** Triaged on 2026-09-28 from an intake prompt on feature-flag governance, under
+> four operator rulings made the same day. The intake is a system prompt for BMAD's Architect,
+> Builder and Test Architect (TEA). It says
+
+> every new capability must go behind a feature flag, with no exceptions, and it gives a spec
 > section, an implementation rule and an ON/OFF test pattern for each role.
 
 ## The Dream
@@ -54,9 +55,8 @@ Measured on 2026-09-28 at `306d7563fd`.
   story-spec section is marshal's `gate.check_spec_binding` (MRS-GATE-010/011). It runs at verify
   time, after the session.
 - **No flag carries an owner, a story or a cleanup date, and nothing removes flags.**
-- **Most tracked story specs are features.** 125 declare `type: feature`, 12 `chore`, 4 `docs`
-  and 2 `fix`. The count comes from `grep -l '^type: <t>'` over
-  `_bmad-output/projects/*/planning-artifacts/specs/spec-[0-9]*.md`.
+- **Most tracked story specs are features.** 125 declare `type: feature`, 12 `chore`, 4 `docs` and 2 `fix`. The
+  count comes from the `type:` line of each story spec.
 
 ## Operator rulings (2026-09-28)
 
@@ -91,8 +91,9 @@ These parts do not transfer to this estate:
   `pyforge-testing-kit`, the seam every station already imports.
 - **"Default State in Production: FALSE".** This cannot be expressed until per-environment
   overlays exist.
-- **The `bmad-spec.md` file.** The contracts here are `SPEC.md` (five fields) and per-story specs.
-  The Pre-Build Gate becomes a story-spec block, and the CAP names the flag it realizes.
+- **Its one spec file for the whole project.** The contracts here are the initiative
+  ticket (five fields) and per-story specs. The Pre-Build Gate becomes a story-spec
+  block, and the CAP names the flag it realizes.
 
 ## What it looks like when real
 
@@ -114,7 +115,7 @@ These parts do not transfer to this estate:
   fixture.
 - The tree records each flag's owner, story and cleanup date in flagd `metadata`. Per-environment
   overlays make "off in production" a value. `.steward/flags.json` folds into the one tree.
-- `bmad-spec`, `bmad-build` and `bmad-tea` carry the mandate through `_bmad/custom/*.toml`, so every
+- `bmad-agent-po`, `bmad-agent-dev` and `bmad-tea` carry the mandate through `_bmad/custom/*.toml`, so every
   harness gets it and no installer-owned `SKILL.md` is edited.
 - A CLI verb behind an OFF flag keeps its station's frozen exit codes. A detector behind an OFF
   flag reports `skipped (flag off)` and never a pass.
@@ -128,7 +129,7 @@ These parts do not transfer to this estate:
   `pyforge.<station>` package, and its exemption list sits beside `guild-roster.json`.
 - **Frozen exit-code domains hold in both states.** Examples: atlas's `{0,1,2,130}` and each
   station's `verdict.py`.
-- **A flag-OFF check is never a silent green** ([[fidelity-enforcement]]).
+- **A flag-OFF check is never a silent green** (fidelity-enforcement).
 - **The exemption list is closed.** Adding a value is a governance act, not a code change.
 - **Isolation rules stand.** `src/platform/` never imports `pyforge.*`, and station code reads flags
   only through `pyforge.core` or `django_pyforge.flags`.
@@ -169,7 +170,7 @@ These parts do not transfer to this estate:
 - [[pyforge-marshal]]: `gate.check_spec_binding`, `pyforge-testing-kit`,
   `spec-pyforge-testing-charter`, and the `_bmad/custom/` overrides.
 - [[pyforge-doctor]]: the mechanism Smith.
-- [[fidelity-enforcement]]: a skipped check is not a pass.
+- fidelity-enforcement: a skipped check is not a pass.
 - The same-day seeds in [[pyforge-herald]], [[pyforge-steward]], [[pyforge-warden]],
   [[pyforge-atlas]] and [[pyforge-mason]] each carry a flag block from their first story.
 
@@ -237,7 +238,7 @@ These parts do not transfer to this estate:
 
 ## 2026-12-24 — The flag rule does not reach a Story built under BMAD v7
 
-The closure check of guild Epic 3 on 2026-12-24 found the rule inert for new work. The gate's scope test is true only when a story spec's `v6_type` or `type` reads `feature`. BMAD v7 writes no such value: a Story's `type` is `story`, `spike` or `bug`, and a build's result file carries no type. So every Story minted under v7 reads out of scope, the gate and marshal's dispatch refusal pass it, and the ten Stories minted on 2026-12-24 carry neither a `flag:` block nor a `flag-exempt:` value. A fresh run of the inventory also gives 110 runtime capabilities with no flag, where the checked-in reports say 102.
+The closure check of guild Epic 3 on 2026-12-24 found the rule inert for new work. The rule reads a plan of `type: feature`, and BMAD writes no such value: a Story's `type` is `story`, `spike` or `bug`, and a build's result file carries no type. So every Story minted under v7 reads out of scope, the gate and marshal's dispatch refusal pass it, and the ten Stories minted on 2026-12-24 carry neither a `flag:` block nor a `flag-exempt:` value. A fresh run of the inventory also gives 110 runtime capabilities with no flag, where the checked-in reports say 102.
 
 The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
 
@@ -251,7 +252,7 @@ The name and the meaning are the lead's: `no-new-user-surface`, for a Story that
 
 ## 2026-12-25 — A product that stands alone is switched by flags of its own
 
-The `django-kedro` product, a Spec unit of steward's initiative, is to be built in this repository, in one folder that can be moved and installed by itself (operator ruling 57 of `docs/dreams/django-kedro.md`). It imports nothing of the estate (ruling 31) and tests every capability with its flag on and off by a fixture of its own (ruling 54), so its flags stand in a definitions file of the product and not in the estate's one tree. The flag rule asks each of its Stories for a key of that tree, which would never stand there, or for one of six exemptions, and none of the six is true of a Story that adds what a person runs.
+The `pyforge-pipeline-workbench` product, a Spec unit of steward's initiative, is to be built in this repository, in one folder that can be moved and installed by itself (operator ruling 57 of `docs/dreams/pyforge-pipeline-workbench.md`). It imports nothing of the estate (ruling 31) and tests every capability with its flag on and off by a fixture of its own (ruling 54), so its flags stand in a definitions file of the product and not in the estate's one tree. The flag rule asks each of its Stories for a key of that tree, which would never stand there, or for one of six exemptions, and none of the six is true of a Story that adds what a person runs.
 
 The operator was asked on 2026-12-25 what such a Story carries, and of three choices answered "New value 'standalone-product'" (ruling 58 there). The closed list gains a seventh value, `standalone-product`: the Story builds a product that stands alone and is switched by a flag of its own.
 

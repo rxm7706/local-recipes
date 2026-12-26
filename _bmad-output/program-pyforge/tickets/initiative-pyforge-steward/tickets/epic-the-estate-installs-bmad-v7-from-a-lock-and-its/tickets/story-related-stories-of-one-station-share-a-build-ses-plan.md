@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md", "tests/scripts/test_bmad_v7_execution_branch_page.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - AGENTS.md
@@ -55,7 +54,7 @@ deferred:
       `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122` reads, under (m)'s label, "a Story built
       alone has its own worktree and one session, and a group of one station's related Stories has one worktree and
       one build session". The build session changed the line so that the page does not contradict itself, and it
-      quotes no ruling text. CAP-199 in steward's `SPEC.md` still gives (m) as each Story in its own worktree, built
+      quotes no ruling text. CAP-199 in steward's initiative ticket still gives (m) as each Story in its own worktree, built
       by one session, and gives the group to (ce). Closes when the (m) line says what (m) ruled, with a pointer to
       (ce) for the group, and the (ce) line alone carries the group clause.
     location: docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122
@@ -92,7 +91,7 @@ Ledger key: `164-15-related-stories-of-one-station-share-a-build-session-and-a-r
 
 **Never:**
 - Never change a script, a hook, a check, a roster row or a flag.
-- Never edit a `SPEC.md`, a memlog, a ledger, `epics.md`, a Dream, `docs/map.yaml`, `docs/MAP.md` or the spec-surface baseline: the lead session reconciles them.
+- Never edit an initiative ticket, a memlog, a ledger, `tickets.toml`, a Dream, `docs/map.yaml`, `docs/MAP.md` or the spec-surface baseline: the lead session reconciles them.
 - Never flip a `blocked` key; never write `done`.
 
 ## Acceptance Criteria
@@ -128,7 +127,7 @@ Built 2026-12-12 on the branch `v7-w2-s164-15`, cut from wave 2's branch at `77e
 - **Readings kept.** The page's freeze section and "Who writes `done`" are not amended: the lead session already writes `done` for a Story after that Story's separate review passes, so each Story of a group has its own `done`, and the freeze section's "a Story's branch" reads, for a group, as the branch of the group's worktree. The page's `verified:` date moves to 2026-12-12, since the page was read against the tree that day.
 - **Steward's suite.** On the commit the suites ran on (`9fe0365362`, the last commit before this paragraph), `pixi run --frozen -e pyforge-steward pyforge-steward-test` exited 0 (2736 passed and 4 skipped, then 33 passed) and `pyforge-steward-live-test` exited 0 (2137 passed and 4 skipped, then 74 passed), the same counts as the tree this Story started from. The eight skips are `test_cutover.py:293` (`bmad_loop` is not installed), `test_deferral_flatten.py:49` (the `bmad-creative-intelligence-suite` share is not installed), `test_deploy_nic_packs.py:543` and `:566` (a flag that is on, a kill switch that is off), `test_session.py:549` (the marshal CLI is not installed in this environment) and three at `test_lint_types_platform.py:59` (`ruff` is not on that environment's PATH; it runs in `steward-share-tree-test`, which exited 0). `skill-lock-check` and `lint-types` exited 0; ruff's format and check pass on the page's test.
 - **Other lanes.** `docs-currency-check` exited 2 on 11 failures and 1 warning, the same findings as the tree this Story started from, none about this page (the page's `verified:` is 2026-12-12). `pyforge-doctor-scripts-test`, the lane that holds the page's test, exited 1 on one failure, `test_governance_currency_check.py::test_main_exits_zero_on_live_tree`, which is the `governance-currency` lane red by design (four documents, none of them this page); the page's test passed in it. `pr-preflight` and `detectors-ci` are the lead session's.
-- **For the lead session to reconcile.** The page is on `spec-pyforge-doctor`'s surface (`scripts/.spec-surface-baseline.json`), so its change takes a `Surface reconcile` line on that Spec's memlog, a `git add` and a scoped stamp. The open rows `DW-steward-164-14` to `DW-steward-164-14-5` still describe the page and the test. Their `location:` lines were already off the line each row describes on the tree this Story started from (page:37 and test:506 were blank lines, test:337 a `]` line), and the edits of this Story moved the lines each row describes, so each row reads, as it stands and as it should read at `5d3e3a1544`: `DW-steward-164-14` (the paragraph holding "a Story's pull request merged into the branch") page:95, should be page:99; `DW-steward-164-14-2` (the "Before Story 164.3" bullet naming "the integration worktree's own isolated feed") page:52, should be page:56; `DW-steward-164-14-3` (step 2, "Cut its worktree"; its `git fetch origin <wave-branch>` line is page:41) page:37, should be page:38; `DW-steward-164-14-4` (`test_the_page_no_longer_states_a_pull_request_for_each_story`) test:506, should be test:579; `DW-steward-164-14-5` (`_PICKED_LABEL`, the first line of the quote guard; `def ruling_quotes` is test:414) test:337, should be test:410. Each line was read in the worktree at `5d3e3a1544` and each row's text was read in the deferred-work ledger. The Story's ledger row and its `**Status:**` line in `epics.md` move on the lead session's `done`, after the separate review passes.
+- **For the lead session to reconcile.** The page is on `spec-pyforge-doctor`'s surface (`scripts/.spec-surface-baseline.json`), so its change takes a `Surface reconcile` line on that Spec's memlog, a `git add` and a scoped stamp. The open rows `DW-steward-164-14` to `DW-steward-164-14-5` still describe the page and the test. Their `location:` lines were already off the line each row describes on the tree this Story started from (page:37 and test:506 were blank lines, test:337 a `]` line), and the edits of this Story moved the lines each row describes, so each row reads, as it stands and as it should read at `5d3e3a1544`: `DW-steward-164-14` (the paragraph holding "a Story's pull request merged into the branch") page:95, should be page:99; `DW-steward-164-14-2` (the "Before Story 164.3" bullet naming "the integration worktree's own isolated feed") page:52, should be page:56; `DW-steward-164-14-3` (step 2, "Cut its worktree"; its `git fetch origin <wave-branch>` line is page:41) page:37, should be page:38; `DW-steward-164-14-4` (`test_the_page_no_longer_states_a_pull_request_for_each_story`) test:506, should be test:579; `DW-steward-164-14-5` (`_PICKED_LABEL`, the first line of the quote guard; `def ruling_quotes` is test:414) test:337, should be test:410. Each line was read in the worktree at `5d3e3a1544` and each row's text was read in the deferred-work ledger. The Story's ledger row and its `**Status:**` line in `tickets.toml` move on the lead session's `done`, after the separate review passes.
 - **Sent back once, 2026-12-12.** The one full review (operator ruling (bx)) sent the Story back for one sentence of the bullet above: it gave the rows' lines as "37, 52 and 95 are now 39, 54 and 97, and 337 and 506 are now 401 and 570", and those numbers named two blank lines, two lines of other text and a `]` line. The sentence is corrected above; nothing else of this spec, the page or the test changes. A change to this spec alone runs no suite, and none was run for it.
 - **Reviews and `done`, 2026-12-12 (the lead session).** One full review and one re-review, both on Sonnet and in a
   session separate from the build session (operator rulings (bx) and (ce)). The full review, on `5d3e3a1544`, probed
@@ -145,7 +144,7 @@ Built 2026-12-12 on the branch `v7-w2-s164-15`, cut from wave 2's branch at `77e
   five rows of Story 164.14 to the lines the corrected sentence gives, and writes `done` here, in the wave's pull
   request, before it merges.
 
-## Criteria from v6 epics.md (Story 164.15)
+## Criteria (Story 164.15)
 
 As the operator who ruled that related Stories of one station share one build session and one separate review session,
 I want the execution branch's page to state the group, what it shares and what each of its Stories keeps,
@@ -160,6 +159,6 @@ So that every build session and every review session of the move follows the pro
 **And** the page quotes no ruling's text as the operator's words beyond the picked labels and (by)'s own words; no script, hook or check changes here; by ruling (p) the Story is done when both halves of steward's suite pass in `pyforge-steward` and the page's test passes, and it leaves no other lane red
 **Status:** done (minted released on 2026-12-12 by the lead session under operator ruling (cd), 'Pre-approve, keep final gate (Recommended)')
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-72` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 11932, the archived Story 164.15's `**FR/AD:**` field: spec-pyforge-steward CAP-199 (as amended 2026-12-12 for operator ruling (ce) of that day); FR-73; no AD moves
+The entry covers `STEWRD-REQ-72` (FR-73).

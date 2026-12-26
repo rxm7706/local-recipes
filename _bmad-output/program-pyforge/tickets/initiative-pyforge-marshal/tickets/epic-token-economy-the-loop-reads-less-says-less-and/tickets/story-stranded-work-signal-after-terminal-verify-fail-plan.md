@@ -10,8 +10,6 @@ followup_review_recommended: false
 difficulty: small
 baseline_revision: 20e88e8b0fd1ccd2cc38101691ac72aeb8df71cc
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-drain-self-resolution/SPEC.md
-  - docs/dreams/marshal-dependency-aware-dispatch.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
 warnings: []
 deferred: []
@@ -40,7 +38,6 @@ ATTENTION line — that was how 28.13 hid off `main`.
 
 ## Boundaries & Constraints
 
-**Never:** Treat overlay as the only stranded-work signal. `scripts/bmad-switch`.
 
 Ledger key: `28-23-stranded-work-signal-after-terminal-verify-fail`.
 
@@ -93,7 +90,7 @@ Verification performed:
 
 Residual risks: open-PR ATTENTION depends on `gh pr list` (same degrade pattern as existing open-PR probe); unpushed signal unknown when unpushed-work detector cannot run.
 
-## Criteria from v6 epics.md (Story 28.23)
+## Criteria (Story 28.23)
 
 As a marshal operator,
 I want dead+`failed` to look idle, and an unpushed dispatch branch or open unmerged PR to be named in ATTENTION,
@@ -105,6 +102,6 @@ So that fleet-picture STUCK is reserved for a live refuse and stranded work is v
 **And** the overlay half (`20e88e8b0f`) stays locked by test
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-140`. Restored: `MARSHL-CAP-140` from `archive-v6/epics.md` line 4785 (Story 28.23's `**FR/AD:**` line: `spec-marshal-drain-self-resolution CAP-6`).
+The entry covers `MARSHL-CAP-140`.

@@ -51,7 +51,7 @@ tie-break; ACs don't specify one). `run_streamed` never writes to Mason's own `s
 resolves `sys.stderr` at call time, not def time (so test-time monkeypatching applies). It is a
 list-argv, mandatory-timeout subprocess call (AD-2/AD-4) living in `cfe.py`.
 
-**Block If:** none identified -- epics.md's Story 1.10 AC, AD-13, and AD-25 fully specify this
+**Block If:** none identified -- tickets.toml's Story 1.10 AC, AD-13, and AD-25 fully specify this
 work.
 
 **Never:** Build Story 2.1's `CfeResult`, the CFE script-invocation adapter table, or a typed
@@ -675,7 +675,7 @@ turned valid UTF-8 JSON into replacement characters that still parsed as JSON.
 - `tests/unit/test_cli.py` -- the six-knob AC guard rewritten from a `--help` substring match into
   real flag → environment → default coverage; non-numeric flag-value regression cases.
 - `tests/unit/test_cfe.py` -- 7 new regression tests for the findings above.
-- `planning-artifacts/specs/spec-pyforge-mason/.memlog.md` + `scripts/.spec-surface-baseline.json`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md` + `scripts/.spec-surface-baseline.json`
   -- S-13.7 reconciliation for the governed files this pass changed.
 
 **Findings breakdown.** patch 10 (medium 4, low 6) -- all applied; defer 0 new (3 rejections were
@@ -703,7 +703,7 @@ re-mutated too: neither healed hole was reopened.
   descriptor and blocked reader -- are all unchanged and all still resolve into Story 2.1's
   `CfeResult`/error contract, which this story's frozen Never boundary excludes.
 
-## Criteria from v6 epics.md (Story 1.10)
+## Criteria (Story 1.10)
 
 As a **user running a multi-minute build**,
 I want **to see progress as it happens and to tune behaviour without a config file**,
@@ -740,6 +740,6 @@ So that **I am not staring at a silent terminal wondering whether Mason is alive
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-48` (FR-48) and `MASON-REQ-49` (FR-49).

@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: 'c592cb0794'
 final_revision: '49debfce5b'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: []
 ---
 
@@ -37,12 +36,6 @@ new atomic-write mechanics of its own, only the guard in front of the existing o
   itself (`fs` must not import `model` — see the import-direction bullet below). `frozen=True`
   plus a `tuple` field makes both attribute reassignment and pattern-list mutation raise, which is
   the AC's "immutable after construction (mutation attempt raises)".
-- Pattern matching uses `fnmatch.fnmatch` on the POSIX-form relative path, uniformly for every
-  pattern (no distinct `**`-vs-`*` handling): `fnmatch`'s `*` already matches across `/`, so
-  `**/planning-artifacts/**` and a plain `*` behave identically under it, and a single-star
-  pattern like `docs/dreams/*.md` over-matches into subdirectories rather than under-matching —
-  the safe direction for a guard whose entire purpose is refusing writes, never permitting one a
-  narrower matcher would have caught.
 - `write(path, data, *, repo_root, never_write)`, `replace_span(path, start, end, new_body, *,
   repo_root, never_write)`, and `remove(path, *, repo_root, never_write)` each resolve `path` via
   `path.resolve()` (non-strict, symlink-following, matching `ports/fs.py::resolve_path`'s own
@@ -96,7 +89,6 @@ here requires human input.
 |----------|--------------|---------------------------|----------------|
 | Plain write, no match | `write(repo/"README.md", b"hi", repo_root=repo, never_write=NeverWrite(()))` | file created with content `b"hi"` | No error |
 | Direct never-write hit | `write(repo/"docs/dreams/x.md", ..., never_write=NeverWrite(("docs/dreams/*.md",)))` | -- | `NeverWriteViolation` naming `docs/dreams/*.md` |
-| Symlink-indirect hit | `repo/"alias"` symlinks to `repo/"_bmad-output/planning-artifacts"`; `write(repo/"alias/x.md", ...)` against `never_write=NeverWrite(("**/planning-artifacts/**",))` | -- | `NeverWriteViolation` (proves resolution, not the raw path, drove the match) |
 | Interrupted write leaves original intact | `write_fn` raises mid-write (simulated) against an existing file | original file content unchanged, temp file removed | original exception propagates (from `atomic_write`) |
 | `replace_span` preserves prefix/suffix | file `b"AAAbodyBBB"`, `replace_span(path, 3, 7, b"NEW")` | file becomes `b"AAANEWBBB"`, bytes outside `[3,7)` byte-identical | No error |
 | `replace_span` guard fires before any read | target matches `never_write` | -- | `NeverWriteViolation`; file left completely untouched (never even read) |
@@ -314,12 +306,6 @@ here requires human input.
 
 ## Design Notes
 
-**Why `fnmatch`, not a hand-rolled `**`-aware matcher.** `pathlib.Path.match()` at this
-package's Python 3.12 floor does not support recursive `**` at all (that lands in 3.13's
-`full_match`). `fnmatch.fnmatch` already treats a run of `*` characters as "match anything
-including `/`" — which makes `**/planning-artifacts/**` and a single `*` behave identically under
-it, exactly the over-matching-is-safe direction a never-write guard wants, without adding a new
-dependency or a bespoke glob engine for a six-pattern list.
 
 **Why the guard resolves for matching but the I/O runs against the caller's original path.**
 Resolving `path` fully and then handing the RESOLVED path to `atomic_write_bytes`/`unlink` would
@@ -415,7 +401,7 @@ mode (an anchored pattern still cannot catch a repo-external path even with a NO
 module's own docstring and test suite rather than silently absent, so a future story choosing to
 harden any of them has the reasoning and a regression-test scaffold already in place.
 
-## Criteria from v6 epics.md (Story 7.3)
+## Criteria (Story 7.3)
 
 As the Genesis architecture,
 I want every byte written to a target repo to pass through one guarded primitive,
@@ -430,16 +416,3 @@ NFR-R4, P-01
 
 **Acceptance Criteria:**
 
-**Given** an orchestrator constructed with a frozen `NeverWrite` path set
-**When** any code calls `fs.write()`, `fs.replace_span()`, or `fs.remove()`
-**Then** the target path is resolved to an absolute, **symlink-resolved** form *before* any
-file handle is opened
-**And** a path matching the never-write set raises `NeverWriteViolation` (exit 4) with the
-matched rule in the message
-**And** the symlink case is explicitly covered: writing through
-`_bmad-output/planning-artifacts` (a symlink into `projects/<slug>/planning-artifacts`) is
-**blocked**, proving unresolved matching would have missed it
-**And** the `NeverWrite` set is immutable after construction (mutation attempt raises)
-**And** `fs` imports nothing from the package except `errors`
-**And** `fs.write()` is atomic (write-temp + rename) so an interrupted write cannot truncate
-an existing file

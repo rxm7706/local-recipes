@@ -28,7 +28,7 @@ What the work showed: the one entry covers one reader. Doctor Story 21.4 derived
 | `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py:57` (the file imports core's list at line 51) | none found |
 | `scripts/worktree_sweep.py:120` | none found |
 
-The one-time move tools `scripts/bmad_v7_fold.py`, `bmad_v7_convert.py` and `bmad_v7_verify.py` each hold one more. Core's copy is a recorded design (its docstring: in-process code has no path to the JSON file). I found no decision that accepts the others.
+Core's copy is a recorded design (its docstring: in-process code has no path to the JSON file). I found no decision that accepts the others.
 
 Two further gaps in the same place:
 

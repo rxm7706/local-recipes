@@ -11,7 +11,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -30,7 +29,7 @@ flag:
 
 **Problem:** an older version of a deck's poster, deck or exports exists only in git; GitHub shows it as raw text, and Pages serves the newest build only (its deploy artifacts expire after 14 days). The operator asked to view or download an older version, for example the genesis infographic.
 
-**Approach:** see Epic 69's Story 69.1 in `epics.md` for the Given/When/Then and the surface; spec-pyforge-herald HERALD-CAP-67 and PRD FR-16.7 for the contract. Behind `pyforge.herald.deck_history` (on in every environment from landing; cleanup by 2027-02-27).
+**Approach:** see Epic 69's Story 69.1 in `tickets.toml` for the Given/When/Then and the surface; spec-pyforge-herald HERALD-CAP-67 and PRD FR-16.7 for the contract. Behind `pyforge.herald.deck_history` (on in every environment from landing; cleanup by 2027-02-27).
 
 ## Boundaries & Constraints
 
@@ -54,7 +53,7 @@ flag:
 - 2026-11-29: done. An independent adversarial review of the follow-up branch read the diff against the Spec and found nothing in this story's code; the guard that stops `--follow` at the deck's own output (`same_output`) is the rule the Pages history now ports (Story 69.2).
 - 2026-11-29: the Verification names the test that runs `pyforge.herald.deck_history` in both states (`test_history.py`'s `flag_states` test, added at the close-out), as flag-gate-check asks of a done flagged story.
 
-## Criteria from v6 epics.md (Story 69.1)
+## Criteria (Story 69.1)
 
 As the operator,
 I want to list every version git holds of a deck's poster, deck, summary, Marp sources and exports, and to write one out,
@@ -63,13 +62,12 @@ So that I can view or download an older version without reading git's plumbing.
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-67 (minted 2026-11-29); FR-16.7 ← HERALD-CAP-67; no AD moves
 **Flag:** `pyforge.herald.deck_history` (global; on in every environment from landing; fallback: the verb refuses with exit 2 and the History pages are not built; cleanup by 2027-02-27)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/{history.py,cli.py}`, `src/shared/packages/pyforge-herald/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md`, the flag registration (`src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, the flag inventory)
-**Spec:** `planning-artifacts/specs/spec-69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs.md`
 **Given** a deck whose outputs changed over several commits, renames included
 **When** `herald deck history <slug> [--json]` runs, and `herald deck history <slug> --at <commit> --out <dir>` runs
 **Then** the listing names every commit that changed each tracked output with its date and subject, and the written files equal `git show <commit>:<path>` byte for byte
 **And** with the flag off the verb refuses with exit 2, and an unknown slug or commit is a usage error (exit 2)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-60` (FR-16.7). Restored on the evidence of `archive-v6/epics.md` line 3530, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-67 (minted 2026-11-29); FR-16.7 ← CAP-67; no AD moves
+The entry covers `HERALD-REQ-60` (FR-16.7).

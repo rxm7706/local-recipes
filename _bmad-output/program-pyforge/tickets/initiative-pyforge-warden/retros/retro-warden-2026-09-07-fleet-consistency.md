@@ -12,8 +12,7 @@ updated: "2026-09-07"
 
 **This is a cross-station retro, not an epic closeout.** The owning effort is marshal
 Epic 32 (`spec-fleet-consistency-standard`); this records what changed *inside
-pyforge-warden* and what its maintainer should know. The full effort retro lives at
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/retros/`.
+pyforge-warden* and what its maintainer should know.
 
 ## What changed here
 

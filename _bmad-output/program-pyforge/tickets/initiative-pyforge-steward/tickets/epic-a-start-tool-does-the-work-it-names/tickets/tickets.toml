@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 119.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["UNIFY-CAP-20"]
 after = ["21.6"]
 hitl = false
 risk = "low"
-v6_key = "119-1-a-worker-runs-a-station-verb-from-one-closed-table"
+ledger_key = "119-1-a-worker-runs-a-station-verb-from-one-closed-table"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["UNIFY-CAP-20"]
 after = ["119.1"]
 hitl = false
 risk = "low"
-v6_key = "119-2-five-read-faces-run-their-verb"
+ledger_key = "119-2-five-read-faces-run-their-verb"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["UNIFY-CAP-20"]
 after = ["119.1"]
 hitl = false
 risk = "low"
-v6_key = "119-3-start-build-builds-a-tracked-recipe-on-the-builds-pool"
+ledger_key = "119-3-start-build-builds-a-tracked-recipe-on-the-builds-pool"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["UNIFY-CAP-20"]
 after = ["119.1"]
 hitl = false
 risk = "low"
-v6_key = "119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on"
+ledger_key = "119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on"

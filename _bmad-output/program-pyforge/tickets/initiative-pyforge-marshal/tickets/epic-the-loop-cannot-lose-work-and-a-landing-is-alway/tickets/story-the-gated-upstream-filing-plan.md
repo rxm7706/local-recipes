@@ -39,7 +39,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Patch `bmad_loop`. Never implement 20.4–20.10. Never `scripts/bmad-switch`. Finalize marshal ledger only. Do not touch steward 16-2.
+**Never:** Patch `bmad_loop`. Never implement 20.4–20.10. Finalize marshal ledger only. Do not touch steward 16-2.
 
 </intent-contract>
 
@@ -100,7 +100,7 @@ Files changed:
 - `docs/dreams/bmad-loop-intent-gap-work-preservation.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json`
 
-## Criteria from v6 epics.md (Story 20.3)
+## Criteria (Story 20.3)
 
 **Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** FR-188, FR-189 (spec-bmad-loop-baseline-drift CAP-3; carries spec-bmad-loop-intent-gap-work-preservation's Story 10.1 evidence — the two loss modes share one report)
 **Surface:** both Dreams' Realization logs, Story 6.8's upstream contribution register
@@ -110,6 +110,6 @@ first — and either the coordinated issue is filed against `bmad-code-org/bmad-
 to both Dreams' Realization logs, registered in `upstream-register.json`) or a duplicate is found
 and linked instead; until the gates clear, the draft stays unfiled by design.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-52`, `MARSHL-REQ-38` (FR-188) and `MARSHL-REQ-39` (FR-189). Restored: `MARSHL-CAP-52` from `archive-v6/epics.md` line 3348 (Story 20.3's `**FR/AD:**` line: `spec-bmad-loop-baseline-drift CAP-3`); `MARSHL-REQ-38` from `archive-v6/epics.md` line 3348 (Story 20.3's `**FR/AD:**` line: `FR-188`); `MARSHL-REQ-39` from `archive-v6/epics.md` line 3348 (Story 20.3's `**FR/AD:**` line: `FR-189`).
+The entry covers `MARSHL-CAP-52`, `MARSHL-REQ-38` (FR-188) and `MARSHL-REQ-39` (FR-189).

@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-warden/tests/meta/test_verdict_reads_the_exit_declaration.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-warden.md
   - docs/reference/judgement-vocabulary.md
@@ -89,7 +88,7 @@ Ledger key: `30-1-warden-s-verdict-takes-its-exit-codes-from-the-declaration`.
 - 2026-11-25: before and after: the seven rungs (error 2, policy-violation 1, indeterminate 1, warn, bypassed, clean and not-applicable 0), warn-as-error 1, the allow-empty downgrade 0 (still only for the empty-extraction driver) and SIGINT 130, equal. AC1 exit 0 (410 passed in the verdict, exit and contract selection), AC2 exit 1 (no line matches).
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff, every Acceptance Criterion run and read from its exit code), its findings applied; the full local `pr-preflight` gates the PR that lands it (branch `exit-code-vocabulary-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 30.1)
+## Criteria (Story 30.1)
 
 As a maintainer of warden's exit projection,
 I want `pyforge.warden.verdict` to take each rung's exit code, the warn-as-error code and `130` from the `warden` domain of `pyforge.core.exit_domains`,
@@ -98,7 +97,6 @@ So that warden's numbers are declared once, beside the doctor domain that narrow
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-184 (each verdict module reads the declaration; no text change) and spec-pyforge-warden's verdict lattice (verdict.py stays its sole owner; no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: constants read numbers a declaration now holds)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py`, `src/shared/packages/pyforge-warden/tests/meta/test_verdict_reads_the_exit_declaration.py`
-**Spec:** `planning-artifacts/specs/spec-30-1-warden-s-verdict-takes-its-exit-codes-from-the-declaration.md`
 **Given** warden's `verdict.py` spells its exit numbers
 **When** it takes them from the `warden` domain of `pyforge.core.exit_domains`
 **Then** `exit_code_for` returns the same code for every input it returned before, including `--warn-is-error` and `--allow-empty`, and a meta-test fails when warden's lattice domain differs from its declared domain

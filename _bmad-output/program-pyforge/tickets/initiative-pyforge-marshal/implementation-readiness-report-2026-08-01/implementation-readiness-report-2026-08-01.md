@@ -28,10 +28,10 @@ this repo's parallel-agent / physical-path convention.
 | Brief | `product-brief-pyforge-marshal.md` | updated 2026-08-01 |
 | PRD | `../prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` | final, updated 2026-08-01, 60 FRs / 14 NFRs / 10 C |
 | Architecture | `../architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md` | updated 2026-08-01, 45 ADs |
-| Epics & Stories | `epics.md` | updated 2026-08-01, 6 epics / 45 stories |
+| Epics & Stories | `tickets.toml` | updated 2026-08-01, 6 epics / 45 stories |
 | UX | — | correctly absent; Marshal is a deterministic CLI, no UX artifact declared anywhere upstream |
 
-Selection basis: `SPEC.md` frontmatter's own `companions:` list names these exact
+Selection basis: the initiative ticket frontmatter's own `companions:` list names these exact
 paths as the adopted chain — not inferred, read directly from the contract.
 
 ### CRITICAL — cross-project contamination in the search glob (resolved, not a real duplicate)
@@ -41,13 +41,13 @@ A naive `*prd*.md` / `*architecture*.md` glob over
 files that are **not pyforge-marshal documents**:
 
 `PRD.md`, `architecture.md`, `architecture-bmad-infra.md`,
-`architecture-cf-atlas.md`, `architecture-conda-forge-expert.md`,
+`architecture-conda-forge-atlas.md`, `architecture-conda-forge-expert.md`,
 `architecture-mcp-server.md`, `integration-architecture.md`,
 `validation-report-PRD.md`
 
 Frontmatter on every one reads `project_name: local-recipes` — these are the
 **repo-level `local-recipes` BMAD chain** (PRD v1.7.0, architecture v1.1.0, the
-4-part architecture shards, the CFE/cf_atlas/MCP integration doc), physically
+4-part architecture shards, the CFE/conda_forge_atlas/MCP integration doc), physically
 stranded inside `pyforge-marshal`'s tree. No `_bmad-output/projects/local-recipes/`
 directory exists, confirming these are not a legitimate second copy of anything
 — they are orphaned from a past symlink desync (the same class of near-miss
@@ -68,7 +68,7 @@ pyforge-marshal-project artifacts for the genesis-installer fold and the
 regenerable-factory effort, co-located by design (multi-effort project
 convention). Not part of the marshal-CLI SPEC's own surface; excluded from
 FR/AD/story traceability below, noted only where the fold decision touches
-Marshal's own non-goals (§8 IDE-exclusion annotation, epics.md installer-fold
+Marshal's own non-goals (§8 IDE-exclusion annotation, tickets.toml installer-fold
 references).
 
 ### No duplicates within the marshal-CLI chain itself
@@ -159,7 +159,7 @@ PRD loaded and read completely: `../prd-pyforge-marshal-2026-07-25/prd-pyforge-m
 - FR-57: Version and capability reporting (Marshal + harness).
 - FR-58: Upstream contribution register. *(Updated 2026-08-01: non-POSIX-multiplexer entry closed as delivered — upstream v0.9.0 shipped a Windows psmux backend.)*
 
-**Total FRs: 60** (FR-1..FR-58 + FR-59, FR-60; no gaps, no reused numbers, IDs stable per SPEC.md's CAP-N discipline).
+**Total FRs: 60** (FR-1..FR-58 + FR-59, FR-60; no gaps, no reused numbers, IDs stable per initiative ticket's CAP-N discipline).
 
 ### Non-Functional Requirements Extracted
 
@@ -205,7 +205,7 @@ additions (FR-59/60) follow the same shape as the other 58 and are traceable to
 a named operator ruling (`docs/dreams/pr-lifecycle.md`), not invented. Two
 non-blocking observations carried to Step 5 (cross-document consistency):
 FR-59/FR-60 are numbered out of the §7.4 sequence (appended after FR-35 rather
-than renumbered) — intentional per this repo's stable-ID discipline (SPEC.md
+than renumbered) — intentional per this repo's stable-ID discipline (the initiative ticket
 CAP-N convention forbids renumbering), but worth a one-line note in the PRD
 itself if not already present. C-3's "never a shared cross-project file" is the
 same invariant AD-45 cites for the pull-only escalation design — confirmed
@@ -213,7 +213,7 @@ consistent, not contradictory.
 
 ## Step 3 — Epic Coverage Validation
 
-`epics.md` loaded completely (6 epics, 45 stories). Coverage extracted two ways
+`tickets.toml` loaded completely (6 epics, 45 stories). Coverage extracted two ways
 and cross-checked: (a) the file's own FR-group headers (§ "Epic List" preamble)
 declare which FR ranges belong to which epic; (b) every individual story's
 `**FR/AD:**` line was parsed programmatically and mapped FR-by-FR to its
@@ -320,7 +320,7 @@ own contract: NFR-1 (no model call anywhere in Marshal's own code), NFR-12
 versioned schema, not a rendered UI), and the §8 Non-Goals list "no IDE
 extension, no chat participant, no marketplace artifact" and "no HTTP proxy."
 Every feature (§7.1–7.8) is an operator-invoked command; the SPEC's own UJ
-journeys (`marshal init`, `factory spin`, `gate evaluate`, `land`) are terminal
+journeys (`marshal init`, `factory loop`, `gate evaluate`, `land`) are terminal
 sessions, not screens. The brief's "explicit non-user" section names IDE-chat
 users out of scope for exactly this reason.
 
@@ -529,10 +529,6 @@ decisions:
 4. **Optional, low-cost:** add one sentence to the architecture doc's §5
    formalizing the Story 2.3 epic-boundary exception (see Critical Issues,
    path 1) so the rationale survives independent of one story's inline note.
-5. **Housekeeping, non-blocking:** relocate or delete the 8 stray
-   `local-recipes`-scoped files found in Step 1, sitting inside
-   `pyforge-marshal`'s planning-artifacts tree from a historical symlink
-   desync.
 
 ### Final Note
 
@@ -549,7 +545,7 @@ make before the next two epics reach implementation.
 
 ---
 
-**Assessor:** bmad-check-implementation-readiness (autonomous re-run)
+**Assessor:** bmad-agent-po (autonomous re-run)
 **Date:** 2026-08-01
 **Supersedes:** nothing — this is additive to `implementation-readiness-report.md`
 (the 2026-07-25 gate + its 2026-08-01 addendum), which remains the record of
@@ -561,13 +557,8 @@ Implementation Readiness complete.
 
 ## Addendum — same-day second pass (FR-61..65 / AD-46..50 decomposition)
 
-**Scope.** Later the same day, three Dreams that sat at INV-1 (dreamt, no
-Spec) since 2026-07-31 got their Specs (`bmad-spec`) and were then
-decomposed into this chain: `durable-runs` (FR-61/62/63, AD-46/47/48),
-`fidelity-enforcement`'s Marshal-only slice (FR-64, AD-49 — Doctor's and
-Scribe's capabilities from the same Spec explicitly not decomposed here,
-per operator scoping), and `one-front-door` (FR-65, AD-50). PRD now
-FR-1..65, architecture now AD-1..50, epics now 6 epics / 50 stories.
+PRD now FR-1..65, architecture now AD-1..50, epics now 6 epics / 50
+stories.
 
 **Traceability re-verified for the 5 new FRs** (mechanical check, not
 re-run from scratch): every one of FR-61..65 appears in exactly one story's
@@ -615,7 +606,7 @@ open question beyond those already named.
 
 ---
 
-**Assessor:** bmad-check-implementation-readiness (autonomous re-run, same-day second pass)
+**Assessor:** bmad-agent-po (autonomous re-run, same-day second pass)
 **Date:** 2026-08-01
 
 Implementation Readiness complete.

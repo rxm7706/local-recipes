@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-registry-orders-the-whole-pages-site-and-a-s/tickets/story-a-pages-deploy-more-than-a-day-behind-its-inputs-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
@@ -138,7 +137,7 @@ constant with its names corrected; fold `DW-doctor-48-2-1`'s clock-aware rule in
   dropped by herald Story 43.7; (c) the 24 h figure is the registry's `pages` row; (d) `git log --first-parent`;
   (e) open question 2 is answered; (f) the clock-aware rule. Memlog line 788 already records the subject move and the
   `docsite` drop as events; the per-finding events are at lines 879 (DOC-M-Z4), 883 (DOC-M-D2), 892 (DOC-M-C5) and
-  896 (DOC-D-C2). `SPEC.md` is not hand-edited.
+  896 (DOC-D-C2). the initiative ticket is not hand-edited.
 - **AC10 — Surface reconciled.** Each governed path this story changes is named in a reconcile event on every Spec
   `spec-surface-check` names for it (`spec-pyforge-doctor`; `spec-pyforge-core`, which co-governs station `src/`),
   then stamped scoped, one `--spec` each, from a clean tree after `git add`.
@@ -155,7 +154,7 @@ constant with its names corrected; fold `DW-doctor-48-2-1`'s clock-aware rule in
 - Never read `docs/governance/ci-surfaces.yaml` at runtime or in a test: Doctor is not a second reader of steward's
   registry (operator ruling 2026-11-01).
 - Never edit `.github/workflows/pages.yml` to make the pin pass; a filter change is steward's, and the pin follows it.
-- Never hand-edit `SPEC.md`; never stamp a Spec this story's diff does not touch.
+- Never hand-edit the initiative ticket; never stamp a Spec this story's diff does not touch.
 
 ## I/O & Edge-Case Matrix
 
@@ -182,7 +181,7 @@ constant with its names corrected; fold `DW-doctor-48-2-1`'s clock-aware rule in
 ## Binding
 
 - Parent capability: `spec-pyforge-doctor` DOCTOR-CAP-91 (Story 48.2, the pages-liveness source and its `fleet-picture`
-  probe). No CAP is minted, and `SPEC.md` changes only through the DOC-CL-1 re-derive.
+  probe). No CAP is minted, and the initiative ticket changes only through the DOC-CL-1 re-derive.
 
 Parent: spec-pyforge-doctor DOCTOR-CAP-91
 
@@ -415,18 +414,17 @@ and format on `models.py` (doctor `[tool.ruff]`) 0 / 0.
     (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`) carries none yet,
     and neither Spec is stamped. Also reserved: `detectors-ci` and the full `pr-preflight`.
 
-## Criteria from v6 epics.md (Story 48.3)
+## Criteria (Story 48.3)
 
 As the operator who trusts `fleet-picture` to name a Pages deploy that stalled,
 I want `pages-liveness` to judge the inputs `pages.yml` deploys on, pinned to that workflow by a test, and to judge the clock rather than wait for the next commit,
 So that a stalled marketplace-only deploy, or one that stalls within a day of the last good deploy, is named within a day, and the source's comments name files and a registry row that exist.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-91 (FR-24); a fix, no new CAP • closes `DW-doctor-48-2-1` (folded by the operator's ruling) • EGM audit 2026-11-01 findings DOC-M-Z4, DOC-M-D2, DOC-M-C5 and DOC-D-C2 (cluster DOC-CL-6; marshal Story 113.7; residue `planning-artifacts/research/egm-audit-2026-11-01.md`) • Dream 2026-11-01 (the EGM fleet audit) • operator ruling 2026-11-01: pin `PUBLISHED_INPUTS` to `.github/workflows/pages.yml` with named exclusions; keep `STALE_AFTER` a constant with its names corrected; fold DW-doctor-48-2-1's clock-aware rule into this story
+**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-91 (FR-24); a fix, no new CAP • closes `DW-doctor-48-2-1` (folded by the operator's ruling) • EGM audit 2026-11-01 findings DOC-M-Z4, DOC-M-D2, DOC-M-C5 and DOC-D-C2 (cluster DOC-CL-6; marshal Story 113.7; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/egm-audit-2026-11-01.md`) • Dream 2026-11-01 (the EGM fleet audit) • operator ruling 2026-11-01: pin `PUBLISHED_INPUTS` to `.github/workflows/pages.yml` with named exclusions; keep `STALE_AFTER` a constant with its names corrected; fold DW-doctor-48-2-1's clock-aware rule into this story
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/pages_liveness.py` (the published inputs, the stale rule and their comments), `src/shared/packages/pyforge-doctor/tests/unit/test_sources_pages_liveness.py`, `src/shared/packages/pyforge-doctor/tests/fixtures/pages_liveness/` (a clock in each fixture), `.github/workflows/pages.yml` (read as data, never edited), `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` (DW-doctor-48-2-1 closes)
-**Spec:** `planning-artifacts/specs/spec-48-3-pages-liveness-reads-its-published-inputs-from-pages-yml.md`
 **Given** `03a7aff5d9`, where `PUBLISHED_INPUTS` (`pages_liveness.py:48-59`) is a hand copy of ten inputs with no sync check while `pages.yml`'s `on.push.paths` (the `&pages_paths` anchor) lists sixteen, `docs/foundry/marketplace/**` among them; the comments above it cite the herald Dream's M1 list and a `dashboard.deploy` registry row that does not exist (the 24 h figure is the `pages` row's `stuck_rules.deploy_waiting_hours` in `docs/governance/ci-surfaces.yaml`); the test at `test_sources_pages_liveness.py:496-509` pins the literal tuple; and the rule (`pages_liveness.py:94-112`) judges the input commit against `last-modified` and never the clock (`DW-doctor-48-2-1`)
 **When** the source runs, or the pin test reads `.github/workflows/pages.yml` as data
 **Then** `PUBLISHED_INPUTS` equals the workflow's `on.push.paths`, each glob read without its trailing `/**`, less five named exclusions (`.github/workflows/pages.yml`, `scripts/pages_*.py`, steward's `pages.py` and `marketplace_pages.py`, herald's `pages_env.py`: they build or deploy the site and publish nothing), so it gains `docs/foundry/marketplace`, and a path added to or dropped from the filter fails the pin test by name; the site is stale only when `last-modified` is before the committer date of the latest first-parent input commit on `refs/remotes/origin/main` and the clock (an injectable `now`) is more than `STALE_AFTER` past that date, one `pages-liveness-stale` WARN naming the URL, both timestamps, the commit and how long the input has waited; otherwise the OK row, and every unreadable case stays one `pages-liveness-unavailable` WARN
-**And** the comments say the inputs come from `pages.yml` and the 24 h is the `pages` row's figure, which no code reads (`STALE_AFTER` stays a constant; no runtime or test read of the registry); every fixture carries its clock, with new ones for a deploy that stalled within a day of the last good one (named once the clock passes a day) and an input that landed fifteen minutes ago behind a two-day-old deploy (OK); `DW-doctor-48-2-1` closes citing this story; each of these fails a named test (mutation): the rule reverted to commit-against-header, a wait of exactly 24 hours reported stale, `docs/foundry/marketplace` dropped, an excluded path admitted; a decision line on the station Spec's memlog restates the capability text for the re-derive (subject steward, the pinned inputs less the exclusions, the `pages` row, `--first-parent`, open question 2 answered, the clock rule), and `SPEC.md` is not hand-edited
+**And** the comments say the inputs come from `pages.yml` and the 24 h is the `pages` row's figure, which no code reads (`STALE_AFTER` stays a constant; no runtime or test read of the registry); every fixture carries its clock, with new ones for a deploy that stalled within a day of the last good one (named once the clock passes a day) and an input that landed fifteen minutes ago behind a two-day-old deploy (OK); `DW-doctor-48-2-1` closes citing this story; each of these fails a named test (mutation): the rule reverted to commit-against-header, a wait of exactly 24 hours reported stale, `docs/foundry/marketplace` dropped, an excluded path admitted; a decision line on the station Spec's memlog restates the capability text for the re-derive (subject steward, the pinned inputs less the exclusions, the `pages` row, `--first-parent`, open question 2 answered, the clock rule), and the initiative ticket is not hand-edited
 **Status:** done

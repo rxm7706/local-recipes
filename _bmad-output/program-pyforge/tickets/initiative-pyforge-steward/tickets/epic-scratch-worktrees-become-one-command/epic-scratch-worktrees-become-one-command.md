@@ -19,7 +19,7 @@ authored 2026-08-14 from the best-evidenced dream of its batch — the hand-type
 scratch-worktree ritual observed a dozen-plus times in one session's landing passes).
 Deliberately deferred while the Epic 10-12 run was live (feed mutation under a live run is
 the stuck-baseline failure mode); decomposed at the run's stop. Quick-dev-sized by design —
-prefer `bmad-build` over a loop re-spin for these two stories if hand-picked.
+prefer `bmad-agent-dev` over a loop restart for these two stories if hand-picked.
 
 ## Outcome
 
@@ -48,4 +48,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).

@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: [".agents/skills/conda-forge-expert/scripts/", ".agents/skills/conda-forge-expert/install.py", ".agents/skills/conda-forge-expert/tests/", ".agents/skills/conda-forge-expert/config/failure-catalog.yaml", ".agents/skills/conda-forge-expert/CHANGELOG.md", ".agents/skills/conda-forge-expert/MANIFEST.yaml", ".agents/skills/conda-forge-expert/SKILL.md", ".agents/skills/conda-forge-expert/config/skill-config.yaml", ".claude/scripts/conda-forge-expert/", "scripts/sync_pypi_mappings.py", ".github/workflows/sync-pypi-mappings.yml", "scripts/failure_catalog_check.py", "tests/scripts/test_failure_catalog_check.py", "pixi.toml", "src/shared/packages/pyforge-atlas/conf/base/globals.yml", "docs/foundry/capability-ledger.yaml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-every-skill-is-a-real-folder-under-agents-skills-plan.md
@@ -166,7 +165,7 @@ Ledger key: `164-12-the-conda-forge-expert-skill-works-from-the-real-tree-with-o
 | `conda_forge_atlas.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.claude/data/conda-forge-expert` |
 | `cve_manager.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
 | `cve_watcher.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
-| `detail_cf_atlas.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
+| `detail_conda_forge_atlas.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
 | `env_inspect.py` | `_ATLAS_DB.parent` | `.claude/data/conda-forge-expert` | `.claude/data/conda-forge-expert` |
 | `export_purls.py` | `_get_data_dir()` | `.agents/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
 | `feedstock_context.py` | `_DATA_DIR` | `.claude/data/conda-forge-expert` | `.claude/data/conda-forge-expert` |
@@ -213,7 +212,7 @@ through .agents/skills/: .agents/data/conda-forge-expert: 29, .claude/data/conda
 
 **Never:**
 - Never run setup, the upgrade duty, `steward provision`, Skill Forge, `pr-preflight` or `detectors-ci`; never change `_bmad/`.
-- Never change a `SPEC.md`, a memlog, a ledger, `epics.md`, the spec-surface baseline, the roadmap, the docs map or a Dream; in `docs/foundry/capability-ledger.yaml` only the `cells:` line that names the skill's path.
+- Never change an initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, the roadmap, the docs map or a Dream; in `docs/foundry/capability-ledger.yaml` only the `cells:` line that names the skill's path.
 - Never change marshal's `dispatch_cfe_commit.py`, `scripts/harness_projection.py` or `scripts/docs_skills_catalog.py`, and no surface glob, filter or policy line keyed on `.claude/skills` (Story 164.11's).
 - Never build a recipe for upload, upload anything, or refresh the CVE database or the atlas by hand; never weaken or skip a conda-forge-expert test.
 
@@ -243,7 +242,7 @@ through .agents/skills/: .agents/data/conda-forge-expert: 29, .claude/data/conda
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-12-07 entries that record ruling (bd) and the rehearsal's one-tree report, and the 2026-12-11 entries on the waves.
 - Epic: Epic 164, wave 2 of the execution branch (`bmad-v7-wave-2-2026-12-12`); this Story's branch is `v7-w2-s164-12`, cut from the wave's branch at `57b8643cb3`.
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)': both halves of steward's suite and the skill's suite in `cfe`, with each other lane left red named beside the Story that repairs it.
-- Spec surface, ledger key, `epics.md` Status line and `done`: the lead session's, for the wave.
+- Spec surface, ledger key, `tickets.toml` Status line and `done`: the lead session's, for the wave.
 
 ## Verification
 
@@ -321,10 +320,6 @@ and three `test_lint_types_platform.py:59` (no ruff; they run in `steward-share-
 - `test_vendored_bot_schema_matches_upstream` (`test-skill`, `test-all`, network): upstream changed; deferred below.
 - mason's live half, `test_cfe_not_replaced_and_claude_agents_untouched`: names only `f1d5feaf4b` (Story 164.9's move);
   DW-steward-164-9-3, Story 164.11 and marshal Story 139.21. This Story's `retro(cfe):` commit passes it.
-- atlas's live half, `test_planning_record.py` (two tests): `_bmad/custom/bmad-cis-design-thinking.toml`, removed by
-  Story 164.2's cleanup; steward Story 165.6.
-- `scripts-lib-test`, `test_bmad_estate_check.py` and `test_docs_bmad_estate.py`: `_bmad/_config/manifest.yaml`, absent
-  at `57b8643cb3` (Story 164.2's cleanup); scribe Story 44.3.
 
 **Not verified.** No GitHub Actions run of the mapping sync (the stage step was run on a scratch repository); the sync
 script's network fetch; any MCP client against `.claude/tools/conda_forge_server.py` (its tests pass); a harness loading
@@ -361,7 +356,7 @@ branch as `d8185c1fa8`.
 - 2026-12-12: in-review. The build's Result filled with the start and final lanes; four findings outside the Surface deferred (the composite action's default, three task descriptions, the MCP server's scripts path, the vendored bot schema).
 - 2026-12-12: `done`: the separate review passed on `bd0c2d4aa7`; six `deferred:` entries added from it; written `done` by the lead session after the merge into the wave's branch (`d8185c1fa8`).
 
-## Criteria from v6 epics.md (Story 164.12)
+## Criteria (Story 164.12)
 
 As a maintainer of the recipe factory's skill,
 I want every conda-forge-expert script, wrapper, generator and task to resolve the same skill root and the same data directory after the move,
@@ -376,6 +371,6 @@ So that the atlas data, the mapping caches and the generated references are read
 **And** the change lands as `retro(cfe):` commits that move the skill's `CHANGELOG.md`; no recipe is built for upload, and nothing is uploaded; marshal's `dispatch_cfe_commit.py` is marshal's lane; `scripts/failure_catalog_check.py` is on mason's surface, so its change is recorded there as a surface reconcile; by ruling (p) the Story is done when both halves of steward's suite pass in `pyforge-steward` and the skill's suite passes in `cfe`, and its evidence names each other lane still red and the Story named to repair it
 **Status:** done (released by the operator on 2026-12-11; built and reviewed in separate sessions on 2026-12-12, and written `done` by the lead session in wave 2's pull request)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-64` (FR-65). Restored on the evidence of `archive-v6/epics.md` line 11887, the archived Story 164.12's `**FR/AD:**` field: spec-pyforge-steward CAP-191 (as amended 2026-12-07); FR-65; works with `spec-pyforge-mason` (whose surface holds the skill; a `Surface rec
+The entry covers `STEWRD-REQ-64` (FR-65).

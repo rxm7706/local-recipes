@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-REQ-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-1-notice-data-model-archive-storage"
+ledger_key = "10-1-notice-data-model-archive-storage"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-REQ-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-2-notice-authoring-workflow-cli"
+ledger_key = "10-2-notice-authoring-workflow-cli"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-REQ-18", "HERALD-REQ-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-3-notice-archive-redirects"
+ledger_key = "10-3-notice-archive-redirects"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["HERALD-REQ-21"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-4-notice-cli"
+ledger_key = "10-4-notice-cli"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-5-operations-web-tab"
+ledger_key = "10-5-operations-web-tab"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["HERALD-REQ-19"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-6-notice-lifecycle"
+ledger_key = "10-6-notice-lifecycle"

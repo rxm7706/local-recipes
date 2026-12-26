@@ -8,7 +8,6 @@ baseline_revision: 9d3ad9105b
 updated: '2026-08-26'
 baseline_commit: 9d3ad9105b
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-unifying-strategy.md
@@ -59,18 +58,17 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `337b4af89f` (2026-08-26, "Merge pull request #868 from rxm7706/steward/34-2-kedro-parquet-cache"). Ledger row `34-2-kedro-writes-the-parquet-cache: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-kedro-writes-the-parquet-cache-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-atlas/conf/base/catalog.yml`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/query_plane_cache/__init__.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/query_plane_cache/nodes.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/query_plane_cache/pipeline.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_cache.py`, `src/shared/packages/pyforge-atlas/tests/catalog/conftest.py`, `src/shared/packages/pyforge-atlas/tests/test_query_plane_parquet_cache.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `337b4af89f` (2026-08-26, "Merge pull
+request #868 from rxm7706/steward/34-2-kedro-parquet-cache"). Ledger row `34-2-kedro-writes-the-parquet-cache: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 34.2)
+## Criteria (Story 34.2)
 
 As an operator,
 I want a named Kedro pipeline to extract heavy tables to compressed Parquet,
@@ -81,6 +79,6 @@ So that dashboards and autonomous SQL hit the cache.
 **And** a scan of it does not use the OLTP writer role
 **And** refresh is not Airflow and not an `01_raw` folder tree
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 2331, the archived Story 34.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-19 / canopy:FR-47 • canopy:AD-22
+The entry covers `UNIFY-CAP-19`.

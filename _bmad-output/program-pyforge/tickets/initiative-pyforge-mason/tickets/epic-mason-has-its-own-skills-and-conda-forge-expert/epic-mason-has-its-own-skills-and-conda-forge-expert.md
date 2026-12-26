@@ -46,5 +46,4 @@ Minted 2026-09-28 from the station Dream's 2026-09-27 entry of the same name and
 
 ## Notes
 
-- Converted from v6 `## Epic 19` (ledger key `epic-19`: done).
 - Validated 2026-12-17 (the chain-currency sweep, arch -> epics) against the architecture of that day, which moves no AD: MASON-CAP-29 now names `.agents/skills/` for the station skill and for `conda-forge-expert` (the lead session's decision of 2026-12-12), and the PRD and architecture were restated where they named the old path. The requirement line of this epic holds as written. `tickets.py status` on `initiative-pyforge-mason` exits 0 (155 tickets, 149 done).

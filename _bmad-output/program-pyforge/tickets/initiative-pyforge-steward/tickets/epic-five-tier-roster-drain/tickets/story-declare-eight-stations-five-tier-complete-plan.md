@@ -8,7 +8,6 @@ baseline_revision: 9446d14bc2
 updated: '2026-08-26'
 baseline_commit: 9446d14bc2
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -47,18 +46,18 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `d7853d7983` (2026-08-26, "Merge pull request #874 from rxm7706/steward/37-1-five-tier-roster-drain"). Ledger row `37-1-declare-eight-stations-five-tier-complete: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-five-tier-roster-drain/tickets/story-declare-eight-stations-five-tier-complete-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/five_tier.py`, `src/shared/packages/pyforge-steward/tests/meta/test_five_tier_check.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `d7853d7983` (2026-08-26, "Merge pull
+request #874 from rxm7706/steward/37-1-five-tier-roster-drain"). Ledger row
+`37-1-declare-eight-stations-five-tier-complete: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As a platform operator,
 I want the five-tier check to treat the roster as complete,
@@ -69,6 +68,6 @@ So that a missing CLI, portal, service, skill, or persona fails CI.
 **And** mason's skill cell is `conda-forge-expert` (no `pyforge-mason/` skill)
 **And** `DECLARED_COMPLETE` is the full roster
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-15` and `UNIFY-CAP-16`. Restored on the evidence of `archive-v6/epics.md` line 2426, the archived Story 37.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-15, CAP-16 / canopy:FR-39 • canopy:AD-14
+The entry covers `UNIFY-CAP-15` and `UNIFY-CAP-16`.

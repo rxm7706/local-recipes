@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-1-the-emitter-mints-identity-at-defer-time"
+ledger_key = "7-1-the-emitter-mints-identity-at-defer-time"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["7.1"]
 hitl = false
 risk = "low"
-v6_key = "7-2-grandfather-the-470-at-a-dated-cut-off"
+ledger_key = "7-2-grandfather-the-470-at-a-dated-cut-off"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["7.2"]
 hitl = false
 risk = "low"
-v6_key = "7-3-the-detector-sees-anonymous-tier-3-entries"
+ledger_key = "7-3-the-detector-sees-anonymous-tier-3-entries"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = ["7.3"]
 hitl = false
 risk = "low"
-v6_key = "7-4-one-severity-both-sides"
+ledger_key = "7-4-one-severity-both-sides"

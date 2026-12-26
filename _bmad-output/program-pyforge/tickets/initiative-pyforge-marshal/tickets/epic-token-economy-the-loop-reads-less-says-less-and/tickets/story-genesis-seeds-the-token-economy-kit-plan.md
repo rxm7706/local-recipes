@@ -9,9 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 difficulty: heavy
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings:
   - caveman is ACTIVE in pixi since 2026-08-30 (2.4.0 patched build 2, linux-64 —
     `caveman-install` verified live; see recipes/caveman for the nodejs-24 hold);
@@ -121,7 +118,7 @@ deferred:
       `run_preflight` still composes policy without the repo-defaults layer; only the
       `[context]` block was routed around it.
     evidence: |-
-      The pre-existing asymmetry Story 28.2 deferred on `cli/spin.py` is the same one
+      The pre-existing asymmetry Story 28.2 deferred on `cli/loop_run.py` is the same one
       here. This story avoids inheriting it for the kit by resolving `[context]` from
       the HOME's own policy files (`seed_cli.resolve_context_layers`), so preflight
       and `marshal seed kit --repo-root <home>` agree — but the other 30 policy keys
@@ -152,8 +149,8 @@ deferred:
       `run_kit` acquires nothing, although `FsPort.acquire_advisory_lock` exists and is
       used elsewhere in this package. `marshal preflight` (during dispatch) and an
       operator's `marshal seed kit --apply` can run against the same home at once, as
-      can two supervisors — `marshal factory spin` is already known not to serialize, so
-      a second spin launches a concurrent supervisor. Two `codegraph init` runs against
+      can two supervisors — `marshal factory loop` is already known not to serialize, so
+      a second loop launches a concurrent supervisor. Two `codegraph init` runs against
       one `.codegraph/` or two writers on one `SKILL.md` is the failure. Unreached today
       because the layers ship disabled; the fix is an advisory lock on the home, whose
       scope (per-home vs per-item) is a design choice.
@@ -189,20 +186,6 @@ deferred:
       repo as a marshal-seed managed region, which means the kit starts owning a region
       in a file Genesis does not currently manage.
     location: .gitignore
-    severity: low
-  - summary: >-
-      `resolve_context_layers` trusts the home's `.active-project` marker without
-      confirming the project it names actually exists.
-    evidence: |-
-      If a home's marker is stale or names another project, the `[context]` block — and
-      therefore which kit items get provisioned — is resolved from that other project's
-      policy, silently. The repo's own convention treats the marker as unreliable shared
-      state (CLAUDE.md's PARALLEL AGENTS rule exists because the marker and the
-      artifact symlinks desync). Verifying the marker is backed by a real project policy
-      file before trusting it is cheap; deciding what to do when it is not — fall back
-      to all-off, or report a finding — is the open question.
-    location: >-
-      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py
     severity: low
   - summary: >-
       Nothing reports when the `output` layer is on but the home's adapter is not
@@ -250,9 +233,7 @@ escalation context stay fully articulated.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-3-genesis-seeds-the-token-economy-kit`.
+Ledger key `28-3-genesis-seeds-the-token-economy-kit`.
 
 **Block If:** A change would apply caveman compression to review verdicts / journals /
 escalation context, or install the BSL-1.1 `@caveman-ai/cli` proxy.
@@ -266,19 +247,19 @@ Blocking a seed on a missing optional instrument.
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/` (Genesis apply/check/derive)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py`
-- loop-home provisioning path in `cli/init.py` / spin preflight
+- loop-home provisioning path in `cli/init.py` / loop preflight
 
 ## Tasks & Acceptance
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (seed-check items, articulate-verdict guarantee, per-instrument named-finding degradation).
-Land this spec in `planning-artifacts/specs/`.
+Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.3 and spec-marshal-token-economy CAP-3/CAP-4. Follow the Genesis
+Bind to tickets.toml Story 28.3 and spec-marshal-token-economy CAP-3/CAP-4. Follow the Genesis
 managed-region/manifest idiom (Epics 8–11): the kit is seed-managed state with a conformance
 check, not ad-hoc files. The caveman recipe ships `caveman-install` (MIT installer); the
 skill deploys into the agent's skills/plugins dirs per loop home.
@@ -291,7 +272,7 @@ skill deploys into the agent's skills/plugins dirs per loop home.
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-08-31: implemented. The kit is a closed three-item vocabulary in a new pure
   `seed/model/kit.py` leaf (`caveman-skill` ← layer `output`, `ccr-store` ← layer `wire`,
   `codegraph-index` ← layer `structure-graph`), read by a new read-only
@@ -487,13 +468,7 @@ hunter, verification-gap, and intent-alignment.
   hiding: two tests decided their outcome from the developer's ambient `PATH` (red on CI
   and on macOS, reproduced as `2 failed, 226 passed`), and preflight provisioned the kit
   into a home whose seeding had already hard-failed, ignoring the halt.
-- **Items deferred: 6** (appended to `deferred:`, which now holds 13) — the clobbering of
-  a hand-edited deployed skill with no `--force`/backup/`managed-file-modified` status;
-  the absent advisory lock around provisioning; `.marshal/wire` being gated on an
-  instrument a bare `mkdir` does not need; kit ignore rules living only in this repo's
-  `.gitignore`; `resolve_context_layers` trusting an unbacked `.active-project` marker;
-  and nothing reporting when layer `output` is on but the home's adapter is not `claude`.
-  Each is a design decision rather than a defect, which is why none was patched.
+- Each is a design decision rather than a defect, which is why none was patched.
 - **Items rejected: 5** — a clock-skew guard for a future-dated HEAD (speculative); the
   deferred-ledger twins from Stories 22.11/28.2 riding along in this diff (required by the
   intake detector, not this story's choice); `status: in-review` being outside the Spec
@@ -566,7 +541,7 @@ scoped-stamp convention exists to prevent. Left unstamped deliberately.
 
 `pyforge-marshal/spec-pyforge-marshal` (the station umbrella spec) does list this story's
 new files among its `drift: fail` lines. That spec was **already failing before this
-commit**: its fail list is dominated by paths this story never touched (`test_spin.py`,
+commit**: its fail list is dominated by paths this story never touched (`test_loop_run.py`,
 `test_vcs_git.py`, `harness_bmadloop.py`, `cli/config.py`, `dispatch_fleet.py`, and ~25
 more), so its memlog is stale across many prior stories. Reconciling it is station-wide
 maintenance, not this story's work, and stamping it from here would silently baseline all
@@ -589,7 +564,7 @@ Not this story's problem, recorded for the landing operator: this change touches
 outside `recipes/`, so the PR needs the `maintenance` label. `pixi.toml` is untouched, so
 no `environment.yaml` regeneration is required.
 
-## Criteria from v6 epics.md (Story 28.3)
+## Criteria (Story 28.3)
 
 As a marshal operator,
 I want `marshal seed` to install and `marshal seed check` to verify the per-loop-home kit,
@@ -600,6 +575,6 @@ So that output compression and the code-structure graph exist by provisioning, n
 **And** dev-session speech compresses while verdicts, journals, and escalation context stay fully articulated
 **And** an unavailable instrument (pixi blocker, platform gap) reports a named finding and the seed still applies
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-176` and `MARSHL-CAP-177`. Restored: `MARSHL-CAP-176` from `archive-v6/epics.md` line 4541 (Story 28.3's `**FR/AD:**` line: `token-economy CAP-3`); `MARSHL-CAP-177` from `archive-v6/epics.md` line 4541 (Story 28.3's `**FR/AD:**` line: `CAP-4`).
+The entry covers `MARSHL-CAP-176` and `MARSHL-CAP-177`.

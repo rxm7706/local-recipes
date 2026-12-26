@@ -132,7 +132,7 @@ Verification: focused hooks/diagnose/prescribe-purity 39 passed; core conformanc
 
 Residual: CLI does not call `load_entry_points` (declared in pyproject; swap still means replacing `DefaultGatherPlugin`). Check/monitor remain direct gathers.
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 As a doctor operator,
 I want diagnosis sources and remedy actuators as plugins on the shared contract,

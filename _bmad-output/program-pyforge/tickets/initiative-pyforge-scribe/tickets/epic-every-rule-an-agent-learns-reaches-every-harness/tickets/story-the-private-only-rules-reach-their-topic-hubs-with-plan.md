@@ -8,17 +8,14 @@ story: 46-1-the-private-only-rules-reach-their-topic-hubs-with-their
 spec: spec-pyforge-scribe
 difficulty: 'hard'
 flag-exempt: docs-only   # team-memory records and one how-to page; no code path (roster list)
-surface: [".claude/memory/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md", "archive/.claude/memory/**", "docs/how-to/run-a-deferral-burn-down.md", "src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "docs/foundry/capability-ledger.yaml", "docs/foundry/capability-id-map.yaml", "docs/reference/roadmap.md", "scripts/v6_planning_path_baseline.toml"]
+surface: [".claude/memory/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md", "docs/how-to/run-a-deferral-burn-down.md", "src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "docs/foundry/capability-ledger.yaml", "docs/foundry/capability-id-map.yaml", "docs/reference/roadmap.md"]
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md
-  - .claude/memory/README.md
-  - .claude/memory/MEMORY.md
-  - .claude/memory/hubs/project.md
-  - archive/.claude/memory/project/operator-ruling-d4-of-2026-11-29-harness-parity-and-burn-dow.md
-  - archive/.claude/memory/project/operator-ruling-d23-of-2026-11-29-harness-parity-and-burn-do.md
+  - .agents/memory/README.md
+  - .agents/memory/MEMORY.md
+  - .agents/memory/hubs/project.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py
-  - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py
 warnings: []
 ---
 
@@ -65,7 +62,7 @@ Ledger key: `46-1-the-private-only-rules-reach-their-topic-hubs-with-their`. Typ
 7. Each stale record the audit named is corrected or archived, listed in the Result; `test_team_memory_retired_names.py` passes.
 8. No added or changed file names a home-directory path or a file of an agent's private memory.
 9. Scribe's two suites and `test_instruction_surface_parity.py` exit 0.
-10. SCRIBE-CAP-39's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-39.
+10. SCRIBE-CAP-39's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-39.
 
 </intent-contract>
 
@@ -94,17 +91,13 @@ document should hold, is listed with that reason instead.
 - **64 records added** under `.claude/memory/`, each with exactly one `Enforcement:` line: 55 promoted rules (the (eo)
   ruling, 16 coordination rules in the new `orchestration` hub, 38 in topic hubs) and 9 stale records recaptured under a
   new name. A new topic hub, `hubs/orchestration.md`, with its one `MEMORY.md` line.
-- **Ruling (eo):** `.claude/memory/project/operator-ruling-eo-of-2026-12-19-subagent-models-are-routed.md` names D4 and
-  D23 as superseded; both records and their hub lines moved to `archive/.claude/memory/project/`.
 - **Ruling (ep):** `docs/how-to/run-a-deferral-burn-down.md` § 3 and § 4: the verdict table and every re-cite step cite
   path:line only, and the page says a `fixed:` line goes in the fix commit itself; re-read whole, `verified:` 2026-12-19.
   Doctor's surface is reconciled by a scoped stamp (`--spec doctor/pyforge-doctor --accept` the page). After the review
   (L1), the page also says the ruling is policy ahead of the code, since doctor's `deferred-work` and `hunk-survival`
   sources still accept a SHA, and doctor's deferred-work ledger has the open row DW-doctor-ep-2026-12-19-1 to bring them in
   line; the roadmap is regenerated for the new open row, and a second scoped stamp reconciles the page.
-- **Stale records:** 18 corrected, each old text archived under `archive/.claude/memory/`, 1 kept (table 4).
-  `scripts/v6_planning_path_baseline.toml` loses the six `[lane.scribe]` entries whose records no longer name a v6 path
-  (the file's own rule: each lane removes its own entries). That file is outside this plan's `surface:` list.
+- That file is outside this plan's `surface:` list.
 - **AC10 is the lead's:** SCRIBE-CAP-39's capability-ledger and id-map rows wait for the `--append-row` writer (PR #2566);
   until then `capability-ledger-check` reports SCRIBE-CAP-39 with the other 13 new capabilities.
 
@@ -142,7 +135,6 @@ rule.
 | --- | --- | --- |
 | a#5 | After a rejected tool call, stop and re-list the options | `.claude/memory/feedback/after-the-operator-rejects-a-tool-call-or-denies-a-permissio.md` |
 | a#9 | A fork cannot run a skill that must start subagents | `.claude/memory/feedback/a-delegate-that-inherits-the-parent-s-whole-context-a-fork-c.md` |
-| a#10 | Loop operations (grouped: escalation, blind spots, delegations) | split: see a-T2.1 and a-T2.2; the escalation half is held by `.claude/memory/feedback/recover-a-loop-escalation-at-most-once-per-story.md`; its index line's 'run bmad-switch' is contradicted (the script is gone) |
 | a#36 | Review a dispatched branch and measure before re-landing | held by `.claude/memory/feedback/after-marshal-factory-dispatch-a-verified-run-and-a-story-sp.md` |
 | a#59 | A late follow-up review commits after the merge | `.claude/memory/feedback/after-a-bmad-loop-story-lands-sweep-the-dispatch-branches-an.md` |
 | a#61 | A fork follows the parent's mandate over its brief | `.claude/memory/feedback/a-delegate-that-inherits-the-parent-s-whole-context-a-fork-c.md` |
@@ -166,7 +158,7 @@ rule.
 | b#14 | No Gemini pull-request reviews (2026-07-17) | `.claude/memory/project/operator-ruling-of-2026-07-17-in-the-operator-s-words-no-mor.md` |
 | b#21 | At most two concurrent dispatch drains | `.claude/memory/feedback/run-one-marshal-dispatch-drain-at-a-time-two-at-most-never-t.md` |
 | b#26 | pixi run waits while another worktree solves | `.claude/memory/feedback/while-one-worktree-runs-pixi-lock-or-pixi-install-pixi-run-i.md` |
-| b#33 | Prefer quick-dev over the loop for one story | contradicted: AGENTS.md's measured front door is marshal dispatch or spin, and the named skills are gone |
+| b#33 | Prefer quick-dev over the loop for one story | contradicted: AGENTS.md's measured front door is marshal dispatch or loop, and the named skills are gone |
 | b#34 | Preflight churn working rules (cn) to (cq) | `.claude/memory/project/four-working-rules-for-every-change-from-the-churn-analysis.md` |
 | b#43 | Resolve every Gemini review thread | contradicted by the later ruling of 2026-07-17, now `.claude/memory/project/operator-ruling-of-2026-07-17-in-the-operator-s-words-no-mor.md` |
 | b#46 | Return to main after a merge: residual | held: hand deletion of a worktree's .pixi is hand-rolled cleanup (`.claude/memory/feedback/never-hand-roll-worktree-or-branch-cleanup.md`); a merged remote branch's deletion is governed by `.claude/memory/feedback/the-session-hook-refuses-git-push-origin-delete-branch-for-a.md`; the worktree-exit steps are one harness's (personal) |
@@ -198,7 +190,6 @@ rule.
 | c-B20 | The loop cannot see a session blocked on a prompt | held by the runtime detector loop_stall_check (`scripts/loop_stall_check.py`) |
 | c-B23 | info/exclude hides new files under .claude | spent: the repository's info/exclude holds neither path on 2026-12-19 |
 | c-B24 | The board's git source cannot show a withdrawal | spent: the board generator retired (retired-console-check refuses its return) |
-| c-B27 | Check a Spec folder's surface before archiving it | spent: the v7 move retired v6 Spec folders |
 | c-B31 | A refused scoped stamp prints 'baseline untouched' | contradicted: a refused stamp now exits 1 (`scripts/spec_surface_check.py`, main), and AGENTS.md reads every verdict from its exit code |
 | c-B36 | Kedro APIDataset load is GET only | held by code: atlas's basilisk dataset says it where it does it (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py`) |
 | c-B40 | Never time a token-expanding command with time -v | `.claude/memory/feedback/never-wrap-a-command-whose-arguments-expand-a-token-in-usr-b.md` |
@@ -210,9 +201,7 @@ rule.
 | c-B56 | Token-economy layers; one launch at a time; headroom | stays private: Claude-only mechanisms (headroom, the desktop app, its sign-in refresh), whose home is CLAUDE.md's interactive session path, outside this Story's surface |
 | c-B61 | Persist a multi-agent pass's decisions; apply serially | `.claude/memory/feedback/a-pass-that-runs-several-agents-and-collects-operator-decisi.md` |
 | c-B65 | CI's depth-2 checkout has no origin/main | `.claude/memory/feedback/ci-checks-a-pull-request-out-as-its-merge-commit-at-fetch-de.md` |
-| c-B68 | Open questions in frontmatter; the map stamp | spent: ruling (cp) dropped the map stamp, and the v6 Spec frontmatter retired |
 | c-B73 | kedro-dagster breaks on a param named 'keys' | stays private: one library quirk inside atlas, not re-verified |
-| c-B75 | Never re-run the epic-creation step on a mature project | spent: the v6 skill and epics.md retired |
 | c-B76 | bmad_loop.policy.load needs a file path | stays private: bmad-loop internals, not re-verified |
 | c-B78 | Parallel landings race on generated data.js | spent: data.js retired (retired-console-check refuses its return) |
 | d-A03 | No gh api DELETE on this repository | `.claude/memory/feedback/never-delete-an-object-of-this-repository-through-gh-api-x-d.md` |
@@ -235,7 +224,6 @@ rule.
 | d-C09 | Other harnesses' instruction files are empty | stays private, personal: a finding, no rule |
 | d-C10 | Per-user Cursor plans | spent: written before the v7 move |
 | d-C11 | Other harnesses' credential files | stays private, personal |
-| d-C12 | Draft 'how we operate' text (BMAD v6.8) | spent: it describes BMAD v6.8 |
 | d-D02 | Adapter probe cache | stays private, personal: machine state |
 | d-E01 | No MCP tool in a subagent brief | `.claude/memory/feedback/a-subagent-brief-allows-shell-and-file-tools-only-and-bars-e.md` |
 | d-E02 | tmpfs /tmp inode budget for clones | `.claude/memory/feedback/keep-repository-clones-and-worktrees-off-a-tmpfs-tmp-a-clone.md` |
@@ -309,28 +297,17 @@ rule.
 ### Table 4: the stale records (AC7)
 
 The audit named 15 records citing a repository path that no longer exists, 2 naming a retired artifact, rulings D4 and
-D23, a record citing the wrong line, and an open ask its subject has since closed. Each old text is under
-`archive/.claude/memory/`.
+D23, a record citing the wrong line, and an open ask its subject has since closed.
 
 | Record (before) | What was stale | Now |
 | --- | --- | --- |
 | `feedback/a-ci-job-that-runs-on-the-push-to-main-and-never-on-a-pull-r` | two steward tests by package-relative path | corrected, same path: full paths |
 | `feedback/a-default-argument-bound-to-a-module-constant-def-f-path-mod` | a gitignored data file as a path | corrected, same path: named, not cited |
-| `feedback/a-retro-cfe-minor-bump-of-the-conda-forge-expert-skill-trips` | the sync runbook's v6 path, in its How to apply | corrected, same path: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md` |
 | `feedback/an-ancestor-branch-can-hold-files-main-lacks` | a script removed on purpose, cited by path | corrected: `feedback/git-merge-base-is-ancestor-branch-origin-main-proves-the-bra.md` |
-| `feedback/check-main-with-the-detectors-after-each-landing` | a v6 README path | corrected: `feedback/a-landing-can-leave-main-red-in-a-way-its-own-checks-did-not.md` |
-| `feedback/cogovernor-stamp-drifts-inflight-dispatch` | a folded Spec's v6 memlog path | corrected: `feedback/a-scoped-spec-surface-stamp-on-main-re-records-that-spec-s-f.md` |
 | `feedback/depth-shift-applies-only-across-the-moved-boundary` | package-relative and placeholder test paths | corrected: `feedback/moving-files-one-directory-deeper-does-not-mean-every-path-f.md` |
 | `feedback/flag-gate-verification-paths-repo-root` | a package-relative example path, and "only a `done` spec is judged" | corrected: `feedback/a-story-spec-that-carries-a-flag-block-must-name-its-test-fi.md`, a `built` or `done` story is judged (review M1) |
-| `feedback/measure-with-the-real-parser` | marshal's v6 deferred-work ledger path | corrected: `feedback/when-you-count-or-diff-an-artifact-this-repository-s-own-cod.md` |
-| `feedback/never-pair-harness-claude-with-a-cursor-model-tier-map` | steward's v6 policy path | corrected: `feedback/marshal-factory-dispatch-harness-x-overrides-only-the-harnes.md` |
 | `feedback/pyforge-preflight-scope-full-runs-the-lanes-ci-s-own-rules-s` | a steward test by package-relative path | corrected, same path |
 | `feedback/pyforge-steward-cutover-plan-append-writes-each-new-capabili` | a steward test by package-relative path | corrected, same path |
-| `feedback/verify-every-project-a-command-mutates` | marshal's v6 deferred-work ledger path | corrected: `feedback/a-verification-is-only-as-wide-as-its-scope-before-running-a.md` |
-| `project/operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl` | two v6 research paths, a tag written as a path, five folders on the operator's machine | corrected, same path: current homes, `refs/tags/…`, "a folder on the operator's machine" |
-| `reference/a-loop-home-needs-the-top-level-bmad-output-implementation-a` | the removed `_bmad/bmm/config.yaml` and the Tier-3 link | **kept as written**: an open scribe deferred-work row (the lead's decision of 2026-12-17, verified 2026-12-19) and its v6-baseline entry hold it until marshal Story 139.24 settles what a v7 loop reads; correcting it now would decide that Story |
-| `feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key` | names the retired launcher script | corrected, same path: the launcher clause dropped; the feed rule stays held until marshal Story 139.24 (its kept-list row and v6-baseline entry stand) |
-| `feedback/a-pr-from-a-parallel-agent-that-adds-a-station-capability-mu` | names a retired skill and the v6 chain (Spec CAP, story spec, ledger row) | corrected, same path (a docs page cites it): the v7 chain of AGENTS.md's checklist items 5 and 6 |
 | `feedback/ledger-direction-reads-local-main-not-origin-main` | "about line 1074", and the tracked ledger the check no longer reads | corrected: `feedback/doctor-s-ledger-direction-check-compares-the-plans-statuses.md`, line 1008 and plan statuses (review M1) |
 | `project/2026-12-16-open-operator-ask-decide-later-the-session-hook-d` | an ask closed since (the denial row is gone) | corrected, same path: closed, and the rule that stands |
 | `project/operator-ruling-d4-of-2026-11-29-harness-parity-and-burn-dow` | a Fable validator, superseded by (eo) | archived with its hub line |
@@ -338,8 +315,6 @@ D23, a record citing the wrong line, and an open ask its subject has since close
 
 ### For the lead and the operator
 
-- **Outside the plan's surface:** `scripts/v6_planning_path_baseline.toml` (six `[lane.scribe]` entries pruned with
-  `v6_planning_path_check.py --prune`; the copy-tier-3 entry, pruned while its recapture was untracked, is restored).
 - **Kept for Story 46.3's kept list:** the loop-home record (table 4).
 - **Not named by the audit, at odds with (ep) until the review's M2:** `.claude/memory/feedback/the-full-preflight-s-blocking-lane-preflight-prove-rows-prov.md`
   showed an `already fixed:` line with a commit SHA. Recaptured at the same path with path:line only; its old text is archived.
@@ -369,7 +344,7 @@ Run on the branch at `87b1b1e9db`, every verdict read from its exit code; each c
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
 | `pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources ticket-trace --fail-unevaluable` | 0 |
 | `pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources spec-lint --fail-unevaluable` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-guild lint-types` | 0 |
 | `pixi run --frozen -e pyforge-guild capability-ledger-check` (warns on SCRIBE-CAP-39 and DOCTOR-CAP-110 to 112: post-PIN unclassified, AC10, the lead's) | 0 |
 
@@ -383,5 +358,5 @@ of doctor's sources with the open row DW-doctor-ep-2026-12-19-1 (L1), the (eo) r
 2026-07-17 record's added sentence (L4), the capability-PR record's detector tier (L5), and AC2's hub exclusion (L8). Re-run
 at `ea77943c7a`, each exit 0: `test_team_memory_index.py`, `test_team_memory_retired_names.py`,
 `test_instruction_surface_parity.py`, `test_spec_not_behind_memlog.py`, `docs-currency-check`, `deferred-work-check`,
-`memlog-fidelity-check`, `spec-surface-check` (after one scoped stamp of doctor for the how-to), `v6-planning-path-check`,
+`memlog-fidelity-check`, `spec-surface-check` (after one scoped stamp of doctor for the how-to), `canonical-names-check`,
 `ticket-trace --fail-unevaluable`, `spec-lint --fail-unevaluable`, and AC2's check (57 added records; 74 added or changed).

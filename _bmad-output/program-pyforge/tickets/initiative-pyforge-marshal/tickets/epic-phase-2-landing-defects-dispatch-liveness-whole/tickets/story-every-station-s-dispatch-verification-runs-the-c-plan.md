@@ -9,7 +9,6 @@ followup_review_recommended: false
 baseline_revision: '676891b6e0cb987f6f5952d0623c9cf0a3a73069'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred:
   - summary: >-
       Missing backward compatibility for command output parsing
@@ -131,7 +130,7 @@ declared_low_risk: false
 
 **Residual risks:** The reclassification fix ensures surface reconcile command failures are properly treated as blocking, maintaining spec surface integrity. No residual risks identified.
 
-### 2026-10-02 — Review pass (bmad-build-auto follow-up)
+### 2026-10-02 — Review pass (bmad-agent-dev follow-up)
 - verdicts: 8 findings — high 1, medium 0, low 3, false 4, maybe-false 0
 - findings:
   - `low` `reject` Missing newline at end of spec file — Cosmetic; does not affect functionality
@@ -153,7 +152,7 @@ declared_low_risk: false
 
 **Residual risks:** None. The new test pins the reclassification behavior for the surface reconcile command, closing the mutation gap identified by the Verification Gap reviewer.
 
-### 2026-10-03 — bmad-build-auto (pre-verification intake landing)
+### 2026-10-03 — bmad-agent-dev (pre-verification intake landing)
 
 **Summary:** Completed the operator ruling from the send-back: before derived `deferred-work-check` runs, dispatch now runs `scripts/deferred_work_intake.py --fix --project <short slug>` in the story worktree, commits ledger deltas on the story branch, and refuses verification with `MRS-GATE-018` when the intake cannot run or refuses. Derived `pyforge-core-test` and `deferred-work-check` remain folded in `_verify_commands_with_surface_guard`.
 
@@ -179,11 +178,11 @@ declared_low_risk: false
 
 **Residual risks:** None identified for the pre-verification intake path; post-merge intake unchanged.
 
-### 2026-10-03 — Review pass (bmad-build-auto)
+### 2026-10-03 — Review pass (bmad-agent-dev)
 - verdicts: 0 findings — high 0, medium 0, low 0, false 0, maybe-false 0
 - findings: (none — implementation verified locally against acceptance criteria)
 
-## Criteria from v6 epics.md (Story 83.2)
+## Criteria (Story 83.2)
 
 As the operator landing any station's story through dispatch,
 I want its verification to run pyforge-core's suite and the deferred-work check beside the station's own tests,

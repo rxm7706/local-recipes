@@ -142,6 +142,6 @@ CLI-triggered equivalent that does exist and can genuinely misbehave.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.4)
+## Criteria (Story 12.4)
 
 **Status:** done  ·  **Ledger key:** `12-4-automation-troubleshooting-guide`

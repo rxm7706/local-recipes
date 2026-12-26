@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry"
+ledger_key = "19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry"

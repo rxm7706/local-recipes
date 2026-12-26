@@ -113,7 +113,7 @@ Hand-built in an interactive session on the operator's ruling of 2026-10-01 (add
 - `pixi project export conda-environment -e build` — identical to `environment.yaml`; `pixi lock --check` exit 0.
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — run by `pr-preflight` on push.
 
-## Criteria from v6 epics.md (Story 39.1)
+## Criteria (Story 39.1)
 
 As an author running `pr-preflight` before a push,
 I want it to run the `scripts-suite` step Story 38.5 added, and to be told when a new step has no leg,
@@ -131,6 +131,6 @@ also depends on, and a doctor meta-test reds any `scripts-suite` step that is no
 **And** `pixi run --frozen -e pyforge-doctor pyforge-doctor-aggregate-scripts-test` passes with no skip; `environment.yaml`
 is unchanged (a task-only `pixi.toml` change); `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-42` and `DOCTOR-CAP-43`. Restored `DOCTOR-CAP-42` on `archive-v6/epics.md` line 3035: Story 39.1's `FR/AD` line names `CAP-42`; `DOCTOR-CAP-43` on `archive-v6/epics.md` line 3035: Story 39.1's `FR/AD` line names `CAP-43`.
+The entry covers `DOCTOR-CAP-42` and `DOCTOR-CAP-43`.

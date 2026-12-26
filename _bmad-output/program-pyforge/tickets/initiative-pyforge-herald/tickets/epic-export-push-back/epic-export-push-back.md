@@ -26,4 +26,3 @@ Export push-back
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).

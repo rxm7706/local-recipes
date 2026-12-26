@@ -10,7 +10,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -37,7 +36,7 @@ context:
 - **Structure.** `fr-id-unhyphenated`; `fr-duplicate-id` (a second definition of an id, except in dated reconciliation sections, which are record); `fr-counted-run` (≥ 4 consecutive hyphenated integer ids, one own-Spec cite each, constant CAP − FR, no title word shared with the CAP's title).
 - **Advisory.** `fr-arrow-no-title-overlap` WARN only, aggregated per station when large.
 - **Baseline ratchet.** `docs/governance/fr-baseline.json` keeps `projects` (now the arrowless population only, so an FR that has an arrow today is enforced forever) and gains `findings` (`{check}:{FR}` keys present at the snapshot) with `findings_sha`; a listed finding is evidence, not FAIL; a listed key that no longer fires is `fr-baseline-stale` WARN. `scripts/fr_baseline.py` gains `--prune` (removes only) and `--snapshot-findings`; `--project` re-snapshots one station's arrowless ids.
-- **The chain.** DOCTOR-CAP-92 is minted for the detector and DOCTOR-CAP-93 for FR-15 (no doctor capability carried it); FR-14 ← DOCTOR-CAP-9, FR-15 ← DOCTOR-CAP-93; FR-16 gets the PRD heading it never had (← DOCTOR-CAP-11, DOCTOR-CAP-12); the 84 cut and 4 placeholder bullets of `SPEC.md` are restored by script from `4d3ae19674^`.
+- **The chain.** DOCTOR-CAP-92 is minted for the detector and DOCTOR-CAP-93 for FR-15 (no doctor capability carried it); FR-14 ← DOCTOR-CAP-9, FR-15 ← DOCTOR-CAP-93; FR-16 gets the PRD heading it never had (← DOCTOR-CAP-11, DOCTOR-CAP-12); the 84 cut and 4 placeholder bullets of the initiative ticket are restored by script from `4d3ae19674^`.
 - **`flag-exempt: detector-or-gate`.** A check that judges; an OFF state would be the silence it replaces.
 
 Ledger key: `50-1-fr-without-cap-resolves-every-arrow-against-a-defined-capability-and-names-a-counted-run`.
@@ -123,7 +122,7 @@ Implementation: the detector upgrade (grammar, arrow parsing, definition-line re
 
 - 2026-10-26: the independent reviews of 2026-10-26 (planning tables: FAIL then PASS on the amendments; detector diff: FAIL then PASS on round 2), every finding applied in the chain PR; no blocker open at promotion.
 
-## Criteria from v6 epics.md (Story 50.1)
+## Criteria (Story 50.1)
 
 As the Guild, which must know that every requirement in every PRD derives from a capability,
 I want `fr-without-cap` to read every requirement definition (dotted and lettered ids included), resolve each cite against a capability definition line in the named Spec, fail a non-CAP arrow, an unhyphenated or duplicate id and a counted run, and report new findings only against a baseline that only shrinks,
@@ -132,13 +131,12 @@ So that an arrow written by counting, or pointed at a Constraint, is a red PR in
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-92 (minted); FR-14 ← DOCTOR-CAP-9, FR-15 ← DOCTOR-CAP-93 (minted), FR-16 ← DOCTOR-CAP-11, DOCTOR-CAP-12 (its PRD heading added); spec-one-chain-per-station CHNSTN-CAP-5 (amended 2026-10-26); CHAIN-STANDARD § 12; AD-1 (library, not subprocess)
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; `spec-feature-flag-governance` FTFLAG-CAP-1's closed list)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the fr-without-cap section: definition grammar, arrow parsing, resolution against definition lines, `fr-cites-non-capability`, `fr-id-unhyphenated`, `fr-duplicate-id`, `fr-counted-run`, the advisory overlap WARN, the findings baseline); `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain.py` (+ fixtures with known answers); `scripts/fr_baseline.py` (`--prune`, `--snapshot-findings`; `--project` writes the arrowless population only); `docs/governance/fr-baseline.json` (`projects` re-snapshotted per station, `findings`, `findings_sha`); `pixi.toml` (`fr-without-cap-check` description); `docs/reference/detectors.md`; the PRD (FR-14, FR-15 arrows; FR-16's heading); `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md` (DOCTOR-CAP-92, DOCTOR-CAP-93 after DOCTOR-CAP-91; 84 cut bullets and 4 placeholder bullets restored by script); `docs/foundry/capability-ledger.yaml` (DOCTOR-CAP-92, DOCTOR-CAP-93, rebuild) (amended 2026-11-01 in place: the fr-arrow fixture tests, `fr-id-malformed` among the FAIL codes, live in `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain_fr_arrows.py`, EGM audit DOC-D-R2, DOC-D-C3)
-**Spec:** `planning-artifacts/specs/spec-50-1-fr-without-cap-resolves-every-arrow-against-a-defined-capability-and-names-a-counted-run.md`
 **Given** `fr-without-cap` at `92fa3edbbd` passes any FR line with a `CAP-\d+` on it, resolves the number against every `CAP-\d+` string in every open Spec under the station, reads `FR-1.1` as `FR-1`, cannot see `FR33` or `NFR-C2`, takes a wrapped prose line that opens with an id as a definition (atlas line 141, marshal line 1347), and the 82 NFR lines and the five Constraint arrows are invisible to it
 **When** a PRD line defines a requirement whose arrow names anything but a defined CAP, cites a CAP no definition line declares, spells its id without a hyphen, redefines an id already defined in the PRD, or sits in a run of four or more whose CAP numbers step with their ids while no title shares a word with its CAP
 **Then** the detector emits the named finding (`fr-cites-non-capability`, `fr-cap-unresolved`, `fr-id-unhyphenated`, `fr-duplicate-id`, `fr-counted-run`) as FAIL when it is new against `docs/governance/fr-baseline.json`, as baselined evidence when it is not, and as `fr-baseline-stale` WARN when a baseline entry no longer fires (amended 2026-11-01 in place: the detector also emits `fr-id-malformed` for a definition-shaped id outside the sanctioned grammar, added at the 2026-10-26 review and tested in `test_sources_one_chain_fr_arrows.py`; a prefixed cite never resolves into a closed Spec, EGM audit DOC-D-R2, DOC-D-C3)
 **And** the honest lockstep runs steward FR-32..FR-41, atlas FR-69..FR-77 and doctor FR-9..FR-13 stay quiet; a wrapped prose line or a column-0 sentence never defines; the title-overlap score is WARN only; `scripts/fr_baseline.py --prune` only removes; `pyforge-doctor-test` and its coverage floors, `lint-types` (doctor) and `detectors-ci` are green; `doctor check` stays inside its five-second CPU budget (amended 2026-11-01 in place: `--snapshot-findings` is a one-time act, refused once a `findings` map exists unless `--force` follows a review that names each added key in the PR, EGM audit DOC-D-R2, DOC-D-C3)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-93`. Restored `DOCTOR-CAP-93` on `archive-v6/epics.md` line 3500: Story 50.1's `FR/AD` line names `CAP-93`.
+The entry covers `DOCTOR-CAP-93`.

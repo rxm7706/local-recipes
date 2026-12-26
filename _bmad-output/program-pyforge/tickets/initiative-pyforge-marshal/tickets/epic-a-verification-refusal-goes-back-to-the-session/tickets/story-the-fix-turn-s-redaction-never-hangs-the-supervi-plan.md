@@ -8,7 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-the-fix-turn-is-safe-to-switch-on-in-dev-and-sta-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verify_fix.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
@@ -128,7 +127,7 @@ Type / Effort / Deps: fix / S / S-85.3.
 - Probes: the reviewer's `probe_shapes.py`, `probe2.py`, `probe3.py`, `perf.py` (1 MB inputs: worst whole scrub 0.42 s; the slowest shapes scale linearly at 0.5/1/2 MB) and `fuzz_perf.py` (seeds 1-6, no suspect) were re-run against this build. Against 85.3 over the repo corpus, the build redacts less on 8 lines (all compiler locations, file names, or comments quoting them) and more on 78 (quoted credential headers, empty-user URLs, secret-named flags such as `--token-spend 42000` -- the same accepted direction as `max_tokens: 4096`).
 - Mutation (scratch copies, this branch's tests; the unmutated control passes): 39 of 40 killed -- every earlier mutant re-expressed against this code, the reviewer's R07-R14 and H01-H05, and one per fix above (quoted key without `.`, quoted or bare `:` needing a space, `:` before a digit separating, value crossing a newline, no colour strip, the URL skip branch removed, the `://` stop restored, a letter-only scheme start, header names removed or matched as substrings, no GitHub minimum length). The survivor, R13 (`_SECRET_IDENTIFIER`'s `++` to `+`), is equivalent: the class is always followed by a character outside it, so it matches the same text, and it stays linear (measured at 0.5/1/2 MB); the possessive only states the intent.
 
-## Criteria from v6 epics.md (Story 85.4)
+## Criteria (Story 85.4)
 
 As the operator who switched the fix turn on in dev and staging,
 I want its redaction to run in linear time and keep the location a fix needs, and its heartbeat to run at the tick rate,
@@ -137,12 +136,11 @@ So that a hostile or unlucky command output can never stall a dispatch run.
 **Type:** fix • **Effort:** S • **Deps:** S-85.3 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-286 (FR-233) •
 **Closes:** 85.3's post-landing delta review (MEDIUM-1; LOW-1, -2, -3, -4, -6, -7) • **Flag:** none; `pyforge.marshal.verify_fix_loop` is unchanged
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verify_fix.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-85-4-the-fix-turn-s-redaction-never-hangs-the-supervisor-or-hides-what-the-fix-needs.md`
 **Given** a secret-named key, an opening quote and 100,000 backslashes with no closing quote, a 100 KB separator-free run, and a compiler location `file.py:42:5:`
 **When** the fix turn scrubs a failed command's output
 **Then** each scrub returns in under 1 s and the location is kept, while every shape the 85.3 tests pin is still redacted, along with `--password x`, `ghp_` / `github_pat_` tokens, `Authorization: token`, an empty-user URL and `Cookie:`
 **And** the journal heartbeat writes at most once per tick; mutants X02, X11 and X12 each fail a test; the SIGTERM test waits on a ready line; restoring the old quoted-value branch fails the timing test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9283 (Story 85.4's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

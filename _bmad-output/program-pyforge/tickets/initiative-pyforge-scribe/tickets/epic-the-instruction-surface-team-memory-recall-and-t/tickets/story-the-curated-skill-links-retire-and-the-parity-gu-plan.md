@@ -10,10 +10,9 @@ difficulty: 'medium'
 review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["scripts/harness_projection.py", "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py", "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py", "docs/how-to/configure-your-coding-agent.md", "_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-44-7-the-curated-skills-name-skills-the-v7-install-holds.md"]
+surface: ["scripts/harness_projection.py", "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py", "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py", "docs/how-to/configure-your-coding-agent.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-curated-skill-links-retire-and-the-parity-gu-plan.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
@@ -62,7 +61,7 @@ Ledger key: `44-7-the-curated-skills-name-skills-the-v7-install-holds` (the slug
 2. **The clauses, in the order the guard reads them for each skill and harness.** `no link`: a harness folder other than the real tree has no entry for the skill. `elsewhere`: its entry is a link that resolves elsewhere than the skill's real folder. `no SKILL.md`: the `SKILL.md` the harness reaches is not a file. `second SKILL.md`: that file lies outside the skill's real folder (a real copy in a harness folder, or a `SKILL.md` that links out of its folder). `names another directory`: that file's `name:` is not the skill's folder name. `foreign`: a tracked tree other than the three (`.github/skills`, `.cursor/skills`, `.codex/skills`) holds a skill. Each finding names the clause, the skill and the harness (the tree, for `foreign`).
 3. **The station skills.** The guard of the depth-1 link names the eight stations as a tuple (the script's tuple leaves). Each station's `.agents/skills/pyforge-<s>/SKILL.md` must be a tracked link whose text is `active/pyforge-<s>/SKILL.md`, its `active` a link, and every harness must reach the file under `active/`. Skill Forge writes those links; no generator does.
 4. **Which repository root marker.** The rewritten `test_harness_projection.py` finds the root by `.agents/rules` rather than `.claude/skills`, so it names no skills folder; the parity module's other tests that name `.claude/skills` (its root marker, the SKF end-state guard, the retired export result) are Story 44.11's.
-5. **What is not changed here.** Scribe's governed surface: the two globs leave in the fold of steward Story 164.4, and the lead writes them (this Story edits no `SPEC.md`). Steward's trigger-map test declares reads for `test_harness_projection.py` that now overstate them (`.agents/skills/**`, `.claude/skills/*/SKILL.md`); it is steward's file and passes either way, so it is reported, not changed. Marshal's projection into a loop home (spec-pyforge-marshal:MARSHL-CAP-6) is marshal's; each loop home's `marshal adapters sync` stays an operator act, recorded as a deferred row and not run.
+5. **What is not changed here.** Scribe's governed surface: the two globs leave in the fold of steward Story 164.4, and the lead writes them (this Story edits no initiative ticket). Steward's trigger-map test declares reads for `test_harness_projection.py` that now overstate them (`.agents/skills/**`, `.claude/skills/*/SKILL.md`); it is steward's file and passes either way, so it is reported, not changed. Marshal's projection into a loop home (spec-pyforge-marshal:MARSHL-CAP-6) is marshal's; each loop home's `marshal adapters sync` stays an operator act, recorded as a deferred row and not run.
 
 ### Living CAP citations
 
@@ -76,7 +75,7 @@ Ledger key: `44-7-the-curated-skills-name-skills-the-v7-install-holds` (the slug
 
 **Never:**
 - Never write a link or a skill folder; never run the Skills CLI, setup or `--write` on the live tree.
-- Never edit a `SPEC.md`, a memlog, `epics.md`, a ledger, a Dream or the spec-surface baseline.
+- Never edit an initiative ticket, a memlog, `tickets.toml`, a ledger, a Dream or the spec-surface baseline.
 - Never change steward's, marshal's or the workflow's files to hide a red; name the lane and the Story.
 
 ## Acceptance Criteria
@@ -100,7 +99,7 @@ Ledger key: `44-7-the-curated-skills-name-skills-the-v7-install-holds` (the slug
 - Dream: `docs/dreams/pyforge-scribe.md`, the entry of 2026-12-07 on the operator's answers; `docs/dreams/pyforge-steward.md`, rulings (x), (aa) and (bd) of 2026-12-07 and the entries of 2026-12-12 on Story 164.9.
 - Epic: Epic 44, wave 2 of the execution branch; branch `v7-w2-scribe-a`, cut at `57b8643cb3`, built after Story 44.8 in one session (operator ruling of 2026-12-12, 'Group by station (Recommended)').
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)'.
-- Spec surface, ledger key, `epics.md` Status line and `done`: the lead session's, for the wave.
+- Spec surface, ledger key, `tickets.toml` Status line and `done`: the lead session's, for the wave.
 
 ## Verification
 
@@ -174,11 +173,11 @@ build session's scratch folder `lane-scribe-a/`, named below.
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-scribe-a` from the Story's text in `epics.md`, released by ruling (cb), 'Release all 75 (Recommended)'. Status `draft`, then `ready-for-dev` with the readings above, then `in-progress` as the tests were written red.
+- 2026-12-12: minted on branch `v7-w2-scribe-a` from the Story's text in `tickets.toml`, released by ruling (cb), 'Release all 75 (Recommended)'. Status `draft`, then `ready-for-dev` with the readings above, then `in-progress` as the tests were written red.
 - 2026-12-12: `in-review` after `472fdae4db`, with the Result above and two deferred rows (marshal's loop-home projection; steward's trigger-map row).
 - 2026-12-12: `done`, written by the lead session after the separate review passed (the Result's last bullet); one count, one `deferred:` summary and the `surface:` line corrected from the review.
 
-## Criteria from v6 epics.md (Story 44.7)
+## Criteria (Story 44.7)
 
 As a harness that finds its skills in the folder the Skills CLI lays for it,
 I want every skill of the one real tree to reach me as one `SKILL.md`, with no second projection beside the CLI's links,

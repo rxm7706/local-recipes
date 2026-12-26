@@ -9,7 +9,6 @@ final_revision: '79d164760e41c0b5dc84d13afc82521d9a7ec953'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}/_bmad-output/planning-artifacts/specs/spec-python-agent-platform/SPEC.md'
   - '{project-root}/_bmad-output/implementation-artifacts/spec-7-3-credentials-never-enter-image-layers.md'
 warnings: ['oversized']
 ---
@@ -60,7 +59,7 @@ env→layer step first and record the verdict before falling back to hand-rolled
   `paths: [src/platform/**]`-filtered, and this PR carries the `maintenance` label.
 - Pixitainer's env→layer step (`pixi-containerize-docker` against `python-agent-platform`) is
   actually attempted and its dated adopt/reject verdict lands in Design Notes before the
-  hand-rolled Containerfile is treated as final — epics.md's named AC.
+  hand-rolled Containerfile is treated as final — tickets.toml's named AC.
 
 **Block If:**
 - A `requirements/production.txt` package hard-conflicts with a version already pinned in the
@@ -918,7 +917,7 @@ versions already in that environment.
 
 **Why pixitainer is attempted, not assumed.** Its own recipe description covers only Apptainer/SIF
 and a generic `docker` CLI wrapper — no documented Podman-native, rootless/arbitrary-UID, or
-UBI-minimal-base control. The likely outcome is rejection for the primary image, but epics.md
+UBI-minimal-base control. The likely outcome is rejection for the primary image, but tickets.toml
 names the attempt (not the outcome) as the AC; a preemptive rejection without running it would
 fail that AC.
 
@@ -1192,7 +1191,7 @@ invocation in that same paragraph) and the third is a new, review-caught gap:
 cause not in this story's own surface.** Resuming this dev-auto session hit
 `python scripts/spec_surface_reconcile.py` failing with `[drift-blind]`/`[no-baseline]` findings
 against `pyforge-mason/spec-django-accelerator-framework` — a `status: draft` mason-owned spec
-(`SPEC.md`, created 2026-08-14) that names `src/platform/**` and the steward dashboard tree in its
+(the initiative ticket, created 2026-08-14) that names `src/platform/**` and the steward dashboard tree in its
 `surface:` but was never given a `.memlog.md` or a baseline stamp since its creation. Confirmed
 pre-existing and unrelated to this story's own scope by reproducing the same failure on the parent
 commit `64e717d135` (before this story started): it reports 120 governed files there against 122
@@ -1200,7 +1199,6 @@ on this story's own final commit — the 2-file delta is exactly the two files t
 inside that spec's surface (`src/platform/Containerfile`, `src/platform/compose/compose.yml`),
 which were always going to be swept into whatever baseline that spec eventually got, regardless of
 which story happened to be running when the gap was finally noticed. Repaired by creating
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-django-accelerator-framework/.memlog.md`
 (that spec's first-ever memlog entry, recording the gap and adopting the current tracked content of
 both governed trees as the initial reconciliation baseline) and running `python
 scripts/spec_surface_check.py --write-baseline --spec
@@ -1698,7 +1696,7 @@ exactly 2 changed / 0 added / 0 removed.
 - **The two `paths:` lists are still hand-kept.** Asserted equal at this commit, unenforced
   thereafter (`DW-FU-10-3-10`).
 
-## Criteria from v6 epics.md (Story 10.3)
+## Criteria (Story 10.3)
 
 **Type:** infra • **Effort:** L • **Deps:** S-10.1, S-10.2 • **FR/AD:** pap:PLTFRM-CAP-6
 **Surface:** `src/platform/Containerfile`, `src/platform/compose/`, platform CI
@@ -1712,6 +1710,6 @@ and record a dated verdict in the Spec — adopted for the layer, adopted dev-on
 rejected with the reason; hand-rolled multi-stage is the fallback, not the default
 assumption.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 893, the archived Story 10.3's `**FR/AD:**` field: pap:CAP-6
+The entry covers `PLTFRM-CAP-6`.

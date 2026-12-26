@@ -80,8 +80,7 @@ itself is left untouched.
 - `.github/workflows/reusable-staged-recipes-linter.yml` -- NEW. The `workflow_call` wrapper.
 - `.github/workflows/reusable-staged-recipes-linter-selftest.yml` -- NEW. `workflow_dispatch`
   entry point that `uses:` the wrapper, proving the contract against a real PR here.
-- `.../pyforge-mason/planning-artifacts/specs/spec-reusable-cicd-workflows/SPEC.md` -- reference
-  only. Governing "Extension contract" section states this story's exact mandate.
+- Governing "Extension contract" section states this story's exact mandate.
 
 ## Tasks & Acceptance
 
@@ -135,7 +134,7 @@ avoids touching `linter.py` and matches how staged-recipes forks already vendor 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 9.1)
+## Criteria (Story 9.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-reusable-cicd-workflows (extension contract)
 **Given** the existing plain-Actions workflows **Then** a thin `on: workflow_call`

@@ -8,8 +8,8 @@ sources:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/secret_scan.py
   - scripts/pre_push_preflight.sh
   - CLAUDE.md
-  - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py
-verified: 2026-12-24
+  - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py
+verified: 2026-12-26
 ---
 
 # Agent Memory Lifecycle
@@ -24,7 +24,7 @@ PyForge adds a **team** layer on top of it, not in place of it. The checked-in `
 ## The `.agents/memory/` Schema
 Team-relevant architectural decisions, failure-mode traps, and reference facts are recorded in the shared team memory at `.agents/memory/`, curated by the Scribe station.
 
-Each entry is one markdown file at `.agents/memory/<type>/<slug>.md` with YAML frontmatter (`name`, `description`, and `type` nested under `metadata:`, mirroring the live auto-memory shape). The index has two tiers (SCRIBE-CAP-36): `MEMORY.md` lists one line per hub, each saying when to read it, and each hub at `.agents/memory/hubs/<name>.md` lists one line per record under `## Entries`. Every record is linked from exactly one hub. `MEMORY.md` stays within 60 lines because every session pays for it in tokens; Claude Code truncates only its own auto-memory `MEMORY.md` (200 lines or 25 KB), never an `@` import. A landing receipt or a "traps met" episode is not a record: git, the ledger and the story spec hold it. Pruning moves a record with `git mv` to `archive/.agents/memory/<type>/` under git review. A live rule never sends a session to an artifact the move to BMAD v7 retired (SCRIBE-CAP-38): `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` reads every `MEMORY.md` and hub line and each record's description and *How to apply* against a closed list of retired names, beside a kept list that only shrinks and, since Story 44.9, holds only records kept as written (a ruling, or a rule held until the Tier-3 feed retires), each with its reason.
+Each entry is one markdown file at `.agents/memory/<type>/<slug>.md` with YAML frontmatter (`name`, `description`, and `type` nested under `metadata:`, mirroring the live auto-memory shape). The index has two tiers (SCRIBE-CAP-36): `MEMORY.md` lists one line per hub, each saying when to read it, and each hub at `.agents/memory/hubs/<name>.md` lists one line per record under `## Entries`. Every record is linked from exactly one hub. `MEMORY.md` stays within 60 lines because every session pays for it in tokens; Claude Code truncates only its own auto-memory `MEMORY.md` (200 lines or 25 KB), never an `@` import. A landing receipt or a "traps met" episode is not a record: git, the ledger and the story spec hold it. Pruning deletes a record, and its line in the hub, under git review; git keeps the text. A live rule never sends a session to a path that is gone: `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` reads each record's cited paths against the tree, beside a kept list that only shrinks, each row with its reason.
 
 ### Fact Categories
 - **`feedback/`**: Lessons learned from failures (e.g., "Read a detector's exit code directly, never through a pipe").
@@ -33,7 +33,7 @@ Each entry is one markdown file at `.agents/memory/<type>/<slug>.md` with YAML f
 
 ## The `scribe capture` Workflow
 
-When an agent learns a team-relevant fact or a decision is made, record it through the Scribe station rather than editing the index by hand. `scribe` runs from the `pyforge-guild` session default (scribe Story 19.2):
+When an agent learns a team-relevant fact or a decision is made, record it through the Scribe station rather than editing the index by hand. `scribe` runs from the `pyforge-guild` session default:
 
 ```bash
 pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "Your fact here" --description "<the rule, at most 120 characters>" [--hub <name>] [--enforcement "<tier> — <enforcer>"]
@@ -61,7 +61,7 @@ This scans the user-local auto-memory, classifies each entry, and proposes team-
 `scribe promotion-lag` (the pixi task `scribe-promotion-lag`) lists the private notes a promotion would propose and their age in days, oldest first. It also counts the notes it left out as `receipt` or `spent`, and names a note it cannot read and skips it. It is advisory: it writes nothing, exits 0 however long a note has waited, and runs in no CI job. The pre-push hook (`scripts/pre_push_preflight.sh`) prints it after a green `pr-preflight`, as it prints `preflight-budget`, and ignores its exit code.
 
 ### Recall
-`scribe recall "<question>"` answers from the compiled graph with a resolvable citation, or reports no grounded coverage — it never invents an uncited answer. By default it leaves out code (AST) nodes; `--mode planning`, `--mode memory` or `--mode code` picks one surface (or `--kind` names the node kinds; the two are exclusive), and `--scope <slug>` limits it to one project. For a team decision, `AGENTS.md` names `--mode planning`. `scribe graph compile` rebuilds that graph from `.agents/memory/`, git history, CHANGELOGs and the planning store read as the BMAD v7 ticket tree (the memlogs, epic retrospectives, open initiative tickets and their capability sections, in-flight plans and planning pointers); with its heavy extras it runs in `-e pyforge-scribe`.
+`scribe recall "<question>"` answers from the compiled graph with a resolvable citation, or reports no grounded coverage — it never invents an uncited answer. By default it leaves out code (AST) nodes; `--mode planning`, `--mode memory` or `--mode code` picks one surface (or `--kind` names the node kinds; the two are exclusive), and `--scope <slug>` limits it to one project. For a team decision, `AGENTS.md` names `--mode planning`. `scribe graph compile` rebuilds that graph from `.agents/memory/`, git history, CHANGELOGs and the planning store read as the ticket tree (the memlogs, epic retrospectives, open initiative tickets and their capability sections, in-flight plans and planning pointers); with its heavy extras it runs in `-e pyforge-scribe`.
 
 To rebuild that graph every night, see [How to schedule the Scribe nightly compile](../how-to/schedule-the-scribe-nightly-compile.md).
 

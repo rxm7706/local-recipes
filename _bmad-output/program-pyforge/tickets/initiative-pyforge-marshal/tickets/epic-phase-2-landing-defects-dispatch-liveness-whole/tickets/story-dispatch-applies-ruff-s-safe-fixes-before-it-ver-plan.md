@@ -9,7 +9,6 @@ baseline_revision: '0cb8a62ec7c19485cb0f55b9faf89b3b5302c6f6'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_ruff_format.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
 deferred: []
@@ -90,7 +89,7 @@ Status: done
 
 **Residual risks:** None identified; unfixable ruff violations still fail at derived `lint-types` as before.
 
-## Criteria from v6 epics.md (Story 83.15)
+## Criteria (Story 83.15)
 
 As the operator whose Cursor stories were refused on auto-fixable lint,
 I want dispatch to run `ruff check --fix` (safe fixes) before it verifies,

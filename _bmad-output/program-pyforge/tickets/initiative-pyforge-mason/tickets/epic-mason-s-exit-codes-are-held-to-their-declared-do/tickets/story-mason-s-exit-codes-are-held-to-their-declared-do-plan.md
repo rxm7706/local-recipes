@@ -16,7 +16,6 @@ surface:
   - 'src/shared/packages/pyforge-mason/src/pyforge/mason/models.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
 warnings: []
 deferred: []
@@ -72,7 +71,7 @@ Ledger key: `43-1-mason-s-exit-codes-are-held-to-their-declared-domain`.
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent and not the implementer's reasoning. Fourteen findings; all accepted and applied in the same change. For this story: the meta-test also holds any integer literal `cli.py` returns to the domain. Not covered by any test: the argparse `SystemExit` integer `cli.main` passes through.
 
-## Criteria from v6 epics.md (Story 43.1)
+## Criteria (Story 43.1)
 
 As a maintainer of mason's exit contract,
 I want a test that fails when an `EXIT_*` name of `exit_codes.py` differs from the `mason` domain of the one declaration, and the two stale docstrings corrected,
@@ -81,7 +80,6 @@ So that mason's numbers are declared beside the fleet's others, and a reader of 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-184 (the declaration; amended 2026-11-26) and spec-pyforge-mason MASON-CAP-5 (the CLI shell and output contract; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a test holds numbers the code already uses, and stale text is corrected)
 **Surface:** `src/shared/packages/pyforge-mason/tests/meta/test_exit_codes_match_the_exit_declaration.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/engines/gh.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/models.py`
-**Spec:** `planning-artifacts/specs/spec-43-1-mason-s-exit-codes-are-held-to-their-declared-domain.md`
 **Given** mason's exit codes are declared only in mason, and two docstrings contradict `package.py`
 **When** the meta-test is added and the two docstrings are corrected
 **Then** the test fails when an `EXIT_*` name is added, removed or renumbered without the declaration, and pins the five numbers mason always used

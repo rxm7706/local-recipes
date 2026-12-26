@@ -15,7 +15,7 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md'
   - 'docs/how-to/run-and-read-pr-preflight.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
@@ -114,7 +114,7 @@ the journal keeps one row for the lane with `alone_tail` named.
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.30)
+## Criteria (Story 117.30)
 
 As the operator whose full preflight reds on a timing test that passes alone,
 I want that test to run once every other lane has finished,
@@ -122,8 +122,7 @@ So that the preflight's own load never decides its verdict.
 
 **Type:** fix • **Effort:** M • **Deps:** 117.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change), a fix under STEWRD-CAP-159 (FR-32); no AD moves • Dream 2026-11-27 (doctor's speed-budget test reds under the preflight's own load) • operator ruling 2026-11-27 "Do this task here: Preflight runs doctor's CPU speed-budget test alone"
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`; `src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py` (new); `src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py` (new); `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` (at `--jobs 1` a lane that waits on an alone tail runs last); `planning-artifacts/specs/spec-pyforge-steward/oracle-map.md` (the STEWRD-CAP-159 and STEWRD-CAP-175 rows name the two new modules); `docs/how-to/run-and-read-pr-preflight.md`; `planning-artifacts/test-architecture.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-117-30-the-preflight-runs-doctor-s-cpu-speed-budget-test-with-no-other-lane.md`
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`; `src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py` (new); `src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py` (new); `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` (at `--jobs 1` a lane that waits on an alone tail runs last); `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md` (the STEWRD-CAP-159 and STEWRD-CAP-175 rows name the two new modules); `docs/how-to/run-and-read-pr-preflight.md`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md` (regenerated)
 **Given** a full `pr-preflight --keep-going` that went red twice on 2026-11-27 on doctor's `test_doctor_check_completes_within_the_five_second_budget` alone (a median of 5.05 s of CPU at a load average of 12.5, then 5.03 s at 13.7, against 5.0 s), while `pyforge-doctor-live-test` passed when run alone both times
 **When** a lane's task is in the preflight's declared alone-tail set
 **Then** the lane runs its command's segments before the last `&&` beside the other lanes, and its last segment only once no other lane is in flight or ready to start, and no lane starts while that segment runs; a lane whose earlier segment fails never runs its last, as `&&` would not
@@ -131,6 +130,6 @@ So that the preflight's own load never decides its verdict.
 **And** `pyforge-doctor-live-test` is the one declared task; a meta-test fails when a declared task's command has no `&&` or its last segment runs pytest under xdist, and the preflight refuses (exit 2) to run a selected lane whose declared task has no tail; the test, its median and its 5.0 s budget, and CI's jobs, are unchanged
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8315, the archived Story 117.30's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change), a fix under CAP-159 (FR-32); no AD moves • Dream 2026-11-27 (doctor's spee
+The entry covers `STEWRD-REQ-48` (FR-49).

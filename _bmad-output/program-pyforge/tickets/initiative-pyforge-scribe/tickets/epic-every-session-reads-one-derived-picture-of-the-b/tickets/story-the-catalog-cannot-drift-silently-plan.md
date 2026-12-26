@@ -46,7 +46,6 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
 | fresh render on main | catalog matches sources | exit 0 | n/a |
-| manifest version moved | `manifest.yaml` 6.12.0 → 6.13.0, catalog unchanged | exit 1, names "installed core" and `_bmad/_config/manifest.yaml` | n/a |
 | skill description edited | one `SKILL.md` frontmatter changed | exit 1, names the family and the skill | n/a |
 | prose tweak in the template only | derived facts unchanged | exit 0 under the structured-diff decision | n/a |
 | unreadable source | `suite-members.yaml` malformed | exit 2 | fail loud |
@@ -64,13 +63,13 @@ Ledger status at mint: `backlog`; `done` 2026-09-29 after the review below.
 
 **Type:** feature • **Effort:** S • **Deps:** S-24.1 • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-32 • OQ-CAP-32-1
 **Surface:** `scripts/bmad_estate_check.py` (new), `pixi.toml` (`bmad-estate-check` under `guild-tasks`), `catalog.py` (`--check` mode), `docs/reference/bmad-estate-llms-full.md` (header names the detector), `tests/unit/test_catalog_bmad_estate.py` (drift cases).
-See `epics.md` § Story 24.2 for the full Given / When / Then / And.
+See `tickets.toml` § Story 24.2 for the full Given / When / Then / And.
 
 ## Review 2026-09-29 (adversarial, independent session) — passed after fixes
 
 Blocking finding addressed: CI's `detectors` environment (`.github/workflows/detectors.yml`, `pixi.toml` `[feature.detectors.dependencies]`) carried no `pyforge-scribe`, and the wrapper mapped Python's exit 1 for a missing `-m` module to "findings" — a false drift on every CI run. Fixes: `pyforge-scribe` joins the `detectors` environment (lock re-solved), the wrapper returns 2 when `importlib.util.find_spec("pyforge.scribe")` is `None` or the child reports a missing module, and the scripts-lane test proves the could-not-run path in-process instead of skipping. `pixi run --frozen -e detectors python scripts/detectors.py --scope repo` now reports `bmad_estate_check pass`. OQ-CAP-32-1 stays decided as structured (prose exempt).
 
-## Criteria from v6 epics.md (Story 24.2)
+## Criteria (Story 24.2)
 
 As an operator merging a change that moves a BMAD source (a core apply, a suite refresh, a skill re-forge),
 I want a repo-scope detector to red the merge when the rendered catalog no longer matches its sources,

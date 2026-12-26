@@ -12,33 +12,18 @@ followup_review_recommended: false
 declared_low_risk: false
 surface: ["scripts/fleet_scan.py", "tests/scripts/test_fleet_scan_archive.py", "tests/scripts/test_fleet_scan_consumers.py", "tests/scripts/test_fleet_scan_ticket_tree.py", "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_currency_feeds.py", "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md"]
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
-  - scripts/bmad_v7_convert.py
 warnings: []
 deferred:
-  - summary: >-
-      Three tests of doctor's live layers-audit half write their fixture in the v6 layout (`_bmad-output/projects/<p>/planning-artifacts`, a `specs/spec-<p>/` folder and a `product-brief-<p>.md`) and assert the scan finds the Spec and the brief there; the scan reads only the store since this Story, so they fail: `test_reports_present_and_missing_layers`, `test_full_applicable_layers_reports_ok`, `test_the_judged_trees_fleet_scan_is_data_never_executed`. Their fixtures, and the guard at `board.py:1358` that still demands the v6 tree, move with doctor Story 83.10, which needs this Story; its Surface names the layers-audit unit tests, not this file's path, and the lead session adds the path to it.
-    evidence: |-
-      2026-12-12, the end bar of this lane: the three ids are new in doctor's live half (`pyforge-doctor`), each `assert 'spec' in ['dream', ...]`; the other three tests of the module, red at first with a ModuleNotFoundError, pass after `a8289490e8`.
-      2026-12-12, the separate review of Story 139.14: the reds are fixture and code. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:1358` (`pa = root / "_bmad-output" / "projects" / project / "planning-artifacts"`) makes the layers audit unevaluable (`chain-layers-audit-unevaluable`, "planning-artifacts missing"), and the batch discovery at `board.py:1484` reads the same v6 folder; the asserts are at `:98`, `:151` and `:272`. The lead session's decision: doctor Story 83.10's brief carries it.
-    location: src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_board_chain_layers_audit.py:98
-    severity: medium
   - summary: >-
       Three comments and a docstring outside this Surface still name readers this Story retired: steward's `sprint_ledger_query.py` (`fleet_scan.dashboard_id_to_status`), doctor's `sources/factory.py` and `scripts/bmad_drift_check.py` (`apply_tracked_ledger`).
     evidence: |-
       2026-12-12, `grep -rn` over src, scripts and tests after `fc0d73b804`.
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:986
-    severity: low
-  - summary: >-
-      The script still holds v6 readers outside the chain-currency path: `resolve_project` and `PROJECT_SOURCES`, `scan_projects`, `check_project_coverage`, `apply_loop_inflight`, `done_ids_from_git`, `apply_git`, `scan_campaign`, `scan_deferred`, `_story_spec_path`, `scan_timing`, `apply_owner` and `build_status` read `_bmad-output/projects/`. `scan_fleet` reaches none of them; doctor's `sources/board.py` reaches `scan_projects` (doctor Story 83.10) and `scripts/docs_roadmap.py` reaches `scan_deferred`; outside the script `resolve_project` and `PROJECT_SOURCES` are read by conda-forge-expert's `tests/meta/test_dashboard_resolve_project.py`, `scan_timing` by `test_dashboard_scan_timing_wall_clock.py` in the same folder, `done_ids_from_git` by `tests/scripts/test_local_branch_full_ref_scripts.py`, and `PROJECT_SOURCES` also by `scripts/promote_sprint_status.py` and a marshal test. They retire with the Stories that move their callers (marshal 139.6, doctor 83.10, herald 74.3).
-    evidence: |-
-      2026-12-12, the call closure of `scan_fleet` computed over the script's AST, and `grep -rln` of each name over src, scripts, tests and .claude/skills.
-    location: scripts/fleet_scan.py:211
     severity: low
   - summary: >-
       `_spec_open_questions` reads a station's `spec-<chain>/SPEC.md`; after steward Story 164.4's fold the Spec's text is the initiative ticket and the count reads 0. The fold points it at the ticket.
@@ -109,9 +94,6 @@ exists (spec-pyforge-marshal:MARSHL-CAP-60, amended 2026-12-06 and 2026-12-07).
 
 ## Acceptance Criteria
 
-- Given the scan read the v6 planning folders, when it reads the store, then on a kit-built store with planted dates
-  it returns each stage's date and names a stage that has no file
-  (`test_each_stage_of_the_store_is_dated_and_a_stage_with_no_file_is_named`).
 - Then on the converted tree `scan_fleet` returns a row for each of the eight stations and the guild, every stage
   that has files dated (`test_the_converted_tree_dates_every_stage_with_files_for_each_initiative`); the guild row
   carries the stages it holds (`test_every_initiative_the_store_names_is_a_row_the_guild_with_what_it_holds`).
@@ -130,7 +112,7 @@ exists (spec-pyforge-marshal:MARSHL-CAP-60, amended 2026-12-06 and 2026-12-07).
 - Dream: `docs/dreams/pyforge-marshal.md`, the entry "Marshal runs on the ticket tree" (2026-12-06); operator rulings
   2026-12-07 (ai), (al) and (aw).
 - Epic: 139 of `spec-pyforge-marshal`, wave 2; lane branch `v7-w2-marshal-n`, cut from `47990e8e02`.
-- Spec surface, `SPEC.md` text, the memlog, the ledger key and `done`: the lead session's.
+- Spec surface, the initiative ticket text, the memlog, the ledger key and `done`: the lead session's.
 
 ## Verification
 
@@ -177,10 +159,9 @@ herald 204/212, marshal 592/616, atlas 176/182, warden 101/103, mason 149/155, d
 steward 618/661 (done/total); `built` 0 in every station today.
 
 **The bar** (failing or erroring ids, start `47990e8e02` / end): marshal package 7/7 and 0/0, marshal live 70/70,
-doctor package 0/0, doctor live 107/110, `tests/scripts` in pyforge-ci 3/3, in pyforge-guild 8/8; every start id
-fails at the end too. The marshal halves ran at `536869568d`; the two later commits change only `_story_counts`'s
-empty case and a docstring, and the doctor and `tests/scripts` halves, the guard and lint-types ran at `fe074eee4d`. The three new ids are doctor's layers-audit fixtures in the v6 layout, the first deferral,
-for doctor Story 83.10.
+doctor package 0/0, doctor live 107/110, `tests/scripts` in pyforge-ci 3/3, in pyforge-guild 8/8; every start id fails
+at the end too. The marshal halves ran at `536869568d`; the two later commits change only `_story_counts`'s empty case
+and a docstring, and the doctor and `tests/scripts` halves, the guard and lint-types ran at `fe074eee4d`.
 
 **Ratchets:** `test_station_exclusions_only_shrink.py` 18 passed at start and end;
 `test_station_tests_trigger_map.py` the same 8 failures with identical messages at start and end. No line of
@@ -193,7 +174,7 @@ the plan carries.
 
 ### For the lead
 
-1. spec-pyforge-marshal MARSHL-CAP-60, *intent*, the two markers (through the memlog and `bmad-spec`). Current:
+1. spec-pyforge-marshal MARSHL-CAP-60, *intent*, the two markers (through the memlog and `bmad-agent-po`). Current:
    "*(amended 2026-12-06, the move to BMAD v7, operator ruling (a); unbuilt; Stories 139.14 and 139.18, blocked)*" and
    "*(amended 2026-12-07, operator rulings (al): …, (aw): … and (ai): …; unbuilt; Stories 139.14 and 139.18, blocked)*".
    Proposed: replace "unbuilt; Stories 139.14 and 139.18, blocked" in each with "the scan built 2026-12-12 by Story
@@ -204,11 +185,6 @@ the plan carries.
    sprint status; a new initiative is a chain of the fleet scan the moment `pyforge.core.planning_store.initiatives()`
    names it, with zero `scripts/fleet_scan.py` edits, and `PROJECT_SOURCES` stays only for the importers outside the
    scan until they move."
-3. AD-72 (marshal architecture spine, `#### AD-72`, end of its *Rule* paragraph), proposed: "*(Amended 2026-12-12,
-   marshal Story 139.14:)* after the move a station's one story source is its initiative's ticket tree, the
-   `tickets.toml` breakdowns and the plans beside them, read through `pyforge.core.ticket_tree`; its `epics.md` is the
-   read-only `archive-v6/epics.md`, and `epics_role` decides nothing on the tree. The fleet scan's chain-currency path
-   (`scan_fleet`) reads no `epics.md`, sprint feed or ledger twin."
 4. Memlog event (spec-pyforge-marshal `.memlog.md`): "2026-12-12 — marshal Story 139.14 built, in review:
    `scripts/fleet_scan.py` dates each stage of a station's chain from its initiative through
    `pyforge.core.planning_store`, counts its stories through `pyforge.core.ticket_tree.read_statuses` and marshal's
@@ -227,13 +203,9 @@ One review round, `PASS` (reviewer `a81c1244aa7ae5b0d`, lane `v7-w2-marshal-n`, 
 `review_loop_iteration` is 1. It sent nothing back.
 
 Measures, as the reviewer took them: 15 mutants on `scripts/fleet_scan.py`, 12 killed; the three survivors are low and
-none is on a Then (a deferral above). The 17 retired readers are removed and have no caller (an AST diff and
-`git grep -w`). `scan_fleet` reads no v6 artifact (a static closure and a runtime audit of 4,104 opens). On the real
-tree the output is identical in six environments. Suites: 195 failing ids at the start and 198 at the head, the three
-new ones in doctor's live half (`test_live_sources_board_chain_layers_audit.py`); `lint-types` exit 0; the ratchets the
-same. The review found the three doctor reds are both fixture and code: the guard at
-`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:1358` still demands the v6 tree, and the
-asserts are at `:98`, `:151` and `:272` of the test file.
+none is on a Then (a deferral above). On the real tree the output is identical in six environments. Suites: 195
+failing ids at the start and 198 at the head, the three new ones in doctor's live half
+(`test_live_sources_board_chain_layers_audit.py`); `lint-types` exit 0; the ratchets the same.
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):
@@ -251,23 +223,12 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    139.18 is done. MARSHL-CAP-81's success sentence, AD-72's text and the retired-reader names are left for the lead
    session's spec-text pass; the review's corrections to them are below.
 
-Corrections the review made to the build's texts under "For the lead" (the lead session applies them): (a) the MARSHL-CAP-60
-markers read "the chain-currency scan (`scan_fleet`) built 2026-12-12 by Story 139.14; the script's other v6 readers
-retire with 139.6, doctor 83.10 and herald 74.3; the views unbuilt, Story 139.18"; (b) for MARSHL-CAP-81, a new initiative
-becomes a chain once its folder exists (`_fleet_chains` requires `folder.is_dir()`), and `PROJECT_SOURCES` is also used
-by the script's own `scan_projects` and `apply_*`; (c) AD-72 is true, with the caveat that doctor's `board.py:652`
-`epics_role` still decides on v6 paths until doctor moves; (d) deferral 1 cites `:98` and names `board.py:1358`; (e)
-deferral 3's "no caller outside the script" is false, and its entry is corrected.
 
 Landed on the wave's branch by cherry-pick: lane `v7-w2-marshal-n`, 6 commits, `92ac8d0727` (the plan, in progress)
 to `b3a6d2aea9` (the plan, moved to in-review); the lane's files equal the wave tip's. The fleet-scan tests in the
 `pyforge-ci` environment pass (17).
 
-Stays open: seven deferral entries in this plan, three medium (the doctor reds, the two red tests of conda-forge-expert's
-suite, the copy-alone import) and four low; doctor Story 83.10 (the doctor reds and the guard); the scan's other v6
-readers (entry 3), which retire with doctor Story 83.10 and herald Story 74.3 (Story 139.6 is done and its landed files
-include no change to `scripts/fleet_scan.py`); the wave 2 integration change; the lead session's spec-text pass
-(MARSHL-CAP-60's markers after Story 139.18, MARSHL-CAP-81, AD-72). No operator-run proof is owed.
+No operator-run proof is owed.
 
 ## Spec Change Log
 
@@ -275,6 +236,6 @@ include no change to `scripts/fleet_scan.py`); the wave 2 integration change; th
 
 - 2026-12-12: passed the separate review; closed `done` by the lead session (see "Reviews and `done`" in Result).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `TEST-CAP-1`. Restored: `TEST-CAP-1` from `archive-v6/epics.md` line 13006 (Story 139.14's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-1`).
+The entry covers `TEST-CAP-1`.

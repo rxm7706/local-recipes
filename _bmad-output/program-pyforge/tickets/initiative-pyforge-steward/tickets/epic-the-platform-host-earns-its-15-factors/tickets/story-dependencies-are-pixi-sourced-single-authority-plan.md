@@ -26,14 +26,13 @@ baseline_revision: 4d9c58ae85
 
 - Given the platform host tree, when searching for install consumers of `src/platform/requirements/*.txt`, then none remain (`pip install -r` / CI pip backend / Containerfile grep of those files are gone).
 - Given Platform CI's `test` job and both Containerfile builder stages, when dependencies are installed, then resolution is via pixi features/envs only.
-- Given docs and operator scripts that formerly taught the requirements chain, when read after the change, then they cite pixi features (`platform-ci-test`, `platform-dev` / `python-agent-platform`, `platform-image-pip`).
 - Given the former requirements→pixi drift guard, when the story lands, then it is removed or rewritten so pixi is the authority (guard against resurrected requirements txts is OK).
 - Given related platform / local-recipes tests, when run, then they are green.
 - Given the epic boundary, when this story ships, then 16.2–16.5, steward 12-7, and Epic 17 are untouched.
 
 ## Boundaries & Constraints
 
-**Never:** Touch AD-4/pap:AD-17 topology or the 12.1 chart contract (factors as seams only). Never `scripts/bmad-switch`. Never auto-merge. Finalize steward ledger only. Do not touch marshal 20-2. Skip 12-7 forever.
+**Never:** Touch AD-4/pap:AD-17 topology or the 12.1 chart contract (factors as seams only). Never auto-merge. Finalize steward ledger only. Do not touch marshal 20-2. Skip 12-7 forever.
 
 </intent-contract>
 
@@ -83,7 +82,7 @@ PR: old PR 682
 Merge SHA: bec9707bf87aed6a8c4c763e5390e9793d3ab0ff
 Notes: pixi is sole platform dependency authority; requirements txts retired; CI/Containerfile/docs retargeted; suites green.
 
-## Criteria from v6 epics.md (Story 16.1)
+## Criteria (Story 16.1)
 
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-90
 **Given** `src/platform/requirements/*.txt` **Then** pixi.toml (the existing platform

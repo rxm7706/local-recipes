@@ -19,7 +19,6 @@ The operating card, the field-guide index, the boot how-to, the snapshot's dated
 ## Requirements
 
 - **SCRIBE-CAP-44 — card:** The operating card shall name v7.3.0, `bmad-agent-dev` as the build skill and `bmad-distill`.
-- **SCRIBE-CAP-44 — deprecated:** The card shall say `bmad-build` and `bmad-build-auto` are deprecated and still run.
 - **SCRIBE-CAP-44 — addendum:** A dated addendum shall record the v7.3.0 facts without rewriting earlier sections.
 - **SCRIBE-CAP-44 — instructions:** The instruction files shall name the live build skill.
 

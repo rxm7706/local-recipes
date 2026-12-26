@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: a9e20560d818750f
-story_count: 183
-test_file_count: 44
+source_fingerprint: b97d44a7a19c0a79
+story_count: 181
+test_file_count: 42
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,18 +20,18 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 183
-- **Epics parsed:** 70
-- **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
+- **Stories parsed:** 181
+- **Epics parsed:** 68
+- **Test files inventoried:** 42 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a9e20560d818750f`
+- **Source fingerprint:** `b97d44a7a19c0a79`
 
 ## Risk Assessment
 
 ### High-risk epics
 
-- Epic 67: Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)
+- Epic 67: Say on which harnesses a pack was seen to load (pyforge-knowledge-packs E12; KNWPCK-CAP-12)
 
 ### Medium-risk epics
 
@@ -60,8 +60,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 26: Phase 4+5 of the deferral burn-down: scribe's open medium and low deferrals
 - Epic 27: The instruction surface carries the requirement-arrow rule (spec-pyforge-scribe SCRIBE-CAP-27, SCRIBE-CAP-29; spec-one-chain-per-station CHNSTN-CAP-5 amended)
 - Epic 29: Every pre-rule scribe runtime capability sits behind a kill switch (1 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)
-- Epic 28: The archived scribe Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
-- Epic 30: The absorbed scribe Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 32: The instruction surface, team memory and the seed state the ruled cutover (spec-pyforge-scribe SCRIBE-CAP-1, SCRIBE-CAP-27, SCRIBE-CAP-35)
 - Epic 31: The scribe Spec and its public contract say what the code does (spec-pyforge-scribe SCRIBE-CAP-4, SCRIBE-CAP-33, SCRIBE-CAP-34; the truth sweep amends CAP-1..3, CAP-6, CAP-9, CAP-17, CAP-18, CAP-21..23, CAP-31, CAP-32)
 - Epic 34: The src/platform import guard reads code, not text (spec-pyforge-scribe SCRIBE-CAP-31; relay of spec-pyforge-steward:STEWRD-CAP-175)
@@ -78,20 +76,20 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 46: Every rule an agent learns reaches every harness (SCRIBE-CAP-39 to SCRIBE-CAP-43)
 - Epic 47: Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)
 - Epic 48: Every harness finds current conda-forge facts (SCRIBE-CAP-45)
-- Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
+- Epic 49: `AGENTS.md` names the result file, and says `marshal factory loop` is parked (SCRIBE-REQ-29)
 - Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
-- Epic 69: Prove the thin path (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
-- Epic 56: Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)
-- Epic 57: Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)
-- Epic 58: Lay a new pack from one command (knowledge-packs E03; KNWPCK-CAP-3)
-- Epic 59: Say where the repository holds each version (knowledge-packs E04; KNWPCK-CAP-4)
-- Epic 60: Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)
-- Epic 61: Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)
-- Epic 62: Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)
-- Epic 63: Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)
-- Epic 64: Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)
-- Epic 66: Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)
-- Epic 68: Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)
+- Epic 69: Prove the thin path (pyforge-knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
+- Epic 56: Install the product and prepare a repository (pyforge-knowledge-packs E01; KNWPCK-CAP-1)
+- Epic 57: Hold every pack to one standard (pyforge-knowledge-packs E02; KNWPCK-CAP-2)
+- Epic 58: Lay a new pack from one command (pyforge-knowledge-packs E03; KNWPCK-CAP-3)
+- Epic 59: Say where the repository holds each version (pyforge-knowledge-packs E04; KNWPCK-CAP-4)
+- Epic 60: Fail when the repository has moved past a pack (pyforge-knowledge-packs E05; KNWPCK-CAP-5)
+- Epic 61: Refresh a pack by one procedure (pyforge-knowledge-packs E06; KNWPCK-CAP-6)
+- Epic 62: Teach a harness to use the product (pyforge-knowledge-packs E07; KNWPCK-CAP-7)
+- Epic 63: Publish the catalog, each card and each snapshot as pages (pyforge-knowledge-packs E08; KNWPCK-CAP-8)
+- Epic 64: Say which tools have no pack (pyforge-knowledge-packs E09; KNWPCK-CAP-9)
+- Epic 66: Name each upstream release no pack has read (pyforge-knowledge-packs E11; KNWPCK-CAP-11)
+- Epic 68: Take a pack from another repository (pyforge-knowledge-packs E13; KNWPCK-CAP-13)
 - Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
 - Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
 
@@ -102,8 +100,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 19: The session contract reaches every harness
 - Epic 33: Scribe's suite is an oracle a second root can run (spec-pyforge-scribe SCRIBE-CAP-28, SCRIBE-CAP-31; relay of spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe SCRIBE-CAP-36, SCRIBE-CAP-1)
-- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)
-- Epic 65: Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)
+- Epic 70: Release Keep passes its gates and is published (pyforge-knowledge-packs Keep; KNWPCK-CAP-1)
+- Epic 65: Show that a pack helps, or that it does not (pyforge-knowledge-packs E10; KNWPCK-CAP-10)
 - Epic 50: A knowledge base is a pack every harness loads (SCRIBE-CAP-46)
 - Epic 52: The packs answer recall and are published (SCRIBE-CAP-48)
 - Epic 55: A pack is shown to help, or not (SCRIBE-CAP-50)
@@ -123,9 +121,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py` | meta | 44.1, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_package_metadata_matches_estate.py` | meta | 33.2 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_promotion_lag_is_advisory.py` | meta | none observed |
-| `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` | meta | 31.1, 44.4 |
+| `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` | meta | 31.1, 44.4, 52.1 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_secret_scan_reads_the_declared_table.py` | meta | none observed |
-| `src/shared/packages/pyforge-scribe/tests/meta/test_sentinel_intake.py` | meta | 40.1, 44.11 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py` | meta | 33.1, 44.11 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py` | meta | 44.11, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py` | meta | 32.3, 44.4, 44.11, 45.3 |
@@ -133,7 +130,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` | meta | 46.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py` | meta | 32.2, 37.2, 44.11, 45.3 |
-| `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` | meta | 44.8, 44.9, 46.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py` | unit | 33.2, 37.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py` | unit | 41.2, 44.3, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py` | unit | 33.1, 35.1, 37.3, 37.4, 41.2 |
@@ -216,10 +212,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 25.2 | The estate catalog writes and checks byte-stably | none observed |
 | 26.1 | Recall breaks ties by recency, and scribe's other open deferrals close | none observed |
 | 27.1 | The instruction surface carries the requirement-arrow rule | none observed |
-| 28.1 | Scribe's sixteen archived Dreams leave the live tree | none observed |
 | 29.1 | every session reads one derived picture of the BMAD estate sits behind a kill... | none observed |
 | 29.2 | 29.2: the retrofit kill switch retires on its cleanup date | none observed |
-| 30.1 | Scribe's absorbed Spec folders move to the archive home | none observed |
 | 31.1 | Scribe's public contract is written down, and a meta-test holds it | `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` |
 | 31.2 | The scribe Spec says what the code does | none observed |
 | 31.3 | The scribe planning chain follows the Spec | none observed |
@@ -238,7 +232,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 37.4 | `scribe capture --description` states the rule in the hub line | `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py` |
 | 38.1 | The scribe station skill is rebuilt with skf-update-skill | none observed |
 | 39.1 | Scribe's epics cite the steward AD they mean, and its skill test and descript... | none observed |
-| 40.1 | The Sentinel text lands in the intake archive | `src/shared/packages/pyforge-scribe/tests/meta/test_sentinel_intake.py` |
+| 40.1 | The Sentinel text lands in the intake archive | none observed |
 | 40.2 | AGENTS.md follows herald's retired Design verbs | none observed |
 | 41.1 | the ledger closes the rows the burn-down found done | none observed |
 | 41.2 | the burn-down's quick fixes | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py` |
@@ -258,10 +252,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 44.5 | the root contract, CLAUDE.md and the invariants card state the ticket-tree chain | `src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 | 44.6 | the on-trigger and notes pages and the harness rule files follow the root | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 | 44.7 | the curated skill links retire, and the parity guard reads the one real skill... | `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
-| 44.8 | a meta-test holds team memory to the retired-name rule | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` |
-| 44.9 | the team-memory rules that name a retired artifact are re-pointed or archived | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` |
+| 44.8 | a meta-test holds team memory to the retired-name rule | none observed |
+| 44.9 | the team-memory rules that name a retired artifact are re-pointed or archived | none observed |
 | 44.10 | the BMAD v7 snapshot and its pointers say v7 is installed, and the two 6.x fi... | none observed |
-| 44.11 | the scribe skill and persona are rebuilt on the v7 store | `src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_sentinel_intake.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_extras_move_list.py` |
+| 44.11 | the scribe skill and persona are rebuilt on the v7 store | `src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_extras_move_list.py` |
 | 44.12 | the compile joins plans through core's ticket rows, keeps every entry title i... | `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py` |
 | 45.1 | the requirement lines of scribe's initiative pass spec lint | none observed |
 | 45.2 | scribe's converted plans and entries pass the ticket trace | none observed |
@@ -269,7 +263,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 45.4 | scribe recall reads each initiative's capabilities companion | `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py` |
 | 46.1 | the private-only rules reach their topic hubs with their enforcement tier, an... | none observed |
 | 46.2 | the promotion works from any worktree, refuses receipts and secrets, and repo... | none observed |
-| 46.3 | a check holds every team-memory record to the tree, the retired names and an ... | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` |
+| 46.3 | a check holds every team-memory record to the tree, the retired names and an ... | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` |
 | 46.4 | the team-memory index reaches every harness's always-on surface | `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 | 46.5 | team memory moves to a neutral home | none observed |
 | 47.1 | every harness finds current BMAD v7 knowledge | none observed |
@@ -277,12 +271,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 47.3 | live BMAD surfaces read only 7.3.0 | none observed |
 | 48.1 | every harness finds current conda-forge facts | none observed |
 | 48.2 | the snapshot's versions are held against the estate's pins | none observed |
-| 49.1 | `AGENTS.md` names the result file beside the plan, and says `spin` is parked | none observed |
+| 49.1 | `AGENTS.md` names the result file beside the plan, and says `marshal factory ... | none observed |
 | 50.1 | one pack proves the form: Kedro's three snapshots are a skill | none observed |
 | 50.2 | the other four packs, and `.claude/docs/` is empty | none observed |
 | 51.1 | the registry and the check hold every pack to the tree | none observed |
 | 51.2 | the runbook, one set of marks, and the pages the check found behind | none observed |
-| 52.1 | recall answers from the packs | none observed |
+| 52.1 | recall answers from the packs | `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` |
 | 52.2 | the docs site publishes the catalog, each card and each snapshot | none observed |
 | 52.3 | the catalog says which tools have no pack | none observed |
 | 53.1 | Claude Code reads a nested `AGENTS.md` | none observed |

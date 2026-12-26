@@ -35,4 +35,3 @@ risk: low
 
 ## Notes
 
-- Converted from v6 `## Epic 45` (ledger key `epic-45`: done).

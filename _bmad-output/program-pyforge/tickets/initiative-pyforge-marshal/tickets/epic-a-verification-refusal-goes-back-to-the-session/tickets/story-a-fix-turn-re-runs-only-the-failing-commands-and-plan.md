@@ -9,7 +9,6 @@ baseline_revision: 'de5005d2e9e5feabc5fded2faac129b6c6c80603'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verify_fix.py
   - docs/reference/story-spec-flag-block.md
 deferred: []
@@ -125,7 +124,7 @@ Status: done
 
 **Follow-up review recommended:** false
 
-## Criteria from v6 epics.md (Story 85.6)
+## Criteria (Story 85.6)
 
 As the operator whose warden 14.1 fix turn spent its 900 s running slow corpus tests, and whose atlas 25.2 and warden 14.1 both missed flag registrations,
 I want the fix-turn prompt to tell the session to re-run only the failed verify commands, exactly as given, and to carry the flag registration checklist when a flag is involved,
@@ -134,12 +133,11 @@ So that one fix turn is enough for the failures this fleet actually produces.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-286 (FR-233) • Dream 2026-10-06 (landing gaps)
 **Flag:** none; `pyforge.marshal.verify_fix_loop` is unchanged
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verify_fix.py` (`build_verify_fix_prompt`, about :197), `docs/reference/story-spec-flag-block.md` (a "Registering a flag" checklist the prompt points to); marshal tests
-**Spec:** `planning-artifacts/specs/spec-85-6-a-fix-turn-re-runs-only-the-failing-commands-and-knows-the-flag-checklist.md`
 **Given** warden 14.1's fix turn ran `pytest src/shared/packages/pyforge-warden/tests` with coverage (slow corpus tests included) and was killed at 900 s (MRS-DISP-059), and atlas 25.2's and warden 14.1's flag stories missed the overlay and test registrations
 **When** `build_verify_fix_prompt` builds a fix turn's prompt
 **Then** the prompt tells the session to reproduce and confirm with the failed commands exactly as quoted (station tasks already deselect `slow`), never a package's raw test directory; and when the failing output or the story's spec names a feature flag (`flag:` block, `flags.json`, `test_flags.py`, `test_openfeature_file_flags.py`, `flag-gate-check`), it adds the four registration points: `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json` per the spec's `flag.default`, core `tests/unit/test_flags.py`, platform `tests/test_openfeature_file_flags.py`
 **And** `docs/reference/story-spec-flag-block.md` carries the same checklist once, and the prompt points to it rather than restating more; a prompt with no flag in play is unchanged apart from the re-run instruction; removing either addition fails its new test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9313 (Story 85.6's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

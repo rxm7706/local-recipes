@@ -25,7 +25,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -100,7 +99,7 @@ meta, title, link and style in the head; a board under no section of the menu ma
 description says what it is; the tests compare the mounted export byte for byte and pin the door, the sidebar and
 the tile with the flag off.
 
-## Criteria from v6 epics.md (Story 53.3)
+## Criteria (Story 53.3)
 
 As a reader who opens Kedro-Viz from the site's menu,
 I want the pipeline graph under the same header as every other page,
@@ -109,13 +108,12 @@ So that I can get back to the site without the browser's back button.
 **Type:** feature • **Effort:** S • **Deps:** S-53.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-63 (amended 2026-11-22); FR-15.1 ← HERALD-CAP-63; pyforge-herald:AD-23 (as amended 2026-11-22; AD-21 rule 5 holds: the export is mounted verbatim)
 **Flag:** `pyforge.herald.site_shell` (Story 53.1's flag; off, the menu links the app itself and no framed page is built)
 **Surface:** `docs-site/src/pages/herald/pipelines/**`, `docs-site/src/lib/**`, `docs-site/scripts/pages.mts`, `docs-site/README.md`, `src/shared/packages/pyforge-herald/tests/**`
-**Spec:** `planning-artifacts/specs/spec-53-3-kedro-viz-opens-under-the-site-header-with-a-way-back.md`
 **Given** the menu's Kedro-Viz link lands on upstream's app, which carries no header and no link back to the site (the gap Story 53.1's review recorded), and a board steward's `deploy static` mounts under `dashboard/` gets no header either
 **When** the flag is on and the site is built with a Kedro-Viz export in the build input
 **Then** `herald/pipelines/index.html` carries the one header, a `<main>`, an `h1` and a skip link, frames `dashboard/kedro-viz/` and links the app by itself; the menu, the home's door, the sidebar and the overview's tile open that page; the export's own files are byte for byte what was mounted; every other page mounted under `dashboard/` carries the header; and `pages-check` names an export mounted with no framed page
 **And** with the flag off, or with no export, no framed page is built and the menu is as before; herald's live-tree half passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-51` (FR-15.1). Restored on the evidence of `archive-v6/epics.md` line 2569, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-63 (amended 2026-11-22); FR-15.1 ← CAP-63; pyforge-herald:AD-23 (as amended 2026-11-22; AD-21 rule 5 holds: the export is mounted verbatim)
+The entry covers `HERALD-REQ-51` (FR-15.1).

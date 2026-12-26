@@ -133,10 +133,10 @@ Status: done
 
 **Residual risks:** README Common Commands / Quick start duplication remains until Story 22.5; re-run link sweep after 22.5 merges or dispatch 22.6 follow-up pass.
 
-## Criteria from v6 epics.md (Story 22.6)
+## Criteria (Story 22.6)
 
 **Type:** fix • **Effort:** S • **Deps:** S-22.4, S-22.5 (needs the final structure to exist
-before pointing to it) • **FR/AD:** spec-general-docs-consistency CAP-6 (`SPEC.md` success)
+before pointing to it) • **FR/AD:** spec-general-docs-consistency CAP-6 (the initiative ticket success)
 **Surface:** `README.md`, `CLAUDE.md`, `AGENTS.md`.
 **Given** the reorganized structure exists (Stories 22.4-22.5) but the three entry-point docs
 still duplicate or predate it **When** their pointers are corrected **Then** no internal link

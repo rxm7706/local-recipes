@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-56-1-django-debug-toolbar-on-platform-dev-only.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,19 +35,18 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | `platform-dev` python cannot import `debug_toolbar` | `django-debug-toolbar` is pinned on the `platform-dev` feature at the same floor as `platform-ci-test` (`>=8.0.0`) | that env imports `debug_toolbar` and can `django.setup()` under `DJANGO_SETTINGS_MODULE=config.settings.local` | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | `[feature.python-agent-platform]` does not declare the package | n/a |
-| And-clause from epics.md | when the story lands | a policy test fails if either pin is wrong | n/a |
-| And-clause from epics.md | when the story lands | the proof does not use Docker or CRC | n/a |
+| And-clause from tickets.toml | when the story lands | `[feature.python-agent-platform]` does not declare the package | n/a |
+| And-clause from tickets.toml | when the story lands | a policy test fails if either pin is wrong | n/a |
+| And-clause from tickets.toml | when the story lands | the proof does not use Docker or CRC | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: `pixi.toml` `[feature.platform-dev.dependencies]`;
 Ledger key: `56-1-django-debug-toolbar-on-platform-dev-only`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-56-1-django-debug-toolbar-on-platform-dev-only.md`.
 
 ## Epic excerpt
 
@@ -82,7 +81,7 @@ at the same floor as `platform-ci-test` (`>=8.0.0`)
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 56.1)
+## Criteria (Story 56.1)
 
 As a platform operator,
 I want `platform-dev` to load `config.settings.local`,

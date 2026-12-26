@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-warden-inventories-an-operator-designated-github-plan.md
   - src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/fleet_github_rest.py
@@ -43,7 +42,7 @@ EGM audit 2026-11-01, cluster WAR-CL-4; finding WAR-M-Z3, accepted by the operat
   to `repos[]` without `head_sha`.
 - A test proves the export meets the acceptance rule of atlas's `parse_fleet_inventory`, reading the export as data.
 - WARDEN-CAP-26 success pins the export fields (`full_name`, `default_branch`, `clone_url`, `archived`, `head_sha`) through
-  the `spec-pyforge-warden` `bmad-spec` re-derive (with WAR-CL-3's), with the rest of WAR-CL-4's scoping (the proposal
+  the `spec-pyforge-warden` `bmad-agent-po` re-derive (with WAR-CL-3's), with the rest of WAR-CL-4's scoping (the proposal
   lifecycle is never a verdict; `platform-ci-local -- --test` is the platform suite).
 
 Ledger key: `16-10-the-fleet-export-carries-each-repo-s-head-sha`.
@@ -68,8 +67,8 @@ Type / Effort / Deps: fix / S / —.
   `parse_fleet_inventory` (every row has a non-empty `full_name` and `head_sha`); no station imports
   `django_warden_fabric` or `pyforge.warden` for it.
 - **AC5 — The target stays private.** The leak-guard tests stay green; fixtures name `example-org` only.
-- **AC6 — The contract follows.** WARDEN-CAP-26 success pins the five export fields through a `bmad-spec` re-derive; no
-  `SPEC.md` hand edit.
+- **AC6 — The contract follows.** WARDEN-CAP-26 success pins the five export fields through a `bmad-agent-po` re-derive; no
+  the initiative ticket hand edit.
 - **AC7 — Green.** `pixi run --frozen -e pyforge-warden pyforge-warden-test` and
   `pixi run -e pyforge-guild platform-ci-local -- --test` pass.
 
@@ -79,7 +78,7 @@ Type / Effort / Deps: fix / S / —.
 designated organisation, its repositories or its projects.
 
 **Never:** change atlas's sensor (the ruling chose warden's export over relaxing it); write a partial export on a typed
-error; hand-edit `SPEC.md`.
+error; hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -147,7 +146,7 @@ ACs: AC1 (`test_inventory_three_repos`, `test_real_client_run_is_get_only_and_ne
 `test_real_client_failure_never_carries_the_token` and `test_any_other_tip_read_failure_fails_the_whole_listing`);
 AC3 (`test_a_repo_with_no_tip_is_skipped_never_listed`, `test_a_repo_with_no_tip_is_skipped_with_its_reason`);
 AC4 (`test_export_meets_the_atlas_sensor_acceptance_rule`); AC5 (leak-guard tests green; fixtures name `example-org`
-only); AC6 (memlog event appended stating the WARDEN-CAP-26 success change for the `bmad-spec` re-derive; no `SPEC.md` edit);
+only); AC6 (memlog event appended stating the WARDEN-CAP-26 success change for the `bmad-agent-po` re-derive; no initiative ticket edit);
 AC7 (below).
 
 Commands (exit codes read from `$?`):
@@ -187,11 +186,11 @@ Dev notes:
   - Common evidence (one run for all eight stories, exit codes read from `$?`): `pixi run --frozen -e pyforge-warden pyforge-warden-test` exit 0 (2255 unit+meta, 265 other); the twelve touched warden unit/meta test files together exit 0 (290 passed, 0 skipped; opengrep 1.30.2 and osv-scanner present); `ruff check` and `ruff format --check` over every changed warden, django-warden and platform test file exit 0; `python scripts/lint_types.py ruff-format` exit 0 and `python scripts/lint_types.py mypy` exit 0 (`pyforge-warden ok`); `pixi run --frozen -e pyforge-guild lint-types` exit 1 only from `pyforge-doctor`'s I001 in `tests/unit/test_sources_pages_liveness.py`, another station's in-flight file (`pyforge-warden` and `django-warden` ruff legs ok); `pixi run -e pyforge-guild platform-ci-local -- --test` (private ports) exit 0, RESULT: PASS, 1377 passed / 14 skipped; touched warden modules' unit coverage all at or above 81%. Mutations ran on scratch copies only (warden via `PYTHONPATH`, django-warden via `pytest -o pythonpath=`), never on the worktree.
   - The four warden platform test files alone, against a private PostgreSQL: 106 passed, 1 skipped (the operator-local leak guard; fixtures name `example-org` only).
   - Mutation: dropping `head_sha` from the export row turns 6 red, including AC1, AC3 and AC4.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Observation, not a failure: one tip GET per repo makes the repo count set the inventory's run time under the 240 s soft limit (recorded by the implementer).
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 16.10)
+## Criteria (Story 16.10)
 
 As the Atlas station, which reads warden's fleet inventory export as data,
 I want each exported repo row to carry `head_sha`, the tip of the repo's default branch,
@@ -200,10 +199,9 @@ So that atlas's fleet-inventory sensor accepts the export instead of rejecting i
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43); a fix, no new CAP • spec-pyforge-atlas:ATLAS-CAP-61 reads the export • EGM audit 2026-11-01 (WAR-M-Z3; cluster WAR-CL-4) • operator ruling 2026-11-01 (add head_sha)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py` (`export_document`, about :271-279 at `03a7aff5d9`), `src/shared/packages/pyforge-warden/src/pyforge/warden/fleet_github_rest.py` (the default-branch tip, read `GET`-only), `src/platform/tests/test_warden_fleet_inventory.py`, `src/shared/packages/pyforge-warden/tests/unit/test_fleet_github_rest.py`
-**Spec:** `planning-artifacts/specs/spec-16-10-the-fleet-export-carries-each-repo-s-head-sha.md`
 **Given** the fictional fixture organisation `example-org` of three repos, with no real network in the suite
 **When** the inventory runs and writes its export
 **Then** each `repos[]` row carries `full_name`, `default_branch`, `clone_url`, `archived` and `head_sha`, the default branch's tip read through the `GET`-only client; a repo whose tip cannot be read (an empty repo) is listed under `skipped` with its reason, never as a row without `head_sha`
 **And** a test proves the export meets the acceptance rule of atlas's `parse_fleet_inventory` (`fleet_inventory_sensor.py` about :62-65: every row has a non-empty `full_name` and `head_sha`), reading the export as data; no station imports `django_warden_fabric` or `pyforge.warden` for it, and the leak guard stays green
-**And** WARDEN-CAP-26 success pins the export fields (`full_name`, `default_branch`, `clone_url`, `archived`, `head_sha`) through the spec-pyforge-warden `bmad-spec` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` and `pixi run -e pyforge-guild platform-ci-local -- --test` are green
+**And** WARDEN-CAP-26 success pins the export fields (`full_name`, `default_branch`, `clone_url`, `archived`, `head_sha`) through the spec-pyforge-warden `bmad-agent-po` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` and `pixi run -e pyforge-guild platform-ci-local -- --test` are green
 **Status:** done

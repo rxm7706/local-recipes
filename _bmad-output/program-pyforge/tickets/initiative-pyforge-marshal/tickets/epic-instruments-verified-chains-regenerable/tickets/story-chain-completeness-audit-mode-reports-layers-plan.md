@@ -113,7 +113,7 @@ Review: low patch only (task name / pixi dedupe); followup_review_recommended=fa
 Verification: unit+meta PASS (146); CI green on #665; live marshal audit reports 14/15 layers (missing: retro); INV path and `--dreams` unchanged.
 Residual: primary-chain-only report (epic "named project"); satellite chains under the same project are deferred to Epic 21 extensions.
 
-## Criteria from v6 epics.md (Story 17.3)
+## Criteria (Story 17.3)
 
 **Type:** feature • **Effort:** S • **Deps:** none • **FR/AD:** FR-150 (residual), FR-152; AD-72
 **Surface:** `pyforge.doctor.sources` (board/chain sources), seeded from `generate.py`'s existing layer computation (`:1859` — never a second derivation)
@@ -121,6 +121,6 @@ Residual: primary-chain-only report (epic "named project"); satellite chains und
 (Dream/Spec/brief/PRD/architecture/epics/stories) exist and which are missing, invocable
 per-project without touching another's tree.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-172` (FR-150) and `MARSHL-REQ-174` (FR-152). Restored: `MARSHL-REQ-172` from `archive-v6/epics.md` line 3232 (Story 17.3's `**FR/AD:**` line: `FR-150`); `MARSHL-REQ-174` from `archive-v6/epics.md` line 3232 (Story 17.3's `**FR/AD:**` line: `FR-152`).
+The entry covers `MARSHL-REQ-172` (FR-150) and `MARSHL-REQ-174` (FR-152).

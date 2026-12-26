@@ -55,7 +55,7 @@ Ledger key: `86-2-no-repo-document-cites-a-home-directory-or-private-memory`. Ty
 3. `git grep -n -e '../../memory/' -e '\[\[feedback_' -- .agents/skills/conda-forge-expert/SKILL.md _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` prints nothing, and each former link's rule is reachable from its line.
 4. The source exits 0 on the live tree; `python scripts/detectors.py --list` shows it at repo scope and `detectors-ci` runs it.
 5. Doctor's two suites, `pyforge-doctor-aggregate-scripts-test` and `test-ci-meta` exit 0.
-6. DOCTOR-CAP-111's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-111.
+6. DOCTOR-CAP-111's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-111.
 
 </intent-contract>
 

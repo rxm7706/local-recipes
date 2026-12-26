@@ -31,4 +31,3 @@ Minted 2026-09-13 from `docs/dreams/foundry-capability-ledger.md`.
 
 ## Notes
 
-- Converted from v6 `## Epic 55` (ledger key `epic-55`: done).

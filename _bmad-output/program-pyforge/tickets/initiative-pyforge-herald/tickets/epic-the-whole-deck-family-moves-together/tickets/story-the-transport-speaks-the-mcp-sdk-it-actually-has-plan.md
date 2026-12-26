@@ -77,9 +77,8 @@ corrected to `mcp>=2.2.0`.
 **Files changed:**
 - `src/shared/packages/pyforge-herald/src/pyforge/herald/transport/mcp_transport.py`
 - `src/shared/packages/pyforge-herald/pyproject.toml`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-lockstep/{SPEC.md,.memlog.md}` (CAP-6)
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-lockstep/{the initiative ticket,.memlog.md}` (CAP-6)
 - `docs/dreams/deck-family-lockstep.md` (dated Realization-log section)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md` (Story 21.12 minted, Spec binding widened to CAP-1..6)
 
 **Verification:**
 - `pixi run -e pyforge-herald pyforge-herald-test` — 1262 passed, 4 skipped (no regression)
@@ -95,7 +94,7 @@ fix (two-symbol code change, one pin bump).
 
 **Follow-up review recommended:** false.
 
-## Criteria from v6 epics.md (Story 21.12)
+## Criteria (Story 21.12)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** CAP-6
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/transport/mcp_transport.py`, `src/shared/packages/pyforge-herald/pyproject.toml`, `pixi.toml`

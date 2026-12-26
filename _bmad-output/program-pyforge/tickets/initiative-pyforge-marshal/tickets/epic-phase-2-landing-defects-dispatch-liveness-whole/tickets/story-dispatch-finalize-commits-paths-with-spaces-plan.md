@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
 deferred: []
@@ -78,7 +77,7 @@ Minted 2026-10-03 at the operator's request.
   - Information only: the named paths themselves still reach `git add` / `git commit` without literal magic, so a path that begins with `:` would fail. This predates 83.16; candidate follow-up: `--literal-pathspecs`.
 - 2026-10-04, landing: merged by the operator as #1815 (58f290f64e) with GitHub's default merge subject, so the landing finalize promoted the ledger row but not this spec; status set to done by hand (housekeeping).
 
-## Criteria from v6 epics.md (Story 83.16)
+## Criteria (Story 83.16)
 
 As the operator whose herald session's work was left uncommitted,
 I want `changed_files` to return literal paths,

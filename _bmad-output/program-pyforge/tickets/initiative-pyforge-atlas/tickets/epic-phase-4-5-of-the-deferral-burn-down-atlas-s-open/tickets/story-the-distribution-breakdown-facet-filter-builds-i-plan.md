@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-phase-4-5-of-the-deferral-burn-down-atlas-s-open/tickets/story-the-read-surfaces-render-what-design-md-specifie-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/DESIGN.md
@@ -109,11 +108,10 @@ Type / Effort / Deps: fix / S / S-27.3.
 - Verification: `kedro-test` pass; `kedro-catalog-check` pass; `lint-types` pass; `python scripts/spec_surface_reconcile.py` exit 0
 - Residual risk: filter-declaring pages serve the build-time snapshot until the dashboard process restarts (unchanged server lifecycle)
 
-## Criteria from v6 epics.md (Story 27.5)
+## Criteria (Story 27.5)
 
 **Type:** fix • **Effort:** S • **Deps:** S-27.3 • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • AD-8, AD-11 (the FR-9 Vizro read surface; gates are fixtures) • Story 27.3 (`DW-FU-20-5`)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/` (`app.py`), `src/shared/packages/pyforge-atlas/tests/integration/dashboard/` (`test_dashboard_e2e.py`, `test_dashboard_controls.py`), the atlas deferred-work ledger
-**Spec:** `planning-artifacts/specs/spec-27-5-the-distribution-breakdown-facet-filter-builds-its-control.md`
 **Given** the fixture data tree and the `distribution-breakdown` page, which declares a `facet` filter and a chart (DESIGN.md § 3.8)
 **When** the dashboard is built and the page is served
 **Then** `#distribution-breakdown--filter-facet` holds its selector on every build and page load, never an empty 0×0 container, and a test that needs no browser pins the root cause

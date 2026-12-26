@@ -237,7 +237,7 @@ existing repo-wide convention of surfacing exception text unredacted); no lazy-i
 for gates not yet written (speculative -- this story adds no dependency at all); no schema-version
 field (the schema is additive-by-design, gate ids are the extension point, no spec requirement).
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Type:** foundation • **Effort:** S • **Deps:** none • **FR/AD:** HERALD-CAP-3
 **Surface:** new `src/pyforge/herald/deck_qa.py` (report schema + gate registry + entrypoint), `cli.py`, tests
@@ -249,6 +249,6 @@ to the report schema, the entrypoint, or any consumer: the slot the three parked
 (`herald deck qa <slug>` on the Epic-6 CLI dispatcher vs a standalone per-deck `scripts/`
 step alongside `extract-slides.mjs` — the Spec's first open question, resolved here).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-28`. Restored on the evidence of `archive-v6/epics.md` line 384, the archived Story's `**FR/AD:**` field, which reads: CAP-3. `spec-deck-visual-qa` CAP-3 is `HERALD-CAP-28` (`cited_as`).
+The entry covers `HERALD-CAP-28`.

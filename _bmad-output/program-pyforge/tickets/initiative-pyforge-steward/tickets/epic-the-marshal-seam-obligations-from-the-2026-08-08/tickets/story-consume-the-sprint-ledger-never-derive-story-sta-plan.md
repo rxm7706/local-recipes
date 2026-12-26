@@ -23,16 +23,10 @@ currency; Steward must only ever publish what it says, never invent a fallback w
 can't be read — today nothing checks the ledger exists before building, so a missing or
 unreadable ledger is silently invisible rather than a named refusal.
 
-**Approach:** Add a precondition guard to `deploy.py`'s `dashboard` verb: before
-`build_dashboard()` runs, resolve Steward's own tracked ledger
-(`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`,
-by physical path, never through the `_bmad-output/planning-artifacts` symlink) and
-refuse with a named `DutyResult(ok=False, ...)` if it is missing, unreadable, or not
-shaped like a ledger. The guard only ever checks the file's *presence and shape* — it
-never reads or compares individual story-status values, so `deploy.py` still performs
-zero status derivation of its own (AD-1: wrap, never reimplement — the actual status
-computation stays inside the wrapped `dashboard-gen` subprocess). Pin that invariant
-with a structural (AST-based) test, matching this package's existing
+The guard only ever checks the file's *presence and shape* — it never reads or compares individual
+story-status values, so `deploy.py` still performs zero status derivation of its own (AD-1: wrap, never
+reimplement — the actual status computation stays inside the wrapped `dashboard-gen` subprocess). Pin
+that invariant with a structural (AST-based) test, matching this package's existing
 `tests/meta/test_invariants.py` precedent.
 
 ## Boundaries & Constraints
@@ -44,10 +38,6 @@ with a structural (AST-based) test, matching this package's existing
 - The check reads only enough of the ledger file to confirm it exists, is readable, and
   contains a `development_status:` block — never an individual story key or status
   value. No new dependency on `yaml`/`re`/any parsing library.
-- Use the ledger's physical path
-  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-  relative to `repo_root()`), never the `_bmad-output/planning-artifacts` symlink target
-  (that symlink is per-worktree global state and may point at a different project).
 - `build_dashboard()` itself and the underlying `dashboard-gen` pixi task are unchanged
   — AD-1 forbids `deploy.py` from reimplementing `pyforge.doctor.sources.fleet_scan`'s own
   ledger-consumption logic; this story only adds a presence/shape precondition in front
@@ -105,11 +95,6 @@ plus its existing test fixtures; no ambiguity requires a human decision.
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] `deploy.py` -- add `_STEWARD_LEDGER_RELATIVE_PATH` constant
-  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`)
-  and a `_tracked_ledger_refusal(*, cwd) -> str | None` helper that returns a refusal
-  message (missing file / unreadable / no `development_status:` block) or `None` --
-  wraps the CI-safe pattern already used for the `pyforge.doctor.sources.fleet_scan` marker.
 - [x] `deploy.py` -- call `_tracked_ledger_refusal(cwd=root)` at the top of
   `_run_dashboard`, before `build_dashboard()`; on a non-`None` result return
   `DutyResult(ok=False, summary=f"deploy dashboard: refused — {refusal}")` immediately.
@@ -172,7 +157,6 @@ this codebase and avoiding an extra exception class for a single call site. Exam
 
 ```python
 _STEWARD_LEDGER_RELATIVE_PATH = Path(
-    "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml"
 )
 
 
@@ -242,7 +226,7 @@ write" shape `commit_and_push_dashboard` already uses for a detached HEAD.
   out of this story's declared `deploy.py`-only Surface, logged to
   `deferred-work.md`.
 
-## Criteria from v6 epics.md (Story 5.2)
+## Criteria (Story 5.2)
 
 As the operator,
 I want `steward deploy dashboard` to publish exactly what the ledger says,

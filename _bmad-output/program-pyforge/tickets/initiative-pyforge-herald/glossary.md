@@ -1,12 +1,12 @@
 # Glossary — Herald (pointers only)
 
-Companion to `SPEC.md`, added 2026-11-01 (EGM fleet audit, marshal Story 113.7; finding HER-M-C6). It names the
+Companion to the initiative ticket, added 2026-11-01 (EGM fleet audit, marshal Story 113.7; finding HER-M-C6). It names the
 station terms the audit's fresh-context reviewers met undefined in HERALD-CAP-58..HERALD-CAP-61, one line each, and points at the
 place that defines each; it restates nothing defined elsewhere. Fleet terms (station, `CAP-n`, `FR-n`, `AD-n` and its
 prefixes, Lane 1, Twin, Tier, the rebase, Path B) are defined in
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 0; a qualified `spec-<x>:CAP-n` cite follows its § 2.
 
-Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/architecture/architecture-pyforge-herald-2026-08-01/ARCHITECTURE-SPINE.md`.
+Spine below means `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md`.
 
 ## The Pages site
 
@@ -43,7 +43,7 @@ Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/archi
 
 ## The record
 
-- **This memlog** — `.memlog.md` beside this file, the canonical record `SPEC.md` is derived from.
-- **Design-thinking § *Target information architecture*** — `_bmad-output/projects/pyforge-herald/planning-artifacts/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md`.
+- **This memlog** — `.memlog.md` beside this file, the canonical record the initiative ticket is derived from.
+- **Design-thinking § *Target information architecture*** — `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md`.
 - **The reconcile, the scoped stamp** — `AGENTS.md` § *Pre-PR Pre-flight Checklist* item 5.
 - **HER-M-\*, HER-D-\*** — finding ids of the EGM audit of 2026-11-01 (`M` a mint-stage finding on HERALD-CAP-58..HERALD-CAP-61, `D` a decompose-stage one on Epics 39-43), each a row with its decision and reason in `research/egm-audit-2026-11-01.md` § *Findings*.

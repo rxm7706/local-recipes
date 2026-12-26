@@ -4,25 +4,24 @@ type: feature
 ticket: 3
 status: done
 regenerated: '2026-07-25'
-source: 'epics.md (authoritative intent + acceptance criteria) + shipped code on main'
-original_spec: 'NEVER AUTHORED as a file — wave B9-H4 ran through the in-session agent loop, not bmad-create-story (which wrote files only for waves 0/A/B1-B8), confirmed by the migration session itself. Nothing was lost; there is no original to recover. Intent+ACs below are the real epics.md contract.'
+source: 'tickets.toml (authoritative intent + acceptance criteria) + shipped code on main'
 enriched: '2026-07-25 (merged PR #101 body + main commit log; dev narrative recovered, review-triage partial)'
 ---
 
 > **Contract-spec — no original ever existed (corrected 2026-07-25).** This story
 > (wave B9–H4) was built by the atlas migration's **in-session agent loop**, which —
-> unlike `bmad-create-story` (used only for waves 0/A/B1–B8) — never emitted a per-story
+> unlike `bmad-agent-po` (used only for waves 0/A/B1–B8) — never emitted a per-story
 > spec file. The atlas migration session (`01FYyQvBJuXwySiaMUUYCqBZ`) confirmed this
 > exhaustively: no such file exists in `implementation-artifacts/`, `.bmad-loop/runs/`
 > (which never existed for atlas), any git worktree, git history, or anywhere on disk.
 > **Nothing was lost — there is no original to recover.** This file carries the
 > load-bearing contract (Intent + Acceptance Criteria **verbatim** from the tracked
-> `planning-artifacts/epics.md`) plus a dev narrative reconstructed from the merged record
+> `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`) plus a dev narrative reconstructed from the merged record
 > (the "Dev narrative" section below). A fuller BMAD-story-format reconstruction (Dev
 > Agent Record + File List + Review Triage Log, built from the agent-loop transcripts) is
 > at `../../spec-archive/retro-story-files/9-3-h3.md` — the operator's web-session archive.
 
-## Contract (from epics.md — verbatim, authoritative)
+## Contract (from tickets.toml — verbatim, authoritative)
 
 ### Story H3 (9.3): Integrate La Suite Docs REST API Sync
 
@@ -52,7 +51,7 @@ So that humans read the factory's knowledge in the presentation layer.
 
 ## Dev Notes
 
-**Planning metadata (from `epics.md`):**
+**Planning metadata (from `tickets.toml`):**
 
 - **FRs:** FR-22(c).
 - **Invariants:** AD-22 (writes only wiki/CMS; idempotent re-push).
@@ -104,7 +103,6 @@ was brought to the contract rather than the contract quietly reinterpreted.
 
 ### References
 
-- [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md#Story-H3]
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#§9-Story-H3]
 - [Architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md]
 
@@ -137,14 +135,13 @@ was brought to the contract rather than the contract quietly reinterpreted.
   291 +     0 -  src/shared/packages/pyforge-atlas/src/pyforge/atlas/factory/lasuite.py
   263 +     0 -  src/shared/packages/pyforge-atlas/tests/factory/test_lasuite.py
    14 +     0 -  src/shared/packages/pyforge-atlas/src/pyforge/atlas/factory/__init__.py
-    1 +     0 -  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
 ```
 
 ## Dev Agent Record
 
 ### Agent Model Used
 
-In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-dev-story` story-file run.
+In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-agent-dev` story-file run.
 
 ### Completion Notes List
 
@@ -252,7 +249,7 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 - frontmatter `status` `shipped` → `done` (ledger row `9-3-integrate-la-suite-docs-rest-api-sync: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 9.3)
+## Criteria (Story 9.3)
 
 As the operator,
 I want `LaSuiteClient` + `WikiSyncer` pushing compiled wiki files to the Layer-1 CMS via the Wagtail/Django REST API,
@@ -272,6 +269,6 @@ So that humans read the factory's knowledge in the presentation layer.
 - **Depends on:** H1, H2.
 - **DELIVERED (2026-07-18):** `factory/lasuite.py` — `LaSuiteClient` (create/update/get/list over the Wagtail/Django REST shape; clear `LaSuiteError` on non-2xx AND on a 2xx-without-id, per § 2.1) + `WikiSyncer` (idempotent **outputs/**→CMS push keyed by content sha: new→create, changed→update, unchanged→SKIP with NO remote call). CMS source is `outputs/` (the Oracle's final reports, per the H1 layout contract + § 7.4), not internal `compiled/` (`source_stage` override available). Transport is the injected `opener` seam — package code holds no HTTP client (AC-2, no-inline-IO gate green); the default opener refuses clearly. Mapping sidecar lives at the wiki ROOT (AD-22), written ATOMICALLY (tmp+os.replace) and corruption-loud on load. Verified against an in-memory mock Wagtail (push/update/idempotent-re-push/mapping-resume). Live Wagtail server + httpx opener bring-up DEFERRED (DW-H3). Independent review found 3 SHOULD-FIX (malformed-2xx KeyError; non-atomic sidecar write; compiled-vs-outputs contract contradiction) + NITs — all fixed + regression-tested. Gate `tests/factory/test_lasuite.py`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-17`. Restored on the evidence of `archive-v6/epics.md` line 149: coverage map row FR-22 -> Epic 9, H3 (PRD arrow `FR-22 <- ATLAS-CAP-17`).
+The entry covers `ATLAS-CAP-17`.

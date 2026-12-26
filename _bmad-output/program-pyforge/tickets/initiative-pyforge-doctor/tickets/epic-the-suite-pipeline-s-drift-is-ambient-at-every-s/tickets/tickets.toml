@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-github-releases-unblind-the-npm-invisible-packages"
+ledger_key = "15-1-github-releases-unblind-the-npm-invisible-packages"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["15.1"]
 hitl = false
 risk = "low"
-v6_key = "15-2-channel-and-recipe-staleness-are-ambient-findings"
+ledger_key = "15-2-channel-and-recipe-staleness-are-ambient-findings"

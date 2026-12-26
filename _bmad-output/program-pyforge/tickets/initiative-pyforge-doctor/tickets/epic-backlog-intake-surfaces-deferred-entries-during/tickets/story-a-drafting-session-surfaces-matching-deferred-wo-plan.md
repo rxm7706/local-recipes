@@ -5,20 +5,17 @@ ticket: 1
 created: "2026-08-21"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md"
+recovery_source: "tickets.toml"
 recovery_date: "2026-09-18"
 ---
 
-<!-- MINTED 2026-09-18 from epics.md Intent + ACs (Story 13.1). No Tier-3 draft was
-     present under planning-artifacts/specs/ as spec-<ledger-key>.md. -->
+<!-- MINTED 2026-09-18 from tickets.toml Intent + ACs (Story 13.1). No Tier-3 draft was
+     present under _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/ as spec-<ledger-key>.md. -->
 
 ## Intent
 
 A drafting session surfaces matching deferred-work entries for a named epic or story.
-Decomposes `spec-backlog-intake-check` CAP-1. Trigger is a `pyforge.doctor.sources`
-detector / `doctor` CLI verb invoked manually by a drafting session — matching every
-other Doctor capability's shape, not a hook into `bmad-create-story` (retired in 6.11)
-or `bmad-create-epics-and-stories` prompt instructions.
+Decomposes `spec-backlog-intake-check` CAP-1.
 
 Scan is a parsed id token, never a bare string-contains check (avoids repeating
 `DW-CHAIN-COMPLETENESS-1` / Story 12.3). Nothing is auto-written into the story/spec.
@@ -54,7 +51,7 @@ Scan is a parsed id token, never a bare string-contains check (avoids repeating
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 13.1)
+## Criteria (Story 13.1)
 
 **Given** an epic or story identifier named at invocation **When** the new detector/verb runs
 **Then** it scans tracked `deferred-work-ledger.md` files fleet-wide for entries whose
@@ -66,6 +63,6 @@ accept, reject, or reword. Nothing is auto-written into the story/spec (DOCTOR-C
 
 **Epic 13 clears to dispatch** — one story, no dependencies, concrete.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-10`. Restored `DOCTOR-CAP-10` on `archive-v6/epics.md` line 1424: Story 13.1's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-10`).
+The entry covers `DOCTOR-CAP-10`.

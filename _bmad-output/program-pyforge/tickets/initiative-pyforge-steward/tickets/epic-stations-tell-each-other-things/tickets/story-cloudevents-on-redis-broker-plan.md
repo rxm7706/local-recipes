@@ -40,7 +40,7 @@ deferred:
 
 **Block If:** Implementation would re-split Redis, add MinIO, start Liquibase 27-1, or require a live cluster Redis that tests cannot replace with an in-process stream backend.
 
-**Never:** Start 24.2 (loop-depth ceiling, type registry, adapter payload validation). Epic 30. `import pyforge` under `src/platform/`. MinIO. Colon stream keys. Writing events to redis-cache. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers.
+**Never:** Start 24.2 (loop-depth ceiling, type registry, adapter payload validation). Epic 30. `import pyforge` under `src/platform/`. MinIO. Colon stream keys. Other stations' ledgers.
 
 ## I/O & Edge-Case Matrix
 
@@ -127,7 +127,7 @@ Verification: `pixi run -e platform-ci-test pytest src/platform/tests/test_cloud
 
 Residual: MemoryRedis is a test subset; `list_event_dlq` live `from_url` path untested; no station adapters yet (24.2).
 
-## Criteria from v6 epics.md (Story 24.1)
+## Criteria (Story 24.1)
 
 As a station,
 I want durable events with a DLQ,
@@ -140,8 +140,8 @@ So that a poison payload cannot stall the group.
 **And** producers never write to redis-cache; `dataschema` is required
 **And** the envelope carries `spec_id`, git sha, and SBOM purl, plus an optional work-item id; a missing Jira key is not a fail
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-10` and `UNIFY-CAP-8`. Restored on the evidence of `archive-v6/epics.md` line 1855, the archived Story 24.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-8, CAP-10 / canopy:FR-17, canopy:FR-18 • canopy:AD-8
+The entry covers `UNIFY-CAP-10` and `UNIFY-CAP-8`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-17` (FR-17) and `STEWRD-REQ-18` (FR-18), which its entry covers. The entry's `covers` carries it since the conversion.

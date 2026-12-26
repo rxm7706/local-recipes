@@ -44,10 +44,6 @@ initiative, which has no companion, yields none; a closed initiative's companion
 
 ## Boundaries & Constraints
 
-**Always:** the initiative ticket's node and the pointer nodes stay as they are; every node id the compile wrote before
-the Story is unchanged; a companion with no `## <PREFIX>-CAP-n` heading yields no node and no warning (a missing tree is
-zero nodes, `SCRIBE-CAP-13`); the module names no v6 tracking artifact
-(`test_compile_module_names_no_v6_tracking_artifact`).
 
 **Never:** a change to a requirement line, a companion's text, an archive copy or a Dream; `_COMPANION_KINDS` gains no
 `capabilities` kind (that set builds pointers, which carry no body); a change to scribe's exit codes, `contract.md` or

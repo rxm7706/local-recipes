@@ -2,7 +2,6 @@
 stepsCompleted: [1, 2, 3]
 inputDocuments:
   - docs/dreams/wasm-analytics-stack.md
-  - _bmad-output/projects/wasm-analytics-stack/planning-artifacts/research/technical-python-in-wasm-analytics-research-2026-07-25.md
 research_type: 'domain'
 research_topic: 'Comparable production deployments of sandboxed-Wasm data/business-logic execution — what does the market actually ship today, and in which languages'
 research_goals: 'Light domain-research pass (2-3 comparables) to check whether other production Wasm-sandboxing deployments corroborate or contradict the technical-research finding that Python-specific Wasm sandboxing lags Rust/JS in this ecosystem, and to surface any reusable deployment patterns for the wasm-analytics-stack architecture.'

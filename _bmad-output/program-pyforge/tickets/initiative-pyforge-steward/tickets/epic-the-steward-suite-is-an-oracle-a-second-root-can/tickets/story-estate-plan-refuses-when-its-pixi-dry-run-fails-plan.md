@@ -13,12 +13,11 @@ surface:
   - src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-steward/tests/unit/test_session.py
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
 context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -132,7 +131,7 @@ An independent reviewer failed the first build attempt. Each finding, and what t
 4. **minor** — `test_session.py`, the `_hide_doctor` docstring. **Problem:** it still described fallback tests that no longer exist. **Fixed:** it now says the helper is the doctor-hidden state of the parametrization.
 5. **minor** — `test_deploy_nic_packs.py::test_run_nic_up_refuses_a_missing_pack_cli_before_nic_starts[off]`, which belongs to no story here. **Problem:** it failed once in the AC9 run and passed alone and on a second run. It looks order-dependent, or it was hit by another wave story's concurrent edit to `flags.json`. **No action for 123.3:** it is reported to the wave gate.
 
-## Criteria from v6 epics.md (Story 123.3)
+## Criteria (Story 123.3)
 
 As the operator reading `steward estate plan` or `steward session check`,
 I want a failed pixi dry run to refuse with exit 3, the share-tree tests' skip reason to name the environment they read, and session check's bmad-method finding to take `bmad-drift-check`'s verdict everywhere,
@@ -141,7 +140,6 @@ So that a broken estate never reads as 'no moves' and a session precondition can
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 / FR-40, STEWRD-CAP-18..STEWRD-CAP-20 (the provision tests) and STEWRD-CAP-162 (session check) • a fix; no new CAP, no AD moves
 **Flag:** none (a fix, under STEWRD-CAP-167, already behind `pyforge.steward.estate_refresh`)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` (the DW-steward-119-2 entry only)
-**Spec:** `planning-artifacts/specs/spec-123-3-estate-plan-refuses-when-its-pixi-dry-run-fails-and-the-share-tree-tests-say-where-they-run.md`
 **Given** `steward estate plan` drops the result of its pixi dry run (estate.py:445), so a failed pixi reads as 'no moves', exit 0, and `start_duty estate-plan` reports success (DW-steward-119-2); two tests read `.pixi/envs/pyforge-guild/share` and skip with a reason naming another environment; `steward session check` finding (2) cannot fail where `pyforge.doctor` is importable, because the in-process bmad-method source emits only WARN
 **When** a non-zero dry run returns `DutyResult.ok` False with `EXIT_ESTATE_REFUSAL` (3) on the plain path, `--json` and `--due`, the skip reason names the environment read, and finding (2) always runs `bmad-drift-check` through `run_bmad_drift_integrity`
 **Then** the refusal tests select at least three cases; `--due` keeps exit 1 for overdue only, and a failed pixi with an overdue refresh is the refusal; a green dry run is unchanged; the two share-tree tests pass where the Guild env exists; session.py imports no `pyforge.doctor` module and finding (2) fails when the drift command exits 1; DW-steward-119-2 reads `status: resolved` naming Story 123.3

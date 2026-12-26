@@ -12,10 +12,9 @@ followup_review_recommended: false
 declared_low_risk: false
 surface:
   - 'presentations/pyforge-warden/**'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-19-the-warden-deck-states-the-present.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-outputs-state-the-present-and-stay-curr/tickets/story-the-warden-deck-states-the-present-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md
@@ -79,7 +78,7 @@ Ledger key: `67-19-the-warden-deck-states-the-present`. Type / Effort / Deps: do
 - 2026-11-28: review fixes. The deck no longer claims `requirements.txt` and the PyPI lockfiles (poetry, pdm, uv, Pipfile, pylock) are read natively: it states the manifests `discovery._DISCOVERED_KINDS` holds (pyproject.toml, pixi.toml, environment.yml/.yaml, meta.yaml, recipe.yaml, pixi.lock, conda-lock.yml) plus the flag-gated non-Python lockfiles, that a pyproject.toml contributes its `[project]` dependencies (deptry reads the file natively; osv-scanner reads the pinned requirements Warden synthesizes), and that the PyPI files are not discovered; the uv integration row is dropped; the manifests slide is relabelled "The manifests" (fragment `15-the-manifests.html` replaces `15-six-manifests.html`). Applied to the poster, the deck prototype (slides re-extracted), the Marp deck, infographic and both narrations; the README measurement row reads the measured 34040 px. `deck-facts --check` 0 unmarked / 0 mismatch / 0 drifted; `deck-currency` shows only `input-hash` findings on the derived files, re-derived by the integrating session.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 67.19)
+## Criteria (Story 67.19)
 
 As anyone the deck is shown to,
 I want the Warden deck to say what the tree is today,
@@ -88,13 +87,12 @@ So that the deck can be shown without a correction.
 **Type:** docs • **Effort:** L • **Deps:** S-67.5, S-67.6, S-67.7, S-67.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-65, HERALD-CAP-66 (minted 2026-11-28); FR-16.1 ← HERALD-CAP-65; FR-16.4 ← HERALD-CAP-66; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: documentation)
 **Surface:** `presentations/pyforge-warden/**`
-**Spec:** `planning-artifacts/specs/spec-67-19-the-warden-deck-states-the-present.md`
 **Given** the Warden deck's prose, facts and exports were last derived against an earlier tree and its prose names things the tree no longer has; among them, it names the `--doctor` flag, renamed `--self-check`
 **When** a refresh run merges any artifact edits by hand, re-derives its facts and derived files from hashed inputs, and rewrites every surface (the React/JSX deck, the poster, the Infographic Deck, the Executive Summary, the Marp sources and the narration extract) to state the present
 **Then** `deck_currency.py` reports no finding in `pyforge-warden`, `deck-facts pyforge-warden --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed
 **And** its README ledger is one current row, and a pptx is re-exported only where its input hash moved
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-54` (FR-16.1) and `HERALD-REQ-57` (FR-16.4). Restored on the evidence of `archive-v6/epics.md` line 3458, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-65, CAP-66 (minted 2026-11-28); FR-16.1 ← CAP-65; FR-16.4 ← CAP-66; no AD moves
+The entry covers `HERALD-REQ-54` (FR-16.1) and `HERALD-REQ-57` (FR-16.4).

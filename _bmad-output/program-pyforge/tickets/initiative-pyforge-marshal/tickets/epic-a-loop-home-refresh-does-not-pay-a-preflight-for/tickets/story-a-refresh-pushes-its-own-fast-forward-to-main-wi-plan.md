@@ -45,7 +45,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not export the opt-out beyond the one `git push` process.
 - Do not pass a proof for a home that was already current (no push happens) or whose fast-forward failed.
-- Do not change the hook (steward's); do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not change the hook (steward's); do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -85,7 +85,7 @@ Verified clean: the opt-out reaches only the one `git push` process and its hook
 - `[low]` `[patch]` **L-D — `env` as argv[0] failed on hosts without it.** On win-64 every proven push would fail as "git executable not found". **Fix:** without `shutil.which("env")` the push goes through the preflight instead (safe, slower). A process port that takes an environment mapping remains the long-term shape; not needed for this story.
 - Test gaps "pushed sha bound to the fast-forward" and "full refname" — closed by L-B's and L-C's tests; the refresh fake records the proof it was handed.
 
-## Criteria from v6 epics.md (Story 57.1)
+## Criteria (Story 57.1)
 
 As the operator resyncing the loop homes before a drain,
 I want `marshal refresh` to push each loop home it just fast-forwarded to `origin/main` with the journaled pre-push opt-out and its proof as the reason,
@@ -104,6 +104,6 @@ the sha only after its own fast-forward to `origin/main`), tests: `src/shared/pa
 **Then** the push carries `PYFORGE_PREFLIGHT_SKIP=1` and a reason naming `loop/<slug>`, `origin/main` and the new sha, and a real pre-push hook receives both
 **And** a refresh with any other `--base` pushes with no opt-out; a push given no proof sets neither variable; a proof not on `refs/remotes/origin/main` (a local branch named `origin/main` included) is refused and nothing is pushed; a commit made after the fast-forward stays local; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-213` (FR-213). Restored: `MARSHL-REQ-213` from `archive-v6/epics.md` line 7271 (Story 57.1's `**FR/AD:**` line: `FR-213`).
+The entry covers `MARSHL-REQ-213` (FR-213).

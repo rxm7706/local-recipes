@@ -1,6 +1,6 @@
 # The degradation contract — three markers, one exit projection
 
-Companion to `SPEC.md`. The kernel's Constraints declare the three degradation markers, the
+Companion to the initiative ticket. The kernel's Constraints declare the three degradation markers, the
 frozen exit-code convention, offline skip-and-mark-stale, and the single-report-producer rule
 as normative. This file holds the tables those constraints compress: what each marker means,
 what produces it, exactly how it projects to an exit code, and where the boundary with Warden

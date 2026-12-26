@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As a fleet operator, I want every detector green and every `[drift-presumed]` warn closed before the audit reads a single story premise, So that semantic findings are never confused with mechanical noise.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `37-1-phase-0-mechanical-debt-to-zero-before-any-semantic-audit`.
 Ledger status (do not edit the ledger): `done`.
@@ -33,11 +32,11 @@ Type / Effort / Deps: chore / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: chore / M / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 37.1 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 37.1 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 37.1 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As a fleet operator,
 I want every detector green and every `[drift-presumed]` warn closed before the audit
@@ -81,6 +80,6 @@ green at close, baseline re-stamped at `3fd83c1aa1`. **Residual by design at the
 20 verified-landed debris commits were left pending an operator prune decision, resolved
 the same day
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-25`. Restored: `MARSHL-CAP-25` from `archive-v6/epics.md` line 5513 (Story 37.1's `**FR/AD:**` line: `spec-artifact-chain-reconciliation CAP-1`).
+The entry covers `MARSHL-CAP-25`.

@@ -9,7 +9,6 @@ review_loop_iteration: 3
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-phase-4-5-of-the-deferral-burn-down-atlas-s-open/tickets/story-the-distribution-breakdown-facet-filter-builds-i-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
@@ -292,12 +291,11 @@ Type / Effort / Deps: fix / S / S-27.5.
   tests, which hold most of those checks, were not load-tested; the declared-controls, navigation and grounded-pages
   tests were, and none failed.
 
-## Criteria from v6 epics.md (Story 27.6)
+## Criteria (Story 27.6)
 
 **Type:** fix • **Effort:** S • **Deps:** S-27.5 • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-8 (the read surface) • AD-11 (gates are never weakened)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py` (the grid checks of its three grid tests, through one `expect_grid_mounted` helper, and a doubled docstring line), the atlas deferred-work ledger, the `spec-pyforge-atlas` memlog and its co-governor's (the surface reconcile), `scripts/.spec-surface-baseline.json` (the scoped stamps)
-**Spec:** `planning-artifacts/specs/spec-27-6-the-distribution-breakdown-e2e-test-waits-for-its-grid-to-mount.md`
 **Given** `9ab7ef1cf1`, where `test_declared_controls_render_against_real_rows` waits for `networkidle`, then 15 s each for the facet filter, its dropdown and the chart's container, all rendered from the page layout, then asserts `#distribution-breakdown--grid` contains `linux-64` with Playwright's 5 s default, though Vizro fills that grid only from the page's `on_page_load` callback and the browser then loads dash-ag-grid's lazy grid chunk (`async-community.js`); 32 copies of the test on 16 xdist workers beside 48 busy loops fail 4 of 24 with `Locator expected to contain text 'linux-64'`, as the 2026-10-24 full-scope `pr-preflight` did; and the file's navigation and grounded-pages tests check grids filled the same way under the same default
 **When** the tests run under that load
 **Then** right after `goto` the test waits up to 60 s for the AG Grid to mount inside `#distribution-breakdown--grid` (`.ag-root-wrapper` attached), the element the page draws last, then checks the filter, its dropdown, the chart and the `linux-64` row as before; every other grid check in the file first waits for its grid's mount the same way; and no copy fails its assertions (setup errors, the fixture's server not binding within 60 s at that load, are counted and reported apart)

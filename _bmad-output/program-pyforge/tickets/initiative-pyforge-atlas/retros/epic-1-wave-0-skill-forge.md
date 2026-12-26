@@ -6,13 +6,12 @@ wave: "0"
 title: Wave 0 — Legacy Translation via Skill Forge
 stories: 1
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, main commits)
+basis: reconstructed from tracked evidence (run log, tickets.toml, main commits)
 ---
 
 # Epic 1 · Wave 0 — Legacy Translation via Skill Forge
 
-**Scope:** one story (0.1). Provision `bmad-module-skill-forge@2.0.1`; forge the
-`cf-atlas-legacy` contextual skill. Commits `b18cbb5`, `6658049`.
+**Scope:** one story (0.1). Commits `b18cbb5`, `6658049`.
 
 ## What worked
 
@@ -27,11 +26,9 @@ basis: reconstructed from tracked evidence (run log, epics.md, main commits)
 
 ## What did not
 
-- **The skill's value is asserted, not measured.** Nothing recorded how often
-  later waves actually consulted `cf-atlas-legacy`, or what a B-wave story would
-  have cost without it. The 100/100 gate scores the skill's *form*, not its
-  *usefulness*. A single "sources consulted" line in each B-story's Dev Notes
-  would have closed this for near-zero cost.
+- The 100/100 gate scores the skill's *form*, not its *usefulness*. A single
+  "sources consulted" line in each B-story's Dev Notes would have closed this
+  for near-zero cost.
 - **Single-story epics distort the wave summary.** Epic 1 counts equally with
   Epic 3 (ten stories, the keystone wave) in any per-epic view.
 

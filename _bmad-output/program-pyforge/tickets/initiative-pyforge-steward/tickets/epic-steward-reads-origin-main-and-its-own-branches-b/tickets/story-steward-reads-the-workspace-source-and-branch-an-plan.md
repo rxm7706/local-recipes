@@ -78,8 +78,6 @@ Ledger status at mint: `backlog`.
     and TEA keeps the last `--base` (commander) -- the lens now names `refs/remotes/origin/main`; STEWRD-CAP-158 amended.
   - [fixed] MEDIUM: no test pinned the confirmed clean's branch-drop proof or the landed proof past a shadow --
     both added; each full-ref read in `workspace.py`, reverted alone, now fails a test (7/7 mutants killed).
-  - [fixed] LOW-MEDIUM: STEWRD-CAP-157's success still listed a shadowed source among the cases that archive -- amended
-    (memlog, then its rendered line); its two tests renamed to what they prove (an unlanded commit past a shadow).
   - [fixed] LOW: `_branch_ref` passed a slug beginning `refs/` through (`refs/heads/main` read the real `main`) --
     it always prefixes now; a test pins it.
   - [fixed] nit: a test docstring said the deleted branch's commits existed nowhere else -- they stayed reachable
@@ -90,7 +88,7 @@ Ledger status at mint: `backlog`.
   governor for `_bmad/**`, and both tea-test-review callers are halves of spec-bmad-suite-lifecycle CAP-4, a
   steward-hosted Spec, where the event is recorded.
 
-## Criteria from v6 epics.md (Story 70.1)
+## Criteria (Story 70.1)
 
 As the operator whose worktrees `workspace clean` sweeps,
 I want every git read of a workspace's source and branch, the platform's diff guard and the `tea-test-review` task to name full refs,

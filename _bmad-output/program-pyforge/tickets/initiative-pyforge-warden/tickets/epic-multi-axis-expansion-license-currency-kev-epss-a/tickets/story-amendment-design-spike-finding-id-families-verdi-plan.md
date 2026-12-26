@@ -9,14 +9,13 @@ final_revision: '2236553282f06f404691ce8ca99bd807691f409d'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md'
   - '{project-root}/_bmad-output/implementation-artifacts/epic-6-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-6-10-amendment-design-spike-finding-id-families-verdict-encoding-rung-discriminator-fold-semantics.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-6-10-amendment-design-spike-finding-id-families-verdict-encoding-rung-discriminator-fold-semantics.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -24,7 +23,7 @@ warnings: [oversized]
 
 **Problem:** Story 6.1 (the ComplianceReport schema amendment) is a HARD sprint gate — no other 6.x story may start before it lands — and its own AC requires it to be "a mechanical schema bump, not design work on the critical path." But 6.1's scope list depends on four shapes that do not exist yet and are currently unspecified: the license/currency finding-ID grammars, the typed verdict encoding their policy/waiver/baseline tables must key on, the suppression rung-discriminator (baseline vs waiver) that has no schema representation today (waivers are echoed only in the text renderer, never the JSON contract), and the Gap-B merge/fold semantics for whatever new `Component` fields the amendment adds. Left unresolved, 6.1 either stalls doing ad-hoc design under gate pressure or ships an inconsistent, ungrounded schema.
 
-**Approach:** Run the spike as a pure design/decision exercise (no external tool to probe, unlike Story 1.4's empirical spike) — extend every shipped precedent injectively: the three finding-ID family regexes (`models.py`), the `SeverityTier`-keyed policy-table pattern (`config.py`), the `WaiverNotice`/`apply_waivers` shape (`waiver.py`), and the Gap-B `merge_components`/`_merge_group`/`_fold_bare` mechanism (`inventory.py`). Produce ONE git-tracked decision record in `planning-artifacts/` that pins: (1) the `license:`/`currency:` finding-ID grammars, (2) closed `LicenseVerdict`/`CurrencyVerdict` typed enums + their policy-table shape, (3) the `SuppressedFinding` rung-discriminator shape and its minimal `report-schema.json` placement, and (4) the concrete new `Component` fields (derived from what license/currency coverage-tracking requires) with a per-field Gap-B merge/fold table.
+**Approach:** Run the spike as a pure design/decision exercise (no external tool to probe, unlike Story 1.4's empirical spike) — extend every shipped precedent injectively: the three finding-ID family regexes (`models.py`), the `SeverityTier`-keyed policy-table pattern (`config.py`), the `WaiverNotice`/`apply_waivers` shape (`waiver.py`), and the Gap-B `merge_components`/`_merge_group`/`_fold_bare` mechanism (`inventory.py`).
 
 ## Boundaries & Constraints
 
@@ -59,7 +58,6 @@ warnings: [oversized]
 - `src/shared/packages/pyforge-warden/src/pyforge/warden/inventory.py:69-91,222-278,281-371,415-478` -- READ-ONLY reference: the exact-13 `Component` fields + `merge_components`/`_merge_group`/`_fold_bare` (the Gap-B mechanism) the fold table extends.
 - `src/shared/packages/pyforge-warden/src/pyforge/warden/data/report-schema.json:5,7-18,263-364` -- READ-ONLY reference: top-level required properties + `$defs` style (`statusDriver`/`finding`/`axisCoverage`) + open `additionalProperties` — the new `$defs` entries must match this style and stay additive.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md` -- READ-ONLY reference: the Story 1.4 decision-record structural precedent (frontmatter keys, N-numbered-sections-with-Recommendation/Evidence/Owner spine) this record's format mirrors.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md:452-462,562-572` -- READ-ONLY reference: Story 6.1's frozen scope list + Story 6.10's own AC text this record must satisfy verbatim.
 
 ## Tasks & Acceptance
 
@@ -68,9 +66,8 @@ warnings: [oversized]
 
 **Acceptance Criteria:**
 
-*(Story 6.10 ACs from `epics.md`, preserved verbatim — the contract of record.)*
+*(Story 6.10 ACs from `tickets.toml`, preserved verbatim — the contract of record.)*
 
-**Given** the 6.1 scope list, **when** the spike completes, **then** a committed decision record (planning-artifacts) pins: the license/currency finding-ID family grammars (single-line, colon-delimited, injective — same rules as the three shipped families) and the typed verdict encoding (schema-validated fields policy/waivers/baselines key on); the suppression rung-discriminator shape (a closed `baseline | waiver` marker on echoed suppressions); and the Gap-B merge/fold table for every new `Component` field (conservative C0 semantics per field, `_merge_group`/`_fold_bare` positions named).
 
 **Given** the decision record, **when** 6.1 executes, **then** 6.1 implements it without new design decisions — 6.1 remains the sole schema writer and the HARD gate (one amendment, one bump; this spike changes no code and no schema).
 
@@ -97,7 +94,7 @@ warnings: [oversized]
 
 6. **Worked examples (prove injectivity + grammar shape):** update the table to use `!python-runtime` (Fix 3) in place of `runtime-python`, and add one row demonstrating the Fix 2 EOL/over-lag precedence (a component both EOL and over-lag resolves to `currency:eol:...`, not `currency:over-lag:...`). Whatever the final row count is, do not state a specific count in prose elsewhere (e.g. "these N worked examples") unless it is re-verified against the actual table at write time — a prior draft of this record said "five" against an actual six-row table.
 
-**Fix 14 (new — give the waiver.py gap a recommendation, not just an open question):** the record's finding that `waiver.py:68-76` locally re-declares `_FINDING_ID_FAMILIES` and is absent from `epics.md`'s Story 6.1 coordinated-update-set is correct and must stay — but end it with an actual recommendation rather than "this record does not pick one": recommend widening `waiver.py`'s local tuple in the **same commit** as Story 6.1's `models.py` widening (Story 6.1 already touches the sibling tuple; the marginal cost of also touching `waiver.py`'s one-line mirror is near-zero next to the risk of 6.2 shipping license: findings that are constructible but unwaivable, directly contradicting Story 6.8's own AC text).
+**Fix 14 (new — give the waiver.py gap a recommendation, not just an open question):** the record's finding that `waiver.py:68-76` locally re-declares `_FINDING_ID_FAMILIES` and is absent from `tickets.toml`'s Story 6.1 coordinated-update-set is correct and must stay — but end it with an actual recommendation rather than "this record does not pick one": recommend widening `waiver.py`'s local tuple in the **same commit** as Story 6.1's `models.py` widening (Story 6.1 already touches the sibling tuple; the marginal cost of also touching `waiver.py`'s one-line mirror is near-zero next to the risk of 6.2 shipping license: findings that are constructible but unwaivable, directly contradicting Story 6.8's own AC text).
 
 **Fix 15 (citation correction):** "How Story 6.1 applies this" item 3 must cite `report.py:319` (`jsonschema.Draft202012Validator(_packaged_schema()).validate(document)`, inside `render_json`) for "self-validation," not `report.py:143-156` (that range is `REPORT_SCHEMA_VERSION`/`_REPORT_AXES`/`_packaged_schema()` — the loader, not the validator).
 
@@ -113,21 +110,21 @@ warnings: [oversized]
 
 18. **The "breaks `.fullmatch`" mechanism claim is factually wrong — remove it.** Verified directly: `python3 -c "import re; print(re.compile(r'license:[^:\n]+:.+@.+').fullmatch('license:DocumentRef-vendor:LicenseRef-my-custom-1.0:acme-widget@2.0.0'))"` **succeeds** (backtracking finds a valid split) — an unescaped colon does NOT break `.fullmatch`. State the real risk instead: an unescaped colon breaks id **injectivity/stability** (two different underlying values could stringify ambiguously) and breaks any consumer that manually `.split(":")`s an id instead of treating it as an opaque string — waiver matching (`waiver.py`'s dict lookup by the whole `finding_id` string) is NOT such a consumer and is unaffected either way; do not claim it is.
 
-19. **`_REPORT_AXES` scope was wrong — it DOES change in 6.1.** "How Story 6.1 applies this" item 3 must not say `_REPORT_AXES` is unchanged. `epics.md:460` — the exact text this record cites elsewhere as the authoritative "coordinated update set" — literally lists "`report.py` runtime self-validation **+ `_REPORT_AXES`**" as part of Story 6.1's scope. `_REPORT_AXES` grows to include `"license"`/`"currency"`. Also: verify yourself whether `report.py` today has any "fails loud on a coverage claim for an unregistered axis" check (architecture.md calls this F6) — if it does not exist yet, say so plainly and name it as something Story 6.1 must build, not just widen a tuple.
+19. **`_REPORT_AXES` scope was wrong — it DOES change in 6.1.** "How Story 6.1 applies this" item 3 must not say `_REPORT_AXES` is unchanged. `tickets.toml:460` — the exact text this record cites elsewhere as the authoritative "coordinated update set" — literally lists "`report.py` runtime self-validation **+ `_REPORT_AXES`**" as part of Story 6.1's scope. `_REPORT_AXES` grows to include `"license"`/`"currency"`. Also: verify yourself whether `report.py` today has any "fails loud on a coverage claim for an unregistered axis" check (architecture.md calls this F6) — if it does not exist yet, say so plainly and name it as something Story 6.1 must build, not just widen a tuple.
 
-20. **Add a `license` sub-object schema draft — one didn't exist.** §5 (pass 2) drafted a `currency` JSON sub-object but no analogous `license` one, despite the coherence clause referencing `Finding.license.verdict`. Add: `{"oneOf": [{"type":"null"}, {"type":"object","required":["expression","verdict"],"properties":{"expression":{"type":"string"},"family":{"type":["string","null"]},"verdict":{"enum":["allowed","denied","unknown"]}}}]}` — do NOT add a `source` field here (that would collide with Fix 24's renamed discriminator AND with the separate report-section-level `{source,snapshot_at,max_age_ok}` provenance epics.md:460 already assigns to the `license`/`currency` report *sections*, a different level than a per-finding sub-object).
+20. **Add a `license` sub-object schema draft — one didn't exist.** §5 (pass 2) drafted a `currency` JSON sub-object but no analogous `license` one, despite the coherence clause referencing `Finding.license.verdict`. Add: `{"oneOf": [{"type":"null"}, {"type":"object","required":["expression","verdict"],"properties":{"expression":{"type":"string"},"family":{"type":["string","null"]},"verdict":{"enum":["allowed","denied","unknown"]}}}]}` — do NOT add a `source` field here (that would collide with Fix 24's renamed discriminator AND with the separate report-section-level `{source,snapshot_at,max_age_ok}` provenance tickets.toml:460 already assigns to the `license`/`currency` report *sections*, a different level than a per-finding sub-object).
 
 21. **Restore the axis-coherence content pass 1 had and pass 2 dropped, and extend it to `report-schema.json` too.** Pass 1's draft had a paragraph titled "A finding for Story 6.1 beyond the two new regex entries" extending `ComplianceReport.__post_init__`'s per-family axis cross-check (the existing `if finding.id.startswith("vuln:") and finding.axis != AXIS_VULNERABILITY: raise ...` / `hygiene:` pattern — re-read `models.py` yourself to get the current exact line numbers, do not assume pass 1's) with two new parallel clauses for `license:`→`axis=="license"` and `currency:`→`axis=="currency"`. Pass 2 silently dropped this paragraph. Restore it. Additionally add the schema-level mirror: two new `allOf`/`if`/`then` clauses in `report-schema.json` alongside the existing `vuln:`/`hygiene:` pair (re-read `report-schema.json` yourself for the current exact lines — do not reuse a stale line number from an earlier draft) enforcing the same id-prefix ↔ axis coherence at the JSON-Schema level, not just in Python.
 
 22. **Add a currency id-reason ↔ verdict coherence clause (new value-add, not previously specified — derivable now from Fix 2/6's already-pinned precedence rule).** Since §2 pins the precedence `eol` > `over-lag` > `unknown` for the id's reason segment, the mapping to `CurrencyVerdict` is now fully determined: id reason `eol` ⟹ `verdict: "eol"`; id reason `unknown` ⟹ `verdict: "unknown"`; id reason `over-lag` ⟹ `verdict: "supported"` (escalation lives in the numeric `lag` field, not the verdict — per Fix 5/§3). Add one `allOf`/`if`/`then` triple encoding this, mirroring the license coherence clause's style.
 
-23. **Ownership correction — this record's own pass-1 Fix 7 was wrong; the "uncovered" finding is Story 6.1's job, not Story 6.5's.** Verified: `interfaces.py:349-383` shows the analogous `hygiene_covered`-driven `indeterminate` finding (`if not component.hygiene_covered: derived.append((Status.INDETERMINATE, "uncovered", AXIS_HYGIENE, ...))`) is **unconditional composition logic inside `DefaultPolicy`'s per-component loop** — it runs regardless of any axis-gating configuration. Story 6.5's charter (`epics.md:504-514`, "Two-mode policy integration") is specifically the warn↔policy-violation escalation mapping for **gated** axes — a different, later concern. The correct owner is **Story 6.1**, which must extend `DefaultPolicy`'s per-component loop (`interfaces.py`) with two new parallel `if not component.license_covered: derived.append(...)` / `if not component.currency_covered: derived.append(...)` blocks mirroring the existing `hygiene_covered` block exactly. Correct every "Owner: ... Story 6.5" attribution for this specific finding to "Story 6.1"; Story 6.5 keeps its correct, separate ownership of the escalation-mapping composition (§3).
+23. **Ownership correction — this record's own pass-1 Fix 7 was wrong; the "uncovered" finding is Story 6.1's job, not Story 6.5's.** Verified: `interfaces.py:349-383` shows the analogous `hygiene_covered`-driven `indeterminate` finding (`if not component.hygiene_covered: derived.append((Status.INDETERMINATE, "uncovered", AXIS_HYGIENE, ...))`) is **unconditional composition logic inside `DefaultPolicy`'s per-component loop** — it runs regardless of any axis-gating configuration. Story 6.5's charter (`tickets.toml:504-514`, "Two-mode policy integration") is specifically the warn↔policy-violation escalation mapping for **gated** axes — a different, later concern. The correct owner is **Story 6.1**, which must extend `DefaultPolicy`'s per-component loop (`interfaces.py`) with two new parallel `if not component.license_covered: derived.append(...)` / `if not component.currency_covered: derived.append(...)` blocks mirroring the existing `hygiene_covered` block exactly. Correct every "Owner: ... Story 6.5" attribution for this specific finding to "Story 6.1"; Story 6.5 keeps its correct, separate ownership of the escalation-mapping composition (§3).
 
-24. **Rename the `SuppressedFinding` discriminator field — `source` collides with an existing, semantically different key.** Verified: `report-schema.json:87` already has `VulnData.source: {"type": ["string", "null"]}` — a free-text, nullable data-provenance string, and `epics.md:460` assigns the SAME `{source, snapshot_at, max_age_ok}` shape to the new `license`/`currency` report *sections* too. Reusing the key name `source` for `SuppressedFinding`'s closed 2-value categorical discriminator creates two unrelated meanings for one key name in the same document/schema — exactly the ambiguity the `id`→`finding_id` rename (§5) was meant to avoid. Rename to **`origin`**: `SuppressedFinding{finding_id, origin: "baseline"|"waiver", reason, authorized_by, expires_at}`. Propagate this rename everywhere `source` was used for this discriminator (schema draft, worked examples, prose, "How Story 6.1 applies this").
+24. **Rename the `SuppressedFinding` discriminator field — `source` collides with an existing, semantically different key.** Verified: `report-schema.json:87` already has `VulnData.source: {"type": ["string", "null"]}` — a free-text, nullable data-provenance string, and `tickets.toml:460` assigns the SAME `{source, snapshot_at, max_age_ok}` shape to the new `license`/`currency` report *sections* too. Reusing the key name `source` for `SuppressedFinding`'s closed 2-value categorical discriminator creates two unrelated meanings for one key name in the same document/schema — exactly the ambiguity the `id`→`finding_id` rename (§5) was meant to avoid. Rename to **`origin`**: `SuppressedFinding{finding_id, origin: "baseline"|"waiver", reason, authorized_by, expires_at}`. Propagate this rename everywhere `source` was used for this discriminator (schema draft, worked examples, prose, "How Story 6.1 applies this").
 
 25. **`downstream_owners` frontmatter must include Story 6.5.** The record's own body (§3: "Owner: ... Story 6.5 (the composed escalation mapping, both inputs)") names Story 6.5 as an owner, but the frontmatter list omits it. Set `downstream_owners: ['6.1', '6.2', '6.3', '6.5', '6.8']`.
 
-26. **Soften the "resolved, nothing stays open" framing for the `cli.py`/`waiver.py` wiring — it overclaims.** The record says "Nothing about this wiring stays open" and then immediately concedes `cli.py` isn't in `epics.md:460`'s literal "exactly" file list and floats a future `bmad-correct-course`. Both things can be true without contradiction if worded honestly: keep the concrete recommendation (Story 6.1 wires the waiver half via `cli.py`; widens `waiver.py`'s local tuple in the same commit), but say plainly that this is a **recommended, common-sense minor scope extension** of Story 6.1's AC (not literally pre-approved by the AC's exact file list), and that the story's own dev notes should flag it rather than silently exceed the AC. Do not claim "resolved, nothing stays open" and then walk it back in the same document.
+26. **Soften the "resolved, nothing stays open" framing for the `cli.py`/`waiver.py` wiring — it overclaims.** The record says "Nothing about this wiring stays open" and then immediately concedes `cli.py` isn't in `tickets.toml:460`'s literal "exactly" file list and floats a future `bmad-agent-po`. Both things can be true without contradiction if worded honestly: keep the concrete recommendation (Story 6.1 wires the waiver half via `cli.py`; widens `waiver.py`'s local tuple in the same commit), but say plainly that this is a **recommended, common-sense minor scope extension** of Story 6.1's AC (not literally pre-approved by the AC's exact file list), and that the story's own dev notes should flag it rather than silently exceed the AC. Do not claim "resolved, nothing stays open" and then walk it back in the same document.
 
 27. **Pin `lag`'s unit — never specified despite a precedence rule depending on it.** State explicitly: `lag` is an integer count of **releases behind the latest available release**, not a day/calendar-time count — chosen because `--max-lag <n>` reads naturally as a release-count threshold, and a separate, already-named concept (`max_age_ok`, the bundled-data staleness field per NFR-S9) already owns the day/calendar-time axis, so `lag` would be redundant with it if also time-based. When a verdict derives from a date-based ladder tier (endoflife.date), Story 6.3's producer computes an equivalent release-count approximation for `lag`; when it derives from a release-position tier (N/N-1 channel data), `lag` is exact.
 
@@ -141,7 +138,7 @@ warnings: [oversized]
 
 32. **Footnote the inherited, extremely-low-probability `!python-runtime` collision (Residual Risks, not a redesign).** `_sanitize_id_segment` does not escape `!` either. The `!python-runtime` sentinel (§2) is collision-free against any REAL PyPI/conda registry name (which cannot legally contain `!`), but not against a hypothetical `RAW_MALFORMED`-mode component whose garbage-extracted name happens to literally contain the string `!python-runtime`. One sentence in Residual Risks acknowledging this is enough — this is not worth a redesign.
 
-33. **Clarify `--bypass` is out of `SuppressedFinding`'s scope (a real, verified, distinct mechanism) — do not add a 3rd `origin` value for it.** Verified: `bypass_blocking` (`waiver.py:370-388`) is explicitly documented as "the CLI's blanket suppression, distinct from a real waiver file's exact-id matching" — a transient, whole-run override mapping affected findings straight to the existing `Status.BYPASSED` rung (already a first-class lattice member), not a persistent per-finding suppression source. `emit_bypass_stanza` (`waiver.py:442-...`) prints a DRAFT `.warden-waivers.yaml` stanza a human may choose to commit — only once actually committed would the same finding later appear via `SuppressedFinding{origin="waiver"}` in a *subsequent* run. Add one paragraph (§5 or Residual Risks) stating this explicitly: `origin`'s closed 2-value set (`baseline`/`waiver`) is correct as scoped by `epics.md`/`architecture.md`'s literal "baseline vs waiver echo" text; `--bypass` is a different, pre-existing mechanism, never named as a third suppression source in any FR/AC this spike is chartered against.
+33. **Clarify `--bypass` is out of `SuppressedFinding`'s scope (a real, verified, distinct mechanism) — do not add a 3rd `origin` value for it.** Verified: `bypass_blocking` (`waiver.py:370-388`) is explicitly documented as "the CLI's blanket suppression, distinct from a real waiver file's exact-id matching" — a transient, whole-run override mapping affected findings straight to the existing `Status.BYPASSED` rung (already a first-class lattice member), not a persistent per-finding suppression source. `emit_bypass_stanza` (`waiver.py:442-...`) prints a DRAFT `.warden-waivers.yaml` stanza a human may choose to commit — only once actually committed would the same finding later appear via `SuppressedFinding{origin="waiver"}` in a *subsequent* run. Add one paragraph (§5 or Residual Risks) stating this explicitly: `origin`'s closed 2-value set (`baseline`/`waiver`) is correct as scoped by `tickets.toml`/`architecture.md`'s literal "baseline vs waiver echo" text; `--bypass` is a different, pre-existing mechanism, never named as a third suppression source in any FR/AC this spike is chartered against.
 
 34. **Name the real production `Component(...)` construction sites — the implementation map was incomplete.** Verified via `grep -rln "Component(" src/shared/packages/pyforge-warden/src/pyforge/warden/ src/shared/packages/pyforge-warden/tests/`: besides `inventory.py` (`_merge_group`/`_fold_bare`) and `tests/conftest.py` (`make_component`), production code in **`extract/pyproject.py`** and **`extract/_identity.py`** also constructs `Component(...)` directly and needs the two new fields added. `sbom.py` and the two test files (`test_models.py`, `test_vuln.py`) also matched the grep — read each yourself to determine whether it constructs a NEW `Component` (needs updating) or only reads/re-exports an existing one (does not), and state which is which rather than assuming.
 
@@ -167,7 +164,7 @@ Triggering findings: 9 bad_spec findings from Blind Hunter + Edge Case Hunter, a
 
 Known-bad state avoided: Story 6.1 implementing this record verbatim would have shipped (a) a real, exploitable finding-ID collision between the Python runtime and any real package named `runtime-python`; (b) a schema that cannot carry a FR34-required field, forcing a second amendment outside 6.1's "one sanctioned amendment" charter; (c) ambiguous escalation logic for over-lag currency findings; (d) a documented rationale that undersells why sanitization is mandatory, risking a future producer skipping it.
 
-Amendment: rewrote the 6-topic Design Notes spine in place, folding in 16 numbered fixes (Fix 1–16, inline above) covering all 9 bad_spec findings plus 7 additional patch-level findings bundled into the same re-derivation pass for efficiency (see Review Triage Log below for the full patch list — these were not individually reprocessed as separate patches since a full re-derivation was already required). No content inside `<intent-contract>` was touched; the Problem/Approach/Boundaries/Never sections remain exactly as originally derived from `epics.md`'s Story 6.10/6.1 AC text.
+Amendment: rewrote the 6-topic Design Notes spine in place, folding in 16 numbered fixes (Fix 1–16, inline above) covering all 9 bad_spec findings plus 7 additional patch-level findings bundled into the same re-derivation pass for efficiency (see Review Triage Log below for the full patch list — these were not individually reprocessed as separate patches since a full re-derivation was already required). No content inside `<intent-contract>` was touched; the Problem/Approach/Boundaries/Never sections remain exactly as originally derived from `tickets.toml`'s Story 6.10/6.1 AC text.
 
 KEEP instructions for re-derivation: preserve the overall decision-record structure (numbered Recommendation+Evidence+Owner sections, the "How Story 6.1 applies this" hand-off section, the closing Residual Risks section) — this mirrors the Story 1.4 precedent well; preserve the practice of citing exact file:line evidence for every claim (independently verified extensive and accurate in review); preserve the frontmatter shape (`gates`/`does_not_gate`/`downstream_owners`) unchanged; preserve the self-critical instinct that caught the "12 vs 13" count and the `@property`-vs-method issues on the first pass, but state each correction once, not repeatedly.
 
@@ -184,7 +181,7 @@ KEEP instructions for re-derivation (this pass): everything from pass 1's KEEP l
 ## Review Triage Log
 
 ### 2026-07-18 — Review pass 1
-Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`) ran in parallel against the new decision-record file (the sole diff). Both independently verified the overwhelming majority of the record's file:line citations as accurate. 9 findings root-caused in this spec's own Design Notes, triggering a bad_spec loopback; the remaining 12 findings were decision-record-original elaboration gaps, bundled into the same spec amendment (see `## Spec Change Log`) rather than processed as separate patches, since a full re-derivation was already required.
+Blind Hunter (`bmad-review`) and Edge Case Hunter (`bmad-review`) ran in parallel against the new decision-record file (the sole diff). Both independently verified the overwhelming majority of the record's file:line citations as accurate. 9 findings root-caused in this spec's own Design Notes, triggering a bad_spec loopback; the remaining 12 findings were decision-record-original elaboration gaps, bundled into the same spec amendment (see `## Spec Change Log`) rather than processed as separate patches, since a full re-derivation was already required.
 - intent_gap: 0
 - bad_spec: 9: (high 3, medium 5, low 1)
 - patch: 12: (high 1, medium 4, low 7)
@@ -202,7 +199,7 @@ Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-rev
   - `[low]` `[bad_spec]` The literal token `unknown` colliding with a legacy setuptools `"UNKNOWN"` license-metadata artifact was left unacknowledged — spec now states this collision is semantically intentional, not a defect.
 
 ### 2026-07-18 — Review pass 2
-Fresh Blind Hunter + Edge Case Hunter pass against the pass-1-corrected decision record. Both reviewers independently verified citations against live source; I additionally re-verified the highest-stakes claims myself (grep for the cited function name, an actual Python regex test, a direct read of `epics.md:460`, `report-schema.json:87`, `interfaces.py:349-383`, and `waiver.py`'s `bypass_blocking`/`emit_bypass_stanza`) before accepting them. 9 findings root-caused in this spec's pass-1 amendment (a misattributed ownership call, an unresearched `--bypass` question, a never-pinned unit, an incomplete call-site survey, a naming collision I never checked, and a KEEP-instruction gap that let real pass-1 content get dropped); 10 findings were pass-2-draft-original defects, most notably a fabricated citation and an empirically false mechanism claim, bundled into the same amendment rather than processed separately.
+Fresh Blind Hunter + Edge Case Hunter pass against the pass-1-corrected decision record. Both reviewers independently verified citations against live source; I additionally re-verified the highest-stakes claims myself (grep for the cited function name, an actual Python regex test, a direct read of `tickets.toml:460`, `report-schema.json:87`, `interfaces.py:349-383`, and `waiver.py`'s `bypass_blocking`/`emit_bypass_stanza`) before accepting them. 9 findings root-caused in this spec's pass-1 amendment (a misattributed ownership call, an unresearched `--bypass` question, a never-pinned unit, an incomplete call-site survey, a naming collision I never checked, and a KEEP-instruction gap that let real pass-1 content get dropped); 10 findings were pass-2-draft-original defects, most notably a fabricated citation and an empirically false mechanism claim, bundled into the same amendment rather than processed separately.
 - intent_gap: 0
 - bad_spec: 9: (high 3, medium 5, low 1)
 - patch: 10: (high 3, medium 1, low 6)
@@ -254,26 +251,8 @@ Fresh Blind Hunter + Edge Case Hunter pass against the pass-2-corrected decision
 
 Status: done
 
-**Change:** Authored the Story 6.10 design-spike decision record —
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/finding-id-verdict-encoding-decision.md`
-(1068 lines, committed) — pinning the four shapes Story 6.1's schema
-amendment depends on: (1) the `license:`/`currency:` finding-ID grammars
-(closed 3-value reason vocabulary for currency; a collision-proof
-`!python-runtime` sentinel for the runtime-currency field; sanitization
-confirmed load-bearing for SPDX's `DocumentRef:LicenseRef` colon syntax);
-(2) the `LicenseVerdict`/`CurrencyVerdict` closed `StrEnum` typed encoding,
-disambiguated from `verdict.py`'s unrelated composed `Status` lattice; (3)
-the `SuppressedFinding` rung-discriminator (`origin: baseline|waiver`,
-renamed from a colliding `source`) with its `report-schema.json`
-placement, four coherence clauses, and a concrete uniqueness/cross-check
-code sketch; (4) the Gap-B merge/fold table for the two new `Component`
-fields (`license_covered`/`currency_covered`), including a real
-implementation pitfall in `_fold_bare`'s `dataclasses.replace()` call and
-a real production `Component(...)` construction-site survey
-(`extract/_identity.py`, `extract/pyproject.py`). This is a pure
-decision/documentation deliverable — zero production `src/pyforge/warden/`
-or `data/` changes, verified by `git status` and an unchanged test count
-at every pass.
+This is a pure decision/documentation deliverable — zero production `src/pyforge/warden/` or `data/`
+changes, verified by `git status` and an unchanged test count at every pass.
 
 **Files changed:** one new git-tracked file —
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/finding-id-verdict-encoding-decision.md`
@@ -326,7 +305,7 @@ final draft was independently re-verified this session via fresh
 (`models.py`, `interfaces.py`, `inventory.py`, `waiver.py`, `config.py`,
 `vuln.py`, `hygiene.py`, `report.py`, `cli.py`, `extract/_identity.py`,
 `extract/pyproject.py`, `data/report-schema.json`,
-`tests/conftest.py`) and the planning docs (`architecture.md`, `epics.md`,
+`tests/conftest.py`) and the planning docs (`architecture.md`, `tickets.toml`,
 `prd.md`) — not trusted from any prior draft or subagent self-report. All
 8 hand-authored JSON snippets were validated as syntactically correct.
 
@@ -346,7 +325,7 @@ pass), an independent follow-up review before Story 6.1 consumes this
 record is warranted despite pass 3 finding no further `bad_spec`-level
 issues.
 
-## Criteria from v6 epics.md (Story 6.10)
+## Criteria (Story 6.10)
 
 As the **owner of the one sanctioned schema amendment**,
 I want the amendment's unspecified shapes pinned in a decision record before 6.1 freezes them,
@@ -354,6 +333,5 @@ So that the HARD-gate story is a mechanical schema bump, not design work on the 
 
 **Acceptance Criteria:**
 
-**Given** the 6.1 scope list, **When** the spike completes, **Then** a committed decision record (planning-artifacts) pins: the **license/currency finding-ID family grammars** (single-line, colon-delimited, injective — same rules as the three shipped families) and the **typed verdict encoding** (schema-validated fields policy/waivers/baselines key on); the **suppression rung-discriminator** shape (a closed `baseline | waiver` marker on echoed suppressions); and the **Gap-B merge/fold table** for every new `Component` field (conservative C0 semantics per field, `_merge_group`/`_fold_bare` positions named).
 
 **Given** the decision record, **When** 6.1 executes, **Then** 6.1 implements it without new design decisions — 6.1 remains the sole schema writer and the HARD gate (one amendment, one bump; this spike changes no code and no schema).

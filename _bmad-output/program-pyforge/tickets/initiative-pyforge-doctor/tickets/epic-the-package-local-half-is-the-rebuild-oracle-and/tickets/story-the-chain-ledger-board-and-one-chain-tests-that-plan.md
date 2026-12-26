@@ -51,7 +51,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -83,7 +82,7 @@ Type / Effort / Deps: chore / L / S-56.4.
 
 **Never:**
 - Never change a source; never delete or skip a test to meet the split.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -182,7 +181,6 @@ The final list for steward-station's one re-key edit: 17 `test_live_` modules un
 | `test_live_sources_status_body_promissory.py` | 2 | root hand-off to the promissory measure and gathers |
 | `test_live_sources_status_body_status_comment.py` | 1 | root hand-off to `gather_status_comment_reconcile` |
 | `test_live_sources_hygiene.py` | 2 | root hand-off to `hygiene.gather`; the five Story 30.4 citing records |
-| `test_live_hygiene_definitions.py` | 6 | `archive/_bmad-output/projects/pyforge-doctor/tests`, its archived `sprint-status.yaml`, the live doctor `sprint-status-ledger.yaml` and `README.md`, atlas's archived `RESUME-EPIC-10.md`, herald's archived intake draft |
 
 Build notes (each read against this spec):
 
@@ -190,7 +188,6 @@ Build notes (each read against this spec):
 - The live modules resolve the repository root inside a function, never at import time; each repository-absence skip became an assert (`_repo_root()` / `_require_repo_root()` / `_live_root()` assert `.claude/` exists; the fleet_scan and roster skip, the `.git` skip, the "tracked ledgers unavailable" and "git unavailable" skips keep their messages as assert messages). A message AC5 names (`not running inside`, `is not present`, `monorepo`, …) is reworded, since AC5 forbids the old text in a live module.
 - One skip stays, in `test_live_sources_chain_deferred_work.py::test_live_marshal_file_all_nine_identified_plain_headers_do_not_swallow`: it reads marshal's Tier-3 `implementation-artifacts/deferred-work.md`, which is gitignored local state and absent from every clone, CI's included. It is not a repository path, so an assert would turn the live half red on every CI run (see the planned deferral below).
 - Three package-half fixture tests in `test_sources_one_chain_fold_complete.py` carried `live_tree` inside their names, which AC1's `git grep` matches: they are renamed `…_in_docs_dreams_…` (same bodies, same count).
-- Fixture literals that named a tracked path became `"/".join(...)` path joins (deferred_work `scripts/detectors.py`, dreams_hygiene `archive/docs/dreams/`, source_spec_resolution herald's spec-15-1 path, spec_surface `scripts/spec_surface_allowlist.txt`, ledger_direction atlas's `planning-artifacts`, one_chain `docs/dreams/pyforge-marshal.md`, fold_complete's station Dreams, `deckcraft.md`, `fold-complete-baseline.json` and the `archive/docs/dreams/` prefix).
 - Rider in a file this story owns: `test_sources_board_chain_layers_audit.py`'s docstring named the phantom module `pyforge.doctor.sources.fleet_scan`; it now names `scripts/fleet_scan.py` (Story 56.4's rider fixed the source tree only).
 
 ## Planned deferral (written at build)
@@ -201,7 +198,7 @@ Build notes (each read against this spec):
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
 
-## Criteria from v6 epics.md (Story 58.1)
+## Criteria (Story 58.1)
 
 As the rebuilder whose oracle is the package-local half,
 I want the chain, ledger, board and one-chain test modules that build their own tree to run in the package half,
@@ -210,7 +207,6 @@ So that a rebuild that deselects `live_tree` keeps the fixture tests that are it
 **Type:** chore • **Effort:** L • **Deps:** S-56.4 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-97 (realizes its oracle clause for the modules it splits; no text change); FR-28 ← DOCTOR-CAP-97; AD-1
 **Flag:** `flag-exempt: detector-or-gate` (test modules and a test-only split, no runtime path (spec-55-4's form; roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_deferred_work.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_dreams_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_due_for_verification.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_source_spec_resolution.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger_direction.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain_fold_complete.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain_fr_arrows.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_status_body_consistency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_status_body_open_questions.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_status_body_promissory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_status_body_status_comment.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_dreams_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_due_for_verification.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_source_spec_resolution.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_spec_surface.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ledger_direction.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_board.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_board_chain_layers_audit.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_capability_effect_caller_reach.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_consistency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_open_questions.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_promissory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_status_comment.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_hygiene_definitions.py`
-**Spec:** `planning-artifacts/specs/spec-58-1-the-chain-ledger-board-and-one-chain-tests-that-build-their-own-tree-run-in-the-package-half.md`
 **Given** the `live_tree` mark is module-wide, so 18 modules holding 595 test functions sit in the live half for about 16 that read the repository, with 22 repository or git skip sites
 **When** each repository reader moves to `test_live_<same name>.py` and the original loses its mark
 **Then** none of the 18 modules carries the mark, every new test_live_ module is marked at module level, the two counts sum to 595 (the live one at most 60), the package-half modules hold no skip, and a moved repository-absence skip became an assert

@@ -21,7 +21,7 @@ This plan reads the four rulings as follows; the reading is the plan's, not the 
 Where the rewrite starts for mason, read at `0c3827120e` on 2026-12-07 (each count is taken again when its Story is built):
 
 - `spec-pyforge-mason` holds 37 capability lines, numbered 1 to 37. 27 of them name a Spec after `←`: 7 name `spec-pyforge-mason` itself and 20 name one of six absorbed Specs, each with that Spec's own number.
-- `epics.md` holds 51 Epics and 153 Stories before this Epic (52 and 155 with it), and 155 story-spec files stand under `planning-artifacts/specs/` (Stories 2.5 and 5.4 have two each). Eleven Epic headings name a capability of another Spec, and this Epic's is a twelfth.
+- `tickets.toml` holds 51 Epics and 153 Stories before this Epic (52 and 155 with it), and 155 story-spec files stand under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` (Stories 2.5 and 5.4 have two each). Eleven Epic headings name a capability of another Spec, and this Epic's is a twelfth.
 - No rehearsal converted mason, so mason has no count of findings yet. On warden, the one station the rehearsals converted, the linter found something on every one of the ticket's 69 requirement lines, and the trace found 17 ids with no cover and 25 of 101 plans that did not name an id their entry covers (warden's Epic 39 holds the figures).
 - The linter reads a requirement line as one clause: one `shall`, at most 25 words, no vague qualifier, no actorless passive. It skips a file whose status is `done` or `dropped`, a plan and a memlog.
 
@@ -52,5 +52,4 @@ Minted 2026-12-07 from the station Dream's entry of the same date, "mason's conv
 
 ## Notes
 
-- Converted from v6 `## Epic 52` (ledger key `epic-52`: backlog).
 - Validation 2026-12-18 (chain-currency cascade, arch → epics, mason Story 52.1): the tree was checked against the PRD and the architecture re-stamped the same day; neither moves a requirement, an epic's `covers` or an order, and `tickets.py trace` declares the same 101 ids as before.

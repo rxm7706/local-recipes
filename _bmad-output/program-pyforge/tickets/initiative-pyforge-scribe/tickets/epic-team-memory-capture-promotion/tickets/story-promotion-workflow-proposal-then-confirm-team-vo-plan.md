@@ -61,7 +61,6 @@ baseline_revision: '491f3ec45b6a9db0a4d1b8311efde1c97ea3a96e'
 - `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py` (NEW)
 - `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py` — extend with `--promote` CliRunner cases
 - `.claude/memory/README.md` — "Promotion workflow (arrives Story 1.3)" section — flip to a short usage note now that it's implemented
-- `_bmad-output/planning-artifacts/epics.md` (L116-133) — Story 1.3's source ACs
 - `~/.claude/projects/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/memory/*.md` — reference only (confirms both frontmatter shapes in the wild; zero files currently carry `promoted: true`); never read by tests
 
 ## Tasks & Acceptance
@@ -111,7 +110,7 @@ baseline_revision: '491f3ec45b6a9db0a4d1b8311efde1c97ea3a96e'
 - frontmatter `status` `in-review` → `done` (ledger row `1-3-promotion-workflow-proposal-then-confirm-team-voice-rewrite: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.3)
+## Criteria (Story 1.3)
 
 As a developer,
 I want `scribe capture --promote` to scan my user-local auto-memory, propose which entries are team-relevant, and rewrite them in team voice,
@@ -129,6 +128,6 @@ So that team-relevant rules move into version control deliberately, with review,
 
 **And** a clearly personal entry (e.g., a terseness/tone preference) is classified `personal` and excluded from the proposal, not silently promoted.
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-3` (FR-3) and `SCRIBE-REQ-4` (FR-4). The entry's `covers` in the ticket tree names them; the v7 trace reads the plan for each id its ticket covers.

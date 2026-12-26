@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 138.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-152", "MARSHL-CAP-187"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "138-1-marshal-reads-a-deps-field-through-one-grammar"
+ledger_key = "138-1-marshal-reads-a-deps-field-through-one-grammar"

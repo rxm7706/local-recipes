@@ -107,10 +107,10 @@ against Story 50.2's local backend. No existing feature is migrated onto it.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 50.3)
+## Criteria (Story 50.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-50.2 • **FR/AD:** spec-pyforge-steward
-STEWRD-CAP-97 (`SPEC.md` success)
+STEWRD-CAP-97 (the initiative ticket success)
 **Note:** Endpoint and credentials are configuration only, never hardcoded — the same client
 code points at the local Silo/Garage instance or real StorageGRID interchangeably, mirroring
 `canopy:AD-19`'s reference-not-embed pattern for the external IdP. Explicitly does **not**

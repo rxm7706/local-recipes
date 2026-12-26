@@ -1,6 +1,6 @@
 # The signal catalog — 23 ported phases, 3 additive riders
 
-Companion to `SPEC.md`. The kernel's Capabilities declare that the 23 legacy phases run as
+Companion to the initiative ticket. The kernel's Capabilities declare that the 23 legacy phases run as
 DAG-resolved nodes across the seven sealed domain pipelines, and that new signals ride in additively with
 their failure modes fixture-pinned. This file is the per-signal catalog: which legacy phase
 became which node, what it reads and writes, and which behavioral contract binds the port.

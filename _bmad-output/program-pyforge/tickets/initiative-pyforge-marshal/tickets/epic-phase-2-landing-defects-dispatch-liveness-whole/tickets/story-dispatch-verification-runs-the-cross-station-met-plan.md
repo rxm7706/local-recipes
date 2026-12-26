@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-every-station-s-dispatch-verification-runs-the-c-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-dispatch-verification-runs-the-coverage-gate-of-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -124,7 +123,7 @@ Type / Effort / Deps: fix / S / —.
 - **Verification:** `pyforge-marshal-test` 11692 passed; `pyforge-deps-test` 130 passed; `pyforge-guild lint-types` exit 0; `python scripts/spec_surface_reconcile.py` exit 0.
 - **Residual risk:** Doctor meta-test lane is stub-tested via coverage meta failure; flag_gate contract shares the same pytest command.
 
-## Criteria from v6 epics.md (Story 83.23)
+## Criteria (Story 83.23)
 
 As the operator whose main went red on steward's meta-test after an atlas landing,
 I want a story that touches any station's `src/` to run every meta-test outside pyforge-core that reads every station's `src/`,
@@ -132,7 +131,6 @@ So that a station story cannot break another station's contract and still land.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** Stories 53.1, 83.2, 83.12; steward MARSHL-CAP-152 •
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py`; its unit tests
-**Spec:** `planning-artifacts/specs/spec-83-23-dispatch-verification-runs-the-cross-station-meta-tests-that-read-the-story-s-station.md`
 **Given** a story whose diff adds a `pixi run -e local-recipes` shell-out under a station's `src/` (atlas 27.3's `scan_submit.py`, hotfix #1840)
 **When** its dispatch verifies
 **Then** steward's `tests/meta/test_no_station_assumes_local_recipes.py` runs in `pyforge-steward` and verification refuses; doctor's `test_coverage_gate_stays_outside_every_station.py` and `test_flag_gate_stays_outside_every_station.py` run in `pyforge-doctor` the same way

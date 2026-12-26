@@ -54,7 +54,7 @@ Rule 6 deletes it.
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-mason` MASON-CAP-18 (the local mirror as source of truth) and MASON-CAP-23 (recipe
-  lifecycle machinery). No CAP is minted, and no `SPEC.md` text changes.
+  lifecycle machinery). No CAP is minted, and no initiative ticket text changes.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1).
 - **Origin.** `docs/dreams/pyforge-mason.md` Realization log, 2026-10-12 (a local pwntools carries the upstream unicorn
   fix). Operator rulings 2026-10-12: "Fix the unicorn conflict"; "Backport #2721 locally (Recommended)".
@@ -119,7 +119,7 @@ Rule 6 deletes it.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-mason` MASON-CAP-18 and MASON-CAP-23. No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capabilities: `spec-pyforge-mason` MASON-CAP-18 and MASON-CAP-23. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-12 entry (a local pwntools carries the upstream
   unicorn fix).
 - Epic: Epic 29 (new), minted with this story.
@@ -170,7 +170,7 @@ predating doctor 46.1's landing and from the test-architecture matrix; `main` wa
   prerequisites' below-floor `python_min` reds `test_no_redundant_python_min.py` on `main`, so it is fixed here
   (healed tissue); the Epic 29 boundary and `epic_surfaces."29"` widened to match.
 - 2026-10-12 (review): AC1 and AC7 reworded and AC2 extended to amd64, as the Review Triage Log records. The retro also
-  changed `name_resolver.py`, the mapping files and three tests; the Surface line in `epics.md` now lists them.
+  changed `name_resolver.py`, the mapping files and three tests; the Surface line in `tickets.toml` now lists them.
 
 ## Review Triage Log
 
@@ -184,7 +184,7 @@ predating doctor 46.1's landing and from the test-architecture matrix; `main` wa
 - `[low-medium]` `[fixed]` AC7 mutation 2 had no machine check. New CFE meta-test
   `test_split_distribution_run_deps.py`; bare `unicorn` in pwndbg now fails it. Unlinted, it flags 16 playwright
   recipes; that pair is declared but not linted, and a separate audit task was raised.
-- `[low]` `[fixed]` The retro's files were missing from the Surface line: widened in `epics.md`.
+- `[low]` `[fixed]` The retro's files were missing from the Surface line: widened in `tickets.toml`.
 - `[low]` `[fixed]` AC1 over-promised (20 of 22 entry points are tested, as in the feedstock) and the amd64 matrix row
   was untested: AC1 reworded; `test_mips_guard.py` checks mips, mips64 and amd64, rebuilt and green.
 - `[low]` `[fixed]` `sync_pypi_mappings.py` drops `custom.yaml` overrides silently without PyYAML: documented in G107;
@@ -194,7 +194,7 @@ predating doctor 46.1's landing and from the test-architecture matrix; `main` wa
 - `[low]` `[reject]` Ledger still `backlog`: the landing finalize promotes it (`dispatch_land_finalize`), as for
   every hand-landed story.
 
-## Criteria from v6 epics.md (Story 29.1)
+## Criteria (Story 29.1)
 
 As the operator who runs pwndbg and pwntools in one environment,
 I want a pwntools build that accepts unicorn 2.1.4 and refuses MIPS emulation on it, and a pwndbg recipe whose
@@ -209,7 +209,6 @@ below-floor `context.python_min` only), and the CFE retro surface (`.claude/skil
 `pypi_conda_mappings/{custom.yaml,different_names.json}`, `scripts/name_resolver.py`, and the tests
 `tests/unit/test_name_resolver.py`, `tests/meta/{test_no_redundant_python_min.py,test_skill_md_consistency.py,test_split_distribution_run_deps.py}`),
 committed only in `retro(cfe): …` commits.
-**Spec:** `planning-artifacts/specs/spec-29-1-pwndbg-passes-pip-check-with-a-local-pwntools-that-carries-the-upstream-unicorn-fix.md`
 **Given** pwndbg 2026.09.15 requires `unicorn>=2.1.4,<3`, pwntools 4.15.0 requires `unicorn>=2.0.1, !=2.1.3, !=2.1.4`,
 conda-forge's newest `python-unicorn` is 2.1.4, and `recipes/pwndbg` lists `unicorn` (the C library) with
 `pip_check: false`

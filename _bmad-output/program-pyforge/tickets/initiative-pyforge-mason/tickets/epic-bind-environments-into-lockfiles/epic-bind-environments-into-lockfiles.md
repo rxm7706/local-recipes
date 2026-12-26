@@ -43,4 +43,3 @@ Goal: One lockfile across conda and pip, and a CI check that it is current.
 
 ## Notes
 
-- Converted from v6 `## Epic 4` (ledger key `epic-4`: done).

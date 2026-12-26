@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-1-port-the-conda-side-backbone-phases-into-kedro-nodes"
+ledger_key = "3-1-port-the-conda-side-backbone-phases-into-kedro-nodes"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-2-port-the-pypi-vulnerability-pipelines"
+ledger_key = "3-2-port-the-pypi-vulnerability-pipelines"
 
 [[entry]]
 id = 3
@@ -34,19 +34,19 @@ covers = ["ATLAS-REQ-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-3-re-expose-the-data-surface-as-kedro-api-native-mcp-tools"
+ledger_key = "3-3-re-expose-the-data-surface-as-kedro-api-native-mcp-tools"
 
 [[entry]]
 id = 4
 type = "story"
 title = "Verify dataset parity against the legacy orchestrator"
 description = "the Kedro pipeline run in parallel with legacy `bootstrap-data` and proven output-equivalent"
-verify = "the parity check compares Kedro Parquet outputs against legacy `cf_atlas.db` tables and reports zero material drift per Q1's default (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign)"
+verify = "the parity check compares Kedro Parquet outputs against legacy `conda_forge_atlas.db` tables and reports zero material drift per Q1's default (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign)"
 covers = ["ATLAS-REQ-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-4-verify-dataset-parity-against-the-legacy-orchestrator"
+ledger_key = "3-4-verify-dataset-parity-against-the-legacy-orchestrator"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["ATLAS-REQ-2", "ATLAS-REQ-6", "ATLAS-CAP-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-5-port-the-external-refresh-assets-3-4"
+ledger_key = "3-5-port-the-external-refresh-assets-3-4"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["ATLAS-REQ-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-6-port-the-seed-gaps-pipeline"
+ledger_key = "3-6-port-the-seed-gaps-pipeline"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["ATLAS-REQ-13", "ATLAS-REQ-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-7-extend-the-universal-sbom-intake-resolver-formats-universe-bom-buckets"
+ledger_key = "3-7-extend-the-universal-sbom-intake-resolver-formats-universe-bom-buckets"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["ATLAS-REQ-19", "ATLAS-CAP-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-8-basilisk-conda-native-vulnerability-ingestion"
+ledger_key = "3-8-basilisk-conda-native-vulnerability-ingestion"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["ATLAS-REQ-20", "ATLAS-CAP-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-9-release-to-availability-velocity-columns"
+ledger_key = "3-9-release-to-availability-velocity-columns"
 
 [[entry]]
 id = 10
@@ -118,4 +118,4 @@ covers = ["ATLAS-REQ-21", "ATLAS-CAP-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-10-migration-readiness-datasets-classification-node"
+ledger_key = "3-10-migration-readiness-datasets-classification-node"

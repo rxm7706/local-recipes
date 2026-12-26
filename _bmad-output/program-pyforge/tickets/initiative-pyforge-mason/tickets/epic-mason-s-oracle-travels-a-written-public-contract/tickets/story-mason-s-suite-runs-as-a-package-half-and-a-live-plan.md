@@ -120,7 +120,6 @@ Expect: prints 1.
 **AC2 — The marked modules are exactly the list the story spec records.**
 
 ```bash
-python3 - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-38-2-*.md' <<'EOF'
 """Exit 0 when the set of Mason test modules that carry a module-level `live_tree` mark equals the
 `live_tree_modules:` list recorded in Story 38.2's story spec (entries not yet on disk are skipped, so
 the two modules Stories 38.1 and 38.3 add are listed before they land). Run from the repo root.
@@ -239,7 +238,7 @@ Expect: 0.
 - Parent: `spec-pyforge-mason`; amends MASON-CAP-7.
 - Requirements: FR-61 ← MASON-CAP-7, spec-pyforge-steward:STEWRD-CAP-175.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 38, `### Story 38.2: Mason's suite runs as a package half and a live-tree half` in `planning-artifacts/epics.md`.
+- Epic 38, `### Story 38.2: Mason's suite runs as a package half and a live-tree half` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-1 (cutover readiness plan).
 - Findings closed: SHOULD: mason tests read A's tree, no live_tree split.
 
@@ -315,7 +314,7 @@ Round-2 finding 1 (the blocker) is fixed here, on the widened `files_owned` (Spe
 - AC9 rc 1, and not from this story: every `ruff` lane, every other `ruff-format` lane and every `mypy` lane (`pixi run --frozen -e pyforge-guild mypy`, rc 0) is `ok`, mason and django-mason included; the one red lane on the last run is `ruff-format pyforge-steward` (`src/pyforge/steward/cutover_ledger_check.py`, untracked), a file another story of this wave is writing in the same worktree (an earlier run also showed `ruff-format pyforge-core` red on pyforge-core's untracked `tests/meta/test_public_contract.py`; it is `ok` now). From inside the package, `ruff check` and `ruff format --check` over the two modules this round edited and `tests/meta/test_live_tree_split.py` pass.
 - AC9 as written has no `--frozen`, and the wave's path-dependency manifests (this story's `pyproject.toml` among them) no longer match the hashes in `pixi.lock`, so the literal command re-locks: its first run this round rewrote `pixi.lock` (path-dependency hashes, and atlas's dropped bokeh records). Only steward Story 124.3 re-locks, so the file was put back to its HEAD content (`git diff HEAD -- pixi.lock` empty) and AC9 was re-run as `pixi run --frozen -e pyforge-guild lint-types`, which reads the same lanes without re-locking.
 
-## Criteria from v6 epics.md (Story 38.2)
+## Criteria (Story 38.2)
 
 As a builder on B running Mason's suite as the oracle,
 I want the modules that read this repository marked `live_tree` and the rest proven to pass from a copy outside it,
@@ -324,13 +323,14 @@ So that the package half travels with the package and nothing silently depends o
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-7 (FR-61); relay of spec-pyforge-steward:STEWRD-CAP-175 (ruling D4 of 2026-10-27); decisions D2 and D6
 **Flag:** none (`flag-exempt: detector-or-gate`: a test split and a meta-test)
 **Surface:** `src/shared/packages/pyforge-mason/pyproject.toml` (the marker and the cli mypy override), `src/shared/packages/pyforge-mason/tests/conftest.py`, `src/shared/packages/pyforge-mason/tests/meta/test_live_tree_split.py` (new), and the test modules its story spec lists
-**Spec:** `planning-artifacts/specs/spec-38-2-mason-s-suite-runs-as-a-package-half-and-a-live-tree-half.md`
 **Given** six modules (42 tests) read the repository outside the package with no marker, and steward and doctor already split their suites by `live_tree`
 **When** the marker is registered with steward's text and every outside reader carries it
 **Then** the package half passes in the tree and from a copy outside any repository, the live-tree half passes in the tree, and the two together collect what the `not slow` suite collects
 **And** `test_live_tree_split.py` fails on a planted unmarked module that derives the repository root, the cli mypy override names only codes that still fire, and no test is deleted, skipped or re-marked to make a half pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-61` (FR-61). `MASON-REQ-61` is restored from `archive-v6/epics.md` line 4112 (Story 38.2's `FR/AD` line: `spec-pyforge-mason CAP-7 (FR-61)`).
+## Covers
+
+The entry covers `MASON-REQ-61` (FR-61).

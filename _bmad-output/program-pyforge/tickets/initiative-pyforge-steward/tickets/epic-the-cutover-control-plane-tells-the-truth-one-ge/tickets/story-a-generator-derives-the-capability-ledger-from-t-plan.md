@@ -23,7 +23,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -112,22 +111,13 @@ Parent: `spec-python-foundry-cutover` fnd:CUTOVR-CAP-9; `spec-foundry-capability
 - Spec surface: `src/shared/packages/pyforge-steward/**` is governed by spec-pyforge-steward and its `src/**` co-governed by spec-pyforge-core; their closers reconcile.
 - The kill switch is a new verb mode's switch, not a retrofit: the 2026-11-11 decision on the `spec-python-foundry-cutover` memlog reads the second addendum's ruling 5 ('No retrofit kill switch is added') as forbidding only switches retrofitted onto capabilities already shipped, so `pyforge.steward.cutover_ledger_write` stays (registered by Story 124.4).
 
-## Criteria from v6 epics.md (Story 121.1)
+## Criteria (Story 121.1)
 
 As the operator,
 I want a module that derives the capability ledger's rows from the live Specs and keeps every decided field,
 So that the ledger's headings and ids never rot by hand, and a new capability arrives as a defaulted row the written rules then decide.
 
-**Type:** feature • **Effort:** L • **Deps:** S-120.1, S-120.2, S-124.4 • **FR/AD:** spec-python-foundry-cutover fnd:CUTOVR-CAP-9 / spec-foundry-capability-ledger fcl:CAPBLT-CAP-1 (realized) • fnd:AD-25 (Story 120.1); no FR
-**Flag:** `pyforge.steward.cutover_ledger_write` (default ON in dev, staging and production: a kill switch over the generator's two write modes; OFF makes `plan --regenerate` and `--append` refuse with the usage code and write nothing; `plan --check` is not gated; read by Story 121.2's verb, registered by Story 124.4)
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`
-**Spec:** `planning-artifacts/specs/spec-121-1-a-generator-derives-the-capability-ledger-from-the-live-specs.md`
-**Given** no generator exists, the ledger is hand-edited and its headings rot
-**When** `cutover_ledger.py` reads `_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md` and `docs/governance/spec-*/SPEC.md` (YAML frontmatter, status ready or in-progress, never under `archive/`), extracts headings and ids by `extract.md`, reads each heading's marker, and `regenerate` and `append` write deterministic YAML over schema v1
-**Then** `regenerate` rewrites the derived fields, keeps the decided ones, re-modes a retired marker to `retire`, drops an orphan row, adds a missing row as `rebuild`, `planned`, `defaulted: <today>`, keeps `cells:` untouched and leaves the file byte-identical when nothing changed; `append` only adds; each returns a report (`changed`, `added`, `dropped`, `remoded`)
-**And** the unit tests (idempotent, defaulted, prefixed heading, unifying id, commented status, quoted expiry, retired marker, archive ignored, orphan dropped) exit 0; the module imports no other station; steward's package half, its coverage gate and `lint-types` exit 0
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CAPBLT-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 9375, the archived Story 121.1's `**FR/AD:**` field: spec-python-foundry-cutover fnd:CAP-9 / spec-foundry-capability-ledger fcl:CAP-1 (realized) • fnd:AD-25 (Story 120.1); no FR
+The entry covers `CAPBLT-CAP-1`.

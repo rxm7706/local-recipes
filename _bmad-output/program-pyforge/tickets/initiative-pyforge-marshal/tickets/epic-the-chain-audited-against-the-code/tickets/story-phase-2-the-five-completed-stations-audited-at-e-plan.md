@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As a fleet operator, I want atlas, doctor, herald, scribe and warden audited as hard as the unfinished stations, So that "complete" is an earned status rather than an unexamined one.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `37-3-phase-2-the-five-completed-stations-audited-at-equal-rigor`.
 Ledger status (do not edit the ledger): `done`.
@@ -33,11 +32,11 @@ Type / Effort / Deps: docs / L / S-37.2.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: docs / L / S-37.2.
 
 ## Source
 
-Contract recovered from `epics.md` Story 37.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 37.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 37.3 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 37.3)
+## Criteria (Story 37.3)
 
 As a fleet operator,
 I want atlas, doctor, herald, scribe and warden audited as hard as the unfinished
@@ -77,6 +76,6 @@ story lands **Then** each has a gate report, every chain column is verified or c
 dispositioned finding, and Spec statuses are corrected to their earned values
 **Status:** done — shipped `28551a6b65`, PR #404 `f9bc17daa0` (2026-08-10)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-27`. Restored: `MARSHL-CAP-27` from `archive-v6/epics.md` line 5553 (Story 37.3's `**FR/AD:**` line: `spec-artifact-chain-reconciliation CAP-3`).
+The entry covers `MARSHL-CAP-27`.

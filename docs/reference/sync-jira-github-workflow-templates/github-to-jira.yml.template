@@ -7,7 +7,7 @@
 # See this directory's README.md for the full setup (secrets, the matching
 # Jira Automation Rule, and the manual live-pair verification procedure).
 #
-# Two triggers, independent of each other (AD-1 -- trigger is decoupled from
+# Two triggers, independent of each other (the trigger is decoupled from
 # transport):
 #   1. `schedule` (DEFAULT, zero extra infrastructure) -- polls linked
 #      item(s) on a cadence you choose below.
@@ -16,7 +16,7 @@
 #      webhook endpoint) that consumes GitHub's `projects_v2_item` webhook.
 #      There is NO `on: project_v2_item` / `on: projects_v2_item` workflow
 #      trigger -- verified against GitHub's own "events that trigger
-#      workflows" docs 2026-08-09 (see ARCHITECTURE-SPINE.md AD-1). Reaching
+#      workflows" docs 2026-08-09. Reaching
 #      this workflow from that webhook REQUIRES the external receiver you
 #      stand up yourself; this template only consumes the dispatch it sends.
 
@@ -25,8 +25,7 @@ name: steward-sync-github-to-jira
 on:
   schedule:
     # TODO: tune the cadence for your board's activity level
-    # (ARCHITECTURE-SPINE.md's Deferred: "the concrete interval... is a
-    # per-deployment tuning value, not an invariant"). Every 15 minutes is a
+    # (a per-deployment tuning value, not an invariant). Every 15 minutes is a
     # reasonable zero-infrastructure default.
     - cron: "*/15 * * * *"
   repository_dispatch:
@@ -82,8 +81,8 @@ jobs:
 
       - name: steward sync reconcile
         env:
-          # Fine-grained PAT, Projects V2 read/write scope ONLY (AD-8:
-          # least-privilege, read from secrets storage at run time, never
+          # Fine-grained PAT, Projects V2 read/write scope ONLY
+          # (least privilege, read from secrets storage at run time, never
           # written to logs/artifacts/the control plane).
           GITHUB_TOKEN: ${{ secrets.STEWARD_GITHUB_TOKEN }}
         run: |

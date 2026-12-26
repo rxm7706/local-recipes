@@ -21,7 +21,7 @@ owns** PR-gate hook specifications (Q8); scanner plugins *implement* them.
 Every station owns its process hooks and must not publish a competing PR
 verdict.
 
-**This pass:** append `## Operating-model obligations (2026-08-24)` to `epics.md`
+**This pass:** append `## Operating-model obligations (2026-08-24)` to `tickets.toml`
 and `DW-OM-2026-08-24` to the deferred-work ledger. **No new station epic.**
 
 ## 2. Impact

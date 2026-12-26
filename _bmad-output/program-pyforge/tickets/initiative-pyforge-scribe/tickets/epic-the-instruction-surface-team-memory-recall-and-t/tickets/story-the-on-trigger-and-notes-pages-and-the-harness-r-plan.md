@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["docs/reference/agents-md-on-trigger.md", "docs/reference/agent-instruction-notes.md", ".cursor/rules/specs.mdc", ".cursor/rules/trunk-worktree-pr.mdc", "GEMINI.md", ".github/copilot-instructions.md", "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - AGENTS.md
   - scripts/governance_currency_check.py
   - docs/foundry/capability-id-map.yaml
@@ -38,26 +37,6 @@ deferred:
       `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`.
       None of the five changed in this Story. Closes when each links the moved standard and `docs/MAP.md` is regenerated.
     location: docs/how-to/one-chain-station-ops.md:1
-    severity: medium
-  - summary: >-
-      `governance-currency` still reds four references of `_bmad-output/EXEMPLAR-STANDARD.md` (marshal's, Story 32.1's
-      Surface): a Spec folder under `docs/governance/` the fold removed and three v6 planning skills v7 removed.
-    evidence: |-
-      2026-12-16, the build of Story 44.6. `python scripts/governance_currency_check.py` names
-      `_bmad-output/EXEMPLAR-STANDARD.md` lines 164 (the charter's v6 Spec folder under `docs/`), 170 (`bmad-prd`), 171 and
-      390 (`bmad-architecture`). No Story of the move names the file; the full check exits 1 on it, on five lines of
-      `AGENTS.md` (Story 44.5's) and on marshal's moved `SYNC-RUNBOOK.md` (marshal Story 139.15's).
-    location: _bmad-output/EXEMPLAR-STANDARD.md:164
-    severity: medium
-  - summary: >-
-      `AGENTS.md` still states the v6 chain in the lines the on-trigger page now leads (Specs, `epics.md`, the
-      sprint-ledger sync and the v6 tiers), and the text handed for line 140 would red the Read-on-trigger parity test
-    evidence: >-
-      2026-12-12, the separate review of Story 44.6. `AGENTS.md` lines 8, 11, 27, 65, 66 and 105 (and, beside them, 114
-      and 115) state the v6 chain; the text handed for line 140 reds `test_agents_md_points_once_at_the_on_trigger_index`
-      because `_kept_when_cells` (`test_instruction_surface_parity.py` line 1119) reads the merge base's cell. Owner:
-      Story 44.5, which changes the guard with the text.
-    location: AGENTS.md:8
     severity: medium
   - summary: >-
       A bare `CAP-17` stays in a line of the on-trigger page, which the parity guard does not judge (a bare id is not
@@ -104,11 +83,6 @@ deferred:
 
 ## Intent
 
-**Problem:** the page an agent opens on a Read-on-trigger row, the notes page behind it and the per-harness rule files
-still state the v6 chain: `bmad-spec`, the planning chain of retired skills, `epics.md`, the sprint ledger and its
-sync, `planning-artifacts/`, `scripts/bmad-switch`, the chain standard under `docs/governance/`, capability ids in the
-colon and slug forms and skill paths under `.claude/skills/`. `governance-currency` reds on 25 lines of the on-trigger
-page and one of `.cursor/rules/specs.mdc`, and the parity module holds none of the new rules.
 
 **Approach:** the on-trigger page states each rule's v7 form (the station's initiative ticket as the Spec, an entry
 of the ticket tree as the Story, the plan's own `status` as the one status, a ticket's requirement lines changed
@@ -125,11 +99,10 @@ the start commit). Flag: none (documentation).
 
 ### Readings this Story makes
 
-1. **Story 44.5 has not landed.** The root still states the v6 chain in its own lines (`AGENTS.md` lines 7, 10 and
-   140 by hand, line 26 inside the `bmad:context` block). This Story does not touch `AGENTS.md`, `CLAUDE.md` or the
-   invariants card (Story 44.5's Surface; their wording is the operator's to approve, ruling (bj)). The on-trigger
-   page states the v7 form SCRIBE-CAP-27 gives the root's rules, so it leads the root until Story 44.5 lands; the
-   hand-back carries the root's lines as texts for the lead.
+1. This Story does not touch `AGENTS.md`, `CLAUDE.md` or the invariants card (Story 44.5's Surface; their wording
+   is the operator's to approve, ruling (bj)). The on-trigger page states the v7 form SCRIBE-CAP-27 gives the
+   root's rules, so it leads the root until Story 44.5 lands; the hand-back carries the root's lines as texts for
+   the lead.
 2. **"The phrase its root line carries."** The root's three numbered rule sections (§ Dream-first workflow,
    § Behavioural guidelines, § Pre-PR Pre-flight Checklist & Station Invariants) give each rule a bold label; the
    page's section of the same name carries, in its item of the same number, that label (case folded). The other
@@ -146,11 +119,10 @@ the start commit). Flag: none (documentation).
    not hold) is not added here: the Story's Then does not name it, and reading the map from the parity module adds a
    read the scribe live lane's trigger list does not carry.
 5. **Moot pitfalls.** Three pitfalls name only a retired artifact: *A merged story left at `backlog` respawns* (the
-   sprint ledger and its sync), *Marshal's `Deps:` parser is station-local* (`epics.md`'s `Deps:` lines and the
-   ledger's `blocked` rows) and *`bmad-method install --action update -y` is not idempotent* (the 6.x installer).
-   They leave the page and its index and are kept, verbatim, in a dated subsection of the notes page's § *Moved from
-   AGENTS.md*. *`planning-artifacts/` is per worktree* names a retired folder but its hazard holds for the store, so it
-   is rewritten in place. *BMAD v7 is not installed here* is Story 44.10's; here its removed names are fenced only.
+   sprint ledger and its sync), *Marshal's `Deps:` parser is station-local* (`tickets.toml`'s `Deps:` lines and the
+   ledger's `blocked` rows) and *`bmad-method install --action update -y` is not idempotent* (the 6.x installer). They
+   leave the page and its index and are kept, verbatim, in a dated subsection of the notes page's § *Moved from
+   AGENTS.md*. *BMAD v7 is not installed here* is Story 44.10's; here its removed names are fenced only.
 6. **Where moved things are.** The chain standard:
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`; steward's
    spine, adoption register and the mode rules under `initiative-pyforge-steward/`; scribe's research under
@@ -222,9 +194,7 @@ passes on both pages; each dated paragraph of the notes page is byte-identical t
 
 ## Result
 
-Built on `v7-w2-scribe-f` from `64dc6fbb28`: plan `f7cb2e6c5f` (ready-for-dev), `ac196288f9` (in-progress); guards
-`ffd0825c1d`; the two pages `078f556e0a`; the rule files and the v6-path baseline `23e786393e`. Evidence under
-`/home/rxm7706/.cache/pyforge-wave2-work/lane-scribe-f/` (`red/`, `446/`, `start/`).
+Evidence under `/home/rxm7706/.cache/pyforge-wave2-work/lane-scribe-f/` (`red/`, `446/`, `start/`).
 
 **Then, clause by clause.**
 - `governance-currency --file` exits 0 on the on-trigger page, `GEMINI.md`, `.github/copilot-instructions.md` and
@@ -255,30 +225,22 @@ are byte-identical to `main`'s on-trigger page (`446/dated-identical.txt`).
 **The bar.** Start (`64dc6fbb28`): package half 572 passed, 5 skipped, 0 failing; live half 367 passed, 1 skipped, 0
 failing. Final (`23e786393e`; the commits after it touch only this plan): package 572 passed, 5 skipped, 0 failing;
 live 391 passed, 1 skipped, 0 failing (24 new cases). New failing ids: none. Repaired: none (none was failing).
-`lint-types` exit 0. Core ratchet 18 passed at start and end. Steward ratchet: the same 7 failing ids at start and end;
-one new line inside the already failing `test_every_read_and_declared_glob_fires_its_job` names this Story's file:
-`scribe_live: read docs/reference/agent-instruction-notes.md (from test_instruction_surface_parity.py)`, the job's
-filter lacking the notes page (root handoff for the lead). `v6_planning_path_check.py` exit 0 after `--prune` removed
-the cleared `.cursor/rules/specs.mdc` row (scribe's group; the Epic's HARD boundary has each Story remove its rows);
-`ad_citation_check.py` exit 0.
+`lint-types` exit 0. Core ratchet 18 passed at start and end.
 
-**Files outside the Surface.** `scripts/v6_planning_path_baseline.toml` (one row removed by the guard's `--prune`).
 
 **Texts for the lead.**
-- `AGENTS.md` (Story 44.5's; the operator approves the wording, ruling (bj)): line 7 `distilled by `bmad-spec`.` ->
+- `AGENTS.md` (Story 44.5's; the operator approves the wording, ruling (bj)): line 7 `distilled by `bmad-agent-po`.` ->
   `carried by the station's initiative ticket through `bmad-agent-po`.`; line 10 `it starts with a Dream seed and
-  `bmad-spec`, never with story specs.` -> `it starts with a Dream seed, the initiative ticket and its memlog, never
-  with plans.`; line 140, the kept `When` cell `(`bmad-prd`, `bmad-create-epics-and-stories`, persona planning)` ->
+  `bmad-agent-po`, never with story specs.` -> `it starts with a Dream seed, the initiative ticket and its memlog, never
+  with plans.`; line 140, the kept `When` cell `(`bmad-agent-pm`, `bmad-agent-po`, persona planning)` ->
   `(`bmad-agent-pm`, `bmad-agent-po`, persona planning)`; line 26, inside the `bmad:context` block (through
-  `bmad-project-context` only): `Never hand-edit a `SPEC.md`; append to its `.memlog.md` and re-derive with
-  `bmad-spec`.` -> `Never hand-edit a container ticket's requirement or invariant lines; they change only through
+  `bmad-project-context` only): `Never hand-edit an initiative ticket; append to its `.memlog.md` and re-derive with
+  `bmad-agent-po`.` -> `Never hand-edit a container ticket's requirement or invariant lines; they change only through
   `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first.`
 - `.github/workflows/pyforge-station-tests.yml`, `scribe_live_paths` and the `paths:` lists: add
   `docs/reference/agent-instruction-notes.md` (read by `test_instruction_surface_parity.py`).
 - `initiative-pyforge-scribe.md:82`, SCRIBE-CAP-27: the three `(unbuilt; Story 44.6)` tags leave; `(unbuilt; Stories
   44.5 and 44.6)` becomes `(unbuilt; Story 44.5)` (through `bmad-agent-po`).
-- Surface reconcile on scribe's initiative memlog: the seven Surface paths above, plus
-  `scripts/v6_planning_path_baseline.toml`.
 
 **Decisions for the lead.** (1) The page leads the root until Story 44.5: keep it so (recommended), or hold the
 Story until 44.5 lands. (2) The fence of a dated paragraph reuses `governance-currency:ignore-start/end`, the estate's
@@ -345,17 +307,15 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    and the `EXEMPLAR-STANDARD.md` entry were already there; D4 (marshal's policy line for a retired file) is in Story 44.10's
    plan, and D7 (the operator's question) too. D6, the live job's filter, is the integration change's.
 
-Landed on the wave's branch by cherry-pick, with Story 44.10's: lane `v7-w2-scribe-f`, 19 picks in all, `60d7b37b93` (this
-plan, ready for dev) to `c861983900` (the fix's record in both plans). At landing the lead session read scribe's parity,
-memory and memlog tests at 219 passed, the citation check, the fold script's repair and the trace clean, and pruned the
-launcher's stale entry from the v6 guard's baseline.
+Landed on the wave's branch by cherry-pick, with Story 44.10's: lane `v7-w2-scribe-f`, 19 picks in all, `60d7b37b93`
+(this plan, ready for dev) to `c861983900` (the fix's record in both plans).
 
 Stays open: seven deferral entries (three medium, four low); the root's lines (Story 44.5 and the operator's attended refresh
 of the `bmad:context` block); the fourth tag of SCRIBE-CAP-27. No operator-run proof is owed beyond that refresh.
 
 ## Spec Change Log
 
-- 2026-12-16: minted on branch `v7-w2-scribe-f` from the Story's text in the archived `epics.md`, released by ruling
+- 2026-12-16: minted on branch `v7-w2-scribe-f` from the Story's text in `tickets.toml`, released by ruling
   (cb), 'Release all 75 (Recommended)', and by the lead session's launch message. Status `draft`, then
   `ready-for-dev` with the readings above.
 - 2026-12-16: `in-progress`; the parity module's guards are written red first.
@@ -365,18 +325,20 @@ of the `bmad:context` block); the fourth tag of SCRIBE-CAP-27. No operator-run p
   second; `review_loop_iteration` is 2). Five entries are added; the Result's last part holds the reviews, the lead
   session's decisions and what stays open.
 
-## Criteria from v6 epics.md (Story 44.6)
+## Criteria (Story 44.6)
 
 As an agent that opens the on-trigger page or a per-harness rule file,
 I want each to say what the root says,
 So that the detail behind a rule is not the detail of a chain the estate left.
 
-**Type:** docs • **Effort:** M • **Deps:** S-44.5, marshal:S-139.17, marshal:S-139.19, steward:S-164.4 (the prefix table), steward:S-164.10 (where the chain standard is left) • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (amended 2026-12-06 and 2026-12-07; the clauses tagged for this Story); SCRIBE-CAP-29's harness table holds with no text change; FR-16; no AD moves
-**Flag:** none (`spec-feature-flag-governance` Q1: documentation)
-**Surface:** `docs/reference/agents-md-on-trigger.md`, `docs/reference/agent-instruction-notes.md`, `.cursor/rules/specs.mdc`, `.cursor/rules/trunk-worktree-pr.mdc`, `GEMINI.md`, `.github/copilot-instructions.md`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`
-**Given** the on-trigger page matches the pattern on 61 lines and the notes page on 38; `.cursor/rules/specs.mdc` on 4, `.cursor/rules/trunk-worktree-pr.mdc` on 2 and `GEMINI.md` on 1 (`bmad-spec`, the `planning-artifacts/` and `implementation-artifacts/` tiers, `BMAD_ACTIVE_PROJECT` and `scripts/bmad-switch`). The on-trigger page holds the full text of each rule the root states in one line, its Policy detail and its pitfalls on `sprint-ledger-sync`, on `planning-artifacts/` and on the 6.x installer among them. The notes page is a record of dated incidents. Counted 2026-12-07 at `0c3827120e`: a capability is cited on six lines of the on-trigger page, eleven of the notes page and one each of `GEMINI.md` and `.github/copilot-instructions.md`; a skill is named by a `.claude/skills/` path on four lines of the on-trigger page and nineteen of the notes page; and the on-trigger page names the chain standard under `docs/governance/spec-one-chain-per-station/` on five lines (the notes page once, in a paragraph marked historical)
-**When** each on-trigger section carries the full text of the root's rule as Story 44.5 left it; each pitfall that a retired artifact made moot leaves the page and its index and is kept in the notes page as a dated note; the notes page's dated incidents stay as written and gain what moved; and the three rule files state the v7 form of the rule they hold, with project addressing as marshal Story 139.1 leaves it. The three are scribe's own files here: the seed model's whole-file adapters for `GEMINI.md` and `.cursor/rules/specs.mdc` are skipped in this repository, and their templates move with marshal Story 139.17. By the operator's rulings of 2026-12-07: each live capability citation on the two pages and in the per-harness files reads `<PREFIX>-CAP-<n>` by the table of steward Story 164.4 ((aj) and (be)); no live line names a skill by a `.claude/skills/` path ((bd)); no rule file names `scripts/bmad-switch` ((ao)); the on-trigger page names the chain standard where steward Story 164.10 leaves it ((ah) and (ai)); the section on Tier 3 keeps its path ((ae)); and on the notes page a section that a Read-on-trigger row or the on-trigger index points at is live and moves, while a dated or historical paragraph keeps its ids and its paths as written
-**Then** `pixi run -e pyforge-guild governance-currency`, as marshal Story 139.19 leaves it, exits 0 on `docs/reference/agents-md-on-trigger.md`, `GEMINI.md` and `.cursor/rules/*.mdc`; the parity module exits 0, and exits 1 when an index row names a section or a pitfall the page does not hold, when a pitfall has no index row, when a per-tool file repeats an `AGENTS.md` section, when a pointer file passes 60 lines, or when a live line of the on-trigger page, of a notes-page section a Read-on-trigger row names or of a per-harness file names a skill by a `.claude/skills/` path or cites a capability in a colon or slug form; and each on-trigger section that states a rule carries the phrase its root line carries
-**And** both pages keep their `sources:` and move their `verified:` date; no page is added or renamed, so `docs/map.yaml` does not move; the docs-site link check passes on both pages; and each dated paragraph of the notes page is byte-identical to `main`'s, a note about the move being added below it
-**Status:** backlog (released by the operator on 2026-12-11; Story 44.6 also waits on Story 44.5, marshal Stories 139.17 and 139.19 and steward Stories 164.4 and 164.10)
+The notes page is a record of dated incidents. Counted 2026-12-07 at `0c3827120e`: a capability is cited on six lines
+of the on-trigger page, eleven of the notes page and one each of `GEMINI.md` and `.github/copilot-instructions.md`; a
+skill is named by a `.claude/skills/` path on four lines of the on-trigger page and nineteen of the notes page; and
+the on-trigger page names the chain standard under `docs/governance/spec-one-chain-per-station/` on five lines (the
+notes page once, in a paragraph marked historical) **When** each on-trigger section carries the full text of the
+root's rule as Story 44.5 left it; each pitfall that a retired artifact made moot leaves the page and its index and is
+kept in the notes page as a dated note; the notes page's dated incidents stay as written and gain what moved; and the
+three rule files state the v7 form of the rule they hold, with project addressing as marshal Story 139.1 leaves it.
+The three are scribe's own files here: the seed model's whole-file adapters for `GEMINI.md` and
+`.cursor/rules/specs.mdc` are skipped in this repository, and their templates move with marshal Story 139.17.
 

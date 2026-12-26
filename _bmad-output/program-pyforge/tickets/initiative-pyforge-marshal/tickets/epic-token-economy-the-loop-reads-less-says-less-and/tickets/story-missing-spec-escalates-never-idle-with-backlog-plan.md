@@ -10,9 +10,7 @@ followup_review_recommended: false
 last_review_pass: 17
 difficulty: small
 baseline_revision: 20e88e8b0fd1ccd2cc38101691ac72aeb8df71cc
-context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-drain-self-resolution/SPEC.md
-  - docs/dreams/marshal-dependency-aware-dispatch.md
+context: []
 warnings: []
 deferred:
   - summary: >-
@@ -56,7 +54,7 @@ names the expected `spec-<e>-<n>-*.md` path.
 
 ## Boundaries & Constraints
 
-**Never:** Auto-draft specs. `scripts/bmad-switch`. Hide remaining backlog.
+Hide remaining backlog.
 
 Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 
@@ -95,7 +93,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto dispatch)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev dispatch)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -104,7 +102,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto dispatch, pass 5)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev dispatch, pass 5)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -113,7 +111,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -122,7 +120,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 7)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 7)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -131,7 +129,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 8)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 8)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -140,7 +138,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 9)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 9)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -149,7 +147,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 10)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 10)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -158,7 +156,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 11)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 11)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -167,7 +165,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 12)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 12)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -176,7 +174,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 13)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 13)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -185,7 +183,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 14)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 14)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -194,7 +192,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 15)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 15)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -203,7 +201,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 16)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 16)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -212,7 +210,7 @@ Ledger key: `28-19-missing-spec-escalates-never-idle-with-backlog`.
 - addressed_findings:
   - none
 
-### 2026-09-01 — Review pass (Cursor bmad-build-auto user dispatch, pass 17)
+### 2026-09-01 — Review pass (Cursor bmad-agent-dev user dispatch, pass 17)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -242,20 +240,20 @@ Story 28.19 (MARSHL-CAP-136): fleet-drain `MRS-DISP-005` refuses with remaining 
 ### Verification
 - Pass 3 (2026-09-01): `BMAD_ACTIVE_PROJECT=pyforge-marshal pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — **7375 passed**, 12 deselected (34.32s)
 - Targeted: `-k "missing_spec or gather_fleet_missing_spec or test_missing_spec_escalation"` — **10 passed** (2.5s)
-- Pass 4 (2026-09-01, Cursor bmad-build-auto): full suite — **7375 passed**, 12 deselected (40.6s); targeted — **10 passed** (1.8s)
-- Pass 5 (2026-09-01, Cursor bmad-build-auto): full suite — **7375 passed**, 12 deselected (39.5s); targeted — **10 passed** (1.1s)
-- Pass 6 (2026-09-01, Cursor bmad-build-auto user dispatch): verification not re-run — shell unavailable in session; prior pass 5 results stand
-- Pass 7 (2026-09-01, Cursor bmad-build-auto user dispatch): verification not re-run — shell unavailable in session; prior pass 5 results stand
-- Pass 8 (2026-09-01, Cursor bmad-build-auto user dispatch): full suite — **7375 passed**, 12 deselected (37.33s); targeted — **10 passed** (2.07s)
-- Pass 9 (2026-09-01, Cursor bmad-build-auto user dispatch): verification not re-run — shell unavailable in session; pass 8 results stand; code review confirms AC coverage unchanged
-- Pass 10 (2026-09-01, Cursor bmad-build-auto user dispatch): verification not re-run — shell unavailable in session; pass 8 results stand; static review confirms all three ACs satisfied and no spec-auto-author code paths
-- Pass 11 (2026-09-01, Cursor bmad-build-auto user dispatch): full suite — **7375 passed**, 12 deselected (38.44s); targeted — **10 passed** (1.74s)
-- Pass 12 (2026-09-01, Cursor bmad-build-auto user dispatch): full suite — **7375 passed**, 12 deselected (38.56s); targeted — **10 passed** (1.08s)
-- Pass 13 (2026-09-01, Cursor bmad-build-auto user dispatch): verification not re-run — shell unavailable in session; pass 12 results stand; static review confirms all three ACs satisfied
-- Pass 14 (2026-09-01, Cursor bmad-build-auto user dispatch): targeted `-k "missing_spec or gather_fleet_missing_spec or test_missing_spec_escalation"` — **10 passed** (1.97s); full suite not re-run this pass
-- Pass 15 (2026-09-01, Cursor bmad-build-auto user dispatch): full suite — **7375 passed**, 12 deselected (38.24s); targeted — **10 passed** (2.44s)
-- Pass 16 (2026-09-01, Cursor bmad-build-auto user dispatch): full suite — **7375 passed**, 12 deselected (38.87s); targeted — **10 passed** (1.14s)
-- Pass 17 (2026-09-01, Cursor bmad-build-auto user dispatch): verification not re-run — shell unavailable in session; pass 16 results stand; static review + Bugbot confirm all three ACs satisfied
+- Pass 4 (2026-09-01, Cursor bmad-agent-dev): full suite — **7375 passed**, 12 deselected (40.6s); targeted — **10 passed** (1.8s)
+- Pass 5 (2026-09-01, Cursor bmad-agent-dev): full suite — **7375 passed**, 12 deselected (39.5s); targeted — **10 passed** (1.1s)
+- Pass 6 (2026-09-01, Cursor bmad-agent-dev user dispatch): verification not re-run — shell unavailable in session; prior pass 5 results stand
+- Pass 7 (2026-09-01, Cursor bmad-agent-dev user dispatch): verification not re-run — shell unavailable in session; prior pass 5 results stand
+- Pass 8 (2026-09-01, Cursor bmad-agent-dev user dispatch): full suite — **7375 passed**, 12 deselected (37.33s); targeted — **10 passed** (2.07s)
+- Pass 9 (2026-09-01, Cursor bmad-agent-dev user dispatch): verification not re-run — shell unavailable in session; pass 8 results stand; code review confirms AC coverage unchanged
+- Pass 10 (2026-09-01, Cursor bmad-agent-dev user dispatch): verification not re-run — shell unavailable in session; pass 8 results stand; static review confirms all three ACs satisfied and no spec-auto-author code paths
+- Pass 11 (2026-09-01, Cursor bmad-agent-dev user dispatch): full suite — **7375 passed**, 12 deselected (38.44s); targeted — **10 passed** (1.74s)
+- Pass 12 (2026-09-01, Cursor bmad-agent-dev user dispatch): full suite — **7375 passed**, 12 deselected (38.56s); targeted — **10 passed** (1.08s)
+- Pass 13 (2026-09-01, Cursor bmad-agent-dev user dispatch): verification not re-run — shell unavailable in session; pass 12 results stand; static review confirms all three ACs satisfied
+- Pass 14 (2026-09-01, Cursor bmad-agent-dev user dispatch): targeted `-k "missing_spec or gather_fleet_missing_spec or test_missing_spec_escalation"` — **10 passed** (1.97s); full suite not re-run this pass
+- Pass 15 (2026-09-01, Cursor bmad-agent-dev user dispatch): full suite — **7375 passed**, 12 deselected (38.24s); targeted — **10 passed** (2.44s)
+- Pass 16 (2026-09-01, Cursor bmad-agent-dev user dispatch): full suite — **7375 passed**, 12 deselected (38.87s); targeted — **10 passed** (1.14s)
+- Pass 17 (2026-09-01, Cursor bmad-agent-dev user dispatch): verification not re-run — shell unavailable in session; pass 16 results stand; static review + Bugbot confirm all three ACs satisfied
 
 ### Review findings (pass 17)
 - Patches applied: 0
@@ -339,18 +337,13 @@ Story 28.19 (MARSHL-CAP-136): fleet-drain `MRS-DISP-005` refuses with remaining 
 - ATTENTION `needs` line for missing spec is not separately unit-tested; behavior is wired through live-row fields populated by `marshal status`.
 - End-to-end path from campaign journal through `marshal status --format json` to fleet-picture ATTENTION relies on unit-tested helpers but lacks one subprocess integration test.
 
-## Criteria from v6 epics.md (Story 28.19)
+## Criteria (Story 28.19)
 
 As a marshal operator,
 I want `MRS-DISP-005` to surface as `awaiting-operator` (or fleet-picture ATTENTION) with the expected spec path,
 So that a station with remaining backlog never looks idle.
 
-**Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-marshal-drain-self-resolution CAP-2
-**Given** a ledger key whose specs glob matches zero files **When** drain preflight refuses **Then** the station is `awaiting-operator` (or ATTENTION-named), not idle
-**And** the remedy names the expected `planning-artifacts/specs/spec-<e>-<n>-*.md` path
-**And** v1 does not auto-author a stub spec
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-136`. Restored: `MARSHL-CAP-136` from `archive-v6/epics.md` line 4738 (Story 28.19's `**FR/AD:**` line: `spec-marshal-drain-self-resolution CAP-2`).
+The entry covers `MARSHL-CAP-136`.

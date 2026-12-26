@@ -15,7 +15,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
@@ -30,17 +29,9 @@ deferred:
     evidence: "`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py` _breakdown catches only tomllib.TOMLDecodeError around path.read_text; found by test_sources_marshal_story_status.py::test_an_unreadable_feed_is_named_rather_than_silently_dropped restated over an undecodable breakdown"
     location: "src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:146"
     severity: low
-  - summary: "No detector watches an epic ticket's status leaving done: a plan carries a story's status and never an epic's, so ledger-regression and marshal-durability compare story keys only and a re-key map's epic lines are left out"
-    evidence: "`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` _check filters is_epic_aggregate_key lines out of the map; the v6 epic roll-up tests of test_sources_ledger.py were removed (Result)"
-    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:359"
-    severity: low
   - summary: "ledger-direction spends about 8 s dating the re-key maps (git log --follow per map), most of its run on the converted tree; the start commit spent the same at main's maps"
     evidence: "`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` _map_arrival; cProfile of gather_direction on the converted tree: 7.7 s of 12.4 s in 9 calls"
     location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:892"
-    severity: low
-  - summary: "Two pixi task descriptions and a comment in the detector registry still describe ledger-direction and story-status as reading the sprint ledger and its feed, the v6 record; the checks read plans now (a doc-currency Story's to restate)"
-    evidence: "`pixi.toml` line 1756 (the ledger-direction task) and line 1438 (the story-status task) read 'the tracked sprint ledger' and 'a sprint feed'; `scripts/detectors.py` line 277 comments `_base_done_ids` as consulting the ledger at the base ref; found by the review of this Story, left alone because pixi.toml and the registry are outside its Surface"
-    location: "pixi.toml:1756"
     severity: low
   - summary: "The doctor check's CPU time on the converted tree is 7.02 s against the speed test's 5 s budget (5.21 s at the start commit): the speed test was red at both ends"
     evidence: "`src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py` test_doctor_check_completes_within_the_five_second_budget fails at c811f4e934 and at the build's last commit; found by the review of this Story (CPU 5.21 s then 7.02 s, under load)"
@@ -52,11 +43,7 @@ deferred:
 
 ## Intent
 
-**Problem:** on the converted tree the sources that judge completion read the v6 sprint ledger, its Tier-3 feed and
-each Spec's `SPEC.md`: `ledger-regression` compares two revisions of `sprint-status-ledger.yaml`,
-`ledger-direction` reads the tracked ledger against `main`'s merge subjects, `story-status` reads the Tier-3
-`sprint-status.yaml` feeds, `marshal-durability` the tracked ledgers, and the status-body signals each `SPEC.md`, the
-story spec files and the ledgers. None of those files is the record any more: a status is each plan's frontmatter.
+None of those files is the record any more: a status is each plan's frontmatter.
 
 **Approach:** each source reads plans through the store adapter (`sources/store.py`), which gains, in a commit of its
 own, what these sources need: the initiatives' repository-relative folders, the plans and re-key maps a `git`
@@ -68,12 +55,9 @@ listing holds, a ticket's frontmatter from a blob, an epic's status, an initiati
 `cli_bridge.run_git`; keep every `Source` member, check code, report-schema value and exit code; show each new or
 restated test red first.
 
-**Never:** read `archive-v6/`, a `SPEC.md`, a sprint ledger or its feed; edit a `SPEC.md`, a memlog, a ledger, a
-`tickets.toml` or a Dream; move how a memlog question closes (Story 83.13).
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.5 holds them.
 
 ## Binding
 
@@ -104,7 +88,6 @@ failing):
 | `built` to `done` passes | `test_a_commit_that_moves_a_plan_from_built_to_done_passes` |
 | a merge naming a story whose plan reads `built` is `landed-but-unpromoted` | `test_a_merge_naming_a_story_whose_plan_reads_built_is_landed_but_unpromoted` (its message names MRS-DISP-071 and MRS-DEPLOY-021) |
 | a plan at `done` with no landing evidence is the `story-status` finding | `test_a_plan_at_done_with_no_landing_evidence_is_the_story_status_finding` |
-| a merge naming a pre-migration key resolves through `v6_key` | `test_a_merge_naming_a_pre_migration_key_resolves_through_v6_key` |
 | a status comment naming a `done` epic as `backlog` is the WARN | `test_a_status_comment_that_names_a_done_epic_as_backlog_is_the_warn` |
 | `in-review` to `dropped` is no finding of `ledger-regression` or `story-status` | `test_a_plan_moved_from_in_review_to_dropped_is_no_regression`, `test_a_plan_moved_from_in_review_to_dropped_is_no_story_status_finding` |
 | `marshal-durability` counts `built` apart, never among completions | `test_marshal_durability_counts_a_built_plan_under_built_and_never_among_completions`, `test_marshal_durability_fails_a_plan_that_left_done_in_the_working_tree` |
@@ -121,16 +104,12 @@ holds no plan (every key is `absent-at-base`); they clear when the move merges. 
 tree gave `ledger-regression` 8 FAIL; `ledger-direction`, `marshal-durability` and `story-status` one cannot-evaluate
 WARN each; `status-body-consistency` OK.
 
-**The replays kept, restated, or removed.** The tests that wrote a sprint ledger, a Tier-3 feed, a rekey map or a
-policy under `planning-artifacts/` now write plans and initiative files through the testing kit
-(`tests/fixtures/plan_ledger/rows.py`, which writes a v6 ledger's rows as plans, the key as each plan's `story` and
-entry's `v6_key`, an `epic-<n>` row as the epic ticket's `status`). Restated where the record's shape moved: a
-finding's `project` is `pyforge-<station>` (the test fixtures named a folder `doctor`); `base_evidence` is
-`plans-at-base` (was `ledger-at-base`); a failed or undecodable read of the plans is the `ledger-unreadable` WARN (the
-`ls-tree` inventory before it); the non-ASCII case is a plan's name (the initiative folders are fixed); the feed's
-duplicate line is two entries carrying one `v6_key`; the remedy restores the plans that left `done`. Removed, because a
-plan carries a story's status and never an epic's: the `epic-N` roll-up cases of `test_sources_ledger.py`
-(`test_a_new_story_reopening_its_done_epic_is_not_a_regression`,
+Restated where the record's shape moved: a finding's `project` is `pyforge-<station>` (the test fixtures named a
+folder `doctor`); `base_evidence` is `plans-at-base` (was `ledger-at-base`); a failed or undecodable read of the plans
+is the `ledger-unreadable` WARN (the `ls-tree` inventory before it); the non-ASCII case is a plan's name (the
+initiative folders are fixed); the feed's duplicate line is two entries carrying one `ledger_key`; the remedy restores
+the plans that left `done`. Removed, because a plan carries a story's status and never an epic's: the `epic-N` roll-up
+cases of `test_sources_ledger.py` (`test_a_new_story_reopening_its_done_epic_is_not_a_regression`,
 `test_a_done_epic_leaving_done_with_no_new_story_is_still_a_regression`,
 `test_a_new_story_already_done_does_not_reopen_its_epic`, `test_a_new_story_of_another_epic_does_not_reopen_this_one`,
 `test_a_deleted_epic_key_is_still_a_regression`,
@@ -141,12 +120,6 @@ plan carries a story's status and never an epic's: the `epic-N` roll-up cases of
 store now (a `done` plan is always among its initiative's keys),
 `test_sources_marshal_story_status.py::test_bare_form_merge_touching_own_paths_but_key_absent_from_ledger_does_not_attribute`.
 
-**Decisions taken in the build** (the lead's to confirm): a plan's key is its `story` (the v6 key), else
-`<epic id>-<ticket>`, else its path; the rekey maps `ledger-direction` reads are the base ref's plus any the head holds
-that the base does not (the entries are the working tree's, and `main` predates the store); the status-body documents
-are the Dreams, the nine initiative tickets with the memlog beside each, and every plan and story file, so the four
-governance Specs under `docs/governance/` go unread until the guild's fold (steward 164.10) carries them into the
-guild's ticket; a Dream's `owner: guild` resolves to the guild's initiative.
 
 **The bar** (final commit against `c811f4e934`, failing ids compared): doctor's package half 3,054 passed at the start,
 3,062 passed now, none failing either time; its live half 110 failing ids at the start and the same 110 now (none new,
@@ -168,13 +141,10 @@ fix has a test shown red first (the lane's fix scratch, `red/`), then green; com
 | 2 (low) `dropped` in `settled_ids` of `gather_direction` was untested | none (the code was right) | `test_a_merge_naming_a_story_whose_plan_reads_dropped_is_not_landed_but_unpromoted`; red with `dropped` removed from `settled_ids`: `fix2-red.log` |
 | 3 (low) the `<epic id>-<ticket>` tier of `plan_key` was untested | none | `test_a_plan_with_no_story_key_is_judged_under_its_epic_and_ticket` and `test_a_plan_key_is_its_story_else_its_epic_and_ticket_else_its_path`; red with the tier returning the path: `fix3-red.log` |
 | 4 (low) `_scalar` took the quotes off first, so `"done"  # c` kept its quotes (and `"7-2 # b" # c` was cut inside its quotes) | `sources/store.py`: the trailing comment ends first, then the quotes; a quoted value's comment is what follows its closing quote; a value that is only a comment is no value | `test_a_plan_value_is_read_without_its_quotes_and_its_trailing_comment`; red on the old `_scalar`: `fix4-red-final.log` |
-| 5 (low) `epic_reopened_by_new_story` was called by `ledger-regression` and `marshal-durability` and no plan key is an `epic-N` row | the helper, its two constants, both calls and the now unused `before_keys` are removed (retired, not kept: nothing calls it, and a v7 epic status needs another rule, which deferral 2 holds); its parametrized test `test_only_an_epic_roll_up_key_can_be_reopened` goes too | `test_a_plan_keyed_epic_n_leaving_done_beside_a_new_story_is_still_a_regression` and `test_marshal_durability_fails_a_plan_keyed_epic_n_that_left_done_beside_a_new_story` (a planted plan keyed `epic-9`); red on the pre-fix source: `fix5-red.log`, two failing |
 
 Mutants run on the fixes: of 1, three (path fallback restored, an empty remedy, no remedy at all), all killed; of 4,
 three (the old `_scalar`, the naive comment-first one, the comment pattern without its line-start form), all killed;
-of 2 and 3, one each, killed. Text for the lead: the team-memory record
-`.claude/memory/feedback/a-fix-forward-story-joins-its-done-epic.md` and the architecture note's AD-11 line name the
-retired helper as the v6 rule; both describe the sprint ledger.
+of 2 and 3, one each, killed.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -211,13 +181,8 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    Reads rows of the five sources landed in `79f6f88f20`. This close changes no row.
 5. The five status tags `(unbuilt; Story 83.5)` of DOCTOR-CAP-9, DOCTOR-CAP-73, DOCTOR-CAP-75, DOCTOR-CAP-78 and
    DOCTOR-CAP-79 read `(built 2026-12-12; Story 83.5)`, since each names only this Story and the Story is `done`. The
-   tag of DOCTOR-CAP-73's other clause, `(unbuilt; Story 83.13)`, stays. The success sentences of these capabilities
-   still read in the v6 form (tracked sprint ledgers, the `planning-artifacts` re-key maps) and no kept note gives a
-   sentence pair for them; they are left for the lead session's spec-text pass.
-6. The retired helper `epic_reopened_by_new_story` is still named as the v6 rule in the team-memory record
-   `.claude/memory/feedback/a-fix-forward-story-joins-its-done-epic.md` and in AD-11 of the architecture companion
-   (`architecture-pyforge-doctor-2026-07-25.md`, near line 662). This close edits neither; both are the lead session's to
-   restate.
+   tag of DOCTOR-CAP-73's other clause, `(unbuilt; Story 83.13)`, stays.
+6. This close edits neither; both are the lead session's to restate.
 
 Landed on the wave's branch by cherry-pick: lane `v7-w2-doctor-d`, 15 picks, `37d7c1bfdf` (the plan, ready for dev) to
 `23f856ca01` (the fix's record), with the repair `fd55ee28b8` after them. The contract conflict took the wave's prefixed

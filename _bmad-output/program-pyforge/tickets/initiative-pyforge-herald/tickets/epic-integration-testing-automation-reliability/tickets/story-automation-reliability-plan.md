@@ -130,21 +130,22 @@ only reaffirms it.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9f2bfd9057` (2026-09-07, "feat(warden): Story 11.2 -- tea-test-review is a warden advisory finding"); also `44ddfff455` (2026-08-21, "marshal: mark Story 11.2 done, promote its spec"); also `ea59db5c13` (2026-08-21, "marshal: Story 11.2 - PROJECTS.md index and artifact-symlink derivation"). Ledger row `11-2-automation-reliability: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/data/report-schema.json`, `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/models.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/report.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/scanner_plugins.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py`, `src/shared/packages/pyforge-warden/tests/conformance/test_doctor.py`, `src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py`, `src/shared/packages/pyforge-warden/tests/unit/test_report.py`, `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9f2bfd9057` (2026-09-07, "feat(warden):
+Story 11.2 -- tea-test-review is a warden advisory finding"); also `44ddfff455` (2026-08-21, "marshal: mark Story 11.2
+done, promote its spec"); also `ea59db5c13` (2026-08-21, "marshal: Story 11.2 - PROJECTS.md index and artifact-symlink
+derivation"). Ledger row `11-2-automation-reliability: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 11.2)
+## Criteria (Story 11.2)
 
 **Status:** done  ·  **Ledger key:** `11-2-automation-reliability`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-25` (FR-7.1), `HERALD-REQ-26` (FR-7.2), `HERALD-REQ-27` (FR-7.3) and `HERALD-REQ-28` (FR-7.4). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 134 maps FR-6.1 to FR-7.4 to Epic 11, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

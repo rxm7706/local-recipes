@@ -47,7 +47,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-doctor DOCTOR-CAP-80` (Approach amended 2026-09-18).
 Surface: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`; `.../sources/ledger.py`; tests. Prior art: `.worktrees/dispatch-pyforge-doctor-27.3/_bmad-output/implementation-artifacts/spec-27-3-attempted-patch-2026-09-18.patch` (plumbing only — its rule is the one this story replaces).
 Ledger key: `27-5-a-bare-form-merge-is-attributed-by-the-paths-its-diff-touches`.
-Re-keyed from 27.4 the same evening (27.4 is a reserved hole: the mint PR's branch name `doctor/27-4-mint` parses under the station-branch landing grammar, so its merge subject reads as 27.4 landed and any dispatch of that key short-circuits `story_merged_on_main`). Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-27-5-a-bare-form-merge-is-attributed-by-the-paths-its-diff-touches.md`.
+Re-keyed from 27.4 the same evening (27.4 is a reserved hole: the mint PR's branch name `doctor/27-4-mint` parses under the station-branch landing grammar, so its merge subject reads as 27.4 landed and any dispatch of that key short-circuits `story_merged_on_main`). Minted 2026-09-18 from `tickets.toml` so `marshal factory dispatch` can resolve `spec-27-5-a-bare-form-merge-is-attributed-by-the-paths-its-diff-touches.md`.
 
 ## Verification
 
@@ -100,7 +100,7 @@ Re-keyed from 27.4 the same evening (27.4 is a reserved hole: the mint PR's bran
 
 **Residual risks:** none beyond the 5 rejected low-severity findings above, each recorded with its rejection reason in the Review Triage Log.
 
-## Criteria from v6 epics.md (Story 27.5)
+## Criteria (Story 27.5)
 
 **Type:** fix • **Effort:** S • **Deps:** S-27.3 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-80 (amended Approach) • supersedes Story 27.3 (landed empty on an intent gap)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` and `.../sources/ledger.py` (one shared helper: for a bare legacy-form templated subject, `git diff --name-only <merge>^1 <merge>` classified into station slugs by `_bmad-output/projects/<slug>/` and `src/shared/packages/<slug>/` prefixes, cached per sha; a bare-form merge attributes to the querying station iff its paths appear AND the station's ledger knows the key; the scoped form and every other shape unchanged), `tests/unit/test_sources_marshal_story_status.py`, `tests/unit/test_sources_ledger_direction.py`; the reverted 27.3 patch in the 27.3 dispatch worktree (`spec-27-3-attempted-patch-2026-09-18.patch`) is prior art for the plumbing, not the rule.

@@ -48,7 +48,7 @@ baseline_revision: 528da5567b
 
 Status: done
 
-Summary: Implemented MARSHL-CAP-105 orphan detection with review-gated cleanup for `marshal planning chain-regenerate`. Orphan manifest (`orphans.json` + `orphans.md`) is always written. Default leaves orphans on disk and all changes unstaged. `--apply-orphans` deletes orphaned `kind=spec` units only (never `epics.md`). `--stage` indexes regenerated planning paths and orphan deletions via `adapters.vcs_git.stage_index_paths` without committing. Never auto-commits/pushes. Story 21.5 param polish not implemented beyond these flags.
+Summary: Implemented MARSHL-CAP-105 orphan detection with review-gated cleanup for `marshal planning chain-regenerate`. Orphan manifest (`orphans.json` + `orphans.md`) is always written. Default leaves orphans on disk and all changes unstaged. `--apply-orphans` deletes orphaned `kind=spec` units only (never `tickets.toml`). `--stage` indexes regenerated planning paths and orphan deletions via `adapters.vcs_git.stage_index_paths` without committing. Never auto-commits/pushes. Story 21.5 param polish not implemented beyond these flags.
 
 Files changed:
 - `core/chain_regen.py` — real `apply_orphans_hook` / `stage_hook` + injectable stager (AD-4)
@@ -60,7 +60,7 @@ Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` green; `test_ch
 
 Admin merge: PR old PR 709 merge SHA `584818efcb8881b51e71ac2b67128ca9a770db89` via `gh pr merge --merge --admin` (GitHub Actions billing blocks CI; local tests green).
 
-## Criteria from v6 epics.md (Story 21.4)
+## Criteria (Story 21.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.2 (blocked transitively) • **FR/AD:** FR-192 (spec-fleet-chain-completeness, MARSHL-CAP-105)
 **Blocked:** additionally needs the Spec's own Q3 (Phase 8's git integration shape — `git add`
@@ -70,6 +70,6 @@ without commit, an unstaged working-tree diff, or something else — unspecified
 list of orphan candidates with a reviewable diff — nothing is deleted, committed, or pushed
 without the operator's explicit action.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-192` (FR-192). Restored: `MARSHL-REQ-192` from `archive-v6/epics.md` line 3517 (Story 21.4's `**FR/AD:**` line: `FR-192`).
+The entry covers `MARSHL-REQ-192` (FR-192).

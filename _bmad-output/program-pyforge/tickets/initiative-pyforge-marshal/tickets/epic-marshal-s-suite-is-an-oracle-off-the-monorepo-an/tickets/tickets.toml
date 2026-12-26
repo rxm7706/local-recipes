@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 116.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-305", "STEWRD-CAP-175", "MARSHL-REQ-247"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "116-1-a-marshal-test-fails-never-skips-when-the-tree-it-reads-is-absent"
+ledger_key = "116-1-a-marshal-test-fails-never-skips-when-the-tree-it-reads-is-absent"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-305", "STEWRD-CAP-175", "MARSHL-REQ-247"]
 after = ["114.2", "114.3", "115.1", "115.2", "115.3", "115.4", "116.1"]
 hitl = false
 risk = "low"
-v6_key = "116-2-marshal-s-suite-runs-as-a-package-local-half-and-a-live-tree-half"
+ledger_key = "116-2-marshal-s-suite-runs-as-a-package-local-half-and-a-live-tree-half"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-305", "MARSHL-REQ-247"]
 after = ["116.2"]
 hitl = false
 risk = "low"
-v6_key = "116-3-the-four-largest-landing-and-challenge-test-modules-keep-their-package-local-tests-in-the-package-half"
+ledger_key = "116-3-the-four-largest-landing-and-challenge-test-modules-keep-their-package-local-tests-in-the-package-half"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-305", "MARSHL-REQ-247"]
 after = ["116.3"]
 hitl = false
 risk = "low"
-v6_key = "116-4-a-package-half-test-that-opens-a-repository-file-outside-the-package-fails-wherever-the-package-half-runs"
+ledger_key = "116-4-a-package-half-test-that-opens-a-repository-file-outside-the-package-fails-wherever-the-package-half-runs"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["MARSHL-CAP-304", "MARSHL-CAP-305", "MARSHL-CAP-208", "MARSHL-CAP-227"
 after = ["114.1", "114.2", "114.3", "115.1", "115.2", "115.3", "115.4", "116.1", "116.2", "116.3", "116.4", "117.1", "117.2", "117.3", "117.4", "117.6", "117.7", "117.8"]
 hitl = false
 risk = "low"
-v6_key = "116-5-the-change-closes-on-a-reconciled-marshal-spec-shipped-markers-one-surface-reconcile-the-stamps-the-deferred-rows-and-the-counts"
+ledger_key = "116-5-the-change-closes-on-a-reconciled-marshal-spec-shipped-markers-one-surface-reconcile-the-stamps-the-deferred-rows-and-the-counts"

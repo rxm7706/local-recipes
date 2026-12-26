@@ -38,4 +38,3 @@ Minted 2026-09-27 (late) from the station Dream's entry of the same name: Story 
 
 ## Notes
 
-- Converted from v6 `## Epic 61` (ledger key `epic-61`: done).

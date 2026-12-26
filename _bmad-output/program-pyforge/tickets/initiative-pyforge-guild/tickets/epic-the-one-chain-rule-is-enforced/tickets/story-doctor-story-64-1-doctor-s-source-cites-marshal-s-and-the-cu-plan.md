@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-tag-of-another-spine-is-written-qualified/tickets/story-doctor-s-source-cites-marshal-s-and-the-cutover-plan.md` (its status reads `done`).
 - The work that enforces the rule: Doctor's source cites another spine's decision qualified by that spine's prefix, as the chain standard's id grammar says.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 

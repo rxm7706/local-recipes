@@ -38,7 +38,7 @@ declared_low_risk: false
 **Approach:**
 - **When.** A dispatch run that ends `failed`, `stopped_externally` or `blocked` with progress above its baseline gets a preserve. Progress means commits, uncommitted changes or untracked non-ignored files.
 - **What.** The supervisor snapshots the worktree and writes `preserve/<slug>/<N.M>/dispatch-<sha8>` through `pyforge.core.preserve_refs`, locally first.
-- **Push.** The supervisor then pushes the tag through Story 87.15's content gate, never the session itself (AD-9). A governed bmad-build-auto session under dispatch never pushes a preserve.
+- **Push.** The supervisor then pushes the tag through Story 87.15's content gate, never the session itself (AD-9). A governed bmad-agent-dev session under dispatch never pushes a preserve.
 - **Journal and status.** The `dispatch-preserve` outcome payload names `preserve_tag`, and the patch is still written. `marshal status` shows `dispatch_preserve_tag` on the row.
 - **Drain.** Each `dispatch-fleet-cycle` entry that holds, blocks or stops a story names that story's tag, or carries a finding naming the story when none exists.
 - **Every harness.** No harness profile branches the path.
@@ -95,7 +95,7 @@ Minted 2026-10-04 under the operator's ruling of the same day.
 
 ## Review Triage Log
 
-- 2026-10-09 bmad-build-auto: ACs covered by unit tests; harness-profile AC is structural (single supervisor path, no profile branch). Follow-up: none.
+- 2026-10-09 bmad-agent-dev: ACs covered by unit tests; harness-profile AC is structural (single supervisor path, no profile branch). Follow-up: none.
 
 ## Auto Run Result
 
@@ -103,7 +103,7 @@ Status: done
 
 Verification: `pyforge-marshal-test` 12112 passed; `pyforge-deps-test` 130 passed; `lint-types` exit 0; `spec_surface_reconcile.py` OK; memlog surface reconcile on `spec-pyforge-marshal` and co-governor `spec-pyforge-core`.
 
-## Criteria from v6 epics.md (Story 87.5)
+## Criteria (Story 87.5)
 
 As the operator whose stopped or blocked dispatch runs kept nothing beyond the branch, and whose failed runs kept a patch on one disk,
 I want every dispatch run that ends failed, stopped or blocked with progress to leave a `preserve/` tag, on every harness,
@@ -112,12 +112,11 @@ So that a story's attempt survives its worktree, whichever harness ran it.
 **Type:** feature • **Effort:** M • **Deps:** S-87.3, S-87.15 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234), FR-193; AD-81, AD-75 •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: today's patch-only preserve on FAILED)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py`, `core/dispatch_preserve.py`, `adapters/vcs_git.py`, `cli/dispatch.py`, `core/dispatch_fleet.py`, `core/status.py`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin.md`
 **Given** a dispatch run whose terminal verdict is `failed`, `stopped_externally` or `blocked` with commits or uncommitted changes (untracked included) above baseline
 **When** the supervisor concludes
 **Then** a `preserve/<slug>/<N.M>/dispatch-<sha8>` tag exists and the supervisor pushes it through the content gate; the `dispatch-preserve` payload names it and the patch is still written
 **And** every profile in `harness_preference` yields the same tag through the harness fake; a re-run of the same verdict adds none; a campaign cycle that holds, blocks or stops a story names its tag or a finding; `marshal status` shows it
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193) and `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 9481 (Story 87.5's `**FR/AD:**` line: `FR-193`); `MARSHL-REQ-234` from `archive-v6/epics.md` line 9481 (Story 87.5's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-193` (FR-193) and `MARSHL-REQ-234` (FR-234).

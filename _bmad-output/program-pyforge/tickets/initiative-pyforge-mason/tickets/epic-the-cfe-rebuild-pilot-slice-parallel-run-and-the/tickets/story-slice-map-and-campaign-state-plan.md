@@ -35,7 +35,6 @@ brief or compile a slice in this story.
 
 **Always:**
 - Land two companions beside the rebuild Spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
   and `campaign-state.yaml`.
 - Derive, do not declare: every counted file/tool appears in exactly one slice. An
   unclassified file is a failing check, not a gap.
@@ -71,8 +70,6 @@ brief or compile a slice in this story.
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md` — MASON-CAP-14 artifact; live-tree derivation (68 scripts / 57 wrappers / 46 MCP tools at landing).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` — MASON-CAP-17 resumable pointer; status vocabulary + first slice `mapped`.
 - `.claude/skills/conda-forge-expert/scripts/*.py`, `.claude/scripts/conda-forge-expert/*.py`, `.claude/tools/conda_forge_server.py` — read-only derivation sources.
 - `src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py` — Mason caller inventory (`_CFE_SCRIPTS`); read-only.
 
@@ -89,7 +86,7 @@ brief or compile a slice in this story.
 
 ## Spec Change Log
 
-- 2026-09-18: Promoted a tracked `spec-<ledger-key>.md` from `epics.md` + landing evidence (PR #570 / `23130ee53f`). The original intent-contract was never promoted out of the landing commit; this file is the durable source of record.
+- 2026-09-18: Promoted a tracked `spec-<ledger-key>.md` from `tickets.toml` + landing evidence (PR #570 / `23130ee53f`). The original intent-contract was never promoted out of the landing commit; this file is the durable source of record.
 
 ## Review Triage Log
 
@@ -117,8 +114,6 @@ seam the Dream did not name.
 ## Verification
 
 **Commands:**
-- `test -f _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
-- `test -f _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
 
 **Landing evidence:**
 - Commit `23130ee53f` — `land mason 6.1: slice map and campaign state`
@@ -139,7 +134,7 @@ Coverage 68 scripts / 57 wrappers / 46 MCP tools, zero unclassified.
 - `spec-conda-forge-expert-rebuild/slice-map.md` (new)
 - `sprint-status-ledger.yaml` (6.1 → done; not re-touched by this promotion)
 
-## Criteria from v6 epics.md (Story 6.1)
+## Criteria (Story 6.1)
 
 **Given** the CFE surface (3 tiers, ~67 canonical scripts, 106 gotchas) **Then** MASON-CAP-14's
 slice map exists with explicit ordering and the first slice named (recipe generation), and

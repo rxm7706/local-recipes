@@ -31,18 +31,14 @@ PR — through Doctor's `deferred-work` source (`python -m pyforge.doctor.source
 task, part of `detectors-ci`). Measured 2026-09-28 (a scratch count over the tracked trees): 210 tracked story specs read
 `done` with the flag true; 18 have a carrying row; so the check must wait for 66.2's backfill.
 
-**Approach:** in `sources/chain.py::_check_project_deferred_work`, for each tracked story spec
-`planning-artifacts/specs/spec-*.md` of the project (the same files `discover_spec_frontmatter_deferrals` already parses —
-read the frontmatter once, through `_frontmatter_parse`), a spec is in scope when `status` reads `done` and
-`followup_review_recommended` is an explicit truthy (`true` / `yes` / `1`, case-insensitive — the rule marshal's
-`core/dispatch_harness_done.followup_review_recommended` applies; absent, `false`, anything else or unparseable
-frontmatter is out of scope). It is carried when the project's tracked `planning-artifacts/deferred-work-ledger.md` holds a
-`DW-` entry (heading to next heading) whose `source_spec:` names the spec's filename and whose `origin:` is
-`dispatch-followup-review` or `review-budget-followup` — marshal Story 66.2's predicate, reimplemented because Doctor imports
-no station's internals. Each uncarried spec appends one finding of kind `followup-review-uncarried` (project, spec path),
-which `_gather_deferred_work` turns into a FAIL like every other violation of this source (an unevaluable project stays a
-WARN); `_deferred_work_message` names the spec and the remedy: carry it (a `DW-FRR-<story>` row via marshal's renderer, with
-`source_spec:` naming the spec) or run the follow-up review, which leaves the flag `false`.
+It is carried when the project's tracked
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` holds a `DW-` entry (heading
+to next heading) whose `source_spec:` names the spec's filename and whose `origin:` is `dispatch-followup-review` or
+`review-budget-followup` — marshal Story 66.2's predicate, reimplemented because Doctor imports no station's
+internals. Each uncarried spec appends one finding of kind `followup-review-uncarried` (project, spec path), which
+`_gather_deferred_work` turns into a FAIL like every other violation of this source (an unevaluable project stays a
+WARN); `_deferred_work_message` names the spec and the remedy: carry it (a `DW-FRR-<story>` row via marshal's
+renderer, with `source_spec:` naming the spec) or run the follow-up review, which leaves the flag `false`.
 
 **Blocked until marshal Story 66.2 has landed; the operator flips it.** Before the backfill the check reds `main` 192 times.
 The ledger key is minted `blocked` because marshal's `Deps:` parser is station-local, so a cross-station precondition is a
@@ -86,9 +82,9 @@ Type / Effort / Deps: feature / S / — (cross-project gate: marshal Story 66.2)
 ## Boundaries & Constraints
 
 **Always:**
-- Read tracked files only: the project's `planning-artifacts/specs/spec-*.md` and `planning-artifacts/deferred-work-ledger.md`.
-  A Tier-3 dispatch journal is gitignored and absent on a runner; a follow-up that already ran is seen as the flag reading
-  `false` (bmad-build-auto writes `false` before its one follow-up pass and forces it `false` at that pass's halt).
+- A Tier-3 dispatch journal is gitignored and absent on a runner; a follow-up that already ran is seen as the flag
+  reading `false` (bmad-agent-dev writes `false` before its one follow-up pass and forces it `false` at that pass's
+  halt).
 - Keep marshal 66.2's predicate exactly: same scope (`done` + explicit truthy), same carrying origins, same per-project
   ledger. Where the two could drift, the fixtures here use the shapes 66.2's meta test uses.
 - Follow the source's convention: a violation is a FAIL; an unevaluable project is a WARN.
@@ -99,7 +95,6 @@ Type / Effort / Deps: feature / S / — (cross-project gate: marshal Story 66.2)
 - Do not edit `pixi.toml`: the `deferred-work-check` description is a summary that already omits this source's later
   checks, and the finding's own message names the rule.
 - Do not start before marshal Story 66.2 has landed; do not flip this story's ledger key.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -164,10 +159,10 @@ Verification: `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` passed; 
   - `[false]` `[reject]` Live monorepo integration test for zero followup-review-uncarried — deferred-work-check already run on full tree in verification.
   - `[false]` `[reject]` Double spec scan performance — pre-existing deferred-work pattern; speed budget verified by full suite green.
   - `[patch]` `[patch]` Integer `1` / `yes` truthy untested — added parametrized orphan tests.
-  - `[patch]` `[patch]` Path-shaped ledger `source_spec` untested — extended carry parametrization with `planning-artifacts/specs/...` shape.
+  - `[patch]` `[patch]` Path-shaped ledger `source_spec` untested — extended carry parametrization with `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/...` shape.
   - `[false]` `[reject]` `_ledger_block_span` vs marshal — fixed to use `_NEXT_LEDGER_HEADING_RE` like marshal 66.2 (classified as patch during triage, applied in code).
 
-## Criteria from v6 epics.md (Story 33.1)
+## Criteria (Story 33.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** FR-19, spec-pyforge-doctor DOCTOR-CAP-86 (extends DOCTOR-CAP-36) •
 `spec-pyforge-marshal:MARSHL-CAP-275` • cross-project gate: marshal Story 66.2 must have landed first — the ledger key is minted
@@ -185,6 +180,6 @@ and the spec; a `dispatch-followup-review` or `review-budget-followup` row namin
 `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-19` (FR-19). Restored `DOCTOR-REQ-19` on `archive-v6/epics.md` line 2585: Story 33.1's `FR/AD` line names `FR-19`.
+The entry covers `DOCTOR-REQ-19` (FR-19).

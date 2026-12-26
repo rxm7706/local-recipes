@@ -168,18 +168,18 @@ baseline_revision: '93061c9511e4707c2cf68f68afebc4b72005e317'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `c0c0736eaf` (2026-08-06, "Merge pull request #280 from rxm7706/marshal/4-8-marshal-land-last-mile"). Ledger row `4-8-marshal-land-the-last-mile-lands-itself: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/forge.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_forge_gh.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_land.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `c0c0736eaf` (2026-08-06, "Merge pull
+request #280 from rxm7706/marshal/4-8-marshal-land-last-mile"). Ledger row
+`4-8-marshal-land-the-last-mile-lands-itself: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.8)
+## Criteria (Story 4.8)
 
 As the operator,
 I want a story or wave that passed its gates to land on the integration branch without me driving the sequence,
@@ -202,8 +202,8 @@ So that a run that ends with "somebody should open a PR" has actually ended.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-61` (FR-60). Restored: `MARSHL-REQ-61` from `archive-v6/epics.md` line 1166 (Story 4.8's `**FR/AD:**` line: `FR-60`).
+The entry covers `MARSHL-REQ-61` (FR-60).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-211`. Restored: `MARSHL-CAP-211` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-61`, which Story 4.8 covers.

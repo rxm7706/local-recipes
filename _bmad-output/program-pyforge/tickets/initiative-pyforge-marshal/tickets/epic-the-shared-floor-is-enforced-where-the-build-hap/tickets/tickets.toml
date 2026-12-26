@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 52.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["CORE-CAP-6", "CORE-CAP-9", "MARSHL-REQ-209"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "52-1-the-six-accumulated-violations-are-cleared"
+ledger_key = "52-1-the-six-accumulated-violations-are-cleared"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["CORE-CAP-8"]
 after = ["52.1"]
 hitl = false
 risk = "low"
-v6_key = "52-2-the-conformance-suite-is-a-pr-gate"
+ledger_key = "52-2-the-conformance-suite-is-a-pr-gate"

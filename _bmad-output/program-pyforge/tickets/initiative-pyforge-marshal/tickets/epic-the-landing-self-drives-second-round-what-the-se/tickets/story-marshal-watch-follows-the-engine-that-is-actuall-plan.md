@@ -27,7 +27,7 @@ baseline_revision: 'd7f31dd88fdc2ebd05e54ce4e60ea897a839f3af'
 - the choice function is mutation-tested (swapping the comparison re-selects the stale row)
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -42,7 +42,7 @@ baseline_revision: 'd7f31dd88fdc2ebd05e54ce4e60ea897a839f3af'
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-254`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py::_gather_station` (the `_LIVE_STATUSES` row wins today; the choice becomes one pure function over the loop row's and the dispatch run's last journal timestamps), its `WatchPorts` / `_default_ports` (importing `iter_dispatch_run_dirs` / `gather_dispatch_journal_facts` from `cli/dispatch.py`, not re-implementing them), tests.
 Ledger key: `51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station.md`.
 
 ## Verification
 
@@ -51,7 +51,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.6 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.6 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 ## Review Triage Log
 
@@ -66,7 +66,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
   - `low` `reject` `_dispatch_journal_last_fact` only considers `launched_at`/`story_started_at`/`story_ended_at` because `DispatchJournalFacts` structurally carries no timestamps for other journal-fact kinds (completion/verification/land/push/wave/preserve) — narrow post-story-end race window, unlikely in everyday use, and the fix requires expanding a shared dataclass's public surface across other consumers, which exceeds a trivial patch.
   - `false` `reject` claim that `dispatch_last_fact`'s linear scan via `iter_dispatch_run_dirs` (vs. the existing `dispatch_run_dir()` direct-path helper) "silently reads wrong data" or meaningfully conflates run-not-found vs. journal-unreadable — refuted: `gather_dispatch_journal_facts` already returns an empty-fact result gracefully either way, and `_dispatch_outranks_loop`'s null-never-outranks contract makes both cases behave identically (loop wins). A style/efficiency preference, not a demonstrated defect.
   - `low` `patch` `_loop_journal_last_fact`'s numeric guard (`isinstance(ts, (int, float)) and not isinstance(ts, bool)`) accepts non-finite floats; `json.loads` parses `NaN`/`Infinity`/`-Infinity` tokens by default, and `datetime.fromtimestamp` then raises on them, crashing `marshal watch` on a malformed line instead of skipping it. Fix applied: added `math.isfinite(ts)` to the guard; new test `test_loop_journal_last_fact_skips_non_finite_ts_instead_of_crashing` proves `NaN`/`Infinity`/`-Infinity` lines are skipped, not fatal.
-  - `false` `reject` claim of tz-naive vs. tz-aware datetime mixing in `_dispatch_journal_last_fact` — refuted: every writer of `story_started_at`/`story_ended_at` in this codebase (`_format_entry_ts` and its structurally identical siblings in `dispatch_supervisor/__main__.py`, `supervisor/__main__.py`, `cli/retire.py`, `cli/init.py`, `cli/deploy.py`, `cli/spin.py`) unconditionally appends `"Z"`, so `.replace("Z", "+00:00")` always yields a tz-aware datetime; this scenario is unreachable under the codebase's actual invariants.
+  - `false` `reject` claim of tz-naive vs. tz-aware datetime mixing in `_dispatch_journal_last_fact` — refuted: every writer of `story_started_at`/`story_ended_at` in this codebase (`_format_entry_ts` and its structurally identical siblings in `dispatch_supervisor/__main__.py`, `supervisor/__main__.py`, `cli/retire.py`, `cli/init.py`, `cli/deploy.py`, `cli/loop_run.py`) unconditionally appends `"Z"`, so `.replace("Z", "+00:00")` always yields a tz-aware datetime; this scenario is unreachable under the codebase's actual invariants.
   - `medium` `patch` `_default_ports`'s `dispatch_last_fact` closure calls `gather_dispatch_journal_facts` → `LocalFs.read_text`, which raises `FsError` on any non-`FileNotFoundError` `OSError` or a `UnicodeDecodeError` — uncaught in `dispatch_last_fact`, unlike its sibling `loop_last_fact`, which already wraps its own read in `except OSError: return None`. Fix applied: wrapped the `gather_dispatch_journal_facts` call in `try/except FsError: return None`, importing `FsError` from `..adapters.fs_local`.
   - `false` `reject` claim that an empty `run_id`/`loop_id` causes a silent wrong-file read — refuted: no sibling file exists at the collapsed path in this layout, and both closures already return `None` gracefully on any read failure (`except OSError` / `run_dir is None`), matching the intended never-fabricate contract; no demonstrated wrong-data outcome.
   - `medium` `patch` the dedicated `_default_ports` real-I/O test block covers every other port (`list_runs`/`run_status`, `marshal_home`, `loop_sha`, `list_prs`, `discover_projects`/`load_queue`) except the two new ones this story adds (`loop_last_fact`, `dispatch_last_fact`) — if either closure's path construction or lazy import regresses, both would silently return `None` on every call and the engine-selection fix would revert to the pre-fix always-loop-wins behavior in production while the full test suite (which only exercises these ports through injected fakes) stays green. Pre-verified per the verification-gap layer's filed evidence. Fix applied: added `test_default_ports_loop_last_fact_reads_the_real_journal` and `test_default_ports_dispatch_last_fact_reads_the_real_journal`, each writing a real `journal.jsonl` fixture and reading it back through the actual closure.
@@ -101,7 +101,7 @@ Blocking condition: none
 
 **Residual risks:** the named follow-up-review risk above (no combined `--fleet` + real-`_default_ports` integration test); the deferred-as-`low` gap that `_dispatch_journal_last_fact` can't see completion/verification/land/push/wave/preserve journal-fact kinds, narrow and pre-existing to `DispatchJournalFacts`'s shape.
 
-## Criteria from v6 epics.md (Story 51.6)
+## Criteria (Story 51.6)
 
 As a fleet operator watching a station that moved from bmad-loop to `factory dispatch`,
 I want `marshal watch` to report the run whose journal moved last,

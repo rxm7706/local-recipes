@@ -30,4 +30,3 @@ Goal: FR-133..FR-139: the two hand-run rituals this audit performed repeatedly â
 
 ## Notes
 
-- Converted from v6 `## Epic 15` (ledger key `epic-15`: done).

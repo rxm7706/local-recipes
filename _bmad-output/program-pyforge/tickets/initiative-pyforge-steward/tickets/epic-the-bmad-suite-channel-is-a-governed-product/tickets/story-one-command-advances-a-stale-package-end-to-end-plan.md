@@ -29,7 +29,7 @@ baseline_revision: 034588ccf6
 
 ## Boundaries & Constraints
 
-**Never:** Auto-merge the advance PR. Never implement 15.3+. Never `scripts/bmad-switch`. Steward 12-7 remains skipped. Finalize steward ledger only. Do not touch marshal 19-3. Invoke `conda-forge-expert` for any recipe/autotick/CFE skill edits (Rule 1) and close with Rule-2 retro if CFE changed.
+**Never:** Auto-merge the advance PR. Never implement 15.3+. Steward 12-7 remains skipped. Finalize steward ledger only. Do not touch marshal 19-3. Invoke `conda-forge-expert` for any recipe/autotick/CFE skill edits (Rule 1) and close with Rule-2 retro if CFE changed.
 
 </intent-contract>
 
@@ -53,7 +53,7 @@ baseline_revision: 034588ccf6
 Status: done
 Summary: Shipped `steward suite advance` STEWRD-CAP-22 chain (autotick tag|head → build → test → publish → listing → reviewable PR, never auto-merged). CFE `github_updater --head` + Rule-2 retro to v8.84.0. Fixture tests cover orchestration.
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-15.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-22
 **Surface:** steward duty; autotick extension (CFE Rule 1: the github_updater HEAD-advance

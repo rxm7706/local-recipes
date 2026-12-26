@@ -35,7 +35,6 @@ built by walking installed package metadata first, falling back to scanning sibl
 known exception to a separate CLI-AST-introspection check, tracked against a named waiver spec
 under Steward's own planning artifacts.
 
-**Seven mechanisms, formerly seven copies:**
 
 | Module | What it replaced |
 |---|---|
@@ -67,12 +66,12 @@ Atlas-specific surface is 13 MCP tools: 8 pipeline triggers (`core`, `vcs_health
 recording when the underlying data was actually built (never a read-time clock stand-in).
 MCP tool bodies are AST-scan-enforced to contain zero business logic.
 
-**The load-bearing finding**: the legacy SQLite system (`cf_atlas.db`) is **still running, in
+**The load-bearing finding**: the legacy SQLite system (`conda_forge_atlas.db`) is **still running, in
 parallel, right now**, by binding design decision, not oversight. The rewrite is code-complete
 (46 stories, 8 live pipelines), but a documented rule states the legacy orchestrator keeps
 running until a credentialed, human-signed parity event proves exact row/value parity — and
 the code's own retirement-eligibility check currently, correctly, returns `allowed=False`.
-Parts of Atlas's own dashboard still read `cf_atlas.db` directly today.
+Parts of Atlas's own dashboard still read `conda_forge_atlas.db` directly today.
 
 A "Boring Semantic Layer" (BSL) is the single metric-translation interface over the canonical
 Parquet store, Ibis-to-DuckDB. Two dashboard code paths coexist: a pure-Kedro Vizro package and
@@ -89,7 +88,7 @@ Mason's side); → conda-forge-expert (a dedicated agent-to-agent bridge module)
 conformance — the one station that would otherwise grade itself. The Marshal may not weaken,
 re-threshold, or disable a check that judges the Marshal."*
 
-**16,830 lines, ~26 files.** Four commands: `check` (pre-flight), `monitor --fleet` (cf_atlas
+**16,830 lines, ~26 files.** Four commands: `check` (pre-flight), `monitor --fleet` (conda_forge_atlas
 Watch axes — staleness and CVE by default), `diagnose --target`, `backlog-intake`. A finding is
 one of a closed three-state `OK/WARN/FAIL`. The exit domain `{0, 2, 130}` is a documented,
 tested subset of Warden's `{0, 1, 2, 130}` — Doctor reports operability, never policy.
@@ -112,8 +111,6 @@ well past that.
 
 ## 3. Herald — the Dream-to-deck bridge, and the fleet's comms desk
 
-*"Dream-to-deck bridge CLI — seeds, pulls, and syncs Claude Design decks via the herald deck
-subcommands."*
 
 **13,271 lines, 24 files.** 47 stories / 12 epics shipped. Five top-level commands: `deck`
 (seed/pull/status/watch/push/qa/pptx-spec/pptx-fill) and "the Four Moments" — `progress`,
@@ -129,9 +126,8 @@ explicitly a stub today — no real credential verification, flagged as an open 
 own docstring.
 
 **A correction, not a confirmation**: Herald's own source contains **no MCP server code at
-all** — zero `FastMCP`/server decorators anywhere. It's an MCP *client* (calls out to Claude
-Design), not a server. See §9 — this turns out to be correct behavior per an existing
-architecture ruling, not a gap.
+all** — zero `FastMCP`/server decorators anywhere. See §9 — this turns out to be correct
+behavior per an existing architecture ruling, not a gap.
 
 Relationships: explicit non-dependency on Steward for secrets (Steward's key module is
 provisioning-shaped, not a runtime secret-fetch accessor); explicit refusal to let a deck
@@ -146,7 +142,7 @@ landing, fleet status, and adapter portability."* — the package's own `pyproje
 Two independent, alternative dispatch engines, neither wrapping the other. **bmad-loop** is a
 real, separate binary with its own review/retry/landing machinery; Marshal renders its policy
 file whole every time (gitignored, never hand-edited), launches/attaches/resumes it, and reads
-its journals. **bmad-build-auto** is not a binary — a workflow prompt handed to a directly
+its journals. **bmad-agent-dev** is not a binary — a workflow prompt handed to a directly
 launched coding-agent CLI session (Claude/Cursor/Copilot/Gemini/Devin, policy-ordered, each
 candidate live-authchecked after a real 2026-08-27 incident where three dispatches died
 silently on an auth wall a presence-probe couldn't see). Marshal built six dedicated,

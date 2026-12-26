@@ -7,13 +7,12 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-2-context.md'
 warnings: []
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript fb91651f-d7e7-43e5-8794-b0d042511216.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript fb91651f-d7e7-43e5-8794-b0d042511216.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -70,7 +69,7 @@ warnings: []
 - [ ] `tests/fixtures/projects/{recipe_complex,meta_complex}/` + `test_extraction_oracle.py` -- new fixtures + 2 new oracle tests (rendered-comparison excludes compiler/stdlib/pin_subpackage entries) -- satisfies the epics AC's "ratcheted against the 2.2 differential-oracle" clause.
 - [ ] `tests/unit/test_recipe_v1_extractor.py` + `test_meta_v0_extractor.py` -- unit tests for every I/O matrix row (compiler/stdlib exclude, pin_subpackage exclude, if/then/else union+nesting, `# [sel]` union+collision, expression-logic degrade) -- direct coverage independent of renderer availability.
 
-**Acceptance Criteria** *(from `epics.md`, preserved verbatim):*
+**Acceptance Criteria** *(from `tickets.toml`, preserved verbatim):*
 
 **Given** the construct matrix, **When** a recipe uses them, **Then** `compiler()`/`stdlib()` → build-tool-exclude, `pin_subpackage()` → internal-exclude, `# [sel]`/`if-then-else` → **union both branches + mark**, expression-logic → degrade to name-only+marked (FR5). **And** each rule is ratcheted against the 2.2 differential-oracle (a matrix regression fails CI).
 
@@ -108,7 +107,7 @@ warnings: []
 - frontmatter `status` `draft` → `done` (ledger row `2-3-the-full-supported-construct-matrix: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.3)
+## Criteria (Story 2.3)
 
 As a **conda/pixi maintainer with a Jinja-heavy recipe**,
 I want selectors, templating, multi-output, and pin_subpackage handled by an explicit, tested matrix,
@@ -118,6 +117,6 @@ So that a complex recipe degrades honestly instead of silently mis-extracting.
 
 **Given** the construct matrix, **When** a recipe uses them, **Then** `compiler()`/`stdlib()` → build-tool-exclude, `pin_subpackage()` → internal-exclude, `# [sel]`/`if-then-else` → **union both branches + mark**, expression-logic → degrade to name-only+marked (FR5). **And** each rule is ratcheted against the 2.2 differential-oracle (a matrix regression fails CI).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-5` (FR-5). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-5` (FR-5).

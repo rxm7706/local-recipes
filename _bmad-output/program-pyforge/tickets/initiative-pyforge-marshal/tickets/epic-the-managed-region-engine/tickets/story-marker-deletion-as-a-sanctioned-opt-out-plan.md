@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: true
 baseline_revision: '4397583a7687c989086673c1ac82cea94a531238'
 final_revision: '331da09bcbb8bcf59da25dffc796036fd08bfea1'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 difficulty: 'heavy'
 ---
@@ -199,13 +198,10 @@ Why the allowlist and nothing else:
   **drift** state only and cannot clear a coverage finding, so no baseline was
   stamped and none would have helped. `scripts/.spec-surface-baseline.json` is
   untouched.
-- No `surface:` can claim these paths today. A Tier-0 Dream exists
-  (`docs/dreams/conda-forge-packaging-inventory-operations.md`, `status:
-  dreamt`, `owner: atlas`) but has produced no Spec, and `SPEC_GLOB` only
-  discovers `_bmad-output/projects/*/planning-artifacts/specs/spec-*/SPEC.md`.
-  Authoring that Spec is Dream->Spec chain work, not this story's.
-  Precedent: `spec-surface-drift-reconciliation`'s own retired `assumptions:`
-  entry, where the two `[ungoverned]` Charter files were allowlisted for the
+- No `surface:` can claim these paths today. Authoring that Spec is
+  Dream->Spec chain work, not this story's. Precedent:
+  `spec-surface-drift-reconciliation`'s own retired `assumptions:` entry,
+  where the two `[ungoverned]` Charter files were allowlisted for the
   structurally identical reason.
 - **Six exact per-file patterns, no glob.** The allowlist's own `scripts/`
   header records why the blanket `scripts/**` glob was split per-file on
@@ -792,7 +788,7 @@ allowlisted; no drift"), with no new `stale-allowlist` finding.
     that exists nowhere. The exact string is specified verbatim inside this spec's own
     read-only `<intent-contract>`, quoting the epics AC; building the mechanism before its
     CLI is the epic's declared sequencing (S-10.6).
-  - `[reject]` Blind Hunter: the shipped surface diverges from `epics.md`'s `Surface:`
+  - `[reject]` Blind Hunter: the shipped surface diverges from `tickets.toml`'s `Surface:`
     line (`regions/parse.py` untouched, `detect/optout.py` new). Both the relocation and
     its justification are inside the frozen `<intent-contract>` and the Design Notes; a
     `Surface:` amendment is an epics edit, not a code finding.
@@ -1089,7 +1085,7 @@ reverted.
   `station-unresolved:` token; the id shape is identical for both branches and matches every sibling
   entry, so nothing was mis-minted.
 
-## Criteria from v6 epics.md (Story 8.5)
+## Criteria (Story 8.5)
 
 As a repo maintainer who rejects a model convention,
 I want deleting the markers to be a permanent, greppable opt-out,
@@ -1111,6 +1107,6 @@ had the region and state has no record (⇒ missing, will be inserted)
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-134` (FR-112). Restored: `MARSHL-REQ-134` from `archive-v6/epics.md` line 2157 (Story 8.5's `**FR/AD:**` line: `FR-112`).
+The entry covers `MARSHL-REQ-134` (FR-112).

@@ -19,7 +19,6 @@ inherits:
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`
 - Derived: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md`
-- History: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-pyforge-steward/SPEC.md`
 - Grammar: `pyforge steward …` / `steward`. Do not import `pyforge.steward` internals.
 - Duties return `DutyResult` and never `sys.exit`; `main()` owns the process exit code.
 - Prefer `pyforge steward workspace start <slug>` over hand `git worktree add`.

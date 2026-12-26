@@ -15,7 +15,6 @@ surface:
   - 'tests/scripts/test_detectors_jobs.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -78,7 +77,7 @@ Standalone `detectors-ci`: 83.9 s wall, 141 CPU-seconds, 50 rows summing 104.2 s
 
 The independent review held one finding: the serial-against-parallel comparison (`test_detectors_jobs.py`) runs only in `pyforge-ci`, where Doctor does not import, so both sides read `unknown` and the comparison could not fail on this change. `tests/scripts/test_detectors_doctor_sources.py` now gathers real sources in turn and through a process pool and holds the rows equal; it runs where Doctor imports (`pyforge-doctor-aggregate-scripts-test`, `scripts-lib-test`). The new tests also first skipped by a guard of their own that failed in `pyforge-ci`; they use the file's existing guard.
 
-## Criteria from v6 epics.md (Story 66.1)
+## Criteria (Story 66.1)
 
 As the operator waiting on `detectors-ci`,
 I want the doctor sources gathered in worker processes while the script detectors run,
@@ -87,7 +86,6 @@ So that the run takes as long as its longest member, not that member plus every 
 **Type:** chore • **Effort:** S • **Deps:** 55.3 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/detectors.py`, `tests/scripts/test_detectors_jobs.py`
-**Spec:** `planning-artifacts/specs/spec-66-1-the-detector-run-measures-the-doctor-sources-beside-the-script-detectors.md`
 **Given** `d039bc7de3`, where `python scripts/detectors.py --scope repo --jobs auto` takes 84 s alone: the script pool ends with `chain_currency_sweep_check` at 42 s, and `_run_doctor_sources` then gathers each source in turn in the same process (`capability-effect` 15.8 s, `docs-currency` 9.5 s and the rest, about 40 s)
 **When** `--jobs` is above one and each source is gathered in a worker process while the script detectors run, the two kinds sharing the one job limit
 **Then** the run prints the same rows in the same order with the same statuses and exits with the same code as `--jobs 1`, and takes under 55 s alone on 16 threads

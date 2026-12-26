@@ -25,11 +25,10 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/'
   - 'docs/how-to/pause-ci.md'
   - 'AGENTS.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-gates-bind-every-machine-and-every-pr/tickets/story-a-required-check-ruleset-and-an-admin-merge-deni-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -61,7 +60,7 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
 **Never:**
 - Never apply a ruleset with `gh api`; the operator does.
 - Never loosen another matcher.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -175,9 +174,9 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
   - `AGENTS.md`'s Policy merge rule adds "never `--admin`", and § Session guardrails counts eighteen rules; the roster's `$comment_session_denials` says eighteen too. With the three steward denials, that is the 21 ids of `session_denials`.
   - DW-steward-155-5-1 holds the operator's act: apply the ruleset on GitHub after this branch merges, so that the `changes` job is on `main` first.
   - AC8 `pyforge-steward-live-test` exit 1, on the three causes named in Story 155.2's log only.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 155.5)
+## Criteria (Story 155.5)
 
 As an operator who ruled that the new gates block,
 I want a red required check to stop a merge, and no session to merge around it,
@@ -186,13 +185,12 @@ So that the blocking steps of Story 155.1 bind every PR, not only the ones whose
 **Type:** feature • **Effort:** M • **Deps:** 155.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (amended 2026-11-29); spec-pyforge-scribe:SCRIBE-CAP-27 (the Cursor rule, realized); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a ruleset, a hook denial and its check)
 **Surface:** `docs/governance/rulesets/required-checks.json`, `scripts/protected_refs_ruleset_check.py`, `scripts/_protected_refs_ruleset_lib.py`, `tests/scripts/test_protected_refs_ruleset_check.py`, `docs/governance/guild-roster.json`, `.claude/hooks/pre-shell.py`, `tests/scripts/test_pre_shell_hook.py`, `tests/scripts/test_session_denial_forms.py`, `.cursor/rules/trunk-worktree-pr.mdc`, `AGENTS.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `.github/workflows/lint-types.yml`, `src/shared/packages/pyforge-steward/tests/unit/`, `docs/how-to/pause-ci.md`
-**Spec:** `planning-artifacts/specs/spec-155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind.md`
 **Given** no ruleset requires the Detectors or lint-types checks on `main`, the hook allows `gh pr merge --admin`, and `.cursor/rules/trunk-worktree-pr.mdc` tells a session to merge "admin if Actions is still red"
 **When** `docs/governance/rulesets/required-checks.json` requires the Detectors and lint-types checks on `refs/heads/main` with a bypass for the operator role (kept for marshal finalize's direct promote pushes), `session_denials` gains `gh-pr-merge-admin` with its matcher in `pre-shell.py`, the `.mdc` loses the admin wording, and `.github/workflows/lint-types.yml` moves its path list from `on.pull_request.paths` into a `changes` job, so the lint-types check reports on every pull request (a skipped job counts as passing) and never leaves a recipes-only or docs-only PR waiting
 **Then** the hook's tests deny `gh pr merge 1 --admin` and allow `gh pr merge 1 --merge`, the hook's matchers equal the 21 ids of `session_denials`, the rulesets check exits 0 on the tracked document and 1 on a fixture with no operator bypass, a check no workflow runs, or a check whose workflow filters `pull_request` by path, and `pr-preflight`'s lane selection still runs lint-types for a `src/shared/packages/` change and skips it for a recipes-only change
 **And** `AGENTS.md` § Session guardrails names the new denial in its count, and a deferred-work row with `operator act open` holds the operator's application of the ruleset on GitHub until it is applied, and `docs/how-to/pause-ci.md` says that pausing the Detectors or lint-types jobs (`PAUSE_ALL_CI`, `PAUSE_DETECTORS`, `PAUSE_LINT_TYPES`) also pauses the gates this ruleset requires, since GitHub counts a skipped job as a passing check
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 11147, the archived Story 155.5's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (amended 2026-11-29); spec-pyforge-scribe:CAP-27 (the Cursor rule, realized); no AD moves
+The entry covers `STEWRD-CAP-165`.

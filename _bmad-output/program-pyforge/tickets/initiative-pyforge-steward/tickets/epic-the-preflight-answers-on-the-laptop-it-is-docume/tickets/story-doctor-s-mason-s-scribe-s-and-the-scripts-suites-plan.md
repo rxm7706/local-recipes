@@ -18,7 +18,6 @@ surface:
   - 'tests/scripts/test_scribe_pg.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/run-and-read-pr-preflight.md
 warnings: []
@@ -79,7 +78,7 @@ Ledger key: `125-3-doctor-s-mason-s-scribe-s-and-the-scripts-suites-run-on-a-mac
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the laptop preflight) and the operator's ruling of the same date.
 
-## Criteria from v6 epics.md (Story 125.3)
+## Criteria (Story 125.3)
 
 As the operator who runs the preflight on a macOS laptop,
 I want each test sets the identity it commits under, compares resolved paths, and probes the host for what it needs,
@@ -88,7 +87,6 @@ So that a red lane on my machine means a defect in my change.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (realizes: the preflight answers; no text change); FR-49 ← STEWRD-CAP-175; no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/tests/**`, `src/shared/packages/pyforge-mason/tests/**`, `src/shared/packages/pyforge-scribe/tests/**`, `tests/scripts/test_scribe_pg.py`
-**Spec:** `planning-artifacts/specs/spec-125-3-doctor-s-mason-s-scribe-s-and-the-scripts-suites-run-on-a-macos-laptop.md`
 **Given** one doctor test commits without setting an identity; two mason tests and one `test_scribe_pg.py` test compare `/tmp` with `/private/tmp`; a second `test_scribe_pg.py` test expects a setgid bit macOS does not keep; scribe's non-UTF-8 commit test dies in git's trampoline
 **When** each test sets the identity it commits under, compares resolved paths, and probes the host for what it needs
 **Then** `pyforge-doctor-test`, `pyforge-doctor-live-test`, `pyforge-mason-test`, `pyforge-scribe-test` and `pyforge-doctor-scripts-test` exit 0 on macOS and are unchanged on Linux

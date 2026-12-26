@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-a-verification-refusal-goes-back-to-the-session-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-a-fix-turn-re-runs-only-the-failing-commands-and-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -129,7 +128,7 @@ Type / Effort / Deps: fix / S / none.
   `MRS-GATE-015` on MARSHL-CAP-161's independent verification (← `spec-marshal-single-story-dispatch` CAP-3; Story 22.3).
   MARSHL-CAP-286's intent already covers a refusal at any verification gate, and Story 85.1 already admits
   `CROSS_SURFACE_GATE_CODE` in the extraction. This story fixes the realization of shipped behaviour, so it needs no
-  new CAP and no SPEC.md change.
+  new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. The behaviour rides
   `pyforge.marshal.verify_fix_loop` unchanged (ON in dev and staging, OFF in production, Story 85.3). With the flag
   off, neither gate gets a turn and the OUTCOME keeps `main`'s keys.
@@ -264,7 +263,7 @@ Verification:
 
 Residual risk: `platform-ci-local -- --test` fix turns may still hit MRS-DISP-059 on slow re-runs (unchanged).
 
-## Criteria from v6 epics.md (Story 85.7)
+## Criteria (Story 85.7)
 
 As the operator who fixed marshal 87.5, steward 85.5 and herald 19.2 by hand after a cross-surface refusal got no fix turn,
 I want a refusal at `MRS-GATE-015` to reach the fix turn the way a refusal at `MRS-GATE-001` does, within the same one-turn budget,
@@ -273,12 +272,11 @@ So that a cross-surface failure the writing session can fix costs one short turn
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-286 (FR-233; Story 85.1's fix turn, Story 85.2's park, Story 85.6's exact re-run), with Story 22.12/22.14's `MRS-GATE-015` on MARSHL-CAP-161's verification (← spec-marshal-single-story-dispatch CAP-3; Story 22.3) • Dream 2026-10-10 (cross-surface fix turn) • operator ruling 2026-10-10 "mint the MRS-GATE-015 fix-turn marshal story"
 **Flag:** none; `pyforge.marshal.verify_fix_loop` is unchanged
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verification.py` (`_command_from_gate_001_message` about :136-:148 reads only `verify command '`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verify_fix.py` (`extract_failed_verify_commands` about :153-:194, which admits `CROSS_SURFACE_GATE_CODE` at :169), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verification_journal.py` (`failed_commands` built from `verify_data["commands"]` only, about :61-:81), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py` (the cross-surface reports under `cross_surface_checks`, about :972-:999), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py` (`_maybe_run_verify_fix_turn` about :1267: the decision at :1382-:1391 and the fix-turn INTENT at about :1440); `docs/how-to/troubleshoot-bmad-agent-loops.md`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-85-7-a-cross-surface-refusal-gets-the-same-one-fix-turn.md`
 **Given** a finished session whose verification refuses only at `MRS-GATE-015`. Marshal 87.5 (run `pyforge-marshal-20261009T221327283Z-283f3080`) and steward 85.5 (run `pyforge-steward-20261010T100406402Z-aee344c6`) both did, on `pixi run -e pyforge-guild flag-gate-check` exit 1, and each journaled `failed_commands: []` and went to `failed` with no turn. Herald 19.2 (run `pyforge-herald-20261010T105313078Z-a4b44f7d`) spent its turn on `MRS-GATE-001`, then re-verification refused at `MRS-GATE-015` on `platform-ci-local -- --test` and parked with `MRS-DISP-060`, `failed_command: null`
 **When** the supervisor handles the refusal with `pyforge.marshal.verify_fix_loop` on
 **Then** the verification's `failed_commands` carries the cross-surface command with its scrubbed output tail and `gate: MRS-GATE-015`. One fix turn launches whose prompt quotes that command and its tail and mandates the exact re-run. Its `dispatch-verify-fix` INTENT carries `trigger_gate` and `failed_gates`. A green re-verification lands
 **And** the budget stays one turn per run across both gates: a turn spent on `MRS-GATE-001` followed by a `MRS-GATE-015` refusal parks with `MRS-DISP-060` naming the cross-surface command, and nothing launches again. A first refusal at both gates hands the one turn every failed command. `MRS-GATE-001` behaviour and the flag-off path are unchanged, and the Story 28.22 reclassifier never downgrades a `MRS-GATE-015`. The troubleshooting how-to names both gates, the one turn and `MRS-DISP-060`. Restoring the `verify command '`-only parse fails the GATE-015-first test (mutation). Teaching the prompt the flag gate's two-state test shape is deferred (the spec's `deferred:`)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9328 (Story 85.7's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

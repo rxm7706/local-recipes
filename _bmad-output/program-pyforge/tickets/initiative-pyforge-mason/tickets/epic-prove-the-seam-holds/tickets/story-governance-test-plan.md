@@ -90,8 +90,6 @@ this story (pre-existing repo-wide drift) — fixing that is out of scope here.
   `_commit_all` helpers for building disposable `tmp_path` git repos.
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` -- the file whose presence in a commit's diff is the
   CHANGELOG-move signal (no version-string parsing needed — "diff touches this path" is sufficient).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md` (L1260-1300) -- Story 5.2's AC
-  source, incl. the 2026-08-10 correct-course re-issue narrowing the commit-range scope.
 
 ## Tasks & Acceptance
 
@@ -152,9 +150,7 @@ this story (pre-existing repo-wide drift) — fixing that is out of scope here.
     requiring the CHANGELOG's status be `A` or `M`; added
     `test_changelog_deletion_not_sanctioned`.
   - `[low]` `[patch]` `commit_subject()` was shelled out to twice per unsanctioned commit (once
-    inside `is_sanctioned()`, again to build the finding's `detail`). Refactored `scan()` to
-    fetch `diff_name_status()` once per commit and reuse it for both the CFE-touch scan and the
-    sanction check; `commit_subject()` is now called at most once per CFE-touching commit.
+    inside `is_sanctioned()`, again to build the finding's `detail`).
   - `[low]` `[patch]` Zero commits found for `MASON_PATH` (wrong cwd, wrong branch, or a
     shallow/partial clone) was indistinguishable from "scanned and clean" -- `main()` printed
     "0 commit(s)... clean", exit 0. Added an explicit zero-commits guard returning exit 2
@@ -184,7 +180,7 @@ this story (pre-existing repo-wide drift) — fixing that is out of scope here.
     `DW-5-2-1`.
   - `[low]` `[reject]` The self-attested `retro:` + CHANGELOG-in-diff sanction mechanism (no
     binding to a specific SHA, PR, or author) could in principle let any commit claim the
-    exception by prefixing its subject -- matches `epics.md` AC2's own ratified definition of
+    exception by prefixing its subject -- matches `tickets.toml` AC2's own ratified definition of
     "sanctioned" verbatim; strengthening it beyond that is a spec-level decision, not this
     story's implementation to make unilaterally.
   - `[low]` `[reject]` No `--follow` on `git log`, so a hypothetical future rename of the whole
@@ -212,7 +208,7 @@ this story (pre-existing repo-wide drift) — fixing that is out of scope here.
 
 ## Design Notes
 
-**Why "at most one," not "exactly one," at runtime.** AC2 in `epics.md` reads as an eventual invariant
+**Why "at most one," not "exactly one," at runtime.** AC2 in `tickets.toml` reads as an eventual invariant
 of the whole effort (Story 5.5's retro commit will exist by the time Epic 5 closes), not a precondition
 for Story 5.2 itself to be green — Story 5.2 lands strictly before 5.5. The detector therefore accepts
 0 or 1 sanctioned commits as passing and only 2+ as a violation; the "must be exactly one, never
@@ -271,7 +267,7 @@ no shared context), deduplicated. 7 patched (1 medium -- a real false-negative l
 subprocess calls, a zero-commits vacuous-pass gap, `--json` shape/consistency gaps, two test-coverage
 gaps). 1 deferred (`DW-5-2-1`: shallow-clone blind spot, systemic to every git-log-based `scope:
 "repo"` detector in this registry, not introduced here). 7 rejected as noise (the self-attested
-`retro:` sanction mechanism matches `epics.md` AC2's own ratified definition verbatim; a speculative
+`retro:` sanction mechanism matches `tickets.toml` AC2's own ratified definition verbatim; a speculative
 `--follow`/rename guard; intentional live-repo-coupled regression tests; no realistic path-
 normalization trigger; documentation-precision nits matching house style; an independently
 re-verified memlog claim; a `git()` failure-handling pattern matching every sibling detector). 0
@@ -294,19 +290,15 @@ pyforge-mason's own package).
 **Residual risks:** None identified that block this story. `DW-5-2-1` (shallow-clone blind spot) is
 tracked as deferred, fleet-wide, not story-specific. The self-attested `retro:` + CHANGELOG sanction
 mechanism has no cryptographic binding to Story 5.5's actual commit -- accepted as matching
-`epics.md` AC2's own definition; Story 5.5 (not yet landed) will exercise this path for real. Story
+`tickets.toml` AC2's own definition; Story 5.5 (not yet landed) will exercise this path for real. Story
 5.3 (delegation-fidelity test) and 5.4 (free-inheritance verification) remain separate, unstarted
 stories.
 
-## Criteria from v6 epics.md (Story 5.2)
+## Criteria (Story 5.2)
 
-> **Re-issued 2026-08-10 (correct-course, operator directive):** AD-15 was amended — the CFE
-> surface is read-only for THE MASON-CLI EFFORT (this epic set), while the
-> `spec-conda-forge-expert-rebuild` effort is the sanctioned writer under its own Spec's gates.
-> This story's commit-range check therefore scopes to commits touching
-> `src/shared/packages/pyforge-mason/**` (code paths only — deliberately NOT planning-artifacts,
-> where the rebuild effort's slice map and campaign state live — resolving OQ-E5), and rebuild-effort
-> commits are governed by the rebuild Spec's own entry-point-compatibility gates, not this test.
+> **Re-issued 2026-08-10 (correct-course, operator directive):** AD-15 was amended — the CFE surface
+> is read-only for THE MASON-CLI EFFORT (this epic set), while the `spec-conda-forge-expert-rebuild`
+> effort is the sanctioned writer under its own Spec's gates.
 
 As a **repository maintainer**,
 I want **automated proof that Mason never wrote to the conda-forge-expert surface**,
@@ -340,6 +332,6 @@ carries a CHANGELOG move, so it cannot be borrowed to slip an implementation cha
 
 *Effort: S. Realizes FR-45; AD-15.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-45` (FR-45).

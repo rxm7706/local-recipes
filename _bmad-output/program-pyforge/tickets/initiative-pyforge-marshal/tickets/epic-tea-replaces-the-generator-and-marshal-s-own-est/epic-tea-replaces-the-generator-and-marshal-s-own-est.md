@@ -35,4 +35,3 @@ Goal: the marshal-side half of `spec-bmad-suite-lifecycle` — TEA's workflows p
 
 ## Notes
 
-- Converted from v6 `## Epic 31` (ledger key `epic-31`: done).

@@ -78,7 +78,7 @@ shape-validation + register helpers with unit tests. No installer is built here.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 9.2)
+## Criteria (Story 9.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-miniforge-installer (extension contract; coordinate with steward 12.3)
 **Given** no distributable exists or is built here **Then** the contract doc (mirrored

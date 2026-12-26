@@ -12,12 +12,11 @@ updated: "2026-09-07"
 
 **This is a cross-station retro, not an epic closeout.** The owning effort is marshal
 Epic 32 (`spec-fleet-consistency-standard`); this records what changed *inside
-pyforge-steward* and what its maintainer should know. The full effort retro lives at
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/retros/`.
+pyforge-steward* and what its maintainer should know.
 
 ## What changed here
 
-`tests/conformance/` (32 CLI-verb contract tests) folded into `tests/unit/`; `conformance/fixtures/` moved to the standard `tests/fixtures/` with three `Path(__file__).parent` lookups becoming `.parent.parent`. `epics.md:74` -- the normative test-tier declaration, not just the files -- was rewritten. `requires-python` raised to `>=3.14`.
+`tests/conformance/` (32 CLI-verb contract tests) folded into `tests/unit/`; `conformance/fixtures/` moved to the standard `tests/fixtures/` with three `Path(__file__).parent` lookups becoming `.parent.parent`. `tickets.toml:74` -- the normative test-tier declaration, not just the files -- was rewritten. `requires-python` raised to `>=3.14`.
 
 ## Verification
 

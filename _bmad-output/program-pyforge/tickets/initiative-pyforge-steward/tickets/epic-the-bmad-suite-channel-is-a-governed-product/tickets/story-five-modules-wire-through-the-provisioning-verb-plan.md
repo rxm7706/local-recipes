@@ -50,7 +50,7 @@ deferred:
 
 **Problem:** `steward provision --module` only supports `bmb`; tea, cis, utility-skills, and manticore remain unwired despite being STEWRD-CAP-23 wire-decided modules (spec-bmad-suite-channel-product).
 
-**Approach:** Grow `_SUPPORTED_MODULES` from `{bmb}` to `{bmb, tea, cis, utility-skills, manticore}` using each conda package's installer entry points. Each addition is manifest-recorded, skill-name-collision-checked, retired-ID guard + integrity meta tests green, reproducible on a fresh clone. Record WDS as an explicit skip-decision with the upstream-deprecation citation (absorbing into bmad-ux).
+**Approach:** Grow `_SUPPORTED_MODULES` from `{bmb}` to `{bmb, tea, cis, utility-skills, manticore}` using each conda package's installer entry points. Each addition is manifest-recorded, skill-name-collision-checked, retired-ID guard + integrity meta tests green, reproducible on a fresh clone.
 
 ## Acceptance Criteria
 
@@ -62,7 +62,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Wire WDS. Never absorb bmad-method core or bmad-loop into `--module`. Never `scripts/bmad-switch`. Steward 12-7 remains skipped. Finalize steward ledger only. Do not touch marshal 19-3 / PR #677.
+**Never:** Wire WDS. Never absorb bmad-method core or bmad-loop into `--module`. Steward 12-7 remains skipped. Finalize steward ledger only. Do not touch marshal 19-3 / PR #677.
 
 </intent-contract>
 
@@ -105,7 +105,7 @@ Grew `_SUPPORTED_MODULES` to `{bmb, tea, cis, utility-skills, manticore}`. New m
 - `src/.../cli.py` — `--module` help for five modules + WDS skip note
 - `tests/.../test_provision_list_modules.py` — five-module expectations; WDS absent
 - `tests/.../test_provision_module_installers.py` — new installer/collision/skip/fixture suite
-- `planning-artifacts/specs/spec-15-3-….md` — status/review/auto-run result
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md….md` — status/review/auto-run result
 
 ### Review findings
 - Patches applied: 7 (1 high, 5 medium, 1 low) — follow-up recommended (high patched → true; score n/a once high present)
@@ -118,7 +118,7 @@ Grew `_SUPPORTED_MODULES` to `{bmb, tea, cis, utility-skills, manticore}`. New m
 ### Verification performed
 - `pixi run --frozen -e pyforge-steward pytest …/test_provision_module*.py …/test_provision_list_modules.py -q` → **77 passed**
 - `steward provision --list-modules` → bmb, cis, manticore, tea, utility-skills (all available); WDS absent
-- `steward provision --module wds` → skip citation with install-matrix / bmad-ux
+- `steward provision --module wds` → skip citation with install-matrix / bmad-agent-ux-designer
 - `pixi run --frozen -e local-recipes pytest …/test_no_retired_bmad_skill_ids.py …/test_bmad_artifacts_in_sync.py -q` → **8 passed**
 
 ### Residual risks
@@ -126,7 +126,7 @@ Grew `_SUPPORTED_MODULES` to `{bmb, tea, cis, utility-skills, manticore}`. New m
 - Partial-failure rollback of copied skills still deferred.
 - Installer hang timeout still deferred.
 
-## Criteria from v6 epics.md (Story 15.3)
+## Criteria (Story 15.3)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-23
 **Surface:** `src/pyforge/steward/provision.py` `_SUPPORTED_MODULES`

@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-a-fleet-run-scans-each-inventoried-repo-one-verd-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-each-fleet-fix-waits-in-a-proposal-queue-for-ope-plan.md
   - src/shared/packages/django-warden/src/django_warden_fabric/tasks.py
@@ -50,7 +49,7 @@ EGM audit 2026-11-01, cluster WAR-CL-8; finding WAR-M-D4, accepted by the operat
   proposal's finding id is absent from the fresh report. A configurable approval expiry (a setting with a default,
   named in this spec at implementation) refuses an older proposal the same way.
 - A memlog decision on `spec-pyforge-warden` names the bounds and the approve-time re-scan; WARDEN-CAP-26 success names them
-  through a `bmad-spec` re-derive.
+  through a `bmad-agent-po` re-derive.
 
 Ledger key: `16-7-a-fleet-run-is-time-bounded-and-an-approval-re-scans-before-it-opens`.
 Type / Effort / Deps: fix / L / S-16.6 (both change the approve path in `tasks.py` and `proposals.py`).
@@ -77,7 +76,7 @@ Type / Effort / Deps: fix / L / S-16.6 (both change the approve path in `tasks.p
 - **AC6 — The migration is whole.** `makemigrations --check` reports no change for `warden_fabric`; the `0004`
   migration has its covering changeset and its `sqlmigrate-map.yaml` entry, and `sqlmigrate-extraction` passes.
 - **AC7 — The contract follows.** A memlog decision records the bounds and the approve-time re-scan; WARDEN-CAP-26 success
-  names them through a `bmad-spec` re-derive.
+  names them through a `bmad-agent-po` re-derive.
 - **AC8 — Green.** `pixi run -e pyforge-guild platform-ci-local -- --test` and
   `pixi run --frozen -e pyforge-warden pyforge-warden-test` pass.
 
@@ -87,7 +86,7 @@ Type / Effort / Deps: fix / L / S-16.6 (both change the approve path in `tasks.p
 carries ids only (keys-not-blobs); every throwaway clone is removed after a success, a failure and a timeout.
 
 **Never:** add a fleet-level verdict; change double-approve or dismiss behaviour; run a live fleet write (the credential for a live fleet write is not ruled (`../../../.memlog.md`, the 2026-10-11 decision, item 9));
-hand-edit `SPEC.md`.
+hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -177,7 +176,7 @@ What changed:
   `CalledProcessError`), the failed count (AC2 and AC3), the vanished refusal (AC4), the expiry refusal (AC5), and the
   setting lookup (AC5's shortened and lengthened cases).
 - AC7: one surface-reconcile event and one decision (bounds, counts, expiry setting, approve-time re-scan) appended to
-  `../../../.memlog.md`. WARDEN-CAP-26's success line takes it through the `bmad-spec` re-derive phase. `SPEC.md`
+  `../../../.memlog.md`. WARDEN-CAP-26's success line takes it through the `bmad-agent-po` re-derive phase. the initiative ticket
   was not edited.
 
 Not covered, by design: a hard-limit (300 s) kill ends the worker process. Its `finally` does not run, and the chord's
@@ -224,7 +223,7 @@ finds none now); the platform test file against a throwaway PostgreSQL and Redis
   - The four warden platform test files alone, against a private PostgreSQL: 106 passed, 1 skipped (the operator-local leak guard).
   - Mutations: no expiry check turns 2 red (AC5 default and shortened); a failed count fixed at 0 turns 2 red (AC2, AC3); no fresh-scan check turns the AC4 test red.
   - The logged exception for `FleetCloneTimeoutError` / `FleetCloneError` (structlog frame locals) showed only the `tasks` and `fleet` frames and no chained `subprocess` frame, so the credential-bearing env is not rendered.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Observations for the session owner, not failures: a hard-limit (300 s) kill still leaves the run `RUNNING` (recorded by the implementer); the approve's 240 s soft limit now covers the clone, the fresh scan and the pixi solve together (Story 14.4's budget is 1800 s).
   - Failures: none.
 
@@ -237,7 +236,7 @@ finds none now); the platform test file against a throwaway PostgreSQL and Redis
   - Observations for the session owner, not failures: the same check warns `drift-presumed` on three other `spec-pyforge-unifying-strategy` paths changed in HEAD's commit f742908321 and not named by its memlog (`src/platform/tests/test_golden_path_promotion_osv_db.py`, django-warden migration `0004_fleet_run_repo_counts.py`, changelog `python-agent-platform-24-warden-fabric-0004-fleet-run-repo-counts.sql`); reconcile them before the scoped stamp. The memlog diff also carries steward Story 29.4's surface-reconcile line, which belongs to that story's follow-up, not this one.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 16.7)
+## Criteria (Story 16.7)
 
 As the operator who runs the fleet and approves its fixes,
 I want every fleet task and clone bounded in time, the run's failed and skipped repos counted, and an approval to re-scan and to expire,
@@ -246,14 +245,13 @@ So that a hung clone cannot leave a run RUNNING forever, and a stale approval ne
 **Type:** fix • **Effort:** L • **Deps:** S-16.6 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43); a fix, no new CAP • EGM audit 2026-11-01 (WAR-M-D4; cluster WAR-CL-8)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/tasks.py` (`scan_fleet_repo` and `open_fix_proposal` time limits, reusing the values at about :135-140 at `03a7aff5d9`), `src/shared/packages/django-warden/src/django_warden_fabric/fleet.py` (`shallow_clone`'s clone timeout, about :41-79), `src/shared/packages/django-warden/src/django_warden_fabric/models.py` (`FleetRun` failed and skipped repo counts), `src/shared/packages/django-warden/src/django_warden_fabric/migrations/` (a new `0004` migration), `src/shared/packages/django-warden/src/django_warden_fabric/proposals.py` (the approve-time re-scan and the approval expiry), `src/platform/db/changelog/changes/` (the covering changeset), `src/platform/db/sqlmigrate-map.yaml`, `src/platform/tests/test_warden_fleet_run.py`, `src/platform/tests/test_warden_fleet_proposals.py`
-**Spec:** `planning-artifacts/specs/spec-16-7-a-fleet-run-is-time-bounded-and-an-approval-re-scans-before-it-opens.md`
 **Given** a fleet run in which one repo's clone hangs, and a queued proposal whose finding a fresh scan no longer reports
 **When** the run proceeds and the operator approves the proposal
 **Then** `scan_fleet_repo` and `open_fix_proposal` carry soft and hard time limits on `run_fleet_inventory`'s pattern, `shallow_clone` gives `git clone` a timeout, the hung repo's row ends `FAILED`, and the run row records its failed and skipped repo counts while the run itself ends `SUCCEEDED` as a job (Story 16.2's decision)
 **And** the approve re-scans the fresh clone and refuses a vanished finding with a `failed` actuation and no forge write; a proposal older than the configured approval expiry is refused the same way; double-approve and dismiss stay as `proposals.py` handles them
-**And** the `0004` migration ships with its covering Liquibase changeset and a `sqlmigrate-map.yaml` entry, and `makemigrations --check` reports no change for `warden_fabric`; a memlog decision on spec-pyforge-warden names the bounds and the approve-time re-scan, and WARDEN-CAP-26 success names them through a `bmad-spec` re-derive; `pixi run -e pyforge-guild platform-ci-local -- --test` and `pixi run --frozen -e pyforge-warden pyforge-warden-test` are green
+**And** the `0004` migration ships with its covering Liquibase changeset and a `sqlmigrate-map.yaml` entry, and `makemigrations --check` reports no change for `warden_fabric`; a memlog decision on spec-pyforge-warden names the bounds and the approve-time re-scan, and WARDEN-CAP-26 success names them through a `bmad-agent-po` re-derive; `pixi run -e pyforge-guild platform-ci-local -- --test` and `pixi run --frozen -e pyforge-warden pyforge-warden-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1087, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43).
+The entry covers `WARDEN-REQ-43` (FR-43).

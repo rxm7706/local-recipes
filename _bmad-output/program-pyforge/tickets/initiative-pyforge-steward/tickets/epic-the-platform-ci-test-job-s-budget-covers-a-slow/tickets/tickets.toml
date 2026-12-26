@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 112.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-REQ-47", "STEWRD-CAP-174"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "112-1-the-platform-ci-test-job-installs-only-what-its-runner-image-lacks-and-its-budget-covers-a-slow-mirror"
+ledger_key = "112-1-the-platform-ci-test-job-installs-only-what-its-runner-image-lacks-and-its-budget-covers-a-slow-mirror"

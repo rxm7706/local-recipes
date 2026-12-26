@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-53", "CORE-CAP-8", "HERALD-REQ-36"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "28-1-each-deck-keeps-one-current-version-of-each-export"
+ledger_key = "28-1-each-deck-keeps-one-current-version-of-each-export"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["HERALD-CAP-53", "HERALD-REQ-37"]
 after = ["28.1"]
 hitl = false
 risk = "low"
-v6_key = "28-2-a-new-export-replaces-the-version-it-supersedes"
+ledger_key = "28-2-a-new-export-replaces-the-version-it-supersedes"

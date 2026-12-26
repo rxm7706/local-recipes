@@ -20,7 +20,7 @@ The docs currency source does not check a path a page cites under `.agents/`. A 
 
 ## Reproduction
 
-Read on branch `knowledge-packs` on 2026-12-25: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py` builds `_PATH_RE` from the folder names `docs`, `src`, `recipes`, `_bmad-output`, `.github` and `.claude`. A backticked path that starts with `.agents/` does not match, so the source has no path to judge. Not run: the builder shows it red first, with a fixture page that cites a missing file under `.agents/`.
+Read on branch `pyforge-knowledge-packs` on 2026-12-25: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py` builds `_PATH_RE` from the folder names `docs`, `src`, `recipes`, `_bmad-output`, `.github` and `.claude`. A backticked path that starts with `.agents/` does not match, so the source has no path to judge. Not run: the builder shows it red first, with a fixture page that cites a missing file under `.agents/`.
 
 ## Cause Hypothesis
 

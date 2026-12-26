@@ -10,7 +10,7 @@ context: []
 warnings: []
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript 12db9514-1d7c-46c7-98ea-bd92bc2108f6.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript 12db9514-1d7c-46c7-98ea-bd92bc2108f6.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -32,7 +32,7 @@ warnings: []
 **Block If:** none — this is a bounded, resolvable design; no unresolved human decision remains.
 
 **Never:**
-- Do not implement `--require-full-coverage` (a related-but-separate future flag the PRD only mentions in passing) or a `[tool.pyforge-warden]` `warn-only` TOML config key — epics.md's AC text spells `--warn-only` as CLI-only, matching the existing precedent that some knobs are CLI-only (`--fail-on`) and some are TOML-only (`dep001-block-confidence`, `waiver-default-expiry-days`).
+- Do not implement `--require-full-coverage` (a related-but-separate future flag the PRD only mentions in passing) or a `[tool.pyforge-warden]` `warn-only` TOML config key — tickets.toml's AC text spells `--warn-only` as CLI-only, matching the existing precedent that some knobs are CLI-only (`--fail-on`) and some are TOML-only (`dep001-block-confidence`, `waiver-default-expiry-days`).
 - Do not implement the `review_required: true` machine field mentioned in planning docs for a bypassed/waived report — that is unshipped Story-3.2-adjacent scope, not named by this story's own ACs; leave it as a known gap, not this story's problem.
 - Do not add a "scan the waiver file for orphaned/unused entries not matching any current finding" feature — expired-waiver flagging is scoped to waivers that match a rung in THIS scan, exactly mirroring `apply_waivers`'s existing per-rung match loop.
 
@@ -113,7 +113,7 @@ The `--warn-only` downgrade is the same shape, targeting `{POLICY_VIOLATION, IND
 - frontmatter `status` `draft` → `done` (ledger row `3-3-waiver-expiry-warn-only-adoption-on-ramp: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.3)
+## Criteria (Story 3.3)
 
 As a **conda/pixi maintainer adopting the gate**,
 I want expired waivers to re-block and a warn-only first-run mode,
@@ -127,8 +127,8 @@ So that suppression can't rot silently and I can adopt without a day-one red wal
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-23` (FR-23) and `WARDEN-REQ-25` (FR-25). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-23` (FR-23) and `WARDEN-REQ-25` (FR-25).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-9`. Restored: `WARDEN-CAP-9` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-23`, whose line's arrow names `WARDEN-CAP-9`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 3.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-9`.

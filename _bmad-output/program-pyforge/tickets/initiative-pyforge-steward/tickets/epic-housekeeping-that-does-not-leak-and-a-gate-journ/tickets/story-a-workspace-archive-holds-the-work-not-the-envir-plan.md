@@ -43,7 +43,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not delete a worktree without archiving its non-env content.
 - Do not change `--merged-only` semantics (merged into the record's own `source`).
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -93,7 +93,7 @@ Verified closed: M1 (a Ctrl-C at the prompt and during the best-effort `git bran
 - `[low]` `[note]` **L-F — an interrupt after the worktree is removed leaves a record that errors on every later fleet sweep** until an interactive `clean <slug>` writes the `.missing.txt` marker. Safe by design (M1); recorded as an I/O row.
 - `[nit]` `[defer → none]` A signal landing exactly between `remaining.append(record)` and `in_flight = None` would save the record twice — a duplicate row, never a lost one; negligible.
 
-## Criteria from v6 epics.md (Story 68.1)
+## Criteria (Story 68.1)
 
 As the operator whose archive folder reached 75 GB,
 I want `workspace clean` to leave `.pixi/envs`, `.pixi/solve-group-envs` and `.pixi/bld` out of every archive and to report-and-keep a record it cannot decide instead of aborting,

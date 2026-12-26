@@ -40,8 +40,6 @@ baseline_revision: 'e868b607a10a8fbfba046a191d5ac637bde42f80'
 
 - `CLAUDE.md` (repo root) -- target of the edit; add `## Team Memory` near the end, leave `## BMAD ↔ conda-forge-expert integration` untouched
 - `.claude/memory/MEMORY.md` -- import target, scaffolded by Story 1.1; currently has empty `## Feedback`/`## Project`/`## Reference` sections
-- `_bmad-output/planning-artifacts/epics.md` (L100-114) -- Story 1.2's source ACs, incl. the de-dup Given/When/Then this spec resolves
-- `_bmad-output/planning-artifacts/prds/prd-pyforge-scribe-2026-07-25/prd.md` (L100, L211) -- `[NOTE FOR PM]` / Open Question 6 carrying the legacy Q3 default forward as a human-reviewed call
 
 ## Tasks & Acceptance
 
@@ -57,7 +55,7 @@ baseline_revision: 'e868b607a10a8fbfba046a191d5ac637bde42f80'
 ## Spec Change Log
 
 ### 2026-07-30 — Crash recovery
-A prior dev attempt (bmad-loop attempt 1) crashed after marking this spec `in-review` with all tasks checked, but the working tree was rolled back to `baseline_revision` before the `CLAUDE.md` edit landed — confirmed via clean `git status` and an empty `git diff` against `baseline_revision` at the start of attempt 2. Status reset to `in-progress`; task checkmarks below do not yet reflect the real file state and will be re-verified after implementation actually runs. `<intent-contract>` and `baseline_revision` are unchanged and still consistent with current `epics.md`.
+A prior dev attempt (bmad-loop attempt 1) crashed after marking this spec `in-review` with all tasks checked, but the working tree was rolled back to `baseline_revision` before the `CLAUDE.md` edit landed — confirmed via clean `git status` and an empty `git diff` against `baseline_revision` at the start of attempt 2. Status reset to `in-progress`; task checkmarks below do not yet reflect the real file state and will be re-verified after implementation actually runs. `<intent-contract>` and `baseline_revision` are unchanged and still consistent with current `tickets.toml`.
 
 ## Review Triage Log
 
@@ -117,7 +115,7 @@ Status: done (fresh follow-up review pass over the completed story, per the `don
 - When this branch is PR'd to `rxm7706/local-recipes`, the change is outside `recipes/**` — the opener must add the `maintenance` label (`gh pr edit <n> --repo rxm7706/local-recipes --add-label maintenance`) per the always-on CI gate. `pixi.toml` untouched, so the `environment.yaml` sync gate does not apply.
 - The five deferred items above are real but out of this story's edit-only-`CLAUDE.md` boundary; the ledger owns them.
 
-## Criteria from v6 epics.md (Story 1.2)
+## Criteria (Story 1.2)
 
 As every developer working in this repo,
 I want `CLAUDE.md` to import `.claude/memory/MEMORY.md`,
@@ -133,6 +131,6 @@ So that captured team-memory entries are visible in every session without extra 
 **When** this story lands and Epic 1's seed promotion (Story 1.5) has populated the two BMAD↔CFE entries
 **Then** the CLAUDE.md section is either removed in favor of the `@import`, or reduced to a one-line pointer, per the PRD's `[NOTE FOR PM]` — the specific resolution is a human review decision made in this story, not automated.
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-7` (FR-7). The entry's `covers` in the ticket tree names it; the v7 trace reads the plan for each id its ticket covers.

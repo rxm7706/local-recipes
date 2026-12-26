@@ -77,7 +77,7 @@ Ledger key: `117-31-platform-ci-s-services-read-healthy-within-seconds-of-starti
 - **AC2:** the local probe read healthy after 10.47 s before the change and 3.28 s after it.
 - **AC3:** read from this PR's own run.
 
-## Criteria from v6 epics.md (Story 117.31)
+## Criteria (Story 117.31)
 
 As the operator whose PR waits on Platform CI's test shards,
 I want PostgreSQL and Redis probed every second while they start,
@@ -86,13 +86,12 @@ So that no job waits 13 s for its first health check.
 **Type:** chore • **Effort:** S • **Deps:** 117.23 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/platform-ci.yml`, `.github/workflows/pyforge-station-tests.yml`
-**Spec:** `planning-artifacts/specs/spec-117-31-platform-ci-s-services-read-healthy-within-seconds-of-starting.md`
 **Given** a Platform CI test shard spends 21 to 27 s initializing its containers, 13.4 s of it waiting for services whose first probe comes 10 s after they start
 **When** every PostgreSQL and Redis service of Platform CI's `test` and `checks` jobs, and of `scribe-live-test`, adds `--health-start-period 30s --health-start-interval 1s`
 **Then** Docker probes each service every second while it starts, and the runner reads it healthy within seconds; a container that becomes ready 3 s after start reads healthy after 3.3 s, against 10.5 s before
 **And** the services, their images and their steady health checks are unchanged, and no test, job or lane changes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8332, the archived Story 117.31's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

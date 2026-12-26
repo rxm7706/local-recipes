@@ -8,11 +8,10 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
   - scripts/bmad_drift_check.py
   - _bmad-output/projects/pyforge-marshal/.sync-baseline.json
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
 deferred: []
 declared_low_risk: false
 ---
@@ -92,7 +91,7 @@ Type / Effort / Deps: fix / S / —.
 - LOW: no test covered Doctor's non-table branch or the gather path with an unparseable manifest. Added both.
 - LOW: the spec's baseline figure described the 2026-09-12 baseline, not `main`'s. Both figures are now stated.
 
-## Criteria from v6 epics.md (Story 6.12)
+## Criteria (Story 6.12)
 
 As the operator who re-grounds the living docs against bmad-drift's ground truth,
 I want the pixi-environment count to include environments declared as their own `[environments.<name>]` table,
@@ -100,12 +99,11 @@ So that the count, the `count-stale` and `surface-changed` checks and the sync b
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-15 (Story 6.8)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py` (`_env_count`), `scripts/bmad_drift_check.py` (`env_count`), their tests; `_bmad-output/projects/pyforge-marshal/.sync-baseline.json` (restamped)
-**Spec:** `planning-artifacts/specs/spec-6-12-bmad-drift-counts-every-pixi-environment-table-form-ones-too.md`
 **Given** a `pixi.toml` with one environment declared as an `[environments.<name>]` table
 **When** Doctor's ground truth and the script's `env_count` run
 **Then** both count it; the live count reads 36
 **And** a `pixi.toml` that does not parse reads as `None` in Doctor's ground truth, never an uncaught error; reverting either counter to the line scan fails its test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 853: Story 6.12's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

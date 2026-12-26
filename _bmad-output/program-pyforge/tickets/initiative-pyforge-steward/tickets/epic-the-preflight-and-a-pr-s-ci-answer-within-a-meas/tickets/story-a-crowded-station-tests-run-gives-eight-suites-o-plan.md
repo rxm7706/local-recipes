@@ -77,7 +77,7 @@ Ledger key: `117-41-a-crowded-station-tests-run-gives-eight-suites-one-shard-few
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.41)
+## Criteria (Story 117.41)
 
 As the operator whose pull request runs every station,
 I want the station tests to start no more jobs than fit beside the other workflows' under the account's 40-job limit,
@@ -86,13 +86,12 @@ So that no shard waits up to a minute and a half for a slot.
 **Type:** chore • **Effort:** M • **Deps:** 117.35 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (the `changes` job's filter step and outputs; the ten sharded jobs' matrices and `--splits`), `docs/reference/github-workflows.md` (regenerated), `tests/scripts/test_station_tests_shard_counts.py` (new), `tests/meta/scripts-lib-test.txt`
-**Spec:** `planning-artifacts/specs/spec-117-41-a-crowded-station-tests-run-gives-eight-suites-one-shard-fewer.md`
 **Given** a pull request that runs every station starts 37 station test jobs beside about 11 from the other workflows, the account runs at most 40 at once, and the longest wait for a slot in each of the last 15 such runs was 3 to 109 s
 **When** the `changes` job declares each sharded suite's shard count, normal and crowded, in one table, sums the normal counts of the jobs the run will start, and emits each suite's group list as an output that its job's matrix reads (`fromJSON`), with `--splits` taken from `strategy.job-total` and no pytest-split options on a one-shard job
 **Then** a run that would start more than 29 test jobs starts 29: `doctor-live-test`, `herald-test`, `marshal-live-test`, `steward-test` and `warden-test` run as one job each, and `herald-live-test`, `marshal-test` and `steward-live-test` as three, each estimated at 103 s or less from the runner's step times
 **And** a run of 29 or fewer keeps today's shard counts, every test still runs once, and the local preflight's CI selection still evaluates every job
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8492, the archived Story 117.41's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

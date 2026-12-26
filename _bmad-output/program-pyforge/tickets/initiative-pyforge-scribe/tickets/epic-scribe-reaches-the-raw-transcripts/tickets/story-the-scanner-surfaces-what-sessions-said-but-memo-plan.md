@@ -215,7 +215,7 @@ Notes: pass 3 is the single allowed follow-up (`followup_review_recommended` cle
 - Assistant-only mining (per the spec's own stated Approach) means a decision stated by the human and only acknowledged by the assistant will not surface -- a real, scoped-out coverage gap, not a defect.
 - No secret/PII redaction pass before transcript-derived text is written into the git-tracked `.claude/memory/` tree -- an existing, pre-dating-this-story gap shared with `--promote`, not introduced here, but worth a dedicated follow-up given this repo's own past secret-leak incident (noted in team memory).
 
-### Pass 3 follow-up (2026-10-08, bmad-build-auto)
+### Pass 3 follow-up (2026-10-08, bmad-agent-dev)
 
 **Summary:** Verification-gap hardening only — CLI forwards cap warnings to stderr (tested), dedup ratio 0.6 boundary tests, multi-candidate batch confirm CLI test, and `OSError` handling in `_run_transcripts` capture loop.
 
@@ -231,7 +231,7 @@ Notes: pass 3 is the single allowed follow-up (`followup_review_recommended` cle
 - `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` — 428 passed, 12 skipped.
 - `python scripts/spec_surface_reconcile.py` — OK after memlog entries naming all governed paths touched.
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-scribe-mines-raw-session-transcripts CAP-1
 **Given** the repo's raw `.jsonl` transcripts (22/161MB live) **Then** promotion
@@ -240,6 +240,6 @@ provenance into the existing `capture --promote` review flow, never auto-promote
 curated-covered content stays quiet; the scan-economics question (incremental-by-mtime vs
 full) resolves here.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-17`. Restored on the evidence of `archive-v6/epics.md` line 275, the archived Story's `**FR/AD:**` field: spec-scribe-mines-raw-session-transcripts CAP-1. `docs/foundry/capability-id-map.yaml` lists that capability under `SCRIBE-CAP-17` (`cited_as`).
+The entry covers `SCRIBE-CAP-17`.

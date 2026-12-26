@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-31", "UNIFY-CAP-12"]
 after = ["18.2"]
 hitl = false
 risk = "low"
-v6_key = "26-1-revoke-takes-effect-on-the-next-request"
+ledger_key = "26-1-revoke-takes-effect-on-the-next-request"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-32", "UNIFY-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-2-manifests-carry-secret-references-only"
+ledger_key = "26-2-manifests-carry-secret-references-only"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-33", "UNIFY-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-3-openfeature-packages-on-the-channel-operator-gate"
+ledger_key = "26-3-openfeature-packages-on-the-channel-operator-gate"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-REQ-34", "UNIFY-CAP-13"]
 after = ["26.3"]
 hitl = false
 risk = "low"
-v6_key = "26-4-one-flag-flips-three-surfaces-without-a-redeploy"
+ledger_key = "26-4-one-flag-flips-three-surfaces-without-a-redeploy"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["STEWRD-REQ-33", "UNIFY-CAP-13"]
 after = ["26.3"]
 hitl = false
 risk = "low"
-v6_key = "26-5-the-flag-provider-follows-langflow-onto-protobuf-7"
+ledger_key = "26-5-the-flag-provider-follows-langflow-onto-protobuf-7"

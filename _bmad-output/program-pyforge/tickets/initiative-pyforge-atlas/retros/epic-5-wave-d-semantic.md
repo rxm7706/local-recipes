@@ -6,7 +6,7 @@ wave: D
 title: Wave D — Semantic Layer & Dashboards
 stories: 3
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #86/#87/#88)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #86/#87/#88)
 ---
 
 # Epic 5 · Wave D — Semantic Layer & Dashboards

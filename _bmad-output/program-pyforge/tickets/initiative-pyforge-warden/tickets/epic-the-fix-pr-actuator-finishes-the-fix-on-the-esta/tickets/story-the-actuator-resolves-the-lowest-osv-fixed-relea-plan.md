@@ -154,20 +154,19 @@ Status: done
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 14.1 Surface line now names `fix_solver.py`, where the resolver and the default solver landed, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 14.1 Surface line now names `fix_solver.py`, where the resolver and the default solver landed, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-24 (FR-41) • spine § Currency reconciliation — 2026-09-28 Decision 1
 **Flag:** `pyforge.warden.fix_target_resolution` (OFF: the upgrade proposal cites the advisory and the current version, as today)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py` (every `fixed` candidate, not only the first), `src/shared/packages/pyforge-warden/src/pyforge/warden/interfaces.py` (`EngineResult` carries the candidates, additive and defaulted), `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py` (target resolution; the solver seam), `src/shared/packages/pyforge-warden/src/pyforge/warden/fix_solver.py` (`resolve_fix_target`, `default_pixi_lock_solver`), `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (pixi through `_engine_env()` with a tested version range), `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py` (threads the candidates to the actuator), `src/shared/packages/pyforge-warden/tests/unit/test_actuator.py`, `src/shared/packages/pyforge-warden/tests/unit/test_fix_target_resolution.py`, `src/shared/packages/pyforge-warden/tests/unit/test_fix_solver_seam.py`, `src/platform/config/flags.json` (the key, default off) (amended 2026-11-01 in place: the resolver and the default solver landed in `fix_solver.py`, which the line did not name; every path written in full, EGM audit WAR-D-C3)
-**Spec:** `planning-artifacts/specs/spec-14-1-the-actuator-resolves-the-lowest-osv-fixed-release-the-estate-s-solver-accepts.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** a `vuln:` finding whose advisory lists `fixed` events 1.2.3 and 1.3.0 for the scanned package at 1.2.0
 **When** the actuator plans the upgrade
 **Then** the candidates are every `ECOSYSTEM`/`SEMVER` `fixed` event of the matching `affected[]` entry at or above the current version, ascending, and the target is the first the solver seam accepts (a fixture solver that refuses 1.2.3 yields 1.3.0)
 **And** under `--fix-prs-dry-run` no solver runs and no socket opens: the payload names 1.2.3 with `solver: not-run`, and the socket-guard stays green
 **And** a resolve that finds no acceptable candidate is a `failed` outcome in `actuation`, never a rung or an exit code; with the flag OFF the proposal is exactly today's
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-41` (FR-41). Restored on the evidence of `archive-v6/epics.md` line 897, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-24 (FR-41).
+The entry covers `WARDEN-REQ-41` (FR-41).

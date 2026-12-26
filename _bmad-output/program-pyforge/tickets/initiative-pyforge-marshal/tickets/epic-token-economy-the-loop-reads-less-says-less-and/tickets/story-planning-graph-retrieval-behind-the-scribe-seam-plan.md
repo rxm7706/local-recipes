@@ -8,9 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 difficulty: heavy
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compile-surface-extras-graphify-and-cocoinde/tickets/story-the-graph-node-staleness-flag-plan.md
 warnings:
   - "The seam is Scribe's CAP-18 port set (unifying-strategy Grounding 2026-08-30): `graph_store` (persist; CAP-18 plugins shipped as scribe Story 4.1), `compile_surface` (ingest; the graphify extra is scribe Story 6.1), `recall_ranker`. \"Behind GraphStore\" means ingest writes GraphNodes *through* the persist port. If the graphify extra is not yet shipped when this story dispatches, implement the marshal-consumer side against the declared grammar with the fallback proven, and record the dependency in the story record — do not build a marshal-internal graph to route around it."
@@ -21,7 +18,7 @@ warnings:
 ## Intent
 
 **Problem:** An epic story's routing needs ~1.5k tokens of planning context but the
-documents it lives in are 65k (`epics.md`) and 46k (`prd.md`) tokens; when the epic-context
+documents it lives in are 65k (`tickets.toml`) and 46k (`prd.md`) tokens; when the epic-context
 cache misses, the whole document gets loaded.
 
 **Approach:** When the `[context]` planning-graph layer is on and Scribe's ports are
@@ -36,7 +33,7 @@ importing graph internals.
 
 - Given the seam available and the layer on, when step-01 routes an epic story, then the
   iteration completes within the epic-context token target with zero full-document loads
-  (no `epics.md`/`prd.md` wholesale read).
+  (no `tickets.toml`/`prd.md` wholesale read).
 - Given the seam disabled, when the same story routes, then the epic-context-file fallback
   demonstrably serves — same routing outcome.
 - Given the retrieval path, when inspected, then marshal consumes via the Scribe grammar
@@ -51,9 +48,7 @@ importing graph internals.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-9-planning-graph-retrieval-behind-the-scribe-seam`.
+Ledger key `28-9-planning-graph-retrieval-behind-the-scribe-seam`.
 
 **Block If:** A change would build or persist a marshal-owned knowledge graph, import
 `pyforge.scribe` internals, or substitute a graph summary for the verbatim story contract.
@@ -65,7 +60,7 @@ consumer side of the seam.
 
 ## Code Map
 
-- `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md` (retrieval consumer; item 1a)
+- `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md` (retrieval consumer; item 1a)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py` (pure retrieval logic)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/scribe_cli.py` (`recall` grammar)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/context.py` (`marshal context retrieve`)
@@ -76,13 +71,13 @@ consumer side of the seam.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (bounded retrieval, fallback proof, grammar-only consumption, contract-verbatim guarantee).
-Land this spec in `planning-artifacts/specs/`.
+Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.9 and spec-marshal-token-economy CAP-6. Read
+Bind to tickets.toml Story 28.9 and spec-marshal-token-economy CAP-6. Read
 `.claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md` before writing any
 scribe-touching code (grammar: `pyforge scribe …`; recall never invents an uncited answer).
 Ordered last in the epic deliberately: 28.1–28.8 are self-contained; this one has the
@@ -98,7 +93,7 @@ duplicate its ingest for planning artifacts.
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-08-30: seam named precisely as Scribe's MARSHL-CAP-191 ports (`graph_store` persist + `compile_surface` graphify extra, scribe Stories 4.1/6.1) per the unifying-strategy Grounding 2026-08-30; noted the shared-with-cutover binding
 - 2026-08-31: gained a fifth AC (`spec-marshal-token-economy` CAP-13, minted the same day from
   a Mem0 OSS comparison against Scribe Story 2.3's author-declared-only supersession) — a
@@ -138,7 +133,7 @@ Files changed:
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/context.py` — `marshal context retrieve` CLI
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py` — `MRS-PLAN-001` registration
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` — `planning-graph` layer documentation
-- `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md` — item 1a retrieval consumer
+- `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md` — item 1a retrieval consumer
 - `tests/unit/test_planning_graph.py`, `test_cli_context_retrieve.py`, `tests/meta/test_planning_graph_skill_contract.py`, `test_no_engine_or_scribe_internals_import.py` — AC coverage
 - `tests/unit/test_findings.py` — registry membership for `MRS-PLAN-001`
 
@@ -152,11 +147,11 @@ Verification performed:
 
 Residual risks: Graph mode requires scribe's compile_surface extra (Story 6.1) to have ingested the planning corpus; until then, degradation to Story 28.8's epic-context path is the designed behavior.
 
-## Criteria from v6 epics.md (Story 28.9)
+## Criteria (Story 28.9)
 
 As a marshal operator,
 I want story routing to retrieve scoped planning context from the graph when the seam exists,
-So that an epic-path iteration never loads `epics.md`/`prd.md` wholesale.
+So that an epic-path iteration never loads `tickets.toml`/`prd.md` wholesale.
 
 **Type:** feature • **Effort:** L • **Deps:** S-28.8, scribe S-6.3 • **FR/AD:** token-economy MARSHL-CAP-179/MARSHL-CAP-186
 **Given** the Scribe-owned GraphStore seam is available **When** step-01 routes an epic story **Then** the iteration completes within the epic-context token target with zero full-document loads
@@ -164,6 +159,6 @@ So that an epic-path iteration never loads `epics.md`/`prd.md` wholesale.
 **And** marshal consumes the graph — it does not build a second one
 **And** a graph answer whose backing node is flagged `stale` (scribe Story 6.3) falls back to the epic-context file path (Story 28.8) rather than being served silently
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-186`. Restored: `MARSHL-CAP-186` from `archive-v6/epics.md` line 4608 (Story 28.9's `**FR/AD:**` line: `CAP-13`).
+The entry covers `MARSHL-CAP-186`.

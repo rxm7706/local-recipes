@@ -337,7 +337,7 @@ when no real root resolves.
     (`spec-marshal-land-cross-project-story-key-collision`) got its baseline entry with no note in
     its own `.memlog.md` explaining the stamp (Blind Hunter) -- legitimate audit-trail gap since that
     spec's own memlog otherwise documents every event affecting it. Added a one-line `(event)` note
-    recording the stamp and that it governs zero files (`SPEC.md` carries no `surface:` block), so it
+    recording the stamp and that it governs zero files (the initiative ticket carries no `surface:` block), so it
     reconciles nothing about that spec's own MASON-CAP-1/MASON-CAP-2.
   - `[low]` `[reject]` `pixi.toml`'s `pyforge-mason-test-slow` task description still says "collects
     zero tests until Story 5.3 lands" (Blind Hunter) -- exact recurrence of Review pass 3's rejection;
@@ -445,11 +445,8 @@ collision` effort) that moved files governed by two other marshal specs without 
 moving, plus a third marshal spec that had never been baseline-stamped. No mason code was touched.
 
 **Files changed (this session, all outside `src/shared/packages/pyforge-mason/`):**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-fleet-status-supervisor-fallback/.memlog.md`
   -- named the two governed paths that moved for an unrelated, docstring-only reason.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-landing-evidence-grammar/.memlog.md`
   -- same, for its two affected governed paths.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-land-cross-project-story-key-collision/.memlog.md`
   -- audit-trail note for this spec's first-time baseline stamp (review pass 4 patch).
 - `scripts/.spec-surface-baseline.json` -- scoped `--write-baseline --spec` re-stamp of exactly
   those three specs (1 added, 2 changed, 0 removed each stamp; verified via key-set + value diff).
@@ -479,7 +476,7 @@ localized documentation note in a foreign spec's memlog; no behavior/API/securit
 pre-implementation for their own capabilities -- this session's stamps only recorded incidental
 file movement, claiming no new capability for either.
 
-## Criteria from v6 epics.md (Story 5.3)
+## Criteria (Story 5.3)
 
 As a **maintainer**,
 I want **proof that Mason transforms presentation and not semantics**,
@@ -502,6 +499,6 @@ So that **wrapping is verified rather than assumed**.
 
 *Effort: M. Realizes FR-46.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-46` (FR-46).

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -80,7 +79,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 - `high` `patch` **The audit read does not fail closed.** DW-9-3-2 asks `query_audit_entries` to follow STEWRD-CAP-2's row-isolation rules (`dashboard/filtering.py` `filter_by_role`). Under those rules no established role (`role=None`) sees zero rows. The fix instead filters `role__isnull=True` when `reader_role` is `None`. So a reader with no role sees every row written without a role: other unprivileged actors' activity, which is the opposite of fail-closed. Fix: when `reader_role` is `None`, return no rows (still write the `AUDIT_READ` row, with `row_count` 0). Keep the exact-equality rule for an established role, as `filter_by_role` does.
 - `medium` `patch` **The shared length constant is not shared.** The ruling for DW-9-3-9 says `AuditEntry.actor` and `.role` take their `max_length` from the one constant in `declarations.py`. `models.py` still says `max_length=255` for both. The comment on `AUDIT_IDENTITY_MAX_LENGTH` claims the three "cannot drift", and today they can. Fix: use `AUDIT_IDENTITY_MAX_LENGTH` for both fields. The value stays 255, so `makemigrations --check` should stay green with no migration; verify that.
 
-### 2026-10-03 — Review pass (bmad-build-auto)
+### 2026-10-03 — Review pass (bmad-agent-dev)
 - verdicts: 0 findings — high 0, medium 0, low 0, false 0, maybe-false 0
 - findings: orchestrator self-review after implementation; acceptance criteria verified locally
 
@@ -106,8 +105,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 - Verification: `pyforge-steward-test` 1990 passed, 2 skipped; `lint-types` exit 0; `python scripts/spec_surface_reconcile.py` OK after memlog append on `../../../.memlog.md`.
 - Deferred-work closed: DW-9-3-10, DW-9-3-9, DW-9-3-2, DW-9-3-4 in `deferred-work-ledger.md`
 
-## Criteria from v6 epics.md (Story 84.2)
+## Criteria (Story 84.2)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **Closes:** DW-9-3-10, DW-9-3-9, DW-9-3-2, DW-9-3-4 •
 **Surface:** src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/audit.py, dashboard/models.py (+ migration), the identity middleware, declarations.py; steward tests
-**Spec:** `planning-artifacts/specs/spec-84-2-an-audit-read-records-its-scope-and-the-perimeter-refuses-an-over-long-identity.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

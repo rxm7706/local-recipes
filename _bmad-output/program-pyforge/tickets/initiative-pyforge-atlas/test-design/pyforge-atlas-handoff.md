@@ -16,7 +16,7 @@ projectName: 'pyforge-atlas'
 ## Purpose
 
 This document bridges TEA's test design outputs with pyforge-atlas's existing epic/story backlog
-(`epics.md`, 24 epics / 91 stories). **Retrofit note:** unlike the workflow's normal green-field
+(`tickets.toml`, 24 epics / 91 stories). **Retrofit note:** unlike the workflow's normal green-field
 sequence, this backlog already exists — this handoff maps TEA's risk findings onto the *existing*
 epics rather than feeding a not-yet-run `create-epics-and-stories` pass. Use it to prioritize
 remediation stories, not to re-derive the backlog.
@@ -25,8 +25,8 @@ remediation stories, not to re-derive the backlog.
 
 | Artifact                | Path                                                                                    | BMAD Integration Point                               |
 | -------------------------| -------------------------------------------------------------------------------------------| ------------------------------------------------------|
-| Test Design (Architecture) | `planning-artifacts/test-design-architecture.md`                                       | Epic quality requirements, blocker ownership          |
-| Test Design (QA)        | `planning-artifacts/test-design-qa.md`                                                  | Story-level acceptance-criteria candidates            |
+| Test Design (Architecture) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-design-architecture.md`                                       | Epic quality requirements, blocker ownership          |
+| Test Design (QA)        | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-design-qa.md`                                                  | Story-level acceptance-criteria candidates            |
 | Risk Assessment          | Embedded in both test design docs (R-001..R-010)                                       | Epic risk classification, story priority              |
 | Coverage Strategy        | Embedded in `test-design-qa.md` § Test Coverage Plan                                    | Remediation-story test requirements                   |
 

@@ -68,4 +68,3 @@ Minted 2026-09-19 from the station Dream's "2026-09-18 (later)" Realization-log 
 
 ## Notes
 
-- Converted from v6 `## Epic 51` (ledger key `epic-51`: done).

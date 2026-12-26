@@ -17,7 +17,7 @@ risk: low
 Minted 2026-11-10 from the station Dream's entry of the same date and the operator's rulings of 2026-11-10. The Spec trails the code: 40 capabilities carry an in-progress, draft or missing marker and 17 a stale ready one against 172 of 172 stories done, the read-only rule contradicts `doctor flags kill-switch`, three verbs are named against five, and three sources, the MCP tools and the public contract have no capability. Story 57.1 makes the markers and text say what the code does (decision D4; the closed one-time campaigns retire by ruling), Story 57.2 writes the public contract once with a meta-test that reds what it lacks (decision D1), and Story 57.3 closes doctor's chain of this change.
 **HARD boundaries:**
 - Marker grammar is CHAIN-STANDARD section 4 as steward Story 120.3 amends it: `(ready <date>)`, `(shipped <date>)`, `(retired <date>[: <reason>])`, semicolon qualifiers; no `(unbuilt)` token.
-- `SPEC.md` changes only through the memlog and one re-derive per story (the anchored script render, both self-validate passes logged); its frontmatter stays `status: ready`.
+- the initiative ticket changes only through the memlog and one re-derive per story (the anchored script render, both self-validate passes logged); its frontmatter stays `status: ready`.
 - `doctor flags kill-switch` stays Doctor's one actuator; no code changes in Story 57.1.
 
 ## Outcome
@@ -51,9 +51,9 @@ Minted 2026-11-10 from the station Dream's entry of the same date and the operat
 - DOCTOR-CAP-47: Doctor's promotion pipeline shall cover entries that carry a `DW-*` id in Tier-3 but have no tracked twin, using that id verbatim.
 - DOCTOR-CAP-48: The repository's documentation shall state each fact useful to an operator once under `docs/`, with `AGENTS.md`, `CLAUDE.md`, `README.md` and `SKILL.md` pointing at it.
 - DOCTOR-CAP-49: The docs consolidation shall move each unique operational step of the marshal and package guides into existing tutorial, how-to or explanation files (closed campaign).
-- DOCTOR-CAP-50: Doctor shall keep no legacy intake-spec tier, retired 2026-10-10 once its last files moved to `archive/` or to their owning Spec.
+- DOCTOR-CAP-50: Doctor shall keep no intake-spec tier beside the ticket tree.
 - DOCTOR-CAP-51: Intake shall route by `docs/intake/README.md` and mint no Dream YAML onto gist dumps (closed campaign).
-- DOCTOR-CAP-52: Each inbound link to the five files now under `archive/_bmad-output/` shall resolve (closed campaign).
+- DOCTOR-CAP-52: Each inbound link to the five planning files that moved shall resolve (retired, campaign closed).
 - DOCTOR-CAP-53: The repository shall track no `docs/dashboard/kedro-viz/`, the board being published as the workflow artifact `kedro-viz-export` (retired 2026-10-15).
 - DOCTOR-CAP-54: A new Doctor source shall flag a leftover-shelf file that is neither on the MAP, nor intake-routed, nor archived, nor a named exception, warn-only.
 - DOCTOR-CAP-55: Doctor's catalog shall answer, for one document, catalogued and specced, catalogued but unbuilt, or new (closed campaign).
@@ -83,5 +83,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 57` (ledger key `epic-57`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 57.2 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5; Story 57.3 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5, so this Epic waits on Epic 56 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes. Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `order_conflict` and operator ruling (dr)): Epics 57 and 58 are done and wait on each other through single Stories (57.3 on 58.1 and 58.2; 58.4 on 57.1, 57.2 and 57.3), and no Story waits on itself. The wait that closes the loop, Story 57.3 on Stories 58.1 and 58.2, leaves the machine-read `after` and stays as a note on its entry; Epic 58 keeps its declared wait on Epic 57 and the archive copy keeps the Deps. No id changes.

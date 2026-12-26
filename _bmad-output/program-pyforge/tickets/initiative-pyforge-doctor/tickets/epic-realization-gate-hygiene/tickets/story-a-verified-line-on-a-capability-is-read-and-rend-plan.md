@@ -23,17 +23,17 @@ actually looked, lives only in prose in a research file, which no detector reads
 which goes stale between passes.
 
 **Approach:** A CAP may carry `verified: <date> — <what was exercised, where>` on the
-capability itself in `SPEC.md`. The check (in the same new source module introduced
+capability itself in the initiative ticket. The check (in the same new source module introduced
 by Story 21.9) renders that line beside the capability, reports a
 `shipped`/`realized` capability that carries **no** `verified:` line, and stays silent
 for a capability that carries a current one. The check **never authors one itself**
-(read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than
+(read-only, NFR-1) — the column is produced mechanically from the initiative ticket rather than
 hand-maintained in a research file that goes stale between passes.
 
 ## Boundaries & Constraints
 
 **Always:**
-- A CAP's `verified:` line, when present, is read directly from `SPEC.md` and
+- A CAP's `verified:` line, when present, is read directly from the initiative ticket and
   rendered beside the capability in the report.
 - A `shipped`/`realized` capability with no `verified:` line produces a finding.
 - A capability that already carries a current `verified:` line stays silent (no
@@ -42,15 +42,15 @@ hand-maintained in a research file that goes stale between passes.
   `verified:` line itself (NFR-1).
 
 **Never:**
-- The check never mutates `SPEC.md` or any other tracked file.
+- The check never mutates the initiative ticket or any other tracked file.
 - The "realized versus verified" column is never hand-maintained in a separate
-  research file — it must be produced mechanically from `SPEC.md`'s own content.
+  research file — it must be produced mechanically from the initiative ticket's own content.
 
 ## I/O & Edge-Case Matrix
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| CAP with a `verified:` line | `SPEC.md` capability carries `verified: <date> — <what/where>` | The line is rendered beside the capability; no finding | n/a |
+| CAP with a `verified:` line | the initiative ticket capability carries `verified: <date> — <what/where>` | The line is rendered beside the capability; no finding | n/a |
 | `shipped`/`realized` CAP with no `verified:` line | Capability status is `shipped` or `realized`, no `verified:` present | Finding reported | n/a |
 | Non-terminal CAP with no `verified:` line | Capability not yet `shipped`/`realized` | No finding (verification not expected yet) | n/a |
 | Attempted self-authoring | Any code path that might write a `verified:` line | Never occurs — read-only by construction | n/a |
@@ -65,16 +65,16 @@ hand-maintained in a research file that goes stale between passes.
 ## Tasks & Acceptance
 
 **Execution:**
-- `feature` — extend the Story 21.9 source module to parse an optional `verified: <date> — <what was exercised, where>` line per capability in `SPEC.md`.
+- `feature` — extend the Story 21.9 source module to parse an optional `verified: <date> — <what was exercised, where>` line per capability in the initiative ticket.
 - `feature` — render the `verified:` line beside its capability when present.
 - `feature` — report a finding for a `shipped`/`realized` capability carrying no `verified:` line; stay silent when a current line is present.
 - `feature` — add unit tests covering: present line (rendered, silent), missing line on a terminal-status CAP (finding), missing line on a non-terminal CAP (no finding).
 
 **Acceptance Criteria:**
-- Given the Unifying Strategy's 2026-09-09 review asked for a "realized versus verified" column and nothing produces one, so a capability's evidence — if anyone ever looked — lives in prose no detector reads, when a CAP may carry `verified: <date> — <what was exercised, where>` on the capability itself in `SPEC.md`, then the check renders that line beside the capability.
+- Given the Unifying Strategy's 2026-09-09 review asked for a "realized versus verified" column and nothing produces one, so a capability's evidence — if anyone ever looked — lives in prose no detector reads, when a CAP may carry `verified: <date> — <what was exercised, where>` on the capability itself in the initiative ticket, then the check renders that line beside the capability.
 - The check reports a `shipped`/`realized` capability that carries none.
 - The check stays silent for a capability with a current line.
-- The check never authors one itself (read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than hand-maintained in a research file that goes stale between passes.
+- The check never authors one itself (read-only, NFR-1) — the column is produced mechanically from the initiative ticket rather than hand-maintained in a research file that goes stale between passes.
 
 ## Spec Change Log
 
@@ -89,7 +89,7 @@ hand-maintained in a research file that goes stale between passes.
   - `[medium]` `[patch]` `gather_verified_line` read-only test never asserted return value — extended test to assert WARN finding tuple.
   - `[medium]` `[patch]` No multi-CAP parse coverage — added `test_multi_cap_spec_parses_each_block_independently`.
   - `[medium]` `[patch]` Quoted YAML frontmatter status (`status: 'shipped'`) not stripped — added quote stripping in `_parse_spec_frontmatter_status` + test.
-  - `[medium]` `[defer]` Unreadable `SPEC.md` silently skipped — parent spec fail-open named finding is broader than DOCTOR-CAP-18; defer until caller-reach pass (21.9) defines fleet scan degrade shape.
+  - `[medium]` `[defer]` Unreadable the initiative ticket silently skipped — parent spec fail-open named finding is broader than DOCTOR-CAP-18; defer until caller-reach pass (21.9) defines fleet scan degrade shape.
   - `[low]` `[patch]` `UnicodeDecodeError` on non-UTF-8 spec not caught — broadened except clause alongside `OSError`.
   - `[low]` `[patch]` Module docstring contradicted partial `REGISTRY` registration — docstring corrected (21.10 registry, 21.11 dispatch).
   - `[low]` `[reject]` Empty triage/changelog at review start — filled by this pass; not a code defect.
@@ -101,14 +101,14 @@ hand-maintained in a research file that goes stale between passes.
   - `[false]` `[reject]` Duplicate board parsing is drift risk — intentional reuse of board regex constants; shared heading contract.
   - `[maybe-false]` `[defer]` `iterdir` PermissionError collapses whole fleet scan — `degrade_on_exception` on `gather()` covers; rare in CI.
   - `[maybe-false]` `[defer]` Alternate `## Capabilities` heading silently skips CAPs — known board.py contract; not introduced here.
-  - `[maybe-false]` `[defer]` Frontmatter fence without newline before closing `---` — fleet SPEC.md samples use standard fences; board parser not reused to limit scope.
+  - `[maybe-false]` `[defer]` Frontmatter fence without newline before closing `---` — fleet the initiative ticket samples use standard fences; board parser not reused to limit scope.
   - `[maybe-false]` `[defer]` `gather()`/`degrade_on_exception` path untested — thin wrapper; verified via `gather_verified_line` integration test.
 
 ## Auto Run Result
 
 Status: done
 
-**Summary:** Added `capability_effect.py` (DOCTOR-CAP-18): parses optional per-CAP `verified:` lines from fleet `SPEC.md` files, renders them mechanically via `CapabilityVerifiedRow.rendered`, and emits WARN findings when a `shipped`/`realized` Spec's CAP carries no `verified:` line. Read-only by construction. Registered `Source.CAPABILITY_EFFECT` in models, `REGISTRY`, schema, and independence map; `detectors`/`__main__` dispatch remains Story 21.11.
+**Summary:** Added `capability_effect.py` (DOCTOR-CAP-18): parses optional per-CAP `verified:` lines from fleet the initiative ticket files, renders them mechanically via `CapabilityVerifiedRow.rendered`, and emits WARN findings when a `shipped`/`realized` Spec's CAP carries no `verified:` line. Read-only by construction. Registered `Source.CAPABILITY_EFFECT` in models, `REGISTRY`, schema, and independence map; `detectors`/`__main__` dispatch remains Story 21.11.
 
 **Files changed:**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py` — new DOCTOR-CAP-18 module
@@ -127,8 +127,8 @@ Status: done
 
 **Residual risks:** No live-fleet integration test yet; unreadable spec paths still silent (deferred); operator-visible column awaits Story 21.11 wiring.
 
-## Criteria from v6 epics.md (Story 21.10)
+## Criteria (Story 21.10)
 
 **Type:** feature • **Effort:** S • **Deps:** S-21.9 • **FR/AD:** spec-capability-effect-check CAP-2 • batch § 2.3 C8 • steward Story 49.1 (the realized-versus-verified column)
 **Surface:** the same new source module, `tests/unit/`
-**Given** the Unifying Strategy's 2026-09-09 review asked for a "realized versus verified" column and nothing produces one, so a capability's evidence — if anyone ever looked — lives in prose no detector reads **When** a CAP may carry `verified: <date> — <what was exercised, where>` on the capability itself in `SPEC.md` **Then** the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and **never authors one itself** (read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than hand-maintained in a research file that goes stale between passes
+**Given** the Unifying Strategy's 2026-09-09 review asked for a "realized versus verified" column and nothing produces one, so a capability's evidence — if anyone ever looked — lives in prose no detector reads **When** a CAP may carry `verified: <date> — <what was exercised, where>` on the capability itself in the initiative ticket **Then** the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and **never authors one itself** (read-only, NFR-1) — the column is produced mechanically from the initiative ticket rather than hand-maintained in a research file that goes stale between passes

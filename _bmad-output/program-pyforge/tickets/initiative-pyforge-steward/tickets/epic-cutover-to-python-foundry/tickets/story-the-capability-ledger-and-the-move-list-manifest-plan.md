@@ -27,11 +27,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-44-1-the-capability-ledger-and-the-move-list-manifest.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 - Do not flip ledger key `44-1-the-capability-ledger-and-the-move-list-manifest` off `blocked` (operator confirmation required).
@@ -42,19 +42,18 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | `git ls-files` (rows, allowlisted trees included), `scripts/spec_surface_check.py`'s classification (owner only) and `scribe index move-list` extended with a `… | the manifest renders **Then** 100 % of the 24,858 tracked paths carry exactly one destination by ordered precedence, a… | 100 % of the 24,858 tracked paths carry exactly one destination by ordered precedence, a `source_sha` and the foundry epoch SHA; a path matched by two equal-precedence rules is row kind `ambiguous` a… | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the manifest is a machine-readable file with per-directory rollups at the spine's seeded location (`docs/foundry/manifest.*`, `[ASSUMPTION]`), rows carry `kind` (`file` | `secret` | `identity`), and… | n/a |
-| And-clause from epics.md | when the story lands | `steward cutover plan --regenerate` rebuilds it from scratch and `--append` folds in only the delta since the recorded `source_sha`; both preserve `moved` rows (idempotent over status) | n/a |
-| And-clause from epics.md | when the story lands | the capability ledger (`fnd:AD-2`, `fnd:CUTOVR-CAP-9`) has one row per capability with mode, state, dependencies and the four signals scored (Spec fidelity, coupling, open debt, irreplaceable state); the fi… | n/a |
+| And-clause from tickets.toml | when the story lands | the manifest is a machine-readable file with per-directory rollups at the spine's seeded location (`docs/foundry/manifest.*`, `[ASSUMPTION]`), rows carry `kind` (`file` | `secret` | `identity`), and… | n/a |
+| And-clause from tickets.toml | when the story lands | `steward cutover plan --regenerate` rebuilds it from scratch and `--append` folds in only the delta since the recorded `source_sha`; both preserve `moved` rows (idempotent over status) | n/a |
+| And-clause from tickets.toml | when the story lands | the capability ledger (`fnd:AD-2`, `fnd:CUTOVR-CAP-9`) has one row per capability with mode, state, dependencies and the four signals scored (Spec fidelity, coupling, open debt, irreplaceable state); the fi… | n/a |
 
 </intent-contract>
 
 ## Binding
 
 Parent Spec capability: `fnd:CUTOVR-CAP-2 (input)`.
-Surface: named on the story in epics.md
+Surface: named on the story in tickets.toml
 Ledger key: `44-1-the-capability-ledger-and-the-move-list-manifest`.
 Ledger status at mint (unchanged): `blocked`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-44-1-the-capability-ledger-and-the-move-list-manifest.md`.
 
 ## Epic excerpt
 
@@ -68,7 +67,7 @@ So that realization is decided per capability and no move story can route a path
 **And** `steward cutover plan --regenerate` rebuilds it from scratch and `--append` folds in only the delta since the recorded `source_sha`; both preserve `moved` rows (idempotent over status)
 **And** the capability ledger (`fnd:AD-2`, `fnd:CUTOVR-CAP-9`) has one row per capability with mode, state, dependencies and the four signals scored (Spec fidelity, coupling, open debt, irreplaceable state); the first-pass modes in `cutover.md` are presented to the operator row by row, never applied silently
 
-## Criteria from v6 epics.md (Story 44.1)
+## Criteria (Story 44.1)
 
 > **Retired 2026-11-10 — never dispatch.** Operator ruling of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`
 > § Realization log, the second addendum, ruling 3): the move-list manifest and mode `move` retire with
@@ -86,6 +85,6 @@ So that realization is decided per capability and no move story can route a path
 **And** `steward cutover plan --regenerate` rebuilds it from scratch and `--append` folds in only the delta since the recorded `source_sha`; both preserve `moved` rows (idempotent over status)
 **And** the capability ledger (`fnd:AD-2`, `fnd:CUTOVR-CAP-9`) has one row per capability with mode, state, dependencies and the four signals scored (Spec fidelity, coupling, open debt, irreplaceable state); the first-pass modes in `cutover.md` are presented to the operator row by row, never applied silently
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 2759, the archived Story 44.1's `**FR/AD:**` field: fnd:CAP-2 (input) • fnd:AD-1, fnd:AD-2, fnd:AD-15, fnd:AD-16 • red-team D-2 • prior art `pyforge.scribe.extras.move_list` (scribe 6.1)
+The entry covers `CUTOVR-CAP-2`.

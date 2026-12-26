@@ -39,4 +39,3 @@ Minted 2026-09-27 (evening) from the follow-up on the station Dream's (evening) 
 
 ## Notes
 
-- Converted from v6 `## Epic 59` (ledger key `epic-59`: done).

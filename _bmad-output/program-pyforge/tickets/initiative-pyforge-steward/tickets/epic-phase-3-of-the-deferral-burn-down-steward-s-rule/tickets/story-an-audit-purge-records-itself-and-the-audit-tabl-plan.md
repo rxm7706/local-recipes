@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -101,8 +100,7 @@ The rendered grants were applied to a real PostgreSQL 17 cluster: a table shaped
 - Follow-up review recommended: false
 - Residual risks: In-process ORM can still bypass DB grants until adopters apply the rendered SQL; purge recording uses the same DB alias as delete but `record_audit_entry` does not pass `using=`.
 
-## Criteria from v6 epics.md (Story 84.1)
+## Criteria (Story 84.1)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **Closes:** DW-9-3-3, DW-9-3-8 •
 **Surface:** src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/audit.py, dashboard/models.py (+ migration), the `steward deploy` grant rendering; steward tests
-**Spec:** `planning-artifacts/specs/spec-84-1-an-audit-purge-records-itself-and-the-audit-table-is-append-only-by-privilege.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

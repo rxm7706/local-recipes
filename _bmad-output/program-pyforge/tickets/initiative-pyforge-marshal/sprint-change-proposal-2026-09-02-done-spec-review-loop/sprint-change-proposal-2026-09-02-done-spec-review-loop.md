@@ -11,7 +11,7 @@ created: '2026-09-02'
 
 ## Why
 
-2026-09-02 `drain_to_zero` (cursor) re-ran `bmad-build-auto` on already-`done`
+2026-09-02 `drain_to_zero` (cursor) re-ran `bmad-agent-dev` on already-`done`
 specs. Steward 41.2 wrote 27 review commits while PR #1017 was DIRTY. Mason
 13.2 wrote 18 review commits and never opened a PR. `followup_review_recommended:
 false` was ignored. Ledger on `main` stayed `backlog`, so the fleet supervisor
@@ -25,7 +25,7 @@ kept launching.
 
 **v1 locks:**
 
-- Local `.claude/skills/bmad-build-auto/` is in scope. Vendored `bmad_loop` is not.
+- Local `.claude/skills/bmad-agent-dev/` is in scope. Vendored `bmad_loop` is not.
 - `done` + `followup_review_recommended: false` → HALT, no commit.
 - `done` + `true` → one follow-up, then force false.
 - 0-patch review → no commit.

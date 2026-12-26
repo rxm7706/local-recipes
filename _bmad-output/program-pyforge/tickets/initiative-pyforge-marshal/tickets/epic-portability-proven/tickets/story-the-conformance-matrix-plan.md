@@ -46,25 +46,10 @@ precedent on `render_policy_toml`/`write_policy_toml`. `cli/adapters.py::
 run_adapters_smoke` is the one caller that now supplies both: `harness.
 harness_version()` (an EXISTING `HarnessPort` method, never raises) and a
 UTC ISO-8601 timestamp from a new local `_now_utc()` helper (mirrors `cli/
-spin.py`'s/`cli/retire.py`'s own identically-named, un-injected helpers --
+loop_run.py`'s/`cli/retire.py`'s own identically-named, un-injected helpers --
 no `ClockPort` precedent exists for this file, and this story's own effort
 does not introduce one).
 
-`cli/adapters.py` gains the new standalone action `marshal adapters matrix
-<slug> [--stale-after-days N] [--format]`. `run_adapters_matrix` needs no
-loop home at all (unlike `sync`/`conform`/`probe`) -- it reads ONLY the two
-existing machine-scoped files (`adapter-probes.json`/`adapter-smoke.json`,
-via the EXISTING `_read_probe_state`/`_read_smoke_state` helpers verbatim)
-plus this repo's own root (`cli/config.py::repo_root`, the SAME helper
-`cli/deploy.py::run_promote` already uses to resolve `_bmad-output/
-projects/<slug>/planning-artifacts/...`, AD-11's own target-(c) real path,
-never the gitignored symlink) and this HOST's own hostname (`socket.
-gethostname()`). For the UNION of adapter names named in either file,
-`build_matrix_row` classifies each into a `MatrixRow`; `render_matrix_
-markdown` renders the accumulated set; `fs.write_text_atomic` writes it to
-`planning-artifacts/conformance/matrix/<hostname>.md` under the named
-project's own tracked planning artifacts -- the ONLY place this package
-writes a portability claim (AD-37's F-7 amendment).
 
 ## Boundaries & Constraints
 
@@ -88,11 +73,6 @@ writes a portability claim (AD-37's F-7 amendment).
   fact (the two already-read records, `now`, `stale_after_days`, `hostname`,
   `generated_at`) is gathered at the `cli/adapters.py` boundary and passed
   in.
-- **The matrix is written to the TRACKED, per-host path
-  `_bmad-output/projects/<slug>/planning-artifacts/conformance/matrix/
-  <hostname>.md`** (AD-37's F-7 amendment, AD-11 target (c), the real path,
-  never the gitignored `_bmad-output/planning-artifacts/` symlink) -- the
-  ONLY place this package ever writes a portability claim.
 - **`run_adapters_matrix` reuses `_read_probe_state`/`_read_smoke_state`
   verbatim** (S-6.4/S-6.5's own established "absent/unreadable/malformed all
   degrade to an empty collection, malformed registers a WARN" convention) --
@@ -149,7 +129,7 @@ writes a portability claim (AD-37's F-7 amendment).
   socket`; `from datetime import datetime, timezone`; `from .config import
   repo_root` (extends the existing `from .config import
   _suppress_downstream_pipe_close` import). New `_now_utc() -> datetime`
-  helper (mirrors `cli/spin.py`/`cli/retire.py`'s own identical helpers).
+  helper (mirrors `cli/loop_run.py`/`cli/retire.py`'s own identical helpers).
   New constant `_MATRIX_STALE_AFTER_DAYS_DEFAULT = 30`. New
   `add_adapters_subparser` nested action `matrix` (`marshal adapters matrix
   <slug> [--stale-after-days N] [--format]`). New `_render_text_matrix(data,
@@ -201,11 +181,7 @@ writes a portability claim (AD-37's F-7 amendment).
   accumulates ALREADY-WRITTEN machine-scoped observations (S-6.4/S-6.5's own
   raw facts) into a tracked artifact -- it never touches a loop home at all,
   the same "machine-and-adapter fact, independent of any one project" shape
-  `adapters smoke` already established for its own no-slug design. The one
-  difference from `smoke`: the WRITE target (a tracked artifact under a
-  named project's own `planning-artifacts/`) genuinely needs a project slug
-  to resolve, so `matrix` keeps the `sync`/`conform`/`probe` positional-slug
-  shape rather than `smoke`'s slug-free one.
+  `adapters smoke` already established for its own no-slug design.
 - **Why staleness is data, never a finding.** AD-31's "the context lives in
   the code, never in a second argument" already governs this codebase's
   every other status/severity split. A stale-but-still-`pass` row is not a
@@ -273,7 +249,7 @@ Dispatched with the diff file path only, no shared context. Two findings landed 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.6)
+## Criteria (Story 6.6)
 
 As the operator,
 I want one dated artifact recording per-adapter conformance,
@@ -284,14 +260,7 @@ So that there is exactly one place Marshal makes a portability claim.
 
 **Acceptance Criteria:**
 
-**Given** accumulated probe and smoke results
-**When** the matrix is written
-**Then** it holds one row per adapter: status, adapter version, harness version, date, and the failing stage where applicable
-**And** status distinguishes **`not-attempted` (no claim made) from `unavailable` (attempted, host lacks it) from `fail` from `pass`** (AD-31)
-**And** **SM-6 counts only `pass`** — the metric is not gameable by uninstalled adapters
-**And** rows older than a configured age are marked stale
-**And** it lives at the **tracked, per-host** path `planning-artifacts/conformance/matrix/<hostname>.md` — reviewable in a PR and present in every clone — and is the **only** place Marshal makes a portability claim (AD-37 as amended 2026-07-30; FR-45's "tracked", NFR-8 and the architecture's Operational envelope all required this, and the machine-scoped reading contradicted all three for the one artifact SM-6 measures)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-74` (FR-45). Restored: `MARSHL-REQ-74` from `archive-v6/epics.md` line 1776 (Story 6.6's `**FR/AD:**` line: `FR-45`).
+The entry covers `MARSHL-REQ-74` (FR-45).

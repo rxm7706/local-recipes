@@ -73,7 +73,7 @@ Status: done
 
 **Verification:** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` → 5312 passed, 10 deselected. `pyforge-marshal-test-slow -k test_local_recipes` → fails (21 actions; K-02 deferred).
 
-## Criteria from v6 epics.md (Story 12.2)
+## Criteria (Story 12.2)
 
 As the Genesis maintainer,
 I want the source repo to be the regression test for the model manifest,

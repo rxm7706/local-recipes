@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 159.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-152", "STEWRD-CAP-165", "STEWRD-CAP-187", "STEWRD-CAP-188"
 after = []
 hitl = false
 risk = "low"
-v6_key = "159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it"
+ledger_key = "159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-151", "STEWRD-CAP-175", "STEWRD-CAP-187", 
 after = ["159.1"]
 hitl = false
 risk = "low"
-v6_key = "159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix"
+ledger_key = "159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-188", "STEWRD-REQ-61"]
 after = ["159.2"]
 hitl = false
 risk = "low"
-v6_key = "159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version"
+ledger_key = "159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-187", "STEWRD-CAP-188", "STEWRD-REQ-56", "STEWRD-REQ-60", 
 after = ["159.2", "159.3"]
 hitl = false
 risk = "low"
-v6_key = "159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire"
+ledger_key = "159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-151", "STEWRD-CAP-167", "STEWRD-CAP-189", "STEWRD-REQ-62"]
 after = ["159.4"]
 hitl = false
 risk = "low"
-v6_key = "159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-and-a-parity-check-and-an-edge-list-hold-it"
+ledger_key = "159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-and-a-parity-check-and-an-edge-list-hold-it"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["STEWRD-CAP-187", "STEWRD-REQ-60"]
 after = ["159.5"]
 hitl = false
 risk = "low"
-v6_key = "159-6-the-rollback-window-closes-and-the-factory-environment-composes-no-task-feature"
+ledger_key = "159-6-the-rollback-window-closes-and-the-factory-environment-composes-no-task-feature"

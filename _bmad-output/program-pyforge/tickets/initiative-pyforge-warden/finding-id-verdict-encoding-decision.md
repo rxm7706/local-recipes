@@ -14,7 +14,7 @@ evidence_env: 'N/A -- no external tool to probe. Every recommendation is grounde
 
 This is the tracked output of the **Story 6.10 spike**. It resolves the four
 open design questions Story 6.1's own scope list depends on but does not
-itself answer (epics.md's Story 6.1 AC): the `license:`/`currency:`
+itself answer (tickets.toml's Story 6.1 AC): the `license:`/`currency:`
 finding-ID grammars, the typed verdict encoding policy/waiver/baseline
 tables key on, the suppression rung-discriminator shape (baseline vs
 waiver, echoed in the JSON contract for the first time — today's
@@ -203,7 +203,7 @@ conda package name, so this token is structurally uncollidable with any
 real component subject. Both shapes still fold into the same `X@Y` tail
 the regex expects (e.g. `currency:eol:!python-runtime@3.8.18`). This
 sentinel is distinct from the report *section's* Python-runtime currency
-field name, `runtime_python` (underscore, per epics.md's Story 6.3 AC
+field name, `runtime_python` (underscore, per tickets.toml's Story 6.3 AC
 text, "runtime_python currency is a first-class field") — the two live at
 different levels (a finding-id token vs. a report-section field name) and
 must not be conflated.
@@ -241,7 +241,7 @@ already uses "verdict" for a heavily-loaded, meta-test-guarded concept: the
 composed 7-rung `Status` lattice, sole-owned by `verdict.py` and enforced by
 `tests/meta/test_verdict_sole_ownership.py`. `LicenseVerdict`/
 `CurrencyVerdict` name a *different*, narrower thing — a per-component,
-per-axis classification (epics.md's own vocabulary: "an honest SPDX license
+per-axis classification (tickets.toml's own vocabulary: "an honest SPDX license
 verdict," "tiered, age-honest currency verdicts") that feeds INTO the
 composed verdict via `verdict.py`'s rung composition, not a second verdict
 lattice. The name is FR32/FR34's own term, kept for traceability, but a
@@ -301,7 +301,7 @@ section below for the reasoning): they will mirror `vuln_severity_policy`'s
 shape — an `@property` (not a callable method — verified this session at
 `config.py:245–263`), returning `dict[LicenseVerdict, Status]`/
 `dict[CurrencyVerdict, Status]` — but `config.py` is not in Story 6.1's
-literal coordinated-update-set (epics.md:460), and the precedent itself
+literal coordinated-update-set (tickets.toml:460), and the precedent itself
 (`interfaces.py`'s own module docstring, `interfaces.py:13` — re-verified
 this session; the quote is NOT in `config.py`, an earlier draft misattributed
 it: "the policy stage module (`config.py`'s `EffectiveConfig`/...)") shows
@@ -310,7 +310,7 @@ historically a later, axis-specific story's job, not the schema-amendment
 story's. 6.1 defines the two new enum *types* (needed for
 `report-schema.json`'s `license`/`currency` sub-object `verdict` enums);
 6.2/6.3 add the config properties that consume them, exactly as FR33/FR35
-and epics.md's Story 6.2/6.3 ACs already say ("the flags parse into the
+and tickets.toml's Story 6.2/6.3 ACs already say ("the flags parse into the
 FR30 ConfigLoader tables and `config.py` flips the ... axis's `gating`
 bool").
 
@@ -404,7 +404,7 @@ Re-verified this session: `interfaces.py:375–388` shows the analogous
 inside `DefaultPolicy.evaluate`'s per-component loop**
 (`interfaces.py:350–424`) — it runs regardless of any axis-gating
 configuration, for every component, every scan. Story 6.5's charter
-(epics.md's Story 6.5 AC, "Two-mode policy integration") is specifically
+(tickets.toml's Story 6.5 AC, "Two-mode policy integration") is specifically
 the warn↔policy-violation/indeterminate **escalation mapping** for
 **gated** axes — a different, later concern operating on already-derived
 verdicts. The correct owner for the "uncovered" finding itself is
@@ -478,7 +478,7 @@ and `tests/unit/test_vuln.py`. Read individually this session:
 (`vuln_matchable` formula), `:415–478` (`_fold_bare`), `:24` (`from
 dataclasses import dataclass, replace`). `interfaces.py:350–424`
 (`DefaultPolicy.evaluate`'s per-component loop), `:375–388`
-(`hygiene_covered` block). epics.md's Story 6.5 AC (the escalation-mapping
+(`hygiene_covered` block). tickets.toml's Story 6.5 AC (the escalation-mapping
 charter). **Owner:** Story 6.1 (`inventory.py` — the two new `Component`
 fields + their `_merge_group`/`_fold_bare` rules, the "exact-N `Component`"
 meta-test widening, `extract/_identity.py`/`extract/pyproject.py`'s
@@ -513,14 +513,12 @@ draft used `source`, which collides with two other, semantically different
 uses of the same key name in the same document: `VulnData.source`
 (`report-schema.json:87`, re-verified this session — a free-text, nullable
 data-provenance string) and the section-level `{source, snapshot_at,
-max_age_ok}` provenance shape epics.md:460 assigns to the new `license`/
-`currency` report *sections* (a different level entirely — per-section
-feed provenance, not a per-suppression discriminator). Reusing `source` for
+max_age_ok}` provenance shape tickets.toml:460 assigns to the new `license`/
+`currency` report *sections* (a different level entirely — per-section feed
+provenance, not a per-suppression discriminator). Reusing `source` for
 `SuppressedFinding`'s closed 2-value categorical field would create three
 unrelated meanings for one key name in the same document — exactly the
-ambiguity the `id`→`finding_id` rename above exists to avoid. Renamed to
-**`origin`** everywhere: the schema draft, worked examples, prose, and the
-hand-off section below all use `origin`, not `source`.
+ambiguity the `id`→`finding_id` rename above exists to avoid.
 
 **Why `authorized_by`/`expires_at` are nullable here while `WaiverNotice`
 requires both.** `WaiverEntry` (`waiver.py:111–122`) declares
@@ -833,7 +831,7 @@ re-verified this session). **Story 6.8** wires the baseline half
 exist until 6.8 lands.
 
 **This is a recommended, common-sense minor scope extension of Story 6.1's
-AC, not something the AC's literal file list pre-approves.** epics.md:460's
+AC, not something the AC's literal file list pre-approves.** tickets.toml:460's
 "exactly" coordinated-update-set text names `report-schema.json` ·
 `models.py` · `report.py` · the exact-N `Component` test · fixtures — it
 does not name `cli.py`. Widening `waiver.py`'s local `_FINDING_ID_FAMILIES`
@@ -898,7 +896,7 @@ mistake).
 ## How Story 6.1 applies this (coordinated-update-set hand-off)
 
 Maps each pinned decision above to the exact file Story 6.1 lands it in,
-per epics.md:460's coordinated-update-set text ("exactly:
+per tickets.toml:460's coordinated-update-set text ("exactly:
 `report-schema.json` · `models.py` (+ `to_json_dict` render + sort keys) ·
 `report.py` runtime self-validation + `_REPORT_AXES` · the exact-13
 `Component` test ... · fixtures").
@@ -928,7 +926,7 @@ per epics.md:460's coordinated-update-set text ("exactly:
    array property (§ 5.2).
 3. **`report.py`** — widen `_REPORT_AXES` (`report.py:148`) to include
    `"license"`/`"currency"` — this record's earlier drafts wrongly assumed
-   `_REPORT_AXES` was unchanged; epics.md:460 (re-verified this session)
+   `_REPORT_AXES` was unchanged; tickets.toml:460 (re-verified this session)
    literally lists "`report.py` runtime self-validation **+
    `_REPORT_AXES`**" as in-scope. **Also build the "fails loud on a
    coverage claim for an unregistered axis" check** — re-verified this
@@ -948,7 +946,7 @@ per epics.md:460's coordinated-update-set text ("exactly:
    the line immediately above it, not the validator call itself).
    `REPORT_SCHEMA_VERSION`/`TOOL_NAME`/`_REPORT_AXES`/`_packaged_schema()`
    (the loader, not the validator) live at `report.py:143–156`.
-4. **`inventory.py`** — not literally named in epics.md:460's file list,
+4. **`inventory.py`** — not literally named in tickets.toml:460's file list,
    but unavoidably touched: add `license_covered`/`currency_covered` to
    `Component` (`inventory.py:69–91`), their AND rules in `_merge_group`
    (`inventory.py:349–371`, via the full-constructor call — omission here
@@ -987,7 +985,7 @@ per epics.md:460's coordinated-update-set text ("exactly:
 
 - **`EffectiveConfig.license_policy`/`.currency_policy` land outside
   Story 6.1's literal coordinated-update-set** — a deliberate scope
-  clarification (§ 3), not a gap: `config.py` is not in epics.md:460's
+  clarification (§ 3), not a gap: `config.py` is not in tickets.toml:460's
   file list, and the shipped precedent (`vuln_severity_policy` arriving in
   a later story than the schema that defines `SeverityTier`) supports
   deferring these two properties to Story 6.2/6.3.
@@ -1023,7 +1021,7 @@ per epics.md:460's coordinated-update-set text ("exactly:
   — only once actually committed would the same finding later appear via
   `SuppressedFinding{origin: "waiver"}` in a *subsequent* run. `origin`'s
   closed 2-value set (`baseline`/`waiver`) is correct as scoped by
-  epics.md's/architecture.md's literal "baseline vs waiver echo" text;
+  tickets.toml's/architecture.md's literal "baseline vs waiver echo" text;
   `--bypass` is never named as a third suppression source in any FR/AC
   this spike is chartered against. **State this plainly for a JSON
   consumer:** `suppressions[]` echoes waiver-file/baseline-file-driven
@@ -1047,7 +1045,7 @@ per epics.md:460's coordinated-update-set text ("exactly:
 - **Cross-story sequencing risk.** This record pins shapes for Story 6.1
   to implement mechanically; if 6.2/6.3's actual producer code discovers a
   shape here doesn't fit cleanly (e.g. a real-world SPDX expression this
-  record didn't anticipate), the fix is a `bmad-correct-course` against
+  record didn't anticipate), the fix is a `bmad-agent-po` against
   this record and/or the schema — not silent producer-side improvisation,
   per this spike's own "no convention invented when a directly analogous
   shipped pattern exists" boundary.
@@ -1061,7 +1059,7 @@ shape + schema placement, and the Gap-B merge/fold table for the two new
 It explicitly **does NOT gate** Stories 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8,
 or 6.9 directly — each of those is gated *transitively*, through 6.1's own
 HARD dependency on this record being DONE before 6.1 itself may start
-(epics.md's Story 6.1 AC: "6.1 itself is HARD-gated on story 6.10's
+(tickets.toml's Story 6.1 AC: "6.1 itself is HARD-gated on story 6.10's
 decision record being DONE"), and then through 6.1's own status as "no
 other 6.x producer story may start before 6.1 is DONE." This mirrors the
 Story 1.4 precedent's explicit "gates 1.5+2.4, not 1.3" disposition line —

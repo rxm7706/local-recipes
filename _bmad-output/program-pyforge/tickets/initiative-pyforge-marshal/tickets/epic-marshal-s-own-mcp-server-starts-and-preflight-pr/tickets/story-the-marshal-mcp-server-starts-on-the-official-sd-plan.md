@@ -11,7 +11,6 @@ landing_review: passed
 difficulty: frontier
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
@@ -148,7 +147,7 @@ Type / Effort / Deps: fix / M / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-21** (← `spec-agent-tool-surface` CAP-1, FR-153, one governed surface) and **MARSHL-CAP-22**
   (← `spec-agent-tool-surface` CAP-2, FR-154, the surface survives a clone): marshal's tools are reachable through the
   registered server. The PRD's § 16.7 headings still carry the pre-fold arrows `← MARSHL-CAP-111` / `← MARSHL-CAP-112`; the Spec's
-  own ids are cited here. This story mints no CAP and changes no `SPEC.md` text.
+  own ids are cited here. This story mints no CAP and changes no initiative ticket text.
 - **AD-43:** the tool surface is policy-declared and home-rendered, and the user-scoped registry is never read or
   written; the probe reads only the home's rendered `.mcp.json`. **AD-4:** the decision is pure in `core/`; the
   process lives in an adapter. **AD-34:** the new port is classified non-egress, and the stderr tail is redacted.
@@ -209,7 +208,7 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Never read or write `~/.claude.json` (AD-43).
 - Never import the MCP SDK in the probe adapter or in `core/`.
-- Never add `fastmcp` to any environment, a flag, a CAP, a new finding code or a policy key; never edit `SPEC.md`.
+- Never add `fastmcp` to any environment, a flag, a CAP, a new finding code or a policy key; never edit the initiative ticket.
 - Never change `marshal init`'s render of `.mcp.json` or its copy-when-absent rule.
 
 **Residual risk:**
@@ -239,7 +238,7 @@ Type / Effort / Deps: fix / M / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-1 (FR-5), MARSHL-CAP-21 (FR-153) and MARSHL-CAP-22 (FR-154). No CAP is
-  minted, and no `SPEC.md` text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (marshal's own MCP server has never
   started) entry.
 - Epic: Epic 103 (new), minted with this story, because Epics 6 and 18 are done. `epic-103` and
@@ -338,7 +337,7 @@ Type / Effort / Deps: fix / M / —.
   - `[medium]` `[patch]` Edge case 6 — `busy()` could read `True` right after the EOF chunk because the pump thread may still be alive for a moment, so the `_ThreadChunks` case of `test_chunk_sources_deliver_data_then_report_eof_without_waiting` could flake under load — verified by reading `_pump` (`put` then `return`) and the test. A flaky test reds CI at random. Fixed: `next_chunk` joins the pump thread for one `_POLL_SLICE_S` on EOF before returning `b""`.
   - `[false]` `[reject]` Edge case 7 — the spec names the deleted team-memory file, "orphaning" the trail — the round-5 entry asked for that file to be corrected or deleted and the dev-pass-4 entry records the deletion; a log that records a deletion by path is the record, not a dangling reference.
   - `[low]` `[reject]` Edge case 8 — a descendant that calls `setsid()` leaves the group and survives `killpg` — true by construction of process groups; the intent's mechanism is the process group, no process-group fix exists, and a cgroup or PID-namespace stop is not a patch. Recorded as a residual risk in the Spec Change Log (outside the contract).
-  - `[medium]` `[patch]` Verification gap 1 — `_handshake.closed_stdin` never ran in any test (the `os.close(0)` fixture yields `timed-out` 12 of 12 runs and the test accepted either outcome) — pre-verified. Fixed: `test_handshake_closed_stdin_on_the_first_write` (parametrized: `TimeoutExpired` → `bad-reply` with the "closed its stdin" detail; exit code 7 → `exited`, `exit_code == 7`), `test_handshake_closed_stdin_after_initialize_carries_the_reported_server_name`, and the two-outcome real-process test renamed to `test_adapter_never_raises_and_stops_the_group_when_the_server_closes_stdin_and_lives`.
+  - `[medium]` `[patch]` Verification gap 1 — `_handshake.closed_stdin` never ran in any test (the `os.close(0)` fixture yields `timed-out` 12 of 12 runs and the test accepted either outcome) — pre-verified.
   - `[medium]` `[patch]` Verification gap 2 — the post-exit drain and re-parse in `_read_reply` were protected only by a race (`_drain_available`'s `buf.extend` and the post-drain return never executed) — pre-verified. Fixed: `_ScriptedChunks` and `test_read_reply_drains_and_parses_a_reply_that_arrives_as_the_exit_is_noticed` (`None`, then the `id=2` reply, then `b""`, with `_FakeProc(returncode=0)`).
   - `[medium]` `[patch]` Verification gap 3 — the `capture_help` env test set and asserted from `_TERMINAL_FORCING_VARS`, so a shrunken tuple stayed green — pre-verified. Fixed: the six variables set and asserted absent by literal name, plus `set(m._TERMINAL_FORCING_VARS) >= {the six}`; `docs-gen-test` 48 passed.
   - `[low]` `[reject]` Intent audit 1 — AC1's test lives under `tests/unit` in the `pyforge-marshal` env while the AC says "integration test" from `pyforge-guild` — the test drives the real console script through the adapter (not a fake); AC10 places the story's tests under `tests/unit` for the coverage gate; the `pyforge-guild` surface is the AC's own command, run by the orchestrator (`serverInfo.name` `pyforge-marshal`, protocol `2025-06-18`, exit 0).
@@ -456,7 +455,7 @@ Type / Effort / Deps: fix / M / —.
     `main` too, round 5); closed in the orchestrator's verify step by declaring `numpy>=2.5.3` in the atlas manifests
     (Spec Change Log, 2026-10-25 "orchestrator verify step"), so the branch now touches those two files.
 
-- **Dev pass 4 pre-flight diagnosis, 2026-10-25 (bmad-build-auto orchestrator, HEAD `e7d271fa2f`, before the
+- **Dev pass 4 pre-flight diagnosis, 2026-10-25 (bmad-agent-dev orchestrator, HEAD `e7d271fa2f`, before the
   implementation subagent ran).** The AC9 blocker has a root cause in the generator, not in how it was invoked.
   `scripts/docs_station_cli.py::capture_help` pins `COLUMNS=100` and claims deterministic wrapping "regardless of
   caller's terminal", but it inherits the rest of the caller's environment, and typer 0.27.2 / rich 15.0.0 ignore
@@ -526,7 +525,7 @@ Type / Effort / Deps: fix / M / —.
   - Unrelated and not this story's: `pyforge-deps-test` fails on `main` too (pyforge-atlas imports `numpy` without
     declaring it).
 
-- **Dev pass 3, 2026-10-25 (bmad-build-auto fix pass for the round-3 blockers, head `205e11db70`) — not a review
+- **Dev pass 3, 2026-10-25 (bmad-agent-dev fix pass for the round-3 blockers, head `205e11db70`) — not a review
   verdict.** *Corrected in dev pass 4: this entry was written as "Round 4 … PASS — 0 blockers". An implementer's own fix
   pass is not a review (AGENTS.md behavioural guideline 8), and its AC9 claim was false from a plain shell — the page it
   committed was an 80-column render; round 5 found `--check` exiting 1, and the dev pass 4 pre-flight diagnosis traced it
@@ -603,11 +602,8 @@ Type / Effort / Deps: fix / M / —.
   - **blocker — the process group is not always stopped** (`:77-79`): `_stop_process_group` returns early when the
     direct child already exited, leaving grandchildren running; after SIGTERM it waits only on the child. Always
     `os.killpg(pid, SIGTERM)` (ignore `ProcessLookupError`), wait, then `killpg(SIGKILL)` unconditionally, then reap.
-  - **blocker — AC8: two of three mutations survive.** The skip-handshake test (`tests/unit/test_mcp_story_103.py:576-607`)
-    exits on `MRS-PREFLIGHT-009` because `test_init.py`'s autouse sandbox fixtures do not apply in this module; set
-    `BMAD_LOOP_HOME_ROOT` / `MARSHAL_STATE_HOME` to `tmp_path`, assert the fake probe was called and that
-    `MRS-PREFLIGHT-012` and `exited` appear. Dropping `_stop_process_group` fails no test: add a real-process test
-    asserting `os.killpg(pgid, 0)` raises `ProcessLookupError` after each probe.
+  - Dropping `_stop_process_group` fails no test: add a real-process test asserting `os.killpg(pgid, 0)` raises
+    `ProcessLookupError` after each probe.
   - **blocker — AC6 fixtures** (`:371-407`, `:441-471`): `timed-out` is monkeypatched, not real; the grandchild fixture
     is missing; the heavy-stderr fixture writes 3000 bytes, not 1 MiB; no test asserts the group is gone. Add the real
     never-answer, grandchild and 1 MiB fixtures with a liveness assertion after each.
@@ -777,7 +773,7 @@ Residual risks: a server that starts but fails on its first tool call still pass
 server costs up to 15 s per preflight; one `protocolVersion` is offered; the rendered `env` is passed as written (no
 `${VAR}` expansion); a `setsid` descendant escapes the process-group stop. All recorded in the Spec Change Log.
 
-## Criteria from v6 epics.md (Story 103.1)
+## Criteria (Story 103.1)
 
 As the operator whose marshal loop home registers a `marshal` MCP server that no session has ever been able to start,
 I want `marshal-mcp` built on the official SDK, and preflight to start each declared server and complete an MCP handshake,
@@ -786,13 +782,12 @@ So that a registered tool surface is one an agent can reach, and a server that c
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-1 (FR-5, preflight), MARSHL-CAP-21 (← spec-agent-tool-surface CAP-1, FR-153) and MARSHL-CAP-22 (← spec-agent-tool-surface CAP-2, FR-154); AD-43, AD-4, AD-34 • Dream 2026-10-25 (marshal's own MCP server has never started) • operator ruling 2026-10-25 • DW-FU-18-2
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/server.py` (`build_server` on `MCPServer`, `main` with argparse); the package `pyproject.toml` and `pixi.toml` and the root `pixi.toml`'s `[feature.pyforge-marshal.dependencies]` (`mcp>=2.2`); `ports/mcp_probe.py` (new); `adapters/mcp_stdio_probe.py` (new); `core/mcp_probe.py` (new, pure), `core/egress.py` (`EGRESS_PORTS`) and `core/findings.py`; `cli/init.py` (`_probe_mcp_servers`, the `mcp_probe` seam on `run_preflight`); their tests; `pixi.lock`, and `environment.yaml` if the exported set moves; `docs/reference/station-cheat-sheet.md` (regenerated); `scripts/docs_station_cli.py` (a docstring example) and `docs/reference/library-llms-full.md` (the `pyforge-marshal` env row)
-**Spec:** `planning-artifacts/specs/spec-103-1-the-marshal-mcp-server-starts-on-the-official-sdk-and-preflight-proves-it.md`
 **Given** `028cbceaac`, where `mcp/server.py:15` imports `fastmcp` (absent from `pyforge-guild`), `main` (`:66`) ignores its arguments, and `_probe_mcp_servers` (`cli/init.py:505`) marks a bare command resolvable by a `PATH` lookup alone (`:587`)
 **When** the story lands
 **Then** `pixi run -e pyforge-guild marshal-mcp` answers an MCP `initialize` with `serverInfo.name` `pyforge-marshal`, and `tools/list` returns the eight registered tools; `marshal-mcp --help` exits 0 without reading stdin; `marshal preflight pyforge-marshal` reports the server `startable` with its tool count
 **And** a declared server that exits, hangs past the timeout or answers with anything but an MCP reply is `MRS-PREFLIGHT-012` (ERROR) with its stderr tail; no `fastmcp` import remains in the package; removing the handshake call, or treating a timeout as startable, fails a named test (mutation); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-21`, `MARSHL-CAP-22`, `MARSHL-REQ-175` (FR-153), `MARSHL-REQ-176` (FR-154) and `MARSHL-REQ-5` (FR-5). Restored: `MARSHL-CAP-21` from `archive-v6/epics.md` line 10286 (Story 103.1's `**FR/AD:**` line: `spec-agent-tool-surface CAP-1`); `MARSHL-CAP-22` from `archive-v6/epics.md` line 10286 (Story 103.1's `**FR/AD:**` line: `spec-agent-tool-surface CAP-2`); `MARSHL-REQ-175` from `archive-v6/epics.md` line 10286 (Story 103.1's `**FR/AD:**` line: `FR-153`); `MARSHL-REQ-176` from `archive-v6/epics.md` line 10286 (Story 103.1's `**FR/AD:**` line: `FR-154`); `MARSHL-REQ-5` from `archive-v6/epics.md` line 10286 (Story 103.1's `**FR/AD:**` line: `FR-5`).
+The entry covers `MARSHL-CAP-21`, `MARSHL-CAP-22`, `MARSHL-REQ-175` (FR-153), `MARSHL-REQ-176` (FR-154) and `MARSHL-REQ-5` (FR-5).

@@ -26,7 +26,6 @@ context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -144,7 +143,7 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-182
 ## Planned deferral (written at build)
 
 Two of the three deferrals below are rows the cutover-readiness plan already reserves; Steward's closer story
-(Story 122.5) writes those to `planning-artifacts/deferred-work-ledger.md`, and this story asks for no second row
+(Story 122.5) writes those to `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, and this story asks for no second row
 for either. The third is new at build. Station deferred-work rows are written at build, never at mint, and none
 goes into this spec's `deferred:` frontmatter before its ledger twin exists (`deferred-work-check` refuses one).
 
@@ -230,7 +229,7 @@ orchestrator records it there as `baseline_revision`.
 
 No acceptance command was changed in this round: the reviewer named none as wrong.
 
-## Criteria from v6 epics.md (Story 123.2)
+## Criteria (Story 123.2)
 
 As someone moving steward to another tree,
 I want the packages directory and this checkout's repository identity named in one module, `root_layout.py`, and every verdict another station owns read through that station's command,
@@ -239,13 +238,12 @@ So that a move changes one module, and a test reds when a second module hard-cod
 **Type:** feature • **Effort:** M • **Deps:** S-121.2, S-123.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-182 / FR-56 (works with spec-pyforge-core:CORE-CAP-13) • no AD moves
 **Flag:** none (`type: feature`, `flag-exempt: detector-or-gate`: STEWRD-CAP-182 is the gate; the refactor changes no value on A)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/root_layout.py` (new), `src/shared/packages/pyforge-steward/src/pyforge/steward/corridor.py, measures.py, catalog.py, preflight_ci.py, upgrade.py, workspace.py, ci.py, bootstrap.py, marketplace_pages.py and sync.py`, `src/shared/packages/pyforge-steward/tests/meta/test_portability.py` (new), `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py`
-**Spec:** `planning-artifacts/specs/spec-123-2-one-steward-module-names-this-root-s-layout-and-repository-and-prove-landed-reads-doctor-through-its-command.md`
 **Given** five modules hold the literal `src/shared/packages`, four hold the repository slug, URL or owner, one restates the flag-tree path pyforge.core names, and upgrade.py imports `pyforge.doctor` modules for prove-landed
 **When** the values move to `root_layout.py` (assignments only), the flag-tree path imports `pyforge.core.cutover_root.LOCAL_DEV_RELATIVE`, `sync.py` gains the public name the host's import needs, `run_bmad_drift_integrity` always runs `bmad-drift-check` through the existing command runner, and `test_portability.py` scans the package source
 **Then** the portability test exits 0 and fires on a planted path constant, slug, cross-station import and stale exception; no path constant or slug is left outside `root_layout.py`; no `from pyforge.<another station>` import is left anywhere in steward's source; the values are unchanged; prove-landed keeps its verdict
 **And** no new subprocess call site and no builtin-rooted exception; `src/platform` is not touched; the coverage floor, the package half, the live-tree half and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-55` (FR-56). Restored on the evidence of `archive-v6/epics.md` line 9592, the archived Story 123.2's `**FR/AD:**` field: spec-pyforge-steward CAP-182 / FR-56 (works with spec-pyforge-core:CAP-13) • no AD moves
+The entry covers `STEWRD-REQ-55` (FR-56).

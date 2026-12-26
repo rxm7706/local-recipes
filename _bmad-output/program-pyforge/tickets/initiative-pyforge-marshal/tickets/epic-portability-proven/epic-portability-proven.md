@@ -26,5 +26,4 @@ Goal: the operator can run the method on an agent other than the default, and ho
 
 ## Notes
 
-- Converted from v6 `## Epic 6` (ledger key `epic-6`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 1 in the initiative's `tickets.toml`, so the breakdown puts it after that Epic; the epic-level `after` lines record the waits that its Stories' `after` already named; Story 6.5's wait on Story 2.1 stays as a note on its entry, closing the loop of Epics 2, 3 and 6 as ruling (dr) closes a loop of two.

@@ -5,12 +5,12 @@ ticket: 6
 created: "2026-08-28"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md"
+recovery_source: "tickets.toml"
 recovery_date: "2026-09-18"
 ---
 
-<!-- MINTED 2026-09-18 from epics.md Intent + ACs (Story 8.6). No Tier-3 draft was
-     present under planning-artifacts/specs/ as spec-<ledger-key>.md. -->
+<!-- MINTED 2026-09-18 from tickets.toml Intent + ACs (Story 8.6). No Tier-3 draft was
+     present under _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/ as spec-<ledger-key>.md. -->
 
 ## Intent
 
@@ -49,7 +49,7 @@ a block-ending sibling — even one whose own key is a recognized field of the s
 
 ## Delivery Record
 
-From `epics.md` Outcome (2026-08-28). Both fixes landed together. Adversarial review found
+From `tickets.toml` Outcome (2026-08-28). Both fixes landed together. Adversarial review found
 no HIGH/MEDIUM defects; `already_minted` is populated before validation; empty `to_write`
 short-circuits before race-check/write/baseline-restamp. Fleet-wide `--fix` (clean, no
 concurrent agents): doctor +72, herald +12, marshal +196, mason +21, steward +72;
@@ -68,18 +68,18 @@ resolved here.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `27e7f340f6` (2026-08-28, "fix(doctor 8.6): DW-FU-8-4 closes -- fleet-wide deferred-work promotion unblocked"). Ledger row `8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-deferred-work-visibility/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `scripts/.deferred-work-baseline.json`, `scripts/deferred_work_promote.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_deferred_work.py` (+1 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `27e7f340f6` (2026-08-28, "fix(doctor 8.6):
+DW-FU-8-4 closes -- fleet-wide deferred-work promotion unblocked"). Ledger row
+`8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced: done`. **Verification:** the
+station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.6)
+## Criteria (Story 8.6)
 
 **Type:** bug • **Effort:** M • **Deps:** S-8.4, S-8.5 • **FR/AD:** FR-15 (spec-deferred-work-visibility, DOCTOR-CAP-46)
 **Surface:** `scripts/deferred_work_promote.py` (`_BatchValidation`, `_validate_batch`,

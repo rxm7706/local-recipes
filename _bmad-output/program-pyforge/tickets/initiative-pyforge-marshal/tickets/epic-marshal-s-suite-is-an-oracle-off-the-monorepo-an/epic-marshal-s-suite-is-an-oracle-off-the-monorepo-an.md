@@ -49,5 +49,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date.
 
 ## Notes
 
-- Converted from v6 `## Epic 116` (ledger key `epic-116`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 114, 115, 117 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

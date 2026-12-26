@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Work from a fresh clone or a throwaway machine
@@ -25,10 +25,10 @@ folder `pyforge.core.planning_store.execution_dir` names. It holds run output: d
 quarantined runs and the like. It stays where it is and is local to one machine (ruling (ae): 'Stays, add
 fresh-machine Story (Recommended)'). A clone never carries it, so a fresh machine starts with it empty.
 
-Nothing a fresh machine needs lives there. Since the move, a ticket's status is the frontmatter `status` of its plan,
+Nothing a fresh machine needs lives there. A ticket's status is the frontmatter `status` of its plan,
 or of its result file where it has no plan, in the program tree, which git tracks, so a status travels with a pull or a
 push. A deferred finding is tracked too: a `deferred:` entry in a plan's frontmatter, an item under `## Follow-ups` of
-a result file or of a plan a BMAD v7.3.0 build wrote into, or a row of the initiative's `deferred-work-ledger.md`.
+a result file or of a plan a build wrote into, or a row of the initiative's `deferred-work-ledger.md`.
 
 ## What a fresh machine needs
 

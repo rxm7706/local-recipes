@@ -36,4 +36,3 @@ Slice 1 shipped the bridge.
 
 ## Notes
 
-- Converted from v6 `## Epic 35` (ledger key `epic-35`: done).

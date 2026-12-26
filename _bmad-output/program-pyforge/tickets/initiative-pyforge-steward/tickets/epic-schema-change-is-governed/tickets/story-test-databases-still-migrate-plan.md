@@ -8,7 +8,6 @@ baseline_revision: '7baee68ed0d8beefb231e62aefeeb20ec84f3e20'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-schema-change-is-governed/tickets/story-pre-upgrade-job-and-dml-only-app-role-plan.md
@@ -26,11 +25,11 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** `TEST_RUNNER` remains `django.test.runner.DiscoverRunner`. `BaseDatabaseCreation.create_test_db` still `call_command("migrate", …)` without `--fake`. pytest-django still calls `setup_databases` with migrations on (no `--nomigrations` in platform addopts). Compose/local still `manage.py migrate --noinput` without `--fake`. Helm stays Liquibase weight −1 then `migrate --fake`. Spec at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward`.
+**Always:** `TEST_RUNNER` remains `django.test.runner.DiscoverRunner`. `BaseDatabaseCreation.create_test_db` still `call_command("migrate", …)` without `--fake`. pytest-django still calls `setup_databases` with migrations on (no `--nomigrations` in platform addopts). Compose/local still `manage.py migrate --noinput` without `--fake`. Helm stays Liquibase weight −1 then `migrate --fake`.
 
 **Block If:** A change would rewrite existing tests or reopen 27.3 sqlmigrate extraction.
 
-**Never:** Suite rewrite. Helm `liquibase-job.yaml` / `migrate-job.yaml` edits. 27.3 extraction rewrite. Fifth schema. `import pyforge` under `src/platform/`. Recipes. CRC. `scripts/bmad-switch`. Story 12-7.
+**Never:** Suite rewrite. Helm `liquibase-job.yaml` / `migrate-job.yaml` edits. 27.3 extraction rewrite. Fifth schema. `import pyforge` under `src/platform/`. Recipes. Story 12-7.
 
 ## I/O & Edge-Case Matrix
 
@@ -98,7 +97,7 @@ Governed production DDL does not capture ephemeral DBs (canopy:FR-25, canopy:AD-
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 27.4)
+## Criteria (Story 27.4)
 
 As a developer,
 I want `manage.py test` unchanged,
@@ -108,8 +107,8 @@ So that governed production DDL does not capture ephemeral DBs.
 **Given** the test runner **When** it creates a test database **Then** it still runs Django `migrate`
 **And** no test-suite rewrite is required by this epic
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 2021, the archived Story 27.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-9 / canopy:FR-25
+The entry covers `UNIFY-CAP-9`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-25` (FR-25), which its entry covers. The entry's `covers` carries it since the conversion.

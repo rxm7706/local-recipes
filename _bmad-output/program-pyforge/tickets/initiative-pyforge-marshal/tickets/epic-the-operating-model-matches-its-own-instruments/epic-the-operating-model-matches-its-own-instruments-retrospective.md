@@ -3,8 +3,6 @@ epic: epic-the-operating-model-matches-its-own-instruments
 date: '2026-09-07'
 ---
 
-<!-- from v6 retros/epic-32-retro-2026-09-07.md -->
-
 # Epic 32 — fleet consistency standard
 
 Hand-authored from the session's own record (commits, detector runs, suite output) rather
@@ -30,7 +28,7 @@ named beside it.
 files" a precondition, not a formality, because steward's test-tier mandate had been found by
 accident inside one of them. The mechanical line-diff then cleared all eight honestly —
 herald's file looked 94% novel and turned out to be a verbose rendering of 30 stories its
-`epics.md` already carried among 64. Without the audit that would have read as "delete it, we
+`tickets.toml` already carried among 64. Without the audit that would have read as "delete it, we
 checked" or "keep it, it looks important." Neither would have been true.
 
 **A green suite gated every move, never the diff.** Five stations' trees moved; each landed
@@ -53,9 +51,6 @@ than from `__file__`) had to be left alone entirely. **Lesson: a depth shift is 
 constant; it applies to references that cross the moved boundary, not to those inside it.**
 The suite found all three in one run, which is the argument for the green-suite gate.
 
-**The new detector's first cut was wrong in exactly the way the standard warns about.** It
-assumed every backticked `bmad-*` token was a skill and reported `bmad-loop` (the orchestrator
-package), `bmad-switch` (a script) and `bmad-groundtruth` (a pixi task) as dead references.
 INV-0 records this precise failure — *"a detector's own bugs propagate outward as confident,
 wrong numbers"* — and the fix was to derive resolution from the tree (skill, script, task, or
 dependency) rather than hand-list exceptions.

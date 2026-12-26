@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-1-any-named-pixi-environment-materializes-with-one-command"
+ledger_key = "3-1-any-named-pixi-environment-materializes-with-one-command"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-2-a-bmad-loop-runner-and-its-environment-materialize-together"
+ledger_key = "3-2-a-bmad-loop-runner-and-its-environment-materialize-together"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-3-the-operator-can-see-every-environment-that-exists-before-picking-one"
+ledger_key = "3-3-the-operator-can-see-every-environment-that-exists-before-picking-one"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-REQ-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-4-the-environment-yaml-sync-gate-is-one-command-away-not-a-remembered-incantation"
+ledger_key = "3-4-the-environment-yaml-sync-gate-is-one-command-away-not-a-remembered-incantation"

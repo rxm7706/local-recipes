@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-31", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "33-1-the-suite-splits-on-live-tree-and-postgres-and-no-test-skips-the-branch-it-names"
+ledger_key = "33-1-the-suite-splits-on-live-tree-and-postgres-and-no-test-skips-the-branch-it-names"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["SCRIBE-CAP-28"]
 after = ["33.1"]
 hitl = false
 risk = "low"
-v6_key = "33-2-the-package-s-metadata-and-docs-agree-with-the-estate"
+ledger_key = "33-2-the-package-s-metadata-and-docs-agree-with-the-estate"

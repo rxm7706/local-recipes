@@ -144,7 +144,7 @@ Type / Effort / Deps: feature / M / —.
   herald's (Stories 29.1 / 29.2).
 - Do not import `pyforge.*` from `src/platform/`, or `config` from `django_pyforge`.
 - Do not add a new process, a new pixi environment or a PostgreSQL pin move (fnd:CUTOVR-CAP-12).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`; do not flip herald's `blocked` rows.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket; do not flip herald's `blocked` rows.
 
 ## I/O & Edge-Case Matrix
 
@@ -403,7 +403,7 @@ The single allowed follow-up on this `done` spec, run on the first pass's named 
 
 **Residual risks.** The first pass's residual risks stand, unchanged: the two `detectors-ci` reds that are not from this diff (`ledger-direction` for marshal 77.1 on this branch's older base; `bmad_estate_check` for the dispatch-seeded gitignored `caveman` skill), the scoped baseline stamp left to whoever lands the story, the silo round trips proven locally only (`DW-steward-74-1-3`), the possible 403 on `head_object` (`DW-steward-74-1-2`), and Herald's Stories 29.1 / 29.2 needing to handle the raw `ClientError` and to offload chunks to a thread under ASGI. New this pass: none. I did not run `platform-ci-local` or `detectors-ci` again — this pass changed a test file and a docstring, and `ruff`, the seam file and the station suite were rerun.
 
-## Criteria from v6 epics.md (Story 74.1)
+## Criteria (Story 74.1)
 
 As a station author whose portal must keep large bytes (Herald's deck exports first),
 I want one streaming, sha256-addressed put/get contract over the platform's object-storage seam,

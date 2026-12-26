@@ -35,4 +35,3 @@ One command grammar
 
 ## Notes
 
-- Converted from v6 `## Epic 22` (ledger key `epic-22`: done).

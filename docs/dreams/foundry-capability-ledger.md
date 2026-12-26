@@ -28,7 +28,7 @@ without a case-list id. New paths and Specs after the PIN SHA queue
 Inventory is an **extract**, not a novel. Walk `CAP-N` headings plus
 `intent` / `success` — the same trunc-avoiding flow Scribe already
 uses for planning pointers and the library catalog. Do not load
-wholesale `SPEC.md` bodies. Do not keep the first 20k characters and
+wholesale the initiative ticket bodies. Do not keep the first 20k characters and
 drop the Capabilities section.
 
 > A pin without a classified list is a feeling that A is complete.
@@ -55,12 +55,13 @@ Scribe’s extract surfaces (13.1 / 14.1).
   `spec-foundry-regenerate-not-fold` (`fnr:CAP-1..5`)
 - `docs/dreams/pyforge-unifying-strategy.md` /
   `spec-python-foundry-cutover` (44.1 stays blocked)
-- `archive/docs/dreams/scribe-planning-pointers.md` /
+- `docs/dreams/pyforge-scribe.md` /
   `spec-scribe-planning-pointers` (heading extract, never wholesale)
-- `archive/docs/dreams/scribe-named-docs.md` /
+- `docs/dreams/pyforge-scribe.md` /
   `spec-scribe-named-docs` (catalog `##` extract, never 20k truncate)
-- `archive/docs/dreams/capability-effect-check.md` (effect is a later doctor
-  criterion; this Dream classifies destiny, not callers)
+- `docs/dreams/pyforge-doctor.md`, its capability-effect-check section
+  (effect is a later doctor criterion; this Dream classifies destiny, not
+  callers)
 
 ## Constraints / Non-goals
 

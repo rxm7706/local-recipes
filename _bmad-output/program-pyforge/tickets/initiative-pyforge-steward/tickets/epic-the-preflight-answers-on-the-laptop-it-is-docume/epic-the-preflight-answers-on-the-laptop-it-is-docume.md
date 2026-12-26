@@ -38,4 +38,3 @@ Minted 2026-11-17 from the station Dream's entry of the same date, *the laptop p
 
 ## Notes
 
-- Converted from v6 `## Epic 125` (ledger key `epic-125`: done).

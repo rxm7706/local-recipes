@@ -18,7 +18,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Marshal's `derived-context` layer (Story 28.8) is fully built and already invoked by every dispatch/spin session (`marshal context refresh`), but degrades every single time: scribe's `index refresh` only ever fingerprinted its own two hardcoded artifacts (graphify-ingest, move-list) and had no `--declare <manifest>` option for a caller to register its own artifacts against the same incremental engine. Live-verified 2026-09-10: `marshal context refresh --project pyforge-marshal --epic 20` reported `MRS-CTX-002`, `scribe index refresh --declare ... exited 2`; `scribe index refresh --help` confirmed no `--declare` option existed at all.
+**Problem:** Marshal's `derived-context` layer (Story 28.8) is fully built and already invoked by every dispatch/loop session (`marshal context refresh`), but degrades every single time: scribe's `index refresh` only ever fingerprinted its own two hardcoded artifacts (graphify-ingest, move-list) and had no `--declare <manifest>` option for a caller to register its own artifacts against the same incremental engine. Live-verified 2026-09-10: `marshal context refresh --project pyforge-marshal --epic 20` reported `MRS-CTX-002`, `scribe index refresh --declare ... exited 2`; `scribe index refresh --help` confirmed no `--declare` option existed at all.
 
 **Approach:** Add `--declare <manifest>` to `scribe index refresh` (`cli.py::index_refresh` / new `_index_refresh_declared`): parse marshal's own manifest JSON (`{"artifacts": [{"name", "sources", "output"}, ...]}`), register each as a `DerivedArtifact` with a no-op `derive()` (scribe fingerprints; it never authors a caller's content — that stays the calling agent's own job), and run `refresh_incremental()` against a caller-namespaced index file (`declared-artifacts-index.json`, via the existing `_index_artifact_path` convention) so it never shares state with scribe's own graph/move-list index. An explicit `--declare` invocation bypasses `SCRIBE_COCOINDEX_EXTRA` entirely — the explicit call is its own opt-in, matching `cocoindex_extra_enabled()`'s own documented contract.
 
@@ -77,7 +77,6 @@ Status: done
 - `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py` — `--declare` option, `_index_refresh_declared`, `_declared_artifacts_index_path`
 - `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py` — 9 new tests
 - `pixi.toml` — `cocoindex` added to `[feature.pyforge-scribe.dependencies]`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — 28-28 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix plus a real live end-to-end `marshal context refresh` call; no separate review-loop pass for this fix.
 
@@ -92,7 +91,7 @@ Status: done
 - `pixi run -e pyforge-scribe pyforge-scribe-test` — expected: all pass
 - `pixi run -e pyforge-marshal marshal context refresh --project pyforge-marshal --epic 20 --format json` — expected: `mode: incremental`, `verdict: clean`
 
-## Criteria from v6 epics.md (Story 28.28)
+## Criteria (Story 28.28)
 
 As a marshal operator,
 I want `scribe index refresh` to accept a caller-declared artifact manifest, not just its own two hardcoded registrations,

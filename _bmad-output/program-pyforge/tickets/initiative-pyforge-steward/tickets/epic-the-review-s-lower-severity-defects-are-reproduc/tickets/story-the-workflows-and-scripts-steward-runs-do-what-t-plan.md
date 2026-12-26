@@ -22,13 +22,12 @@ surface:
   - 'pixi.toml'
   - 'environment.yaml'
   - 'docs/how-to/pixi-tasks.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/development-guide.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md'
   - 'tests/scripts/**'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_pages_changes.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -188,7 +187,7 @@ Ledger key: `133-2-the-workflows-and-scripts-steward-runs-do-what-they-name`.
 - 2026-11-25: the story is implemented and in review: ten defects reproduced and fixed, two left open as written above.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 133.2)
+## Criteria (Story 133.2)
 
 As the operator who relies on the repository's workflows, hooks and helper scripts,
 I want each one to run the step, task or git command it names,
@@ -197,7 +196,6 @@ So that a publish step, a budget report or a pin refresh does not fail without a
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175, STEWRD-CAP-167 and STEWRD-CAP-168 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: each workflow step, pixi task and script runs what its own text says it runs)
 **Surface:** `.github/workflows/**`, `scripts/pre_push_preflight.sh`, `scripts/fleet_poll_sync.sh`, `scripts/fleet-poll-hourly.sh`, `scripts/bump_pixi_version.py`, `scripts/pixi_version_registry.py`, `scripts/pages_changes.py`, `scripts/sync-upstream-conda-forge.sh`, `pixi.toml`, `environment.yaml`, `docs/how-to/pixi-tasks.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md`, `tests/scripts/**`, `src/shared/packages/pyforge-steward/tests/unit/test_pages_changes.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-133-2-the-workflows-and-scripts-steward-runs-do-what-they-name.md`
 **Given** `DW-steward-review-2026-11-24-2` lists eight defects the lead confirmed by line (a boolean `create_pr` compared to strings in `sync-pypi-mappings.yml`, a call to a pixi task `preflight` that does not exist, `git push --ff-only`, a fleet poll that ticks every two hours, the task `sync-upstream-public-fork` pointing at no script, `setup-pixi` steps with no `pixi-version`, `environment.yaml` truncated before its export runs, two time zones in `pages_changes.py`) and four a reviewer reported (an image ID recorded as a registry digest, an unconditional `git stash pop`, workflows with no `permissions:` block, a hook file registered nowhere)
 **When** each of the ten this story fixes (1 to 8, 10 and 11) is first reproduced by a test under `tests/scripts/` or a command that fails on the unchanged tree, and then fixed inside this surface
 **Then** the default dispatch of the mapping sync reaches its publish step, the pre-push hook prints the budget report, the fleet sync pushes with a flag git has and ticks once an hour, every pixi task names a file that exists, every `setup-pixi` step pins the workspace's pixi version and `pixi-version-check` knows the site, a failed export leaves `environment.yaml` as it was, and the changes page dates every entry and its snapshot in one zone

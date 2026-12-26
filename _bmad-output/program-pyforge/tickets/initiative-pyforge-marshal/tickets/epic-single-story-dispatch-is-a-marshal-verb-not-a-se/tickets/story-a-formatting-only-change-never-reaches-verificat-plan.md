@@ -9,7 +9,6 @@ baseline_revision: 'ce29e073d3375a852b194f034613d4f249a67d10'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-the-verify-fix-turn-s-edits-get-the-spec-surface-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -183,7 +182,7 @@ Status: done
 - **Verification:** `pyforge-marshal-test` pass; `lint-types` pass; `python scripts/spec_surface_reconcile.py` exit 0 after memlog appends. `pyforge-deps-test` fails on pre-existing `pyforge-herald` pixi run-deps gap (`asgiref`, `fastapi`) — not introduced by this story.
 - **Residual risk:** None beyond the existing herald packaging drift noted above.
 
-## Criteria from v6 epics.md (Story 22.20)
+## Criteria (Story 22.20)
 
 As the operator who named herald 29.2's `test_station_api.py` on two memlogs by hand after its fix turn was refused over a one-line format,
 I want a fix turn's pre-verify ruff pass to run before the turn's spec-surface reconcile, so that one reconcile names the fix and the formatting together,
@@ -192,12 +191,11 @@ So that a change the formatter made is never the drift that parks a story.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-286 (FR-233; Story 85.1's fix turn, Story 85.5's reconcile) and MARSHL-CAP-261 (b) (Story 53.2's reconcile, reused), with the pre-verify ruff pass of Stories 83.9 and 83.15 on MARSHL-CAP-161's verification (← spec-marshal-single-story-dispatch CAP-3; Story 22.3) • Dream 2026-10-08 (verify and landing order)
 **Flag:** none; `pyforge.marshal.verify_fix_loop` is unchanged
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py` (`_maybe_run_verify_fix_turn` about :1216-:1604: the ruff pass moves to after `_commit_pre_verify_wip` about :1524 and before `_reconcile_fix_turn_spec_surface` about :1547; `_run_and_journal_ruff_format` about :2256-:2310, reused; `_run_and_journal_verification` about :2313-:2406 keeps its own ruff pass for every other caller); marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-20-a-formatting-only-change-never-reaches-verification-unnamed.md`
 **Given** a fix turn that leaves a governed story file `ruff format`-dirty, as herald 29.2's did on 2026-10-07 (run `pyforge-herald-20261007T183712284Z-b952633b`: the reconcile commits `104929ec89`, `3b3d2a8fec` and `ef558bf954`, then the ruff commit `f1b8184bd1` on `src/shared/packages/pyforge-herald/tests/unit/test_station_api.py`; re-verification refused at `MRS-GATE-001`, `python scripts/spec_surface_reconcile.py` exit 1, and the story parked with `MRS-DISP-060`)
 **When** the supervisor commits the turn's edits and re-verifies
 **Then** it runs the Story 83.9/83.15 ruff pass (journaled `dispatch-ruff-format`) before Story 85.5's reconcile, so the reconcile's paths (changed since the turn's recorded HEAD) include every file the formatter changed and its one pass names them and stamps; the re-verification's own ruff pass commits nothing, its surface guard exits 0, and the story verifies
 **And** the first verification and the land-only verification keep their order (ruff, then verify, with no reconcile before either); a ruff pass that changes nothing journals nothing, as today; drift on a path neither the turn nor the formatter changed is still never absorbed (`MRS-DISP-060`); a reconcile that cannot be applied still parks without re-verifying; moving the ruff pass back after the reconcile fails the 29.2-order test with `MRS-GATE-001` (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 3876 (Story 22.20's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

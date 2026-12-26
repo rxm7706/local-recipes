@@ -54,7 +54,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Re-implement 18.1 tool registration. Never `scripts/bmad-switch`. Finalize marshal ledger only.
+**Never:** Re-implement 18.1 tool registration. Finalize marshal ledger only.
 
 </intent-contract>
 
@@ -118,7 +118,7 @@ Files changed:
 - `src/.../mcp/__init__.py` — re-export parity helpers (not coverage)
 - `tests/meta/test_cli_tool_parity.py` — live + fixture gates
 - `tests/meta/test_tool_surface_coverage.py` — report shape + fixtures
-- `planning-artifacts/specs/spec-18-2-…md` — story status / design / triage
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md…md` — story status / design / triage
 
 Review findings: 9 patches applied; 3 deferred; 4 rejected (detector wiring beyond story surface; intent Problem prose immutable; exporting every helper; `ok` always True).
 
@@ -128,7 +128,7 @@ Verification: `pixi run --frozen -e pyforge-marshal pytest …/tests/meta …/te
 
 Residual risks: path-presence coverage heuristic; argparse-private CLI discovery; no Guildhall detector wire-up in this story.
 
-## Criteria from v6 epics.md (Story 18.2)
+## Criteria (Story 18.2)
 
 **Type:** test • **Effort:** M • **Deps:** S-18.1 • **FR/AD:** FR-155, FR-156 — realizes spec-agent-tool-surface CAP-3, CAP-4
 **Surface:** meta-test + a per-station coverage report
@@ -136,6 +136,6 @@ Residual risks: path-presence coverage heuristic; argparse-private CLI discovery
 other fails a check, and per-station tool-surface coverage is reported as a number — the
 2-of-6-with-Marshal-at-zero finding is why this is measured, not asserted.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-23`, `MARSHL-CAP-24`, `MARSHL-REQ-177` (FR-155) and `MARSHL-REQ-178` (FR-156). Restored: `MARSHL-CAP-23` from `archive-v6/epics.md` line 3261 (Story 18.2's `**FR/AD:**` line: `spec-agent-tool-surface CAP-3`); `MARSHL-CAP-24` from `archive-v6/epics.md` line 3261 (Story 18.2's `**FR/AD:**` line: `CAP-4`); `MARSHL-REQ-177` from `archive-v6/epics.md` line 3261 (Story 18.2's `**FR/AD:**` line: `FR-155`); `MARSHL-REQ-178` from `archive-v6/epics.md` line 3261 (Story 18.2's `**FR/AD:**` line: `FR-156`).
+The entry covers `MARSHL-CAP-23`, `MARSHL-CAP-24`, `MARSHL-REQ-177` (FR-155) and `MARSHL-REQ-178` (FR-156).

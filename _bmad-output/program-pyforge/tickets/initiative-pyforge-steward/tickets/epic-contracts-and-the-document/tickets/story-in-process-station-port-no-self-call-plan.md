@@ -11,7 +11,6 @@ baseline_commit: "b13288d25dc8da31313df976dd8ba6383e16f74f"
 baseline_revision: "b13288d25dc8da31313df976dd8ba6383e16f74f"
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -46,9 +45,8 @@ registry, never `pyforge.<station>` directly.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `43-3-in-process-station-port-no-self-call`. Host never imports `pyforge.*`. One assertion format on both paths (AD-7). Import boundary test stays green.
+Ledger key `43-3-in-process-station-port-no-self-call`. Host never imports `pyforge.*`. One assertion format on both
+paths (AD-7). Import boundary test stays green.
 
 **Block If:** Implementation would import station packages into `src/platform/` directly, or drop `ATOMIC_REQUESTS` globally.
 
@@ -106,10 +104,10 @@ Status: done
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 43.3). Sprint change proposal:
+`tickets.toml` Story 43.3). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 43.3)
+## Criteria (Story 43.3)
 
 As a platform operator,
 I want co-located portals reaching station code in-process and over HTTP only when `STATION_REMOTE=1`,

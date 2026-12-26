@@ -8,7 +8,6 @@ baseline_revision: 'f3507a79d63'
 review_loop_iteration: 1
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
 warnings: []
@@ -25,11 +24,11 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Success test is rendered Helm/Kustomize contains names and keys, never values. Cite canopy:FR-32, canopy:AD-19, parent canopy:AD-12. Spec lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward`. Guard-removed companions (Story 9.6) for every assertion helper.
+**Always:** Success test is rendered Helm/Kustomize contains names and keys, never values. Cite canopy:FR-32, canopy:AD-19, parent canopy:AD-12. Guard-removed companions (Story 9.6) for every assertion helper.
 
 **Block If:** Implementation would add Vault-in-app, Vault injector, secrets CSI, or an extra secrets sidecar (parent canopy:AD-14 / fourth kind — needs a dated Dream first).
 
-**Never:** Start 26.3, 26.4, 27-x, or 28-1. Author OpenFeature or Liquibase recipes. Cluster secret-manager wiring (External Secrets) inside the platform image. `import pyforge` under `src/platform/`. `scripts/bmad-switch`. Other stations' ledgers.
+**Never:** Start 26.3, 26.4, 27-x, or 28-1. Author OpenFeature or Liquibase recipes. Other stations' ledgers.
 
 ## I/O & Edge-Case Matrix
 
@@ -107,7 +106,7 @@ Review: 2 low patches, 1 deferred (unused secret volumes), 4 rejected.
 
 Verification: 10 passed under platform-dev (including `test_rendered_manifests_carry_secret_refs_never_secret_values`).
 
-## Criteria from v6 epics.md (Story 26.2)
+## Criteria (Story 26.2)
 
 As a platform operator,
 I want rendered Helm to contain `secretKeyRef`s and never secret values,
@@ -118,8 +117,8 @@ So that a git-diff of the chart cannot leak credentials.
 **And** pods consume env/file mounts; the app does not call a secrets HTTP API
 **And** Vault injector / CSI / extra secrets sidecar is out of this chain without a dated Dream entry
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-12`. Restored on the evidence of `archive-v6/epics.md` line 1940, the archived Story 26.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-12 / canopy:FR-32 • canopy:AD-19 • parent canopy:AD-12
+The entry covers `UNIFY-CAP-12`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-32` (FR-32), which its entry covers. The entry's `covers` carries it since the conversion.

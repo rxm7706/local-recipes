@@ -38,4 +38,3 @@ Goal: `spec-surface-check`'s DRIFT half stops flagging a file whose co-governing
 
 ## Notes
 
-- Converted from v6 `## Epic 42` (ledger key `epic-42`: done).

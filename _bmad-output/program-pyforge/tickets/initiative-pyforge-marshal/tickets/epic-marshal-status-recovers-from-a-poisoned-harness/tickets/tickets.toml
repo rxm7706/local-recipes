@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-171"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "39-1-a-null-harness-run-id-recovers-by-filesystem-discovery"
+ledger_key = "39-1-a-null-harness-run-id-recovers-by-filesystem-discovery"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-172"]
 after = ["39.1"]
 hitl = false
 risk = "low"
-v6_key = "39-2-a-genuinely-unrecoverable-run-still-degrades-honestly"
+ledger_key = "39-2-a-genuinely-unrecoverable-run-still-degrades-honestly"

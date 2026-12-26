@@ -58,7 +58,7 @@ owns.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 44.2)
+## Criteria (Story 44.2)
 
 As an agent acting through the marshal station's service face,
 I want `marshal watch`'s report available as a named tool on `POST /stations/marshal/mcp`,
@@ -76,6 +76,6 @@ accepts
 URL/method/host)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-156`. Restored: `MARSHL-CAP-156` from `archive-v6/epics.md` line 6069 (Story 44.2's `**FR/AD:**` line: `spec-marshal-run-watch CAP-3`).
+The entry covers `MARSHL-CAP-156`.

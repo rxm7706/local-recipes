@@ -9,7 +9,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/data.py
   - src/shared/packages/pyforge-atlas/conf/base/globals.yml
 deferred: []
@@ -68,7 +67,7 @@ Type / Effort / Deps: fix / S / — (the Epic 37 chain).
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77), a fix.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-19 (the Vizro boards read what the pipelines write).
-- Epic 37 / Story 37.1 in `planning-artifacts/epics.md`.
+- Epic 37 / Story 37.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -87,7 +86,7 @@ Type / Effort / Deps: fix / S / — (the Epic 37 chain).
 - 2026-10-19: written with the implementation (branch `atlas-37-1-dashboard-data-root`, stacked on the Epic 37 chain
   branch at `85f5895f45`).
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As the operator,
 I want the dashboard and its static export to read the data root Kedro writes,
@@ -100,6 +99,6 @@ So that a local `pyforge atlas run` shows on the boards.
 **Then** each wired board reads that run's data, and `PYFORGE_ATLAS_DATA_ROOT` still wins when set
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-77` (FR-77). Restored on the evidence of `archive-v6/epics.md` line 2813: FR/AD names FR-77.
+The entry covers `ATLAS-REQ-77` (FR-77).

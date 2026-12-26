@@ -45,7 +45,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-vocabulary-one-name-one-job CAP-1`.
 Surface: docs/governance/; docs/dreams/pyforge-charter.md. docs/dreams/README.md stays the Dream ladder only..
 Ledger key: `59-1-the-spec-ladder-is-declared-and-the-charter-states-the-rule`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-59-1-the-spec-ladder-is-declared-and-the-charter-states-the-rule.md`.
 
 ## Auto Run Result
 
@@ -61,7 +60,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - frontmatter `status` `ready` → `done` (ledger row `59-1-the-spec-ladder-is-declared-and-the-charter-states-the-rule: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 59.1)
+## Criteria (Story 59.1)
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-132
 **Surface:** `docs/governance/`; `docs/dreams/pyforge-charter.md`;

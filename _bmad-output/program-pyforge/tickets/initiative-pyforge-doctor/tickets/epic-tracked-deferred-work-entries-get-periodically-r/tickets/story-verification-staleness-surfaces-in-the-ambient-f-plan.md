@@ -293,21 +293,20 @@ period-terminated staleness lines for all 8 stations in the `watch` list.
 pre-existing repo-wide properties, factually refuted by direct code/live inspection, or already
 governed by an established convention.
 
-## Criteria from v6 epics.md (Story 11.7)
+## Criteria (Story 11.7)
 
 **Given** Story 11.1's selector data **When** `fleet-picture` runs **Then** its ATTENTION block
 shows a "% of tracked entries verified within N days, per project" line, so the next
 six-week staleness gap is visible incrementally instead of requiring another pointed
 challenge to notice it (DOCTOR-CAP-32). **Deps:** S-11.1.
 
-**DOCTOR-CAP-33 (backlog-intake surfaces deferred entries during story drafting) split out, 2026-08-21.**
-Formerly Story 11.8 here. The Spec's own Open Question on DOCTOR-CAP-33's scope boundary — same story
-wave as DOCTOR-CAP-26..7, or its own follow-on Spec, since it is write-adjacent to story-drafting, a
-different subsystem than the read-only sweep DOCTOR-CAP-26..7 are — is now resolved: **own follow-on
-Spec**, decided once Epic 11 shipped cleanly as a self-contained read-only pipeline (11.1–11.7,
-all done) and bundling a write-adjacent capability into it would have muddied that result. No
-follow-on Spec/Dream exists yet — tracked in `deferred-work-ledger.md` (`DW-11-8-1`) rather than
-silently dropped. `spec-deferred-work-resolution-sweep`'s own DOCTOR-CAP-33 entry updated to match.
+The Spec's own Open Question on DOCTOR-CAP-33's scope boundary — same story wave as DOCTOR-CAP-26..7, or
+its own follow-on Spec, since it is write-adjacent to story-drafting, a different subsystem than the
+read-only sweep DOCTOR-CAP-26..7 are — is now resolved: **own follow-on Spec**, decided once Epic 11
+shipped cleanly as a self-contained read-only pipeline (11.1–11.7, all done) and bundling a
+write-adjacent capability into it would have muddied that result. No follow-on Spec/Dream exists yet —
+tracked in `deferred-work-ledger.md` (`DW-11-8-1`) rather than silently dropped.
+`spec-deferred-work-resolution-sweep`'s own DOCTOR-CAP-33 entry updated to match.
 
 **Epic 11 clears to dispatch, and is now fully shipped, on Stories 11.1–11.7** (a natural
 pipeline, each depending on the last) — DOCTOR-CAP-33 was never part of that pipeline's own scope.

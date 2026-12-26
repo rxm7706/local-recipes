@@ -47,4 +47,3 @@ Minted 2026-10-11 from the station Dream's entry of that date (leak guard terms)
 
 ## Notes
 
-- Converted from v6 `## Epic 18` (ledger key `epic-18`: done).

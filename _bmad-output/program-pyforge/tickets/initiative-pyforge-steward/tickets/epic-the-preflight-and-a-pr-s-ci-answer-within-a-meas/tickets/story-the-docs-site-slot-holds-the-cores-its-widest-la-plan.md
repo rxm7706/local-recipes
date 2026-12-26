@@ -16,7 +16,6 @@ surface:
   - 'docs/governance/preflight-budgets.toml'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -80,7 +79,7 @@ The first ordering put the longest docs-site lane ahead of the 'needed' rule, an
 
 A full preflight of all 50 lanes, measured with the harness that measured the baseline on the same machine: 312.5 s cold and 319.1 s warm, against 543.2 s and 532.1 s after PR #2405 (42% and 40% less); about 3,900 CPU-seconds against 6,100. `pyforge-herald-live-test` starts 13 to 17 s in on 6 workers and takes 105 to 118 s; the run is bound by the machine. The only red lanes are `detectors-ci` and `test-ci-meta`, reading the measurement's own uncommitted probe lines, as in the baseline.
 
-## Criteria from v6 epics.md (Story 117.22)
+## Criteria (Story 117.22)
 
 As the operator whose full preflight herald's live half ends,
 I want the docs-site slot to hold the cores its widest lane will take, and that lane to run first after the install,
@@ -89,13 +88,12 @@ So that herald's live half starts on the workers its side-by-side builds can use
 **Type:** fix • **Effort:** S • **Deps:** 117.15, herald 59.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; under Story 117.3's kill switch `pyforge.steward.preflight_critical_path`, as the slot of Story 117.15 is)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_critical_path.py`
-**Spec:** `planning-artifacts/specs/spec-117-22-the-docs-site-slot-holds-the-cores-its-widest-lane-will-take-and-that-lane-goes-first.md`
 **Given** after herald Story 59.1 the full preflight took 421 s cold and 439 s warm, and herald's live half still ended it: started 55 to 78 s in, behind the install and its package half, on the 2 cores the docs-site slot holds, it ran 347 to 352 s, where it takes 58 s alone on 16
 **When** the slot holds the share its widest xdist lane is planned to take (expected work over the target seconds, at most half the machine), and after the install the docs-site lanes go longest first
 **Then** herald's live half starts on that share when the install ends and no longer ends the run
 **And** the install still goes first, the docs-site mutex is unchanged, and with no seconds known the declared order stands
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8187, the archived Story 117.22's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

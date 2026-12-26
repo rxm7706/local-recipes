@@ -10,10 +10,8 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
-  - _bmad/scripts/memlog.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py
 ---
@@ -28,13 +26,13 @@ Line numbers are at `03a7aff5d9`.
 - `run_resolve` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py:576-605`) appends one
   `memlog.py` event per accepted finding to whichever Spec the report's `spec_workspace` names (`with_provenance`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py:429-446`). That breaks two absolute
-  Constraints of the same Spec: Marshal "never edits another project's artifacts" (`SPEC.md:1154`) and "No Marshal code
-  path writes into another station's artifacts" (`SPEC.md:1158`) (EGM audit MAR-M-Z5).
+  Constraints of the same Spec: Marshal "never edits another project's artifacts" (`the initiative ticket:1154`) and "No Marshal code
+  path writes into another station's artifacts" (`the initiative ticket:1158`) (EGM audit MAR-M-Z5).
 - `audit_plan` (`cli/challenge.py:484-498`) runs the `AGENTS.md` and `CHAIN-STANDARD.md` rules targets under
   `pyforge-marshal`, so their findings carry `spec-pyforge-marshal` as owner, and resolve would write them to the wrong
   memlog: `AGENTS.md` is governed by `spec-pyforge-scribe`, `CHAIN-STANDARD.md` by `spec-one-chain-per-station`
   (MAR-M-C5).
-- MARSHL-CAP-303's intent names a story-spec-edit route (`SPEC.md:1138`) that no code or check carries.
+- MARSHL-CAP-303's intent names a story-spec-edit route (`the initiative ticket:1138`) that no code or check carries.
 
 **Approach (operator ruling 2026-11-01: resolve appends to marshal's Spec and prints the exact `memlog.py` command for
 any other owning Spec):**
@@ -49,10 +47,10 @@ any other owning Spec):**
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe` workspace and `CHAIN-STANDARD.md`
   findings `docs/governance/spec-one-chain-per-station`, through a per-target owner override recorded on the report.
 - **The contract follows the code.** The memlog events for MAR-M-Z5 and MAR-M-C5 and the operator's decision are
-  already on `spec-pyforge-marshal` (commit `7dde4a0202`). Re-derive MARSHL-CAP-303 with `bmad-spec`: the success line shows
+  already on `spec-pyforge-marshal` (commit `7dde4a0202`). Re-derive MARSHL-CAP-303 with `bmad-agent-po`: the success line shows
   `--accept ID[:NOTE]`, `--reject ID[:REASON]` and `--type event`; resolve writes only marshal's Spec and prints the
   command for any other; the story-spec-edit route is dropped from the intent or given a check. The ruling keeps
-  `SPEC.md:1154` and `:1158` as written, so no named exception and no AD note is needed. Then the cascade re-stamp and
+  `the initiative ticket:1154` and `:1158` as written, so no named exception and no AD note is needed. Then the cascade re-stamp and
   the scoped stamp.
 - **`type: fix`, no flag** (`spec-feature-flag-governance` Q1); the subverb stays behind
   `pyforge.marshal.egm_resolve_bridge`.
@@ -63,7 +61,7 @@ Type / Effort / Deps: fix / M / —.
 ### Living CAP citations
 
 - **`spec-pyforge-marshal` MARSHL-CAP-303** (FR-245): an accepted finding travels the chain's only write path.
-- The Constraints at `SPEC.md:1154` and `:1158` bound it; they are unchanged.
+- The Constraints at `the initiative ticket:1154` and `:1158` bound it; they are unchanged.
 - This story mints no CAP. Origin: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`
   (cluster MAR-CL8: MAR-M-Z5, MAR-M-C5); the operator's ruling of 2026-11-01 on cross-station writes.
 
@@ -81,7 +79,7 @@ Type / Effort / Deps: fix / M / —.
   `docs/governance/spec-one-chain-per-station`; a station skill and every mint and decompose target keep their station
   Spec.
 - **AC5 — Rejections.** Rejected ids and reasons are written back into the report as today.
-- **AC6 — The contract.** MARSHL-CAP-303 reads as the Approach states, re-derived by `bmad-spec` (both self-validate passes
+- **AC6 — The contract.** MARSHL-CAP-303 reads as the Approach states, re-derived by `bmad-agent-po` (both self-validate passes
   logged); `spec-surface-check`, `chain-currency-sweep-check` and `chain-completeness-check` exit 0.
 - **AC7 — Mutation.** Letting `resolve` call `memlog.py` for a non-marshal Spec fails AC3's test. Restore it.
 - **AC8 — The suites.** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green.
@@ -92,10 +90,10 @@ Type / Effort / Deps: fix / M / —.
 - Print a command the operator can paste as is; quote the text so a shell reads it as one argument.
 
 **Ask first:**
-- Any write outside `spec-pyforge-marshal`, or a named exception to `SPEC.md:1154` / `:1158`.
+- Any write outside `spec-pyforge-marshal`, or a named exception to `the initiative ticket:1154` / `:1158`.
 
 **Never:**
-- Never write another station's memlog, `SPEC.md`, ledger or story spec; never hand-edit `SPEC.md`.
+- Never write another station's memlog, the initiative ticket, ledger or story spec; never hand-edit the initiative ticket.
 - A story that fails its independent review twice drops to `backlog` and the landing PR proceeds without it (operator
   ruling 2026-11-01).
 
@@ -118,7 +116,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-303 (a fix; no CAP minted)
 - Deps: —.
 - Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py`,
-  `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py` and the re-derived `SPEC.md`; within
+  `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py` and the re-derived the initiative ticket; within
   `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 by the EGM fleet audit (marshal Story 113.7); implemented in the Story 113.7 landing PR.
 
@@ -136,9 +134,9 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-303 (a fix; no CAP minted)
 ## Auto Run Result
 
 Status: done (independent review passed 2026-11-01; see Review Triage Log)
-phase: the `bmad-spec` re-derive of MARSHL-CAP-303 (both self-validate passes), the cascade re-stamp and the scoped stamp are
+phase: the `bmad-agent-po` re-derive of MARSHL-CAP-303 (both self-validate passes), the cascade re-stamp and the scoped stamp are
 the session owner's. The memlog events the re-derive reads are on `spec-pyforge-marshal` (from commit `7dde4a0202`,
-plus the two this story appended). No write outside `spec-pyforge-marshal`; no named exception to `SPEC.md:1154` /
+plus the two this story appended). No write outside `spec-pyforge-marshal`; no named exception to `the initiative ticket:1154` /
 `:1158`.
 
 **What changed.**
@@ -207,13 +205,13 @@ plus the two this story appended). No write outside `spec-pyforge-marshal`; no n
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. The review's one failure, AC6, is closed except for the `SPEC.md` render and the two self-validate
+Status: blocked. The review's one failure, AC6, is closed except for the initiative ticket render and the two self-validate
 passes that follow it. This is the blocker Stories 113.8, 113.10, 113.11 and 113.12 hit. Earlier in this session the
 auto-mode classifier refused the script-render route (`[Auto-Mode Bypass]`, Story 113.8's fix). That route is the only
-way a `bmad-spec` render reaches `SPEC.md` under the `pre-shell.py` hook, and it needs the operator's go-ahead (the
+way a `bmad-agent-po` render reaches the initiative ticket under the `pre-shell.py` hook, and it needs the operator's go-ahead (the
 PR #1605 precedent). This round did not attempt the write. No code changed.
 
-- **AC6, the re-derive (`bmad-spec`, headless).**
+- **AC6, the re-derive (`bmad-agent-po`, headless).**
   - The memlog decision is on `../../../.memlog.md`: `(decision) Re-derive 2026-11-01 (marshal Story
     113.13; EGM audit MAR-M-Z5, MAR-M-C5 of cluster MAR-CL8; the operator's ruling of 2026-11-01 on cross-station
     writes)`. It reads the Story 113.13 behaviour event and the operator's ruling.
@@ -230,12 +228,12 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
       refused with the usage code, and nothing is written. Only `spec-pyforge-marshal` gets a `memlog.py`
       `--type event` line. Any other Spec gets the exact shell-quoted `uv run _bmad/scripts/memlog.py append
       --workspace <spec-folder> --type event --text "<acceptance text>"` command, printed. Accepted and rejected ids,
-      with their notes and reasons, go back into the report either way. Nothing edits `SPEC.md`, a ledger or a story
+      with their notes and reasons, go back into the report either way. Nothing edits the initiative ticket, a ledger or a story
       spec. The kill switch is unchanged.
-    - The Constraints at `SPEC.md:1154` and `:1158` are unchanged (the script asserts both, once, before and after).
+    - The Constraints at `the initiative ticket:1154` and `:1158` are unchanged (the script asserts both, once, before and after).
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_13.py`.
-    It takes the `SPEC.md` path as its argument; `--dry-run` checks without writing. It changes 4 lines: the
+    It takes the initiative ticket path as its argument; `--dry-run` checks without writing. It changes 4 lines: the
     frontmatter `updated:` note and MARSHL-CAP-303's definition, intent and success lines.
   - The script asserts:
     - every needle occurs once; the intent and success needles are the two lines after MARSHL-CAP-303's definition;
@@ -246,12 +244,12 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
     unless their four `RE-DERIVED` notes are present. None of them touches MARSHL-CAP-303, so no needle overlaps.
   - On scratch copies in
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/r11313/`:
-    - the chain 8 → 10 → 11 → 12 from the live `SPEC.md` exits 0 at each step and reproduces 113.12's
+    - the chain 8 → 10 → 11 → 12 from the live the initiative ticket exits 0 at each step and reproduces 113.12's
       `r11312/chain12.md` byte for byte;
     - this script's dry run exits 0 and leaves the copy unchanged; its write exits 0 (lines 5, 1137, 1138, 1139);
-    - a second run exits 1, and a run on the unrendered `SPEC.md` exits 1, both as expected;
-    - the live `SPEC.md` is untouched (`cmp`).
-  - **Not done:** writing `SPEC.md` and logging the two self-validate passes.
+    - a second run exits 1, and a run on the unrendered the initiative ticket exits 1, both as expected;
+    - the live the initiative ticket is untouched (`cmp`).
+  - **Not done:** writing the initiative ticket and logging the two self-validate passes.
 - **AC6, the cascade.** None of these is on marshal's spec surface (`spec-surface-check` 0).
   - PRD (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`): the FR-245 body now names `--project`, `ID[:NOTE]`,
     `ID[:REASON]`, `--type event`, the governor rule, marshal-only writes and the printed command. § 52 is added with
@@ -259,7 +257,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
     moves.
   - Spine: § *Currency reconciliation — 2026-11-01 (Story 113.13)* records readings on AD-11 / AD-45 (C-3), AD-4 and
     AD-7, and the `updated:` note is prefixed. No AD is added, amended or removed.
-  - `epics.md`: the `updated:` note is prefixed; no epic or story moves.
+  - `tickets.toml`: the `updated:` note is prefixed; no epic or story moves.
 - Commands, exit codes read from `$?`:
   - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: 0 (13666 passed, 15 skipped; 34 passed, 4 skipped).
   - `pixi run --frozen -e pyforge-marshal python -m pytest
@@ -276,7 +274,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
      `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`.
   2. Append the two self-validate events with `uv run _bmad/scripts/memlog.py append --workspace
      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/spec-pyforge-marshal --type event --text "…"`:
-     - Pass 1 (coherence): "bmad-spec self-validate 2026-11-01, Pass 1 (coherence) on the Story 113.13 re-derive of
+     - Pass 1 (coherence): "bmad-agent-po self-validate 2026-11-01, Pass 1 (coherence) on the Story 113.13 re-derive of
        MARSHL-CAP-303: PASS. MARSHL-CAP-303 keeps its id, title and provenance, extended with MAR-M-Z5, MAR-M-C5 and the operator's
        ruling. Its intent states WHAT (an accepted finding becomes a memlog line on its owning Spec and a re-derive; a
        rejected one stays in the report with its reason; Marshal writes no other station's artifacts) and drops the
@@ -288,11 +286,11 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
        test_audit_plan_gives_each_rules_file_its_governor and test_an_audit_rules_report_records_its_governor pin it.
        The Constraints 'The loop home is the unit of isolation and the write boundary' and 'Escalation knowledge flows
        by pull, never cross-boundary write' stand as written and hold for resolve with no named exception. No CAP
-       minted (303 definitions), no Constraint moved. SPEC.md script-rendered by render_113_13.py (needles asserted
+       minted (303 definitions), no Constraint moved. the initiative ticket script-rendered by render_113_13.py (needles asserted
        once, undo byte-equal, 4 lines changed, 1388 lines)."
-     - Pass 2 (preservation): "bmad-spec self-validate 2026-11-01, Pass 2 (preservation) on the Story 113.13
+     - Pass 2 (preservation): "bmad-agent-po self-validate 2026-11-01, Pass 2 (preservation) on the Story 113.13
        re-derive: PASS. Every load-bearing claim of the Story 113.13 behaviour event and the operator's 2026-11-01
-       ruling landed in SPEC.md: --project required, before or after the subverb; the owning Spec from --project or
+       ruling landed in the initiative ticket: --project required, before or after the subverb; the owning Spec from --project or
        the code's per-target governor (AGENTS.md -> spec-pyforge-scribe, CHAIN-STANDARD.md ->
        docs/governance/spec-one-chain-per-station), never from the report; the usage-code refusal that writes nothing;
        --accept ID[:NOTE], --reject ID[:REASON], --type event; marshal's own memlog written and any other Spec's
@@ -355,7 +353,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
     `claude --version`. The only hits were the pre-existing `test_harness_bmadloop_probe.py` cases, which stub
     `subprocess.run`.
   - Failures:
-    1. AC6 is not met. MARSHL-CAP-303 is not re-derived: `SPEC.md` has no diff (the success line still lacks `--project`,
+    1. AC6 is not met. MARSHL-CAP-303 is not re-derived: the initiative ticket has no diff (the success line still lacks `--project`,
        `ID[:NOTE]` and `--type event`, and the story-spec-edit route is still in the intent). No self-validate pass is
        logged for this story, and `chain-currency-sweep-check` exits 1. No code change is needed. A re-derive with
        both passes logged, then marshal's cascade re-stamp, closes it; return the story to `in-review` after that.
@@ -364,7 +362,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
     which is the Residual risk this spec already accepts.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code
-  (`origin/main..HEAD`) and the rendered `SPEC.md` against this spec, not against the Auto Run Result or the fix
+  (`origin/main..HEAD`) and the rendered the initiative ticket against this spec, not against the Auto Run Result or the fix
   rounds. **Verdict: pass**; status set to `done`.
   - AC1 holds. `resolve_owner` derives the folder from `--project` and refuses a report whose `spec_workspace` names
     neither it nor a listed governor. A missing `--project` is refused too. The usage code is returned and nothing is
@@ -390,7 +388,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
       - ids, notes and reasons back into the report;
       - the closing re-derive line.
     - This matches `resolve_owner`, `run_resolve`, `memlog_command`, `owner_override` and `audit_plan`.
-    - `SPEC.md` lines 1150-1160, which include the Constraints at :1154 and :1158, are identical to `origin/main`.
+    - the initiative ticket lines 1150-1160, which include the Constraints at :1154 and :1158, are identical to `origin/main`.
     - The memlog carries the Story 113.13 behaviour event and its `(decision) Re-derive 2026-11-01 (marshal Story
       113.13 ...)`. MARSHL-CAP-303's definition line names Story 113.13. The self-validate pair is logged.
       `spec-surface-check` 0, `chain-completeness-check` 0, chain-currency for marshal 0.
@@ -438,7 +436,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
   `marshal_paths` in `.github/workflows/pyforge-station-tests.yml` did not carry it. It does now, so an edit there runs
   `marshal-test`. The test and its assertions are unchanged; the meta-test and `test_factory_challenge.py` exit 0.
 
-## Criteria from v6 epics.md (Story 113.13)
+## Criteria (Story 113.13)
 
 As the operator resolving a challenge report,
 I want `resolve` to append only to marshal's own Spec, to print the exact `memlog.py` command for any other owning Spec, and rules findings to carry the Spec that governs their path,
@@ -446,14 +444,13 @@ So that marshal never writes another station's artifacts and an accepted rules f
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-303 (FR-245); a fix, no new CAP; AD-5, AD-7 • EGM audit 2026-11-01 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, cluster MAR-CL8: MAR-M-Z5, MAR-M-C5) • operator ruling 2026-11-01: resolve appends to marshal's Spec and prints the exact `memlog.py` command for any other owning Spec; implemented in the Story 113.7 landing PR
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the subverb stays behind Story 113.6's `pyforge.marshal.egm_resolve_bridge`)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`run_resolve`, `append_memlog`, `audit_plan`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (`with_provenance`), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-spec`, never by hand)
-**Spec:** `planning-artifacts/specs/spec-113-13-resolve-writes-only-marshal-s-spec-and-prints-the-memlog-command-for-any-other.md`
-**Given** `03a7aff5d9`, where `resolve` (`cli/challenge.py:576-605`) appends to whichever Spec the report's `spec_workspace` names (`core/challenge.py:425-446`), against the Constraints at `SPEC.md:1154` and `:1158` that no marshal code path writes another station's artifacts, and `audit_plan` (`cli/challenge.py:484-498`) gives `AGENTS.md` and `CHAIN-STANDARD.md` findings `spec-pyforge-marshal` as their owner
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`run_resolve`, `append_memlog`, `audit_plan`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (`with_provenance`), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-agent-po`, never by hand)
+**Given** `03a7aff5d9`, where `resolve` (`cli/challenge.py:576-605`) appends to whichever Spec the report's `spec_workspace` names (`core/challenge.py:425-446`), against the Constraints at `the initiative ticket:1154` and `:1158` that no marshal code path writes another station's artifacts, and `audit_plan` (`cli/challenge.py:484-498`) gives `AGENTS.md` and `CHAIN-STANDARD.md` findings `spec-pyforge-marshal` as their owner
 **When** the story lands
 **Then** `resolve` derives the expected owning Spec from `--project` (or from a rules target's owner override) and refuses with the usage code a report whose `spec_workspace` matches neither; it runs `memlog.py` only when the owning Spec is `spec-pyforge-marshal`, and for any other it writes nothing there and prints one exact `uv run _bmad/scripts/memlog.py append --workspace <spec-folder> --type event --text "…"` command per accepted finding; `audit_plan` gives `AGENTS.md` findings `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe` and `CHAIN-STANDARD.md` findings `docs/governance/spec-one-chain-per-station` through a per-target owner override
-**And** tests in `test_factory_challenge.py` pin the refusal, the marshal-only write, the printed command and both overrides; rejected ids still go back into the report; MARSHL-CAP-303 is re-derived (its success line shows `--accept ID[:NOTE]`, `--reject ID[:REASON]` and `--type event`; resolve writes only marshal's Spec and prints the command for any other; the story-spec-edit route at `SPEC.md:1138` is dropped from the intent or given a check) with the cascade re-stamp and the scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
+**And** tests in `test_factory_challenge.py` pin the refusal, the marshal-only write, the printed command and both overrides; rejected ids still go back into the report; MARSHL-CAP-303 is re-derived (its success line shows `--accept ID[:NOTE]`, `--reject ID[:REASON]` and `--type event`; resolve writes only marshal's Spec and prints the command for any other; the story-spec-edit route at `the initiative ticket:1138` is dropped from the intent or given a check) with the cascade re-stamp and the scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-245` (FR-245). Restored: `MARSHL-REQ-245` from `archive-v6/epics.md` line 11399 (Story 113.13's `**FR/AD:**` line: `FR-245`).
+The entry covers `MARSHL-REQ-245` (FR-245).

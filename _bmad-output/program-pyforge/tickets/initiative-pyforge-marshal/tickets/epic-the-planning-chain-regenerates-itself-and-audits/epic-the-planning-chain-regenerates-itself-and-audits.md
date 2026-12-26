@@ -38,4 +38,3 @@ Goal: FR-192 (the second, full decomposition — completes FR-148..152's Epic 17
 
 ## Notes
 
-- Converted from v6 `## Epic 21` (ledger key `epic-21`: done).

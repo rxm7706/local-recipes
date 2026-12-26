@@ -1,16 +1,16 @@
-# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "Implement the A2A communication interfaces"
-description = "a structured A2A surface between the cf_atlas analytical agent and the conda-forge execution agents"
-verify = "the `cf_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)"
+description = "a structured A2A surface between the conda_forge_atlas analytical agent and the conda-forge execution agents"
+verify = "the `conda_forge_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)"
 covers = ["ATLAS-REQ-8", "ATLAS-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-1-implement-the-a2a-communication-interfaces"
+ledger_key = "6-1-implement-the-a2a-communication-interfaces"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-12", "ATLAS-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-2-integrate-openlineage-opentelemetry"
+ledger_key = "6-2-integrate-openlineage-opentelemetry"
 
 [[entry]]
 id = 3

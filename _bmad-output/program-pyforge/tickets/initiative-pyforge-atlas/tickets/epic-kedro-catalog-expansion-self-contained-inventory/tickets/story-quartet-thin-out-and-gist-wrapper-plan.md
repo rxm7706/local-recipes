@@ -98,11 +98,7 @@ deferred:
     location: >-
       scripts/conda-forge-packaging-inventory-operations_ot_identity.py:identity_export_parquet_path
     severity: low
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-conda-forge-packaging-inventory-operations/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-conda-forge-packaging-inventory-operations/.memlog.md'
+context: []
 ---
 
 <intent-contract>
@@ -186,7 +182,7 @@ constraint with a dated memlog entry.
 - `src/shared/packages/pyforge-atlas/conf/base/globals.yml` (~L104-109, `paths.data_root`) --
   path convention to mirror (reference only).
 - `identity-contract.md` -- Join semantics + Gist publish section (this story's target).
-- Inventory `.memlog.md` + `SPEC.md` `## Constraints` -- where the superseding entry lands. The
+- Inventory `.memlog.md` + the initiative ticket `## Constraints` -- where the superseding entry lands. The
   memlog entry's explanation for why `overlay_live_local` (and its local-only helpers) survive
   must name its real caller (`write_gist_markdown`, called directly) -- not the unrelated
   `ot_identity_dashboards.py` `helpers = types.SimpleNamespace(**globals())` bridge (that
@@ -214,7 +210,7 @@ constraint with a dated memlog entry.
   merge ranking + JFROG columns from the ranked xlsx tab by name; keep the missing-columns error;
   warn (not raise) on a per-name merge miss.
 - Inventory `.memlog.md` -- append a dated entry superseding Story 17.1's clause, cross-ref
-  `identity-contract.md`; update `SPEC.md` `## Constraints` with a superseding note (keep
+  `identity-contract.md`; update the initiative ticket `## Constraints` with a superseding note (keep
   history, mirror the Epic 16->17 renumber entry).
 - `docs/reference/conda-forge-packaging-inventory-operations_replay.md` -- update flag docs for
   the retired/changed CLI surface.
@@ -298,7 +294,7 @@ constraint with a dated memlog entry.
     `test_publish_gist_from_tab_returns_1_when_tab_missing_ranking_columns` -- plus the new
     default-path regression test required above.
   - The `docs/reference/conda-forge-packaging-inventory-operations_replay.md` Deliverable 3
-    paragraph and the `.memlog.md`/`SPEC.md` superseding entries -- reuse the substance, correcting
+    paragraph and the `.memlog.md`/the initiative ticket superseding entries -- reuse the substance, correcting
     the `overlay_live_local` survival reason per the amended Code Map note.
 
 ## Review Triage Log
@@ -424,7 +420,7 @@ from the ranked identity tab onto the Parquet-sourced rows by `Core_Python_Packa
 fix), guards against a near/total merge miss, and keeps the pre-existing missing-ranking-columns
 error unchanged and checked first. 9 dead CLI flags and ~20 now-orphaned helper
 functions/constants are retired; `overlay_live_local` and its dependents are explicitly kept
-(needed by the unchanged `write_gist_markdown`). The inventory `.memlog.md`/`SPEC.md` carry a dated
+(needed by the unchanged `write_gist_markdown`). The inventory `.memlog.md`/the initiative ticket carry a dated
 entry superseding Story 17.1's "purl-associator stays in the quartet" clause.
 
 **Files changed:**
@@ -436,7 +432,7 @@ entry superseding Story 17.1's "purl-associator stays in the quartet" clause.
 - `docs/reference/conda-forge-packaging-inventory-operations_replay.md` -- documents the new
   Parquet source, retired flags, and the always-live-scanned `Local_Recipes_URL`/
   `Local_Build_Status` nuance.
-- `_bmad-output/.../spec-conda-forge-packaging-inventory-operations/{SPEC.md,.memlog.md}` --
+- `_bmad-output/.../spec-conda-forge-packaging-inventory-operations/{the initiative ticket,.memlog.md}` --
   dated superseding entries for Story 17.1's clause plus this story's landed-work entry.
 - `scripts/.spec-surface-baseline.json` -- re-stamped scoped to this spec.
 - `_bmad-output/.../spec-21-7-quartet-thin-out-and-gist-wrapper.md` (this file) -- Code Map/Tasks &
@@ -478,7 +474,7 @@ Parquet. This dispatch touches files outside `recipes/`; per `CLAUDE.md`'s PR-ga
 branch `dispatch/pyforge-atlas/21.7` needs the `maintenance` label. No `pixi.toml`/`environment.yaml`
 change was needed.
 
-## Criteria from v6 epics.md (Story 20.7)
+## Criteria (Story 20.7)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.6 • **Status:** done
 **Given** identity export Parquet **When** `--gist-only` runs **Then** inventory scripts delegate

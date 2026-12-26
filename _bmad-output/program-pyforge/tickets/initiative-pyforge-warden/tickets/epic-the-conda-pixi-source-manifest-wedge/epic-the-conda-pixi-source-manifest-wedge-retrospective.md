@@ -3,8 +3,6 @@ epic: epic-the-conda-pixi-source-manifest-wedge
 date: '2026-07-25'
 ---
 
-<!-- from v6 retros/epic-1-and-2-retro-2026-07-17.md -->
-
 # Retrospective — pyforge-warden Epics 1 & 2
 
 - **Date:** 2026-07-17
@@ -60,7 +58,7 @@ date: '2026-07-25'
 
 ## Action items
 
-### Tracked (recorded in sprint-status.yaml)
+### Tracked (recorded in tickets.toml)
 
 - **Fix the bmad-loop paper-trail gap** — sync gitignored `implementation-artifacts/` (specs + `deferred-work.md`) back to the main checkout before a worktree is torn down after a clean merge. Recurring loss (1.9's spec vanished this way); affects every future story.
 
@@ -73,8 +71,6 @@ date: '2026-07-25'
 ## Next epic — Epic 3: Policy control + auditable waivers + warn-only
 
 Stories 3.1 (Configurable policy / the ConfigLoader), 3.2 (Auditable expiring waivers), 3.3 (Waiver expiry + warn-only adoption on-ramp). No significant discoveries in Epics 1&2 that invalidate the Epic 3 plan — the direction is sound; 3.1 is the natural next wedge (it has accumulated hooks waiting throughout the shipped code).
-
-<!-- from v6 retros/epic-2-retro-2026-07-25.md -->
 
 # pyforge-warden — Epic 2 Retrospective
 

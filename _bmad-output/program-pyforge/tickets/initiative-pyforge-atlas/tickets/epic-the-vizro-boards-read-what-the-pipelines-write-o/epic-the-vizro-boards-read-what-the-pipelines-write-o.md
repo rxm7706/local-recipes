@@ -41,4 +41,3 @@ Minted 2026-10-19 from the Dream entry of that date and the operator's rulings (
 
 ## Notes
 
-- Converted from v6 `## Epic 37` (ledger key `epic-37`: done).

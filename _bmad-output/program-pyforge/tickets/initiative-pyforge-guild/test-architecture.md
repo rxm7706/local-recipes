@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: guild
-source_fingerprint: d007c071150fadde
-story_count: 37
+source_fingerprint: 9ec289ac9a74881a
+story_count: 36
 test_file_count: 0
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `guild`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 37
+- **Stories parsed:** 36
 - **Epics parsed:** 4
 - **Test files inventoried:** 0 under `src/shared/packages/pyforge-guild/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d007c071150fadde`
+- **Source fingerprint:** `9ec289ac9a74881a`
 
 ## Risk Assessment
 
@@ -70,7 +70,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 3.7 | doctor Story 34.5: The flag gate reds a landed flagged story whose test does ... | none observed |
 | 3.8 | marshal Story 74.1: The testing kit runs a story in both flag states through ... | none observed |
 | 3.9 | marshal Story 74.2: Dispatch refuses a story the flag gate would red, before ... | none observed |
-| 3.10 | marshal Story 74.3: bmad-spec, bmad-build and bmad-tea carry the flag mandate... | none observed |
+| 3.10 | marshal Story 74.3: bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag... | none observed |
 | 3.11 | steward Story 76.1: The one flag tree carries per-environment values, so off ... | none observed |
 | 3.12 | steward Story 76.2: Every flag in the tree carries its owner, story and clean... | none observed |
 | 3.13 | steward Story 76.3: The ledger query's flags fold into the one tree and evalu... | none observed |
@@ -88,7 +88,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 4.10 | doctor Story 64.1: Doctor's source cites marshal's and the cutover's decision... | none observed |
 | 4.11 | steward Story 120.3: Epic 44, the epic bindings and the chain standard say wh... | none observed |
 | 4.12 | doctor Story 36.1: A fold-complete check proves each archived Dream's body is... | none observed |
-| 4.13 | doctor Story 36.2: The sibling-drift check reads acknowledged Dreams under th... | none observed |
 | 4.14 | doctor Story 37.1: docs/specs and docs/intake empty, and the legacy tier's in... | none observed |
 | 4.15 | doctor Story 89.3: The chain standard draws the v7 tree | none observed |
 

@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit. Story 110.1 arrowed steward's first 31 FRs; this epic makes the capabilities they point at readable (23 placeholder titles — steward's own four duties among them — 29 'See absorbed' bullets, 147 cut bullets and 15 joined `verified:` lines restored from the pre-fold text), names the amended rule as pyforge-foundry's starting discipline on `spec-foundry-regenerate-not-fold`'s memlog (STEWRD-CAP-7), and classifies the three CAPs the one-PR effort mints in the capability ledger (`rebuild`). Epic 111 because draft PR #2274 claims Epic 109 and Story 110.1 took 110. A chore epic under `spec-one-chain-per-station` CHNSTN-CAP-5 as amended; no CAP, no flag, no PRD requirement changes.
 **HARD boundaries:**
-- `SPEC.md` is never hand-edited: memlog decision, then the script render, both self-validate passes logged; 168 capability lines before and after.
+- the initiative ticket is never hand-edited: memlog decision, then the script render, both self-validate passes logged; 168 capability lines before and after.
 - No CAP id, order, provenance or status moves; no Epic 44 key moves; `spec-pyforge-unifying-strategy` is untouched.
 
 ## Outcome
@@ -70,4 +70,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 111` (ledger key `epic-111`: done).

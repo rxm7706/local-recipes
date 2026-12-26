@@ -38,5 +38,4 @@ Every 03 station is five tiers
 
 ## Notes
 
-- Converted from v6 `## Epic 29` (ledger key `epic-29`: done).
 - Decision: 2026-12-19 (steward Story 166.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories of this Epic wait on Stories of Epics 21, 22, 121, 124, so this Epic declares each wait in `after` in the initiative's `tickets.toml` and its table moves after theirs: the build order puts the Epics a Story waits on first. No id changes.

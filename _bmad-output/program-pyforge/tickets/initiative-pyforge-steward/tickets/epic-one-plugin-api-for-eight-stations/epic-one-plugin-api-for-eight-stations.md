@@ -37,6 +37,5 @@ Canopy Epics 18–30 do not implement STEWRD-CAP-18.
 
 ## Notes
 
-- Converted from v6 `## Epic 32` (ledger key `epic-32`: done).
-- Decision: 2026-12-19 (steward Story 166.2, `tickets.py trace` `epic-uncovered`): `STEWRD-REQ-44` (FR-44) leaves this Epic's `covers`. The conversion read `canopy:FR-44` of the Epic's Stories (`archive-v6/epics.md`, Stories 32.1 and 32.2 name `canopy:FR-43` and `canopy:FR-45`) as steward's own FR-44, a namespace artefact like mason's Epic 6; FR-44 is built by Story 109.3 (`FR-44 ← CAP-171`, `archive-v6/epics.md` line 7426), which Epic 109 now covers.
-- Decision: 2026-12-19 (steward Story 166.2, operator-confirmed reading of the `STEWRD-REQ-44` fix above): `STEWRD-REQ-43` (FR-43) and `STEWRD-REQ-45` (FR-45) leave this Epic's `covers`, its entries' `covers` and its `## Requirements` list. The evidence is the same namespace artefact: Story 32.1's `**FR/AD:**` names `canopy:FR-43` and Story 32.2's `canopy:FR-45` (`archive-v6/epics.md` lines 1475 to 1477 and 1555 to 1557, canopy's FR list and coverage map: `canopy:FR-43` is Epic 32, `canopy:FR-45` is Epic 32.2 and its peers), canopy's own FR numbers, and steward's FR-43 and FR-45 are built by Stories 109.2 and 109.4 (`FR-43 ← CAP-170`, `FR-45 ← CAP-172`). The Decision above says the same of FR-44.
+- Decision: 2026-12-19 (steward Story 166.2, `tickets.py trace` `epic-uncovered`): `STEWRD-REQ-44` (FR-44) leaves this Epic's `covers`.
+- Decision: 2026-12-19 (steward Story 166.2, operator-confirmed reading of the `STEWRD-REQ-44` fix above): `STEWRD-REQ-43` (FR-43) and `STEWRD-REQ-45` (FR-45) leave this Epic's `covers`, its entries' `covers` and its `## Requirements` list. The Decision above says the same of FR-44.

@@ -68,7 +68,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Do not change `--merged-only` semantics, the confirm prompt, or the `.missing.txt` path.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -138,7 +138,7 @@ Verified closed by re-running review 1's probes: `showUntrackedFiles=no` (repo a
 - `[nit]` `[patch]` A submodule's ignored files went unnamed — a gitlink is no proof; `test_a_gitlink_is_no_proof`. `[nit]` `[patch]` A per-worktree ref could hold the only copy of a commit — no proof; `test_a_per_worktree_ref_is_no_proof`. `[nit]` `[patch]` Stale names in the epics Surface and this spec's Approach — rewritten.
 - `[nit]` `[note]` `--ignore-submodules=none` makes `workspace status` and the repo-set dirty gate count submodule changes as dirty — conservative, no repo here has submodules; recorded on STEWRD-CAP-157's memlog. Sparse-checkout worktrees always tar (`S` entries) — acceptable; `start` never makes one.
 
-## Criteria from v6 epics.md (Story 69.1)
+## Criteria (Story 69.1)
 
 As the operator whose `.steward/workspace-archive/` filled with tarballs of work already on `main`,
 I want `workspace clean` to leave a short note instead of a tarball when git proves the worktree holds nothing unlanded,

@@ -14,13 +14,13 @@ Gate report of `spec-artifact-chain-reconciliation` (CAP-3/CAP-4). Suite:
 | # | Finding | Action |
 |---|---|---|
 | D-1 | Ledger rollup `epic-6` stale while stories done | **Fixed** (Tier-3 + sync) |
-| D-2 | 7 false `**Status:** backlog` lines in epics.md | **Fixed** → done |
+| D-2 | 7 false `**Status:** backlog` lines in tickets.toml | **Fixed** → done |
 | D-3 | Owning Spec carried **no `status:` field** | **Fixed** → `shipped` |
-| D-4 | test-architecture.md claims "Epic 1 shipped (5/5), Epics 2–3 pending (0/7)" vs 28/28 across 6 epics — wholesale stale | → `bmad-document-project` at re-plan |
+| D-4 | test-architecture.md claims "Epic 1 shipped (5/5), Epics 2–3 pending (0/7)" vs 28/28 across 6 epics — wholesale stale | → `bmad-project-context` at re-plan |
 | D-5 | 6-9's verify-command self-invalidation (fixed via Route-3 evidence in Phase 0) + the deferred-work-visibility Dream's 470-anonymous finding both trace to doctor-owned surfaces | recorded; the Dream's chain (sequenced behind 6-9, now landed) is dispatchable |
 
 | D-6 | Package README said "No check/monitor/diagnose verb implemented yet" against 28/28 | **Fixed** — status prose updated |
-| D-7 | epics.md currency stamp re-issued after this landing's Status-line edits | **Fixed** |
+| D-7 | tickets.toml currency stamp re-issued after this landing's Status-line edits | **Fixed** |
 
 ## Done-claim sample (all held)
 

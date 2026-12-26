@@ -36,4 +36,3 @@ Binds the two "bind now" estate pins (`spec-pyforge-unifying-strategy/stack.md` 
 
 ## Notes
 
-- Converted from v6 `## Epic 6` (ledger key `epic-6`: done).

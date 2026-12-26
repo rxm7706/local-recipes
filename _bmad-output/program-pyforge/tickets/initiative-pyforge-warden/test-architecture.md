@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: warden
-source_fingerprint: a1347bf43212dc16
-story_count: 105
+source_fingerprint: e471d56b914b8f74
+story_count: 102
 test_file_count: 97
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-warden`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 105
-- **Epics parsed:** 39
+- **Stories parsed:** 102
+- **Epics parsed:** 36
 - **Test files inventoried:** 97 under `src/shared/packages/pyforge-warden/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a1347bf43212dc16`
+- **Source fingerprint:** `e471d56b914b8f74`
 
 ## Risk Assessment
 
@@ -54,9 +54,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 18: The leak guard keeps the fleet target private, not the organisation's public name (fix under spec-pyforge-warden WARDEN-CAP-26)
 - Epic 19: The warden PRD's FR arrows name the capabilities the Spec carries
 - Epic 20: The warden Spec's capability text is whole again, and its NFRs get an owner (spec-one-chain-per-station CHNSTN-CAP-5 amended, CAP-3)
-- Epic 21: Warden's planning artifacts fit the one-chain shape (spec-one-chain-per-station CHNSTN-CAP-11)
-- Epic 23: The archived warden Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
-- Epic 24: The absorbed warden Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 27: Warden's live-tree readers run as their own half (relay of spec-pyforge-steward:STEWRD-CAP-175; decision D2)
 - Epic 26: Warden's public contract is one companion, held by a test (spec-pyforge-warden WARDEN-CAP-28; decision D1)
 - Epic 25: The warden chain says what the code does (cutover readiness 2026-11-10; spec-pyforge-warden WARDEN-CAP-27, WARDEN-CAP-29; decisions D4 and D6)
@@ -256,9 +253,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 19.1 | Every warden PRD FR arrow names the Spec capability that realizes it | none observed |
 | 20.1 | The warden Spec's fold-cut capability text is restored | none observed |
 | 20.2 | Every warden NFR names the capabilities it bounds | none observed |
-| 21.1 | Warden's archived compliance-gates Spec folder moves to the archive home | none observed |
-| 23.1 | Warden's four archived Dreams leave the live tree | none observed |
-| 24.1 | Warden's absorbed Spec folders move to the archive home | none observed |
 | 25.1 | The warden Spec's capabilities, constraints and companions say what the code ... | none observed |
 | 25.2 | The warden PRD, spine, brief and epics follow the Spec, and the chain closes | none observed |
 | 25.3 | The warden package points at the live Spec | none observed |

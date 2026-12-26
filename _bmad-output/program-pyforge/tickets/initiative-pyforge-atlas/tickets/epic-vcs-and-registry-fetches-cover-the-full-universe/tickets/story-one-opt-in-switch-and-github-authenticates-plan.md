@@ -15,7 +15,6 @@ flag:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py
@@ -163,7 +162,7 @@ a dataset or a marker; a test or CI job that sets the switch or reaches the netw
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-65 (FR-73), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 35 / Story 35.1 in `planning-artifacts/epics.md`.
+- Epic 35 / Story 35.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -195,7 +194,7 @@ a dataset or a marker; a test or CI job that sets the switch or reaches the netw
     Verification. `DW-atlas-35-1-1` closes.
 - 2026-10-18: independent review round 3 PASS (the 401, 403 and 429 paths and the round-2 test gaps pinned). Promoted to done.
 
-## Criteria from v6 epics.md (Story 35.1)
+## Criteria (Story 35.1)
 
 As an operator running a credentialed refresh,
 I want `PYFORGE_ATLAS_CREDENTIALED=1` to be the one switch every credentialed dataset reads, and GitHub requests to carry a bearer header,
@@ -210,6 +209,6 @@ So that credentialed fetches run when I ask and never otherwise.
 **And** a transport fixture fails if any request carries a credential without the switch (mutation)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-73` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 2681: spec-pyforge-atlas CAP-65 (FR-73).
+The entry covers `ATLAS-REQ-73` (FR-73).

@@ -14,10 +14,9 @@ surface:
   - 'src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py'
   - 'src/shared/packages/pyforge-warden/tests/meta/test_engine_version_range_sync.py'
   - 'src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py'
-  - '_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - docs/dreams/pyforge-warden.md
 warnings: []
 deferred: []
@@ -67,7 +66,7 @@ Ledger key: `34-1-the-fix-pr-solver-admits-pixi-0-85`.
 - The contract's engine table names `>=0.85.0,<0.86` for `pixi`, as `test_contract_surface.py` holds it to the code, and the three `run_pixi_lock` tests in `test_engine_env_deptry.py` fake a pixi inside the range (0.85.0, 0.85.1) where they faked 0.80.1 and 0.81.0.
 - AC1: the range, contract and deptry tests pass (111).
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
 As the operator whose estate moved to pixi 0.85.0,
 I want the fix-PR solver's pixi range to admit it,
@@ -76,7 +75,6 @@ So that the solver does not refuse the pixi CI and the workspace run.
 **Type:** chore • **Effort:** S • **Deps:** steward 148.2 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-12 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py`, `src/shared/packages/pyforge-warden/tests/meta/test_engine_version_range_sync.py`, `src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md`
-**Spec:** `planning-artifacts/specs/spec-34-1-the-fix-pr-solver-admits-pixi-0-85.md`
 **Given** `PIXI_VERSION_RANGE` is `>=0.80.0,<0.82` and `requires-pixi` moves to `>=0.85.0`
 **When** the range moves to `>=0.85.0,<0.86`
 **Then** 0.85.0 is in range, and 0.84.2 and 0.86.0 are not

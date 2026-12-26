@@ -37,4 +37,3 @@ Zero-backend read surface + event-driven ingestion.
 
 ## Notes
 
-- Converted from v6 `## Epic 8` (ledger key `epic-8`: done).

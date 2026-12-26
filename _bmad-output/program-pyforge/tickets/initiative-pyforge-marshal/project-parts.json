@@ -7,8 +7,6 @@
   "shipped_spec_history": [
     {
       "version_target": "v8.6.0",
-      "spec_path": "archive/docs/specs/cfe-shipped-releases.md",
-      "spec_path_note": "The original `docs/specs/atlas-appthreat-deep-signals.md` no longer exists — it was folded into the consolidated shipped-releases archive by commit 1aeaf12cee ('consolidate shipped releases into archive', 23→13 specs). Verified 2026-07-25: the old path is absent from the working tree; `cfe-shipped-releases.md` carries the AppThreat entry.",
       "mirror_path": null,
       "mirror_path_note": "Was `implementation-artifacts/spec-appthreat-deep-signals.md`. Verified MISSING 2026-07-25 — implementation-artifacts is Tier 3 (gitignored, local-only), so this mirror did not survive. Ground truth is the shipped commits below plus the skill CHANGELOG v8.6.0 entry.",
       "scope": "AppThreat deep signals — EPSS scores (FIRST.org CSV) + CWE category rollup (MITRE Research Concepts catalog) shipped via Waves A + B; Phase T blint hardening + Phase U EPSS overlay phase + withdrawn-advisory filter CANCELLED at Wave C verify-don't-assume verification (low signal / redundant / vdb pre-filters at ingest); the atlas schema round-tripped 23 → 24 → 25 (v24 provisioned for Waves B/C, v25 dropped the Wave-C-cancelled surface).",
@@ -22,9 +20,7 @@
         "592b18089a"
       ],
       "retro_path": null,
-      "retro_path_note": "Was `implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md`. Verified MISSING 2026-07-25 — Tier-3 (gitignored) artifact, not durable. Referenced by CHANGELOG v8.6.0 line 457.",
-      "proposal_path": "_bmad-output/projects/local-recipes/planning-artifacts/change-history/sprint-change-proposal-2026-05-24-v8.6.0.md",
-      "proposal_path_note": "CORRECTED 2026-07-25: previously pointed at `planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md`. The file lives under `planning-artifacts/change-history/` — bmad_drift_check.check_archive_hygiene() raises a HARD `archive-misplaced` finding for any sprint-change-proposal left at the planning-artifacts top level, so the archived path is the only valid one."
+      "retro_path_note": "Was `implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md`. Verified MISSING 2026-07-25 — Tier-3 (gitignored) artifact, not durable. Referenced by CHANGELOG v8.6.0 line 457."
     }
   ],
   "repository_type": "monorepo",
@@ -73,15 +69,15 @@
       }
     },
     {
-      "part_id": "cf-atlas",
-      "display_name": "cf_atlas data pipeline",
+      "part_id": "conda-forge-atlas",
+      "display_name": "conda_forge_atlas data pipeline",
       "project_type_id": "data",
-      "description": "Offline-tolerant package-intelligence pipeline that builds and maintains cf_atlas.db (SQLite, schema v29) inventorying conda-forge packages (working set) plus a separate pypi_universe side table (the full PyPI directory) plus a pypi_intelligence enrichment side table indexed on pypi_name plus three external-catalog overlay tables: cisa_kev (CISA KEV catalogue; v8.5.3+), epss_scores (FIRST.org EPSS daily CSV; v8.6.0+), cwe_categories (MITRE CWE Research Concepts view with a 67-entry cf_atlas seed mapping → 7 categories + 'Other'; v8.6.0+). 22 executable phases (B→N plus O/P/Q/R/S, with B.5/B.6/C.5/E.5/G' sub-phases) with TTL gates and checkpoint-aware resumption. Air-gap-tolerant via S3-parquet (Phase F) and cf-graph offline (Phase H) backends. v7.9.0 actionable-scope audit closed phase-denominator drift across Phase H/J/M and split Phase D into daily-lean + TTL-gated universe upsert. v8.0.0 structural-enforcement + persona-profiles bundle ships the v_actionable_packages view (7 phase selectors refactored) + Phase H serial-aware eligible-rows gate (warm-daily ~5 min → ~30 s) + tests/meta/test_actionable_scope.py + bootstrap-data --profile {maintainer,admin,consumer}. v8.1.0 PyPI intelligence layer adds 5 phases (O snapshot-based activity_band; P BigQuery downloads opt-in; Q cross-channel BOOLs; R per-project JSON enrichment for a top-N candidate slice; S computed conda_forge_readiness + recommended_template), the pypi-intelligence CLI + MCP tool, and the v_pypi_candidates view. v8.5.3 (Path C) adds the cisa_kev overlay via a direct CISA JSON pull instead of `vdb --cache-os` (which would have downloaded ~33 GB and still left vuln_kev_affecting_current=0 because appthreat-vulnerability-db hardcodes `kevc` in DEFAULT_IGNORE_SOURCE_PATTERNS); v8.5.3 (DW12) ships the v_current_version_vulns query-time-correct view + the _phase_g_sync_current_rollup pure-SQL tail step on Phase G'. v8.6.0 AppThreat Deep Signals adds epss_scores + cwe_categories side tables + 4 packages columns + 3 package_version_vulns columns + fetch-epss / fetch-cwe-catalog CLIs. NOTE (2026-07-25): `src/shared/packages/pyforge-atlas/` is a Kedro/Dagster/DuckDB PARALLEL REIMPLEMENTATION of this pipeline, explicitly NOT a replacement — see Part 5 and the CHANGELOG v8.79.0 entry.",
+      "description": "Offline-tolerant package-intelligence pipeline that builds and maintains conda_forge_atlas.db (SQLite, schema v29) inventorying conda-forge packages (working set) plus a separate pypi_universe side table (the full PyPI directory) plus a pypi_intelligence enrichment side table indexed on pypi_name plus three external-catalog overlay tables: cisa_kev (CISA KEV catalogue; v8.5.3+), epss_scores (FIRST.org EPSS daily CSV; v8.6.0+), cwe_categories (MITRE CWE Research Concepts view with a 67-entry conda_forge_atlas seed mapping → 7 categories + 'Other'; v8.6.0+). 22 executable phases (B→N plus O/P/Q/R/S, with B.5/B.6/C.5/E.5/G' sub-phases) with TTL gates and checkpoint-aware resumption. Air-gap-tolerant via S3-parquet (Phase F) and cf-graph offline (Phase H) backends. v7.9.0 actionable-scope audit closed phase-denominator drift across Phase H/J/M and split Phase D into daily-lean + TTL-gated universe upsert. v8.0.0 structural-enforcement + persona-profiles bundle ships the v_actionable_packages view (7 phase selectors refactored) + Phase H serial-aware eligible-rows gate (warm-daily ~5 min → ~30 s) + tests/meta/test_actionable_scope.py + bootstrap-data --profile {maintainer,admin,consumer}. v8.1.0 PyPI intelligence layer adds 5 phases (O snapshot-based activity_band; P BigQuery downloads opt-in; Q cross-channel BOOLs; R per-project JSON enrichment for a top-N candidate slice; S computed conda_forge_readiness + recommended_template), the pypi-intelligence CLI + MCP tool, and the v_pypi_candidates view. v8.5.3 (Path C) adds the cisa_kev overlay via a direct CISA JSON pull instead of `vdb --cache-os` (which would have downloaded ~33 GB and still left vuln_kev_affecting_current=0 because appthreat-vulnerability-db hardcodes `kevc` in DEFAULT_IGNORE_SOURCE_PATTERNS); v8.5.3 (DW12) ships the v_current_version_vulns query-time-correct view + the _phase_g_sync_current_rollup pure-SQL tail step on Phase G'. v8.6.0 AppThreat Deep Signals adds epss_scores + cwe_categories side tables + 4 packages columns + 3 package_version_vulns columns + fetch-epss / fetch-cwe-catalog CLIs. NOTE (2026-07-25): `src/shared/packages/pyforge-atlas/` is a Kedro/Dagster/DuckDB PARALLEL REIMPLEMENTATION of this pipeline, explicitly NOT a replacement — see Part 5 and the CHANGELOG v8.79.0 entry.",
       "root_paths": [
         ".claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py",
         ".claude/skills/conda-forge-expert/scripts/_cf_graph_versions.py",
         ".claude/skills/conda-forge-expert/scripts/_cf_graph_source.py",
-        ".claude/data/conda-forge-expert/cf_atlas.db"
+        ".claude/data/conda-forge-expert/conda_forge_atlas.db"
       ],
       "key_tech": [
         "Python 3.12",
@@ -144,9 +140,9 @@
       "checkpoint_table": "phase_state",
       "data_artifacts_note": "UNVERIFIABLE IN THIS CHECKOUT (2026-07-25): `.claude/data/conda-forge-expert/` does not exist here — it is gitignored runtime state and the atlas has not been built in this clone. The inventory below describes the layout the pipeline creates; any per-table ROW COUNT is unverifiable from this tree and none is asserted.",
       "data_artifacts": {
-        "cf_atlas.db": "primary artifact (+ -shm, -wal); schema v29 includes packages + pypi_universe + pypi_intelligence + cisa_kev + epss_scores + cwe_categories + pypi_downloads_daily + package_platform_downloads / package_python_downloads + package_channel_downloads side tables",
-        "cwe_categories_seed.json": "committed at .claude/skills/conda-forge-expert/data/cwe_categories_seed.json — 67-entry CWE→cf_atlas 7-category mapping (RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection); unmapped CWEs default to 'Other'. Read by cwe_catalog_fetcher.py at upsert time.",
-        "cf_atlas_meta.json": "run metadata",
+        "conda_forge_atlas.db": "primary artifact (+ -shm, -wal); schema v29 includes packages + pypi_universe + pypi_intelligence + cisa_kev + epss_scores + cwe_categories + pypi_downloads_daily + package_platform_downloads / package_python_downloads + package_channel_downloads side tables",
+        "cwe_categories_seed.json": "committed at .claude/skills/conda-forge-expert/data/cwe_categories_seed.json — 67-entry CWE→conda_forge_atlas 7-category mapping (RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection); unmapped CWEs default to 'Other'. Read by cwe_catalog_fetcher.py at upsert time.",
+        "conda_forge_atlas_meta.json": "run metadata",
         "cf-graph-<kind>.tar.gz": "cf-graph offline snapshot, four files since v8.102.0 (node_attrs, pr_info, version_pr_info, pr_json; used by Phases E/H/J/M). cf-graph-countyfair.tar.gz is the pre-split name, read only when no split cache exists",
         "pypi_conda_map.json": "PyPI→conda name mapping cache",
         "vdb/, vdb-cache/": "AppThreat vulnerability database (OSV + GHSA via vdb --cache; deliberately NOT --cache-os, see CHANGELOG v8.5.3 entry for the 33 GB-crash rationale)",
@@ -187,16 +183,15 @@
       "part_id": "bmad-infra",
       "display_name": "BMAD infrastructure",
       "project_type_id": "infra",
-      "description": "BMAD-METHOD v6.10.0 installer + multi-project planning layout, with a separately-managed SKF module v2.0.1 layered on (`_bmad/_config/skf-manifest.yaml`). Six-layer config merge; 93 directories under .claude/skills/ = 89 real skills + 4 non-skill support dirs. Hosts 14 BMAD projects in a single repo. Active-project resolution is `--project <slug>` > `BMAD_ACTIVE_PROJECT` > `_bmad/custom/.active-project` marker > none. CRITICAL: the marker is only HALF the switch — two gitignored symlinks, `_bmad-output/planning-artifacts -> projects/<slug>/planning-artifacts` and `_bmad-output/implementation-artifacts -> projects/<slug>/implementation-artifacts`, are the other half, because `_bmad/bmm/config.yaml` hard-codes `planning_artifacts: {project-root}/_bmad-output/planning-artifacts` and that key does NOT compose with a project's `output_folder` override. Marker and symlinks must always agree; `scripts/bmad-switch` re-points the symlinks atomically and writes the marker last. HARD RULE (2026-07-25): parallel agents MUST address projects by physical path and MUST NOT call `scripts/bmad-switch` — it mutates per-working-tree global state that no agent holds a lock on. Execution is driven by `bmad-loop`, an external deterministic orchestrator.",
+      "description": "BMAD-METHOD installer and the program tree: one program, `_bmad-output/program-pyforge/`, with an initiative for each station and one for the guild. Each initiative holds its ticket, its memlog and a ticket tree of epics, Stories and plans. The active project is named per call, with `--project <slug>` or `BMAD_ACTIVE_PROJECT`; a parallel agent addresses an initiative by its path. The Skill Forge module is installed beside it. Every skill is a real folder under `.agents/skills/`, and each harness folder holds only links.",
       "root_paths": [
         "_bmad/",
         "_bmad-output/",
-        "scripts/bmad-switch",
         ".bmad-loop/"
       ],
       "key_tech": [
-        "BMAD-METHOD v6.10.0",
-        "SKF module v2.0.1",
+        "BMAD-METHOD",
+        "Skill Forge",
         "bmad-loop >=0.9.0 (external deterministic orchestrator)",
         "Python 3.12",
         "TOML (config layers)",
@@ -238,21 +233,7 @@
       "active_project_resolution_priority": [
         "--project <slug> CLI flag",
         "BMAD_ACTIVE_PROJECT env var",
-        "_bmad/custom/.active-project marker file",
         "fallback: global config only"
-      ],
-      "active_project_symlinks": [
-        "_bmad-output/planning-artifacts -> projects/<slug>/planning-artifacts",
-        "_bmad-output/implementation-artifacts -> projects/<slug>/implementation-artifacts"
-      ],
-      "installed_skills_dirs": 93,
-      "installed_skills": 89,
-      "installed_skills_note": "CORRECTED 2026-07-25. `.claude/skills/` holds 93 directories, of which 4 have no SKILL.md and are support directories, not skills: `cf-atlas-legacy`, `data`, `knowledge`, `shared`. Real skill count is 89. The prior entry (65 dirs / 64 real / one stray `data/`) was superseded on every number. Rebuild target = 89 real skills; the 4 support dirs are content, not skills.",
-      "installed_skills_non_skill_dirs": [
-        "cf-atlas-legacy",
-        "data",
-        "knowledge",
-        "shared"
       ],
       "installed_skills_breakdown": {
         "bmad": 51,
@@ -278,7 +259,7 @@
       ],
       "specs": {
         "total": 22,
-        "path_pattern": "_bmad-output/projects/<slug>/planning-artifacts/specs/spec-*/SPEC.md",
+        "path_pattern": "_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/initiative-pyforge-<station>.md",
         "local_recipes_owned": [
           "spec-enterprise-airgap",
           "spec-factory-console",
@@ -295,8 +276,7 @@
       },
       "tier_model": {
         "tier_0_dream": "docs/dreams/*.md — tracked, permanent",
-        "tier_1_legacy_intake_spec": "archive/docs/specs/*.md — the legacy tier, retired 2026-10-10 (doctor Story 37.1); `docs/specs/` no longer exists",
-        "tier_2_spec_and_planning": "_bmad-output/projects/<slug>/planning-artifacts/ — tracked; THE ACTIVE CONTRACT",
+        "tier_2_spec_and_planning": "_bmad-output/program-pyforge/ — tracked; THE ACTIVE CONTRACT",
         "tier_3_execution_output": "_bmad-output/projects/<slug>/implementation-artifacts/ — gitignored; nothing there may be git-tracked (HARD `tracked-impl-artifact` finding)"
       },
       "orchestrator": {
@@ -318,7 +298,6 @@
         "scripts/bmad_drift_check.py": "this sync loop's mutation residual — `--fix` (archive moves, stray removal), `--write-baseline` and `--json` ground truth; the verdict (pin drift, count/phase-list staleness, stale rules, archive hygiene, coverage completeness, baseline-vs-live surface change) is `python -m pyforge.doctor.sources bmad-drift` since Story 6.9. Since 2026-12-12 (marshal Story 139.15) it finds marshal's initiative folder and Tier-3 folder through `pyforge.core.planning_store` and reads the conda-forge-expert skill under `.agents/skills/`",
         "scripts/spec_surface_check.py": "asserts every tracked file is governed by a spec `surface:` glob or explicitly allowlisted; keys specs as `<project>/<spec>` (a bare-name key once silently dropped a surface). Live: 22 specs / 7,888 tracked files / 6,323 governed / 1,567 allowlisted.",
         "scripts/llms_full_check.py": "docs/reference/library-llms-full.md staleness",
-        "scripts/bmad-switch": "active-project switcher (marker + both symlinks); NOT safe for parallel agents",
         "scripts/bmad-loop-worktree": "loop worktree helper",
         "scripts/deck_export.py": "presentation deck export"
       },
@@ -466,7 +445,7 @@
         "pyforge/warden/data/lts-registry.yaml": "shipped inside the warden wheel"
       },
       "pyforge_atlas_detail": {
-        "relationship_to_cf_atlas": "PARALLEL REIMPLEMENTATION, NOT A REPLACEMENT — the skill CHANGELOG v8.79.0 entry says so explicitly. Legacy cf_atlas (Part 2) remains the operational pipeline.",
+        "relationship_to_conda_forge_atlas": "PARALLEL REIMPLEMENTATION, NOT A REPLACEMENT — the skill CHANGELOG v8.79.0 entry says so explicitly. Legacy conda_forge_atlas (Part 2) remains the operational pipeline.",
         "kedro_pipelines": [
           "core",
           "pypi_intelligence",
@@ -570,9 +549,9 @@
   "integration_points": [
     {
       "from": "conda-forge-expert",
-      "to": "cf-atlas",
+      "to": "conda-forge-atlas",
       "type": "shared data directory",
-      "details": "Both parts read/write .claude/data/conda-forge-expert/ — cf_atlas.db is Part 2's primary artifact; Part 1's edit_recipe / scan_for_vulnerabilities / generate_recipe_from_pypi consume it via query helpers."
+      "details": "Both parts read/write .claude/data/conda-forge-expert/ — conda_forge_atlas.db is Part 2's primary artifact; Part 1's edit_recipe / scan_for_vulnerabilities / generate_recipe_from_pypi consume it via query helpers."
     },
     {
       "from": "mcp-server",
@@ -582,9 +561,9 @@
     },
     {
       "from": "mcp-server",
-      "to": "cf-atlas",
+      "to": "conda-forge-atlas",
       "type": "SQLite read",
-      "details": "Atlas-intelligence tools (query_atlas, package_health, staleness_report, etc.) read cf_atlas.db directly via the canonical scripts in Part 1."
+      "details": "Atlas-intelligence tools (query_atlas, package_health, staleness_report, etc.) read conda_forge_atlas.db directly via the canonical scripts in Part 1."
     },
     {
       "from": "bmad-infra",
@@ -606,9 +585,9 @@
     },
     {
       "from": "pyforge-packages",
-      "to": "cf-atlas",
+      "to": "conda-forge-atlas",
       "type": "parallel reimplementation (NOT a replacement)",
-      "details": "pyforge-atlas re-expresses the cf_atlas pipeline on Kedro + Dagster + Parquet/Ibis-DuckDB across 7 Kedro pipelines. The skill CHANGELOG v8.79.0 entry states explicitly that it does NOT replace the legacy 22-executable-phase SQLite pipeline in Part 2; both exist. Do not describe either as superseding the other."
+      "details": "pyforge-atlas re-expresses the conda_forge_atlas pipeline on Kedro + Dagster + Parquet/Ibis-DuckDB across 7 Kedro pipelines. The skill CHANGELOG v8.79.0 entry states explicitly that it does NOT replace the legacy 22-executable-phase SQLite pipeline in Part 2; both exist. Do not describe either as superseding the other."
     },
     {
       "from": "pyforge-packages",
@@ -640,7 +619,7 @@
     "build_order": [
       "bmad-infra",
       "conda-forge-expert",
-      "cf-atlas",
+      "conda-forge-atlas",
       "mcp-server",
       "pyforge-packages"
     ],

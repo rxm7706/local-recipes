@@ -27,7 +27,7 @@ created: '2026-07-25'
 ## Research Overview
 
 Doctor is a **consolidation, not an invention**: it wraps existing pyforge instruments
-(cf_atlas health/watch CLIs, warden's engine-availability self-check) behind one CLI
+(conda_forge_atlas health/watch CLIs, warden's engine-availability self-check) behind one CLI
 with three verbs — `check` (pre-flight), `monitor` (continuous pulse), `diagnose`
 (root cause + prescription). Before drafting the product brief, this report surveys
 how the wider ecosystem of "doctor"-shaped tools structure the same three jobs, so
@@ -115,7 +115,7 @@ directly relevant to Doctor's fleet mode:
   cross-repo web dashboard + Prometheus metrics + declarative scheduling on top).
   **Implication for Doctor:** `doctor monitor --fleet` is exactly the missing
   cross-repo/cross-feedstock aggregation layer this pattern shows the ecosystem building
-  ad hoc — Doctor's advantage is that cf_atlas already has the fleet-scale data model
+  ad hoc — Doctor's advantage is that conda_forge_atlas already has the fleet-scale data model
   (the `packages`/`feedstock_health` tables), so it doesn't need Renovate's workaround of
   scraping N per-repo issues; it can query the atlas directly. This is a concrete
   validation of the "consolidation, not invention" framing in the Dream.
@@ -146,7 +146,7 @@ raw findings into an **ordered** worklist, which is the hardest part of Doctor's
   high-leverage *in combination with* CVSS, not a replacement for it. This is a direct,
   reusable validation for Doctor's `--prescribe` ordering logic — and it's already
   architecturally available: warden's v1 gates (KEV `--fail-on-kev` + EPSS `--min-epss`)
-  and cf_atlas's Phase G EPSS/KEV overlays are the exact three-pillar inputs Dependabot
+  and conda_forge_atlas's Phase G EPSS/KEV overlays are the exact three-pillar inputs Dependabot
   describes, meaning Doctor's prescription ranking doesn't need new data — it needs a
   ranking function over data the fleet already has.
 - **"Snooze until fixable" as an explicit state, not silence.** Dependabot's auto-triage
@@ -177,7 +177,7 @@ raw findings into an **ordered** worklist, which is the hardest part of Doctor's
 | Mutation | Read-only by default across every surveyed tool | Adopt as-is — `check`/`monitor`/`diagnose` are all read-only; any future `--fix` actuator (cf. warden's `--open-fix-prs`) must be an explicit opt-in flag, never default. |
 | Check granularity | Named, individually addressable checks (`brew doctor --list-checks`) | Adopt — expose warden's per-engine self-checks and atlas's per-signal watches as individually filterable, not one opaque bundle. |
 | Result states | Tri-state (ok/warn/fail), not binary | Adopt — matches warden's existing `indeterminate` semantics; extend the same three-state vocabulary to `doctor check`. |
-| Fleet aggregation | Ecosystem builds this ad hoc on top of per-repo tools (Renovate operator pattern) | **Diverge favorably** — Doctor doesn't need to build this ad hoc; cf_atlas is already the fleet-scale data model Renovate users hand-roll. This is the strongest evidence for the "consolidation, not invention" thesis. |
+| Fleet aggregation | Ecosystem builds this ad hoc on top of per-repo tools (Renovate operator pattern) | **Diverge favorably** — Doctor doesn't need to build this ad hoc; conda_forge_atlas is already the fleet-scale data model Renovate users hand-roll. This is the strongest evidence for the "consolidation, not invention" thesis. |
 | Prescription ranking | Multi-signal (severity + exploitability + context), explainable, partitioned by actionability | Adopt — warden (KEV+EPSS) and atlas (staleness/abandonment/CWE) already produce the exact signals this pattern needs; `--prescribe` is a ranking/explanation layer over existing data, not a new scanner. |
 | Invocation model | Both CI-gate AND ad hoc/reactive (post-failure) | Adopt both — the Dream's "before Marshal spins" framing covers CI; explicitly document the reactive use case too. |
 

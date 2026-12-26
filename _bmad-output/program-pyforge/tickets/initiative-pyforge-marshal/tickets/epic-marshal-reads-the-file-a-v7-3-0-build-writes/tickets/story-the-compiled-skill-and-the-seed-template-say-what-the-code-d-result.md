@@ -24,7 +24,7 @@ The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/f
 | the seed templates name the result file beside the plan | `F` `dream-first-workflow.md.j2:7`, `tiers.md.j2:4` | U `:147` | before: exit 1, 2 failed; now: passed |
 | the seed templates name the skill that writes the spec and what marshal runs | `F` `dream-first-workflow.md.j2:3`, `:11`, `portability-contract.md.j2:5` | U `:155`, `:167`; `git grep -n "docs/dreams" -- src/shared/packages/pyforge-marshal/src ':(exclude)*/seed/*'` | before: exit 1, 3 failed; now: passed; the search prints `cli/challenge.py:84` and `core/dispatch_reverify.py:98` |
 | no seed template names a station of this repository | `F` `tiers.md.j2:3`, `portability-contract.md.j2:17` | U `:159` | at the review: exit 1, `Herald` in both; now: passed |
-| the README's verb table says which factory verbs are parked | `src/shared/packages/pyforge-marshal/README.md:44` | read against `marshal factory --help` | `spin`, `attach` and `resume` start `[parked]` |
+| the README's verb table says which factory verbs are parked | `src/shared/packages/pyforge-marshal/README.md:44` | read against `marshal factory --help` | `loop`, `attach` and `resume` start `[parked]` |
 | marshal's two suites | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | at e53dbc73, one after the other: exit 0, 14581 passed, 17 skipped, then 27 passed, 4 skipped; exit 0, 757 passed. NOT VERIFIED at the head: not run after the review |
 
 The writes of each verb the skill describes, read from the code: a branch created, moved or deleted, a merge, a push, a pull request, a commit, a session started. The number beside a verb is the line of its paragraph in `contracts`. "The same" is the verb of the row above.
@@ -62,7 +62,7 @@ The writes of each verb the skill describes, read from the code: a branch create
 | `factory drain`, `factory dispatch --stories` (`:121`, `:115`) | the launch of a dispatch for each story, with the writes above | `cli/dispatch.py:6359` |
 | `factory drain` alone | a review session for an open follow-up review row, by the same call; the rows join the backlog at `:5874` | `cli/dispatch.py:6359` |
 | the same | starts the campaign supervisor | `cli/dispatch.py:7107`, `:6742` |
-| `factory spin`, `attach`, `resume` (`:134`) | none: they refuse while parked | `cli/spin.py:1123` |
+| `factory loop`, `attach`, `resume` (`:134`) | none: they refuse while parked | `cli/loop_run.py:1123` |
 | `factory challenge` (`:164`) | starts a paid review session; `--audit` one for each review; no commit | `cli/challenge.py:722`, `:1032`, `adapters/challenge_harness.py:280` |
 | `factory challenge resolve` (`:164`) | none | `cli/challenge.py:1096` |
 | `context`, its six sub-verbs (`:192`) | none | no such call in `cli/context.py`, `cli/context_bootstrap.py`, `adapters/scribe_cli.py` and `adapters/substrate_store.py` |
@@ -183,7 +183,7 @@ Gates, each `pixi run --frozen -e pyforge-guild <task>` unless another command i
 | `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources home-path-citations` | the head | 2, one finding: a home path at line 83 of the result file of 142.5; 142.3 is not in it |
 | `lint-types` | 2dffc4d0 | 0 |
 | `skill-lock-check` | 2dffc4d0 | 0 |
-| `python scripts/v6_planning_path_check.py` | 2dffc4d0 | 0 |
+| `python scripts/canonical_names_check.py` | 2dffc4d0 | 0 |
 | `bmad-estate-check` | edccff9a | 0 |
 | `python scripts/deferred_work_check.py` | edccff9a | 0 |
 | `docs-currency-check` | edccff9a | 2, three pages: `docs/reference/roadmap.md`, `docs/reference/station-cheat-sheet.md`, `docs/how-to/monitor-the-fleet.md` |

@@ -11,13 +11,13 @@ review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
 surface:
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/SPEC.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/.memlog.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/prds/prd-pyforge-steward-2026-07-25/prd.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/architecture/architecture-pyforge-steward-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/epics.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-41-4-broker-tls-is-verified.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-data-safety/tickets/story-broker-tls-is-verified-plan.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
   - 'docs/foundry/capability-ledger.yaml'
   - 'src/platform/config/broker_tls.py'
   - 'src/platform/config/startup/stage_one.py'
@@ -108,18 +108,9 @@ Ledger key: `141-1-broker-tls-is-a-capability-and-the-story-and-code-that-build-
 - 2026-11-25: session lead, on the independent review (it traced every clause of UNIFY-CAP-21 to code and a test, and found no executable change): the `verified:` line dropped `test_startup_required_settings.py`, which clears the broker settings and proves nothing of UNIFY-CAP-21 (memlog decision and a render); canopy:FR-52 cites `spec-pyforge-unifying-strategy:UNIFY-CAP-21` qualified, since `spec-pyforge-steward` has a UNIFY-CAP-21 of its own, its heading matches UNIFY-CAP-21's wording, and its consequence "with no network call" is dropped as untested (the intent keeps it as pap:PLTFRM-CAP-6's posture); UNIFY-CAP-12's genuine citations are five, not two. Not changed: the success clause names tests rather than an exit code, as UNIFY-CAP-19 and UNIFY-CAP-20 do; the capability-ledger row's `rebuild` mode is the default the operator re-modes.
 - 2026-11-26: the pre-push preflight's docs-currency reported three authored pages stale (`docs/explanation/platform-deployment-architecture.md` reads `broker_tls.py`; `docs/tutorials/local-platform-development.md` and `docs/how-to/move-vendor-extracts-through-the-corridor.md` read `settings/base.py`). Each was re-read against its source: the change there is comments only, so every page stays true. Each is re-stamped `verified: 2026-11-26`, and the deployment page names UNIFY-CAP-21 beside Story 41.4. `docs-currency-check` exit 0.
 
-## Criteria from v6 epics.md (Story 141.1)
+## Criteria (Story 141.1)
 
 As a reader who follows broker TLS from the code to its contract,
 I want broker TLS stated as a capability with its own id,
 So that Story 41.4 and the code that builds it cite something that names what they guarantee.
 
-**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-21 (a broker link is authenticated, not only encrypted; minted with this story, met by Story 41.4) and canopy:FR-52 traced from it; reads the 2026-09-02 red-team Constraint and pap:PLTFRM-CAP-6 (no text change); no AD moves
-**Flag:** none (`spec-feature-flag-governance` Q1, a capability already met; comments only in code)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-data-safety/tickets/story-broker-tls-is-verified-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `docs/foundry/capability-ledger.yaml`, `src/platform/config/broker_tls.py`, `src/platform/config/startup/stage_one.py`, `src/platform/config/startup/__init__.py`, `src/platform/config/settings/base.py`, `src/platform/tests/test_broker_tls_verified.py`
-**Spec:** `planning-artifacts/specs/spec-141-1-broker-tls-is-a-capability-and-the-story-and-code-that-build-it-cite-it.md`
-**Given** `DW-steward-138-1-1` reports that broker TLS (Story 41.4) is a guarantee no capability states: `spec-pyforge-unifying-strategy` holds it only as a 2026-09-02 red-team Constraint with no stable id, and seven comments in `src/platform` cite `UNIFY-CAP-12`, which is identity roles and secret delivery
-**When** UNIFY-CAP-21 is minted on `spec-pyforge-unifying-strategy` through its memlog and a render, with canopy:FR-52 traced from it, and Story 41.4, its story spec and the seven comments cite UNIFY-CAP-21
-**Then** UNIFY-CAP-21 states that a `rediss://` broker is verified against the configured trust and a deployed component that is not is refused at startup, its `verified:` line names `src/platform/tests/test_broker_tls_verified.py`, and no comment in `src/platform` cites UNIFY-CAP-12 for broker TLS
-**And** no behaviour changes (comments only in `src/platform`), UNIFY-CAP-12's genuine citations (identity roles and secret delivery: `base.py`'s allauth setting, `production.py`'s IdP re-read, `idp_userinfo.py`, `test_idp_revoke_next_request.py`) stay, and the row reads resolved
-**Status:** done

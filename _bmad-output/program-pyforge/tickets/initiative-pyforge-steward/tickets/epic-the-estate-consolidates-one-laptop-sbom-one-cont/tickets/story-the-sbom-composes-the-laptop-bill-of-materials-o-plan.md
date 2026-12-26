@@ -33,7 +33,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 - Do not edit `rxm7706/python-foundry`.
 - Do not bump PostgreSQL or drop `platform-dev` to clear a solve.
 - Do not compose `local-recipes` or any `desktop-lab` feature.
@@ -56,7 +56,6 @@ Parent Spec capability: `spec-python-foundry-cutover fnd:CUTOVR-CAP-12`.
 Dream: `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*.
 Ledger key: `67-1-the-sbom-composes-the-laptop-bill-of-materials-on-three-platforms-with-postgresql-17-held`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-67-1-the-sbom-composes-the-laptop-bill-of-materials-on-three-platforms-with-postgresql-17-held.md`.
 
 ## Epic excerpt
 
@@ -93,7 +92,7 @@ Implemented 2026-09-26 in an interactive session (the documented convenience pat
    - Its `feedrattler` needs `conda-smithy >=3.45`, which caps `py-rattler <0.26` or `conda <26.3`. The SBOM holds pyforge-warden's `py-rattler >=0.26` and `build`'s `conda >=26.5`.
    - **Corrected after review:** the SBOM is not crm-free. grayskull 3.1.1 depends on an unversioned `conda-recipe-manager`, which the solver holds at 0.5.0, the last release with no click cap. The gap is current crm (≥0.8) plus feedrattler, and grayskull's v1 output in the SBOM runs against crm 0.5.0, a risk for 67.3 to assess.
    - Owner: the conda-recipe-manager feedstock's click cap. This goes to 67.3's gap list and 67.4's upstream tickets.
-   - Current crm and feedrattler stay in the `grayskull` env. The STEWRD-CAP-12 success wording needs a memlog amendment (recorded) and a `bmad-spec` re-derive.
+   - Current crm and feedrattler stay in the `grayskull` env. The STEWRD-CAP-12 success wording needs a memlog amendment (recorded) and a `bmad-agent-po` re-derive.
 2. **libpq is held at 17 in every environment; operator decision 2026-09-26, "every environment".**
    - Why a direct pin is needed: capping the drivers is not enough, because psycopg-c 3.2.10 and psycopg2 2.9.10 both ship libpq-18 builds of the same version, and the solver picks those.
    - `libpq >=17.11,<18` is pinned in `pyforge-scribe`, `mcp-host`, `platform-ci-test`, `dbgpt-sidecar` and `local-recipes`.
@@ -142,7 +141,7 @@ An adversarial read-only review of the branch diff (general-purpose subagent, 20
 8. **Fixed.** CI's scribe Postgres service moves from `pgvector/pgvector:pg16` to `:pg17` in `coverage-gates.yml` and `pyforge-station-tests.yml`, so CI proves scribe on PostgreSQL 17 too.
 9. **Noted.** The `AGENTS.md` provenance line cites `6022314f3c` (this branch's base) while describing `pyforge-foundry-full-stack`, which exists only on this branch. The facts hold at this PR's merge.
 
-## Criteria from v6 epics.md (Story 67.1)
+## Criteria (Story 67.1)
 
 As a PyForge developer on any laptop the estate supports,
 I want `pyforge-foundry-full` to carry the recipe tooling beside the stations and a layer environment to carry the platform's local stack, all on PostgreSQL 17,
@@ -156,6 +155,6 @@ So that one install runs everything I do, and the SBOM is a bill of materials in
 **And** neither `local-recipes` nor any `desktop-lab` feature is composed; `pixi.toml` is verified as the full manifest after every write; if scribe cannot run below the libpq-18 boundary, the story halts `blocked: intent gap` and Postgres is not bumped; the red `doctor-test` on #1564 is explained in the story's triage log; co-governor reconcile: a memlog entry on every Spec `spec-surface-check` names, then a scoped stamp per Spec, never a bare `--write-baseline`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-12`. Restored on the evidence of `archive-v6/epics.md` line 4614, the archived Story 67.1's `**FR/AD:**` field: fnd:CAP-12 • Dream 2026-09-25 (Consolidation, Input 1); reference payload PR #1564 (branch `sbom/pyforge-foundry-full-compose`, not merged)
+The entry covers `CUTOVR-CAP-12`.

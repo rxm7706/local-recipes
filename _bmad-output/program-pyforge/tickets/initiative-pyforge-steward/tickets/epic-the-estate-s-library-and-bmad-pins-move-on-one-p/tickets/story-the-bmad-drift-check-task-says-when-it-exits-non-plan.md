@@ -12,15 +12,14 @@ surface:
   - docs/how-to/pixi-tasks.md
   - docs/reference/environments.md
   - docs/map.yaml
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/development-guide.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/test-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md
   - docs/dreams/pyforge-steward.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-16-the-bmad-drift-check-task-says-when-it-exits-non-zero.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-bmad-drift-check-task-says-when-it-exits-non-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -106,7 +105,7 @@ Ledger key: `100-16-the-bmad-drift-check-task-says-when-it-exits-non-zero`. Type
   claim, is corrected too. The surface lists every file the story's commits touch; the resolution line, corrected in
   place before merge, says `environment.yaml` needs no regeneration. Guide wording split one idea per sentence.
 
-## Criteria from v6 epics.md (Story 100.16)
+## Criteria (Story 100.16)
 
 Minted 2026-12-06 from the station Dream's entry of the same date ("the `bmad-drift-check` task says when it exits non-zero"), a fix-forward of Story 100.15, which filed `DW-steward-100-15-4`.
 
@@ -117,7 +116,6 @@ So that a green exit on a run that printed drift warnings is not read as "no dri
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-184 (realized with no text change); no AD moves • Dream 2026-12-06 (the `bmad-drift-check` task says when it exits non-zero)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (the `bmad-drift-check` description), `docs/how-to/pixi-tasks.md` (regenerated), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md` (the *BMAD / spec governance* table and a dated banner), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-100-16-the-bmad-drift-check-task-says-when-it-exits-non-zero.md`
 **Given** `pixi.toml`'s description "Exits non-zero on drift" and the guide's header "all exit non-zero on drift", while Doctor maps a drift finding to warn and exits 2 only on a fail
 **When** the description says the task exits 2 on a HARD finding and 0 when it reports only drift warnings, the guide's table says when each of its tasks exits non-zero, and the estate reconcile regenerates `docs/how-to/pixi-tasks.md`
 **Then** neither text claims a non-zero exit on drift, the guide's `bmad-preflight` row names the command it runs since Story 126.3, and `DW-steward-100-15-4` is closed with its evidence

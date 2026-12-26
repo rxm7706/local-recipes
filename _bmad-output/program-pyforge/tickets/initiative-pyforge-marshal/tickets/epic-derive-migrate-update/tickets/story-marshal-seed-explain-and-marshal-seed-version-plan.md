@@ -72,7 +72,7 @@ Status: done
 
 **followup_review_recommended:** false
 
-## Criteria from v6 epics.md (Story 11.6)
+## Criteria (Story 11.6)
 
 As an agent reading this repo,
 I want the model to describe its own rules,
@@ -96,6 +96,6 @@ the adopted repo's model version when run inside one (FR-125)
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-147` (FR-125) and `MARSHL-REQ-149` (FR-127). Restored: `MARSHL-REQ-147` from `archive-v6/epics.md` line 2713 (Story 11.6's `**FR/AD:**` line: `FR-125`); `MARSHL-REQ-149` from `archive-v6/epics.md` line 2713 (Story 11.6's `**FR/AD:**` line: `FR-127`).
+The entry covers `MARSHL-REQ-147` (FR-125) and `MARSHL-REQ-149` (FR-127).

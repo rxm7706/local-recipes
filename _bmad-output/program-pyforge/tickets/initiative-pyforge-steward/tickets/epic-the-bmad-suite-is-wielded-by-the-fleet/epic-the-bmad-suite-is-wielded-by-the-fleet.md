@@ -53,4 +53,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 46` (ledger key `epic-46`: done).

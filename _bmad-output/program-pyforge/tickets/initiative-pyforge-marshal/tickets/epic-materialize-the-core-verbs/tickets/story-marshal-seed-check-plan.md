@@ -230,7 +230,7 @@ migration work should re-verify this logic once real cross-version state exists.
 
 - frontmatter `status` `in-review` → `done` (ledger row `10-5-marshal-seed-check: done`).
 
-## Criteria from v6 epics.md (Story 10.5)
+## Criteria (Story 10.5)
 
 As a CI pipeline,
 I want a read-only conformance verb with a non-zero exit,
@@ -258,6 +258,6 @@ rather than erroring)
 **And** the human-readable report groups findings by severity with counts, in the shape of
 `bmad_drift_check.py`'s report
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-110` (FR-88), `MARSHL-REQ-111` (FR-89), `MARSHL-REQ-112` (FR-90), `MARSHL-REQ-113` (FR-91), `MARSHL-REQ-114` (FR-92) and `MARSHL-REQ-115` (FR-93). Restored: `MARSHL-REQ-110` from `archive-v6/epics.md` line 2441 (Story 10.5's `**FR/AD:**` line: `FR-88`); `MARSHL-REQ-111` from `archive-v6/epics.md` line 2441 (Story 10.5's `**FR/AD:**` line: `FR-89`); `MARSHL-REQ-112` from `archive-v6/epics.md` line 2441 (Story 10.5's `**FR/AD:**` line: `FR-90`); `MARSHL-REQ-113` from `archive-v6/epics.md` line 2441 (Story 10.5's `**FR/AD:**` line: `FR-91`); `MARSHL-REQ-114` from `archive-v6/epics.md` line 2441 (Story 10.5's `**FR/AD:**` line: `FR-92`); `MARSHL-REQ-115` from `archive-v6/epics.md` line 2441 (Story 10.5's `**FR/AD:**` line: `FR-93`).
+The entry covers `MARSHL-REQ-110` (FR-88), `MARSHL-REQ-111` (FR-89), `MARSHL-REQ-112` (FR-90), `MARSHL-REQ-113` (FR-91), `MARSHL-REQ-114` (FR-92) and `MARSHL-REQ-115` (FR-93).

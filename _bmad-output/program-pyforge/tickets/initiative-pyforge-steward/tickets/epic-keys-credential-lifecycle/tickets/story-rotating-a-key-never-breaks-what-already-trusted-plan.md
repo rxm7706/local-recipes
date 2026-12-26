@@ -82,7 +82,7 @@ warnings: []
 
 ## Design Notes
 
-**Why two inventory fields (`name` + `scope`), not one:** Story 1.5's own AC (epics.md) lists an identity's "name, scope, last-rotated timestamp" as three separate displayable fields — this story's schema takes that at face value rather than inventing a different shape Story 1.5 would have to reconcile. `scope` is the stable grouping key (the `--scope` CLI value, constant across a credential's whole rotation history); `name` is each individual identity-generation's own unique key (`<scope>` for the first, `<scope>-2`/`<scope>-3`/... for each rotation), so both the retired and the active record for one scope can coexist as independently inspectable entries — the literal reading of "the old identity is marked retired **in the inventory**" requires that a retired record actually exists there, not just that some in-place field flips with no trace of what it replaced.
+**Why two inventory fields (`name` + `scope`), not one:** Story 1.5's own AC (tickets.toml) lists an identity's "name, scope, last-rotated timestamp" as three separate displayable fields — this story's schema takes that at face value rather than inventing a different shape Story 1.5 would have to reconcile. `scope` is the stable grouping key (the `--scope` CLI value, constant across a credential's whole rotation history); `name` is each individual identity-generation's own unique key (`<scope>` for the first, `<scope>-2`/`<scope>-3`/... for each rotation), so both the retired and the active record for one scope can coexist as independently inspectable entries — the literal reading of "the old identity is marked retired **in the inventory**" requires that a retired record actually exists there, not just that some in-place field flips with no trace of what it replaced.
 
 **Why the identity file path is safe to store, but never its content:** an `age` identity is a private key — committing it to Git would defeat the entire premise of this epic. `identity_path` is only a filesystem pointer (the architecture's own Structural Seed keeps `.steward/` to `budget.yaml`/`keys-inventory.yaml`/`*.age` — no identity file listed), so the operator's actual key material stays wherever they put it, inside or outside the repo, un-tracked. This is also why `rotate_identity` takes `new_identity_path` as an explicit required argument rather than inventing a default location under `.steward/` — an implicit default would risk landing a private key inside the one directory this epic promises never holds one.
 
@@ -98,19 +98,19 @@ warnings: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `8c2e40b53e` (2026-08-07, "Merge pull request #291 from rxm7706/steward/1-4-to-1-7-credential-lifecycle"). Ledger row `1-4-rotating-a-key-never-breaks-what-already-trusted-it: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-keys-credential-lifecycle/tickets/story-rotating-a-key-never-breaks-what-already-trusted-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-keys-credential-lifecycle/tickets/story-the-operator-can-see-every-credential-steward-kn-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-keys-credential-lifecycle/tickets/story-the-operator-can-ask-is-anything-host-unscoped-r-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-keys-credential-lifecycle/tickets/story-retiring-a-credential-leaves-a-record-not-a-sile-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `pixi.lock`, `pixi.toml`, `src/shared/packages/pyforge-steward/pixi.toml`, `src/shared/packages/pyforge-steward/pyproject.toml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py`, `src/shared/packages/pyforge-steward/tests/conformance/test_keys_audit_cli.py` (+4 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `8c2e40b53e` (2026-08-07, "Merge pull
+request #291 from rxm7706/steward/1-4-to-1-7-credential-lifecycle"). Ledger row
+`1-4-rotating-a-key-never-breaks-what-already-trusted-it: done`. **Verification:** the station's `verify_commands` ran
+in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `draft` → `done` (ledger row `1-4-rotating-a-key-never-breaks-what-already-trusted-it: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.4)
+## Criteria (Story 1.4)
 
 As the repo maintainer,
 I want `steward keys rotate --scope <name>` to generate a new `age` identity, re-encrypt every secret currently encrypted to the old one, and mark the old identity retired,
@@ -130,6 +130,6 @@ So that I can respond to a compromise (or just good hygiene) without hand-managi
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-3` (FR-3), and the plan names them here so the ticket trace finds them. The archived Story's `**FR/AD:**` field names it (`STEWRD-REQ-3` (FR-3): `archive-v6/epics.md` line 96).
+Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-3` (FR-3), and the plan names them here so the ticket trace finds them.

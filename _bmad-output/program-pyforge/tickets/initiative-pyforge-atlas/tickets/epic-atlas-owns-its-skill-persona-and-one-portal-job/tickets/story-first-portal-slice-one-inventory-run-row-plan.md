@@ -9,7 +9,6 @@ baseline_revision: c3f75232a15bb3c28730c546e8f955cda59054df
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -35,7 +34,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` literally. `BMAD_ACTIVE_PROJECT=pyforge-atlas` only — never `scripts/bmad-switch`. Ledger key `19-2-first-portal-slice-inventory-row`. GET `/stations/atlas/` for an authenticated atlas-role session must render exactly one inventory or run-state row. The view must call `django_pyforge.assertion.client.PortalClient` (emit/sign) before reading host supervisor `run_state`; no raw HTTP. Keep existing django-pyforge chrome (`extends "django_pyforge/base.html"`). Tests that fail if ACs are violated live under `src/shared/packages/pyforge-atlas/tests/` and/or `src/shared/packages/django-atlas/` plus platform pytest that already hosts Django.
+Ledger key `19-2-first-portal-slice-inventory-row`. GET `/stations/atlas/` for an authenticated atlas-role session must render exactly one inventory or run-state row. The view must call `django_pyforge.assertion.client.PortalClient` (emit/sign) before reading host supervisor `run_state`; no raw HTTP. Keep existing django-pyforge chrome (`extends "django_pyforge/base.html"`). Tests that fail if ACs are violated live under `src/shared/packages/pyforge-atlas/tests/` and/or `src/shared/packages/django-atlas/` plus platform pytest that already hosts Django.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own (19.1 SKF/persona remint).
 
@@ -73,7 +72,6 @@ deferred:
 - `src/shared/packages/django-atlas/src/django_atlas_portal/templates/atlas_portal/home.html` — render that single HTMX row under existing chrome.
 - `src/platform/tests/test_atlas_portal_inventory_row.py` — authenticated GET shows one `#atlas-inventory-row`; wrong role 403.
 - `src/shared/packages/pyforge-atlas/tests/meta/test_portal_inventory_row.py` — PortalClient import present; no raw HTTP; no chrome-copy filenames in django-atlas.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-19-2-first-portal-slice-inventory-row.md` — keep this tracked spec current.
 
 **Acceptance Criteria:**
 - Given an authenticated atlas-role session, when the operator opens /stations/atlas/, then one row renders via PortalClient only.
@@ -82,7 +80,7 @@ deferred:
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 - 2026-08-26: planned for ready-for-dev — Code Map + I/O matrix; run-state via supervisor after PortalClient.emit (not HTTP)
 - 2026-08-26: implemented chrome_home emit-then-read + one `#atlas-inventory-row`; AC tests landed
 
@@ -124,7 +122,6 @@ Files:
 - `src/platform/tests/test_atlas_portal_inventory_row.py` — GET 200/403 ACs
 - `src/platform/tests/test_station_portal_shells.py` — claims + django_db so atlas GET still 200
 - `src/shared/packages/pyforge-atlas/tests/meta/test_portal_inventory_row.py` — PortalClient/HTTP/chrome AST
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-19-2-first-portal-slice-inventory-row.md` — tracked spec
 
 Review: 6 patches applied (2 medium, 4 low; follow-up score 10); 1 deferred (chrome HTMX runtime); 14 rejected (PortalClient-as-HTTP-client, get_run-without-handle, extra matrix rows, emit/DB swallow).
 
@@ -137,7 +134,7 @@ Verification:
 
 Residual: 60s HTMX refresh is markup-only until chrome loads HTMX; emit token is unused after sign (steward 18.3 signer).
 
-## Criteria from v6 epics.md (Story 18.2)
+## Criteria (Story 18.2)
 
 As an atlas operator,
 I want HTMX on `/stations/atlas/` to show one factory inventory or run-state row,

@@ -15,7 +15,7 @@ ruling: "2026-10-07 operator rulings, taken during this review and recorded on t
   written by the session that authored the entry and folded into it; this one was not.
 - **Reviewed:** `docs/dreams/pyforge-steward.md` lines 560-792 at `a96e07c280` (the free-threading
   entry and the BLAS entry).
-- **Read against:** AGENTS.md; `spec-pyforge-steward` (SPEC.md, PRD, spine, epics); `pixi.toml` and
+- **Read against:** AGENTS.md; `spec-pyforge-steward` (the initiative ticket, PRD, spine, epics); `pixi.toml` and
   `pixi.lock`; the steward `provision` duty; the detectors aggregator and `detectors.yml`;
   `.github/actions-policy.toml`; the atlas and conda-forge-expert channel readers; marshal's
   cross-surface gate; the library catalog and its checker; the Python 3.14 release notes and
@@ -147,8 +147,8 @@ free-threading howto gives 1 % (macOS aarch64) to 8 % (x86-64 Linux) on pyperfor
   `depends` (`pyforge-atlas/.../datasets/core_sources.py:95-116`), reads only
   `current_repodata.json` (`:351`), and its Python-version filter `^\d+\.\d+$`
   (`pipelines/core/nodes.py:24`) rejects `3.14t`.
-- Legacy cf_atlas aggregates to one row per package (`conda_forge_atlas.py:1267`);
-  `detail_cf_atlas.py:164` keeps builds but reduces to the latest per subdir; `cf_atlas.db` has no
+- Legacy conda_forge_atlas aggregates to one row per package (`conda_forge_atlas.py:1267`);
+  `detail_conda_forge_atlas.py:164` keeps builds but reduces to the latest per subdir; `conda_forge_atlas.db` has no
   build column (73 columns, only `conda_subdirs` and `python_min` are related).
 - rattler is used once, host-only (`inventory_match.py:730-750`); atlas deliberately avoided the
   sharded protocol.
@@ -219,7 +219,7 @@ The Spec surface lists `.steward/budget.yaml` and `.steward/keys-inventory.yaml`
 holds no generated YAML or JSON. Level 2 evidence belongs at `.steward/free-threading-evidence.yaml`
 (dated, keyed by platform and build string).
 
-## C. Chain and process traps before `bmad-spec`
+## C. Chain and process traps before `bmad-agent-po`
 
 - **Chain currency.** Spec, PRD, spine and epics are all `updated: 2026-10-04`. Stamping the next CAP
   on a later date opens a gap over `_FEEDS_GRACE_DAYS = 2` (`scripts/fleet_scan.py:2117, 2134`) and
@@ -235,14 +235,14 @@ holds no generated YAML or JSON. Level 2 evidence belongs at `.steward/free-thre
   hand-off (a `mason recipe` read of the readiness JSON) is a later story. Each must be named on its
   own station's Dream or scoped out explicitly.
 - **No documented Dream-review step exists** (CHAIN-STANDARD section 3 goes append, memlog,
-  `bmad-spec`). This file follows the marshal precedent
+  `bmad-agent-po`). This file follows the marshal precedent
   (`research/preserved-work-refs-2026-10-04-review.md`): a dated review under `research/`, cited
   from the Dream.
 - **Entry size.** 210 lines; the next-largest dated station entry is 72. "A Dream trim waits for
   its Spec" is cited as convention but stated nowhere. The v1/v2 split below moves most of the
-  mechanism into the Spec at `bmad-spec` time.
+  mechanism into the Spec at `bmad-agent-po` time.
 
-## D. Recommended shape (what `bmad-spec` should see)
+## D. Recommended shape (what `bmad-agent-po` should see)
 
 - **The readiness-read CAP (v1; the next free number on `spec-pyforge-steward` is 166).** `steward provision --free-threading [--env NAME]
   [--platform P] [--json] [--write]`, behind a flag. Engine: `pixi lock` on a throwaway manifest per

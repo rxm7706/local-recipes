@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-4", "STEWRD-REQ-5", "UNIFY-CAP-12", "UNIFY-CAP-2"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "20-1-wagtail-publishes-without-a-deploy"
+ledger_key = "20-1-wagtail-publishes-without-a-deploy"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-REQ-8", "STEWRD-REQ-30", "UNIFY-CAP-11", "UNIFY-CAP-2"]
 after = ["20.1"]
 hitl = false
 risk = "low"
-v6_key = "20-2-media-renditions-and-a-cache-that-cannot-eat-the-queue"
+ledger_key = "20-2-media-renditions-and-a-cache-that-cannot-eat-the-queue"

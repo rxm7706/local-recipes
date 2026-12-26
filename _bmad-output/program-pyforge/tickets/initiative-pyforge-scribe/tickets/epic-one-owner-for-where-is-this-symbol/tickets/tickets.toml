@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-5"]
 after = ["8.6"]
 hitl = false
 risk = "low"
-v6_key = "17-1-marshal-codegraph-owns-symbol-navigation"
+ledger_key = "17-1-marshal-codegraph-owns-symbol-navigation"

@@ -167,7 +167,7 @@ branch) to satisfy this story's `Deps: S-9.2` — Story 9.2's own landing to `ma
 independently pending (deferred on an unrelated spec-surface governance check, not a code
 defect), so this diff's baseline already includes 9.2's two commits.
 
-**Git-history recovery (2026-08-15, post-review).** A later `bmad-dev-auto` invocation for
+**Git-history recovery (2026-08-15, post-review).** A later `bmad-agent-dev` invocation for
 this same story found this worktree's branch reset back to `51262819e7` — before all three
 of the commits above — with the code entirely missing, matching the known
 `stuck-orchestrator-baseline` bug pattern (spec artifacts survive outside git behind the
@@ -255,7 +255,7 @@ budget, exceeded under this session's heavy concurrent-worktree CPU load -- conf
 and unrelated to this story: 3/3 passes in isolation, and `doctor check` does not invoke the
 hygiene source at all per this story's own Never clause).
 
-## Criteria from v6 epics.md (Story 9.3)
+## Criteria (Story 9.3)
 
 **Given** any hygiene finding from Story 9.2 **When** it is emitted **Then** it names the path
 and the evidence for why the artifact is judged dead/orphaned/hollow/stale, and the sweep's own

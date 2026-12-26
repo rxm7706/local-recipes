@@ -12,7 +12,7 @@ difficulty: 'heavy'
 story: '26.1'
 spec: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
 surface:
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md
   - src/shared/packages/pyforge-warden/tests/meta/test_public_contract.py
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
@@ -94,14 +94,13 @@ Type / Effort / Deps: chore / L / —.
 
 ## Binding
 
-- Story: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md` § *Story 26.1: Warden's public contract is one companion, and a test holds the code to it*.
 - Dream: `docs/dreams/pyforge-warden.md`, Realization log, *2026-11-10 (the cutover readiness audit)*; the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log, second addendum).
 - Ledger key: `26-1-warden-s-public-contract-is-one-companion-and-a-test-holds-the-code-to-it`.
 - Deps: —.
 - Flag: none (`flag-exempt: detector-or-gate`).
 - Cross-station: `steward:S-124.2` carries this module's outside reads in steward's trigger map (shared request); AC7 and AC8 pass once it is on the branch.
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 As a second root that rebuilds warden,
 I want one companion that lists the CLI, the config keys, the exit and error vocabulary, the nine feature flags per environment, the environment variables, the MCP tools and the management commands,
@@ -110,13 +109,12 @@ So that I can rebuild every surface a caller reaches, and a test fails the day t
 **Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-28 (FR-45); decision D1
 **Flag:** none (`flag-exempt: detector-or-gate`)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md`, `src/shared/packages/pyforge-warden/tests/meta/test_public_contract.py`
-**Spec:** `planning-artifacts/specs/spec-26-1-warden-s-public-contract-is-one-companion-and-a-test-holds-the-code-to-it.md`
 **Given** the audit's finding at `82a2b18828` (the Spec named none of the nine flags, six of the scan flags, the forge and feed environment variables, the MCP tools or the management commands), and a mint render of 2026-11-10 that wrote those names into the capabilities that own them while no companion lists the whole surface and no test fails when the code and the list part
 **When** `contract.md` sections 1 to 7 are written (CLI, the 13 keys, exit codes and rungs and error kinds, the nine flags as `| key | flags.json | dev | staging | production | reader | flag-off behaviour |`, environment variables read and set, MCP tools, management commands) and `tests/meta/test_public_contract.py` derives each inventory from the code
 **Then** the test passes, and each inventory has a synthetic-drift negative in both directions; the derived kernel read set is exactly the seven variables and the set-for-engine set exactly the four
 **And** an independent re-derivation finds every scan option, every flag row's four values, and every variable, tool, command and key in `contract.md`; `pixi run -e pyforge-guild lint-types` exits 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-45` (FR-45). Restored on the evidence of `archive-v6/epics.md` line 1469, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-28 (FR-45).
+The entry covers `WARDEN-REQ-45` (FR-45).

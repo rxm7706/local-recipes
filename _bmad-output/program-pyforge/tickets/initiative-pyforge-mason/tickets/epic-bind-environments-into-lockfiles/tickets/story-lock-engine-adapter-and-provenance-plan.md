@@ -211,7 +211,7 @@ Committed as `718df8222f`.
 `../../../.memlog.md` and `scripts/.spec-surface-baseline.json`; no other spec's baseline
 entry moved.
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 As a **developer of Mason**,
 I want **the solver behind the engine protocol with its identity reported**,
@@ -234,6 +234,6 @@ So that **Mason never implements resolution and users always know what solved th
 
 *Effort: S. Realizes FR-29; AD-12.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-29` (FR-29).

@@ -9,7 +9,6 @@ baseline_revision: ddafd7c6d88722e3d960aadd04239546d124b043
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - .claude/skills/bmad-agent-dev/SKILL.md
   - .claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/SKILL.md
@@ -35,7 +34,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`. Proof station is scribe. Personas consult STEWRD-CAP-15; they are not compiled by SKF.
+Proof station is scribe. Personas consult STEWRD-CAP-15; they are not compiled by SKF.
 
 **Block If:** A change would SKF-compile the persona, replace `conda-forge-expert`, put `pyforge.*` under `src/platform/`, or start Story 29.3 / Epic 30.
 
@@ -57,7 +56,7 @@ deferred: []
 ## Code Map
 
 - `.claude/skills/bmad-agent-scribe/SKILL.md` — **new** BMAD launcher (activation + STEWRD-CAP-16 allow/forbid). Pattern: `.claude/skills/bmad-agent-dev/SKILL.md`
-- `.claude/skills/bmad-agent-scribe/customize.toml` — **new** `[agent]` + menu of grammar/MCP prompts only (no `bmad-build`). `persistent_facts` must `file:` the STEWRD-CAP-15 skill
+- `.claude/skills/bmad-agent-scribe/customize.toml` — **new** `[agent]` + menu of grammar/MCP prompts only (no `bmad-agent-dev`). `persistent_facts` must `file:` the STEWRD-CAP-15 skill
 - `.claude/skills/bmad-agent-scribe/transcripts/scribe-recall-e2e.json` — **new** golden transcript for `scribe recall`
 - `.claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md` — STEWRD-CAP-15 consult target (read-only)
 - `src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py` — canopy:FR-13 grammar (read-only; `pyforge scribe …`)
@@ -109,7 +108,7 @@ Summary: BMAD launcher `bmad-agent-scribe` consults the STEWRD-CAP-15 `pyforge-s
 Files:
 - `.claude/skills/bmad-agent-scribe/` — launcher SKILL.md, customize.toml, golden transcript
 - `tests/meta/test_station_persona.py` — canopy:FR-38 contract
-- `planning-artifacts/specs/spec-29-2-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md….md` — tracked story spec
 
 Review: 2 low patches applied; follow-up score 2 → false.
 
@@ -120,7 +119,7 @@ Verification: 20 passed (`test_station_persona` + `test_skf_domain_skills`).
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 29.2)
+## Criteria (Story 29.2)
 
 As an operator,
 I want each station addressable as a persona,
@@ -130,8 +129,8 @@ So that an agent does not freelance against the filesystem.
 **Given** a station persona **When** it completes a station task **Then** the transcript shows only canopy:FR-13 grammar and canopy:FR-11 MCP — no direct filesystem and no ad-hoc HTTP
 **And** personas are BMAD launcher/agent skills that consult the STEWRD-CAP-15 content skill
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-16`. Restored on the evidence of `archive-v6/epics.md` line 2089, the archived Story 29.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-16 / canopy:FR-38 • canopy:AD-14, canopy:AD-17
+The entry covers `UNIFY-CAP-16`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-38` (FR-38), which its entry covers. The entry's `covers` carries it since the conversion.

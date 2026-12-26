@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-49-11-index-herald-realization-gate-effect-stories.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 - Do not flip ledger key `49-11-index-herald-realization-gate-effect-stories` off `blocked` (operator confirmation required).
@@ -36,17 +36,16 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | three herald capabilities are `done` and not in effect — the live backend (`herald-live-demo.yml` is `disabled_manually` with 100 of 100 runs failed, last run… | herald lands their effect stories, or re-scopes them as a *hosting* decision deferred until the Foundry gives Herald a… | this row flips `done` | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | steward records only the dependency: the perimeter is a Foundry capability, so herald's hosting branch is gated on steward's chart work, not on this row | n/a |
+| And-clause from tickets.toml | when the story lands | steward records only the dependency: the perimeter is a Foundry capability, so herald's hosting branch is gated on steward's chart work, not on this row | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: this file only (the index row). Herald's own artifacts are **named, never edited** by steward
 Ledger key: `49-11-index-herald-realization-gate-effect-stories`.
 Ledger status at mint (unchanged): `blocked`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-49-11-index-herald-realization-gate-effect-stories.md`.
 
 ## Epic excerpt
 
@@ -76,7 +75,7 @@ memlog, 2026-10-10.)
 
 Herald's effect epic closed: herald Epic 19 reads `done` on main (19.1-19.4 `done`). Story 19.2 (one real ship records itself against a persistent store, host plus mcp-host sidecar on 127.0.0.1) landed as PR #2123, and Story 36.1 (the disabled CI live-demo workflow moved to `archive/`) landed as PR #2128. The index row closes under the operator's pre-authorisation, 2026-10-11 verbatim: "steward 49.11 (herald realization gate) blocked Your pre-authorization: I mark it done once 36.1 lands - authorized". The ledger key moved `blocked -> done` through a worktree-local Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`, which named this key only; `epic-49` rolled to `done`. AC5's live-host proof on the primary checkout stays the operator's (herald 19.2's deferred row). Same shape as index row 49.13 (closed 2026-10-10 when scribe Epic 8 closed).
 
-## Criteria from v6 epics.md (Story 49.11)
+## Criteria (Story 49.11)
 
 **Type:** index • **Effort:** S • **Deps:** S-49.2; cross-station: herald's effect epic (ledger `blocked` until it closes) • **FR/AD:** fleet readiness 2026-09-09 § 2.3 C6 / C11
 **Surface:** this file only (the index row). Herald's own artifacts are **named, never edited** by steward

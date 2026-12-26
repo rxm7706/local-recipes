@@ -24,7 +24,6 @@ created: '2026-07-31'
 
 | Repo | Stars | Last update | Note |
 |---|---|---|---|
-| **BMAD-METHOD** | **51,344** | Aug 1, 2026 | v6 current; **no v7 released**; roadmap names "Skills Architecture, BMad Builder v1, **Dev Loop Automation**" |
 | **bmad-loop** | 73 | Aug 1, 2026 | active; latest **release** still v0.9.0 (Jul 21) |
 | bmad-manticore | 5 | Jul 27, 2026 | upstream **v3.0.0**, MIT — young but moving fast |
 | bmad-module-game-dev-studio | 209 | Jul 18, 2026 | = BMGD |
@@ -59,22 +58,6 @@ the **v0.8.0 BREAKING rename `bmad-auto` → `bmad-loop`**.
   the portability surface (MARSHL-CAP-6) has more upstream adapters to conform
   against than the chain assumed; psmux weakens the "non-POSIX multiplexer"
   upstream-register entry (FR-58) — verify and update that register item.
-
-## 3. BMAD-METHOD v6 — docs verification (docs.bmad-method.org, dated 2026-08-01)
-
-- **v6 current, no v7 announced.** Roadmap: "Skills Architecture, BMad Builder
-  v1, **Dev Loop Automation**, and so much more."
-- **The "Dev Loop Automation" roadmap item is strategically load-bearing** for
-  the wrap-vs-absorb constraint: upstream intends native loop automation.
-  This is not a fork trigger (it's convergence, not stall), but the §5.4
-  revisit list should gain a watch item: *upstream ships native loop
-  automation overlapping bmad-loop/Marshal supervision* → re-evaluate the
-  seam, not the wrap.
-- Docs' quick reference lists 11 named workflows; the local install carries
-  **51 bmad-* skills** (installed count; the docs undercount because the
-  llms-full covers the core path only).
-- Local deprecations already tracked (bmad-create-prd/-architecture thin
-  wrappers, removed in v7) remain consistent with "no v7 yet".
 
 ## 4. bmad-manticore — the video pipeline, verified upstream vs installed
 

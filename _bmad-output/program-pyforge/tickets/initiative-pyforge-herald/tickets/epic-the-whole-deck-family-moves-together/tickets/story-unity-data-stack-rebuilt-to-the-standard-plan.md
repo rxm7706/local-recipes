@@ -7,17 +7,9 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - 'presentations/unity-data-stack/README.md'
   - 'docs/how-to/presentation-deck.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md'
   - 'presentations/pyforge-warden/README.md'
-  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/transport/mcp_transport.py'
   - 'src/shared/packages/pyforge-herald/src/pyforge/herald/registry.py'
-  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/state.py'
-  - 'archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-unity-data-stack/SPEC.md'
-  - 'archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-unity-data-stack/constitution-provenance.md'
-  - 'archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-unity-data-stack-2026-07-25/prd.md'
-  - 'docs/dreams/unity-data-stack.md'
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -51,17 +43,13 @@ baseline_revision: '548919f73eb453d08198391bea8682b8a1bd575b'
 
 ## Spec Change Log — 2026-09-17
 
-The `deferred` item above ("Design push and byte-identical read-back still require Claude
-Design") is resolved: Story 21.12 (`spec-deck-family-lockstep` CAP-6) fixed the `mcp` SDK
-transport symbol drift that blocked every push, verified live in Story 21.4 (ten PyForge decks
-pushed and read back byte-identical, PRs #1394–#1403). The intent-contract's "Never push to
-Design from this worktree" boundary was written against the authoring worktree named in
-Execution above (now torn down) at a time push was mechanically impossible; it is not a
-permanent prohibition on Story 21.6's own AC, which the epics.md Given/When/Then always included
-("is pushed and read back byte-identical"). This pass, from a fresh worktree, completes that
-remaining AC using the same `McpTransport` direct-call approach Story 21.4 proved (`finalize_plan`
-→ `write_files` with inline `data`; `herald deck push`'s CLI verb and `write_files`' `local_path`
-field don't cover `project/*.dc.html` trio files).
+The intent-contract's "Never push to Design from this worktree" boundary was written against the
+authoring worktree named in Execution above (now torn down) at a time push was mechanically
+impossible; it is not a permanent prohibition on Story 21.6's own AC, which the tickets.toml
+Given/When/Then always included ("is pushed and read back byte-identical"). This pass, from a fresh
+worktree, completes that remaining AC using the same `McpTransport` direct-call approach Story 21.4
+proved (`finalize_plan` → `write_files` with inline `data`; `herald deck push`'s CLI verb and
+`write_files`' `local_path` field don't cover `project/*.dc.html` trio files).
 
 **Push+read-back acceptance:** every file in `presentations/unity-data-stack/project/` that
 Design's `list_files`/`get_file` doesn't already show byte-identical is pushed via `write_files`
@@ -132,20 +120,9 @@ story/PR, mirroring Story 21.9's approach (document, no push).
 (32 facts, tree `506ad58622`) was untouched and used as-is, per the boundary this spec's own Never
 clause already set.
 
-**Content.** Kept bytes `[0, 6347)` of the on-disk file byte-for-byte — the confirmed-real header,
-stat strip, Act I band, and the opening of Section 01 up through the `dream_log_2026-07-23` fact —
-and authored everything from that point forward fresh. Source material: the Dream
-(`docs/dreams/unity-data-stack.md`), the archived canonical Spec and its
-`constitution-provenance.md` companion (both under
-`archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-unity-data-stack/` — the
-path this story's own frontmatter named, `_bmad-output/projects/unity-data-stack/...`, does not
-exist; the chain was consolidated into Atlas on 2026-08-02, see `docs/dreams/unity-data-stack.md`'s
-own superseded-notice), and the archived PRD
-(`archive/.../prds/prd-unity-data-stack-2026-07-25/prd.md`) for its FR-by-FR provenance/delta
-findings, Jobs To Be Done, four Key User Journeys, full Glossary, Cross-Cutting NFRs, Risk register,
-and complete thirteen-metric Success Metrics catalog — all read for narrative color per this
-Spec's own "consult sources for prose color the contract intentionally omits" allowance, none of
-it contradicting the canonical archived SPEC.md.
+**Content.** Kept bytes `[0, 6347)` of the on-disk file byte-for-byte — the confirmed-real header, stat
+strip, Act I band, and the opening of Section 01 up through the `dream_log_2026-07-23` fact — and
+authored everything from that point forward fresh.
 
 **Shape delivered:** 32 sections (floor: 18), six Act bands (I–VI, matching the existing Act I),
 3 inline SVG diagrams (the three-gists-converge diagram, the Raw→Curated→Consumption layer
@@ -196,19 +173,13 @@ bring this file into the canonical shape going forward; whether other decks' REA
 drift is unverified.
 
 **Sprint ledger.** No `_bmad-output/projects/pyforge-herald/implementation-artifacts/` existed in
-this worktree (Tier-3, gitignored, never materialized here). Created
-`implementation-artifacts/sprint-status.yaml` carrying the full 147-key map read off the tracked
-twin via `fleet_scan.parse_sprint_status` (same parser both sides use, so no second parser to
-drift) with `21-6-unity-data-stack-rebuilt-to-the-standard` moved `blocked` → `done`, then ran
-`python scripts/promote_sprint_status.py --project herald`: `wrote 1, unchanged 0, skipped 0,
-refused 0`. `epic-21` correctly stayed `in-progress` (its rollup, recomputed from all child
-stories, not just this one).
+this worktree (Tier-3, gitignored, never materialized here).
 
 ## Status reconcile 2026-09-20
 
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 21.6)
+## Criteria (Story 21.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.3 • **FR/AD:** HERALD-CAP-23 • Wave C
 **Surface:** `presentations/unity-data-stack/project/Unity Data Stack Infographic standalone.html`, `presentations/unity-data-stack/facts.yaml`, `presentations/unity-data-stack/README.md` • Design project `0494e2b0-7132-43b7-8ff2-4b4b42fa8384`

@@ -30,7 +30,7 @@ Corrections to pre-measures: CAP markers are shipped 150 / ready 49 / none 104 /
 1. **Status markers unusable.** 104 CAPs carry no marker. All 49 `(ready)` CAPs (244–292) have every citing story `done`. The unmarked set mixes built work (MARSHL-CAP-159–170, Epic 22 21/21 done; MARSHL-CAP-298–303, Epic 113 19/19 done) with never-built or retired work (MARSHL-CAP-80–83).
 2. **Retired artifacts specced as live, all `rebuild` in the ledger.** MARSHL-CAP-84–86 and 93–96 `(shipped)`, plus 80–83, 121, 229, 230, describe the Guildhall console (`data.js`, `generate.py`), deleted 2026-08-25; `retired-console-check` reds its return. MARSHL-CAP-55, 68, 83, 121, 230 name `scripts/forward_dependency_check.py` and `dashboard_drift_check.py`, deleted 2026-08-10.
 3. **Public contract is not in the Spec.**
-   - 26 of 66 verb paths are never named in SPEC.md: `gate evaluate`, `factory attach|resume|dispatch-attach`, five `deploy` verbs, all seven `adapters` verbs, `seed kit|accept`, `context refresh|retrieve|advisory|pack`, `benchmark structure-graph-dispatch`, `preserve list|push|retire`.
+   - 26 of 66 verb paths are never named in the initiative ticket: `gate evaluate`, `factory attach|resume|dispatch-attach`, five `deploy` verbs, all seven `adapters` verbs, `seed kit|accept`, `context refresh|retrieve|advisory|pack`, `benchmark structure-graph-dispatch`, `preserve list|push|retire`.
    - 91 flags are absent. The 11 `marshal-mcp` tool names have 0 hits.
    - Source defines 333 distinct `MRS-*` codes; SPEC names 32 (PRD 23, spine 10, epics 62).
    - 10 of 303 CAPs name a test. 152 name no marshal verb, code, path or identifier.
@@ -53,9 +53,9 @@ Corrections to pre-measures: CAP markers are shipped 150 / ready 49 / none 104 /
   - MARSHL-CAP-17 says `genesis_version`; code has `seed_model_version`.
   - MARSHL-CAP-18 names `--template <url>`; no such flag.
   - MARSHL-CAP-166 says "provisional `marshal factory dispatch --fleet` or `marshal drain`"; the verb is `factory drain`.
-  - MARSHL-CAP-159 says `bmad-dev-auto`.
+  - MARSHL-CAP-159 says `bmad-agent-dev`.
   - MARSHL-CAP-51 `allow_ancestor_baseline` and MARSHL-CAP-199 `story_blocked_reason` are nowhere in the repo.
-- **Harness.** `>=0.11.0,<0.13` agrees across code, pyproject, package pixi, spine, PRD and estate catalog; 0.12.0 is installed. SPEC.md never states it, and root `pixi.toml` has a floor only. The Claude Code 2.1.271 floor lives in `core/challenge.py` and MARSHL-CAP-298. Profiles were verified 2026-08-27 and 2026-10-04; `devin.toml` is `verified = false`. The cost catalog has 8 models, newest note 2026-11-04; openai and google rows are undated.
+- **Harness.** `>=0.11.0,<0.13` agrees across code, pyproject, package pixi, spine, PRD and estate catalog; 0.12.0 is installed. the initiative ticket never states it, and root `pixi.toml` has a floor only. The Claude Code 2.1.271 floor lives in `core/challenge.py` and MARSHL-CAP-298. Profiles were verified 2026-08-27 and 2026-10-04; `devin.toml` is `verified = false`. The cost catalog has 8 models, newest note 2026-11-04; openai and google rows are undated.
 - **Flags.** None overdue: 37 are due 2027-01-24. 9 are default-off with no cleanup date: `preserve_refs` and six `egm_*` off everywhere, `verify_fix_loop` off in production, `landing_ci_pauses` dev-only.
 - **Chain.**
   - Spec, PRD, spine and epics are all `2026-11-05`; 245/245 FR arrows resolve.
@@ -70,7 +70,7 @@ Corrections to pre-measures: CAP markers are shipped 150 / ready 49 / none 104 /
 - `marshal-run-watch` (2026-09-15) uses `-e local-recipes` and hand-reads `~/.bmad-loops`.
 - README covers seed only. The Frame is 4 bullets (2026-09-16).
 - Package `pixi.toml` says python `>=3.12`; pyproject says `>=3.14`.
-- epics.md frontmatter says 110 epics / 508 stories; real is 111 / 528. It has 692 bare `CAP-n` cites and 140 into 29 archived specs.
+- tickets.toml frontmatter says 110 epics / 508 stories; real is 111 / 528. It has 692 bare `CAP-n` cites and 140 into 29 archived specs.
 - Loose `PRD.md` and `architecture.md` in the project dir are the old local-recipes factory docs.
 - `integration-layers.md` says caveman 2.4.0; installed is 4.0.0.
 - `adapters/published_plane.py` is unreferenced. Source has 0 TODO/FIXME.
@@ -78,8 +78,8 @@ Corrections to pre-measures: CAP markers are shipped 150 / ready 49 / none 104 /
 ### Evidence
 | Finding | path:line | V/I | How |
 |---|---|---|---|
-| Markers 150/49/104 | SPEC.md:231–1137 | V | parse script |
-| Ready CAPs all done | epics.md + ledger | V | CAP→story script |
+| Markers 150/49/104 | the initiative ticket:231–1137 | V | parse script |
+| Ready CAPs all done | tickets.toml + ledger | V | CAP→story script |
 | Console deleted | docs/dashboard/README.md:3; pixi.toml:1755 | V | read, `git log --diff-filter=D` |
 | Verbs unnamed | argparse walk vs SPEC | V | env python walk, `--help` |
 | 333 vs 32 codes | core/findings.py; SPEC | V | grep -o, sort -u |

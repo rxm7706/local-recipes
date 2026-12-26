@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-steward-spec-s-capability-text-is-whole-agai/tickets/story-the-steward-spec-s-fold-cut-capability-text-is-r-plan.md` (its status reads `done`).
 - The work that enforces the rule: The steward Spec's fold-cut capability text is restored from the pre-fold source, and the foundry's starting contract inherits the amended rule.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-3: Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps.
 - CHNSTN-CAP-7: The memlog of `spec-foundry-regenerate-not-fold` shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.

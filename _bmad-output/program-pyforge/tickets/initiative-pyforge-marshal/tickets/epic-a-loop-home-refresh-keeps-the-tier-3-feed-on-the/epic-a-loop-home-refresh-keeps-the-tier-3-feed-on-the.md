@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-10-25 from the station Dream's entry of the same date (the refresh writes keys the ledger does not carry),
 at the operator's direction "Do this task here: Find what writes truncated slugs into Tier-3 feeds". `marshal refresh`
-regenerates every station's shared Tier-3 feed from `epics.md` through `sprint_plan.py generate`, whose slugs are cut at
+regenerates every station's shared Tier-3 feed from `tickets.toml` through `sprint_plan.py generate`, whose slugs are cut at
 60 characters and keep `_` and non-ASCII letters, so each long or unusual title gets a second key at `backlog` beside
 the tracked ledger's `done` one. The 2026-10-25 refresh wrote 550 of them, and a bare `sprint-ledger-sync` copies them
 into the tracked ledgers. A fix under MARSHL-CAP-265 and MARSHL-CAP-132 / MARSHL-CAP-134, so no CAP is minted and no flag is added. It is a
@@ -48,4 +48,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (the refresh w
 
 ## Notes
 
-- Converted from v6 `## Epic 107` (ledger key `epic-107`: done).

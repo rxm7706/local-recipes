@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-81", "DOCTOR-CAP-86"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-1-a-repeated-frontmatter-key-in-a-story-spec-turns-detectors-red"
+ledger_key = "42-1-a-repeated-frontmatter-key-in-a-story-spec-turns-detectors-red"

@@ -9,7 +9,6 @@ spec: spec-pyforge-herald
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-converted-history-passes-v7-s-rules/epic-herald-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/foundry/capability-id-map.yaml
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
@@ -38,9 +37,7 @@ awaited epic in the waiting epic's `after`, and the epics follow dependency orde
 **Always:** the ids `tickets.py trace` declares unchanged (131); each restored cover cited to an archive line; a plan that
 gains a cover names it in a `## Covers (v7 ids)` section.
 
-**Never:** a minted, split or renumbered id; another plan's `status`; any plan's `baseline_revision`; a `Parked:` or
-`Dropped:` line (the one `Dropped:` line of the initiative is operator ruling (ed)'s, written with Story 75.1's rewrite of its id); a Dream, an `archive/` or `archive-v6/` file; a change to a requirement line (Story 75.1's); herald's
-code. Story 74.6's plan is not written here: its own Story writes it.
+Story 74.6's plan is not written here: its own Story writes it.
 
 ## Acceptance Criteria
 
@@ -101,10 +98,9 @@ The ids declared: 131 (`HERALD-REQ-1` to `HERALD-REQ-64`, `HERALD-CAP-1` to `HER
    6.3, 7.1, 8.1 to 8.4, 9.1 to 9.5, 10.1 to 10.4 and 10.6, 11.2 and 11.3); (ef) `HERALD-CAP-2` on Story 8.1, `HERALD-CAP-5` on
    Story 15.1 and `HERALD-CAP-7` on Story 32.3. 31 covers on 22 entries.
 
-**The mutual wait, ruling (dr).** Epic 50's Stories 50.2, 50.3 and 50.4 wait on Stories 52.1 and 52.2, and Story 52.2
-waits on Story 50.3 (`archive-v6/epics.md:2508`); no Story waits on itself, and both Epics are `done`. The closing wait is
-the single one, 52.2's on 50.3: it leaves the machine-read `after` of entry 52.2 and stays as a note on it, the archive
-copy keeping it. The other direction (three waits of Epic 50 on Epic 52) stays declared, and the build order is 52, 51,
+The closing wait is the single one, 52.2's on 50.3: it leaves the machine-read `after` of entry 52.2 and stays as a
+note on it, the archive copy keeping it. The other direction (three waits of Epic 50 on Epic 52) stays declared, and
+the build order is 52, 51,
 50. The brief's rulings name two done epics that wait on each other through single Stories, and this pair is that shape
 with three waits one way and one the other, so it is a call the lead may veto; if it is vetoed, the
 pair is a mutual wait that the Story's clause sends to the operator. The operator confirmed it on 2026-12-19, ruling (ec), relayed by the lead: the note under (dr) stands.
@@ -131,7 +127,7 @@ changed. `tickets.py status` counts the same 214 tickets (210 done) as at the st
 | `spec_lint.py --fail-on-findings` over the 77 files doctor's source hands for herald | 0 (0 findings; 207 at the start) |
 | `chain-currency-sweep-check -- --project pyforge-herald` | 0 (`pyforge-herald: current`) |
 | `memlog-fidelity-check` | 0 |
-| `v6-planning-path-check` | 0 |
+| `canonical-names-check` | 0 |
 | `pyforge-herald-test` | 0 (1,189 passed, 3 skipped) |
 | `pyforge-herald-live-test` (herald has the task) | 0 (5 passed) |
 | scribe `test_spec_not_behind_memlog.py` | 0 (26 passed) |
@@ -227,8 +223,6 @@ inferred). 71 of them carry no `baseline_revision`, and none was given one:
 - `epic-the-whole-deck-family-moves-together/story-the-exec-summaries-and-the-export-set-follow-the-plan.md`
 - `epic-the-whole-deck-family-moves-together/story-the-ten-decks-trios-re-derived-refreshed-and-pus-plan.md`
 
-**Covers restored, by Story** (the Story's `**FR/AD:**` line is at the `archive-v6/epics.md` line shown; each plan's
-`## Covers (v7 ids)` section quotes it):
 
 | Story | ids | Archive line |
 | --- | --- | --- |
@@ -364,6 +358,5 @@ The proposals below were accepted as written by rulings (ed), (ee) and (ef) (rel
 | `HERALD-REQ-49` (FR-14.2) | is the next free id). | rewrite the line, then `Dropped` | The fold wrote the tail of a PRD sentence as a requirement: the PRD names FR-14.2 only as 'the next free id' (`prd-pyforge-herald-2026-08-01.md` lines 1603 and 1715) and defines no such requirement; no Story, epic or memlog names it. The line also still fails the linter (Story 75.1 stopped on it), so the operator rules the line's text (for example one clause: 'The PRD shall number its next functional requirement FR-14.2') and then `Dropped: HERALD-REQ-49` on the initiative's Notes. |
 | `HERALD-CAP-2` | Herald shall announce what shipped from the pipeline data the factory already keeps, never hand-written, so every release notable traces to its story. | cover Epic 8 | `HERALD-CAP-2`'s former text says the capability 'shipped as the CLI-triggered v1 in Epics 8-10' (`capabilities-pyforge-herald.md` § HERALD-CAP-2); Stories 8.1 and 8.2 build progress records from the sprint ledgers and run journals. Story 74.6 (open) re-words its phrase on the sprint ledgers, so Epic 74 is the other candidate once 74.6 is built. |
 | `HERALD-CAP-5` | Herald shall generate editable PowerPoint from Markdown sources without sacrificing manual refinement. | cover Epic 15 | No archived Story names `HER-5`; the capability is the 'render Markdown to PPTX' slice (`pixi run deck-export`), which Epic 15's Stories 15.1 and 15.2 (the template-fill pipeline and custom shapes) extend. `Parked` is the other reading if the operator holds that the deckcraft framework was never a separate build. |
-| `HERALD-CAP-7` | Herald shall apply one visual language, the Modernist design system, across all PyForge surfaces: decks, dashboards, docs, exports and videos. | cover Epic 32 | No archived Story names `HER-7`; the initiative's Notes assume the Modernist design system is 'tokenized and bound to the exports', read by the native pptx export as `ModernistDesignTokens` (`pptx_native.py`), which Story 32.3 realizes (`archive-v6/epics.md` line 1583, AD-5, Modernist design tokens as single authority). The Figma and video round trips the capability names were never built. |
 
 Counts: 28 `HERALD-REQ-1` to `HERALD-REQ-28` (feature groups 1 to 7 of the PRD), 1 `HERALD-REQ-49`, 3 capabilities: 32 ids.

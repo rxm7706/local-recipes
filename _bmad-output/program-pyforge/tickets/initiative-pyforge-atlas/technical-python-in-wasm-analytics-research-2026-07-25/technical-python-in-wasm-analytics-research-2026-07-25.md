@@ -5,7 +5,6 @@ inputDocuments:
   - docs/intake/gists/wasm-first-analytical-data-stack-ocp-ready/gistfile1.txt
   - docs/dreams/sentinel.md
   - docs/intake/sentinel/COMMIT_MSG.txt
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-g1-compile-the-intelligence-layer-to-pyodide-duckdb-wasm.md
 research_type: 'technical'
 research_topic: 'The current (2026-07) state of Python-in-WASM for data/analytics workloads: WASI Preview 2/3 component model maturity, componentize-py, Pyodide vs. WASI components, dlt/dbt runnability in a WASI sandbox, DuckDB-WASM, and Arrow-WASM'
 research_goals: 'Ground the wasm-analytics-stack PRD/architecture in verified 2026 facts (not the April 2026 gist''s assumptions) about whether Python-compiled WASI components can actually host the seed use case''s ingestion (dlt) and transformation (dbt-duckdb) logic, so the architecture proposes what is buildable today vs. what remains a bet on ecosystem maturation.'
@@ -313,18 +312,8 @@ pipeline-execution (as opposed to dashboard-demo) WASI/Wasm sandboxing attempt.
 `pyforge-atlas` already shipped (merged PR #96, 2026-07-18) the exact pattern this
 research independently arrives at as "what's actually buildable": a **DuckDB-WASM
 + browser** read surface, **not** a server-side WASI-sandboxed pipeline. Per its
-recovered story spec
-(`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-g1-compile-the-intelligence-layer-to-pyodide-duckdb-wasm.md`):
-a static page fetches a Parquet file as bytes and runs `read_parquet(...)` inside
-genuine DuckDB-WASM — "no server-side query, no API." Its `wasm-smoke` gate proves
-the no-backend/offline claim by asserting **zero non-loopback network requests**
-under headless Chromium (including Web-Worker traffic for both the `.wasm` module
-and the vendored Parquet extension), and the DuckDB Parquet extension is **vendored
-locally** rather than fetched from `extensions.duckdb.org` at runtime — a concrete,
-reusable air-gap pattern this project's architecture should adopt directly for its
-own read-surface. Deferred from G1 (not yet done): the full Vizro/Pyodide dashboard
-render (currently a plain HTML table) — worth noting as the more complete
-"Pyodide + DuckDB-WASM" precedent is itself still partial.
+Deferred from G1 (not yet done): the full Vizro/Pyodide dashboard render (currently a plain HTML table) — worth noting
+as the more complete "Pyodide + DuckDB-WASM" precedent is itself still partial.
 
 ---
 
@@ -409,8 +398,6 @@ browser for the read/analytics surface, following the `pyforge-atlas` G1 pattern
 - `docs/dreams/sentinel.md` + `docs/intake/sentinel/COMMIT_MSG.txt` — ADR-037/038/039
   (the WASM parallel branch, all-local airgap build, split airgap bundle) — kinship
   context for the airgap/OCP posture, not independently re-verified here.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-g1-compile-the-intelligence-layer-to-pyodide-duckdb-wasm.md` —
-  the shipped DuckDB-WASM/Pyodide precedent (§ 8).
 
 ## Methodology Note
 

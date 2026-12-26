@@ -75,7 +75,7 @@ final_revision: '37a0ea5f9d8112657de8ea5dfbf799c05e5a03c6'
 - [x] `deferred-work.md` -- close the self-reference entry with the `orphaned_outcomes` resolution; leave the other Story 3.1 entries untouched.
 
 **Acceptance Criteria:**
-*(Story 3.2's ACs from `epics.md`, preserved as the contract of record; parenthetical notes mark what this story satisfies.)*
+*(Story 3.2's ACs from `tickets.toml`, preserved as the contract of record; parenthetical notes mark what this story satisfies.)*
 - Given a journal, when the fold runs, then it produces queryable run state via `FoldResult` (generic `by_kind`/`for_story`/`is_evaluable` — no kind-specific accessor exists yet since no real writer emits story-transition/gate-verdict/escalation/deferral/consumption/supervisor-action entries, see Never)
 - And these accumulating values have exactly one producer: this fold. Any module reading them from `EffectivePolicy` fails a meta-test (satisfied by the pre-existing, unmodified Story 1.3 guard — `fold()` never touches `_seed`/`EffectivePolicy`, see Design Notes)
 - And `intent`/`outcome` pairing is by `intent_id` only — no positional or heuristic pairing exists anywhere (satisfied: `JournalEntryId` set/dict lookup; an unpaired outcome, including a self-reference, lands in `orphaned_outcomes`)
@@ -131,7 +131,7 @@ final_revision: '37a0ea5f9d8112657de8ea5dfbf799c05e5a03c6'
 - addressed_findings:
   - `[high]` `[patch]` A `bytes` element carrying invalid UTF-8 CRASHED the whole fold. `json.loads` accepts `bytes`, and the sequence guard rejects only a bare `bytes` for `lines` itself, never a per-element one -- so the line raised `UnicodeDecodeError` (a `ValueError` subclass that is NOT a `JSONDecodeError`) from `_best_effort_recover`, which runs INSIDE `fold`'s own `except` handler, so it escaped `fold` entirely and every other entry was lost with it -- the exact inverse of this function's central "one bad line never aborts the fold" contract. Fixed: `_best_effort_recover` now catches the full `(ValueError, TypeError, RecursionError)` that `fold`'s own loop uses. The same narrow-catch gap on the sidecar-blob decode (a `bytes` blob with invalid UTF-8 was misreported as `MRS-JOURNAL-001`, a LINE failure) was fixed identically. Added `test_invalid_utf8_bytes_line_is_quarantined_not_a_crash` + `test_invalid_utf8_sidecar_blob_is_quarantined_as_a_sidecar_failure`.
   - `[medium]` `[patch]` The write/read round-trip was LOSSY for one payload shape. The read side can only tell a placeholder from real data by shape, so a small payload that is itself exactly `{"sidecar_ref": <str>}` was inlined by `prepare_for_write` and then read back as a placeholder: `fold` found no blob, quarantined a perfectly well-written entry as `MRS-JOURNAL-002`, and made its whole `(story, kind)` domain unevaluable -- with an actively misleading message about a placeholder that was never one. Fixed: `prepare_for_write` now routes a placeholder-shaped payload to a real sidecar however small it is, making the shape test true by construction (every `{"sidecar_ref": <str>}` on disk IS a placeholder with a blob behind it). Added `test_small_payload_shaped_exactly_like_the_placeholder_round_trips`.
-  - `[medium]` `[patch]` `test_inline_payload_with_only_a_sidecar_ref_key_but_no_sidecar_needed_is_untouched` asserted a proposition its body never constructed: the name and docstring both claimed to cover the exact `{"sidecar_ref": <str>}` shape while the payload was `{"a": 1}` -- no `sidecar_ref` key at all. It green-lit the defect above, which is worse than no test, since a reviewer scanning names concludes the case is proven. Fixed: renamed to `test_small_inline_payload_without_a_sidecar_ref_key_is_untouched` (what it actually tests) and the real case now has its own test.
+  - `[medium]` `[patch]` `test_inline_payload_with_only_a_sidecar_ref_key_but_no_sidecar_needed_is_untouched` asserted a proposition its body never constructed: the name and docstring both claimed to cover the exact `{"sidecar_ref": <str>}` shape while the payload was `{"a": 1}` -- no `sidecar_ref` key at all. It green-lit the defect above, which is worse than no test, since a reviewer scanning names concludes the case is proven.
   - `[low]` `[patch]` `FoldResult.__post_init__` enforced member types and phases but never the AD-28 total order its own docstring and BOTH query methods advertise ("in `entries`'s own AD-28 total order") -- an out-of-order `entries` constructed cleanly, so a consumer reading `by_kind(k)[-1]` as "the latest verdict" silently got the earliest. Fixed: an O(n), allocation-free order check, matching the same cost profile and the same "do not trust every future constructor" rationale as the phase checks. Added `test_fold_result_rejects_entries_out_of_ad28_total_order`.
   - `[low]` `[patch]` A generator passed for a declared `tuple[...]` field was CONSUMED by the very `all()` that validated it, leaving an exhausted iterator every query method then read as empty -- a silently wrong `FoldResult` with no error anywhere; a `list` broke this frozen dataclass's equality/hash instead. Fixed: a container-type check that runs FIRST, before any `all()`. Added `test_fold_result_rejects_a_generator_for_a_tuple_field` + `test_fold_result_rejects_a_list_for_a_tuple_field`.
   - `[low]` `[patch]` Dead clause in the `sidecars` guard: `isinstance(sidecars, str) or not isinstance(sidecars, Mapping)` -- a `str` is not a `Mapping`, so the first clause could never be the deciding one. It was copy-pasted from the `lines` guard three lines above, where the analogous clause IS load-bearing (`str`/`bytes` ARE `Sequence`s), and read as a deliberate check while doing nothing. Fixed: removed, with a comment recording why the asymmetry with `lines` is correct.
@@ -170,7 +170,6 @@ final_revision: '37a0ea5f9d8112657de8ea5dfbf799c05e5a03c6'
 - None -- no CLI surface is added by this story (see Never); all behavior is exercised by the automated suite above.
 
 
-
 ## Auto Run Result
 
 Status: `done` (follow-up review pass 3; no intent_gap, no bad_spec, no loopback).
@@ -193,7 +192,7 @@ Tier-3 only (not committed): this spec file and `deferred-work.md`.
 
 **Residual risks:** the widened `except` can only convert a crash into a quarantine, so it cannot introduce a new failure mode, but it does further broaden the catch that an earlier pass already flagged (and rejected) as capable of masking a genuine future defect in this module as "corrupt journal". Everything else surfaced this pass is an existing `deferred-work.md` entry whose remedy needs a design decision no AC in this story makes — chiefly duplicate `JournalEntryId` detection, which is the sole root cause behind the same-id blob-adoption case verified live this pass.
 
-## Criteria from v6 epics.md (Story 3.2)
+## Criteria (Story 3.2)
 
 As the Marshal builder,
 I want all run state derived from one fold over the journal,
@@ -214,6 +213,6 @@ So that no two components can disagree about what happened.
 **And** the fold is a pure function over entries with no I/O (AD-4)
 **And** a lone `intent` is reported as open, never inferred closed
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-18` (FR-18). Restored: `MARSHL-REQ-18` from `archive-v6/epics.md` line 709 (Story 3.2's `**FR/AD:**` line: `FR-18`).
+The entry covers `MARSHL-REQ-18` (FR-18).

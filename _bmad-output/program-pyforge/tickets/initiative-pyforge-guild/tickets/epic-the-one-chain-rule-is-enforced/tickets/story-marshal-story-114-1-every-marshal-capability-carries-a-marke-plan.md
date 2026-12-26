@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-spec-says-what-is-built-dated-marker/tickets/story-every-marshal-capability-carries-a-marker-that-m-plan.md` (its status reads `done`).
 - The work that enforces the rule: Every marshal capability carries a dated marker that matches the capability ledger, as `CHAIN-STANDARD.md` section 4 says.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-6: Each of the eight `spec-pyforge-<s>` Specs shall read `ready` and stay there, `shipped` belonging to capabilities and stories.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.

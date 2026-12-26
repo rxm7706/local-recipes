@@ -142,7 +142,7 @@ Governed paths reconciled in memlogs:
 
 Residual risk: Story 25.1 still replaces the placeholder `build_repo_dependency_history` body; live Warden export wiring follows Story 16.1.
 
-## Criteria from v6 epics.md (Story 25.2)
+## Criteria (Story 25.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-25.1 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-61 (FR-69) • AD-1, AD-6
 **Flag:** `pyforge.atlas.dependency_history_sensor` (OFF: the sensor skips every tick with a `flag off` reason)
@@ -153,6 +153,6 @@ Residual risk: Story 25.1 still replaces the placeholder `build_repo_dependency_
 **And** the decision half imports no Dagster (AD-1) and nothing from `pyforge.warden` or `django_warden_fabric`; only `orchestration/definitions.py` wraps it
 **Cross-station note** *(prose, deliberately NOT a `Deps:` token)*: the live inventory is Warden's Story 16.1 export (`spec-pyforge-warden:WARDEN-CAP-26`). This story is built and gated on a fixture export, so it does not wait for it; the attended live wiring follows 16.1.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-69` (FR-69). Restored on the evidence of `archive-v6/epics.md` line 2103: spec-pyforge-atlas CAP-61 (FR-69).
+The entry covers `ATLAS-REQ-69` (FR-69).

@@ -10,11 +10,6 @@ classification: Minor
 mode: Batch
 status: pending-approval
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/deployment-guide.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
 ground_truth:
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -55,19 +50,19 @@ Evidence:
 
 - **Substantive updates (4 files)** — body content states facts that changed:
   - `deployment-guide.md` — env-var table is missing 15+ new vars; concurrency defaults are stale.
-  - `architecture-cf-atlas.md` — Phase K still described as REST fanout; missing _http.py surface expansion.
+  - `architecture-conda-forge-atlas.md` — Phase K still described as REST fanout; missing _http.py surface expansion.
   - `architecture-conda-forge-expert.md` — missing pointer to new `reference/atlas-phase-engineering.md`.
   - `architecture.md` (unified roll-up) — propagates from above.
 
 - **Pin-only frontmatter (12 files)** — body content unaffected:
-  - `PRD.md`, `index.md`, `project-overview.md`, `integration-architecture.md`, `development-guide.md`, `architecture-mcp-server.md`, `architecture-bmad-infra.md`, `epics.md`, `source-tree-analysis.md`, `implementation-readiness-report.md`, `validation-report-PRD.md`, `project-parts.json`.
+  - `PRD.md`, `index.md`, `project-overview.md`, `integration-architecture.md`, `development-guide.md`, `architecture-mcp-server.md`, `architecture-bmad-infra.md`, `tickets.toml`, `source-tree-analysis.md`, `implementation-readiness-report.md`, `validation-report-PRD.md`, `project-parts.json`.
 
 ### Technical Impact
 - **No code changes required** — v7.8.x is already shipped and tested.
 - **No re-deployment required** — env vars are opt-in; concurrency defaults are runtime tunables.
 - **Re-validation needed** post-edit:
-  - `bmad-validate-prd` (after PRD frontmatter pin bump).
-  - `bmad-index-docs` (after all edits, to refresh index cross-references).
+  - `bmad-agent-pm` (after PRD frontmatter pin bump).
+  - `bmad-shard-pro` (after all edits, to refresh index cross-references).
 
 ## 3. Recommended Approach
 
@@ -99,7 +94,7 @@ NEW: add 15 new enterprise-routing env vars and 3 operational tunables:
 
 Rationale: closes the air-gap deployment gap. Previously some upstream services had no env override; v7.8.x added all of them.
 
-#### A.2 `architecture-cf-atlas.md` — phase architecture updates
+#### A.2 `architecture-conda-forge-atlas.md` — phase architecture updates
 
 OLD: Phase K described as REST fanout with N concurrent workers per repo.
 
@@ -122,7 +117,7 @@ Rationale: the new reference doc is the on-ramp for anyone authoring or refactor
 
 #### A.4 `architecture.md` (unified) — roll-up
 
-Propagate the cf-atlas + conda-forge-expert sub-doc changes upward. Bump any `(v7.7)` or `(v7.7.2)` section-version markers.
+Propagate the conda-forge-atlas + conda-forge-expert sub-doc changes upward. Bump any `(v7.7)` or `(v7.7.2)` section-version markers.
 
 ### B. Pin-only frontmatter bumps (12 files)
 
@@ -138,14 +133,14 @@ No body changes.
 1. Substantive edits applied to the 4 files in §4.A.
 2. Pin-only bumps applied to the 12 files in §4.B.
 3. `project-context.md` updated separately (hand-edited per its `maintenance_model` frontmatter).
-4. `bmad-validate-prd` re-run after PRD pin bump.
-5. `bmad-index-docs` re-run after all edits land.
+4. `bmad-agent-pm` re-run after PRD pin bump.
+5. `bmad-shard-pro` re-run after all edits land.
 6. Spot-check `implementation-artifacts/spec-atlas-phase-f-s3-air-gap.md` for "shipped / superseded" status.
 
 **Success criteria**:
 - Every `_bmad-output/projects/local-recipes/` file shows `source_pin: 'conda-forge-expert v7.8.1'` (or equivalent for JSON).
 - `deployment-guide.md` env-var table includes all 15 new enterprise-routing vars.
-- `architecture-cf-atlas.md` describes Phase K as GraphQL batch.
+- `architecture-conda-forge-atlas.md` describes Phase K as GraphQL batch.
 - `architecture-conda-forge-expert.md` references `reference/atlas-phase-engineering.md`.
-- `bmad-validate-prd` returns clean.
+- `bmad-agent-pm` returns clean.
 - No spec under `implementation-artifacts/` claims work that v7.8.x has already shipped (status: "shipped" note added if applicable).

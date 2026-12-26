@@ -36,4 +36,3 @@ Scribe's graph outlives a file
 
 ## Notes
 
-- Converted from v6 `## Epic 28` (ledger key `epic-28`: done).

@@ -44,7 +44,6 @@ baseline_revision: 'ff2455866b3379fccf333e175e5166dab351c67e'
 Parent Spec capability: `spec-work-passports-dated-extracts CAP-4`.
 Surface: outbound loader; named outbound-signer role on the existing app..
 Ledger key: `61-4-signed-outbound-slice`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-4-signed-outbound-slice.md`.
 
 ## Verification
 
@@ -99,7 +98,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** none rated `high`/`medium` and unresolved. The rejected items above (no dedicated over-length test, no DB index on the two new searchable fields) are named, low-severity, and speculative rather than demonstrated.
 
-## Criteria from v6 epics.md (Story 61.4)
+## Criteria (Story 61.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-61.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-142
 **Surface:** outbound loader; named `outbound-signer` role on the existing app.

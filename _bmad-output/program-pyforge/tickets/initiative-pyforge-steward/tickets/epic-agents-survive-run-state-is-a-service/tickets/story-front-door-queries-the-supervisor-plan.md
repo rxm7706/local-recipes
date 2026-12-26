@@ -134,7 +134,7 @@ Distinguish empty-current (`data-board="current"`) from unavailable (`data-board
 
 Coverage `fail_under = 100` on `platformapp/**` — keep the view a thin try/except.
 
-## Criteria from v6 epics.md (Story 21.5)
+## Criteria (Story 21.5)
 
 As a platform operator,
 I want live runs and completed timing from the supervisor,
@@ -146,8 +146,8 @@ So that the published board is not `unavailable` for lack of my home directory.
 **And** timing is ingested at run completion, queryable across runs
 **And** an unreachable supervisor renders explicit unavailable plus age, within the canopy:FR-26 budget — not an empty list presented as current
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-10` and `UNIFY-CAP-17`. Restored on the evidence of `archive-v6/epics.md` line 1793, the archived Story 21.5's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-17, CAP-10 / canopy:FR-40, canopy:FR-41, canopy:FR-42 • canopy:AD-12, canopy:AD-15
+The entry covers `UNIFY-CAP-10` and `UNIFY-CAP-17`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-40` (FR-40), `STEWRD-REQ-41` (FR-41) and `STEWRD-REQ-42` (FR-42), which its entry covers. The entry's `covers` carries it since the conversion.

@@ -27,11 +27,10 @@ surface:
   - 'docs/explanation/platform-deployment-architecture.md'
   - 'docs/reference/github-workflows.md'
   - 'docs/how-to/github-actions-recipe-ci.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -162,7 +161,7 @@ Ledger key: `134-1-the-promotion-records-the-registry-digest-after-a-push-and-th
 - 2026-11-25: re-review finding closed. The two verifier guards an earlier entry names without a test (a Warden `status` or `driver` that is not a mapping) gained them, as two more cases of `test_verifier_refuses_a_malformed_artifact_with_its_own_error`: a Warden `status` that is a string, not a mapping, is refused with `Warden verdict is None, not 'clean' (driver: None)`; a `driver` that is a string is refused with `Warden verdict is 'warn', not 'clean' (driver: None)`; each exits 1 with `::error::` and no traceback. Each case was red with its guard reverted in place (the `isinstance(warden_status, dict)` fallback removed: 1 failed; the `isinstance(driver, dict)` test replaced by `is not None`: 1 failed) and the script was restored byte-identical. Verified: `tests/scripts/test_platform_promotion_digest.py` 37 passed, exit 0.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied and re-reviewed; the full local `pr-preflight` gates the PR that lands it (branch `open-rows-and-onboarding-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 134.1)
+## Criteria (Story 134.1)
 
 As the operator who promotes a platform image from a CI run to a deploy,
 I want the promotion artifact to record the registry manifest digest once the images are pushed, and the local image ID under its own key when they are not,
@@ -171,7 +170,6 @@ So that the value I deploy by is the one a registry serves, and a run that pushe
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy, the Constraint "deploys pin an image digest with a recorded Warden verdict" (Story 43.4; realized, no text change), and spec-pyforge-steward STEWRD-CAP-175 (the platform suite's local replay; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: `images.*.digest` holds a registry manifest digest or nothing, by the operator ruling of 2026-11-25, and a flag would leave two meanings of one field)
 **Surface:** `scripts/platform-golden-path-promotion.sh`, `scripts/platform-deploy-verify-promotion.py`, `scripts/platform-ci-local.sh`, `.github/workflows/platform-ci.yml`, `.github/workflows/platform-deploy.yml`, `src/platform/deploy/charts/platform/templates/_helpers.tpl`, `src/platform/tests/test_golden_path_promotion_verdict.py`, `src/platform/tests/test_golden_path_promotion_osv_db.py`, `src/platform/tests/test_golden_path_promotion_closure.py`, `src/platform/tests/test_deploy_gates_on_promotion_verdict.py`, `src/platform/tests/test_deploy_verify_promotion_clean_only.py`, `src/platform/tests/test_chart_invariants.py`, `tests/scripts/test_platform_promotion_digest.py`, `docs/explanation/platform-deployment-architecture.md`, `docs/reference/github-workflows.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-134-1-the-promotion-records-the-registry-digest-after-a-push-and-the-image-id-when-nothing-is-pushed.md`
 **Given** `DW-steward-133-2-1` reports that `scripts/platform-golden-path-promotion.sh` writes `docker inspect --format='{{.Id}}'`, the local image ID, under `images.*.digest`, that `platform-ci.yml` records the artifact before its optional push, and that the promotion stage of `platform-ci-local.sh` hands the same image IDs to the deploy verifier as digests
 **When** the defect is first reproduced by a test that fails on the unchanged tree, and then the workflow pushes before it records, the promotion script writes each image's registry manifest digest under `images.*.digest` when a pushed reference is given and its image ID under `images.*.image_id` always, and the verifier compares whichever of the two the artifact holds
 **Then** an artifact recorded after a push carries a `sha256:` manifest digest the registry serves under `digest` and the image ID under `image_id`, an artifact recorded with nothing pushed carries an empty `digest` and the image ID under `image_id`, and no code path writes an image ID under `digest`

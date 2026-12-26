@@ -10,18 +10,10 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-the-pages-artifact-builds-for-the-host-that-depl-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-readable-in-the-browser-from-its-html/tickets/story-a-deck-s-html-twins-are-self-contained-and-publi-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
-  - docsite/build.py
-  - docsite/README.md
-  - docsite/content/site.yml
-  - docsite/templates/shell_page.html.j2
-  - docsite/templates/shell_artifact.html.j2
-  - docsite/assets/_site-chrome.css
   - src/shared/packages/pyforge-herald/src/pyforge/herald/twins.py
-  - src/shared/packages/pyforge-herald/tests/unit/test_docsite_build.py
   - src/shared/packages/pyforge-herald/tests/meta/test_docs_site.py
 deferred: []
 declared_low_risk: false
@@ -172,7 +164,7 @@ Type / Effort / Deps: fix / M / —.
 - Never touch `docs/dashboard/**` (the Kedro-Viz bundle), `docs-site/**` or `src/shared/packages/pyforge-herald/web/**`.
 - Never add a `pixi.toml` dependency, an npm install step to `site-check` or a network call to `build.py`.
 - Never weaken or delete an existing `check()` problem, or a test in `test_docsite_build.py` or `test_docs_site.py`.
-- Never edit the PRD, the spine or `SPEC.md`.
+- Never edit the PRD, the spine or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -200,7 +192,7 @@ Type / Effort / Deps: fix / M / —.
 - Ledger status at mint: `backlog`.
 - Deps: none. Operator decision 2026-10-08: dispatch and land this story before Story 31.1, so 31.1's `pages-check`
   meets a clean `/herald/` tree. 31.1's `Deps:` line is unchanged here.
-- Spec: `../../../.memlog.md` records the mint. No contract change; `SPEC.md` is untouched.
+- Spec: `../../../.memlog.md` records the mint. No contract change; the initiative ticket is untouched.
 - Dispatch note: Epic 31's `[epic_surfaces]` entry already admits `docsite/**`, `docs-site/**`, the herald package and
   its tests, `scripts/.spec-surface-baseline.json` and every Spec memlog. No widening.
 - Minted 2026-10-08 in one chain commit with Stories 32.2 and 32.3.
@@ -246,7 +238,7 @@ Review: 0 patch/defer/intent findings.
 
 Follow-up review recommended: false
 
-## Criteria from v6 epics.md (Story 31.3)
+## Criteria (Story 31.3)
 
 As a reader of the docs site on the public host or inside the enterprise,
 I want herald's pages to load their fonts from the site itself, with no stylesheet, preconnect or font from another origin,
@@ -255,13 +247,12 @@ So that the artifact meets AD-21's no-cross-origin rule on every host, and Story
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-56 (FR-10.5; D6); AD-21 (amended 2026-09-28 (night): no runtime cross-origin call); HERALD-CAP-52 (Story 27.2 mounted `/herald/`) • repairs what Story 31.1's cross-origin check found on the real artifact • Dream 2026-10-08 (Pages fonts) • operator decision 2026-10-08: lands before Story 31.1
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `docsite/templates/shell_page.html.j2` and `docsite/templates/shell_artifact.html.j2` (the two preconnects and the Google Fonts stylesheet go); `docsite/assets/fonts/` (new: the vendored woff2 faces for Big Shoulders Display, IBM Plex Sans, IBM Plex Mono, Archivo and Archivo Expanded, their OFL-1.1 licences, one `@font-face` stylesheet); `docsite/build.py` (copies the faces; `publish_infographic` and `publish_family_views` replace each published copy's Google Fonts links and preconnects with a relative link to the vendored stylesheet; `check()` gains an external-origin problem and an unresolved-face problem); `docsite/README.md` (the vendored-fonts table: source, licence, sha256; the "published unmodified" lines name the rewrite); `src/shared/packages/pyforge-herald/tests/meta/test_docsite_zero_origin.py` (new); `src/shared/packages/pyforge-herald/tests/unit/test_docsite_build.py` (the two new problems). Not touched: `presentations/**` (the Design twins), `docs/dashboard/**` (Kedro-Viz, exempted by 31.1), `docsite/tools/**` and `dashboard.yml` (31.1's surface)
-**Spec:** `planning-artifacts/specs/spec-31-3-the-public-pages-build-loads-no-third-party-resource-from-herald-s-own-pages.md`
 **Given** 135 third-party references in all 45 herald pages, one stylesheet from `fonts.googleapis.com` and two preconnects (`fonts.googleapis.com`, `fonts.gstatic.com`) per page. Story 31.1's `pages-check` finds them on the real artifact, and `pyforge.herald.twins.scan_tree` finds them in a `docsite/build.py` build of `8a2da2c010`. They are emitted by `shell_page.html.j2:13-15` and `shell_artifact.html.j2:6-8` (Big Shoulders Display, IBM Plex) and by the 30 Design-twin copies `build.py` publishes (Archivo, Archivo Expanded)
 **When** the faces are vendored under `docsite/assets/fonts/` and every herald page points at them, and `build.py --check` fails a page that names another origin
 **Then** the scan over a fresh build returns 0 findings; no herald page carries a stylesheet, preconnect or font load from any third-party origin; `git grep -E 'fonts\.(googleapis|gstatic)\.com' -- docsite/` prints nothing; and, with Story 31.1's check, `pages-check` reports 0 findings under `herald/`
 **And** every `@font-face` `url()` resolves inside the output or is a `data:` URI; every vendored file's sha256 matches its README row; `build.py --check` exits 1 on a planted stylesheet, preconnect, `@import` or `url()`; no file under `presentations/` changes; `pyforge-herald-test` and `site-check` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-42` (FR-10.5). Restored on the evidence of `archive-v6/epics.md` line 1497, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-56 (FR-10.5; D6); AD-21 (amended 2026-09-28 (night): no runtime cross-origin call); CAP-52 (Story 27.2 mounted `/herald/`) • repairs what Story 31.1's cross-origin check found on the real artifact • Dream ...
+The entry covers `HERALD-REQ-42` (FR-10.5).

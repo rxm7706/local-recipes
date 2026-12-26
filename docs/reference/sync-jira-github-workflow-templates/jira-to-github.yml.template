@@ -7,7 +7,7 @@
 # matching Jira Automation Rule payload, and the manual live-pair
 # verification procedure).
 #
-# `repository_dispatch` only (AD-1: trigger is decoupled from transport, but
+# `repository_dispatch` only (the trigger is decoupled from transport, but
 # this direction has no zero-infra polling counterpart in this story's scope
 # -- a Jira Automation Rule is the trigger; see the README's matching rule).
 
@@ -70,7 +70,7 @@ jobs:
 
       - name: steward sync reconcile
         env:
-          # Fine-grained PAT, Projects V2 read/write scope ONLY (AD-8).
+          # Fine-grained PAT, Projects V2 read/write scope ONLY.
           GITHUB_TOKEN: ${{ secrets.STEWARD_GITHUB_TOKEN }}
         run: |
           steward sync reconcile \

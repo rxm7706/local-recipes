@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-1-the-chain-sources-measure-what-they-claim"
+ledger_key = "41-1-the-chain-sources-measure-what-they-claim"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-2-the-ledger-and-story-status-sources-degrade-honestly-and-doctor-s-tracking-reads-true"
+ledger_key = "41-2-the-ledger-and-story-status-sources-degrade-honestly-and-doctor-s-tracking-reads-true"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way"
+ledger_key = "41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-4-the-check-cli-the-score-and-the-bmad-method-source-report-every-degradation"
+ledger_key = "41-4-the-check-cli-the-score-and-the-bmad-method-source-report-every-degradation"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-5-a-new-story-reopens-its-done-epic-without-reading-as-a-ledger-regression"
+ledger_key = "41-5-a-new-story-reopens-its-done-epic-without-reading-as-a-ledger-regression"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-6-chain-completeness-counts-the-fold-provenance-window-again"
+ledger_key = "41-6-chain-completeness-counts-the-fold-provenance-window-again"

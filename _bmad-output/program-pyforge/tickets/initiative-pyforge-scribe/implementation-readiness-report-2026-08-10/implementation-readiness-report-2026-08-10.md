@@ -14,7 +14,7 @@ Gate report of `spec-artifact-chain-reconciliation` (CAP-3/CAP-4). Suite:
 | # | Finding | Action |
 |---|---|---|
 | S-1 | Owning Spec carried no `status:` field | **Fixed** → `shipped` |
-| S-2 | test-architecture.md's scope line matches but its body is wholesale stale — "2 of 9 done… Epic 2 not started" against 9/9 (the draft cherry-picked the surviving line; blind review caught it) | → `bmad-document-project` at re-plan |
+| S-2 | test-architecture.md's scope line matches but its body is wholesale stale — "2 of 9 done… Epic 2 not started" against 9/9 (the draft cherry-picked the surviving line; blind review caught it) | → `bmad-project-context` at re-plan |
 | S-3 | Open finding inherited from PR #317: the Scribe prompt-injection surface | unchanged — already tracked repo-level |
 
 ## Done-claim sample (all held)

@@ -54,7 +54,7 @@ as the kernel gate. Do not wait for 44.14.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 54.1)
+## Criteria (Story 54.1)
 
 As a platform operator,
 I want a frozen list of existing core, steward, and marshal tests that the

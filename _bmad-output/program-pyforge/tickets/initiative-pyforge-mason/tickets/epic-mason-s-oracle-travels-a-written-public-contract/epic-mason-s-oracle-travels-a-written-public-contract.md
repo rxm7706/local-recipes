@@ -37,7 +37,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date and decisions 
 - MASON-CAP-7: proving the seam holds, and closing the loop
 - STEWRD-CAP-175: the preflight and a PR's CI answer within a measured budget, and a station suite runs once, as its package-local and live-tree halves
 - MASON-REQ-60 (FR-60): Mason's suite shall fail when the CLI paths, environment variables, exit codes, error identifiers or MCP names differ between the code and `contract.md`. ← MASON-CAP-5
-- MASON-REQ-61 (FR-61): Mason's suite shall split into a package half that reads only the package and a live-tree half that holds every repository-reading module. ← MASON-CAP-7, spec-pyforge-steward:STEWRD-CAP-175
+- MASON-REQ-61 (FR-61): Mason's suite shall split into a package half that reads only the package and a live-tree half that holds every repository-reading module. ← MASON-CAP-7, STEWRD-CAP-175
 - MASON-REQ-62 (FR-62): Mason's adapters shall pass a wrapped script only options it declares, and name only scripts that exist at the resolved CFE root. ← MASON-CAP-7
 
 ## Done when
@@ -50,4 +50,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date and decisions 
 
 ## Notes
 
-- Converted from v6 `## Epic 38` (ledger key `epic-38`: done).

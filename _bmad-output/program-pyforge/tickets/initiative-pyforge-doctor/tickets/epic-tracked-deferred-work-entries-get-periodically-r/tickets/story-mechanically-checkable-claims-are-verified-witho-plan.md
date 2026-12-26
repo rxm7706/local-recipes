@@ -385,7 +385,7 @@ independently regression-tested; neither widens the check's scope or touches the
 never-gating contract. No new deferred-work entries were minted this pass — every real, novel
 finding was fixed directly.
 
-## Criteria from v6 epics.md (Story 11.3)
+## Criteria (Story 11.3)
 
 **Given** an entry that survives Story 11.2's filter **When** its claim is grep-recomputable
 (a raised exception, an absent `try/except`, an unused function, a call-site count) **Then**

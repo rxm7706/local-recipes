@@ -14,13 +14,12 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/five_tier.py'
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_portability.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md'
   - 'docs/foundry/capability-ledger.yaml'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -97,7 +96,7 @@ Ledger key: `136-1-steward-s-last-two-modules-derive-the-station-packages-direct
 - 2026-11-25: session lead: `root_layout.py`'s module docstring, which still said the two modules spell the path out under `DW-steward-123-2-2`, now says the test excepts no module (a stale line in the file the story's capability names; `test_portability.py` exit 0).
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff), its findings applied; the deferred-work row or rows are closed in their ledgers by the session lead, and the full local `pr-preflight` gates the PR that lands it (branch `named-blocker-rows-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 136.1)
+## Criteria (Story 136.1)
 
 As a maintainer who moves this root's layout,
 I want `five_tier.py` and `preflight_suite_reduction.py` to read the station-packages directory from `root_layout.STATION_PACKAGES_DIR`,
@@ -106,7 +105,6 @@ So that one module names the layout and no other spells it segment by segment.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-182 (one module names this root's layout; the marker drops its `not met: every other module derives from it` qualifier through the memlog); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: two modules read a constant that already exists)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/five_tier.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py`, `src/shared/packages/pyforge-steward/tests/meta/test_portability.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `docs/foundry/capability-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-136-1-steward-s-last-two-modules-derive-the-station-packages-directory-from-the-root-layout.md`
 **Given** `DW-steward-123-2-2` reports that `five_tier.py` and `preflight_suite_reduction.py` spell the station-packages directory segment by segment and that `test_portability.py` excepts both by name
 **When** both modules derive the directory from `root_layout.STATION_PACKAGES_DIR` and the two `LAYOUT_EXCEPTIONS` entries are deleted
 **Then** `LAYOUT_EXCEPTIONS` is empty, `test_portability.py` passes, every path the two modules returned before is the same path, and no steward module but `root_layout.py` joins those three segments

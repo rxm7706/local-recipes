@@ -19,7 +19,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -83,7 +82,7 @@ The independent review found a blocker: `test_43_3_ac3_public_serves_the_twins_d
 
 Measured: `pyforge-herald-live-test` alone 52 to 58 s on 16 threads, 822 passed (189 s before); in a full preflight 105 to 118 s on 6 workers.
 
-## Criteria from v6 epics.md (Story 59.1)
+## Criteria (Story 59.1)
 
 As the operator whose preflight and PR wait on herald's live half,
 I want each xdist worker to build the site in its own copy of `docs-site/`, and the tests of a module that builds to share a worker by the module fixtures they use,
@@ -92,7 +91,6 @@ So that herald's 25 or so builds run side by side instead of one after another.
 **Type:** chore • **Effort:** M • **Deps:** herald 58.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py`, `src/shared/packages/pyforge-herald/tests/conftest.py`, `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py`, `src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py`
-**Spec:** `planning-artifacts/specs/spec-59-1-herald-s-site-builds-run-side-by-side-each-worker-in-its-own-copy-of-docs-site.md`
 **Given** `pyforge-herald-live-test` takes 189 s alone and 465 s in a full preflight, its builds (162 s alone) in one worker because each writes the one `docs-site/` tree; three builds in private copies ran side by side in 7.5 s where one takes 6.4 s, and wrote identical sites
 **When** `pages_astro` gives each worker a copy of the repository for building (links, `docs-site/`'s sources copied, `node_modules/` a directory of links), every build helper runs Astro there, and `tests/conftest.py` groups a builder module's tests by the module-scoped fixtures they use
 **Then** the live half passes with the counts it had and takes under 90 s alone on 16 threads

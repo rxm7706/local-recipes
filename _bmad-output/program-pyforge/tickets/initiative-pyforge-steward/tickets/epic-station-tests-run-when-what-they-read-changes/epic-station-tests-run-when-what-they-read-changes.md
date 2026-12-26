@@ -50,4 +50,3 @@ Minted 2026-10-12 from the station Dream's entry of that date (station tests run
 
 ## Notes
 
-- Converted from v6 `## Epic 98` (ledger key `epic-98`: done).

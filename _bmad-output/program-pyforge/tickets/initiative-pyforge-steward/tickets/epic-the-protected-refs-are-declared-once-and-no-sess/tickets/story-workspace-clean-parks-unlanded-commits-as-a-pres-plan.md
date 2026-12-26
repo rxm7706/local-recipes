@@ -16,7 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-preserved-work-has-one-grammar-and-one-verb-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py
@@ -119,7 +118,7 @@ Verification: `pixi run --frozen -e pyforge-steward pyforge-steward-test` passed
 
 Residual risk: push debt reporting depends on origin reachability; repo-set cleans on secondary roots without a full platform flag tree still skip preserve (flag read deferred until a non-landed archive path).
 
-## Criteria from v6 epics.md (Story 85.5)
+## Criteria (Story 85.5)
 
 As the operator whose unlanded workspace commits survive only on a local branch after `clean`,
 I want `workspace clean` to tag them under `preserve/` before it removes the worktree,
@@ -128,13 +127,12 @@ So that a cleaned workspace's work lives in git, offline included.
 **Type:** feature • **Effort:** S • **Deps:** — (cross-project gate: marshal's story that ships `pyforge.core.preserve_refs`; minted `blocked`, the operator flips it) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (FR-38), STEWRD-CAP-157 (as amended), STEWRD-CAP-155 •
 **Flag:** `pyforge.steward.workspace_preserve_tag` (OFF: today's note-or-tarball behaviour; the unmerged branch is kept)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py`, steward unit tests; `src/platform/config/flags.json`, `flag-overlays.json`
-**Spec:** `planning-artifacts/specs/spec-85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree.md`
 **Given** a recorded scratch worktree whose commits are not on its source
 **When** `steward workspace clean` removes it
 **Then** a local `preserve/<slug>/<N.M>/workspace-<sha8>` (or `preserve/unbound/workspace-<sha8>`) tag exists first and the result names it; its push goes through the content gate or is reported as debt
 **And** a tag that cannot be written keeps the worktree, reported `branch_kept` with the reason; a landed worktree keeps its `.landed.txt` note; the tarball keeps only git-ignored bytes; no station module imports `pyforge.marshal`
 **Unblocked 2026-10-10** (operator ruling, spec memlog): marshal Story 87.3 (`pyforge.core.preserve_refs`, `marshal preserve tag|list`) and Story 87.15 (the content gate) are `done`; the ledger key moved `blocked` → `backlog`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 5884, the archived Story 85.5's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (FR-38), CAP-157 (as amended), CAP-155 •
+The entry covers `STEWRD-CAP-165`.

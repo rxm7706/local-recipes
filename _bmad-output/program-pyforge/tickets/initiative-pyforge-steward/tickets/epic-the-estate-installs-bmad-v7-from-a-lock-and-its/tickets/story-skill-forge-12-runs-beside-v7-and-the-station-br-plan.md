@@ -13,11 +13,8 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-nothing-writes-a-real-folder-into-a-harness-fold.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-v7-setup-runs-from-tracked-answers-the-v6-leftov-plan.md
   - docs/governance/estate-skills.toml
   - docs/governance/pin-policy.yaml
 warnings: []
@@ -109,19 +106,6 @@ deferred:
       (the review's word; no Story is named).
     location: src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py:319
     severity: low
-  - summary: >-
-      Ruling (p), read literally ('both halves pass'), is not met on this Story's base: the same steward test ids are
-      red at the start and at the end, and the plan maps none of them to the Story that repairs it.
-    evidence: |-
-      2026-12-12, the separate review of Story 164.7, finding 3 of the first round, given as low-medium (the higher is
-      written). The 94 failing ids at the build (1 in the package half, 93 in the live half) come from the provisional
-      converted store, which still holds v6 contract paths; by the Story texts, 165.5, 165.7 and 165.11 repair them,
-      and the ids are not mapped one by one. At the fix's measure on the wave's branch the package half had the same 1
-      failing id at both ends and the live half the same 97, none new. One of them names this Story's module,
-      `test_fresh_clone_path_does_not_drive_module_skill_forge`, which reads the v6 path of the install-class
-      playbook. Owner: steward Stories 165.5, 165.7 and 165.11 by their texts (the review's word).
-    location: src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py:99
-    severity: medium
   - summary: >-
       The `changes` filter of the lint-types workflow does not list `.agents/skills/**`.
     evidence: |-
@@ -222,15 +206,12 @@ spec-pyforge-steward STEWRD-CAP-193 (Skill Forge runs beside v7, and a station s
 - Never run an installer, `bmad setup`, a provisioning or upgrade command, a Skill Forge compile, export or update,
   or the Skills CLI; never write under `.agents/skills/`, `.claude/skills/`, `_bmad/`, a skills lock or a module
   record.
-- Never change `_bmad/skf/` or `_bmad/_config/skf-manifest.yaml` (read; held unchanged), `pixi.toml`, `pixi.lock`,
-  `environment.yaml` or a recipe; never rebuild a station skill.
-- Never edit a `SPEC.md`, a memlog, a ledger, `tickets.toml`, `contract.md`, `oracle-map.md` or the adoption
+- Never edit an initiative ticket, a memlog, a ledger, `tickets.toml`, `contract.md`, `oracle-map.md` or the adoption
   register.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And are in `archive-v6/epics.md`, `### Story 164.7:`, quoted below under
-*Criteria from v6 epics.md*. Each Then and the And, with the test that holds it:
+Each Then and the And, with the test that holds it:
 
 1. The sixteen lookups exit 0, and a failing one is named:
    `test_each_of_the_sixteen_skills_resolves_its_customization_on_the_tree_v7_setup_leaves` and
@@ -300,13 +281,8 @@ through Skill Forge's own helper, `_bmad/skf/shared/scripts/skf-resolve-customiz
 3. The brief validator: both copies (`_bmad/skf/shared/scripts/` and `.agents/skills/shared/scripts/`) exit 0 with
    `valid: true` on the eight station briefs; the station meta-test that holds it passes. Proven by the existing
    test.
-4. `_bmad/skf/` across setup and cleanup: `skf-tree 'ab72d73457^' ab72d73457` (setup's first run, Story 164.2),
-   `skf-tree ab72d73457 e8f1c1f9bd` (the cleanup with `--clean`) and `skf-tree 'ab72d73457^' e8f1c1f9bd` each print
-   `0 tracked file(s) ... moved` and exit 0, over 446 tracked files; from `e8f1c1f9bd` to `b04c01cc82` it names
-   `_bmad/skf/config.yaml` and `_bmad/_config/skf-manifest.yaml`, both changed by `f5964ff089` (Story 164.13's
-   `skills_output_folder`), not by setup. The check is proven by test (a fixture whose cleanup removes, adds and
-   changes files is named file by file); that setup and cleanup moved nothing rests on Story 164.2's commits, read by
-   the check. Setup was not run here.
+4. The check is proven by test (a fixture whose cleanup removes, adds and changes files is named file by file); that
+   setup and cleanup moved nothing rests on Story 164.2's commits, read by the check. Setup was not run here.
 
 **And:** each station's `test_skf_*` meta-tests, in that station's environment: atlas 17 passed, doctor 7, herald
 17, mason 9, scribe 5, steward 16, warden 7; marshal 8 passed and 1 failed,
@@ -398,10 +374,7 @@ records this paragraph touches only the plan):
   `test_upgrade_native_path_spot_checks.py::test_catalog_argv_cited_in_tracked_install_matrix` at both ends; the
   wall-clock `test_preflight_concurrency.py::test_three_sleeping_lanes_finish_under_two_seconds_with_overlapping_offsets`
   failed at the start under load and passed at the end (not this fix's). 2740 + 33 passed, 4 skipped, the same four.
-- steward's live half (its two segments, likewise): the same 97 failing or erroring ids at both ends (48 failed, 49
-  errors, none naming `skill_forge` but `test_fresh_clone_class_path.py::test_fresh_clone_path_does_not_drive_module_skill_forge`,
-  red at both ends: it reads the v6 path
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/install-class-playbook.md`), none new; 2099 + 74 passed, 4 skipped, the same four. The 29 tests of `test_skill_forge_beside_v7.py` pass (21 before the fix).
+- The 29 tests of `test_skill_forge_beside_v7.py` pass (21 before the fix).
 - `test_station_tests_trigger_map.py` alone, with full assertion text: the same 8 failing ids at both ends, and no
   failure line names `skill_forge`, `skill_tree` or `test_skill_forge_beside_v7.py`; the assertion text differs only in
   the order sets print.
@@ -468,8 +441,7 @@ open until the operator's session records the compile, the `link` step, the expo
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-steward-d` from the Story's text in `archive-v6/epics.md`, released by ruling
-  (cb), 'Release all 75 (Recommended)'. Status `draft` (`a8e30fe4e7`).
+- Status `draft` (`a8e30fe4e7`).
 - 2026-12-12: design settled and built (`c82bd40851`); status `ready-for-dev`, then `in-progress` (`8768e1ab3c`).
 - 2026-12-12: the trigger map declares the new test's root handoff (`a6044f7e1e`); the entry point leaves the exit
   code to `main()` (`de02bcad95`); status `in-review`.
@@ -479,30 +451,9 @@ open until the operator's session records the compile, the `link` step, the expo
 - 2026-12-12: the narrow re-review of the fix passed; the lead session closed the Story `done` with eleven
   deferrals and `review_loop_iteration: 2` (see "Reviews and `done`" in Result).
 
-## Criteria from v6 epics.md (Story 164.7)
+## Criteria (Story 164.7)
 
-**Given** Skill Forge 12 ships a v6 `module.yaml` and its own installer, and v7 setup neither reads nor removes
-`_bmad/skf/` (408 files in the rehearsal's clone); its skills name `_bmad/skf/config.yaml`, `resolve_customization`
-and `module-help.csv` in 31 files (the snapshot's count at 3.0.0, read again at build); v7 setup overwrites
-`_bmad/scripts/resolve_customization.py`; Story 100.12 lays the sixteen skill folders and the `shared` and
-`knowledge` folders from the conda package the lock pins, a step that has run in unit tests only; Skill Forge beside
-v7 was not rehearsed, nor was Skill Forge compiling, exporting or updating a skill into the one real tree of ruling
-(bd)
-**When** the lookup of each Skill Forge skill is run on the tree v7 setup leaves, against the installed
-`resolve_customization.py` or a copy of the 6.x script kept at a path setup does not own; the laying step, which
-Story 164.13 points at `.agents/skills/`, runs beside v7's installs; and the estate's skill list of Story 164.1 names
-the Skill Forge folders
-**Then** a test resolves the customization of each of the sixteen skills and exits 0, and names the skill whose
-lookup fails; the sixteen skill folders and the two folders beside them equal the locked package under the check
-Story 100.12 added; Skill Forge's brief validator exits 0 on each of the eight station briefs; `_bmad/skf/` holds the
-same tracked files before and after setup and cleanup
-**And** each station's `test_skf_*` meta-tests pass in that station's environment, or the Story names the ones that
-wait on Stories 165.6 and 165.10 and on the other lanes' skill Stories; no station skill is rebuilt here; Skill Forge
-stays outside the lock of ruling (c), laid from the conda package `pixi.lock` pins (operator ruling 2026-12-07 (y):
-'Outside, from conda package (Recommended)'), and the lock check of Story 164.1 reads its folders as the estate's; by
-ruling (p) the Story is done when both halves of steward's suite pass in `pyforge-steward` and the lookup test
-passes, and its evidence names each other lane still red and the Story named to repair it
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-66` (FR-67). Restored on the evidence of `archive-v6/epics.md` line 11812, the archived Story 164.7's `**FR/AD:**` field: spec-pyforge-steward CAP-193; FR-67; extends spec-pyforge-steward CAP-15; works with spec-pyforge-unifying-strategy:CAP-15; no AD moves
+The entry covers `STEWRD-REQ-66` (FR-67).

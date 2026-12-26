@@ -21,12 +21,11 @@ surface:
   - 'docs/how-to/pixi-tasks.md'
   - 'docs/map.yaml'
   - 'docs/how-to/upgrade-bmad-core.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-13-the-suite-generator-takes-its-moves-from-the-lock-and-never-raises-a-held-package.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-suite-generator-takes-its-moves-from-the-loc-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/pin-policy.yaml
   - .claude/skills/conda-forge-expert/SKILL.md
@@ -225,7 +224,7 @@ Ledger key: `100-13-the-suite-generator-takes-its-moves-from-the-lock-and-never-
   - **Corrected and recorded:** the Landing note and the Closes line above; the PR's description; and `DW-steward-100-9-2` is reopened, its resolution line withdrawn as the burn-down how-to says for a line on `main` (`docs/how-to/run-a-deferral-burn-down.md:158`), with a `verified:` line that carries what stands and what does not. Whether the suite carries the cap or its test admits core 7 is the operator's to rule; the fix is a later change, not this one.
 - 2026-12-06: this Story stays `done` over the reopened row `DW-steward-100-9-2`. The operator's turn, in full: "keep Story 100.13 done - what is this about what should i do here and why". The session that holds the BMAD v7 research answered the question; the operator did not return to it, neither confirming nor objecting. The fix is steward Story 100.15 (`spec-100-15-the-suite-metapackage-carries-the-pin-policy-s-cap-and-passes-its-own-test.md`), which resolves the row.
 
-## Criteria from v6 epics.md (Story 100.13)
+## Criteria (Story 100.13)
 
 As the operator who moved two BMAD floors by a reviewed edit and capped `bmad-method` below 7,
 I want the suite metapackage's floors to follow what the lock holds, and the generator to leave a held package alone,
@@ -234,7 +233,6 @@ So that the metapackage states what the estate runs and a regeneration can never
 **Type:** fix • **Effort:** M • **Deps:** S-100.10 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (the pins move on one policy-driven path) and STEWRD-CAP-26 (the suite metapackage and its generator), each realized with no text change; no AD moves • Dream 2026-12-06 (the third entry of that date)
 **Flag:** none (a fix, spec-feature-flag-governance Q1: without it the generator writes a floor the pin policy forbids)
 **Surface:** `.claude/skills/conda-forge-expert/scripts/bmad_suite_metapackage.py`, its unit tests under `.claude/skills/conda-forge-expert/tests/unit/`, `recipes/bmad-suite/recipe.yaml` (the generated block and the version, by the generator only), the conda-forge-expert skill's own reference for the script, `docs/how-to/upgrade-bmad-core.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, the memlog of each Spec the baseline names and `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-100-13-the-suite-generator-takes-its-moves-from-the-lock-and-never-raises-a-held-package.md`
 **Given** Stories 100.9 and 100.10 moved `bmad-method` to 6.12.4 and `bmad-module-skill-forge` to 12.0.0 by a reviewed edit, so no refresh journal names them and the estate reconcile did not run the generator; the suite recipe's floors still read `>=6.12.2` and `>=3.0.0`; and the generator, run without a journal, takes each member's newest upstream release and would write `bmad-method >=7.2.0`, over the cap of Story 100.8 (`DW-steward-100-9-2`)
 **When** the generator takes a `--lock-diff <git ref>` mode that reads the version each member is locked at now and at that ref, treats a member whose locked version differs as moved, and applies the journal mode's floor rule; and, in the mode that reads upstream, keeps a member the pin policy holds at the higher of its suite floor and its locked version and marks it held
 **Then** `--lock-diff` against the merge base writes `bmad-method >=6.12.4` and `bmad-module-skill-forge >=12.0.0` and changes no other run floor, a second run changes nothing, the mode needs no network, and it is refused together with `--journal` or `--offline`; and in every mode a held member is never raised above the higher of its suite floor and its locked version, or above its suite floor alone when the lock does not hold it

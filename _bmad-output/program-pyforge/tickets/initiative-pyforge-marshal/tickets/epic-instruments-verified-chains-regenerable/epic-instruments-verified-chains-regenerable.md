@@ -34,4 +34,3 @@ Goal: FR-144..FR-152 (FR-148..152 = the FIRST decomposition of `spec-fleet-chain
 
 ## Notes
 
-- Converted from v6 `## Epic 17` (ledger key `epic-17`: done).

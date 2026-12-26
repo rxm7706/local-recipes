@@ -34,18 +34,11 @@ evidence:
 - **Stories built and reviewed on the branch:** 46.1, 46.2, 48.1, 48.2, 48.3 (`a9349acaff`), 41.2 and 47.1
   (`d063699879`), 47.2 (`7554595df4`). Each build commit says the story passed an independent review and the wave gate.
   48.4 is the story writing this document.
-- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
-  `implementation-artifacts/sprint-status.yaml`, 2026-11-12): Epic 41: 41-2, 41-3; Epic 46: 46-1, 46-2; Epic 47: 47-1,
-  47-2; Epic 48: 48-1, 48-2, 48-3, 48-4. The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 153-154 and
-  161-168: `blocked` or `backlog`). Every built key is promoted by the change's CLOSE-LEDGERS job, after this retro; 41.3 stays
-  retired.
-- **Evidence inventory.** Available: the epics and story specs (`planning-artifacts/epics.md` lines 3074-3151 and 3288-3474;
-  `planning-artifacts/specs/spec-41-2-*`, `spec-46-*` to `spec-48-*`), the per-story commits, the review and gate
-  records Story 41.2's spec carries (§ Review findings (build, round 1) and § Gate findings (build, BUILD-3)), the
-  Auto Run Results of 41.2, 46.1 and 46.2, the Spec memlog, both test halves and the catalog gate run today. Missing:
-  the build agents' session logs (not kept in the tree), and any build record in the Auto Run Results of 47.1, 47.2,
-  48.1, 48.2 and 48.3 (each still reads only its mint line), so the process lessons for those five stories come from
-  their commits and the live tree, nothing else.
+- The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 153-154 and 161-168: `blocked` or `backlog`).
+  Every built key is promoted by the change's CLOSE-LEDGERS job, after this retro; 41.3 stays retired.
+- Missing: the build agents' session logs (not kept in the tree), and any build record in the Auto Run Results of
+  47.1, 47.2, 48.1, 48.2 and 48.3 (each still reads only its mint line), so the process lessons for those five stories
+  come from their commits and the live tree, nothing else.
 
 ## Findings
 
@@ -54,7 +47,7 @@ next one.
 
 ### Spec-to-implementation reconciliation
 
-1. **ATLAS-CAP-73 is built and its marker now says so.** Source: `SPEC.md` ATLAS-CAP-73 heading (`(shipped 2026-11-11; …)`), the
+1. **ATLAS-CAP-73 is built and its marker now says so.** Source: the initiative ticket ATLAS-CAP-73 heading (`(shipped 2026-11-11; …)`), the
    memlog's 2026-11-12 `change` entry and its two self-validate passes; the success command
    (`pytest tests/meta/test_public_contract.py tests/meta/test_catalog_contract.py` in `-e pyforge-atlas`) exits 0,
    21 passed. *Instance:* accept. *Prevention:* none.
@@ -139,9 +132,8 @@ next one.
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` (read 2026-11-12: zero entries), so there was
-nothing to follow through on by id. The prior retro, `retro-pyforge-atlas-2026-10-25.md`, left six candidate fix
-stories (its § Candidate fix stories), none tracked as an item:
+The prior retro, `retro-pyforge-atlas-2026-10-25.md`, left six candidate fix stories (its § Candidate fix stories),
+none tracked as an item:
 
 - 1 (`pyforge-deps-test` in `pr-preflight-lanes`): landed, `pixi.toml` `pr-preflight-lanes` `depends-on` names
   `{ task = "pyforge-deps-test", environment = "pyforge-ci" }` (steward Story 71.14).
@@ -193,5 +185,5 @@ A human may override to **accepted-with-open-items** once the keys are promoted;
 - Phase 5's `sprint_status.py update` was not run: this change writes no Tier-3 feed or ledger outside its
   CLOSE-LEDGERS job, so the `epic-41-retrospective` to `epic-48-retrospective` keys stay as they are and the action
   items above are recorded here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-atlas-2026-11-12.md`, the path Story 48.4 names (the
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/retro-pyforge-atlas-2026-11-12.md`, the path Story 48.4 names (the
   station's tracked retro home, which the chain-currency sweep reads), not the skill's default Tier-3 path.

@@ -42,4 +42,3 @@ Minted 2026-09-15 from `docs/dreams/self-hosted-bmad-marketplace.md` after the o
 
 ## Notes
 
-- Converted from v6 `## Epic 60` (ledger key `epic-60`: done).

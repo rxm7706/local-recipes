@@ -118,7 +118,7 @@ Verification: `pyforge-marshal-test` pass; `pyforge-deps-test` pass; `lint-types
 
 Residual risk: broader kept-failed branch discovery outside registered worktrees may need follow-up if bmad-loop leaves orphan local branches with no worktree.
 
-## Criteria from v6 epics.md (Story 87.7)
+## Criteria (Story 87.7)
 
 As the operator whose teardown removed a home's failed patches, kept-failed branches and scratch refs without asking,
 I want teardown to refuse while the home holds work no preserve tag holds, and to proceed on a local tag,
@@ -127,12 +127,11 @@ So that removing a home never discards an attempt, offline included.
 **Type:** feature • **Effort:** M • **Deps:** S-87.3, S-87.4 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234), FR-8; AD-29 (as amended), AD-81 •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: today's teardown predicate)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py` (`run_teardown`), `core/findings.py`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work.md`
 **Given** a home holding a failed patch, a kept-failed unit branch, an unpromoted scratch ref or a `loop/<slug>` whose unique content no durable ref reaches
 **When** `marshal teardown` runs
 **Then** it refuses with `MRS-TEARDOWN-*` findings naming each item, and `--force --abandon` must name every one
 **And** with every item held by a `preserve/` tag (local suffices) teardown proceeds and reports an unpushed tag as debt, never a refusal
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234) and `MARSHL-REQ-8` (FR-8). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9510 (Story 87.7's `**FR/AD:**` line: `FR-234`); `MARSHL-REQ-8` from `archive-v6/epics.md` line 9510 (Story 87.7's `**FR/AD:**` line: `FR-8`).
+The entry covers `MARSHL-REQ-234` (FR-234) and `MARSHL-REQ-8` (FR-8).

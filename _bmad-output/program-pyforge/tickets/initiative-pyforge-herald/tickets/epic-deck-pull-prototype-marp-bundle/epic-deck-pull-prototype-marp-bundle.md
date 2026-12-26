@@ -26,4 +26,3 @@ Deck pull — prototype, marp, bundle
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).

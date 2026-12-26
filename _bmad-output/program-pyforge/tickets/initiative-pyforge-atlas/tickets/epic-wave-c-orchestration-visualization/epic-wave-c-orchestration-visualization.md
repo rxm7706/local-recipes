@@ -39,4 +39,3 @@ Move scheduling and retries off cron+bash; make execution observable.
 
 ## Notes
 
-- Converted from v6 `## Epic 4` (ledger key `epic-4`: done).

@@ -10,7 +10,7 @@ Main now knows this draft exists and numbered around it. Steward Epic 111 says E
 
 Beside that numbering:
 
-- **One chain (spec-one-chain-per-station CHNSTN-CAP-11).** Archived Dreams left `docs/dreams/` for `archive/docs/dreams/`. The seed is now `archive/docs/dreams/self-hosted-bmad-marketplace.md`. Its 2026-10-21 revisit is in that file. `docs/dreams/README.md` no longer lists archived Dreams, so the marketplace row was not put back. The adoption register now lives in `spec-pyforge-steward`. Absorbed Spec folders moved to `archive/_bmad-output/`.
+- Its 2026-10-21 revisit is in that file. `docs/dreams/README.md` no longer lists archived Dreams, so the marketplace row was not put back. The adoption register now lives in `spec-pyforge-steward`.
 - **Steward STEWRD-CAP-175 / Epic 117.** A PR's CI answers inside a measured budget. `coverage-gates.yml` is retired. A station suite is package-local and live-tree halves, and the station jobs are sharded. Image builds and the conda-forge-expert regression net leave the pull-request path. `pyforge.steward.preflight_critical_path` is a kill switch on in every environment. A later skill pull request hits this shape. It is not an install path.
 - **Steward STEWRD-CAP-174 / Epic 112.** The Platform CI test job installs the browser only when the image lacks it, and its budget covers a slow mirror. Same idea on the herald job. Not a listing.
 - **Steward Stories 110.1 and 111.1.** FR-1–FR-31 name the capabilities that realize them, and the Spec's capability text was restored from the pre-fold source. The marketplace FRs were already `FR-n ← CAP-m`.
@@ -36,7 +36,7 @@ The 2026-10-25 neighbors are still true: atlas Pages boards are the fleet view o
 
 Easier: main left the numbers free on purpose, so this PR does not renumber. A later contribution pull request runs on the STEWRD-CAP-175 CI shape (sharded station jobs, coverage from the suite itself, image builds off the pull-request path unless the diff touches an image). The one-chain move puts the archived seed in one archive home, and the living chain stays the steward Dream. The Pages site still carries atlas's dependency boards, so Round 0 does not invent a CVE dashboard.
 
-Not obsolete: `bmp`, the desk test, the internal-mirror question, and the unpublished packages. New flags, the conda-forge graph split, atlas boards, and `marshal-mcp` do not install a skill into a teammate's tool. The 2026-10-21 product brief is still the brief. Do not run `bmad-product-brief` again unless Round 1 notes contradict it.
+Not obsolete: `bmp`, the desk test, the internal-mirror question, and the unpublished packages. New flags, the conda-forge graph split, atlas boards, and `marshal-mcp` do not install a skill into a teammate's tool. The 2026-10-21 product brief is still the brief. Do not run `bmad-agent-analyst` again unless Round 1 notes contradict it.
 
 ## Roadmap
 
@@ -44,13 +44,12 @@ Numbers unchanged. No new story. 109.4 and 109.5 stay the next stories.
 
 | Order | Story | Acceptance, after the 2026-10-27 re-check |
 |---|---|---|
-| Done in this PR, in review | 109.1 brief | The 2026-10-21 brief still states the audience, the two skill directories, steward as owner, and the success signal. The seed Dream path is `archive/docs/dreams/self-hosted-bmad-marketplace.md`. |
 | Done in this PR, in review | 109.2 three skills | `@mason/environment`, `@mason/package`, `@warden/scan`, each with `steps.md`, no `pixi run -e`. Unpublished packages stay named. Main did not change those estate procedures. |
 | Done in this PR, in review | 109.3 tree and pointers | `docs/foundry/marketplace/`, Pages at `/marketplace/`, Claude `github` source with `path` and `sparsePaths`. `marketplace_pages` stays dev on, staging and production off. |
 | Next, one person | 109.5 Round 0 | Run the Round 0 runbook below in a repository that is not local-recipes. Write the dated note on `MANUAL-CHECKLIST.md`. |
 | Then, 2–3 teammates | 109.5 Round 1 | Run the Round 1 runbook. Two teammates must install by the manual copy and use a skill before 109.4 starts. A contribution pull request is judged by the STEWRD-CAP-175 CI shape. |
 | After that gate | 109.4 `bmp` | `bmp install` copies a folder into both skill directories. `bmp new skill --from-session` stays behind the publish gate (one merge by someone other than rxm7706). |
-| Only if Round 1 contradicts the brief | Amend the 2026-10-21 brief | Do not mint a second Dream and do not run a fresh `bmad-product-brief` before those notes exist. |
+| Only if Round 1 contradicts the brief | Amend the 2026-10-21 brief | Do not mint a second Dream and do not run a fresh `bmad-agent-analyst` before those notes exist. |
 
 ## Round 0 runbook (one person, one project)
 
@@ -92,9 +91,8 @@ The rest, recommended and unchanged:
 | `DW-FU-60-1`, `DW-FU-60-1-4`, `DW-FRR-60-1`? | Carry all three. This epic does not close them. |
 | Unpublished `pyforge-*` packages? | Keep them unpublished in this PR. The cards must keep saying so. |
 | List atlas CVE boards, `marshal-mcp`, the new flags, or the conda-forge graph split as marketplace skills? | No. Add a listing only if Round 1 asks to install one of them as a skill. |
-| Run `bmad-product-brief` again? | No. Amend the 2026-10-21 brief only when Round 1 notes contradict it. |
+| Run `bmad-agent-analyst` again? | No. Amend the 2026-10-21 brief only when Round 1 notes contradict it. |
 | Renumber, or fill FR-47? | No. Main reserved STEWRD-CAP-169–173, FR-42–FR-47, and Epic 109, and took the next ids. This PR keeps FR-42–FR-46. FR-47 stays unused. |
-| Put the archived seed back in `docs/dreams/README.md`? | No. One-chain moved archived Dreams to `archive/docs/dreams/`. The living entry is the steward Dream. |
 
 ## Gaps and risks
 
@@ -104,5 +102,5 @@ The rest, recommended and unchanged:
 - The ready-for-dev versus backlog split on 109.4 and 109.5 closed on 2026-10-28: commit `40d02b7da9` set both story specs to `backlog`. No ledger sync was needed.
 - FR-47 is reserved in main's PRD prose and undefined here. A later story must not assume FR-47 is free, and this PR must not invent it to close the hole.
 - Doctor's docs-currency check reads generated pages strictly. Marketplace markdown has to keep real links, including `templates/steps.md`.
-- The seed path `docs/dreams/self-hosted-bmad-marketplace.md` no longer exists. Current pointers use `archive/docs/dreams/self-hosted-bmad-marketplace.md`.
+- The seed path `docs/dreams/self-hosted-bmad-marketplace.md` no longer exists.
 - Atlas's CVE boards, `marshal-mcp`, the new flags, and the conda-forge graph split are not listings. Do not invent a GHES mirror. (Moved here from `MANUAL-CHECKLIST.md` on 2026-10-28; the checklist is the desk-tester's file.)

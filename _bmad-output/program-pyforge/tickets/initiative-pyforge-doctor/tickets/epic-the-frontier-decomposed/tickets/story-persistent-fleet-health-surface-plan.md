@@ -7,7 +7,6 @@ status: done
 review_loop_iteration: 1
 followup_review_recommended: false
 context: [
-  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md',
   '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
   '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py',
   '{project-root}/src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py',
@@ -117,7 +116,7 @@ Dispatched with the diff file path only, no shared context. Two findings landed 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.2)
+## Criteria (Story 4.2)
 
 As an **operator**,
 I want the fleet's health condition written to a tracked, at-a-glance surface after a `monitor --fleet` run,
@@ -133,6 +132,6 @@ So that I don't have to re-run and manually compare snapshots to see what change
 
 **Given** a `monitor --fleet` run that includes the `adoption` axis (Story 4.3), **When** the surface is written, **Then** it reflects that axis too — the surface tracks whatever axes the triggering run covered, never a hardcoded subset.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-6` and `DOCTOR-REQ-11` (FR-11). Restored `DOCTOR-CAP-6` through the PRD arrow `FR-11 ← DOCTOR-CAP-6` and the coverage map row of `archive-v6/epics.md` line 145 (`FR-11` -> this Epic); `DOCTOR-REQ-11` on `archive-v6/epics.md` line 403: Story 4.2's heading names `FR-11`.
+The entry covers `DOCTOR-CAP-6` and `DOCTOR-REQ-11` (FR-11).

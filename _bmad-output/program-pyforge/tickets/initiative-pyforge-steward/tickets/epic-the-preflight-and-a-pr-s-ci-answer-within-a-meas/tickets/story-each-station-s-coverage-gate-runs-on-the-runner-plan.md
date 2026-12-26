@@ -16,7 +16,6 @@ surface:
   - 'tests/scripts/test_coverage_gates_ci_driver.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - scripts/coverage_gates_ci.py
   - scripts/coverage_gate.py
@@ -83,7 +82,7 @@ Ledger key: `117-27-each-station-s-coverage-gate-runs-on-the-runner-s-python`.
 - With the reports present, the driver never runs a test, so the gate needs nothing but the standard library and `git`. If a report were missing, the driver's fallback, a coverage run of the suite, would fail on the bare interpreter. CI never reaches it: every upload step fails when its report is missing, and the gate needs those jobs.
 - AC1: the driver tests pass (52 passed with the registry tests). AC2: `pixi-version-check` exits 0. AC3 is read from the PR's own CI run.
 
-## Criteria from v6 epics.md (Story 117.27)
+## Criteria (Story 117.27)
 
 As the operator whose PR waits on a station's coverage gate,
 I want each gate job to run the gate script on Python 3.14 set up by `actions/setup-python`, not inside the station's pixi environment,
@@ -92,13 +91,12 @@ So that the 10 to 17 s each gate spends installing an environment it does not us
 **Type:** chore • **Effort:** S • **Deps:** 117.10, 124.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `scripts/pixi_version_registry.py`
-**Spec:** `planning-artifacts/specs/spec-117-27-each-station-s-coverage-gate-runs-on-the-runner-s-python.md`
 **Given** eight gate jobs each install the station's whole pixi environment (10 to 17 s of a 21 to 28 s job) to run `scripts/coverage_gates_ci.py --report …`, which imports only the standard library and judges the reports the shards uploaded
 **When** each gate job sets up Python 3.14 with `actions/setup-python` and runs the script with it
 **Then** each gate reads the same reports, judges the same floors and exits as before, with no `setup-pixi` step
 **And** the pixi-version registry counts the workflow's remaining setup-pixi steps, and the local gate tasks stay in each station's pixi environment
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8267, the archived Story 117.27's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

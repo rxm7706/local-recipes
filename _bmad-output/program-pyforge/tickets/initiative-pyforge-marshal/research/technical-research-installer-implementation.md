@@ -1,7 +1,6 @@
 ---
 stepsCompleted: [1, 2, 3, 4]
 inputDocuments:
-  - _bmad-output/projects/pyforge-genesis/planning-artifacts/research/domain-research-scaffolder-landscape.md
   - src/shared/packages/pyforge-warden/pyproject.toml
   - src/shared/packages/pyforge-warden/pixi.toml
   - pixi.toml
@@ -405,11 +404,8 @@ pixi.toml states engines are "never curl-fetched at runtime"). Consequences:
      release**. Mitigate by allowing `--template <path|url>` as an override for
      development and for teams that fork the model.
    - Copier's `src_path` accepts a local path, so both modes are the same code path.
-3. **`bmad-method` is `referenced`, not vendored** — it is already pixi-provisioned from
-   conda-forge in this repo (v6.10.0+, with Node.js as a conda dependency, "no separate
-   Node install or live npm registry required" per `archive/docs/bmad-setup-plan.md`
-   Phase 0.1). Genesis declares a version floor and verifies presence; it does not
-   install BMAD itself.
+3. Genesis declares a version floor and verifies presence; it does not install BMAD
+   itself.
 4. **Egress budget test.** Warden set the precedent with an egress-counter proof in its
    slow suite. Genesis should assert **zero network calls** on `init` and `adopt` with
    in-package templates.
@@ -468,12 +464,8 @@ pixi.toml states engines are "never curl-fetched at runtime"). Consequences:
 5. **OQ-T5** — How does Genesis verify a *referenced* dependency (bmad-method version
    floor, pixi, tmux) is present — its own probe, or delegate to `pyforge-doctor`, whose
    entire charter is pre-flight toolchain verification? Cross-project boundary question.
-6. **OQ-T6** — What is the `genesis` ↔ `marshal` boundary? `marshal init --spec …`
-   already exists in the crew's CLI cadence (`docs/dreams/ecosystem-crew.md`), and
-   Marshal owns "Monorepo & Multi-Project Operation" including `scripts/bmad-switch` and
-   `scripts/bmad-loop-worktree` after the 2026-07-23 ownership review. Genesis installs
-   that machinery; Marshal operates it. **The line must be drawn explicitly in the PRD**
-   or the two products will overlap.
+6. Genesis installs that machinery; Marshal operates it. **The line must be drawn
+   explicitly in the PRD** or the two products will overlap.
 7. **OQ-T7** — Does the model ship as one template or as composable **feature modules**
    (tiers / BMAD wiring / deck family / drift-check), letting a repo adopt a subset?
    Spec-kit's `extensions/templates/` suggests modularity; it multiplies the test matrix.
@@ -505,6 +497,4 @@ pixi.toml states engines are "never curl-fetched at runtime"). Consequences:
   `requires-pixi >=0.76.2`, the no-`members`-key note
 - `docs/reference/library-llms-full.md` — cookiecutter/cruft/jinja2/typer/rich pins and
   the scaffolding + CLI decision tables
-- `archive/docs/bmad-setup-plan.md` — bmad-method conda provisioning; the
-  greenfield/brownfield track split
 - `CLAUDE.md` — PR CI gates (maintenance label, `environment.yaml` sync)

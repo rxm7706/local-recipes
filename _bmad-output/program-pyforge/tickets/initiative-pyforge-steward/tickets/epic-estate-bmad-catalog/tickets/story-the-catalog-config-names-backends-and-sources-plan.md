@@ -69,10 +69,8 @@ baseline_revision: 'f843ba9137758782c8b626f3708b00716c58166a'
 
 ## Binding
 
-Parent Spec capability: `spec-self-hosted-bmad-marketplace CAP-1`.
-Surface: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-self-hosted-bmad-marketplace/backends-and-sources.md; a config the installer and Claude/Codex extraKnownMarketplaces can point at..
-Ledger key: `60-1-the-catalog-config-names-backends-and-sources`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-60-1-the-catalog-config-names-backends-and-sources.md`.
+Parent Spec capability: `spec-self-hosted-bmad-marketplace CAP-1`. Ledger key:
+`60-1-the-catalog-config-names-backends-and-sources`.
 
 ## Code Map
 
@@ -88,7 +86,6 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py` `repo_root()` -- root resolution every duty uses.
 - `src/shared/packages/pyforge-steward/tests/unit/test_cli.py:35` `test_there_are_exactly_nineteen_duties` (literal tuple), `:100-118` bare-invocation list (`main(["catalog"])` must exit 0 on the real tree) ; `tests/unit/test_duty_protocol.py:15` (generic conformance, no edit).
 - `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py:455,510,728` -- plugin-slot test idioms to mirror (register a custom source without editing the engine; duplicate name raises).
-- READ-ONLY: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-self-hosted-bmad-marketplace/backends-and-sources.md` (the load-bearing tables — the config mirrors its rows and defaults verbatim); `.claude/settings.json` (NOT wired in this story — a wrong `extraKnownMarketplaces` form would break every session; the duty prints the snippet instead); `pixi.toml` (no new task — a `pixi.toml` change fires all eight station suites in CI).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md` + `scripts/.spec-surface-baseline.json` -- `src/shared/packages/pyforge-steward/**` is a governed surface; append a dated memlog entry naming every moved path, then `python scripts/spec_surface_check.py --write-baseline --spec pyforge-steward/spec-pyforge-steward` (after `git add`, per team memory).
 
 ## Tasks & Acceptance
@@ -180,7 +177,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 ## Design Notes
 
-- **Consumer facts, verified 2026-09-19 (not from memory):** the BMAD 6.12 installer flag is `--custom-source <url|path>` (`--custom-content` in the Spec is a paraphrase); it resolves a source by `.claude-plugin/marketplace.json` (discovery mode). Claude Code `extraKnownMarketplaces.<name>.source` forms: `github{repo}`, `git{url}`, `url{url}`, `file{path}`, `directory{path}` (relative paths resolve against the main checkout, worktree-safe), `settings{name,plugins}`. Codex: `codex plugin marketplace add <owner/repo>` reads `.agents/plugins/marketplace.json`. Upstream registry file format: `registry/registry-schema.yaml` in `bmad-code-org/bmad-plugins-marketplace` (`trust_tier` enum `unverified|community-reviewed|bmad-certified`).
+- Claude Code `extraKnownMarketplaces.<name>.source` forms: `github{repo}`, `git{url}`, `url{url}`, `file{path}`, `directory{path}` (relative paths resolve against the main checkout, worktree-safe), `settings{name,plugins}`. Codex: `codex plugin marketplace add <owner/repo>` reads `.agents/plugins/marketplace.json`. Upstream registry file format: `registry/registry-schema.yaml` in `bmad-code-org/bmad-plugins-marketplace` (`trust_tier` enum `unverified|community-reviewed|bmad-certified`).
 - **Provenance in their format:** Claude's plugin entry already uses the key `source` for "where to fetch", so the producing source is carried as `tags: ["source:<name>", "trust:<tier>"]` (a documented entry field), never a foreign key.
 - **Tiers:** wielded suite rows are `bmad-certified` (ruling 5: "already in the wielded suite"); frame rows are `unverified` (validator = frame preflight passed); promotion is a 60.2 review record, not a 60.1 guess.
 - **Backends in 60.1 are declarations with the shared snapshot interface** (`snapshot_target`); the conda publish itself is 60.3's story — a backend plugin here never claims to ship.
@@ -238,13 +235,8 @@ Blocking condition: none
 - The four deferred items above; the first (manifest drift on recipe-only PRs) will surface as a red `steward catalog check` on the next steward PR after a wielded-module recipe bump until the CI trigger or a render gate lands.
 - `.claude/settings.json` is not wired; the printed `directory`-form block is documented as "for development only" by Claude Code's settings reference — the durable form is `github`/`git`, which waits on the repo decision.
 
-## Criteria from v6 epics.md (Story 60.1)
+## Criteria (Story 60.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-117
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-self-hosted-bmad-marketplace/backends-and-sources.md`;
-a config the installer and Claude/Codex `extraKnownMarketplaces` can point at.
-**Given** listings have no estate home and no named source
-**When** this story lands
-**Then** git is the edit store and backends/sources are declared in config
-**And** a new backend or source is a plugin, not a rewrite
-**Status:** done
+**Given** listings have no estate home and no named source **When** this story lands **Then** git is the edit store
+and backends/sources are declared in config **And** a new backend or source is a plugin, not a rewrite **Status:**
+done

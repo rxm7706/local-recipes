@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4); the date is set when the switch turns ON everywhere"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
@@ -100,7 +99,7 @@ Summary: built by hand in the single Epic 113 PR (2026-11-01, operator direction
 
 - 2026-11-01: independent review (fresh subagent, read the diff against this spec) returned FAIL with blockers B1 (two named test files absent) and B2 (the audit refused six stations with no glossary) and should-fix S1-S11; every finding was fixed in the same PR except S7 (`marshal watch` display), recorded as DW-marshal-113-3-1. See the Spec memlog's 2026-11-01 review entry.
 
-## Criteria from v6 epics.md (Story 113.3)
+## Criteria (Story 113.3)
 
 As the dispatch supervisor,
 I want the readiness stage to read a story spec cold before the harness launches, and to report only,
@@ -109,13 +108,12 @@ So that the gap a dev session would escalate on costs one read instead of an esc
 **Type:** feature • **Effort:** M • **Deps:** 113.1, 113.2 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-300 (FR-242); AD-5, AD-26, AD-28
 **Flag:** `pyforge.marshal.egm_dispatch_readiness` (default off; off, dispatch proceeds as if no hook existed)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the pre-launch hook), `core/findings.py` and `core/verdict.py` (`MRS-DISP-067`, WARN), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md`
-**Spec:** `planning-artifacts/specs/spec-113-3-dispatch-runs-the-readiness-stage-before-the-dev-session-starts.md`
 **Given** `[challenge].stages` includes `readiness` and the switch is on
 **When** `marshal factory dispatch` is about to launch a story's harness session
 **Then** the `readiness` stage (the `implementation-readiness` persona alone) runs on the story spec before the run is minted, the challenge run journals its own intent/outcome pair, the dispatch-launch intent carries `readiness_challenge`, and a red report is `MRS-DISP-067` (WARN) in the dispatch envelope (`marshal watch` display: DW-marshal-113-3-1)
 **And** the story spec's `status` is not moved and the ledger is never written; with the switch off the launch is byte-identical to today's; a test covers both states
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-242` (FR-242). Restored: `MARSHL-REQ-242` from `archive-v6/epics.md` line 11236 (Story 113.3's `**FR/AD:**` line: `FR-242`).
+The entry covers `MARSHL-REQ-242` (FR-242).

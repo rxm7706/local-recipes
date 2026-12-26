@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 36.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,16 +10,5 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "36-1-a-fold-complete-check-proves-each-archived-dream-s-body-is-in-its-station-dream"
+ledger_key = "36-1-a-fold-complete-check-proves-each-archived-dream-s-body-is-in-its-station-dream"
 
-[[entry]]
-id = 2
-type = "story"
-title = "The sibling-drift check reads acknowledged Dreams under the archive"
-description = "it reads that Dream's acknowledgement and reports exactly what it reported before the move"
-verify = "it reads that Dream's acknowledgement and reports exactly what it reported before the move"
-covers = []
-after = []
-hitl = false
-risk = "low"
-v6_key = "36-2-the-sibling-drift-check-reads-acknowledged-dreams-under-the-archive"

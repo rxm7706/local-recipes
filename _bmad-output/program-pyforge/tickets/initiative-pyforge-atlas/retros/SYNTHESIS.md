@@ -59,7 +59,7 @@ The gate suite is strong on "is it wired" and thin on "is it right."
 Live daemon bring-up was deferred in **C1** (`DW-C1-1`), again in **G3**
 (`DW-G3`), and again in **H4** (`DW-H4`). Three honest story-level deferrals, no
 contract-level item — so a week after ship it resurfaced as an unanswered
-question in `SPEC.md`. It is now **`DC-2`** in PRD § 6.4.
+question in the initiative ticket. It is now **`DC-2`** in PRD § 6.4.
 
 **Rule:** the second time a deferral repeats across waves, promote it to
 contract level.
@@ -76,9 +76,8 @@ with full bodies in the tracked `spec-archive/`, now consolidated into
 finding stands in weaker form: **a Tier-3 ledger is one accident from
 unreadable, and it took a deliberate hunt to learn the copy existed.**
 
-This is why these retros and the `DC-*` entries live in Tier-2
-`planning-artifacts/`. It is the same failure that cost pyforge-warden 13 story
-specs, in a different directory.
+It is the same failure that cost pyforge-warden 13 story specs, in a different
+directory.
 
 ## 6. Story size predicted escaped defects better than story difficulty
 
@@ -115,7 +114,7 @@ the scaffold wave would have pre-empted all three.
 - **A4, A6 documented** in the same file as **conventions, not config keys** —
   bmad-loop reads neither, and a dead key that silently does nothing is worse
   than an honest comment. A6 binds at authoring time
-  (`bmad-create-epics-and-stories`), not at review time.
+  (`bmad-agent-po`), not at review time.
 - **A5 done** — these retros, the `DC-*` rows, and the restored
   `../deferred-work-ledger.md` all live in tracked Tier-2.
 - **A2, A3, A7 remain open** — Atlas-side engineering, unscheduled.

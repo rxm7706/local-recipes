@@ -136,7 +136,7 @@ Verification: focused hooks/meta/sole-ownership tests 121 passed. `pyforge-warde
 
 Residual: `invoke_pr_gate` is not wired into `_run_scan` (Story 9.2). Default registry is a process singleton; tests pass isolated registries. Follow-up review recommended (patched medium+low score ≥ 5).
 
-## Criteria from v6 epics.md (Story 9.1)
+## Criteria (Story 9.1)
 
 As a scanner author,
 I want named PR-gate hook points on the shared registration API,

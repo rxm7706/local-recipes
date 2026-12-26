@@ -8,7 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - tests/scripts/test_detectors_doctor_sources.py
   - scripts/detectors.py
@@ -55,7 +54,7 @@ The real gathers are already judged where they belong: the `detectors` job runs 
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-42 and DOCTOR-CAP-43, the pair Epic 39 cites for
   `pyforge-doctor-aggregate-scripts-test` (Stories 38.3, 38.5 and 39.1; Story 41.1 added the second file), with FR-15
-  (Story 6.9, the real run path `_run_doctor_sources` this test pins). No CAP is minted, and no `SPEC.md` text changes.
+  (Story 6.9, the real run path `_run_doctor_sources` this test pins). No CAP is minted, and no initiative ticket text changes.
 - **No NFR moves.** NFR-4 is `doctor check`'s five-second budget; this story does not touch `doctor check`, so NFR-4
   is unchanged and is not this story's rule. The lane's limit is the workflow's `timeout-minutes`.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1): it restores the lane's intended run. Q2's closed
@@ -117,7 +116,7 @@ The real gathers are already judged where they belong: the `detectors` job runs 
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-42 and DOCTOR-CAP-43, with FR-15. No CAP is minted, and no `SPEC.md` text
+- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-42 and DOCTOR-CAP-43, with FR-15. No CAP is minted, and no initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-14 (the Detectors scripts lane outgrew its
   timeout) entry.
@@ -239,7 +238,7 @@ text-only:
 - Independent review, 2026-10-14: FAIL on prose only; findings 1-5 fixed as above, 6 informational.
 - Re-review (iteration 2), 2026-10-14: findings 1-5 confirmed fixed; A, B and C (low, text-only) fixed as above.
 
-## Criteria from v6 epics.md (Story 47.1)
+## Criteria (Story 47.1)
 
 As the operator whose Detectors `scripts-suite` job GitHub cancels at its 15-minute limit,
 I want the detector-aggregate scope test to check scope filtering against stub gathers, and the job to have 25 minutes,
@@ -248,7 +247,6 @@ So that the scripts lane finishes, while every real gather is still judged where
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-42 and DOCTOR-CAP-43 (Epic 39's `pyforge-doctor-aggregate-scripts-test`; Stories 38.5 and 39.1, and Story 41.1 added the second file), with FR-15 (Story 6.9's real run path the test pins) • Dream 2026-10-14 (the Detectors scripts lane outgrew its timeout) • operator ask 2026-10-14 "raise timeout-minutes for that job (to about 25) and make those two test files faster"
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `tests/scripts/test_detectors_doctor_sources.py` (`test_run_doctor_sources_filters_by_scope_like_a_scanned_detector`); `.github/workflows/detectors.yml` (`scripts-suite` `timeout-minutes`)
-**Spec:** `planning-artifacts/specs/spec-47-1-the-aggregate-scripts-test-checks-scope-filtering-without-gathering.md`
 **Given** `pyforge-doctor-aggregate-scripts-test` takes 691.89 s locally, 684.59 s of it in one test that calls the real `_run_doctor_sources("repo")` and `("all")`, each gathering all 29 `_DOCTOR_SOURCE_TASKS` sources over the live tree, and `scripts-suite` has `timeout-minutes: 15`
 **When** the aggregate step runs under `pyforge-doctor`
 **Then** the test swaps `pyforge.doctor.sources.__main__.DISPATCH` for stubs, keeps its four assertions, checks each row's task, scope, status and rc, and shows that a `repo` call skips a source `scope_for` reads as `runtime`; the two files pass in under 60 s; `scripts-suite` has `timeout-minutes: 25`

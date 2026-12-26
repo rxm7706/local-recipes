@@ -9,8 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-recall-in-the-loop/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-review-bot-remembers-the-correction-you-gave/tickets/story-a-bmad-loop-dev-pass-automatically-receives-rele-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-review-bot-remembers-the-correction-you-gave/tickets/story-a-bmad-loop-review-pass-sees-the-same-scoped-fee-plan.md
@@ -23,7 +21,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/recall_feedback.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_recall.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_recall_feedback.py
 declared_low_risk: false
@@ -55,12 +52,12 @@ are at `47397de509`.
 **What never runs it (the evidence).**
 - `augment_bmad_loop_session_prompt_with_recall` is called only from `tests/unit/test_harness_bmadloop_recall.py`
   (`git grep` at `47397de509`).
-- **The `bmad-loop` engine.** `cli/spin.py` launches `bmad-loop run` against the policy `render_policy_toml` writes,
+- **The `bmad-loop` engine.** `cli/loop_run.py` launches `bmad-loop run` against the policy `render_policy_toml` writes,
   whose `[plugins]` block is `enabled = []` (`_POLICY_TEMPLATE`, `:412`). bmad-loop 0.12.0 (the installed harness)
   builds its own session prompts; the one place a prompt can change is its plugin hook bus: `engine.py`
   `_emit_session_gate` fires the role's session stage and then `pre_session`, with the prompt as the mutable
   `proposed_prompt` (`plugins/context.py` `MUTABLE_FIELDS`). With no plugin enabled, no session sees the block.
-- **The dispatch engine.** `marshal factory dispatch` builds its `bmad-build-auto` prompt in
+- **The dispatch engine.** `marshal factory dispatch` builds its `bmad-agent-dev` prompt in
   `adapters/harness_bmadbuild.py` `dispatch()` (`:415`-`:424`) from the station, story, spec path, project addressing
   and the spec-surface obligation, with no recall. Yet `cli/dispatch.py` sets `data["context"] = context_payload`
   (`:2940`-`:2941`) and journals the same payload on the launch INTENT (`:3465`), so every dispatch envelope reads
@@ -84,7 +81,7 @@ dispatch, and every dispatch records what the recall did.
   role `dev` with the station's project slug, the dispatch worktree as the home, and the resolved `[context]` payload it
   already holds (`context_payload`). `harness_bmadbuild.dispatch()` gains one optional argument carrying the block (or
   the recall layer's resolved entry and the fold's result), never the whole `[context]` payload, as Story 28.2's
-  `wire_layer` does. The block is appended after the existing prompt lines. One `bmad-build-auto` session runs both its
+  `wire_layer` does. The block is appended after the existing prompt lines. One `bmad-agent-dev` session runs both its
   dev and review steps, so the block it starts with is the block its review step reads.
 - **The `bmad-loop` engine.** Marshal ships a bmad-loop plugin whose `pre_session` hook (or the role session stages it
   fires first) calls `augment_bmad_loop_session_prompt_with_recall` with the session's role (`dev` or `review`), the loop
@@ -125,7 +122,7 @@ Type / Effort / Deps: fix / M / none.
   2026-10-11 carries these four as `spec-pyforge-marshal` MARSHL-CAP-288..MARSHL-CAP-291 (CAP-1 → MARSHL-CAP-288, CAP-2 → MARSHL-CAP-289, CAP-3 →
   MARSHL-CAP-290, CAP-4 → MARSHL-CAP-291) once the operator-approved render lands; the re-derived MARSHL-CAP-288 and MARSHL-CAP-289 name both
   engines, per the operator's ruling. `spec-pyforge-marshal` MARSHL-CAP-174 (← `spec-marshal-token-economy` CAP-1) is the
-  `[context]` block's one composition site both engines already read. The story mints no CAP and writes no `SPEC.md`.
+  `[context]` block's one composition site both engines already read. The story mints no CAP and writes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it makes shipped behaviour reach the
   session it was built for, and `[context.recall]` `enabled = false` already turns it off.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-11 (recall is built and never runs), and the
@@ -151,8 +148,6 @@ a real temporary loop home, never a live bmad-loop run.
   - **Given** a rendered loop-home policy with the recall layer enabled, and a fake scribe that grounds.
   - **When** the shipped hook runs for the story's `dev` session and then its `review` session (and a second `dev`
     attempt) of one dispatch.
-  - **Then** each `proposed_prompt` ends with the identical block; the fake was called once; `render_policy_toml`
-    lists marshal's plugin in `[plugins] enabled`, and lists nothing new when the layer is disabled.
 - **AC3 — A miss, a failure or a disabled layer injects nothing, and says so.**
   - A miss: no block in either engine's prompt; `outcome: miss`; no finding.
   - A failure (non-zero exit, timeout, missing binary): no block; `outcome: failed` with the reason; one WARN finding;
@@ -293,7 +288,7 @@ Status: done
 
 **Residual:** Manual grounded dispatch run (spec Verification) not recorded; bmad-loop hook does not write marshal journal entries per session; scoped `spec-surface-check` stamp and PR/ledger promotion remain for landing.
 
-## Criteria from v6 epics.md (Story 93.1)
+## Criteria (Story 93.1)
 
 As the operator whose dispatch envelopes read `"recall": {"enabled": true}` while no live session has ever received a recall,
 I want both engines to call the recall fold before a session starts when `[context.recall]` is enabled, and every run to record what that recall did,
@@ -301,13 +296,12 @@ So that a correction captured in team memory reaches the next dev and review pas
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-marshal-recall-in-the-loop CAP-1 and CAP-2 (`spec-pyforge-marshal` MARSHL-CAP-288 and MARSHL-CAP-289 once the fold's render lands), with CAP-3 and CAP-4 (CAP-290 and CAP-291: Story 47.3's layer gate and Story 47.4's empty miss) and `spec-pyforge-marshal` MARSHL-CAP-174 (the `[context]` block's one composition site); AD-3, AD-4, AD-6, AD-8, AD-14, AD-15, AD-32 • Dream 2026-10-11 (recall is built and never runs) • operator rulings 2026-10-11 "Mint a wiring story (Recommended)" and "Fold into pyforge-marshal (Recommended)"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; `[context.recall]` `enabled` is the off switch)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py` (`dispatch()`'s prompt :415-:424), `cli/dispatch.py` (the `[context]` payload :2940-:2941, the launch INTENT :3455-:3470, the `dispatch()` call :3500-:3512), `adapters/harness_bmadloop.py` (`_POLICY_TEMPLATE`'s `[plugins]` :412, `render_policy_toml`'s layers :664, `inject_recall_feedback` :1365, `augment_bmad_loop_session_prompt_with_recall` :1429-:1475), `cli/spin.py` (:913), `core/recall_feedback.py`, a bmad-loop session hook that marshal ships and the rendered policy enables, `core/findings.py` and `core/verdict.py`; their unit tests; `planning-artifacts/deferred-work-ledger.md` (closes `DW-marshal-47-2`, `DW-marshal-47-3`)
-**Spec:** `planning-artifacts/specs/spec-93-1-every-live-session-gets-the-recall-its-layer-promises-and-the-run-records-the-outcome.md`
-**Given** `47397de509`, where `augment_bmad_loop_session_prompt_with_recall` is called only from `tests/unit/test_harness_bmadloop_recall.py`; `cli/spin.py` launches `bmad-loop run` with a rendered policy whose `[plugins] enabled = []`, so bmad-loop 0.12.0's `pre_session` hook (`engine.py` `_emit_session_gate`, the one place a session prompt can change, through `proposed_prompt`) never sees the block; and `marshal factory dispatch` builds its `bmad-build-auto` prompt in `harness_bmadbuild.py` with no recall, while its launch INTENT and envelope carry `"context": {"recall": {"enabled": true, "aggressiveness": "medium"}}`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py` (`dispatch()`'s prompt :415-:424), `cli/dispatch.py` (the `[context]` payload :2940-:2941, the launch INTENT :3455-:3470, the `dispatch()` call :3500-:3512), `adapters/harness_bmadloop.py` (`_POLICY_TEMPLATE`'s `[plugins]` :412, `render_policy_toml`'s layers :664, `inject_recall_feedback` :1365, `augment_bmad_loop_session_prompt_with_recall` :1429-:1475), `cli/loop_run.py` (:913), `core/recall_feedback.py`, a bmad-loop session hook that marshal ships and the rendered policy enables, `core/findings.py` and `core/verdict.py`; their unit tests; `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (closes `DW-marshal-47-2`, `DW-marshal-47-3`)
+**Given** `47397de509`, where `augment_bmad_loop_session_prompt_with_recall` is called only from `tests/unit/test_harness_bmadloop_recall.py`; `cli/loop_run.py` launches `bmad-loop run` with a rendered policy whose `[plugins] enabled = []`, so bmad-loop 0.12.0's `pre_session` hook (`engine.py` `_emit_session_gate`, the one place a session prompt can change, through `proposed_prompt`) never sees the block; and `marshal factory dispatch` builds its `bmad-agent-dev` prompt in `harness_bmadbuild.py` with no recall, while its launch INTENT and envelope carry `"context": {"recall": {"enabled": true, "aggressiveness": "medium"}}`
 **When** `[context.recall]` is enabled and a single-story dispatch launches its session, or a `bmad-loop` run launches a dev or review session
 **Then** marshal calls the existing fold before the session starts: the dispatch prompt ends with the grounded block (`scribe recall <query> --mode memory`, no `--scope`, its `.claude/memory/**` citation kept), and a `bmad-loop` dev or review session receives the same block through bmad-loop's `pre_session` hook. One `scribe recall` runs per story dispatch; a later session of the same dispatch reads the cached block. A grounded miss, a scribe failure or a disabled layer injects nothing, and a disabled layer runs no query
 **And** every dispatch envelope and its launch INTENT carry a `recall` disposition beside `wire` and `structure_graph`: `attempted`, and `outcome` one of `grounded`, `miss`, `failed`, `disabled` or `no-station`, with `reason` when it failed. An enabled layer never stands alone as the recall fact: a dispatch that did not attempt recall names why. A failed recall is a WARN finding (the next free code), never a refusal. Tests use a fake scribe (grounded, miss, failure, disabled) for both engines and fail when either caller is removed (mutation). `DW-marshal-47-2` and `DW-marshal-47-3` close at landing, and the manual check is a journaled grounded recall in one real dispatch run
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-288`. Restored: `MARSHL-CAP-288` from `archive-v6/epics.md` line 9943 (Story 93.1's `**FR/AD:**` line: `CAP-288 (a bare CAP-288 in an Epic whose Requirements declare MARSHL-CAP-288)`).
+The entry covers `MARSHL-CAP-288`.

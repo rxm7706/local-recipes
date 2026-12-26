@@ -45,4 +45,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (the marshal h
 
 ## Notes
 
-- Converted from v6 `## Epic 104` (ledger key `epic-104`: done).

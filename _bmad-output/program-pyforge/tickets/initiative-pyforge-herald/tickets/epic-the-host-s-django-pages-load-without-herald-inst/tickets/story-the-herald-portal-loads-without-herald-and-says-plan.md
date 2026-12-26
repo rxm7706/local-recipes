@@ -10,7 +10,6 @@ difficulty: 'medium'
 review_loop_iteration: 2
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-readable-in-the-browser-from-its-html/tickets/story-the-herald-portal-shows-a-deck-in-the-browser-fr-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-in-effect/tickets/story-one-real-ship-records-itself-against-a-persisten-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-platform-host-boots-without-herald-and-says-plan.md
@@ -109,7 +108,7 @@ Type / Effort / Deps: fix / S / S-19.2.
 
 - **Shipped behaviour:** `spec-pyforge-herald` HERALD-CAP-55 (FR-10.4), the deck list and viewer that Story 30.2 shipped
   with the module-level import. With herald installed this story changes none of it, so it mints no CAP and changes no
-  `SPEC.md` text.
+  the initiative ticket text.
 - **Architecture.** AD-12 (the portal's tabs; amended 2026-09-28 (night) for HERALD-CAP-55) is unchanged. pap:AD-2: the host
   never imports `pyforge.*`, so nothing under `src/platform/` changes except one new test.
 - **Precedent.** Steward Story 87.1 (`spec-pyforge-unifying-strategy` UNIFY-CAP-10, failure is contained) skips herald's
@@ -219,7 +218,7 @@ Type / Effort / Deps: fix / S / S-19.2.
 - Never answer 200 from a `/stations/herald/` path when herald is absent.
 - Never catch a bare `ImportError` or `Exception` around the load.
 - Never add `pyforge-herald` to `[feature.platform-dev]` or `[feature.python-agent-platform]`.
-- Never edit `deck_twin_routes.py` or `deck_export_routes.py`, another deferred-work row, `SPEC.md`, the PRD, the
+- Never edit `deck_twin_routes.py` or `deck_export_routes.py`, another deferred-work row, the initiative ticket, the PRD, the
   spine, or `sprint-status-ledger.yaml` by hand.
 
 ## I/O & Edge-Case Matrix
@@ -396,7 +395,7 @@ Verification:
 
 Residual: Operator should run scoped `spec_surface_check.py --write-baseline --spec …` after `git add` before PR (producer did not stamp baseline). Run `platform-ci-local -- --test` and AC2 `platform-dev` checks before merge.
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As the operator running the platform host from `platform-dev`,
 I want the host's Django pages to load when herald is not installed, and the herald portal to say why it is missing,
@@ -414,7 +413,6 @@ So that one optional station never takes the host's pages or its migrations down
 - Herald's `deferred-work-ledger.md`: the `DW-herald-19-2-1` row only.
 - The memlogs of every Spec `spec-surface-check` names, and `scripts/.spec-surface-baseline.json`.
 
-**Spec:** `planning-artifacts/specs/spec-37-1-the-herald-portal-loads-without-herald-and-says-why.md`
 **Given** Story 19.2 has landed, and under `platform-dev` (no herald) `manage.py check` exits 1 with
 `ModuleNotFoundError: No module named 'pyforge.herald'` raised at `django_herald_portal/deck_viewer.py:9`
 **When** the herald portal's URLconf decides once, through a narrow guard, whether herald is installed, and skips its
@@ -428,6 +426,6 @@ import boundary. The how-to's `--skip-checks` note goes, `DW-herald-19-2-1` clos
 names is reconciled and stamped scoped, and `platform-ci-local -- --test` passes.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-41` (FR-10.4). Restored on the evidence of `archive-v6/epics.md` line 1761, the archived Story's `**FR/AD:**` field, which reads: `spec-pyforge-herald` CAP-55 (FR-10.4; Story 30.2 added the module-level import at `deck_viewer.py:9`, `7cde96b702`); AD-12 (amended 2026-09-28 (night)); pap:AD-2 (the host never imports `pyforge.*`); steward Story 87.1 as the ...
+The entry covers `HERALD-REQ-41` (FR-10.4).

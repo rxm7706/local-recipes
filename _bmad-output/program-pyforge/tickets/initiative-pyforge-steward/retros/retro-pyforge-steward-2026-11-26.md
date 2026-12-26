@@ -11,7 +11,6 @@ headless: true
 scope: 'Every steward story that landed on origin/main after the 2026-10-27 retrospective (the CAP-175 Wave 3 merge b306864227 through Merge pyforge-steward/144-1, 3556bd1f2e), plus Epic 146 (Story 146.1, commit 5ae0f4334f) on branch plugin-names-2026-11-26, not yet on main. Story 146.1 renamed the six deploy-profile entry points in the package pyproject.toml on 2026-11-26, so the code stage moved past the 2026-10-27 retro (the feeds code->retro edge); this is the retrospective that follows it. Stray stories of older epics that landed in the window (21.6, 99.9) are read with their group.'
 evidence:
   - 'range 7909b1857a..HEAD (HEAD 24af8d0a90 on plugin-names-2026-11-26): git_evidence.py reports 571 commits, 72 merges, 66 merges measured; steward package files: 379 touched, +55893 -8529 across non-merge commits; steward src/: 63 files, +7387 -1487'
-  - 'sprint_status.py detect-epic --epic 109..146 on implementation-artifacts/sprint-status.yaml (2026-11-26): pending_stories only in Epics 109 (109.4, 109.5), 114 (114.9), 117 (117.9), 118 (118.3), 121 (121.5); every other epic in scope reads all done; the tracked sprint-status-ledger.yaml agrees row for row'
   - 'pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_deploy_profile_plugins.py -q: exit 0, 26 passed (Story 146.1 AC2, 2026-11-26)'
   - 'pixi run --frozen -e pyforge-core pytest src/shared/packages/pyforge-core/tests/meta/test_plugin_registration_conformance.py -q -m live_tree: exit 0, 15 passed (Story 146.1 AC1, 2026-11-26)'
   - 'pixi run --frozen -e pyforge-guild python scripts/chain_currency_sweep_check.py --project pyforge-steward --json before this file: exit 1, one finding, staleBy feeds code (2026-11-26) than retro (2026-10-27)'
@@ -28,7 +27,7 @@ evidence:
   `b306864227` 117-10, 2026-10-27, to `3556bd1f2e` 144-1, 2026-11-26), plus the integrator branches that carried
   steward stories under another subject (`#2371` cutover readiness, `close-review-stories-2026-11-25`,
   `close-defect-stories-2026-11-25`, `cap-184-shipped-2026-11-25`).
-- **Epics, by group** (headings `epics.md` lines 7189 to 9762):
+- **Epics, by group** (headings `tickets.toml` lines 7189 to 9762):
   - *CI and preflight budget, STEWRD-CAP-175 / STEWRD-CAP-159:* 117 (Wave 3: 117.6, 117.8, 117.10 to 117.12 in `69a64505b7`; 117.5
     `d5b4c833b1`; 117.13 `9f9bc6ed50`), 125, 126, 128, 129 (the macOS host), 131 (Playwright from pixi), 145 (a suite
     runs whole when its gate only judges reports).
@@ -44,10 +43,10 @@ evidence:
 - **Stories not `done`** (`detect-epic`, Evidence): 109.4 (backlog, Deps 109.5's desk-test note), 109.5 (in-progress,
   waits on the Round 0 desk test and the Wizard-of-Oz pilot), 117.9 (backlog, the slowest-test shedding split out of
   117.1 at build), 118.3 (backlog, needs operator-owned `GITOPS_DEPLOY_KEY`, `HETZNER_TOKEN` and DNS), 121.5
-  (`blocked` on the operator's ruling on the host after Launch; `epics.md` line 8511 says an agent never flips it).
+  (`blocked` on the operator's ruling on the host after Launch; `tickets.toml` line 8511 says an agent never flips it).
   114.9 (retire the retrofit kill switches on their cleanup date) is pending too, but no Epic 114 story landed in the
   window, so Epic 114 is out of scope.
-- **Evidence inventory.** Available: `epics.md`, 109 story specs under `planning-artifacts/specs/spec-1{09,17..46}-*`,
+- **Evidence inventory.** Available: `tickets.toml`, 109 story specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md{09,17..46}-*`,
   the tracked ledger and the Tier-3 feed, the commits, `deferred-work-ledger.md`, the team-memory trap entries of
   2026-11-24 to 2026-11-26 (`.claude/memory/feedback/traps-met-*.md`), the two acceptance tests run today. Missing:
   build-session logs (not kept in the tree), so process lessons come from commit subjects, story-spec review sections
@@ -82,7 +81,7 @@ Each finding: source, then disposition for this instance and what prevents the n
    *Instance:* closed (`a7c42a06d9`, 109-1, and `cb601ac369`, 109-3). *Prevention:* when a story fails the same
    review twice, narrow the review contract to the story's acceptance criteria then, not after the sixth loop.
 5. **The session hook needed three stories to read every form of a command.** Source: Story 134.2 (resolution text,
-   `deferred-work-ledger.md` line 7434: wrappers, `git -c/-C`, `gh api` methods), Epic 139 (`epics.md` line 9578:
+   `deferred-work-ledger.md` line 7434: wrappers, `git -c/-C`, `gh api` methods), Epic 139 (`tickets.toml` line 9578:
    `$(...)`, backticks and process substitution were never read), Epic 140 (line 9602: a redirection after `git push`
    read as the remote; the operator applied the push half of `DW-steward-134-2-1`'s patch and an independent review
    re-tightened six forms the patch loosened). *Instance:* fixed; `session_denials` unchanged throughout.
@@ -151,7 +150,7 @@ it: STEWRD-CAP-20's seven start tools do their work from one closed table (Epic 
 each plugin is and refuses a repeated name (Epic 146, with marshal 125.1 and mason 45.1 on their own chains). The
 cutover contract (Epics 120 to 121) is generated and writer-locked; 121.5 waits on the operator, and the estate has
 not moved (AGENTS.md, `pyforge.cutover_root`). STEWRD-CAP-184 and STEWRD-CAP-185 put one exit-code declaration and one JSON spelling
-across every station, each station keeping its story in its own `epics.md`. No steward capability drifted from the
+across every station, each station keeping its story in its own `tickets.toml`. No steward capability drifted from the
 strategy Spec; the drift found is markers (finding 1) and unnamed paths (finding 2).
 
 ## Action items
@@ -189,5 +188,5 @@ would read **accepted-with-open-items** (finding 1's markers). No human decision
   story-boundary read.
 - Phase 5's `sprint_status.py update` was not run: this run writes no ledger or feed, so every
   `epic-<n>-retrospective` key stays `optional` and the action items live here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-steward-2026-11-26.md`, the station's tracked retro
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/retros/retro-pyforge-steward-2026-11-26.md`, the station's tracked retro
   home that the chain-currency sweep reads, not the skill's default Tier-3 path.

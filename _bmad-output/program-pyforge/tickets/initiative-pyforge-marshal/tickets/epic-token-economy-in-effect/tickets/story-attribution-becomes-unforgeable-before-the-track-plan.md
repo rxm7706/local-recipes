@@ -13,7 +13,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)   # retrofit block (spec-feature-flag-governance CAP-7, operator ruling R6 of 2026-10-26): the key joins the tree when this story builds
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -22,7 +21,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** Attribution becomes unforgeable before the Track serves a second principal (contract recovered from epics.md Intent + ACs).
+**Problem:** Attribution becomes unforgeable before the Track serves a second principal (contract recovered from tickets.toml Intent + ACs).
 
 **Approach:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/journal.py` (`:159` the only site naming operator attribution), `cli/gate.py`, `cli/journal*.py` (the operator-attributed write surface), `tests/unit/test_journal*.py`
 
@@ -32,7 +31,7 @@ Type / Effort / Deps: feature / L / S-33.4.
 
 ### Living CAP citations
 
-- Cited from epics.md: spec-pyforge-marshal F-4 (answered 2026-09-09: B is the contract, A the v1 state) • `hub:CAP-3` (the Track's human-approvals field) • batch § 8 item 1
+- Cited from tickets.toml: spec-pyforge-marshal F-4 (answered 2026-09-09: B is the contract, A the v1 state) • `hub:CAP-3` (the Track's human-approvals field) • batch § 8 item 1
 
 ## Acceptance Criteria
 
@@ -40,11 +39,11 @@ Type / Effort / Deps: feature / L / S-33.4.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not flip this key off `blocked`. Operator trigger (Foundry cutover / shared Hub / second principal) only.
 
 ## I/O & Edge-Case Matrix
@@ -57,9 +56,9 @@ Type / Effort / Deps: feature / L / S-33.4.
 
 ## Source
 
-Contract recovered from `epics.md` Story 33.11 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 33.11 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
-## Criteria from v6 epics.md (Story 33.11)
+## Criteria (Story 33.11)
 
 **Type:** feature • **Effort:** L • **Deps:** S-33.4 • **FR/AD:** spec-pyforge-marshal F-4 (answered 2026-09-09: B is the contract, A the v1 state) • `hub:CAP-3` (the Track's human-approvals field) • batch § 8 item 1
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/journal.py` (`:159` the only site naming operator attribution), `cli/gate.py`, `cli/journal*.py` (the operator-attributed write surface), `tests/unit/test_journal*.py`

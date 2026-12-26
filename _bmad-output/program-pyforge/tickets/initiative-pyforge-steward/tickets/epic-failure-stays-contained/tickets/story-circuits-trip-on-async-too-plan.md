@@ -10,9 +10,7 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prds/prd-pyforge-unifying-strategy-2026-08-24/addendum.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 ---
 
@@ -30,7 +28,7 @@ warnings: []
 
 **Block If:** Implementation would add `pybreaker` / `aiocircuitbreaker` / `purgatory` to pixi, put `pyforge.*` under `src/platform/`, or require Redis for the unit tests.
 
-**Never:** Start 25.2, 25.3, 25.4. MinIO/S3. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers. Exact-count `fail_max` assertions. A second per-station breaker.
+**Never:** Start 25.2, 25.3, 25.4. Other stations' ledgers. Exact-count `fail_max` assertions. A second per-station breaker.
 
 ## I/O & Edge-Case Matrix
 
@@ -86,7 +84,7 @@ Files changed:
 
 Verification: `pixi run -e platform-ci-test pytest src/platform/tests/test_circuits_trip_on_async_too.py src/platform/tests/meta/test_no_pyforge_import.py -q` → 5 passed.
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 As an operator,
 I want a dead dependency to degrade the caller,
@@ -98,8 +96,8 @@ So that one outage does not hang the estate.
 **And** `fail_max` is coarse, never exact-count
 **And** removing the wrapper makes the test fail
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-10`. Restored on the evidence of `archive-v6/epics.md` line 1883, the archived Story 25.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-10 / canopy:FR-26 • canopy:AD-15
+The entry covers `UNIFY-CAP-10`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-26` (FR-26), which its entry covers. The entry's `covers` carries it since the conversion.

@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-lint-gate-covers-the-django-portal-packages/tickets/story-the-lint-gate-covers-the-nine-django-portal-pack-plan.md
   - scripts/lint_types.py
   - src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py
@@ -62,8 +61,6 @@ numbers below are at `f1be3236b9`.
   verbs are a subset of the ceiling's. Keep the live-django check (`set(mod.NOT_YET_CLEAN) <= live_django`).
 - **The seed stays the seed.** `SEEDED_NOT_YET_CLEAN` keeps its nine entries, herald included: it records 93.1's
   measurement, the most the ceiling may ever hold. It is not edited each time a station cleans up.
-- **Rename only if it reads better.** The test may be renamed to say what it now checks (for example
-  `test_not_yet_clean_ceiling_only_shrinks_from_seed`); its docstring names the three mutations.
 - **Rejected:** editing the seed to drop herald (a seed that follows the live map proves nothing and breaks again at
   the next station's fix); asserting `NOT_YET_CLEAN == NOT_YET_CLEAN_CEILING` (true today, since `NOT_YET_CLEAN` is
   derived, but 93.1's comment lets a fix story shrink them separately within one landing, and AC4 asks only for
@@ -77,7 +74,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-steward` STEWRD-CAP-153** (lint and types gate the ten `pyforge-*` packages, locally and on the runners).
   Story 66.1 built it and Story 93.1 extended the same gate to the nine django portal packages, with a ceiling that
   "only shrinks" (93.1 AC4). This story makes the ceiling test match that AC. It changes no behaviour STEWRD-CAP-153 names, so
-  it needs no new CAP and no `SPEC.md` change.
+  it needs no new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only a test.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-12 (the not-yet-clean ceiling may shrink).
   Authority: the operator's standing direction, "keep going, merge and dispatch when green", with failures fixed at
@@ -150,7 +147,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1 and extended by Story 93.1 (whose AC4
-  this restores). No CAP is minted, and no `SPEC.md` text changes.
+  this restores). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-12 (the not-yet-clean ceiling may shrink)
   entry.
 - Epic: Epic 97 (new). Epic 93, which shipped the ceiling and its test, is `done`, so the fix opens its own epic.
@@ -249,7 +246,7 @@ Status: in-review (hand-built; the orchestrator verifies and sets done)
   refused on MRS-DISP-034 (surface overlap) against in-flight steward 96.1, and 96.1 cannot land until this fix is on
   `main`. Status moved to `in-review` for the orchestrator's verification.
 
-## Criteria from v6 epics.md (Story 97.1)
+## Criteria (Story 97.1)
 
 As the operator whose `main` went red the moment herald cleaned its portal package exactly as Story 93.1 designed,
 I want steward's ceiling test to accept an entry leaving the not-yet-clean list and still refuse any package or verb coming back,
@@ -258,7 +255,6 @@ So that each station's lint-clean fix story lands green and the list can only sh
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-153 (Story 93.1's AC4; Story 66.1) • Dream 2026-10-12 (the not-yet-clean ceiling may shrink) • operator standing direction "keep going, merge and dispatch when green"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` (`test_not_yet_clean_within_ceiling_and_seeded_map` about :67-:76; `SEEDED_NOT_YET_CLEAN` about :30-:40 keeps every line)
-**Spec:** `planning-artifacts/specs/spec-97-1-the-not-yet-clean-ceiling-may-shrink-but-never-grow.md`
 **Given** `f1be3236b9`, where `scripts/lint_types.py` holds `NOT_YET_CLEAN_CEILING` with eight entries (herald 38.1 removed `django-herald`) and `NOT_YET_CLEAN` derived from it, and the meta-test asserts `mod.NOT_YET_CLEAN_CEILING == SEEDED_NOT_YET_CLEAN` against the nine-entry seed, failing with "Right contains 1 more item: {'django-herald': frozenset({'ruff-format', 'ruff'})}"
 **When** `pixi run --frozen -e pyforge-steward pyforge-steward-test` runs
 **Then** the meta-test asserts every ceiling package is in the seed and every ceiling verb set is a subset of the seed's for that package, and every `NOT_YET_CLEAN` package is in the ceiling with its verbs a subset of the ceiling's; the seed keeps its nine entries, and main's eight-entry ceiling passes

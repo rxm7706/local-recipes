@@ -36,7 +36,6 @@ deferred: []
 
 **Block If:** A change would add a station-local plugin loader or `import pluggy`.
 
-**Never:** Warden Epic 9 scanners; competing CI verdict; Lane 1 CMS; rewriting `scripts/deck_export.py`; steward 32.2; peer FR-45 extractions; `scripts/bmad-switch`; bmad-loop.
 
 ## I/O & Edge-Case Matrix
 
@@ -118,7 +117,7 @@ Verification: `pytest` of `test_export_plugins.py` + smoke + deck_pipeline + ppt
 
 Residual: `PixiDeckExporter` on pull still shells `deck-export` directly; a later story can route that through `export_via_hooks` without a process fork.
 
-## Criteria from v6 epics.md (Story 16.1)
+## Criteria (Story 16.1)
 
 As a herald operator,
 I want Marp, PPTX, and `.dc.html` as exporter plugins on the shared contract,

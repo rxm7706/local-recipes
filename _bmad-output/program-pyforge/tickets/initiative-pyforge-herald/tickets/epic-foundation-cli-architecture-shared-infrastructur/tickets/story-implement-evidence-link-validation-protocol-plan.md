@@ -176,17 +176,19 @@ pyforge-herald-test` -- 424 passed, 2 skipped; `ruff format --check`/`ruff check
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `7a04a8f56b` (2026-08-21, "mason: promote Story 6.4 spec to tracked, mark 6-4 + epic-6 done in the sprint ledger"); also `f04553bced` (2026-08-21, "mason: record HERALD-CAP-4's re-scope gate decision -- adjust (Story 6.4)"); also `4a65026bb0` (2026-08-07, "herald: Story 6.4 — Evidence Link Validation Protocol"). Ledger row `6-4-implement-evidence-link-validation-protocol-shared-infrastructure: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-re-scope-gate-measured-cost-recorded-decisio-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `7a04a8f56b` (2026-08-21, "mason: promote
+Story 6.4 spec to tracked, mark 6-4 + epic-6 done in the sprint ledger"); also `f04553bced` (2026-08-21, "mason:
+record HERALD-CAP-4's re-scope gate decision -- adjust (Story 6.4)"); also `4a65026bb0` (2026-08-07, "herald: Story
+6.4 — Evidence Link Validation Protocol"). Ledger row
+`6-4-implement-evidence-link-validation-protocol-shared-infrastructure: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.4)
+## Criteria (Story 6.4)
 
 **Status:** done  ·  **Ledger key:** `6-4-implement-evidence-link-validation-protocol-shared-infrastructure`

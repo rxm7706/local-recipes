@@ -9,7 +9,7 @@ story: 121.7
 spec: foundry-capability-ledger
 surface:
   - docs/foundry/capability-ledger.yaml
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/remode-2026-11-10.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/remode-2026-11-10.md
   - src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md
@@ -19,7 +19,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -122,11 +121,11 @@ Parent: `spec-foundry-capability-ledger` fcl:CAPBLT-CAP-1
 
 ## Review findings (build, round 1, 2026-11-11)
 
-An independent review of the first build failed it. Each finding below gives its severity, where it is, the problem, and what this round did. No acceptance command was called wrong, so AC1 to AC8 are unchanged.
+An independent review of the first build failed it. Each finding below gives its severity, where it is, the problem, and what this round did.
 
 1. **Blocker: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md:106`** (Story 120.3's surface, built in BUILD-1; outside this story's files_owned).
    - **Problem.** `cutover_ledger_check` reports `unknown-marker` on `coverage-gate-independence:GATCOV-CAP-4`. The heading reads `*(minted 2026-09-27 (late); kinships …; doctor Story 32.1)*`, and `modes.md` § Marker tokens reads `minted` as an unknown marker. This finding is not the `pyforge-steward:STEWRD-CAP-181` exemption, and the exemption may not widen. So AC1 (which expects `0 0 0`) and AC4 stay red. The reviewer's simulated ledger close, with every plan story `done`, leaves this as the only finding. No later story in `plan.json` owns that Spec.
-   - **This round.** Not fixed, because this story may not fix it. The fix is in Story 120.3's files: append a memlog `event` on `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild`, then re-derive (anchored script render) so that CAP-4's marker takes a pinned form, `(shipped 2026-09-27; …)`, as doctor Story 32.1 landed it. Doctor 32.1 is the story that met CAP-4's success. That needs an Integrator ruling: either assign the fix to Story 120.3's surface, or widen this story's files_owned. Neither SPEC.md is edited by hand, and the id is not exempted in the check or in the test. The fix leaves the bold title alone, so the ledger row (heading, mode, state) does not change. A `plan --regenerate` after it changes nothing, and AC1, AC2, AC4 and AC8 are re-run after it.
+   - **This round.** Not fixed, because this story may not fix it. The fix is in Story 120.3's files: append a memlog `event` on `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild`, then re-derive (anchored script render) so that CAP-4's marker takes a pinned form, `(shipped 2026-09-27; …)`, as doctor Story 32.1 landed it. Doctor 32.1 is the story that met CAP-4's success. That needs an Integrator ruling: either assign the fix to Story 120.3's surface, or widen this story's files_owned. Neither the initiative ticket is edited by hand, and the id is not exempted in the check or in the test. The fix leaves the bold title alone, so the ledger row (heading, mode, state) does not change. A `plan --regenerate` after it changes nothing, and AC1, AC2, AC4 and AC8 are re-run after it.
 2. **Minor: the sprint-status ledgers at review time** (AC1, AC2, AC4, AC8).
    - **Problem.** Twenty-six rebuild rows read `rebuild-never-built`. All of them have citing stories that are built on this branch, and `remode-2026-11-10.md` § *Never built, as Story 121.7 decided it* names them. They read `backlog` or `blocked` only because the ledger close promotes statuses at the end of the build.
    - **Not a defect.** Keeping them `rebuild` follows this spec's Never clause and its Notes. Setting them B-only would freeze the wrong mode through `regenerate`.
@@ -167,7 +166,7 @@ The BUILD-8 wave gate ran `pyforge-steward-live-test`, and `tests/meta/test_capa
 
 - **Finding 1: `unknown-marker` on `coverage-gate-independence:GATCOV-CAP-4`.** Not fixed; it needs an Integrator ruling.
   - **Cause.** The heading at `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md:106` reads `(minted 2026-09-27 (late); …)`. `modes.md` § Marker tokens pins only `ready`, `shipped`, `retired` and the legacy `RETIRED`. `_judge_markers` reads the Spec heading alone, so no file this story owns can clear the finding.
-  - **Whose files.** That SPEC.md and its memlog are Story 120.3's files_owned. Story 120.3 re-derived the Spec on 2026-11-11, and its scope event says no capability changes, so its render kept the marker.
+  - **Whose files.** That the initiative ticket and its memlog are Story 120.3's files_owned. Story 120.3 re-derived the Spec on 2026-11-11, and its scope event says no capability changes, so its render kept the marker.
   - **Evidence for the fix.** Doctor Story 32.1 met CAP-4's success and reads `done` in doctor's sprint-status ledger.
   - **The fix rounds 1 and 2 named, unchanged.** An Integrator ruling assigns it to Story 120.3's surface or widens this story's files_owned. Then a memlog `event` goes on `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild`, and an anchored script render sets the marker to `(shipped 2026-09-27; …)`. The bold title stays, so neither the ledger row nor a `plan --regenerate` changes.
 - **Finding 2: 26 `rebuild-never-built` rows.** Not fixed; this is a ledger-close window.
@@ -184,7 +183,7 @@ Nothing was fixed. Neither cause lies in this story's files_owned. No test, ledg
 
 - **Finding 1: `unknown-marker` on `coverage-gate-independence:GATCOV-CAP-4`.** Not fixed, and unchanged since rounds 1 and 2 and BUILD-8.
   - **Cause.** The heading at `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md:106` still reads `(minted 2026-09-27 (late); …)`.
-  - **Whose files.** That SPEC.md and its `.memlog.md` are Story 120.3's files_owned in `plan.json`. `rulings-impact.md` § Steward put them there: "120.3: … ALSO re-derives _bmad-output/program-pyforge/tickets/initiative-pyforge-guild". Story 120.3 was built in BUILD-1.
+  - **Whose files.** That the initiative ticket and its `.memlog.md` are Story 120.3's files_owned in `plan.json`. `rulings-impact.md` § Steward put them there: "120.3: … ALSO re-derives _bmad-output/program-pyforge/tickets/initiative-pyforge-guild". Story 120.3 was built in BUILD-1.
   - **The fix.** The fix is the one this spec already names: a memlog `event`, then an anchored script render to `(shipped 2026-09-27; …)`, on that surface. It still needs an Integrator ruling that reopens Story 120.3 or widens this story's files_owned. The bold title stays, so neither the ledger row nor a `plan --regenerate` changes.
 - **Finding 2: 26 `rebuild-never-built` rows.** Not fixed; this is the ledger-close window this spec already records. The rows stay `rebuild`, as § Never requires.
   - **Close simulation.** It was re-run on 2026-11-12 with `_Stations.status` patched in memory, and it wrote no file. Two cases were run:
@@ -230,7 +229,7 @@ BUILD-8 and BUILD-12 gates left open.
    one marker only. Doctor Story 32.1 realized CAP-4 and is `done` in doctor's ledger; confirm its landing date with
    `git merge-base --is-ancestor` and the merge commit's date before writing. Append one `(correction)` memlog entry with
    `uv run _bmad/scripts/memlog.py` saying the marker becomes `(shipped <landing date>; …)`, keeping the kinships and the
-   story reference. Then render SPEC.md with an anchored script in the same pass, as Story 120.3 did, so the Spec is
+   story reference. Then render the initiative ticket with an anchored script in the same pass, as Story 120.3 did, so the Spec is
    never behind its memlog. Change no other text in that Spec. After this, `cutover_ledger_check` reports no
    `unknown-marker`.
 2. **The 26 `rebuild-never-built` rows.** Every one of them is cited by a story built on this branch, which the
@@ -273,7 +272,7 @@ The Integrator ruling of 2026-11-12 (the section above) closed both open finding
    | AC8 | prints `26 rebuild` | 1 | Passes: all 26 are rows AC9 clears. Re-run after CLOSE-LEDGERS. |
    | AC9 | prints `83 1 0` | 0 | Passes. |
 
-## Criteria from v6 epics.md (Story 121.7)
+## Criteria (Story 121.7)
 
 As the operator,
 I want the capability ledger regenerated after every station's Spec sweep, and judged clean by both validators,
@@ -282,13 +281,12 @@ So that every capability minted, amended or retired in this change has a decided
 **Type:** chore • **Effort:** L • **Deps:** S-120.3, S-120.5, S-121.1, S-121.2, S-121.3, S-121.6, S-122.1, S-124.5 • **FR/AD:** spec-foundry-capability-ledger fcl:CAPBLT-CAP-1 (complete against the extract, governance Specs and prefixed headings included) • no FR, no AD
 **Flag:** none (`type: chore`: a generated planning file, its record and a live-tree test)
 **Surface:** `docs/foundry/capability-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/remode-2026-11-10.md`, `src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py`
-**Spec:** `planning-artifacts/specs/spec-121-7-the-capability-ledger-is-regenerated-from-the-swept-specs-and-holds.md`
 **Given** every station's Spec sweep has landed on the integration branch, with doctor Stories 56.1 and 56.2
 **When** `pyforge steward cutover plan --regenerate` runs, each `defaulted` row takes `modes.md`'s rules (new station CAPs and the 30 governance CAPs rebuild; steward's restore and revoke A-only "steward:121.5"; warden's portal capability A-only "steward:121.5"; any row `rebuild-never-built` names B-only when a live blocked or backlog Story carries it, else retire, except `pyforge-steward:STEWRD-CAP-181`, which stays `rebuild`: Story 123.1 builds it on A in this PR and depends on this story, so no citing story is `done` yet and the rule's B-only would survive regeneration to the merge), and the rows named in `launch-slice.md` take `launch: true`
 **Then** `cutover_ledger_check.check` returns no finding except one exemption by name, `rebuild-never-built` on `pyforge-steward:STEWRD-CAP-181` (the reason above, held only while Story 123.1's ledger key is not `done`), and no `defaulted-row` warning; `plan --check` exits 0, or 1 on that exemption alone; and `plan --regenerate` leaves the committed file unchanged
 **And** the live-tree test passes with the same exemption, by name and reason, lapsing when Story 123.1 reads `done`; doctor's `capability-ledger-check`, `frozen-path-changed-check` (reading the real ledger, never a pre-cutover manifest) and `writer-lock` source exit 0; Story 122.5 proves the check clean with no exemption
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CAPBLT-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 9472, the archived Story 121.7's `**FR/AD:**` field: spec-foundry-capability-ledger fcl:CAP-1 (complete against the extract, governance Specs and prefixed headings included) • no FR, no AD
+The entry covers `CAPBLT-CAP-1`.

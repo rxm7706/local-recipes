@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["scripts/pre_push_preflight.sh", "scripts/platform-ci-local.sh", "tests/scripts/test_lint_types_gate.py", "tests/scripts/test_platform_ci_local_host.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -140,7 +139,7 @@ An independent review found nothing blocking. Its findings, and what was done:
   reason is that those steps run without pipefail.
 - **Nit, fixed.** The port test now also checks that `1543` does not read as bound beside a bound `15432`.
 
-## Criteria from v6 epics.md (Story 66.3)
+## Criteria (Story 66.3)
 
 As the operator whose pushes the pre-push gate preflights,
 I want the gate's skip checks, and every other check of a `pipefail` script, to read all of their input before they judge it,
@@ -149,7 +148,6 @@ So that `grep -q` stopping early never skips a push's preflight or reads a bound
 **Type:** chore • **Effort:** S • **Deps:** 66.2, 68.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-154 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/pre_push_preflight.sh` (the branch-delete and `dispatch/*` checks judge every word in a bash loop), `scripts/platform-ci-local.sh` (`_port_is_bound` reads `ss`'s listing whole and matches it in bash), `tests/scripts/test_lint_types_gate.py`, `tests/scripts/test_platform_ci_local_host.py`
-**Spec:** `planning-artifacts/specs/spec-66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail.md`
 **Given** `scripts/pre_push_preflight.sh` under `set -euo pipefail` checks `! printf '%s\n' $refs | grep -qvE ...`, which exits 141 when `grep -q` stops at its first match while `printf` is still writing, and `!` reads that as every ref matching; and `_port_is_bound` pipes `ss -ltn` into `grep -q` under `set -uo pipefail`
 **When** the two hook checks judge each word with no pipeline and `_port_is_bound` matches `ss`'s whole listing in bash
 **Then** tests whose input is longer than twice a pipe's 64 KiB buffer (5,000 pushed branches on stdin; a 3,000-line `ss` listing with the port first) fail on the old scripts on every run and pass on the new, and the word check alone is true only when there is a word and every word, on every line, matches

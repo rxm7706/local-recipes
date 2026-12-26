@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 157.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-186", "STEWRD-REQ-59"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix"
+ledger_key = "157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-186", "STEWRD-REQ-59"]
 after = ["157.1", "78.1"]
 hitl = false
 risk = "low"
-v6_key = "157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so"
+ledger_key = "157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so"
 notes = ["needs: doctor:78.1"]
 
 [[entry]]
@@ -35,8 +35,8 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-165", "SCRIBE-CAP-27"]
 after = ["157.2"]
 hitl = false
 risk = "low"
-v6_key = "157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook"
-notes = ["needs: doctor:78.2", "v6 Deps names 78.3, which is no story of this station"]
+ledger_key = "157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook"
+notes = ["needs: doctor:78.2"]
 
 [[entry]]
 id = 4
@@ -48,4 +48,4 @@ covers = ["STEWRD-CAP-165", "SCRIBE-CAP-27"]
 after = ["157.3"]
 hitl = false
 risk = "low"
-v6_key = "157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main"
+ledger_key = "157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main"

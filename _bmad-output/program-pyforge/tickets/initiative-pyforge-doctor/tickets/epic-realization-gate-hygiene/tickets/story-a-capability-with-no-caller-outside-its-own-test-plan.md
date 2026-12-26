@@ -25,7 +25,7 @@ this class mechanically today.
 **Approach:** A new source module joins on `(spec-slug, CAP-N)` — the same pair
 `board.py`'s own `_parse_declared_cap_ids` / `_cited_cap_ids_by_spec` already produce
 for INV-A. It reaches code through the citing story's `Surface:` line in the owning
-station's `epics.md`, and asks whether any symbol those surfaces define is referenced
+station's `tickets.toml`, and asks whether any symbol those surfaces define is referenced
 outside its own module and outside tests. It must name
 `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero
 callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a **live** finding —
@@ -34,7 +34,7 @@ constructs both sides from one synthetic value (the `sibling-dreams-drift` failu
 Story 21.3, is the cautionary precedent this story must not repeat). A capability
 whose surfaces are documents rather than code modules reports "not applicable,
 document surface" rather than a false "no callers." The reach is a bounded whole-word
-textual scan, and the finding text says so. An unreadable `epics.md` or an absent
+textual scan, and the finding text says so. An unreadable `tickets.toml` or an absent
 surface path degrades to a named finding, never to silence.
 
 ## Boundaries & Constraints
@@ -43,7 +43,7 @@ surface path degrades to a named finding, never to silence.
 - The join key is `(spec-slug, CAP-N)`, reusing `board.py`'s existing
   `_parse_declared_cap_ids` / `_cited_cap_ids_by_spec` pair.
 - Code reach is derived from the citing story's `Surface:` line in the owning
-  station's `epics.md`.
+  station's `tickets.toml`.
 - A capability is reported as having no caller only if no symbol its surfaces define
   is referenced outside its own module and outside tests.
 - The `risk-tiered-review-depth` case (`classify_review_tier` / `resolve_review_cycles`,
@@ -52,7 +52,7 @@ surface path degrades to a named finding, never to silence.
   against a synthetic fixture.
 - The reach is a bounded whole-word textual scan, and the finding text states this
   explicitly (it is not a full static-analysis call graph).
-- An unreadable `epics.md` or an absent surface path degrades to a named finding,
+- An unreadable `tickets.toml` or an absent surface path degrades to a named finding,
   never silence.
 
 **Never:**
@@ -71,7 +71,7 @@ surface path degrades to a named finding, never to silence.
 | Live no-caller case | `risk-tiered-review-depth`'s `classify_review_tier`/`resolve_review_cycles`, zero callers outside `core/gate.py` and its own test | Live finding naming both symbols and their zero-caller status | n/a |
 | Capability with real external callers | A CAP whose surface symbols are referenced outside their own module and outside tests | No finding | n/a |
 | Document-surfaced capability | A CAP whose declared surfaces are documents, not code | Reports "not applicable, document surface" — never a false "no callers" | n/a |
-| Unreadable `epics.md` | Owning station's `epics.md` cannot be read | Named finding | Fail-open, named, never silent |
+| Unreadable `tickets.toml` | Owning station's `tickets.toml` cannot be read | Named finding | Fail-open, named, never silent |
 | Absent surface path | A `Surface:` line names a path that does not exist | Named finding | Fail-open, named, never silent |
 
 </intent-contract>
@@ -87,16 +87,16 @@ surface path degrades to a named finding, never to silence.
 ## Tasks & Acceptance
 
 **Execution:**
-- `feature` — implement the new source module: join on `(spec-slug, CAP-N)` via `board.py`'s existing parsers, resolve code reach from the citing story's `Surface:` line in `epics.md`, and scan for whole-word references outside the symbol's own module and outside tests.
+- `feature` — implement the new source module: join on `(spec-slug, CAP-N)` via `board.py`'s existing parsers, resolve code reach from the citing story's `Surface:` line in `tickets.toml`, and scan for whole-word references outside the symbol's own module and outside tests.
 - `feature` — handle the document-surfaced case explicitly ("not applicable, document surface").
-- `feature` — handle unreadable `epics.md` and absent surface paths as named, non-silent findings.
+- `feature` — handle unreadable `tickets.toml` and absent surface paths as named, non-silent findings.
 - `feature` — add fixtures and unit tests, including a test proving the `risk-tiered-review-depth` case fires live against the real fleet (not only a synthetic fixture).
 
 **Acceptance Criteria:**
-- Given the 2026-09-09 pass found eighteen capabilities of one shape — a `done` epic whose named success criterion has never been exercised — and three of marshal's four were visible only by grepping for call sites, when the check joins on `(spec-slug, CAP-N)`, reaches code through the citing story's `Surface:` line in the owning station's `epics.md`, and asks whether any symbol those surfaces define is referenced outside its own module and outside tests, then it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value.
+- Given the 2026-09-09 pass found eighteen capabilities of one shape — a `done` epic whose named success criterion has never been exercised — and three of marshal's four were visible only by grepping for call sites, when the check joins on `(spec-slug, CAP-N)`, reaches code through the citing story's `Surface:` line in the owning station's `tickets.toml`, and asks whether any symbol those surfaces define is referenced outside its own module and outside tests, then it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value.
 - A capability whose surfaces are documents rather than modules reports "not applicable, document surface" rather than a false "no callers."
 - The reach is a bounded whole-word textual scan and says so in the finding text.
-- An unreadable `epics.md` or an absent surface path degrades to a named finding, never to silence.
+- An unreadable `tickets.toml` or an absent surface path degrades to a named finding, never to silence.
 
 ## Verification
 
@@ -133,12 +133,12 @@ surface path degrades to a named finding, never to silence.
 
 Status: done
 Summary: `gather_caller_reach` joins on `(spec-slug, CAP-N)` via `board.py`'s existing
-parsers, resolves code reach from the citing story's `Surface:` line in `epics.md`
+parsers, resolves code reach from the citing story's `Surface:` line in `tickets.toml`
 (including a station-relative fallback under `src/shared/packages/<project>/src/pyforge/<station>/`),
 and reports a bounded whole-word scan (git-grep first, in-memory corpus fallback,
 both cached across the whole run) for symbols with no reference outside their own
 module and outside tests. Document-surfaced CAPs report "not applicable"; unreadable
-`epics.md`, an absent surface path, and a citing story with no `Surface:` line all
+`tickets.toml`, an absent surface path, and a citing story with no `Surface:` line all
 degrade to named findings, never silence. Proves the `risk-tiered-review-depth` case
 live against the real fleet, not only a synthetic fixture (Story 21.3's caution).
 Files changed:
@@ -150,8 +150,8 @@ Follow-up review recommended: false
 Verification: `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — 1595 passed, 1 skipped.
 Blocking condition: none
 
-## Criteria from v6 epics.md (Story 21.9)
+## Criteria (Story 21.9)
 
-**Type:** feature • **Effort:** M • **Deps:** — (precondition: `spec-capability-effect-check`'s SPEC.md is derived by `bmad-spec` from its `.memlog.md` (the memlog is seeded; the SPEC.md is not written yet)) • **FR/AD:** spec-capability-effect-check CAP-1 • batch § 2.3 C8 (the Story 49.2 relay) • § 2.3 C6 • mars-B-E6
+**Type:** feature • **Effort:** M • **Deps:** — (precondition: `spec-capability-effect-check`'s the initiative ticket is derived by `bmad-agent-po` from its `.memlog.md` (the memlog is seeded; the initiative ticket is not written yet)) • **FR/AD:** spec-capability-effect-check CAP-1 • batch § 2.3 C8 (the Story 49.2 relay) • § 2.3 C6 • mars-B-E6
 **Surface:** a new source module under `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/`, `tests/unit/`, `tests/fixtures/`
-**Given** the 2026-09-09 pass found eighteen capabilities of one shape — a `done` epic whose named success criterion has never been exercised — and three of marshal's four were visible only by grepping for call sites **When** the check joins on `(spec-slug, CAP-N)` (the pair `board.py`'s own `_parse_declared_cap_ids` / `_cited_cap_ids_by_spec` already produce for INV-A), reaches code through the citing story's `Surface:` line in the owning station's `epics.md`, and asks whether any symbol those surfaces define is referenced outside its own module and outside tests **Then** it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a **live** finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are documents rather than modules reports "not applicable, document surface" rather than a false "no callers"; the reach is a bounded whole-word textual scan and says so in the finding text; and an unreadable `epics.md` or an absent surface path degrades to a named finding, never to silence
+**Given** the 2026-09-09 pass found eighteen capabilities of one shape — a `done` epic whose named success criterion has never been exercised — and three of marshal's four were visible only by grepping for call sites **When** the check joins on `(spec-slug, CAP-N)` (the pair `board.py`'s own `_parse_declared_cap_ids` / `_cited_cap_ids_by_spec` already produce for INV-A), reaches code through the citing story's `Surface:` line in the owning station's `tickets.toml`, and asks whether any symbol those surfaces define is referenced outside its own module and outside tests **Then** it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a **live** finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are documents rather than modules reports "not applicable, document surface" rather than a false "no callers"; the reach is a bounded whole-word textual scan and says so in the finding text; and an unreadable `tickets.toml` or an absent surface path degrades to a named finding, never to silence

@@ -10,7 +10,6 @@ baseline_revision: 'b54ad6691d311c16b52db73afb7b0f23ee2dcbfa'
 final_revision: '9518cdd808c9d773a08df8ce857b3c77f1b77baa'
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md'
 warnings: ['oversized']
 ---
 
@@ -34,7 +33,7 @@ warnings: ['oversized']
 - `MRS-IDENT-001`/`MRS-IDENT-002` are added to `findings.REGISTERED_CODES` and classified `Verdict.UNEVALUABLE` in `verdict._CLASSIFY_TABLE` — both registries' first real entries; append-only, nothing existing removed.
 - A meta-test asserts no module other than `core/identity.py` string-formats a story key inline (an f-string or `.format()` call whose literal template joins exactly two placeholders with `.`/`-`), proven non-vacuous against a synthetic violation, mirroring `tests/meta/test_ad7_verdict_sole_ownership.py`'s technique.
 
-**Block If:** None identified — the two architecture gaps below (F-12/F-13, both pre-existing HIGH findings in `reviews/review-ad25-39-adversarial-2026-07-25.md`, neither a CRITICAL blocker) are resolved by grounding in the harness's live `--story` documentation and epics.md's own already-correct text, per Design Notes.
+**Block If:** None identified — the two architecture gaps below (F-12/F-13, both pre-existing HIGH findings in `reviews/review-ad25-39-adversarial-2026-07-25.md`, neither a CRITICAL blocker) are resolved by grounding in the harness's live `--story` documentation and tickets.toml's own already-correct text, per Design Notes.
 
 **Never:**
 - Do not wire a CLI command, touch `cli/`, or invoke `core/policy.py` (doesn't exist yet — the merge-subject *template value* is a future policy concern; this story only owns the render/parse *mechanism*, taking the template as a plain argument).
@@ -102,7 +101,7 @@ warnings: ['oversized']
   - `[medium]` `[patch]` `parse_merge_subject` raised `MergeSubjectConformanceError` (registers as `MRS-IDENT-002`) but nothing in the diff ever constructed a `Finding` with that code — the registry entry was dead, contradicting this exact package's own Story-1.1-established convention ("do not register a code with no real caller"). The exception now carries a `.finding` attribute (a real `MRS-IDENT-002` `Finding`), closing the gap; a test confirms it classifies `Verdict.UNEVALUABLE`.
   - `[medium]` `[patch]` `StoryKey` had no `__post_init__`, unlike `model.py`'s `Finding`/`Envelope` (this package's own established validation convention) — direct construction (bypassing `normalize()`) silently accepted e.g. `StoryKey(-1, 999, "ZZ")`. Added validation (non-negative `epic`/`seq`; `suffix` is `""` or a single lowercase letter) plus 5 parametrized regression tests.
   - `[low]` `[patch]` `_split_template`/`parse_merge_subject` didn't guard non-`str` `template`/`subject`, so a non-`str` value raised a raw `AttributeError` instead of the documented, wrapped `MergeSubjectConformanceError` — contradicting the docstring's "wraps every failure mode" claim. Added guards; 3 new tests.
-  - `[low]` `[patch]` `test_registered_codes_starts_empty`'s name asserted the opposite of its own body (which now checks the registry is non-empty) — a bare test-name-only failure listing would read backwards. Renamed to `test_registered_codes_contains_the_real_codes`.
+  - `[low]` `[patch]` `test_registered_codes_starts_empty`'s name asserted the opposite of its own body (which now checks the registry is non-empty) — a bare test-name-only failure listing would read backwards.
   - `[low]` `[patch]` The module's own headline motivating scenario — a letter-suffixed key (harness's documented `2-6a`) combined with trailing descriptive slug text in the same token — was never tested; the two existing cases test suffix-without-slug and slug-without-suffix separately. Added `test_normalize_glued_suffix_with_trailing_slug`.
   - `[low]` `[patch]` The multi-failure `resolve_feed` test only asserted counts, not that each unresolved entry and its `Finding` name the same raw key by position — a scrambled-attribution regression would have passed. Added `test_resolve_feed_multi_failure_per_item_attribution`.
   - `defer` (medium): `architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md`'s AD-23 rule text still literally says the key is "purely numeric on both parts," unamended and directly contradicting AD-38 — a pre-existing planning-artifact defect (review finding F-12, already known before this story), outside this story's surface. Ledger entry appended.
@@ -128,9 +127,9 @@ warnings: ['oversized']
 
 ## Design Notes
 
-**Resolving F-12/F-13 (architecture review gaps, both HIGH, not CRITICAL, left open in the 2026-07-25 adversarial pass).** AD-23's rule text still says the key is "purely numeric on both parts," unamended, while AD-38 (added same day) says suffixes are preserved. The review calls out that epics.md's own Story 1.2 AC already has it right ("preserved and normalized") and that the harness's live `--story` flag documents accepting a split suffix (`2-6a`) — so numeric-only would reject input the very harness Marshal wraps accepts. This spec follows epics.md + AD-38 (suffix preserved, lowercased) and treats AD-23's stale sentence as superseded, the same way Story 1.1 recorded assumptions where its own source documents underspecified something. F-13's fix (`M` = pre-parse raw count, not post-parse) is applied directly in `resolve_feed`'s `total` field — the alternative (counting successfully-parsed keys as the denominator) would let a future suffix-dropping bug report a false "N of N", exactly reproducing the incident AD-38 exists to prevent.
+**Resolving F-12/F-13 (architecture review gaps, both HIGH, not CRITICAL, left open in the 2026-07-25 adversarial pass).** AD-23's rule text still says the key is "purely numeric on both parts," unamended, while AD-38 (added same day) says suffixes are preserved. The review calls out that tickets.toml's own Story 1.2 AC already has it right ("preserved and normalized") and that the harness's live `--story` flag documents accepting a split suffix (`2-6a`) — so numeric-only would reject input the very harness Marshal wraps accepts. This spec follows tickets.toml + AD-38 (suffix preserved, lowercased) and treats AD-23's stale sentence as superseded, the same way Story 1.1 recorded assumptions where its own source documents underspecified something. F-13's fix (`M` = pre-parse raw count, not post-parse) is applied directly in `resolve_feed`'s `total` field — the alternative (counting successfully-parsed keys as the denominator) would let a future suffix-dropping bug report a false "N of N", exactly reproducing the incident AD-38 exists to prevent.
 
-**Why `findings.py`/`verdict.py` are in this story's surface despite epics.md naming only `core/identity.py`.** Both modules' own shipped docstrings say `REGISTERED_CODES`/`_CLASSIFY_TABLE` start empty "no command in this story emits a real finding... later stories append real codes here as they gain a real caller" — this is that story. Appending two entries to each is additive and narrowly scoped to identity's own two failure modes; it is the anticipated growth path, not scope creep.
+**Why `findings.py`/`verdict.py` are in this story's surface despite tickets.toml naming only `core/identity.py`.** Both modules' own shipped docstrings say `REGISTERED_CODES`/`_CLASSIFY_TABLE` start empty "no command in this story emits a real finding... later stories append real codes here as they gain a real caller" — this is that story. Appending two entries to each is additive and narrowly scoped to identity's own two failure modes; it is the anticipated growth path, not scope creep.
 
 **Merge-subject template mechanism.** The one concrete real-world shape on record (`architecture-bmad-infra.md`, current dashboard-parsed convention) is `Merge bmad-loop/<run-id>/<X-Y>-<slug> into <target>`. Story 1.2 doesn't yet have run ids, branch composition, or policy (Stories 1.3/3.x/4.3), so `render_merge_subject`/`parse_merge_subject` only own the `{key}` substitution point; a caller pre-resolves every other placeholder before calling either function. Parsing is exact positional slicing on the template's fixed literal prefix/suffix around the one placeholder (not a general regex) — unambiguous regardless of what the substituted key segment itself contains.
 
@@ -162,7 +161,7 @@ warnings: ['oversized']
 
 **Residual risks:** `normalize()` discards separator-detached trailing tokens by design (`"6.1.a"` → `6.1`) — spec-pinned, twice-triaged; if a future feed source can emit dotted-tail keys, that story must add its own conformance check. The AD-23 meta-guard remains best-effort static analysis with stated bounds (three-placeholder and `%`-formatting shapes out of scope). The architecture doc's stale AD-23 "purely numeric" sentence remains a pre-existing planning-artifact defect, already on the deferred-work ledger from the prior pass.
 
-## Criteria from v6 epics.md (Story 1.2)
+## Criteria (Story 1.2)
 
 As the Marshal builder,
 I want one owner for story keys and the merge-subject string,
@@ -181,6 +180,6 @@ So that the loop, the journal, the spec archive, the merge subject and the dashb
 **And** resolving a set of story references reports `resolved N of M`, and **`N < M` produces a non-zero verdict naming every unresolved key** — a silently shortened feed is impossible (AD-38)
 **And** the merge-subject template is rendered and parsed by the same module, and a round-trip property test proves `parse(render(k)) == k` for every key shape
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-56` (FR-32). Restored: `MARSHL-REQ-56` from `archive-v6/epics.md` line 216 (Story 1.2's `**FR/AD:**` line: `FR-32`).
+The entry covers `MARSHL-REQ-56` (FR-32).

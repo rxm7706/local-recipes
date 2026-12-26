@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 108.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-167", "STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "108-1-estate-reconcile-reds-on-a-failed-generator-and-a-retired-ci-row-is-never-paused-by-the-master"
+ledger_key = "108-1-estate-reconcile-reds-on-a-failed-generator-and-a-retired-ci-row-is-never-paused-by-the-master"

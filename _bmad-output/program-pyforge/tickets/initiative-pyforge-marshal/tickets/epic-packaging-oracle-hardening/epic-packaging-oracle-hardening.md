@@ -28,5 +28,4 @@ Goal: Ship it, and prove the claims that distinguish Genesis from every comparab
 
 ## Notes
 
-- Converted from v6 `## Epic 12` (ledger key `epic-12`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 7, 10, 11 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

@@ -18,9 +18,9 @@ lastSaved: '2026-09-07'
 
 ## Step 1: Detect Mode & Prerequisites
 
-**Mode detected:** System-Level (Priority-A file-based rule: both a PRD + architecture document AND epics/stories exist for pyforge-warden — `planning-artifacts/prds/prd-pyforge-warden-2026-07-14/prd.md`, `planning-artifacts/architecture/architecture-pyforge-warden-2026-07-14/ARCHITECTURE-SPINE.md`, and `planning-artifacts/epics.md` all present — step-01's rule "Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first" applies). No autonomous run has an interactive user to ask, so this priority-order rule resolved the mode deterministically. Rule B (file-based fallback: `sprint-status.yaml` presence → epic-level) was not needed since Rule A already resolved unambiguously, and in any case no `implementation-artifacts/sprint-status.yaml` exists for this project in this worktree.
+**Mode detected:** System-Level (Priority-A file-based rule: both a PRD + architecture document AND epics/stories exist for pyforge-warden — `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md`, and `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` all present — step-01's rule "Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first" applies). No autonomous run has an interactive user to ask, so this priority-order rule resolved the mode deterministically.
 
-**Prerequisites confirmed:** PRD (FR1-FR40 + NFRs), architecture.md (complete, `status: complete`), epics.md (11 epics / 43 stories).
+**Prerequisites confirmed:** PRD (FR1-FR40 + NFRs), architecture.md (complete, `status: complete`), tickets.toml (11 epics / 43 stories).
 
 **Run identity:** `run_scope = system-level`, `run_key = system`.
 
@@ -30,7 +30,7 @@ lastSaved: '2026-09-07'
 
 **Stack detection:** `backend` (Python stdlib CLI; `pyproject.toml`/`pixi.toml` present at `src/shared/packages/pyforge-warden/`; no `playwright.config.*`/`cypress.config.*`/browser package.json signals in the package under test). No mobile indicators. Judgment call: this repo overall carries Playwright infra for other purposes, but pyforge-warden itself is a non-interactive CLI with no browser/API-over-HTTP surface in its core gate path — the QA document adapts the Playwright-utils-mandated examples to pytest (this project's actual test framework, confirmed in `architecture.md` § Starter Template Evaluation: "Test: pytest").
 
-**Artifacts loaded:** PRD (full), architecture.md (full), epics.md (headers + story list, 43 stories / 11 epics), deferred-work-ledger.md (DW-5-2-5, DW-5-2-6, DW-5-2-7 entries), sprint-status-ledger.yaml (story/epic status), existing `test-architecture.md` baseline (for cross-reference only, not duplicated), and a listing of the real test suite (64 files under `tests/{unit,conformance,meta}/`) and `src/pyforge/warden/` module tree.
+**Artifacts loaded:** PRD (full), architecture.md (full), tickets.toml (headers + story list, 43 stories / 11 epics), deferred-work-ledger.md (DW-5-2-5, DW-5-2-6, DW-5-2-7 entries), sprint-status-ledger.yaml (story/epic status), existing `test-architecture.md` baseline (for cross-reference only, not duplicated), and a listing of the real test suite (64 files under `tests/{unit,conformance,meta}/`) and `src/pyforge/warden/` module tree.
 
 **Config flags read:** `tea_use_playwright_utils=true`, `tea_use_pactjs_utils=true`, `tea_pact_mcp=mcp`, `tea_browser_automation=auto`, `test_stack_type=auto` (resolved to `backend`), `risk_threshold=p1`. Pact/contract-testing knowledge was evaluated for relevance (per step-02 §3) and judged **not relevant** — pyforge-warden has no consumer/provider HTTP contract surface in its CLI core; not loaded.
 

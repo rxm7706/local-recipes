@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As the operator, I want a governed Spec with no `.memlog.md` reported by name, So that a surface whose contract can never move stops passing as green.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for`.
 Ledger status (do not edit the ledger): `done`.
@@ -25,7 +24,7 @@ Type / Effort / Deps: change / M / S-13.1, S-13.2.
 
 ### Living CAP citations
 
-- Cited from epics.md: FR-168
+- Cited from tickets.toml: FR-168
 
 ## Acceptance Criteria
 
@@ -33,11 +32,11 @@ Type / Effort / Deps: change / M / S-13.1, S-13.2.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,22 +48,22 @@ Type / Effort / Deps: change / M / S-13.1, S-13.2.
 
 ## Source
 
-Contract recovered from `epics.md` Story 13.5 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 13.5 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `872ebfb066` (2026-08-08, "marshal 13.5: a Spec cannot declare a surface it has no contract for"). Ledger row `13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/skills/conda-forge-expert/tests/meta/test_spec_surface_check.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-herald-moments-2-4-live-backend/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-dashboard-project-path-derivation/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-dream-to-code-model-self-verification/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-sprint-status-auto-promote/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-surface-drift-reconciliation/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-surface-drift-reconciliation/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` (+6 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `872ebfb066` (2026-08-08, "marshal 13.5: a
+Spec cannot declare a surface it has no contract for"). Ledger row
+`13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for: done`. **Verification:** the station's `verify_commands`
+ran in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 13.5)
+## Criteria (Story 13.5)
 
 As the operator,
 I want a governed Spec with no `.memlog.md` reported by name,
@@ -101,8 +100,8 @@ effect of the seven memlogs
 **And** a mutation test proves the guard both ways: deleting a governed fixture's memlog reds
 the new test, and removing the check re-greens it
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-190` (FR-168). Restored: `MARSHL-REQ-190` from `archive-v6/epics.md` line 3025 (Story 13.5's `**FR/AD:**` line: `FR-168`).
+The entry covers `MARSHL-REQ-190` (FR-168).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-241`. Restored: `MARSHL-CAP-241` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-190`, which Story 13.5 covers.

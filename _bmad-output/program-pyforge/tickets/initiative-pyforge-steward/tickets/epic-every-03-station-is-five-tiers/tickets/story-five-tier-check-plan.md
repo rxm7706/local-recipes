@@ -9,7 +9,6 @@ baseline_revision: 0f1ebeb94bc241249972d3c615b6d4c080145fab
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py
@@ -35,7 +34,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`. Reuse filesystem probes already proven by 19.2 / 21.4 / 22.1 / 29.1 / 29.2. Report missing tiers; do not invent them.
+Reuse filesystem probes already proven by 19.2 / 21.4 / 22.1 / 29.1 / 29.2. Report missing tiers; do not invent them.
 
 **Block If:** A change would put `pyforge.*` under `src/platform/`, start Story 30.1, or declare all eight stations complete without the five tiers existing.
 
@@ -109,7 +108,7 @@ Files:
 - `src/pyforge/steward/five_tier.py` — report + fail-on-false-complete
 - `tests/meta/test_five_tier_check.py` — I/O matrix
 - `.github/workflows/pyforge-steward-five-tier.yml` — CI gate
-- `planning-artifacts/specs/spec-29-3-five-tier-check.md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-five-tier-check-plan.md` — tracked story spec
 
 Review: 3 patches applied; follow-up score 1×medium + 2×low = 5 → true.
 
@@ -120,7 +119,7 @@ Verification: 28 passed (`test_five_tier_check` + `test_station_persona` + `test
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 29.3)
+## Criteria (Story 29.3)
 
 As a platform operator,
 I want completeness to fail CI when a tier is missing,
@@ -131,8 +130,8 @@ So that "done" cannot mean CLI-only.
 **And** declaring an **03** station complete with fewer than five fails the check
 **And** 01/02 fixtures (spec+script or spec+skill only) do not fail the check
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-15` and `UNIFY-CAP-16`. Restored on the evidence of `archive-v6/epics.md` line 2099, the archived Story 29.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-15, CAP-16 / canopy:FR-39 • canopy:AD-14
+The entry covers `UNIFY-CAP-15` and `UNIFY-CAP-16`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-39` (FR-39), which its entry covers. The entry's `covers` carries it since the conversion.

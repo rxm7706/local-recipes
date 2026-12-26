@@ -9,7 +9,6 @@ followup_review_recommended: false
 baseline_revision: '4733295ea59e2bffe5407fea9bb47513d108b8ea'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-guild-environment-pyforge-guild-is-the-defau/tickets/story-two-platform-ci-local-runs-at-once-never-share-s-plan.md
   - scripts/platform-ci-local.sh
@@ -134,7 +133,7 @@ Type / Effort / Deps: fix / M / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-152: `platform-ci-local` is a task a station shells to,
   reachable from `pyforge-guild` (Story 63.6). Story 63.7 made overlapping runs serialise on this lock, and its epics
   block promised that "a holder that died never blocks a later run". This story fixes the realization of shipped
-  behaviour, so it mints no CAP and changes no `SPEC.md`.
+  behaviour, so it mints no CAP and changes no initiative ticket.
 - **Governance.** `scripts/platform-ci-local.sh` is on `spec-pyforge-steward`'s `surface:`.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.
@@ -313,7 +312,7 @@ Status: done
 
 **Residual risks:** Orphaned slow step after shell-only SIGKILL (documented in spec); port check cannot reclaim services outside the work dir.
 
-## Criteria from v6 epics.md (Story 89.1)
+## Criteria (Story 89.1)
 
 As the operator whose steward 87.3 re-verification waited two hours on a lock that a dead run's PostgreSQL and Redis still held,
 I want a killed `platform-ci-local` run to free its lock when it dies, and the next run to clear what it left behind,
@@ -322,7 +321,6 @@ So that one killed verification never costs the next one its verdict.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-152 (Stories 63.6, 63.7); AD-1 • Dream 2026-10-10 (platform-ci-local lock outlives its run) • operator ruling 2026-10-10 "yes mint the platform-ci-local lock fix story"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `scripts/platform-ci-local.sh` (the header's Overlap paragraph about :22-:25, `acquire_run_lock` about :57-:81, `start_services`, `stop_services` and the EXIT trap about :117-:139, the main body about :264-:273), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py` (only free ports in the shared helper and the SIGKILL test, and stubs that write the real tools' pid files; no assertion weakened), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_lock_recovery.py` (new)
-**Spec:** `planning-artifacts/specs/spec-89-1-a-killed-platform-ci-local-run-never-blocks-the-next-one.md`
 **Given** `8ad2d18d69`, where `acquire_run_lock` holds the `flock` on fd 9 with no close-on-exec, and `pg_ctl` and `redis-server --daemonize yes` inherit it and each lead a session of their own. On 2026-10-10 steward 87.3's verify-fix turn hit its 900 s cap (MRS-DISP-059, run `pyforge-steward-20261010T154144466Z-88c00f58`), and the run inside it died without its EXIT trap stopping the services. `.lock.holder` named the dead pid 2564298, `fuser` listed only the orphaned postmaster and redis-server, and the re-verification waited 7200 s and exited 2 with "lock held longer than 7200s"
 **When** a run is killed (SIGTERM or SIGKILL, to its process group or to its shell alone) and another run starts
 **Then** the lock was held by the dead run's shell alone, so the next run takes it without waiting out the bound. No service, step or helper the script starts holds the lock's descriptor. The `stop_services` call at the top of `start_services` stays the reclaim of what a dead run left in the shared work dir: PostgreSQL through `pg_ctl ... stop`, Redis through the pid file it wrote, each only after `/proc/<pid>/cmdline` proves the pid is that service, each stop logged by pid and waited for. It never signals a pid whose identity does not match. It refuses a port still held by anything it cannot prove: exit 2, no service started, nothing signalled, and the port, pid and command line named

@@ -18,7 +18,7 @@ Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-
 `docs/dreams/feature-flag-governance.md`, `owner: guild`), whose *Who does the work* table gives Marshal three of its seven
 CAPs: MARSHL-CAP-4, because the testing kit is Marshal's cross-station seam (`spec-pyforge-testing-charter`,
 `fold-exemption: cross-station-seam`); MARSHL-CAP-3, because dispatch is Marshal's; MARSHL-CAP-6, because `_bmad/custom/` is where
-Marshal already carries bmad-build-auto's facts (Story 46.7). The gate itself (MARSHL-CAP-1, MARSHL-CAP-2, MARSHL-CAP-7's inventory and MARSHL-CAP-4's
+Marshal already carries bmad-agent-dev's facts (Story 46.7). The gate itself (MARSHL-CAP-1, MARSHL-CAP-2, MARSHL-CAP-7's inventory and MARSHL-CAP-4's
 gate clause) is Doctor's, doctor Epic 34 (the coverage-gate-independence relay); MARSHL-CAP-5 is steward Epic 76. Marshal mints no
 CAP and registers no FR for these stories: the CAPs are the Guild Spec's, enumerated here and in that Spec's `.memlog.md`,
 as doctor's Epics 24, 25 and 32 enumerate theirs (PRD § 31.11). A new epic because Epic 73 carries a different Spec.
@@ -32,7 +32,7 @@ the `Deps:` parser is station-local (the doctor 33.1 precedent). Doctor Story 34
 
 ## Outcome
 
-Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/feature-flag-governance.md`, `owner: guild`), whose *Who does the work* table gives Marshal three of its seven CAPs: MARSHL-CAP-4, because the testing kit is Marshal's cross-station seam (`spec-pyforge-testing-charter`, `fold-exemption: cross-station-seam`); MARSHL-CAP-3, because dispatch is Marshal's; MARSHL-CAP-6, because `_bmad/custom/` is where Marshal already carries bmad-build-auto's facts (Story 46.7).
+Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/feature-flag-governance.md`, `owner: guild`), whose *Who does the work* table gives Marshal three of its seven CAPs: MARSHL-CAP-4, because the testing kit is Marshal's cross-station seam (`spec-pyforge-testing-charter`, `fold-exemption: cross-station-seam`); MARSHL-CAP-3, because dispatch is Marshal's; MARSHL-CAP-6, because `_bmad/custom/` is where Marshal already carries bmad-agent-dev's facts (Story 46.7).
 
 ## References
 
@@ -40,4 +40,3 @@ Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-
 
 ## Notes
 
-- Converted from v6 `## Epic 74` (ledger key `epic-74`: done).

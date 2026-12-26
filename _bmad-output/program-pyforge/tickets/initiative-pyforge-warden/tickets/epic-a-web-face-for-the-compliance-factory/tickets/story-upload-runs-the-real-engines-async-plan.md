@@ -74,7 +74,7 @@ only job_id; task calls `pyforge.warden.cli.main(["scan", ...])`.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-compliance-factory-web-face CAP-1
 **Given** an uploaded manifest (safe-loader-only validation, the supported-format matrix)
@@ -82,6 +82,6 @@ only job_id; task calls `pyforge.warden.cli.main(["scan", ...])`.
 never transit broker/DB) and returns a job id that completes — host decision (platform-app
 vs standalone) resolved here with a dated entry. **Consult (2026-08-22):** atlas's parked `spec-enterprise-data-models-and-apis` — if this face grows a queryable model/API, that pattern unparks INTO this chain.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-47` (FR-47). Restored: `WARDEN-REQ-47` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-47 (`prd-pyforge-warden-2026-07-14.md` line 1347) says it shipped by Epic 8 (Stories 8.1–8.2).
+The entry covers `WARDEN-REQ-47` (FR-47).

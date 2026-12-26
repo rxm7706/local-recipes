@@ -16,7 +16,7 @@ surface:
   - src/shared/packages/pyforge-atlas/tests/**/*.py
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/pixi.toml
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-48-1-atlas-s-live-tree-readers-carry-the-marker-and-the-subtree-guide-matches-the-package.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-package-and-its-suite-stand-apart-from/tickets/story-atlas-s-live-tree-readers-carry-the-marker-and-t-plan.md
 context:
   - src/shared/packages/pyforge-atlas/pyproject.toml
   - src/shared/packages/pyforge-atlas/AGENTS.md
@@ -141,7 +141,7 @@ Status: backlog (minted 2026-11-10).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 48.1)
+## Criteria (Story 48.1)
 
 As a second root that runs the atlas suite without A's tree,
 I want every atlas test module that reads outside the package to carry the `live_tree` marker, and the subtree guide to name what the package has,
@@ -150,7 +150,6 @@ So that the package half judges the package alone and an agent reading the guide
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** relay of spec-pyforge-steward:STEWRD-CAP-175 (the live-tree split); no atlas CAP or FR; AD-11 (gates live in the tracked test tree)
 **Flag:** `flag-exempt: detector-or-gate` (a test marker and a guide; no runtime path)
 **Surface:** `src/shared/packages/pyforge-atlas/pyproject.toml` (the marker registered); the test modules that exist at the branch base (module-level `pytestmark`); `src/shared/packages/pyforge-atlas/AGENTS.md` (its `bmad:context` block refreshed through `bmad-project-context`); the member `pixi.toml` (two comments)
-**Spec:** `planning-artifacts/specs/spec-48-1-atlas-s-live-tree-readers-carry-the-marker-and-the-subtree-guide-matches-the-package.md`
 **Given** no atlas test is marked, so every module runs in one half that reads A's tree, and the subtree `AGENTS.md` names `docs/specs/cfe-atlas…`, `tests/fixtures/parity/`, `fastmcp` and `tests/catalog/`
 **When** each module that reads outside the package carries `pytestmark = pytest.mark.live_tree`, the marker is registered with doctor's text, and the guide is refreshed
 **Then** the package half passes from an exported copy of the package with the working directory inside it, the two halves sum to the whole suite, and `pyforge-atlas-test` still passes

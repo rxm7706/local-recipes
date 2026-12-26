@@ -17,8 +17,7 @@ sources:
   - '../prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md'
   - '../brief-pyforge-mason-2026-07-25/brief-pyforge-mason-2026-07-25.md'
   - '../technical-mason-cli-seam-research-2026-07-25/technical-mason-cli-seam-research-2026-07-25.md'
-companions:
-  - '../../../../../archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md'
+companions: []
 title: "Architecture Spine — pyforge-mason"
 ---
 
@@ -240,19 +239,12 @@ graph TD
   `.agents/scripts/conda-forge-expert/**`, or `.agents/mcp/conda_forge_server.py`. Behaviour
   needed from CFE that CFE does not have is an **open question routed to a CFE retrospective**,
   never a local patch or a vendored copy. `spec_surface_check` stays green throughout.
-- **Amendment (2026-08-10, correct-course; operator directive: "the current conda-forge-expert
-  skill is unsustainable — we rebuild and shift to the mason rebuilt version"):** the wrap-phase
-  rule above binds **the mason-CLI effort** (Epics 1–5): none of ITS implementation commits write
-  the CFE surface, and S-5.2's governance check scopes to commits touching
-  `src/shared/packages/pyforge-mason/**` (code paths only — deliberately NOT mason
-  planning-artifacts, where the rebuild effort's own slice map and campaign state live per its
-  CAP-1), resolving OQ-E5. The **sanctioned writer** of
-  the CFE surface is the `spec-conda-forge-expert-rebuild` effort, under its own Spec's gates:
-  slices built and validated IN PARALLEL with the live original (operator's cutover-shape
-  decision, same date, concern raised and overridden): the live skill stays authoritative at
-  every commit; the equivalence harness, the dual-landing rule for Rule-2 knowledge, and a
-  detector-enforced END cutover (every caller flips, legacy retires, campaign-terminal) are
-  the disciplines that prevent the atlas outcome under parallel-run. Behaviour needed from CFE during the
+- The **sanctioned writer** of the CFE surface is the `spec-conda-forge-expert-rebuild` effort, under its
+  own Spec's gates: slices built and validated IN PARALLEL with the live original (operator's
+  cutover-shape decision, same date, concern raised and overridden): the live skill stays authoritative
+  at every commit; the equivalence harness, the dual-landing rule for Rule-2 knowledge, and a
+  detector-enforced END cutover (every caller flips, legacy retires, campaign-terminal) are the
+  disciplines that prevent the atlas outcome under parallel-run. Behaviour needed from CFE during the
   wrap effort still routes to a CFE retrospective, never a local patch.
 - **Sanctioned exception (exactly one, within the mason-CLI effort):** the closing Rule-2 retrospective edits those files, because
   CLAUDE.md Rule 2 mandates it. It is identified by a `retro:` commit subject plus a CFE
@@ -357,7 +349,7 @@ built it.)*
   the public surface edits `contract.md` in the same change; an error identifier stays API (AD-7). The portal and MCP
   names are `django-mason` code under `spec-pyforge-unifying-strategy`; the contract names them and decides nothing
   about them (D-8 holds for the package).
-- **Where it lives:** `planning-artifacts/specs/spec-pyforge-mason/contract.md` and
+- **Where it lives:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md` and
   `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py`.
 
 ## Consistency Conventions
@@ -590,17 +582,14 @@ Dream (`docs/dreams/presenton-pixi-image.md`) carries `status: archived`, `archi
 `blocked-on: Phase-0 decision gate (Epic 1)` — no story has entered implementation, and the PRD's
 Phase-0 exit criteria (see the Satellite section of the merged PRD) remain unresolved.
 
-**Contradiction flagged.** This satellite's own governing Spec (`spec-presenton-pixi-image`, prior to
-this consolidation) was rewritten 2026-08-02 into an archived retirement record that names, as an
-explicit non-goal, "Folding this Dream's intent into `pyforge-mason`'s own narrative" — reasoning that
-"the two are genuinely different subject matter... archiving this separately (rather than absorbing
-it) reflects that difference honestly." Folding this architecture spine into Mason's own spine, as
-done below, directly overrides that prior decision. It is done here at the user's explicit direction,
-after being shown that separation language — recorded rather than silently resolved. The Dream-level
-narrative and the epics/blocked-status stay separate; only the planning-chain documents are
-consolidated into one per-station document. See
-`archive/_bmad-output/projects/pyforge-mason/planning-artifacts/architecture/architecture-presenton-pixi-image-2026-07-25/`
-for the original standalone document.
+**Contradiction flagged.** This satellite's own governing Spec (`spec-presenton-pixi-image`, prior to this
+consolidation) was rewritten 2026-08-02 into an archived retirement record that names, as an explicit non-goal,
+"Folding this Dream's intent into `pyforge-mason`'s own narrative" — reasoning that "the two are genuinely different
+subject matter... archiving this separately (rather than absorbing it) reflects that difference honestly." Folding
+this architecture spine into Mason's own spine, as done below, directly overrides that prior decision. It is done here
+at the user's explicit direction, after being shown that separation language — recorded rather than silently resolved.
+The Dream-level narrative and the epics/blocked-status stay separate; only the planning-chain documents are
+consolidated into one per-station document.
 
 **Own paradigm, own scope.** Presenton's concern — OpenShift/air-gap deployment topology and a
 conda-forge recipe supply chain for a repackaged third-party app — is structurally unrelated to

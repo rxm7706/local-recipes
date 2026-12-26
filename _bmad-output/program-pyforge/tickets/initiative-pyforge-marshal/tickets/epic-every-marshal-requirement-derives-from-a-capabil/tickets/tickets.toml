@@ -1,16 +1,16 @@
-# One [[entry]] per `### Story 108.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "Every marshal requirement cites a capability, the Spec's cut text is restored, and the harness layers carry the rule"
-description = "the five requirements that cite a Spec Constraint to cite the capabilities the Constraint bounds, the four architecture decisions that implement those Constraints to say so, every marshal capability block to carry a real title and its full text, and the `_bmad/custom/` overrides to carry the rule into every `bmad-prd`, `bmad-spec`, `bmad-architecture` and `bmad-build` run"
-verify = "the five bullets carry only CAP cites (FR-121 adds CAP-12 because `seed adopt` feeds templates through `run_copy`), A-04/A-05/P-10/L-01 each name the Constraint they implement and the CAPs it bounds, every Spec block reads whole with every id stable, `bmad-prd.toml` and `bmad-architecture.toml` exist with the mandate under `[workflow] persistent_facts`, `bmad-spec.toml` carries it beside the flag "
+description = "the five requirements that cite a Spec Constraint to cite the capabilities the Constraint bounds, the four architecture decisions that implement those Constraints to say so, every marshal capability block to carry a real title and its full text, and the `_bmad/custom/` overrides to carry the rule into every `bmad-agent-pm`, `bmad-agent-po`, `bmad-agent-architect` and `bmad-agent-dev` run"
+verify = "the five bullets carry only CAP cites (FR-121 adds CAP-12 because `seed adopt` feeds templates through `run_copy`), A-04/A-05/P-10/L-01 each name the Constraint they implement and the CAPs it bounds, every Spec block reads whole with every id stable, `bmad-agent-pm.toml` and `bmad-agent-architect.toml` exist with the mandate under `[workflow] persistent_facts`, `bmad-agent-po.toml` carries it beside the flag "
 covers = ["MARSHL-CAP-12", "MARSHL-CAP-13", "MARSHL-CAP-14", "MARSHL-CAP-15", "MARSHL-CAP-17", "MARSHL-CAP-297", "MARSHL-REQ-123", "MARSHL-REQ-142", "MARSHL-REQ-143", "MARSHL-REQ-147", "MARSHL-REQ-148", "MARSHL-REQ-118", "MARSHL-REQ-119", "MARSHL-REQ-125", "MARSHL-REQ-127", "MARSHL-REQ-128", "MARSHL-REQ-129"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "108-1-every-marshal-requirement-cites-a-capability-the-spec-s-cut-text-is-restored-and-the-harness-layers-carry-the-rule"
+ledger_key = "108-1-every-marshal-requirement-cites-a-capability-the-spec-s-cut-text-is-restored-and-the-harness-layers-carry-the-rule"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["108.1"]
 hitl = false
 risk = "low"
-v6_key = "108-2-every-marshal-nfr-names-the-capabilities-it-bounds"
+ledger_key = "108-2-every-marshal-nfr-names-the-capabilities-it-bounds"

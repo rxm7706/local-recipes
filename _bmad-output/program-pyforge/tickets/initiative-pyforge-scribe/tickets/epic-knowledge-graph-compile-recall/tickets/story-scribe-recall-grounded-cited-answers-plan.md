@@ -163,7 +163,7 @@ to call it, replacing the Epic-1 stub.
 - frontmatter `status` `in-review` → `done` (ledger row `2-4-scribe-recall-grounded-cited-answers: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.4)
+## Criteria (Story 2.4)
 
 As a developer or agent starting a new session,
 I want `scribe recall "<query>"` to answer from the compiled graph with a citation to the record it's grounded in,
@@ -187,6 +187,6 @@ So that I start already knowing what the team knows, instead of guessing or re-d
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-12` (FR-12) and `SCRIBE-REQ-13` (FR-13). The entry's `covers` in the ticket tree names them; the v7 trace reads the plan for each id its ticket covers.

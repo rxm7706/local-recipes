@@ -10,9 +10,7 @@ inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/addendum.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/sprint-status-ledger.yaml
   - src/shared/packages/pyforge-scribe/ (pyproject.toml, src/pyforge/scribe/*.py, tests/)
 ---
 
@@ -21,7 +19,7 @@ inputDocuments:
 **Purpose:** Architectural concerns, testability gaps, and NFR requirements for review by the Scribe/steward engineering owners. Serves as a contract between QA/test-architecture and engineering on what must be addressed as Scribe's remaining work (Epic 7) and deferred-work backlog are worked.
 
 **Date:** 2026-09-07
-**Author:** BMad Master Test Architect (bmad-testarch-test-design, unattended run)
+**Author:** BMad Master Test Architect (bmad-tea-test-design, unattended run)
 **Status:** Architecture Review Pending
 **Project:** pyforge-scribe
 **PRD Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md` (+ `addendum.md`)

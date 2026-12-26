@@ -10,7 +10,7 @@ context: []
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript 691544cc-eaa3-4ed2-a090-8d284a11d0c9.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript 691544cc-eaa3-4ed2-a090-8d284a11d0c9.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -118,7 +118,7 @@ warnings: [oversized]
 - frontmatter `status` `draft` → `done` (ledger row `3-2-auditable-expiring-waivers: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.2)
+## Criteria (Story 3.2)
 
 As a **developer under deadline**,
 I want to file an auditable, time-boxed exception for a finding,
@@ -130,6 +130,6 @@ So that I can ship without lying about the risk.
 
 **Given** a malformed or wildcard-over-broad waiver, **When** read, **Then** it is schema-validated and rejected (FR26); waivers are least-privilege (specific id+package+ecosystem) and every applied waiver is echoed in output (NFR-S3). **And** the waiver file carries an in-file **`version:`** key; an unknown/future version is rejected with a typed error, never guessed (added 2026-07-12 per PRD CLI § contract stability).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-24` (FR-24) and `WARDEN-REQ-26` (FR-26). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-24` (FR-24) and `WARDEN-REQ-26` (FR-26).

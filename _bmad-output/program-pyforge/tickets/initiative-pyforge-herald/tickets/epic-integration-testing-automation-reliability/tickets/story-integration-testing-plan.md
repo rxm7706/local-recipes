@@ -139,17 +139,18 @@ scoped choice.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `ee5316e216` (2026-09-07, "feat(warden): Story 11.1 -- bmad-os-review-pr and findings-triage are warden-wielded advisory lenses"); also `d570630ed3` (2026-08-21, "marshal: mark Story 11.1 done, promote its spec"); also `d630deb2f4` (2026-08-21, "marshal: Story 11.1 - neutral contract and agent-adapter fan-out"). Ledger row `11-1-integration-testing-cli-web-automation: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/skills/bmad-agent-warden/SKILL.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-warden/tests/unit/test_advisory_lenses.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `ee5316e216` (2026-09-07, "feat(warden):
+Story 11.1 -- bmad-os-review-pr and findings-triage are warden-wielded advisory lenses"); also `d570630ed3`
+(2026-08-21, "marshal: mark Story 11.1 done, promote its spec"); also `d630deb2f4` (2026-08-21, "marshal: Story 11.1 -
+neutral contract and agent-adapter fan-out"). Ledger row `11-1-integration-testing-cli-web-automation: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 **Status:** done  ·  **Ledger key:** `11-1-integration-testing-cli-web-automation`

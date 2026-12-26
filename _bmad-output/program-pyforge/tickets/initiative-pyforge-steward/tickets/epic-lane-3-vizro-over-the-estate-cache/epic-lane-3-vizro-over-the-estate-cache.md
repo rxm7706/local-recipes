@@ -27,4 +27,3 @@ Canopy residual after STEWRD-CAP-19.
 
 ## Notes
 
-- Converted from v6 `## Epic 36` (ledger key `epic-36`: done).

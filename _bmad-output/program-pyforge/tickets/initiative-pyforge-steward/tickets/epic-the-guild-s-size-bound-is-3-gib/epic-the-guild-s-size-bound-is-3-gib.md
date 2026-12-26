@@ -38,4 +38,3 @@ Minted 2026-12-04 from the station Dream's entry of the same date ("The Guild's 
 
 ## Notes
 
-- Converted from v6 `## Epic 163` (ledger key `epic-163`: done).

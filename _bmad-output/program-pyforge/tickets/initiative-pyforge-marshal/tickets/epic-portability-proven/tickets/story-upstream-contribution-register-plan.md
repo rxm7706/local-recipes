@@ -47,7 +47,7 @@ chosen, mirroring `cli/retire.py`'s own standalone-verb precedent, since
 this concern is not adapter-specific) adds the new top-level, read-only
 command `marshal upstream [--format]`. It reads the ONE tracked register
 file this story also creates (`_bmad-output/projects/pyforge-marshal/
-planning-artifacts/upstream-register.json`, hand-curated content, git
+_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json`, hand-curated content, git
 review decides -- mirrors the CFE-side `cwe-seed-gap`/`spdx-schema-gap`
 suggester pattern's own "the curated map stays hand-owned" precedent, this
 package's own `schemas/*.json` convention for the FORMAT choice over the
@@ -168,7 +168,7 @@ command needs (`upstream_cli.add_upstream_subparser(subparsers)`, mirroring
   `gap`/`workaround` prose is drawn from the PRD's own surrounding
   sections (§6 Wrap-vs-fork decision table, §7.1 FR-2, §7.2 FR-12, §7.7
   FR-51, §7.14 Q-6) and this codebase's own real, already-shipped
-  mechanisms (`core/supervise.py`, `cli/spin.py`'s model-tier composition,
+  mechanisms (`core/supervise.py`, `cli/loop_run.py`'s model-tier composition,
   `cli/init.py`'s marker/symlink convergence, `adapters/harness_
   bmadloop.py`'s single wrap seam, `cli/init.py`'s multiplexer preflight
   check) -- not fabricated.
@@ -222,18 +222,18 @@ Dispatched with the diff file path only, no shared context.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `4624f900f6` (2026-08-07, "marshal: sync sprint-status ledger — Epic 6 Stories 6.5-6.8 done"); also `8b9cefcb8f` (2026-08-07, "marshal: Story 6.8 — Upstream contribution register"). Ledger row `6-8-upstream-contribution-register: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `4624f900f6` (2026-08-07, "marshal: sync
+sprint-status ledger — Epic 6 Stories 6.5-6.8 done"); also `8b9cefcb8f` (2026-08-07, "marshal: Story 6.8 — Upstream
+contribution register"). Ledger row `6-8-upstream-contribution-register: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.8)
+## Criteria (Story 6.8)
 
 As the operator,
 I want the gaps that belong upstream tracked as such,
@@ -254,6 +254,6 @@ So that a workaround does not quietly become permanent.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-87` (FR-58). Restored: `MARSHL-REQ-87` from `archive-v6/epics.md` line 1813 (Story 6.8's `**FR/AD:**` line: `FR-58`).
+The entry covers `MARSHL-REQ-87` (FR-58).

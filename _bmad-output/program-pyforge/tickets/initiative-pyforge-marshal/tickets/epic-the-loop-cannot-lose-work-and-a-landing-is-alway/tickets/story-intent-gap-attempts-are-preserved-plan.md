@@ -29,7 +29,7 @@ baseline_revision: 68687966e1
 
 ## Boundaries & Constraints
 
-**Never:** Edit `bmad_loop`. Never auto-land preserved attempts. Never `scripts/bmad-switch`. Finalize marshal ledger only. Do not touch steward 16-2.
+**Never:** Edit `bmad_loop`. Never auto-land preserved attempts. Finalize marshal ledger only. Do not touch steward 16-2.
 
 </intent-contract>
 
@@ -60,7 +60,7 @@ baseline_revision: 68687966e1
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 20.4)
+## Criteria (Story 20.4)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-189 (spec-bmad-loop-intent-gap-work-preservation, MARSHL-CAP-61 + MARSHL-CAP-62)
 **Surface:** `adapters/harness_bmadloop.py`, `supervisor/`
@@ -73,6 +73,6 @@ exact ref/patch so `bmad-loop resolve --restore-patch` restores the attempt with
 session-transcript access; the halt's strictness never changes, and no preserved attempt
 auto-relands without the contract fix.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-61`, `MARSHL-CAP-62` and `MARSHL-REQ-39` (FR-189). Restored: `MARSHL-CAP-61` from `archive-v6/epics.md` line 3357 (Story 20.4's `**FR/AD:**` line: `spec-bmad-loop-intent-gap-work-preservation, CAP-1`); `MARSHL-CAP-62` from `archive-v6/epics.md` line 3357 (Story 20.4's `**FR/AD:**` line: `CAP-2`); `MARSHL-REQ-39` from `archive-v6/epics.md` line 3357 (Story 20.4's `**FR/AD:**` line: `FR-189`).
+The entry covers `MARSHL-CAP-61`, `MARSHL-CAP-62` and `MARSHL-REQ-39` (FR-189).

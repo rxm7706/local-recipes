@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 - Do not edit `rxm7706/python-foundry`.
 - Never fall back to `-e local-recipes`.
 
@@ -51,7 +51,6 @@ Parent Spec capability: `spec-python-foundry-cutover fnd:CUTOVR-CAP-13`.
 Dream: `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*.
 Ledger key: `67-2-one-laptop-gate-proves-the-laptop-needs-nothing-beyond-the-sbom`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-67-2-one-laptop-gate-proves-the-laptop-needs-nothing-beyond-the-sbom.md`.
 
 ## Epic excerpt
 
@@ -91,7 +90,7 @@ Verification:
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 67.2)
+## Criteria (Story 67.2)
 
 As the operator,
 I want a single task that runs, from the SBOM and its layer alone, everything a developer laptop has to do,
@@ -105,6 +104,6 @@ So that "the SBOM is complete" is a verdict, and a missing dependency is a named
 **And** a fixture that removes one dependency a station imports makes the gate exit non-zero and name that dependency as a gap; the gate never falls back to `-e local-recipes`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 4628, the archived Story 67.2's `**FR/AD:**` field: fnd:CAP-13 • Dream 2026-09-25 (campaign phase 2)
+The entry covers `CUTOVR-CAP-13`.

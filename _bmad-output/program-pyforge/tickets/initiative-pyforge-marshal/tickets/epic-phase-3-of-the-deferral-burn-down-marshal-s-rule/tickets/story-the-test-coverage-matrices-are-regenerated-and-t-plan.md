@@ -9,7 +9,6 @@ baseline_revision: '7e8113feae7cbf190e14621c85cae7cf60f0f68d'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -96,8 +95,7 @@ Verification:
 
 Residual risk: New epic stories still require operators to run `tea-playwright-all` before merge or CI will red on the next matrix drift (by design).
 
-## Criteria from v6 epics.md (Story 86.6)
+## Criteria (Story 86.6)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **Closes:** DW-FU-19-4 •
 **Surface:** every station's test-architecture.md, pixi.toml, pixi.lock, environment.yaml, scripts/detectors.py, _bmad/scripts/bmad_tea_playwright.py
-**Spec:** `planning-artifacts/specs/spec-86-6-the-test-coverage-matrices-are-regenerated-and-their-check-blocks-drift.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

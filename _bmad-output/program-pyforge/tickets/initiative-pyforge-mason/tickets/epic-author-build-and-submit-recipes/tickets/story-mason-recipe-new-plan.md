@@ -345,7 +345,7 @@ original lost commit remains tagged at `rescue/mason-2-4-attempt-snapshot`.
 - frontmatter `status` `blocked` → `done` (ledger row `2-4-mason-recipe-new: done`).
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 2.4)
+## Criteria (Story 2.4)
 
 As a **user packaging an upstream library**,
 I want **to generate a recipe from PyPI, GitHub, CRAN, or npm**,
@@ -372,6 +372,6 @@ So that **I start from a working draft instead of a blank file**.
 
 *Effort: S. Realizes FR-7.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-7` (FR-7).

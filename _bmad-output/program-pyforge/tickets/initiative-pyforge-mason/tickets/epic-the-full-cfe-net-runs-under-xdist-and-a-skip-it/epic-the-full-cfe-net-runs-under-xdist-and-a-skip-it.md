@@ -33,5 +33,4 @@ Minted 2026-12-04 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 51` (ledger key `epic-51`: done).
 - Decision: 2026-12-18 (mason Story 52.2, `tickets.py status` `undeclared_after`): Story 51.1 waits on Story 48.1, so this Epic waits on Epic 48 in the initiative's `tickets.toml`, with `needs` naming both Stories.

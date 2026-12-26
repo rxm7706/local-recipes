@@ -8,7 +8,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred: []
@@ -43,13 +42,12 @@ Type / Effort / Deps: fix / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 56.1. The marker is set only on a positive, corroborated merge; every read failure leaves it off. `main`'s subjects are read once per sweep. The decision is a pure function in `core/` (AD-4); git and policy reads stay in `cli/`.
+**Always:** Implement only the Surface named in `tickets.toml` Story 56.1. The marker is set only on a positive, corroborated merge; every read failure leaves it off. `main`'s subjects are read once per sweep. The decision is a pure function in `core/` (AD-4); git and policy reads stay in `cli/`.
 
 **Never:**
 - Do not delete, rewrite or re-journal a landing finding; do not change `dispatch_land.py` or the journal format.
 - Do not make the marker gate anything (dispatch admission, exit codes, verdicts); it is a reported fact.
 - Do not use the uncorroborated `merged_story_keys` for this decision (a mint/fix PR from a station branch is not a landing, Story 51.7 / MARSHL-CAP-255).
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -89,9 +87,9 @@ Deferred-work row closed by this story: `DW-marshal-disp020-stale-refusal-2026-0
 
 Read against this spec, MARSHL-CAP-266 and the Spec's Constraints; not against the implementer's summary.
 
-- `[high]` `[patch]` **A post-merge finalize failure reads as "not waiting on you".** `dispatch_land.py` journals a REFUSED outcome with ERROR `MRS-DISP-020` twice over: when `gh pr merge` fails, and when the promote + ledger finalize fails *after* the PR merged. In the second case the story is on `main` under marshal's own trusted subject, so the implemented predicate (ERROR finding + key on `main`) marks it superseded, although the spec and ledger promotion never ran and the operator still owes it (the merged-story-with-`backlog`-row respawn trap). The journal payload carries no `merged` flag and both failures share one code, so `marshal status` cannot tell them apart without reading free text (AD-15). Probe: that finding plus `Merge pyforge-doctor/30-3 into main` → superseded. No test covered it. **Fix:** the completion evidence a finalize failure lacks is the tracked ledger's `done`. `marshal status` must not read story state for the fleet summary (AD-5), so the marker stays a pure git fact ("the story is on `main`") and `fleet-picture` — whose counts already come from the tracked ledgers — moves a refusal out of ATTENTION only when the marker is set AND the station's tracked ledger reads the story `done`. A marked refusal whose key is not `done` stays in ATTENTION, naming the owed finalize. MARSHL-CAP-266 amended through its memlog; SPEC.md re-rendered.
+- `[high]` `[patch]` **A post-merge finalize failure reads as "not waiting on you".** `dispatch_land.py` journals a REFUSED outcome with ERROR `MRS-DISP-020` twice over: when `gh pr merge` fails, and when the promote + ledger finalize fails *after* the PR merged. In the second case the story is on `main` under marshal's own trusted subject, so the implemented predicate (ERROR finding + key on `main`) marks it superseded, although the spec and ledger promotion never ran and the operator still owes it (the merged-story-with-`backlog`-row respawn trap). The journal payload carries no `merged` flag and both failures share one code, so `marshal status` cannot tell them apart without reading free text (AD-15). Probe: that finding plus `Merge pyforge-doctor/30-3 into main` → superseded. No test covered it. **Fix:** the completion evidence a finalize failure lacks is the tracked ledger's `done`. `marshal status` must not read story state for the fleet summary (AD-5), so the marker stays a pure git fact ("the story is on `main`") and `fleet-picture` — whose counts already come from the tracked ledgers — moves a refusal out of ATTENTION only when the marker is set AND the station's tracked ledger reads the story `done`. A marked refusal whose key is not `done` stays in ATTENTION, naming the owed finalize. MARSHL-CAP-266 amended through its memlog; the initiative ticket re-rendered.
 - `[medium]` `[patch]` **The story label names no story, or the wrong one.** `fleet-picture` took the label from `current_story`, which the overlay overwrites with the dispatch story only on a live run or a terminal dead tail. A run whose completion reads `completed` (a live supervisor, or git-recomputed `story_merged_on_main`) keeps the loop home's `current_story` — `None` ("its story"), or an unrelated loop story named as landed. The live cases passed only because both runs were `stopped_externally`. **Fix:** the row carries the dispatch run's own story as `dispatch_story`; `fleet-picture` reads it; a `completed`-verdict test.
-- `[low]` `[patch]` `tests/unit/test_status.py` (the sweep-wiring class) sat outside the epics.md Surface. **Fix:** Surface amended to name it.
+- `[low]` `[patch]` `tests/unit/test_status.py` (the sweep-wiring class) sat outside the tickets.toml Surface. **Fix:** Surface amended to name it.
 - `[low]` `[patch]` No test pinned the shared `main` read when a refused row and a patch-carrying home meet in one sweep. **Fix:** a sweep test asserting one `commit_subjects` call and an unchanged `MRS-STATUS-011`.
 - `[low]` `[patch]` The `_landing_superseded` docstring claimed "at most one `git show`"; the reader runs once per station-branch merge naming the row's key. **Fix:** wording.
 - `[low]` `[defer]` `landing_was_refused` has no guard for a non-mapping item; `core/journal.py::resolve_land_findings_from_payload` already filters to dicts and the declared type holds. No change.
@@ -117,7 +115,7 @@ Verified 2026-09-27:
 - Live `marshal status --format json` from this branch: the doctor and marshal rows gain `dispatch_landing_superseded: true` (and `dispatch_story`); their `dispatch_landing_findings` are byte-identical to before; no other row changed.
 - Live `fleet-picture`: ATTENTION carries no landing line; the not-blocking list reads `doctor: landing refused (1 finding(s)) -- MRS-DISP-020 -- but 30.3 has since landed on main and reads done, not waiting on you` and the same for marshal 46.6.
 
-## Criteria from v6 epics.md (Story 56.1)
+## Criteria (Story 56.1)
 
 As a fleet operator reading ATTENTION,
 I want `marshal status` to mark a dispatch landing refusal whose story has since landed on `main`, and `fleet-picture` to list that refusal as not waiting on me,
@@ -145,6 +143,6 @@ lists both as landed since, with no `landing refused` line in ATTENTION
 whose ledger key is not `done` all still show `landing refused` in ATTENTION; a WARN-only landing finding carries no marker; the
 line names the dispatch run's own story, never an unrelated `current_story` (amended 2026-09-27, review 1)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-212` (FR-212). Restored: `MARSHL-REQ-212` from `archive-v6/epics.md` line 7234 (Story 56.1's `**FR/AD:**` line: `FR-212`).
+The entry covers `MARSHL-REQ-212` (FR-212).

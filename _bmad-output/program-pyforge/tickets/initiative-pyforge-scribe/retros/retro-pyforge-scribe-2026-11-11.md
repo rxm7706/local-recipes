@@ -30,7 +30,6 @@ adding product behaviour (operator ruling R4 of 2026-11-10).
 | 31.1 | The public contract, written down: verbs and flags, MCP tools, the flag key, environment variables, exit codes (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md`) | `tests/meta/test_public_contract.py` |
 | 31.2 | The Spec re-derived from its memlog: the nested schema, the compile surfaces, recency ties, SCRIBE-CAP-17 and SCRIBE-CAP-18 re-authored, one dated marker per capability | both self-validate passes logged under the `Story 31.2 re-derive` marker |
 | 32.1 | The `bmad:context` block refreshed headless from the rulings (per-PR approval b): A writes until the flip, B reads A at a pinned SHA, the seed is Dream plus memlog | `tests/meta/test_cutover_wording.py` |
-| 32.2 | The team-memory index held equal to the record files; 40 superseded receipts moved to `archive/.claude/memory/project/` | `tests/meta/test_team_memory_index.py` |
 | 32.3 | SCRIBE-CAP-35: no Spec is behind its memlog | `tests/meta/test_spec_not_behind_memlog.py` |
 | 33.1 | The suite split on `live_tree` and `postgres`; a server test fails, never skips; one walk-up root finder | `tests/meta/test_live_tree_split.py` |
 | 33.2 | The extras' floors equal the estate pins, the package floor is `>=3.14`, docstrings name the right staleness clock, the runbook routes guild tasks to `-e pyforge-guild` | `tests/meta/test_package_metadata_matches_estate.py` |
@@ -46,9 +45,7 @@ report and seven deferred-work rows. Story 31.4 closes scribe's part at the inte
 - **Guards caught each other in the same wave.** Story 33.1's split guard named Story 31.1's
   `test_public_contract.py` for resolving the repository root at import. That is the one property a copied package
   cannot survive. The fix was made at the gate, in 31.1's file.
-- **The rulings closed the open questions before the build.** The second addendum answered every scribe question
-  the plan had left open (the seed includes `archive/**/.memlog.md`; `--supersedes` stays library-only; SCRIBE-CAP-34
-  retires). No story had to stop and ask.
+- No story had to stop and ask.
 
 ## What went wrong, and why
 

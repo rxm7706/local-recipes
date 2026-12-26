@@ -32,5 +32,4 @@ Goal: FR-157..FR-163 (`spec-pyforge-core`): the five primitives written 3-20× a
 
 ## Notes
 
-- Converted from v6 `## Epic 14` (ledger key `epic-14`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): Epic 7, 19 wait on it in the initiative's `tickets.toml`, so the breakdown puts it before those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

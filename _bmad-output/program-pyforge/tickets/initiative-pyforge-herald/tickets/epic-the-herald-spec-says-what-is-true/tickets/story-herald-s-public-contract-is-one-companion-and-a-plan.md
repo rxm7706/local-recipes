@@ -9,7 +9,7 @@ difficulty: heavy
 story: '50.3'
 spec: pyforge-herald
 surface:
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md
   - src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py
 review_loop_iteration: 0
@@ -18,7 +18,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py
@@ -48,7 +47,7 @@ message) use the numbers from before the 2026-09-17 remint, so operator-facing t
 **Approach:** spec-pyforge-herald HERALD-CAP-62 (minted 2026-11-10; FR-14.1) is realized by one companion and one test. No
 CLI verb or generator is added.
 
-- **`contract.md`**, beside `SPEC.md`, is written by hand from the code. It has one table per kind:
+- **`contract.md`**, beside the initiative ticket, is written by hand from the code. It has one table per kind:
   - CLI verb paths with their flags, and a CAP column naming the capability each verb realizes. The verb table is
     where `deck qa` (HERALD-CAP-26..HERALD-CAP-28), `scheduler run` (HERALD-CAP-39), `deck pptx-spec` and `deck pptx-fill` (HERALD-CAP-41),
     `deck pptx-native` (HERALD-CAP-57) and the MCP face (`spec-pyforge-unifying-strategy:UNIFY-CAP-20`, steward Epic 119) get
@@ -101,7 +100,7 @@ Type / Effort / Deps: feature (`flag-exempt: detector-or-gate`) / L / S-52.1.
 **Never:**
 - Never write a generator or a CLI verb that emits the contract.
 - Never change `cli.py` behaviour; only citation and help text move.
-- Never write `SPEC.md`, `.memlog.md` or the PRD. The mint wrote HERALD-CAP-62 and FR-14.1, and Story 50.2 adds
+- Never write the initiative ticket, `.memlog.md` or the PRD. The mint wrote HERALD-CAP-62 and FR-14.1, and Story 50.2 adds
   `contract.md` to `companions:` and writes herald's reconcile line. The co-governor spec-pyforge-core takes its line
   from its own closer (marshal:S-117.8).
 
@@ -175,13 +174,13 @@ Each verdict is read from the exit code, never through a pipe.
 ## Planned deferral (written at build)
 
 The row below is not in the deferred-work ledger yet. Story 50.2 writes it to
-`planning-artifacts/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
 because `deferred-work-check` refuses a frontmatter deferral with no tracked twin. Station deferred-work rows are
 written at build, never at mint.
 
 - **`DW-herald-50-3-2`** (low, open; location `docs/how-to/presentation-deck.md`): docs/how-to/presentation-deck.md documents 8 of herald's 12 deck verbs. The four missing verbs are listed in contract.md once this story lands. Fix: add them to the how-to, with a reconcile line on spec-pyforge-doctor, which governs docs/how-to/**.
 
-## Criteria from v6 epics.md (Story 50.3)
+## Criteria (Story 50.3)
 
 As a second root rebuilding herald from its Spec,
 I want every CLI verb and flag, MCP tool, flag key, environment variable, error class and exit code herald exposes listed in one companion that a test keeps equal to the code,
@@ -189,14 +188,13 @@ So that the surface a caller touches is part of the contract, and a drift in eit
 
 **Type:** feature • **Effort:** L • **Deps:** S-52.1 • **FR/AD:** FR-14.1 ← HERALD-CAP-62 (spec-pyforge-herald, minted 2026-11-10); no AD added (the spine records why); the MCP face's row names spec-pyforge-unifying-strategy:UNIFY-CAP-20 (steward Epic 119); `cli.py`'s 22 capability citations re-keyed under CHAIN-STANDARD § 6 • Dream 2026-11-10 (cutover readiness)
 **Flag:** `flag-exempt: detector-or-gate` (a companion and the test that judges it; a gated gate reports a silent green); the `cli.py` edit is citation and help text, no behaviour
-**Surface:** `planning-artifacts/specs/spec-pyforge-herald/contract.md` (new, written by hand from the code: one table per kind, a CAP column on the verb table); `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py` (new, `pytestmark = pytest.mark.live_tree`); `src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py` (its 22 capability citations re-keyed to the folded Spec's ids; the deck group's help lists its verbs from the parser; nothing else in the module changes)
-**Spec:** `planning-artifacts/specs/spec-50-3-herald-s-public-contract-is-one-companion-and-a-meta-test-holds-the-code-to-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md` (new, written by hand from the code: one table per kind, a CAP column on the verb table); `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py` (new, `pytestmark = pytest.mark.live_tree`); `src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py` (its 22 capability citations re-keyed to the folded Spec's ids; the deck group's help lists its verbs from the parser; nothing else in the module changes)
 **Given** on 2026-11-10 herald exposes 5 top-level commands, 12 deck verbs, 30 `add_parser` and 82 `add_argument` calls, two MCP tools (`start_notice`, `get_notice`), five `*_FLAG` constants, three documented keys in `docs-site/src/lib/flags.ts` and exit codes 0 to 4, and the Spec names none of them
 **When** `contract.md` lists them and `test_public_contract.py` compares it with the parser, `mcp_asgi.py`, the flag constants, the flag readers of `flags.ts` (an exported function whose doc comment opens with a backticked `pyforge\.[a-z_]+\.[a-z_]+` key; the generic helper `envFlagOn` exempt by name), the environment reads in every form the tree uses (in the package: a literal read through `os.environ.get`, `os.environ[…]` or `os.getenv`, and every `*_ENV` or `*_ENV_VAR` string constant however it is read; under docs-site: `process.env.X`, `process.env[CONST]` resolved through its constant, `env.X` on an injected env record, and the string argument of `envFlagOn(…)`; `import.meta.env` is not scanned) and `pyforge.herald.errors`
 **Then** the test exits 0 on the tree, and its planted cases (at least 10) fail naming an extra verb, option, MCP tool, `*_FLAG` constant, exported `flags.ts` function other than `envFlagOn` with no documented key, environment variable read as `process.env.X`, environment variable read as `env.X`, or error class, a contract row the code lacks, and a source that imports `pyforge.core.cutover_root` against a contract with no `roots.this` row
 **And** every capability citation in `cli.py` names a capability its verb's contract row names, no pre-fold number pair remains, and `pyforge-herald-test`, `lint-types` and `pyforge-herald-coverage-gate` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-50` (FR-14.1). Restored on the evidence of `archive-v6/epics.md` line 2392, the archived Story's `**FR/AD:**` field, which reads: FR-14.1 ← CAP-62 (spec-pyforge-herald, minted 2026-11-10); no AD added (the spine records why); the MCP face's row names spec-pyforge-unifying-strategy:CAP-20 (steward Epic 119); `cli.py`'s 22 capability citations re-keyed under ...
+The entry covers `HERALD-REQ-50` (FR-14.1).

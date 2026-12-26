@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-1-the-flag-rule-has-a-closed-exemption-list-a-rule-date-baseline-and-one-block-shape"
+ledger_key = "34-1-the-flag-rule-has-a-closed-exemption-list-a-rule-date-baseline-and-one-block-shape"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["34.1"]
 hitl = false
 risk = "low"
-v6_key = "34-2-the-flag-gate-ships-in-scripts-outside-every-station-and-runs-in-detectors-ci"
+ledger_key = "34-2-the-flag-gate-ships-in-scripts-outside-every-station-and-runs-in-detectors-ci"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-3-the-flag-gate-reads-the-tree-metadata-per-environment-defaults-and-the-90-day-clock"
+ledger_key = "34-3-the-flag-gate-reads-the-tree-metadata-per-environment-defaults-and-the-90-day-clock"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-4-each-station-has-a-checked-in-flag-inventory-of-its-runtime-capabilities"
+ledger_key = "34-4-each-station-has-a-checked-in-flag-inventory-of-its-runtime-capabilities"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-5-the-flag-gate-reds-a-landed-flagged-story-whose-test-does-not-run-both-states"
+ledger_key = "34-5-the-flag-gate-reds-a-landed-flagged-story-whose-test-does-not-run-both-states"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-6-a-flag-key-shared-by-several-done-stories-is-judged-against-the-latest-one"
+ledger_key = "34-6-a-flag-key-shared-by-several-done-stories-is-judged-against-the-latest-one"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-7-a-retired-flag-leaves-the-tree-only-by-its-owner-and-never-while-read"
+ledger_key = "34-7-a-retired-flag-leaves-the-tree-only-by-its-owner-and-never-while-read"

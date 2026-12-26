@@ -137,7 +137,7 @@ defer the live publish"** over authorizing a real, irreversible publish of `pyfo
   stronger existing assertion):
   - `[low]` `[reject]` the spec's Design Notes runbook (the operator's path to completing SM-1 for
     real) lives only in the gitignored `implementation-artifacts/` tree, not yet promoted to tracked
-    `planning-artifacts/specs/`. Matches this repo's own established convention that story-spec
+    `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/`. Matches this repo's own established convention that story-spec
     promotion happens AFTER merge, not during dev -- not a defect in this diff.
   - `[low]` `[reject]` the final `dist/` glob checks alone don't prove *this* invocation built
     anything (a stale artifact from an earlier run could satisfy them). Verified: the stronger
@@ -213,9 +213,9 @@ regressions), both re-run independently after the patch pass.
 **Residual risk:** SM-1's literal "Mason ships Mason" outcome (real PyPI publish) is NOT achieved by
 this run -- explicit, disclosed, operator-approved scope boundary. The operator runbook to complete
 it for real lives in this spec's own Design Notes section and needs promotion to tracked
-`planning-artifacts/specs/` after merge, per this repo's standing convention.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` after merge, per this repo's standing convention.
 
-## Criteria from v6 epics.md (Story 3.8)
+## Criteria (Story 3.8)
 
 As the **product owner**,
 I want **Mason to publish its own release**,
@@ -240,6 +240,6 @@ So that **the dual-ship claim is proven rather than asserted**.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-24` (FR-24).

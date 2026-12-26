@@ -40,4 +40,3 @@ Minted 2026-09-27 (late) from the station Dream's entry of the same name: marsha
 
 ## Notes
 
-- Converted from v6 `## Epic 31` (ledger key `epic-31`: done).

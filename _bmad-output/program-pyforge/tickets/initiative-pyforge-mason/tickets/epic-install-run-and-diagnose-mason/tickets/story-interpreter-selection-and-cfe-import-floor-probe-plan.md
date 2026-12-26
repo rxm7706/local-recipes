@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -274,7 +273,7 @@ Status: done
   `ImportFloorResult`, by spec design -- Story 2.1 or whichever story first wires a CFE-dependent
   command may want to reconsider this if a distinct user-facing message for each becomes valuable).
 
-## Criteria from v6 epics.md (Story 1.6)
+## Criteria (Story 1.6)
 
 As a **user running Mason from a lean environment**,
 I want **Mason to detect that its interpreter cannot run the CFE scripts**,
@@ -299,6 +298,6 @@ are each checked for importability under that interpreter
 
 *Effort: S. Realizes FR-3, D-7; AD-5.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-3` (FR-3).

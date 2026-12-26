@@ -122,7 +122,7 @@ Status: done
 
 **Governed paths reconciled (memlog).** `src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/catalog/registry/reviews/.gitkeep`, `src/shared/packages/pyforge-steward/catalog/registry/reviews/review-record.example.yaml`, `src/shared/packages/pyforge-steward/catalog/registry/estate.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-estate-bmad-catalog/tickets/story-publish-uses-tools-we-wield-steward-records-the-plan.md`; co-governor `spec-pyforge-core` memlog for `catalog.py` and `cli.py`.
 
-## Criteria from v6 epics.md (Story 60.2)
+## Criteria (Story 60.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-60.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-118
 **Surface:** Builder / module-template / SKF publish path; the estate catalog

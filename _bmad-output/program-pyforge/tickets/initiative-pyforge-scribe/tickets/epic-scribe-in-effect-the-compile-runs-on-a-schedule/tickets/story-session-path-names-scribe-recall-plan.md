@@ -37,13 +37,13 @@ Durable session instruction: `scribe recall` for decisions; default omits `code:
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `8-6-session-path-names-scribe-recall: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.6)
+## Criteria (Story 8.6)
 
 **Type:** docs • **Effort:** XS • **Deps:** S-8.5 • **FR/AD:** `spec-scribe-knowledge-layers` CAP-5
 **Surface:** `AGENTS.md` (outside `bmad:context`)
 **Given** any coding agent reading `AGENTS.md` **When** it needs a team decision or contract fact **Then** it is instructed to run `scribe recall` (default omits `code:`)
 **And** graphify AST and Marshal `codegraph` are named as different products, not the default recall bag
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-15`. Restored on the evidence of `archive-v6/epics.md` line 541, the archived Story's `**FR/AD:**` field: `spec-scribe-knowledge-layers` CAP-5. `docs/foundry/capability-id-map.yaml` lists that capability under `SCRIBE-CAP-15` (`cited_as`).
+The entry covers `SCRIBE-CAP-15`.

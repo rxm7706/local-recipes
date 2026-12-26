@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-dispatch-applies-ruff-format-to-a-story-s-files-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-dispatch-applies-ruff-s-safe-fixes-before-it-ver-plan.md
@@ -197,7 +196,7 @@ Type / Effort / Deps: fix / M / —.
   verification, under which Stories 83.9 and 83.15 run their pre-verify step (as Story 91.1 cites it). 83.9 promised
   to reformat "only the files the story changed (each package's own ruff configuration)"; a story's platform and
   portal files are files the story changed. This story fixes that shipped behaviour, so it mints no CAP and changes no
-  `SPEC.md`.
+  the initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag. A flag would keep the refusals reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-11 (pre-verify ruff covers the platform and
   the portal packages). The operator's ask, verbatim: "Do this task here: Extend marshal pre-verify ruff to platform
@@ -472,7 +471,7 @@ Verification:
 
 Residual: Scoped `spec-surface` baseline stamps for co-governors remain for the PR author (`--write-baseline --spec …` after memlog); this run did not stamp per dispatch guard.
 
-## Criteria from v6 epics.md (Story 95.1)
+## Criteria (Story 95.1)
 
 As the operator whose steward 91.1 run failed on an import order `ruff check --fix` would have sorted, because pre-verify never touches a story's platform files,
 I want dispatch's pre-verify pass to fix and format every story file under the ruff table of the tree it lives in: a `pyforge-*` package, a `django-*` portal package or `src/platform`,
@@ -481,7 +480,6 @@ So that a story is refused only on findings a machine cannot fix safely.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-161 (← spec-marshal-single-story-dispatch CAP-3; Story 22.3's verification, under which Stories 83.9 and 83.15 run their pre-verify step); AD-4, AD-8 • Dream 2026-10-11 (pre-verify ruff covers the platform and the portal packages) • operator ask 2026-10-11 "Do this task here: Extend marshal pre-verify ruff to platform and portals"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_ruff_format.py` (`DispatchRuffFormatResult` :24-:29, `story_scoped_pyforge_py_paths` :32 kept as is, `_group_by_package` :49, `_package_relative_paths` :57, `apply_dispatch_ruff_format_before_verify` :63-:118), `dispatch_supervisor/__main__.py` (`_run_and_journal_ruff_format` :2335-:2389); a new test module `tests/unit/test_dispatch_ruff_format_trees.py`, and 83.15's real-ruff precondition in `tests/unit/test_dispatch_ruff_format.py` (:154-:155), with a shared helper (`tests/unit/conftest.py` or a function both modules use); `pixi.toml` (`[feature.pyforge-marshal.dependencies]` only), `pixi.lock` (`pixi lock`), `environment.yaml` (regenerated); `scripts/.spec-surface-baseline.json` and the memlogs of every Spec that governs those three files (`pyforge-doctor/spec-pixi-candidate-currency`, `pyforge-herald/spec-deck-family-currency`, `spec-deck-family-lockstep`, `spec-pyforge-pages`, `pyforge-marshal/spec-pyforge-core`, `spec-pyforge-marshal`, `pyforge-steward/spec-pyforge-unifying-strategy`)
-**Spec:** `planning-artifacts/specs/spec-95-1-dispatch-applies-ruff-to-a-story-s-files-under-each-tree-s-own-config.md`
 **Given** `3c85a29a64`, where `story_scoped_pyforge_py_paths` keeps only `.py` paths under `src/shared/packages/pyforge-<x>`, and each package runs `ruff check --fix` and `ruff format` from its own directory. Steward 91.1's run `pyforge-steward-20261011T235216324Z-30fdeec5` was refused at 00:29:48Z (UTC, 2026-10-12) under `MRS-GATE-015` (`platform-ci-local -- --test`) on one I001 in `src/platform/tests/test_stations_index.py`, which the safe pass under the platform table clears, and its verify-fix turn was killed after 900 s (`MRS-DISP-059`). Herald 37.1's run journaled a pass for one `pyforge-herald` file and none for its platform test, and was refused on E501, RET504 and PLC0415, none of which has a safe fix. No `django-*` package declares a ruff table; steward Story 93.1 adds them at `py312`
 **When** dispatch's pre-verify pass runs before a verification or before a fix turn's reconcile
 **Then** it takes the story's changed `.py` files that exist in the worktree, leaving out the CFE surface, and groups them by the nearest parent directory below the worktree root whose `pyproject.toml` has a `[tool.ruff]` table. It runs `ruff check --fix` and then `ruff format` once per group, from that directory, with today's tokens plus `--force-exclude` when the table declares `exclude` or `extend-exclude`. A file with no such parent, and every file outside the change set, is untouched. A group whose ruff cannot run, or exits outside its success codes, is recorded as failed and never stops the others. The `dispatch-ruff-format` pair is journaled when a file changed or a group failed, and its payload adds `groups` (root, files, changed, ok, and the failed step and exit code). The `pyforge-marshal` feature declares `ruff = ">=0.16.9"`, the floor the other three ruff sites declare; `pixi.lock` is regenerated with `pixi lock`, and `environment.yaml` from the build export's stdout (expected unchanged). The real-ruff tests take ruff from the running interpreter's environment and fail, never skip, when it is absent (operator ruling 2026-10-11 "Fold into 95.1 (Recommended)")

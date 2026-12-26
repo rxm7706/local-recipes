@@ -19,7 +19,7 @@ silently), which steward Story 105.1 named as residual risk. A herald-only diff 
 `pr-preflight` but not `docs-site-install`, and CI's herald job never installs docs-site, so the 25 tests behind
 `needs_astro` skipped on every fresh worktree and every runner, and HERALD-CAP-61's "`pyforge-herald-test` is green" held
 nothing about the built site. **HARD boundaries:**
-- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no `SPEC.md` change.
+- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no initiative ticket change.
 - A task-graph change: `pixi.lock` and `environment.yaml` do not change; no package joins an environment.
 - `pyforge-herald-test`, `pyforge-station-tests` and the SBOM laptop gate stay free of the `site` environment and npm
   (fnd:CUTOVR-CAP-13; the operator's ruling on the independent review, 2026-10-16).
@@ -44,4 +44,3 @@ Minted and fixed 2026-10-16 from the station Dream's Realization log entry of th
 
 ## Notes
 
-- Converted from v6 `## Epic 45` (ledger key `epic-45`: done).

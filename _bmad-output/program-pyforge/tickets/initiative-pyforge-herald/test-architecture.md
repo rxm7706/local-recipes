@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: 7f806fb9a01dce2d
-story_count: 219
+source_fingerprint: 487a0468eb4a2ec1
+story_count: 214
 test_file_count: 108
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-herald`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 219
-- **Epics parsed:** 76
+- **Stories parsed:** 214
+- **Epics parsed:** 72
 - **Test files inventoried:** 108 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7f806fb9a01dce2d`
+- **Source fingerprint:** `487a0468eb4a2ec1`
 
 ## Risk Assessment
 
@@ -62,9 +62,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 29: Each current export is also kept in object storage (spec-pyforge-herald HERALD-CAP-54)
 - Epic 30: A deck is readable in the browser from its HTML twin (spec-pyforge-herald HERALD-CAP-55)
 - Epic 32: A deck exports as a native, editable .pptx through pptxgenjs-plus (spec-pyforge-herald HERALD-CAP-57)
-- Epic 33: The genesis deck counts archived Dreams where they now live (spec-one-chain-per-station CHNSTN-CAP-11)
 - Epic 34: Herald cites the deck how-to, not the retiring intake stub (spec-one-chain-per-station CHNSTN-CAP-11)
-- Epic 36: The CI live demo retires to the archive once a ship records itself locally
 - Epic 37: The host's Django pages load without herald installed
 - Epic 38: django-herald passes the lint gate
 - Epic 39: The dossier shows which CI surfaces are not live (spec-pyforge-herald HERALD-CAP-59)
@@ -72,8 +70,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 42: The Pages site shows the fleet and the guild, and builds for any host without a flag (spec-pyforge-herald HERALD-CAP-60)
 - Epic 46: The herald PRD's FR arrows name the capabilities the Spec carries
 - Epic 47: The herald Spec's capability text is whole again (spec-one-chain-per-station CHNSTN-CAP-5 amended, CAP-3)
-- Epic 48: The archived herald Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
-- Epic 49: The absorbed herald Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 52: Herald's suite and package stand as an oracle a second root can run (relay of spec-pyforge-steward:STEWRD-CAP-175; no herald CAP)
 - Epic 51: The dossier's figures are counted and its cutover claims are bound to the ledgers (spec-pyforge-herald HERALD-CAP-46; spec-python-foundry-cutover:CUTOVR-CAP-14)
 - Epic 53: The Pages site reads as one product (spec-pyforge-herald HERALD-CAP-63)
@@ -95,6 +91,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 72: Herald's test builds stop repeating a build they already made (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 73: Herald's tests stop recompiling what node loads (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 75: Herald's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 76: The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
 
 ### Low-risk epics
 
@@ -112,7 +109,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 61: Herald's test builds keep the docs pages they already rendered (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 67: Herald's outputs state the present and stay current (spec-pyforge-herald HERALD-CAP-65, HERALD-CAP-66; HERALD-CAP-1, HERALD-CAP-8, HERALD-CAP-9, HERALD-CAP-14, HERALD-CAP-15, HERALD-CAP-20..HERALD-CAP-23, HERALD-CAP-30, HERALD-CAP-32, HERALD-CAP-33, HERALD-CAP-35, HERALD-CAP-36, HERALD-CAP-51, HERALD-CAP-55 amended; CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48, CAP-50 retired)
 - Epic 74: Herald's pages, facts and checks read the ticket tree (spec-pyforge-herald HERALD-CAP-15, HERALD-CAP-46, HERALD-CAP-60, HERALD-CAP-62, HERALD-CAP-65 and HERALD-CAP-66 amended; CAP-64 realized)
-- Epic 76: The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
 
 ## Test Inventory
 
@@ -142,6 +138,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/meta/test_node_compile_cache.py` | meta | 73.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py` | meta | 51.1, 52.1, 59.1, 60.1, 62.1, 72.1, 74.2 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_pages_artifact.py` | meta | 52.1 |
+| `src/shared/packages/pyforge-herald/tests/meta/test_pages_name_the_real_skill_tree.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_pages_site_url.py` | meta | 52.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_portal_deck_status.py` | meta | 52.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_portal_herald_guard.py` | meta | 52.1 |
@@ -158,7 +155,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py` | meta | 52.1, 74.5, 74.7, 75.3 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_slides_generator_routing.py` | meta | 52.1, 74.5 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_twins_zero_origin.py` | meta | 52.1 |
-| `src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py` | meta | 74.6 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_auth.py` | unit | 56.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_ci_surfaces_import_boundary.py` | unit | 52.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_ci_surfaces_steward_schema_contract.py` | unit | 52.1 |
@@ -220,7 +216,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_status_pages_flag_states.py` | unit | 52.1, 74.2 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_story_19_4_warden_deck.py` | unit | 19.4, 52.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_sync_all.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_tests_name_no_retired_path.py` | unit | 74.5 |
+| `src/shared/packages/pyforge-herald/tests/unit/test_tests_name_no_harness_skill_path.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_twins.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_verify_claims_emit.py` | unit | 51.1, 52.1, 74.2 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_webhook.py` | unit | 54.1 |
@@ -356,11 +352,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.1 | A deck exports as a native, editable pptx through pptxgenjs-plus | none observed |
 | 32.2 | The native pptx export carries every speaker note and every text block | none observed |
 | 32.3 | The native pptx export takes its fonts, colours and spacing from the design t... | none observed |
-| 33.1 | deck-facts counts Dreams under the archive too | none observed |
 | 34.1 | Herald cites the deck how-to, not the intake stub | none observed |
 | 35.1 | The deck transport, sync-all, deck tooling and docs site close their open def... | none observed |
 | 35.2 | The docs-site checks and the sync-proof row close on real evidence | none observed |
-| 36.1 | The CI live-demo workflow moves to the archive and its readers follow | none observed |
 | 37.1 | The herald portal loads without herald and says why | none observed |
 | 38.1 | django-herald is lint-clean and leaves the not-yet-clean list | none observed |
 | 39.1 | The dossier tile shows every CI surface that is not live | none observed |
@@ -381,8 +375,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 45.1 | Herald's built-site tests install docs-site first, in preflight and CI | none observed |
 | 46.1 | Every herald PRD FR arrow names the Spec capability that realizes it | none observed |
 | 47.1 | The herald Spec's fold-cut capability text is restored | none observed |
-| 48.1 | Herald's ten archived Dreams leave the live tree, and deck-facts reads a deck... | none observed |
-| 49.1 | Herald's absorbed Spec folders move to the archive home | none observed |
 | 50.1 | Every herald capability's marker and text say what is true | none observed |
 | 50.2 | The herald Spec has its Constraints, Non-goals and Assumptions again, and the... | none observed |
 | 50.3 | Herald's public contract is one companion, and a meta-test holds the code to it | `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py` |
@@ -408,7 +400,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 65.1 | Herald's glossary names M3, the design twin, the dev overlay and the token st... | none observed |
 | 66.1 | Herald's skill citations are checked at their lines | none observed |
 | 67.1 | The Design-only files herald keeps land in the repository | none observed |
-| 67.2 | Five decks retire to archive/presentations/ | none observed |
 | 67.3 | The Design bridge retires with every consumer | none observed |
 | 67.4 | A currency check judges each deck's structural drift from a clean clone | none observed |
 | 67.5 | The refresh run re-derives every deck from hashed inputs after a hand merge | none observed |
@@ -439,13 +430,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 74.2 | the dossier's figures and the fleet board count the ticket tree's statuses | `src/shared/packages/pyforge-herald/tests/meta/test_dossier_cutover_claims.py`, `src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py`, `src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py`, `src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py`, `src/shared/packages/pyforge-herald/tests/unit/test_status_pages_flag_states.py`, `src/shared/packages/pyforge-herald/tests/unit/test_verify_claims_emit.py` |
 | 74.3 | deck facts are derived from the ticket tree | `src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py` |
 | 74.4 | the currency check judges decks against the ticket tree | `src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py` |
-| 74.5 | herald's contract test, docs sources, skill and persona follow the store and ... | `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py`, `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py`, `src/shared/packages/pyforge-herald/tests/meta/test_release_comms_routing.py`, `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py`, `src/shared/packages/pyforge-herald/tests/meta/test_slides_generator_routing.py`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py`, `src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py`, `src/shared/packages/pyforge-herald/tests/unit/test_tests_name_no_retired_path.py` |
-| 74.6 | the dossier, the decks and herald's docs pages state the v7 present | `src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py` |
+| 74.5 | herald's contract test, docs sources, skill and persona follow the store and ... | `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py`, `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py`, `src/shared/packages/pyforge-herald/tests/meta/test_release_comms_routing.py`, `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py`, `src/shared/packages/pyforge-herald/tests/meta/test_slides_generator_routing.py`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py`, `src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py` |
+| 74.6 | the dossier, the decks and herald's docs pages state the v7 present | none observed |
 | 74.7 | Herald's compiled skill passes skill-check: its body fits 500 lines and the d... | `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py` |
 | 75.1 | the requirement lines of herald's initiative pass spec_lint.py | none observed |
 | 75.2 | herald's plans and entries pass tickets.py trace | none observed |
 | 75.3 | herald's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py`, `src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py`, `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py` |
-| 76.1 | the facts ledger counts the django-kedro unit's own lines and epics | none observed |
+| 76.1 | the facts ledger counts the pyforge-pipeline-workbench unit's own lines and e... | none observed |
 | 76.2 | a deck tells what the product is and that nothing of it is built yet | none observed |
 | 76.3 | a poster carries the product's whole subject, and a slide deck is derived fro... | none observed |
 | 76.4 | an executive summary and the export set carry the product's own figures | none observed |

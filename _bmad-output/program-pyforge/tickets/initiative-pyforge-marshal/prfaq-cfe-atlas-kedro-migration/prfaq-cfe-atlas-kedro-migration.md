@@ -7,9 +7,6 @@ stage: 5
 mode: "headless kill-test (existing spec v5.4 under attack; null alternative armed)"
 inputs:
   - docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.4)
-  - _bmad-output/projects/local-recipes/planning-artifacts/research/domain-cf-atlas-domain-triad-research-2026-07-16.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/research/technical-agentic-sdlc-kedro-migration-execution-research-2026-07-16.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/research/corpus-gap-analysis-research-2026-07-16.md
   - docs/specs/cfe-shipped-releases.md (legacy engineering-contract evidence)
 type: prfaq
 ---
@@ -18,7 +15,7 @@ type: prfaq
 
 ## For the operator and the AI agents who maintain 29,000-feedstock intelligence: every dataset has a declared lineage, every question has a queryable answer, and the pipeline that produces both can be safely modified by an unattended agent.
 
-**Local factory, Q3 2027** — The cf_atlas intelligence layer today completed its migration from a 10,000-line hand-rolled orchestrator to a Kedro/Dagster/DuckDB pipeline with a semantic layer and an agent-facing dashboard. The system that tracks staleness, vulnerabilities, maintainership, and release readiness across the conda-forge ecosystem is no longer a procedural monolith only its author could safely change — it is a graph of small, contract-guarded nodes that BMAD agents extend, verify, and operate through the same machinery they use to write it.
+**Local factory, Q3 2027** — The conda_forge_atlas intelligence layer today completed its migration from a 10,000-line hand-rolled orchestrator to a Kedro/Dagster/DuckDB pipeline with a semantic layer and an agent-facing dashboard. The system that tracks staleness, vulnerabilities, maintainership, and release readiness across the conda-forge ecosystem is no longer a procedural monolith only its author could safely change — it is a graph of small, contract-guarded nodes that BMAD agents extend, verify, and operate through the same machinery they use to write it.
 
 Before the migration, the operator lived with three chronic taxes. Adding any new intelligence phase meant hand-wiring a registry, re-implementing checkpointing, TTLs, and backoff, and hoping nothing silently broke — one phase (per-version download history) ran for months as an unregistered side-effect, invisible to every operational flag. When a 3–4 hour rebuild misbehaved, the only observability was stdout — a hard-coded 1800-second cap silently dropped three phases on cold runs for weeks before anyone noticed. And every question the data could answer required either one of 28 fixed CLIs or hand-written SQL against an undocumented schema — agents asking anything novel got nothing.
 

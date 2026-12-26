@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-42", "DOCTOR-CAP-43"]
 after = ["38.5"]
 hitl = false
 risk = "low"
-v6_key = "39-1-pr-preflight-runs-the-detector-aggregate-tests-where-doctor-s-run-deps-are-installed"
+ledger_key = "39-1-pr-preflight-runs-the-detector-aggregate-tests-where-doctor-s-run-deps-are-installed"

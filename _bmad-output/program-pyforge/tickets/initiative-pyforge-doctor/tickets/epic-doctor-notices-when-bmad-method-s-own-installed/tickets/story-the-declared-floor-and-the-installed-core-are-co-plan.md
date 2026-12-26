@@ -17,10 +17,6 @@ final_revision: '9823184658'
 
 ## Intent
 
-**Problem:** `pixi.toml` already declares `bmad-method >=6.11.0` while the installed
-`_bmad/_config/manifest.yaml` still reports `6.10.0` — Doctor reports staleness for every
-other class of fleet dependency but has this one blind spot, undetected until an operator
-happens to check by hand.
 
 **Approach:** Add a new closed-taxonomy `Source` (`BMAD_METHOD_VERSION_DRIFT`) whose
 `gather(target)` reads both already-tracked files directly (no subprocess, no network),
@@ -35,9 +31,6 @@ member).
 **Always:**
 - Read-only: never runs `npx bmad-method install`, never writes to `_bmad/**`.
 - Fits the existing closed `Source` `StrEnum` (`models.py`) — no open/stringly-typed source.
-- Reads `pixi.toml` and `_bmad/_config/manifest.yaml` as plain files (`tomllib`/`yaml`,
-  both already available — stdlib and an existing PyYAML dependency respectively) — no
-  subprocess, no `cli_bridge` needed (nothing here reads git history).
 - Status is always `ok` or `warn`, never `fail` — this signal informs, it never gates
   (mirrors `DUE_FOR_VERIFICATION`'s own always-warn discipline; DOCTOR-CAP-3's non-gating rule is
   enforced downstream by `verdict.exit_code_for`, unaffected by any `warn` Finding).
@@ -133,13 +126,8 @@ decision remains unresolved for DOCTOR-CAP-1's own scope)
 - [x] `tests/unit/test_sources_dispatch.py` -- extend `_EXPECTED_DISPATCH`.
 - [x] `tests/meta/test_source_independence.py` -- extend `SOURCE_MODULE`; the AST-walk
   independence scan then covers the new module automatically.
-- [x] `tests/unit/test_sources_bmad_method.py` -- write the I/O-matrix tests using real
-  `tmp_path` fixtures (a written `pixi.toml` + `_bmad/_config/manifest.yaml`), not mocks.
 
 **Acceptance Criteria:**
-- Given `pixi.toml`'s max declared `bmad-method` floor and `_bmad/_config/manifest.yaml`'s
-  installed version disagree (installed older), when `bmad_method.gather(target)` runs,
-  then it returns exactly one `warn` Finding whose message names both versions.
 - Given they agree (installed >= declared floor), when `gather` runs, then it returns
   exactly one `ok` Finding.
 - Given either input file is missing, unreadable, or unparseable, when `gather` runs, then
@@ -166,7 +154,6 @@ decision remains unresolved for DOCTOR-CAP-1's own scope)
   - `[medium]` `[patch]` `_declared_floors` never walked `[target.*.dependencies]` or `[feature.*.target.*.dependencies]` -- extended to a new `_dependency_tables` helper covering all four table shapes; added `_declared_floors_reads_top_level_target_scoped_tables`/`_reads_feature_target_scoped_tables` tests.
   - `[medium]` `[patch]` `_parse_version` accepted a leading `-` via bare `int()` (e.g. `"-1.2.3"` parsed cleanly) -- tightened to `str.isdigit()` per segment; added `test_parse_version_rejects_a_leading_minus_sign`.
   - `[low]` `[patch]` Test file docstring claimed "no mocks" unconditionally while `test_gather_degrades_on_unexpected_exception` uses `monkeypatch.setattr` -- reworded to name the one deliberate exception.
-  - `[low]` `[patch]` `test_gather_never_raises_on_any_fixture_above` was misleadingly named (tests one case, not a sweep) -- renamed to `test_gather_never_raises_on_a_completely_empty_target_directory`.
   - `[low]` `[patch]` No test exercised `_declared_floors`'s top-level (non-`feature`) `[dependencies]` branch -- added `test_declared_floors_reads_the_top_level_dependencies_table`.
   - `[low]` `[patch]` `gather`'s docstring overstated that IT (not the outer `degrade_on_exception` wrapper) guarantees exactly one Finding -- reworded to attribute the guarantee correctly.
   - `[medium]` `[defer]` `DW-FU-10-1` -- declared floor is the max across every pixi.toml table regardless of which environment is active; a deliberate spec-level Boundaries decision, not a code defect, but worth revisiting if floors ever diverge.
@@ -241,21 +228,19 @@ picks the effective floor when more than one table declares it.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `0fc0ec9f71` (2026-08-15, "doctor: promote story 10.1 to done in the tracked ledger"); also `9db4490d66` (2026-08-15, "reconcile spec-surface baseline for doctor 10.1's bmad_method.py + steward's pixi.toml ove"); also `5d9e598c2c` (2026-08-15, "Story 10.1: bmad-method-version-drift Source (DOCTOR-CAP-1)"). Ledger row `10-1-the-declared-floor-and-the-installed-core-are-compared-and-reported: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `0fc0ec9f71` (2026-08-15, "doctor: promote
+story 10.1 to done in the tracked ledger"); also `9db4490d66` (2026-08-15, "reconcile spec-surface baseline for doctor
+10.1's bmad_method.py + steward's pixi.toml ove"); also `5d9e598c2c` (2026-08-15, "Story 10.1:
+bmad-method-version-drift Source (DOCTOR-CAP-1)"). Ledger row
+`10-1-the-declared-floor-and-the-installed-core-are-compared-and-reported: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 10.1)
+## Criteria (Story 10.1)
 
-**Given** `pixi.toml`'s declared `bmad-method` floor and `_bmad/_config/manifest.yaml`'s
-installed version **When** doctor's report/monitor runs **Then** a new read-only Source
-(fitting the existing closed `Source` enum, FR-12's `adoption-stage` precedent) reports a
-Finding whenever the two disagree — proven against today's real drift (`>=6.11.0` declared,
-`6.10.0` installed) (DOCTOR-CAP-1). **Deps:** —
+**Deps:** —

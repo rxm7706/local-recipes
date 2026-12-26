@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "47-1-a-bmad-loop-dev-pass-automatically-receives-relevant-scribe-feedback-before-it-starts"
+ledger_key = "47-1-a-bmad-loop-dev-pass-automatically-receives-relevant-scribe-feedback-before-it-starts"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["47.1"]
 hitl = false
 risk = "low"
-v6_key = "47-2-a-bmad-loop-review-pass-sees-the-same-scoped-feedback-the-dev-pass-saw"
+ledger_key = "47-2-a-bmad-loop-review-pass-sees-the-same-scoped-feedback-the-dev-pass-saw"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["47.1"]
 hitl = false
 risk = "low"
-v6_key = "47-3-the-recall-injection-layer-composes-with-the-existing-context-pipeline"
+ledger_key = "47-3-the-recall-injection-layer-composes-with-the-existing-context-pipeline"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = ["47.1"]
 hitl = false
 risk = "low"
-v6_key = "47-4-a-genuine-recall-miss-injects-nothing-never-a-fabricated-confidence-claim"
+ledger_key = "47-4-a-genuine-recall-miss-injects-nothing-never-a-fabricated-confidence-claim"

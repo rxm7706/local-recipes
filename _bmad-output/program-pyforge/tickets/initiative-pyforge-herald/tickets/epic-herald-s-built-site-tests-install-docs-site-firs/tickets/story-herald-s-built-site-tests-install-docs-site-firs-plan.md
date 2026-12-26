@@ -10,12 +10,10 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-never-runs-two-docs-site-lanes-at/tickets/story-the-preflight-never-runs-two-docs-site-lanes-at-plan.md
   - pixi.toml
   - .github/workflows/pyforge-station-tests.yml
-  - .github/workflows/coverage-gates.yml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - src/shared/packages/pyforge-steward/tests/meta/test_preflight_docs_site_lanes.py
@@ -149,7 +147,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-herald` HERALD-CAP-61 (one generator renders the whole Pages site). Its success says
   `pyforge-herald-test` is green, and the built-site tests are its evidence. This story restores that oracle, so it
-  mints no CAP and changes no `SPEC.md` text.
+  mints no CAP and changes no initiative ticket text.
 - **Works with.** `pyforge-steward:STEWRD-CAP-159` (`spec-pyforge-steward`): the preflight's selection (Story 71.2), its
   docs-site mutex and order (Story 105.1) and its touched scope (Story 103.6), which gains the install rule; and
   steward's `estate verify` (Story 100.4, `pyforge-steward:STEWRD-CAP-167`), which now runs a lane's dependencies first.
@@ -268,7 +266,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-herald` HERALD-CAP-61 (one generator renders the whole Pages site). No CAP is minted,
-  and no `SPEC.md` text changes.
+  and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-herald.md` § *Realization log*, the 2026-10-16 entry (the built-site tests skip
   silently), amended the same day for the review.
 - Epic: Epic 45 (new; Epic 44 is `done` and its theme is the docs shelf).
@@ -473,7 +471,7 @@ Scratch directories are fresh and named `b451-*` (the review's `scratchpad/arch`
   touched cut keeps it. Added: `estate verify` runs a lane's dependencies first; `--skip-deps` on the collect-only
   fallback; two steward deferred-work rows. The ACs are restated (AC1-AC13). Status `done`, in the landing PR.
 
-## Criteria from v6 epics.md (Story 45.1)
+## Criteria (Story 45.1)
 
 As the operator who reads a green herald CI job as proof that the Pages artifact builds,
 I want CI and the preflight to install docs-site before herald's suite, and CI to fail when the install is missing,
@@ -482,7 +480,6 @@ So that the built-site tests run there instead of skipping without a word, while
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fix under spec-pyforge-herald HERALD-CAP-61 (its success: `pyforge-herald-test` is green), on herald:AD-23 and AD-21; holds `fnd:CUTOVR-CAP-13`; works with `pyforge-steward:STEWRD-CAP-159` (Stories 71.2, 103.6, 105.1) and `pyforge-steward:STEWRD-CAP-167` (Story 100.4) • Dream 2026-10-16 (the built-site tests skip silently) • steward Story 105.1's residual risk • orchestrating session's brief and the independent review, 2026-10-16
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1); the spec carries `flag-exempt: detector-or-gate` as well, because the suite task is a gate
 **Surface:** `pixi.toml` (new cmd-less `pyforge-herald-test-built`; `pyforge-herald-test-coverage`'s install dependency and variable; `pr-preflight-lanes`' install leg; comments); `.github/workflows/pyforge-station-tests.yml` (the herald job's setup-pixi `environments` and its strict step; steward's file); `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (the touched cut keeps a selected install beside a kept docs-site lane; `--skip-deps` on the collect-only fallback) and `estate_verify.py` (a lane's dependencies run first); steward tests `tests/unit/test_preflight_scope.py`, `test_preflight_selection.py`, `test_preflight_suite_reduction.py`, `test_estate_verify.py`; herald `tests/meta/pages_astro.py`, `test_agent_surface_and_changes.py`, `test_built_site_tests_install_first.py` (new), `test_preflight_pages_lane.py` and three herald test docstrings; `docs/how-to/pixi-tasks.md` and `docs/map.yaml` (regenerated); steward's `deferred-work-ledger.md` (`DW-steward-103-6-1` extended, `DW-steward-45-1-1` added)
-**Spec:** `planning-artifacts/specs/spec-45-1-the-built-site-tests-install-docs-site-first.md`
 **Given** `d21af06fbc`, where a diff touching only herald's tests makes `run_preflight` select `pyforge-herald-test` and not `docs-site-install`, CI's herald job sets up only `pyforge-herald`, and on a tree with no `docs-site/node_modules` herald reports 2033 passed and 30 skipped, 25 skips naming the install
 **When** CI's herald job runs, or the preflight runs a herald-only diff in the full or the touched scope
 **Then** `docs-site-install` (`npm ci` in the `site` environment) runs before herald's suite: CI's step runs `pyforge-herald-test-built` (the install, then `pyforge-herald-test`), and the preflight selects the install from that step, declares it first among the docs-site lanes and keeps it in a touched run; the same fresh tree reports 2074 passed and 5 skipped (the 25 built-site tests run, plus this story's 16 tests)

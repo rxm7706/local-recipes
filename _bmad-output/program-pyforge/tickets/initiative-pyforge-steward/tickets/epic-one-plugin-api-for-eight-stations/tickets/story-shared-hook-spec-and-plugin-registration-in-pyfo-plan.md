@@ -42,7 +42,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Always:** `pyforge.core` is stdlib-only (README + `tests/meta/test_leaf_constraint.py`). Loader uses stdlib (`importlib`, `importlib.metadata` entry points). Extend existing primitives; do not fork a second core. Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
+**Always:** `pyforge.core` is stdlib-only (README + `tests/meta/test_leaf_constraint.py`). Loader uses stdlib (`importlib`, `importlib.metadata` entry points). Extend existing primitives; do not fork a second core.
 
 **Block If:** A change would add a third-party runtime dep (pluggy, setuptools) to pyforge-core, or `import pyforge.<station>`.
 
@@ -142,7 +142,7 @@ Verification: focused hooks/conformance/leaf tests 49 passed. Full `pyforge-core
 
 Residual: stations do not yet consume the API (32.2 / canopy:FR-45 / Warden 9).
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
 As a station author,
 I want one registration API and one hook-spec documentation shape,
@@ -155,6 +155,6 @@ So that eight stations do not invent eight plugin APIs.
 **And** the contract documents that a plugin must not publish a second verdict for a process another owner specified
 **And** Pixi task names, Golden Path artifact identity, parent infra kinds, host import boundary, and the Warden verdict itself are listed as **not** plugin surfaces
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-18`. Restored on the evidence of `archive-v6/epics.md` line 2235, the archived Story 32.1's `**FR/AD:**` field: canopy:FR-43 • canopy:AD-21 • spec-pyforge-unifying-strategy CAP-18
+The entry covers `UNIFY-CAP-18`.

@@ -33,4 +33,3 @@ Minted 2026-09-15 from `docs/dreams/marshal-run-watch.md`.
 
 ## Notes
 
-- Converted from v6 `## Epic 44` (ledger key `epic-44`: done).

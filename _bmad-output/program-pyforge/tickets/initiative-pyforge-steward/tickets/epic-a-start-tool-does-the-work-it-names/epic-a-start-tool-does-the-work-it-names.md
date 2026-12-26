@@ -26,4 +26,3 @@ Minted 2026-11-06 from the Realization log entry of that date on `docs/dreams/py
 
 ## Notes
 
-- Converted from v6 `## Epic 119` (ledger key `epic-119`: done).

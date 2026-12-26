@@ -114,7 +114,7 @@ Interactive `scribe graph compile` stays off-by-default (AD-6).
 ## Spec Change Log
 
 - **2026-09-13:** minted from `spec-scribe-graphify-nightly-currency` CAP-1/CAP-2
-  and `epics.md` Story 8.2. Implementation landed in the same session as the
+  and `tickets.toml` Story 8.2. Implementation landed in the same session as the
   story mint (adapter unwrap, pixi dep, trigger `setdefault`). Sprint tracking
   regenerated with `sprint_plan.py generate` (21 stories, 8 epics, `in_sync`);
   ledger synced via `sprint-ledger-sync --project scribe`. Live
@@ -124,19 +124,21 @@ Interactive `scribe graph compile` stays off-by-default (AD-6).
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `0addcaba50` (2026-08-15, "doctor: land Story 8.2 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `8fce539e45` (2026-08-15, "doctor: Story 8.2 -- mint_id_for_entry picks the next free suffix per station"); also `55c0e5eb21` (2026-08-13, "Story 8.2 review pass 2: fix fence-priority error dropping an unrelated open region, close"). Ledger row `8-2-the-nightly-compile-keeps-the-graphify-code-surface: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-deferred-work-backlog-comes-home/tickets/story-minting-picks-the-next-free-suffix-per-station-c-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `0addcaba50` (2026-08-15, "doctor: land
+Story 8.2 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `8fce539e45` (2026-08-15, "doctor: Story
+8.2 -- mint_id_for_entry picks the next free suffix per station"); also `55c0e5eb21` (2026-08-13, "Story 8.2 review
+pass 2: fix fence-priority error dropping an unrelated open region, close"). Ledger row
+`8-2-the-nightly-compile-keeps-the-graphify-code-surface: done`. **Verification:** the station's `verify_commands` ran
+in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `8-2-the-nightly-compile-keeps-the-graphify-code-surface: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.2)
+## Criteria (Story 8.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-6.1 • S-8.1 • **FR/AD:** `spec-scribe-graphify-nightly-currency` CAP-1 • SCRIBE-CAP-7 • AD-6
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py`, `scripts/scribe_nightly_trigger.py`, `pixi.toml` `[feature.pyforge-scribe.dependencies]`
@@ -145,6 +147,6 @@ Interactive `scribe graph compile` stays off-by-default (AD-6).
 **And** the `pyforge-scribe` pixi feature declares `graphifyy` so that env can import `graphify` (lazy, adapter-only); a missing or failing extra still degrades on compile and never fails the scheduled run red
 **And** an interactive `scribe graph compile` with the extra unset is unchanged — zero code nodes from graphify
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-6` and `SCRIBE-CAP-7`. Restored on the evidence of `archive-v6/epics.md` line 510, the archived Story's `**FR/AD:**` field: `spec-scribe-graphify-nightly-currency` CAP-1 • CAP-2 • AD-6. `docs/foundry/capability-id-map.yaml` lists those capabilities under `SCRIBE-CAP-6` and `SCRIBE-CAP-7` (`cited_as`).
+The entry covers `SCRIBE-CAP-6` and `SCRIBE-CAP-7`.

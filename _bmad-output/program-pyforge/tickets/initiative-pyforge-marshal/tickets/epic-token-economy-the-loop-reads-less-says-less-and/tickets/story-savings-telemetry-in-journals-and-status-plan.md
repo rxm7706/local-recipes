@@ -8,9 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -42,9 +39,7 @@ the running story.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-4-savings-telemetry-in-journals-and-status`.
+Ledger key `28-4-savings-telemetry-in-journals-and-status`.
 
 **Block If:** A change would turn savings telemetry into a gate, or break the supervisor's
 prompt-cache-aware polling cadence (NFR-14, poll ≤60s) to gather stats.
@@ -63,13 +58,13 @@ prompt-cache-aware polling cadence (NFR-14, poll ≤60s) to gather stats.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (journal payload shape, status rendering, absent-not-fabricated, advisory-only). Land this
-spec in `planning-artifacts/specs/`.
+spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.4 and spec-marshal-token-economy CAP-7. Journals are the source of
+Bind to tickets.toml Story 28.4 and spec-marshal-token-economy CAP-7. Journals are the source of
 truth for status (never a hand-maintained feed) — extend that pipeline, don't bypass it.
 This story chips at `DW-FU-3-6-6` (token ceilings dark mid-session) but does not claim to
 close it.
@@ -82,7 +77,7 @@ close it.
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-09-01: status → `done` (ledger + PR #973); SCP cross-ref `sprint-change-proposal-2026-09-01-dispatch-autonomy-hotfixes.md`
 
 ## Auto Run Result
@@ -98,7 +93,7 @@ close it.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 28.4)
+## Criteria (Story 28.4)
 
 As a marshal operator,
 I want per-layer savings recorded next to per-story spend and rendered mid-run,
@@ -109,6 +104,6 @@ So that economy is observable while a run lives, not archaeology after it dies.
 **And** `marshal status` renders spend and savings for the running story (chips at DW-FU-3-6-6)
 **And** savings numbers never feed a pass/fail verdict
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-180`. Restored: `MARSHL-CAP-180` from `archive-v6/epics.md` line 4552 (Story 28.4's `**FR/AD:**` line: `token-economy CAP-7`).
+The entry covers `MARSHL-CAP-180`.

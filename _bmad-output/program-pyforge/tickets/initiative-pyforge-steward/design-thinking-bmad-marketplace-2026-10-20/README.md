@@ -1,12 +1,11 @@
 # Design thinking — BMAD marketplace reset (2026-10-20)
 
-Verbatim session record for the 2026-10-21 revisit of
-`archive/docs/dreams/self-hosted-bmad-marketplace.md`. That seed stays archived.
-The living aspiration is the 2026-10-21 entry on `docs/dreams/pyforge-steward.md`
-(STEWRD-CAP-169..STEWRD-CAP-173, FR-42..FR-46, Epic 109). These files are not a second Dream.
+These files are the working record of the design session and are not a Dream. The living aspiration is the
+2026-10-21 entry on `docs/dreams/pyforge-steward.md` (STEWRD-CAP-169..STEWRD-CAP-173, FR-42..FR-46, Epic 109). The
+marketplace itself is `docs/foundry/marketplace/`.
 
 The product brief is
-`planning-artifacts/briefs/brief-bmad-marketplace-reset-2026-10-21/brief.md`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-bmad-marketplace-reset-2026-10-21/brief-bmad-marketplace-reset-2026-10-21.md`.
 
 ## Session files
 
@@ -24,14 +23,14 @@ Sample data. The paper skill card's lock command is not the runbook. Checksums, 
 
 | File | Used by |
 |---|---|
-| [prototypes/p1-cli-transcript.md](prototypes/p1-cli-transcript.md) | Stories 109.3 and 109.4 (`bmp`, `index.yaml`). `@bmp/skillify` is `bmp new skill --from-session` |
-| [prototypes/p2-index-schema.yaml](prototypes/p2-index-schema.yaml) | Stories 109.3 and 109.4. Superset of `registry/estate.yaml`. `listing.yaml` per folder |
+| [prototypes/p1-cli-transcript.md](prototypes/p1-cli-transcript.md) | Stories 109.3 and 109.4 (`bmp`, `docs/foundry/marketplace/index.yaml`). `@bmp/skillify` is `bmp new skill --from-session` |
+| [prototypes/p2-index-schema.yaml](prototypes/p2-index-schema.yaml) | Stories 109.3 and 109.4. Superset of the upstream registry format, which `src/shared/packages/pyforge-steward/catalog/registry/estate.yaml` follows. One `listing.yaml` for each skill folder |
 | [prototypes/p2-index-schema.md](prototypes/p2-index-schema.md) | Tier map: `community` → `unverified`, `estate-reviewed` → `community-reviewed`, `bmad-certified` → `bmad-certified` |
 | [prototypes/p3-skill-card.html](prototypes/p3-skill-card.html) | Story 109.3 Pages skill cards. Sections to render; commands on the mock are sample |
 | [prototypes/p3-skill-card.png](prototypes/p3-skill-card.png) | The same card, as reviewed in the session |
 | [prototypes/p4-wizard-of-oz-pilot.md](prototypes/p4-wizard-of-oz-pilot.md) | Story 109.5. Exit criteria before automating `bmp`, lint, or publish |
-| [analysis-against-main-2026-10-25.md](analysis-against-main-2026-10-25.md) | Re-check after merging `origin/main` `81f66ee411`. Round 0 and Round 1 runbooks. No renumber |
-| [analysis-against-main-2026-10-27.md](analysis-against-main-2026-10-27.md) | Re-check after merging `origin/main` `b306864227`. Same roadmap. Main reserved the numbers. FR-47 stays unused |
+| [analysis-against-main-2026-10-25.md](analysis-against-main-2026-10-25.md) | Re-check of the record against `main`, 2026-10-25, with the Round 0 and Round 1 runbooks |
+| [analysis-against-main-2026-10-27.md](analysis-against-main-2026-10-27.md) | Re-check of the record against `main`, 2026-10-27: the same roadmap. FR-47 is unused |
 
 ## What the committed tree took from this record
 

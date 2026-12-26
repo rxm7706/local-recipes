@@ -8,9 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: true
 baseline_revision: 'f2f4b7692e64c31371597e5c563845cb59df33c7'
 final_revision: 'f7b2acbd3a82680bc67832b7d366bd0697b4e85d'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-marshal/extraction-manifest.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -221,7 +219,7 @@ architecture (AD-55/AD-56/AD-59/AD-61, A-02/A-05) plus the epics AC without huma
   - `[low]` `[patch]` Blind Hunter: `ManifestError`'s class docstring documented two message prefixes while the code emits three (`artifacts[N]:`, as the module docstring already correctly stated), so a consumer routing on the documented prefix would misclassify entry errors as top-level ones. Reconciled the class docstring; `load_manifest`'s raise-scenario enumeration was also brought up to date with every guard added this pass.
   - `[low]` `[patch]` Blind Hunter: test assertions matched only the entry id (`pytest.raises(ManifestError, match="foo")`), which passes for ANY failure of entry `foo` — a regression that changes WHICH rule fires stayed green; `match="manifest"` matched nearly every message the module can emit. Tightened every assertion to anchor on the locator AND the reason, broadened `test_wrong_type_required_field` from 2 fields to all 5 with a per-field expected message, and added the missing frozen/hashable assertion P-11's immutability leans on.
   - `[reject]` Blind Hunter: `ManifestError` is minted outside Story 7.2's exit-code taxonomy. Directly restates this story's own Never bullet ("No adoption of Story 7.2's not-yet-built exit-code taxonomy — wiring it onto the shared taxonomy is later-story work"); 7.2 is itself still `blocked`.
-  - `[reject]` Blind Hunter + Edge Case Hunter: duplicate `id` across disjoint `since`/`until` windows is forbidden. The prior pass rejected this on a stated premise, so the premise was re-verified against the source rather than inherited: `epics.md:1557` requires `id` "(stable, unique)" and `epics.md:1571` states "duplicate ids... are load-time errors" with no time-window carve-out. Premise confirmed true; rejection stands on scope.
+  - `[reject]` Blind Hunter + Edge Case Hunter: duplicate `id` across disjoint `since`/`until` windows is forbidden. The prior pass rejected this on a stated premise, so the premise was re-verified against the source rather than inherited: `tickets.toml:1557` requires `id` "(stable, unique)" and `tickets.toml:1571` states "duplicate ids... are load-time errors" with no time-window carve-out. Premise confirmed true; rejection stands on scope.
   - `[reject]` Blind Hunter: `pin` is not parsed as a version range. Explicitly scoped out by Boundaries, with the reason given there (real pins like tmux `>=3.7b` are not valid SemVer).
   - `[reject]` Edge Case Hunter: `format` should be a closed `RegionFormat` StrEnum. Explicitly scoped out by Boundaries — the marker vocabulary belongs to the not-yet-built `regions/markers.py`.
   - `[reject]` Edge Case Hunter: a pre-release `model_version` (`2.0.0-rc.1`) excludes entries gated `since: 2.0.0`. That is exactly SemVer 2.0.0 precedence, which Boundaries requires this module implement "exactly"; the proposed fix (strip pre-release before comparing) would deviate from the spec, not comply with it.
@@ -306,7 +304,7 @@ architecture (AD-55/AD-56/AD-59/AD-61, A-02/A-05) plus the epics AC without huma
     `Manifest(...)` is not wrapped in the `ValueError`→`ManifestError` translation).
   - `[reject]` Edge Case Hunter: `format` should be a closed `RegionFormat` StrEnum, citing
     S-8.1's AC as assigning the check here. The premise was verified rather than inherited —
-    `epics.md:1663` does read "an artifact declaring a format not in the registry is a manifest
+    `tickets.toml:1663` does read "an artifact declaring a format not in the registry is a manifest
     load error (S-7.4)". But S-8.1's own Surface is `seed/regions/markers.py` and its Deps are
     S-7.4: the registry does not exist yet, so this loader cannot validate against it. S-8.1
     builds the registry and wires it in — which is exactly what this story's Boundaries say
@@ -555,7 +553,6 @@ architecture (AD-55/AD-56/AD-59/AD-61, A-02/A-05) plus the epics AC without huma
   with the evidence; this pass re-verified both entries are present and added none.
 
 
-
 ## Auto Run Result
 
 Status: done — third follow-up review pass (no intent gap, no spec repair, no loopback).
@@ -598,7 +595,7 @@ moved class resolution earlier in the load path. The volume is 12 and the breadt
 loader's error contract, its YAML strictness and its validation ordering, so an independent
 pass over the new semantics is worth one more look.
 
-## Criteria from v6 epics.md (Story 7.4)
+## Criteria (Story 7.4)
 
 As the Genesis engine,
 I want the model declared as validated data addressed by stable artifact ids,

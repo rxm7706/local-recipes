@@ -2,7 +2,7 @@
 type: program
 title: "PyForge: eight stations build, check, publish and remember the conda-forge factory"
 sources: [docs/dreams/README.md]
-companions: [_bmad-output/PROJECTS.md, docs/governance/bmad-v7-conversion-judgments.toml]
+companions: [_bmad-output/PROJECTS.md]
 after: []
 status: in-progress
 risk: medium
@@ -14,14 +14,12 @@ risk: medium
 
 The PyForge control plane in `rxm7706/local-recipes`: the eight `pyforge-<station>` packages, each planned as one
 initiative of this program, and a ninth initiative, `initiative-pyforge-guild`, for the governance every station
-shares. Each station initiative was converted from its v6 planning folder under `_bmad-output/projects/` by
-`scripts/bmad_v7_convert.py` (steward Story 164.3); the guild initiative is written by hand here and filled by
-steward Story 164.10.
+shares.
 
 ## Outcome
 
-Every Story of every station is one ticket in one tree that BMAD v7's `tickets.py` reads, so the factory plans,
-builds and reports on v7.
+Every Story of every station is one ticket in one tree that `_bmad/method/scripts/tickets.py` reads, so the factory
+plans, builds and reports from one source.
 
 ## Capabilities
 
@@ -44,8 +42,7 @@ builds and reports on v7.
 ## References
 
 - dream — docs/dreams/README.md
-- judgments — docs/governance/bmad-v7-conversion-judgments.toml
 
 ## Notes
 
-- Written by hand (steward Story 164.3, spec-pyforge-steward CAP-194); the station initiatives under `tickets/` are the conversion script's output.
+- Decision: one program holds every initiative, the stations' and the guild's (STEWRD-CAP-194).

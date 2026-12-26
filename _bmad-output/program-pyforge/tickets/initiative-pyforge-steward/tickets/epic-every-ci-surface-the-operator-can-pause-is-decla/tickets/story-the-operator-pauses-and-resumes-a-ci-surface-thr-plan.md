@@ -16,9 +16,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
 declared_low_risk: false
@@ -129,7 +127,7 @@ Status: done
 Verification: `test_ci_pause.py` and `pyforge-steward-test` green; `lint-types` exit 0; `spec_surface_reconcile.py` exit 0
 after memlog on `spec-pyforge-steward`. Scoped baseline stamp deferred to PR author (no `--write-baseline` in this run).
 
-## Criteria from v6 epics.md (Story 99.4)
+## Criteria (Story 99.4)
 
 As the operator who set two pauses by hand with no reason or review date on record,
 I want to pause and resume a surface through one command that records why and until when,
@@ -144,6 +142,6 @@ So that every pause carries its reason, its owner and its review date, and nothi
 **And** with `--yes` it runs `gh variable set <SWITCH> --body true --repo rxm7706/local-recipes`, updates the row (`state`, `paused_since`, `paused_by`, `reason`, `review_by`) in the current checkout and says the row lands through a PR, appends `.steward/ci-pauses.log`, and runs `scribe capture --type project`; `resume` reverses it; a `gate: true` row refuses without `--i-am-removing-a-merge-gate` (ruling Q5) and a `retired` row refuses, both before any write; no test calls a live `gh`.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6530, the archived Story 99.4's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

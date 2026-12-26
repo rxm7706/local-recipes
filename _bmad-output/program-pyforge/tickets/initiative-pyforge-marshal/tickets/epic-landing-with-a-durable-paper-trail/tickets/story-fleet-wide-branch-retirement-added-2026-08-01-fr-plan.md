@@ -64,7 +64,7 @@ baseline_revision: '98a32785e3877cd9bf23cf70737233be1ab8b5af'
 
 ## Code Map
 
-- `src/pyforge/marshal/cli/retire.py` — NEW. `add_retire_subparser`, `run_retire(args, *, vcs=None, fs=None, harness=None) -> int`, `_render_text_retire`. Reuses `cli/deploy.py`'s `_latest_run_dir`/`_resolve_harness_run_id_for_resume` (imported from `cli/spin.py`, mirroring `_gather_claimed_commits`'s own established local-import convention) and `_home_path` (from `cli/init.py`).
+- `src/pyforge/marshal/cli/retire.py` — NEW. `add_retire_subparser`, `run_retire(args, *, vcs=None, fs=None, harness=None) -> int`, `_render_text_retire`. Reuses `cli/deploy.py`'s `_latest_run_dir`/`_resolve_harness_run_id_for_resume` (imported from `cli/loop_run.py`, mirroring `_gather_claimed_commits`'s own established local-import convention) and `_home_path` (from `cli/init.py`).
 - `src/pyforge/marshal/core/retire.py` — NEW. Pure evidence-classification: `RetirementCandidate` (frozen dataclass: `slug`, `branch`, `story_key`), `RetirementProposal`/`InsufficientEvidence` result shapes, `classify_retirement(candidate, *, merged_by_patch_id, run_concluded, recorded_merge_sha) -> RetirementProposal | InsufficientEvidence` (pure, AD-4), `is_structurally_excluded(branch: str) -> bool` (the `loop/*` prefix check).
 - `src/pyforge/marshal/core/findings.py` / `core/verdict.py` — EDIT. Register + classify `MRS-RETIRE-001`..`MRS-RETIRE-00N` (malformed `--project` slug, a `VcsCommandError` during evidence gathering, a `delete_branch` failure under `--execute`).
 - `src/pyforge/marshal/cli/main.py` — EDIT. Wire `retire_cli.add_retire_subparser(subparsers)`.
@@ -129,18 +129,17 @@ baseline_revision: '98a32785e3877cd9bf23cf70737233be1ab8b5af'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `cdc8cb9fa0` (2026-08-06, "Merge pull request #282 from rxm7706/marshal/4-10-fleet-wide-branch-retirement"). Ledger row `4-10-fleet-wide-branch-retirement: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/retire.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_retire.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `cdc8cb9fa0` (2026-08-06, "Merge pull
+request #282 from rxm7706/marshal/4-10-fleet-wide-branch-retirement"). Ledger row `4-10-fleet-wide-branch-retirement:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.10)
+## Criteria (Story 4.10)
 
 As the operator,
 I want Marshal to propose which station and story branches may be released across the whole fleet, proving its case for each,
@@ -166,8 +165,8 @@ So that saving work does not leave a permanently growing pile of branches nobody
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-62` (FR-63). Restored: `MARSHL-REQ-62` from `archive-v6/epics.md` line 1210 (Story 4.10's `**FR/AD:**` line: `FR-63`).
+The entry covers `MARSHL-REQ-62` (FR-63).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-92`. Restored: `MARSHL-CAP-92` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-62`, which Story 4.10 covers.

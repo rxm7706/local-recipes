@@ -47,7 +47,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-260`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` (`_dispatch_verdict_is_terminal`; `_snapshot_dispatch` and `_session_completions` use it), `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py` (rewritten literals; `test_dispatch_verdict_terminality_is_the_enum`, `test_live_dispatch_row_snapshots_as_running_not_finished`, `test_watch_tests_use_only_the_supervisor_verdict_vocabulary`).
 Ledger key: `51-13-the-watch-reads-the-dispatch-verdict-in-the-supervisor-s-own-vocabulary`.
-Minted 2026-09-20 from `epics.md`; hand-driven the same night.
+Minted 2026-09-20 from `tickets.toml`; hand-driven the same night.
 
 ## Verification
 
@@ -74,7 +74,7 @@ Minted 2026-09-20 from `epics.md`; hand-driven the same night.
 **Residual risks:** none from this change.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 51.13)
+## Criteria (Story 51.13)
 
 As a fleet operator reading `marshal watch`,
 I want a running dispatch to read `running`, and only a completed, failed or externally-stopped one to read `finished`,

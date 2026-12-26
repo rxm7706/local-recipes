@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - .github/workflows/pyforge-station-tests.yml
 deferred: []
@@ -60,7 +59,7 @@ gh pr checks 2360 --repo rxm7706/local-recipes
   run. The local half is the full preflight, which runs the same built-site tests with `TMPDIR` on the checkout's filesystem;
   they fail with the same `EXDEV` when `TMPDIR` is on the laptop's tmpfs.
 
-## Criteria from v6 epics.md (Story 117.13)
+## Criteria (Story 117.13)
 
 As the operator landing a PR,
 I want the herald job's built-site tests to keep their temp files on the checkout's filesystem,
@@ -69,7 +68,6 @@ So that a new runner image cannot red every Astro build with `EXDEV`.
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175; a fix, no new CAP • PR #2360's `herald-test (2)` on runner image `ubuntu-26.04` 20261101.64.1
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; a CI environment variable)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (the `herald-test` job's built-site step)
-**Spec:** `planning-artifacts/specs/spec-117-13-the-herald-job-builds-on-the-checkout-s-filesystem.md`
 **Given** `f604a1ab86`, where `herald-test` passed on image 20261025.179.1 and failed on image 20261101.64.1 with `EXDEV: cross-device link not permitted`, because Astro renames `docs-site/.astro/` into pytest's temp dir and `/tmp` is now another filesystem
 **When** the story lands
 **Then** the built-site step sets `TMPDIR` to `runner.temp`, which sits beside the checkout

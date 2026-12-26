@@ -28,4 +28,3 @@ Backups, the plane's process boundary, governed Scribe DDL, verified broker TLS.
 
 ## Notes
 
-- Converted from v6 `## Epic 41` (ledger key `epic-41`: done).

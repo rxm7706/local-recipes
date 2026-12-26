@@ -2,7 +2,7 @@
 type: initiative
 title: "pyforge-herald"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md, ../../../../../../docs/dreams/pyforge-herald.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md, docs/dreams/pyforge-herald.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/artifact-tracking-matrix.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/workflow-stages.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/station-roster.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/bridge-protocol.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epic-structure.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md]
 after: []
 status: in-progress
@@ -14,7 +14,7 @@ surface-drift-exclude:
 owner-dream:
   pyforge-herald: docs/dreams/pyforge-herald.md
 covers-dreams:
-  pyforge-herald: [archive/docs/dreams/deck-family-currency.md, archive/docs/dreams/deck-family-lockstep.md, archive/docs/dreams/deck-visual-qa.md, archive/docs/dreams/design-sync-loop.md, archive/docs/dreams/herald-moments-2-4-live-backend.md, archive/docs/dreams/herald-moments-2-4-missing-surface.md, archive/docs/dreams/herald-pitch.md, archive/docs/dreams/pptx-custom-shapes.md, archive/docs/dreams/pptx-deck-generation.md, docs/dreams/pyforge-herald.md, archive/docs/dreams/pyforge-pages.md]
+  pyforge-herald: [docs/dreams/pyforge-herald.md]
 ---
 
 # pyforge-herald
@@ -93,15 +93,15 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-REQ-62 (FR-17.2): The dossier measurer and the fleet board shall count statuses from the ticket tree, never counting `built` or `dropped` stories as done ← HERALD-CAP-46, HERALD-CAP-60
 - HERALD-REQ-63 (FR-17.3): The `deck-facts` and `deck-currency` scripts shall read each station's story, epic and capability counts from the ticket tree ← HERALD-CAP-15, HERALD-CAP-66
 - HERALD-REQ-64 (FR-17.4): Herald's contract test shall find `contract.md` in herald's initiative folder through the one store-path resolver, and fail naming the path when it is absent ← HERALD-CAP-62
-- HERALD-REQ-65 (FR-18.1): The `deck-facts` script shall write the `django-kedro` ledger from tracked files: the Dream's status, the unit's capability lines by marker and its own epics ← HERALD-CAP-68
-- HERALD-REQ-66 (FR-18.2): The `django-kedro` deck shall tell a reader what the product is for and what of it exists today, every figure a marked fact ← HERALD-CAP-68
-- HERALD-REQ-67 (FR-18.3): The `django-kedro` poster shall meet each floor of `infographic-standard.md`, with the Infographic Deck derived from it ← HERALD-CAP-68
-- HERALD-REQ-68 (FR-18.4): The `deck-export` script shall write the product's ledger rows into the `django-kedro` summary and Marp sources, and derive the export set from those sources ← HERALD-CAP-68
-- HERALD-REQ-69 (FR-18.5): Two docs pages and one dossier entry shall explain the `django-kedro` product, how to read its plan and how far it has come ← HERALD-CAP-68
+- HERALD-REQ-65 (FR-18.1): The `deck-facts` script shall write the `pyforge-pipeline-workbench` ledger from tracked files: the Dream's status, the unit's capability lines by marker and its own epics ← HERALD-CAP-68
+- HERALD-REQ-66 (FR-18.2): The `pyforge-pipeline-workbench` deck shall tell a reader what the product is for and what of it exists today, every figure a marked fact ← HERALD-CAP-68
+- HERALD-REQ-67 (FR-18.3): The `pyforge-pipeline-workbench` poster shall meet each floor of `infographic-standard.md`, with the Infographic Deck derived from it ← HERALD-CAP-68
+- HERALD-REQ-68 (FR-18.4): The `deck-export` script shall write the product's ledger rows into the `pyforge-pipeline-workbench` summary and Marp sources, and derive the export set from those sources ← HERALD-CAP-68
+- HERALD-REQ-69 (FR-18.5): Two docs pages and one dossier entry shall explain the `pyforge-pipeline-workbench` product, how to read its plan and how far it has come ← HERALD-CAP-68
 - HERALD-CAP-1: An operator shall turn a Dream into a designed deck in the repository, every deck source tracked under `presentations/<slug>/`.
 - HERALD-CAP-2: Herald shall announce what shipped from the ticket tree and the run journals, never hand-written, so every release notable traces to its story.
 - HERALD-CAP-3: Herald shall draw every surface it produces, decks, infographics and the Guildhall, on one design vocabulary, so a reader recognizes the factory's work across formats.
-- HERALD-CAP-4: Herald shall automate the round trip between Claude Design and the repository with `deck seed`, `pull`, `push`, `watch` and `status` (retired 2026-11-28).
+- HERALD-CAP-4: Herald shall carry deck edits between a hosted design service and the repository with `deck seed`, `pull`, `push`, `watch` and `status` (retired 2026-11-28).
 - HERALD-CAP-5: Herald shall generate editable PowerPoint from Markdown sources without sacrificing manual refinement.
 - HERALD-CAP-6: Herald shall extract narration scripts from decks and feed them into a video production pipeline (retired 2026-11-10).
 - HERALD-CAP-7: Herald shall apply one visual language, the Modernist design system, across all PyForge surfaces: decks, dashboards, docs, exports and videos.
@@ -121,7 +121,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-21: Herald shall refresh every marked surface of a deck together with `deck-facts <slug> --refresh`, so one ledger move updates all of them.
 - HERALD-CAP-22: Herald shall keep the Standard export set current in every format, regenerating both PPTX only when an input hash changed.
 - HERALD-CAP-23: Herald shall count the deck family from what `presentations/` holds, where it is shown, and never type it.
-- HERALD-CAP-24: Herald shall put at least one deck through a visual pass in Claude Design and return it through a byte-exact pull (retired 2026-11-28).
+- HERALD-CAP-24: Herald shall put at least one deck through a visual pass in the hosted design service and return it through a byte-exact pull (retired 2026-11-28).
 - HERALD-CAP-25: The `mcp_transport` module shall import the streamable-HTTP client symbol that the pinned `mcp` SDK exports, with herald's `mcp` floor matching the pin (retired 2026-11-28).
 - HERALD-CAP-26: Herald shall provide a headless-render-to-PNG step, callable after any deck build, that screenshots every slide at its native 1920×1080 frame.
 - HERALD-CAP-27: Herald shall flag slides that ship with unfilled image slots, catching both the `<image-slot>` source and the dashed `.image-slot` spellings.
@@ -139,7 +139,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-39: Herald shall compose weekly progress aggregation and 7-day evidence re-validation into one cron-shaped pass, `herald scheduler run`.
 - HERALD-CAP-40: Herald shall render `add_card`, `add_metric_box`, `add_table` and `add_section_label` calls into the 15.1 pipeline's decks, autofitted by Pillow font measurement.
 - HERALD-CAP-41: Herald shall parse a `.potx` or `.pptx` template once into a machine-readable `spec.json` contract, and fill placeholders mechanically from an agent-written `content_plan.json`.
-- HERALD-CAP-42: Herald shall render cards, metric boxes, tables and section labels beyond template placeholders, with Pillow real-font-measured autofit, as `spec-pptx-custom-shapes` owns.
+- HERALD-CAP-42: Herald shall render cards, metric boxes, tables and section labels beyond template placeholders, with Pillow real-font-measured autofit.
 - HERALD-CAP-43: The dossier YAML shall be the only source of truth: the Pages site, the infographic gallery and the Claude Artifact build are renders of it.
 - HERALD-CAP-44: Herald shall deploy the repository's one Pages artifact, built at `docs-site/build/site`, through `pages.yml`, the one `deploy-pages` caller.
 - HERALD-CAP-45: Operators shall run a local pixi loop of `pages-build` and `pages-check`, without growing the `build` environment export.
@@ -165,7 +165,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-65: Every output herald keeps current shall say what the tree is on the day it was last refreshed, and nothing about earlier states of it.
 - HERALD-CAP-66: Herald shall keep its outputs current through two acts: the structural currency check `scripts/deck_currency.py` and the refresh run.
 - HERALD-CAP-67: A reader shall see and download any version of a deck's outputs that the repository ever held, with git as the history.
-- HERALD-CAP-68: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages.
+- HERALD-CAP-68: A reader shall learn what the `pyforge-pipeline-workbench` product is, and how far it has come, from its deck, poster, summary and docs pages.
 
 ## Constraints
 
@@ -217,7 +217,6 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Assumption: **The Modernist design system is tokenized and bound to the exports** (2026-08-02). The native `.pptx` export reads it as `ModernistDesignTokens` (`pptx_native.py`, HERALD-CAP-57); its video binding left with HERALD-CAP-6 on 2026-11-10.
 - Assumption: **Each station's domain has a visual metaphor** (2026-08-02): warden lattices and gates, marshal policy composition, atlas pipeline stages. The station decks draw on them (companion `station-roster.md`, a record of that day).
 - Assumption: **The 'Owning the console' non-goal waits on a Charter amendment** (2026-09-09, from the dropped § Residual dependencies; restored 2026-11-12). The Guildhall referent is the Charter's open question (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, `open_questions`, still open on 2026-11-12), with one owner there, so this Spec's `open_questions` stays empty. Until the amendment lands, the non-goal's `[[factory-console]]` citation is known-stale, not a herald decision: on 2026-11-12 factory-console's Dream is archived and its Spec absorbed, and the retired GitHub-Pages console is guarded by `retired-console-check`. When the amendment lands, the referent is replaced in the same pass.
@@ -227,7 +226,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - Assumption: **The dossier block goldens cannot be regenerated.** `tests/fixtures/dossier-block-goldens-2026-10-15.json` was frozen from the Jinja generator that Story 43.7 deleted, and `tests/meta/test_dossier_golden.py` holds the one renderer, `docs-site/src/lib/dossier-blocks.ts`, to it. A golden changes only by review, in the pull request that changes the renderer (HERALD-CAP-61's success names the file).
 - Assumption: **Two herald surfaces are run by hand.** `scripts/export_notices_snapshot.py` (under `src/shared/packages/pyforge-herald/`) is wired to no pixi task, and the React app under `src/shared/packages/pyforge-herald/web/` is built by no workflow; no build checks either.
 - Assumption: **`docs-site/src/lib/marketplace.ts` realizes `spec-pyforge-steward:STEWRD-CAP-171`** (the marketplace mount, steward Story 109.3) inside herald's surface. The file is under `docs-site/**`, which this Spec governs, so a change to it is reconciled on this Spec's memlog and judged against steward's capability.
-- Assumption: **Standalone Claude Design closes on 2026-12-14** (2026-11-28). Its projects and design systems were inventoried and their files fetched and diffed against git by blob hash on 2026-11-28; the files herald keeps that exist in no git history land with Story 67.1, and the rest, Design's chats among them, are let go (operator, 2026-11-28).
+- Its projects and design systems were inventoried and their files fetched and diffed against git by blob hash on 2026-11-28; the files herald keeps that exist in no git history land with Story 67.1, and the rest, Design's chats among them, are let go (operator, 2026-11-28).
 - Assumption: **Published Slides and HTML artifacts keep versions** (2026-11-28, HERALD-CAP-66). The version id recorded at publish names what changed since. A Slides edit is saved as inline styles or a flat slide with no reverse path, so the hand merge works slide by slide.
 - Assumption: **A scheduled routine can republish one of its owner's private artifacts, and herald's CLI cannot run from a clean clone** (2026-11-28, HERALD-CAP-66; the Claude Code routines documentation of that day). Herald's CLI imports third-party packages (among them PIL, `python-pptx` and FastAPI), which is why the check is a standalone script.
 - Open question: Closed 2026-12-10: OQ-CAP-66-2 (whether and when the ten station posters are republished as Claude Artifacts after the refresh of Story 74.6), by operator ruling 2026-12-10 (bi): 'You republish all ten after 74.6 (Recommended)'. The operator republishes them once Story 74.6's pull request has merged and `deck_currency.py` reports current (the choice's text, the session's); publishing to the operator's claude.ai account stays the operator's act (HERALD-CAP-47's rule, HERALD-CAP-66) (`.memlog.md` decision of 2026-12-10).

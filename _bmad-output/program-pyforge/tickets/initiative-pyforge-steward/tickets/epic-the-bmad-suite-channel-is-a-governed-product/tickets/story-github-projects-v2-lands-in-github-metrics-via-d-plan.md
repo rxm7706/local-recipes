@@ -79,7 +79,7 @@ PR: old PR 646
 Merge SHA: 797d64517f31c4df8c41e71ba27d7bd429720921
 Verification: github-metrics-dlt-test (5 passed), pyforge-steward-test (730 passed)
 
-## Criteria from v6 epics.md (Story 12.8)
+## Criteria (Story 12.8)
 
 **Type:** feature • **Effort:** M • **Deps:** S-12.4 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-66
 **Surface:** new small dlt pipeline (pixi workspace), board + `gh project link`

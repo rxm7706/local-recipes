@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-class-keyed-playbook-is-the-operator-path"
+ledger_key = "31-1-class-keyed-playbook-is-the-operator-path"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-28"]
 after = ["15.1"]
 hitl = false
 risk = "low"
-v6_key = "31-2-wired-or-not-is-class-correct"
+ledger_key = "31-2-wired-or-not-is-class-correct"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-29"]
 after = ["31.1"]
 hitl = false
 risk = "low"
-v6_key = "31-3-fresh-clone-class-path-is-proven"
+ledger_key = "31-3-fresh-clone-class-path-is-proven"

@@ -27,7 +27,7 @@ declared_low_risk: false
 - a dirty or non-`main` primary is never moved (fixture), `_promote_sprint_ledger` gains no second writer, and a primary already at `origin/main` is byte-identical
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -42,7 +42,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-251`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` (post-ledger refresh step, reusing `cli/land.py::_resync_home_branch`), `.../cli/land.py::_promote_sprint_ledger` (unchanged single writer onto the remote tip), `.../cli/dispatch.py` (the fleet cycle's ledger read — `station_finalize_pending_story` / the `ledger_story_statuses(ledger_path)` call — falls back to `origin/main` when the primary is not a clean `main`), `.../core/dispatch_fleet.py::station_ledger_path`, tests.
 Ledger key: `51-3-the-campaign-reads-the-ledger-it-just-promoted`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-3-the-campaign-reads-the-ledger-it-just-promoted.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-3-the-campaign-reads-the-ledger-it-just-promoted.md`.
 
 ## Verification
 
@@ -51,7 +51,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.3 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.3 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 ## Auto Run Result
 
@@ -62,7 +62,7 @@ Blocking condition: the dispatched session (`pyforge-marshal-20260919T093114631Z
 
 **Review findings breakdown:** no review ran (the session died before step 04). A post-hoc pass over the landed diff (Blind Hunter, Edge Case Hunter, Verification Gap; 2026-09-19) confirmed the branch's own diff is one file, +2/−1, and that `story-status`, `status-body-consistency` and `sources/ledger.py` cannot see a hollow landing because the merge subject exists — seeded on `docs/dreams/pyforge-doctor.md` and `docs/dreams/pyforge-marshal.md` 2026-09-19.
 
-## Criteria from v6 epics.md (Story 51.3)
+## Criteria (Story 51.3)
 
 As a fleet operator running a multi-story drain,
 I want the campaign's next cycle to read the ledger finalize just promoted onto `origin/main` without my `git pull`,

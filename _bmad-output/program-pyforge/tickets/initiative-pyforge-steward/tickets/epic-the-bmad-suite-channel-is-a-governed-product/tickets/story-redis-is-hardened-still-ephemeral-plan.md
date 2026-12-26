@@ -6,8 +6,7 @@ created: '2026-08-23'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-12-1-the-vanilla-chart-with-an-ocp-overlay.md'
+context: []
 warnings: []
 baseline_revision: 88be2d2e07
 final_revision: b33964096f7bd2d2428fac45bf9caf3f8a88423d
@@ -57,7 +56,7 @@ final_revision: b33964096f7bd2d2428fac45bf9caf3f8a88423d
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.6)
+## Criteria (Story 12.6)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-64 (closes 12.1's named unauthenticated-Redis follow-up)
 **Surface:** chart templates + invariant tests

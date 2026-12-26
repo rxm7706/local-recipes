@@ -42,4 +42,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 16` (ledger key `epic-16`: done).

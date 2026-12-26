@@ -29,8 +29,8 @@ Prisma confined to schema `mybmad`, same Keycloak/OIDC as `/console/`.
 
 **Always:**
 - Change rows 11 and 13 through this Story plus memlog on
-  `spec-bmad-suite-lifecycle`; re-derive with `bmad-spec` (never hand-edit
-  `SPEC.md`).
+  `spec-bmad-suite-lifecycle`; re-derive with `bmad-agent-po` (never hand-edit
+  the initiative ticket).
 - Estate `DATABASE_URL` uses `schema=mybmad` (or `search_path=mybmad`).
 - Estate login is Keycloak/OIDC (`COMPONENT_OIDC_*` issuer).
 - Keep `retired-console-check` green. Keep Epic 44 `blocked` keys untouched.
@@ -58,7 +58,7 @@ Prisma confined to schema `mybmad`, same Keycloak/OIDC as `/console/`.
 ## Code Map
 
 - `adoption-register.md` rows 11 and 13.
-- Lifecycle `.memlog.md` + `bmad-spec` re-derive of `SPEC.md` Non-goals.
+- Lifecycle `.memlog.md` + `bmad-agent-po` re-derive of the initiative ticket Non-goals.
 - Chart / Liquibase: `CREATE SCHEMA mybmad` only (no Django models).
 - `recipes/mybmad-dashboard/wrapper` launcher: overlay env `DATABASE_URL` +
   OIDC client; do not modify `src/platform/` auth adapters.
@@ -77,19 +77,19 @@ Prisma confined to schema `mybmad`, same Keycloak/OIDC as `/console/`.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `50504e52e9` (2026-09-13, "Merge pull request #1332 from rxm7706/steward-52-1-impl"). Ledger row `52-1-module-template-is-authoring-only-and-mybmad-is-an-isolated-sidecar-never-the-console: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/install-class-playbook.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/cutover.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/platform/db/changelog/changes/pyforge-mybmad-1-schema.sql`, `src/platform/db/changelog/changes/pyforge-mybmad-2-app-role-grants.sql`, `src/platform/db/changelog/db.changelog-master.yaml` (+9 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `50504e52e9` (2026-09-13, "Merge pull
+request #1332 from rxm7706/steward-52-1-impl"). Ledger row
+`52-1-module-template-is-authoring-only-and-mybmad-is-an-isolated-sidecar-never-the-console: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `backlog` → `done` (ledger row `52-1-module-template-is-authoring-only-and-mybmad-is-an-isolated-sidecar-never-the-console: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 52.1)
+## Criteria (Story 52.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward
 STEWRD-CAP-124..126; spec-pyforge-steward STEWRD-CAP-30 (register rows 11 and 13)
@@ -99,7 +99,7 @@ the platform (self-hosted or Epic 51 BYO), `?schema=mybmad`. Same
 register path; Prisma in Django's schema; Better Auth passwords as estate
 login; new login code under `src/platform/`; mount at `/console/`.
 **Surface:** `adoption-register.md` rows 11 and 13; lifecycle `.memlog.md` +
-`bmad-spec` re-derive of Non-goals; chart/Liquibase (or equivalent) creates
+`bmad-agent-po` re-derive of Non-goals; chart/Liquibase (or equivalent) creates
 schema `mybmad` only; launcher overlay env for `DATABASE_URL` + OIDC client;
 steward docs beside `bmad-builder`. Never `steward provision --module` for
 the template.
@@ -107,7 +107,7 @@ the template.
 this story lands **Then** row 11 is `wield (authoring tool only)` with wielder
 steward / `bmad-builder`, and row 13 is `wield (sidecar: estate Postgres
 schema mybmad + estate OIDC)` with hazard text naming the consume contract
-**And** `bmad-spec` has re-derived `spec-bmad-suite-lifecycle` so Non-goals
+**And** `bmad-agent-po` has re-derived `spec-bmad-suite-lifecycle` so Non-goals
 name authoring-tool + consume-sidecar, not skips
 **And** no route or Django include mounts mybmad at `/console/`;
 `src/platform/` gains no second login; `retired-console-check` stays green

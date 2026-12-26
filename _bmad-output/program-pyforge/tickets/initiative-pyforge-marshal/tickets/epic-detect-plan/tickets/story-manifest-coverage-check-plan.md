@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 final_revision: '24e401be14ed2e561ec2603adfbf4020d55fbf43'
 baseline_revision: '57e972bc089f3ad14d0ffebc2feabb8ac9848c95'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -156,7 +155,7 @@ already naming exactly this story's two failure modes) fully specify this behavi
     separately, the check only validates a *declared* entry's internal shape, never reconciling against
     `Inventory`/the target repo, so it cannot catch the arguably more valuable "repo artifact absent
     from the manifest" or "entry class doesn't match reality on disk" readings of SC-10. Verified true
-    against the live code (`model/manifest.py`'s `__post_init__`), and faithful to epics.md Story 9.5's
+    against the live code (`model/manifest.py`'s `__post_init__`), and faithful to tickets.toml Story 9.5's
     literal, planning-approved AC -- not a defect this diff introduced, so not fixed here. Filed
     `DW-FU-9-5` in `deferred-work.md` for a future architecture-level look (possibly alongside S-9.6's
     plan builder or a later report-renderer story).
@@ -183,7 +182,7 @@ already naming exactly this story's two failure modes) fully specify this behavi
     "only" claim to "first") -- not a new risk this diff introduces.
   - `[reject]` Blind Hunter: both coverage failure modes collapse into the same `Severity.HARD`/
     `FindingType.UNCOVERED`, with no structured way to distinguish "invalid class" from "blank
-    deferral rationale". Matches epics.md's own explicit AC wording (one `uncovered` HARD finding for
+    deferral rationale". Matches tickets.toml's own explicit AC wording (one `uncovered` HARD finding for
     both cases) and `FindingType.UNCOVERED`'s already-singular S-9.1 definition -- spec-compliant by
     design, not a gap.
 
@@ -338,7 +337,7 @@ real, out-of-scope architectural questions for a later story, not defects in thi
 check has no production call site yet (CLI/`check`/plan-builder wiring is a later epic's job,
 matching S-9.4's `legacy_findings` precedent).
 
-## Criteria from v6 epics.md (Story 9.5)
+## Criteria (Story 9.5)
 
 As the Genesis maintainer,
 I want an unclassified artifact to be a build failure,
@@ -361,6 +360,6 @@ CI (this mirrors `bmad_drift_check.py`'s `uncovered` HARD finding — the design
 coverage lapse impossible in this repo)
 **And** the check reports coverage counts per class for the report renderer
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-91` (FR-69). Restored: `MARSHL-REQ-91` from `archive-v6/epics.md` line 2275 (Story 9.5's `**FR/AD:**` line: `FR-69`).
+The entry covers `MARSHL-REQ-91` (FR-69).

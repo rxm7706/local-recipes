@@ -43,8 +43,6 @@ story spec.
   `<marker>` arrows), ≥ 3 tables, ≥ 90,000 bytes; full cast cards for all eight stations.
 - Modernist tokens inlined in `<head>`; no `<x-dc>` wrapper, no `support.js`, no external
   scripts, no raster images; the Google Fonts `<link>` is the only remote resource.
-- Physical paths only; never `scripts/bmad-switch`; never another deck's folder, `pixi.toml`,
-  `docs/`, the Spec folder, the sprint ledgers or `scripts/.spec-surface-baseline.json`.
 
 **Never:**
 - Never invent or hand-edit a `facts.yaml` row; never print a bare integer, status word,
@@ -66,9 +64,6 @@ story spec.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-implemented 2026-09-13 in worktree `lr-wa-herald`, branch
-`herald/20-5-pyforge-herald-poster` off `origin/main` `b5fe5e46fc`, as one of the Wave A
-parallel agents (physical paths, no `bmad-switch`).
 
 - `presentations/pyforge-herald/facts.yaml` — re-derived on the clean tree (header + `recipes_count` moved).
 - `presentations/pyforge-herald/project/PyForge Herald Infographic standalone.html` — rewritten to the standard.
@@ -113,7 +108,7 @@ naming exactly the row that moved (HERALD-CAP-18's intended behaviour). Words fo
 (eight stations, six acts, four Moments, five tiers) are prose, not swept tokens, and carry no
 row.
 
-## Criteria from v6 epics.md (Story 20.5)
+## Criteria (Story 20.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-herald/project/PyForge Herald Infographic standalone.html`, `presentations/pyforge-herald/facts.yaml`, `presentations/pyforge-herald/README.md` • Design project `ff879a32-9741-4cf5-948f-d67040481d24`

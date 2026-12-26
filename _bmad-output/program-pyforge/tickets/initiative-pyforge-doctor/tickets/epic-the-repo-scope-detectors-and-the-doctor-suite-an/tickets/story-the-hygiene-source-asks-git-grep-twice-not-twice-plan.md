@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
@@ -49,7 +48,7 @@ Type / Effort / Deps: fix / S / none.
 - Keep `run_git` the one subprocess site for `git grep`; keep the exit-code space `{0, 2, 130}`.
 
 **Never:**
-- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit `SPEC.md`; never reimplement a Doctor source as a subprocess.
+- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit the initiative ticket; never reimplement a Doctor source as a subprocess.
 
 </intent-contract>
 
@@ -91,7 +90,7 @@ Summary: built in PR #2331 (2026-10-27): `_check_orphan_files` collects the cand
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 55.1)
+## Criteria (Story 55.1)
 
 As the operator whose pre-push preflight and PR CI wait on Doctor's lanes,
 I want the hygiene source asks git grep twice, not twice per candidate,
@@ -100,7 +99,6 @@ So that Doctor's verdicts arrive in seconds with nothing judged less.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-42 (the fleet-wide hygiene sweep; its orphan-file class) and DOCTOR-CAP-43 (findings reported, never auto-applied); AD-1 (library, not subprocess), AD-2 (closed exit-code space), AD-5 (one narrow, typed subprocess site)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py` (`_check_orphan_files`, a batched `_inbound_reference_index`, `_has_inbound_references` kept as its one-candidate reading), `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hygiene.py`
-**Spec:** `planning-artifacts/specs/spec-55-1-the-hygiene-source-asks-git-grep-twice-not-twice-per-candidate.md`
 **Given** `bmad-output-hygiene` runs 190 s in CI and up to 1486 s inside a full preflight because `_has_inbound_references` runs two full-tree `git grep` processes per non-conventional candidate (~119 candidates, ~238 greps over 26,536 tracked files) with the same verdict logic each time
 **When** the orphan-file check collects every candidate that survives the conventional-name pre-filter, runs one `git grep -l -o --fixed-strings -f <paths>` and one `git grep -l -o -w --fixed-strings -f <basenames>` (each with the tracked and the `--untracked --no-exclude-standard` scope as today), builds `pattern → {matching files}` from the `-o` output, and decides each candidate from that index with the unchanged `is_orphan_file` call
 **Then** the findings for every station are byte-identical to the per-candidate run at the story's baseline, the source makes at most four `git grep` calls per project (two scopes × two passes) however many candidates there are, and `bmad-output-hygiene` runs ≤ 10 s in `detectors-ci`

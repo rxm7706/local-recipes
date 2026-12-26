@@ -3,7 +3,6 @@ stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments:
   - "docs/dreams/pyforge-marshal.md"
   - "docs/dreams/ecosystem-crew.md"
-  - "_bmad-output/projects/local-recipes/planning-artifacts/specs/spec-bmad-loop-governance/SPEC.md"
 workflowType: 'research'
 lastStep: 6
 research_type: 'market'
@@ -60,7 +59,7 @@ Counter-positioning risk is real and must shape the messaging. "Multi-agent swar
 
 ### Market Research Significance
 
-Marshal is being productized out of a capability that already runs in production in this factory (bmad-loop + `scripts/bmad-switch` + `scripts/bmad-loop-worktree`). The commercial question is not "can this work" — it demonstrably shipped `pyforge-atlas` 32/32 and `pyforge-warden` 31/31 — but **whether a named product in this slot is differentiated, and against what**. That makes competitive gating models, not feature checklists, the load-bearing research object.
+The commercial question is not "can this work" — it demonstrably shipped `pyforge-atlas` 32/32 and `pyforge-warden` 31/31 — but **whether a named product in this slot is differentiated, and against what**. That makes competitive gating models, not feature checklists, the load-bearing research object.
 
 ### Methodology
 

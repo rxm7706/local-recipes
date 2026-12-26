@@ -20,13 +20,9 @@ verdict_mode: advisory
 
 **Problem:** `presentations/pyforge-warden/project/Warden Infographic standalone.html` was the
 operator-designated best poster in the family — 411,764 B, 18 sections, the density and
-visual-form reference — but it had no act bands, every stat was a July-2026 planning claim
-(`5 epics · 20 stories`, `Status — In progress · Planning complete`, license / currency /
-baseline / fix-PRs still "next"), and none of its numbers cited a source. Measured at the
-branch base it was also not the plain HTML the standard requires: a Claude Design bundle whose
-real page content (192,472 B) sat JSON-encoded inside a `__bundler/template` script tag beside
-~205 KB of base64 fonts and Design runtime scripts, wrapped in `<x-dc>`, with tables as
-`sc-raw-*` pseudo-elements and icon glyphs whose `viewBox` had been mangled.
+visual-form reference — but it had no act bands, every stat was a July-2026 planning claim (`5
+epics · 20 stories`, `Status — In progress · Planning complete`, license / currency / baseline
+/ fix-PRs still "next"), and none of its numbers cited a source.
 
 **Approach:** Keep the form that made it the reference — its cast-card and section richness,
 its div-built diagrams, its fourteen icon glyphs (re-labelled where a stat changed, `viewBox`
@@ -62,8 +58,6 @@ the measurements in the deck README ledger with the Design etag `PENDING-PUSH`.
 **Never:**
 - Never edit the Spec folder, `pixi.toml`, `docs/`, `scripts/`, sprint ledgers or
   `scripts/.spec-surface-baseline.json` (operator reconciles).
-- Never run `scripts/bmad-switch`; never restrict size at authoring time; never invent a fact
-  row; never merge the PR; never touch another deck's folder.
 
 ## I/O & Edge-Case Matrix
 
@@ -80,11 +74,6 @@ the measurements in the deck README ledger with the Design etag `PENDING-PUSH`.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-authored 2026-09-13 in worktree `lr-wa-warden` on branch
-`herald/20-10-warden-poster` from `origin/main` `fbefe6eea6` (Wave A, one of four parallel
-worktree agents; physical paths, no `bmad-switch`; the worktree has no pixi envs, so the main
-checkout's `local-recipes` and `pyforge-herald` interpreters ran the repo scripts from the
-worktree root).
 
 **Acceptance Criteria:** poster meets every floor in `infographic-standard.md` and is larger
 than the content it replaces; `--check` reports `0 unmarked, 0 mismatch`; full-page PNG
@@ -136,7 +125,7 @@ and osv-scanner ranges), `31/31` / `43/43` story counts, the `~1,950` corpus siz
 2500 px tiles at `.herald/deck-qa/pyforge-warden/` reviewed; tag balance verified with
 `html.parser` (no stray or unclosed tags); `spec-surface` verdict recorded in the PR body.
 
-## Criteria from v6 epics.md (Story 20.10)
+## Criteria (Story 20.10)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-warden/project/Warden Infographic standalone.html`, `presentations/pyforge-warden/facts.yaml`, `presentations/pyforge-warden/README.md` • Design project `100ca8cc-8daa-409a-8564-1f8d79c579d2`

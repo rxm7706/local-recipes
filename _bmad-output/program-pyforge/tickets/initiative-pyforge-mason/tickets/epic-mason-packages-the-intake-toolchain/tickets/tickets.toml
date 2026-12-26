@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-CAP-31", "MASON-REQ-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-1-git-pkgs-builds-green-from-source-as-a-local-recipe"
+ledger_key = "21-1-git-pkgs-builds-green-from-source-as-a-local-recipe"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-31", "MASON-REQ-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-2-forge-builds-green-from-source-as-a-local-recipe"
+ledger_key = "21-2-forge-builds-green-from-source-as-a-local-recipe"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-CAP-31", "MASON-REQ-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-3-gitgres-builds-green-against-postgresql-17-from-a-pinned-commit"
+ledger_key = "21-3-gitgres-builds-green-against-postgresql-17-from-a-pinned-commit"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-CAP-31", "MASON-REQ-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-4-opengrep-is-repackaged-from-its-release-binaries-as-a-local-only-recipe"
+ledger_key = "21-4-opengrep-is-repackaged-from-its-release-binaries-as-a-local-only-recipe"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["MASON-CAP-31", "MASON-REQ-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-5-pptxgenjs-plus-jsx-builds-green-beside-its-pptxgenjs-plus-sibling"
+ledger_key = "21-5-pptxgenjs-plus-jsx-builds-green-beside-its-pptxgenjs-plus-sibling"

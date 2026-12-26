@@ -6,7 +6,7 @@ wave: C
 title: Wave C — Orchestration & Visualization
 stories: 2
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #84/#85)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #84/#85)
 ---
 
 # Epic 4 · Wave C — Orchestration & Visualization

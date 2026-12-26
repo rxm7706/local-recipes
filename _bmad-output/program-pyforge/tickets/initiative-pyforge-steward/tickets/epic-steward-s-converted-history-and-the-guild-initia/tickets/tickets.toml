@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 166.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -11,7 +11,7 @@ after = ["165.9"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "166-1-steward-s-requirement-lines-pass-v7-s-spec-lint"
+ledger_key = "166-1-steward-s-requirement-lines-pass-v7-s-spec-lint"
 notes = ["needs: doctor:83.11"]
 
 [[entry]]
@@ -25,7 +25,7 @@ after = ["166.1"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "166-2-steward-s-plans-and-entries-pass-v7-s-ticket-trace"
+ledger_key = "166-2-steward-s-plans-and-entries-pass-v7-s-ticket-trace"
 notes = ["needs: doctor:83.11"]
 
 [[entry]]
@@ -39,7 +39,7 @@ after = ["165.9"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "166-3-the-guild-initiative-s-requirement-lines-pass-v7-s-spec-lint"
+ledger_key = "166-3-the-guild-initiative-s-requirement-lines-pass-v7-s-spec-lint"
 notes = ["needs: doctor:83.11"]
 
 [[entry]]
@@ -53,7 +53,7 @@ after = ["166.3"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "166-4-the-guild-initiative-passes-v7-s-ticket-trace"
+ledger_key = "166-4-the-guild-initiative-passes-v7-s-ticket-trace"
 notes = ["needs: doctor:83.11"]
 
 [[entry]]

@@ -21,7 +21,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -89,7 +88,7 @@ Ledger key: `128-1-the-platform-suite-and-its-checks-run-on-a-macos-laptop`.
 - 2026-11-21 (later): done on branch `corridor-platform-host-2026-11-21` (PR #2375). On macOS against PostgreSQL 17.11 and Redis: every `checks` step exits 0, including mypy; the suite reads 1,496 passed and 1 failed, the herald browser check, for want of a Playwright Chromium. Before this story the same tests could not run at all here, and on `main` nine of them failed.
 - 2026-11-21 (later): with `platform-ci-test` installable on macOS, steward's killed-holder test reaches its group-kill cleanup here; macOS answers EPERM, not ESRCH, while the killed group's members are exited but not yet reaped, so the best-effort cleanup ignores both.
 
-## Criteria from v6 epics.md (Story 128.1)
+## Criteria (Story 128.1)
 
 As the operator who develops on a macOS laptop,
 I want the environment also solves for macOS, carries the `host-tools` git, the station CLI's tracked-recipe lookup finds the host environment's git first, and the promotion tests read the scanned environment's Python version,
@@ -98,7 +97,6 @@ So that a change under `src/platform/` is checked on the laptop before it reache
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 and STEWRD-CAP-5 (realized, no text change); FR-49 ← STEWRD-CAP-175; no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml`, `docs/reference/environments.md`, `src/shared/packages/django-pyforge/**`, `src/platform/tests/**`, `src/shared/packages/pyforge-steward/tests/**`
-**Spec:** `planning-artifacts/specs/spec-128-1-the-platform-suite-and-its-checks-run-on-a-macos-laptop.md`
 **Given** the `platform-ci-test` environment solves for linux-64 only, so a macOS laptop cannot run the platform suite, its mypy step or the rest of Platform CI's `checks` job before a push
 **When** the environment also solves for macOS, carries the `host-tools` git, the station CLI's tracked-recipe lookup finds the host environment's git first, and the promotion tests read the scanned environment's Python version
 **Then** Platform CI's `checks` job (system checks, ruff, ruff format, mypy, the policy suite, the sqlmigrate extraction) and its suite run green on macOS from `-e platform-ci-test`, apart from the herald browser check where no Playwright Chromium is installed; no other environment's pins move

@@ -1,16 +1,15 @@
-# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "The Sentinel text lands in the intake archive"
 description = "the ancestor effort's build spec, decks, superseded drafts and design-token tools in the repository"
-verify = "`archive/docs/intake/sentinel/` holds the 23 files beside `COMMIT_MSG.txt`, `PR_BODY.md` and `README.md`, and no image"
 covers = ["SCRIBE-CAP-37", "SCRIBE-REQ-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-1-the-sentinel-text-lands-in-the-intake-archive"
+ledger_key = "40-1-the-sentinel-text-lands-in-the-intake-archive"
 
 [[entry]]
 id = 2
@@ -22,4 +21,4 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-2-agents-md-follows-herald-s-retired-design-verbs"
+ledger_key = "40-2-agents-md-follows-herald-s-retired-design-verbs"

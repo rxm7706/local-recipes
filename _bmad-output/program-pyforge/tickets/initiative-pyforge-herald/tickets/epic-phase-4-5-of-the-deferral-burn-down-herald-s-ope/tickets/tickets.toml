@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals"
+ledger_key = "35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-2-the-docs-site-checks-and-the-sync-proof-row-close-on-real-evidence"
+ledger_key = "35-2-the-docs-site-checks-and-the-sync-proof-row-close-on-real-evidence"

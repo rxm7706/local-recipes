@@ -1,6 +1,6 @@
 # Catalog sources — tier matrix
 
-Companion to `SPEC.md`. Every new entry documents fetch mode:
+Companion to the initiative ticket. Every new entry documents fetch mode:
 **live** | **upstream Parquet** | **external-refresh** | **tracked seed** |
 **credentialed opt-in**.
 

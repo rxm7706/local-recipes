@@ -12,7 +12,7 @@ headless: true
 
 - Tickets: Stories 52.1 and 52.2, both `done` (`tickets.py status` on the epic folder: total 2, done 2). No `built` row and no pending ticket.
 - Criteria: declared. The epic file has no `## Done when`; the criteria are its `## Requirements` line (`epic-mason-s-converted-history-passes-v7-s-rules.md:46`) and the Description's reading that each line, entry and plan is rewritten until `spec_lint.py` and `tickets.py trace` report nothing (`:18`).
-- Sources checked: the epic file and `tickets/tickets.toml`; both plans; the mason initiative ticket, its capabilities companion, `.memlog.md` and `deferred-work-ledger.md`; `archive-v6/epics.md` (Stories 52.1 and 52.2); Doctor's `spec_lint.py` and `sources/one_chain.py`. The epic has no `.memlog.md`.
+- The epic has no `.memlog.md`.
 - Commits: the commits the two plans cite for the build (for example `69b78f86cc`, `8863f991bd`, `797b4c4e52`) are not in this repository, whose history starts at the reset snapshot `ca9c1759` of 2026-12-20.
 
 ## Environment improvements
@@ -40,7 +40,7 @@ What a closure check has to weigh:
 - The epic's requirement line (`:46`) differs from the line of the same id in its owner, steward's initiative (`initiative-pyforge-steward.md:329`): it narrows the scope to mason and drops "clearing no finding by baseline". Mason's initiative holds no `STEWRD-CAP-200` line.
 - The review's verdict is not recorded (item 2).
 - No test holds that a rewritten line kept its meaning; a sample read against the PRD's `FR-n` text and the companion is the evidence available.
-- 52.2's covers rest on the archived v6 `FR/AD` lines and on operator ruling (ds) for `MASON-CAP-9` to `MASON-CAP-13` (its plan `:82-86`). I did not re-read each cited line.
+- I did not re-read each cited line.
 - Not re-run here: both mason suites (52.1's plan records exit 0), and `tickets.py status` counts against the Story's start.
 
 Open deferred rows that name the epic: none found in any initiative's ledger.

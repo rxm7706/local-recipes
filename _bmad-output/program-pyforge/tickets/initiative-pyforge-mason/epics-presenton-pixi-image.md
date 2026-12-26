@@ -9,11 +9,8 @@ inputDocuments:
   # pyforge-mason's own single planning-chain documents; paths here now point at the
   # archived originals (moved, not deleted) plus the merged primary docs' "Satellite:
   # Presenton" sections. Epics content itself is untouched by that consolidation.
-  - "archive/_bmad-output/projects/pyforge-mason/planning-artifacts/prds/prd-presenton-pixi-image-2026-05-01/prd.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md"
-  - "archive/_bmad-output/projects/pyforge-mason/planning-artifacts/architecture/architecture-presenton-pixi-image-2026-07-25/ARCHITECTURE-SPINE.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md"
-  - "archive/_bmad-output/projects/pyforge-mason/planning-artifacts/briefs/brief-presenton-pixi-image-2026-07-25/brief.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-pyforge-mason-2026-07-25/brief-pyforge-mason-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/technical-presenton-stack-ocp-airgap-research-2026-07-25/technical-presenton-stack-ocp-airgap-research-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/domain-regulated-enterprise-airgap-ai-deck-market-resear-2026-07-25/domain-regulated-enterprise-airgap-ai-deck-market-resear-2026-07-25.md"
@@ -86,7 +83,7 @@ NFR10: Online fixture-capture (Set 1) and drift-detection (Set 2) never share a 
 
 ### UX Design Requirements
 
-N/A — no UX design contract exists for this infrastructure/developer_tool project (no `bmad-ux` run in `planning-artifacts/`). The PRD's brand-compliance enforcement UX bands (auto-fix / batched-review / ignore) are Presenton-application-layer Growth-tier scope per the PRD's Product Scope section, not v1 architecture/build work this epic set owns.
+The PRD's brand-compliance enforcement UX bands (auto-fix / batched-review / ignore) are Presenton-application-layer Growth-tier scope per the PRD's Product Scope section, not v1 architecture/build work this epic set owns.
 
 ### FR Coverage Map
 

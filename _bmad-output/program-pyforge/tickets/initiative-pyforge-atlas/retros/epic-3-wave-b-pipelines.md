@@ -6,7 +6,7 @@ wave: B
 title: Wave B — Pipeline Node Porting & MCP Integration
 stories: 10
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #76/#81/#82/#83)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #76/#81/#82/#83)
 ---
 
 # Epic 3 · Wave B — Pipeline Node Porting & MCP Integration

@@ -76,7 +76,7 @@ Merge: 14b8c061784ad6b0cf73b6b825779f48de97ad6a
 CLI spelling: `dream-chain --dreams` (not `--inv`).
 Verification: unit + meta independence PASS; CI green on #663; INV path unchanged.
 
-## Criteria from v6 epics.md (Story 17.2)
+## Criteria (Story 17.2)
 
 **Type:** feature • **Effort:** S • **Deps:** none • **FR/AD:** FR-147
 **Surface:** `pyforge.doctor.sources` (dream-chain source)
@@ -84,6 +84,6 @@ Verification: unit + meta independence PASS; CI green on #663; INV path unchange
 hygiene findings (vocab, table sync, realization-log presence) — the checks this audit's
 Phase 2b ran by hand.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-169` (FR-147). Restored: `MARSHL-REQ-169` from `archive-v6/epics.md` line 3225 (Story 17.2's `**FR/AD:**` line: `FR-147`).
+The entry covers `MARSHL-REQ-169` (FR-147).

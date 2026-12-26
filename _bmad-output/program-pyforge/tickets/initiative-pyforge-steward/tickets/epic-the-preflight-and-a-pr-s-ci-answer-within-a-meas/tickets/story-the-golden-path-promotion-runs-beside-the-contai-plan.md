@@ -61,7 +61,7 @@ Ledger key: `117-46-the-golden-path-promotion-runs-beside-the-container-smokes-a
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.46)
+## Criteria (Story 117.46)
 
 As the operator waiting for `main` to go green after a merge,
 I want the golden-path promotion to build and scan while the `container` smokes run, not after them,
@@ -70,13 +70,12 @@ So that a push to `main` stops waiting 320 s before the promotion starts.
 **Type:** chore • **Effort:** S • **Deps:** 117.44 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/platform-ci.yml` (`golden-path-promotion` loses `needs: container` and uploads a candidate; new `golden-path-gate`), `docs/governance/ci-surfaces.yaml` (the gate's row; `container`'s transitive dependent), `docs/reference/github-workflows.md` and the authored docs that cite the workflow (re-verified)
-**Spec:** `planning-artifacts/specs/spec-117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass.md`
 **Given** `golden-path-promotion` needs `container`, so on the push of `b6572a4655` it started at +320 s and ended the 713 s run, though it builds its own images and only its record should wait for the smokes
 **When** it runs beside `container`, honours `PAUSE_PLATFORM_CONTAINER_BUILDS` itself, and uploads its record as `golden-path-promotion-candidate`, and a new `golden-path-gate` job (needs `container` and `golden-path-promotion`) downloads it and uploads it as `golden-path-promotion`
 **Then** the deploy's artifact still exists only on a run whose smokes passed, and the promotion's builds overlap the smokes
 **And** `ci_surface_gates.py --check` exits 0, the registry carries the gate's row, and every test of the promotion job still passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8572, the archived Story 117.46's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

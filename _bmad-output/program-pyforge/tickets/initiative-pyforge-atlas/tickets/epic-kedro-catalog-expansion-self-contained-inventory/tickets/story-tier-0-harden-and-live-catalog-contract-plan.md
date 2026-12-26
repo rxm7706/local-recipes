@@ -7,9 +7,6 @@ status: done
 followup_review_recommended: true
 baseline_revision: e631a46a33a58782619645063ea9e9113057d2a8
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: []
 review_loop_iteration: 0
@@ -283,7 +280,7 @@ spec, not left to a human decision at dev time.
   catalog entries, datasets, or pipeline wiring. `catalog-sources.md`'s Tier 0
   table lists them as "exist today," but `grep -rn "purl_associator\|ot"
   src/pyforge/atlas/ conf/` on this baseline returns **zero hits** — they do not
-  exist yet. Building them is `SPEC.md` ATLAS-CAP-38 / Story 21.6 ("Phase D extends
+  exist yet. Building them is the initiative ticket ATLAS-CAP-38 / Story 21.6 ("Phase D extends
   `upstream_discovery`"), not this story.
 - Do not change `Source_Repository_URL` or `Conda-Forge_FeedStock_URL` derivation.
   `CondaChanneldataDataset`/`core_packages_enumerated` do not carry `dev_url`/
@@ -726,8 +723,6 @@ byte-identical to pre-story behavior (regression-guarded by a dedicated test).
 - `scripts/conda-forge-packaging-inventory-operations_metrics.py` — `--live-catalog`/`--live-catalog-only` flags, `LiveCatalogResult` dataclass, `load_live_catalog()`, wiring into `main()`'s three acquisition sites, `write_revised_prompt()` flag echo.
 - `docs/reference/conda-forge-packaging-inventory-operations_replay.md` — fourth execution-mode example (`--live-catalog`, retaining `--cf-channeldata`, now also `--verify-mode fast` per pass 3) + verification-section note, per the script's Prompt ↔ Script sync contract.
 - `scripts/tests/test_conda_forge_packaging_inventory_operations_metrics.py` (new) — 16 tests covering every I/O & Edge-Case Matrix row plus the `write_revised_prompt()` echo path; no pixi task (spec Boundaries → Never, mirrors `test_word_metrics.py`). Pass 3 strengthened one test to assert the actual `CondaForge_Verified` CSV value under a sub-floor degrade, not just exit code/warning text.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md` — pass 3: corrected the `PyPI_Verified`/`CondaForge_Verified` source-dataset mapping to the derived Parquet outputs this story actually reads, with a footnote to this spec's Design Notes.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-3-tier-0-harden-and-live-catalog-contract.md` — this spec, amended across all three review passes (Code Map, Tasks & Acceptance, Design Notes, Spec Change Log, frontmatter `deferred`, Review Triage Log).
 
 **Review findings breakdown:**
 - Pass 1: 3 bad_spec (all repaired via spec amendment + revert + re-derivation), 1 patch (moot — superseded by re-derivation), 6 defer, 6 reject.
@@ -746,7 +741,7 @@ byte-identical to pre-story behavior (regression-guarded by a dedicated test).
 
 **Residual risks:** see the 11 `deferred` frontmatter items. The most operationally significant remains the AOSS-Free Mason-queue poisoning risk (medium, from pass 2) — an operator running `--live-catalog` without `--live-catalog-only` against a degraded/incomplete data root could push false "not on conda-forge" entries into a queue documented elsewhere as live/irreversible; mitigated today only by using `--live-catalog-only` in automation, not by any code-level guard. Pass 3's two new low-severity deferrals (no `--cf-channeldata` enforcement warning; no Parquet-read timeout) are both narrow, low-likelihood edge cases given this tool's documented sequential post-bootstrap usage pattern.
 
-## Criteria from v6 epics.md (Story 20.3)
+## Criteria (Story 20.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.2 • **Status:** done
 **Given** Tier 0 Parquet materialized **When** `metrics.py --live-catalog` runs **Then**

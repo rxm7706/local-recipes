@@ -45,5 +45,4 @@ Deliver the beachhead value: gate a conda/pixi source manifest that no incumbent
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).
 - Retrospective: epic-the-conda-pixi-source-manifest-wedge-retrospective.md

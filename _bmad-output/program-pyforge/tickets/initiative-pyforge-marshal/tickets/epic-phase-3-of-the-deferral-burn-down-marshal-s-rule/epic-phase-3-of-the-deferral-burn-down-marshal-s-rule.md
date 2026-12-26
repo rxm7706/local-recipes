@@ -26,4 +26,3 @@ Minted 2026-10-03 from the operator's Phase 3 rulings on the deferral burn-down 
 
 ## Notes
 
-- Converted from v6 `## Epic 86` (ledger key `epic-86`: done).

@@ -14,11 +14,9 @@ flag-exempt: detector-or-gate   # a check that judges; a gated gate is a silent 
 surface: ["scripts/cap_citation_rewrite.py", "scripts/cap_citation_files.toml", "scripts/cap_citation_check.py", "tests/scripts/test_cap_citation_rewrite.py", "tests/scripts/test_cap_citation_check.py", "tests/scripts/scripts-lib-test.txt", "tests/scripts/test_bmad_override_check.py", "pixi.toml", "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py", ".claude/memory/feedback/a-full-pr-preflight-run-as-its-own-systemd-run-user-collect.md", ".claude/memory/feedback/du-counts-each-inode-once-per-invocation-and-pixi-hardlinks.md", ".claude/memory/feedback/a-retro-cfe-minor-bump-of-the-conda-forge-expert-skill-trips.md", ".github/workflows/pyforge-station-tests.yml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/foundry/capability-id-map.yaml
   - scripts/ad_citation_check.py
-  - scripts/bmad_v7_fold.py
-  - scripts/v6_planning_path_check.py
+  - scripts/canonical_names_check.py
   - src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py
 warnings: []
 deferred:
@@ -90,14 +88,10 @@ prefix; outside it the estate still cited a capability in the forms of before th
 `spec-x:CAP-n`, `fnd:CAP-n`, a bare `CAP-n` beside a Spec's name, a list one of these begins), and nothing held the
 one form.
 
-**Approach:** one script, `scripts/cap_citation_rewrite.py`, reads each form as the fold and marshal Story 139.19's
-check read it (the map through `ad_citation_check._read_id_map`: its `cited_as` forms, its `dated_forms` while the id
-is a row, its table's `cited_by` qualifiers; a line through `bmad_v7_fold.cite_tokens`, whose list rule is the
-fold's judgment F03) and writes the id the map gives, in the files the tracked list `scripts/cap_citation_files.toml`
-calls live. It holds no form, prefix or id of its own. A repository detector, `scripts/cap_citation_check.py` (pixi
-task `cap-citation-check`), runs the same planner and names by file and line each citation the script would rewrite,
-so the two cannot disagree. Run as `python scripts/cap_citation_rewrite.py --write` from the repository root; a
-second run changes nothing.
+It holds no form, prefix or id of its own. A repository detector, `scripts/cap_citation_check.py` (pixi task
+`cap-citation-check`), runs the same planner and names by file and line each citation the script would rewrite, so
+the two cannot disagree. Run as `python scripts/cap_citation_rewrite.py --write` from the repository root; a second
+run changes nothing.
 
 ### Readings this Story makes
 
@@ -133,15 +127,13 @@ second run changes nothing.
 
 ## Boundaries & Constraints
 
-No `SPEC.md`, requirement line, memlog, Dream, archive copy, deferral ledger, the map, the capability ledger, the
+No initiative ticket, requirement line, memlog, Dream, archive copy, deferral ledger, the map, the capability ledger, the
 session hook, the guild roster or a settings file is edited. The program store is not read or written but for this
 plan. The output of the rewrite lands as its own commits, which the lead drops at landing and makes again with
 `python scripts/cap_citation_rewrite.py --write` on the wave tip.
 
 ## Acceptance Criteria
 
-From `archive-v6/epics.md` § Story 165.13, each Then with its test (red logs under the lane's
-`/home/rxm7706/.cache/pyforge-wave2-work/lane-steward-k/red/`):
 
 - The check exits 0 on the tree (`test_the_check_exits_0_on_this_checkout`; `python scripts/cap_citation_check.py`
   exits 0 at the tip) and exits 1 naming file and line on a planted steward Spec name before a bare number, an `fnd:` alias before a bare number and
@@ -213,6 +205,6 @@ passed, 4 skipped; 33 passed) and its live half fails the same 13 ids as at `ae1
 
 None. (The fix session of 2026-12-17 changed the script, its list, the check, their tests and one workflow list; no Spec.)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-68` (FR-69). Restored on the evidence of `archive-v6/epics.md` line 12161, the archived Story 165.13's `**FR/AD:**` field: spec-pyforge-steward CAP-195 (as rewritten 2026-12-07 for operator rulings (aj) and (be) of that day); FR-69; works with spec-pyforge-stewa
+The entry covers `STEWRD-REQ-68` (FR-69).

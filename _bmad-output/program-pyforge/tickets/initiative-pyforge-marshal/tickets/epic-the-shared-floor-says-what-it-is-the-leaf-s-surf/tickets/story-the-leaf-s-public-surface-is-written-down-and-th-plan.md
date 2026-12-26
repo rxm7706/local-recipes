@@ -12,14 +12,13 @@ difficulty: medium
 story: '117.4'
 spec: pyforge-core
 surface:
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md
   - src/shared/packages/pyforge-core/tests/meta/test_public_contract.py
   - src/shared/packages/pyforge-core/README.md
   - src/shared/packages/pyforge-core/src/pyforge/core/__init__.py
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-unifying-strategy.md
   - src/shared/packages/pyforge-core/src/pyforge/core/
@@ -123,7 +122,6 @@ Ledger key: `117-4-the-leaf-s-public-surface-is-written-down-and-the-suite-reds-
 
 Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-12; memlog 2026-11-10, rendered by Story 117.5); FR-250 <- spec-pyforge-core:CORE-CAP-12, written by Story 114.1 after Story 117.5's render; AD-66, AD-68.
 
-- Epic: Epic 117 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 117.4: The leaf's public surface is written down, and the suite reds what it lacks`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
@@ -135,9 +133,9 @@ Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-12; memlog 2026-11-10, r
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-117.1, S-117.2, S-117.3 and S-117.5, all in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; `SPEC.md` is rendered by Story 117.5.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-117.1, S-117.2, S-117.3 and S-117.5, all in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; the initiative ticket is rendered by Story 117.5.
 
-## Criteria from v6 epics.md (Story 117.4)
+## Criteria (Story 117.4)
 
 As a second root rebuilding the leaf,
 I want every module, public name, environment variable, flag key, exit code and entry point of `pyforge.core` written in one companion beside its Spec,
@@ -146,13 +144,12 @@ So that the Spec folder alone says what stations import, and the core suite fail
 **Type:** feature • **Effort:** M • **Deps:** S-117.1, S-117.2, S-117.3, S-117.5 • **FR/AD:** realizes spec-pyforge-core:CORE-CAP-12 (FR-250, written by Story 114.1); AD-66, AD-68
 **Flag:** none — `flag-exempt: detector-or-gate` (roster `flag_exemptions`): a document and a check that judges; nothing a user reaches at runtime
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md` (new), `src/shared/packages/pyforge-core/tests/meta/test_public_contract.py` (new), `src/shared/packages/pyforge-core/README.md`, `src/shared/packages/pyforge-core/src/pyforge/core/__init__.py` (docstring only)
-**Spec:** `planning-artifacts/specs/spec-117-4-the-leaf-s-public-surface-is-written-down-and-the-suite-reds-what-it-lacks.md`
 **Given** at `82a2b18828` the core Spec covers six of seventeen modules, and the README and the package docstring omit ten
 **When** `contract.md` is written with `## Modules` (one `### pyforge.core.<module>` heading each, with its governor, public names and estate-bound constants), `## Environment variables`, `## Feature-flag keys`, `## Exit codes`, `## Entry points`, `## Python floor` and `## Not part of the contract`, and `test_public_contract.py` (marked `live_tree`) derives the same sets from the source
 **Then** the module passes on the tree and its two synthetic-input tests prove both directions; the module headings equal the source's modules; the six environment variables and the two flag keys the leaf reads are listed
 **And** the README names every module and points at `contract.md`, the `__init__` docstring stops naming stories, and `pyforge-core-test` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-12` and `MARSHL-REQ-250` (FR-250). Restored: `CORE-CAP-12` from `archive-v6/epics.md` line 11816 (Story 117.4's `**FR/AD:**` line: `spec-pyforge-core:CAP-12`); `MARSHL-REQ-250` from `archive-v6/epics.md` line 11816 (Story 117.4's `**FR/AD:**` line: `FR-250`).
+The entry covers `CORE-CAP-12` and `MARSHL-REQ-250` (FR-250).

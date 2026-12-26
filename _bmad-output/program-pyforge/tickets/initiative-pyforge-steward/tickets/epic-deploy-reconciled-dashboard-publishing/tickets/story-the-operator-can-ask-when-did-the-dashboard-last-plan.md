@@ -148,7 +148,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.4)
+## Criteria (Story 2.4)
 
 As the repo maintainer,
 I want `steward deploy status` to report the last successful dashboard deploy (commit SHA, timestamp),
@@ -166,6 +166,6 @@ So that I don't have to `git log -- docs/dashboard/` by hand.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-11` (FR-11), and the plan names them here so the ticket trace finds them. The archived Story's `**FR/AD:**` field names it (`STEWRD-REQ-11` (FR-11): `archive-v6/epics.md` line 104).
+Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-11` (FR-11), and the plan names them here so the ticket trace finds them.

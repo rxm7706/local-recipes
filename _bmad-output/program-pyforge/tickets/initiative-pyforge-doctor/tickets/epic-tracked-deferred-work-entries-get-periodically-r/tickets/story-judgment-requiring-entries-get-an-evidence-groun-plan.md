@@ -56,7 +56,7 @@ NOT normalize (casefold + collapse-internal-whitespace, mirroring `deferred_work
 own `_normalize_summary`) to the SAME text as the entry's existing `summary:` or `evidence:`
 field -- the mechanical half of "never a restatement of the entry's own prose." The entry id must
 already exist in the named project's tracked ledger (`_bmad-output/projects/<project>/
-planning-artifacts/deferred-work-ledger.md`) -- reject an unknown id, same "no write on an
+_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`) -- reject an unknown id, same "no write on an
 unresolvable target" discipline as every sibling mutation script. Locate entry spans by
 duplicating `chain.py`'s own private `_ENTRY_RE` pattern SHAPE (`r"^#{2,4}\s+(DW-[A-Za-z0-9]
 [A-Za-z0-9-]*)"`), never importing the underscore-prefixed symbol -- exact precedent,
@@ -77,7 +77,7 @@ equality bar (vs. fuzzy matching) are this story's own implementation decisions 
 record, same as every prior story in this epic.
 
 **Never:** Have this script (or any code) DECIDE a verdict, read named code, or judge whether
-evidence is factually true -- that remains a human or agent's job by design (Non-goal, SPEC.md:
+evidence is factually true -- that remains a human or agent's job by design (Non-goal, the initiative ticket:
 "this Spec is agent-driven for judgment-requiring claims by design"); this story ships the safe
 write path only. Re-derive Story 11.1/11.2/11.3's due/churn/mechanical selection logic to
 restrict which entries are eligible targets -- any existing tracked entry id is a valid target,
@@ -176,7 +176,7 @@ ledger data-quality audit).
   - `[low]` `[patch]` `test_valid_verdict_appends_one_new_verified_line_and_exits_zero`'s `for line in before.splitlines(): assert line in after` is near-a-no-op for blank lines, since `"" in after` is trivially true for any non-empty string -- it did not actually verify blank-line spacing/structure around the target entry is preserved (Blind Hunter). Added a new test asserting the exact line-by-line sequence (one blank line before/after the new `verified:` line) instead.
   - `[low]` `[patch]` The module docstring's "Never mutates... any field other than appending a brand-new `verified:` line" overstated what happens on disk: `_apply_verdicts_to_text` `.rstrip()`s the entry's span and reinserts a fixed `"\n\n"` before the new line, normalizing trailing blank-line COUNT within the span even though no field's TEXT changes (Blind Hunter). Docstring corrected to name this precisely.
   - `[low]` `[patch]` `test_bare_invocation_explains_purpose_and_does_not_write` asserted `"verified:" in r.stderr or "verdict" in r.stderr` -- the `or` let either substring alone satisfy the test, so a near-empty stderr containing just one word would pass (Blind Hunter). Tightened to require both plus the literal vocabulary token `"still-open"`.
-  - `[low]` `[patch]` The test fixture's `_patched_script` wrote the copied script to `scripts/verdicts_applier.py`, not `apply_verification_verdicts.py` -- harmless but confusing for a future maintainer grepping test output for the real filename (Blind Hunter). Renamed to match.
+  - `[low]` `[patch]` The test fixture's `_patched_script` wrote the copied script to `scripts/verdicts_applier.py`, not `apply_verification_verdicts.py` -- harmless but confusing for a future maintainer grepping test output for the real filename (Blind Hunter).
   - `[low]` `[defer]` A tracked ledger with two entries sharing the identical `DW-` id (a pre-existing, malformed/invariant-violating ledger) makes `_entry_spans`'s dict-building loop silently overwrite the first occurrence's span with the second's, so a verdict lands on only one of them with no error surfaced (Edge Case Hunter). Bounded (requires a pre-existing malformed ledger, none observed live) and matches this epic's own already-adjudicated precedent (Story 11.1/11.2/11.3's read-only `_check_project_due_for_verification` accepts the identical risk class for the identical reason) -- Non-goal: "not a full ledger data-quality audit of pre-existing issues." Minted `DW-FU-11-4`.
   - `[low]` `[defer]` Nothing prevents the same verdicts-file from being applied twice across two separate runs, silently appending a byte-identical duplicate `verified:` line with no diagnostic distinguishing an accidental re-run from a genuine repeated re-verification (Blind Hunter). Genuinely ambiguous scope (what counts as "the same verdict"?), and the story's own Boundaries caution against expanding the CLI surface without a stated requirement. Minted `DW-FU-11-4-2`.
   - `[medium]` `[reject]` The atomic-write race check narrows but does not fully close the TOCTOU window between the re-check read and `os.replace` (no file locking) (Blind Hunter + Edge Case Hunter, same finding) -- already-adjudicated, identical precedent in `deferred_work_promote.py`'s own docstring ("True cross-process locking is out of scope; this narrows the race window to the write call itself"), which this story explicitly mirrors; not a new gap.
@@ -294,7 +294,7 @@ story's own work began is itself a known, documented fleet pattern (see auto-mem
 own claimed final state byte-for-byte (983/2 skipped, identical live fleet output) before any
 Story 11.4 code was written on top of it.
 
-## Criteria from v6 epics.md (Story 11.4)
+## Criteria (Story 11.4)
 
 **Given** an entry Story 11.3 escalates **When** a verification agent reads it and locates the
 named code **Then** it writes a `verified: <date> — <verdict>` line citing a `file:line` or a

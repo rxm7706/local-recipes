@@ -37,4 +37,3 @@ Goal: close the sibling gap `docs/dreams/marshal-land-cross-project-story-key-co
 
 ## Notes
 
-- Converted from v6 `## Epic 35` (ledger key `epic-35`: done).

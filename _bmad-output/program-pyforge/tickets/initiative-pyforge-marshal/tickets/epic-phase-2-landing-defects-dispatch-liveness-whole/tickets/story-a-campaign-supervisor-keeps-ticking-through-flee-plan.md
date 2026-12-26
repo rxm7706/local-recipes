@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred: []
 declared_low_risk: false
 ---
@@ -72,7 +71,7 @@ Minted 2026-10-02 at the operator's request to chain the defects found landing P
 - findings: (none — blind-hunter, edge-case-hunter, verification-gap, and intent-alignment layers reported no actionable gaps against the diff)
 
 ### 2026-10-03 — Reset by the operator session
-- Run `pyforge-marshal-20261003T020120169Z-d937e761` halted before any work: bmad-build-auto does not recognize the minted status `backlog` (step-01: "status missing or unrecognized"), so it set `blocked`. Status reset to `ready-for-dev`; nothing else changed. The seam defect is chained as Story 83.8.
+- Run `pyforge-marshal-20261003T020120169Z-d937e761` halted before any work: bmad-agent-dev does not recognize the minted status `backlog` (step-01: "status missing or unrecognized"), so it set `blocked`. Status reset to `ready-for-dev`; nothing else changed. The seam defect is chained as Story 83.8.
 
 ## Auto Run Result
 
@@ -102,7 +101,7 @@ MRS-DRAIN-010 fleet-cycle lock refusals now emit `data.complete: false`, so `cyc
 ### Residual risks
 None identified; unreadable-cycle behavior for truly broken commands remains covered by existing supervisor tests.
 
-## Criteria from v6 epics.md (Story 83.5)
+## Criteria (Story 83.5)
 
 As the operator running two campaigns at once,
 I want a cycle refused for fleet-lock contention read as an ordinary not-complete cycle,

@@ -138,7 +138,7 @@ Status: done
 
 **Residual risks:** Platform tests need PostgreSQL (`DATABASE_URL`); unix-socket default may fail locally. Replica proof is two connections to the same default DB, not a second Kubernetes replica. Front door is not yet wired to these tables (21.5).
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 As an agent,
 I want handles and run rows in PostgreSQL owned by `django-pyforge`,
@@ -149,8 +149,8 @@ So that any replica can answer `get` and the front door never reads a laptop dis
 **And** DDL is authored as Django migrations owned by `django-pyforge` (Epic 27 will extract changesets)
 **And** no front-door or MCP path reads `~/.bmad-loops`, tmux, or journals
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-17` and `UNIFY-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 1747, the archived Story 21.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-4, CAP-17 / canopy:FR-12, canopy:FR-40 • canopy:AD-6, canopy:AD-9, canopy:AD-12
+The entry covers `UNIFY-CAP-17` and `UNIFY-CAP-4`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-12` (FR-12) and `STEWRD-REQ-40` (FR-40), which its entry covers. The entry's `covers` carries it since the conversion.

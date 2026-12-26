@@ -3,7 +3,6 @@ stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/domain-steward-platform-ops-tooling-research-2026-07-25/domain-steward-platform-ops-tooling-research-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/retros/retro-steward-2026-08-08.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/budget.py
@@ -238,7 +237,7 @@ the convention that every `pyforge-*` pixi env is named identically to its BMAD 
 ## Source notes
 
 Repo-internal, read directly this pass: `keys.py`/`provision.py`/`budget.py`/`deploy.py`
-(shipped code), `retro-steward-2026-08-08.md`, `epics.md` (FR-1..FR-18, NFR-1..NFR-7),
+(shipped code), `retro-steward-2026-08-08.md`, `tickets.toml` (FR-1..FR-18, NFR-1..NFR-7),
 `docs/dreams/unified-container.md`, `docs/dreams/bmad-module-provisioning.md`,
 `docs/dreams/enterprise-airgap.md`, repo-root `pixi.toml` `[environments]`, auto-memory
 entries (`project_bmad_loop_worktree_path_length_limit`, `feedback_bmad_loop_blind_spots`,

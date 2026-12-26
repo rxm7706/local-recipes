@@ -51,5 +51,4 @@ Establish the contract-first spine and gate a PyPI project end-to-end.
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).
 - Retrospective: epic-spine-pypi-engine-retrospective.md

@@ -53,9 +53,9 @@ declared_low_risk: false
 
 ## Progress
 
-- 2026-10-29: Round 0's Claude Code leg ran in three scratch repositories outside local-recipes (Claude Code 2.1.311, `@warden/scan`, `main` at `cb601ac369`). Claude Code is driveable. It reads `.claude/skills/` and not `.agents/skills/`, so the Approach's "Claude Code picks the skill up from `.claude/skills/`" holds and the matrix's "uncertain" cell is now "not read". The plugin install exposes the skill as `warden-scan:warden-scan`. Step 1 stopped on the unpublished `pyforge-warden` (exit 127). The record is `planning-artifacts/design-thinking-bmad-marketplace-2026-10-20/round0-desk-test-2026-10-29.md`; the dated note is in `MANUAL-CHECKLIST.md` § Round 0. The README's tool table and plugin paragraph and the matrix's Claude Code row moved with it. The other tools' Round 0 legs, Devin's `.agents/skills/` check among them, and the Wizard-of-Oz pilot have not run, so acceptance criterion 1 is open. No automation was added and the three Epic 60 rows stay open.
+- 2026-10-29: Round 0's Claude Code leg ran in three scratch repositories outside local-recipes (Claude Code 2.1.311, `@warden/scan`, `main` at `cb601ac369`). Claude Code is driveable. It reads `.claude/skills/` and not `.agents/skills/`, so the Approach's "Claude Code picks the skill up from `.claude/skills/`" holds and the matrix's "uncertain" cell is now "not read". The plugin install exposes the skill as `warden-scan:warden-scan`. Step 1 stopped on the unpublished `pyforge-warden` (exit 127). The record is `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/design-thinking-bmad-marketplace-2026-10-20/round0-desk-test-2026-10-29.md`; the dated note is in `MANUAL-CHECKLIST.md` § Round 0. The README's tool table and plugin paragraph and the matrix's Claude Code row moved with it. The other tools' Round 0 legs, Devin's `.agents/skills/` check among them, and the Wizard-of-Oz pilot have not run, so acceptance criterion 1 is open. No automation was added and the three Epic 60 rows stay open.
 
-## Criteria from v6 epics.md (Story 109.5)
+## Criteria (Story 109.5)
 
 As the operator deciding whether to automate publish,
 I want one recorded Round 0 desk test and one Wizard-of-Oz pilot,
@@ -64,13 +64,12 @@ So that a lane is automated only after a person has walked it.
 **Type:** docs • **Effort:** S • **Deps:** 109.3 • **FR/AD:** FR-46 ← STEWRD-CAP-173 • carries `DW-FU-60-1`, `DW-FU-60-1-4`, `DW-FRR-60-1` (does not close them)
 **Flag:** none — `type: docs`; `flag-exempt: docs-only`
 **Surface:** `docs/foundry/marketplace/MANUAL-CHECKLIST.md`; the PR template beside it
-**Spec:** `planning-artifacts/specs/spec-109-5-contribution-lanes-wait-on-a-desk-test-and-a-wizard-of-oz-pilot.md`
 **Given** the checklist names Round 0, the Wizard-of-Oz pilot in `prototypes/p4-wizard-of-oz-pilot.md`, and the three Epic 60 rows are open
 **When** this story is done
 **Then** each of those two sections has a dated note of what a person did in a repository that is not local-recipes, judged against P4's gates (install after two teammates, lint after three pull requests, publish after one non-operator merge)
 **And** the three deferred rows are still `status: open`, `@bmp/skillify` stays faked until that publish gate, and no upload command was added
 **Status:** in-progress
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-46` (FR-46). Restored on the evidence of `archive-v6/epics.md` line 7459, the archived Story 109.5's `**FR/AD:**` field: FR-46 ← CAP-173 • carries `DW-FU-60-1`, `DW-FU-60-1-4`, `DW-FRR-60-1` (does not close them)
+The entry covers `STEWRD-REQ-46` (FR-46).

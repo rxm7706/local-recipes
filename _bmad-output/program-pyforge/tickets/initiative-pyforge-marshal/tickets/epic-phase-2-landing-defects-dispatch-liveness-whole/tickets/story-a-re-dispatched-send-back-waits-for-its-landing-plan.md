@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py
@@ -101,7 +100,7 @@ Minted 2026-10-03 at the operator's request ("yes chain both fixes").
 
 **Surface reconcile (memlog, no baseline stamp):** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` — event 2026-10-04 naming all governed paths above; no co-governor.
 
-## Criteria from v6 epics.md (Story 83.18)
+## Criteria (Story 83.18)
 
 As the operator whose sent-back story auto-landed before its review,
 I want a held landing (spec key `landing_review: required` or `--hold-landing`),

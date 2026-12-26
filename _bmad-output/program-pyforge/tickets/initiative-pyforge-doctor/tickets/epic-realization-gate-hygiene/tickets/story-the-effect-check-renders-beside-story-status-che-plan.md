@@ -119,7 +119,6 @@ Files changed:
 - `tests/scripts/test_detectors_doctor_sources.py` — ordering/name regression pin
 - `tests/scripts/test_fleet_picture_baseline_drift_attention.py` — ATTENTION wiring test + stub
 - `.claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_capability_effect.py` — helper meta-test (new)
-- `_bmad/_config/skf-manifest.yaml` — manifest entry for new meta test
 - Comment-only updates in `sources/__init__.py`, `capability_effect.py`
 
 Review: 3 patches applied (detectors ordering test, ATTENTION main test, skf-manifest); 6 deferred (spec-surface baseline cross-spec, live-fleet integration, stale docstring, DW-FU-6-9-3, edge-case empty, intent-alignment informational).
@@ -133,12 +132,12 @@ Verification:
 - `pixi run -e local-recipes capability-effect-check` — exit 0, WARN findings emitted
 - `pixi run -e local-recipes detectors -- --list` — shows `story-status` then `capability-effect` adjacent
 
-## Criteria from v6 epics.md (Story 21.11)
+## Criteria (Story 21.11)
 
 **Type:** feature • **Effort:** S • **Deps:** S-21.9 • **FR/AD:** spec-capability-effect-check CAP-3 • batch § 2.3 C8
 **Surface:** the same new source module's registration in `sources/__init__.py`, doctor's `report-schema.json`, `pixi.toml` (`detectors` membership + task), `tests/unit/`, `tests/meta/`
 **Given** an operator reading "story 33.4 landed" today learns "and nothing calls it" three weeks later in a readiness pass **When** the source is registered and joins the `detectors` set **Then** one `detectors` run answers both questions on adjacent lines — did the story land, is the capability reached — the finding reaches the doctor report and the fleet-picture ATTENTION block, the two checks stay **separate modules with separate check names** (this is not a re-implementation of `story-status-check`), and the meta-tests still pass: the verdict stays sole-owned by `verdict.exit_code_for` (`tests/meta/test_verdict_sole_ownership.py`) and the new source imports no station package it judges (`tests/meta/test_source_independence.py`)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-19`. Restored `DOCTOR-CAP-19` on `archive-v6/epics.md` line 1721: Story 21.11's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-19`).
+The entry covers `DOCTOR-CAP-19`.

@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: []
 ---
 
@@ -40,7 +39,7 @@ is never invoked directly by `cli.py`. `doctor`'s stub message becomes `data`, r
 result go through the one formatter. `--format` resolves via the existing `_resolve_str`/`_ENV_FORMAT`
 helpers (Story 1.2), unchanged. `doctor` keeps exiting `EXIT_OK`.
 
-**Block If:** none identified — epics.md's Story 1.4 AC plus AD-8 fully specify this work.
+**Block If:** none identified — tickets.toml's Story 1.4 AC plus AD-8 fully specify this work.
 
 **Never:** Implement `doctor`'s real diagnosis (CFE root, interpreter, engines) — Story 1.8's job; the
 payload stays the placeholder stub message. Add `errors.py`/`exit_codes.py` or route `MasonError`
@@ -279,7 +278,7 @@ Status: done (fresh follow-up review pass, 2026-07-31)
   `render.write`'s stream I/O (unified fix waits on Story 1.3's merge), and no defensive handling
   for non-JSON-serializable `data` (latent until later epics return richer payloads).
 
-## Criteria from v6 epics.md (Story 1.4)
+## Criteria (Story 1.4)
 
 As an **agent calling Mason**,
 I want **exactly one JSON document on stdout and every diagnostic on stderr**,
@@ -311,6 +310,6 @@ So that **I can parse output without screen-scraping around log lines**.
 
 *Effort: S. Realizes FR-31, NFR-3, NFR-4; AD-8.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-31` (FR-31).

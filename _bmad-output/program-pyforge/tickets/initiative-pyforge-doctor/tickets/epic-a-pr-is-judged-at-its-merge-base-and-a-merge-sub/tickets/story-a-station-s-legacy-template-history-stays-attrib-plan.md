@@ -45,7 +45,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-doctor DOCTOR-CAP-80`.
 Surface: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`; `.../sources/ledger.py`; tests.
 Ledger key: `27-3-a-stations-legacy-template-history-stays-attributed`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-27-3-a-stations-legacy-template-history-stays-attributed.md`.
 
 ## Verification
 
@@ -99,7 +98,7 @@ Implementation was carried out in full per the spec text (see the attempted patc
 
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 27.3)
+## Criteria (Story 27.3)
 
 **Type:** fix • **Effort:** S • **Deps:** S-27.1 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-80 • regression on `main` after PR #1471
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` and `.../sources/ledger.py` (the per-station template read from Story 27.1 gains a second accepted form: the repo-default `Merge {key} into main`, honoured for the querying station only for keys its own tracked ledger knows — Story 35.1's corroboration — and never otherwise), `tests/unit/test_sources_marshal_story_status.py`, `tests/unit/test_sources_ledger_direction.py`, marshal `34-3` on today's `main` as the acceptance fixture.

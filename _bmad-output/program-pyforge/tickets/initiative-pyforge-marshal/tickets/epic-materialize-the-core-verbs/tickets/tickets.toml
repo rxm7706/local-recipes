@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = ["7.6", "7.3"]
 hitl = false
 risk = "low"
-v6_key = "10-1-copier-engine-wrapper-the-single-seam"
+ledger_key = "10-1-copier-engine-wrapper-the-single-seam"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["7.3"]
 hitl = false
 risk = "low"
-v6_key = "10-2-state-schema-and-the-atomic-store"
+ledger_key = "10-2-state-schema-and-the-atomic-store"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["10.1", "10.2", "8.3", "9.6"]
 hitl = false
 risk = "low"
-v6_key = "10-3-the-apply-runner-transactional-guarded"
+ledger_key = "10-3-the-apply-runner-transactional-guarded"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109"]
 after = ["10.3", "9.3"]
 hitl = false
 risk = "low"
-v6_key = "10-4-preconditions-refusals-and-skips"
+ledger_key = "10-4-preconditions-refusals-and-skips"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-110", "MARSHL-REQ-111", "MARSHL-REQ-112", "MARSHL-REQ-113"
 after = ["9.6", "9.1", "10.2"]
 hitl = false
 risk = "low"
-v6_key = "10-5-marshal-seed-check"
+ledger_key = "10-5-marshal-seed-check"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-REQ-101", "MARSHL-REQ-102", "MARSHL-REQ-103", "MARSHL-REQ-104"
 after = ["10.3", "10.4", "10.5", "8.4"]
 hitl = false
 risk = "low"
-v6_key = "10-6-marshal-seed-adopt"
+ledger_key = "10-6-marshal-seed-adopt"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-REQ-100", "MARSHL-REQ-94", "MARSHL-REQ-95", "MARSHL-REQ-96", "
 after = ["10.6"]
 hitl = false
 risk = "low"
-v6_key = "10-7-marshal-seed-init"
+ledger_key = "10-7-marshal-seed-init"
 
 [[entry]]
 id = 8
@@ -94,4 +94,4 @@ covers = []
 after = ["10.6"]
 hitl = false
 risk = "low"
-v6_key = "10-8-manifest-declared-writable-artifacts-are-exempt-from-their-own-never-write-collision"
+ledger_key = "10-8-manifest-declared-writable-artifacts-are-exempt-from-their-own-never-write-collision"

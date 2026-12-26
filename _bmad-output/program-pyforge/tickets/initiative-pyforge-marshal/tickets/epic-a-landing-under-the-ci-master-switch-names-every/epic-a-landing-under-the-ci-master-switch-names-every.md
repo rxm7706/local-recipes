@@ -47,4 +47,3 @@ Minted 2026-10-14 from the station Dream's entry of the same date (the master sw
 
 ## Notes
 
-- Converted from v6 `## Epic 101` (ledger key `epic-101`: done).

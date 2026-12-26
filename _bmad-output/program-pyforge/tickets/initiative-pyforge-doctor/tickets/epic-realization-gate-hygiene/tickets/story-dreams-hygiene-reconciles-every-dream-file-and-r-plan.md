@@ -193,7 +193,7 @@ Status: done
 
 **Residual risks:** Live-count tests will need updating when Dreams/README rows change; detectors-ci does not yet run `--dreams` hygiene (by design until volume accepted).
 
-## Criteria from v6 epics.md (Story 21.6)
+## Criteria (Story 21.6)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** batch § 2.4 D2 + D3 • mars-B-E5 • mason-E8 • atlas-E2 • warden-E2 • stB-F2
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` (`_parse_readme_dream_statuses` at `:891` and the `dreams-hygiene` gather around it), `tests/unit/test_sources_chain.py`

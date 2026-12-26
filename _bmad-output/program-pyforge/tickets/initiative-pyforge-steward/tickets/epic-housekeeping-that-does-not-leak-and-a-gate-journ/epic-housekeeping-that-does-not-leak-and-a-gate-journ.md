@@ -43,4 +43,3 @@ Minted 2026-09-27 from the Dream entry "housekeeping that leaks, and a gate that
 
 ## Notes
 
-- Converted from v6 `## Epic 68` (ledger key `epic-68`: done).

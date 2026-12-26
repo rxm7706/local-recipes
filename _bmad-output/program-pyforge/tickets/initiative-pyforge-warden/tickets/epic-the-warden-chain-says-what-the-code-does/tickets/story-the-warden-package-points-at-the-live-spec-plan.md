@@ -17,7 +17,6 @@ surface:
   - _bmad-output/PROJECTS.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - src/shared/packages/pyforge-warden/README.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/__init__.py
   - _bmad-output/projects/pyforge-warden/.bmad-config.toml
@@ -81,13 +80,12 @@ Type / Effort / Deps: fix / S / S-26.1.
 
 ## Binding
 
-- Story: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md` § *Story 25.3: The warden package points at the live Spec*.
 - Dream: `docs/dreams/pyforge-warden.md`, Realization log, *2026-11-10 (the cutover readiness audit)*; the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log, second addendum).
 - Ledger key: `25-3-the-warden-package-points-at-the-live-spec`.
 - Deps: S-26.1.
 - Flag: none (a `fix` story, `spec-feature-flag-governance` Q1).
 
-## Criteria from v6 epics.md (Story 25.3)
+## Criteria (Story 25.3)
 
 As a reader who opens warden's package to find its contract,
 I want the README, the package docstring and the project config to point at the live Spec folder and `contract.md`,
@@ -96,7 +94,6 @@ So that no pointer sends me to the legacy intake spec that moved to `archive/` o
 **Type:** fix • **Effort:** S • **Deps:** S-26.1 • **FR/AD:** spec-one-chain-per-station:CHNSTN-CAP-11 (readers follow a moved file; CHAIN-STANDARD § 11); no warden CAP or FR
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/README.md`, `src/shared/packages/pyforge-warden/src/pyforge/warden/__init__.py` (the docstring only), `_bmad-output/projects/pyforge-warden/.bmad-config.toml` (line 11 only), `_bmad-output/PROJECTS.md` (the `pyforge-warden` row only)
-**Spec:** `planning-artifacts/specs/spec-25-3-the-warden-package-points-at-the-live-spec.md`
 **Given** a README that says "Epics 1–8 shipped" and links `docs/specs/pyforge-warden.md`, a package docstring that calls the package a build-wiring skeleton against the same path, and a project config and `PROJECTS.md` row that name it as the intake spec
 **When** each pointer is re-written to the Spec folder and `contract.md`
 **Then** none of the four surface files (the README, the docstring, the project config and its `PROJECTS.md` row) names `docs/specs/pyforge-warden.md`, the README drops the per-epic status sentence and keeps its hook-book section, every relative link in it resolves, and the docstring no longer says skeleton while `__version__` is untouched

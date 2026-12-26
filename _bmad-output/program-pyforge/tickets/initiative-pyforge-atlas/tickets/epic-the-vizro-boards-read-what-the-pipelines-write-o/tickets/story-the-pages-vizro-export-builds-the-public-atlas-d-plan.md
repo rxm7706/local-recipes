@@ -16,7 +16,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-dag-export-and-the-vizro-boards-reach-pages/tickets/story-vizro-boards-publish-as-static-exports-under-das-plan.md
   - .github/workflows/kedro-viz-publish.yml
   - .github/workflows/pages.yml
@@ -107,7 +106,7 @@ Type / Effort / Deps: feature / M / Story 37.1 (the data root), stacked on Story
   - **The export** over that root (before review round 1's fixes): exit 0 in 4.3 s, 8.0 MB in all; the largest page is 571 KB (distribution-breakdown,
     "5,000 of 210,170 rows, the largest downloads_90d first"); version-downloads 421 KB (5,000 of 448,301). 17 of the
     34 boards carry data and a data-build stamp: feedstock-health (28,966 rows), my-feedstocks (60,380),
-    staleness-report, query-atlas, detail-cf-atlas and adoption-stage (34,720 packages), version-downloads,
+    staleness-report, query-atlas, detail-conda-forge-atlas and adoption-stage (34,720 packages), version-downloads,
     distribution-breakdown, the four seed-gap boards (220, 40, 13, 462), identity-catalog (871), identity-ops,
     identity-workbook, identity-export-snapshot and factory-status. The other 17 are honest-empty: estate-cache (Story
     36.3), behind-upstream, whodepends, universe-sbom and live-catalog-coverage (Story 37.4), cve-watcher,
@@ -154,7 +153,7 @@ board's dimension renamed; the live dashboard's frames capped.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-63 (amended 2026-10-19), FR-71.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-19.
-- Epic 37 / Story 37.2 in `planning-artifacts/epics.md`; closes DW-atlas-37-3-1.
+- Epic 37 / Story 37.2 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`; closes DW-atlas-37-3-1.
 
 ## Spec Change Log
 
@@ -165,7 +164,7 @@ board's dimension renamed; the live dashboard's frames capped.
 - 2026-10-22, review round 1 (FAIL), fixed:
   - B1: Story 30.1's workflow-shape test pinned the trigger to push and dispatch; it now names the weekly schedule.
   - B2: the PRD's FR-71 still said the identity boards carry no rows on Pages; FR-71 is amended in place and the PRD,
-    the spine and epics.md re-stamped (chain currency current again).
+    the spine and tickets.toml re-stamped (chain currency current again).
   - B3: the charts drew the capped table, so a bar showed the sum of the rows kept, not of the data (adoption-stage
     "unknown" read 5,000 of 34,720); a chart now sums over the whole frame and caps bars, not rows.
   - Should-fix: every table is sorted, so the export is byte-identical on real data (six uncapped boards varied); a
@@ -175,7 +174,7 @@ board's dimension renamed; the live dashboard's frames capped.
 - 2026-10-21: written with the implementation (branch `atlas-37-2-pages-vizro-data`, stacked on Story 37.3 at
   `5faf32c4ca`).
 
-## Criteria from v6 epics.md (Story 37.2)
+## Criteria (Story 37.2)
 
 As a Pages reader,
 I want the published boards built from a fresh public atlas run,

@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-49-10-index-atlas-realization-gate-effect-stories.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,17 +35,16 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | `atlas-query-dashboards` shipped a second Lane-3 runtime at `pyforge/atlas/views/` (Epic 14, STEWRD-CAP-1..145, 4/4 `done`) that nothing reaches — no CLI verb, pixi t… | atlas records the **retirement** (operator ruling C1: delete the package + tests, record the supersession on its Spec,… | this row flips `done`; the Unifying Dream's Kinships line has already been corrected here to say `retired 2026-09-09` | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the live Lane-3 runtime is and remains the Vizro/BSL board (31 pages) | n/a |
+| And-clause from tickets.toml | when the story lands | the live Lane-3 runtime is and remains the Vizro/BSL board (31 pages) | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: this file only (the index row). Atlas's own artifacts are **named, never edited** by steward
 Ledger key: `49-10-index-atlas-realization-gate-effect-stories`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-49-10-index-atlas-realization-gate-effect-stories.md`.
 
 ## Epic excerpt
 
@@ -69,7 +68,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 49.10)
+## Criteria (Story 49.10)
 
 **Type:** index • **Effort:** S • **Deps:** S-49.2; cross-station: atlas's effect epic (ledger `blocked` until it closes) • **FR/AD:** fleet readiness 2026-09-09 § 2.3 C1 / C6
 **Surface:** this file only (the index row). Atlas's own artifacts are **named, never edited** by steward

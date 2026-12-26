@@ -58,7 +58,7 @@ Verification:
 - pytest test_dashboard_scan_timing_wall_clock.py + test_dashboard_renders.py — 23 passed
 - warden timing+velocity byte-identical; atlas timing byte-identical
 
-## Criteria from v6 epics.md (Story 23.3)
+## Criteria (Story 23.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-23.1 • **FR/AD:** FR-194 (spec-dashboard-velocity-captures-hand-driven-work, MARSHL-CAP-86)
 **Given** a line containing hand-driven stories **Then** the rendered caption names the real
@@ -70,6 +70,6 @@ carries revision fields.
 dependence: 22.6's journal becomes the at-source producer for future stories; 23.1's
 derivation covers already-landed work either way.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-86` and `MARSHL-REQ-194` (FR-194). Restored: `MARSHL-CAP-86` from `archive-v6/epics.md` line 3946 (Story 23.3's `**FR/AD:**` line: `spec-dashboard-velocity-captures-hand-driven-work, CAP-3`); `MARSHL-REQ-194` from `archive-v6/epics.md` line 3946 (Story 23.3's `**FR/AD:**` line: `FR-194`).
+The entry covers `MARSHL-CAP-86` and `MARSHL-REQ-194` (FR-194).

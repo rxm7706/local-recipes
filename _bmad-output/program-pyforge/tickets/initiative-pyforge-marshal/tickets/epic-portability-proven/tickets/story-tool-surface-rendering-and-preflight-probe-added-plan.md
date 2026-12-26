@@ -76,18 +76,12 @@ This is a narrow, explicit, documented interpretation, not a guess.
   artifacts), so no new write-target enumeration is needed beyond noting the file in
   `run_init`'s own module docstring, matching how the four existing steps and Story
   1.7's seed files are each named there.
-- `.mcp.json` render is deliberately NOT a sixth entry in `run_init`'s
-  `_STEP_NAMES`/`data.steps` tuple. `_STEP_NAMES` is a narrowly-scoped, well-tested
-  invariant (worktree/tier3_backlink/symlink/marker -- the four PROVISIONING
-  primitives ported from `scripts/bmad-loop-worktree`/`scripts/bmad-switch`);
-  `data.steps` is asserted against by name in multiple existing tests and referenced
-  by the module's own docstring as "the four steps". Story 1.7's own seed-file copy
-  step set the precedent for how a NEW render/copy action joins `run_init`-family
-  commands without perturbing `_STEP_NAMES`: it reports through its own top-level
-  `data` key (`data.seed_files`, a list) outside `data.steps`. This story's render
-  follows the identical pattern: `data.mcp_json` is a new top-level key on `run_init`'s
-  envelope (`{"status": "done"|"skipped"|"failed"}`), sibling to `data.steps`, never a
-  member of it.
+- Story 1.7's own seed-file copy step set the precedent for how a NEW render/copy
+  action joins `run_init`-family commands without perturbing `_STEP_NAMES`: it reports
+  through its own top-level `data` key (`data.seed_files`, a list) outside
+  `data.steps`. This story's render follows the identical pattern: `data.mcp_json` is a
+  new top-level key on `run_init`'s envelope (`{"status": "done"|"skipped"|"failed"}`),
+  sibling to `data.steps`, never a member of it.
 - Reuses `policy.compose()` verbatim inside `run_init` (mirroring how `run_preflight`
   already composes policy) -- `run_init` gains its own `_read_project_policy`/
   `conventional_project_policy_path` calls, identical to `run_preflight`'s own. A
@@ -316,18 +310,17 @@ Dispatched with the diff file path only, no shared context.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `5036ba6af6` (2026-08-07, "Merge pull request #304 from rxm7706/marshal-6-9-tool-surface"). Ledger row `6-9-tool-surface-rendering-and-preflight-probe: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_init.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `5036ba6af6` (2026-08-07, "Merge pull
+request #304 from rxm7706/marshal-6-9-tool-surface"). Ledger row `6-9-tool-surface-rendering-and-preflight-probe:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.9)
+## Criteria (Story 6.9)
 
 As the operator,
 I want the project's MCP tool surface declared in policy and rendered into the loop home,
@@ -347,6 +340,6 @@ So that a provisioned home is reproducible in the one respect it currently is no
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-5` (FR-5) and `MARSHL-REQ-78` (FR-49). Restored: `MARSHL-REQ-5` from `archive-v6/epics.md` line 1834 (Story 6.9's `**FR/AD:**` line: `FR-5`); `MARSHL-REQ-78` from `archive-v6/epics.md` line 1834 (Story 6.9's `**FR/AD:**` line: `FR-49`).
+The entry covers `MARSHL-REQ-5` (FR-5) and `MARSHL-REQ-78` (FR-49).

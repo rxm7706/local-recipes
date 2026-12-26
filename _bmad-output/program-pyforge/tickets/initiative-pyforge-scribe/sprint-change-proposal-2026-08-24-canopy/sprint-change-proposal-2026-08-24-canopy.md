@@ -13,7 +13,7 @@ title: "Sprint Change Proposal — 2026-08-24 (Canopy)"
 ## 1. Issue Summary
 
 **Trigger:** Canopy **SCRIBE-CAP-14** / **steward Epic 28** (`Scribe's graph outlives a file`) —
-Phase 5 `bmad-correct-course` for station **pyforge-scribe**, headless/express.
+Phase 5 `bmad-agent-po` for station **pyforge-scribe**, headless/express.
 
 **Category:** Planning premise correction + Canopy obligation recording.
 
@@ -81,7 +81,7 @@ durability and semantic recall ride the Canopy vehicle.
 ## 3. Recommended Approach
 
 **Option 1 — Direct Adjustment (SELECTED, APPROVED 2026-08-24).** Append Canopy obligations
-to `epics.md`, record the premise correction in `deferred-work-ledger.md`, and **point** graph
+to `tickets.toml`, record the premise correction in `deferred-work-ledger.md`, and **point** graph
 backend work at steward Epic 28. Effort: **Low** (documentation + obligation binding only).
 Risk: **Low** — avoids duplicate epic ownership.
 
@@ -93,7 +93,7 @@ complete; SCRIBE-CAP-14 extends durability and recall quality, it does not retra
 
 ## 4. Detailed Change Proposals
 
-### `epics.md` — append `## Canopy obligations (2026-08-24)`
+### `tickets.toml` — append `## Canopy obligations (2026-08-24)`
 
 Thin cooperation note: scribe-local epics stop at 3; SCRIBE-CAP-14 / FR-35–FR-36 / five-tier gaps
 delegate to steward Epics 28, 19, 21, 29. No story list.
@@ -105,7 +105,7 @@ rejection, and steward Epic 28 as the implementation vehicle.
 
 ### Artifacts explicitly NOT modified in this pass
 
-- No new Epic 4 or stories in `epics.md`.
+- No new Epic 4 or stories in `tickets.toml`.
 - No PRD or architecture spine rewrites (steward Epic 28 carries FR-35/FR-36 binding).
 - No code changes — implementation handoff is steward Epic 28.
 

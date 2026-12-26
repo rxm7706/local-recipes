@@ -19,7 +19,6 @@ inherits:
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md`
 - Derived: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md`
-- History: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-pyforge-mason/SPEC.md`
 - Six skills: five of its own (`pyforge-mason`, `mason-package`, `mason-environment`, `mason-feedstock-platform-expansion`, `mason-feedstock-failure-remediation`) plus `conda-forge-expert`, which every recipe task invokes. B rebuilds the station skill under `skills/stations/`.
 - Persona grammar is `pyforge mason …` and `POST /stations/mason/mcp`: `recipe` verbs go through `conda-forge-expert`; `package build|ship`, `environment lock|check` and `doctor` do not need it. Do not freelance recipe files.
 - Green local build ends a recipe task. No feedstock, staged-recipes, or upstream PR without an explicit ask.

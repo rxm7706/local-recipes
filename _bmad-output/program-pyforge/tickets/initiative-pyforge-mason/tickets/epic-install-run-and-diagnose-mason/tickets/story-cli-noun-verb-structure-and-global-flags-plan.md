@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -56,7 +55,7 @@ top-level alongside the three nouns in `--help` (OQ-A4: top-level). A new meta t
 confirms (AST, not string matching — Story 1.1's retro finding) that no `.py` file under
 `src/pyforge/mason/` other than `cli.py`, `cfe.py`, or `engines/*.py` imports `subprocess`.
 
-**Block If:** none identified — epics.md's Story 1.2 AC plus AD-2/AD-13 fully specify this work.
+**Block If:** none identified — tickets.toml's Story 1.2 AC plus AD-2/AD-13 fully specify this work.
 
 **Never:** implement actual verb logic (verbs stay unregistered — later epics populate them).
 Implement the CFE-root resolution *chain* (upward walk, Story 1.5) — `--cfe-root`/`--cfe-python` are
@@ -360,7 +359,7 @@ until Stories 1.4–1.10 (spec-sanctioned); the `{}` verb metavar renders in nou
 first real verb lands (argparse-native, spec-sanctioned); the AD-2 guard covers the
 `import subprocess` form only — comprehensive process-spawn guarding is Story 2.1/AD-4's scope.
 
-## Criteria from v6 epics.md (Story 1.2)
+## Criteria (Story 1.2)
 
 As a **user**,
 I want **`mason <noun> <verb>` with consistent global flags**,
@@ -393,6 +392,6 @@ So that **the command surface is predictable and I never have to learn a per-com
 
 *Effort: S. Realizes FR-30, FR-35, NFR-15.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-30` (FR-30) and `MASON-REQ-35` (FR-35).

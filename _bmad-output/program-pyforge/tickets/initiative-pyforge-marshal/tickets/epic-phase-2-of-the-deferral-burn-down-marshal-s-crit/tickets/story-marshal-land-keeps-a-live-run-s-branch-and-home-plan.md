@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -162,7 +161,7 @@ Status: done
 - The verdict is gathered before `merge_pr` when retirement is on and reused for the post-merge resync, a window the file already documents as open for retirement.
 - `--retire-live-branch` overrides retirement only; there is no override for the resync skip.
 
-## Criteria from v6 epics.md (Story 82.2)
+## Criteria (Story 82.2)
 
 As the operator whose `marshal land` may retire a station branch and resync its loop home,
 I want a run whose engine is still alive treated as live even when its supervisor sidecar is dead, and its home left alone,
@@ -185,6 +184,6 @@ as today; dropping the `engine_alive` term from `is_run_live`, or the liveness c
 (mutation); the story closes DW-5-8-1, DW-FU-4-11 and DW-FU-4-12 in `deferred-work-ledger.md` (status `closed`, a
 `resolved:` line naming this story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-22` (FR-172), `MARSHL-REQ-23` (FR-173) and `MARSHL-REQ-31` (FR-181). Restored: `MARSHL-REQ-22` from `archive-v6/epics.md` line 8455 (Story 82.2's `**FR/AD:**` line: `FR-172`); `MARSHL-REQ-23` from `archive-v6/epics.md` line 8455 (Story 82.2's `**FR/AD:**` line: `FR-173`); `MARSHL-REQ-31` from `archive-v6/epics.md` line 8455 (Story 82.2's `**FR/AD:**` line: `FR-181`).
+The entry covers `MARSHL-REQ-22` (FR-172), `MARSHL-REQ-23` (FR-173) and `MARSHL-REQ-31` (FR-181).

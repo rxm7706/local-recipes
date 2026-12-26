@@ -9,9 +9,7 @@ baseline_revision: 8365d1f0f5e62fb810f113fa719ad4def5d46c4a
 review_loop_iteration: 1
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-verification-is-the-product-no-landing-on-a-self-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -90,7 +88,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **7790 passed**, 12 deselected.
 Review: 0 patch findings; follow-up review not recommended.
 
-## Criteria from v6 epics.md (Story 22.12)
+## Criteria (Story 22.12)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.3 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-170; decomposed 2026-09-11 — motivated by a live rescue the same day)
 **Surface:** `dispatch_verify.py::evaluate_dispatch_verification` (the MARSHL-CAP-161 driver — reuses
@@ -124,6 +122,6 @@ diffs both touch `src/platform/` **When** dispatched from different stations **T
 are held to the identical cross-surface bar — the check keys on the diff surface alone,
 never on which station dispatched the story.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3733 (Story 22.12's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

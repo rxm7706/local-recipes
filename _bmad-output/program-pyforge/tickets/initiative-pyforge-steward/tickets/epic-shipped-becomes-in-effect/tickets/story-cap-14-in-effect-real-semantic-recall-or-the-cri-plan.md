@@ -117,7 +117,7 @@ mode (`lexical` or `semantic`) the criterion is graded against, and records that
   - `[false]` `[reject]` embeddings.py:24-32 line range wrong — `_CONCEPTS` spans 26-34; verified block cites the map region approximately; no reader harm.
   - `[false]` `[defer]` pyforge-scribe SKILL.md not updated — agent skill refresh is a separate surface; CLI help and module docstrings updated.
   - `[false]` `[defer]` spec-49-1 verified inventory stale — sibling story artifact; not caused by this diff.
-  - `[false]` `[defer]` epics.md / readiness reports not reconciled — planning bulk docs; parent SPEC is source of truth post-49.7.
+  - `[false]` `[defer]` tickets.toml / readiness reports not reconciled — planning bulk docs; parent SPEC is source of truth post-49.7.
   - `[false]` `[defer]` no memlog on parent SPEC edit — story-level Spec Change Log records the STEWRD-CAP-14 amendment; memlog re-derive is operator follow-up.
   - `[false]` `[defer]` no spec_surface_check baseline stamp — operator action per AGENTS.md; not blocking story ACs.
   - `[false]` `[defer]` rename internal `semantic` identifiers — API-stable names; user-facing strings updated instead.
@@ -149,8 +149,8 @@ Status: done
 
 **Residual risks:** REAL_SEMANTIC deferred to a future story if embedding-model recall over plane `vss` is wanted. Presentation decks under `presentations/pyforge-unifying-strategy/` still say "dual-write" until Herald refreshes them.
 
-## Criteria from v6 epics.md (Story 49.7)
+## Criteria (Story 49.7)
 
-**Type:** feat+decision • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-14 (`SPEC.md` success) • Story 34.5 • `query-plane-scribe-cutover`
+**Type:** feat+decision • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-14 (the initiative ticket success) • Story 34.5 • `query-plane-scribe-cutover`
 **Surface:** `pyforge-scribe/src/pyforge/scribe/embeddings.py`, `graph_store_plugins.py`, the plane `vss` index
 **Given** "semantic" recall is a 32-dim SHA-256 bag-of-concepts over a hardcoded 7-entry synonym map, off by default (`recall.py:94` `mode="lexical"`; `cli.py:316-320` opt-in `--semantic`), while STEWRD-CAP-14's *other* clause — "the same graph operations pass against both drivers" — is already satisfied and exercised in CI (`conftest.py:119-138` parametrized over both drivers; `pyforge-station-tests.yml:215-238` pgvector service) and single-plugin selection is the documented design (`graph_store_plugins.py:36-39`, AD-1), not a shortfall **When** this story runs **Then** either recall is backed by a real embedding model over the plane's `vss` index with a test that lexical overlap fails, or the criterion is rewritten honestly — and in either branch the story states which mode (`lexical` or `semantic`) the criterion is graded against, and records that the Spec's "dual-write" wording mis-described a correct design rather than naming a gap (scribe readiness pass 2026-09-09, E-1)

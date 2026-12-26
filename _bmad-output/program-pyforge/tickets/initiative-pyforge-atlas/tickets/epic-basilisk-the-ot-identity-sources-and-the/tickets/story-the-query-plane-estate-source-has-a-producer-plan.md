@@ -18,7 +18,6 @@ flag:
   cleanup: 90 days after ON in every environment (spec-feature-flag-governance Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/conf/base/catalog.yml
@@ -124,7 +123,7 @@ Status: blocked (written 2026-11-11 by atlas Story 46.1; never dispatched while 
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 36.3)
+## Criteria (Story 36.3)
 
 As the query plane,
 I want a named atlas node to write `query_plane_estate_source`,
@@ -138,6 +137,6 @@ So that `query_plane_cache` builds the estate cache from data.
 **Then** it exits 0, writes `query_plane_estate`, and the estate model answers its measures
 **Status:** blocked
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-76` (FR-76). Restored on the evidence of `archive-v6/epics.md` line 2790: spec-pyforge-atlas CAP-68 (FR-76).
+The entry covers `ATLAS-REQ-76` (FR-76).

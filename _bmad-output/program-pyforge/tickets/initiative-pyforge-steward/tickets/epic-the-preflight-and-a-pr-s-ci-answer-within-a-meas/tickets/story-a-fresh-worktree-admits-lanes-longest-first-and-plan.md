@@ -18,7 +18,6 @@ surface:
   - 'docs/governance/preflight-budgets.toml'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -86,7 +85,7 @@ The first measured run after the story (574 s against the 606 s baseline) and th
 - **Review findings held:** an xdist lane on a one-core machine waited for ever (now it starts on the minimum when nothing is in flight); a non-finite row in the budgets file raised (now it seeds nothing); the budgets were stale for the lanes this change moved (re-measured).
 - **Tried and removed:** a lower CPU priority for the lanes outside the docs-site slot. Two runs, 568 s without and 560 s with; herald's built-site tests took 467 s and 468 s. The slowdown beside fifteen busy threads is the machine's, not the scheduler's.
 
-## Criteria from v6 epics.md (Story 117.15)
+## Criteria (Story 117.15)
 
 As the operator whose every effort starts in a new worktree,
 I want the preflight to rank lanes from the tracked budgets when its journal has no green run, and to size an xdist lane's workers by the work it is expected to do,
@@ -95,7 +94,6 @@ So that the first run of an effort is not the slowest one and the last minutes o
 **Type:** fix • **Effort:** M • **Deps:** 117.3, 117.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (the wall is the longest lane and never a queue; realized, no text change); no AD moves
 **Flag:** none of its own (a fix); it runs under Story 117.3's kill switch `pyforge.steward.preflight_critical_path`, and with the switch off the declared order and the static share return unchanged
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_critical_path.py`, `docs/governance/preflight-budgets.toml`
-**Spec:** `planning-artifacts/specs/spec-117-15-a-fresh-worktree-admits-lanes-longest-first-and-an-xdist-lane-s-workers-follow-its-expected-work.md`
 **Given** `lane_medians` counts green runs of the worktree's own journal only, so a fresh worktree weighs every lane 30 s and admits in declared order, and `xdist_share_at_admission` splits the free cores evenly among the xdist lanes still to start, which is 2 workers for each while sixteen are pending: `pyforge-marshal-test` takes 95 s alone and 370 to 417 s in a full run, the steward halves start 132 to 254 s in, and the last 290 s of a 641 s run use 22 to 52% of the machine
 **When** a lane with no journal median takes its expected seconds from `docs/governance/preflight-budgets.toml`, and an xdist lane's share at admission is its part of the free cores in proportion to its expected seconds among the xdist lanes still to start
 **Then** on a fresh worktree the three longest lanes start in the first admission round, no xdist lane starts on fewer than `MIN_XDIST_WORKERS`, the workers of the lanes in flight never sum above the logical cores, and a full run journals each lane's workers
@@ -103,6 +101,6 @@ So that the first run of an effort is not the slowest one and the last minutes o
 **And** (review round, measured on four full runs) a lane's work is the CPU seconds its processes used, read as the lane is reaped and journaled as `cpu_seconds`, with seconds times workers only where no CPU was measured: seconds times workers grows with every worker a lane cannot use and would hand herald's built-site tests more workers on each run; the tracked budgets gain a `[work]` table beside `[lanes]`, both re-measured; when more xdist lanes are pending than the free cores hold at the minimum, a lane takes at least the workers that end its work in half the run's ideal length; the docs-site lanes compete by the seconds their whole chain still needs, their slot holds the cores its widest lane needs, and its turn is never given away, because the first measured run left herald's suite waiting 78 s for a second core on the chain that ended the run; an xdist lane starts on the minimum when nothing is in flight to free a core; and the selection splits each workflow step's command once per run, not once per lane (some 220,000 splits a run before, 33 s to 7 s on the herald test that runs it four times)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8074, the archived Story 117.15's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (the wall is the longest lane and never a queue; realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

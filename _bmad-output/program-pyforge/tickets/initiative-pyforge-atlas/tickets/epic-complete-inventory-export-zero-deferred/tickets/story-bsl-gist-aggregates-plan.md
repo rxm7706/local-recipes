@@ -6,12 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-5-identity-complete-export-parquet.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-4-deliverable-a-packaging-candidate-status.md'
+context: []
 warnings: []
 ---
 
@@ -310,7 +305,7 @@ dispatches):**
   aggregation or markdown-table-building code remains in `scripts/`, only gist-id resolution and
   the `gh gist edit` actuator calls.
 
-## Criteria from v6 epics.md (Story 22.6)
+## Criteria (Story 22.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-23.5 • **Status:** done
 **Given** complete export **When** BSL renders gist markdown **Then** parity vs today's gist

@@ -50,7 +50,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-258`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py` (the exit classifier), `core/dispatch_completion.py`, `core/dispatch_landing.py` (twin promotion of a `blocked` tracked spec), `core/dispatch_harness_done.py::parse_spec_status` (reused, not re-implemented), tests with the replay fixture.
 Ledger key: `51-11-a-session-that-halts-blocked-with-its-verdict-uncommitted-is-a-blocked-outcome-not-an-operator-stop`.
-Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this file; dispatch after Story 51.7 lands (shared hub file).
 
 ## Verification
 
@@ -59,7 +58,7 @@ Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.11 in `epics.md` hold on the replay fixture; the fixture's final state is the one recorded in the doctor run's journal, not inferred.
+- The Then/And of Story 51.11 in `tickets.toml` hold on the replay fixture; the fixture's final state is the one recorded in the doctor run's journal, not inferred.
 
 ## Review Triage Log
 
@@ -119,7 +118,7 @@ Status: done
 
 - frontmatter `status` `in-review` → `done` (ledger row `51-11-a-session-that-halts-blocked-with-its-verdict-uncommitted-is-a-blocked-outcome-not-an-operator-stop: done`).
 
-## Criteria from v6 epics.md (Story 51.11)
+## Criteria (Story 51.11)
 
 As a fleet operator reading a dispatch run's outcome,
 I want a session that halts on an intent gap and exits with its blocked spec still uncommitted to be recorded as `dispatch-blocked`,

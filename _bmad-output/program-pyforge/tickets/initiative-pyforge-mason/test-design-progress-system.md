@@ -16,31 +16,25 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md"
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md"
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/test-architecture.md"
   - "src/shared/packages/pyforge-mason/pyproject.toml"
   - "src/shared/packages/pyforge-mason/tests/**"
   - "pixi.toml (pyforge-mason-test / pyforge-mason-test-slow tasks)"
-  - ".claude/skills/bmad-testarch-test-design/resources/knowledge/risk-governance.md"
-  - ".claude/skills/bmad-testarch-test-design/resources/knowledge/probability-impact.md"
-  - ".claude/skills/bmad-testarch-test-design/resources/knowledge/nfr-criteria.md"
-  - ".claude/skills/bmad-testarch-test-design/resources/knowledge/test-levels-framework.md"
-  - ".claude/skills/bmad-testarch-test-design/resources/knowledge/test-priorities-matrix.md"
-  - ".claude/skills/bmad-testarch-test-design/resources/knowledge/adr-quality-readiness-checklist.md"
+  - ".claude/skills/bmad-tea-test-design/resources/knowledge/risk-governance.md"
+  - ".claude/skills/bmad-tea-test-design/resources/knowledge/probability-impact.md"
+  - ".claude/skills/bmad-tea-test-design/resources/knowledge/nfr-criteria.md"
+  - ".claude/skills/bmad-tea-test-design/resources/knowledge/test-levels-framework.md"
+  - ".claude/skills/bmad-tea-test-design/resources/knowledge/test-priorities-matrix.md"
+  - ".claude/skills/bmad-tea-test-design/resources/knowledge/adr-quality-readiness-checklist.md"
 ---
 
 # Step 1: Detect Mode & Prerequisites
 
 **Mode:** System-Level. pyforge-mason has BOTH a PRD (`prd.md`, 50 FRs / 16 NFRs / 13 D-records) and
-an architecture/ADR document (`ARCHITECTURE-SPINE.md`, 18 ADs) **and** a fully decomposed
-epic/story set (`epics.md`, 14 epics / 61 stories). Step-01's mode-detection rule A explicitly
-resolves this combination ("Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first").
-Rule B (file-based fallback) independently agrees: no `sprint-status.yaml` exists under
-`implementation-artifacts/` for this station (that directory does not exist in this worktree at
-all — pyforge-mason's tracked twin lives at `planning-artifacts/sprint-status-ledger.yaml`, a
-different filename), so the epic-level trigger condition is not met either.
+an architecture/ADR document (`ARCHITECTURE-SPINE.md`, 18 ADs) **and** a fully decomposed epic/story
+set (`tickets.toml`, 14 epics / 61 stories). Step-01's mode-detection rule A explicitly resolves
+this combination ("Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first").
 
 **Prerequisite check:** both System-Level requirements are present and read (PRD +
 ARCHITECTURE-SPINE.md). Proceeding.
@@ -73,7 +67,7 @@ guidance this is reported once and the run continues without invoking the MCP to
 
 **Project artifacts loaded:** PRD §§4, 8–14 (Features, NFRs, Constraints, Decision Record, Risks,
 Open Questions, Assumptions); ARCHITECTURE-SPINE.md Invariants & Rules (AD-1 through AD-16,
-AD-25, AD-26); `epics.md` (Overview, Requirements Inventory, FR Coverage Map, Epic List, full
+AD-25, AD-26); `tickets.toml` (Overview, Requirements Inventory, FR Coverage Map, Epic List, full
 Epic 6/12/13/14 bodies, Canopy/Operating-model obligations, Validation/Reconciliation notes);
 `sprint-status-ledger.yaml` (61 stories, all `done` except `14-1` = `backlog`);
 `deferred-work-ledger.md` (60+ open findings scanned for risk-relevant, currently-true gaps);

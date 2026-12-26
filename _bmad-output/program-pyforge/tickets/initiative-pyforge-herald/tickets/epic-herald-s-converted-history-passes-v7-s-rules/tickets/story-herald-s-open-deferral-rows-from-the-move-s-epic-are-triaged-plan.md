@@ -73,27 +73,21 @@ rewrites this page", unless the fix is a one-line correction shown here.
 ## Result
 
 **Start count**, 2026-12-19, on the lane branch `v7c-dw-herald` cut from `63979ba132` (the integration base; the same
-rows as `main` at `7978755c61`): 19 `### DW-herald-74-...` rows, all `status: open`: 0 high, 2 medium, 17 low. By
-location: 6 under `scripts/` or `tests/` (`scripts/deck_currency.py` x4, `scripts/deck_facts.py`,
-`scripts/bmad_v7_fold.py`), 4 under `src/` (the herald package's meta tests), 3 under `docs/`, 2 under
-`presentations/`, 2 under `.agents/`, 1 in `pixi.toml`, 1 under `docs-site/`. None sits under
-`_bmad-output/program-pyforge/`, so no row waits for the rewrite lanes.
+rows as `main` at `7978755c61`): 19 `### DW-herald-74-...` rows, all `status: open`: 0 high, 2 medium, 17 low. None
+sits under `_bmad-output/program-pyforge/`, so no row waits for the rewrite lanes.
 
 | Row | Severity | Location | Plan |
 | --- | --- | --- | --- |
 | DW-herald-74-3-2 | medium | presentations/pyforge-herald/src/pptx/...stamp.json:1 | keep open: Story 74.6's refresh run |
 | DW-herald-74-2-2 | medium | docs/explanation/one-chain-lock-and-mop.md:3 | pages-check read, then close |
-| DW-herald-74-3 | low | pixi.toml:1548 | read: description no longer names v6 sources |
 | DW-herald-74-3-3 | low | presentations/pyforge-herald/facts.yaml:7 | keep open: Story 74.6's refresh run |
 | DW-herald-74-3-4 | low | tests/meta/test_no_store_path_literals.py:43 | pin the ledgers' literals to `source:` lines |
-| DW-herald-74-5 | low | scripts/deck_facts.py:657 | read: the v6 manifest fallback is gone |
 | DW-herald-74-4 | low | scripts/deck_currency.py:277 | test: modules load from the tree at `--root` |
 | DW-herald-74-4-2 | low | scripts/deck_currency.py:422 | test: a companions folder that is not `.` |
 | DW-herald-74-4-3 | low | scripts/deck_currency.py:520 | test: a dropped story is in no volatile count |
 | DW-herald-74-4-4 | low | scripts/deck_currency.py:11 | correct the docstring |
 | DW-herald-74-2 | low | docs-site/src/loaders/dossier-loader.ts:30 | read: comment corrected |
 | DW-herald-74-1 | low | docs/map.yaml:326 | fix: the roadmap row's sources, with a test |
-| DW-herald-74-1-2 | low | scripts/bmad_v7_fold.py:1542 | keep open: steward's script |
 | DW-herald-74-2-3 | low | tests/meta/test_no_store_path_literals.py:80 | pin the deck half of the count |
 | DW-herald-74-2-4 | low | docs/how-to/driving-a-pyforge-station-backlog.md:7 | read: verified date moved |
 | DW-herald-74-7 | low | .agents/skills/pyforge-herald/0.1.11/pyforge-herald/SKILL.md:26 | keep open: `.agents/**`, next rebuild |
@@ -158,18 +152,6 @@ file, exit 0):
   with and without the change (exit 2 both ways: authored pages stale, the roadmap page stale against its generator;
   `docs-currency-check-base.log`, `docs-currency-check.log`); `docs-map-render` finds `docs/MAP.md` current.
 
-**Obsolete rows** (each read 2026-12-19): `DW-herald-74-3` (`pixi.toml:1550`), `DW-herald-74-5`
-(`scripts/deck_facts.py:659-664`, `scripts/v6_planning_path_baseline.toml:482`), `DW-herald-74-2`
-(`docs-site/src/loaders/dossier-loader.ts:30`), `DW-herald-74-2-4`
-(`docs/how-to/driving-a-pyforge-station-backlog.md:7`) and the medium `DW-herald-74-2-2` (the three governance-Spec
-links are gone and `PYFORGE_STATUS_PAGES=1 pixi run --frozen -e site pages-check` exits 0, `pages-check3.log`; the
-fleet board's build input was written first with `scripts/pages_fleet_status.py`, as `.github/workflows/pages.yml:177-180`
-does, since without it the flagged build stops at `/status/` on a missing `fleet-status.json`).
-
-**Kept open** (6): `DW-herald-74-3-2` (medium) and `DW-herald-74-3-3`, Story 74.6 rewrites these decks and its refresh
-run re-derives their exports and ledgers; `DW-herald-74-1-2`, steward's `scripts/bmad_v7_fold.py`; `DW-herald-74-7` and
-`DW-herald-74-7-4`, the compiled skill under `.agents/**` (shared file, next rebuild); `DW-herald-74-7-3`, skill-check's
-limits live in an npm package SKF runs through `npx`, with no repo-held configuration to read.
 
 **Shared-file proposals**: the lane's `shared-file-proposals.md` holds the two skill rows (`DW-herald-74-7`,
 `DW-herald-74-7-4`).
@@ -186,7 +168,7 @@ own plan.
 - `pixi run --frozen -e pyforge-guild deferred-work-check`: exit 0 (ok).
 - `pixi run --frozen -e pyforge-guild hunk-survival-check`: exit 0 (23 resolved rows judged in the whole branch range, 0
   reopened, 128 resolution lines' citations exist).
-- `pixi run --frozen -e pyforge-guild v6-planning-path-check`: exit 0.
+- `pixi run --frozen -e pyforge-guild canonical-names-check`: exit 0.
 - `pixi run --frozen -e pyforge-guild pyforge steward preflight prove-rows --per-hunk`: exit 2 here (`prove-rows-2.log`):
   it judges 21 `fixed:` rows of the branch range, all of other lanes (the integration base holds their merges); 1 is
   proved and 20 cannot be judged because the `pyforge-doctor` and `pyforge-marshal` environments are not installed in

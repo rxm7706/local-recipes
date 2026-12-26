@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close"
+ledger_key = "26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close"

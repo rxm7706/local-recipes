@@ -9,9 +9,7 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/skill_invoke_harness.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
 deferred: []
 declared_low_risk: false
@@ -110,7 +108,7 @@ Verification:
 - `pixi run --frozen -e pyforge-guild lint-types` — pass
 - `python scripts/spec_surface_reconcile.py` — pass (exit 0)
 
-## Criteria from v6 epics.md (Story 83.25)
+## Criteria (Story 83.25)
 
 As the operator whose mason 27.2 build parked on a `Co-authored-by: Cursor` trailer after the work was done,
 I want every Cursor launch marshal makes to run with commit and PR attribution off,
@@ -118,7 +116,6 @@ So that a Cursor session's commits pass the commit-msg rule the first time.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** Story 83.17 •
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py` (or wherever the Cursor launch environment is built), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/skill_invoke_harness.py`; their unit tests
-**Spec:** `planning-artifacts/specs/spec-83-25-a-cursor-dispatch-session-never-attributes-its-commits-to-the-agent.md`
 **Given** an operator Cursor config with `attribution.attributeCommitsToAgent: true`
 **When** marshal launches a Cursor session
 **Then** the session reads a run-scoped config (`CURSOR_CONFIG_DIR`) that equals the operator's except both attribution values are `false`, and the operator's file is untouched

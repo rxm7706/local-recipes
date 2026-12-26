@@ -66,16 +66,8 @@ left as-is pending an operator/coordinator decision on remediation (fix-and-repu
 
 ## Done — 2026-09-17 (content rebuilt for real, pushed, read back byte-identical)
 
-The content-authoring fix this entry deferred above is now complete. Everything from byte
-offset 6235 onward (the corrupted ~96% of the file) was replaced with genuine prose, tables and
-inline SVG diagrams, sourced from the archived `spec-deckcraft` planning chain
-(`archive/_bmad-output/projects/pyforge-herald/planning-artifacts/{specs/spec-deckcraft/SPEC.md,
-epics-deckcraft.md, architecture/architecture-deckcraft-2026-05-10/architecture.md,
-briefs/product-brief-deckcraft{,-distillate}.md, prds/prd-deckcraft-2026-05-10/*,
-research/*-2026-07-25.md}`) plus the still-live `docs/dreams/pptx-deck-generation.md`,
-`presentations/deckcraft/{facts.yaml,README.md}` and the still-correct `project/Deckcraft.dc.html`
-/ Executive Summary. The opening intro paragraphs (byte 0–6235) were left untouched — they were
-never corrupted.
+The content-authoring fix this entry deferred above is now complete. The opening intro paragraphs (byte
+0–6235) were left untouched — they were never corrupted.
 
 **Structure:** 41 numbered sections (floor 18), 6 act bands exactly, 4 inline SVG diagrams (floor
 3: a three-layer pipeline topology, a document-journey flow, a hardware-tier ladder, a
@@ -112,24 +104,21 @@ file** (`97e9b485…`). Explicitly re-checked for the corruption pattern in the 
 `"factory already runs a tracked fleet"` occurs **0** times (was 72). The corrupted Design copy is
 gone.
 
-Story 21.8 is `done`. `sprint-status-ledger.yaml` updated to match; the gitignored Tier-3
-`implementation-artifacts/sprint-status.yaml` symlink does not exist in this worktree (same gap
-Story 21.4 hit) so only the tracked ledger twin was updated.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `3304bc19b8` (2026-09-17, "Merge pull request #1415 from rxm7706/herald/21-8-deckcraft-rebuilt-standalone-fix"); also `13e4459692` (2026-09-17, "Merge pull request #1406 from rxm7706/herald/21-8-deckcraft-push-readback"). Ledger row `21-8-deckcraft-rebuilt-to-the-standard: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-deckcraft-rebuilt-to-the-standard-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml`, `presentations/deckcraft/README.md`, `presentations/deckcraft/project/Deckcraft Infographic standalone.html`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `3304bc19b8` (2026-09-17, "Merge pull
+request #1415 from rxm7706/herald/21-8-deckcraft-rebuilt-standalone-fix"); also `13e4459692` (2026-09-17, "Merge pull
+request #1406 from rxm7706/herald/21-8-deckcraft-push-readback"). Ledger row `21-8-deckcraft-rebuilt-to-the-standard:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.8)
+## Criteria (Story 21.8)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.3 • **FR/AD:** HERALD-CAP-4 • Wave C
 **Surface:** `presentations/deckcraft/{project/Deckcraft Infographic standalone.html,facts.yaml,README.md}` • Design project `59c42e9c-7c90-431d-adae-b0021dd3f727`

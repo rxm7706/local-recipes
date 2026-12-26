@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '95f1db76aa7682c9365576fdf8cd92ae9918ecc8'
 final_revision: '8a2fcdb7971c2b48be886f3c92e2d40405205e99'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -412,7 +411,7 @@ path yet (by design, S-9.4's job) and non-hybrid present artifacts are optimisti
 `present-conformant` with no hash check yet (by design, S-9.3's job) -- both are stated
 boundaries, not gaps discovered late.
 
-## Criteria from v6 epics.md (Story 9.2)
+## Criteria (Story 9.2)
 
 As `marshal seed adopt`,
 I want each manifest artifact classified against the target repo,

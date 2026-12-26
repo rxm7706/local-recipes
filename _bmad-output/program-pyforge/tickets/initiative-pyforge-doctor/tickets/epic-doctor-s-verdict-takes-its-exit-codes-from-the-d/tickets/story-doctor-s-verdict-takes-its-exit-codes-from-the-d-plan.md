@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-doctor/tests/meta/test_verdict_reads_the_exit_declaration.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-doctor.md
   - docs/reference/judgement-vocabulary.md
@@ -89,7 +88,7 @@ Ledger key: `63-1-doctor-s-verdict-takes-its-exit-codes-from-the-declaration`.
 - 2026-11-25: before and after: `_EXIT_OK` 0, `_EXIT_FAIL` 2, `EXIT_SIGINT` 130 and `LATTICE.exit_by_member` `{fail: 2, warn: 0, ok: 0}`, equal. `tests/meta/test_public_contract.py`'s `_exit_items` read only literal constants, so it found none; it now also reads an `exit_code("<domain>", "<member>")` binding as the declared number, and `contract.md` lists `pyforge.core.exit_domains` in its import closure (ten core modules) and says how an exit constant is read. Both are in this story's surface by necessity and recorded here. AC1 exit 0, AC2 exit 1 (no line matches).
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff, every Acceptance Criterion run and read from its exit code), its findings applied; the full local `pr-preflight` gates the PR that lands it (branch `exit-code-vocabulary-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 63.1)
+## Criteria (Story 63.1)
 
 As a maintainer of doctor's exit projection,
 I want `pyforge.doctor.verdict` to take `0`, `2` and `130` from the `doctor` domain of `pyforge.core.exit_domains`,
@@ -98,7 +97,6 @@ So that doctor's numbers are declared once and its subset of warden's domain is 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-184 (each verdict module reads the declaration; no text change) and spec-pyforge-doctor's exit-code projection (verdict.py stays its sole owner; no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: three constants read numbers a declaration now holds)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_verdict_reads_the_exit_declaration.py`
-**Spec:** `planning-artifacts/specs/spec-63-1-doctor-s-verdict-takes-its-exit-codes-from-the-declaration.md`
 **Given** doctor's `verdict.py` spells its three exit numbers
 **When** it takes them from the `doctor` domain of `pyforge.core.exit_domains`
 **Then** `exit_code_for` returns the same code for every finding list it returned before, and a meta-test fails when doctor's lattice domain differs from its declared domain

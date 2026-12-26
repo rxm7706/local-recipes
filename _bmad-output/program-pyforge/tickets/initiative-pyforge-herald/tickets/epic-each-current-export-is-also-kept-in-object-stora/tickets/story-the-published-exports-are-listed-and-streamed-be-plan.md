@@ -115,7 +115,7 @@ Type / Effort / Deps: feature / M / S-29.1.
 - Do not let a portal request write `DeckExport` or the store.
 - Do not add a `pyforge.*` import under `src/platform/`, or a `django` import in the base herald package.
 - Do not create a fifth PostgreSQL schema or raise the PostgreSQL pin (fnd:CUTOVR-CAP-12).
-- Do not flip this story's ledger key, or any other `blocked` key; do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not flip this story's ledger key, or any other `blocked` key; do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -228,7 +228,7 @@ Verification performed:
 
 Residual risks: Unmocked refresh subprocess path; malformed CLI JSON error handling; ledger key promotion still operator-owned at PR land.
 
-## Criteria from v6 epics.md (Story 29.2)
+## Criteria (Story 29.2)
 
 As a reader inside the enterprise network,
 I want the platform to know which exports are published and to stream one to me only when I hold the herald role,
@@ -261,6 +261,6 @@ So that a deck can be downloaded from the platform with no CORS hole and no byte
 **And** `test_sqlmigrate_extraction.py` and `test_liquibase_ddl_governance.py` stay green; no `pyforge.*` import appears under `src/platform/`; with the flag OFF both routes answer 404; `platform-ci-local -- --test` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-39` (FR-10.2). Restored on the evidence of `archive-v6/epics.md` line 1283, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-54 (FR-10.2; D3, D4); AD-22 • cross-project gate: steward Story 74.1 must have landed first — the ledger key is minted `blocked` and the operator flips it • flag: `pyforge.herald.deck_publish`
+The entry covers `HERALD-REQ-39` (FR-10.2).

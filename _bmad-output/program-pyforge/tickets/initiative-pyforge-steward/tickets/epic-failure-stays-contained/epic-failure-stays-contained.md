@@ -38,4 +38,3 @@ Each invariant has a test that fails with the mechanism absent (canopy:AD-15).
 
 ## Notes
 
-- Converted from v6 `## Epic 25` (ledger key `epic-25`: done).

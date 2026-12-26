@@ -37,11 +37,11 @@ warnings: ['oversized']
 - No other unattended-unsafe decision identified — the schema/model layer is frozen and this story's design deliberately never touches it.
 
 **Never:**
-- No `explain` subcommand (explicitly out of scope per epics.md/PRD wording).
+- No `explain` subcommand (explicitly out of scope per tickets.toml/PRD wording).
 - No change to `models.py`, `report-schema.json`, or `REPORT_SCHEMA_VERSION`.
 - No change to `verdict.py`'s lattice, `_EXIT_BY_STATUS`, or `_LEGAL_EXITS_BY_STATUS`.
 - `--doctor` never returns exit code `1`.
-- No dogfooding task, corpus provisioning, or fleet-scale/parallel-execution validation (that is Story 5.2's scope — confirmed 5.1's own three ACs in epics.md never mention dogfooding).
+- No dogfooding task, corpus provisioning, or fleet-scale/parallel-execution validation (that is Story 5.2's scope — confirmed 5.1's own three ACs in tickets.toml never mention dogfooding).
 - No new air-gap CLI flag or config concept — "air-gap explicit" (NFR-U2) is realized entirely as `--doctor`'s diagnostic wording over the SAME already-offline-by-default KEV/EPSS/OSV-DB checks, not a new mechanism.
 - Remediation lines apply ONLY to `findings[]`, never `errors[]` — AC1's "not a re-wrap of 1.7's typed errors" scopes this story to finding diagnostics; typed-error messages are unchanged.
 
@@ -175,7 +175,7 @@ All 9 patch fixes applied; full suite green: 1925 passed (was 1918 after the fir
   - `[low]` `[patch]` Blind Hunter found `report.py`'s module docstring claiming the new params' "defaults preserve every pre-5.1 caller/test byte-for-byte" — demonstrably false in the same diff (AC1 renders the remediation line unconditionally; the story itself rewrote four pre-existing byte-exact tests). Fixed: the docstring now states defaults are signature-compatible but do NOT reproduce pre-5.1 output.
   - `[low]` `[patch]` Blind Hunter found DEP001/DEP003/DEP004 remediation templates presenting deptry's `module` subject — an IMPORT name (`cv2`, `yaml`, `PIL`) for the imported-side codes — as a manifest-declarable name ("declare cv2 as a dependency" fails resolution or resolves to a squatted package). Fixed: those templates now say "the distribution that provides {subject}"; declared-side DEP002/DEP005 stay direct.
   - `[low]` `[patch]` Blind Hunter found the "the autouse socket-deny harness governs this path too" claim (run_doctor_checks/`_run_doctor` docstrings + conformance test) overclaiming: the harness patches in-process sockets only — the `--version` child processes run outside its reach. Fixed: wording now scopes the harness to the in-process half.
-  - `[low]` `[patch]` Blind Hunter found `test_doctor_unreadable_osv_db_exits_2_naming_the_problem` actually exercising the env-UNSET branch (its body delenvs the var), leaving `_doctor_check_osv_db`'s distinct "no usable offline OSV database found" (present-dir, absent/empty/corrupt DB) branch untested at the doctor surface. Fixed: renamed to `test_doctor_unconfigured_osv_db_env_…` (now also pinning "unset or empty") and added `test_doctor_absent_osv_db_under_configured_dir_exits_2`.
+  - `[low]` `[patch]` Blind Hunter found `test_doctor_unreadable_osv_db_exits_2_naming_the_problem` actually exercising the env-UNSET branch (its body delenvs the var), leaving `_doctor_check_osv_db`'s distinct "no usable offline OSV database found" (present-dir, absent/empty/corrupt DB) branch untested at the doctor surface.
   - `[low]` `[patch]` Both reviewers found two defects in the pass-2 ignored-flags mechanism: it ran AFTER `_resolve_scan_target`, so `warden scan /typo --doctor --warn-only` exited 2 with NO trace of the dropped gate flags (reintroducing the silent swallowing it exists to prevent), and its `parse_args([])` defaults probe would raise an uncaught `SystemExit` inside `_run_doctor` if a future scan flag were `required=True`. Fixed: the trace now emits before target resolution and the probe is wrapped (`except SystemExit` → skip the trace, never kill doctor). New test pins the trace surviving an invalid target.
   - `[low]` `[patch]` Edge Case Hunter found the README's doctor exit-2 enumeration omitting the present-but-unloadable feed cause pass 2 introduced (an operator with a truncated KEV feed would expect exit 0 and misread the failure). Fixed: the README's doctor section now enumerates all exit-2 causes — including the stale-KEV one added this pass — and names the endoflife cache among the verified items.
 - Deferred (1, appended to `deferred-work.md` as a NEW entry):
@@ -232,7 +232,7 @@ warden: doctor status=ok checks=5
 
 ## Auto Run Result
 
-**Run (2026-07-24, bmad-dev-auto second follow-up review pass over `f0c7d8d8..72a0ac71`):** status `done`. Fresh Blind Hunter + Edge Case Hunter third-pass review; 19 raw findings deduplicated to 15 → 11 patched (0 high, 4 medium, 7 low), 1 deferred (new ledger entry), 3 rejected, 0 intent_gap, 0 bad_spec.
+**Run (2026-07-24, bmad-agent-dev second follow-up review pass over `f0c7d8d8..72a0ac71`):** status `done`. Fresh Blind Hunter + Edge Case Hunter third-pass review; 19 raw findings deduplicated to 15 → 11 patched (0 high, 4 medium, 7 low), 1 deferred (new ledger entry), 3 rejected, 0 intent_gap, 0 bad_spec.
 
 **Summary of changes this pass (commit `a4e7a537e2`):**
 - `src/pyforge/warden/engines.py` — `_doctor_check_feed` gains `stale_is_problem` (stale-present KEV now `ok=False`/exit 2 — it blocks every default scan's trusted verdict exactly like a stale OSV DB; EPSS/endoflife stay informational) and uses `exists()` so a directory squatting on a feed path is present-but-unusable, never "air-gapped"; `run_doctor_checks` adds the `endoflife-feed` check (the currency axis's tier-2 source — checks 5 → 6) and stops overclaiming socket-deny-harness coverage of the `--version` subprocesses.
@@ -247,7 +247,7 @@ warden: doctor status=ok checks=5
 
 **Residual risks:** the deferred conda-namespace canonical-key collapse (new ledger entry) and the previously-ledgered first-fixed-event selection rule remain open, orchestrator-owned; the doctor's endoflife stale hint describes gate-active consequences that are exercised indirectly (via currency-axis tests), not by a dedicated doctor-level gate-active test.
 
-## Criteria from v6 epics.md (Story 5.1)
+## Criteria (Story 5.1)
 
 As a **maintainer whose build just went red**,
 I want the failure to tell me how to fix it, not just that it failed,

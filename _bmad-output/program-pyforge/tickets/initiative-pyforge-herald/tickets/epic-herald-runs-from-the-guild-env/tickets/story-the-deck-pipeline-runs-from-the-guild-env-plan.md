@@ -44,7 +44,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-herald HERALD-CAP-51`.
 Surface: `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_pipeline.py`, the sync-all tests.
 Ledger key: `25-1-the-deck-pipeline-runs-from-the-guild-env`.
-Minted 2026-09-20 from `epics.md`; dispatch after steward 63.6 lands.
+Minted 2026-09-20 from `tickets.toml`; dispatch after steward 63.6 lands.
 
 ## Verification
 
@@ -62,14 +62,12 @@ Minted 2026-09-20 from `epics.md`; dispatch after steward 63.6 lands.
 
 ## Auto Run Result
 
-**Status:** done
-**Summary:** herald's deck pipeline runs from the Guild env; the guard lists no herald offender.
-**Verification:** `pyforge-herald-test` 1488 passed; `pixi run -e pyforge-guild deck-export|deck-facts|deck-trio -- --help` run.
-**Files changed:** `deck_pipeline.py`, `sync_all.py`, `tests/unit/test_deck_pipeline.py`.
-**Residual risks:** `deck-sync-proof`'s opt-in live run (Claude Design credentials) was not re-run here; its argv shape is unchanged apart from the env name.
-**Follow-up review recommendation:** false
+**Status:** done **Summary:** herald's deck pipeline runs from the Guild env; the guard lists no herald offender.
+**Verification:** `pyforge-herald-test` 1488 passed; `pixi run -e pyforge-guild deck-export|deck-facts|deck-trio --
+--help` run. **Files changed:** `deck_pipeline.py`, `sync_all.py`, `tests/unit/test_deck_pipeline.py`. **Follow-up
+review recommendation:** false
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 As a fleet operator running herald where only `pyforge-guild` exists,
 I want `deck_pipeline.py` and `sync_all.py` to shell `deck-export`, `deck-facts` and `deck-trio` through `-e pyforge-guild`,

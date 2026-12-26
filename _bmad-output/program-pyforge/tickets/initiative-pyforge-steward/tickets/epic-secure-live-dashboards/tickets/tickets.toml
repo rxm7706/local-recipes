@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-109", "STEWRD-CAP-110"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-1-identity-at-the-boundary-declared-isolation-and-the-cache-invariant"
+ledger_key = "9-1-identity-at-the-boundary-declared-isolation-and-the-cache-invariant"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-111"]
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-2-an-unauthorized-page-is-absent-not-hidden"
+ledger_key = "9-2-an-unauthorized-page-is-absent-not-hidden"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-112"]
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-3-the-audit-trail-records-what-was-seen"
+ledger_key = "9-3-the-audit-trail-records-what-was-seen"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-113"]
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-4-export-gated-server-side"
+ledger_key = "9-4-export-gated-server-side"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-114"]
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-5-the-perimeter-ships-with-the-pattern"
+ledger_key = "9-5-the-perimeter-ships-with-the-pattern"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-115"]
 after = ["9.2", "9.3", "9.4", "9.5"]
 hitl = false
 risk = "low"
-v6_key = "9-6-isolation-proven-by-tests-that-cannot-pass-vacuously"
+ledger_key = "9-6-isolation-proven-by-tests-that-cannot-pass-vacuously"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["STEWRD-CAP-116"]
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-7-hosted-or-static-no-fork"
+ledger_key = "9-7-hosted-or-static-no-fork"

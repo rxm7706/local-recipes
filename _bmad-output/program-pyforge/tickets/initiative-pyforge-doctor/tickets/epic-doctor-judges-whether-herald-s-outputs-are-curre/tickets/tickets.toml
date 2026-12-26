@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 74.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-101", "DOCTOR-REQ-34"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture"
+ledger_key = "74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture"
 notes = ["needs: herald:67.4"]
 
 [[entry]]
@@ -23,5 +23,5 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire"
+ledger_key = "74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire"
 notes = ["needs: herald:67.3", "needs: herald:67.8"]

@@ -19,7 +19,6 @@ inherits:
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md`
 - Derived: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md`
-- History: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/specs/spec-pyforge-herald/SPEC.md`
 - Grammar: `pyforge herald …` and `POST /stations/herald/mcp`. Do not import `pyforge.herald` internals.
 - The Pages site and the dossier under `docs-site/` are herald's, and so are the decks tracked under `presentations/`, each derived from its own sources. Lane 1 `/console/` is steward's.
 - Notices and success records are operational comms, not a second PR gate.

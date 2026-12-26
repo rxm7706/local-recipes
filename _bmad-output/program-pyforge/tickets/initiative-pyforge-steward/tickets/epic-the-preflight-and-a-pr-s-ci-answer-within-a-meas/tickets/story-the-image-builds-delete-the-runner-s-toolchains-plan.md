@@ -54,7 +54,7 @@ Ledger key: `117-39-the-image-builds-delete-the-runner-s-toolchains-only-when-th
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.39)
+## Criteria (Story 117.39)
 
 As the operator waiting for `main` to go green after a merge,
 I want the guild and platform image builds to skip deleting the runner's toolchains when the disk already has room,
@@ -63,13 +63,12 @@ So that each build stops spending 136 to 163 s on space it does not need.
 **Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); works with STEWRD-CAP-131; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`guild-container`), `.github/workflows/platform-ci.yml` (`container`)
-**Spec:** `planning-artifacts/specs/spec-117-39-the-image-builds-delete-the-runner-s-toolchains-only-when-the-disk-is-short.md`
 **Given** the runner's root disk now has 87 GB free, the step deletes 31 GB of toolchains in 136 to 163 s, and on the ~14 GB runners it was written for it left about 39 to 45 GB
 **When** the step deletes them only when less than 50 GB is free
 **Then** a runner with room skips the deletion, and a short one deletes as before and never has less space than the step gave
 **And** both builds pass on a dispatched run
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8460, the archived Story 117.39's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); works with CAP-131; no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

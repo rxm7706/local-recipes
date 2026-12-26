@@ -11,7 +11,6 @@ baseline_commit: "58ee07a0"
 baseline_revision: "e26da35a8b7709ce19cdd511702682381a4f4802"
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -83,9 +82,8 @@ from the Dream.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `43-2-station-api-contract`. Host never imports `pyforge.*`. Host never imports `pyforge.*` (the client lives in `pyforge-core`, portals reach it through `django-pyforge`). HTMX stays the portal contract (Q7).
+Ledger key `43-2-station-api-contract`. Host never imports `pyforge.*`. Host never imports `pyforge.*` (the client
+lives in `pyforge-core`, portals reach it through `django-pyforge`). HTMX stays the portal contract (Q7).
 
 **Block If:** Implementation would introduce DRF JSON:API on portals, a BFF, or break Langflow's own `/langflow/` mount.
 
@@ -160,10 +158,10 @@ Status: done
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 43.2). Sprint change proposal:
+`tickets.toml` Story 43.2). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 43.2)
+## Criteria (Story 43.2)
 
 As a platform operator,
 I want `/stations/<name>/api/v<N>/` routes, OpenAPI per station, `pyforge.core.client`, and a kit contract test,

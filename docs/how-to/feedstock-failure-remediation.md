@@ -11,5 +11,3 @@ Operational body lives in the Mason skill
 [`references/worked-examples.md`](https://github.com/rxm7706/local-recipes/tree/main/.agents/skills/mason-feedstock-failure-remediation/references).
 
 Invoke **conda-forge-expert** before recipe work.
-
-Legacy intake stub (archived): `archive/docs/specs/feedstock-failure-remediation.md`.

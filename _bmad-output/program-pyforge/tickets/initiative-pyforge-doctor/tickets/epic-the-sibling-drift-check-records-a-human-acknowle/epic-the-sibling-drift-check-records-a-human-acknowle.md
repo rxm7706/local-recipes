@@ -40,4 +40,3 @@ Minted 2026-09-19 (evening) from `spec-pyforge-doctor` DOCTOR-CAP-82, seeded the
 
 ## Notes
 
-- Converted from v6 `## Epic 29` (ledger key `epic-29`: done).

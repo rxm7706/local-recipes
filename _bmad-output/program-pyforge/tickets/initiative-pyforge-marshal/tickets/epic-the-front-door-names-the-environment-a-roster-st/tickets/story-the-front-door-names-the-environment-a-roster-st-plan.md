@@ -9,7 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred: []
@@ -50,13 +49,12 @@ Type / Effort / Deps: fix / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 71.1. Keep `pyforge-core` a stdlib leaf (AD-66): import only `pyforge.core` modules and read no file for this. Resolve in today's order — installed map, single-name fallback, noun aliases — before the roster check, so an installed station or an alias always wins. Keep both exit codes.
+**Always:** Implement only the Surface named in `tickets.toml` Story 71.1. Keep `pyforge-core` a stdlib leaf (AD-66): import only `pyforge.core` modules and read no file for this. Resolve in today's order — installed map, single-name fallback, noun aliases — before the roster check, so an installed station or an alias always wins. Keep both exit codes.
 
 **Never:**
 - Do not read or parse `pixi.toml`, or probe which pixi environments exist.
 - Do not install, remove or re-home any station (`pixi.toml` is untouched; mason is steward 72.1; atlas is a steward chain).
 - Do not change the off-roster message text, `NOUN_ALIASES`, `PREPARATORY_UNINTROSPECTABLE` or the parity matrix's semantics.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 Co-governing Specs of `src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py` in the spec-surface baseline: `spec-pyforge-core` (owner) and `spec-pyforge-unifying-strategy` (pyforge-steward) — reconcile each one the detector names.
 
@@ -123,7 +121,7 @@ Status: done
 
 **Residual risk:** None identified; mutation AC is guarded by unit tests that fail if roster check is removed.
 
-## Criteria from v6 epics.md (Story 71.1)
+## Criteria (Story 71.1)
 
 As an operator typing `pyforge warden …` in the Guild environment,
 I want the front door to tell me warden is a real station that runs in `-e pyforge-warden`, and how to run it there,
@@ -146,6 +144,6 @@ front door) • `spec-pyforge-steward:STEWRD-CAP-161` (Kinship)
 installed station still dispatches; `pyforge --help` lists the three missing roster stations with their environments;
 `pixi run --frozen -e pyforge-core pyforge-core-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-11` and `MARSHL-REQ-226` (FR-226). Restored: `CORE-CAP-11` from `archive-v6/epics.md` line 7821 (Story 71.1's `**FR/AD:**` line: `spec-pyforge-core CAP-11`); `MARSHL-REQ-226` from `archive-v6/epics.md` line 7821 (Story 71.1's `**FR/AD:**` line: `FR-226`).
+The entry covers `CORE-CAP-11` and `MARSHL-REQ-226` (FR-226).

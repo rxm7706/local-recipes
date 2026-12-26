@@ -18,7 +18,6 @@ surface:
   - 'tests/durations/README.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - .github/workflows/pyforge-station-tests.yml
 warnings: []
@@ -89,7 +88,7 @@ Ledger key: `117-25-the-live-halves-shard-durations-hold-the-ids-ci-looks-up`.
   - Marshal's tea-architecture smoke test takes 37.9 s on CI, and doctor's capability-effect test 17.5 s. Each sets its shard's length.
   - Some tests differ far more between this machine and the runner (`test_ci_status.py::test_ac6_consumers_read_master_fixture` takes 1.0 s here and 21.7 s on CI), but none of them moves a lane's longest shard.
 
-## Criteria from v6 epics.md (Story 117.25)
+## Criteria (Story 117.25)
 
 As the operator whose PR runs the station suites,
 I want each live half's CI shards to take about the same time,
@@ -98,13 +97,12 @@ So that the longest shard, and the gate behind it, no longer set the end of a PR
 **Type:** chore • **Effort:** S • **Deps:** 117.10, 117.14, 117.21 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `tests/durations/pyforge-herald.json`, `tests/durations/pyforge-steward-live.json`, `tests/durations/pyforge-marshal-live.json`, `tests/durations/pyforge-doctor-live.json`, `tests/durations/README.md`
-**Spec:** `planning-artifacts/specs/spec-117-25-the-live-halves-shard-durations-hold-the-ids-ci-looks-up.md`
 **Given** the live halves' CI shards are uneven (steward's 29 to 80 s, herald's 37 to 89 s), because under `--dist loadgroup` xdist appends `@<group>` to a grouped test's id before pytest-split splits, and the durations files hold plain ids, stale group names and stale values
 **When** each file is measured again from empty under xdist with four workers, as the CI shards run
 **Then** every test of a lane finds its own duration on CI, and the shards of each lane take about the same time
 **And** every test still runs in exactly one shard, the shard counts stay, and no test, floor or gate is weakened
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8235, the archived Story 117.25's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

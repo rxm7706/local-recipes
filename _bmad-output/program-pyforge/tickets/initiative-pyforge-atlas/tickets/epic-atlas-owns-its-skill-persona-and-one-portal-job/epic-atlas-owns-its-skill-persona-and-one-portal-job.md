@@ -26,4 +26,3 @@ Steward 19/21 shipped the empty `/stations/atlas/` shell and host MCP.
 
 ## Notes
 
-- Converted from v6 `## Epic 18` (ledger key `epic-18`: done).

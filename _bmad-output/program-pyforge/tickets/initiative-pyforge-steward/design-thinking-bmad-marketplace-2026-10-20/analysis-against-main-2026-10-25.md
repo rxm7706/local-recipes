@@ -32,7 +32,7 @@ Steward's own numbers were still free. Main's highest steward CAP heading is STE
 
 Easier: a later contribution pull request can use `steward workspace` and Story 13.6's landing rule, and a red preflight now names the cancelled lane. The Pages site already carries atlas's dependency boards, so Round 0 does not need to invent a CVE dashboard. The skill text on main did not drift, so the portable copies did not need a rewrite in the merge.
 
-Not obsolete: `bmp`, the desk test, the internal-mirror question, and the unpublished packages. Atlas boards and `marshal-mcp` do not install a skill into a teammate's tool. The 2026-10-21 product brief is still the brief. Do not run `bmad-product-brief` again unless Round 1 notes contradict it.
+Not obsolete: `bmp`, the desk test, the internal-mirror question, and the unpublished packages. Atlas boards and `marshal-mcp` do not install a skill into a teammate's tool. The 2026-10-21 product brief is still the brief. Do not run `bmad-agent-analyst` again unless Round 1 notes contradict it.
 
 ## Roadmap
 
@@ -46,7 +46,7 @@ Numbers unchanged. No new story. 109.4 and 109.5 stay the next stories.
 | Next, one person | 109.5 Round 0 | Run the Round 0 runbook below in a repository that is not local-recipes. Write the dated note on `MANUAL-CHECKLIST.md`. |
 | Then, 2–3 teammates | 109.5 Round 1 | Run the Round 1 runbook. Two teammates must install by the manual copy and use a skill before 109.4 starts. |
 | After that gate | 109.4 `bmp` | `bmp install` copies a folder into both skill directories. `bmp new skill --from-session` stays behind the publish gate (one merge by someone other than rxm7706). |
-| Only if Round 1 contradicts the brief | Amend the 2026-10-21 brief | Do not mint a second Dream and do not run a fresh `bmad-product-brief` before those notes exist. |
+| Only if Round 1 contradicts the brief | Amend the 2026-10-21 brief | Do not mint a second Dream and do not run a fresh `bmad-agent-analyst` before those notes exist. |
 
 ## Round 0 runbook (one person, one project)
 
@@ -79,7 +79,7 @@ Who: not rxm7706. Draw from Claude Code, Cursor, Copilot in VS Code, Gemini, Dev
 | `DW-FU-60-1`, `DW-FU-60-1-4`, `DW-FRR-60-1`? | Carry all three. This epic does not close them. |
 | Unpublished `pyforge-*` packages? | Keep them unpublished in this PR. The cards must keep saying so. |
 | List atlas CVE boards or `marshal-mcp` as marketplace skills? | No. Atlas is already on Pages. Marshal MCP is an operator server. Add a listing only if Round 1 asks to install one of them as a skill. |
-| Run `bmad-product-brief` again? | No. The 2026-10-21 brief still matches main. Amend that brief only when Round 1 notes contradict it. |
+| Run `bmad-agent-analyst` again? | No. The 2026-10-21 brief still matches main. Amend that brief only when Round 1 notes contradict it. |
 | Renumber STEWRD-CAP-169–173, FR-42–46, or Epic 109? | No. Main did not take the steward numbers. Marshal's STEWRD-CAP-169–173 are a different station. |
 | Apply the `maintenance` label? | The diff is outside `recipes/`. The label was not applied. That is still an operator choice. |
 

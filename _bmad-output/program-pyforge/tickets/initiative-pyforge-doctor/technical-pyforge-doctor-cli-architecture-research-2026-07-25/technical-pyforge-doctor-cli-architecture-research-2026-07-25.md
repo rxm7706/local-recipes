@@ -8,7 +8,7 @@ inputDocuments:
   - .claude/skills/conda-forge-expert/reference/atlas-phases-overview.md
 research_type: 'technical'
 research_topic: 'CLI architecture for a diagnostics tool that consolidates existing subprocess-based scanners and read-side data sources (pyforge-doctor)'
-research_goals: 'Ground the pyforge-doctor architecture stage in established technical patterns for (a) facading multiple subprocess/CLI tools behind one interface, (b) machine-readable diagnostics output interchange, and (c) ordering a remediation worklist — so the architecture reuses proven shapes rather than inventing them, and so it is explicit about what to reuse verbatim from pyforge-warden and cf_atlas vs. what is net-new.'
+research_goals: 'Ground the pyforge-doctor architecture stage in established technical patterns for (a) facading multiple subprocess/CLI tools behind one interface, (b) machine-readable diagnostics output interchange, and (c) ordering a remediation worklist — so the architecture reuses proven shapes rather than inventing them, and so it is explicit about what to reuse verbatim from pyforge-warden and conda_forge_atlas vs. what is net-new.'
 user_name: Rxm7706
 date: '2026-07-25'
 web_research_enabled: true
@@ -45,7 +45,7 @@ code and one report schema) and Doctor should reuse its seams rather than re-der
 
 The **Facade pattern** is the correct structural label for what Doctor does across all
 three verbs: `check` coordinates warden's engine self-checks, `monitor` coordinates
-cf_atlas's health/watch CLIs, `diagnose` coordinates both plus a ranking step. Research
+conda_forge_atlas's health/watch CLIs, `diagnose` coordinates both plus a ranking step. Research
 into the pattern's own literature draws a distinction directly relevant to Doctor's
 scope: a **true facade coordinates independently-usable subsystems with their own
 lifecycles**, rather than reimplementing them — "the facade should coordinate, not
@@ -108,10 +108,10 @@ structural ideas:
   partially-mismatched fit for fleet-health/staleness signals), but the underlying
   discipline — one schema-validated envelope, multi-source runs tagged by origin,
   machine-parseable before human-readable — is directly reusable and matches the existing
-  in-repo convention (warden's `ComplianceReport`, cf_atlas's `--json` output modes already
+  in-repo convention (warden's `ComplianceReport`, conda_forge_atlas's `--json` output modes already
   used by `behind-upstream --json`, `cve-watcher --json` etc. per the atlas CLI reference).
 - **A pragmatic middle path**: since Doctor's `check`/`monitor` sources already emit
-  `--json` in their native shapes (warden's `ComplianceReport`, cf_atlas CLIs' JSON modes),
+  `--json` in their native shapes (warden's `ComplianceReport`, conda_forge_atlas CLIs' JSON modes),
   the architecture-stage decision is not "adopt SARIF" but "define one thin Doctor-native
   envelope (source, check-name, status ∈ {ok,warn,fail}, message, evidence) that each
   wrapped source's JSON output is normalized into" — the SARIF precedent validates that
@@ -137,7 +137,7 @@ research area with the most directly transferable prior art:
     atlas's `vuln_max_epss_score`/severity columns.
   - **Exploitability** (EPSS) and **confirmed active exploitation** (KEV) — GitLab and
     GitHub's frameworks both treat these as the second/third pillar alongside severity;
-    already wired into both warden (`--fail-on-kev`, `--min-epss`) and cf_atlas
+    already wired into both warden (`--fail-on-kev`, `--min-epss`) and conda_forge_atlas
     (`staleness-report --by-epss`, KEV overlay per the atlas reference doc).
   - **Magnitude of change / blast radius** — GitLab's own remediation-ordering proposal
     explicitly weighs "smaller change first" (patch < minor < major) as a tiebreaker
@@ -170,7 +170,7 @@ research area with the most directly transferable prior art:
 | Exit-code contract for `check` | Warden's `--doctor` flag: `{0, exit_code_for(ERROR)}`, never the policy-gate `1` | Doctor's `check`/`monitor` verbs should adopt the SAME "operability, not policy" exit-code split; only a future policy-gate use of Doctor (if any) would use the fuller warden-style enum. |
 | Subprocess execution | Warden's `_engine_env()` seam (`engines.py`) — the ONLY subprocess site in that package | Doctor's `check --engines` should call warden's self-check as a library, not reimplement subprocess handling for deptry/osv-scanner a second time. |
 | Output schema | Warden's `ComplianceReport` (schema-validated, one document); atlas CLIs' existing `--json` modes | Define one thin Doctor-native envelope normalizing multi-source JSON into (source, check, status, message, evidence) tuples — SARIF-inspired discipline, not SARIF itself. |
-| Fleet data source | cf_atlas `cf_atlas.db` + its `feedstock-health`/`staleness-report`/`behind-upstream`/`cve-watcher`/`release-cadence` CLIs and MCP tools | `monitor --fleet` queries these directly (CLI subprocess or, preferably, the existing MCP tool surface / direct atlas query) — no new data pipeline. |
+| Fleet data source | conda_forge_atlas `conda_forge_atlas.db` + its `feedstock-health`/`staleness-report`/`behind-upstream`/`cve-watcher`/`release-cadence` CLIs and MCP tools | `monitor --fleet` queries these directly (CLI subprocess or, preferably, the existing MCP tool surface / direct atlas query) — no new data pipeline. |
 | Prescription ranking | Warden's KEV+EPSS gates; atlas's `--by-epss`/`--by-risk`/CWE overlays; `behind-upstream`'s major/minor/patch lag classification | `diagnose --prescribe` is a ranking+partition layer over these existing signals (severity × exploitability × blast-radius, partitioned actionable/blocked/accepted), not a new scanner. |
 | Credential/privilege hygiene (candidate check) | Known `JFROG_API_KEY` unconditional-injection finding in `_http.py` | A concrete worked example for a NEW check category `check --env` should cover (env/credential-scope hygiene) that neither warden nor atlas currently owns — likely Doctor's first genuinely net-new check, not a wrap of an existing one. |
 
@@ -187,7 +187,7 @@ research area with the most directly transferable prior art:
   logic — flagged as the intended default; architecture stage should confirm the dependency
   is legitimate for a pixi workspace member (no circular-dependency risk, since warden does
   not depend on Doctor).
-- cf_atlas access from `monitor --fleet` is assumed to go through the existing MCP tool
+- conda_forge_atlas access from `monitor --fleet` is assumed to go through the existing MCP tool
   surface (`feedstock_health`, `staleness_report`, `behind_upstream`, `cve_watcher`,
   `release_cadence`, `adoption_stage`) or their CLI equivalents, not a new direct-DB
   connection — consistent with "consolidation, not invention."
@@ -239,7 +239,7 @@ research area with the most directly transferable prior art:
   sole-ownership rule, `--doctor` flag's `{0, ERROR}` exit-code contract.
 - `pixi.toml` `[feature.pyforge-warden.*]` — in-repo pixi build-workspace member pattern to
   mirror for `pyforge-doctor`.
-- `.claude/skills/conda-forge-expert/reference/atlas-phases-overview.md` — cf_atlas CLI/MCP
+- `.claude/skills/conda-forge-expert/reference/atlas-phases-overview.md` — conda_forge_atlas CLI/MCP
   surface (`feedstock-health`, `staleness-report`, `behind-upstream`, `cve-watcher`,
   `release-cadence`, `adoption-stage`) and their existing `--json`/`--by-epss`/`--by-risk`
   modes.

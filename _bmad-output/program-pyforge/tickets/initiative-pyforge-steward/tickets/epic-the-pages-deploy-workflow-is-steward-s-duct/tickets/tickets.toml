@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 102.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-168"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "102-1-the-pages-workflow-is-steward-s-and-fires-only-on-the-published-inputs"
+ledger_key = "102-1-the-pages-workflow-is-steward-s-and-fires-only-on-the-published-inputs"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-168"]
 after = ["102.1"]
 hitl = false
 risk = "low"
-v6_key = "102-2-one-pages-workflow-in-upstream-shape-builds-on-every-change-and-deploys-only-what-changed"
+ledger_key = "102-2-one-pages-workflow-in-upstream-shape-builds-on-every-change-and-deploys-only-what-changed"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-2", "STEWRD-CAP-166", "STEWRD-CAP-168"]
 after = ["102.2"]
 hitl = false
 risk = "low"
-v6_key = "102-3-steward-pages-build-deploy-status-replaces-deploy-dashboard-and-deploy-status"
+ledger_key = "102-3-steward-pages-build-deploy-status-replaces-deploy-dashboard-and-deploy-status"
 notes = ["needs: atlas:30.1"]
 
 [[entry]]
@@ -47,7 +47,7 @@ covers = ["STEWRD-CAP-168"]
 after = ["102.2"]
 hitl = false
 risk = "low"
-v6_key = "102-4-the-pages-build-mounts-atlas-s-kedro-viz-export-from-a-workflow-artifact-and-tolerates-its-absence"
+ledger_key = "102-4-the-pages-build-mounts-atlas-s-kedro-viz-export-from-a-workflow-artifact-and-tolerates-its-absence"
 notes = ["needs: atlas:30.1", "needs: herald:42.2"]
 
 [[entry]]
@@ -60,5 +60,5 @@ covers = ["STEWRD-CAP-168"]
 after = ["102.2"]
 hitl = false
 risk = "low"
-v6_key = "102-5-configure-pages-is-authoritative-on-every-host-and-the-artifact-ships-as-a-release-asset"
+ledger_key = "102-5-configure-pages-is-authoritative-on-every-host-and-the-artifact-ships-as-a-release-asset"
 notes = ["needs: herald:42.3"]

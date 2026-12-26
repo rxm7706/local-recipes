@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-53-6-frame-identity-is-the-qualified-ref-identifier-not-the-name.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,20 +35,19 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | 53.5 left the nine Frames on `identifier: pyforge-<station>` (a bare `name-ref`), slug `name:` values, and scalar `maintainer`/`inherits` | this story lands | every Frame carries a `qualified-ref` identifier (`pyforge/company`, `pyforge/<station>`) with exactly one `/` and no `@` (v0.3 §4.2.1, §5.3) | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | `name` is the Charter's prose form (`PyForge Steward`), since the element profile marks `title` MUST NOT be slug-constrained | n/a |
-| And-clause from epics.md | when the story lands | `maintainer` and `inherits` are sequences (§6.2.1 "A writer MUST emit a sequence"), with `owner:` collapsed into the registered `maintainer` | n/a |
-| And-clause from epics.md | when the story lands | the aliases `name`/`inherits` are KEPT — §6.2.1 requires them of a Markdown writer; `title`/`composition` belong to the YAML/JSON encodings | n/a |
-| And-clause from epics.md | when the story lands | the preflight keys identity off `identifier`, reports a scalar repeatable, and still resolves a `path-ref` parent | n/a |
+| And-clause from tickets.toml | when the story lands | `name` is the Charter's prose form (`PyForge Steward`), since the element profile marks `title` MUST NOT be slug-constrained | n/a |
+| And-clause from tickets.toml | when the story lands | `maintainer` and `inherits` are sequences (§6.2.1 "A writer MUST emit a sequence"), with `owner:` collapsed into the registered `maintainer` | n/a |
+| And-clause from tickets.toml | when the story lands | the aliases `name`/`inherits` are KEPT — §6.2.1 requires them of a Markdown writer; `title`/`composition` belong to the YAML/JSON encodings | n/a |
+| And-clause from tickets.toml | when the story lands | the preflight keys identity off `identifier`, reports a scalar repeatable, and still resolves a `path-ref` parent | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: `docs/foundry/frames/**` (9 files),
 Ledger key: `53-6-frame-identity-is-the-qualified-ref-identifier-not-the-name`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-53-6-frame-identity-is-the-qualified-ref-identifier-not-the-name.md`.
 
 ## Epic excerpt
 
@@ -96,7 +95,7 @@ repeatable, and still resolves a `path-ref` parent
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 53.6)
+## Criteria (Story 53.6)
 
 As a platform operator,
 I want the nine Frames to satisfy frame-spec v0.3 in full — qualified-ref

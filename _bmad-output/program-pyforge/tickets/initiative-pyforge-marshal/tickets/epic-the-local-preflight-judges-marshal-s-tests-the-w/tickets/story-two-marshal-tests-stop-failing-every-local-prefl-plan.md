@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/tests/integration/test_performance_gates.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_check.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification.py
@@ -102,7 +101,7 @@ Type / Effort / Deps: fix / S / none.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 and MARSHL-CAP-139. No CAP is minted and no `SPEC.md` text changes.
+- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 and MARSHL-CAP-139. No CAP is minted and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (two tests red the local preflight) entry.
 - Epic: Epic 98 (new). Epics 12 and 28, which shipped the tests, are `done`.
 - Ledger key: `98-1-two-marshal-tests-stop-failing-every-local-preflight`; status at mint `backlog`.
@@ -128,7 +127,7 @@ Type / Effort / Deps: fix / S / none.
 - 2026-10-12: minted and implemented from the operator's ask. `type: fix`, no flag, no CAP; bound to
   `spec-pyforge-marshal` MARSHL-CAP-13 and MARSHL-CAP-139. The probe's end-to-end cost is deferred (frontmatter `deferred:`).
 
-## Criteria from v6 epics.md (Story 98.1)
+## Criteria (Story 98.1)
 
 As an author whose every push this day was refused by the local pre-push gate on two marshal tests CI passed,
 I want the NFR-P1 budget tests to time the walk they were written for, and the packaging-gate test's fake to match a
@@ -138,7 +137,6 @@ So that the local gate fails a branch only for what the branch broke.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-13 (NFR-P1, `seed check`) and MARSHL-CAP-139 (verify blast radius, `pre-existing-gate`) • Dream 2026-10-12 (two tests red the local preflight)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/tests/integration/test_performance_gates.py` (`test_check_under_nfr_p1_budget`), `tests/unit/test_seed_verbs_check.py` (`test_run_check_completes_within_the_nfr_p1_budget`), `tests/unit/test_dispatch_verification.py` (`PackagingFailProcess`, `test_evaluate_dispatch_verification_pre_existing_packaging_gate_warns`)
-**Spec:** `planning-artifacts/specs/spec-98-1-two-marshal-tests-stop-failing-every-local-preflight.md`
 **Given** `6b5029f362`, where the two NFR-P1 tests time `run_check` end to end, including `referenced_dep_findings`' `bmad-loop --version` (1.4 s), `copier --version` (2.6 s) and, with `doctor` on PATH, a Doctor subprocess, and where `PackagingFailProcess` fails any argv whose joined text contains `pyforge-marshal-test`
 **When** the marshal lane runs under `pr-preflight`, with the Guild environment on PATH, two xdist workers, parallel lanes, and `tmp_path` under `…/pyforge-marshal-test/pytest-basetemp/…`
 **Then** both NFR-P1 tests stub `seed.verbs.check.referenced_dep_findings` and still assert a wall-clock budget under 5 s on the 1,200-file tree; `PackagingFailProcess` matches a pixi task as an exact argv token; the packaging-gate test is parametrized over a worktree parent `""` and `"pyforge-marshal-test"`, and its verdict assertion names every finding when it fails

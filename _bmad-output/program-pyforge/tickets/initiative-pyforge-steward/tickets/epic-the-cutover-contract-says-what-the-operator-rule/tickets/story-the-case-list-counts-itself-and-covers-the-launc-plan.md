@@ -8,7 +8,7 @@ difficulty: medium
 story: 120.5
 spec: foundry-regenerate-not-fold
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-regenerate-not-fold/case-list.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md
   - src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py
 context:
   - docs/dreams/pyforge-unifying-strategy.md
@@ -16,7 +16,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -90,7 +89,7 @@ Parent: `spec-foundry-regenerate-not-fold` fnr:REGEN-CAP-1
 
 - Cross-station: herald:S-52.1 and marshal:S-117.1 asked for their rows.
 
-## Criteria from v6 epics.md (Story 120.5)
+## Criteria (Story 120.5)
 
 As the operator,
 I want the case list's count line held by a test, and a row for every Launch-slice step that has an A test,
@@ -99,13 +98,12 @@ So that the Launch slice has a counted oracle and the count can never drift agai
 **Type:** chore • **Effort:** M • **Deps:** S-120.1 • **FR/AD:** spec-foundry-regenerate-not-fold fnr:REGEN-CAP-1 (realized) • no FR, no AD
 **Flag:** none (`type: chore`: a companion table and a meta-test; spec-feature-flag-governance Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md`, `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py`
-**Spec:** `planning-artifacts/specs/spec-120-5-the-case-list-counts-itself-and-covers-the-launch-slice.md`
 **Given** the count line says 38, the table has 40 rows, nothing checks it, and herald asked for its seven package-half rows
 **When** the count line is corrected, herald's seven rows (`k-herald-version`, `-usage-2`, `-deck-help`, `-conflict-3`, `-transport-4`, `-unmapped-1`, `-determinism`) and one row per `launch-slice.md` step whose A test exists are added (`k-no-host` expires on "steward:121.5", `k-no-root-recipes` on "steward:44.8"), and a `live_tree` meta-test resolves each nodeid statically and holds the count
 **Then** the meta-test exits 0, its planted-count case (a `tmp_path` copy) reports a wrong count, its launch-slice case passes, and seven `k-herald-` rows exist
 **And** doctor's `parse_case_list_ids` reads as many rows as the count line states, 47 or more; an oracle gap is listed in `launch-slice.md`, never filled here
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `REGEN-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 9355, the archived Story 120.5's `**FR/AD:**` field: spec-foundry-regenerate-not-fold fnr:CAP-1 (realized) • no FR, no AD
+The entry covers `REGEN-CAP-1`.

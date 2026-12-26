@@ -112,7 +112,7 @@ Dispatched with the diff file path only, no shared context.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.3)
+## Criteria (Story 3.3)
 
 As an **operator**,
 I want every Prescription to name a root cause, not just repeat the symptom,
@@ -124,6 +124,6 @@ So that I understand *why* the finding exists, not only that it exists.
 
 **Given** a Prescription for an engine-missing Finding (from Epic 1's `check` gather filter, when `diagnose --target` implies an environment check), **When** rendered, **Then** its `root_cause` is templated from that Finding's own `evidence` field (no new NLP/inference layer — the template reads structured evidence Epic 1/2 already produced).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-8` (FR-8). Restored `DOCTOR-REQ-8` on `archive-v6/epics.md` line 355: Story 3.3's heading names `FR-8`.
+The entry covers `DOCTOR-REQ-8` (FR-8).

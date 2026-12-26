@@ -12,7 +12,7 @@ headless: true
 
 - Tickets: Stories 58.1 and 58.2, both `done` (`tickets.py status` on the epic folder: total 2, done 2). No `built` row and no pending ticket.
 - Criteria: declared. The epic file has no `## Done when`; the criteria are its `## Requirements` line (`epic-atlas-s-converted-history-passes-v7-s-rules.md:46`) and the Description's reading that each line, entry and plan is rewritten until `spec_lint.py` and `tickets.py trace` report nothing (`:18`).
-- Sources checked: the epic file and `tickets/tickets.toml`; both Story files and both plans; the atlas initiative ticket, its capabilities companion, `.memlog.md` and `deferred-work-ledger.md`; `archive-v6/epics.md` (Stories 58.1 and 58.2); Doctor's `spec_lint.py` and `sources/spec_lint.py`. The epic has no `.memlog.md`.
+- The epic has no `.memlog.md`.
 - Commits: every commit the two plans cite for the build (for example `17e15e86e0`) is absent from this repository, whose history starts at the reset snapshot `ca9c1759` of 2026-12-20. The only later commit that touches the epic folder is `6b1a9241`, which re-points the linter's path.
 
 ## Environment improvements
@@ -24,7 +24,7 @@ Ranked. Each is proposed; none is applied in this run.
 3. **Automated check: a `done` plan can hold no review record.** Neither plan has a `## Review` section or a verdict. Each says only that "Review findings L1 to L6" were folded (58.1's plan `:181`, 58.2's plan `:151`). The substance of L1, L2 and L6 can be traced through the memlog and the epic's Notes (`:55`); I found no record of L3 to L5 in the plans, the memlog or the epic file. Proposed: `tickets.py mark ... done` refuses a plan with no `## Review` section that lists each finding and states the verdict.
 4. **Automated check: a record was kept off the memlog to keep a test green.** 58.2's plan (`:225`) says the operator's `Dropped:` and `Parked:` lines got no memlog entry, because a decision entry with no requirement-line change after it turns scribe's `test_spec_not_behind_memlog.py` red. Proposed: that test ignores an entry marked as bookkeeping, so a ruling on a Notes line reaches the memlog.
 5. **Reviewer guidance: a red that a rerun clears gets a ledger row.** `test_every_grounded_page_renders_rows_on_the_fixture_data_root` failed once with `ERR_CONNECTION_REFUSED` and passed before and after (58.1's plan `:172`, 58.2's plan `:195`). The atlas ledger holds no row that names the test; `DW-14-3-1`, the nearest row, reads resolved since 2026-11-29. Proposed: the rule goes into `docs/reference/agent-brief-template.md`.
-6. **Automated check: the converter cut `verify` at 400 characters.** `scripts/bmad_v7_convert.py:701-702` does it, and entry 2's `verify` ends "both halves of atlas's suit" (`tickets/tickets.toml:22`). Here only the end of the suite clause was lost. The same cut removed a whole clause elsewhere (see steward Epic 166's retrospective).
+6. Here only the end of the suite clause was lost. The same cut removed a whole clause elsewhere (see steward Epic 166's retrospective).
 
 The epic file has no `status:` key although both Stories are `done`. Steward Epic 171's retrospective (item 2) already proposes the check.
 

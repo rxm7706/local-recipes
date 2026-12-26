@@ -5,9 +5,7 @@ ticket: 6
 created: '2026-08-30'
 status: done
 baseline_revision: '2fa0d73abc1f701f60b46bf9f81deca3f90555c5'
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
+context: []
 warnings: ['oversized']
 deferred:
   - summary: >-
@@ -77,7 +75,7 @@ identity join (`lookup_assoc` / `from_assoc` / `from_inventory` / `from_board_on
 `attach_packaging_urls` / `overlay_live_local`), entirely inside a `scripts/` file. None
 of it is catalog-declared, none of it is dataset-owned IO (AD-2), and none of it
 materializes as Parquet a downstream consumer (Epic 22 Vizro, Epic 23 complete export)
-can read directly. ATLAS-CAP-38 / Phase D (`SPEC.md`) requires this join to move into
+can read directly. ATLAS-CAP-38 / Phase D (the initiative ticket) requires this join to move into
 `upstream_discovery` as catalog-owned Parquet, reproducing `lookup_assoc` /
 `from_assoc` / `from_inventory` / `from_board_only` parity on a fixed fixture corpus
 (`identity-contract.md`).
@@ -101,7 +99,7 @@ section names.
 **Always:**
 - Phase D extends `upstream_discovery` only — append nodes to the existing
   `create_pipeline()` in `pipelines/upstream_discovery/pipeline.py`; do not create a new
-  pipeline package (SPEC.md Constraints, epic-21-context.md Technical Decisions).
+  pipeline package (the initiative ticket Constraints, epic-21-context.md Technical Decisions).
 - All fetch/parse/rate-limit/fallback IO for the three new *live* sources lives in
   `pyforge.atlas.datasets.*` (AD-2); the join/shape nodes stay pure `DataFrame ->
   DataFrame` (mirrors `classify_trending_candidates`, `nodes.py` lines 275-373).
@@ -138,13 +136,13 @@ section names.
 
 **Block If:**
 - The enterprise "CDO-ENT-JFROG ∪ CDO-ENT-CONDA" consumption-universe Parquet
-  (`identity-contract.md` Join semantics step 1) is Story 21.5's (Tier 2, `epics.md`
+  (`identity-contract.md` Join semantics step 1) is Story 21.5's (Tier 2, `tickets.toml`
   lists `S-21.5` as this story's own `Deps:`) deliverable and is **not yet landed** —
-  verified: only `spec-21-1` and `spec-21-2` exist under `planning-artifacts/specs/`
+  verified: only `spec-21-1` and `spec-21-2` exist under `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/`
   today, and `catalog.yml` has no `discovery_about_maintainers_raw` / Tier-2 entry.
   `artifactory_downloads_raw` / `artifactory_downloads_joined` exist (Epic 15, Story
   15.3) but carry only the names that story wired, not the full enterprise-consumption
-  union — `SPEC.md`'s own `open_questions` still flags "CDO-ENT-JFROG universe names
+  union — the initiative ticket's own `open_questions` still flags "CDO-ENT-JFROG universe names
   via `artifactory_downloads` live fetch — confirm attended credential path before
   Story 21.5 lands." **Do not fabricate a substitute enterprise universe.** If Story
   21.5 has landed by the time this story is implemented, join `identity_packages_primary`
@@ -162,13 +160,13 @@ section names.
 - Do not add a 9th pipeline package.
 - Do not write to the pinned identity gist or call any `gh gist` / `gh issue create`
   mutation from Atlas — gist publish, ranking merge, and issue creation stay
-  quartet-owned (ATLAS-CAP-39 / SPEC.md Non-goals). `publish_gist_files` / `create_missing_issues`
+  quartet-owned (ATLAS-CAP-39 / the initiative ticket Non-goals). `publish_gist_files` / `create_missing_issues`
   (legacy script lines 1161-1235, 358-440) are **not** ported.
 - Do not port `write_gist_markdown` / `write_dashboard_markdown` / canvas-writing logic
   (legacy script lines 974-1235) — dashboard/canvas generation stays quartet-owned
   through Epic 21; ATLAS-CAP-42 (Epic 22) is the parallel Vizro track, not this story.
 - Do not port ranking (`P` / `Rank` / `Score` / `Work`) or JFROG telemetry computation —
-  Epic 23.2 / 23.3 territory (`SPEC.md` Constraints).
+  Epic 23.2 / 23.3 territory (the initiative ticket Constraints).
 - Do not wire real `(conda_name, identifier)` batches into the 10 dormant `vcs_health`
   GitHub/GitLab/Codeberg/registry refresh-trigger nodes. `spec-21-2`'s own `deferred`
   entries name this story as a plausible future *consumer* of resolved identities, but
@@ -424,7 +422,7 @@ Findings investigated and rejected after verification: `PurlAssociatorMappingsDa
 - frontmatter `status` `in-review` → `done` (ledger row `20-6-upstream_discovery-identity-join-and-export-parquet: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 20.6)
+## Criteria (Story 20.6)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.5 • **Status:** done
 **Given** associator + board fixtures **When** Phase D runs **Then** `identity_export_parquet`

@@ -119,7 +119,6 @@ Files changed:
 - `src/platform/deploy/charts/platform/templates/redis-{deployment,service,broker-pvc}.yaml` — toggle guards
 - `src/platform/deploy/overlays/external-redis/` — overlay values + README
 - `src/platform/tests/test_chart_invariants.py` — matrix-row helm proofs (Story 51.2)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — story 51.2 → done
 
 Review findings breakdown: 0 patches, 0 deferred, 0 rejected.
 
@@ -133,10 +132,10 @@ Verification performed:
 
 Residual risks: `redis-networkpolicy.yaml` still renders when external Redis is enabled (orphaned policies targeting absent pods — out of spec scope; defer if a follow-up wants symmetric cleanup).
 
-## Criteria from v6 epics.md (Story 51.2)
+## Criteria (Story 51.2)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy
-AD-1 datastores exception (`SPEC.md` § Constraints, dated 2026-09-11)
+AD-1 datastores exception (the initiative ticket § Constraints, dated 2026-09-11)
 **Note:** Same pattern as 51.1, applied to Redis. `REDIS_URL`/`REDIS_BROKER_URL`/
 `REDIS_CACHE_URL` are already read via `env()` in `settings/base.py`.
 **Surface:** new `src/platform/deploy/overlays/external-redis/` (values overlay +

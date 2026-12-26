@@ -24,13 +24,13 @@ Ranked. Each is proposed; none is applied in this run.
 3. **Automated check: a plan at `done` carries its review's verdict and findings.** The three plans say the Stories were reviewed "in two passes (pull request 12)" and give no verdict and no finding. The findings are readable only in the messages of `7bfb5650` and `cce8a9fd`. `bmad-agent-dev`'s own `finalize.md` (line 27) asks for the verdict and the rejected findings. Proposed: `story-status-check` reports a `done` plan whose review line names no verdict.
 4. **Reviewer guidance: a new test's red run is in the Result.** Story 141.1 asks for a unit test "red before the change" (its Verification table, line 35), and its plan's Result shows passes and readings and no red run. Story 141.3 records its own (plan line 41). Proposed: the Result row of a new test names its red run.
 5. **Automated check: a wait on another station written in prose.** Entry 141.1 says it "Builds after steward Stories 170.2 and 170.3" in its description, with `after = []` and no `needs:` note (`tickets.toml` lines 7 and 10). Proposed: `ticket-trace` warns on an entry description that names another station's Story with no matching `needs:` note.
-6. **Automated check: a current output that names a retired skill.** `presentations/pyforge-marshal/src/marp/pyforge-marshal-executive-summary-2026-09-15.md:66` and `src/slides/fragments/11-one-method-its-modules.html` still present `bmad-build-auto` as what marshal runs. The deck currency report of 2026-12-24 does not name it, and herald's wording test lists no retired skill. Proposed: both read the estate's retired-skill names. The same point appears in herald Epic 74's retrospective.
+6. **Automated check: a current output that names a retired skill.** `presentations/pyforge-marshal/src/marp/pyforge-marshal-executive-summary-2026-09-15.md:66` and `src/slides/fragments/11-one-method-its-modules.html` still present `bmad-agent-dev` as what marshal runs. The deck currency report of 2026-12-24 does not name it, and herald's wording test lists no retired skill. Proposed: both read the estate's retired-skill names. The same point appears in herald Epic 74's retrospective.
 
 No line of `AGENTS.md` was found stale by this epic's work, and none is proposed for it.
 
 ## Optional code follow-ups
 
-- MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 (initiative ticket lines 356, 365 and 463) still name `bmad-build-auto`; plan 141.3 records that they were left. Epic 142's Boundaries give them to the product owner.
+- Epic 142's Boundaries give them to the product owner.
 - `marshal adapters smoke` stays unparked and, by plan 141.3, can no longer pass against bmad-loop 0.13.2.
 
 ## Verdict

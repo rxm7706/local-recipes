@@ -27,7 +27,7 @@ declared_low_risk: false
 - the error is a refusal that names the file, never a warning or a silent truncation
 
 **Never:**
-- Do not re-mint a verb, build or command that exists — bind to it; do not add a second Pages deployment or a second PR gate; a live proof stays opt-in and operator-run (the Epic 24 HARD boundaries in `epics.md`).
+- Do not re-mint a verb, build or command that exists — bind to it; do not add a second Pages deployment or a second PR gate; a live proof stays opt-in and operator-run (the Epic 24 HARD boundaries in `tickets.toml`).
 
 ## I/O & Edge-Case Matrix
 
@@ -40,9 +40,8 @@ declared_low_risk: false
 ## Binding
 
 Parent Spec capability: `spec-pyforge-herald HERALD-CAP-48`.
-Surface: `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py` (`_windowed_read`), a typed error in the pipeline's error module, `tests/unit/test_deck_pipeline.py`, `planning-artifacts/deferred-work-ledger.md` (DW-FU-23-2 → done with the test as evidence).
+Surface: `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py` (`_windowed_read`), a typed error in the pipeline's error module, `tests/unit/test_deck_pipeline.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` (DW-FU-23-2 → done with the test as evidence).
 Ledger key: `24-1-the-windowed-design-read-never-loops-on-a-stalled-window`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-24-1-the-windowed-design-read-never-loops-on-a-stalled-window.md`.
 
 ## Verification
 
@@ -61,7 +60,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[medium]` `[patch]` `../../../initiative-pyforge-herald.md:326`'s HERALD-CAP-48 catalog line still read `(ready 2026-09-18)` while other in-flight capabilities (HERALD-CAP-37–39) are tracked live as `in-progress` — updated the HERALD-CAP-48 line's tag to `(in-progress 2026-09-18)`.
   - `[low]` `[patch]` The new test covered only the exact-equality stall case; the guard's `<=` comparison also covers a window whose `last_line` regresses below the previous window's, left untested — added `test_windowed_read_raises_pagination_stalled_error_on_a_regressed_window` covering the regression branch.
   - `[low]` `[patch]` `PaginationStalledError`'s docstring cited `"(HERALD-CAP-30, Story 23.2)"` with no spec-name qualifier, risking confusion with `spec-pyforge-herald`'s own unrelated HERALD-CAP-30 ("releases are proclaimed from the ledger") — added the `"from spec-design-sync-loop"` qualifier, matching `test_deck_pipeline.py`'s own section-header convention for this code.
-  - `[false]` `[reject]` DW-FU-23-2 was marked `status: done 2026-09-18` mid-review, before the story landed, unlike DW-FU-23-1's landing-based closure precedent — refuted: this spec's own Binding section explicitly directs `planning-artifacts/deferred-work-ledger.md (DW-FU-23-2 → done with the test as evidence)`; the closure is spec-mandated, not an implementation deviation.
+  - `[false]` `[reject]` DW-FU-23-2 was marked `status: done 2026-09-18` mid-review, before the story landed, unlike DW-FU-23-1's landing-based closure precedent — refuted: this spec's own Binding section explicitly directs `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md (DW-FU-23-2 → done with the test as evidence)`; the closure is spec-mandated, not an implementation deviation.
 
 ## Auto Run Result
 
@@ -84,13 +83,13 @@ Status: done
 
 **Residual risks:** None identified. The fix, typed error, both edge-case tests (exact-equality and regression), and the ledger closure are all in place and green.
 
-## Criteria from v6 epics.md (Story 24.1)
+## Criteria (Story 24.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-herald` HERALD-CAP-48 • closes DW-FU-23-2
-**Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py` (`_windowed_read`), a typed error in the pipeline's error module, `tests/unit/test_deck_pipeline.py`, `planning-artifacts/deferred-work-ledger.md` (DW-FU-23-2 → done with the test as evidence).
+**Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py` (`_windowed_read`), a typed error in the pipeline's error module, `tests/unit/test_deck_pipeline.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` (DW-FU-23-2 → done with the test as evidence).
 **Given** `_windowed_read` breaks only when `window.last_line >= window.total_lines` and never checks that `last_line` advanced between calls, so a server that repeatedly returns the same window loops forever (Story 23.2's Edge Case Hunter finding; every live call paged forward, so reachability is unproven) **When** a window whose `last_line` did not advance past the previous window's raises a typed pagination error naming the file and the stalled line **Then** a fake transport returning the same `(last_line, total_lines)` pair twice raises that error on the second window, and every existing live-shaped fixture (the 3377-line and 136,293-byte pulls) still pages to completion byte-exact
 **And** the error is a refusal that names the file, never a warning or a silent truncation
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-48`. Restored on the evidence of `archive-v6/epics.md` line 954, the archived Story's `**FR/AD:**` field, which reads: `spec-pyforge-herald` CAP-48 • closes DW-FU-23-2
+The entry covers `HERALD-CAP-48`.

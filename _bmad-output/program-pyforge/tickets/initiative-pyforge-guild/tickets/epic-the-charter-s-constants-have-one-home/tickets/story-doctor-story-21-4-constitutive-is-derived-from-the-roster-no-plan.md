@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-realization-gate-hygiene/tickets/story-constitutive-is-derived-from-the-roster-not-hard-plan.md` (its status reads `done`).
 - The work that enforces the rule: `CONSTITUTIVE` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` is derived from the `guild_dreams` key of `docs/governance/guild-roster.json`, so the roster is the one declaration and a second `guild` Dream needs no code edit.
 
-## Covers (v7 ids)
+## Covers
 
 - GLDCHR-CAP-3: Every reader of a value the Charter fixes (stations, `guild` Dreams, Dream statuses, types) shall take it from `docs/governance/guild-roster.json`.
 

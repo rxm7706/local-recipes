@@ -9,14 +9,13 @@ difficulty: easy
 story: 121.5
 spec: foundry-capability-ledger
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-121-5-the-host-platform-and-portals-get-their-foundry-contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cutover-control-plane-tells-the-truth-one-ge/tickets/story-the-host-platform-and-portals-get-their-foundry-plan.md
 context:
   - docs/dreams/pyforge-unifying-strategy.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -53,7 +52,6 @@ Ledger key: `121-5-the-host-platform-and-portals-get-their-foundry-contract`. Ty
 
 - **AC1 — the key exists and is blocked.** Expected: 1.
   ```bash
-  grep -c '^  121-5-the-host-platform-and-portals-get-their-foundry-contract: blocked$' _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml
   ```
 - **AC2 — the story spec says why it waits and declares its type.** Expected: 3.
   ```bash
@@ -84,9 +82,9 @@ Parent: `spec-foundry-capability-ledger` fcl:CAPBLT-CAP-1
 
 ## Notes
 
-- Mint-only in the 2026-11-10 PR: its epics.md block, its `blocked` ledger key and this spec; no build wave runs it.
+- Mint-only in the 2026-11-10 PR: its tickets.toml block, its `blocked` ledger key and this spec; no build wave runs it.
 
-## Criteria from v6 epics.md (Story 121.5)
+## Criteria (Story 121.5)
 
 As the operator,
 I want the host, the platform services, the eight portals and the query plane to get their foundry contract after Launch,
@@ -95,13 +93,12 @@ So that every ledger row that expires on "steward:121.5" is re-decided in one ch
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-foundry-capability-ledger fcl:CAPBLT-CAP-1 (the expiry anchor of rule 3) • no FR, no AD
 **Flag:** none (`type: docs`, `flag-exempt: docs-only`; when the operator flips it, its spec re-declares)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cutover-control-plane-tells-the-truth-one-ge/tickets/story-the-host-platform-and-portals-get-their-foundry-plan.md`
-**Spec:** `planning-artifacts/specs/spec-121-5-the-host-platform-and-portals-get-their-foundry-contract.md`
 **Given** ruling 3 makes host, platform and portal capabilities A-only with a Story as their expiry, and no such Story existed
 **When** the operator flips this story after Launch, and a dated Dream entry and a Spec decide per group (host, platform services, the eight portals, the query plane) whether B rebuilds it or A keeps it
 **Then** every ledger row that expires on "steward:121.5", and case `k-no-host`, is re-decided in that change
 **And** until then the key stays `blocked`; its blocking condition is the operator's ruling on the host after Launch, and an agent never flips it
 **Status:** blocked
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CAPBLT-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 9440, the archived Story 121.5's `**FR/AD:**` field: spec-foundry-capability-ledger fcl:CAP-1 (the expiry anchor of rule 3) • no FR, no AD
+The entry covers `CAPBLT-CAP-1`.

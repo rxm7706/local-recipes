@@ -1,6 +1,6 @@
 # The verdict contract — lattice, exit projection, and the never-false-green guards
 
-Companion to `SPEC.md`. The kernel's Constraints declare the frozen enum, the lattice, the
+Companion to the initiative ticket. The kernel's Constraints declare the frozen enum, the lattice, the
 sole-owner rule, and the indeterminate doctrine as normative. This file holds the tables
 those constraints compress: the full projection, how an engine's own exit codes are read,
 and the enumerated adversarial corpus that proves the promise mechanically.

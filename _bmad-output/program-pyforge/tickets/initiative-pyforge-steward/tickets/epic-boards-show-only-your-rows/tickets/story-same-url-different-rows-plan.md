@@ -46,7 +46,7 @@ deferred:
 
 **Block If:** Implementation would require Vizro/Dash/Flask as the isolation mechanism, trusted-header identity on the host, CloudEvents/Epic 24, Epic 30 console deletion, MinIO, or Liquibase 27-1.
 
-**Never:** Start 24-1. `pyforge.*` under `src/platform/`. Atlas Vizro CLI pages inside the host. A second row-filter stack. `DashboardIdentityMiddleware` as the host identity path. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers.
+**Never:** Start 24-1. `pyforge.*` under `src/platform/`. Atlas Vizro CLI pages inside the host. Other stations' ledgers.
 
 ## I/O & Edge-Case Matrix
 
@@ -135,7 +135,7 @@ Review: 5 patches applied (3 medium, 2 low; follow-up score 11); 1 deferred (can
 Verification: 18 passed under platform-ci-test (`DATABASE_URL=postgres://postgres:platform@127.0.0.1:5432/platform`); ruff clean on touched Python.
 Residual: image COPY of `pyforge-steward` not rebuilt in this run; fixture master not live atlas analytics.
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 As a compliance auditor,
 I want analytical boards behind the host to filter rows by my role,
@@ -147,8 +147,8 @@ So that I never see another tenant's slice.
 **And** a second isolation stack (including Vizro that filters its own rows) is a review-blocking finding
 **And** atlas's own Vizro CLI pages stay outside the host (non-goal)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-7`. Restored on the evidence of `archive-v6/epics.md` line 1839, the archived Story 23.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-7 / canopy:FR-16 • canopy:AD-20
+The entry covers `UNIFY-CAP-7`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-16` (FR-16), which its entry covers. The entry's `covers` carries it since the conversion.

@@ -19,7 +19,7 @@ written, and both carry dated `verified:` lines from the 2026-09-11 sweep. This 
 documents what already exists; no new implementation. **This is a defect fix, not a
 capability** — the commit subject is literally "fix status permanently blinding to a healthy
 run after a launch poll timeout", and the Spec's own decomposition note records the
-judgement: *"like its sibling Spec, no `epics.md` story owns it — but the code is live and
+judgement: *"like its sibling Spec, no `tickets.toml` story owns it — but the code is live and
 covered, so the value is `shipped`, not `ready`."*
 
 ## Outcome
@@ -32,4 +32,3 @@ Retroactive.
 
 ## Notes
 
-- Converted from v6 `## Epic 39` (ledger key `epic-39`: done).

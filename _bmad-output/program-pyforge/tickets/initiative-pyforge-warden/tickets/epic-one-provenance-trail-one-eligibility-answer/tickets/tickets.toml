@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-13", "WARDEN-REQ-46"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-1-sourcecontract-adapters-the-identity-api"
+ledger_key = "7-1-sourcecontract-adapters-the-identity-api"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-CAP-14", "WARDEN-REQ-46"]
 after = ["7.1"]
 hitl = false
 risk = "low"
-v6_key = "7-2-the-eligibility-union-carries-its-provenance"
+ledger_key = "7-2-the-eligibility-union-carries-its-provenance"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["WARDEN-CAP-15", "WARDEN-REQ-46"]
 after = ["7.2"]
 hitl = false
 risk = "low"
-v6_key = "7-3-cyclonedx-out-the-corpus-in"
+ledger_key = "7-3-cyclonedx-out-the-corpus-in"

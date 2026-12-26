@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-local-postgres-cluster-starts-from-any-check/tickets/story-scribe-pg-up-succeeds-from-a-long-path-worktree-plan.md
   - scripts/scribe_pg.py
@@ -33,7 +32,7 @@ EGM audit 2026-11-01 findings carried: SCR-M-Z1, SCR-M-D5, SCR-M-C4 (cluster SCR
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md`. The oracle-text half
 (SCRIBE-CAP-31's success graded only when no server listens on :5433; one data directory per checkout and one listening
 server per host; the named length guard, 107 bytes on Linux and 103 on macOS; `status` exits 0 by design;
-`SCRIBE_GRAPH_DSN` overrides the conftest default) is a `spec-pyforge-scribe` memlog event and a `bmad-spec`
+`SCRIBE_GRAPH_DSN` overrides the conftest default) is a `spec-pyforge-scribe` memlog event and a `bmad-agent-po`
 re-derive in marshal Story 113.7's PR, which names this story for the `down()` edge.
 
 **Approach:** In `down()`, after the `PG_VERSION` test and before `pg_ctl stop`, return early when
@@ -77,7 +76,7 @@ Type / Effort / Deps: fix / S / —.
   socket-directory rules or `up()`'s reuse of another checkout's listener (Epic 22's HARD boundaries).
 - Never stop, signal or touch another checkout's server or data directory.
 - Never start a container.
-- Never hand-edit `SPEC.md`; SCRIBE-CAP-31's text moves only through marshal Story 113.7's memlog event and re-derive.
+- Never hand-edit the initiative ticket; SCRIBE-CAP-31's text moves only through marshal Story 113.7's memlog event and re-derive.
 - Never hand-edit `sprint-status-ledger.yaml`, and never run a bare `spec_surface_check.py --write-baseline`.
 
 ## I/O & Edge-Case Matrix
@@ -107,7 +106,7 @@ Surface: `scripts/scribe_pg.py` (`down()`), `tests/scripts/test_scribe_pg.py` (o
 ## Epic excerpt
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-31 (no FR); a fix, no new CAP.
-See `epics.md` § Story 22.2 for the full Given / When / Then / And.
+See `tickets.toml` § Story 22.2 for the full Given / When / Then / And.
 
 ## Verification
 
@@ -191,7 +190,7 @@ not the implementer's summary. Every verdict read from the exit code.
 
 Failures: none.
 
-## Criteria from v6 epics.md (Story 22.2)
+## Criteria (Story 22.2)
 
 As a contributor running scribe's suite from one of several checkouts on one host,
 I want `scribe-pg-down` to stop only this checkout's cluster and to say so when that cluster is not running,
@@ -200,9 +199,8 @@ So that a stopped cluster here never reads as a failure because another checkout
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-31 (no FR); a fix, no new CAP • EGM audit 2026-11-01 (SCR-M-Z1, SCR-M-D5, SCR-M-C4; cluster SCR-1, the code half)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/scribe_pg.py` (`down()`: with no `var/scribe-pg/data/postmaster.pid` it prints "not running" and exits 0 before `pg_ctl stop`), `tests/scripts/test_scribe_pg.py` (one offline case)
-**Spec:** `planning-artifacts/specs/spec-22-2-scribe-pg-down-stops-only-this-checkout-s-cluster.md`
 **Given** at `03a7aff5d9` `down()` (`scripts/scribe_pg.py`:283-293) runs `pg_ctl stop` whenever `var/scribe-pg/data/PG_VERSION` exists, so when this checkout's cluster is initialised but stopped while another checkout's server listens on :5433, `pg_ctl` fails, `_is_up()` is true and `scribe-pg-down` exits 1
 **When** `scribe-pg-down` runs in a checkout whose data directory holds `PG_VERSION` and no `postmaster.pid`
 **Then** it prints `[scribe-pg] not running` and exits 0 without calling `pg_ctl`; with `postmaster.pid` present it stops this checkout's cluster as today; with no `PG_VERSION` it prints `no cluster to stop` and exits 0 as today
-**And** one offline test in `tests/scripts/test_scribe_pg.py` builds a data directory with `PG_VERSION` and no `postmaster.pid`, patches `_run` and `_is_up` (true: another checkout's server answers), asserts exit 0, the message and that `pg_ctl` never ran, and fails when the new branch is removed (mutation); `pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_scribe_pg.py` green; port 5433, the conftest DSN and the reuse of another checkout's listener in `up()` are unchanged; SCRIBE-CAP-31's oracle text is re-derived in marshal Story 113.7's PR (a memlog event, then `bmad-spec`), never here; co-governor reconcile: a memlog entry on every Spec `spec-surface-check` names, then a scoped stamp per Spec, never a bare `--write-baseline`
+**And** one offline test in `tests/scripts/test_scribe_pg.py` builds a data directory with `PG_VERSION` and no `postmaster.pid`, patches `_run` and `_is_up` (true: another checkout's server answers), asserts exit 0, the message and that `pg_ctl` never ran, and fails when the new branch is removed (mutation); `pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_scribe_pg.py` green; port 5433, the conftest DSN and the reuse of another checkout's listener in `up()` are unchanged; SCRIBE-CAP-31's oracle text is re-derived in marshal Story 113.7's PR (a memlog event, then `bmad-agent-po`), never here; co-governor reconcile: a memlog entry on every Spec `spec-surface-check` names, then a scoped stamp per Spec, never a bare `--write-baseline`
 **Status:** done

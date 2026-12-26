@@ -22,7 +22,7 @@ shipped, three modules in no capability, a 3.12 floor against decision D6's 3.14
 promises a plan the default path never shows. MASON-CAP-37 is minted for the three sockets (the build-engine hook, the air-gap
 distribution contract and the boot re-index). One station chain of the single cutover-readiness PR (branch
 `cutover-readiness-2026-11-10`). **HARD boundaries:**
-- `SPEC.md` is never hand-edited: memlog entries first, then the anchor-asserting script render, both self-validate
+- the initiative ticket is never hand-edited: memlog entries first, then the anchor-asserting script render, both self-validate
   passes logged.
 - No behaviour changes and no flag is added (operator ruling 2026-11-10); `recipe.py::update()` keeps writing by default
   (operator ruling 2026-09-14).
@@ -61,6 +61,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date (the cutover r
 
 ## Notes
 
-- Converted from v6 `## Epic 37` (ledger key `epic-37`: done).
 - Decision: 2026-12-18 (mason Story 52.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories 37.1, 37.3 and 37.4 wait on Stories 38.1, 38.2, 38.3 and 39.1, so this Epic waits on Epics 38 and 39 in the initiative's `tickets.toml`, and its table moves after Epic 39's: the build order now puts the Epics a Story waits on first. No id changes.
-- Decision: 2026-12-18 (mason Story 52.2; operator ruling (ds), 'Cover by Epic 37 (Recommended)', recorded on `docs/dreams/pyforge-steward.md`): `MASON-CAP-9` to `MASON-CAP-13`, the capabilities marked `(retired, never built)`, are covered by this Epic's Story 37.1, whose archived `FR/AD` line (`archive-v6/epics.md` line 4017, `spec-pyforge-mason:CAP-8..CAP-35 amended or re-marked`) re-marks them, as it covers `MASON-CAP-8`.

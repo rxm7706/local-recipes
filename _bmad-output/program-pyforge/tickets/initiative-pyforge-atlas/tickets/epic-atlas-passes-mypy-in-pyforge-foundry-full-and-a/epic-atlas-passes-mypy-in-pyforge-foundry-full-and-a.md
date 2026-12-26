@@ -50,4 +50,3 @@ Minted 2026-10-14 from the station Dream's entry of that date (foundry-full mypy
 
 ## Notes
 
-- Converted from v6 `## Epic 31` (ledger key `epic-31`: done).

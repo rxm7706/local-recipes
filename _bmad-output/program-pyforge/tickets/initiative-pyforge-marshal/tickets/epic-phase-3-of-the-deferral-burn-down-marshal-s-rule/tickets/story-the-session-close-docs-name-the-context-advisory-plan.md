@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -19,7 +18,6 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Two documentation gaps the operator ruled to fix: nothing documents running `marshal context advisory` at session close beside `scribe capture`; and the retired-BMAD-skill-id guard does not scan `architecture-bmad-infra.md` or `development-guide.md`, which carry bare retired ids (for example the `bmad-checkpoint-preview` rename-table row).
 
 **Approach:** Name `marshal context advisory` beside `scribe capture` in AGENTS.md's session-close line and the pyforge-marshal station skill; add the two planning docs to SCAN_GLOB_FLOORS in `test_no_retired_bmad_skill_ids.py` and gloss their bare retired ids with an allow marker.
 
@@ -47,7 +45,6 @@ Type / Effort / Deps: fix / M / —.
 ## Deferred-work rows this story closes (operator rulings 2026-10-03, deferral burn-down Phase 3)
 
 - `DW-marshal-46-6` — Name `marshal context advisory` beside `scribe capture` in AGENTS.md's session-close line (one line) and in the pyforge-marshal station skill; keep the scribe parity and governance-currency checks green.
-- `DW-FU-30-1-2` — Add the two planning docs to SCAN_GLOB_FLOORS in test_no_retired_bmad_skill_ids.py and gloss the bare bmad-checkpoint-preview rename-table row (architecture-bmad-infra.md:577) with an allow marker.
 
 ## Binding
 
@@ -75,8 +72,7 @@ Status: done
 Verification: `pyforge-marshal-test` (after retro CFE commit), `pyforge-deps-test`, `lint-types`, `test_no_retired_bmad_skill_ids.py`, `test_instruction_surface_parity` session-close subset, `scripts/spec_surface_reconcile.py` — all green.
 Surface reconcile memlogs: spec-pyforge-marshal, spec-pyforge-scribe, spec-conda-forge-expert-rebuild (paths named in each entry).
 
-## Criteria from v6 epics.md (Story 86.7)
+## Criteria (Story 86.7)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **Closes:** DW-marshal-46-6, DW-FU-30-1-2 •
 **Surface:** AGENTS.md, .claude/skills/pyforge-marshal/**, .claude/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py, .claude/skills/conda-forge-expert/CHANGELOG.md, the two planning docs
-**Spec:** `planning-artifacts/specs/spec-86-7-the-session-close-docs-name-the-context-advisory-and-the-retired-id-guard-scans-the-planning-docs.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

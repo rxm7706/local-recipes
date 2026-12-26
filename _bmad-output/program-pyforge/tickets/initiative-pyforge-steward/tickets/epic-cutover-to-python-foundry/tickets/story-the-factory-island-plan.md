@@ -7,7 +7,7 @@ status: done
 difficulty: heavy
 story: 44.7
 spec: python-foundry-cutover
-surface: ["src/shared/packages/pyforge-mason/**", "_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md", ".github/workflows/**"]
+surface: ["src/shared/packages/pyforge-mason/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md", ".github/workflows/**"]
 context: []
 warnings: []
 deferred: []
@@ -72,19 +72,18 @@ instead of inventing a new CI shape.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `3f6504a964` (2026-09-13, "Merge pull request #1338 from rxm7706/steward-44-7-factory-island"). Ledger row `44-7-the-factory-island: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/scripts/conda-forge-expert/native-build.sh`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/errors.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/recipe.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/resolve.py`, `src/shared/packages/pyforge-mason/tests/unit/test_factory_island.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `3f6504a964` (2026-09-13, "Merge pull
+request #1338 from rxm7706/steward-44-7-factory-island"). Ledger row `44-7-the-factory-island: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `backlog` → `done` (ledger row `44-7-the-factory-island: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 44.7)
+## Criteria (Story 44.7)
 
 As a platform operator,
 I want `factory/` with its own `pixi.toml` and lock, the recipe tooling, and a recipes-only CI,
@@ -96,6 +95,6 @@ So that recipe churn never re-solves the estate and `mason recipe build factory/
 **And** — reciprocal note, not a `Deps:` token: **`spec-reusable-cicd-workflows`' trigger ("a SECOND consuming repo") fires here.** Consult that extension-point at 44.7 rather than re-deriving the island's CI shape from scratch (fleet readiness 2026-09-09, mason-E3 / Class D D11)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 2854, the archived Story 44.7's `**FR/AD:**` field: fnd:CAP-4 • fnd:AD-3, fnd:AD-4, fnd:AD-8 • R-17b • `DW-RT-2026-09-02-1`
+The entry covers `CUTOVR-CAP-4`.

@@ -29,4 +29,3 @@ Minted 2026-09-13 from `docs/dreams/platform-dev-boots-local.md`.
 
 ## Notes
 
-- Converted from v6 `## Epic 56` (ledger key `epic-56`: done).

@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
 deferred:
@@ -66,7 +65,6 @@ Rows: 25 (9 medium, 16 low).
 - `DW-FU-21-3-7` (medium) — An empty or sub-floor conda-forge set makes `build_inventory_aoss_free_queue` queue every AOSS-free package as not on conda-forge; the node refuses, and writes no queue, when `cf_or_pm` is empty or below its floor.
 - `DW-FU-21-3-12` (medium) — Re-ingested twin of `DW-FU-21-3-7` (same text, later intake); closed by the same fix and test.
 - `DW-FU-21-7` (medium) — `write_gist_markdown` no longer re-stamps the time; find where the gist's `Verification_Timestamp_UTC` is produced now (the Kedro identity gist or export) and make the gist, CSV and tab carry the one export timestamp; a test compares them.
-- `DW-FU-21-7-2` (medium) — `read_identity_complete_export_records` (renamed from `read_identity_export_records`) catches a failed `pd.read_parquet` and returns the same named stderr error as a missing file.
 - `DW-FU-21-7-3` (medium) — The quartet's gist columns and Atlas's identity export columns derive from one schema, or a test compares the two lists, so either side changing alone fails.
 - `DW-FU-21-7-4` (medium) — A test reads an `identity_complete_export` Parquet produced by running the pipeline node over fixtures, not a hand-built frame, through the quartet's reader.
 - `DW-FU-17-2-2` (low) — `CANVAS_DIR` and `conda-forge-packaging-inventory-operations_priority.py`'s `--canvas` default come from an environment or local-env value, not a home path; unset skips the canvas write with a message.
@@ -112,7 +110,7 @@ Minted 2026-10-03 from the operator's Phase 4+5 ruling (open medium and low defe
 
 ## Review Triage Log
 
-### 2026-10-08 — Review pass (follow-up, bmad-build-auto)
+### 2026-10-08 — Review pass (follow-up, bmad-agent-dev)
 - verdicts: 20 findings — high 0, medium 1, low 3, false 12, maybe-false 0, reject 4
 - findings:
   - `[false]` `[reject]` CI workflow omits quartet path filters — `.github/workflows/pyforge-station-tests.yml` already lists `scripts/conda-forge-packaging-inventory-operations_*.py`, handoffs, and `scripts/tests/`.
@@ -147,7 +145,7 @@ Reopened: none. Every finding landed with a test that fails on the reverted code
 - `low` **LOW 2 — the e2e could load `pyforge.atlas` from its tmp copy: fixed.** `_isolated_kedro_state` imports `pyforge.atlas.settings` and `pyforge.atlas.pipeline_registry` before `bootstrap_project`. Run alone, the module used to leave all 40 `pyforge.atlas` modules imported from the tmp copy in `sys.modules`; both e2e tests now assert none is. Killed L2 (pre-import removed, e2e module run alone).
 - `low` **LOW 3 — the dashboards markdown dropped unknown recipe types: fixed.** `ot_identity_dashboards.render` and `identity_gist._render_dashboards` iterate the canvas's `ordered_types` expression; a test for each keeps a `noarch-other` row after `noarch-python`. Killed L3a, L3b.
 - `low` **LOW 4 — named errors and NA list items: fixed.** A non-mapping `params:verification_sets` raises `ValueError` naming the floor keys and the type found; a null or non-integer floor raises `ValueError` naming the key and value; `stringify_export_cell` skips NA items in a list (`["a", pd.NA]` reads `a`). Killed L4a, L4b, L4c.
-- `low` **SPEC.md (operator ruling 2026-10-03): kept.** The six `surface:` lines the wip auto-checkpoints wrote stay; a `decision by operator` entry on `../../../.memlog.md` names the six paths and records that they are accepted as identical to a re-derive. SPEC.md is not edited.
+- `low` **the initiative ticket (operator ruling 2026-10-03): kept.** The six `surface:` lines the wip auto-checkpoints wrote stay; a `decision by operator` entry on `../../../.memlog.md` names the six paths and records that they are accepted as identical to a re-derive. the initiative ticket is not edited.
 
 ### 2026-10-03 (night) — Third landing review; fixed by the operator's fixer
 Reopened: none. Every finding landed with a test that fails on the reverted code, so all 25 rows stay closed and are re-cited at the fixer's final HEAD; the NFR-3 skip-and-mark-stale entry in `deferred:` is unchanged. Mutants ran in copies under the session scratchpad, never in this worktree.
@@ -160,7 +158,7 @@ Reopened: none. Every finding landed with a test that fails on the reverted code
 - `medium` **MEDIUM 5 — frontmatter: fixed.** One `followup_review_recommended: true`; `status: in-review`.
 - `low` Fixed: `identity.py --help` names `PYFORGE_INVENTORY_CANVAS_DIR` in `conf/conda-forge-packaging-inventory-operations.local.env` (tested through `--help`); filed-but-not-added issues print in their own section with the URL and a by-hand hint, apart from "Could not file" (tested through `main`); `stringify_export_cell` has one home in `identity_export_contract.py` with direct unit cases (the identity script and `identity_gist.py` bind it); `ot_identity_dashboards.py` imports `importlib` at the top with PEP 8 spacing; the Parquet deadline runs on a daemon thread (tested); the e2e restores `sys.path`, `PYTHONPATH` and Kedro's project state with monkeypatch; the handoffs `_load_module` reuses a matching `sys.modules` entry and a fixture pins the patched copies (order-independent with `test_identity_parity.py`, run both ways); `test_argparse_has_no_strict_fetch_flag` pins the parser's whole flag set via `build_parser()`; the help tests run `--help`.
 - `low` Found while fixing: `identity_export_contract.py` read 72.4% under the 80% unit floor (`pyforge-atlas-coverage-gate`) — fixed with the stringify cases; a ranked input with no `core_python_package_name` column now warns that nothing joins; an unused `datetime` import in the identity script removed.
-- `low` For the operator: wip auto-checkpoints 738b2c3013 and 43e37b0661 hand-added six `surface:` entries to `../../../initiative-pyforge-atlas.md` (the from-scratch test and fixtures, both sha256 snapshots, the e2e test). Left as is here — re-derive with `bmad-spec`.
+- `low` For the operator: wip auto-checkpoints 738b2c3013 and 43e37b0661 hand-added six `surface:` entries to `../../../initiative-pyforge-atlas.md` (the from-scratch test and fixtures, both sha256 snapshots, the e2e test). Left as is here — re-derive with `bmad-agent-po`.
 
 
 ### 2026-10-03 — Build-auto review pass (third send-back fixes)
@@ -240,11 +238,10 @@ Verification: `kedro-test` 2143 passed (+102 handoffs/scripts leg); `kedro-catal
 
 Spec surface reconcile (governed paths named on co-governor memlog): `scripts/tests/test_conda_forge_packaging_inventory_operations_metrics.py` → `../../../.memlog.md` (2026-10-08 event). No `--write-baseline` stamp.
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 **Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • AD-3, AD-11, AD-13
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/derived_artifacts/` (the inventory and identity-export nodes), `scripts/conda-forge-packaging-inventory-operations_{metrics,ot_identity,priority}.py`, `scripts/ot_identity_dashboards.py`, `scripts/tests/` (their tests and fixtures), `tests/packaging/test_ot_handoffs.py`, `src/shared/packages/pyforge-atlas/tests/pipelines/derived_artifacts/`, `docs/reference/conda-forge-packaging-inventory-operations_*.md` (the replay and prompt docs, in step with the scripts), the atlas deferred-work ledger
-**Spec:** `planning-artifacts/specs/spec-27-1-inventory-exports-refuse-hollow-sets-and-the-quartet-fails-loud.md`
 **Given** the 25 open rows against the inventory quartet and the Kedro `derived_artifacts` exports it now formats
 **When** each row is re-located against the current tree and fixed where its behaviour lives
 **Then** an empty or sub-floor verification set is refused by name, `create_missing_issues` backs off, the export reader fails named on bad input, the gist and export columns share one schema, and a from-scratch fixture run reproduces the committed inventory

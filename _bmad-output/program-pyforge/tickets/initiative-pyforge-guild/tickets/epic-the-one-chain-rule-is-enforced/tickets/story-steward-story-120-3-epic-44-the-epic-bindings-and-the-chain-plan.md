@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cutover-contract-says-what-the-operator-rule/tickets/story-epic-44-the-epic-bindings-and-the-chain-standard-plan.md` (its status reads `done`).
 - The work that enforces the rule: Epic 44's introduction, the epic bindings and the chain standard are corrected to say what is true.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 

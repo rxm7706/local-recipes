@@ -70,7 +70,7 @@ baseline_revision: '9c048a9c2dafef805648a055e60f1eb5e9835976'
 - [x] `deferred-work.md` — log any scope narrowed during implementation. (No scope was narrowed; every Task and AC below was implemented in full, so no new entry was needed.)
 
 **Acceptance Criteria:**
-*(Story 4.7's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 4.7's ACs from `tickets.toml`, preserved as the contract of record.)*
 - Given a project whose repository demands checks, labels, a merge strategy, and retirement behaviour, when policy composes, then the landing surface appears as governed keys with per-key provenance — including repo-specific triggers such as this repository's `maintenance` label and its ungated `environment.yaml` sync check
 - And an invalid landing policy is a preflight finding naming the layer that introduced each bad key
 - And the effective landing policy prints with each key's winning layer, secrets redacted
@@ -136,7 +136,7 @@ baseline_revision: '9c048a9c2dafef805648a055e60f1eb5e9835976'
 
 **Seeded policy (this repo's own two real rules, now with correct trigger_mode)**
 
-- [`marshal-policy.toml:1`](../../../../_bmad-output/projects/pyforge-marshal/planning-artifacts/marshal-policy.toml#L1)
+- [`marshal-policy.toml:1`](../../../../_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml#L1)
 
 **Tests (peripherals)**
 
@@ -151,18 +151,18 @@ baseline_revision: '9c048a9c2dafef805648a055e60f1eb5e9835976'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `b5af6aeb36` (2026-08-06, "Merge pull request #276 from rxm7706/marshal/4-7-landing-rules-as-declared-policy"). Ledger row `4-7-landing-rules-as-declared-policy: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_landing.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `b5af6aeb36` (2026-08-06, "Merge pull
+request #276 from rxm7706/marshal/4-7-landing-rules-as-declared-policy"). Ledger row
+`4-7-landing-rules-as-declared-policy: done`. **Verification:** the station's `verify_commands` ran in the landing
+session; the durable record here is git only — see the landing commit(s) above. **Follow-up review recommendation:**
+false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.7)
+## Criteria (Story 4.7)
 
 As the operator,
 I want the rules a repository demands for landing declared as policy keys with provenance,
@@ -181,6 +181,6 @@ So that landing stops being a memorized habit with a good track record.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-60` (FR-59). Restored: `MARSHL-REQ-60` from `archive-v6/epics.md` line 1147 (Story 4.7's `**FR/AD:**` line: `FR-59`).
+The entry covers `MARSHL-REQ-60` (FR-59).

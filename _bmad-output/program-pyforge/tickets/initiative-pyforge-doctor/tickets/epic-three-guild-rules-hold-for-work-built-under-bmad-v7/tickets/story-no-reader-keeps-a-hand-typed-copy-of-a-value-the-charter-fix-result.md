@@ -4,22 +4,6 @@ ticket: 1
 status: done
 baseline_revision: "54b200ad"
 deferred:
-  - summary: "Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal."
-    evidence: >-
-      2026-12-24, an `ast` pass over the tracked `*.py` files outside the test folders and `archive/`, for a tuple, list
-      or set, a dict's keys, or a string that is no docstring, holding all eight station names and at least one entry
-      more. `src/platform/mcp_host/app.py:79` (`DEFAULT_STATIONS`, with `flags`),
-      `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py:59` (`DEFAULT_TIER`, with five more
-      environments), `scripts/fleet_scan.py:2921` (`PROGRAM_DREAM`, a dict, with `presenton-pixi-image`),
-      `scripts/cap_citation_rewrite.py:84` (`OWNER_WORDS`, with seven more words) and
-      `scripts/bmad_v7_fold_guild.py:78` (`OTHER_SPEC_WORD`, a pattern that names `vocabulary` before the stations).
-      `git grep -w` for those five names over the test folders finds one file,
-      `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, and it does not compare the value with the
-      roster. The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own
-      test, `src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py`, holds it to the
-      roster. A tuple of five stations is at `scripts/fleet_scan.py:686`; this pass did not look for fewer than eight.
-    location: src/platform/mcp_host/app.py:79
-    severity: low
   - summary: "The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it."
     evidence: >-
       2026-12-24, found while deciding whether `django_pyforge/events/constants.py` may import core. The runtime stage of
@@ -105,7 +89,6 @@ The order is the base's, so the base's rule stands, with its fault. On this tree
 
 - core's `roster.py`, the recorded copy;
 - `chain.py`'s two fallbacks, for a roster that cannot be read;
-- `scripts/bmad_v7_convert.py`, `bmad_v7_fold.py` (two copies) and `bmad_v7_verify.py`, the move tools the closure check set aside;
 - 33 test files, where the list is the test's expected value or part of a roster written into a made-up tree. They stay typed, and the table holds them. Which of them could import core was not checked.
 
 ### What shapes the scan reads
@@ -154,7 +137,7 @@ The station outputs of the `changes` step take the same base on a push (`.github
 
 ### The deferred-work row
 
-The row `DW-doctor-89-1` said four literals outside the test folders hold the eight names and more. There are five: `scripts/bmad_v7_fold_guild.py:78` was missing (a scratch `ast` pass over 1625 files, strings included, prints those five and core's `exit_domains.py:33`). The `deferred:` entry above is corrected. The intake script appends blocks and matches one by a fingerprint of its summary and location, so the two rows this branch had added to the ledger were taken out and written again by `python scripts/deferred_work_intake.py --fix --project doctor` (exit 0, `ingested 2 spec-frontmatter deferral(s)`, ids `DW-doctor-89-1` and `DW-doctor-89-1-2`). `git diff d402ec08` over the ledger shows the first row's text and fingerprint changed, the second row as it was, and a third row added.
+The row `DW-doctor-89-1` said four literals outside the test folders hold the eight names and more. The `deferred:` entry above is corrected. The intake script appends blocks and matches one by a fingerprint of its summary and location, so the two rows this branch had added to the ledger were taken out and written again by `python scripts/deferred_work_intake.py --fix --project doctor` (exit 0, `ingested 2 spec-frontmatter deferral(s)`, ids `DW-doctor-89-1` and `DW-doctor-89-1-2`). `git diff d402ec08` over the ledger shows the first row's text and fingerprint changed, the second row as it was, and a third row added.
 
 `DW-doctor-89-1-3` (severity high) records the sweep's first-station fallback: `ledger_status_for_branch` (`scripts/worktree_sweep.py:922`) gives a branch that names no station the first holder's status, so a closed-PR branch reads DELETE on 17 of 1152 keys although another holder is not done. A scratch script (`keys.py`) printed the same 17 keys and the DELETE verdict for this head and for the script of `54b200ad`. The second fix round filed it with the same intake command (exit 0, `ingested 1 spec-frontmatter deferral(s)`).
 

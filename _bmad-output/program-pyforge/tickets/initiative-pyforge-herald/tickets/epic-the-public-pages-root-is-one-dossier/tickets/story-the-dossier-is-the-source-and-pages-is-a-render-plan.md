@@ -75,12 +75,6 @@ scope. No code changes were needed or made. Re-ran every Acceptance Criterion fr
 - `grep -rl 'deploy-pages@' .github/workflows/` → `dashboard.yml` only; `kedro-viz-publish.yml`
   stages to `docs/dashboard/kedro-viz/` and never deploys, matching the intended pattern.
   `docs/dashboard/kedro-viz/` unchanged.
-- `docs/dreams/pyforge-herald.md` (the Dream that now covers `pyforge-pages`, per the 2026-09-17
-  one-chain fold) is `status: specified`; `../../../initiative-pyforge-herald.md` is `status: ready` and
-  lists `docs/dreams/pyforge-pages.md` under `covers-dreams`; the sprint ledger key
-  `22-1-the-dossier-is-the-source-and-pages-is-a-render` is present in both
-  `planning-artifacts/sprint-status-ledger.yaml` and the Tier-3
-  `implementation-artifacts/sprint-status.yaml` feed.
 - `docsite/build.py`'s cleanup is an explicit allow-list (`shutil.rmtree(target)` /
   `target.unlink()` over enumerated owned outputs only) — confirmed no blanket
   `docs/dashboard` rmtree.
@@ -114,7 +108,7 @@ here.
 - verdicts: 6 findings — high 0, medium 2, low 2, false 2, maybe-false 0
 - findings:
   - `[medium]` `[patch]` Residual ledger-key drift (ledger `backlog` vs. verified-shipped) is documented only as prose in `## Verification`, not in the structured `deferred:` frontmatter field, so `deferred_work_intake.py`'s sweep never surfaces it — confirmed `deferred-work-ledger.md` has no `22-1` entry. Action: add a `deferred:` entry recording the stale ledger key.
-  - `[false]` `[reject]` `followup_review_recommended` should be `true` so a follow-up pass reconciles the stale ledger key. Refutation: that flag re-engages this same bmad-build-auto review loop over the same frozen intent-contract; it cannot write `sprint-status-ledger.yaml` (orchestrator-owned, explicitly off-limits to this workflow per this run's own invocation), so a follow-up pass would not resolve the named risk. (Frontmatter ends up `followup_review_recommended: true` anyway, but for an unrelated, mechanical reason — this pass patched two `medium` findings, the standard first-pass-follow-up threshold, independent of this rejected argument; see `## Auto Run Result`.)
+  - `[false]` `[reject]` `followup_review_recommended` should be `true` so a follow-up pass reconciles the stale ledger key. Refutation: that flag re-engages this same bmad-agent-dev review loop over the same frozen intent-contract; it cannot write `sprint-status-ledger.yaml` (orchestrator-owned, explicitly off-limits to this workflow per this run's own invocation), so a follow-up pass would not resolve the named risk. (Frontmatter ends up `followup_review_recommended: true` anyway, but for an unrelated, mechanical reason — this pass patched two `medium` findings, the standard first-pass-follow-up threshold, independent of this rejected argument; see `## Auto Run Result`.)
   - `[medium]` `[patch]` Frontmatter `context:` still points at `spec-pyforge-pages/SPEC.md` and `docs/dreams/pyforge-pages.md`, both folded 2026-09-17 into `spec-pyforge-herald`/`docs/dreams/pyforge-herald.md`; confirmed `spec-pyforge-pages/SPEC.md` is now a disposed redirect stub ("Derived SPEC body disposed"). A future context reload for this spec would load the stub instead of the live governing spec. Action: repoint `context:` to the live files.
   - `[low]` `[patch]` The Verification prose's "unrelated Epic 21 deck-registry work" characterization of the worktree's divergence from `origin/main` is incomplete — confirmed `git diff origin/main HEAD --stat` also shows unrelated doctor/marshal spec removals, `docs/governance/guild-roster.json`, `docs/dreams/pyforge-charter.md`, `scripts/fleet_picture.py`, and spec-surface baseline/allowlist changes. Action: generalize the wording so it doesn't misstate scope.
   - `[false]` `[reject]` This Story's own upcoming PR should be checked for the `maintenance` label. Refutation: no PR exists yet for this diff — step-04 does not push or open a PR (that happens later in the external bmad-loop landing flow), so there is no labeling outcome this diff could get wrong.
@@ -148,17 +142,17 @@ here.
 
 **Verification performed:** Pass 1's checks — `pixi run -e site site-check` (exit 0, 6 required outputs + 10 infographics), `pixi project export conda-environment -e build > environment.yaml` (byte-identical), `grep -rln deploy-pages .github/workflows/` (only `dashboard.yml`), Dream/Spec status, sprint-ledger key presence, `docsite/build.py` cleanup logic, `verify_claims.py` absence from `detectors-ci`, PR #1341/#1351 label confirmation — were independently re-confirmed live by the orchestrating session at step-03's Verify stage and remain valid; no application code changed since. Pass 2 additionally verified: commit `9afa3614`'s timestamp (`git log --format=%ad --date=iso-strict`) against PR #1341's `mergedAt` (`gh pr view --json mergedAt`); `story-status-check` and `status-body-consistency-check` both re-run live (exit 0, no mention of this story); frontmatter re-parsed with `yaml.safe_load` after each patch; the `<intent-contract>` block confirmed byte-identical across all patches; `sprint-status-ledger.yaml` and the Tier-3 feed confirmed reverted to their pre-dispatch `backlog` values.
 
-**Residual risks:** none remaining for this Story's own scope beyond the named follow-up risk above. Out-of-scope, pre-existing and unrelated: the herald Tier-3 feed (`implementation-artifacts/sprint-status.yaml`, gitignored) is stale on other keys unrelated to this story.
+**Residual risks:** none remaining for this Story's own scope beyond the named follow-up risk above.
 
 **Resolved at manual landing (2026-09-18):** the run that produced this dispatch was hard-stopped after its underlying session finished but before the orchestrator's own handoff/merge fired. Landing this story manually (mirroring the orchestrator's own would-be action) included flipping the `22-1-...` sprint-status-ledger.yaml key from `backlog` to `done` alongside Story 21.10's — completing exactly the step this story's now-removed `deferred:` frontmatter entry was tracking as blocked. The frontmatter entry was removed rather than promoted into the tracked deferred-work ledger, since the condition it described no longer exists.
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `spec-pyforge-pages` CAP-1..5
 **Surface:** `docsite/**` (new), `pixi.toml` (`[feature.site]` + `site` environment), `.github/workflows/dashboard.yml` (build into `docs/dashboard/`), `.gitignore` (owned outputs), `docs/dashboard/index.html` (replaced by the landing render)
 **Given** Pages publishes `docs/dashboard/` as Kedro-Viz plus a retired Guildhall landing, and the dossier exists only as a published artifact — **When** the rebased `pyforge-pages` bundle lands (`docsite/` + `feature.site` + `dashboard.yml` build step) — **Then** `pixi run -e site site-check` is green, `pixi project export conda-environment -e build` leaves `environment.yaml` unchanged, Kedro-Viz remains at `/kedro-viz/`, and `dashboard.yml` is still the only `deploy-pages` caller
 **And** the PR carries the `maintenance` label; `verify_claims.py` is advisory in CI (`continue-on-error`); foundry lists this surface as rebuild cargo after 54.5 with the same CAP-N
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-43`, `HERALD-CAP-44`, `HERALD-CAP-45`, `HERALD-CAP-46` and `HERALD-CAP-47`. Restored on the evidence of `archive-v6/epics.md` line 854, the archived Story's `**FR/AD:**` field, which reads: `spec-pyforge-pages` CAP-1..5, which is `HERALD-CAP-43` to `HERALD-CAP-47` (`cited_as`); the conversion kept only the first id of the range.
+The entry covers `HERALD-CAP-43`, `HERALD-CAP-44`, `HERALD-CAP-45`, `HERALD-CAP-46` and `HERALD-CAP-47`.

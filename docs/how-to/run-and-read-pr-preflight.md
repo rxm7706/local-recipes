@@ -13,7 +13,7 @@ sources:
   - scripts/platform-ci-local.sh
   - scripts/precommit_ruff_fix.py
   - .pre-commit-config.yaml
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # How to run and read the pre-push preflight
@@ -140,8 +140,6 @@ A green `touched` run is not the merge bar. Its deferred lanes have not run anyw
 The hook runs `pixi run --frozen -e pyforge-guild pr-preflight` on every push and refuses a red one. Every push runs the `full` scope, the local gate `AGENTS.md` names before any push. A `PYFORGE_PREFLIGHT_SCOPE` you set yourself is kept; one below `full` (`touched`) is journaled in `.steward/preflight-skips.log` like a skip, and the hook prints a line saying so (steward Story 165.11). It skips, and journals the skip, for a branch delete, a `dispatch/*` branch, and a push proved to carry only `preserve/` or `archive/` tags.
 
 The hook neither sets nor drops `PYFORGE_PREFLIGHT_BASE`. A push runs against `main` unless the environment you push from names a base, which `pr-preflight` reads as step 2 says.
-
-Until the BMAD v7 move merged into `main` on 2026-12-18 (`abee5b826d`), the hook had two cases for the move's execution branch, `refs/heads/bmad-v7-execution-2026-12-11` ([the procedure](build-a-story-on-the-bmad-v7-execution-branch.md)). A push of that branch alone ran the `touched` scope. A push of one branch bound for it, by `git config branch.<name>.pyforge-base` or by the base of its open pull request (read with `gh pr list`), exported `PYFORGE_PREFLIGHT_BASE=bmad-v7-execution-2026-12-11` for the run (steward Story 71.15), and a push of `main` or of the execution branch dropped a base the environment carried. `DW-steward-165-9-2` removed both cases.
 
 ### 5. Skip it only on purpose
 

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 74.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-163"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "74-1-a-station-streams-bytes-to-object-storage-by-sha256-key-herald-s-deck-exports-wait-on-it"
+ledger_key = "74-1-a-station-streams-bytes-to-object-storage-by-sha256-key-herald-s-deck-exports-wait-on-it"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-CAP-163"]
 after = ["74.1"]
 hitl = false
 risk = "low"
-v6_key = "74-2-the-chart-names-the-bucket-and-prefix-per-environment-and-reaches-only-the-consumed-store"
+ledger_key = "74-2-the-chart-names-the-bucket-and-prefix-per-environment-and-reaches-only-the-consumed-store"

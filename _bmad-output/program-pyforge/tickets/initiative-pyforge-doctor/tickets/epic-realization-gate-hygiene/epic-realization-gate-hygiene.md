@@ -42,10 +42,11 @@ Spec binding.
 - DOCTOR-CAP-28: The sweep shall attempt a structural or grep-level check first for mechanically checkable claims and escalate to an agent read only for judgment.
 - DOCTOR-CAP-34: Doctor's deferred-work intake shall refuse or flag an entry that cites no resolvable `location:`.
 - DOCTOR-CAP-19: Doctor shall show the new source in its report and in `fleet-picture`'s ATTENTION block beside `story-status-check`.
-- DOCTOR-CAP-72: Doctor shall report a body that states `N of M` stories or capabilities with N below M under `status: realized`, `shipped` or `done`, except a paragraph DOCTOR-CAP-109 skips.
+- DOCTOR-CAP-72: Doctor shall report a body that states `N of M` stories or capabilities with N below M under `status: realized`, `shipped` or `done`.
 - DOCTOR-CAP-74: Doctor shall report a body under `realized` or `shipped` whose section headings or lead sentences are still forward-looking.
 - DOCTOR-CAP-76: Doctor shall add a `report-schema.json` entry and detectors membership, so the finding appears beside `dream-vocab`.
-- DOCTOR-CAP-109: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it.
+- DOCTOR-CAP-109: Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim (retired 2026-12-26).
+- DOCTOR-REQ-41 (FR-41): Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim (retired 2026-12-26). ← DOCTOR-CAP-109
 
 ## Done when
 
@@ -57,4 +58,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 21` (ledger key `epic-21`: done).

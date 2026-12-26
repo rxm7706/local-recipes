@@ -12,14 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-13
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-mcp-server.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/source-tree-analysis.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-atlas-pypi-universe-split.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-universe-split-2026-05-13.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -41,7 +33,7 @@ created: '2026-05-13'
 
 The `conda-forge-expert` skill shipped **v7.9.0** on 2026-05-13, closing the
 2026-05-13 actionable-scope audit driven by `docs/specs/atlas-pypi-universe-split.md`
-via `bmad-quick-dev`. Closed 4 phase-denominator findings + 1 architectural
+via `bmad-agent-dev`. Closed 4 phase-denominator findings + 1 architectural
 shift:
 
 - **Phase H denominator one-line fix** — `_phase_h_eligible_pypi_names`
@@ -69,10 +61,7 @@ shift:
   `pypi_universe LEFT JOIN packages` so the 📋-open admin "what's on PyPI
   but not on conda-forge" catalog row flips to ✅ shipped.
 
-PRD was already synced via `bmad-edit-prd` earlier in the same session
-(v1.1.0 → v1.1.1, source_pin v7.8.1 → v7.9.0, 11 in-place edits + new
-`edit_history` frontmatter). This proposal covers the remaining BMAD
-planning artifacts.
+This proposal covers the remaining BMAD planning artifacts.
 
 Evidence:
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` § v7.9.0 — full delta
@@ -97,7 +86,7 @@ Evidence:
 
 **None substantive.** The v7.9.0 changes are post-implementation
 refactors + one additive CLI; no epic is invalidated, none becomes
-obsolete, no new epic is needed. `epics.md` only requires:
+obsolete, no new epic is needed. `tickets.toml` only requires:
 - Source-pin bump v7.8.1 → v7.9.0 in frontmatter.
 - One new appended note in the "audit cadence" section (or equivalent)
   recording the 2026-05-13 audit as a closed effort, parallel to the
@@ -105,9 +94,7 @@ obsolete, no new epic is needed. `epics.md` only requires:
 
 ### Story Impact
 
-**None.** v7.9.0 was shipped as a single bmad-quick-dev spec
-(`spec-atlas-pypi-universe-split.md`), not an epic story. No epic
-sprint backlog item is touched.
+No epic sprint backlog item is touched.
 
 ### Artifact Conflicts
 
@@ -115,7 +102,7 @@ sprint backlog item is touched.
 
 - **Substantive updates (3 files)** — body content states facts that
   changed in v7.9.0:
-  - `architecture-cf-atlas.md` — schema version table (v19 → v20), table
+  - `architecture-conda-forge-atlas.md` — schema version table (v19 → v20), table
     count (11 → 12), Phase D body (single-branch → split daily-lean +
     TTL-gated universe), Phase H eligible-rows description, Phase J +
     Phase M archived-filter notes, new `pypi-only-candidates` entry in
@@ -136,9 +123,9 @@ sprint backlog item is touched.
     `deployment-guide.md`, `development-guide.md`,
     `implementation-readiness-report.md`, `validation-report-PRD.md`.
 
-- **Per-user direction, in-scope for this proposal (per `bmad-correct-course`
-  invocation)**: `architecture-cf-atlas.md`, `architecture-conda-forge-expert.md`,
-  `architecture-mcp-server.md`, `epics.md`. The remaining housekeeping
+- **Per-user direction, in-scope for this proposal (per `bmad-agent-po`
+  invocation)**: `architecture-conda-forge-atlas.md`, `architecture-conda-forge-expert.md`,
+  `architecture-mcp-server.md`, `tickets.toml`. The remaining housekeeping
   pin-only bumps + `source-tree-analysis.md` + `project-parts.json` are
   routed as Minor scope to the Developer agent for direct edit
   (recommendation: bundle into the same commit as the substantive
@@ -153,9 +140,9 @@ sprint backlog item is touched.
   per retro action item A1 (MCP server holds the DB write lock in the
   current session — not blocking, just deferred).
 - **Re-validation needed** post-edit:
-  - `bmad-validate-prd` re-run after PRD pin bump (already moved to
+  - `bmad-agent-pm` re-run after PRD pin bump (already moved to
     v1.1.1; previous validation report verdict APPROVED stands).
-  - `bmad-index-docs` re-run after all edits land (refreshes
+  - `bmad-shard-pro` re-run after all edits land (refreshes
     cross-references in `index.md`).
 
 ## 3. Recommended Approach
@@ -188,7 +175,7 @@ changes; the pin-only set is 9 files at one line each.
 
 ### A. Substantive updates (3 files)
 
-#### A.1 `architecture-cf-atlas.md` — schema + Phase D + new CLI
+#### A.1 `architecture-conda-forge-atlas.md` — schema + Phase D + new CLI
 
 OLD: schema_version = 19; table count = 11 (packages + 10 supporting);
 17 phases listed; Phase D body says "enumerate PyPI universe — inserts
@@ -230,7 +217,7 @@ NEW:
   prints actionable hint to run `atlas-phase D`."
 - **Pointer**: ensure cross-link to `reference/atlas-phases-overview.md`
   (the persona-aligned per-phase index, added v7.9.x doc-cycle) is
-  present in the cf-atlas doc.
+  present in the conda-forge-atlas doc.
 
 Rationale: the architecture doc would otherwise misdescribe Phase D
 (the single biggest behavioral change in v7.9.0) and miss the new
@@ -260,15 +247,13 @@ NEW:
 - Frontmatter `source_pin: v7.9.0`.
 - Daily-use CLI table: add `pypi-only-candidates` row.
 - Reference doc list: confirm `reference/atlas-phases-overview.md`
-  + `reference/atlas-actionable-intelligence.md` (renamed from
-  `actionable-intelligence-catalog.md` earlier this session) are listed.
 
 Rationale: this doc is the entry point for "what does the skill do?";
 out-of-date CLI list / reference list misleads downstream readers.
 
 ### B. Epic + sprint-tracking changes
 
-#### B.1 `epics.md` — frontmatter pin + audit lineage note
+#### B.1 `tickets.toml` — frontmatter pin + audit lineage note
 
 OLD: `source_pin: 'conda-forge-expert v7.8.1'` (or whatever version
 the epics file is pinned to).
@@ -278,7 +263,7 @@ NEW:
 - Add a short lineage note in the "Cadence / version sync" section (or
   equivalent — typically next to where the v7.7 → v7.8.1 sync was
   recorded) stating: "2026-05-13: v7.9.0 actionable-scope audit shipped
-  via `bmad-quick-dev`. Closed 4 phase-denominator findings + introduced
+  via `bmad-agent-dev`. Closed 4 phase-denominator findings + introduced
   `pypi-only-candidates` CLI + schema v20. Spec at
   `_bmad-output/.../implementation-artifacts/spec-atlas-pypi-universe-split.md`
   (`status: done`). Retro at
@@ -317,7 +302,7 @@ no additional review needed):
   No body changes. (The `validation-report-PRD.md` body remains accurate
   since the v1.1.1 PRD passes the same 13-dimension check; only its
   source_pin lineage needs the bump. If a fresh re-validation is
-  desired, run `bmad-validate-prd` separately.)
+  desired, run `bmad-agent-pm` separately.)
 
 ## 5. Implementation Handoff
 
@@ -325,22 +310,18 @@ no additional review needed):
 **Recipient**: Developer agent (current Claude Code session)
 **Deliverables**:
 1. Substantive edits applied to the 3 files in §4.A.
-2. `epics.md` frontmatter + lineage note per §4.B.
+2. `tickets.toml` frontmatter + lineage note per §4.B.
 3. Out-of-scope-but-recommended bundle from §4.C applied in the same
    commit pass (single conceptual change, 12 files touched).
 4. `project-context.md` updated separately (per its `maintenance_model`
    frontmatter — the user maintains it by hand, not via this proposal).
-5. `bmad-validate-prd` re-run after PRD pin bump — already applied via
-   `bmad-edit-prd` this session; the PRD's v1.1.0 → v1.1.1 + source_pin
+5. `bmad-agent-pm` re-run after PRD pin bump — already applied via
+   `bmad-agent-pm` this session; the PRD's v1.1.0 → v1.1.1 + source_pin
    v7.8.1 → v7.9.0 changes are in place.
-6. `bmad-index-docs` re-run after all edits land (refreshes
+6. `bmad-shard-pro` re-run after all edits land (refreshes
    cross-references in `index.md`).
 
 **Success criteria**:
-- All `source_pin: 'conda-forge-expert v7.8.1'` mentions in
-  `_bmad-output/projects/local-recipes/planning-artifacts/` are either
-  (a) bumped to `v7.9.0`, or (b) preserved as historical lineage in
-  `edit_history` / cadence sections.
 - Architecture docs faithfully describe schema v20 + Phase D split +
   Phase H/J/M denominator fixes + new CLI.
 - Tool count (35 → 36) consistent across PRD, architecture-mcp-server,

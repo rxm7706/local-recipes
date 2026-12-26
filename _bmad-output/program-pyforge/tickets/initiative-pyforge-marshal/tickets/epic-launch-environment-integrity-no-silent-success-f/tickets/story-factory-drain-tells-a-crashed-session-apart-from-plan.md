@@ -124,7 +124,7 @@ Status: done
 
 **Residual risks:** Operators who relied on `skip_on_blocked` skipping genuine story failures must use manual single-story dispatch instead (spec-intended). Playbook docs not updated in this story.
 
-## Criteria from v6 epics.md (Story 34.3)
+## Criteria (Story 34.3)
 
 **Type:** feature • **Effort:** M • **Deps:** 34.2 • **FR/AD:** `docs/dreams/marshal-launch-environment-integrity.md` § *A crashed session and a genuinely failed one look identical to the ledger*
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py` (blocked-story classification), `cli/dispatch.py` (`dispatch-resume`'s own `stopped_externally`/`completion_verdict` facts, already computed but not yet used to distinguish this), `tests/unit/test_dispatch_fleet*.py`

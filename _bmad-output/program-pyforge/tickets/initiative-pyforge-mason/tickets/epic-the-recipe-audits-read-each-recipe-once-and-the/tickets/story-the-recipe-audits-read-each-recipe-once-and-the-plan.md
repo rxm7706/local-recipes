@@ -19,7 +19,6 @@ surface:
   - '.claude/skills/conda-forge-expert/SKILL.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -77,7 +76,7 @@ Standalone `test-ci-meta`: 80.3 s wall, 77 CPU-seconds. `test_no_crm_sentinel_ke
 
 The independent review held two findings. The shared parse was keyed by size and modification time, which serves a stale tree for a same-size rewrite inside one clock tick; it is keyed by a hash of the file's bytes. The split-distribution audit skipped a recipe on any parse exception where it used to skip only a YAML error; it skips only a YAML error again and raises anything else.
 
-## Criteria from v6 epics.md (Story 48.1)
+## Criteria (Story 48.1)
 
 As the operator waiting on `test-ci-meta` and the `cfe-meta` job,
 I want the audits that need every recipe's parsed document to share one parse per file, and the lane to run under xdist,
@@ -86,7 +85,6 @@ So that the lane stops parsing 7,566 recipes four times on one core.
 **Type:** chore • **Effort:** S • **Deps:** steward 117.8, steward 117.16 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (the `test-ci-meta` task), `.claude/skills/conda-forge-expert/tests/meta/test_recipe_yaml_parse_audit.py`, `.claude/skills/conda-forge-expert/tests/meta/test_split_distribution_run_deps.py`, `.claude/skills/conda-forge-expert/tests/_recipe_trees.py` (new), `.claude/skills/conda-forge-expert/CHANGELOG.md`, `.claude/skills/conda-forge-expert/SKILL.md`
-**Spec:** `planning-artifacts/specs/spec-48-1-the-recipe-audits-read-each-recipe-once-and-the-meta-suite-runs-under-xdist.md`
 **Given** `d039bc7de3`, where `pytest .claude/skills/conda-forge-expert/tests/meta -q` takes 79 s for `7790 passed, 7 skipped` on one process, 52.6 s of it in four tests that each `yaml.safe_load` every `recipe.yaml`
 **When** those audits read one shared parse per file, made by the C safe loader where libyaml is built in, and the task passes `-n auto --dist loadgroup` (steward Story 117.16 puts `pytest-xdist` in the Guild environment)
 **Then** the lane passes with the same passed and skipped counts and takes under 30 s alone on 16 threads

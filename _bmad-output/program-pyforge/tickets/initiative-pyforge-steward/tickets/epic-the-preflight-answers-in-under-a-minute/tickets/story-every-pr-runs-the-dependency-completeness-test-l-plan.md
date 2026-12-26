@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/retro-pyforge-atlas-2026-10-25.md
   - pixi.toml
@@ -117,7 +116,7 @@ touch rule.
   `Containerfile*`).
 - nit: the Detectors step was named for one test; renamed `tests/packaging (pyforge-deps-test)`.
 
-## Criteria from v6 epics.md (Story 71.14)
+## Criteria (Story 71.14)
 
 As the operator landing a branch by hand,
 I want `pyforge-deps-test` to run in `pr-preflight` and in the Detectors workflow on every PR,
@@ -126,7 +125,6 @@ So that an undeclared import, like atlas 37.7's `numpy`, is caught before it rea
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (FR-32) • reopens Epic 71 (doctor Story 41.5) • Dream 2026-10-25 (the dependency-completeness test runs on no PR) • retro-pyforge-atlas-2026-10-25 candidate fix 1 (`DW-atlas-retro-2026-10-15-4`)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `pixi.toml` (`pr-preflight-lanes`: one leg and its description note), `.github/workflows/detectors.yml` (`scripts-suite`: one step), `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py` (`touch_verdict`), `docs/how-to/pixi-tasks.md` (regenerated), its unit tests under `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-71-14-every-pr-runs-the-dependency-completeness-test.md`
 **Given** `529f06d52b`, where no `pr-preflight-lanes` leg and no workflow runs `pyforge-deps-test`, and `touch_verdict` maps `pyforge-ci` to no station package
 **When** a PR changes a `pyforge-*` package
 **Then** a full-scope `pr-preflight` runs `pyforge-deps-test` in `pyforge-ci`, the Detectors `scripts-suite` job runs the same task, and a touched-scope run keeps the lane when a path `tests/packaging` reads changed (a package's `pyproject.toml`, `pixi.toml` or Python under its `src/`, the root `pixi.toml`, a root `Containerfile*`)

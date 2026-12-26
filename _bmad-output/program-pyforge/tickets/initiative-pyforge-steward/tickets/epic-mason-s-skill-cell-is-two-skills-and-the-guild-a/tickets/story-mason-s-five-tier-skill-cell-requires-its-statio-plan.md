@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / — (cross-station gate above).
 - Do not start before mason Story 19.1 is on `main`; do not flip this story's ledger key, or any other `blocked` key.
 - Do not create `.claude/skills/pyforge-mason/` here — it is mason's (Story 19.1).
 - Do not change `TIERS`, `STATIONS`, `DENOMINATOR` or `DECLARED_COMPLETE`'s membership.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -153,7 +153,7 @@ Status: done
 
 **Residual risk:** Live 40/40 depends on both Mason skills remaining on `main`; fixture tests cover partial trees only.
 
-## Criteria from v6 epics.md (Story 72.2)
+## Criteria (Story 72.2)
 
 As the operator who ruled that Mason's skills are its own and CFE is one of them,
 I want the five-tier check to count Mason's skill cell only when both skills are there,

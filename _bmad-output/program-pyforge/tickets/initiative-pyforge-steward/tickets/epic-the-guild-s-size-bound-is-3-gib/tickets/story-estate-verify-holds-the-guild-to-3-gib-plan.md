@@ -13,12 +13,11 @@ declared_low_risk: true
 surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/prds/prd-pyforge-steward-2026-07-25/prd.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-163-1-estate-verify-holds-the-guild-to-3-gib.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-guild-s-size-bound-is-3-gib/tickets/story-estate-verify-holds-the-guild-to-3-gib-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 ---
 
@@ -60,7 +59,7 @@ Ledger key: `163-1-estate-verify-holds-the-guild-to-3-gib`.
 - **AC1.** Expected: `test_the_guild_bound_is_cap_5s_3_gib_in_mib`,
   `test_a_guild_at_or_under_the_bound_is_ok[measured-2026-12-04]` and `test_guild_bound_row` (the bound plus one is red)
   pass.
-- **AC2.** Expected: STEWRD-CAP-5's success in `SPEC.md` reads "3 GiB (3,072 MiB)", and STEWRD-CAP-188's text is unchanged.
+- **AC2.** Expected: STEWRD-CAP-5's success in the initiative ticket reads "3 GiB (3,072 MiB)", and STEWRD-CAP-188's text is unchanged.
 
 </intent-contract>
 
@@ -93,15 +92,15 @@ A separate reviewer read the diff at 2d06832f86. Findings taken:
 - This spec states which measurement each figure comes from (2,749 MiB or 2,750 MiB), and why the cut-off is 0.40.0.
 
 Findings not taken:
-- **The SPEC.md route.** It was rendered by an anchor-asserting script with the operator's approval in session. That is
-  the sanctioned form under the session hook, which blocks a direct SPEC.md write (team memory
+- **The initiative ticket route.** It was rendered by an anchor-asserting script with the operator's approval in session. That is
+  the sanctioned form under the session hook, which blocks a direct the initiative ticket write (team memory
   `spec-md-renders-need-operator-approval-in-session`).
 - **The red-first count.** The reviewer derived four failures by reading the tests. The run showed two: the test that
   compared `bound_mb` still held 2560 then, so its other cases passed.
 - **Stale STEWRD-CAP-5 wording.** The STEWRD-CAP-5 heading's "size bound restated 2026-09-28" marker, and its "lands under" wording,
   are older text. Changing them needs another render, so they wait for the next render of STEWRD-CAP-5.
 
-## Criteria from v6 epics.md (Story 163.1)
+## Criteria (Story 163.1)
 
 As the operator verifying a refreshed estate,
 I want the Guild bound to be the one I ruled,
@@ -110,7 +109,6 @@ So that a verify reds on the Guild's growth past 3 GiB and not on the litellm th
 **Type:** chore • **Effort:** S • **Deps:** steward 161.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (amended: the bound reads 3 GiB, 3,072 MiB); no AD moves; FR-34 cites STEWRD-CAP-5's bound by reference and does not move
 **Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, `../../../initiative-pyforge-steward.md` (rendered from the memlog)
-**Spec:** `planning-artifacts/specs/spec-163-1-estate-verify-holds-the-guild-to-3-gib.md`
 **Given** STEWRD-CAP-5 bounds the Guild at 2.5 GiB (2,560 MiB) and the Guild measures 2,750 MiB after the 2026-12-04 refresh
 **When** STEWRD-CAP-5's success reads 3 GiB (3,072 MiB) and `GUILD_SIZE_BOUND_MIB` is 3072
 **Then** a verify's `guild-bound` row reads `ok` at 2,750 MiB and at 3,072 MiB, and `red` above 3,072 MiB

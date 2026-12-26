@@ -125,14 +125,14 @@ The four REFUSED sites split into two groups by what's actually known at each: l
 **Residual risks:** the two rejected findings (corrupt-worktree-candidate precedence; silent collision override) remain real, low-probability edge cases -- not tracked in `deferred` per the reject path (rejection is a terminal disposition, not a deferral) but visible in this triage log for any future pass. The named follow-up risk above (patch fixes not independently re-reviewed) is otherwise unmitigated beyond this pass's own direct test runs.
 
 **Manual checks (if no CLI):**
-- Confirm the story's own Given/When/Then/And (epics.md Story 51.2) is satisfied by the new tests, not just by manual inspection.
+- Confirm the story's own Given/When/Then/And (tickets.toml Story 51.2) is satisfied by the new tests, not just by manual inspection.
 
 ## Binding
 
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-250`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` (accepts the worktree beside `slug`/`key`), `.../dispatch_land.py` (spawns finalize with the worktree; the two REFUSED `DispatchLandingResult` constructors keep `pr_number` / `marshal_native`), `.../cli/deploy.py::_scan_promotions` / `_discover_candidates` (a second Tier-3 source: the dispatch worktree's `implementation-artifacts/`, read before teardown), tests.
 Ledger key: `51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory.md`.
 
 ## Verification
 
@@ -141,9 +141,9 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.2 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.2 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
-## Criteria from v6 epics.md (Story 51.2)
+## Criteria (Story 51.2)
 
 As a station whose dispatched sessions write their Review Triage Log, Auto Run Result and deferrals into the worktree's
 Tier-3 twin,
@@ -157,7 +157,7 @@ worktree beside `slug`/`key`), `.../dispatch_land.py` (spawns finalize with the 
 `DispatchLandingResult` constructors keep `pr_number` / `marshal_native`), `.../cli/deploy.py::_scan_promotions` /
 `_discover_candidates` (a second Tier-3 source: the dispatch worktree's `implementation-artifacts/`, read before
 teardown), tests.
-**Given** bmad-build-auto wrote 50.4's Review Triage Log, Auto Run Result, `followup_review_recommended: true` and one
+**Given** bmad-agent-dev wrote 50.4's Review Triage Log, Auto Run Result, `followup_review_recommended: true` and one
 deferral to `<worktree>/_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-50-4-…md` (tracked spec as
 `context:`), flipped only `status:` on the tracked copy, and finalize's scan of the primary's Tier-3 dir found nothing —
 promoted by hand (#1488), DW-FU-50-4 ingested by hand; the same landing's `dispatch-land` projection read
@@ -169,6 +169,6 @@ REFUSED result carries the PR facts already known at :317
 **And** the primary-directory promotion path is byte-identical (existing fixtures), and a worktree with no twin promotes
 nothing (silence is not a finding)
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-202` (FR-202). Ruled: `MARSHL-REQ-202` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-250`, which Story 51.2 covers.

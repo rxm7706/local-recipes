@@ -65,8 +65,6 @@ No triage of which anonymous entries are worth keeping (epic-wide non-goal).
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1485-1517` -- inspect
   only; both `_check_project_deferred_work` branches already omit `"warn"`, so no production
   change is expected. Touch only if the new test surfaces a real asymmetry.
-- `_bmad-output/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md` -- append the dated
-  Story 7.4 landing entry (spec-surface reconciliation), matching Story 7.3's own entry format.
 - `scripts/.spec-surface-baseline.json` -- re-stamped by the write-baseline command below; not
   hand-edited.
 
@@ -77,8 +75,6 @@ No triage of which anonymous entries are worth keeping (epic-wide non-goal).
   `test_ledger_and_tier3_anonymous_entries_carry_the_same_severity` (or an equally descriptive
   name) per the I/O matrix row -- proves DOCTOR-CAP-2's closing AC with a real assertion, not an
   inference from reading the code.
-- [x] `_bmad-output/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md` -- append a dated
-  entry naming the changed paths -- required before `spec_surface_reconcile.py` will pass.
 - [x] Run `python scripts/spec_surface_check.py --write-baseline --spec spec-pyforge-doctor` --
   re-stamps the governed-file baseline to match this story's diff.
 
@@ -104,7 +100,7 @@ No triage of which anonymous entries are worth keeping (epic-wide non-goal).
 - addressed_findings:
   - `low` `patch` Both reviewers (Blind Hunter, Edge Case Hunter) independently found the new test's two `next(f for f in findings if f.check == ...)` lookups have no diagnostic guard -- a future regression that drops one finding kind entirely would fail with a bare `StopIteration` instead of a message naming the missing kind. Fixed: added `assert {"ledger-entry-unidentified", "tier3-entry-unidentified"} <= kinds, ...` before the `next()` calls.
   - `low` `patch` Blind Hunter found the `.memlog.md` entry's claim that `_gather_deferred_work`'s severity ternary is "the only place severity is decided for every finding kind in this module" overstates scope -- the identical ternary is independently duplicated in `_gather_dream_chain` (chain.py:654) and `_gather_spec_surface` (chain.py:1302), so the guarantee this story's test pins does not extend module-wide. Fixed: reworded the memlog note to scope the claim to the deferred-work check and name the two other duplicated sites.
-- Rejected (7): `sprint-status.yaml`/`sprint-status-ledger.yaml` still show 7-3/7-4 as backlog despite landed code (Blind Hunter) -- investigated: the tracked ledger is updated by a separate "land doctor <story>" commit outside this workflow's scope (confirmed via `git log`; e.g. `4a19edecbd land doctor 7-2 ...`), the same pattern every prior 7.x story already follows -- `[low]`. Fixture text is hand-duplicated from two existing tests rather than factored into a shared constant (Blind Hunter) -- every existing test in this file already writes its own literal fixture strings with no shared constants; not a deviation this story introduced -- `[low]`. Proof-by-inspection rather than proof-by-mutation (Blind Hunter) -- the spec's own `<intent-contract>` Never clause explicitly excludes a mutation-proof test for this story ("this story's own AC is parity, not mutation") -- `[low]`. No uniqueness check on either `next()` match (both reviewers) -- matches the existing convention of every sibling test in this file (e.g. `test_anonymous_ledger_entry_reports_fail`), not a new gap -- `[low]`. No assertion on the planted entries' `.evidence["id"]` (Blind Hunter) -- already covered by pre-existing, unrelated tests (`test_anonymous_tier3_entries_beyond_baseline_are_reported_fail`, `test_anonymous_ledger_entry_reports_fail`); duplicating it here is outside this story's severity-parity AC -- `[low]`. Missing PR-gate `maintenance`-label reminder (Blind Hunter) -- true but not actionable inside this workflow, which commits locally and never opens a PR -- `[low]`. Redundant status assertions before the equality check (Blind Hunter) -- reviewer's own note calls it harmless, kept intentionally for a clearer divergence message -- `[low]`.
+- Rejected (7): `tickets.toml`/`sprint-status-ledger.yaml` still show 7-3/7-4 as backlog despite landed code (Blind Hunter) -- investigated: the tracked ledger is updated by a separate "land doctor <story>" commit outside this workflow's scope (confirmed via `git log`; e.g. `4a19edecbd land doctor 7-2 ...`), the same pattern every prior 7.x story already follows -- `[low]`. Fixture text is hand-duplicated from two existing tests rather than factored into a shared constant (Blind Hunter) -- every existing test in this file already writes its own literal fixture strings with no shared constants; not a deviation this story introduced -- `[low]`. Proof-by-inspection rather than proof-by-mutation (Blind Hunter) -- the spec's own `<intent-contract>` Never clause explicitly excludes a mutation-proof test for this story ("this story's own AC is parity, not mutation") -- `[low]`. No uniqueness check on either `next()` match (both reviewers) -- matches the existing convention of every sibling test in this file (e.g. `test_anonymous_ledger_entry_reports_fail`), not a new gap -- `[low]`. No assertion on the planted entries' `.evidence["id"]` (Blind Hunter) -- already covered by pre-existing, unrelated tests (`test_anonymous_tier3_entries_beyond_baseline_are_reported_fail`, `test_anonymous_ledger_entry_reports_fail`); duplicating it here is outside this story's severity-parity AC -- `[low]`. Missing PR-gate `maintenance`-label reminder (Blind Hunter) -- true but not actionable inside this workflow, which commits locally and never opens a PR -- `[low]`. Redundant status assertions before the equality check (Blind Hunter) -- reviewer's own note calls it harmless, kept intentionally for a clearer divergence message -- `[low]`.
 
 ## Design Notes
 
@@ -167,7 +163,7 @@ drift.` `git status --short` / `git diff --stat` -- only the three expected file
 **Residual risks:** none identified beyond the rejected findings above, all judged non-blocking
 for this story's narrow scope.
 
-## Criteria from v6 epics.md (Story 7.4)
+## Criteria (Story 7.4)
 
 **Given** anonymous entries on either side of the tracked/Tier-3 pair **When** reported
 **Then** both carry the same severity, asserted by a test that plants one on each side

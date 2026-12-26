@@ -139,7 +139,7 @@ Expect: 0.
 - Parent: `spec-pyforge-mason`.
 - Requirements: none.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 37, `### Story 37.3: Mason's package states what it does: update's help, the Python floor and the README` in `planning-artifacts/epics.md`.
+- Epic 37, `### Story 37.3: Mason's package states what it does: update's help, the Python floor and the README` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-2 (cutover readiness plan).
 - Findings closed: SHOULD: update writes without the plan its help promises; SHOULD: Python floor; NICE: README future tense.
 
@@ -149,7 +149,7 @@ Expect: 0.
 - `cli.py` and `models.py` are co-governed by `spec-pyforge-core`: the core-kit closer writes that Spec's reconcile line; mason's is Story 37.4's.
 - mypy: the `pyforge.mason.cli` override lives in `pyproject.toml`, Story 38.2's file, and 38.2 tightens it.
 
-## Criteria from v6 epics.md (Story 37.3)
+## Criteria (Story 37.3)
 
 As a user reading `mason recipe update --help` or the package README,
 I want the help, the package manifest and the README to say what Mason does today,
@@ -158,7 +158,6 @@ So that nothing promises a plan the default path never shows, a floor decision D
 **Type:** fix • **Effort:** S • **Deps:** S-38.1 • **FR/AD:** spec-pyforge-mason MASON-CAP-2, MASON-CAP-5, MASON-CAP-6; operator ruling 2026-09-14 (update writes by default); decision D6 (floor 3.14); EGM finding MAS-R-F2
 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py` (`_RECIPE_UPDATE_HELP` only), `src/shared/packages/pyforge-mason/src/pyforge/mason/models.py` (one comment), `src/shared/packages/pyforge-mason/tests/unit/test_recipe_update_help.py` (new), `src/shared/packages/pyforge-mason/pixi.toml`, `src/shared/packages/pyforge-mason/README.md`
-**Spec:** `planning-artifacts/specs/spec-37-3-mason-s-package-states-what-it-does-update-s-help-the-python-floor-and-the-readme.md`
 **Given** `recipe update`'s help says it shows the plan before writing, the package manifest says `>=3.12` twice, and the README describes Epics 2 to 4 as future work
 **When** the help string, the floor and the README are corrected
 **Then** a new unit test asserts the help names the default write and `--dry-run` as the plan-only path, both manifest tables read `>=3.14`, and no source comment calls 3.12 the floor

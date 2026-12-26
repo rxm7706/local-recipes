@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 75.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 refine = true
-v6_key = "75-1-the-requirement-lines-of-herald-s-initiative-pass-spec-lint-py"
+ledger_key = "75-1-the-requirement-lines-of-herald-s-initiative-pass-spec-lint-py"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]
 
 [[entry]]
@@ -25,7 +25,7 @@ after = ["75.1"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "75-2-herald-s-plans-and-entries-pass-tickets-py-trace"
+ledger_key = "75-2-herald-s-plans-and-entries-pass-tickets-py-trace"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]
 
 [[entry]]

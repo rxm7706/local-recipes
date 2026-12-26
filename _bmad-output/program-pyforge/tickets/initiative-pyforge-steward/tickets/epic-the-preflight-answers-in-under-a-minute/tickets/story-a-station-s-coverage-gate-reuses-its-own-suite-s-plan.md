@@ -53,7 +53,7 @@ Type / Effort / Deps: feature / M / S-71.3.
 **Never:**
 - Do not change what the gate measures, its floors, or how `coverage-gates.yml` calls the driver.
 - Do not reduce a suite lane when the gate lane is not selected, or when the plan cannot be read.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -123,7 +123,7 @@ Status: done
 
 **Residual risks:** Manual marshal-only `pr-preflight` journal check not run this session; scripts import scan is top-level-module only.
 
-## Criteria from v6 epics.md (Story 71.4)
+## Criteria (Story 71.4)
 
 As the operator who watched marshal's unit suite run twice in one preflight,
 I want a station's suite lane to skip the tests its coverage gate is already running,

@@ -6,8 +6,8 @@ title: "Spike report: Copier API fit (Spike-0, Story 7.6)"
 # Spike report: Copier API fit (Spike-0, Story 7.6)
 
 **Status:** PASS — all 5 Spike-0 criteria hold on `copier==9.17.0`. No AD-52 amendment, no
-`bmad-correct-course` needed. This spike's own gate on Story 10.1 is cleared — but Story 10.1's
-`Deps:` are `S-7.6, S-7.3` (epics.md:1925), and S-7.3 remains `blocked` in the tracked sprint
+`bmad-agent-po` needed. This spike's own gate on Story 10.1 is cleared — but Story 10.1's
+`Deps:` are `S-7.6, S-7.3` (tickets.toml:1925), and S-7.3 remains `blocked` in the tracked sprint
 status as of this writing, so Epic 10 build-start is **not** fully unblocked by this story alone.
 **Owner station:** Marshal (gates `seed/engine/copier.py`, Epic 10 / Story 10.1).
 **Disposition:** spike code discarded per its own constraints — nothing under `src/` changed, no
@@ -96,7 +96,7 @@ implementation-level confirmation of the empirical result, not a substitute for 
 function's name should be re-checked if the `copier` pin is ever bumped past `<10`.)
 
 **Verdict: all five ACs PASS on `copier==9.17.0`.** Per the spec's own pass criterion ("all five
-hold"), this is met outright — no AD-52 amendment and no `bmad-correct-course` pass is triggered.
+hold"), this is met outright — no AD-52 amendment and no `bmad-agent-po` pass is triggered.
 
 ## Incidental mechanism findings (must-know for Story 10.1 — the Copier engine wrapper)
 

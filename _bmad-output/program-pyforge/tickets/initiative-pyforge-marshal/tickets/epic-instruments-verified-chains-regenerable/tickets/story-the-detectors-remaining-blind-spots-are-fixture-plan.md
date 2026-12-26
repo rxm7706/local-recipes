@@ -37,7 +37,6 @@ baseline_revision: c3e8af1f2b3
 - `src/shared/packages/pyforge-doctor/tests/` — fixture pins + behaviour change tests
 - `test_sources_chain_dream_chain.py` — unparseable frontmatter re-pin
 - bmad-drift detector fixture tests (pin-missing, archive-misplaced, stray-file, spec-status-stale)
-- Tracked detector-incident log companion (new file under doctor package or planning-artifacts)
 
 ## Verification
 
@@ -55,7 +54,7 @@ Implemented:
 - `docs/detector-incident-log.md` with mandatory-entry rule + four seed entries (FR-146)
 - `test_detector_incident_log.py` cross-checks FR-145 factory fixture pins
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 **Type:** test • **Effort:** M • **Deps:** none • **FR/AD:** FR-144 (residual), FR-145, FR-146
 **Surface:** `src/shared/packages/pyforge-doctor/tests/`, a tracked detector-incident log companion
@@ -68,6 +67,6 @@ each gets a fixture (live-repo integrity tests stay); and a tracked incident log
 detector, wrong claim, true value, root cause, fixing commit, pinning fixture) exists with a
 mandatory-entry rule in the same change that fixes a detector.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-166` (FR-144), `MARSHL-REQ-167` (FR-145) and `MARSHL-REQ-168` (FR-146). Restored: `MARSHL-REQ-166` from `archive-v6/epics.md` line 3213 (Story 17.1's `**FR/AD:**` line: `FR-144`); `MARSHL-REQ-167` from `archive-v6/epics.md` line 3213 (Story 17.1's `**FR/AD:**` line: `FR-145`); `MARSHL-REQ-168` from `archive-v6/epics.md` line 3213 (Story 17.1's `**FR/AD:**` line: `FR-146`).
+The entry covers `MARSHL-REQ-166` (FR-144), `MARSHL-REQ-167` (FR-145) and `MARSHL-REQ-168` (FR-146).

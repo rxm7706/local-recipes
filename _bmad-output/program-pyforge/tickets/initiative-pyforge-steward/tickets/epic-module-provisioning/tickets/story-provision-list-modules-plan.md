@@ -6,7 +6,7 @@ created: '2026-08-09'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-module-provisioning/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: 'e3487fce205fbfa5c86de6575e196c00cfa5d675'
 final_revision: '6f2a86fc1b9c6b28079e250fed1e08caedb545e2'
@@ -53,7 +53,6 @@ final_revision: '6f2a86fc1b9c6b28079e250fed1e08caedb545e2'
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` -- add `module_install_states()`, `format_module_states()`, `_run_list_modules()`; wire into `ProvisionDuty.run()` as new top precedence
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` -- add `--list-modules` to `_add_provision_subparsers`; extend `--json` help text
 - `src/shared/packages/pyforge-steward/tests/conformance/test_provision_list_modules.py` -- new, mirrors `test_provision_list.py`'s shape
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/{spec-bmad-module-provisioning,spec-pyforge-steward}/.memlog.md` -- append `(change)` entries naming every touched file (S-13.2 per-file reconciliation; Story 6.1's own repair-pass precedent)
 
 ## Tasks & Acceptance
 
@@ -94,7 +93,7 @@ Deferred: the parent capability spec `spec-bmad-module-provisioning/SPEC.md` sti
 
 ## Design Notes
 
-**Why `_bmad/config.yaml` top-level key membership, not a fresh call into `provision_module`'s own validation:** `merge-config.py`'s `merge_config()` unconditionally does `config[module_code] = module_section` (verified by reading the real script under `.pixi/envs/local-recipes/share/bmad-builder/skills/bmad-bmb-setup/scripts/merge-config.py`), so key presence is both the exact write target and a pure read with no subprocess involved — no need to re-derive `module.yaml`'s own `code:` field at list time, since `_SUPPORTED_MODULES`'s registered names are already verified to match it (Story 6.1's own `RuntimeError` guard).
+**Why `_bmad/config.yaml` top-level key membership, not a fresh call into `provision_module`'s own validation:** `merge-config.py`'s `merge_config()` unconditionally does `config[module_code] = module_section` (verified by reading the real script under `.pixi/envs/local-recipes/share/bmad-builder/skills/bmad-toolsmith/scripts/merge-config.py`), so key presence is both the exact write target and a pure read with no subprocess involved — no need to re-derive `module.yaml`'s own `code:` field at list time, since `_SUPPORTED_MODULES`'s registered names are already verified to match it (Story 6.1's own `RuntimeError` guard).
 
 **Why two states, not three:** STEWRD-CAP-19 (`spec-bmad-module-provisioning`) and Story 6.2's own AC both say "installed vs merely available" / "installed state" — a binary split. A missing backend directory (the pixi dependency not materialized) is already a distinct, well-reported failure mode at `--module` time (`FileNotFoundError` naming the exact fix); duplicating that as a third list-time state would be undeclared scope for an XS-effort story.
 
@@ -134,12 +133,10 @@ Deferred: the parent capability spec `spec-bmad-module-provisioning/SPEC.md` sti
     (new) -- 22 tests covering every I/O-matrix row, a read-only guard, the precedence
     check, and the review pass's 5 new regression tests (empty-config-yaml, multi-entry
     sort/alignment x2, invalid-encoding primitive + CLI round-trip).
-  - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/{spec-bmad-module-provisioning,spec-pyforge-steward}/.memlog.md`
-    -- one `(change)` entry appended to each, naming every touched file (S-13.2).
   - `_bmad-output/implementation-artifacts/deferred-work.md` -- one new entry for the
     deferred finding above.
 - **Review findings breakdown:** patch 4 (fixed: exception-boundary widening, `FR-20`
-  placeholder fill, 2 test-coverage gaps closed with 5 new tests); defer 1 (parent SPEC.md
+  placeholder fill, 2 test-coverage gaps closed with 5 new tests); defer 1 (parent the initiative ticket
   staleness, logged); reject 6 (verified non-issues, see Review Triage Log for full
   reasoning per finding).
 - **Follow-up review recommendation:** `false` -- 4 localized, low/medium-severity patches
@@ -158,7 +155,7 @@ Deferred: the parent capability spec `spec-bmad-module-provisioning/SPEC.md` sti
   STEWRD-CAP-18/STEWRD-CAP-19 are shipped or that the installed-vs-available design question is resolved
   -- the `.memlog.md` entries are the accurate record in the interim.
 
-## Criteria from v6 epics.md (Story 6.2)
+## Criteria (Story 6.2)
 
 **FR/AD:** spec-pyforge-steward STEWRD-CAP-19 / FR-20 • **Effort:** XS • **Surface:** `provision.py`
 **Given** any state **When** the operator lists modules **Then** each supported module is

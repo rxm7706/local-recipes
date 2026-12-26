@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-1-inventory-exports-refuse-hollow-sets-and-the-quartet-fails-loud"
+ledger_key = "27-1-inventory-exports-refuse-hollow-sets-and-the-quartet-fails-loud"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-2-the-data-plane-honours-its-data-root-and-fetches-what-it-claims"
+ledger_key = "27-2-the-data-plane-honours-its-data-root-and-fetches-what-it-claims"
 
 [[entry]]
 id = 3
@@ -34,19 +34,19 @@ covers = []
 after = ["26.1"]
 hitl = false
 risk = "low"
-v6_key = "27-3-the-read-surfaces-render-what-design-specifies-on-real-data"
+ledger_key = "27-3-the-read-surfaces-render-what-design-specifies-on-real-data"
 
 [[entry]]
 id = 4
 type = "story"
 title = "The planning record matches the tree and the cross-station seams hold"
-description = "DESIGN.md, epics.md, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
-verify = "DESIGN.md, epics.md, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
+description = "DESIGN.md, tickets.toml, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
+verify = "DESIGN.md, tickets.toml, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
 covers = []
 after = ["27.1", "27.2", "27.3"]
 hitl = false
 risk = "low"
-v6_key = "27-4-the-planning-record-matches-the-tree-and-owed-reviews-run"
+ledger_key = "27-4-the-planning-record-matches-the-tree-and-owed-reviews-run"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["27.3"]
 hitl = false
 risk = "low"
-v6_key = "27-5-the-distribution-breakdown-facet-filter-builds-its-control"
+ledger_key = "27-5-the-distribution-breakdown-facet-filter-builds-its-control"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["ATLAS-CAP-8"]
 after = ["27.5"]
 hitl = false
 risk = "low"
-v6_key = "27-6-the-distribution-breakdown-e2e-test-waits-for-its-grid-to-mount"
+ledger_key = "27-6-the-distribution-breakdown-e2e-test-waits-for-its-grid-to-mount"

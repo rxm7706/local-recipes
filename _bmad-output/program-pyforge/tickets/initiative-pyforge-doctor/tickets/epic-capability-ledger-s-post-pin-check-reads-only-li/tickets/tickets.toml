@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-87", "DOCTOR-REQ-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-capability-ledger-s-post-pin-check-reads-only-live-specs"
+ledger_key = "35-1-capability-ledger-s-post-pin-check-reads-only-live-specs"

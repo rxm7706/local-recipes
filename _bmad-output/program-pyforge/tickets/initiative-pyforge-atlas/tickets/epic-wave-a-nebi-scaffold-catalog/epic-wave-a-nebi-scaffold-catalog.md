@@ -40,4 +40,3 @@ Build the harness: scaffold, catalog, incremental dataset class — and the firs
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).

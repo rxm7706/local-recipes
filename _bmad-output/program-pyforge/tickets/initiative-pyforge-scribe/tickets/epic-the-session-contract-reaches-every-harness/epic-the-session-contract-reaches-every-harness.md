@@ -17,7 +17,7 @@ risk: low
 **Spec binding.** `spec-pyforge-scribe` SCRIBE-CAP-27. Minted 2026-09-19 at the review of PR #1513 (a
 parallel session's AGENTS.md / GEMINI.md governance PR) from the Dream entry "Scribe serves every
 harness"; the research that fixed the shape is
-`planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md`. Operator rulings the
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md`. Operator rulings the
 same day: point, don't copy; `@AGENTS.md` import + no attribution trailers; direct-capture the
 team-relevant notes; full chain. **HARD boundaries:** the `bmad:context` block is
 `bmad-project-context`'s, never hand-edited; no instruction content that belongs in `AGENTS.md` is
@@ -42,4 +42,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 19` (ledger key `epic-19`: done).

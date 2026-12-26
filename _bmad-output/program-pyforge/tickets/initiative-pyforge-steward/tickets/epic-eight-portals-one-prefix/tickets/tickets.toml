@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["UNIFY-CAP-3"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "19-1-warden-moves-and-is-renamed"
+ledger_key = "19-1-warden-moves-and-is-renamed"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-REQ-9", "STEWRD-REQ-10", "UNIFY-CAP-3", "UNIFY-CAP-6"]
 after = ["19.1", "18.3"]
 hitl = false
 risk = "low"
-v6_key = "19-2-seven-more-portal-shells-under-the-prefix"
+ledger_key = "19-2-seven-more-portal-shells-under-the-prefix"

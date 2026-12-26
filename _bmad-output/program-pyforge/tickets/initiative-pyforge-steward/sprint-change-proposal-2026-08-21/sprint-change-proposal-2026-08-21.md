@@ -69,7 +69,7 @@ addition, which is why this is a correct-course pass rather than a direct spec t
 
 ### Artifact conflicts
 
-- **SPEC.md (CAP-3 — "DB-GPT joins as a pluggable app"):** intent currently assumes Pattern A
+- **the initiative ticket (CAP-3 — "DB-GPT joins as a pluggable app"):** intent currently assumes Pattern A
   universally. Needs rewording to describe pattern selection as configurable; CAP-3's actual
   goal (DB-GPT usable from the platform) is unchanged and still fully achievable.
 - **ARCHITECTURE-SPINE.md (status: final, AD-1..pap:AD-16):** needs a new **pap:AD-17** formalizing the
@@ -87,7 +87,7 @@ addition, which is why this is a correct-course pass rather than a direct spec t
   `docker-compose`-driven harness, not an in-process assumption.
 - **PRD / UI-UX:** no impact — this station has no UI/UX spec for this effort, and the
   station-level PRD (`../prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md`) predates and doesn't scope
-  this specific effort; `spec-python-agent-platform`'s SPEC.md is the operative contract here.
+  this specific effort; `spec-python-agent-platform`'s the initiative ticket is the operative contract here.
 
 ## 3. Recommended Approach
 
@@ -186,14 +186,14 @@ started, revisit at kickoff), PRD, UX.
 **Scope classification: Moderate** — backlog reorganization (3 stories re-scoped, 1 new story,
 1 new AD) but no PRD/MVP replan; CAP-3's goal is unchanged.
 
-**Routed to:** Developer agent (`bmad-dev-auto`, same pattern already in use for this station's
+**Routed to:** Developer agent (`bmad-agent-dev`, same pattern already in use for this station's
 unattended story work) — once this proposal is approved and the artifact edits below land.
 
 **Action items on approval:**
 1. Add pap:AD-17 to `ARCHITECTURE-SPINE.md`; update its "Consumed by" table.
-2. Update CAP-3 in `SPEC.md` to describe configurable pattern selection.
-3. Re-scope 11-2/11-3/11-4 in `epics.md` per the diffs above.
-4. Add Story 10.5 to `epics.md`; add its ledger entry (`backlog`).
+2. Update CAP-3 in the initiative ticket to describe configurable pattern selection.
+3. Re-scope 11-2/11-3/11-4 in `tickets.toml` per the diffs above.
+4. Add Story 10.5 to `tickets.toml`; add its ledger entry (`backlog`).
 5. Note the superseded Pattern-A groundwork in `deferred-work-ledger.md`.
 6. Re-launch unattended implementation starting at 11-2 (now Pattern-B-scoped), sequenced
    after 10.5 if built first, or interleaved if 10.5 rides in parallel (no story-level

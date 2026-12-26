@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 42.4"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-atlas.md
@@ -98,7 +97,7 @@ Summary: built and reviewed in the ATLAS-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 42.2)
+## Criteria (Story 42.2)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-atlas ATLAS-CAP-13 (any manifest becomes one comparable inventory, behind one exit code) behind one flag that defaults ON,
@@ -107,7 +106,6 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-13 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.atlas.manifest_inventory` (default ON in dev, staging and production: a kill switch; a verb switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-atlas/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-atlas.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-42-2-any-manifest-becomes-one-comparable-inventory-behind-one-exit-code-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `mcp/tools.py::run_pipeline` for `universal_sbom`; `pyforge atlas run --pipeline universal_sbom` though the inventory's join does not read it as `runtime` (outside R1's measured population)
 **When** the retrofit lands
 **Then** `pyforge.atlas.manifest_inventory` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `mcp/tools.py::run_pipeline` for `universal_sbom`; `pyforge atlas run --pipeline universal_sbom` through `pyforge.core.flags`; OFF: the `universal_sbom` trigger raises `AtlasMCPError` naming the flag; the CLI run refuses with exit 2

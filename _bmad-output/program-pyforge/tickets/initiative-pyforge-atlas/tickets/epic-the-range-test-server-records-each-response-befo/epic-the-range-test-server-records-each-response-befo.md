@@ -43,4 +43,3 @@ Minted 2026-10-13 from the station Dream's entry of that date (range-test record
 
 ## Notes
 
-- Converted from v6 `## Epic 29` (ledger key `epic-29`: done).

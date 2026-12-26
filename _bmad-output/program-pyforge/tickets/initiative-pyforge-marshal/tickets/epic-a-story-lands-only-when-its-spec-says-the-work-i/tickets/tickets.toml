@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 89.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-169"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "89-1-a-re-dispatch-never-lands-a-story-whose-review-failed"
+ledger_key = "89-1-a-re-dispatch-never-lands-a-story-whose-review-failed"

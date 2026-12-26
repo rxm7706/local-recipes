@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-requirement-arrow-resolves-to-a-defined-ca/tickets/story-fr-without-cap-resolves-every-arrow-against-a-de-plan.md` (its status reads `done`).
 - The work that enforces the rule: `gather_fr_without_cap` resolves every arrow of a PRD requirement against a defined capability of the Spec it names, and fails an arrow that resolves to none.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-5: Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
 

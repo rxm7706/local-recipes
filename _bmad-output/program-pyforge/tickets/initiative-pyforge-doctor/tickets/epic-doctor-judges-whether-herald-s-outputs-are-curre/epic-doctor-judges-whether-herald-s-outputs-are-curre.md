@@ -38,4 +38,3 @@ Minted 2026-11-28 from the station Dream's entry of the same date (doctor judges
 
 ## Notes
 
-- Converted from v6 `## Epic 74` (ledger key `epic-74`: done).

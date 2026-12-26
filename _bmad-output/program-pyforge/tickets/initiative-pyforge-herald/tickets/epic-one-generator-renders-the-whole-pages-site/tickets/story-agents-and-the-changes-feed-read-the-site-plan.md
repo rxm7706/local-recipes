@@ -15,7 +15,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
@@ -125,7 +124,7 @@ Type / Effort / Deps: feature / M / 43.1, 42.1, steward 102.2 (the Guild steps t
 - Do not replace the hand-maintained `*-llms-full.md` catalogues (`scribe catalog` owns them); `/llms-full.txt` is the
   published site's text, not a second catalogue.
 - Do not load a third-party origin (AD-21); the feed's links are the artifact's own.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -153,7 +152,7 @@ Type / Effort / Deps: feature / M / 43.1, 42.1, steward 102.2 (the Guild steps t
 - Ledger status at mint: `backlog`.
 - Deps: Stories 43.1 and 42.1 (station-local: the generator path and the `/status/` prefix with its board); steward
   Story 102.2 (the Guild steps that write the three inputs). The story builds and tests on fixtures before 102.2
-  writes them; absence is a normal build. Named here and in `epics.md`, never as a `blocked` row. `marshal factory
+  writes them; absence is a normal build. Named here and in `tickets.toml`, never as a `blocked` row. `marshal factory
   dispatch` stamps `baseline_revision` with the launch commit.
 - Surface: `marshal-policy.toml` `[epic_surfaces]."43"`.
 - Flag: `pyforge.herald.pages_one_generator` (shared with 43.1; `feature-flag-governance:FTFLAG-CAP-1`, Q6).
@@ -340,7 +339,7 @@ five items; `pages-check` and `pyforge-herald-test` are green
     43.2-43.4's `herald/` routes, `populate-public.ts` and the herald font/theme layout; `/changes/` and
     `/status/runs/` carry no CSP meta (43.3's `_check_csp` judges `herald/` only), which herald 43.7 owns.
 
-## Criteria from v6 epics.md (Story 43.6)
+## Criteria (Story 43.6)
 
 As an agent or a reader following the factory,
 I want `/llms.txt`, `/llms-full.txt` and `/facts.json` at the root, a `/changes/` page with an RSS feed, and
@@ -350,13 +349,12 @@ So that the site serves machines as well as people and Herald's Moments 2 to 4 h
 **Type:** feature • **Effort:** M • **Deps:** 43.1, 42.1, steward 102.2 (the Guild steps that write `changes.json`, `marshal-status.json` and `herald-progress.json` into the build input) • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.5), on HERALD-CAP-11 (progress), HERALD-CAP-13 (success) and AD-23
 **Flag:** `pyforge.herald.pages_one_generator` (shared with 43.1)
 **Surface:** `docs-site/` (`starlight-llms-txt` or an equivalent emitting `/llms.txt` and `/llms-full.txt` over the shelf and the herald pages), `docs-site/src/pages/facts.json.ts` (the union of `presentations/*/facts.yaml`), `docs-site/src/pages/changes/index.astro` and `rss.xml.ts` (`@astrojs/rss`) over a `changes.json` input (merge subjects to `main` in the last 30 days, until a CalVer tag exists), `docs-site/src/pages/status/runs/index.astro` over `marshal-status.json` and `herald-progress.json`, tests and fixtures
-**Spec:** `planning-artifacts/specs/spec-43-6-agents-and-the-changes-feed-read-the-site.md`
 **Given** the repo hand-maintains `*-llms-full.md` catalogues, has zero version-shaped tags among 731, and publishes nothing about what landed or what a run cost
 **When** the site builds with the flag on and the three inputs present
 **Then** `/llms.txt` lists every shelf and herald page with its URL and `/llms-full.txt` holds their text; `/facts.json` is valid JSON holding one object per deck family; `/changes/` lists the input's merges newest first with date, station and subject and `/changes/rss.xml` validates as RSS 2.0 with the same items; `/status/runs/` shows one row per loop home from `marshal-status.json` and the latest progress record per station from `herald-progress.json`, each page naming its snapshot time
 **And** with an input missing the page says so in one line and the build exits 0; a fixture with five merges renders five items; `pages-check` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-48` (FR-12.5). Restored on the evidence of `archive-v6/epics.md` line 2133, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.5), on CAP-11 (progress), CAP-13 (success) and AD-23
+The entry covers `HERALD-REQ-48` (FR-12.5).

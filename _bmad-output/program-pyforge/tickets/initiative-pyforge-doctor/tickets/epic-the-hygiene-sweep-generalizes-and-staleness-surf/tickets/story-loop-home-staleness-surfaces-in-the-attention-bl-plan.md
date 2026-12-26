@@ -106,7 +106,7 @@ only updates the local `refs/remotes/origin/main` pointer.
   - `[low]` `[reject]` Blind Hunter found any `.git`-bearing directory under `~/.bmad-loops/` is treated as a monitored station with no `pyforge-*` filter. Rejected: byte-identical to `bmad_loop_baseline_drift_check.py`'s existing `LOOP_ROOT` iteration idiom; worst case is one extra benign ATTENTION line for an unexpected directory, not a crash.
   - `[low]` `[reject]` Blind Hunter found the live `git fetch` per home is unthrottled with no caching, framed as tension with this repo's fleet-picture throttling guidance. Rejected: that guidance governs how often an operator invokes the `fleet-picture` pixi task, not internal per-run network-call caching -- 8 bounded-timeout fetches per run is consistent with this file's existing unthrottled `gh pr list` / `marshal status` / baseline-drift subprocess calls.
   - `[low]` `[reject]` Blind Hunter found empty `git branch --show-current` output is treated as detached HEAD without checking the command's return code, conflating it with a genuine failure. Rejected: both cases take the identical code path (`continue`, skip this home) -- there is no behavioral difference to fix, only a comment-wording nuance.
-  - `[low]` `[reject]` Blind Hunter found the test docstring's incident narrative (citing `docs/dreams/bmad-loop-baseline-drift.md`) isn't proven by this diff alone. Rejected: the same file already cites the same doc identically in the pre-existing baseline-drift ATTENTION block (line ~219), and the incident is independently corroborated in this project's own tracked `epics.md`.
+  - `[low]` `[reject]` Blind Hunter found the test docstring's incident narrative (citing `docs/dreams/bmad-loop-baseline-drift.md`) isn't proven by this diff alone. Rejected: the same file already cites the same doc identically in the pre-existing baseline-drift ATTENTION block (line ~219), and the incident is independently corroborated in this project's own tracked `tickets.toml`.
 
 ## Design Notes
 
@@ -168,10 +168,6 @@ baseline-stamped at all.
 
 **Files changed (this pass, commit `70c7654dc3`):**
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` -- bookkeeping-only entry for Story 11.1's 8 drifted files (real capability: `spec-deferred-work-resolution-sweep` CAP-1).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-fleet-status-supervisor-fallback/.memlog.md` -- bookkeeping-only entry for `status.py` re-drift (real capability: `spec-marshal-land-cross-project-story-key-collision`).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-landing-evidence-grammar/.memlog.md` -- bookkeeping-only entry for `promotion.py`/`status.py` drift (same real owner as above).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-land-cross-project-story-key-collision/.memlog.md` -- first landing/bookkeeping entry for its own DOCTOR-CAP-26/DOCTOR-CAP-27 (this spec had never been baseline-stamped).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md` -- bookkeeping-only entry for `pixi.toml` drift (real capability: the same doctor Story 11.1 above).
 - `scripts/.spec-surface-baseline.json` -- scoped stamp (`--spec` x5) covering exactly these 5 keys; verified 1 added, 4 changed, 0 removed, nothing else touched.
 
 **Review findings breakdown:** none in this pass -- mechanical bookkeeping repair, not new code; the prior session's review (Blind Hunter + Edge Case Hunter) already covered the actual feature diff.
@@ -185,7 +181,7 @@ baseline-stamped at all.
 
 **Residual risks:** none identified. The reconciled specs' own real capabilities (marshal status/promotion, doctor due-for-verification, steward pixi task) were independently re-verified green; no code behavior changed, only spec-surface bookkeeping.
 
-## Criteria from v6 epics.md (Story 9.4)
+## Criteria (Story 9.4)
 
 **Given** a `loop/pyforge-<slug>` branch N or more commits behind `origin/main` **When**
 `fleet-picture` runs **Then** its ATTENTION block names that branch and its commit distance,

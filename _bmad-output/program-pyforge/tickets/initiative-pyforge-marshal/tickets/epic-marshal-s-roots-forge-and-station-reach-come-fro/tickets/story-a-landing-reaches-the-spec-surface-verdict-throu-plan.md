@@ -20,7 +20,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/steward_cli.py
@@ -115,7 +114,6 @@ Ledger key: `115-2-a-landing-reaches-the-spec-surface-verdict-through-doctor-s-c
 
 Parent: `spec-pyforge-marshal` MARSHL-CAP-261 (amended 2026-11-10). FR-248 (written by Story 114.1).
 
-- Epic: Epic 115 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 115.2: A landing reaches the spec-surface verdict through Doctor's command, never an import`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -126,9 +124,9 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-261 (amended 2026-11-10). FR-248 (writ
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
-## Criteria from v6 epics.md (Story 115.2)
+## Criteria (Story 115.2)
 
 As the dispatch landing,
 I want to read the spec-surface verdict from Doctor's own command in the worktree I am landing,
@@ -137,13 +135,12 @@ So that marshal reaches Doctor through its CLI grammar, as every station reaches
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** a fix under MARSHL-CAP-261 (FR-248, written by Story 114.1); no new CAP; AD-4, AD-20, AD-41
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/doctor_cli.py` (new), `src/shared/packages/pyforge-marshal/tests/meta/test_no_doctor_internals_import.py` (new), `tests/unit/test_doctor_cli_adapter.py` (new), `tests/unit/test_dispatch_landing.py`, `tests/unit/test_dispatch_supervisor_verify_fix.py`
-**Spec:** `planning-artifacts/specs/spec-115-2-a-landing-reaches-the-spec-surface-verdict-through-doctor-s-command-never-an-import.md`
 **Given** at `82a2b18828` `dispatch_land.py` inserts the worktree's Doctor source on `sys.path` and imports `pyforge.doctor.sources.chain`, at the first read and again at the re-read inside the reconcile loop
 **When** `adapters/doctor_cli.py` runs `python -m pyforge.doctor.sources spec-surface --json` through a bootstrap that puts the worktree's Doctor source first, with the worktree as cwd, through the landing's `ProcessPort`
 **Then** stdout that parses as a JSON list is the verdict whether Doctor exits 0 or 2; a launch failure, a timeout, another exit code or stdout that is not a JSON list is unavailable: MRS-DISP-047 (warn, no refusal) on the first read and MRS-DISP-048 (refuse) on a re-read
 **And** no marshal module imports `pyforge.doctor` (a meta-test names a synthetic offender), the landing's other test files pass unchanged, and the import contracts, lint and types hold
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-248` (FR-248). Restored: `MARSHL-REQ-248` from `archive-v6/epics.md` line 11607 (Story 115.2's `**FR/AD:**` line: `FR-248`).
+The entry covers `MARSHL-REQ-248` (FR-248).

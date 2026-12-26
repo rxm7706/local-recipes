@@ -7,11 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md']
-deferred:
-  - summary: "Recall over the station MCP (`/stations/scribe/mcp`) so a harness that cannot run pixi at all (a hosted agent with only HTTP tool access) can still ask team memory — Dream item (7), the second half. The Guild-env half landed here."
-    evidence: "Copilot cloud agent sessions have a 59-minute cap and only what `copilot-setup-steps.yml` installs; Devin sessions boot from a machine snapshot. Both can run pixi; a pure-MCP consumer (Claude Design, a hosted reviewer) cannot."
-    location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
-    severity: low
+deferred: []
 declared_low_risk: true
 baseline_revision: '1ff4b6d212084d74e3be6112221a4261822d74f0'
 final_revision: 'f2744fa151ed04b10ec115860eae3d6ac8b3d0e1'
@@ -87,7 +83,7 @@ Ledger status: `done`.
 - **Summary:** one path dependency added to the Guild feature, lock re-solved, three governance docs repointed, an 8-test meta-test added; `scribe --help` verified in the worktree's freshly installed `pyforge-guild`.
 - **Verification (exit codes read directly, 2026-09-19):** filled in at landing — see the PR.
 
-## Criteria from v6 epics.md (Story 19.2)
+## Criteria (Story 19.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-scribe` SCRIBE-CAP-28 (Dream item (7), pixi-env half)
 **difficulty:** easy

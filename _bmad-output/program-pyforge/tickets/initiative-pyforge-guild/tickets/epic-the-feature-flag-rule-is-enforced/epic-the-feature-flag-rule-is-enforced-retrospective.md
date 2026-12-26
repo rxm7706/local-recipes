@@ -17,7 +17,7 @@ headless: true
 
 ### The rule does not reach work built now
 
-The gate judges a ticket's plan, else its story file (`flag_gate_check.py:334-335`). Any file with a `ticket:` key counts as the plan, a result file included (`ticket_tree.py:236-280`). A story is in scope only when that file says `v6_type` or `type` is `feature` (`flag_rule.py:348-359`).
+The gate judges a ticket's plan, else its story file (`flag_gate_check.py:334-335`). Any file with a `ticket:` key counts as the plan, a result file included (`ticket_tree.py:236-280`).
 
 Since BMAD v7.3.0 nothing I found writes a build type:
 
@@ -42,7 +42,7 @@ The reviews that ran paid: 3.11's found six high findings, 3.12's a high one in 
 
 ### Other state read
 
-- CAP-6 names `bmad-spec.toml` and `bmad-build.toml`. Neither exists: v7 removed `bmad-spec`, and `1dad7dc5` removed `bmad-build`. The mandates live in `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml`, held by `test_flag_mandate_overrides.py`. Entry 3.10 still says `bmad-build.toml` carries the Builder's (`tickets.toml:124`).
+- The mandates live in `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml`, held by `test_flag_mandate_overrides.py`. Entry 3.10 still says `bmad-agent-dev.toml` carries the Builder's (`tickets.toml:124`).
 - CAP-4: the kit ships the fixture, `flag_states` and a flag tree a Playwright server can start on. The gate's two-state check is presence-based; 34.5 records that the two live flagged specs it passed did so on trees written for another key.
 - CAP-5: the tree holds 110 flags, each with `owner` and `story` metadata.
 - CAP-7: the eight inventory reports exist. They read a commit that is not in this clone (`812dd9ca`), and hundreds of rows read `unresolved`. No test checks them for staleness, by decision.
@@ -56,7 +56,6 @@ Ranked. Each is proposed; none is applied in this run.
 2. **Automated check: a done plan with no review.** Proposed: a detector reds `status: done` beside an empty review log or a result that still says `blocked`.
 3. **Automated check: implementation and review are separate.** `AGENTS.md` behavioural rule 8 says so; three plans here record a self-review as the review. Proposed: the same detector reds a review record that names itself a self-review.
 4. **Automated check: a test that skips for a missing commit.** The 2026-12-20 history reset turned a guard into a skip with no signal. Proposed: the check pins the ruling tree's path list in a tracked file, and a reset runbook lists tests that probe `git cat-file`.
-5. **Automated check: a cover's description names a file that is gone.** A scan of the backticked paths in all guild entries found one that an entry presents as present and that is gone, `_bmad/custom/bmad-build.toml` in this epic.
 
 ## Optional code follow-ups
 

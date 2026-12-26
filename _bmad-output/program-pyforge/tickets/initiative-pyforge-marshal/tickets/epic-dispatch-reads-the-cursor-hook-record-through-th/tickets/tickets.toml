@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 137.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-306"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay"
+ledger_key = "137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay"

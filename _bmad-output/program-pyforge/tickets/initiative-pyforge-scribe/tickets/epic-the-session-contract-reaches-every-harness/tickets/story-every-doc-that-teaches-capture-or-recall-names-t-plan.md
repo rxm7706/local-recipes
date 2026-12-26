@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/tickets/story-scribe-capture-and-recall-run-from-the-session-d-plan.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py
@@ -99,7 +98,7 @@ Type / Effort / Deps: fix / S / — (cross-station, same PR: steward 29.4; marsh
 - Never edit `AGENTS.md`'s `bmad:context` block; its env line rides marshal Story 113.7's `bmad-project-context`
   refresh.
 - Never add a heavy extra (`graphifyy`, `cocoindex`, `psycopg`) to the Guild feature, and never touch `pixi.toml`.
-- Never hand-edit `SPEC.md`, a `.memlog.md` outside `memlog.py append`, or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket, a `.memlog.md` outside `memlog.py append`, or `sprint-status-ledger.yaml`.
 - Never run a bare `spec_surface_check.py --write-baseline`.
 
 ## I/O & Edge-Case Matrix
@@ -131,7 +130,7 @@ Surface: `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membershi
 ## Epic excerpt
 
 **Type:** fix • **Effort:** S • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-28 (FR-17); a fix, no new CAP.
-See `epics.md` § Story 19.4 for the full Given / When / Then / And.
+See `tickets.toml` § Story 19.4 for the full Given / When / Then / And.
 
 ## Verification
 
@@ -319,7 +318,7 @@ Left for the session owner, none of them an AC:
   `scribe_paths` in `.github/workflows/pyforge-station-tests.yml` did not carry it. It does now, so an edit there runs
   `scribe-test`. The test and its assertions are unchanged; the meta-test and `test_guild_env_membership.py` exit 0.
 
-## Criteria from v6 epics.md (Story 19.4)
+## Criteria (Story 19.4)
 
 As a session on any harness whose sandbox installs only the Guild default,
 I want every doc and compiled skill that teaches `scribe capture` or `scribe recall` to name `-e pyforge-guild`, and the SCRIBE-CAP-28 meta-test to read each of them,
@@ -328,13 +327,12 @@ So that no doc sends me to an environment my sandbox never installed, and the ne
 **Type:** fix • **Effort:** S • **Deps:** — (cross-station, same PR: steward Story 29.4 recompiles the scribe and atlas skills from this story's README fixes, so the guard's skill entry reads green only after that recompile; the `AGENTS.md` env line rides marshal Story 113.7's `bmad-project-context` refresh) • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-28 (FR-17); a fix, no new CAP • EGM audit 2026-11-01 (RUL-D6, RUL-C4; cluster RUL-CL3)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py` (`GOVERNANCE_DOCS` gains the how-to and the scribe skill), `src/shared/packages/pyforge-scribe/README.md` (line 22, the SKF compile source: capture on `-e pyforge-guild`), `docs/how-to/one-chain-station-ops.md` (line 76: recall on `-e pyforge-guild`), `src/shared/packages/pyforge-atlas/README.md` (line 28, the SKF compile source of the atlas skill's line 39: run from the repository root), `.claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md` (read by the guard; recompiled by steward Story 29.4, never hand-edited)
-**Spec:** `planning-artifacts/specs/spec-19-4-every-doc-that-teaches-capture-or-recall-names-the-session-env-and-a-guard-holds-it.md`
 **Given** at `03a7aff5d9` `test_guild_env_membership.py` reads only `AGENTS.md`, `CLAUDE.md` and `.cursor/rules/scribe-recall.mdc`, while `src/shared/packages/pyforge-scribe/README.md`:22, the compiled scribe skill (`SKILL.md`:37 and :39) and `docs/how-to/one-chain-station-ops.md`:76 still route `scribe capture` / `scribe recall` to `-e pyforge-scribe`, and the atlas skill's line 39 ("or any directory") contradicts its own line 100 ("from repo root")
 **When** `GOVERNANCE_DOCS` gains `docs/how-to/one-chain-station-ops.md` and `.claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md`, and the guard runs before any doc is fixed
 **Then** `test_governance_docs_no_longer_route_capture_or_recall_to_the_scribe_env` fails naming the how-to and the skill; once the scribe README and the how-to name `-e pyforge-guild` and steward Story 29.4 recompiles the skill from that README, it passes for every entry
 **And** the atlas README says to run from the repository root, so the recompiled atlas skill no longer says "any directory"; lines that need the station env or the heavy extras (`pyforge-scribe-test`, `scribe graph compile`, `scribe index …`) keep `-e pyforge-scribe`; `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` green; co-governor reconcile: a memlog entry on every Spec `spec-surface-check` names (`spec-pyforge-scribe` for the scribe README, `spec-pyforge-doctor` for the how-to, `spec-pyforge-atlas` for the atlas README), then a scoped stamp per Spec, never a bare `--write-baseline`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-17` (FR-17). Restored on the evidence of `archive-v6/epics.md` line 744, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-28 (FR-17); a fix, no new CAP • EGM audit 2026-11-01 (RUL-D6, RUL-C4; cluster RUL-CL3).
+The entry covers `SCRIBE-REQ-17` (FR-17).

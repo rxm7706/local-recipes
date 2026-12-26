@@ -41,7 +41,7 @@ deferred:
 
 **Block If:** Implementation would require a live Keycloak cluster, Token Exchange, or renaming `compliance_face`.
 
-**Never:** Stories 26.2–26.4. Story 18.3 JWT client rework. Wagtail admin group middleware as the portal gate. `import pyforge` / `pyforge.*` under `src/platform/`. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers.
+**Never:** Stories 26.2–26.4. Story 18.3 JWT client rework. Other stations' ledgers.
 
 ## I/O & Edge-Case Matrix
 
@@ -124,7 +124,7 @@ Verification: `platform-ci-test` pytest revoke + chrome + no-pyforge-import — 
 Residual: without `IDP_USERINFO`, login continuity still reads the session claims document.
 Blocking condition: none
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 As a security officer,
 I want an IdP role change to apply without a re-login wait,
@@ -134,8 +134,8 @@ So that access is actually revocable.
 **Given** a user who can open a portal **When** the role is revoked at the IdP **Then** the next request is denied
 **And** local group tables are not the authority
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-12`. Restored on the evidence of `archive-v6/epics.md` line 1930, the archived Story 26.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-12 / canopy:FR-31 • canopy:AD-15
+The entry covers `UNIFY-CAP-12`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-31` (FR-31), which its entry covers. The entry's `covers` carries it since the conversion.

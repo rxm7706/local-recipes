@@ -10,7 +10,6 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a CI job and a test task (spec-feature-flag-governance Q1; roster list)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -51,7 +50,7 @@ Type / Effort / Deps: feature / M / 117.6.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -94,7 +93,7 @@ Summary: built in the Wave 3 PR (2026-10-27). `platform-ci.yml`: the `test` job 
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.12)
+## Criteria (Story 117.12)
 
 As the operator whose shared-surface PRs wait on Platform CI's `test` job,
 I want the platform `test` job to run its pytest-django suite under xdist with ruff, mypy and the policy suite in a parallel job,
@@ -103,13 +102,12 @@ So that Platform CI's wall is one short job, not a 350 s serial one.
 **Type:** feature • **Effort:** M • **Deps:** 117.6 (the image jobs leave the PR path first) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (amended 2026-10-27, later: sharded station jobs, shallow gates, the platform suite under xdist; extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-split, pytest-xdist and the Actions matrix are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership); spec-pyforge-steward STEWRD-CAP-174 (the Platform CI test job's budget)
 **Flag:** none (`flag-exempt: detector-or-gate`: a CI job and a test task; `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/platform-ci.yml` (`test` runs `pytest -n 4 --dist loadgroup`; a new `checks` job runs ruff, `ruff format --check`, mypy, `manage.py check` and the policy suite), `pixi.toml` (`pytest-xdist` in the `platform-ci-test` feature; `scripts/platform-ci-local.sh` mirrors both jobs), `src/platform/pyproject.toml` (`--reuse-db` per xdist worker; `xdist_group` on the tests that share a fixture database), `docs/governance/ci-surfaces.yaml` (the `platform-ci.checks` row), steward `tests/meta/test_platform_ci_*`
-**Spec:** `planning-artifacts/specs/spec-117-12-the-platform-suite-runs-under-xdist-with-its-checks-in-a-parallel-job.md`
 **Given** the `test` job takes 340–350 s: a serial 226 s pytest-django suite, 35 s of policy tests, 26 s of service start-up, 16 s of installs, 13 s of Chromium and 12 s of mypy, in one job on the PR path of every shared-surface PR
 **When** the suite runs under xdist on the runner's four cores with pytest-django's per-worker test databases, and ruff, mypy, the system checks and the policy suite move to a `checks` job that runs beside it
 **Then** `test` finishes in ≤ 150 s and `checks` in ≤ 90 s on a four-core runner with the same collected count and the same verdicts; `platform-ci-local -- --test` mirrors both jobs
 **And** `ci_surface_gates.py --check` and the steward platform-CI meta tests exit 0; the `platform-ci.test` registry row keeps its budget (STEWRD-CAP-174) and the new row is declared
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8026, the archived Story 117.12's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (amended 2026-10-27, later: sharded station jobs, shallow gates, the platform suite under xdist; exten
+The entry covers `STEWRD-REQ-48` (FR-49).

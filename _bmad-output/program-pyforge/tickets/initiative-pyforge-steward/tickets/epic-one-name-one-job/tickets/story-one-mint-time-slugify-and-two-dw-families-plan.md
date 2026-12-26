@@ -14,7 +14,7 @@ deferred:
       slugify deriving a new story's heading, ledger key, and spec filename)
       have no caller yet: `scripts/deferred_work_promote.py` only imports the
       story-scoped `mint_id_for_entry`, and no script mints a new story's three
-      spellings today (that still happens by hand, mirroring `epics.md`'s own
+      spellings today (that still happens by hand, mirroring `tickets.toml`'s own
       established numbering convention per `AGENTS.md` § *Spec → Story before
       code*). This story's own scope is the derivation functions themselves
       (I/O matrix: "new story mint" / "existing DW- id"), not their wiring.
@@ -24,7 +24,7 @@ deferred:
       nothing. Closure: wire `mint_sweep_id` into a future sweep-promotion
       entrypoint (natural home: `scripts/deferred_work_promote.py`, alongside
       `mint_id_for_entry`) and `mint_story_identity` into whichever script
-      first automates `bmad-create-epics-and-stories`' hand-mirrored numbering
+      first automates `bmad-agent-po`' hand-mirrored numbering
       convention — both outside this story's surface.
     location: >-
       src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
@@ -66,7 +66,6 @@ baseline_revision: '685667273e3f5d680464de653d4bcdc26c01bcea'
 Parent Spec capability: `spec-vocabulary-one-name-one-job CAP-6`.
 Surface: scripts/deferred_work_promote.py.
 Ledger key: `59-5-one-mint-time-slugify-and-two-dw-families`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-59-5-one-mint-time-slugify-and-two-dw-families.md`.
 
 ## Verification
 
@@ -92,7 +91,7 @@ reconciled via their own `.memlog.md`, 2026-09-25). `pixi run -e pyforge-guild
 lint-types`: clean. The 1338 existing `DW-` ids and 53 divergent story slugs
 are untouched; no Epic 44 `blocked` key moved.
 
-## Criteria from v6 epics.md (Story 59.5)
+## Criteria (Story 59.5)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-136
 **Surface:** `scripts/deferred_work_promote.py`

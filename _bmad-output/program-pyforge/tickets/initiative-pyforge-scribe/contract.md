@@ -1,6 +1,6 @@
 # Public contract — Scribe
 
-Companion to `SPEC.md` (SCRIBE-CAP-4, amended 2026-11-10; FR-54; AD-7, the CLI is the sole public contract). It records
+Companion to the initiative ticket (SCRIBE-CAP-4, amended 2026-11-10; FR-54; AD-7, the CLI is the sole public contract). It records
 everything scribe serves to a caller: every CLI verb path and flag, the MCP tools, the feature-flag key, every
 environment variable and every exit code. A second root that rebuilds scribe from its Spec rebuilds this surface.
 

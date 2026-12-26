@@ -135,7 +135,7 @@ Status: `done`.
 - The mid-run gate-mode-change decision-entry recording remains fully unbuilt (see the `deferred-work.md` entry) -- Epic 3's `core/journal` is a hard prerequisite, and no story before it can close this AC clause.
 - `marshal gate evaluate --run <id>` still reports the whole run-scoped question as unavailable (`MRS-GATE-005`, pre-existing from Story 2.1) rather than answering it from a journal fold -- unchanged by this story, tracked against Story 3.2.
 
-## Criteria from v6 epics.md (Story 2.5)
+## Criteria (Story 2.5)
 
 As the operator,
 I want the run's approval policy to be selectable and labelled with what autonomy level it represents,
@@ -154,6 +154,6 @@ So that the gate configuration is itself the autonomy declaration.
 **And** changing gate mode is recorded as a decision entry with a timestamp and provenance, never applied silently
 **And** the effective mode is read through the journal fold, not from policy directly (AD-26)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-47` (FR-24). Restored: `MARSHL-REQ-47` from `archive-v6/epics.md` line 566 (Story 2.5's `**FR/AD:**` line: `FR-24`).
+The entry covers `MARSHL-REQ-47` (FR-24).

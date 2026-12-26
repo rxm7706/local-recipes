@@ -23,7 +23,7 @@ because the concern is the PRD's traceability, not any capability epic.
 **HARD boundaries:**
 - Only the 71 approved arrows change; no FR title, body or number moves.
 - FR-144..FR-147 keep their arrows until the operator decides their source capability.
-- No `SPEC.md` change and no detector rule change.
+- No initiative ticket change and no detector rule change.
 
 ## Outcome
 
@@ -35,4 +35,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's FR 
 
 ## Notes
 
-- Converted from v6 `## Epic 105` (ledger key `epic-105`: done).

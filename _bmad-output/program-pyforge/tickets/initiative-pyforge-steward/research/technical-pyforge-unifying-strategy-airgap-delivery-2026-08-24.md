@@ -47,7 +47,7 @@ So images are in scope, and third-party images are already consumed under it: `p
 `.github/workflows/platform-ci.yml`'s `air-gap-parity` job pre-pulls postgres and redis, `kind
 load`s the platform image, blocks egress with iptables, and installs from mirror-only channels.
 
-**Consequence for this chain's constraint.** `SPEC.md`'s *"every dependency resolves from
+**Consequence for this chain's constraint.** the initiative ticket's *"every dependency resolves from
 conda-forge"* is written without a carve-out, but CAP-6 already admits images that are not conda
 packages. The constraint governs the **Python/pixi dependency graph**, not every artifact in the
 namespace. That needed saying in prose rather than being left implicit.
@@ -107,7 +107,7 @@ B's only advantage was avoiding feedstock work, and the 5.x driver change remove
 - **The `air-gap-parity` CI job does not preload `platform-dbgpt-sidecar`**, though the chart defines
   it. Pre-existing, adjacent, not this chain's to fix — but it means CAP-6's gate is narrower than
   its success criterion reads.
-- **Story 12.3's spec file is absent** from `planning-artifacts/specs/` although epics and
+- **Story 12.3's spec file is absent** from `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` although epics and
   `scripts/build-pixi-mirror.py` both cite `spec-12-3-air-gap-parity-is-a-failing-check`. Likely
   lost to the Tier-3 worktree-teardown failure mode CLAUDE.md documents; worth a recovery pass, and
   out of scope here.

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 77.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "77-1-the-console-lists-tier-2-specs-and-the-archived-dreams"
+ledger_key = "77-1-the-console-lists-tier-2-specs-and-the-archived-dreams"

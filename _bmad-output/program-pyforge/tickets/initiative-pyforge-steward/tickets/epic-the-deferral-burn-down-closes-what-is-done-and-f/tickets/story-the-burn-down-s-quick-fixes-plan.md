@@ -8,7 +8,7 @@ difficulty: 'medium'
 story: 154-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-steward
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - src/platform/
   - src/platform/platformapp/front_door/
   - src/shared/packages/pyforge-scribe/tests/unit/
@@ -16,8 +16,8 @@ surface:
   - src/shared/packages/pyforge-steward/tests/unit/
   - .gitattributes
   - .github/workflows/
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - docs/explanation/
   - src/platform/deploy/charts/platform/templates/
   - docs/how-to/
@@ -45,7 +45,7 @@ surface:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/
   - src/shared/packages/pyforge-steward/tests/
   - src/shared/packages/pyforge-steward/tests/meta/
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-154-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -75,7 +75,7 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -102,7 +102,7 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the OpenShift bring-up names MCP_PROXY_TIMEOUT_SECONDS. The rest stay open.
 - 2026-11-29: a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch. The rest stay open.
 - 2026-11-29: a module skills roster that is not a list of strings, or a config that is not TOML, raises RuntimeError. The rest stay open.
-- 2026-11-29: age encrypt and decrypt are bounded, a line can yield one finding per match, the adoption table keeps an escaped pipe, skill globs use fnmatch, and a stale routing carve-out fails. The workspace example stays open: a new tracked path needs a spec surface, and SPEC.md is not hand-edited. The rest stay open.
+- 2026-11-29: age encrypt and decrypt are bounded, a line can yield one finding per match, the adoption table keeps an escaped pipe, skill globs use fnmatch, and a stale routing carve-out fails. The workspace example stays open: a new tracked path needs a spec surface, and the initiative ticket is not hand-edited. The rest stay open.
 - 2026-11-29: the sync reconcile tests cover N-round conflicts, an alternating identifier, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. The rest stay open.
 - 2026-11-29: the root Containerfile's secrets scan, cli-smoke, and volume line stay uncommented, the cli names are the container stations, and every runtime copy sits under a scan root. The rest stay open.
 - 2026-11-29: a conda installer that exceeds 600s raises RuntimeError, the rate limiter names its lost update, and the scribe changesets stay in number order. A fold line count stays off FoldResult: nothing reads one. The rest stay open.
@@ -121,7 +121,7 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: final state after an independent audit of the branch. DW-steward-87-5-2 is reopened: a function-scoped `mcp_client` fixture sets the app's lifespan up once per test, which is the double setup the row says hangs, and it hung the local platform suite; `src/platform/tests/test_mcp_host_sidecar.py` is module scoped again, and `scripts/platform-ci-local.sh` and `src/platform/tests/test_helm_gate.py` lose the debugging edits made while chasing that hang (the twin runs `-n 4 --dist loadgroup` as Platform CI does). DW-FU-13-1's flock sentinels are now gitignored, so `workspace start` leaves the checkout clean. DW-FU-42-3-16's `--once` mode re-raises a broker outage instead of exiting 0, and the back-off has its tests.
 - 2026-11-29: the first full platform run after the hang was fixed found two of this story's fixes had broken platform tests that never ran while the suite hung: DW-FU-41-4-9 (a CA bundle must load) left `test_broker_tls_verified.py`'s one-line stand-in bundles unloadable, so they now hold one real CA certificate from certifi; DW-FU-42-1-6 (a 401 is a JSON-RPC error with a bearer challenge) left `test_mcp_host_sidecar.py` asserting the old body, so it now asserts the header and the envelope. The oracle map names the new sentinel test under STEWRD-CAP-104..STEWRD-CAP-108.
 
-## Criteria from v6 epics.md (Story 154.2)
+## Criteria (Story 154.2)
 
 As an operator clearing steward's small deferred rows,
 I want each quick fix made and proved by a test,
@@ -130,7 +130,6 @@ So that the row can close without a new capability.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `src/platform/`, `src/platform/platformapp/front_door/`, `src/shared/packages/pyforge-scribe/tests/unit/`, `src/shared/packages/pyforge-steward/src/pyforge/steward/`, `src/shared/packages/pyforge-steward/tests/unit/`, `.gitattributes`, `.github/workflows/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/`, `docs/explanation/`, `src/platform/deploy/charts/platform/templates/`, `docs/how-to/`, `src/platform/deploy/charts/platform/`, `evals/review-catches-planted-defect/`, `pixi.toml`, `scripts/`, `tests/scripts/`, `src/platform/compose/`, `src/platform/config/`, `src/platform/tests/`, `src/platform/config/observability/`, `src/platform/config/settings/`, `src/platform/db/`, `src/platform/tests/policy/`, `src/platform/langflow_integration/`, `src/shared/packages/django-pyforge/src/django_pyforge/assertion/`, `src/shared/packages/django-pyforge/src/django_pyforge/management/commands/`, `src/shared/packages/django-pyforge/src/django_pyforge/`, `src/shared/packages/pyforge-atlas/tests/unit/`, `src/shared/packages/pyforge-core/tests/unit/`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/`, `src/shared/packages/pyforge-scribe/`, `src/shared/packages/pyforge-steward/`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/`, `src/shared/packages/pyforge-steward/tests/`, `src/shared/packages/pyforge-steward/tests/meta/`
-**Spec:** `planning-artifacts/specs/spec-154-2-the-burn-down-s-quick-fixes.md`
 **Given** the triage lists 117 steward quick fixes, sorted with the worst first, each still to be re-read against the tree
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `steward`'s package suite, live-tree suite and `lint-types` exit 0

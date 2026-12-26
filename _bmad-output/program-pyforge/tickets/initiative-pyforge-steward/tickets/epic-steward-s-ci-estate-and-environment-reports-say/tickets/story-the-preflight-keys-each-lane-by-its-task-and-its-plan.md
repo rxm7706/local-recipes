@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-every-preflight-run-journals-each-lane-s-wall-ti-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-the-preflight-runs-the-lanes-ci-would-run-for-th-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-stopped-lane-is-journaled-cancelled-and-the-la-plan.md
@@ -117,7 +116,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.6, 71.7, 71.8, 71.10, 99.5): the lane
   list read from `pixi.toml`, the lanes CI's rules select, concurrent lanes that share no mutable state, a journal of
   every lane's wall time and exit code, and the budget check that reads it. This story makes each of those hold for
-  two lanes of one task. It mints no CAP and changes no `SPEC.md`.
+  two lanes of one task. It mints no CAP and changes no initiative ticket.
 - **Governance.** The four modules are on `spec-pyforge-steward`'s and `spec-pyforge-core`'s surfaces; the tests on
   `spec-pyforge-steward`'s (`scripts/.spec-surface-baseline.json`).
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
@@ -209,7 +208,7 @@ injected lane runners or `subprocess_argv_for_lane` scripts. None runs pixi.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-159 (the preflight: lane list, selection, concurrent runner,
-  journal, budget). No CAP is minted, and no `SPEC.md` text changes.
+  journal, budget). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   preflight lane identity addition.
 - Epic: Epic 103. Epics 71, 88, 90 and 98, which shipped STEWRD-CAP-159 and its fixes, are `done`.
@@ -318,7 +317,7 @@ its resolution; the fixes land on the same branch.
 - 2026-10-14 (review): PASS with one should-fix and five nits; four resolved on the branch, nit 5 tracked separately
   (§ Review). No AC changed.
 
-## Criteria from v6 epics.md (Story 103.5)
+## Criteria (Story 103.5)
 
 As the operator whose push waits on `pr-preflight`,
 I want the runner to know each lane by its task and its environment wherever it selects, runs, journals, logs and budgets lanes,
@@ -327,7 +326,6 @@ So that two lanes of one task in two environments both run, each is journaled wi
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (Stories 71.1, 71.2, 71.3, 71.6, 71.7, 71.10, 99.5); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups; the preflight lane identity addition) • operator direction 2026-10-14 "be autonomous, keep merging ... complete as much as you can autonomously" and "pre-existing findings are fixed now"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`_RunCoordinator` about :272-:331, `_run_lane_in_pool` about :620-:703, `run_preflight` about :706-:1075), `preflight_ci.py` (`_closure` about :322, `_step_matches` about :455), `preflight_budget.py` (`_selection_selected_lanes` about :101, `_lane_timings` about :121), `preflight_xdist.py` (`lane_xdist_worker_map` about :46), and their unit tests under `src/shared/packages/pyforge-steward/tests/unit/` (`test_preflight_selection.py`, `test_preflight_concurrency.py`, `test_preflight_scratch.py`, `test_preflight_suite_reduction.py`, `test_preflight_workers.py`, a new `test_preflight_lane_identity.py`)
-**Spec:** `planning-artifacts/specs/spec-103-5-the-preflight-keys-each-lane-by-its-task-and-its-environment.md`
 **Given** `22e5c19c28`. `list_preflight_lanes` lists one lane per `(task, environment)`, but `run_preflight` keeps each result in `results_by_task` (:891) and builds the ordered results and the journal from it (:990, :1017); it names each lane's scratch directory and log after the task (:661-:662, :1026, :1036), and keys the terminated marks, the red lanes, the stop trigger, the suite-reduction runtime journal, the xdist shares and the paused-lane filter by the task. The budget check's selected-lane set holds names only. With atlas 31.1's lane list, `test_run_preflight_runs_selected_lanes_in_order_and_journals_the_selection` fails `assert 20 == (37 - 16)`, and a green lane and a red lane of one task are journaled as the red lane twice, with one shared log
 **When** `pr-preflight-lanes` names one task in two environments
 **Then** each lane keeps its own selection verdict, both lanes run, each in its own scratch directory and log named `<task>@<environment>`, and each is journaled with its environment, status, exit code and seconds; a lane that stops or blocks another is journaled with its environment too (`cancelled_by_environment`, `blocked_by_environment`, both optional); a CI pause on one lane never drops the other; the budget check counts and names lanes by `(task, environment)`, and the xdist share map is keyed by lane; a `pixi run` step still matches a lane by its task, since a bare lane's environment is the one `pr-preflight` is invoked from (amended in implementation, 2026-10-14)

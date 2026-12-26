@@ -30,4 +30,3 @@ Minted 2026-09-27 (night) from the marshal Dream's entry of the same name (`spec
 
 ## Notes
 
-- Converted from v6 `## Epic 63` (ledger key `epic-63`: done).

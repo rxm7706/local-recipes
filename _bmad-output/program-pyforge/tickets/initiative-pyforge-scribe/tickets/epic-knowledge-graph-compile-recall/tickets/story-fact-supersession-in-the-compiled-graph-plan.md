@@ -149,7 +149,7 @@ Dispatched with the diff file path only, no shared context.
 - frontmatter `status` `in-review` → `done` (ledger row `2-3-fact-supersession-in-the-compiled-graph: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.3)
+## Criteria (Story 2.3)
 
 As a developer or agent querying the graph later,
 I want a decision that supersedes a prior one to invalidate — not delete — the prior record,
@@ -163,6 +163,6 @@ So that historical accuracy survives and nothing is silently lost when a decisio
 
 **And** a query against the graph for the superseded record still resolves it (traceable), distinguishing it from the current/active record.
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-10` (FR-10). The entry's `covers` in the ticket tree names it; the v7 trace reads the plan for each id its ticket covers.

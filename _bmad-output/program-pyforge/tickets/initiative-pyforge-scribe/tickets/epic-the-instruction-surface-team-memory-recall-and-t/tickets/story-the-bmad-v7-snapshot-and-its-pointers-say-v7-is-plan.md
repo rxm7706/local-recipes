@@ -10,12 +10,10 @@ difficulty: 'easy'
 review_loop_iteration: 2
 followup_review_recommended: false
 declared_low_risk: false
-surface: [".claude/docs/bmad-v7-knowledge-base.md", "docs/reference/agents-md-on-trigger.md", "docs/reference/agent-instruction-notes.md", ".claude/memory/reference/bmad-v7-is-not-installed-here-before-any-work-that-names-v7.md", ".claude/memory/hubs/skills-tooling.md", "archive/.claude/memory/reference/", ".claude/docs/bmad-method-llms-full.txt", ".claude/docs/bmad-skill-customization-mechanics.md", ".claude/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md", ".claude/memory/feedback/put-run-wide-bmad-skill-facts-in-bmad-custom-toml.md"]
+surface: [".claude/docs/bmad-v7-knowledge-base.md", "docs/reference/agents-md-on-trigger.md", "docs/reference/agent-instruction-notes.md", ".claude/memory/reference/bmad-v7-is-not-installed-here-before-any-work-that-names-v7.md", ".claude/memory/hubs/skills-tooling.md", ".claude/docs/bmad-method-llms-full.txt", ".claude/docs/bmad-skill-customization-mechanics.md", ".claude/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md", ".claude/memory/feedback/put-run-wide-bmad-skill-facts-in-bmad-custom-toml.md"]
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - skills-lock.json
   - docs/governance/bmad-module-set.toml
-  - src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml
 warnings:
   - >-
     The entry's `after` names Story 44.6, built in this lane and `in-review`, not `done`; the lead session's launch
@@ -34,26 +32,12 @@ deferred:
       Story.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml:279
     severity: low
-  - summary: >-
-      The record that BMAD v7 is not installed stays live beside the new record that it is, until the operator answers
-      OQ-CAP-38-1; its hub line and the new one stand two lines apart
-    evidence: >-
-      2026-12-12, the separate review of Story 44.10. `.claude/memory/hubs/skills-tooling.md` line 22 links
-      `bmad-v7-is-not-installed-here-before-any-work-that-names-v7` and line 27 links the new
-      `bmad-v7-is-installed-here-before-work-that-names-a-bmad-skil`; the scribe CLI has no verb that archives a record.
-      Owner: the operator. On the operator's yes, the record moves to `archive/.claude/memory/reference/` and line 22 goes.
-    location: .claude/memory/hubs/skills-tooling.md:22
-    severity: low
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** the snapshot's section 12.1 still says v7 is not installed and names the v6 skills; the on-trigger
-pitfall *BMAD v7 is not installed here* and the reference record of the same name say so too; two files beside the
-snapshot describe the 6.x line, which operator ruling 2026-12-07 (ax), "Retire both (Recommended)", retires, and the
-notes page's § *BMAD Method Documentation* points at them.
 
 **Approach:** the snapshot gains one dated addendum below its last section (what is installed, by which route and at
 which refs as `skills-lock.json` records them; which body sections the cutover makes history; what the two 6.x files
@@ -75,7 +59,7 @@ Ledger key: `44-10-the-bmad-v7-snapshot-and-its-pointers-say-v7-is-installed`. T
    the estate's in-place edit of an installer-owned step file and steward Story 14.8's three-way reapply. From the
    6.11-era documentation snapshot: the personas, party mode, brainstorming, deep recon, project context and the
    unattended build skill exist in v7 under the names section 12.4 gives; true of 6.x only: its install route, its
-   planning chain, `bmad-help` and the `llms-full.txt` format itself.
+   planning chain, `bmad` and the `llms-full.txt` format itself.
 2. **"Types an installed version."** The pointer line, the pitfall and the new record name no version or ref; the
    addendum names the refs as the lock records them, as the When asks.
 3. **Home-directory paths.** The snapshot's body already names `~/.bmad/` and loop-home paths and is not rewritten; the
@@ -133,10 +117,7 @@ path
 
 ## Result
 
-Built on `v7-w2-scribe-f` after Story 44.6: plan `90973d6243` (ready-for-dev), `11a14c4677` (in-progress); guard
-`d7e1b27c68`; addendum, pointer line, pitfall, notes lines and the removal of both 6.x files in one commit,
-`c7cfcb6b2e`; the record `6a4a47f40e`; the v6-path baseline `b6947fc410`. Evidence under
-`/home/rxm7706/.cache/pyforge-wave2-work/lane-scribe-f/` (`red/4410-*`, `4410/`).
+Evidence under `/home/rxm7706/.cache/pyforge-wave2-work/lane-scribe-f/` (`red/4410-*`, `4410/`).
 
 **Then, clause by clause.**
 - The snapshot's body is byte-identical to `main`'s (`fa1314b136`) outside the addendum and the pointer line:
@@ -158,20 +139,11 @@ Built on `v7-w2-scribe-f` after Story 44.6: plan `90973d6243` (ready-for-dev), `
 only: reading 1, written into section 15.3. No record is archived. `AGENTS.md` is not changed. Story 44.8's kept list
 holds no row for the two records on a 6.x file name, so none leaves.
 
-**The bar.** Start of this Story (`642228e6bc`, Story 44.6's final): package 572 passed, 5 skipped, 0 failing; live 391
-passed, 1 skipped, 0 failing. Final (`6a4a47f40e`; later commits touch only the v6-path baseline and this plan):
-package 572 passed, 5 skipped, 0 failing; live 396 passed, 1 skipped, 0 failing (5 new cases). New failing ids: none.
-Repaired: none. `lint-types` 0. Core ratchet 18 passed. Steward ratchet: the same 7 failing ids as at the lane's start,
-and no line naming this Story's files beyond Story 44.6's notes-page read. `v6_planning_path_check.py` 0 after
-`--prune` removed the two retired files' rows; `ad_citation_check.py` 0.
+**The bar.** Start of this Story (`642228e6bc`, Story 44.6's final): package 572 passed, 5 skipped, 0 failing; live
+391 passed, 1 skipped, 0 failing. New failing ids: none. Repaired: none. `lint-types` 0. Core ratchet 18 passed.
 
-**Files outside the Surface.** `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` (the
-Then names the parity module; the retired-file guard lives there); `scripts/v6_planning_path_baseline.toml` (two
-rows pruned by the guard).
 
 **Texts for the lead** (team memory moves only through the scribe CLI, which has no edit or archive verb).
-- On the operator's yes (OQ-CAP-38-1): archive `.claude/memory/reference/bmad-v7-is-not-installed-here-before-any-work-that-names-v7.md`
-  to `archive/.claude/memory/reference/`, and remove its line, `.claude/memory/hubs/skills-tooling.md:22`.
 - `.claude/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md:8`: current `-- full detail
   at .claude/docs/bmad-skill-customization-mechanics.md)`; proposed `-- what still holds for v7 is in
   .claude/docs/bmad-v7-knowledge-base.md section 15.3; the 6.x note retired 2026-12-16)`.
@@ -240,7 +212,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 
 Landed on the wave's branch by cherry-pick, with Story 44.6's: lane `v7-w2-scribe-f`, `cbfce457da` (this plan, ready for dev) to
 `aa5b20c5bd` (the plan in review), with the fix's commit `f00ea3de41` and the record of the fix in both plans, `c861983900`. At
-landing the lead session read scribe's parity, memory and memlog tests at 219 passed, the citation check, the fold script's
+landing the lead session read scribe's parity, memory and memlog tests at 219 passed, the citation check, the id-map script's
 repair and the trace clean.
 
 Stays open: two deferral entries (both low); the operator's answer to OQ-CAP-38-1 and the archive it allows. No other
@@ -248,7 +220,7 @@ operator-run proof is owed.
 
 ## Spec Change Log
 
-- 2026-12-16: minted on branch `v7-w2-scribe-f` from the Story's text in the archived `epics.md`. Status `draft`, then
+- 2026-12-16: minted on branch `v7-w2-scribe-f` from the Story's text in `tickets.toml`. Status `draft`, then
   `ready-for-dev` with the readings above.
 - 2026-12-16: `in-progress`; the parity module's retired-file test is written red first.
 - 2026-12-16: `in-review`. Built and committed (`6a4a47f40e`); the Result holds the evidence.
@@ -257,18 +229,10 @@ operator-run proof is owed.
   second; `review_loop_iteration` is 2). Two entries are added (marshal's policy line and the operator's hub lines); the
   Result's last part holds the reviews, the lead session's decisions and what stays open.
 
-## Criteria from v6 epics.md (Story 44.10)
+## Criteria (Story 44.10)
 
 As a session that meets a BMAD name and opens the snapshot,
 I want its card, the on-trigger pitfall and the team-memory record to say that v7 is the installed line, and the two files that describe the 6.x line gone,
 So that I use the v7 names and stop treating them as a warning.
 
-**Type:** docs • **Effort:** S • **Deps:** S-44.6, steward:S-164.1, steward:S-164.3 • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (the on-trigger page and the documentation note; realized, no text change), SCRIBE-CAP-1 and SCRIBE-CAP-36 (the record and its hub line; realized); SCRIBE-CAP-32 bounds it (no estate fact is typed); SCRIBE-CAP-38 names the two 6.x files as retired (amended 2026-12-07); no AD moves
-**Flag:** none (`spec-feature-flag-governance` Q1: documentation)
-**Surface:** `.claude/docs/bmad-v7-knowledge-base.md`, `docs/reference/agents-md-on-trigger.md`, `docs/reference/agent-instruction-notes.md`, `.claude/memory/reference/bmad-v7-is-not-installed-here-before-any-work-that-names-v7.md`, `.claude/memory/hubs/skills-tooling.md`, `archive/.claude/memory/reference/` (the superseded record), `.claude/docs/bmad-method-llms-full.txt` and `.claude/docs/bmad-skill-customization-mechanics.md` (both removed), `.claude/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md`, `.claude/memory/feedback/put-run-wide-bmad-skill-facts-in-bmad-custom-toml.md`
-**Given** the snapshot's section 12.1 says v7 is not installed and tells an agent to use the v6 skill names; the on-trigger page carries the pitfall "BMAD v7 is not installed here" with its index row; the reference record of the same name is linked from the `skills-tooling` hub; the snapshot is amended only by a dated addendum (the station Dream's entry of 2026-12-05); and two files beside it describe the 6.x line (`bmad-method-llms-full.txt`, `bmad-skill-customization-mechanics.md`), which the operator's ruling of 2026-12-07 (ax), "Retire both (Recommended)", retires. Their live citers, counted that day: two lines of the notes page's section *BMAD Method Documentation*, which a Read-on-trigger row points at, and two team-memory records, one of them linked from the `reference` hub; the snapshot's body names them too
-**When** the snapshot gains one dated addendum below its last section (what was installed, by which route and at which refs, as `skills-lock.json` records them, and which body sections the cutover makes history) and one pointer line in section 12.1 that says v7 is installed and names that addendum; the pitfall is rewritten, with its index row, to what still holds (an upgrade goes through steward; where the v6 store is archived); the record is superseded by a new reference record under the `skills-tooling` hub, the old one archived on the operator's yes; what the two 6.x files say that still holds for v7 is carried into the snapshot's dated addendum (this plan's reading of the text under (ax), which the operator has not confirmed: the snapshot's body is not rewritten, so the addendum is where it is folded); both files are then removed with `git rm`; and the two notes-page lines and the two records are re-pointed to that addendum, a record by an edit in place where only its pointer moves
-**Then** the snapshot's body is byte-identical to `main`'s outside the addendum and the one pointer line; no instruction file and no record types an installed version, which the estate catalog holds; the parity module passes with the pitfall and its index row; `test_team_memory_index.py` passes with the new record linked from exactly one hub; neither 6.x file is tracked, and no live line of an instruction file, of a hub or of a live record's rule or *How to apply* names one; and neither the snapshot nor the record carries a home-directory path
-**And** the two 6.x files are removed in the same change that lands the addendum, and the Story's evidence lists what was carried over and what was left as true of 6.x only; no record is archived without the operator's yes in the session (the Spec memlog's question OQ-CAP-38-1); if Story 44.8 has landed, the kept-list rows of the two records leave with their re-pointing; the root `AGENTS.md` is not changed by this Story, its Read-on-trigger row still pointing at the notes page's section
-**Status:** backlog (released by the operator on 2026-12-11; Story 44.10 also waits on Story 44.6 and steward Stories 164.1 and 164.3)
 

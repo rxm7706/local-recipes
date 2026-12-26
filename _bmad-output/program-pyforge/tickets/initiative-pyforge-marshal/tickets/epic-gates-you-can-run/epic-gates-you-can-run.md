@@ -26,6 +26,5 @@ Goal: the gate stops being a configuration line inside somebody else's orchestra
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).
 - Retrospective: epic-gates-you-can-run-retrospective.md
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 1, 3 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named; Story 2.7's wait on Story 4.1 stays as a note on its entry by ruling (dr).

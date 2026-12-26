@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -44,7 +43,7 @@ Type / Effort / Deps: fix / M / —.
 
 **Always:** Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. Run the touched `tests/scripts/` suites (`test_scribe_graph_freshness_check.py`, the governance-currency tests) beside the station suite. Reconcile every Spec `spec-surface` names for a governed path (a memlog entry naming the path, then a scoped stamp; AGENTS.md pre-PR item 5).
 
-**Never:** Never close DW-FU-19-1-3 or DW-8-1-2 (they need the operator: a seat per harness, and four nights of the installed timer), DW-FU-19-2 or DW-FU-19-1-2 (new capability, which enters through the station Dream and `bmad-spec`), or DW-SCRIBE-2026-09-09-ADR-INTEROP (a question whose own `close_when` needs an operator ruling). Never change the transcript citation format for today's flat directory. Never close a row without its landed fix and a cited `verified:` line. Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** Never close DW-FU-19-1-3 or DW-8-1-2 (they need the operator: a seat per harness, and four nights of the installed timer), DW-FU-19-2 or DW-FU-19-1-2 (new capability, which enters through the station Dream and `bmad-agent-po`), or DW-SCRIBE-2026-09-09-ADR-INTEROP (a question whose own `close_when` needs an operator ruling). Never change the transcript citation format for today's flat directory. Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 </intent-contract>
 
@@ -61,7 +60,7 @@ Type / Effort / Deps: fix / M / —.
 - `DW-FU-19-1-3` (medium) — operator-bound: one live session per harness (Gemini CLI, Cursor, Copilot cloud agent / CLI / VS Code chat, Devin) needs a seat; only `cursor-agent` is installed on this host.
 - `DW-8-1-2` (low (unverified)) — operator-bound: four consecutive scheduled firings of the installed nightly timer need real elapsed time on the operator's machine; the timer is not installed on this host.
 - `DW-FU-19-2` (low) — new capability, not a defect: recall over the station MCP (the generic stub face in `src/platform/mcp_host/app.py` has no recall tool) is Dream item (7)'s second half and needs a CAP.
-- `DW-FU-19-1-2` (low) — new capability, not a defect: shrinking `AGENTS.md` (493 lines on 2026-10-03; `CLAUDE.md` is already 66) is Dream item (4)'s unfinished half, a `bmad-spec` pass.
+- `DW-FU-19-1-2` (low) — new capability, not a defect: shrinking `AGENTS.md` (493 lines on 2026-10-03; `CLAUDE.md` is already 66) is Dream item (4)'s unfinished half, a `bmad-agent-po` pass.
 - `DW-SCRIBE-2026-09-09-ADR-INTEROP` (low) — a question, not a defect: its own `close_when` closes it as a Non-goal unless a second consumer repo keeps `docs/adr/` records, which is an operator ruling.
 
 ## Binding
@@ -159,7 +158,7 @@ Review: landing-review closure pass — 0 patch findings; prior send-back items 
 
 Follow-up review recommendation: false
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 As a session that asks team memory what was decided,
 I want scribe's open medium and low deferred-work rows fixed where they live,
@@ -171,5 +170,4 @@ So that recall answers with the current statement and the deferral burn-down clo
 **When** each of the five is fixed where its behaviour lives
 **Then** recall breaks an overlap tie by recency, transcript node ids no longer collide across subdirectories, the timer and the freshness period cannot drift apart silently, `governance-currency` reads the per-tool pointer files, and the Epic 3 surface is reconciled
 **And** each of the five rows is closed with a `resolution:` naming this story and a `verified:` line citing the `path:line` it fixed; the five operator-bound or capability rows stay open; `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` green
-**Spec:** `planning-artifacts/specs/spec-26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close.md`
 **Status:** done

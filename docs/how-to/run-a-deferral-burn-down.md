@@ -9,14 +9,14 @@ sources:
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to run a deferral burn-down
 
-A deferral burn-down closes rows of the tracked deferred-work ledgers, `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/deferred-work-ledger.md` (beside each initiative's ticket since the move to BMAD v7), station by station. Each closed row needs proof that its fix is real, that its fix still stands at the end of the branch, and that the run's checks were not skipped. This page gives the run shape (operator ruling D14 of 2026-11-29) and the commands that check each part. It works the same in every harness: the checks are commands and CI steps, not instructions an agent has to remember.
+A deferral burn-down closes rows of the tracked deferred-work ledgers, `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/deferred-work-ledger.md` (beside each initiative's ticket), station by station. Each closed row needs proof that its fix is real, that its fix still stands at the end of the branch, and that the run's checks were not skipped. This page gives the run shape (operator ruling D14 of 2026-11-29) and the commands that check each part. It works the same in every harness: the checks are commands and CI steps, not instructions an agent has to remember.
 
-The rules this page points to live in `AGENTS.md`: the Dream-first workflow (a burn-down of station rows still enters as a Dream entry, a requirement line on the station's initiative ticket and a numbered Story), the behavioural guidelines, and the pre-PR checklist. This page does not restate them. While `AGENTS.md` § Policy carries the dated line that freezes planning on `main`, that line says where such a Story is minted.
+The rules this page points to live in `AGENTS.md`: the Dream-first workflow (a burn-down of station rows still enters as a Dream entry, a requirement line on the station's initiative ticket and a numbered Story), the behavioural guidelines, and the pre-PR checklist. This page does not restate them.
 
 ## When to use this
 

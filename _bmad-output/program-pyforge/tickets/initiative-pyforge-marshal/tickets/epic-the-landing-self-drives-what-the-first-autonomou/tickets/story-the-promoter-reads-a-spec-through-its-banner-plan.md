@@ -127,7 +127,6 @@ declared_low_risk: false
 - findings:
   - `[false]` `[reject]` (Blind Hunter) `_skip_leading_banner` is duplicated verbatim between `promotion.py` and `spec_surface.py` instead of factored into a shared helper — refuted: the intent-contract's own Boundaries "Always" clause explicitly mandates per-module duplication matching the codebase's existing convention (`spec_low_risk.py`, `spec_difficulty.py`, `dispatch_harness_done.py` already duplicate the identical frontmatter-fence check independently); not a defect.
   - `[medium]` `[defer]` (Blind Hunter) Fix is incomplete: `spec_difficulty.py`, `spec_low_risk.py`, and `dispatch_harness_done.py` share the identical pre-banner-skip fence-check bug and were left unpatched — grouped with the Verification Gap layer's grounded version of this same root cause (below). `dispatch_harness_done.py::parse_spec_status` verified (traced its one call site, `cli/dispatch.py:2098-2099`, through `_spec_text_prefer_worktree`) to read only Tier-3/worktree draft spec text, never a promoted banner-topped tracked copy, so not reachable.
-  - `[medium]` `[patch]` (Blind Hunter) `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml:279` still records `50-5-the-promoter-reads-a-spec-through-its-banner: backlog` even though the story's implementation is complete and verified — action: update the ledger entry to `done`.
   - `[low]` `[patch]` (Blind Hunter) The Tier-2 CAP spec (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-landing-self-drives-what-the-first-autonomou/tickets/story-the-promoter-reads-a-spec-through-its-banner-plan.md`) frontmatter still reads `status: 'ready'` — action: advance it to `in-progress` per this repo's "keep the spec's status current" convention.
   - `[maybe-false]` `[defer]` (Blind Hunter) `_skip_leading_banner` only recognizes a banner starting at literal text offset 0 — a leading blank line, BOM, or other whitespace before `<!--` falls through to "no frontmatter," reproducing the original failure mode; untested — grouped with the two Edge Case Hunter rows below (same root cause). Could not settle whether any current or future banner-authoring path could ever introduce such leading whitespace (confirmed zero code in this repo programmatically writes the banner text at all — see the stacked-banner refutation below — so the banner is always hand/LLM-authored). If true, this reproduces the same HIGH-severity incident class this story exists to close. What would settle it: whether herald's or any future promotion-recovery tooling ever writes a tracked spec with content preceding the banner's `<!--`.
   - `[low]` `[patch]` (Blind Hunter) `parse_declared_surface`'s docstring ("the region between the first line -- which must be exactly `---`, after skipping a leading HTML-comment provenance banner if one is present... -- and the next line that is exactly `---`") is grammatically tangled — "the first line" is ambiguous between the literal first line of `text` and the first line after banner-skipping — action: reword for clarity.
@@ -163,7 +162,6 @@ def _skip_leading_banner(text: str) -> str:
 - `src/shared/packages/pyforge-marshal/tests/unit/test_promotion.py` — 4 new cases covering all applicable I/O-matrix rows (banner above, multiline banner above, banner below unaffected, unclosed banner).
 - `src/shared/packages/pyforge-marshal/tests/unit/test_spec_surface.py` — 4 new cases, same matrix rows for `parse_declared_surface`.
 - `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py` — 1 new integration test: banner-topped tracked copy beside a stale Tier-3 twin is never overwritten.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — `50-5-the-promoter-reads-a-spec-through-its-banner`: `backlog` → `done` (review patch).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-landing-self-drives-what-the-first-autonomou/tickets/story-the-promoter-reads-a-spec-through-its-banner-plan.md` — `status: 'ready'` → `'in-progress'` (review patch; not yet merged to `main`).
 - This spec file — status progression `draft` → `ready-for-dev` → `in-progress` → `in-review` → `done`; `deferred:` populated (2 items); `## Review Triage Log` populated (1 pass, 13 findings).
 
@@ -189,7 +187,7 @@ def _skip_leading_banner(text: str) -> str:
 
 **Manual checks (if no CLI):** N/A -- all scenarios in the I/O matrix are covered by the automated commands above; ran an additional ad-hoc sanity script directly against `is_valid_spec_text`/`parse_declared_surface` reproducing every I/O-matrix row (banner-topped valid=True, no-frontmatter valid=False, unclosed-banner valid=False, surface-through-banner returns the declared tuple) to confirm the worktree's own edited source (not a stale editable install) was exercised.
 
-## Criteria from v6 epics.md (Story 50.5)
+## Criteria (Story 50.5)
 
 As a station whose tracked story specs were recovered or minted with a provenance banner,
 I want a tracked spec that begins with an HTML comment to count as a valid, already-promoted spec,
@@ -210,7 +208,7 @@ stale Tier-3 twin, because the tracked copy began `<!-- Promoted from implementa
 **And** a spec with no frontmatter at all, or an unclosed banner, is still invalid (negative fixtures), and the 45
 banner-below-frontmatter files #1460 produced parse identically before and after
 
-## Covers (v7 ids)
+## Covers
 
 Named 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200), so that the plan carries every id its entry covers: `MARSHL-CAP-248`.
 

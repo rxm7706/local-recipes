@@ -29,7 +29,6 @@ baseline_revision: 'e96b852227b36bb28cbc62cd44dd5071057081fe'
 - Default backend remains `FlatFileGraphStore` (injected `store_path`). Tests that pass `store=` keep working.
 - `compile.py` and `recall.py` (and CLI recall) obtain a store via a factory that uses the protocol only — no engine client imports outside a concrete adapter.
 - Recall / memory completeness is never published via `publish_verdict` as a PR quality-gate verdict. Warden owns PR-gate verdicts.
-- Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/` literally. `BMAD_ACTIVE_PROJECT=pyforge-scribe` only — never `scripts/bmad-switch`.
 
 **Block If:** none.
 
@@ -156,7 +155,7 @@ Verification: `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` — 424 
 
 Residual: Entry-point load + conditional flatfile registration at runtime is still unintegration-tested; PG/plane/protocol evolution intentionally lives in later stories (28.1, semantic recall). Production CLI compile/recall default owner `scribe` unless `PYFORGE_GRAPHSTORE_OWNER` is set.
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 As a scribe operator,
 I want `FlatFileGraphStore` (and the Epic 28 PG driver) as plugins on the shared contract,

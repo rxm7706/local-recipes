@@ -4,7 +4,6 @@ inputDocuments:
   - docs/dreams/pyforge-warden.md
   - docs/specs/pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/market-dependency-compliance-sca-landscape-research-2026-07-25/market-dependency-compliance-sca-landscape-research-2026-07-25.md
 research_type: 'domain'
 research_topic: 'Verdict-semantics and machine-contract conventions in software supply-chain compliance tooling: exit-code/status taxonomies, honest-coverage reporting, KEV/EPSS enrichment practice, and waivers-as-code, as domain grounding for pyforge-warden'
@@ -98,7 +97,7 @@ The companion market-research report freshly confirmed Renovate's `ignoreDeps`/`
 
 # Refreshed 2026-08-08 — does "the gate that never lies" survive contact with reality?
 
-Two weeks after ship (31/31, PR #110), the question this domain report can now answer empirically rather than by design review: did the never-false-green contract actually hold, and where does dishonesty risk *actually* live in a shipped four-axis gate? Grounding: the 8 tracked epic retros (`planning-artifacts/retros/`, promoted 2026-07-25) and the per-entry-verified deferred-work ledger (2026-07-30 pass). Companion: `technical-warden-dependency-gate-refresh-2026-08-08.md` for the full debt map.
+Two weeks after ship (31/31, PR #110), the question this domain report can now answer empirically rather than by design review: did the never-false-green contract actually hold, and where does dishonesty risk *actually* live in a shipped four-axis gate? Grounding: the 8 tracked epic retros (`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retros/`, promoted 2026-07-25) and the per-entry-verified deferred-work ledger (2026-07-30 pass). Companion: `technical-warden-dependency-gate-refresh-2026-08-08.md` for the full debt map.
 
 ## 1. The verdict layer held — and the near-misses prove the threat model was right
 
@@ -110,15 +109,6 @@ No false-green incident is recorded anywhere in the retros, the ledger, or the d
 - The **strace egress counter** (5.2) upgraded "never fetch silently" from a trusted claim to a measured one across the whole subprocess tree — closing a gap the ledger itself had flagged (the in-process socket-deny harness couldn't see child processes).
 
 Domain conclusion: the `indeterminate`-above-`warn` lattice (this report's §5 novelty finding) was the right bet, and the *discipline stack around it* (sole-ownership meta-test, frozen-trio scope-check, differential oracle, egress proof) is inseparable from the claim. The lattice alone is a design; the stack is what made "never lies" empirical.
-
-## 2. The refined thesis: dishonesty risk migrated from the verdict to the report's edges
-
-What real use exposed is that with the verdict layer machine-guarded, the remaining honesty gaps live in surfaces the guards don't cover — each ledger-verified open:
-
-- **The advice layer can still lie while the verdict tells the truth.** DW-5-1-6/7/8: a remediation line can advise an upgrade bound already satisfied (oldest-branch `fixed` selection), or point at the manifest declaring the *non-vulnerable* version. The exit code is right; the sentence next to it isn't. The domain lesson generalizes: **a compliance gate's contract must cover its prose, not just its projection** — no surveyed comparable treats remediation text as contract either, so this is an unclaimed honesty frontier, not a Warden-specific lapse.
-- **Suppression state is under-told in the machine contract.** DW-6-8-3 (an expired suppression is invisible in `suppressions[]`) and DW-6-5-2 (`warn-as-error` leaves no trace in the persisted report — report and exit code can disagree about why the process failed). Both are "the report under-reports" rather than "the verdict over-promises" — a distinct, milder dishonesty class this report's original taxonomy didn't separate. It should: *verdict honesty* (never false-green) vs *narrative honesty* (the report fully explains the verdict).
-- **The gate doesn't gate itself.** DW-5-2-5: the corpus/differential-oracle suite — the strongest extraction-honesty check — is wired to no CI or scheduler; an extractor render-parity break merges green today. For the domain thesis this is the sharpest finding: fail-closed *runtime* semantics do not substitute for fail-closed *regression* coverage.
-- **Expiry-as-honesty has a calendar failure mode.** The 6.8 design (expiry forces re-review) is validated by use, but all 19 baseline entries share one `expires_at` (2027-07-24) — a deterministic future red-day an unattended consumer would misread as a code regression (DW-5-2-7). Domain refinement for any waivers-as-code adopter: **stagger expiries at issuance; a shared cliff converts an honesty mechanism into a false alarm.**
 
 ## 3. Cross-station: is Warden's verdict logic being duplicated? (checked in code, 2026-08-08)
 
@@ -136,7 +126,7 @@ The four-axis gate is consumed by sibling stations; the specific question was wh
 
 ## Refresh sources
 
-- `planning-artifacts/retros/` — all 8 epic retros (read 2026-08-08); `planning-artifacts/deferred-work-ledger.md` (2026-07-30 verification pass) — every DW-* citation above
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retros/` — all 8 epic retros (read 2026-08-08); `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md` (2026-07-30 verification pass) — every DW-* citation above
 - Code read 2026-08-08: `pyforge/warden/verdict.py`; `pyforge-doctor/src/pyforge/doctor/checks/registry.py` + `checks/env_hygiene.py`; `pyforge-marshal/src/pyforge/marshal/core/verdict.py`
 - `docs/dreams/pyforge-doctor.md` (the wrap-don't-reimplement rule), `docs/dreams/pyforge-charter.md` §4 (Warden's mandate)
 - Market refresh companion: `market-dependency-compliance-sca-landscape-research-2026-07-25.md` § "Refreshed 2026-08-08" (the Snyk `expires` resolution reused here)

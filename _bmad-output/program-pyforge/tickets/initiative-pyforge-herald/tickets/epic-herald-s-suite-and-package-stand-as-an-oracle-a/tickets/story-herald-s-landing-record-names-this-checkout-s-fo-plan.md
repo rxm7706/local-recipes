@@ -12,7 +12,7 @@ surface:
   - src/shared/packages/pyforge-herald/tests/unit/test_local_ship.py
   - src/shared/packages/pyforge-herald/pixi.toml
   - src/shared/packages/pyforge-herald/README.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
@@ -144,7 +144,7 @@ T=$(mktemp -d) && git archive HEAD src/shared/packages/pyforge-herald src/shared
 ## Planned deferral (written at build)
 
 The row below is not in the deferred-work ledger yet. Story 50.2 writes it to
-`planning-artifacts/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
 because `deferred-work-check` refuses a frontmatter deferral with no tracked twin. Station deferred-work rows are
 written at build, never at mint.
 
@@ -160,7 +160,7 @@ written at build, never at mint.
   `ValueError`, so every caller's `except ValueError` holds. Core's guard: 494 passed; herald's local_ship,
   bridge and public-contract tests: 209 passed. Later wave gates run core's and the kit's suites every wave.
 
-## Criteria from v6 epics.md (Story 52.2)
+## Criteria (Story 52.2)
 
 As the operator whose landing records herald posts with `herald-ship-local`,
 I want the record to name this checkout's forge, read from the roster through core's slug table, and the package to state one Python floor,
@@ -169,8 +169,7 @@ So that a second root's landings name its own forge, and the package's floor agr
 **Type:** fix • **Effort:** S • **Deps:** S-50.3 • **FR/AD:** no FR or AD moves; a fix under spec-pyforge-herald HERALD-CAP-38 (the landing record `herald-ship-local` posts); reads `roots.this` through `pyforge.core.cutover_root.forge_slug_for` • Dream 2026-11-10 (cutover readiness) • operator rulings 2026-11-10 (second addendum, ruling 5)
 **Cross-station gates:** marshal Story 117.2 (core's forge slug table) and steward Story 121.4 (`roots.this` in `docs/governance/guild-roster.json`), held by the single PR's integration order, not by ledger `blocked` rows
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: flagging a fix keeps the bug reachable; it reads no flag key)
-**Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py` (`_DEFAULT_REPO` goes; `build_on_pr_close_body(landing, *, repo=None)` resolves the slug at call time); `tests/unit/test_local_ship.py`; `src/shared/packages/pyforge-herald/pixi.toml` (`python = ">=3.14"` twice); `src/shared/packages/pyforge-herald/README.md` (the status line counts nothing by hand); `planning-artifacts/specs/spec-pyforge-herald/contract.md` (one row: the roster key herald reads)
-**Spec:** `planning-artifacts/specs/spec-52-2-herald-s-landing-record-names-this-checkout-s-forge-and-its-package-names-python-3-14.md`
+**Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py` (`_DEFAULT_REPO` goes; `build_on_pr_close_body(landing, *, repo=None)` resolves the slug at call time); `tests/unit/test_local_ship.py`; `src/shared/packages/pyforge-herald/pixi.toml` (`python = ">=3.14"` twice); `src/shared/packages/pyforge-herald/README.md` (the status line counts nothing by hand); `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md` (one row: the roster key herald reads)
 **Given** `local_ship.py:31` types `rxm7706/local-recipes`, the package `pixi.toml` states `python >=3.12` twice against a 3.14 `pyproject.toml`, and the README says 47 stories
 **When** the slug is read from `roots.this` through `forge_slug_for` (an explicit `repo=` wins and reads no roster), the floor is set to 3.14 and the README points at the ledger
 **Then** a roster whose `roots.this` is `local-recipes` gives A's slug, `foundry` gives core's foundry slug, and a roster without `roots.this` (or none above the working directory) makes `local_ship.main` print a named error and return 1 before any POST

@@ -101,7 +101,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.2)
+## Criteria (Story 4.2)
 
 As the repo maintainer,
 I want `steward budget show` to print the currently declared ceiling(s) in human and `--json` form,
@@ -120,6 +120,6 @@ So that I can check the doctrine without opening a YAML file by hand.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-17` (FR-17). Restored on the evidence of `archive-v6/epics.md` line 110, the archived FR Coverage Map (ruling (dq)): FR-17: Epic 4 (Budget) - Story 4.2 - ceiling display
+The entry covers `STEWRD-REQ-17` (FR-17).

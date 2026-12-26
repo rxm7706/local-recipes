@@ -41,4 +41,3 @@ Minted 2026-09-28 (night) from the station Dream's entry *Warden's fleet scan re
 
 ## Notes
 
-- Converted from v6 `## Epic 75` (ledger key `epic-75`: done).

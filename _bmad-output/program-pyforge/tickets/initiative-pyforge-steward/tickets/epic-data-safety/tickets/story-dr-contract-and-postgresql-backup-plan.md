@@ -9,13 +9,11 @@ updated: "2026-09-02"
 baseline_commit: "58ee07a0"
 severity: "CRITICAL"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
   - "src/platform/deploy/charts/platform/templates/postgres-statefulset.yaml"
   - "src/platform/deploy/charts/platform/values.yaml"
-  - "src/platform/deploy/README.md"
 warnings: []
 deferred:
   - "Standby replica / CloudNativePG (sizing)."
@@ -54,9 +52,8 @@ in the contract, not built here.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `41-1-dr-contract-and-postgresql-backup`. Host never imports `pyforge.*`. Backups run on the platform image (no second image). Secrets by reference only (canopy:AD-12). Steward duty exit domain unchanged.
+Ledger key `41-1-dr-contract-and-postgresql-backup`. Host never imports `pyforge.*`. Backups run on the platform image
+(no second image). Secrets by reference only (canopy:AD-12). Steward duty exit domain unchanged.
 
 **Block If:** Implementation would add a PostgreSQL operator, a second Postgres image, or MinIO as a required kind; or would claim PITR without a WAL archive.
 
@@ -75,14 +72,12 @@ Ledger key `41-1-dr-contract-and-postgresql-backup`. Host never imports `pyforge
 
 ## Dev Notes
 
-**2026-09-02 — landed in two parts.** The implementation merged as
-`9a201b96fd` ("Merge 41-1 into main"), but its ledger row was never advanced
-off `backlog`. `marshal factory drain --station pyforge-steward` therefore kept
-selecting 41.1 every tick; each dispatch's supervisor correctly read
-`story_merged_on_main: true` and closed the run ~1.2 s after launch without
-touching the ledger, so the next tick re-dispatched. Nine concurrent
-`bmad-build-auto` sessions accumulated in one worktree before the loop was
-stopped. The row below is what breaks it.
+**2026-09-02 — landed in two parts.** The implementation merged as `9a201b96fd`
+("Merge 41-1 into main"), but its ledger row was never advanced off `backlog`.
+`marshal factory drain --station pyforge-steward` therefore kept selecting 41.1
+every tick; each dispatch's supervisor correctly read `story_merged_on_main:
+true` and closed the run ~1.2 s after launch without touching the ledger, so
+the next tick re-dispatched. The row below is what breaks it.
 
 That first merge also shipped three defects, all fixed here:
 
@@ -119,23 +114,22 @@ unrelated to this story.
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 41.1). Sprint change proposal:
+`tickets.toml` Story 41.1). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `c8988f5799` (2026-09-02, "steward: fix Story 41.1 backup chart defects and close its ledger row"). Ledger row `41-1-dr-contract-and-postgresql-backup: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-data-safety/tickets/story-dr-contract-and-postgresql-backup-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/platform/deploy/charts/platform/templates/postgres-statefulset.yaml`, `src/platform/tests/test_chart_invariants.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `c8988f5799` (2026-09-02, "steward: fix
+Story 41.1 backup chart defects and close its ledger row"). Ledger row `41-1-dr-contract-and-postgresql-backup: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 41.1)
+## Criteria (Story 41.1)
 
 As a platform operator,
 I want a written DR contract and a scheduled PostgreSQL base backup with WAL archiving plus a restore drill,

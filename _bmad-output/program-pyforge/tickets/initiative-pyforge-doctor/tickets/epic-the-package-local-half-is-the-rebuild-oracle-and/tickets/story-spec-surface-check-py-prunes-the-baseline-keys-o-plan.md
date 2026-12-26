@@ -18,7 +18,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -50,7 +49,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Never run the prune on the real baseline in this story; never touch a CFE file (no CFE retro is due).
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -113,7 +112,7 @@ Type / Effort / Deps: fix / S / —.
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
 
-## Criteria from v6 epics.md (Story 58.3)
+## Criteria (Story 58.3)
 
 As the session that must drop 166 dead baseline keys without laundering any live Spec's drift,
 I want `spec_surface_check.py --prune` to remove, under the stamp's lock, the baseline entries of Specs discovery no longer finds,
@@ -122,13 +121,12 @@ So that the baseline names only live Specs and no stamp accepts drift it did not
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-59 (amended 2026-11-10: the `--prune` clause); FR-33 ← DOCTOR-CAP-59; none bound (the script sits outside the package)
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
 **Surface:** `scripts/spec_surface_check.py`, `tests/scripts/test_spec_surface_prune.py`, `scripts/memlog_fidelity_check.py`
-**Spec:** `planning-artifacts/specs/spec-58-3-spec_surface_check-py-prunes-the-baseline-keys-of-specs-that-no-longer-exist-and-touches-no-live-spec.md`
 **Given** 166 of the 180 keys in `scripts/.spec-surface-baseline.json` name a Spec discovery no longer finds; a scoped stamp of a gone Spec exits 2 (`unknown spec(s)`, `spec_surface_check.py:598-602`) and a bare stamp is forbidden
 **When** `--prune` reads the baseline under `_baseline_lock()`, asks the same `discover` the stamp uses, and writes atomically
 **Then** each dead key is removed and printed; every live key stays byte-identical; zero discovered Specs over a non-empty baseline exits 1 untouched; a corrupt baseline exits 1 untouched; `--prune` with `--spec`, `--write-baseline` or `--accept` is a usage error (exit 2); a second prune removes nothing
 **And** the real baseline is untouched by this story (Story 58.4 runs the prune); marshal's and CFE's existing tests of the script run unchanged; `scripts/memlog_fidelity_check.py`'s docstring says where currency is checked
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-33` (FR-33). Restored `DOCTOR-REQ-33` on `archive-v6/epics.md` line 3873: Story 58.3's `FR/AD` line names `FR-33`.
+The entry covers `DOCTOR-REQ-33` (FR-33).

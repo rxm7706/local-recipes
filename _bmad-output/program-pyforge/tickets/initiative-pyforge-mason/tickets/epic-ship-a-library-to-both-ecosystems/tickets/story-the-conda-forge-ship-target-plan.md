@@ -536,7 +536,7 @@ being written to the ledger.
 - `DW-3-6-1`, `DW-3-6-2` and `DW-3-6-3` all point at `resolve.py` normalization and would sensibly
   be fixed together. Left untouched here — the orchestrator owns their status.
 
-## Criteria from v6 epics.md (Story 3.6)
+## Criteria (Story 3.6)
 
 As a **library maintainer**,
 I want **conda-forge shipping to reuse the same submission path as `mason recipe submit`**,
@@ -573,6 +573,6 @@ So that **there is one implementation of staged-recipes submission, not two**.
 
 *Effort: M. Realizes FR-23, D-10; AD-6, AD-11.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-23` (FR-23).

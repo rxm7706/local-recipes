@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 153.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-153"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform"
+ledger_key = "153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["153.1"]
 hitl = false
 risk = "low"
-v6_key = "153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane"
+ledger_key = "153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path"
+ledger_key = "153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path"

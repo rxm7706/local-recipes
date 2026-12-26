@@ -91,6 +91,6 @@ the re-solved lock, in which `pyforge-core` and `pyforge-testing-kit` lock PyYAM
   repository holds no review record of its own; this line is the lead's report of it.
 - `DW-steward-164-16-2` is closed by this Story: the guard finds its environments from the code.
 
-## Covers (v7 ids)
+## Covers
 
 The entry covers `STEWRD-CAP-151` (a station's own environment carries what its code wields), and the plan names it here so the ticket trace finds it.

@@ -117,7 +117,7 @@ warnings: ['oversized']
   - `[low]` `[patch]` `epss_stale_finding`'s user-facing message said "the FIRST EPSS feed", inconsistent with every other "FIRST.org EPSS feed" reference in the same diff (and with `kev_stale_finding`'s fully-spelled "the CISA KEV feed" convention it mirrors). Fixed the string; no test asserted the old wording.
   - `[low]` `[patch]` `refresh_epss_feed.py`'s CSV-header check required an EXACT match (`set(reader.fieldnames) != _EXPECTED_FIELDNAMES`) with no forward-compat fallback — a single new column FIRST.org adds to the public feed would hard-fail provisioning. Loosened to a subset check (still fails loud if `cve`/`epss`/`percentile` is missing); added `test_fetch_epss_scores_tolerates_an_extra_column`.
   - `[low]` `[patch]` The same script accepted a CSV row with an empty `cve` but valid numeric fields (asymmetric with `feeds.load_epss_scores`, which does check `cve` is non-empty on the read side), silently inflating the reported `score_count` with an unusable entry. Added a non-empty-`cve` skip (mirrors the read-side tolerance) and `test_fetch_epss_scores_skips_a_row_with_an_empty_cve`.
-  - `[low]` `[patch]` `test_min_epss_unset_is_byte_identical_cvss_only_gating`'s name overclaimed a full byte-for-byte report comparison the test never performed (it only asserts specific fields: rc/status/epss/epss_data). Renamed to `test_min_epss_unset_leaves_cvss_only_gating_unaffected`; no test depended on the old name.
+  - `[low]` `[patch]` `test_min_epss_unset_is_byte_identical_cvss_only_gating`'s name overclaimed a full byte-for-byte report comparison the test never performed (it only asserts specific fields: rc/status/epss/epss_data).
 - Deferred (2, appended to `deferred-work.md` as NEW entries): `OsvParse.kev_candidates`'s name now serves a second, non-KEV-exclusive purpose (EPSS matching reuses it verbatim per this story's own Boundaries) — a naming-only refactor spanning both the 6.4 and 6.7 code paths, out of this story's single-file-patch scope; the EPSS cache inherits the shared `feeds.DEFAULT_FEED_MAX_AGE_DAYS` (7 days) without a deliberate evaluation of EPSS's own daily-publication cadence — directed by this story's own boundaries ("no new cache-root or staleness logic"), mirrors an identical open tuning question already ledgered for the endoflife.date feed.
 - Rejected (1): a reviewer's "no traceability to a spec/FR document in the diff" observation — the diff-only reviewer had no visibility into this project's Tier-2/Tier-3 artifact split (the authoritative spec lives at this very file, tracked through a gitignored `implementation-artifacts` path the diff never touches); not a defect in the change itself.
 
@@ -196,7 +196,7 @@ Unlike `kev`/`kev_date` (always stamped `True`/`False` once a catalog loads), `e
 
 **Residual risks:** the three ledgered defers (notably: real-feed EPSS performance is untested at 290k-row scale — fixture-scale tests cannot see it); the `--fail-on-kev` TOML-only asymmetry and cross-axis coverage-vs-indeterminate dissonance remain accepted pre-existing shapes per this spec's Never-list.
 
-## Criteria from v6 epics.md (Story 6.7)
+## Criteria (Story 6.7)
 
 As a **security engineer prioritizing by exploit likelihood**,
 I want EPSS scores on findings and a probability-threshold gate with honest feed semantics,
@@ -208,8 +208,8 @@ So that exploit-likely vulnerabilities block and a missing feed can never fake a
 
 **Given** an absent or stale EPSS snapshot **while `--min-epss` is set**, **When** the scan runs, **Then** the verdict is **`indeterminate`** with an EPSS-provenance driver — the mirrored FR-K1 absence rule: an active policy never silently no-ops. **And** with no `--min-epss` set, null `epss` slots change nothing (CVSS/KEV gate as before). **And** feed fetch is offline-default / opt-in-online / never silent (NFR-S2).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-36` (FR-36). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-36` (FR-36).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4` and `WARDEN-CAP-11`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-36`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6; `WARDEN-CAP-11` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-36`, whose line's arrow names `WARDEN-CAP-11`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4` and `WARDEN-CAP-11`.

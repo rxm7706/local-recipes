@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 162.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-167"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2"
+ledger_key = "162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2"

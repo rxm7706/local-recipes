@@ -20,7 +20,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date (the cutover r
 - The sources dispatcher keeps `{0, 2, 130}` (AD-2); the aggregate keeps `{0, 1, 2}` (AD-15); no source leaves `detectors-ci` or changes scope.
 - A source reads the ledger, the roster and the flag files as data and imports no station (AD-1, AD-11); every git read goes through `cli_bridge.run_git` (AD-5).
 - No detector decides when `pyforge.cutover_root` flips: the operator flips it by hand once the Launch slice is proven.
-- `SPEC.md` is never hand-edited; no build story appends a `Surface reconcile` line to another Spec's memlog or runs a stamp (Story 58.4 stamps once, last).
+- the initiative ticket is never hand-edited; no build story appends a `Surface reconcile` line to another Spec's memlog or runs a stamp (Story 58.4 stamps once, last).
 
 ## Outcome
 
@@ -49,4 +49,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date (the cutover r
 
 ## Notes
 
-- Converted from v6 `## Epic 56` (ledger key `epic-56`: done).

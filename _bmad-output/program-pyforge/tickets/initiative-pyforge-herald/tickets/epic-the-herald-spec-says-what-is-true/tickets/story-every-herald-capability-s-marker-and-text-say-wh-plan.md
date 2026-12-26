@@ -8,10 +8,10 @@ difficulty: heavy
 story: '50.1'
 spec: pyforge-herald
 surface:
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-50-1-every-herald-capability-s-marker-and-text-say-what-is-true.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-every-herald-capability-s-marker-and-text-say-wh-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
@@ -19,7 +19,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
   - docs/dreams/pyforge-herald.md
   - docs/dreams/pyforge-unifying-strategy.md
@@ -29,7 +28,7 @@ deferred:
   - id: DW-herald-50-1-3
     summary: "48 open rows of herald's deferred-work ledger carry no severity, so a sweep cannot rank them."
     evidence: "The 2026-11-10 cutover readiness audit counted 68 open rows of 113 (1 high, 3 medium, 16 low, 48 unlabelled); Story 50.1's build re-counted the same figures on 2026-11-11. Fix: one `bmad-loop sweep` over herald's ledger, which labels each open row or closes it."
-    location: _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
     severity: low
   - id: DW-herald-50-1-4
     summary: "CAP-51's success clause that `deck-sync-proof`'s opt-in live run still passes is unproven: Story 25.1 did not re-run the live proof after the Guild-env move, and the only live runs, on 2026-09-19, refused the standalone HTML read-back (DW-FU-23-6-1)."
@@ -111,7 +110,7 @@ Type / Effort / Deps: chore / L / —.
 ## Boundaries & Constraints
 
 **Always:**
-- Memlog first: one `change` entry with the shipped-date table. Then one anchored script render of `SPEC.md`: assert
+- Memlog first: one `change` entry with the shipped-date table. Then one anchored script render of the initiative ticket: assert
   each anchor occurs exactly once before replacing it, and assert 62 capability lines in order before and after.
   Then self-validate pass 1 (coherence) and pass 2 (preservation), each logged as a memlog `event`.
 - Leave the HERALD-CAP-46 and HERALD-CAP-62 blocks exactly as the mint wrote them (they read `ready` until Stories 51.1 and 50.3
@@ -121,9 +120,9 @@ Type / Effort / Deps: chore / L / —.
 - Write the deferred-work rows by hand before the Spec cites them.
 
 **Never:**
-- Never hand-edit `SPEC.md` with Edit or Write, and never run a bare `--write-baseline`.
+- Never hand-edit the initiative ticket with Edit or Write, and never run a bare `--write-baseline`.
 - Never build an unmet clause, never add a kill switch, and never write `(unbuilt)`.
-- Never write `sprint-status-ledger.yaml`, the PRD, the spine, the brief or `epics.md` (the mint and Story 50.2 own
+- Never write `sprint-status-ledger.yaml`, the PRD, the spine, the brief or `tickets.toml` (the mint and Story 50.2 own
   them). Never touch the capability ledger's modes (control-plane, steward Stories 121.3 and 121.7).
 
 ## Acceptance Criteria
@@ -133,7 +132,7 @@ Each verdict is read from the exit code, never through a pipe.
 - **AC1 — The mint ran first.** HERALD-CAP-62 exists, and every new story has its ledger key and its matrix row:
   `grep -c '^- \*\*HERALD-CAP-62 — ' _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md && pixi run -e pyforge-guild story-status-check && pixi run -e pyforge-guild tea-playwright-check`.
   Expected: prints `1`, then exit 0 twice. A failure blocks the story (status `blocked`, condition: mint incomplete);
-  it is never fixed by hand-editing `SPEC.md`.
+  it is never fixed by hand-editing the initiative ticket.
 - **AC2 — Every marker is dated, and none reads in-progress.** Every capability line opens with one dated `ready`,
   `shipped` or `retired` marker, and `ready` survives only where a story is open. Expected: exit 0, printing
   `62 [] ['HERALD-CAP-46', 'HERALD-CAP-62']`.
@@ -210,7 +209,7 @@ EOF
   detector exits 0.
 - **AC8 — The story touched only its files.**
   `git diff --name-only "$STORY_BASE"..HEAD | sort -u`, where `STORY_BASE` is the commit this story's session
-  started from. Expected: exactly four paths: `SPEC.md`, `.memlog.md`, `deferred-work-ledger.md` and this story
+  started from. Expected: exactly four paths: the initiative ticket, `.memlog.md`, `deferred-work-ledger.md` and this story
   spec. `git diff "$STORY_BASE"..HEAD -- …/SPEC.md` shows no edit inside the HERALD-CAP-46 or HERALD-CAP-62 blocks.
 - **AC9 — The chain detectors hold.**
   `pixi run -e pyforge-guild chain-completeness-check && pixi run -e pyforge-guild status-body-consistency-check`.
@@ -242,7 +241,7 @@ EOF
   `DW-herald-50-1-2` are therefore not minted.
 - 2026-11-11: the mint's review found that the fourteen decisions left HERALD-CAP-44, HERALD-CAP-52, HERALD-CAP-53, HERALD-CAP-56 and HERALD-CAP-61 with
   no instruction to leave `ready`, so a render that followed them would fail AC2. A fifteenth `decision` entry on the
-  Spec's memlog gives each a shipped marker; the groups above, the epics.md Story 50.1 block and its reconciliation
+  Spec's memlog gives each a shipped marker; the groups above, the tickets.toml Story 50.1 block and its reconciliation
   section now say fifteen. AC2 is unchanged.
 - 2026-11-11 (build): the Spec's memlog gained one `change` entry with the shipped-date table, then one anchored
   script render (`render_50_1.py`) and the two self-validate events. Each date is the landing of the last story
@@ -293,13 +292,13 @@ EOF
 ## Planned deferral (written at build)
 
 The row below is not in the deferred-work ledger yet. This story writes it to
-`planning-artifacts/deferred-work-ledger.md`, before its Spec render, and adds it to this spec's `deferred:` frontmatter in the same change,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md`, before its Spec render, and adds it to this spec's `deferred:` frontmatter in the same change,
 because `deferred-work-check` refuses a frontmatter deferral with no tracked twin. Station deferred-work rows are
 written at build, never at mint.
 
 - **`DW-herald-50-1-3`** (low, open; location `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md`): 48 open rows of herald's deferred-work ledger carry no severity, so a sweep cannot rank them. The 2026-11-10 cutover readiness audit counted 68 open rows of 113 (1 high, 3 medium, 16 low, 48 unlabelled). Fix: one `bmad-loop sweep` over herald's ledger, which labels each open row or closes it.
 
-## Criteria from v6 epics.md (Story 50.1)
+## Criteria (Story 50.1)
 
 As a reader who rebuilds herald from its Spec,
 I want every capability marker and body to say what the code and the ledger show today,
@@ -307,14 +306,13 @@ So that a shipped capability reads shipped, a retired one says what stands in it
 
 **Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** no FR or AD moves; the text and markers of spec-pyforge-herald HERALD-CAP-1, HERALD-CAP-4, HERALD-CAP-6, HERALD-CAP-8, HERALD-CAP-10, HERALD-CAP-11, HERALD-CAP-15, HERALD-CAP-16 and HERALD-CAP-20..HERALD-CAP-61 (the fifteen memlog decisions marked "Story 50.1 renders": fourteen of 2026-11-10 and the mint review's one of 2026-11-11, which gives HERALD-CAP-44, HERALD-CAP-52, HERALD-CAP-53, HERALD-CAP-56 and HERALD-CAP-61 their shipped markers); CHAIN-STANDARD § 3 step 7 and § 4 • Dream 2026-11-10 (cutover readiness) • operator rulings 2026-11-10 (second addendum, rulings 2 and 4: HERALD-CAP-6 retires, HERALD-CAP-11's cost-derivation clause is struck, HERALD-CAP-38 and HERALD-CAP-39 take the operator-run form)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `planning-artifacts/specs/spec-pyforge-herald/SPEC.md` (one anchored script render of the memlog's fifteen "Story 50.1 renders" decisions; the HERALD-CAP-46 and HERALD-CAP-62 blocks stay as the mint wrote them); `.memlog.md` (one `change` entry carrying the shipped-date table, then the two self-validate events); `planning-artifacts/deferred-work-ledger.md` (`DW-herald-50-1-3` added; one dated sentence appended to `DW-herald-egm-2026-11-01-1` and one to `DW-21-7-1`, which stays open); its own story spec (`DW-herald-50-1-3` in its `deferred:` frontmatter)
-**Spec:** `planning-artifacts/specs/spec-50-1-every-herald-capability-s-marker-and-text-say-what-is-true.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` (one anchored script render of the memlog's fifteen "Story 50.1 renders" decisions; the HERALD-CAP-46 and HERALD-CAP-62 blocks stay as the mint wrote them); `.memlog.md` (one `change` entry carrying the shipped-date table, then the two self-validate events); `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` (`DW-herald-50-1-3` added; one dated sentence appended to `DW-herald-egm-2026-11-01-1` and one to `DW-21-7-1`, which stays open); its own story spec (`DW-herald-50-1-3` in its `deferred:` frontmatter)
 **Given** at `82a2b18828` 19 markers read shipped, 37 ready and 5 in-progress against a ledger of 152/152 stories done, and HERALD-CAP-44, HERALD-CAP-45, HERALD-CAP-46, HERALD-CAP-49, HERALD-CAP-52, HERALD-CAP-53 and HERALD-CAP-56 describe the retired docsite as live
 **When** the story renders the memlog's fifteen "Story 50.1 renders" decisions in one re-derive, each shipped date read from the landing of the last story before Epic 50 whose FR/AD line cites the capability
 **Then** 62 capability lines each open with one dated `ready`, `shipped` or `retired` marker; none reads `in-progress`; `ready` survives on HERALD-CAP-46 and HERALD-CAP-62 only; HERALD-CAP-6 reads retired, HERALD-CAP-45 and HERALD-CAP-49 read retired and carried by HERALD-CAP-61; HERALD-CAP-44, HERALD-CAP-52, HERALD-CAP-53, HERALD-CAP-56 and HERALD-CAP-61 read shipped; HERALD-CAP-36, HERALD-CAP-50 and HERALD-CAP-61 name their unmet clause and its row; HERALD-CAP-47 and HERALD-CAP-59 name the open operator act; HERALD-CAP-38 and HERALD-CAP-39 read the operator-run form and HERALD-CAP-11 the hand-entered cost
 **And** no retired artifact is a present-tense condition in HERALD-CAP-44, HERALD-CAP-45, HERALD-CAP-46, HERALD-CAP-49, HERALD-CAP-52, HERALD-CAP-53 or HERALD-CAP-56; every deferred-work id a marker cites has a tracked row; `chain-completeness`, `status-body-consistency` and `deferred-work-check` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-20`, `HERALD-CAP-21`, `HERALD-CAP-22`, `HERALD-CAP-23`, `HERALD-CAP-24`, `HERALD-CAP-25`, `HERALD-CAP-26`, `HERALD-CAP-27`, `HERALD-CAP-28`, `HERALD-CAP-29`, `HERALD-CAP-30`, `HERALD-CAP-31`, `HERALD-CAP-32`, `HERALD-CAP-33`, `HERALD-CAP-34`, `HERALD-CAP-35`, `HERALD-CAP-36`, `HERALD-CAP-37`, `HERALD-CAP-38`, `HERALD-CAP-39`, `HERALD-CAP-40`, `HERALD-CAP-41`, `HERALD-CAP-42`, `HERALD-CAP-43`, `HERALD-CAP-44`, `HERALD-CAP-45`, `HERALD-CAP-46`, `HERALD-CAP-47`, `HERALD-CAP-48`, `HERALD-CAP-49`, `HERALD-CAP-50`, `HERALD-CAP-51`, `HERALD-CAP-52`, `HERALD-CAP-53`, `HERALD-CAP-54`, `HERALD-CAP-55`, `HERALD-CAP-56`, `HERALD-CAP-57`, `HERALD-CAP-58`, `HERALD-CAP-59`, `HERALD-CAP-60` and `HERALD-CAP-61`. Restored on the evidence of `archive-v6/epics.md` line 2359, the archived Story's `**FR/AD:**` field, which reads: no FR or AD moves; the text and markers of spec-pyforge-herald CAP-1, CAP-4, CAP-6, CAP-8, CAP-10, CAP-11, CAP-15, CAP-16 and CAP-20..CAP-61 (the fifteen memlog decisions marked "Story 50.1 renders": fourteen of 2026-11-10 and ... The line names `CAP-20..CAP-61`, a range the conversion collapsed to `HERALD-CAP-20`.
+The entry covers `HERALD-CAP-20`, `HERALD-CAP-21`, `HERALD-CAP-22`, `HERALD-CAP-23`, `HERALD-CAP-24`, `HERALD-CAP-25`, `HERALD-CAP-26`, `HERALD-CAP-27`, `HERALD-CAP-28`, `HERALD-CAP-29`, `HERALD-CAP-30`, `HERALD-CAP-31`, `HERALD-CAP-32`, `HERALD-CAP-33`, `HERALD-CAP-34`, `HERALD-CAP-35`, `HERALD-CAP-36`, `HERALD-CAP-37`, `HERALD-CAP-38`, `HERALD-CAP-39`, `HERALD-CAP-40`, `HERALD-CAP-41`, `HERALD-CAP-42`, `HERALD-CAP-43`, `HERALD-CAP-44`, `HERALD-CAP-45`, `HERALD-CAP-46`, `HERALD-CAP-47`, `HERALD-CAP-48`, `HERALD-CAP-49`, `HERALD-CAP-50`, `HERALD-CAP-51`, `HERALD-CAP-52`, `HERALD-CAP-53`, `HERALD-CAP-54`, `HERALD-CAP-55`, `HERALD-CAP-56`, `HERALD-CAP-57`, `HERALD-CAP-58`, `HERALD-CAP-59`, `HERALD-CAP-60` and `HERALD-CAP-61`.

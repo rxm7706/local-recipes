@@ -5,11 +5,11 @@ ticket: 1
 created: "2026-07-???"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md:180-218"
+recovery_source: "tickets.toml:180-218"
 recovery_date: "2026-08-04"
 ---
 
-<!-- RECOVERED 2026-08-04 Tier 3 (epics.md-derived Intent + ACs). Tier 1/2 recovery failed; promote to full narrative after development context known. -->
+<!-- RECOVERED 2026-08-04 Tier 3 (tickets.toml-derived Intent + ACs). Tier 1/2 recovery failed; promote to full narrative after development context known. -->
 
 ## Intent
 
@@ -48,7 +48,7 @@ As a **maintainer of this repository**, I want **`pyforge-mason` to build as bot
 
 ## Notes
 
-This spec was recovered from epics.md-derived Intent + ACs only. Promote to full narrative spec + I/O matrix once story development context is available.
+This spec was recovered from tickets.toml-derived Intent + ACs only. Promote to full narrative spec + I/O matrix once story development context is available.
 
 ## Verification
 
@@ -68,7 +68,7 @@ This spec was recovered from epics.md-derived Intent + ACs only. Promote to full
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.1)
+## Criteria (Story 1.1)
 
 As a **maintainer of this repository**,
 I want **`pyforge-mason` to build as both a conda package and a wheel from one manifest**,
@@ -108,6 +108,6 @@ So that **Mason is distributable the same way its sibling packages already are**
 
 *Effort: M. Realizes FR-36, FR-37, FR-38, FR-39, FR-41, NFR-11.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-36` (FR-36), `MASON-REQ-37` (FR-37), `MASON-REQ-38` (FR-38), `MASON-REQ-39` (FR-39) and `MASON-REQ-41` (FR-41).

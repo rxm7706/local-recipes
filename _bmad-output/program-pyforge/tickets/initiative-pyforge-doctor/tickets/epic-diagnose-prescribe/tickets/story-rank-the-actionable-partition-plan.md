@@ -122,7 +122,7 @@ Dispatched with the diff file path only, no shared context. Two findings landed 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.2)
+## Criteria (Story 3.2)
 
 As an **operator**,
 I want the `actionable` partition ordered by severity × exploitability × blast-radius, with the ranking factors shown,
@@ -138,6 +138,6 @@ So that I know what to fix first and *why*, without re-deriving priority by hand
 
 **Given** any ranked `Prescription`, **When** rendered, **Then** it includes a `rank_factors` object naming which signals fired (e.g. `{kev: true, epss: 0.62, blast_radius: "patch"}`) — never a bare integer with no explanation.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-7` (FR-7). Restored `DOCTOR-REQ-7` on `archive-v6/epics.md` line 339: Story 3.2's heading names `FR-7`.
+The entry covers `DOCTOR-REQ-7` (FR-7).

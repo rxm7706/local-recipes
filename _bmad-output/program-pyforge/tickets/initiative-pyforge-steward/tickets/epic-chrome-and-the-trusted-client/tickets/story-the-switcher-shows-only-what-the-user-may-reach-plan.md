@@ -49,7 +49,7 @@ deferred:
 
 **Block If:** Implementation would require minting or verifying RS256 service JWTs, or renaming `compliance_face`.
 
-**Never:** Story 18.3 JWT client (golden vector, HMAC, `aud=mcp:`). Story 19.1 warden rename. A competing verdict. `import pyforge` / `pyforge.*` under `src/platform/`. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers.
+**Never:** Story 18.3 JWT client (golden vector, HMAC, `aud=mcp:`). Story 19.1 warden rename. Other stations' ledgers.
 
 ## I/O & Edge-Case Matrix
 
@@ -140,7 +140,7 @@ Verification: `platform-ci-test` pytest chrome + no-pyforge-import — 14 passed
 Residual: session snapshot until next login; personas lack station-name groups.
 Blocking condition: none
 
-## Criteria from v6 epics.md (Story 18.2)
+## Criteria (Story 18.2)
 
 As a signed-in operator,
 I want the app switcher to list only stations my IdP roles permit,
@@ -151,8 +151,8 @@ So that I am not offered doors I cannot open.
 **And** requesting the hidden station URL directly is still refused by that station (switcher is not enforcement)
 **And** roles are re-read from the token on the request, not a durable local grant
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-1` and `UNIFY-CAP-12`. Restored on the evidence of `archive-v6/epics.md` line 1657, the archived Story 18.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-1, CAP-12 / canopy:FR-3 • canopy:AD-15
+The entry covers `UNIFY-CAP-1` and `UNIFY-CAP-12`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-3` (FR-3), which its entry covers. The entry's `covers` carries it since the conversion.

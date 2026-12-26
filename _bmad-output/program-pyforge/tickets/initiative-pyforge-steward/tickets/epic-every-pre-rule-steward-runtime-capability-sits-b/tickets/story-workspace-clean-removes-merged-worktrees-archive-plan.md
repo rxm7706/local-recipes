@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 114.9"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-steward.md
@@ -98,7 +97,7 @@ Summary: built and reviewed in the STEWRD-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 114.3)
+## Criteria (Story 114.3)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-steward STEWRD-CAP-107 (`workspace clean` removes merged worktrees, archived rather than deleted) behind one flag that defaults ON,
@@ -107,7 +106,6 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-107 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.steward.workspace_clean` (default ON in dev, staging and production: a kill switch; a verb switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-steward/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-steward.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-114-3-workspace-clean-removes-merged-worktrees-archived-rather-than-deleted-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `steward workspace clean` and the inventory lists it with no flag
 **When** the retrofit lands
 **Then** `pyforge.steward.workspace_clean` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward workspace clean` through `pyforge.core.flags`; OFF: `steward workspace clean` is listed disabled and refuses with usage code 2

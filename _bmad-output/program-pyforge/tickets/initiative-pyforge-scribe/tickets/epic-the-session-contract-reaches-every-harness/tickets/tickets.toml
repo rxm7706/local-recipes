@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-one-agents-md-reached-natively-or-by-a-one-line-pointer-from-every-harness"
+ledger_key = "19-1-one-agents-md-reached-natively-or-by-a-one-line-pointer-from-every-harness"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-2-scribe-capture-and-recall-run-from-the-session-default-environment"
+ledger_key = "19-2-scribe-capture-and-recall-run-from-the-session-default-environment"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["19.1"]
 hitl = false
 risk = "low"
-v6_key = "19-3-the-instruction-surface-is-version-aware-claude-code-s-built-in-agents-md-mod"
+ledger_key = "19-3-the-instruction-surface-is-version-aware-claude-code-s-built-in-agents-md-mod"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["SCRIBE-CAP-28", "SCRIBE-REQ-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-4-every-doc-that-teaches-capture-or-recall-names-the-session-env-and-a-guard-holds-it"
+ledger_key = "19-4-every-doc-that-teaches-capture-or-recall-names-the-session-env-and-a-guard-holds-it"

@@ -53,7 +53,7 @@ Ledger key: `117-47-the-golden-path-promotion-builds-its-three-images-at-once`.
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.47)
+## Criteria (Story 117.47)
 
 As the operator waiting for `main` to go green after a merge,
 I want the promotion's three docker builds to run side by side,
@@ -62,13 +62,12 @@ So that its 283 to 359 s of serial builds take about as long as the longest one.
 **Type:** chore • **Effort:** S • **Deps:** 117.46 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/platform-ci.yml` (`golden-path-promotion`'s build step)
-**Spec:** `planning-artifacts/specs/spec-117-47-the-golden-path-promotion-builds-its-three-images-at-once.md`
 **Given** the step builds the platform, DB-GPT sidecar and MCP-host images one after another, 283 s and 359 s on the last two pushes
 **When** it starts the three `docker build`s at once, waits for each, prints each build's log, and fails if any failed
 **Then** the images, their names and their IDs are built exactly as before, and the step ends when the longest build ends
 **And** a failed build still reds the step, with its log
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8588, the archived Story 117.47's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

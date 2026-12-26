@@ -33,4 +33,3 @@ Minted 2026-09-13 from `docs/dreams/intelligence-hub.md` / `spec-intelligence-hu
 
 ## Notes
 
-- Converted from v6 `## Epic 53` (ledger key `epic-53`: done).

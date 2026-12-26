@@ -7,14 +7,14 @@ status: done
 baseline_revision: '5ba7fef72cf8210d6eb1ed62a827330ba4b82bc8'
 review_loop_iteration: 0 # incremented by step-04 before each review loopback
 followup_review_recommended: false # set by step-04 on status: done; step-01 READS this — false HALTs, true allows one follow-up then forces false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-recall-in-the-loop/SPEC.md', '{project-root}/docs/dreams/marshal-token-economy.md']
+context: []
 deferred:
   - summary: >-
       Live bmad-loop launch paths do not yet pass resolve_context_layers into
       augment_bmad_loop_session_prompt_with_recall (pre-existing 47.1/47.2 seam).
     evidence: |-
       Layer gate is implemented when context_layers is supplied; None keeps
-      backward-compatible enabled behavior until spin/dispatch wires the payload.
+      backward-compatible enabled behavior until loop/dispatch wires the payload.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
     severity: medium
@@ -115,7 +115,7 @@ Governed paths reconciled (memlog):
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 47.3)
+## Criteria (Story 47.3)
 
 As an operator reading a story's token-economy accounting,
 I want Story 47.1/47.2's recall injection to be its own named `[context]` layer in

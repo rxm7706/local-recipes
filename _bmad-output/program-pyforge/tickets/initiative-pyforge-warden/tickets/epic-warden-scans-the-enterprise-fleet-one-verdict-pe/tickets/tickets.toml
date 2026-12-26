@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-1-warden-inventories-a-ghe-organisation-s-repos"
+ledger_key = "16-1-warden-inventories-a-ghe-organisation-s-repos"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "16-2-a-fleet-run-scans-each-inventoried-repo-one-verdict-per-repo"
+ledger_key = "16-2-a-fleet-run-scans-each-inventoried-repo-one-verdict-per-repo"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43", "WARDEN-REQ-41"]
 after = ["16.2", "14.3"]
 hitl = false
 risk = "low"
-v6_key = "16-3-each-fleet-fix-waits-in-a-proposal-queue-for-operator-approval"
+ledger_key = "16-3-each-fleet-fix-waits-in-a-proposal-queue-for-operator-approval"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-4-non-python-lockfiles-scan-through-osv-scanner-s-own-parsers"
+ledger_key = "16-4-non-python-lockfiles-scan-through-osv-scanner-s-own-parsers"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "16-5-warden-inventories-the-items-of-the-operator-designated-github-projects"
+ledger_key = "16-5-warden-inventories-the-items-of-the-operator-designated-github-projects"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43", "WARDEN-REQ-41"]
 after = ["14.4"]
 hitl = false
 risk = "low"
-v6_key = "16-6-fleet-approve-re-solves-and-delivers-the-fix-it-queued"
+ledger_key = "16-6-fleet-approve-re-solves-and-delivers-the-fix-it-queued"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = ["16.6"]
 hitl = false
 risk = "low"
-v6_key = "16-7-a-fleet-run-is-time-bounded-and-an-approval-re-scans-before-it-opens"
+ledger_key = "16-7-a-fleet-run-is-time-bounded-and-an-approval-re-scans-before-it-opens"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = ["16.6"]
 hitl = false
 risk = "low"
-v6_key = "16-8-the-fleet-worker-scans-non-python-lockfiles-against-provisioned-offline-dbs"
+ledger_key = "16-8-the-fleet-worker-scans-non-python-lockfiles-against-provisioned-offline-dbs"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["WARDEN-CAP-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-9-a-non-python-repo-s-license-and-currency-rows-report-what-ran"
+ledger_key = "16-9-a-non-python-repo-s-license-and-currency-rows-report-what-ran"
 
 [[entry]]
 id = 10
@@ -118,4 +118,4 @@ covers = ["WARDEN-CAP-26", "ATLAS-CAP-61"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-10-the-fleet-export-carries-each-repo-s-head-sha"
+ledger_key = "16-10-the-fleet-export-carries-each-repo-s-head-sha"

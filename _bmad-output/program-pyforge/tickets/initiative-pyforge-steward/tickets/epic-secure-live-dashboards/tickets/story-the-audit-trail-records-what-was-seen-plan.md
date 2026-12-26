@@ -9,8 +9,7 @@ final_revision: '9e8564fbf9fc685dee41412dc2b29b835352470c'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md'
-  - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized']
 ---
 
@@ -154,7 +153,7 @@ warnings: ['oversized']
   - `low` `patch` A lone surrogate (`json.loads('"\ud800alice"')` produces one, so any identity from a JSON field or JWT claim can carry it) passed the blank, length and NUL checks and then died inside `objects.create()` with a bare `UnicodeEncodeError`, naming neither the field nor the caller, on the request path. Refused by name in `_check_string_field`, by the same rule and for the same reason as the NUL guard directly above it.
   - `low` `patch` `AuditEntry.action` is the one `CharField` never checked against its own column — vocabulary-checked only. Unreachable today (longest declared value 10 chars against a 16-char cap), but a future sixth `AuditAction` longer than 16 would leave the whole suite green on SQLite while PostgreSQL adopters failed at runtime on the primitive every load/filter/navigate/export calls. Closed with a test asserting every declared value fits the column rather than a runtime guard that can never fire — this belongs in CI, not in production.
   - `low` `patch` `dashboard/__init__.py`'s statement that "of its submodules only `apps.py` and `cache.py` import `django` at all" was made false by this story's three new django-importing modules, and that docstring is the package's load-bearing statement of which modules an adopter without the `[dashboard]` extra may touch. `tests/meta/test_invariants.py` guards only the django-free side, so nothing detected the drift. Restated to name both halves of the split.
-  - `low` `patch` The migration-drift test added in pass 2 could not report the drift it was written for: `makemigrations --check --dry-run` still *prompts* for rename questions (`ask_rename`/`ask_rename_model` are the only questioner methods without a `dry_run` guard), so renaming a field printed "Was auditentry.actor renamed to …? [y/N]" and died with `OSError: pytest: reading from stdin while output is captured`, bypassing the `except SystemExit` branch and its message entirely. Reproduced by execution. Fixed with `interactive=False`, under which Django answers "no", emits a drop+add, and still exits non-zero — so drift is still detected and now says so.
+  - Reproduced by execution. Fixed with `interactive=False`, under which Django answers "no", emits a drop+add, and still exits non-zero — so drift is still detected and now says so.
   - `low` `patch` `test_dashboard_audit.py`'s settings guards subscripted `settings.DATABASES["default"]`, so a module configuring settings without `DATABASES` at all — verbatim the scenario the guards' own comment describes, and what `test_dashboard_cache.py` itself used to do — raised a bare `KeyError: 'default'` before either diagnostic message could be built. The guards added to name that misconfiguration did not name it. Fixed with `.get()`.
   - `low` `patch` The accepted-boundary tests re-copied the very constants the module's derived-cap principle forbids copying (`"x" * 255`, `2_147_483_647`), while their rejection counterparts correctly derive from the model. Narrowing a column would have turned one into a confusing guard-regression failure and left the other silently endorsing the drift. Both now derive.
   - `defer` `query_audit_entries`' `transaction.atomic()` is a savepoint under a caller's transaction, so an outer rollback discards the `AUDIT_READ` row while the caller keeps the rows — logged as `DW-FU-9-3-7` (both available fixes, `durable=True` or an independent connection, change what deployments may call it; the choice belongs with the first real request-path caller).
@@ -224,7 +223,7 @@ Status: `done` (review pass 4 — a follow-up review of an already-`done` spec, 
 - Ten open follow-ups on the ledger (`DW-FU-9-3` … `-10`). The load-bearing ones for any adopter: the trail is not role-isolated (`-2`), not append-only (`-8`), records neither its purges (`-3`) nor what a read was scoped to (`-10`), and `query_audit_entries`' atomic block is a savepoint under a caller's transaction (`-7`).
 - sld:AD-14's PostgreSQL contention claim is still unproven (`DW-FU-9-3`); all tests run against SQLite only, so every dev/prod-asymmetry guard in `audit.py` is reasoned from Django's own field metadata rather than measured against the deployment engine.
 
-## Criteria from v6 epics.md (Story 9.3)
+## Criteria (Story 9.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-9.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-112; AD-7, sld:AD-11, sld:AD-12
 **Surface:** audit-trail store, retention config

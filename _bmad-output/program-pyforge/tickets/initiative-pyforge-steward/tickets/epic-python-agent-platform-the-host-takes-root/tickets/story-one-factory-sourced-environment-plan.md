@@ -8,8 +8,7 @@ baseline_revision: '4febffd7bf72267dffdef46b529157c01e5aca1e'
 final_revision: 'f72d89506ce44f06c2adb7d912106672e160323d'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/specs/spec-python-agent-platform/SPEC.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -51,9 +50,7 @@ install -e python-agent-platform` fails to solve after reasonable floor adjustme
 pip-to-conda migration of the rendered host's dependencies — reconciling those with this env is
 Story 10.3's container-layer decision. Wire the engines into the Django host (mounts,
 migrations, ASGI dispatch) — Epic 11. Add packages beyond the four named engines plus the host
-deps justified in Design Notes — no speculative additions. Hand-edit
-`pyforge-marshal`'s planning-artifacts prose (env-count text) — outside this spec's declared
-surface; see Design Notes.
+deps justified in Design Notes — no speculative additions.
 
 ## I/O & Edge-Case Matrix
 
@@ -320,10 +317,6 @@ hand-rolled) and whether it supersedes or coexists with the pip requirements fil
 already state "20 pixi envs" while the live count is 21 (`_env_count` in
 `pyforge.doctor.sources.factory`) -- a drift that predates this story. `check_counts`'s `pixi
 envs` probe is INFO-severity (maps to `DoctorStatus.OK`, never gates the detector's exit code).
-This story's addition makes the live count 22; reconciling `pyforge-marshal`'s prose docs is
-that project's own sync-loop responsibility (CLAUDE.md § "Keeping BMAD artifacts in sync"), not
-this story's surface (`spec-python-agent-platform`'s declared surface is `src/platform/**`,
-`pixi.toml`, `environment.yaml` -- it does not cover another project's planning-artifacts).
 This story's obligation is limited to `--write-baseline`, which reconciles the separate
 `.sync-baseline.json` surface-fingerprint file, not the prose count text.
 
@@ -347,8 +340,6 @@ task-owned files (`pixi.toml`, `environment.yaml`, `docs/reference/library-llms-
 in this pass.
 
 **Files changed (this pass only):**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-bmad-loop-baseline-drift/.memlog.md` -- reconciliation entry naming `pixi.toml`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md` -- reconciliation entry naming `pixi.toml` and `src/platform/docs/make.bat`
 - `scripts/.spec-surface-baseline.json` -- re-stamped, scoped to exactly those two specs (`--spec pyforge-marshal/spec-bmad-loop-baseline-drift --spec pyforge-steward/spec-python-agent-platform`)
 
 **Review findings breakdown (this pass's Blind Hunter + Edge Case Hunter, on the repair diff only):**
@@ -373,7 +364,7 @@ file-drift hash reads raw on-disk bytes rather than git's blob content, so the
 reproduce the same false-positive drift in a future worktree with different EOL smudging. Neither
 blocks this story; both are logged for whoever next owns the affected surfaces.
 
-## Criteria from v6 epics.md (Story 10.2)
+## Criteria (Story 10.2)
 
 **Type:** infra • **Effort:** M • **Deps:** none • **FR/AD:** pap:PLTFRM-CAP-5
 **Surface:** `pixi.toml`, `environment.yaml`, `docs/reference/library-llms-full.md`, drift baseline
@@ -386,6 +377,6 @@ the now-uncommented `pixitainer` pin — its conda-forge feedstock exists), bmad
 count/doc reconcile and `python scripts/bmad_drift_check.py --write-baseline` (files
 `git add`-ed BEFORE stamping). A green story leaves every detector no redder than it found it.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-5`. Restored on the evidence of `archive-v6/epics.md` line 881, the archived Story 10.2's `**FR/AD:**` field: pap:CAP-5
+The entry covers `PLTFRM-CAP-5`.

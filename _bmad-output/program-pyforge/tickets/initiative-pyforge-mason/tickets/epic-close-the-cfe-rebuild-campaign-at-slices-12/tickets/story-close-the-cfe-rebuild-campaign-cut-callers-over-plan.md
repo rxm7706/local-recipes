@@ -64,7 +64,6 @@ runs through `conda-forge-expert` per CLAUDE.md Rule 1/2 (it is CFE-surface work
 - `.claude/skills/conda-forge-expert/**` — the two compiled slices `cfe-recipe-generation` and `cfe-recipe-lifecycle`.
 - `.claude/scripts/conda-forge-expert/**` — wrapper redirects, if any caller flips.
 - `.claude/tools/conda_forge_server.py` — MCP registrations, if any caller flips.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/{campaign-state.yaml,slice-map.md}`.
 - `scripts/spec_surface_allowlist.txt` (line 100 removal).
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` (Rule-2 retro entry).
 
@@ -101,12 +100,18 @@ runs through `conda-forge-expert` per CLAUDE.md Rule 1/2 (it is CFE-surface work
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `15-1-close-the-cfe-rebuild-campaign-cut-callers-over-to-slices-1-2-or-retire-the-mirrors: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-conda-forge-expert-rebuild CAP-2 / CAP-3 / CAP-4 • CFE Rule 1 + Rule 2
-**Surface:** `.claude/skills/conda-forge-expert/**` (the two compiled slices `cfe-recipe-generation` and `cfe-recipe-lifecycle`), `.claude/scripts/conda-forge-expert/**` (wrapper redirects, if any caller flips), `.claude/tools/conda_forge_server.py` (MCP registrations, if any caller flips), `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/{campaign-state.yaml,slice-map.md}`
-**Given** the endgame is declared (`campaign.endgame_declared: true`, 2026-09-09) over slices 1–2, with `campaign.callers` empty and both slices still `status: compiled`
-**When** each of the two compiled slices is resolved one way — either its callers are flipped to it (`campaign.callers` populated, every entry off `resolves_to: "legacy"`, slice `status: cut-over`) **or** the mirror is retired (slice `status: retired`, the compiled copy **deleted**, no dated stub left behind) — and the standing per-release byte-re-port obligation ends with it
-**Then** `pixi run -e local-recipes cfe-rebuild-guard-check` is **clean** (clause (c) has no legacy caller surviving the declared endgame; clause (b) has no briefed slice behind a landed retro), `campaign-state.yaml` records the disposition per slice with a dated note, the Spec's status flips off `in-progress` via a memlog event, and the effort ends with a `conda-forge-expert` retro entry in `CHANGELOG.md` (Rule 2)
-**Sequencing note (text only, not a `Deps:` token — it names a foreign station's story):** this story must land **before** steward's `fnd:CUTOVR-CAP-3` story (steward Epic 44, S-44.6, "CFE comes home") moves the CFE cell to `skills/domain/conda-forge-expert/`. This Spec's `surface:` and the slice map are written against `.claude/skills/conda-forge-expert/**`; closing the campaign first makes 44.6 a pure move instead of a move that must also re-point a live campaign.
-**Named surface-baseline clause (added 2026-09-09, folding the C-6 residue).** This story already has to re-stamp scoped surface baselines for every governed path it deletes or moves, so it also carries one unrelated-but-adjacent allowlist cleanup: **delete `scripts/spec_surface_allowlist.txt:100`** — the `scripts/failure_catalog_check.py` entry whose own comment reads *"allowlisted pending mason claiming it via a proper folder-format spec"*. `spec-machine-checked-recipe-knowledge` **is** that folder-format spec, and its 2026-09-09 re-derive adds `scripts/failure_catalog_check.py` to its `surface:`, so the allowlist entry becomes a governed path listed twice. **Done means:** the line is removed, `spec-surface-check` reports no finding for that path, and the baseline is re-stamped **scoped** — `python scripts/spec_surface_check.py --write-baseline --spec pyforge-mason/spec-machine-checked-recipe-knowledge` — **never a bare `--write-baseline`** (the baseline reads the working tree and `git ls-files`, and this repo's tree is routinely dirty with other stations' work; a bare stamp bakes their edits into mason's baseline). Stage the file before stamping.
+This Spec's `surface:` and the slice map are written against `.claude/skills/conda-forge-expert/**`; closing the
+campaign first makes 44.6 a pure move instead of a move that must also re-point a live campaign. **Named
+surface-baseline clause (added 2026-09-09, folding the C-6 residue).** This story already has to re-stamp scoped
+surface baselines for every governed path it deletes or moves, so it also carries one unrelated-but-adjacent allowlist
+cleanup: **delete `scripts/spec_surface_allowlist.txt:100`** — the `scripts/failure_catalog_check.py` entry whose own
+comment reads *"allowlisted pending mason claiming it via a proper folder-format spec"*.
+`spec-machine-checked-recipe-knowledge` **is** that folder-format spec, and its 2026-09-09 re-derive adds
+`scripts/failure_catalog_check.py` to its `surface:`, so the allowlist entry becomes a governed path listed twice.
+**Done means:** the line is removed, `spec-surface-check` reports no finding for that path, and the baseline is
+re-stamped **scoped** — `python scripts/spec_surface_check.py --write-baseline --spec
+pyforge-mason/spec-machine-checked-recipe-knowledge` — **never a bare `--write-baseline`** (the baseline reads the
+working tree and `git ls-files`, and this repo's tree is routinely dirty with other stations' work; a bare stamp bakes
+their edits into mason's baseline). Stage the file before stamping.

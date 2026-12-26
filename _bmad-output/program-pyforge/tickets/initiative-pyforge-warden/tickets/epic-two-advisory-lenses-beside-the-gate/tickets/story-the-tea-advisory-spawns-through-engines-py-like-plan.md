@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-two-advisory-lenses-beside-the-gate/tickets/story-tea-test-review-is-a-warden-advisory-finding-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-tea-advisory-reviews-the-diff-from-the-remot/tickets/story-the-tea-advisory-diffs-from-the-remote-tracking-plan.md
@@ -164,8 +163,8 @@ Type / Effort / Deps: fix / S / —.
 - Ledger key: `11-3-the-tea-advisory-spawns-through-engines-py-like-every-other-subprocess`.
 - Ledger status at mint: `backlog`.
 - Deps: —.
-- Spec: `../../../.memlog.md` records the mint; no contract change, `SPEC.md` untouched.
-- Dispatch note: Epic 11's `[epic_surfaces]` entry in `planning-artifacts/marshal-policy.toml` gains every Spec memlog
+- Spec: `../../../.memlog.md` records the mint; no contract change, the initiative ticket untouched.
+- Dispatch note: Epic 11's `[epic_surfaces]` entry in `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/marshal-policy.toml` gains every Spec memlog
   (the `spec-pyforge-core` co-governor reconcile) in the minting commit.
 - Minted 2026-10-07 in one chain commit.
 
@@ -220,7 +219,7 @@ Verification:
 
 Residual risk: static meta guard does not catch dynamic import indirection (documented bounds, same as extract guard).
 
-## Criteria from v6 epics.md (Story 11.3)
+## Criteria (Story 11.3)
 
 As the warden maintainer who holds the spine's rule that `engines.py` is the only module that spawns subprocesses,
 I want the TEA advisory's runner to spawn through an `engines.py` entry point, and a meta test that reds any second spawn site,
@@ -229,7 +228,6 @@ So that every process warden starts runs under `_engine_env()` and a new spawn s
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-suite-lifecycle CAP-4 (Story 11.2 shipped `tea_advisory.py`; folded 2026-09-17 into pyforge-steward:STEWRD-CAP-33) • spine § Boundary contracts (Security boundary: `engines.py` is the only module that spawns subprocesses, always via `_engine_env()`) • suite:AD-4, suite:AD-10 and spec-pyforge-warden WARDEN-CAP-23 unchanged • reopens Epic 11 (doctor Story 41.5) • Dream 2026-10-07 (subprocess seam)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (a TEA entry point over `_engine_env()`, beside `run_pixi_lock`), `src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py` (`_default_runner` calls it; the `subprocess` import and the `TeaRunner` annotation's `subprocess.CompletedProcess` go; docstrings that name `subprocess.run`), `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py` (the Story 13.1 argv test patches the engines seam instead of `tea_advisory.subprocess`), a new `src/shared/packages/pyforge-warden/tests/meta/test_subprocess_sole_site.py`
-**Spec:** `planning-artifacts/specs/spec-11-3-the-tea-advisory-spawns-through-engines-py-like-every-other-subprocess.md`
 **Given** `tea_advisory.py` importing `subprocess` (`:62`) and its `_default_runner` calling `subprocess.run` itself (`:150-:174`) since Story 11.2 (2026-09-07), while the spine's security boundary names `engines.py` the only spawn site (measured on `8ef4a6aa79`: only `engines.py:91` and `tea_advisory.py:62` import `subprocess`; the spine's § Currency reconciliation — 2026-10-07 records the divergence)
 **When** the advisory runs the real `tea-test-review` binary
 **Then** it spawns through an `engines.py` entry point that runs `_engine_env()`: an argv list with no shell, `NO_COLOR=1`, `stdin=DEVNULL`, the advisory's 1800 s timeout, and a typed `ErrorRecord` for a missing binary, a timeout or an OS failure; the `--json` verdict and the markdown report land in scratch space, never in `target`; and `tea_advisory.py` imports `subprocess` in no form

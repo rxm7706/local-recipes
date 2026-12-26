@@ -9,7 +9,7 @@ story: 117-45-scribe-s-live-half-runs-on-every-team-memory-edit
 spec: spec-pyforge-steward
 surface:
   - .github/workflows/pyforge-station-tests.yml
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-45-scribe-s-live-half-runs-on-every-team-memory-edit.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-scribe-s-live-half-runs-on-every-team-memory-edi-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -62,7 +62,7 @@ Ledger key: `117-45-scribe-s-live-half-runs-on-every-team-memory-edit`. Type / E
 
 - 2026-11-28: minted from the review of scribe Epic 37, built in the same PR.
 
-## Criteria from v6 epics.md (Story 117.45)
+## Criteria (Story 117.45)
 
 As the owner of the team-memory index test,
 I want scribe's live half to run whenever any file under `.claude/memory/` changes,
@@ -71,13 +71,12 @@ So that a capture that writes only a record and a hub line is still judged in CI
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); spec-pyforge-scribe:SCRIBE-CAP-36; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a lane that a changed input should fire did not)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (the `changes` step's `scribe_live_paths`), `docs/reference/github-workflows.md` (regenerated if it moves)
-**Spec:** `planning-artifacts/specs/spec-117-45-scribe-s-live-half-runs-on-every-team-memory-edit.md`
 **Given** scribe's live paths list `.claude/memory/MEMORY.md` and `.claude/memory/feedback`, and since scribe Story 37.3 a capture writes a record and a hub line and never `MEMORY.md`
 **When** the two entries become the one directory `.claude/memory`
 **Then** a change to any record, hub or `MEMORY.md` fires scribe's live half
 **And** no other job's paths move, and `test_station_tests_trigger_map.py` passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8556, the archived Story 117.45's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); spec-pyforge-scribe:CAP-36; no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

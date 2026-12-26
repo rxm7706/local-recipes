@@ -131,18 +131,19 @@ Do not absorb corporate-brain REST. Do not add supervisor tables (21.1).
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `4dc8d8abda` (2026-08-24, "Merge pull request #760 from rxm7706/steward/20-2-ledger-finalize"); also `5c6764d9f5` (2026-08-24, "Merge pull request #759 from rxm7706/steward/20-2-media-renditions-and-a-cache-that-cannot"). Ledger row `20-2-media-renditions-and-a-cache-that-cannot-eat-the-queue: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.cursor/pyforge-fleet-drain/queues.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `4dc8d8abda` (2026-08-24, "Merge pull
+request #760 from rxm7706/steward/20-2-ledger-finalize"); also `5c6764d9f5` (2026-08-24, "Merge pull request #759 from
+rxm7706/steward/20-2-media-renditions-and-a-cache-that-cannot"). Ledger row
+`20-2-media-renditions-and-a-cache-that-cannot-eat-the-queue: done`. **Verification:** the station's `verify_commands`
+ran in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 20.2)
+## Criteria (Story 20.2)
 
 As an operator,
 I want uploaded media on shared storage and a cache that cannot evict Celery,
@@ -157,8 +158,8 @@ So that scaling Lane 1 does not lose files or drop builds.
 **And** no Lane 1 state lives on ephemeral pod disk; MinIO/S3 is a review-blocking finding
 **And** search is PostgreSQL FTS; Wagtail background work uses in-tree Celery `BaseTaskBackend` (not django-tasks DB/RQ, not `django-tasks-celery`)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-11` and `UNIFY-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 1728, the archived Story 20.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-2, CAP-11 / canopy:FR-8, canopy:FR-30 • canopy:AD-13, canopy:AD-10 • NFR-C7
+The entry covers `UNIFY-CAP-11` and `UNIFY-CAP-2`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-8` (FR-8) and `STEWRD-REQ-30` (FR-30), which its entry covers. The entry's `covers` carries it since the conversion.

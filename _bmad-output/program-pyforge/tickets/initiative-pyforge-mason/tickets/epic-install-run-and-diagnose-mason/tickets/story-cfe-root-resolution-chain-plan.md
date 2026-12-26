@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: []
 ---
 
@@ -43,7 +42,7 @@ directory; only step 3 checks for it. Whitespace-only values are treated as abse
 via one of four string constants. The walk terminates cleanly (no exception) when it reaches the
 filesystem root (`path.parent == path`) without a match.
 
-**Block If:** none identified — FR-2, epics.md's Story 1.5 AC, and AD-5 fully specify this work.
+**Block If:** none identified — FR-2, tickets.toml's Story 1.5 AC, and AD-5 fully specify this work.
 
 **Never:** Wire `cli.py`'s `--cfe-root`/`MASON_CFE_ROOT` flags to call `resolve_cfe_root` — that is
 Story 1.7 (degradation) and Story 1.8 (`doctor`)'s job. Implement interpreter selection or the CFE
@@ -207,7 +206,7 @@ Status: done
   CFE port, will encounter a resolved-but-wrong root as a distinct failure mode at actual-use
   time, not at resolution time).
 
-## Criteria from v6 epics.md (Story 1.5)
+## Criteria (Story 1.5)
 
 As a **user**,
 I want **Mason to find the conda-forge-expert installation predictably**,
@@ -236,6 +235,6 @@ containing `.claude/scripts/conda-forge-expert/` → not found
 
 *Effort: S. Realizes FR-2; AD-5.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-2` (FR-2).

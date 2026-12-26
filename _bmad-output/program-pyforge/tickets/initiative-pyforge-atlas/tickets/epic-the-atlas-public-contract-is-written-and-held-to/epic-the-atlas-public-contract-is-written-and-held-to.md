@@ -26,7 +26,7 @@ ATLAS-CAP-73 is registered, and `contract.md` joins `companions:`. Story 47.1 wr
   list is trusted.
 - Each meta-test reads outside the package and carries `pytestmark = pytest.mark.live_tree` (registered by Story 48.1).
 - No runtime path changes; both stories are `flag-exempt: detector-or-gate`.
-- Neither story writes `SPEC.md` or the memlog; Story 48.4, the unit's closer, flips ATLAS-CAP-73 to `(shipped <date>)` once
+- Neither story writes the initiative ticket or the memlog; Story 48.4, the unit's closer, flips ATLAS-CAP-73 to `(shipped <date>)` once
   both are done (ruling 6 of the second addendum) and writes the unit's one surface-reconcile event.
 
 ## Outcome
@@ -48,4 +48,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 
 ## Notes
 
-- Converted from v6 `## Epic 47` (ledger key `epic-47`: done).

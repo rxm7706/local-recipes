@@ -41,7 +41,7 @@ Type: **new capability on a shipped chain** — not a rollback of 18–32, not a
 
 - SPEC `shipped` → `in-progress`; STEWRD-CAP-19; Why / Always / Non-goals / success signal.
 - PRD `shipped` → `in-progress`; canopy:FR-46..50; FR-27 note; traceability.
-- `epics.md` Epic 34 (34.1–34.5).
+- `tickets.toml` Epic 34 (34.1–34.5).
 - Architecture spine canopy:AD-22.
 - Dream Grounding: evergreen; STEWRD-CAP-19 now on the SPEC.
 - `htap-query-plane.md` pointer updated (CAP lives here).

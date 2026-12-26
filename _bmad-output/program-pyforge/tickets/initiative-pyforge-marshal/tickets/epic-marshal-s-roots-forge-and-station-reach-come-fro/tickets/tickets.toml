@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 115.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-158", "MARSHL-REQ-249"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "115-1-marshal-finds-the-checkout-and-the-loop-home-through-its-guarded-roots-and-the-guard-that-says-so-can-fire"
+ledger_key = "115-1-marshal-finds-the-checkout-and-the-loop-home-through-its-guarded-roots-and-the-guard-that-says-so-can-fire"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-248"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "115-2-a-landing-reaches-the-spec-surface-verdict-through-doctor-s-command-never-an-import"
+ledger_key = "115-2-a-landing-reaches-the-spec-surface-verdict-through-doctor-s-command-never-an-import"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-148", "MARSHL-REQ-177"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "115-3-marshal-mcp-registers-every-tool-it-lists-and-a-seed-failure-exits-with-the-code-its-taxonomy-documents"
+ledger_key = "115-3-marshal-mcp-registers-every-tool-it-lists-and-a-seed-failure-exits-with-the-code-its-taxonomy-documents"
 
 [[entry]]
 id = 4
@@ -46,5 +46,5 @@ covers = ["CUTOVR-CAP-8", "CORE-CAP-13", "MARSHL-REQ-60"]
 after = ["115.1", "115.2"]
 hitl = false
 risk = "low"
-v6_key = "115-4-marshal-s-forge-repository-is-the-root-of-record-s"
-notes = ["waited on 117.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11639); kept as a note by ruling (dr)"]
+ledger_key = "115-4-marshal-s-forge-repository-is-the-root-of-record-s"
+notes = []

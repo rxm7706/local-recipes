@@ -35,4 +35,3 @@ Decomposes `spec-fleet-hygiene-verification-exemplar-program` CAP-1..5 — delib
 
 ## Notes
 
-- Converted from v6 `## Epic 12` (ledger key `epic-12`: done).

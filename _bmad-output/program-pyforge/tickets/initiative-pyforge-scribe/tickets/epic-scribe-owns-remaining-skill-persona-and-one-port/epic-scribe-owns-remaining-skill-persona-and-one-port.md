@@ -26,4 +26,3 @@ Steward 29.1 compiled the SKF *shape* from scribe.
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).

@@ -34,4 +34,3 @@ Minted 2026-10-11 from the station Dream's entry of that date (eviction guard fl
 
 ## Notes
 
-- Converted from v6 `## Epic 92` (ledger key `epic-92`: done).

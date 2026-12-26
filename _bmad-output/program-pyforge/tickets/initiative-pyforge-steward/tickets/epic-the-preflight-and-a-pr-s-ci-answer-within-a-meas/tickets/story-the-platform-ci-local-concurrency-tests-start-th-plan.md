@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -79,7 +78,7 @@ The independent review found two of the three overlap tests unable to fail for t
 
 A full preflight of all 50 lanes, measured with the harness that measured the baseline on the same machine: 312.5 s cold and 319.1 s warm, against 543.2 s and 532.1 s after PR #2405 (42% and 40% less); about 3,900 CPU-seconds against 6,100. `pyforge-herald-live-test` starts 13 to 17 s in on 6 workers and takes 105 to 118 s; the run is bound by the machine. The only red lanes are `detectors-ci` and `test-ci-meta`, reading the measurement's own uncommitted probe lines, as in the baseline.
 
-## Criteria from v6 epics.md (Story 117.20)
+## Criteria (Story 117.20)
 
 As the operator whose PR waits on `steward-live-test`,
 I want the overlap tests of `platform-ci-local` to start their second run on the first run's state, not on a clock,
@@ -88,13 +87,12 @@ So that three tests stop sleeping 100 s between them.
 **Type:** chore • **Effort:** S • **Deps:** 63.7, 101.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); STEWRD-CAP-152 (the platform-ci-local tests the oracle map files under it); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py`
-**Spec:** `planning-artifacts/specs/spec-117-20-the-platform-ci-local-concurrency-tests-start-the-second-run-when-the-first-holds-the-lock.md`
 **Given** three tests take about 33 s each: a slow run's stubbed `python` sleeps 8 s on every call so that it is sure to still run when the second run starts, one or two seconds later on a fixed clock, and their CI shard takes 101 s where the shard beside it takes 21 s
 **When** the second run starts once the first holds the lock (its `.holder` record exists) or, without a lock, has its services up, and the slow stub sleeps a few seconds a call
 **Then** each test asserts what it asserted, and the three take under 40 s together alone
 **And** `scripts/platform-ci-local.sh` does not change, and the module passes five times in a row with four workers
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8155, the archived Story 117.20's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); CAP-152 (the platform-ci-local tests the oracle map files under it); no AD
+The entry covers `STEWRD-REQ-48` (FR-49).

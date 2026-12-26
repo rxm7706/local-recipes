@@ -128,21 +128,20 @@ Verification: `pixi run --frozen -e pyforge-warden pyforge-warden-test` passed; 
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `epics.md`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `tickets.toml`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 - 2026-11-28: amended in place (append-only, warden Story 35.2, EGM sample finding S54): the I/O & Edge-Case Matrix gains the vanished or renamed repo and empty listing rows. `persist_fleet_repos` retires the rows a complete listing no longer names (`FleetRepo.active`, migration `0005_fleetrepo_active`, changeset `python-agent-platform:25`) and `run_fleet_run` scans active rows only; a listing that lists no repo retires nothing while rows are active (from the independent review). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`.
 
-## Criteria from v6 epics.md (Story 16.2)
+## Criteria (Story 16.2)
 
 **Type:** feature • **Effort:** L • **Deps:** S-16.1 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43) • spine Decision 2
 **Flag:** `pyforge.warden.fleet_scan` (OFF: the fleet-run action is listed as disabled and refuses)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/` (`models.py` `FleetRun` and `FleetRepoScan` on the `ComplianceJob` shape, `tasks.py`, `fleet.py`, a migration), the covering Liquibase changeset under `src/platform/db/`, `src/platform/tests/`, `src/platform/config/flags.json`
-**Spec:** `planning-artifacts/specs/spec-16-2-a-fleet-run-scans-each-inventoried-repo-one-verdict-per-repo.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** Story 16.1's inventory
 **When** the operator starts a fleet run
 **Then** one `FleetRun` row and one `FleetRepoScan` row per repo persist, each per-repo row carrying that repo's own `warden scan` report and exit code from the existing scan call — no fleet-level verdict, and no status outside the job vocabulary and the frozen lattice
 **And** each repo is cloned into a throwaway directory that is gone after a success and after a forced failure; the Celery message carries only ids (keys-not-blobs)
 **And** the actuator runs on fleet repos in dry-run only, so the run makes no forge write
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1014, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43).
+The entry covers `WARDEN-REQ-43` (FR-43).

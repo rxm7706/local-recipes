@@ -9,10 +9,6 @@ baseline_revision: 7e84b9174d740a7a488ba3f5d50d9fea6d0784a4
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-re-scope-gate-measured-cost-recorded-decisio-plan.md
 warnings: [oversized]
 deferred:
@@ -66,9 +62,7 @@ discipline. No slice-3 brief and no endgame stories land before this checkpoint.
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-8-the-slice-2-re-scope-checkpoint`.
+- Ledger key `12-8-the-slice-2-re-scope-checkpoint`.
 - Block until Story 12.7 (`slice-2-recipe-lifecycle` at `status: compiled`/`equivalence:
   green`, or an honestly-recorded non-green) is done — this story's sole Dep.
 - Follow Story 6.4's own note-writing discipline exactly: base the cost accounting on
@@ -78,7 +72,7 @@ discipline. No slice-3 brief and no endgame stories land before this checkpoint.
   in prose — and state whether slice 5's opportunistic porting needs any explicit action yet.
 - Decide/record slices 3-4's own go/adjust/stop and the end-cutover decomposition trigger,
   updating Story 6.4's own "high-level end-cutover plan" with whatever changed since slice 1
-  (e.g. `campaign.callers` population plan; SPEC.md Open Question 4's deprecation posture;
+  (e.g. `campaign.callers` population plan; the initiative ticket Open Question 4's deprecation posture;
   Open Question 5's Rule-2-retro-landing-surface precedent, now that Story 12.7 should have
   set it).
 
@@ -96,7 +90,7 @@ precedent, rather than picking a verdict to avoid halting.
 - Never touch `cfe_rebuild_guard_check.py`'s clause logic (including the clause (d) Story
   12.4 adds) — this story only writes campaign-state.yaml's re-scope note, same as Story
   6.4's own boundary.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -111,37 +105,20 @@ precedent, rather than picking a verdict to avoid halting.
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — add a second dated re-scope note (structured similarly to the existing
   `campaign.re_scope_gate` block — a new key such as `campaign.re_scope_gate_2`, or an
   appended dated entry within the existing note, whichever keeps the file most resumable per
   MASON-CAP-17's "fresh session reads one file" design intent); update slice 3/4's `next_action` text
   to match whatever is decided, mirroring how Story 6.4 updated slice 2's and its own
   `campaign.next_story` field.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
   — read-only source for slice 3 (37/35/22) and slice 4 (2/2/2) sizes, already exact per
   Story 6.4's own re-verification.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md`
   — read-only; Open Questions 4 (deprecation posture) and 5 (Rule-2 retro landing surface)
   should be referenced/updated if Stories 12.6/12.7 resolved either in practice.
 
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
-  -- add a `campaign.re_scope_gate_2` block (sibling of the existing `campaign.re_scope_gate`,
-  same shape: `reached`/`decision`/`pre_conditions`/`note`) recording slice 2's measured cost
-  (Stories 12.6+12.7's real commit history), gathered gaps (dual-maintenance/drift signal from
-  both compiled slices, new cross-slice findings from 12.6/12.7), a structured `decision` field
-  (go/adjust/stop) for slices 3-4, slice 5's opportunistic-porting status, and the end-cutover
-  plan update -- structured field alongside dated prose, per Story 6.4's own review-caught
-  pitfall of recording the verdict only in prose -- DONE: `decision: "adjust"`,
-  `pre_conditions: {slice1_equivalence_closure: {status: open}, slice2_equivalence_closure:
-  {status: open}}` (each key is a nested object with its own `status`/`note` fields, not a
-  flat scalar -- both currently `status: "open"`),
-  cost/gaps/decision/slice-5-status/end-cutover-update all in the dated `note`, every figure
-  independently re-verified against `git show --shortstat` and the live compiled packages
-  (see Auto Run Result below).
 - [x] same file -- update `slices[2].next_action` (slice-3-atlas-intelligence) and
   `slices[3].next_action` (slice-4-project-scanning-security) to name the new gate; no stale
   text left behind (Story 6.4's own review-caught bug) -- DONE, both rewritten to point at
@@ -157,7 +134,7 @@ precedent, rather than picking a verdict to avoid halting.
   `next_action` fields reflect the new gate.
 - Given this story's own scope, when the working tree is diffed, then only
   `campaign-state.yaml` (+ this spec file) changed -- no slice-3 brief
-  (`slices[2].brief_path` stays `null`), no `epics.md`/`sprint-status-ledger.yaml`/CFE-surface
+  (`slices[2].brief_path` stays `null`), no `tickets.toml`/`sprint-status-ledger.yaml`/CFE-surface
   edits.
 
 ## Design Notes
@@ -195,7 +172,7 @@ precedent, rather than picking a verdict to avoid halting.
   "deprecat" and "Rule-2" -- neither touched OQ4 (deprecation posture). Story 12.7 explicitly
   left OQ5 (Rule-2 retro landing surface) "genuinely undecided by this spec," and its own
   `brief_mirrored_through` note confirms no new CFE Rule-2 retro landed during 12.7 (clause (b)
-  was already green), so no precedent was actually set. `SPEC.md` therefore is not edited by
+  was already green), so no precedent was actually set. the initiative ticket therefore is not edited by
   this story (per its own Code Map read-only note: update only if 12.6/12.7 resolved either in
   practice; neither did) -- both remain open, restated as still-open in `re_scope_gate_2`'s
   note rather than silently dropped.
@@ -244,13 +221,13 @@ precedent, rather than picking a verdict to avoid halting.
     Notes/Auto Run Result/YAML note, matching Stories 6.4 and 12.7's own pattern;
     `warnings: [oversized]`'s unquoted form, matching the immediately preceding
     story's style) or explicitly out of this story's writable Code Map (OQ4/OQ5
-    unowned -- SPEC.md is read-only per this story's own Code Map;
+    unowned -- the initiative ticket is read-only per this story's own Code Map;
     `failure_catalog_generator.py` restated -- slice-map.md is read-only). The
     `pre_conditions` key-naming-convention finding was also rejected: the "same shape"
     comment refers to the block's 4-field structure (`reached`/`decision`/
     `pre_conditions`/`note`), not the sub-keys' naming, so no contradiction exists.
 
-### 2026-10-10 — Follow-up review pass (bmad-build-auto re-dispatch)
+### 2026-10-10 — Follow-up review pass (bmad-agent-dev re-dispatch)
 - verdicts: 18 findings — high 0, medium 0, low 0, false 2, maybe-false 0; reject 15; defer 1 (carried)
 - patch: 0
 - findings:
@@ -294,7 +271,6 @@ and slice 3 (the next candidate) is 12.3x slice 1's size, which is exactly the s
 Story 6.4's own note flagged this repeat checkpoint for.
 
 **Files changed:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   -- only file touched: `campaign.re_scope_gate_2` added; `campaign.next_story`,
   `slices[2].next_action` (slice-3), and `slices[3].next_action` (slice-4) updated to stay
   consistent with the new gate.
@@ -368,7 +344,7 @@ pyforge-mason-test` exit 0; `python scripts/spec_surface_reconcile.py` exit 0.
    gate), never `re_scope_gate_2.pre_conditions` -- a future session could still write
    slice 3 or 4's `brief_path` without the detector objecting. This story's own
    Never-boundary explicitly forbids touching that detector's clause logic to close it.
-3. SPEC.md's Open Questions 4 and 5 remain genuinely open (restated, not resolved, in
+3. the initiative ticket's Open Questions 4 and 5 remain genuinely open (restated, not resolved, in
    `re_scope_gate_2.note`) -- unchanged risk carried forward from Story 12.7, not
    introduced by this story.
 4. Landing (git commit beyond this session's working tree, the ledger flip for key
@@ -376,7 +352,7 @@ pyforge-mason-test` exit 0; `python scripts/spec_surface_reconcile.py` exit 0.
    per this campaign's own established convention -- no `recipes/**` or `pixi.toml`
    change occurred, so no env-sync is needed.
 
-## Criteria from v6 epics.md (Story 12.8)
+## Criteria (Story 12.8)
 
 **Type:** chore • **Effort:** S • **Deps:** S-12.7 • **FR/AD:** spec-conda-forge-expert-rebuild CAP-4
 **Given** the completed slice 2 **Then** a second dated re-scope note in campaign state

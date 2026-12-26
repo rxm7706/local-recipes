@@ -14,7 +14,6 @@ surface:
   - 'src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -75,7 +74,7 @@ Ledger key: `67-1-the-contract-mutation-tests-analyse-each-module-once`.
 
 `test_public_contract.py` alone: 69.0 s before, 16.5 s after (24%), 100 passed with the new test that holds the cache changes no fact. The per-module part now includes each module's flag reads, the costliest per-module step (87 of 139 s under the profiler). `pyforge-doctor-live-test` alone: 50.6 s before, 25.3 s after.
 
-## Criteria from v6 epics.md (Story 67.1)
+## Criteria (Story 67.1)
 
 As the operator whose preflight runs doctor's live half,
 I want the contract module's mutation tests to analyse each module once, not the whole package again per case,
@@ -84,7 +83,6 @@ So that 81 cases stop parsing every doctor module three seconds at a time.
 **Type:** chore • **Effort:** S • **Deps:** doctor 57.2 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); spec-pyforge-doctor DOCTOR-CAP-97 (its test); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py`
-**Spec:** `planning-artifacts/specs/spec-67-1-the-contract-mutation-tests-analyse-each-module-once.md`
 **Given** `test_public_contract.py` spends 215 single-thread seconds, each of its 81 mutation cases deriving the facts of the whole package again (about 3 s a call)
 **When** the per-module part of `_code_facts` is computed once per module text in a run and reused
 **Then** every test passes with the assertions it had, and the module takes under a quarter of its time alone

@@ -109,8 +109,8 @@ agent operation would experience.
 - Cross-station: each of the six stations' own test suite (`pixi run -e pyforge-<station> pyforge-<station>-test -- -k "start_get or mcp_disconnect"`) — expected: pass
 - Confirm the multi-minute disconnect test genuinely interrupts transport (inspect the test's mechanism, not just its assertion)
 
-## Criteria from v6 epics.md (Story 49.3)
+## Criteria (Story 49.3)
 
-**Type:** feat • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-4 (`SPEC.md` success) • Stories 21.3 / 21.4 shipped the mounts
+**Type:** feat • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-4 (the initiative ticket success) • Stories 21.3 / 21.4 shipped the mounts
 **Surface:** the six station MCP faces without `start`/`get`, `django_pyforge/mcp_dual_era.py`, a transport-interrupting test
 **Given** `start`/`get` exists on atlas and warden only and the disconnect test never interrupts transport **When** the six other faces gain the pair over the same durable store and a test drops the connection mid-op across a multi-minute run **Then** the agent retrieves the result after reconnect on every station, and STEWRD-CAP-4's `verified:` line reads fully exercised

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 106.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "106-1-the-two-mypy-lanes-keep-separate-caches"
+ledger_key = "106-1-the-two-mypy-lanes-keep-separate-caches"

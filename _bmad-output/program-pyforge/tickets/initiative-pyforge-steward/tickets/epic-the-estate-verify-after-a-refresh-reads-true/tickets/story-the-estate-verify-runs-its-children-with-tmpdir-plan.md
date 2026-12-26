@@ -17,10 +17,9 @@ surface:
   - 'tests/scripts/test_mcp_factory_stdio_translator.py'
   - 'tests/scripts/fake_fastmcp3_stdio_child.py'
   - 'docs/how-to/refresh-the-estate.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-verify-after-a-refresh-reads-true/tickets/story-the-estate-verify-runs-its-children-with-tmpdir-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - .steward/estate-refresh/2026-12-04.json
 warnings: []
@@ -235,7 +234,7 @@ lane is green once `TMPDIR` is on disk.
    - the flag-inventory live reports;
    - the container-volume round trip, which skips without its image.
 
-## Criteria from v6 epics.md (Story 161.1)
+## Criteria (Story 161.1)
 
 As the operator reading an estate verify after a refresh,
 I want each red row to be a real red, with its cause in the journal,
@@ -244,7 +243,6 @@ So that a refresh lands on a verify I can trust instead of a list of reds to exp
 **Type:** chore • **Effort:** M • **Deps:** none • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (realized; no text change); no AD moves
 **Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, `docs/governance/realization-register.yaml`, `tests/scripts/test_mcp_factory_stdio_translator.py`, `tests/scripts/fake_fastmcp3_stdio_child.py`, `docs/how-to/refresh-the-estate.md`
-**Spec:** `planning-artifacts/specs/spec-161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause.md`
 **Given** the 2026-12-04 verify went red on `pyforge-herald-live-test` (tmpfs scratch), `sbom-laptop-gate` (the same red inside it, its tail hidden by pixi's banners), `pyforge-doctor-scripts-test` (the translator tests sharing one journal while pytest 9.2.0 no longer honors `xdist_group`), kubernetes-helm's `platform-ci-local` (no container daemon) and the codegraph probe (HEAD moved after realize)
 **When** the verify sets `TMPDIR` for its children by the preflight's rule, holds a lock for its run, drops pixi's task banners from a red row's tail, and runs `platform-ci-local-test` for kubernetes-helm; the translator tests keep a journal per test; and the how-to has the operator re-sync the kit after committing the realize journal
 **Then** a second verify started while one runs exits 3 and touches no worktree; every child of a verify sees a `TMPDIR` on disk; a red row's tail ends with the command's own output

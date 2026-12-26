@@ -194,7 +194,7 @@ repair: it touches only spec-governance bookkeeping outside the reviewed code di
 **Residual risks:** none identified. The repair is governance bookkeeping only; the underlying
 implementation and its review were already complete and unchanged.
 
-## Criteria from v6 epics.md (Story 3.2)
+## Criteria (Story 3.2)
 
 As a **library maintainer**,
 I want **to build my wheel, sdist, and conda package in one command**,
@@ -228,6 +228,6 @@ So that **I have every artifact ready before deciding where to send it**.
 
 *Effort: M. Realizes FR-15, FR-21, FR-22; AD-6.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-15` (FR-15), `MASON-REQ-21` (FR-21) and `MASON-REQ-22` (FR-22).

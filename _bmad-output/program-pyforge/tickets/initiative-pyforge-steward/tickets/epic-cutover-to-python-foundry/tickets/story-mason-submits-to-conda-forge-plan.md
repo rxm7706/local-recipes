@@ -29,11 +29,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-44-9-mason-submits-to-conda-forge.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 - Do not flip ledger key `44-9-mason-submits-to-conda-forge` off `blocked` (operator confirmation required).
@@ -50,10 +50,9 @@ declared_low_risk: false
 ## Binding
 
 Parent Spec capability: `fnd:CUTOVR-CAP-6`.
-Surface: named on the story in epics.md
+Surface: named on the story in tickets.toml
 Ledger key: `44-9-mason-submits-to-conda-forge`.
 Ledger status at mint (unchanged): `blocked`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-44-9-mason-submits-to-conda-forge.md`.
 
 ## Epic excerpt
 
@@ -65,7 +64,7 @@ So that an agent-opened PR never targets `local-recipes`.
 **Outward (`fnd:AD-9`):** opens pull requests against conda-forge — held `blocked`; dispatched only on the operator's explicit confirmation.
 **Given** the submit path **When** an agent submits **Then** the target is staged-recipes or the bot fork, never `local-recipes` (asserted in a test on the submit path), and feedstock updates use the maintainer-edit path
 
-## Criteria from v6 epics.md (Story 44.9)
+## Criteria (Story 44.9)
 
 As a platform operator,
 I want `submit` targeting staged-recipes or the bot fork and `update` targeting the feedstock maintainer-edit path from foundry,
@@ -75,6 +74,6 @@ So that an agent-opened PR never targets `local-recipes`.
 **Outward (`fnd:AD-9`):** opens pull requests against conda-forge — held `blocked`; dispatched only on the operator's explicit confirmation.
 **Given** the submit path **When** an agent submits **Then** the target is staged-recipes or the bot fork, never `local-recipes` (asserted in a test on the submit path), and feedstock updates use the maintainer-edit path
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 2887, the archived Story 44.9's `**FR/AD:**` field: fnd:CAP-6 • fnd:AD-4, fnd:AD-9, fnd:AD-11 • CLAUDE.md Rule 1 / Rule 2 (Mason)
+The entry covers `CUTOVR-CAP-6`.

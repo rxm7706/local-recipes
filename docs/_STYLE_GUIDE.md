@@ -9,7 +9,7 @@ verified: 2026-11-24
 ---
 
 :::note[Provenance]
-Vendored 2026-09-20 from BMAD-METHOD's `docs/_STYLE_GUIDE.md` (MIT License, © 2025 BMad Code, LLC) so this repo's `bmad-os-diataxis` skill reads the same rules the upstream skills were written against. Kept as close to upstream as possible on purpose: the only edits replace "BMAD" with "PyForge" where the sentence is about the reader's product, and paths that assume upstream's `docs-site/` layout stay as written until this repo's docs site matches it (herald Dream, 2026-09-20). Re-vendor rather than fork.
+Vendored 2026-09-20 from BMAD-METHOD's `docs/_STYLE_GUIDE.md` (MIT License, © 2025 BMad Code, LLC) so this repo's `bmad-os-diataxis` skill reads the same rules the upstream skills were written against. Kept as close to upstream as possible on purpose: the only edits replace "BMAD" with "PyForge" where the sentence is about the reader's product and give the examples the skills and the planning store this repo installs, and paths that assume upstream's `docs-site/` layout stay as written until this repo's docs site matches it (herald Dream, 2026-09-20). Re-vendor rather than fork.
 :::
 
 This project adheres to the [Google Developer Documentation Style Guide](https://developers.google.com/style) and uses [Diataxis](https://diataxis.fr/) to structure content. Only project-specific conventions follow.
@@ -95,7 +95,7 @@ Critical warnings only — data loss, security issues
 | Skill        | Agent   | Purpose                              |
 | ------------ | ------- | ------------------------------------ |
 | `bmad-brainstorming` | Analyst | Brainstorm a new project             |
-| `bmad-prd`        | PM      | Create Product Requirements Document |
+| `bmad-agent-pm`   | PM      | Create Product Requirements Document |
 ```
 
 ## Folder Structure Blocks
@@ -107,9 +107,9 @@ Show in "What You've Accomplished" sections:
 your-project/
 ├── _bmad/                                   # BMad configuration
 ├── _bmad-output/
-│   ├── planning-artifacts/
-│   │   └── PRD.md                           # Your requirements document
-│   └── implementation-artifacts/
+│   └── program-<name>/                      # Your ticket store: a program, its initiatives, epics and stories
+│       ├── program-<name>.md
+│       └── tickets/
 ├── AGENTS.md                                # agent instructions (optional, via bmad-project-context)
 └── ...
 ```
@@ -413,7 +413,7 @@ Only for work that benefits from architecture. Clear work can enter implementati
 
 ### Can I change my plan later?
 
-Yes. The `bmad-correct-course` workflow handles scope changes mid-implementation.
+Yes. The `bmad-agent-po` agent replans when a change lands mid-implementation.
 
 **Have a question not answered here?** [Open an issue](...) or ask in [Discord](...).
 ```

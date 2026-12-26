@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-57-3-pixitainer-docker-re-evaluated-hand-rolled-containerfile-kept.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,18 +35,17 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | `pixitainer-docker` 0.8.3 is now on conda-forge (missing as a Docker backend when Story 10.3 evaluated SIF-only `pixitainer`) | this story lands **Then** `pixitainer-eval.md` carries a dated Design Note with each Story-10.3 must-hold row scored pa… | `pixitainer-eval.md` carries a dated Design Note with each Story-10.3 must-hold row scored pass/fail and the CLI/package actually invoked | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | a failing row keeps the hand-rolled Containerfile rather than reopening SIF-only `pixi-containerize` | n/a |
-| And-clause from epics.md | when the story lands | Mason presenton's own pixitainer usage is untouched either way | n/a |
+| And-clause from tickets.toml | when the story lands | a failing row keeps the hand-rolled Containerfile rather than reopening SIF-only `pixi-containerize` | n/a |
+| And-clause from tickets.toml | when the story lands | Mason presenton's own pixitainer usage is untouched either way | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
-Surface: named on the story in epics.md
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: named on the story in tickets.toml
 Ledger key: `57-3-pixitainer-docker-re-evaluated-hand-rolled-containerfile-kept`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-57-3-pixitainer-docker-re-evaluated-hand-rolled-containerfile-kept.md`.
 
 ## Epic excerpt
 
@@ -81,7 +80,7 @@ outcome: fail, hand-rolled Containerfile kept
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 57.3)
+## Criteria (Story 57.3)
 
 As a platform operator,
 I want the Docker/Podman pixitainer backend re-tested against the Story 10.3

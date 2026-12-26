@@ -1,6 +1,6 @@
 # Glossary — Scribe
 
-Companion to `SPEC.md`, pointer-only: one line per station term the Spec uses that the 2026-11-01 EGM audit's
+Companion to the initiative ticket, pointer-only: one line per station term the Spec uses that the 2026-11-01 EGM audit's
 reviewers found undefined (`research/egm-audit-2026-11-01.md`), each saying where the term is defined. Fleet
 terms (station, `CAP-n`, `FR-n`, `AD-n`, the tiers, Path B, the `(ready <date>)`, `(shipped <date>)` and
 `(retired <date>[: <reason>])` markers and their qualifiers) are in
@@ -53,11 +53,9 @@ decisions behind every CAP are in this folder's `.memlog.md`. Below, "the parity
 - **Derived facts, section digest, prose** — `Estate.section_facts()`, `digests()` and `_DIGEST_RE` in `catalog.py`; its module docstring says what is exempt (OQ-CAP-32-1, decided in the memlog 2026-09-29).
 - **Section sources ("traceable")** — `SECTION_SOURCES` in `catalog.py`.
 - **Skill family** — the `FAMILY_*` constants and `_family_for()` in `catalog.py`.
-- **Verdict, wielder, provisioning path, hazards** — columns of § 1 of `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md`.
+- **Verdict, wielder, provisioning path, hazards** — columns of § 1 of `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md`.
 - **Disagreement** — `find_disagreements()` in `catalog.py` (Constraint *The catalog derives, never decides*).
-- **`installShims`, `skf-manifest.yaml`** — `_bmad/_config/manifest.yaml` and `_bmad/_config/skf-manifest.yaml`, read by `read_installed()` in `catalog.py`.
 - **`HARNESS_VERSION_RANGE_TEXT`** — marshal's constant in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, read by `read_harness_range()` in `catalog.py`.
-- **Release-cadence step headings** — `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/release-cadence.md`, read by `read_cadence_steps()` in `catalog.py`.
+- **Release-cadence step headings** — `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md`, read by `read_cadence_steps()` in `catalog.py`.
 - **pipeline-truth** — the output of `steward suite pipeline-truth --json`, read by `read_pipeline_truth()` in `catalog.py`.
 - **Kill switch** — the flag `pyforge.scribe.bmad_estate_catalog` in `src/platform/config/flags.json`, under `spec-feature-flag-governance:FTFLAG-CAP-7` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`).
-- **INV-4** — in the Constraint *No station internals for a constant*, the memlog's 2026-09-29 constraint entry ("the detector is owned"); the archived `spec-fidelity-enforcement` uses INV-4 for a different invariant (`archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-fidelity-enforcement/.memlog.md`, SCRIBE-CAP-2).

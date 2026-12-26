@@ -20,10 +20,10 @@ recovery session that is NOT already closed by that Dream's four environment-int
 `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress
 `spec-sprint-status-promotion-regression-guard` fix) or by
 [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s
-own 2026-09-10 addendum (`factory spin`'s missing station-in-flight guard). Three real gaps
+own 2026-09-10 addendum (`factory loop`'s missing station-in-flight guard). Three real gaps
 surfaced live, each hit multiple times in the same session, each costing real operator time to
-recover from by hand: `factory spin` can be launched twice against the same loop home with zero
-refusal; a crashed dispatch/spin session loses uncommitted worktree progress unless the operator
+recover from by hand: `factory loop` can be launched twice against the same loop home with zero
+refusal; a crashed dispatch/loop session loses uncommitted worktree progress unless the operator
 notices and manually checkpoints it before the worktree is reprovisioned; and a crashed session's
 terminal verdict (`failed`, `stopped_externally`) is indistinguishable from a genuine code failure
 to `factory drain`, which treats both as permanently blocked with no sanctioned retry path.
@@ -38,7 +38,7 @@ to tell "the session died before doing anything" apart from "the session ran and
 
 ## Outcome
 
-Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress `spec-sprint-status-promotion-regression-guard` fix) or by [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s own 2026-09-10 addendum (`factory spin`'s missing station-in-flight guard).
+Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress `spec-sprint-status-promotion-regression-guard` fix) or by [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s own 2026-09-10 addendum (`factory loop`'s missing station-in-flight guard).
 
 ## References
 
@@ -46,4 +46,3 @@ Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s
 
 ## Notes
 
-- Converted from v6 `## Epic 34` (ledger key `epic-34`: done).

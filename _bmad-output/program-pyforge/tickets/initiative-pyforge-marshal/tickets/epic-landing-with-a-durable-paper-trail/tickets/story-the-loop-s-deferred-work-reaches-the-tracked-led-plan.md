@@ -19,7 +19,7 @@ warnings: ['oversized']
 **Problem:** When a story's follow-up-review damping cap is spent, bmad-loop refiles the
 recommendation as a bare `DW-<n>` id in the gitignored `implementation-artifacts/deferred-work.md`
 (Tier-3) — a note that does not survive a clone or worktree teardown, and nothing today promotes it
-into the tracked `planning-artifacts/deferred-work-ledger.md` when the story lands. Measured
+into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` when the story lands. Measured
 2026-08-09: two of seven such entries (`DW-1`/`DW-2`) were promoted only because a human did it by
 hand; five (`DW-3`…`DW-7`) stood as `tier3-only-deferral` findings until also hand-promoted the same
 day (already committed, `c6b877f0cc`, ids `DW-FU-2-1`/`DW-FU-2-6`/`DW-FU-3-3`/`DW-FU-3-4`/`DW-FU-3-5`
@@ -70,8 +70,8 @@ WARN-tier finding (`MRS-LAND-010`), the same non-blocking tier as `MRS-LAND-008`
 
 ## Code Map
 
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py` -- NEW pure module (mirrors `core/promotion.py`'s split): `DeferralCandidate` dataclass (`tier3_id`, `story_key`, `title`, `source_spec`, `severity`, `reason`, `status`); `parse_followup_deferrals(text) -> tuple[DeferralCandidate, ...]` (matches `### DW-<n>: Follow-up review...` blocks by column-0-anchored field lines `origin:`/`source_spec:`/`severity:`/`reason:`/`status:`, tolerating interleaved indented anonymous bullets between fields -- the live shape of Tier-3's own `DW-6` block, `implementation-artifacts/deferred-work.md:483-504`); `promoted_id(key) -> str` (`f"DW-FU-{render_filename_slug(key)}"`); `render_ledger_entry(candidate, *, promoted_date) -> str` (the bulleted `- source_spec:/summary:/evidence:/promoted:/severity:/status:` shape, matching the existing `DW-FU-2-1`..`DW-FU-3-5` entries verbatim in `planning-artifacts/deferred-work-ledger.md:650-693` as the golden template); `deferrals_to_promote(candidates, landing_keys, tracked_text) -> tuple[DeferralCandidate, ...]` (filters to `story_key in landing_keys` and `promoted_id(story_key) not in tracked_text`).
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py` -- new `_MRS_LAND_010` constant + `_LAND_DEFERRED_WORK_KIND = "land-deferred-work-promotion"`; new helper `_promote_deferred_work(fs, vcs, root, slug, wave_keys, clock, deploy_run, findings) -> tuple[str, ...]` reading Tier-3 `implementation-artifacts/deferred-work.md` and tracked `planning-artifacts/deferred-work-ledger.md` (same `root / "_bmad-output" / "projects" / slug / ...` paths `cli/deploy.py` already uses), locking/appending/committing/journaling per the Boundaries above; called from the already-landed shortcut (~land.py:587, alongside its own `_resync_home_branch` call) and from the merge path immediately after `data["merged"] = True` (~land.py:967, before the OBSERVATION journal write); sets `data["deferred_work_promoted"]` only when non-empty.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py` -- NEW pure module (mirrors `core/promotion.py`'s split): `DeferralCandidate` dataclass (`tier3_id`, `story_key`, `title`, `source_spec`, `severity`, `reason`, `status`); `parse_followup_deferrals(text) -> tuple[DeferralCandidate, ...]` (matches `### DW-<n>: Follow-up review...` blocks by column-0-anchored field lines `origin:`/`source_spec:`/`severity:`/`reason:`/`status:`, tolerating interleaved indented anonymous bullets between fields -- the live shape of Tier-3's own `DW-6` block, `implementation-artifacts/deferred-work.md:483-504`); `promoted_id(key) -> str` (`f"DW-FU-{render_filename_slug(key)}"`); `render_ledger_entry(candidate, *, promoted_date) -> str` (the bulleted `- source_spec:/summary:/evidence:/promoted:/severity:/status:` shape, matching the existing `DW-FU-2-1`..`DW-FU-3-5` entries verbatim in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md:650-693` as the golden template); `deferrals_to_promote(candidates, landing_keys, tracked_text) -> tuple[DeferralCandidate, ...]` (filters to `story_key in landing_keys` and `promoted_id(story_key) not in tracked_text`).
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py` -- new `_MRS_LAND_010` constant + `_LAND_DEFERRED_WORK_KIND = "land-deferred-work-promotion"`; new helper `_promote_deferred_work(fs, vcs, root, slug, wave_keys, clock, deploy_run, findings) -> tuple[str, ...]` reading Tier-3 `implementation-artifacts/deferred-work.md` and tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (same `root / "_bmad-output" / "projects" / slug / ...` paths `cli/deploy.py` already uses), locking/appending/committing/journaling per the Boundaries above; called from the already-landed shortcut (~land.py:587, alongside its own `_resync_home_branch` call) and from the merge path immediately after `data["merged"] = True` (~land.py:967, before the OBSERVATION journal write); sets `data["deferred_work_promoted"]` only when non-empty.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py::_render_text_land` -- print `deferred_work_promoted` when present (mirrors the existing `home_current` `if "key" in data` clause).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py` / `core/verdict.py` -- register `MRS-LAND-010`, classify `Verdict.WARN` (append to `REGISTERED_CODES` and `_CLASSIFY_TABLE`, same pattern as `MRS-LAND-008`/`009`).
 - `src/shared/packages/pyforge-marshal/tests/unit/test_deferred_work.py` -- NEW: `parse_followup_deferrals` (incl. the `DW-6`-shaped interleaved-bullet case, and a non-`review-budget-followup` origin being ignored), `promoted_id`, `render_ledger_entry`, `deferrals_to_promote` (in-scope, no-match, already-promoted-by-text).
@@ -88,7 +88,7 @@ WARN-tier finding (`MRS-LAND-010`), the same non-blocking tier as `MRS-LAND-008`
 - [x] `tests/unit/test_land.py` -- promote-on-merge, promote-on-already-landed, idempotent re-run, lock-contention WARN, no-match no-op
 
 **Acceptance Criteria:**
-- Given a landing story whose Tier-3 `deferred-work.md` carries a `review-budget-followup` entry naming it, when that story's wave is confirmed landed (merged, or already-landed and reconfirmed), then a `DW-FU-<epic>-<seq>` entry is appended to `planning-artifacts/deferred-work-ledger.md` in its own dedicated commit, and `scripts/deferred_work_check.py` reports zero `tier3-only-deferral` findings for that story's Tier-3 id.
+- Given a landing story whose Tier-3 `deferred-work.md` carries a `review-budget-followup` entry naming it, when that story's wave is confirmed landed (merged, or already-landed and reconfirmed), then a `DW-FU-<epic>-<seq>` entry is appended to `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` in its own dedicated commit, and `scripts/deferred_work_check.py` reports zero `tier3-only-deferral` findings for that story's Tier-3 id.
 - Given a `DW-FU-<epic>-<seq>` entry already present in the tracked ledger's text, when `land` runs again for that same story, then no duplicate entry is appended and no advisory lock is acquired.
 - Given the five pre-existing standing entries (Tier-3 `DW-3`…`DW-7`, already promoted as `DW-FU-2-1`/`DW-FU-2-6`/`DW-FU-3-3`/`DW-FU-3-4`/`DW-FU-3-5` in commit `c6b877f0cc`), when `scripts/deferred_work_check.py` runs against pyforge-marshal, then it continues to report zero findings (already true; this story's own test suite must not regress it).
 
@@ -99,7 +99,7 @@ scripts/deferred_work_check.py` already prints "OK: every Tier-3 deferral has a 
 pyforge-marshal (commit `c6b877f0cc`, already on `main` and this branch). This story's own new code
 must reproduce that SAME entry shape for future promotions, not redo the backfill.
 
-**Golden template** (`planning-artifacts/deferred-work-ledger.md:650-657`, `render_ledger_entry`'s
+**Golden template** (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md:650-657`, `render_ledger_entry`'s
 target shape almost verbatim -- only the `promoted:` sentence's "manual act" framing changes to
 reflect automation):
 ```
@@ -264,7 +264,7 @@ hand. Adds `MRS-LAND-010` (WARN) for advisory-lock contention or a
 
 **Residual risks:** None new. The story's own Review Triage Log already carries the 4 accepted deferrals (second-followup-deferral invisibility, unreconciled journal intent on a `commit_paths` failure, silent `source_spec:` parse drop, stale Tier-3 `status:` field) as known, accepted gaps.
 
-## Criteria from v6 epics.md (Story 4.13)
+## Criteria (Story 4.13)
 
 As the operator,
 I want a follow-up the loop defers to land in the tracked ledger with a non-colliding id,
@@ -280,13 +280,13 @@ writes generic `DW-<n>` ids into gitignored Tier-3.
 
 **Given** a story whose damping cap was spent and which filed a Tier-3 deferral
 **When** that story lands
-**Then** the deferral is promoted into `planning-artifacts/deferred-work-ledger.md` under the
+**Then** the deferral is promoted into `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` under the
 `DW-<story>-<n>` convention, so the next damped story cannot collide with it
 **And** `deferred-work-check` reports **zero** `tier3-only-deferral` findings for that story
 **And** the five standing entries (`DW-3`…`DW-7`) are promoted or dispositioned with a reason —
 never deleted to clear the count
 **And** promotion is idempotent: re-running it does not duplicate an already-promoted entry
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-25` (FR-175). Restored: `MARSHL-REQ-25` from `archive-v6/epics.md` line 1285 (Story 4.13's `**FR/AD:**` line: `FR-175`).
+The entry covers `MARSHL-REQ-25` (FR-175).

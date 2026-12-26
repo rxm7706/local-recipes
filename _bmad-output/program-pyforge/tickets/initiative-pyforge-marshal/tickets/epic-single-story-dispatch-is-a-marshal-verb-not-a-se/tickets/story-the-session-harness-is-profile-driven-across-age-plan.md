@@ -9,15 +9,13 @@ baseline_revision: 5bae7d330164a14de41ca789d8edefeab858a213
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-fleet-wide-drain-is-a-marshal-orchestrated-mode-plan.md
 warnings:
   - "copilot profile: argv shape live-verified earlier on 2026-08-27 (COPILOT-OK, exit 0) but the same day's final smoke re-probe failed rc=1 'You have no quota' -- an account-quota condition no non-interactive probe can pre-detect; recorded in the profile's notes/authcheck_note."
   - "gemini model ids are hang-sensitive: the retired gemini-2.5-flash id made -p HANG past 180s (no error); the shipped map is probe-verified (gemini-3-flash-preview end-to-end; gemini-3-pro-preview accepted by the service but 429-quota-blocked on this account's free tier at probe time)."
   - "pre-existing suite red, untouched: tests/meta/test_skf_domain_skill.py::test_context_files_not_hand_edited fails on origin/main itself (CLAUDE.md carries a committed SKF block); fixing it requires editing CLAUDE.md, outside this story's permitted surface."
 deferred:
-  - "Wire the repo-defaults policy layer into the remaining compose() call sites (spin, gate, land, deploy, init, retire, adapters smoke, dispatch_verify) -- inert today because policy-defaults.toml carries only values equal to code defaults for the keys those paths read; recorded in Design Notes."
+  - "Wire the repo-defaults policy layer into the remaining compose() call sites (loop_run, gate, land, deploy, init, retire, adapters smoke, dispatch_verify) -- inert today because policy-defaults.toml carries only values equal to code defaults for the keys those paths read; recorded in Design Notes."
 ---
 
 <intent-contract>
@@ -58,7 +56,7 @@ read at the `marshal config` and `marshal factory dispatch` boundaries.
 
 ## Acceptance Criteria
 
-Lifted from `epics.md` Story 22.8 (the epic's exact Given/When/Then):
+Lifted from `tickets.toml` Story 22.8 (the epic's exact Given/When/Then):
 
 - Given a station dispatch when the operator's policy expresses an ordered
   `harness_preference` then the session launches under the first profile whose binary
@@ -115,8 +113,6 @@ Decomposed for traceability:
 - Honest per-profile provenance: `verified` + `notes` in each packaged TOML state what was
   empirically smoke-tested (2026-08-27: claude, cursor, gemini, copilot on this machine)
   vs declared-untested (devin — no local binary exists; cloud service).
-- `BMAD_ACTIVE_PROJECT` per-invocation + physical artifact paths; never
-  `scripts/bmad-switch` (standing HARD rule).
 - Ledger key: `22-8-the-session-harness-is-profile-driven-across-agent-clis`.
 
 **Never:**
@@ -168,7 +164,7 @@ Decomposed for traceability:
   `session.log`.
 - **repo-defaults wiring scope:** `compose()` + the `marshal config` and
   `factory dispatch` boundaries. Deferred (recorded, not silent): the remaining
-  `compose()` call sites (`spin`, `gate`, `land`, `deploy`, `init`, `retire`,
+  `compose()` call sites (`loop`, `gate`, `land`, `deploy`, `init`, `retire`,
   `adapters`, `dispatch_verify`) still compose without the repo layer — inert today
   because `policy-defaults.toml` carries only values equal to code defaults; wiring them
   is follow-up hygiene, not a behavior gap for this story's two engines.
@@ -250,18 +246,18 @@ Decomposed for traceability:
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `5dfe5826c3` (2026-08-27, "feat(marshal): story 22.8 -- session harness profile-driven across agent CLIs (claude/cursor/gemini/copilot ve"). Ledger row `22-8-the-session-harness-is-profile-driven-across-agent-clis: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/policy-defaults.toml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-the-session-harness-is-profile-driven-across-age-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/pyproject.toml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py` (+18 more)
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `5dfe5826c3` (2026-08-27, "feat(marshal):
+story 22.8 -- session harness profile-driven across agent CLIs (claude/cursor/gemini/copilot ve"). Ledger row
+`22-8-the-session-harness-is-profile-driven-across-agent-clis: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 22.8)
+## Criteria (Story 22.8)
 
 **Type:** feature • **Effort:** L • **Deps:** S-22.1 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-165)
 **Surface:** `adapters/harness_bmadbuild.py` (the FR-52 seam, grown profile-plural), `core/harness_profile.py` (new), `data/harness_profiles/*.toml`, `ports/build_harness.py`, `cli/dispatch.py`, `core/policy.py` (new `harness_preference` key + the documented repo-defaults layer wired into `compose()`), `adapters/harness_bmadloop.py` (`[adapter].name` derivation)
@@ -280,6 +276,6 @@ both engines — `marshal factory dispatch` directly, and bmad-loop via
 `render_policy_toml`'s `[adapter].name` derivation — with the previous cursor behavior
 preserved as the `cursor` profile.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3648 (Story 22.8's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

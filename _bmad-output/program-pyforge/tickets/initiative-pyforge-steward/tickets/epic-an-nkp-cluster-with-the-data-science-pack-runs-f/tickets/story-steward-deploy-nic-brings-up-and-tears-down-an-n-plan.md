@@ -25,7 +25,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4); the owning station files the removal story"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
@@ -65,7 +64,7 @@ Type / Effort / Deps: feature / L / none.
 - Apply the unprivileged-port sysctl or the config's port override before `up` on rootless Docker, and say which in the journal.
 
 **Never:**
-- Never commit a secret, a kubeconfig or `.env`; never touch `main` or any `gitops/*` branch from this story; never hand-edit `SPEC.md`; never run `nic` against a cloud provider in this story.
+- Never commit a secret, a kubeconfig or `.env`; never touch `main` or any `gitops/*` branch from this story; never hand-edit the initiative ticket; never run `nic` against a cloud provider in this story.
 
 </intent-contract>
 
@@ -149,7 +148,7 @@ Host: rootless Docker 29.9.1, cgroup v2, NIC 0.14.0 (SelfExplainML), kind node `
   - `[maybe-false]` `[defer]` AC2 attended kind cluster Healthy/sign-in/tear-down not run in unattended session — deferred with `location: src/platform/deploy/nic/my-nebari-local.yaml`.
   - `[maybe-false]` `[patch]` `environment.yaml` not regenerated after `pixi.toml` change — exported with `pixi workspace export conda-environment -e build environment.yaml`.
 
-## Criteria from v6 epics.md (Story 118.1)
+## Criteria (Story 118.1)
 
 As the operator who wants a Nebari platform the estate runs itself,
 I want `steward deploy nic` to bring up, report on and tear down an NKP cluster on this host's kind from one tracked config,
@@ -158,13 +157,12 @@ So that the first Nebari cluster is a repeatable attended command, not a hand-ru
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-176 / FR-50 (extends spec-pyforge-steward STEWRD-CAP-62 and STEWRD-CAP-65; works with spec-pyforge-steward STEWRD-CAP-1, STEWRD-CAP-3, STEWRD-CAP-56, STEWRD-CAP-178); lands on AD-1 (wrap, never reimplement: `nic` by subprocess), AD-8 (`DutyResult`) and pap:AD-16 (pixi-provisioned CLIs; Docker the one system tool); no AD moves.
 **Flag:** `pyforge.steward.nkp_deploy` (default ON in dev, staging and production: a kill switch; OFF makes `deploy nic` refuse with usage code 2)
 **Surface:** `src/shared/packages/pyforge-steward/**` (the `deploy` duty gains the `nic` sub-verb and its tests), `src/platform/deploy/nic/my-nebari-local.yaml` (the tracked kind config, `repository.local`), `pixi.toml` and `pixi.lock` (`nic` pinned into the steward feature; the channel is the Spec's open question, recorded on the memlog), `environment.yaml` (regenerated), `src/platform/config/flags.json` and the three shipped-flag tables, `docs/how-to/host-nebari.md` (new). (amended 2026-11-01 in place: `nic` is not pinned; it resolves from the SelfExplainML channel at the floor `>=0.14.0` with no version cap, the channel held by its `docs/governance/pin-policy.yaml` `hold: channel` row, and the Spec's open question is settled on its memlog, EGM audit STW-D-C4, STW-D-R5)
-**Spec:** `planning-artifacts/specs/spec-118-1-steward-deploy-nic-brings-up-and-tears-down-an-nkp-cluster-on-local-kind.md`
 **Given** NIC 0.17.0 is packaged (`recipes/nebari-infrastructure-core`, PR #2343) but on no `PATH`, the host runs rootless Docker 29.9.1 on cgroup v2 with ports 80 and 443 unbound, and nothing in steward reaches `nic`
 **When** `pixi run -e pyforge-steward pyforge steward deploy nic validate|up|kubeconfig|outputs|down -f src/platform/deploy/nic/my-nebari-local.yaml` wraps the five `nic` verbs by subprocess, reads secrets through `keys` from an untracked `.env`, journals the run under `.steward/`, and the operator has applied the unprivileged-port sysctl or the config's port override (amended 2026-11-01 in place: neither applies; NIC 0.14.0's local provider publishes 6443 alone and the config has no port override; the rootless host needs `fs.inotify.max_user_instances=1024` and reaches the gateway by a loopback `kubectl port-forward`, as STEWRD-CAP-176's re-derived success states, EGM audit STW-D-C4, STW-D-R5)
 **Then** `up` reaches every NKP ArgoCD Application `Healthy` (`kubectl get applications -n argocd`), `outputs` prints `nebari.local` and the Keycloak issuer, `https://nebari.local` signs in as `admin`, and `down` removes the cluster; the attended run is recorded in the story spec's Auto Run Result with the measured minutes
 **And** the flag's two states are tested, `flag-gate-check`, `detectors-ci` and `pyforge-steward-test` exit 0, and `environment.yaml` is regenerated in the same PR
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-49` (FR-50). Restored on the evidence of `archive-v6/epics.md` line 9003, the archived Story 118.1's `**FR/AD:**` field: spec-pyforge-steward CAP-176 / FR-50 (extends spec-pyforge-steward CAP-62 and CAP-65; works with spec-pyforge-steward CAP-1, CAP-3, CAP-56,
+The entry covers `STEWRD-REQ-49` (FR-50).

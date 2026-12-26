@@ -8,10 +8,10 @@ difficulty: 'medium'
 story: 31-2-the-scribe-spec-says-what-the-code-does
 spec: spec-pyforge-scribe
 surface:
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/.memlog.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/glossary.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-31-2-the-scribe-spec-says-what-the-code-does.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/glossary.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-the-scribe-spec-says-what-the-code-does-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -20,7 +20,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/cutover-readiness-audit-2026-11-10.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - docs/dreams/pyforge-unifying-strategy.md
-  - .claude/skills/bmad-spec/SKILL.md
+  - .claude/skills/bmad-agent-po/SKILL.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -42,7 +42,7 @@ records nest `metadata.type`; SCRIBE-CAP-17 and SCRIBE-CAP-18 read "See absorbed
 `later-caps:CAP-n` cites point into the archive; twelve success bullets carry an inlined Constraints / Non-goals /
 Success signal / Assumptions section; the Non-goal *Not SCRIBE-CAP-14* names a `pg16` service by line number.
 
-**Approach:** Each change is a memlog entry, then one `bmad-spec` re-derive through the anchored script render with
+**Approach:** Each change is a memlog entry, then one `bmad-agent-po` re-derive through the anchored script render with
 both self-validate passes logged. No code.
 
 - **Amended, one `(capability)` entry each:** SCRIBE-CAP-1 (nested `metadata.type` and the optional `supersedes` line;
@@ -99,9 +99,7 @@ Ledger key: `31-2-the-scribe-spec-says-what-the-code-does`. Type / Effort / Deps
 - Marker dates come from git: the merge of the last story that cites the capability.
 
 **Never:**
-- Do not hand-edit `SPEC.md`.
-- Do not backfill a `(capability)` entry for SCRIBE-CAP-5..SCRIBE-CAP-26: the seed includes `archive/**/.memlog.md` (operator ruling
-  2026-11-10, second addendum item 7), and there is no ratchet.
+- Do not hand-edit the initiative ticket.
 - Do not add a `--supersedes` CLI flag: supersession stays library-only (same ruling); the Spec says the door is not
   built and a deferred-work row (Story 31.3) holds the ask.
 - Do not re-mint the durable driver's schema as a scribe capability; point at `spec-pyforge-unifying-strategy:UNIFY-CAP-14`.
@@ -154,7 +152,7 @@ Ledger key: `31-2-the-scribe-spec-says-what-the-code-does`. Type / Effort / Deps
 - Story 32.1 is not blocked (per-PR approval b given 2026-11-10), so SCRIBE-CAP-27 reads `(shipped <date>)` once it lands.
 - Shared request: steward amends `spec-pyforge-unifying-strategy:UNIFY-CAP-14` to name the four changesets and the plane
   driver (deferred-work row DW-scribe-cutover-2026-11-10-10 until it does).
-- About 25 memlog entries and 150 changed `SPEC.md` lines.
+- About 25 memlog entries and 150 changed the initiative ticket lines.
 
 ## Spec Change Log
 
@@ -165,25 +163,16 @@ Ledger key: `31-2-the-scribe-spec-says-what-the-code-does`. Type / Effort / Deps
   marker only this story writes, and the Always bullet names that marker. AC13 is added and the Markers bullet
   extended so the fix pass's not-met-until-Story qualifiers on SCRIBE-CAP-1, SCRIBE-CAP-4 and SCRIBE-CAP-33 leave at this re-derive. The
   Notes count of the mint's passes is corrected to four.
-- 2026-11-10 (mint fix pass, third review round): the fleet forward-dependency policy applies. The Deps in `epics.md`
+- 2026-11-10 (mint fix pass, third review round): the fleet forward-dependency policy applies. The Deps in `tickets.toml`
   read `S-31.1, S-32.1, S-32.2, S-32.3, S-33.1, S-33.2`, the grammar `forward-dependency-check` parses, and the key is
-  `blocked` (feed, synced ledger, this spec's status, the `epics.md` Status line) until Epics 32 and 33 are done; the
+  `blocked` (feed, synced ledger, this spec's status, the `tickets.toml` Status line) until Epics 32 and 33 are done; the
   dated blockquote above says so. AC9 and the Notes count stand as the second review left them: the memlog holds four
   self-validate passes dated 2026-11-10, none carrying the `Story 31.2 re-derive` marker, so AC9 prints `[]` and
   exits 1 before this story runs.
 
-## Criteria from v6 epics.md (Story 31.2)
+## Criteria (Story 31.2)
 
 As a second root that reads scribe's Spec as its seed,
 I want every capability, marker and citation of `spec-pyforge-scribe` to state what the code does today,
 So that a rebuild from Dream plus memlog reproduces scribe and not a stale reading of it.
 
-**Type:** docs • **Effort:** M • **Deps:** S-31.1, S-32.1, S-32.2, S-32.3, S-33.1, S-33.2 • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-1..3, SCRIBE-CAP-6, SCRIBE-CAP-9, SCRIBE-CAP-17, SCRIBE-CAP-18, SCRIBE-CAP-21..23, SCRIBE-CAP-31 and SCRIBE-CAP-32 amended; SCRIBE-CAP-33 and SCRIBE-CAP-34 verified against the code; the markers of SCRIBE-CAP-5..SCRIBE-CAP-35; no AD moves
-**Flag:** none (`type: docs`, `spec-feature-flag-governance` Q1)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md`, `SPEC.md` (re-derived by the anchored script render), `glossary.md`
-**Spec:** `planning-artifacts/specs/spec-31-2-the-scribe-spec-says-what-the-code-does.md`
-**Given** at `82a2b18828` the Spec states the memory schema flat where the code and all 121 records nest `metadata.type`, leaves SCRIBE-CAP-17 and SCRIBE-CAP-18 as "See absorbed memlog", carries 26 stale markers, eight `later-caps:CAP-n` cites, twelve success bullets with an inlined Constraints / Non-goals section, and a `pg16` CI service
-**When** each amendment is a memlog entry and `bmad-spec` re-derives the Spec once, after the six stories it depends on are built
-**Then** SCRIBE-CAP-1 states the nested schema and `--source`; SCRIBE-CAP-2 the compile surfaces, Story 8.1's trigger and supersession's one writer, `capture(supersedes=)`, with no CLI flag (operator ruling 2026-11-10); SCRIBE-CAP-3 recency ties and the store's identity rule; SCRIBE-CAP-6, SCRIBE-CAP-9, SCRIBE-CAP-21..23, SCRIBE-CAP-31 and SCRIBE-CAP-32 their named corrections; SCRIBE-CAP-17 and SCRIBE-CAP-18 are re-authored in full; every capability heading carries one dated marker, `(shipped <date>)` from the merge of the last story citing it, `(ready <date>)` while a story is open, and SCRIBE-CAP-34's `(retired 2026-11-10: ...)`, and the not-met-until-Story qualifiers the mint fix pass wrote on the SCRIBE-CAP-1, SCRIBE-CAP-4 and SCRIBE-CAP-33 headings are gone; the Non-goal *Not SCRIBE-CAP-14* points at `spec-pyforge-unifying-strategy:UNIFY-CAP-14` and the four changesets `src/platform/db/changelog/changes/pyforge-scribe-1..4*.sql`; `surface:` gains the four contract files and `companions:` gains `contract.md`
-**And** both self-validate passes are logged under the `Story 31.2 re-derive` marker; `grep -c 'See absorbed memlog'` prints 0; the tests the amended capabilities name pass; no capability entry is backfilled, since the seed includes `archive/**/.memlog.md` (operator ruling 2026-11-10)
-**Status:** done

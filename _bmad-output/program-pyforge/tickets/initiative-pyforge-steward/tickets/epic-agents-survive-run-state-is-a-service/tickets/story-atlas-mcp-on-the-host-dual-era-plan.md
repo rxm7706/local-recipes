@@ -110,18 +110,18 @@ Host tests compose the same `asgi.py` helpers with a dummy `MCPServer` yielded a
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `24f670472b` (2026-08-25, "Merge pull request #764 from rxm7706/steward/21-2-ledger-finalize"); also `716a8d236e` (2026-08-25, "Merge pull request #763 from rxm7706/steward/21-2-atlas-mcp-on-the-host-dual-era"). Ledger row `21-2-atlas-mcp-on-the-host-dual-era: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.cursor/pyforge-fleet-drain/queues.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-agents-survive-run-state-is-a-service/tickets/story-atlas-mcp-on-the-host-dual-era-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `24f670472b` (2026-08-25, "Merge pull
+request #764 from rxm7706/steward/21-2-ledger-finalize"); also `716a8d236e` (2026-08-25, "Merge pull request #763 from
+rxm7706/steward/21-2-atlas-mcp-on-the-host-dual-era"). Ledger row `21-2-atlas-mcp-on-the-host-dual-era: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.2)
+## Criteria (Story 21.2)
 
 As an autonomous agent,
 I want atlas's service face on `POST /stations/atlas/mcp` using the official `mcp` SDK,
@@ -134,8 +134,8 @@ So that handshake-era and modern clients both work.
 **And** atlas's existing server is brought to this spec, not duplicated
 **And** the `local-recipes` stopgap (`fastmcp>=3.4.7,<4` + `mcp>=1.24,<2.0`) lifts its `mcp` ceiling in this story if the platform env can take `mcp>=2.0`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 1758, the archived Story 21.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-4 / canopy:FR-11 • canopy:AD-5
+The entry covers `UNIFY-CAP-4`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-11` (FR-11), which its entry covers. The entry's `covers` carries it since the conversion.

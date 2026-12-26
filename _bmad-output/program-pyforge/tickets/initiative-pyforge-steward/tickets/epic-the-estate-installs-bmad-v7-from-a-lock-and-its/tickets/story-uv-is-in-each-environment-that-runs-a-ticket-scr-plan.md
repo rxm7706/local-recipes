@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["pixi.toml", "pixi.lock", "environment.yaml", ".github/workflows/pyforge-pip-install.yml", "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py", "docs/dreams/pyforge-steward.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
 warnings: []
@@ -24,7 +23,7 @@ deferred:
       2026-12-17. Found by the one full review of Story 164.16 (operator ruling (bx)), on the lane at `14f4f44999`.
       `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:284` holds the
       sentence and the success clause the memlog decision of 2026-12-12 added, each still tagged unbuilt. The text is
-      not hand-edited; no detector flags the tag. Closes when a re-derive through `bmad-spec` drops the two tags.
+      not hand-edited; no detector flags the tag. Closes when a re-derive through `bmad-agent-po` drops the two tags.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:284
     severity: low
   - summary: >-
@@ -133,6 +132,6 @@ Built by the lead session. Its review is a separate session's.
 - Open: `DW-steward-164-16-2` (low). `DW-steward-164-16` is resolved by this close's render and `DW-steward-164-16-3`
   by PR #2555's CI, which installed the four environments green on pixi 0.85.0.
 
-## Covers (v7 ids)
+## Covers
 
 Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-189`, and the plan names them here so the ticket trace finds them. The entry's `covers` carries it since the conversion.

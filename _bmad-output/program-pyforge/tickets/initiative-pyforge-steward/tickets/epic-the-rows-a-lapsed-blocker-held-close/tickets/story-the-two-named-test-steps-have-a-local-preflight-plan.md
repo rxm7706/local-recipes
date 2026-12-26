@@ -19,7 +19,6 @@ surface:
   - 'docs/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -94,7 +93,7 @@ Ledger key: `136-9-the-two-named-test-steps-have-a-local-preflight-lane`.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied; the deferred-work row is closed by the session lead; the full local `pr-preflight` gates the push to PR #2388.
 - 2026-11-25: the push's pre-push preflight reded `pyforge-steward-live-test`: `tests/unit/test_preflight_selection.py`'s oracle lists the lint-types job's lanes in `LINT` and did not know the two new tasks (7 failures). `LINT` now names them, with a comment citing this story; the module exits 0 (83 passed).
 
-## Criteria from v6 epics.md (Story 136.9)
+## Criteria (Story 136.9)
 
 As an agent that reads a green local preflight as a green CI run,
 I want the two steps Story 136.6 added to the lint-types job to run as lanes of `pr-preflight`,
@@ -103,7 +102,6 @@ So that a red of either is met before a push, not after.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (the preflight selects and runs every lane a PR gates on) and STEWRD-CAP-175 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: two tasks join the list the preflight already reads)
 **Surface:** `pixi.toml`, `environment.yaml`, `src/shared/packages/pyforge-steward/tests/**`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight*.py`, `docs/how-to/pixi-tasks.md`, `docs/**`
-**Spec:** `planning-artifacts/specs/spec-136-9-the-two-named-test-steps-have-a-local-preflight-lane.md`
 **Given** the review of Story 136.6 found that the two new lint-types steps have no `pr-preflight` lane
 **When** both tasks are added to `pr-preflight-lanes`, each in the environment its CI step uses
 **Then** a full-scope `pr-preflight` lists and runs `steward-share-tree-test` in `pyforge-guild` and `scribe-plane-and-portal-test` in `pyforge-foundry-full`, and `pixi run --dry-run -e pyforge-guild pr-preflight-lanes` resolves every task

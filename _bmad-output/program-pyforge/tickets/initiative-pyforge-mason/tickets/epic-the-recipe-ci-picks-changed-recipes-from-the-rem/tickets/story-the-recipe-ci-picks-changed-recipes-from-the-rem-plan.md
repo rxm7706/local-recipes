@@ -72,7 +72,7 @@ Ledger status at mint: `backlog`.
     hardening.
 - **Review 2 (2026-09-27, same agent, delta) — PASS:** the hardening wording verified against the triggers.
 
-## Criteria from v6 epics.md (Story 18.1)
+## Criteria (Story 18.1)
 
 As a recipe maintainer whose pull request the recipe CI builds,
 I want the four recipe workflows to choose recipes from a diff against `refs/remotes/origin/${{ github.base_ref }}`,

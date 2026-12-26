@@ -21,10 +21,9 @@ surface:
   - 'docs/governance/machine-readiness.yaml'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_machine.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-a-guard-names-every-active-reference-to-the-fact-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -55,7 +54,7 @@ Ledger key: `159-1-a-guard-names-every-active-reference-to-the-factory-environme
 **Never:**
 - Never write the operator's `~/.claude.json`.
 - Never read prose, comments or docstrings in the guard.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -85,7 +84,7 @@ Ledger key: `159-1-a-guard-names-every-active-reference-to-the-factory-environme
 - 2026-12-03, the independent review (a fresh read-only session): four outward-submission forms passed the hook (`pixi run -p linux-64 -e cfe submit-pr`, `--manifest-path`, the `pixi r` alias, a `# --dry-run` comment) and `ruff check`/`cat`/`grep` of the scripts were denied. The denial now reads the command past its runners (`_past_runners`, whose `pixi` row gains `r`, every value-taking `pixi run` option and options before the verb), drops a commented-out tail, and counts a script only where it is executed; 13 new hook cases, 9 red first. The `tool-entries` probe also names an entry that runs `pixi run -e local-recipes` (4 red first), with `machine.py`'s line count unchanged so the skill's anchors hold. The guard reads `environments:` block values (`>-`, lists) and `-elocal-recipes` (red first), and fails an exemption whose file no longer cites the environment.
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.1)
+## Criteria (Story 159.1)
 
 As an operator who wants nothing to run in `local-recipes`,
 I want a guard that names every active reference to it, a hook that denies an outward recipe submission from any environment, and `steward init` flagging a tool entry that resolves into it,
@@ -100,6 +99,6 @@ So that the decoupling holds after it lands and the new environment starts under
 **And** every pytest AC reads skips from its JUnit report (`skipped == 0`), names its test functions and runs `--frozen`; a change to `session_denials` or its `trigger` text is a governance act landed with its matcher; the baseline reaches empty in Story 159.4, apart from the named window-rule exemptions that Story 159.6 removes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-60` (FR-61) and `STEWRD-REQ-61` (FR-62). Restored on the evidence of `archive-v6/epics.md` line 11516, the archived Story 159.1's `**FR/AD:**` field: spec-pyforge-steward CAP-187 (the guard, the hook and the readiness row) and spec-pyforge-steward CAP-188 (the denial that does not depend 
+The entry covers `STEWRD-REQ-60` (FR-61) and `STEWRD-REQ-61` (FR-62).

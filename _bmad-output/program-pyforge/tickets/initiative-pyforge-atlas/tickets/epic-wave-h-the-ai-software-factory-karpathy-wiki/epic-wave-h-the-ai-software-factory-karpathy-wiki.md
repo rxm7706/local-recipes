@@ -37,4 +37,3 @@ The factory layer consumes pipeline outputs and writes only wiki/CMS (AD-22).
 
 ## Notes
 
-- Converted from v6 `## Epic 9` (ledger key `epic-9`: done).

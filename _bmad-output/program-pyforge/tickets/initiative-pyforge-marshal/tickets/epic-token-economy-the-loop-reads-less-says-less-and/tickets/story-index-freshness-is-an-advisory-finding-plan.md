@@ -9,17 +9,14 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: easy
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred:
   - summary: >-
-      Index freshness is not wired into spin/preflight admission verbs; only
+      Index freshness is not wired into loop/preflight admission verbs; only
       `marshal check` surfaces it today.
     evidence: |-
       Problem statement says "at admission time"; spec approach limits to
-      marshal check. No hook in spin.py or preflight path.
+      marshal check. No hook in loop_run.py or preflight path.
     severity: medium
 ---
 
@@ -48,9 +45,7 @@ loop-home worktree state.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-7-index-freshness-is-an-advisory-finding`.
+Ledger key `28-7-index-freshness-is-an-advisory-finding`.
 
 **Block If:** A change would turn the finding into a run-blocking gate or fork a second
 detector engine.
@@ -74,13 +69,13 @@ mutate).
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (finding raised / not raised, exit-domain unchanged, read-only). Land this spec in
-`planning-artifacts/specs/`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.7 and spec-marshal-token-economy CAP-10. Depends on Story 28.3's
+Bind to tickets.toml Story 28.7 and spec-marshal-token-economy CAP-10. Depends on Story 28.3's
 seeded kit (there must be an index to judge). Advisory doctrine: findings inform, the
 existing gates decide.
 
@@ -92,8 +87,8 @@ existing gates decide.
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
-- 2026-09-01: bmad-build-auto — wired structured `MRS-IDXF-*` findings through detectors.py → marshal check; added verdict classifications and station tests.
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-09-01: bmad-agent-dev — wired structured `MRS-IDXF-*` findings through detectors.py → marshal check; added verdict classifications and station tests.
 - 2026-09-01: review pass 2 — corrected index paths to match Story 28.3 kit (`.codegraph/codegraph.db`) and Scribe seam (`.claude/data/pyforge-scribe/cocoindex-index.json`); added canonical-path guard test.
 - 2026-09-01: review pass 3 — fixed cocoindex layer gate to use closed vocabulary `derived-context` (not `incremental-derived-context`); forward loop-home identity in structured findings; added cocoindex + git-degradation test coverage.
 - 2026-09-01: review pass 4 — malformed structured_findings no longer silently pass; fall back to MRS-CHECK-002 when parse yields zero valid entries.
@@ -171,7 +166,6 @@ Status: done
 - `src/shared/packages/pyforge-marshal/tests/unit/test_check.py` — integration tests for structured findings path, malformed/empty fallback, partial-malformed
 - `pixi.toml` — index-freshness-check task description (derived-context layer name)
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-index-freshness-is-an-advisory-finding-plan.md` — status done, review log
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — ledger key `28-7-index-freshness-is-an-advisory-finding` → done
 
 **Review findings:** pass 1: 4 patches; pass 2: 1 patch; pass 3: 3 patches; pass 4: 1 patch; pass 5: 4 patches (all low); 1 deferred; 6 rejected.
 
@@ -181,13 +175,13 @@ Status: done
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test -- -k "index_freshness or malformed_structured or empty_structured or partial_malformed"` — 21 passed
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — 118 passed, 1 skipped
 
-**Residual risks:** Runtime detector reads `~/.bmad-loops` loop homes (scope=runtime); CI excludes it via detectors-ci. Staleness is advisory-only at `marshal check` — not auto-wired into spin/preflight (deferred: admission-path hook). End-to-end `marshal check` → real detectors subprocess not covered in tests (marshal side uses _FakeProcess; detector side now has run_one integration).
+**Residual risks:** Runtime detector reads `~/.bmad-loops` loop homes (scope=runtime); CI excludes it via detectors-ci. Staleness is advisory-only at `marshal check` — not auto-wired into loop/preflight (deferred: admission-path hook). End-to-end `marshal check` → real detectors subprocess not covered in tests (marshal side uses _FakeProcess; detector side now has run_one integration).
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `in-review` → `done` (ledger row `28-7-index-freshness-is-an-advisory-finding: done`).
 
-## Criteria from v6 epics.md (Story 28.7)
+## Criteria (Story 28.7)
 
 As a marshal operator,
 I want `marshal check` to report codegraph/cocoindex staleness,
@@ -197,6 +191,6 @@ So that a stale index is a named admission signal, not a mid-run surprise.
 **Given** a stale or missing index **When** `marshal check` runs **Then** a named advisory finding reports it
 **And** the exit-code domain `{0, 1, 2, 3, 4, 130}` is unchanged and the finding alone never blocks a run
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-183`. Restored: `MARSHL-CAP-183` from `archive-v6/epics.md` line 4587 (Story 28.7's `**FR/AD:**` line: `token-economy CAP-10`).
+The entry covers `MARSHL-CAP-183`.

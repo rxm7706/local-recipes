@@ -28,7 +28,7 @@ baseline_revision: 0e1a41be0f
 
 ## Boundaries & Constraints
 
-**Never:** AD-4 / pap:AD-17 topology or chart 12.1 rewrites (factors as seams only). Never `scripts/bmad-switch`. Never auto-merge. Finalize steward ledger only. Do not touch marshal 20-6 / PR #691. Skip 12-7 forever.
+**Never:** AD-4 / pap:AD-17 topology or chart 12.1 rewrites (factors as seams only). Never auto-merge. Finalize steward ledger only. Do not touch marshal 20-6 / PR #691. Skip 12-7 forever.
 
 </intent-contract>
 
@@ -53,7 +53,7 @@ Merge SHA: b439626af427d784ae398728dfd2da34b161ea45
 Note: merged with `--admin` (Actions billing blocked CI; local verification green).
 Tests: `pytest tests/policy` → 28 passed
 
-## Criteria from v6 epics.md (Story 16.4)
+## Criteria (Story 16.4)
 
 **Type:** feature • **Effort:** S • **Deps:** 16.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-89
 **Given** the dependency/credential-surface/typing/coverage policies **Then** each is an

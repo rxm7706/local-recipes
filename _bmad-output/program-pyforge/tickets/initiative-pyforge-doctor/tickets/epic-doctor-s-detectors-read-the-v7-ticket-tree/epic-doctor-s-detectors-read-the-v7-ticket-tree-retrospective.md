@@ -41,7 +41,7 @@ No line of `AGENTS.md` was found stale by this epic's work, and none is proposed
 
 A closure check has to weigh:
 
-- **Capability text against the code.** DOCTOR-CAP-13 (item 1) does not hold as its companion text is written, though its one-line requirement does. The same plans leave these to a later text pass: DOCTOR-CAP-59's key form (the text says `initiative-pyforge-<name>/<spec slug>`, the script keeps a shorter form), and success sentences of DOCTOR-CAP-9, -73, -75, -78 and -79 in the v6 form; the companion still says "tracked ledger" or "sprint ledger" under -9, -78 and -79.
+- **Capability text against the code.** DOCTOR-CAP-13 (item 1) does not hold as its companion text is written, though its one-line requirement does.
 - **DOCTOR-CAP-106 and DOCTOR-REQ-39** say the gate runs upstream's `spec_lint.py`. Epic 87 (DOCTOR-CAP-114) made Doctor run the linter from its own package, and neither line was amended. The closer decides whether a byte-held copy of upstream's linter satisfies the line or the line is amended first.
 - **DOCTOR-CAP-104.** The retired-path guard's baseline still holds two `sprint-status` rows (`scripts/bmad_drift_check.py`, `sources/factory.py`), by the operator's ruling (cu) recorded in Story 83.12's plan. They wait on marshal Story 139.24, which reads `planned`. The capability's one line says "naming a retired planning path in Doctor's code", which can be read the other way round; the id map's handle says it plainly (`docs/foundry/capability-id-map.yaml:4186`).
 - **Three open medium rows** (Optional code follow-ups).

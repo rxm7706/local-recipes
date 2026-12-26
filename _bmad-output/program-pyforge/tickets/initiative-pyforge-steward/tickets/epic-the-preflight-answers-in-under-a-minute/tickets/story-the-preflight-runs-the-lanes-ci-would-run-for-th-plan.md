@@ -54,7 +54,7 @@ Type / Effort / Deps: feature / M / S-71.1.
 - Do not copy a path list, a station list or a lane-to-workflow table into steward code or data.
 - Do not edit a workflow file to make it easier to read — the workflows belong to their own Specs (`spec-pyforge-core` for `pyforge-station-tests.yml`, `spec-coverage-gate-independence` for `coverage-gates.yml`, STEWRD-CAP-153 for `lint-types.yml`).
 - Do not run lanes concurrently (Story 71.3).
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -123,7 +123,7 @@ Status: done
 
 **Residual risks:** Rename-only diffs; spec AC lane enumerations lag live workflow/pixi graph (tests follow CI rules).
 
-## Criteria from v6 epics.md (Story 71.2)
+## Criteria (Story 71.2)
 
 As the operator pushing a one-station branch,
 I want the preflight to run exactly the lanes CI's own rules would run for my diff,

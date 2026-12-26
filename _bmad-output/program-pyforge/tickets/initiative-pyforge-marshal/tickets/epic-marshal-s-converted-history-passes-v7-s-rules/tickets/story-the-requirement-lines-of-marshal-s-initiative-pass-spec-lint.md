@@ -52,7 +52,6 @@ Every requirement line of marshal's initiative, and each line of another ticket 
 - **STEWRD-CAP-200 — Code untouched:** WHILE the Story is built, the build session shall leave marshal's product code, schemas, policies and exit codes unchanged.
 - **STEWRD-CAP-200 — Chain current:** WHEN new memlog decisions date marshal's Spec stage after its PRD, the build session shall reconcile the PRD and architecture by the chain-currency runbook.
 - **STEWRD-CAP-200 — Fold damage:** WHEN the fold damaged a requirement line, the build session shall restore it from its PRD `FR-n` definition, with its own decision entry.
-- **STEWRD-CAP-200 — Surface globs:** WHEN a surface glob on the initiative ticket names a v6 path, the build session shall re-point it to the path's v7 home.
 - **STEWRD-CAP-200 — Readers follow:** WHEN a capability's former text moves to the companion, the build session shall update each station test that reads it from the line.
 - **STEWRD-CAP-200 — Suites pass:** WHEN the Story is done, each of `pyforge-marshal-test` and `pyforge-marshal-live-test` shall exit 0 in the `pyforge-marshal` environment.
 - **STEWRD-CAP-200 — Batches:** IF one build cannot hold every rewrite, THEN `bmad-agent-po` shall split the remaining lines into batches, each a ticket of Epic 140.

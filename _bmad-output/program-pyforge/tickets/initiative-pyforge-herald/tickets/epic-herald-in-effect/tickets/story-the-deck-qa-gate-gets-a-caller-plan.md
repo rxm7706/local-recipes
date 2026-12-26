@@ -144,7 +144,7 @@ Status: done
 - `.herald/deck-qa/agentic-sdlc/render/` — 51 files including `contact-sheet.png`
 - `pixi run -e pyforge-herald pyforge-herald-test` — 1255 passed, 4 skipped
 
-## Criteria from v6 epics.md (Story 19.3)
+## Criteria (Story 19.3)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** `spec-deck-visual-qa` CAP-1..3 (Epic 14: 14.1/14.2/14.3, all `done`) • batch row C6
 **Surface:** `pixi.toml` (a `deck-qa` task in the `local-recipes` or `pyforge-herald` feature), `docs/how-to/presentation-deck.md` § verify checklist, optionally `.github/workflows/` (a deck lane), `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py` (unchanged — this story adds no gate)

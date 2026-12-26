@@ -108,7 +108,7 @@ bedside manner" — is structurally solved: one CLI, three verbs, one schema-ver
 review-hardened benchmark that asserts a minimum findings count so "broken-and-therefore-
 fast" cannot pass — retro §went-well). What is *not yet* demonstrated is the
 adoption half of the domain claim: Marshal running `doctor check` unprompted before every
-factory spin-up (PRD §1's success criterion) is wiring that lives outside Doctor's own
+factory loop-up (PRD §1's success criterion) is wiring that lives outside Doctor's own
 16 stories. Until that lands, Doctor is a shipped instrument awaiting its institutional
 habit — the domain survey's own warning applies (a pre-flight tool only pays off when it
 is invoked by default, as `brew doctor` is by Homebrew's own CI).
@@ -124,7 +124,7 @@ is invoked by default, as `brew doctor` is by Homebrew's own CI).
 
 ## Open Questions (fresh)
 
-- Who owns wiring `doctor check` into Marshal's pre-spin sequence, and does that story
+- Who owns wiring `doctor check` into Marshal's pre-loop sequence, and does that story
   belong to Doctor (a v1.x story) or Marshal (a policy/config change)? The domain
   evidence says the value is unrealized until this exists.
 - The reactive use case the 07-25 report asked to document ("run `doctor check` after a

@@ -37,4 +37,3 @@ Thin CLI face over the existing pixi estate and `bmad-loop-worktree`.
 
 ## Notes
 
-- Converted from v6 `## Epic 3` (ledger key `epic-3`: done).

@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/cutover.md
   - docs/governance/guild-roster.json
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -106,18 +105,9 @@ Parent: `spec-python-foundry-cutover` fnd:CUTOVR-CAP-8
 
 - Cross-station: marshal:S-117.2 (`root_of_record()` and `FORGE_SLUGS`) must land first; doctor:S-56.5 is the branch half; scribe:S-32.1 carries AGENTS.md's count (`Sixteen`, twice).
 
-## Criteria from v6 epics.md (Story 121.4)
+## Criteria (Story 121.4)
 
 As the operator,
 I want an Edit or Write to a chain path refused in session on a checkout that is not the root of record,
 So that before and after the flip only the writer writes Dreams, Frames, Specs and the capability ledger.
 
-**Type:** feature • **Effort:** M • **Deps:** S-120.1 • **FR/AD:** spec-python-foundry-cutover fnd:CUTOVR-CAP-8 (the session half of the chain-write guard) • fnd:AD-24 (Story 120.1); no FR
-**Flag:** none (`flag-exempt: detector-or-gate`: a denial that judges and reads the flag it guards; a kill switch would re-open the write it refuses)
-**Surface:** `docs/governance/guild-roster.json`, `.claude/hooks/pre-shell.py`, `tests/scripts/test_pre_shell_hook.py`
-**Spec:** `planning-artifacts/specs/spec-121-4-a-chain-write-off-the-writer-is-refused-in-session.md`
-**Given** `pyforge.cutover_root` has no consumer as a writer lock, and the hook hard-codes this root's slug three times
-**When** the roster gains `roots: {this: local-recipes}` and one `session_denials` entry `chain-write-off-the-writer` (applies_to `edit_write`; the chain paths `docs/dreams/**`, `docs/foundry/frames/**`, `docs/foundry/capability-ledger.yaml`, Spec folders `_bmad-output/projects/*/planning-artifacts/specs/spec-*/**` and `docs/governance/spec-*/**`), which ruling 2 authorises (the second addendum's ruling 3), and the hook loads `pyforge.core.cutover_root` and calls `root_of_record()`
-**Then** the denial fires off the writer and is silent on it: a flipped fixture denies on Claude and warns on Cursor, the writer is allowed, a non-chain path is allowed under either flag, a `default` source denies with its own reason, an unreadable tree exits 2, and removing the matcher makes the roster load raise
-**And** the hook holds no `rxm7706/` literal (the slug comes from core's `FORGE_SLUGS[roots.this]`), the roster has 20 session denials, and the hook tests, `pyforge-doctor-scripts-test` and `scripts-lib-test` exit 0
-**Status:** done

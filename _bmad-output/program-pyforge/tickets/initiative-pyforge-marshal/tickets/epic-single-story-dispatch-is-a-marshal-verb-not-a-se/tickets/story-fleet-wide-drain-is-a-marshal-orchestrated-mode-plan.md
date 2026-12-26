@@ -9,9 +9,6 @@ baseline_revision: fecee52191fd42d6554e1cf012615d61e2ef3188
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/fleet-drain-playbook.md
 warnings: []
 deferred: []
 ---
@@ -42,7 +39,7 @@ chains that station's next backlog story. Deps: 22.1, 22.2, 22.4, 22.5 (all done
 
 ## Acceptance Criteria
 
-Lifted verbatim from `epics.md` Story 22.7 (the epic's exact Given/When/Then):
+Lifted verbatim from `tickets.toml` Story 22.7 (the epic's exact Given/When/Then):
 
 - Given the eight pyforge stations with per-station ordered backlogs (tracked ledgers +
   optional overrides) when the operator runs the one documented fleet-drain command then
@@ -85,8 +82,6 @@ Decomposed for traceability (same contract, restated as discrete checks):
 - Store campaign/queue state in-repo under `pyforge-marshal` (journal + tracked ledgers),
   never session-local `.cursor/` state — this is the Spec's named Success-signal
   subsumption target.
-- `BMAD_ACTIVE_PROJECT=pyforge-<station>` per dispatched session with physical artifact
-  paths; never `scripts/bmad-switch` (standing HARD rule, CLAUDE.md).
 - Ledger key for this story: `22-7-fleet-wide-drain-is-a-marshal-orchestrated-mode`.
 
 **Never:**
@@ -110,7 +105,7 @@ Decomposed for traceability (same contract, restated as discrete checks):
 | All eight stations already have a live in-flight story (CAP-2 facts) | Every station's dispatch this cycle is refused, naming each in-flight story (MARSHL-CAP-163 `MRS-DISP-021`); no redispatch attempted |
 | A queued story's dispatch is refused as a zombie redispatch | CAP-2's `MRS-DISP-011` applies unchanged; story is not retried this cycle |
 | A station's next story HALTs / is blocked mid-drain | `skip_on_blocked` policy: skip to that station's next queued story, report the skip and reason to the operator, leave the blocked story in backlog |
-| A queued story has no tracked spec under `planning-artifacts/specs/` | Preflight refuses that dispatch naming `MRS-DISP-005` (existing CAP-1 behavior); fleet mode does not auto-draft specs — spec authoring is out of scope for this verb |
+| A queued story has no tracked spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` | Preflight refuses that dispatch naming `MRS-DISP-005` (existing CAP-1 behavior); fleet mode does not auto-draft specs — spec authoring is out of scope for this verb |
 | A dispatched story's merge-through-finalize completes (CI green) | MARSHL-CAP-162 composition runs (merge, scoped `sprint-ledger-sync --project <station>`, spec promotion, queue-state regen), then that station's next backlog story is dispatched (`drain_to_zero`) or the campaign stops at the configured `leave_remaining` (`leave_one`) |
 | Two different stations both have a story ready to dispatch | Both dispatch concurrently (MARSHL-CAP-163 cross-station parallel permitted); FR-184 untouched |
 | Overlapping declared frozen surfaces between two concurrently in-flight stations | Loud advisory only (MARSHL-CAP-163 `MRS-DISP-022`), dispatch is never blocked by it |
@@ -173,7 +168,6 @@ reimplement):**
   already produce.
 
 **Acceptance oracle (interim, until this story ships):**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/fleet-drain-playbook.md`
   — validated 2026-08-22/23; its "What marshal must productize" table maps each playbook
   phase to the Epic 22 story that productizes it, with MARSHL-CAP-166 (this story) mapped to the
   `--fleet` / `drain` queue-and-modes row.
@@ -196,18 +190,20 @@ dispatcher, marshal-native.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `741603efd8` (2026-08-27, "docs(marshal): 22.7 spec done + ledger -- dispatcher verification (review interrupted by spend limit)"); also `02d7f0bb1e` (2026-08-27, "feat(marshal): fleet-wide drain is a marshal-orchestrated mode (Story 22.7)"); also `5569f79b90` (2026-08-27, "docs(marshal): mint story 22.9 -- dispatch branch names its station (cross-station worktre"). Ledger row `22-7-fleet-wide-drain-is-a-marshal-orchestrated-mode: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-fleet-wide-drain-is-a-marshal-orchestrated-mode-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `741603efd8` (2026-08-27, "docs(marshal):
+22.7 spec done + ledger -- dispatcher verification (review interrupted by spend limit)"); also `02d7f0bb1e`
+(2026-08-27, "feat(marshal): fleet-wide drain is a marshal-orchestrated mode (Story 22.7)"); also `5569f79b90`
+(2026-08-27, "docs(marshal): mint story 22.9 -- dispatch branch names its station (cross-station worktre"). Ledger row
+`22-7-fleet-wide-drain-is-a-marshal-orchestrated-mode: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 22.7)
+## Criteria (Story 22.7)
 
 **Type:** feature • **Effort:** L • **Deps:** S-22.1, S-22.2, S-22.4, S-22.5 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-166; decomposed 2026-08-27 — the one CAP the 2026-08-21 pass left uncovered)
 **Surface:** `cli/dispatch.py` (fleet mode), `core/`, in-repo queue state under `pyforge-marshal`
@@ -227,6 +223,6 @@ posture), and chains each station's next story when merge-through-finalize compl
 `sprint-ledger-sync --project <station>`, spec promotion, queue regen) — the eight-station
 2026-08-22/23 hand ritual replays without session discipline.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3629 (Story 22.7's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred: []
 declared_low_risk: false
 ---
@@ -88,7 +87,7 @@ Status: done
 
 **Residual risk:** Resync triggers only when the codegraph-index detail contains the substring `stale` (matches steward's stale wording); missing-index kit failures still warn without auto-init.
 
-## Criteria from v6 epics.md (Story 83.6)
+## Criteria (Story 83.6)
 
 As the operator dispatching after pulling `main`,
 I want dispatch to refresh a stale codegraph index itself instead of only warning,

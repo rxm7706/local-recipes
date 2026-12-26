@@ -28,17 +28,16 @@ surface:
   - 'scripts/deck_facts.py'
   - 'presentations/*/published.json'
   - 'presentations/_design-systems/*/fonts/**'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md'
   - 'src/platform/config/flags.json'
   - 'src/platform/config/flag-overlays.json'
   - 'docs/governance/flag-inventory/pyforge-herald.md'
   - 'docs-site/src/lib/herald-pages.ts'
   - 'docs-site/src/pages/herald/decks/[...slug].astro'
   - 'docs-site/src/content/dossier/dossier.yml'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-outputs-state-the-present-and-stay-curr/tickets/story-the-refresh-run-re-derives-every-deck-from-hashe-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md
 warnings: []
@@ -105,7 +104,7 @@ Ledger key: `67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after
 - 2026-11-28: adversarial review fixes (review w4, round 2). `published.check_url` refuses any whitespace or control character anywhere in the given url, surrounding ones included (`urlsplit` drops a tab, a newline or a carriage return before it parses, so the parts it judged were not the text written), and returns exactly the text it validated; `record-publish` no longer strips a url. `published.check_slug` makes a slug one directory name under `presentations/` (lowercase letters, digits and `-`) before any path is built from it, so `..` can no longer write `<root>/published.json`; `check_artifact_name` holds an artifact name to the same pattern, at `record-publish` (exit 2) and in `parse_record` (exit 1), and `changes_since` refuses a recorded source outside the deck. A Marp pptx renders from the same offline copy as the HTML, with the bundled fonts inlined: its stamp's inputs gain the fonts (`refresh.marp_inputs`) and its tools record `pyforge.herald.refresh` by content hash in place of the package version (`refresh.PPTX_MODULES`), so every pptx reads stale until its next derive. `deck-trio` wraps the slides in the `deck-stage` import only when the deck's folder ships `deck-stage.js`, which is then a trio input (`refresh.DECK_STAGE_JS`). The `deck-export` task description in `pixi.toml` restates what each stamp records.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 67.5)
+## Criteria (Story 67.5)
 
 As the operator on the laptop,
 I want one run that merges artifact edits and re-derives only what changed,
@@ -114,13 +113,12 @@ So that a refresh is cheap, repeatable and never loses an edit someone made on a
 **Type:** feature • **Effort:** L • **Deps:** S-67.3, S-67.4, S-67.6 • **FR/AD:** spec-pyforge-herald HERALD-CAP-66 (minted), HERALD-CAP-9, HERALD-CAP-21, HERALD-CAP-22, HERALD-CAP-32, HERALD-CAP-33, HERALD-CAP-36, HERALD-CAP-55 (amended 2026-11-28); FR-16.4 ← HERALD-CAP-66; pyforge-herald:AD-2, AD-3, AD-4 (amended)
 **Flag:** `pyforge.herald.deck_refresh` (global; on in every environment from landing; fallback: `sync-all` re-derives every step on every run, as before; cleanup by 2027-02-26)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/{sync_all.py,stamps.py,deck_pipeline.py,cli.py}`, `src/shared/packages/pyforge-herald/tests/**`, `scripts/deck_export.py`, `scripts/deck_trio.py`, `scripts/deck_facts.py`, `presentations/*/published.json`, `presentations/_design-systems/*/fonts/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-herald.md`
-**Spec:** `planning-artifacts/specs/spec-67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge.md`
 **Given** `sync-all` re-derives every step on every run, stamps name a commit and an etag, and nothing records which artifact version was last published
 **When** the run starts with the hand merge from `presentations/<slug>/published.json`, and `herald deck sync-all` re-derives facts, the Infographic Deck and the exports only where an input hash moved, with the pinned Playwright headless shell and the bundled fonts
 **Then** a second run on unchanged inputs writes nothing, a pptx is re-exported only when its inputs changed, and each stamp names its input hash and tool versions
 **And** publishing to claude.ai stays the operator's act, and a publish the artifact refuses over an unmerged edit stops the run
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-57` (FR-16.4), `HERALD-CAP-9`, `HERALD-CAP-21`, `HERALD-CAP-22`, `HERALD-CAP-32`, `HERALD-CAP-33` and `HERALD-CAP-36`. Restored on the evidence of `archive-v6/epics.md` line 3234, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-66 (minted), CAP-9, CAP-21, CAP-22, CAP-32, CAP-33, CAP-36, CAP-55 (amended 2026-11-28); FR-16.4 ← CAP-66; pyforge-herald:AD-2, AD-3, AD-4 (amended)
+The entry covers `HERALD-REQ-57` (FR-16.4), `HERALD-CAP-9`, `HERALD-CAP-21`, `HERALD-CAP-22`, `HERALD-CAP-32`, `HERALD-CAP-33` and `HERALD-CAP-36`.

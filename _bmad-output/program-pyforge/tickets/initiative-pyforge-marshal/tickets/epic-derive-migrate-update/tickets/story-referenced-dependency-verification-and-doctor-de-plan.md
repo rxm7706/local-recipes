@@ -62,7 +62,7 @@ findings only — never blocks apply.
 
 **PR:** old PR 639 — merged `899bdda78b4` (merge commit), feature `756657c60e`.
 
-## Criteria from v6 epics.md (Story 11.5)
+## Criteria (Story 11.5)
 
 As an adopting repo,
 I want Genesis to tell me which required tools are missing or below floor,
@@ -86,6 +86,6 @@ severity (not HARD — the repo is still conformant, the machine is not ready)
 rather than duplicating them, marking them as such in the report
 **And** the probe makes no network calls
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-117` (FR-95). Restored: `MARSHL-REQ-117` from `archive-v6/epics.md` line 2689 (Story 11.5's `**FR/AD:**` line: `FR-95`).
+The entry covers `MARSHL-REQ-117` (FR-95).

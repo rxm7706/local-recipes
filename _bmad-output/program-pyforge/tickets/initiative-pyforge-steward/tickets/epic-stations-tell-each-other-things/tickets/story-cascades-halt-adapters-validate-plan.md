@@ -10,7 +10,6 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-stations-tell-each-other-things/tickets/story-cloudevents-on-redis-broker-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 ---
 
@@ -28,7 +27,7 @@ warnings: []
 
 **Block If:** Implementation would re-split Redis (20-2 already split redis-broker vs redis-cache), move CloudEvents off redis-broker, start Epic 25, or require a live cluster Redis that tests cannot replace with the in-process stream backend.
 
-**Never:** Start 24.3 or 25-x. Epic 30. `import pyforge` under `src/platform/`. MinIO. Colon stream keys. Writing events to redis-cache. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers. Re-split Redis.
+**Never:** Start 24.3 or 25-x. Epic 30. `import pyforge` under `src/platform/`. MinIO. Colon stream keys. Other stations' ledgers. Re-split Redis.
 
 ## I/O & Edge-Case Matrix
 
@@ -90,7 +89,7 @@ Files changed:
 
 Verification: `pixi run -e platform-ci-test pytest src/platform/tests/test_cascades_halt_adapters_validate.py src/platform/tests/test_cloudevents_redis_broker.py src/platform/tests/meta/test_no_pyforge_import.py -q` → 11 passed.
 
-## Criteria from v6 epics.md (Story 24.2)
+## Criteria (Story 24.2)
 
 As a platform operator,
 I want cyclic fan-out to stop at depth 8,
@@ -101,8 +100,8 @@ So that a buggy producer cannot run away.
 **And** event `type` is a dotted verb registered in `django-pyforge`
 **And** payload shape is rejected in the consuming domain adapter, not at the stream boundary
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-8`. Restored on the evidence of `archive-v6/epics.md` line 1868, the archived Story 24.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-8 / canopy:FR-19, canopy:FR-20 • canopy:AD-8
+The entry covers `UNIFY-CAP-8`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-19` (FR-19) and `STEWRD-REQ-20` (FR-20), which its entry covers. The entry's `covers` carries it since the conversion.

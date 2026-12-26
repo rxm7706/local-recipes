@@ -29,4 +29,3 @@ Goal: FR-153..FR-156 (`spec-agent-tool-surface`): every factory capability reach
 
 ## Notes
 
-- Converted from v6 `## Epic 18` (ledger key `epic-18`: done).

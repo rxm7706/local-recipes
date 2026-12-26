@@ -41,4 +41,3 @@ Goal: close `docs/dreams/library-catalog-manifest-sync.md` — every `pyforge-*`
 
 ## Notes
 
-- Converted from v6 `## Epic 36` (ledger key `epic-36`: done).

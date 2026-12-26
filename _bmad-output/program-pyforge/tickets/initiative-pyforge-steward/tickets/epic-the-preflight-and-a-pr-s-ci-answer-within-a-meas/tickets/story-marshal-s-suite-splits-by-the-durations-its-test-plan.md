@@ -64,7 +64,7 @@ Ledger key: `117-34-marshal-s-suite-splits-by-the-durations-its-tests-take-now`.
 - Locally at four workers the four groups take 25.1, 24.1, 22.2 and 22.4 s, where they took 20.4, 27.9, 17.7 and 24.4 s. The file had known all but 10 of the 13,791 tests, so the change is in the weights, not the coverage.
 - AC1: the four groups pass and hold 13,791 tests, each once.
 
-## Criteria from v6 epics.md (Story 117.34)
+## Criteria (Story 117.34)
 
 As the operator whose PR waits on marshal's slowest shard,
 I want marshal's durations file to hold the time each test takes now,
@@ -73,13 +73,12 @@ So that pytest-split gives the four shards equal work.
 **Type:** chore • **Effort:** S • **Deps:** 136.7 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `tests/durations/pyforge-marshal.json`
-**Spec:** `planning-artifacts/specs/spec-117-34-marshal-s-suite-splits-by-the-durations-its-tests-take-now.md`
 **Given** `tests/durations/pyforge-marshal.json` sums to 732 s where the suite now takes 239 s, so its split gives the shards 47, 77, 46 and 68 s of work, and CI's four shards average about 53, 67, 47 and 63 s of tests over nine runs
 **When** the file is stored again from empty under `pyforge-marshal-test` at four workers
 **Then** its split gives each shard about 59.5 s of work, and the four groups hold the 13,791 collected tests, each once
 **And** no test, job or lane changes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8380, the archived Story 117.34's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

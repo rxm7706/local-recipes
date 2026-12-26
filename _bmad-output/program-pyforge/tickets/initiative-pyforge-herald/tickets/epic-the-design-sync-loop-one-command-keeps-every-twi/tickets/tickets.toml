@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = ["21.10"]
 hitl = false
 risk = "low"
-v6_key = "23-1-the-account-is-enumerated-and-reconciled-against-the-registry"
+ledger_key = "23-1-the-account-is-enumerated-and-reconciled-against-the-registry"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["23.1"]
 hitl = false
 risk = "low"
-v6_key = "23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries"
+ledger_key = "23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-CAP-33"]
 after = ["21.5"]
 hitl = false
 risk = "low"
-v6_key = "23-3-the-potx-path-template-filled-powerpoints-and-every-derived-file-stamped"
+ledger_key = "23-3-the-potx-path-template-filled-powerpoints-and-every-derived-file-stamped"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["23.3"]
 hitl = false
 risk = "low"
-v6_key = "23-4-powerpoints-push-back-and-every-push-proves-itself"
+ledger_key = "23-4-powerpoints-push-back-and-every-push-proves-itself"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["HERALD-CAP-35"]
 after = ["23.3"]
 hitl = false
 risk = "low"
-v6_key = "23-5-the-family-is-browsable-and-downloadable-on-pages"
+ledger_key = "23-5-the-family-is-browsable-and-downloadable-on-pages"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["HERALD-CAP-36"]
 after = ["21.3", "21.5", "23.1", "23.2", "23.3", "23.4", "23.5"]
 hitl = false
 risk = "low"
-v6_key = "23-6-one-command-idempotent-reported"
+ledger_key = "23-6-one-command-idempotent-reported"

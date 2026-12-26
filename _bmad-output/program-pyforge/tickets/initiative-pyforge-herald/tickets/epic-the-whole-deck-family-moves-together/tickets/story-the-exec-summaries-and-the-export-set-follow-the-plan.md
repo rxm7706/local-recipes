@@ -10,7 +10,6 @@ context: []
 warnings: []
 deferred:
   - 'exec/marp bodies still carry unmarked historical tokens (dates, N/M fractions) copied from the July sources; Story 21.5 stamps a marked ledger band and regenerates exports, it does not rewrite every leftover numeral'
-  - 'Story 21.4 Design push/read-back is still pending (no Claude Design MCP in this Cursor session)'
 declared_low_risk: false
 verdict_mode: advisory
 ---
@@ -32,7 +31,6 @@ verdict_mode: advisory
 
 **Never:**
 - Never invent scorecard metrics; never treat steward Epic 8 as passports.
-- Never flip steward Epic 44 `blocked`; never `scripts/bmad-switch` from a parallel agent.
 - Never rewrite `pixi.toml` task prose solely to document `--format` (invalidates foreign spec-surface baselines).
 
 </intent-contract>
@@ -49,24 +47,26 @@ verdict_mode: advisory
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `52c52398b3` (2026-09-10, "chore(doctor): promote Story 21.5 to done in sprint ledger"); also `d13fb96d4a` (2026-08-30, "feat(atlas): Story 21.5 -- Tier 2 catalog sources (about maintainers, curated org seed, Ar"); also `5227971d11` (2026-08-23, "feat(marshal): Story 21.5 configurable per-project HERALD-CAP-5 invocation"). Ledger row `21-5-the-exec-summaries-and-the-export-set-follow-the-same-ledger: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `52c52398b3` (2026-09-10, "chore(doctor):
+promote Story 21.5 to done in sprint ledger"); also `d13fb96d4a` (2026-08-30, "feat(atlas): Story 21.5 -- Tier 2
+catalog sources (about maintainers, curated org seed, Ar"); also `5227971d11` (2026-08-23, "feat(marshal): Story 21.5
+configurable per-project HERALD-CAP-5 invocation"). Ledger row
+`21-5-the-exec-summaries-and-the-export-set-follow-the-same-ledger: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.5)
+## Criteria (Story 21.5)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.3 • **FR/AD:** HERALD-CAP-3
 **Surface:** `presentations/pyforge-*/project/*- Executive Summary.dc.html`, `presentations/pyforge-*/src/marp/*`, `presentations/pyforge-*/src/pptx/*`
 **Given** every exec summary and marp source is dated 2026-07/08 and both PPTX derive from them, so the Standard export set is stale in every format — **When** the exec summary and marp sources are brought to the current ledger with marked facts and `deck-export <slug>` regenerates the standalone HTML and both PPTX — **Then** all six companions per deck are current and dated the rebuild day, and `deck-facts <slug> --check` reports the exec summary and marp surfaces clean
 **And** the derived artifacts are regenerated, never hand-edited — the rule `deck_export.py`'s own docstring states
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-22`. Restored on the evidence of `archive-v6/epics.md` line 791, the archived Story's `**FR/AD:**` field, which reads: CAP-3. `spec-deck-family-lockstep` CAP-3 is `HERALD-CAP-22` (`cited_as`).
+The entry covers `HERALD-CAP-22`.

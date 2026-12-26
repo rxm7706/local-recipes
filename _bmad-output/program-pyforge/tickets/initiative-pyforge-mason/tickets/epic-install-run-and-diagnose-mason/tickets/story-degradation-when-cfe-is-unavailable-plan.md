@@ -10,7 +10,6 @@ followup_review_recommended: false
 final_revision: 'a28d1214e04216684803b5a3257cb871f30bc74e'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -182,7 +181,7 @@ touch `_resolve_str`/`_resolve_bool` -- out of scope.
 
 **Rejected findings (4):** `ensure_cfe_root` never being called from a real dispatch path and the
 degradation behavior for `mason recipe` not being demonstrated end-to-end (Blind Hunter) -- this is
-the spec's own explicit, epics.md-grounded scope: no `recipe` verb exists yet (Epic 2 wires the real
+the spec's own explicit, tickets.toml-grounded scope: no `recipe` verb exists yet (Epic 2 wires the real
 call site), mirroring Stories 1.5/1.6's identical "not wired into cli.py" precedent; the spec's own
 Acceptance Criteria says as much verbatim. A claim that no story-spec document exists for Story 1.7,
 including the gitignored `implementation-artifacts/` (Blind Hunter) -- factually false:
@@ -271,7 +270,7 @@ Status: done
   `recipe` verb exists yet to dispatch through it for real; Epic 2 wires that call site and inherits
   this story's typed error and exit-code mapping unchanged).
 
-## Criteria from v6 epics.md (Story 1.7)
+## Criteria (Story 1.7)
 
 As a **user without a conda-forge-expert installation**,
 I want **Mason to tell me precisely what is missing and keep working where it can**,
@@ -295,6 +294,6 @@ So that **a missing dependency costs me one feature, not the whole tool**.
 
 *Effort: S. Realizes FR-5, D-2; AD-6.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-5` (FR-5).

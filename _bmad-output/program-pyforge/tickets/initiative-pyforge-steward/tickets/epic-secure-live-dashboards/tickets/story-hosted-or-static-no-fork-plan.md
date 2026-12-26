@@ -9,8 +9,7 @@ final_revision: '022e11fa86'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md'
-  - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized']
 ---
 
@@ -712,24 +711,13 @@ moot for this pass per the review protocol — restated on the next pass if they
   already fails closed on any non-identical name) or requiring a privilege level (root, mount
   access) at which an attacker would not need this check to cause harm — both gave an explicit
   "sufficiently hardened for this threat model" assessment once this fix lands, the first such
-  assessment across five passes. Amended below. Folded into the same amendment (found this pass,
-  chosen deliberately to close as much of the remaining surface as possible in this final
-  available loopback rather than risk a sixth pass finding another variant): on the branch where
-  `output_dir` does not yet exist, `mkdir()` is now called WITHOUT `exist_ok=True` (only the
-  already-exists branch keeps it) — a symlink raced into that exact path in the narrow window
-  between the safety check and the write now makes `mkdir()` raise `FileExistsError` (an already-
-  caught `OSError`) instead of silently succeeding through it, closing the highest-value, lowest-
-  cost part of the check-then-write TOCTOU window for free, without taking on full lock-based
-  concurrency-safety (which remains accepted, file-wide, matching `_run_perimeter`'s identical
-  posture — see below); a test proving a write failure after `mkdir()` succeeds cleans up every
-  freshly-created ancestor directory was restored (present in an earlier implementation attempt,
-  absent from this one — a coverage regression between re-derivations, not a behavior change).
-  **KEEP for re-derivation:** everything KEPT by the pass-1/2/3/4 entries above still applies
-  unchanged; ADD: the per-entry `is_symlink()`/`st_nlink` checks and the three-safe-shape name
-  check all worked and are unchanged, only gaining the `is_file()` positive check per entry and
-  the conditional `exist_ok` on the fresh-creation `mkdir` branch; the ancestor-path symlink
-  checks, the `OSError` wrap, the `(TypeError, AttributeError)` `_run_static` wrap, and the
-  `dashboard_diff()` fix from pass 4 all worked and are unchanged.
+  assessment across five passes. Amended below. **KEEP for re-derivation:** everything KEPT by
+  the pass-1/2/3/4 entries above still applies unchanged; ADD: the per-entry
+  `is_symlink()`/`st_nlink` checks and the three-safe-shape name check all worked and are
+  unchanged, only gaining the `is_file()` positive check per entry and the conditional `exist_ok`
+  on the fresh-creation `mkdir` branch; the ancestor-path symlink checks, the `OSError` wrap, the
+  `(TypeError, AttributeError)` `_run_static` wrap, and the `dashboard_diff()` fix from pass 4
+  all worked and are unchanged.
 - `[low]` `[reject]` `dashboard_diff()`'s inability to see a staged-but-uncommitted file was
   re-raised this pass — exact restatement of the finding already recorded as `DW-FU-9-7` in pass
   3's deferred-work entry. Not re-deferred (would duplicate an existing entry), not re-actioned.
@@ -1179,7 +1167,7 @@ cannot change behavior for any input conforming to the function's own `Sequence`
 production behavior, API, security, or data-integrity surface moved. Passes 6, 7 and 8 have now
 each closed without a loopback, and this pass surfaced no new defect class.
 
-## Criteria from v6 epics.md (Story 9.7)
+## Criteria (Story 9.7)
 
 **Type:** feature • **Effort:** M • **Deps:** S-9.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-116
 **Surface:** static-export path

@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
@@ -38,7 +37,7 @@ requirement bullets. Line numbers are at `fd06415e4d`.
 - **The table is the contract.** `spec-pyforge-marshal`'s memlog carries the approved table (the 2026-10-25 decision
   entry "the approved table for Story 106.1"): 62 bullets, each `FR-n ← <arrow>`. Evidence: each subsection's verb
   against the capability whose success states it (MARSHL-CAP-10..MARSHL-CAP-18 at `1e845b55fc^`, the full pre-fold text), the
-  `epics.md` stories that realized each FR (Epics 7..12), and, for FR-122, the 2026-08-10 correct-course that put the
+  `tickets.toml` stories that realized each FR (Epics 7..12), and, for FR-122, the 2026-08-10 correct-course that put the
   seed inside `pyforge-marshal` (MARSHL-CAP-8).
 - **The constraint form.** FR-120, FR-121, FR-125 and FR-126 are stated by no capability, only by the Spec's
   Constraints. Per the operator's ruling they read `← Constraint "<the bullet's lead phrase>"`. FR-101 reads
@@ -60,7 +59,7 @@ Type / Effort / Deps: chore / M / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes § 15's names exist.
 - **`spec-one-chain-per-station` CHNSTN-CAP-8** (the marshal pilot): the fold that left § 15 without arrows.
-- No `spec-pyforge-marshal` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-marshal` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the seed installer's FRs never got their arrows) entry; the operator's rulings of 2026-10-25 "Do rows 1-5 in one PR" and "Cite the constraint (Recommended)".
 
 ## Acceptance Criteria
@@ -80,7 +79,7 @@ Type / Effort / Deps: chore / M / —.
 - Change only the arrow text of the lines in the table, and re-stamp what chain currency requires in the same commit.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 
 ## I/O & Edge-Case Matrix
 
@@ -101,7 +100,7 @@ Type / Effort / Deps: chore / M / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the seed installer's FRs never got their arrows) entry.
 - Epic: Epic 106 (new), minted with this story. `epic-106` and `epic-106-retrospective` are minted with it; Story
   106.2 joins it.
@@ -134,7 +133,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
 - 2026-10-25: implemented in the chain PR; moved to `in-review`.
 - 2026-10-25: round-1 review amendments applied on the operator's rulings: FR-116 ← MARSHL-CAP-16, MARSHL-CAP-17, MARSHL-CAP-12; FR-96 ← MARSHL-CAP-15,
   MARSHL-CAP-17; FR-101 ← MARSHL-CAP-15 and the Copier constraint.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -147,7 +146,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
   wrongly. Applied on the operator's rulings "Apply all (Recommended)" and, for FR-101, "MARSHL-CAP-15 + constraint
   (Recommended)", with a memlog amendment; still 62 bullets, four citing a constraint alone.
 
-## Criteria from v6 epics.md (Story 106.1)
+## Criteria (Story 106.1)
 
 As the operator reading the marshal PRD's seed-installer section to learn which capability a requirement serves,
 I want every FR-66..FR-127 bullet to carry an arrow naming the capability, or the constraint, that realizes it,
@@ -155,8 +154,7 @@ So that § 15 traces to the Spec as the rest of the PRD does.
 
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-8 (the marshal pilot) • Dream 2026-10-25 (the seed installer's FRs never got their arrows) • operator rulings 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md` (62 FR bullets and § 45); the spine and epics `updated:` re-stamps
-**Spec:** `planning-artifacts/specs/spec-106-1-every-marshal-seed-installer-fr-names-the-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (62 FR bullets and § 45); the spine and epics `updated:` re-stamps
 **Given** `fd06415e4d`, where FR-66..FR-127 carry no arrow
 **When** the story lands
 **Then** each of the 62 bullets carries the arrow in the spec-pyforge-marshal memlog's 2026-10-25 table for Story 106.1, every cited CAP exists, and every cited constraint is a bullet of the Spec's Constraints

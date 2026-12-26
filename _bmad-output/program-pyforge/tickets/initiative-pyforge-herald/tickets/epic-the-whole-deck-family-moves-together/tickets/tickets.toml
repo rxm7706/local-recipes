@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-1-deck-trio-derives-the-infographic-head-from-the-standalone"
+ledger_key = "21-1-deck-trio-derives-the-infographic-head-from-the-standalone"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["21.1"]
 hitl = false
 risk = "low"
-v6_key = "21-2-deck-trio-derives-the-infographic-deck-from-the-standalone"
+ledger_key = "21-2-deck-trio-derives-the-infographic-deck-from-the-standalone"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-CAP-21", "HERALD-CAP-32"]
 after = ["21.1", "21.2"]
 hitl = false
 risk = "low"
-v6_key = "21-3-deck-facts-refreshes-every-marked-surface-not-just-the-poster"
+ledger_key = "21-3-deck-facts-refreshes-every-marked-surface-not-just-the-poster"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["HERALD-CAP-21"]
 after = ["21.1", "21.2", "21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-4-the-ten-decks-trios-re-derived-refreshed-and-pushed"
+ledger_key = "21-4-the-ten-decks-trios-re-derived-refreshed-and-pushed"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["HERALD-CAP-22"]
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-5-the-exec-summaries-and-the-export-set-follow-the-same-ledger"
+ledger_key = "21-5-the-exec-summaries-and-the-export-set-follow-the-same-ledger"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-6-unity-data-stack-rebuilt-to-the-standard"
+ledger_key = "21-6-unity-data-stack-rebuilt-to-the-standard"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-7-wasm-analytics-stack-rebuilt-to-the-standard"
+ledger_key = "21-7-wasm-analytics-stack-rebuilt-to-the-standard"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = []
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-8-deckcraft-rebuilt-to-the-standard"
+ledger_key = "21-8-deckcraft-rebuilt-to-the-standard"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = []
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-9-presenton-pixi-image-rebuilt-to-the-standard"
+ledger_key = "21-9-presenton-pixi-image-rebuilt-to-the-standard"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = ["21.6", "21.7", "21.8", "21.9"]
 hitl = false
 risk = "low"
-v6_key = "21-10-the-registry-sees-all-fourteen-decks"
+ledger_key = "21-10-the-registry-sees-all-fourteen-decks"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = []
 after = ["21.4"]
 hitl = false
 risk = "low"
-v6_key = "21-11-one-deck-proves-the-design-loop-end-to-end"
+ledger_key = "21-11-one-deck-proves-the-design-loop-end-to-end"
 
 [[entry]]
 id = 12
@@ -142,4 +142,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-12-the-transport-speaks-the-mcp-sdk-it-actually-has-pinned"
+ledger_key = "21-12-the-transport-speaks-the-mcp-sdk-it-actually-has-pinned"

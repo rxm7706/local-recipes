@@ -4,8 +4,7 @@ type: story
 parent: epic-every-marshal-requirement-derives-from-a-capabil
 after: ['108.1']
 hitl: false
-v6_type: chore
-v6_status: backlog
+build_type: chore
 created: '2026-10-26'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -14,7 +13,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - docs/governance/fr-baseline.json
 id: 2
@@ -50,7 +48,7 @@ Type / Effort / Deps: chore / M / 108.1.
 - Trace from the CAP's success text; keep the lettered ids.
 
 **Never:**
-- Never count arrows; never renumber an NFR; never change an NFR's text; never hand-edit `SPEC.md`.
+- Never count arrows; never renumber an NFR; never change an NFR's text; never hand-edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

@@ -29,7 +29,7 @@ baseline_revision: 3ddd2f3cbdc4
 
 ## Boundaries & Constraints
 
-**Never:** Second lock implementation. Never `scripts/bmad-switch`. Surface: `cli/land.py`, `scripts/promote_sprint_status.py`, `pyforge.doctor.sources` (ledger direction).
+**Never:** Second lock implementation. Surface: `cli/land.py`, `scripts/promote_sprint_status.py`, `pyforge.doctor.sources` (ledger direction).
 
 </intent-contract>
 
@@ -58,7 +58,7 @@ Implemented:
 - `pyforge.doctor.sources.ledger.gather_direction` (FR-137/FR-138)
 - Downgrade refusal regression-pinned in marshal unit tests
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-136, FR-137, FR-138, FR-139 (lock residual); AD-71 — realizes spec-sprint-status-auto-promote CAP-1..CAP-4 (named explicitly in that Spec's own memlog as this story)
 **Surface:** `cli/land.py`, `scripts/promote_sprint_status.py`, `pyforge.doctor.sources` (ledger direction)
@@ -68,6 +68,6 @@ per key WITH DIRECTION (the landed-but-unpromoted direction story-status does no
 reading merge history never the feed; concurrent promotions serialize on a lock (reusing the shipped `FsPort.acquire_advisory_lock` primitive, AD-42 — never a second lock implementation); the
 already-shipped downgrade refusal is regression-pinned, not rebuilt.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-231`, `MARSHL-CAP-232`, `MARSHL-REQ-158` (FR-136), `MARSHL-REQ-159` (FR-137), `MARSHL-REQ-160` (FR-138) and `MARSHL-REQ-161` (FR-139). Restored: `MARSHL-CAP-231` from `archive-v6/epics.md` line 3173 (Story 15.2's `**FR/AD:**` line: `CAP-1..CAP-4`); `MARSHL-CAP-232` from `archive-v6/epics.md` line 3173 (Story 15.2's `**FR/AD:**` line: `CAP-1..CAP-4`); `MARSHL-REQ-158` from `archive-v6/epics.md` line 3173 (Story 15.2's `**FR/AD:**` line: `FR-136`); `MARSHL-REQ-159` from `archive-v6/epics.md` line 3173 (Story 15.2's `**FR/AD:**` line: `FR-137`); `MARSHL-REQ-160` from `archive-v6/epics.md` line 3173 (Story 15.2's `**FR/AD:**` line: `FR-138`); `MARSHL-REQ-161` from `archive-v6/epics.md` line 3173 (Story 15.2's `**FR/AD:**` line: `FR-139`).
+The entry covers `MARSHL-CAP-231`, `MARSHL-CAP-232`, `MARSHL-REQ-158` (FR-136), `MARSHL-REQ-159` (FR-137), `MARSHL-REQ-160` (FR-138) and `MARSHL-REQ-161` (FR-139).

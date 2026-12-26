@@ -100,7 +100,7 @@ applies. (This is worth recording as an upstream CFE defect regardless of mason'
 `open_questions[]` OQ-T5.)
 
 **F4 — Process isolation is load-bearing here.** The canonical tier runs long network fanouts
-(atlas phases with concurrency knobs), holds SQLite handles against `cf_atlas.db`, and reads 55+
+(atlas phases with concurrency knobs), holds SQLite handles against `conda_forge_atlas.db`, and reads 55+
 environment variables including credential material (`GITHUB_TOKEN`, `JFROG_API_KEY`,
 `JFROG_PASSWORD`). It also has a documented history of hangs (`project_phase_k_hang_on_admin_runs`
 — fixed with a watchdog *inside* the script). In-process import means a CFE hang is a `mason` hang

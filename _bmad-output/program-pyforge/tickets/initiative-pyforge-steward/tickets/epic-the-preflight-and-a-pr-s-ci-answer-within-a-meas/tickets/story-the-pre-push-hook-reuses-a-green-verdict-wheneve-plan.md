@@ -124,7 +124,7 @@ digest reads that it did not (it exports `PYFORGE_PREFLIGHT_SCOPE`, already out)
 - Never change the reuse window, the clean-tree, `HEAD`, base or day conditions, `reusable_run`, `tree_state` (but for the
   `repo_root` it hands the digest), the base selection or the receipt (Story 71.15 builds in the same file at the same time).
 - Never add a flag, an environment variable, an exit code or a capability.
-- Never edit a `SPEC.md`, a `.memlog.md`, a Dream, a `tickets.toml` or a deferred-work ledger from this build.
+- Never edit an initiative ticket, a `.memlog.md`, a Dream, a `tickets.toml` or a deferred-work ledger from this build.
 
 ## Acceptance Criteria
 
@@ -268,7 +268,7 @@ the how-to page, this plan). Logs are in `~/.cache/pyforge-wave2-work/build-117-
   secret-like input set differs from what the earlier build journaled, which costs one run once. `reusable_run`, the
   window and the receipt are unchanged; `tree_state` passes `repo_root` on. No Spec text moves.
 
-## Criteria from v6 epics.md (Story 117.58)
+## Criteria (Story 117.58)
 
 As the operator who paid a full rerun on 2026-12-17 because the environment digest differed and the journal keeps only the digest,
 I want the journal to name the digest's inputs and the reuse to hold when they match,

@@ -85,18 +85,17 @@ baseline_revision: '0e021d10cd0f39dc3f056bd2fc81f4e23d775f5f'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `d4b746bea8` (2026-08-07, "Merge pull request #285 from rxm7706/marshal/5-3-escalation-queue"). Ledger row `5-3-escalation-queue: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `d4b746bea8` (2026-08-07, "Merge pull
+request #285 from rxm7706/marshal/5-3-escalation-queue"). Ledger row `5-3-escalation-queue: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.3)
+## Criteria (Story 5.3)
 
 As the operator,
 I want runs blocked on a decision surfaced first,
@@ -113,6 +112,6 @@ So that the thing needing me is never buried.
 **And** each carries the reason and the artifact needing a decision
 **And** the queue is available as a standalone filtered view for scripting
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-65` (FR-38). Restored: `MARSHL-REQ-65` from `archive-v6/epics.md` line 1394 (Story 5.3's `**FR/AD:**` line: `FR-38`).
+The entry covers `MARSHL-REQ-65` (FR-38).

@@ -11,8 +11,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
 surface:
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/infographic-standard.md'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/six-act-framework.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md'
   - 'src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py'
   - 'src/shared/packages/pyforge-herald/tests/**'
   - 'scripts/deck_trio.py'
@@ -20,10 +20,9 @@ surface:
   - 'presentations/pyforge-*/project/* - Infographic.dc.html'
   - '.stamp.json'
   - 'presentations/pyforge-*/README.md'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-outputs-state-the-present-and-stay-curr/tickets/story-the-standard-states-the-present-tests-hold-it-an-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md
 warnings: []
@@ -86,7 +85,7 @@ Ledger key: `67-7-the-standard-states-the-present-tests-hold-it-and-the-design-w
 - 2026-11-28: adversarial review fixes (review w4, round 2). `deck-trio` no longer writes `<x-import ... from="./deck-stage.js">` into an Infographic Deck whose folder ships no `deck-stage.js` (nine of the ten station decks): the slides then sit directly in `<x-dc>`, and when the folder has the file it is a stamp input (Story 67.5's `refresh.trio_target`), as `support.js` already was.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 67.7)
+## Criteria (Story 67.7)
 
 As a reader of any herald output,
 I want the present-tense rule written down and held by tests,
@@ -95,13 +94,12 @@ So that a deck or page that tells history fails by name instead of waiting for a
 **Type:** chore • **Effort:** L • **Deps:** S-67.2 (cross-station: marshal Story 132.1, same PR: `_PITCH_CHECK` stops requiring the head) • **FR/AD:** spec-pyforge-herald HERALD-CAP-65 (minted 2026-11-28), HERALD-CAP-8, HERALD-CAP-14, HERALD-CAP-20 (amended); FR-16.1 ← HERALD-CAP-65; pyforge-herald:AD-3 (amended)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py`, `src/shared/packages/pyforge-herald/tests/**`, `scripts/deck_trio.py`, `tests/scripts/test_deck_trio.py`, `presentations/pyforge-*/project/* - Infographic.dc.html` and their `.stamp.json`, `presentations/pyforge-*/README.md`
-**Spec:** `planning-artifacts/specs/spec-67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires.md`
 **Given** the standard asks for a seed, programs shipped and a byte floor, no test refuses a Story id or a dated narrative, and `deck-trio` writes a Design-wrapped head nothing needs
 **When** the standard takes content floors and the present-tense rule, `tests/unit/test_deck_history.py` checks every station deck surface and herald docs page, and the heads leave the tree
 **Then** the tests fail by name on a Story, Epic or pull-request id, an unmarked date in running text, a seed, programs-shipped or receipts section, or a retired capability shown live, with the roadmap exempt
 **And** a deck not yet refreshed is a strict `xfail` naming its Story (67.10–67.19), so the mark must leave when the deck is refreshed and none remains at the end
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-54` (FR-16.1) and `HERALD-CAP-14`. Restored on the evidence of `archive-v6/epics.md` line 3266, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-65 (minted 2026-11-28), CAP-8, CAP-14, CAP-20 (amended); FR-16.1 ← CAP-65; pyforge-herald:AD-3 (amended)
+The entry covers `HERALD-REQ-54` (FR-16.1) and `HERALD-CAP-14`.

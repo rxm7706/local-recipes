@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 **Spec binding.** `spec-scribe-in-flight-story-specs` CAP-1 (hoisted
-parked later-caps:CAP-6). Folder `SPEC.md` already compiles (Story 8.4). Per-story
+parked later-caps:CAP-6). Folder the initiative ticket already compiles (Story 8.4). Per-story
 files must not join as a glob.
 
 ## Outcome
@@ -28,4 +28,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 10` (ledger key `epic-10`: done).

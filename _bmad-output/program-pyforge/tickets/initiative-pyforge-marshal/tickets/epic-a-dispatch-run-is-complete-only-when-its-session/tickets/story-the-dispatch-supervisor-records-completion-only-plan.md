@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-completion-is-judged-from-git-and-process-facts-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-branch-merged-requires-real-divergence-not-just-plan.md
@@ -133,7 +132,7 @@ Type / Effort / Deps: fix / M / none.
   MARSHL-CAP-167 (← `spec-marshal-single-story-dispatch` CAP-9, Story 22.10: a merge fact is never true on ancestry alone),
   whose rule this story extends to `story_merged_on_main`, and MARSHL-CAP-141 (← `spec-marshal-drain-self-resolution` CAP-7,
   Story 28.24: the supervisor finalizes a dirty worktree), which this story makes reachable. It fixes their
-  realization, so it mints no CAP and changes no `SPEC.md`.
+  realization, so it mints no CAP and changes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (completed while the session ran). Operator
@@ -311,7 +310,7 @@ Status: done
 > code and tests were reverted on main; this spec, its memlogs and the ledger key stay as the record. Marshal Story 92.1
 > re-lands the completion-after-exit behaviour with a working group read, with its landing held for an independent review.
 
-## Criteria from v6 epics.md (Story 90.1)
+## Criteria (Story 90.1)
 
 As the operator whose atlas 25.1 dispatch was journaled `completed` 1.3 seconds after launch while its cursor session kept writing for six more minutes,
 I want the supervisor to record completion only after every process of the session has exited, and to count only a merge this run made,
@@ -320,7 +319,6 @@ So that a session's work is always committed, verified and landed by marshal ins
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-160 (← spec-marshal-single-story-dispatch CAP-2; Story 22.2's completion judgment), with MARSHL-CAP-167 (Story 22.10's divergence rule for `branch_merged`) and MARSHL-CAP-141 (Story 28.24's supervisor finalize); AD-6, AD-8, AD-9, AD-33, AD-75 • Dream 2026-10-10 (completed while the session ran) • operator ruling 2026-10-10 "Yes, mint it (Recommended)"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py` (`dispatch_session_alive` :1095-:1098, `fix_session_alive` :1101-:1110, `_session_group` :1152, `_group_has_members` :1180), `core/dispatch_completion.py` (`judge_dispatch_completion` :126-:132), `core/supervise.py` (`resolve_terminal_session_verdict` :916-:954), `dispatch_supervisor/__main__.py` (`gather_dispatch_git_facts` :465-:560, the tick loop :2617-:3070), a port and adapter for the session's process-group read (in marshal, or `pyforge.core.process`'s `ProcessPort`, co-governed by `spec-pyforge-core`); their unit tests
-**Spec:** `planning-artifacts/specs/spec-90-1-the-dispatch-supervisor-records-completion-only-after-the-harness-session-has-really-exited.md`
 **Given** `bab2162d73`, and atlas Story 25.1's run `pyforge-atlas-20261010T232600552Z-1b28d6db` (cursor, `composer-2.5-fast`, `session_pid` 3985988), whose supervisor journaled `dispatch-completion` `completed` at 23:26:01.828Z, 1.3 s after launch, with `session_alive: true`, `changed_paths: []`, `story_merged_on_main: true`, `stop_reason: null`, and a `dispatch-timing` whose `final_revision` equals its `baseline_revision` (`f9c6a87dbe`), then exited. `story_merged_on_main` was true because `origin/main` holds `56ee2dfbc8` "Merge pull request #1114 from rxm7706/dispatch/pyforge-atlas/25.1", the 2026-09-10 landing of the station's earlier Story 25.1, a dispatch-branch subject trusted without corroboration, and Story 83.14's head check passed only because the run's head was still `main`'s tip. `judge_dispatch_completion` reads the merge facts before `session_alive`. The session wrote 19 files until about 23:32Z, and no finalize, verification, push or landing was journaled
 **When** the supervisor ticks while any process of the session's process group is alive, or after the session exits with work left in the worktree
 **Then** no tick journals `dispatch-completion` while the launched pid or any member of its process group (started at or after the launch) is alive; it journals a heartbeat and polls again, whatever the merge facts read. `story_merged_on_main` counts only once the run's head has moved past its launch baseline, as `branch_merged` already does. After the group exits with a dirty worktree, the supervisor runs its normal finalize (commit on the dispatch branch, push, verify, then land under policy and holds) instead of recording `completed`

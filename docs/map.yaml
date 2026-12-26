@@ -167,14 +167,6 @@ pages:
     quadrant: how-to
     owner: scribe
     kind: authored
-  - path: how-to/build-a-story-on-the-bmad-v7-execution-branch.md
-    quadrant: how-to
-    owner: steward
-    kind: authored
-  - path: how-to/cut-over-to-bmad-v7.md
-    quadrant: how-to
-    owner: steward
-    kind: authored
   - path: how-to/diagnose-with-doctor.md
     quadrant: how-to
     owner: doctor
@@ -255,10 +247,6 @@ pages:
     quadrant: reference
     owner: scribe
     kind: authored
-  - path: reference/antigravity-developer-startup.md
-    quadrant: reference
-    owner: fleet
-    kind: pointer
   - path: reference/conda-forge-packaging-inventory-operations_prompt.md
     quadrant: reference
     owner: fleet
@@ -326,14 +314,6 @@ pages:
     quadrant: reference
     owner: fleet
     kind: authored
-  - path: reference/manticore-studio.md
-    quadrant: reference
-    owner: fleet
-    kind: pointer
-  - path: reference/mcp-server-architecture.md
-    quadrant: reference
-    owner: fleet
-    kind: pointer
   - path: reference/roadmap.md
     quadrant: reference
     owner: herald

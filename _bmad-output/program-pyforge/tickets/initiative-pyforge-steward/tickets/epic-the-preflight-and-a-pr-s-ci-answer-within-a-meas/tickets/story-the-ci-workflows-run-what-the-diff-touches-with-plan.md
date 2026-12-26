@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -49,7 +48,7 @@ Type / Effort / Deps: chore / S / none.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -93,7 +92,7 @@ Summary: built in PR #2331 (2026-10-27): `detectors.yml` runs `scripts/detectors
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.7)
+## Criteria (Story 117.7)
 
 As the operator whose every push and every PR waits on these gates,
 I want the CI workflows run what the diff touches, with pinned tools and parallel detectors,
@@ -102,13 +101,12 @@ So that a green local run still means a green CI run, and both answer in minutes
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-xdist, buildx, the registry render are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/detectors.yml` (`scripts/detectors.py --scope repo --jobs auto`; `scripts-suite` gains `needs: changes` on `tests/scripts/**`, `scripts/**`, `pyforge-core`, `pyforge-doctor`, `pixi.toml`, `pixi.lock`, `tests/packaging/**`; concurrency group `${{ github.event.pull_request.number || github.ref }}`), the 11 unpinned `prefix-dev/setup-pixi` steps (`pixi-version: v0.80.0`), `.github/workflows/marshal-local-recipes-seed-oracle.yml` (`paths:`), `.github/workflows/lint-types.yml` (`actions/cache` on `.mypy_cache` keyed on `pixi.lock` + `hashFiles('src/**/*.py')`), `.github/workflows/pyforge-station-tests.yml` (atlas: `which google-chrome ||` before `playwright install --with-deps chromium`, the STEWRD-CAP-174 shape), steward `tests/meta/test_workflow_path_filters_match.py`
-**Spec:** `planning-artifacts/specs/spec-117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors.md`
 **Given** `detectors.yml` runs 48 detectors serially (343 s) where the local task passes `--jobs auto`; `scripts-suite` (169 s) and the seed oracle run on every PR with no path rule; 11 `setup-pixi` steps float their pixi version; `lint-types` rebuilds its mypy cache each run (87 s); the atlas job takes the apt mirror STEWRD-CAP-174 took out of the platform job
 **When** the detectors job passes `--jobs auto`, `scripts-suite` and the seed oracle gate on their inputs, every `setup-pixi` pins `v0.80.0`, lint-types caches `.mypy_cache`, the detectors concurrency group cancels per PR, and the atlas Chromium step installs system packages only when the browser does not launch
 **Then** the detectors job finishes ≤ 150 s, the seed oracle is `skipped` on a planning-only PR, lint-types ≤ 120 s on a warm cache, and the atlas job's Chromium step ≤ 30 s on the runner image; not taken at build (2026-10-27): a `needs: changes` gate on `scripts-suite` — its tests run the detectors over the live tree (planning, docs, skills, `src/`), so the honest gate is the whole repo, and this very PR's planning-only change red it — and the 16 `setup-pixi` pins, each a new entry in the `requires-pixi` pin-site list `pixi.toml` documents
 **And** every `pr-preflight` meta-test that reads the workflows (`test_workflow_path_filters_match.py`, `test_preflight_selection.py`) stays green; nothing is paused or disabled
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 7946, the archived Story 117.7's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (extends spec-pyforge-steward CAP-159 and CAP-166; works with CAP-174, spec-pyforge-core:CAP-8, spec-c
+The entry covers `STEWRD-REQ-48` (FR-49).

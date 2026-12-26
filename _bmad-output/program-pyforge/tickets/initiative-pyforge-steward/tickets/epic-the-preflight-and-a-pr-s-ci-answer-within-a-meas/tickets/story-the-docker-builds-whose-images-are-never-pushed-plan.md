@@ -56,7 +56,7 @@ Ledger key: `117-44-the-docker-builds-whose-images-are-never-pushed-keep-their-l
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.44)
+## Criteria (Story 117.44)
 
 As the operator waiting for `main` to go green after a merge,
 I want the docker image builds whose images are only run on the runner to store their layers uncompressed,
@@ -65,13 +65,12 @@ So that docker stops spending minutes compressing layers no registry will receiv
 **Type:** chore • **Effort:** S • **Deps:** 117.39 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); works with STEWRD-CAP-131; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/guild_image_ci.sh` (the docker leg), `.github/workflows/platform-ci.yml` (`container` and `container-dbgpt`, the docker leg of each), `docs/reference/github-workflows.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-117-44-the-docker-builds-whose-images-are-never-pushed-keep-their-layers-uncompressed.md`
 **Given** the runner's docker stores images in containerd and compresses every layer on export: 167 s of the guild image's 345 s build, 45 to 49 s of each platform image build, and a local 400 MB layer exported in 7.9 s compressed against 2.3 s uncompressed
 **When** those builds write the image with `--output type=image,name=<tag>,compression=uncompressed`
 **Then** each image is tagged and run exactly as before, and its export takes a fraction of the time
 **And** podman's legs, the golden-path promotion's builds (whose image IDs it records and may push) and `build-platform-image` are unchanged
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8540, the archived Story 117.44's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); works with CAP-131; no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

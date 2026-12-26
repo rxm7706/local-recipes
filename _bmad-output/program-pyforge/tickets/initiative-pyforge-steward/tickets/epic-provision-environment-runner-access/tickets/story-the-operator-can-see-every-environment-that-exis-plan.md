@@ -107,7 +107,7 @@ Dispatched with the diff file path only, no shared context.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.3)
+## Criteria (Story 3.3)
 
 As the repo maintainer,
 I want `steward provision --list` to enumerate every environment in pixi.toml's `[environments]` table with its composing features,
@@ -125,6 +125,6 @@ So that I can discover what's available instead of reading raw TOML.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-14` (FR-14). Restored on the evidence of `archive-v6/epics.md` line 107, the archived FR Coverage Map (ruling (dq)): FR-14: Epic 3 (Provision) - Story 3.3 - environment inventory
+The entry covers `STEWRD-REQ-14` (FR-14).

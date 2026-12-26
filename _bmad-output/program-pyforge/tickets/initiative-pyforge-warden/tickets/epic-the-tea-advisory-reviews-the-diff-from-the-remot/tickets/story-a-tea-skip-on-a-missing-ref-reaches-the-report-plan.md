@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-tea-advisory-reviews-the-diff-from-the-remot/tickets/story-the-tea-advisory-diffs-from-the-remote-tracking-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-two-advisory-lenses-beside-the-gate/tickets/story-tea-test-review-is-a-warden-advisory-finding-plan.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py
@@ -59,7 +58,7 @@ Type / Effort / Deps: fix / S / —.
 - **AC4 — The other paths hold.** Given the binary absent from `PATH`, Then no record is written (Story 9.3); given a
   roster without `tea`, Then `TeaRosterMissingError` is still recorded as a `CONFIG_VALIDATION` error.
 - **AC5 — The contract follows.** A memlog decision on `spec-pyforge-warden` records the superseded Story 11.2 row, and
-  WARDEN-CAP-23's success line names the effect (a skip reaches the report) through a `bmad-spec` re-derive, never a hand edit.
+  WARDEN-CAP-23's success line names the effect (a skip reaches the report) through a `bmad-agent-po` re-derive, never a hand edit.
 - **AC6 — Green.** `pixi run --frozen -e pyforge-warden pyforge-warden-test` passes.
 
 ## Boundaries & Constraints
@@ -68,7 +67,7 @@ Type / Effort / Deps: fix / S / —.
 path with a test that fails without the change (mutation: restore the bare `return`, and AC1 goes red).
 
 **Never:** change TEA's upstream default or its exit-code semantics; run the real agent-backed review in the suite;
-hand-edit `SPEC.md`; edit Story 11.2's or Story 13.1's text.
+hand-edit the initiative ticket; edit Story 11.2's or Story 13.1's text.
 
 ## I/O & Edge-Case Matrix
 
@@ -150,7 +149,7 @@ are unchanged.
   (`test_full_scan_with_the_binary_absent_writes_no_record`, `test_enabled_plugin_absent_binary_contributes_nothing`).
 - **AC5:** two `spec-pyforge-warden` memlog entries, a surface-reconcile event naming both files and a decision
   recording the superseded Story 11.2 row and the effect WARDEN-CAP-23's success line should name. The success line itself
-  waits for the `bmad-spec` re-derive; `SPEC.md` is not hand-edited.
+  waits for the `bmad-agent-po` re-derive; the initiative ticket is not hand-edited.
 - **Commands and exit codes:**
   - `pixi run --frozen -e pyforge-warden pytest src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py -q`
     exit 0 (35 passed).
@@ -180,10 +179,10 @@ are unchanged.
   - AC1 holds, with one recorded deviation: the record's `reason` is the result's `skipped_reason` verbatim, `tea-test-review run failed: RuntimeError: tea-test-review exited 2 -- verdict not trusted`, so the AC's quoted text is its suffix, and the tests assert `endswith`. The spec's Problem misdescribed what the runner records; the Approach keeps the runner and `TeaAdvisoryResult` unchanged, and the record carries no score or recommendation key.
   - AC2-AC4 hold: the end-to-end test compares every report key except `advisory`, and the exit code, with the TEA-disabled run; an absent binary writes no record; a roster without `tea` still records `CONFIG_VALIDATION`.
   - AC5: the memlog decision names the superseded Story 11.2 'Runner errors' row.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 13.2)
+## Criteria (Story 13.2)
 
 As a reader of a warden report with the TEA advisory enabled,
 I want a TEA run that started and then skipped, such as one whose base ref is missing, to say so in the report,
@@ -192,14 +191,13 @@ So that a skipped review no longer looks the same as a scan with TEA never enabl
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-23; a fix, no new CAP • EGM audit 2026-11-01 (WAR-M-Z6, gap check narrowed to WARDEN-CAP-23) • operator ruling 2026-11-01
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py` (`TeaAdvisoryScanPlugin._contribute`, the `if not result.ran` return, about :350-351 at `03a7aff5d9`), `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`
-**Spec:** `planning-artifacts/specs/spec-13-2-a-tea-skip-on-a-missing-ref-reaches-the-report.md`
 **Given** `WARDEN_OPTIONAL_SCANNERS=tea-test-review`, a suite:AD-9 roster that carries `tea`, and a runner that exits 2 because `refs/remotes/origin/main` does not exist (TEA's ENV_ERROR)
 **When** `warden scan` runs
 **Then** the report's `advisory` carries one `tea-test-review` record that names the skip and its `skipped_reason` (`tea-test-review exited 2 -- verdict not trusted`), with no score and no recommendation, and a run with TEA not enabled carries no TEA record
 **And** the status and the exit code equal the same run with TEA disabled; the record is never a finding, a rung or the exit code; an absent binary still omits (Story 9.3) and a roster without `tea` still refuses loudly (`TeaRosterMissingError`)
-**And** a memlog decision on spec-pyforge-warden records that an enabled run that skipped now reaches the report, superseding spec-11-2's "no note" row for that case (Story 11.2 is not edited), and WARDEN-CAP-23 success names the effect through a `bmad-spec` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
+**And** a memlog decision on spec-pyforge-warden records that an enabled run that skipped now reaches the report, superseding spec-11-2's "no note" row for that case (Story 11.2 is not edited), and WARDEN-CAP-23 success names the effect through a `bmad-agent-po` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-50` (FR-50). Restored: `WARDEN-REQ-50` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-50 (`prd-pyforge-warden-2026-07-14.md` line 1369) says it shipped by Epic 13 (Stories 13.1–13.2).
+The entry covers `WARDEN-REQ-50` (FR-50).

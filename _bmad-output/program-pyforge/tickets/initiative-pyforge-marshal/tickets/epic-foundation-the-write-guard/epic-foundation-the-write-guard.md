@@ -20,7 +20,7 @@ Copier fit spike. **Nothing else can be built safely until the guard exists** �
 subsequent component assumes writes are already policed.
 
 **Audit note (Phase 1 backlog-truth, 2026-08-10, amended post-blind-review —
-`planning-artifacts/implementation-readiness-report-2026-08-10.md`).** All E7-E12 FR/AD
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/implementation-readiness-report-2026-08-10/implementation-readiness-report-2026-08-10.md`).** All E7-E12 FR/AD
 citations were mechanically re-issued this date from the architecture's recorded 2026-08-08
 mapping (satellite `FR1..FR62` → `FR-66..FR-127`, `AD-01..15` → `AD-51..65`; 195 references;
 the retired `NFR-O1` → `NFR-12` per the PRD's own retirement row; S-12.5's typer/rich AC
@@ -48,5 +48,4 @@ Goal: The seed module tree (inside `pyforge-marshal`), the exit-code taxonomy, t
 
 ## Notes
 
-- Converted from v6 `## Epic 7` (ledger key `epic-7`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 14 in the initiative's `tickets.toml`, so the breakdown puts it after that Epic; the epic-level `after` lines record the waits that its Stories' `after` already named.

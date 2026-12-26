@@ -38,4 +38,3 @@ One engine, contracts that halt, the policy gate CI consumes.
 
 ## Notes
 
-- Converted from v6 `## Epic 7` (ledger key `epic-7`: done).

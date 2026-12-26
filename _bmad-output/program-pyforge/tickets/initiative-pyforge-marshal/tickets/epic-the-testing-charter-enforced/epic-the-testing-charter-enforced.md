@@ -14,10 +14,8 @@ risk: low
 
 ## Description
 
-**Goal:** FR-129..FR-132 (+FR-130's kit): the fleet's test architecture becomes generated,
-current, and gated. Convergence: this epic IS the durable fix for the audit's
-test-architecture-stale-at-5-stations routing — the `bmad-document-project` (retired in 6.11) sweep becomes
-S-19.1's first run.
+**Goal:** FR-129..FR-132 (+FR-130's kit): the fleet's test architecture becomes generated, current, and
+gated.
 
 ## Outcome
 
@@ -29,4 +27,3 @@ Goal: FR-129..FR-132 (+FR-130's kit): the fleet's test architecture becomes gene
 
 ## Notes
 
-- Converted from v6 `## Epic 19` (ledger key `epic-19`: done).

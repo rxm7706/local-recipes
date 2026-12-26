@@ -17,7 +17,7 @@ Doctor shipped its full 13-FR scope across four vertical-slice epics, each endin
 
 Test suite grew monotonically across the build: 69 (end of 1.1) → 103/119 (1.2/1.3) → 166 (1.4) → 193 (1.5) → 313/336 (Epic 3) → 404+ (Epic 4). No red landing recorded in any reviewed spec.
 
-**Evidence-basis note:** Story 2.1's spec (`spec-2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback.md`) is a Tier-3, epics.md-derived recovery — no session transcript or dev narrative survived for it (marked `RECOVERED 2026-08-08` at the top of the file). It has no Review Triage Log to draw from; its absence isn't itself a finding, just a gap in this retro's evidence for that one story. Everything else in Epics 1–4 has a real, on-disk Review Triage Log.
+**Evidence-basis note:** Story 2.1's spec (`spec-2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback.md`) is a Tier-3, tickets.toml-derived recovery — no session transcript or dev narrative survived for it (marked `RECOVERED 2026-08-08` at the top of the file). It has no Review Triage Log to draw from; its absence isn't itself a finding, just a gap in this retro's evidence for that one story. Everything else in Epics 1–4 has a real, on-disk Review Triage Log.
 
 ## What went well
 
@@ -42,7 +42,7 @@ Test suite grew monotonically across the build: 69 (end of 1.1) → 103/119 (1.2
 
 ## Corrections/refinements to carry forward
 
-- **Epic 2's story-count doesn't match the epics.md narrative exactly** — Story 2.1 shipped alone via PR #290, then 2.2 and 2.3 shipped together with all of Epic 3 via PR #299 ("doctor: fix Epic 2+3 review findings"). This is a minor batching-of-merges pattern worth naming: stories don't always land 1:1 with PRs, and a retro reading PR titles alone would undercount Epic 2's real story completion (2.2/2.3 are real, reviewed, tested stories — just merged in the same PR as Epic 3's fixes).
+- **Epic 2's story-count doesn't match the tickets.toml narrative exactly** — Story 2.1 shipped alone via PR #290, then 2.2 and 2.3 shipped together with all of Epic 3 via PR #299 ("doctor: fix Epic 2+3 review findings"). This is a minor batching-of-merges pattern worth naming: stories don't always land 1:1 with PRs, and a retro reading PR titles alone would undercount Epic 2's real story completion (2.2/2.3 are real, reviewed, tested stories — just merged in the same PR as Epic 3's fixes).
 - **Two "recover a deferred story" incidents, for different reasons.** Story 1.4 was recovered via a PR explicitly titled "deferred on review budget, not on merit" (#162) — a real signal that review-budget pressure can silently drop a completed story from the merge sequence if nothing catches it. Story 1.1 separately lost a full completed implementation to a worktree-rollback/token-budget-cap race (documented in its own Spec Change Log) and had to be re-derived from the intent-contract in a second pass. Both are process risks around the bmad-loop dev-auto pipeline, not story-content defects — worth flagging to Marshal/bmad-loop stewardship rather than Doctor's own skill files.
 - **Doctor never got a per-epic retro during the build**, unlike Warden (which ran Epic 1 and Epic 3 retros mid-build). This whole-build retro is consequently thinner on "how did velocity/morale evolve epic to epic" than a series of per-epic retros would have been — the finding is entirely reconstructed from the Review Triage Logs and commit history, which is a faithful but narrower lens than a live per-epic retro would give.
 

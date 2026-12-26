@@ -1,6 +1,6 @@
 # The gate contract — what holds the promise mechanically
 
-Companion to `SPEC.md`. The kernel's Constraints declare that gates are fixture-based and
+Companion to the initiative ticket. The kernel's Constraints declare that gates are fixture-based and
 never credentialed, that the verify set grows and never shrinks, and that a gate is never
 weakened, removed, or demoted from attended to unattended to raise the autonomy share. This
 file holds the table that constraint compresses: every gate task, the pixi feature that holds it,
@@ -45,7 +45,7 @@ feature, whose command runs pytest over this package's tests — and holds this 
 row per task, with its feature and every test path its command names. A `pixi.toml` edit that
 adds, moves or re-points a gate reds that test until the row follows.
 
-> **Kernel wording note.** `SPEC.md` § Success signal says "six deterministic gates … beside
+> **Kernel wording note.** the initiative ticket § Success signal says "six deterministic gates … beside
 > them a grep gate proving no SQLite path survives", and gives `kedro-catalog-check` 20 override
 > points. That is the wave-era narrative: every row above is a registered `pixi.toml` task,
 > `duckdb-singularity` included, and the catalog gate now pins 27. This table is the precise set.

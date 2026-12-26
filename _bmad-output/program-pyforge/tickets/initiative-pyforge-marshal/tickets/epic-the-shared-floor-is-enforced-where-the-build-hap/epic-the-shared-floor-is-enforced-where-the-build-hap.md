@@ -33,4 +33,3 @@ Minted 2026-09-19 from the marshal Dream's "2026-09-18 (later)" item (8) — rou
 
 ## Notes
 
-- Converted from v6 `## Epic 52` (ledger key `epic-52`: done).

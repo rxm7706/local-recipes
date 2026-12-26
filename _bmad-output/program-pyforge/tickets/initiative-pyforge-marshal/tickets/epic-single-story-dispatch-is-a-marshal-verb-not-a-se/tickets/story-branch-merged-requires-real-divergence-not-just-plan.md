@@ -9,8 +9,6 @@ baseline_revision: 70c859217fdba38c1f9e2c9fd42fc4de5aa1b2e9
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-completion-is-judged-from-git-and-process-facts-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-a-dispatch-branch-names-its-station-plan.md
 warnings: []
@@ -197,11 +195,11 @@ success text against the real diff).
 - defer: 2 (high 0, medium 0, low 2)
 - reject: 0
 - addressed_findings:
-  - `[medium]` `[patch]` `SPEC.md`'s decomposition table marked MARSHL-CAP-167/Story 22.10 `done`
+  - `[medium]` `[patch]` the initiative ticket's decomposition table marked MARSHL-CAP-167/Story 22.10 `done`
     while the ledger read `backlog` and this spec's own frontmatter read `in-review` —
     three artifacts, three different completion states for the same story, in the same
     uncommitted change. Exactly the ledger-false-done failure pattern this fleet has been
-    burned by before (unverified self-reports). Fixed: `SPEC.md`'s row corrected to
+    burned by before (unverified self-reports). Fixed: the initiative ticket's row corrected to
     `in-review` until the dispatcher's own landing actually flips all three together.
   - `[low]` `[defer]` A dispatch branch silently rebased onto main's advancing tip with
     zero real new commits would trivially re-trigger `branch_merged: true`
@@ -237,7 +235,7 @@ lifetime, regardless of whether the dispatched session was genuinely still alive
 review layers ran in parallel against the diff: no correctness or blast-radius defects
 found (the fix is entirely local to `gather_dispatch_git_facts`; `vcs.is_branch_merged`'s
 own implementation and its other two callers are untouched), one process finding fixed
-(a premature `done` claim in `SPEC.md`'s decomposition table, corrected before this
+(a premature `done` claim in the initiative ticket's decomposition table, corrected before this
 story's own status genuinely reaches `done`), and two low-severity items honestly
 deferred rather than speculatively coded against.
 
@@ -246,17 +244,11 @@ deferred rather than speculatively coded against.
   — the fix: `branch_merged` gated on real divergence.
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` — two new regression
   tests + the `AlwaysMergedVcs` fixture.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md`
   — new MARSHL-CAP-167, decomposition-record row.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md` — new Story 22.10.
 - This spec file (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` —
-  ledger key added (dispatcher finalize, flipped to `done` alongside this file's own
-  `status` field once landing actually happens — not before, per this pass's own review
-  finding).
 
 **Review findings breakdown:** 2 review layers run in parallel. 1 `patch` (medium) — a
-premature `done` claim in `SPEC.md`'s decomposition table, corrected. 2 `defer` (both
+premature `done` claim in the initiative ticket's decomposition table, corrected. 2 `defer` (both
 low) — a theoretical, currently-unreachable rebase edge case, and the fix's honestly-
 scoped non-repair of already-poisoned journals. 0 `reject` — every finding either landed
 as a fix or an honest deferral; nothing was raised and dismissed as noise this pass.
@@ -296,7 +288,7 @@ matching every other story landed this session.
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 22.10)
+## Criteria (Story 22.10)
 
 **Type:** bug • **Effort:** S • **Deps:** S-22.2 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-167)
 **Surface:** `dispatch_supervisor/__main__.py::gather_dispatch_git_facts`, `tests/unit/test_dispatch.py`
@@ -320,6 +312,6 @@ that HAS diverged (real commits past baseline) **When** the same check runs **Th
 genuine "merged" ancestry answer is trusted exactly as before — this is a divergence
 guard on an existing fact, not a new completion signal or a rewrite of MARSHL-CAP-160.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3683 (Story 22.10's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

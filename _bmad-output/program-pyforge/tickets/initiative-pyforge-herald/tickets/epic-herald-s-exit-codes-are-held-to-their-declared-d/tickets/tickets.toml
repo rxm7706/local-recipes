@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 56.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-62", "STEWRD-CAP-184", "HERALD-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-1-herald-s-exit-codes-are-held-to-their-declared-domain"
+ledger_key = "56-1-herald-s-exit-codes-are-held-to-their-declared-domain"

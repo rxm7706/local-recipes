@@ -32,4 +32,3 @@ Minted 2026-09-14 from `DW-AD-CITATION-2026-09-14-2` — a fix on the MARSHL-CAP
 
 ## Notes
 
-- Converted from v6 `## Epic 43` (ledger key `epic-43`: done).

@@ -164,7 +164,7 @@ drift, concurrent-compile races, idempotency, accidental network calls):
 - frontmatter `status` `in-review` → `done` (ledger row `2-1-graphstore-port-flat-file-v1-adapter: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 As the Scribe package,
 I want a `GraphStore` protocol with a flat-file/index concrete adapter,

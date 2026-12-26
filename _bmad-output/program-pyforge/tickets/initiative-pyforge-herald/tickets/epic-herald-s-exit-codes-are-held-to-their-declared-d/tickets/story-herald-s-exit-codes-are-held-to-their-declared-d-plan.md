@@ -16,7 +16,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/unit/test_auth.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -72,7 +71,7 @@ Ledger key: `56-1-herald-s-exit-codes-are-held-to-their-declared-domain`.
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent and not the implementer's reasoning. Fourteen findings; all accepted and applied in the same change. For this story: the meta-test also holds every integer literal `cli.py` returns (usage, flag-off, failure, interrupt) to the domain; the refusal names the JSON form `~/.herald/config` must have; `docs/how-to/troubleshoot-herald-moments.md` quotes the new message.
 
-## Criteria from v6 epics.md (Story 56.1)
+## Criteria (Story 56.1)
 
 As an operator refused a write, or a maintainer of herald's exit contract,
 I want a refusal that names where a role is really read from, and a test that fails when herald's error map differs from the `herald` domain,
@@ -81,13 +80,12 @@ So that I am not sent to a command that does not exist, and herald's numbers are
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-184 (the declaration; amended 2026-11-26), spec-pyforge-herald HERALD-CAP-62 (the public contract; realized, no text change) and HERALD-CAP-13 (the operations surface; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a test holds numbers the code already uses, and stale text is corrected)
 **Surface:** `src/shared/packages/pyforge-herald/tests/meta/test_exit_codes_match_the_exit_declaration.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/auth.py`, `src/shared/packages/pyforge-herald/tests/unit/test_auth.py`
-**Spec:** `planning-artifacts/specs/spec-56-1-herald-s-exit-codes-are-held-to-their-declared-domain.md`
 **Given** herald's exit codes are declared only in herald, and the role refusal names `herald auth login`, which is not a command
 **When** the meta-test is added and the refusal names `HERALD_TOKEN` and `~/.herald/config`
 **Then** the test fails when the error map or the default code differs from the `herald` domain, and `test_auth.py` fails when the refusal names a `herald auth` command
 **And** no exit number changes, and a refused write still raises `OperatorAuthorizationError` and exits 1
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 2642, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-steward:CAP-184 (the declaration; amended 2026-11-26), spec-pyforge-herald CAP-62 (the public contract; realized, no text change) and CAP-13 (the operations surface; realized, no text change); no AD moves
+The entry covers `HERALD-CAP-13`.

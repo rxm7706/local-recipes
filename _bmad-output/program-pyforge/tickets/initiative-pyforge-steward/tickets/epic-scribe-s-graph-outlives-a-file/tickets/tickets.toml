@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-35", "UNIFY-CAP-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "28-1-postgresql-driver-behind-the-existing-port"
+ledger_key = "28-1-postgresql-driver-behind-the-existing-port"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-REQ-36", "UNIFY-CAP-14"]
 after = ["28.1"]
 hitl = false
 risk = "low"
-v6_key = "28-2-semantic-recall"
+ledger_key = "28-2-semantic-recall"

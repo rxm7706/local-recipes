@@ -169,7 +169,7 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Do not mock the function under test (`_access_token_for`, the ASGI dispatch).
 - Do not add a feature flag or setting that turns either control off.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -307,7 +307,7 @@ Flag: none. This is a `fix` (`spec-feature-flag-governance` Q1).
   - VG3 `[medium]` `[patch]` The public-client refresh path (the bundled-profile default) is untested — the stub takes a configurable secret and a new test uses `secret=""`; always sending `client_secret` now fails it.
   - VG4 `[low]` `[defer]` The chart wiring test is helm-gated and skipped in the GitHub `test` job — the same gating covers every chart invariant (pre-existing) → DW-steward-78-1-3.
 
-### 2026-10-09 — Follow-up review pass (bmad-build-auto)
+### 2026-10-09 — Follow-up review pass (bmad-agent-dev)
 - verdicts: 15 findings — high 0, medium 1, low 3, false 1, maybe-false 0, carried/reject 10
 - layers: blind-hunter (BH, 10), intent-alignment (IA, summary), verification-gap (VG, 1), edge-case-hunter (ECH, 5)
 - findings:
@@ -374,7 +374,7 @@ Flag: none. This is a `fix` (`spec-feature-flag-governance` Q1).
 - Operator rollout: every pre-change IdP session is denied its roles until the next sign-in, and a `platform-secrets` Secret without `LANGFLOW_SUPERUSER_PASSWORD` fails pod creation. The Spec's baseline stamp is the operator's landing step.
 - This branch is 12 commits behind `main`; landing needs `main` merged in (which also clears the `ledger-direction` finding above) and the three memlogs unioned.
 
-## Criteria from v6 epics.md (Story 78.1)
+## Criteria (Story 78.1)
 
 As the operator running the platform,
 I want Langflow's mount to stop handing out superuser tokens and an IdP revocation to take effect on the next request,

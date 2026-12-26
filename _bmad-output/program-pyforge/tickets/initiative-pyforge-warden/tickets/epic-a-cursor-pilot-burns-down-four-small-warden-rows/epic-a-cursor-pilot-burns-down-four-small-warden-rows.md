@@ -22,7 +22,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "a Cursor pil
 - The JSON report schema (`data/report-schema.json`) does not move.
 - One writer in the worktree; both warden suites before each commit; no `PYFORGE_PREFLIGHT_SKIP=1` push.
 - No flag: Story 38.1 is a fix (`spec-feature-flag-governance` Q1).
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -34,4 +34,3 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "a Cursor pil
 
 ## Notes
 
-- Converted from v6 `## Epic 38` (ledger key `epic-38`: done).

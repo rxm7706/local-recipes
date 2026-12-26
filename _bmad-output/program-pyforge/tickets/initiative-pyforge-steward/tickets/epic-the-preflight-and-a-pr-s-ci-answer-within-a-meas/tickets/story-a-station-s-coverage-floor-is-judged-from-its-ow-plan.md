@@ -10,7 +10,6 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a CI job, a test task or a preflight report (spec-feature-flag-governance Q1; roster list)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -50,7 +49,7 @@ Type / Effort / Deps: feature / M / none.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -95,7 +94,7 @@ Summary: built in PR #2331 (2026-10-27): every station test task's first segment
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.2)
+## Criteria (Story 117.2)
 
 As the operator whose every push and every PR waits on these gates,
 I want a station's coverage floor is judged from its own suite's run, and coverage-gates.yml retires,
@@ -104,13 +103,12 @@ So that a green local run still means a green CI run, and both answer in minutes
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-xdist, buildx, the registry render are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`flag-exempt: detector-or-gate`: a CI job, a test task or a preflight report; `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/station_suite_ci.py` (new: gate segment under `--cov` via `coverage_gates_ci._run_pytest_cov`, verdict via `_evaluate`, the complement without `--cov`), `scripts/coverage_gates_ci.py` (`--report <json>`), `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py` (`_parse_single_pytest` returns segments for `&&` tasks), `pixi.toml` (`pyforge-<s>-coverage-gate` reads the report and `depends-on` its suite), `.github/workflows/pyforge-station-tests.yml` (station jobs call the driver), `.github/workflows/coverage-gates.yml` (retired), `docs/governance/ci-surfaces.yaml` (row `state: retired`; `PAUSE_COVERAGE_GATES` deleted), `tests/scripts/`, steward `tests/unit/test_preflight_suite_reduction.py`
-**Spec:** `planning-artifacts/specs/spec-117-2-a-station-s-coverage-floor-is-judged-from-its-own-suite-s-run-and-coverage-gates-yml-retires.md`
 **Given** each touched station's unit+meta suite runs twice per PR — once in `pyforge-station-tests.yml` and once under `--cov` in `coverage-gates.yml` (steward 547 s + 658 s, doctor 424 s + 394 s; 1849 runner-s per PR) — and locally the gate lane runs beside the suite lane (485 s beside 481 s) because `preflight_suite_reduction` refuses tasks whose cmd holds `&&`
 **When** one driver runs the gate segment under `--cov`, judges the floor from that JSON with the unchanged thresholds, then runs the complement without `--cov`; CI and the preflight both call it; `coverage-gates.yml` reads `state: retired` in the registry and the render removes it (operator ruling D2, 2026-10-27)
 **Then** every touched station's suite runs once per PR and once per preflight, the floor verdict for each station is byte-identical to the two-run verdict at the story's baseline, and `coverage-gates.yml` no longer runs
 **And** `pixi run -e pyforge-guild ci-surface-gates` (check mode) and `detectors-ci` exit 0; `tests/scripts/test_ci_surface_gates.py` and doctor's `tests/meta/test_coverage_gate_stays_outside_every_station.py` stay green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 7866, the archived Story 117.2's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (extends spec-pyforge-steward CAP-159 and CAP-166; works with CAP-174, spec-pyforge-core:CAP-8, spec-c
+The entry covers `STEWRD-REQ-48` (FR-49).

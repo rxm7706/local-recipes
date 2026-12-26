@@ -20,7 +20,6 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_forge_gh.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
@@ -129,7 +128,7 @@ Ledger key: `121-1-teardown-compares-tips-a-bad-environment-is-a-usage-error-and
 - 2026-11-25: the story is implemented and in review; all three defects reproduced, none closed as not a defect (AC7 not exercised).
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 121.1)
+## Criteria (Story 121.1)
 
 As the operator who tears a loop home down, runs `marshal` under a mistyped environment, or lands on a pull request with more than one page of checks,
 I want the preserve scan to compare tips and refuse on a tip it cannot resolve, a flag configuration error to exit as usage, and a required check to be read on every page,
@@ -138,7 +137,6 @@ So that no unpushed commit is removed, no crash reads as a verdict, and no red c
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287, MARSHL-CAP-304 and MARSHL-CAP-210 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: it restores the fail-closed teardown scan, the frozen exit domain and the full required-check read)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/teardown_preserve.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_teardown_preserve.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_init_teardown_preserve.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_forge_gh.py`
-**Spec:** `planning-artifacts/specs/spec-121-1-teardown-compares-tips-a-bad-environment-is-a-usage-error-and-a-required-check-is-read-on-every-page.md`
 **Given** the preserve scan skips the home branch whenever a branch of the same name is on origin, without comparing tips, and reads a `resolve_ref` error as nothing to preserve; `main()` catches no `FlagConfigError`, so `PYFORGE_ENVIRONMENT=bogus marshal status` exits 1, the UNEVALUABLE rung, under a traceback; and `check_run_status` reads one page of check runs, so a required check past the first 30 reads as not yet concluded
 **When** each defect is first reproduced by a failing test, then the scan runs its commit-level check on every branch and reports a tip it cannot resolve as unpreserved work, `main()` returns the usage code with one stderr line for a `FlagConfigError` and the ERROR rung for any other exception, and `check_run_status` reads every page through the call `check_runs()` already pages with
 **Then** `teardown --force` refuses a home branch whose tip no local remote-tracking ref, `origin/main` ancestry or preserve tag holds, naming `git fetch origin` and `--force --abandon <branch>` as the remedy, and proceeds on a tip a local remote-tracking ref holds, a bad `PYFORGE_ENVIRONMENT` exits 2 with no traceback and no invocation exits outside the frozen domain, and a failed required check on a later page reads `failure`

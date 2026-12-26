@@ -53,7 +53,6 @@ baseline_revision: 'ca4cc7f7d968255480f18d70cd5e45e6f9b1f681'
 Parent Spec capability: `spec-work-passports-dated-extracts CAP-5`.
 Surface: quarantine shelf on the existing app..
 Ledger key: `61-5-quarantine-mint-then-reject`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-5-quarantine-mint-then-reject.md`.
 
 ## Verification
 
@@ -97,7 +96,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - Owning spec `../../../.memlog.md`: `src/shared/packages/pyforge-steward/corridor/corridor.yaml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/corridor.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/__init__.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/admin.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/models.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/migrations/0008_quarantineshelfrow.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/quarantine_admit.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/views_htmx.py`, `src/shared/packages/pyforge-steward/tests/unit/test_quarantine.py`, `src/shared/packages/pyforge-steward/tests/unit/test_corridor.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cli.py`, `src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py`, `src/shared/packages/pyforge-steward/tests/meta/test_invariants.py`
 - Co-governor `pyforge-marshal/spec-pyforge-core/.memlog.md`: `src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/quarantine_admit.py`
 
-## Criteria from v6 epics.md (Story 61.5)
+## Criteria (Story 61.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-61.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-143
 **Surface:** quarantine shelf on the existing app.

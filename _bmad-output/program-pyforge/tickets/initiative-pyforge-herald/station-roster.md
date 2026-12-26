@@ -455,7 +455,6 @@ For each station, the deck author completes:
 - [ ] Personas written (1–4, with care-abouts and voting record)
 - [ ] Real-world scenario grounded in specific context (not abstract)
 - [ ] Slide outline complete (Cover → Acts I–VI → Appendix)
-- [ ] Design prototype seeded in Claude Design
 - [ ] Prototype reviewed by subject-matter expert
 - [ ] Prototype approved for extraction (speaker notes complete, all slides drafted)
 - [ ] Markdown extracted and committed

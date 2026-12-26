@@ -19,14 +19,13 @@ surface:
   - '.claude/skills/conda-forge-expert/tests/unit/test_provenance_hook.py'
   - '.claude/skills/conda-forge-expert/CHANGELOG.md'
   - '.claude/skills/conda-forge-expert/SKILL.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/PRD.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/index.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/source-tree-analysis.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-bmad-infra.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/index.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/governance/guild-roster.json
   - docs/dreams/pyforge-steward.md
@@ -167,7 +166,7 @@ Ledger key: `134-2-the-session-hook-reads-every-form-of-a-command-its-rules-name
 - 2026-11-25: second review finding closed, test-first: two NUL paths still raised ValueError out of `os.path.realpath` (exit 2 with a traceback). `_is_loop_home` and the chain-write path matcher `_chain_path` now catch `(OSError, ValueError)`, so an unusable path degrades as a missing one does (judged no loop home; judged outside the checkout). `test_rm_rf_loop_home_path_with_nul_does_not_crash` and `test_chain_write_path_with_nul_does_not_crash` failed on the hook as it stood and pass now; each also holds that the same path without the NUL is still denied. No denial removed, narrowed or reordered; no rule added; `guild-roster.json` unchanged. `tests/scripts/test_pre_shell_hook.py`: 544 passed, exit 0; `ruff check --select E4,E7,E9,F` on the hook and its test: exit 0.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied and re-reviewed; the full local `pr-preflight` gates the PR that lands it (branch `open-rows-and-onboarding-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 134.2)
+## Criteria (Story 134.2)
 
 As the operator who relies on the session hook to refuse what the repository's rules refuse,
 I want each rule to read the command an agent runs whatever is written in front of it or however its flags are spelled,
@@ -176,7 +175,6 @@ So that a prefix, a wrapper or a second spelling of a flag does not carry a refu
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (the closed `session_denials` list and its parity check) and STEWRD-CAP-165 (the protected refs); each realized, no text change; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: each of the twenty denials refuses every form of the command its own reason names, and a gated safety hook is a silent pass)
 **Surface:** `.claude/hooks/pre-shell.py`, `.claude/hooks/post-tool-call.py`, `.claude/settings.json`, `tests/scripts/test_pre_shell_hook.py`, `tests/scripts/test_session_denial_forms.py`, `.claude/skills/conda-forge-expert/tests/unit/test_provenance_hook.py`, `.claude/skills/conda-forge-expert/CHANGELOG.md`, `.claude/skills/conda-forge-expert/SKILL.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/index.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-134-2-the-session-hook-reads-every-form-of-a-command-its-rules-name.md`
 **Given** `DW-steward-review-2026-11-24-4` reports, from a reviewer's probes, that matchers anchored on the first token are skipped by an environment assignment, `env`, `command`, `time`, a subshell or an absolute path (commit on `main`, `pixi add` and `pixi update`, `uv run` off the root, outward `gh`, a squash merge); that `gh api` with `-X` after the endpoint or a `--field=` form passes the outward-write rule; that `--method=DELETE`, `git fetch -p -P`, `git branch -Df`, `git update-ref --no-deref -d` and `git push origin +:<ref>` pass the protected-ref rules; that a commit message on stdin passes the attribution check; and that `.claude/hooks/post-tool-call.py` is registered by no harness
 **When** each reported form is first written as a test case that fails on the unchanged hook, and then every subcommand is normalised once before any rule reads it (assignments and wrappers stripped, the executable reduced to its basename, git read through the existing subcommand helper), the method and field flags of `gh api` are read wherever they stand, the listed deletion forms are recognised, and a commit message the command text carries on stdin is read for the attribution check
 **Then** every reported form is denied with the reason its rule already gives, every command the hook's tests allowed before is still allowed, and the hook's matchers still equal the twenty ids of `session_denials`, which does not change
@@ -184,6 +182,6 @@ So that a prefix, a wrapper or a second spelling of a flag does not carry a refu
 **And** `.claude/hooks/post-tool-call.py` is retired with its test, because it posts to a local provenance server no file in the tree starts and would fail after every edit if a harness ran it; should the implementer find such a server, it is registered as a `PostToolUse` hook instead, and the story spec records which and why
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 10161, the archived Story 134.2's `**FR/AD:**` field: spec-pyforge-steward CAP-5 (the closed `session_denials` list and its parity check) and CAP-165 (the protected refs); each realized, no tex
+The entry covers `STEWRD-CAP-165`.

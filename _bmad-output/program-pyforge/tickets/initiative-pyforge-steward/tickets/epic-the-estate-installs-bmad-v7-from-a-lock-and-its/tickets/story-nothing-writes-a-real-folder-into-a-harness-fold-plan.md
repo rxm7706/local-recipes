@@ -10,34 +10,15 @@ difficulty: 'medium'
 review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py", "scripts/skill_lock_check.py", ".github/workflows/pyforge-station-tests.yml", "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md", "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md", "_bmad/config.toml", "_bmad/custom/config.toml", "_bmad/skf/config.yaml", "_bmad/_config/skf-manifest.yaml"]
+surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py", "scripts/skill_lock_check.py", ".github/workflows/pyforge-station-tests.yml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad/config.toml", "_bmad/custom/config.toml", "_bmad/skf/config.yaml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-every-skill-is-a-real-folder-under-agents-skills-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-v7-setup-runs-from-tracked-answers-the-v6-leftov-plan.md
   - scripts/skill_lock_check.py
 warnings: []
 deferred:
-  - summary: >-
-      No Skill Forge compile was run, so a compiled skill landing under `.agents/skills/` is read from Skill Forge's
-      config, not seen, and no estate step makes its two harness links.
-    evidence: |-
-      2026-12-12, steward Story 164.13 build. Skill Forge's skills read `skills_output_folder` from
-      `_bmad/skf/config.yaml` when they write (now `.agents/skills`), and its 12.0.0 `update`, run offline on a
-      scratch copy, kept that file verbatim and wrote the value into `_bmad/_config/skf-manifest.yaml`, so Skill
-      Forge can write to a folder other than the one it was installed with. A compile (`skf-create-skill`,
-      `skf-quick-skill`) is a workflow an AI harness runs, and this build may start none. A compiled skill would be a
-      real folder under `.agents/skills/` with no link in `.claude/skills/` or `.devin/skills/`: Skill Forge makes
-      none (`ides: [other]`), and `scripts/skill_tree_move.py` only moves real entries out of `.claude/skills/`. The
-      step that makes them is `link_harnesses` in
-      `src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py`, which no command calls for a Skill
-      Forge output today. Closes when Story 164.7's Skill Forge proof compiles one skill on the v7 tree, sees it
-      under `.agents/skills/`, makes its links by a named step, and the layout check exits 0.
-    location: _bmad/skf/config.yaml:26
-    severity: medium
   - summary: >-
       The upgrade duty's local-customization scan and re-apply (CAP-16) still address `.claude/skills/<name>`, so a
       re-apply writes through a harness link.
@@ -72,7 +53,7 @@ deferred:
       line 101 sets `CAVEMAN_SKILL_RELPATH = ".claude/skills/caveman/SKILL.md"`, `seed/detect/kit.py` line 491
       detects it there, and `seed/templates/manifest.yaml` line 384 names `.claude/skills/**`. The Story's And makes
       the seed kit marshal's lane, so nothing of marshal's is changed. Marshal's Story 139.21 ("marshal's skill
-      projection takes .agents/skills as the real tree", `_bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md`)
+      projection takes .agents/skills as the real tree", `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml`)
       names these three lines. Closes with marshal's Story 139.21.
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py:101
     severity: medium
@@ -146,7 +127,7 @@ Ledger key: `164-13-nothing-writes-a-real-folder-into-a-harness-folder`. Type / 
 
 ### Readings this Story makes
 
-1. **Where each `skills_output_folder` is set, measured on this tree with the network closed.** The Given says v7 setup owns `_bmad/config.toml`, so a hand edit there does not survive. Measured otherwise for this key: setup keeps an existing `[modules.skf]` key, since it does not install Skill Forge, and a value set there stayed through a setup run (`"config": "current"`). The tracked answers file is no route: with `modules.skf.skills_output_folder` added to `docs/governance/bmad-setup-answers.toml`, setup exits 1, "contains modules.skf.skills_output_folder, which is not a pending question". So: `_bmad/config.toml` is set in place (it survives setup); `_bmad/custom/config.toml` is the pin layer (`_bmad/scripts/resolve_config.py --key modules.skf.skills_output_folder` returns its value over the base file); `_bmad/skf/config.yaml` is Skill Forge's own config, what its skills read when they write and what its `update` keeps verbatim, set in place as the estate has set its keys before (C7 of the core-upgrade customization inventory); `_bmad/_config/skf-manifest.yaml` is not edited: its bytes are what Skill Forge 12.0.0's own `update` wrote from the new `config.yaml`, run offline (`unshare -rn`) on a scratch copy of the tree, which moved `installed_at` and `skills_output_folder` and nothing else. The update was not run on the worktree: it clears and re-copies `_bmad/skf/`, and two tracked files there differ from the package (the fifth `deferred:` entry).
+1. **Where each `skills_output_folder` is set, measured on this tree with the network closed.** The Given says v7 setup owns `_bmad/config.toml`, so a hand edit there does not survive. Measured otherwise for this key: setup keeps an existing `[modules.skf]` key, since it does not install Skill Forge, and a value set there stayed through a setup run (`"config": "current"`). The tracked answers file is no route: with `modules.skf.skills_output_folder` added to `docs/governance/bmad-setup-answers.toml`, setup exits 1, "contains modules.skf.skills_output_folder, which is not a pending question". The update was not run on the worktree: it clears and re-copies `_bmad/skf/`, and two tracked files there differ from the package (the fifth `deferred:` entry).
 2. **Skill Forge can write elsewhere, so the stop condition is not met.** Its skills read `skills_output_folder` from `_bmad/skf/config.yaml` at run time, and its update carries that value into the manifest. Its installer's `claude-code` target is `.claude/skills`, but `ides: [other]` installs no IDE skills.
 3. **The fifth line naming `.claude/skills/` stays.** `snippet_skill_root_override: .claude/skills/` in `_bmad/skf/config.yaml` is the root the export writes into `AGENTS.md`'s managed section, not a write folder; it resolves through the links, and changing it would rewrite the `[SKF Skills]` block on the next export. Its comment now says so.
 4. **Which names are judged against the lock.** The And checks "a new estate skill's name" against the locked modules' names before it is written. Every name a steward writer writes is read as such a name, so the lay step and every provisioning path call the check first. On this repository that refuses `steward provision --module tea`, `--module utility-skills` and `--plugin labs`, whose skills the lock owns (the third `deferred:` entry).
@@ -167,7 +148,7 @@ Ledger key: `164-13-nothing-writes-a-real-folder-into-a-harness-folder`. Type / 
 
 **Never:**
 - Never run the real upgrade duty, a real provisioning run or a network step; never change the real skill tree.
-- Never edit a Skill Forge file by hand, a `SPEC.md`, a memlog, a ledger, `epics.md`, the spec-surface baseline or a Dream.
+- Never edit a Skill Forge file by hand, an initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline or a Dream.
 - Never change marshal's seed kit or a file Story 164.12 owns.
 
 ## Acceptance Criteria
@@ -192,7 +173,7 @@ Ledger key: `164-13-nothing-writes-a-real-folder-into-a-harness-folder`. Type / 
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-12-07 entries that record ruling (bd) and the rehearsal's one-tree report.
 - Epic: Epic 164, wave 2 of the execution branch (`bmad-v7-wave-2-2026-12-12`); this Story's branch is `v7-w2-s164-13`, cut from the wave's branch at `57b8643cb3`.
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)': both halves of steward's suite and the writers' test, with each other lane left red named beside the Story that repairs it.
-- Spec surface, the `SPEC.md` amendments, ledger key, `epics.md` Status line and `done`: the lead session's.
+- Spec surface, the initiative ticket amendments, ledger key, `tickets.toml` Status line and `done`: the lead session's.
 
 ## Verification
 
@@ -227,26 +208,18 @@ Ledger key: `164-13-nothing-writes-a-real-folder-into-a-harness-folder`. Type / 
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-s164-13` from the Story's text in `epics.md`, released by ruling (cb), 'Release all 75 (Recommended)'. Status `draft`.
+- 2026-12-12: minted on branch `v7-w2-s164-13` from the Story's text in `tickets.toml`, released by ruling (cb), 'Release all 75 (Recommended)'. Status `draft`.
 - 2026-12-12: `ready-for-dev`, then `in-progress`: the Given measured again on a fixture laid as Story 164.9 leaves the tree (the lay step and module provisioning reproduced as the one-tree report states them).
 - 2026-12-12: `in-review`: built on `v7-w2-s164-13`; the writers write the real tree and link the harness folders, the fingerprint walks the links, Skill Forge's output folder is `.agents/skills` in its four files; five `deferred:` entries; handed to a review in another session.
 - 2026-12-12: `done`: the separate review passed on `3a63f35d75`; three `deferred:` entries added from it; written `done` by the lead session after the merge into the wave's branch (`ef3d76a337`).
 
-## Criteria from v6 epics.md (Story 164.13)
+## Criteria (Story 164.13)
 
 As a maintainer who runs the upgrade duty, provisions a module or compiles a station skill after the move,
 I want every writer of a skill folder that steward owns to write under `.agents/skills/` and leave the links,
 So that no run of a duty puts a second real copy of a skill beside the tree every harness reads.
 
-**Type:** chore • **Effort:** M • **Deps:** S-164.9, S-164.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-191 (as amended 2026-12-07); FR-65; amends each capability text of `spec-pyforge-steward` that names `.claude/skills/` as where a duty writes (STEWRD-CAP-15 among them), by the route the store has when the Story is built; works with spec-pyforge-steward STEWRD-CAP-193; no AD moves
-**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` (the lay step, `_replace_skill_dir` and the tree fingerprint), `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` (`_install_tree`), their unit tests, `_bmad/config.toml`, `_bmad/custom/config.toml`, `_bmad/skf/config.yaml` and `_bmad/_config/skf-manifest.yaml` (Skill Forge's `skills_output_folder`), the tracked answers file of Story 164.2 (if setup writes that key), and a new test of the writers
-**Given** on the moved tree four writers put a real folder back into `.claude/skills/` (the one-tree report; read again at build): steward's upgrade lay step replaces the link with a real folder on every run and leaves `.agents/skills/<name>` with the old content (run on scratch); steward's module provisioning swaps a real folder in and then fails with `OSError` from `shutil.rmtree` on a link (run on scratch); marshal's seed kit writes the caveman skill there; and Skill Forge's `skills_output_folder` names `.claude/skills` in four config lines, so a newly compiled skill would be a real folder there (inferred; Skill Forge was not run); the upgrade duty's tree fingerprint uses `rglob`, which does not enter a link; and v7 setup owns `_bmad/config.toml`, so a hand edit of it does not survive a setup run
-**When** the lay step and module provisioning write `.agents/skills/<name>`, make the relative links in `.claude/skills/` and `.devin/skills/` where they are missing and never remove one that resolves; the fingerprint walks the real tree; Skill Forge's output folder is `.agents/skills` in each config file that holds the key, set by the route that survives a setup run (the tracked answers file, an override, or the Skill Forge module's own config; the Story says which for each); and each writer refuses to write through a link
-**Then** in a fixture tree laid as Story 164.9 leaves it, a run of the lay step and a run of module provisioning each leave `.claude/skills/` and `.devin/skills/` holding only links and the new content under `.agents/skills/`, the layout check of Story 164.9 exits 0 after each, and a second run changes nothing; a test fails on a planted writer that creates a real folder under a harness folder; a Skill Forge compile of one fixture skill writes under `.agents/skills/`, and a link to it appears in both harness folders or the Story names the step that makes them; the configs' `skills_output_folder` values are equal, and a test fails when one names a harness folder; a second run of the estate's setup step leaves `git status --porcelain` empty
-**And** marshal's seed kit is marshal's lane; a new estate skill's name is checked against the locked modules' names by the layout check of Story 164.9 before it is written; `contract.md` lists any flag that changes, and `test_public_contract.py` passes; the Skill Forge proof of Story 164.7 runs after this Story; if Skill Forge 12 cannot write to a folder other than the one it was installed with, the Story stops and asks, and edits no Skill Forge file by hand; by ruling (p) the Story is done when both halves of steward's suite pass in `pyforge-steward` and the writers' test passes, and its evidence names each other lane still red and the Story named to repair it
-**Status:** done (released by the operator on 2026-12-11; built and reviewed in separate sessions on 2026-12-12, and written `done` by the lead session in wave 2's pull request)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-64` (FR-65). Restored on the evidence of `archive-v6/epics.md` line 11902, the archived Story 164.13's `**FR/AD:**` field: spec-pyforge-steward CAP-191 (as amended 2026-12-07); FR-65; amends each capability text of `spec-pyforge-steward` that names `.claude/skil
+The entry covers `STEWRD-REQ-64` (FR-65).

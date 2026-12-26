@@ -28,7 +28,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -64,7 +63,7 @@ Type / Effort / Deps: feature / M / S-56.3, S-56.4; cross-station: marshal:S-117
 **Never:**
 - Never decide when the flag flips (the operator flips it by hand once the Launch slice is proven); never read the flag at HEAD.
 - Never add the `writer-lock-check` pixi task here: it is steward-station Story 124.1's.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -168,7 +167,7 @@ The station closer writes a ledger row for each item below. This story adds no `
 
 - **The NFR-1 read-only guard cannot see `writer_lock.py`'s tempfile-scoped write.** `src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py` scans for `open(..., "w")`, `Path.write_text` and similar calls. `sources/writer_lock.py` `_copy_out` writes the two merge-base flag files into a `tempfile.TemporaryDirectory` through `os.open`/`os.fdopen`, which the scan does not match. Today the write is sanctioned: `spec-pyforge-doctor:DOCTOR-CAP-100` names the temporary-directory copy, and `root_of_record` accepts only a path. But a later write placed beside it would pass the guard silently. Fix, in the guard's own file: either accept a write only under a `tempfile.TemporaryDirectory` it can see, or add `sources/writer_lock.py` to `_EXEMPT_RELATIVE_PATHS` as a named, bounded exemption, the way `fleet_surface.py` and `actuators/flag_kill_switch.py` are, with a test that the module writes only under a temporary directory. The guard should also learn the `os.open` write form. Owner: spec-pyforge-doctor (NFR-1, `spec-pyforge-doctor:DOCTOR-CAP-96`'s two sanctioned writes). Blocker for this story: the file is outside `files_owned`.
 
-## Criteria from v6 epics.md (Story 56.5)
+## Criteria (Story 56.5)
 
 As the operator whose ruling 2 makes `pyforge.cutover_root` the writer lock,
 I want a `writer-lock` source in `detectors-ci` that names each chain path a branch changes on a checkout that is not the writer,
@@ -177,13 +176,12 @@ So that a chain write off the writer is a named finding for every harness, not o
 **Type:** feature • **Effort:** M • **Deps:** S-56.3, S-56.4 • **Cross-station deps:** marshal:S-117.2, steward:S-121.4 (in the story spec) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-100 (minted 2026-11-10); FR-32 ← DOCTOR-CAP-100; AD-1, AD-3, AD-5, AD-15; spec-python-foundry-cutover:CUTOVR-CAP-8 (the chain-write guard); fnd:AD-24 (the flip changes flags.json and stamps the Realization log in one change)
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/writer_lock.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_writer_lock.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py`, `scripts/detectors.py`, `tests/scripts/test_detectors_doctor_sources.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_models.py`, `docs/reference/detectors.md`, `docs/map.yaml`
-**Spec:** `planning-artifacts/specs/spec-56-5-a-chain-write-on-a-checkout-that-is-not-the-writer-is-a-named-finding.md`
 **Given** the session hook (steward Story 121.4) refuses an Edit or Write in a Claude or Cursor session only, so a Bash write or another harness passes it, and no Doctor source judges the branch (DISPATCH has 45 names)
 **When** `writer-lock` reads the root of record at the merge base of HEAD and `refs/remotes/origin/main` (both flag files copied out with `git show`), compares it with the roster's `roots.this`, and matches each changed path against the `chain-write-off-the-writer` denial's globs
 **Then** on the writer it is one OK saying so; off the writer each matching path is a FAIL naming the path, the root of record and this root; a flip branch (local-recipes at the merge base, foundry at HEAD) passes; a roster with no `roots.this` or no entry, a flag tree that raises, a `default` answer or an unresolvable base is one WARN with `unevaluable: true`
 **And** the source is registered (Source.WRITER_LOCK, a REGISTRY row of scope repo owned by doctor, DISPATCH, `_DOCTOR_SOURCE_TASKS`), sits in the empty-tree partition as unmeasured, and `docs/reference/detectors.md` is regenerated to list it; the module runs in the package half
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-32` (FR-32). Restored `DOCTOR-REQ-32` on `archive-v6/epics.md` line 3761: Story 56.5's `FR/AD` line names `FR-32`.
+The entry covers `DOCTOR-REQ-32` (FR-32).

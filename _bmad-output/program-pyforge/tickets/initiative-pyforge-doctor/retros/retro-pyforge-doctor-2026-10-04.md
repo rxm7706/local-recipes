@@ -23,7 +23,7 @@ evidence:
 ## Epic summary
 
 **Epic.** Epic 41, *Phases 4 and 5 of the deferral burn-down: doctor's medium and low deferrals*
-(`epics.md` § Epic 41). The operator ruled on 2026-10-03 that every open medium deferral is fixed, each fix
+(`tickets.toml` § Epic 41). The operator ruled on 2026-10-03 that every open medium deferral is fixed, each fix
 also closes the lows in the modules it touches, and no row closes without a landed fix, a `resolution:` and a
 cited `verified:` line. Four package-area stories (41.1-41.4) placed 106 rows. Story 41.5 joined on 2026-10-04
 at the operator's request (a new story reopens its done epic).
@@ -48,7 +48,7 @@ Every dispatch ran on Cursor, model `composer-2.5-fast` (each run's `dispatch-la
 2026-10-03 operator ruling in `marshal-policy.toml`.
 
 **Deferred-work rows.** Of the 106 rows the four stories named, 104 are closed. The two left open,
-`DW-FU-23-6-2` and `DW-FU-30-3`, both need a `bmad-spec` render of `initiative-pyforge-doctor.md`; Story 41.2's own
+`DW-FU-23-6-2` and `DW-FU-30-3`, both need a `bmad-agent-po` render of `initiative-pyforge-doctor.md`; Story 41.2's own
 Always clause leaves them for the operator's render. Story 41.1 minted two new rows, `DW-doctor-41-1-1` (medium)
 and `DW-doctor-41-1-2` (low), both open with their reasons recorded.
 
@@ -68,7 +68,7 @@ reason alone.
      `_DECOMP_SECTION_OPEN_RE` (`sources/board.py:242`) opens: `## Epic N`, `## Capabilities` /
      `## Scope (capabilities)`, `### Story N`. Introduced in `26a298ed12` (`wip: 41.3`), landed with
      `bc562fc6b8`. Before it, each file's prose ran from its first `## ` heading.
-   - **What it dropped.** Each station's `epics.md` carries a `## Fold provenance (2026-09-17)` section that
+   - **What it dropped.** Each station's `tickets.toml` carries a `## Fold provenance (2026-09-17)` section that
      cites `spec-pyforge-<station> DOCTOR-CAP-1..N` and calls itself "the INV-A citation window". The one-chain pilot
      made that the sanctioned remedy (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md`, 2026-09-16
      pilot lesson 11: add a `## Fold provenance` window; `DEFERRED_SPECS` is the wrong hatch).
@@ -164,8 +164,7 @@ station suite. Each story's own Auto Run Result records its runs.
 
 ## Previous-retro follow-through
 
-The feed (`implementation-artifacts/sprint-status.yaml`) carries no `action_items` key. There is nothing to
-follow through by selector. The 2026-09-20 retro's two carry-forwards were prose:
+There is nothing to follow through by selector. The 2026-09-20 retro's two carry-forwards were prose:
 
 - **Run `lint-types` before pushing.** Landed: every Epic 41 story spec records `lint-types` exit 0.
 - **Drop an unused `# type: ignore` when seen.** Not checked: no evidence gathered.
@@ -181,7 +180,7 @@ Proposed unless marked minted. The human decides what executes.
 | 3 | A landing refuses a story spec whose Review Triage Log records no review | marshal | process (proposed) |
 | 4 | A story that changes a detector predicate adds a live-tree test of that detector's finding | doctor | process; 41.6 applies it |
 | 5 | The `detectors.py` summary row names the finding count, not only the last line | doctor | remediation (proposed) |
-| 6 | Render `initiative-pyforge-doctor.md` with `bmad-spec` to close `DW-FU-23-6-2` and `DW-FU-30-3` | operator | spec reconciliation |
+| 6 | Render `initiative-pyforge-doctor.md` with `bmad-agent-po` to close `DW-FU-23-6-2` and `DW-FU-30-3` | operator | spec reconciliation |
 | 7 | Rule on `DW-doctor-40-1-2` (high, unverified); schedule `DW-doctor-41-1-1` (medium) | operator | decision |
 | 8 | `sprint-ledger-sync --repair-feed` keeps the feed's `action_items` block | marshal | remediation (proposed) |
 

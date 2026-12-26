@@ -110,7 +110,7 @@ Interpretation, stated: the task asked for "only tracked skill directories". Thi
 - Independent review (a separate agent, read against this spec): no blocking code finding. Fixed from it: the roadmap page left stale by Epic 79's ledger rows (regenerated); the scoped stamp's absorption of two pages commit `39eade43aa` moved without a doctor reconcile (now named in the memlog); the symlinked-skill drop; a fixture case that tested nothing; the git environment in the fixture; UTF-8 decoding; a note that Epic 78 is minted on `harness-parity-phase3`.
 - Known gap, not fixed: `pixi.toml`'s `docs-skills-catalog` description still says "every .claude/skills/*/ directory". Editing `pixi.toml` fires every station suite and the environment export, which this one-word fix does not justify on a host that crashed under a full preflight; it is named here so the next `pixi.toml` change carries it.
 
-## Criteria from v6 epics.md (Story 79.1)
+## Criteria (Story 79.1)
 
 As an operator whose checkout holds a skill directory a SessionStart hook deployed and `.gitignore` ignores,
 I want `docs/reference/skills-catalog.md` to render the same as it does in CI's checkout,
@@ -119,7 +119,6 @@ So that a full local `pr-preflight` reds `docs-currency` only for a real stale p
 **Type:** fix • **Effort:** S • **Deps:** 30.3 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`
-**Spec:** `planning-artifacts/specs/spec-79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps.md`
 **Given** `scripts/docs_skills_catalog.py` lists every directory under `.claude/skills/`, so a checkout holding the gitignored `.claude/skills/caveman/` renders 134 skills where `main`'s page lists 133, and `docs-currency` reds `docs-currency-generated-stale` there while CI stays green
 **When** the generator counts a skill directory only when `git ls-files --cached --others --exclude-standard` lists a file under it (tracked, or untracked and not ignored), and reads every directory, as before, when its root is not the top of a git work tree
 **Then** a git fixture with a tracked skill, an untracked new skill and an ignored skill renders the first two and not the third, and the same test fails against the generator as it stood

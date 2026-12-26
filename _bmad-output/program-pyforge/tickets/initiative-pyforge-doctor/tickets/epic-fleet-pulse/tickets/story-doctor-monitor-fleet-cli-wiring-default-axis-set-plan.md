@@ -115,7 +115,7 @@ Checked specifically for: exception handling breadth (`_validate_monitor_args`/`
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.3)
+## Criteria (Story 2.3)
 
 As an **operator**,
 I want `doctor monitor --fleet` (no `--watch` flag) to run a sensible default axis set, and `--json` to work the same way it does for `check`,
@@ -131,6 +131,6 @@ So that the weekly-glance habit doesn't require remembering the full axis list e
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-4` and `DOCTOR-REQ-9` (FR-9). Restored `DOCTOR-CAP-4` through the PRD arrow `FR-9 ← DOCTOR-CAP-4` and the coverage map row of `archive-v6/epics.md` line 143 (`FR-9` -> this Epic); `DOCTOR-REQ-9` on `archive-v6/epics.md` line 305: Story 2.3's heading names `FR-9`.
+The entry covers `DOCTOR-CAP-4` and `DOCTOR-REQ-9` (FR-9).

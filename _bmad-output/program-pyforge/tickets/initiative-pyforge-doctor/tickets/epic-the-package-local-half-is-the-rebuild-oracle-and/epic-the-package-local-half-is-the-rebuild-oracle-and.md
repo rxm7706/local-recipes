@@ -40,5 +40,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date.
 
 ## Notes
 
-- Converted from v6 `## Epic 58` (ledger key `epic-58`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 58.1 waits on Story 56.4; Story 58.2 waits on Story 56.4; Story 58.4 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5, so this Epic waits on Epic 56 in the initiative's `tickets.toml`, with `needs` naming the Stories; Story 58.4 waits on Stories 57.1, 57.2, 57.3, so this Epic waits on Epic 57 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.

@@ -116,10 +116,10 @@ combined with the pluggable-backend pattern already built this session for
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 50.2)
+## Criteria (Story 50.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-50.1 (Silo must be pixi-installable first) •
-**FR/AD:** spec-pyforge-steward STEWRD-CAP-96 (`SPEC.md` success)
+**FR/AD:** spec-pyforge-steward STEWRD-CAP-96 (the initiative ticket success)
 **Note:** Mirrors `scripts/scribe_pg.py`'s exact shape (Story 28.1's own local-database
 precedent): a real local server, never a mock, `up`/`down`/`status` pixi tasks, gitignored
 `var/`-scoped data dir, idempotent. A SEPARATE pixi feature (not folded into `platform-dev`),

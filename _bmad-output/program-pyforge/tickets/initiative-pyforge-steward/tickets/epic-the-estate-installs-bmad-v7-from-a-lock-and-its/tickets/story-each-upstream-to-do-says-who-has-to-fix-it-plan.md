@@ -54,6 +54,6 @@ Review, 2026-12-24, by a session that had not built the Story, read-only, on the
 
 Three older items are `source`, although their target is a feedstock: conda-recipe-manager's click cap is in the project's own `pyproject.toml`, conda-smithy's conda and py-rattler ranges are in the project's own `environment.yml`, and langflow's pandas and mcp caps are in lfx's own release.
 
-## Covers (v7 ids)
+## Covers
 
 The entry covers `STEWRD-CAP-167` (the pins move on one policy-driven path), and the plan names it here so the ticket trace finds it.

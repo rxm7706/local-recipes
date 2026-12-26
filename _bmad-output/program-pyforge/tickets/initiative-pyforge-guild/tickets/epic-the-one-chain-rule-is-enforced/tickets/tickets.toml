@@ -157,19 +157,6 @@ references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-
 notes = ["Built by doctor Story 36.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
 
 [[entry]]
-id = 13
-type = "story"
-title = "doctor Story 36.2: The sibling-drift check reads acknowledged Dreams under the archive"
-description = "Built by doctor Story 36.2, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-11. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/sibling_dreams.py` reads acknowledged Dreams under `archive/docs/dreams/`, as `CHAIN-STANDARD.md` section 11 requires before a fold PR moves a file."
-verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-the-sibling-drift-check-reads-acknowledged-dream-plan.md"
-covers = ["CHNSTN-CAP-11"]
-after = []
-hitl = false
-risk = "low"
-references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-the-sibling-drift-check-reads-acknowledged-dream-plan.md"]
-notes = ["Built by doctor Story 36.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
-
-[[entry]]
 id = 14
 type = "story"
 title = "doctor Story 37.1: docs/specs and docs/intake empty, and the legacy tier's index and check retire"

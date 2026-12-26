@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 final_revision: '0cd6906ee4'
 baseline_revision: 'dd9f9cc90d0bb4021a1472d83102defb550197b0'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -318,7 +317,7 @@ only.
 gap in `spec_surface_check.py`, unrelated to this story's own code; confirmed non-live in this
 instance (no unrelated file drifted at stamp time).
 
-## Criteria from v6 epics.md (Story 9.1)
+## Criteria (Story 9.1)
 
 As a CI pipeline,
 I want every conformance problem expressed as a typed finding with a documented remedy,

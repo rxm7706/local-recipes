@@ -32,7 +32,7 @@ baseline_revision: a3784c33ed55db4b22472f1978d8bd74a538e6dc
 
 **Block If:** A change would reopen CAP-3's five (`bmb`, `tea`, `cis`, `utility-skills`, `manticore`) or the WDS skip.
 
-**Never:** `steward provision --module skf`. Grow `_SUPPORTED_MODULES` with non-modules. Invent native commands. Put `pyforge.*` under `src/platform/`. Implement 31.2 (`wired-or-not`) or 31.3 (fresh-clone proof). Run `scripts/bmad-switch`.
+**Never:** `steward provision --module skf`. Grow `_SUPPORTED_MODULES` with non-modules. Invent native commands. Put `pyforge.*` under `src/platform/`. Implement 31.2 (`wired-or-not`) or 31.3 (fresh-clone proof).
 
 ## I/O & Edge-Case Matrix
 
@@ -49,9 +49,7 @@ baseline_revision: a3784c33ed55db4b22472f1978d8bd74a538e6dc
 ## Code Map
 
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `build_parser` / `_add_provision_subparsers`; add a constant playbook path and `provision` epilog so `steward provision --help` names it. Do not import `provision.py` (existing comment: keep "supported: ..." in sync without importing).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/install-class-playbook.md` — CAP-1 companion already landed; six-row table + cite of parent `install-matrix.md`. Story 31.1 discovers it; do not rewrite native commands.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md` — citation source (read-only).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/SPEC.md` — CAP-1 success: playbook exists, cites matrix, `provision --help` names it.
+- Story 31.1 discovers it; do not rewrite native commands.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` — `_SUPPORTED_MODULES` / `_SKIPPED_MODULES` read-only this story.
 - `src/shared/packages/pyforge-steward/tests/unit/test_cli.py` — existing `--help` pattern (`parse_args` + `capsys`).
 - `src/shared/packages/pyforge-steward/tests/unit/test_provision_install_class_playbook.py` — new: help pointer + citation lock + six-row completeness.
@@ -109,7 +107,7 @@ Verification: 26 passed (`test_provision_install_class_playbook.py` + `test_cli.
 
 Residual: playbook plugin-marketplace ellipsis is prose, not a cited `npx` command; citation lock keys on matrix-owned install commands.
 
-## Criteria from v6 epics.md (Story 31.1)
+## Criteria (Story 31.1)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-27
 **Surface:** `steward provision --help` (or equivalent CLI pointer), playbook companion

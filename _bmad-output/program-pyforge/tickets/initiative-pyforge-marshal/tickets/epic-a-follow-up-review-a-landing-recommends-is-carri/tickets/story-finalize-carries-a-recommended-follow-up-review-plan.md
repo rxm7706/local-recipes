@@ -9,7 +9,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred:
@@ -32,11 +31,11 @@ deferred:
 
 ## Intent
 
-**Problem:** A dispatched `bmad-build-auto` session that ends `done` with `followup_review_recommended: true` has the flag copied into the tracked spec (MARSHL-CAP-250, Story 51.2), and then nothing acts on it. The flag's only reader in marshal is `core/dispatch_harness_done.followup_review_recommended` with `blocks_harness_relaunch`, called once in `cli/dispatch.py` (Story 29.2's land-only rule). That guard matters only when a `done` story is dispatched again, and a drain never does that: `core/dispatch_fleet.NON_IMPLEMENT_STATUSES` holds `done`, `station_backlog` drops it, and `factory drain --stories` refuses a `done` key with `MRS-DISP-032`. Finalize's intake step (`_run_deferred_work_intake` → `scripts/deferred_work_intake.py --fix`) reads only frontmatter `deferred:`. The bmad-loop path has a twin (Story 4.13: an unfinished follow-up is damped into a `review-budget-followup` block that `marshal land` promotes as `DW-FU-<story>`); the dispatch path has none. Story 51.3 then landed on 51.2's files with no review at all (`DW-FU-51-2-1`, hand-filed). Measured 2026-09-28: 210 tracked specs read `done` with the flag true, 181 of them carried by nothing.
+**Problem:** A dispatched `bmad-agent-dev` session that ends `done` with `followup_review_recommended: true` has the flag copied into the tracked spec (MARSHL-CAP-250, Story 51.2), and then nothing acts on it. The flag's only reader in marshal is `core/dispatch_harness_done.followup_review_recommended` with `blocks_harness_relaunch`, called once in `cli/dispatch.py` (Story 29.2's land-only rule). That guard matters only when a `done` story is dispatched again, and a drain never does that: `core/dispatch_fleet.NON_IMPLEMENT_STATUSES` holds `done`, `station_backlog` drops it, and `factory drain --stories` refuses a `done` key with `MRS-DISP-032`. Finalize's intake step (`_run_deferred_work_intake` → `scripts/deferred_work_intake.py --fix`) reads only frontmatter `deferred:`. The bmad-loop path has a twin (Story 4.13: an unfinished follow-up is damped into a `review-budget-followup` block that `marshal land` promotes as `DW-FU-<story>`); the dispatch path has none. Story 51.3 then landed on 51.2's files with no review at all (`DW-FU-51-2-1`, hand-filed). Measured 2026-09-28: 210 tracked specs read `done` with the flag true, 181 of them carried by nothing.
 
 **Approach:** finalize carries the recommendation into the station's tracked `deferred-work-ledger.md` at the moment the story lands. After the ledger promotion, `finalize_dispatch_land` reads the landed story's tracked spec on `origin/main` through `dispatch_core.spec_text_at_ref` (the reader it already uses to corroborate). When that spec reads `status: done` and `followup_review_recommended` is an explicit truthy (`core/dispatch_harness_done.followup_review_recommended`), it adds one row. Selection and rendering are pure functions in `core/deferred_work.py`, beside Story 4.13's loop twin:
 - the id is `DW-FRR-<epic>-<seq><suffix>` via `core.identity.render_filename_slug` (the `DW-FRR-` prefix is used by no ledger; `DW-FU-<story>` already names spec-deferred and loop rows for the same story, e.g. `DW-FU-51-9`);
-- the row carries `source_spec:` (the tracked spec, `planning-artifacts/specs/…` form), `summary:`, `evidence:` (the landing: story key, merge subject or sha when known), `location:` (the tracked spec path), `origin: dispatch-followup-review`, `severity: low` (the loop twin's severity), `promoted:` (date, "dispatch-land finalize") and `status: open`;
+- the row carries `source_spec:` (the tracked spec, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/…` form), `summary:`, `evidence:` (the landing: story key, merge subject or sha when known), `location:` (the tracked spec path), `origin: dispatch-followup-review`, `severity: low` (the loop twin's severity), `promoted:` (date, "dispatch-land finalize") and `status: open`;
 - idempotency uses a greedy token match over the ledger text (the `_tracked_promoted_ids` convention), so `DW-FRR-51-20` never hides `DW-FRR-51-2`.
 
 The write happens inside the intake step's existing advisory lock and publish (`commit_paths_onto_remote_tip` onto `origin/main`, the primary's working copy restored), computed from the ledger text that publish replaces, so neither the intake's rows nor the new row can drop the other. An intake refusal or no-op still publishes the row. Finalize's `dispatch-land-finalize-resync` OBSERVATION payload gains the promoted id (`null` when none). A failed read or write is a non-gating `MRS-DISP-047` WARN in that payload, never a landing refusal after the merge.
@@ -61,14 +60,13 @@ Type / Effort / Deps: fix / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 66.1. Keep selection and rendering pure in `core/deferred_work.py` (AD-4); every read and write stays in `dispatch_land_finalize/__main__.py` through its existing ports. Read the flag only through `core/dispatch_harness_done.followup_review_recommended` (explicit truthy only). Publish only onto `origin/main` through `commit_paths_onto_remote_tip`, under the lock the intake step already takes.
+**Always:** Implement only the Surface named in `tickets.toml` Story 66.1. Keep selection and rendering pure in `core/deferred_work.py` (AD-4); every read and write stays in `dispatch_land_finalize/__main__.py` through its existing ports. Read the flag only through `core/dispatch_harness_done.followup_review_recommended` (explicit truthy only). Publish only onto `origin/main` through `commit_paths_onto_remote_tip`, under the lock the intake step already takes.
 
 **Never:**
 - Do not dispatch, schedule or launch a follow-up review; the carry is a tracked row.
 - Do not change `scripts/deferred_work_intake.py` (spec-pyforge-doctor governs it) or the loop twin's `review-budget-followup` promotion.
 - Do not refuse or fail a landing because the row could not be written; the merge has already happened.
 - Do not write the row into the primary checkout's working tree and leave it there.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -292,7 +290,7 @@ Deferred-work row this story serves: `DW-FU-51-2-1` (closed by Story 66.2, which
 **Manual checks:**
 - `pixi run -e pyforge-guild deferred-work-check` — exit 0 after the story lands.
 
-## Criteria from v6 epics.md (Story 66.1)
+## Criteria (Story 66.1)
 
 As a fleet operator whose dispatched sessions recommend a follow-up review they cannot run themselves,
 I want `dispatch_land_finalize` to write that recommendation into the station's tracked deferred-work ledger when the story lands,
@@ -317,6 +315,6 @@ payload names `DW-FRR-51-2`
 `MRS-DISP-047` WARN with finalize's exit code unchanged; removing the promotion call makes the 51.2 fixture add no row
 (mutation); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-221` (FR-221). Restored: `MARSHL-REQ-221` from `archive-v6/epics.md` line 7539 (Story 66.1's `**FR/AD:**` line: `FR-221`).
+The entry covers `MARSHL-REQ-221` (FR-221).

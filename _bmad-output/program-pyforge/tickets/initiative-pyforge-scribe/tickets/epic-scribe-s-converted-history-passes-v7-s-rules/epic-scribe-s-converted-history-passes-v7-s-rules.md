@@ -23,7 +23,6 @@ Both Stories are minted `blocked`, and neither has a story spec. They are held u
 **HARD boundaries:**
 - A requirement line changes only through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first (ruling (n)). No line is edited by hand.
 - A rewrite changes wording to pass a rule and keeps what the line requires. A capability's number stays verbatim under its prefix (`SCRIBE` in the table of steward Story 164.4, this plan's proposal until the operator reviews it). A clause tagged `(unbuilt; Story 44.n)` keeps its tag unless that Story has landed. A line whose meaning would have to change stops the Story and is asked.
-- No dated entry of the Dream, no archive copy (`archive-v6/`, `archive/`) and no dated record is edited.
 - `ticket-trace` and `spec-lint` merge advisory, with their findings counted (doctor Story 83.11). Each starts failing a pull request in the Story of doctor's Epic 84 that finds its count at zero, and never in a Story here.
 - When one build cannot hold a Story, `bmad-agent-po` splits it into batches after the move. A batch is a Story minted then, not now.
 - Only the operator flips a `blocked` key.
@@ -42,7 +41,6 @@ Minted 2026-12-07 from the station Dream's entry of that date, "scribe's part of
 
 ## Notes
 
-- Converted from v6 `## Epic 45` (ledger key `epic-45`: backlog).
 - Validation 2026-12-18 (chain-currency cascade, arch → epics, scribe Story 45.1): the tree was checked against the PRD and the architecture re-stamped the same day; neither moves a requirement, an epic's `covers` or an order, and `tickets.py trace` declares the same 64 ids as before.
 - Decision: 2026-12-18 (scribe Story 45.2, spec-pyforge-steward:STEWRD-CAP-200; the board rules of `bmad-agent-po` for `undeclared_after`): the breakdown in the initiative's `tickets/tickets.toml` declares in each epic's `after` the epics its entries wait on (14 epics, 18 edges, each `needs` naming the awaited and the waiting Stories). No id, requirement line or entry moves.
 - Validation 2026-12-19 (chain-currency cascade, arch → epics, scribe Story 45.1 review revision): the tree was checked against the PRD and the architecture re-stamped the same day; neither moves a requirement, an epic's `covers` or an order, and `tickets.py trace` declares the same 64 ids as before.

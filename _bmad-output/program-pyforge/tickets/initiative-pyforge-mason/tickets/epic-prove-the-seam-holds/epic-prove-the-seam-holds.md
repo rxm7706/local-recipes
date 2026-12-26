@@ -42,4 +42,3 @@ Goal: The D-1 guarantee is verified by tests and the effort closes with the mand
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).

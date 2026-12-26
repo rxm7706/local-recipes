@@ -10,12 +10,10 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/map.yaml
   - docs/MAP.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/docs-map-schema.json
@@ -24,9 +22,6 @@ context:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/cli_bridge.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_map_hygiene.py
   - scripts/docs_map_render.py
-  - docs-site/scripts/sidebar_from_map.py
-  - docsite/content/site.yml
-  - docsite/tools/assemble_pages.py
 declared_low_risk: false
 ---
 
@@ -288,7 +283,7 @@ Verification: `pyforge-doctor-test` 3684 passed; `docs-map-hygiene-check` ok (`s
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 48.1)
+## Criteria (Story 48.1)
 
 As the herald generator that today reads two registries to draw one menu,
 I want `docs/map.yaml` to carry every section of the Pages site in one additive `sections:` list that `docs-map-hygiene` validates, and `docs/MAP.md` to name every published root and every top-level directory as they are today,
@@ -297,13 +292,12 @@ So that one file orders the sidebar, the top menu and the home tiles, and a new 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-90 (FR-23), extending DOCTOR-CAP-84 and DOCTOR-CAP-83; AD-14 (new), AD-5 (the git index read through `cli_bridge.run_git`); read by `pyforge-herald:HERALD-CAP-61` Story 43.7 • Dream 2026-10-13 (one registry orders the whole site, and a stale site tells on itself) • operator rulings 2026-10-13
 **Flag:** none — `flag-exempt: docs-only` (`spec-feature-flag-governance` Q2; coordinator assignment, memlog 2026-10-14: a documentation registry and its hygiene check; neither half is a runtime capability a flag could gate)
 **Surface:** `docs/map.yaml` (the `sections:` list: `herald` with its four entries, `pipelines`), `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/docs-map-schema.json` (the additive `sections` property), `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_map_hygiene.py` (the `sections` and `unnamed-top-level` classes), its tests under `src/shared/packages/pyforge-doctor/tests/unit/` (`test_sources_docs_map_hygiene.py`, `test_sources_docs_currency.py`), `docs/MAP.md` outside the markers (the Publish roots row; rows for `docsite/`, `docs-site/`, `presentations/`; a hand-authored *Sections* paragraph documenting the list's shape) (amended 2026-11-01 in place: `docs/map.yaml` now holds six sections, herald, status, pipelines, dashboards, marketplace and changes, steward Stories 109.2 and 109.3 adding marketplace at aa964e0ceb; herald Story 43.7 retired `docsite/` at fa6e11d4e4, so `docs/MAP.md` carries no `docsite/` row, EGM audit DOC-D-C4)
-**Spec:** `planning-artifacts/specs/spec-48-1-one-registry-orders-every-section-of-the-pages-site.md`
 **Given** `docs/map.yaml` with `schema_version: 1` and a `pages:` list of 68 pages, a schema with `additionalProperties: false` at the top level, `docs-map-hygiene` with its `missing` and `unmapped` classes, and a `docs/MAP.md` whose Publish roots row says the dossier publishes at the root and whose table names 4 of the 28 tracked top-level directories by first segment
 **When** the story lands
 **Then** `load_map_yaml` accepts the `sections:` list (`herald`: Overview, Dossier, Infographics, Decks; `pipelines`: `dashboard/kedro-viz/`) and refuses an entry missing `key`, `label`, `href`, `owner` or `order`; `docs-map-hygiene` yields one `sections` WARN for a duplicate `key` or `order` or an `href` that is absolute, carries `://` or `..`, or does not end in `/`, and one `unnamed-top-level` WARN for a tracked top-level directory that is not `docs`, a dot-directory, one of the eleven allow-listed infrastructure directories or the first segment of a backticked path in the table; both WARN, never FAIL (amended 2026-11-01 in place: the list now holds six sections, herald, status, pipelines, dashboards, marketplace and changes, each added by the story that publishes it, EGM audit DOC-D-C4)
 **And** on the story's tree `pixi run --frozen -e pyforge-guild docs-map-hygiene-check` exits 0 with only the OK row; `docs-map-render` leaves `docs/MAP.md` byte-identical and `docs-currency-check` stays green; `docs/MAP.md`'s Publish roots row names the Starlight shelf at `/`, herald under `/herald/`, Kedro-Viz under `/dashboard/kedro-viz/` and `dashboard.yml` as the one deploy caller, and the table names `docsite/`, `docs-site/` and `presentations/`; `docs-site/scripts/sidebar_from_map.py` and `docsite/content/site.yml` are unchanged; `pyforge-doctor-test` and `detectors-ci` are green; each of these fails a named test (mutation): a `sections` or `unnamed-top-level` finding emitted as FAIL, a dot-directory reported, a duplicate `order` passed (amended 2026-11-01 in place: steward Story 102.1 renamed `dashboard.yml` to `.github/workflows/pages.yml` at f7a658ccc3, landed by df8096a2ce, so `pages.yml` is the one deploy caller; herald Story 43.7 retired `docsite/`, `docsite/content/site.yml` and `docs-site/scripts/sidebar_from_map.py` at fa6e11d4e4, and `docs/MAP.md` names `docs-site/` and `presentations/` only, EGM audit DOC-D-C4)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-23` (FR-23). Restored `DOCTOR-REQ-23` on `archive-v6/epics.md` line 3411: Story 48.1's `FR/AD` line names `FR-23`.
+The entry covers `DOCTOR-REQ-23` (FR-23).

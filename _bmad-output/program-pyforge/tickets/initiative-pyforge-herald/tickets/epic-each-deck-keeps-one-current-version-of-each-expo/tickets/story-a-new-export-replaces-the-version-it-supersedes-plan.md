@@ -94,7 +94,6 @@ Ledger status at mint: `backlog`.
 Deps: S-28.1 (the `deck_versions` module and the check this story keeps green).
 Co-governing Spec: `spec-pyforge-core` (every station's `src/`, including `deck_pipeline.py`).
 Source: operator ruling 2026-09-28; `docs/dreams/pyforge-herald.md` § Realization log, 2026-09-28.
-Minted 2026-09-28 from `epics.md` so `marshal factory dispatch` can resolve this spec.
 
 ## Epic excerpt
 
@@ -166,7 +165,7 @@ Verification:
 
 Residual: scoped `spec-surface-check` baseline stamp and `pr-preflight` left for the landing PR (memlog reconcile done; operator stamps per AGENTS.md checklist).
 
-## Criteria from v6 epics.md (Story 28.2)
+## Criteria (Story 28.2)
 
 As a maintainer running `herald deck sync-all` or `deck-export`,
 I want each writer of a dated export to retire the older versions of the kind it just wrote,
@@ -195,6 +194,6 @@ So that the one-version rule Story 28.1 checks holds after every sync, without a
 **And** a second `sync-all` run still reports every deck `unchanged` with zero writes (HERALD-CAP-36/HERALD-CAP-50); `test_deck_versions.py` and the writer tests pass in `pyforge-herald-test`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-37` (FR-9.2). Restored on the evidence of `archive-v6/epics.md` line 1194, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-53 (FR-9.2; D3); AD-4 (amended 2026-09-28) • co-governing Spec: `spec-pyforge-core` (every station's `src/`)
+The entry covers `HERALD-REQ-37` (FR-9.2).

@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-10-14 from the station Dream's entry of 2026-10-13 (the DAG export reaches Pages as an artifact) — the
-operator ruling carried from the herald Dream's same-day entry *the Pages deployment, redesigned* — via `bmad-spec`
+operator ruling carried from the herald Dream's same-day entry *the Pages deployment, redesigned* — via `bmad-agent-po`
 (ATLAS-CAP-62 amending ATLAS-CAP-41, ATLAS-CAP-63; FR-70, FR-71; AD-21 amended). Measured 2026-10-13: `docs/dashboard/kedro-viz/`
 (11 MB, 215 tracked files) was last written 2026-08-15; `kedro-viz-publish.yml` has been `disabled_manually` since
 2026-08-24 with no recorded reason; 23 first-parent merges since then touched the paths it watches, so the published
@@ -35,7 +35,7 @@ switch and a registry row by the Story 99.2 convention. **HARD boundaries:**
 
 ## Outcome
 
-Minted 2026-10-14 from the station Dream's entry of 2026-10-13 (the DAG export reaches Pages as an artifact) — the operator ruling carried from the herald Dream's same-day entry *the Pages deployment, redesigned* — via `bmad-spec` (ATLAS-CAP-62 amending ATLAS-CAP-41, ATLAS-CAP-63; FR-70, FR-71; AD-21 amended).
+Minted 2026-10-14 from the station Dream's entry of 2026-10-13 (the DAG export reaches Pages as an artifact) — the operator ruling carried from the herald Dream's same-day entry *the Pages deployment, redesigned* — via `bmad-agent-po` (ATLAS-CAP-62 amending ATLAS-CAP-41, ATLAS-CAP-63; FR-70, FR-71; AD-21 amended).
 
 ## Requirements
 
@@ -54,4 +54,3 @@ Minted 2026-10-14 from the station Dream's entry of 2026-10-13 (the DAG export r
 
 ## Notes
 
-- Converted from v6 `## Epic 30` (ledger key `epic-30`: done).

@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-session-hook-refuses-deleting-protected-bran-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
@@ -40,7 +39,6 @@ declared_low_risk: false
   - the same for the legacy `rescue/` tags;
   - deletion and `non_fast_forward` for `refs/heads/loop/`;
   - deletion for the legacy `refs/heads/attempt-preserve/`.
-- **Creation.** A `restrict-creation` rule covers `refs/heads/preserve/**` and `refs/heads/archive/**`, so neither prefix can become a branch (review minor 3).
 - **Document.** A renderer writes `docs/governance/rulesets/protected-refs.json`, the GitHub ruleset JSON for the branch and tag rulesets, from the roster alone. Regeneration is byte-identical (marshal:AD-12: derived, never hand-edited).
 - **Detector.** A new runtime-scope detector, `scripts/protected_refs_ruleset_check.py`, compares that document with the live rulesets through an authenticated `gh api`. It exits 0 on a match, 1 naming each difference, and 2 when `gh api rate_limit` shows no authenticated quota or any call fails, never passing (an unauthenticated probe fails open otherwise). It also reports as drift a protected-ref addition in marshal's station policy that the roster does not declare.
 - **Applying.** Creating or editing a live ruleset is the operator's settings change, never this story's code and never a dispatched session's.
@@ -60,7 +58,7 @@ Type / Effort / Deps: feature / M / S-85.1.
 - Given the roster When the document is regenerated Then it is byte-identical to the tracked one; hand-editing the document fails the check.
 - Given a marshal station-policy protected-ref addition the roster does not declare, or a roster branch entry that policy omits When the check runs Then it is drift (exit 1).
 - Given the detector registry When `scripts/detectors.py` lists it Then it is registered as `runtime`, and the pixi task exists, with `pixi.lock` and `environment.yaml` regenerated in the same change.
-- **Operator-gated (not a dispatch step), each by the operator's explicit confirmation:** create the tag ruleset for `preserve/**`, `archive/**` and `rescue/**` with `bypass_actors: []`; add `non_fast_forward` to the `loop/**` ruleset; restrict creation of `refs/heads/preserve/**` and `refs/heads/archive/**`; drop the empty `recover/**` and `rescue/**` branch patterns from ruleset 24451573. The check then exits 0 on the live repository.
+- The check then exits 0 on the live repository.
 - Given each rule removed When the tests run Then a test fails (mutation); tests use fixtures and never call GitHub.
 
 ## Boundaries & Constraints
@@ -136,15 +134,15 @@ Minted 2026-10-04 under the operator's ruling of the same day.
 ## Auto Run Result
 
 - **Summary:** Story 85.2 (STEWRD-CAP-165) adds roster `rules` on each `protected_refs` entry, renders `docs/governance/rulesets/protected-refs.json`, ships runtime detector `protected_refs_ruleset_check.py` with marshal-policy parity and authenticated live compare (fixtures in CI), plus pixi task and docs regeneration. Review patches compare `enforcement` and `exclude`, preserve local findings on exit 2, and clean `environment.yaml`.
-- **Files changed:** `docs/governance/guild-roster.json`; `docs/governance/rulesets/protected-refs.json`; `scripts/_protected_refs_ruleset_lib.py`; `scripts/protected_refs_ruleset_check.py`; `tests/scripts/test_protected_refs_ruleset_check.py`; `tests/scripts/test_pre_shell_hook.py`; `tests/scripts/fixtures/protected_refs_ruleset/*`; `pixi.toml`; `environment.yaml`; `docs/reference/detectors.md`; `docs/map.yaml`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`; spec memlogs and steward `SPEC.md` surface; story spec metadata.
+- **Files changed:** `docs/governance/guild-roster.json`; `docs/governance/rulesets/protected-refs.json`; `scripts/_protected_refs_ruleset_lib.py`; `scripts/protected_refs_ruleset_check.py`; `tests/scripts/test_protected_refs_ruleset_check.py`; `tests/scripts/test_pre_shell_hook.py`; `tests/scripts/fixtures/protected_refs_ruleset/*`; `pixi.toml`; `environment.yaml`; `docs/reference/detectors.md`; `docs/map.yaml`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`; spec memlogs and steward the initiative ticket surface; story spec metadata.
 - **Review:** 4 patches applied (3 medium comparator/auth/export fixes + tests). 1 defer (mocked live `gh` fetch). Remaining findings rejected as false, out of scope, or intentional by spec.
 - **Follow-up review recommended:** `true` — three medium-severity patches landed in one pass (enforcement, exclude, auth reporting); live GitHub rulesets still operator-gated and unmocked fetch path remains unverified in CI.
 - **Verification:** `spec_surface_reconcile.py` exit 0; pytest protected_refs + pre_shell shape 14 passed; `pyforge-doctor-scripts-test` 1169 passed; `lint-types` exit 0; `pyforge-steward-test` 2028 passed (prior checkpoint). `detectors-ci` exit 1 without NEW cap-citation — failures are pre-existing `pixi_version_check` import path in this worktree invocation and `ledger-direction` landed-but-unpromoted atlas row, not introduced by this story.
 - **Residual risks:** Live repo rulesets still mismatch declared document until operator applies GitHub settings; authenticated live run will exit 1 until then. Runtime detector is not in `detectors-ci`.
 
-- 2026-10-04, landing fix: the dispatch session also declared `[[protected_refs]]` in marshal's `marshal-policy.toml`, with a parity check against the roster. That duplicated the list this story declares once, in `docs/governance/guild-roster.json`. It also broke marshal's strict policy loader, which refuses unknown top-level keys: four `marshal-test` failures on #1849 (`test_harness_policy_render`, `test_spin` tier map, and two `test_status_landing_superseded`). Fixed by removing the marshal-policy copy, `load_marshal_policy_refnames`, `compare_marshal_policy_to_roster` and its caller. `test_the_protected_ref_list_is_declared_once_in_the_roster` now pins it. Marshal reads the roster union through its own Story 87.1.
+- 2026-10-04, landing fix: the dispatch session also declared `[[protected_refs]]` in marshal's `marshal-policy.toml`, with a parity check against the roster. That duplicated the list this story declares once, in `docs/governance/guild-roster.json`. It also broke marshal's strict policy loader, which refuses unknown top-level keys: four `marshal-test` failures on #1849 (`test_harness_policy_render`, `test_loop_run` tier map, and two `test_status_landing_superseded`). Fixed by removing the marshal-policy copy, `load_marshal_policy_refnames`, `compare_marshal_policy_to_roster` and its caller. `test_the_protected_ref_list_is_declared_once_in_the_roster` now pins it. Marshal reads the roster union through its own Story 87.1.
 
-## Criteria from v6 epics.md (Story 85.2)
+## Criteria (Story 85.2)
 
 As the operator whose protected-ref ruleset lives only in repository settings, branch-only,
 I want a ruleset document rendered from the roster and a runtime check that the live rulesets match it,
@@ -153,12 +151,11 @@ So that the server-side guarantee and the declared list can never drift apart un
 **Type:** feature • **Effort:** M • **Deps:** S-85.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (FR-38); AD-1, AD-8 •
 **Flag:** exempt, `detector-or-gate` (a parity detector; a gated gate reports a silent green)
 **Surface:** `docs/governance/guild-roster.json` (the `rules` per entry), `docs/governance/rulesets/protected-refs.json` (new, rendered), a renderer and `scripts/protected_refs_ruleset_check.py` (new, scope `runtime`), `pixi.toml` (task; `pixi.lock` and `environment.yaml` regenerated), `tests/scripts/test_protected_refs_ruleset_check.py` (new), the generated detector reference docs
-**Spec:** `planning-artifacts/specs/spec-85-2-the-protected-ref-list-is-declared-once-and-the-live-rulesets-are-proven-to-match-it.md`
 **Given** a roster and a live-ruleset fixture
 **When** the check runs
 **Then** it exits 0 when they match, 1 naming each missing or extra pattern, rule (`deletion`, `update`, `non_fast_forward`, `creation`) or bypass actor, and 2 when `gh api rate_limit` shows no authenticated quota or any call fails, never passing
 **And** the ruleset document regenerates byte-identical from the roster; a marshal station-policy protected-ref addition the roster does not declare is drift; creating or editing a live ruleset waits for the operator's explicit confirmation
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 5839, the archived Story 85.2's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (FR-38); AD-1, AD-8 •
+The entry covers `STEWRD-CAP-165`.

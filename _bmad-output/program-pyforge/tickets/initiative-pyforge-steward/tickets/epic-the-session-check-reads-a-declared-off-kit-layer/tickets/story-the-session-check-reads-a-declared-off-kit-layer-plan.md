@@ -108,7 +108,7 @@ Hand-built in an interactive session on the operator's ruling of 2026-10-01 (fix
   — exit 0: 62 passed, 2 skipped (the two that need the `marshal` CLI or doctor installed).
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — run by `pr-preflight` on push.
 
-## Criteria from v6 epics.md (Story 81.1)
+## Criteria (Story 81.1)
 
 As the operator reading a dispatch's journal,
 I want `steward session check` to treat a `layer-off` kit item as marshal does, silent,

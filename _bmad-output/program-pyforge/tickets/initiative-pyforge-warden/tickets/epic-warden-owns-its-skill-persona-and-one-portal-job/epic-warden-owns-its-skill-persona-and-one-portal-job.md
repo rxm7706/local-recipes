@@ -26,4 +26,3 @@ Existing HTMX lists on local models stay.
 
 ## Notes
 
-- Converted from v6 `## Epic 10` (ledger key `epic-10`: done).

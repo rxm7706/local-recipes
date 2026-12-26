@@ -40,7 +40,7 @@ Ranked. Each is proposed; none is applied in this run.
 - `Done when` 1, the three Stories done: holds.
 - `Done when` 2, the roster scan reports no unheld copy: rests on 89.1's result file (line 65, `25 passed`) and its third review. Not rerun here.
 - `Done when` 3, a v7 Story with no flag key is a finding and marshal refuses it: rests on 89.2's result file (lines 16 and 22) and its reviews. The named test is at `tests/scripts/test_flag_gate_check.py:3119`. Not rerun here.
-- `Done when` 4, the chain standard names nothing that does not exist: not met to the letter. The page keeps `docs/specs/`, `docs/dreams/archive/`, `spec-archive/`, `docs/dreams/foo.md` and `archive/docs/dreams/foo.md`, none of which exists in this checkout, as history or as an example.
+- `Done when` 4, the chain standard names nothing that does not exist: not met to the letter.
 
 What a closure check has to weigh:
 

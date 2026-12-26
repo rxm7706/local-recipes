@@ -54,7 +54,7 @@ Riding on top of that is a governance problem that is not a UI problem at all. T
 target is air-gapped and regulated, which means schema change has to be auditable rather than
 incidental, access has to be revocable rather than cached, and a failing dependency has to degrade
 its caller rather than take down its neighbours. Those are the Dream's five numbered RFCs and eight
-blind-spot directives, carried into `SPEC.md`, and they are why this is more than a front-end
+blind-spot directives, carried into the initiative ticket, and they are why this is more than a front-end
 effort.
 
 ## Who it is for
@@ -121,7 +121,7 @@ so a number here would be invented.
   platform images — and the application's database role is provably incapable of altering its own
   schema.
 
-Each capability in `SPEC.md` carries its own success criterion, written so it fails when the
+Each capability in the initiative ticket carries its own success criterion, written so it fails when the
 capability is absent. An invariant with no test that fails without it is not implemented.
 
 ## What makes this hard
@@ -138,7 +138,7 @@ provisioned schemas through Django migrations. That correction is not optional, 
 directive turned out to be unimplementable — Django's own migration machinery cannot leave the
 deploy path (see `addendum.md`). The revised form moves enforcement to the database role, which is
 the only control an auditor can actually verify. How the ledger records that reopening is
-`bmad-correct-course`'s call, not the epic pass's.
+`bmad-agent-po`'s call, not the epic pass's.
 
 **The front door displaces something that works.** The CMS front door supersedes Marshal's shipped
 console rather than sitting beside it, so it carries a migration obligation: parity proven before

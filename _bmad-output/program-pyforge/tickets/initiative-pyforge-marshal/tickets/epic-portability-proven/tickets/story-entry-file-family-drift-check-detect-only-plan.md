@@ -200,7 +200,7 @@ Self-review pass against the diff (no separate adversarial dispatch this session
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.7)
+## Criteria (Story 6.7)
 
 As the operator,
 I want cross-tool instruction-file drift reported,
@@ -218,6 +218,6 @@ So that I learn about divergence without Marshal editing files whose ownership i
 **And** the family membership is configuration, not a literal
 **And** the check accounts for the fact that instruction content is not isolated per-CLI: one tool applies the union of two files, another reads only one — so a divergence is reported as cross-contaminating, not merely cosmetic
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-75` (FR-46). Restored: `MARSHL-REQ-75` from `archive-v6/epics.md` line 1795 (Story 6.7's `**FR/AD:**` line: `FR-46`).
+The entry covers `MARSHL-REQ-75` (FR-46).

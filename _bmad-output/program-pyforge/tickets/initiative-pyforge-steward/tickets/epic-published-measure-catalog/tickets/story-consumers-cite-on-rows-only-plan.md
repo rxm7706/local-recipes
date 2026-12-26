@@ -7,8 +7,7 @@ status: done
 baseline_revision: 'ca4cc7f7d1823db2f6931bf7ca27dc098624a4b9'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md'
+context: []
 deferred: []
 declared_low_risk: false
 ---
@@ -45,7 +44,6 @@ declared_low_risk: false
 
 - `src/shared/packages/pyforge-core/src/pyforge/core/league_measure.py` — stdlib-only reader for `measure-catalog.md`; `validate_measure_cite()` is the refuse path Herald / Atlas / Marshal / Doctor import (same seam as `cutover_root` / `flags`).
 - `src/shared/packages/pyforge-core/tests/unit/test_league_measure.py` — matrix rows for off / archived / unknown; live repo asserts eight `on` rows.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md` — authoritative id → `State` table (read-only for this story).
 
 ## Tasks & Acceptance
 
@@ -69,7 +67,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-build-league-scorecard CAP-3`.
 Surface: a refuse path Herald / Atlas / Marshal / Doctor can call..
 Ledger key: `62-3-consumers-cite-on-rows-only`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-62-3-consumers-cite-on-rows-only.md`.
 
 ## Auto Run Result
 
@@ -84,7 +81,7 @@ Status: done
 
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 62.3)
+## Criteria (Story 62.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-62.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-46
 **Surface:** a refuse path Herald / Atlas / Marshal / Doctor can call.

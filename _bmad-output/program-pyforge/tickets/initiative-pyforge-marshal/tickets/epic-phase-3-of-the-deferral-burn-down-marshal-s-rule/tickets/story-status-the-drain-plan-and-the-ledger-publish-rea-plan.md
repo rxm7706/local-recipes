@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -76,8 +75,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 Status: done
 Verification: `pyforge-marshal-test`, `lint-types` green at implementation revision.
 
-## Criteria from v6 epics.md (Story 86.4)
+## Criteria (Story 86.4)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **Closes:** DW-FU-4-14-8, DW-marshal-65-1-2, DW-marshal-68-1-2 •
 **Surface:** src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py, cli/drain_plan.py, cli/dispatch.py, adapters/vcs_git.py and their tests
-**Spec:** `planning-artifacts/specs/spec-86-4-status-drain-plan-and-the-ledger-publish-read-the-station-as-it-is.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

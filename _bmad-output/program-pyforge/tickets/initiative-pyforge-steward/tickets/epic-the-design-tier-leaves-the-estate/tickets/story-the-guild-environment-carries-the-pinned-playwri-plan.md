@@ -18,7 +18,7 @@ surface:
   - docs/map.yaml
   - docs/dreams/pyforge-unifying-strategy.md
   - .steward/estate-refresh/2026-10-14.json
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-design-tier-leaves-the-estate/tickets/story-the-guild-environment-carries-the-pinned-playwri-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -36,7 +36,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** herald Story 67.5 makes `deck-trio` and `deck-export` measure in the pinned Playwright headless shell they read from the Guild environment (`pyforge.herald.refresh.headless_shell` over `.pixi/envs/pyforge-guild`), never a system Chrome. The Guild feature does not carry `playwright-chromium-headless-shell` (only the platform-ci-test, atlas and herald features do, since steward Stories 131.1 and 117.32), so both verbs, which run under `-e pyforge-guild`, report `derive-skipped: no chrome` and derive nothing. Herald also still declares `mcp` in its feature and in both package manifests, the SDK of the Claude Design transport herald Story 67.3 retired; no module of the herald environment imports it. The `deck-trio` and `deck-export` task descriptions still name `--head` and a Chrome that "may be unavailable", and herald Story 67.8's generator has no `docs-roadmap` task.
+**Problem:** herald Story 67.5 makes `deck-trio` and `deck-export` measure in the pinned Playwright headless shell they read from the Guild environment (`pyforge.herald.refresh.headless_shell` over `.pixi/envs/pyforge-guild`), never a system Chrome. The Guild feature does not carry `playwright-chromium-headless-shell` (only the platform-ci-test, atlas and herald features do, since steward Stories 131.1 and 117.32), so both verbs, which run under `-e pyforge-guild`, report `derive-skipped: no chrome` and derive nothing. The `deck-trio` and `deck-export` task descriptions still name `--head` and a Chrome that "may be unavailable", and herald Story 67.8's generator has no `docs-roadmap` task.
 
 **Approach:** one `pixi.toml` edit and one `pixi lock`, nothing more:
 
@@ -100,7 +100,7 @@ Ledger key: `152-3-the-guild-environment-carries-the-pinned-playwright-headless-
 - 2026-11-28: review follow-up (adversarial review). (1) The STEWRD-CAP-5 bound the operator raised the same day reaches the code: `estate_verify.py`'s `GUILD_SIZE_BOUND_MB = 2048` becomes `GUILD_SIZE_BOUND_MIB = 2560` (2.5 GiB as `du -sm` counts it), and `tests/unit/test_estate_verify.py` pins 2,560 and holds a Guild at 2,414 MiB and at the bound to `ok`; the Residual risk's "this Story does not restate the bound" is superseded by the ruling. (2) The tracked journal `.steward/estate-refresh/2026-10-14.json` recorded 22 home-directory paths (argv words and red rows' output tails) in a public repository: every estate verb now writes its journal through one writer, `estate.py` `_write_journal`, which records each `argv` word relative to the root (an interpreter in any pixi environment from `.pixi/envs/<env>/` on, any other absolute path as its basename) and cuts the root and the home directory out of `output_tail`, while the runners still get absolute paths (`estate.py`, `estate_reconcile.py`, `estate_verify.py`, `estate_realize.py`; tests in `test_estate_verify.py`, `test_estate.py`, `test_estate_reconcile.py`); a one-off script rewrote the tracked journal's existing entries the same way (`/home/` occurrences 22 before, 0 after).
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 152.3)
+## Criteria (Story 152.3)
 
 As the operator running herald's refresh run on the laptop,
 I want the Guild environment to carry the headless shell `deck-trio` and `deck-export` measure in, and herald to stop declaring the MCP SDK it no longer imports,
@@ -109,7 +109,6 @@ So that a refresh derives every deck and pptx without `derive-skipped: no chrome
 **Type:** chore • **Effort:** S • **Deps:** herald 67.3, herald 67.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (realized, no text change: Story 131.1's pinned browser reaches the Guild environment); spec-pyforge-herald:HERALD-CAP-66 (the refresh run's pinned shell, realized); spec-pyforge-unifying-strategy governs `pixi.toml` (memlog decision 2026-11-28, no capability text moves); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (the Guild feature's `playwright-chromium-headless-shell`, herald's feature without `mcp`, the `docs-roadmap` task, the `deck-trio` and `deck-export` descriptions), `pixi.lock` (through `pixi lock`), `docs/governance/pin-policy.yaml` (the shell's cap row names `pyforge-guild`), `src/shared/packages/pyforge-herald/pixi.toml`, `src/shared/packages/pyforge-herald/pyproject.toml`, `docs/how-to/pixi-tasks.md`, `docs/reference/environments.md` and `docs/map.yaml` (generated by `estate reconcile`), `docs/dreams/pyforge-unifying-strategy.md` (the measured environment matrix), `.steward/estate-refresh/2026-10-14.json` (the reconcile journal).
-**Spec:** `planning-artifacts/specs/spec-152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency.md`
 **Given** herald's refresh run measures in the pinned `playwright-chromium-headless-shell` it reads from the Guild environment, which only the platform-ci-test, atlas and herald features carry, so `deck-trio` and `deck-export` under `-e pyforge-guild` report `derive-skipped: no chrome`; and herald's feature, package `pixi.toml` and `pyproject.toml` still declare `mcp`, the SDK of the Design transport herald Story 67.3 retired
 **When** the Guild feature gains the headless shell at the pin the other features hold, `mcp` leaves herald's feature and both of herald's package manifests, the Guild gains the `docs-roadmap` task and the `deck-trio` and `deck-export` descriptions say what the verbs do now, the lock moves through `pixi lock` only, and `estate reconcile` regenerates the derived pages
 **Then** `deck-trio <slug> --deck` and `deck-export <slug>` under `-e pyforge-guild` find the shell and print no `derive-skipped: no chrome`

@@ -12,19 +12,11 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/governance/fr-baseline.json
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
-deferred:
-  - summary: >-
-      Atlas PRD FR-15, FR-61 and FR-63 have no realizing capability: they keep the 2026-09-17 fold's counted arrows CAP-15, CAP-1 and CAP-3 until the operator picks their source.
-    evidence: |-
-      Story 39.1 (2026-10-25) re-mapped the fold's counted FR arrows from evidence, and the operator ruled ("Approve as proposed") to leave these three unchanged pending a source-capability decision. FR-61 (kedro-skills audit-then-adopt) and FR-63 (a recorded verdict on vscode-kedro) come from spec-kedro-org-tooling-adoption, which numbered its capabilities as a plain list ("Capability 1..3"), not CAP-n. The fold (86d1cdf3ee) minted spec-pyforge-atlas CAPs only from CAP-n lines, so Capabilities 1 and 3 never became capabilities, while their stories (atlas 11.1, 11.3) stayed done; Capability 2's published DAG view is extended by CAP-41 and re-specified by CAP-62. FR-15 (Pixi-first, nebi-scaffolded, conda-forge-only) derives from the Spec's Constraints bullet "Conda-forge-only, pixi-managed, py3.14-floored provisioning", not from a CAP; its arrow names CAP-15, the derived layer. Options: restore kedro-org Capabilities 1 and 3 as spec-pyforge-atlas CAPs through bmad-spec and point FR-61 and FR-63 at them, or retire those FRs; for FR-15, mint a toolchain CAP from the constraint, or let the FR cite the constraint instead of a CAP.
-    location: >-
-      _bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md (FR-15, FR-61, FR-63)
-    severity: low
+deferred: []
 ---
 
 <intent-contract>
@@ -49,7 +41,7 @@ deferred:
 - **The table is the contract.** `spec-pyforge-atlas`'s memlog carries the approved re-map (the 2026-10-25 decision
   entry "the approved re-map for Story 39.1", amended for the FR-6 row by the "amendment to the approved re-map"
   entry after the round-1 review): 23 headings, each `FR-n <- <new> (was CAP-k) [evidence]`. It was
-  derived from each CAP's full intent and success text at `86d1cdf3ee^` (this Spec's `SPEC.md` cut those bullets to
+  derived from each CAP's full intent and success text at `86d1cdf3ee^` (this Spec's initiative ticket cut those bullets to
   their first line at the fold), the FR title and body, and, for FR-61..FR-68, the source Specs'
   own capabilities mapped through the `← spec-<old> CAP-k` provenance lines.
 - **The rewrite.** Each of the 23 headings' arrow is replaced, nothing else on the line. Two more fold-written lines
@@ -72,7 +64,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes atlas's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the atlas fold this story corrects.
-- No `spec-pyforge-atlas` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-atlas` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-atlas.md` Realization log, the 2026-10-25 (the PRD's FR arrows were counted, not
   traced) entry; the operator's rulings of 2026-10-25.
 
@@ -97,7 +89,7 @@ Type / Effort / Deps: chore / S / —.
   chain currency requires in the same commit.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 - Never re-point FR-15, FR-61 or FR-63 without an operator decision.
 - Never touch the Unity or Wasm satellite FRs (their renumbering is Story 39.2, minted only on an operator ruling).
 
@@ -115,7 +107,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were counted, not
   traced) entry.
 - Epic: Epic 39 (new), minted with this story. `epic-39` and `epic-39-retrospective` are minted with it.
@@ -160,7 +152,7 @@ PRD, spine and epics re-stamped; `DW-atlas-39-1` ingested for FR-15, FR-61 and F
 ## Review Triage Log
 
 - **Round 1, 2026-10-25 (independent review of the approved table at `0f92bd6ae9`, before the PRD edit): FAIL on one
-  row.** FR-6's stories include G3, "Dagster sensors" (prd.md:274, :533; epics.md:133, :190; Story 8.3), which ATLAS-CAP-40
+  row.** FR-6's stories include G3, "Dagster sensors" (prd.md:274, :533; tickets.toml:133, :190; Story 8.3), which ATLAS-CAP-40
   realizes; with the table as approved no FR cited ATLAS-CAP-40. Raised to the operator because it changes an approved row;
   ruled "CAP-4, CAP-5, CAP-15" (ATLAS-CAP-15 for Story B5's external-refresh assets). Confirmed: the other 22 changed rows,
   FR-3, FR-8, FR-12, FR-13, and the three deferred rows; no fold-written arrow missed. Evidence corrections applied
@@ -169,7 +161,7 @@ PRD, spine and epics re-stamped; `DW-atlas-39-1` ingested for FR-15, FR-61 and F
   "Every FR in this PRD derives from … CAP-1..CAP-60", and stays inside its paragraph so no new line opens with an FR
   id ahead of the FR headings.
 
-## Criteria from v6 epics.md (Story 39.1)
+## Criteria (Story 39.1)
 
 As the operator reading the atlas PRD to learn which capability a requirement serves,
 I want every `FR-n ← CAP-m` arrow to name the capability the Spec actually carries,
@@ -177,8 +169,7 @@ So that a requirement traces to its contract instead of to a number the fold cou
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-3 (the station fold procedure) • Dream 2026-10-25 (the PRD's FR arrows were counted, not traced) • operator rulings 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md` (23 FR headings, the `### FR-61..FR-68 delivered` heading, the fold-provenance line and a currency-reconciliation section); the spine and epics `updated:` re-stamps; the deferred-work ledger row for FR-15, FR-61 and FR-63
-**Spec:** `planning-artifacts/specs/spec-39-1-every-atlas-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (23 FR headings, the `### FR-61..FR-68 delivered` heading, the fold-provenance line and a currency-reconciliation section); the spine and epics `updated:` re-stamps; the deferred-work ledger row for FR-15, FR-61 and FR-63
 **Given** `f8803da678`, where the fold commit `86d1cdf3ee` numbered FR-1..FR-22 and FR-61..FR-68's arrows by counting
 **When** the story lands
 **Then** each of the 23 headings carries the arrow in the spec-pyforge-atlas memlog's 2026-10-25 re-map table, every cited CAP exists, and FR-15, FR-61 and FR-63 are named as awaiting a source-capability decision

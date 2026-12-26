@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings:
   - oversized
@@ -19,12 +18,12 @@ deferred:
       match on a station's next story reads MRS-DRAINPLAN-001 (ERROR, exit 4).
     evidence: |-
       The intent-contract defines the detector literally ("Parked" or "do not dispatch", case-insensitive, anywhere in
-      the story's epics.md block or its tracked spec), and the implementation follows it. Run over the 1,212 tracked
+      the story's tickets.toml block or its tracked spec), and the implementation follows it. Run over the 1,212 tracked
       spec-N-*.md files it matches 32; five are live backlog stories: marshal 65.2, 66.1 and 73.2 (boundary bullets such
       as "Do not dispatch a follow-up whose row is closed"), herald 28.1 ("parked; inherits the smaller tree") and
       mason 25.2 (a table cell). Steward 44.2, 44.9, 44.10 and 44.11 match on "Do not dispatch outward ... work without
       operator confirmation". Tightening it (a marker-line form, negation and fenced-code handling) changes the
-      contract, which is read-only in a build run and is amended only through the Spec memlog and bmad-spec.
+      contract, which is read-only in a build run and is amended only through the Spec memlog and bmad-agent-po.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py:113
     severity: medium
@@ -60,7 +59,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Nothing in marshal can say what a drain would do before it does it. `dispatch_once`'s first write is `git worktree add`, and neither `marshal factory dispatch` nor `marshal factory drain` has a plan or check flag. Many refusals are decidable before anything launches, yet they fire only after a whole session. `MRS-GATE-010`/`011` (the tracked spec has no `## Verification` → `**Commands:**` section, or declares a command outside the station's `verify_commands`) are evaluated post-session against the primary checkout's tracked spec. `MRS-GATE-003` (a verify command the gate cannot run) and `MRS-DISP-019` (a merge subject that is not marshal-native) also fire late. On 2026-09-27 a hand read of steward's queue found 44.4–44.6 parked only by a "Parked 2026-09-13 … do not dispatch" line in `epics.md`, which no code reads. 44.4's Deps (44.3, 44.12) were `done` and its spec had no `## Verification`, so a steward drain would have dispatched it first and re-dispatched it every cycle, because the drain classes `MRS-GATE-010` transient. The same read found two more things nobody could see without launching: a non-empty `order_overrides` list switches the Story 28.12 Deps sort off even when every key in it is done (`dispatch_fleet.station_backlog`), and in serial mode Deps only order the queue and never gate it (only the parallel wave gates, through `spec_deps.ready_backlog`).
+**Problem:** Nothing in marshal can say what a drain would do before it does it. `dispatch_once`'s first write is `git worktree add`, and neither `marshal factory dispatch` nor `marshal factory drain` has a plan or check flag. Many refusals are decidable before anything launches, yet they fire only after a whole session. `MRS-GATE-010`/`011` (the tracked spec has no `## Verification` → `**Commands:**` section, or declares a command outside the station's `verify_commands`) are evaluated post-session against the primary checkout's tracked spec. `MRS-GATE-003` (a verify command the gate cannot run) and `MRS-DISP-019` (a merge subject that is not marshal-native) also fire late. On 2026-09-27 a hand read of steward's queue found 44.4–44.6 parked only by a "Parked 2026-09-13 … do not dispatch" line in `tickets.toml`, which no code reads. 44.4's Deps (44.3, 44.12) were `done` and its spec had no `## Verification`, so a steward drain would have dispatched it first and re-dispatched it every cycle, because the drain classes `MRS-GATE-010` transient. The same read found two more things nobody could see without launching: a non-empty `order_overrides` list switches the Story 28.12 Deps sort off even when every key in it is done (`dispatch_fleet.station_backlog`), and in serial mode Deps only order the queue and never gate it (only the parallel wave gates, through `spec_deps.ready_backlog`).
 
 **Approach:** add `--plan` to `marshal factory drain`. It takes drain's own `--mode`, `--station`, `--stories`, `--leave-remaining` and `--max-in-flight`, so the queue it reports is the one the same invocation would drain; `--plan` with `--once`, `--campaign`, `--max-cycles` or `--tick-seconds` is a usage error (exit 2). The per-station queue computation inside `execute_fleet_cycle` is extracted into ONE read-only planner that both `execute_fleet_cycle` and the plan call. It covers the tracked-ledger read (`_station_ledger_statuses`), `station_backlog` with the queue file's overrides and Deps (`_read_fleet_queue_config`), `station_finalize_pending_story`, `_station_blocked_map`, `plan_station_queue`, and in parallel mode `ordered_ready_backlog` plus `build_wave_batch`. The plan cannot drift from the drain because they share this code. The plan runs it as a fresh campaign's first cycle would (no campaign blocks) and never calls `_journal_dispatch_wave`, `dispatch_once` or any other writer. For the next story (and for every queued story with `--all-stories`), the plan evaluates each refusal decidable without launching, through the functions the launch path itself uses:
 - scope: `_dispatch_scope_refusal` → `MRS-DISP-041`;
@@ -74,7 +73,7 @@ declared_low_risk: false
 - already landed: the story key is among `promotion.corroborated_merged_story_keys` over `main`'s subjects;
 - Deps readiness, in both modes.
 
-The harness binary and authcheck walk (`build_harness.binary_present`) and the session-precondition probe run only with `--check-env`. The pure predicates live in a new `core/dispatch_prelaunch.py` (AD-4): the spec-binding predicate (which Story 65.2 reuses), the prose-park detector ("Parked" or "do not dispatch", case-insensitive, in the story's `epics.md` block or its tracked spec, with no `skip_policies` entry for that station and story) and the inert-override check (an `order_overrides` list whose keys are all `done` or absent from the station's ledger). Reads stay in `cli/`.
+The harness binary and authcheck walk (`build_harness.binary_present`) and the session-precondition probe run only with `--check-env`. The pure predicates live in a new `core/dispatch_prelaunch.py` (AD-4): the spec-binding predicate (which Story 65.2 reuses), the prose-park detector ("Parked" or "do not dispatch", case-insensitive, in the story's `tickets.toml` block or its tracked spec, with no `skip_policies` entry for that station and story) and the inert-override check (an `order_overrides` list whose keys are all `done` or absent from the station's ledger). Reads stay in `cli/`.
 
 **Findings (new namespace; `MRS-PLAN` is taken by planning-graph retrieval, `CODE_PATTERN` admits one token):**
 
@@ -98,7 +97,7 @@ Type / Effort / Deps: feature / M / —.
 
 ## Acceptance Criteria
 
-- Given a fixture replaying steward's 2026-09-27 state (44.3 and 44.12 `done`; 44.4, 44.5 and 44.6 `backlog`, each with "Parked 2026-09-13 … do **not** dispatch" in its `epics.md` block; 44.4's tracked spec without `## Verification`; `skip_policies: []`; a steward `order_overrides` list whose keys are all `done`) When `marshal factory drain --plan --mode drain_to_zero --station pyforge-steward --format json` runs Then `next_story` is 44.4, there is one `MRS-DRAINPLAN-001` finding naming `MRS-GATE-010` and one naming `prose-park`, there are `MRS-DRAINPLAN-002` findings for the 44.5 and 44.6 parks and one `MRS-DRAINPLAN-003` for the override list, and the exit code is 4
+- Given a fixture replaying steward's 2026-09-27 state (44.3 and 44.12 `done`; 44.4, 44.5 and 44.6 `backlog`, each with "Parked 2026-09-13 … do **not** dispatch" in its `tickets.toml` block; 44.4's tracked spec without `## Verification`; `skip_policies: []`; a steward `order_overrides` list whose keys are all `done`) When `marshal factory drain --plan --mode drain_to_zero --station pyforge-steward --format json` runs Then `next_story` is 44.4, there is one `MRS-DRAINPLAN-001` finding naming `MRS-GATE-010` and one naming `prose-park`, there are `MRS-DRAINPLAN-002` findings for the 44.5 and 44.6 parks and one `MRS-DRAINPLAN-003` for the override list, and the exit code is 4
 - Given the same run When the fakes are inspected Then no file was written, no worktree added, no directory created, no journal line appended and no advisory lock acquired, and `dispatch_once` was never called
 - Given the same fixture with `skip_policies` entries for 44.4, 44.5 and 44.6 When the plan runs Then they appear in `skipped` as declared skips with their reasons, none of them is `next_story`, and no `MRS-DRAINPLAN-001`/`002` names them
 - Given one shared fixture fleet When the plan runs and `execute_fleet_cycle` runs one cycle against a recording fake `dispatch_once` Then the plan's `next_story` per station (serial) and its wave members (with `--max-in-flight 2` and disjoint declared surfaces) equal the stories the cycle handed to `dispatch_once`
@@ -112,7 +111,7 @@ Type / Effort / Deps: feature / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 65.1. The plan composes the functions the drain and the launch path already use; the only new logic is the extracted planner (moved, not rewritten), the pure predicates in `core/dispatch_prelaunch.py`, and the plan's projection and rendering. The plan runs from the repository root and reads only. Physical `_bmad-output/projects/<slug>/` paths.
+**Always:** Implement only the Surface named in `tickets.toml` Story 65.1. The plan composes the functions the drain and the launch path already use; the only new logic is the extracted planner (moved, not rewritten), the pure predicates in `core/dispatch_prelaunch.py`, and the plan's projection and rendering. The plan runs from the repository root and reads only. Physical `_bmad-output/projects/<slug>/` paths.
 
 **Never:**
 - Do not write anything from `--plan`: no worktree, run directory, journal entry, wave journal, campaign journal, lock or supervisor.
@@ -120,7 +119,6 @@ Type / Effort / Deps: feature / M / —.
 - Do not honour a prose park in the drain, or add a second park mechanism; `skip_policies` stays the one.
 - Do not change the post-session gate (`dispatch_verify.py`), its transient classification (`core/dispatch_retry.py`), or `dispatch_once` (Story 65.2 owns the pre-launch refusal).
 - Do not run a harness binary, authcheck or any verify command without `--check-env` (and never run a verify command at all).
-- Do not hand-edit `sprint-status-ledger.yaml`, `SPEC.md` or `fleet-drain-queue.yaml`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -187,7 +185,7 @@ All under `src/shared/packages/pyforge-marshal/` (`src/pyforge/marshal/` abbrevi
   - `[low]` `[reject]` BH9 `already-landed` reads the local `origin/main` without a fetch, per-station re-reads, no campaign blocks/lock — no-campaign-blocks and no lock are the contract's; freshness matches what the drain's own ledger read trusts on a clean main; disclosed under residual risks.
   - `[low]` `[reject]` BH10 test-suite structure (sibling-module imports, `--max-in-flight 1` forced, `RecordingFs` coverage, unused `tmp_path`) — importing fakes from a sibling test module has precedent (`test_dispatch_structure_graph.py`), forcing serial mirrors `_cycle`'s `_CYCLE_POLICY_SERIAL`, and the tree snapshot backs `RecordingFs`; nits.
   - `[low]` `[reject]` BH11 the tracked spec carries session scaffolding (an operator absolute path, "do not commit", "lossy-compressed") — the fix is to edit this build's spec, so rejected as a finding; the two session-only bullets were still removed from the Code Map at finalize as the run's own hygiene.
-  - `[low]` `[reject]` BH12 no Dream Realization-log entry or operator doc — Boundaries: "Implement only the Surface named in epics.md Story 65.1", and that Surface names neither.
+  - `[low]` `[reject]` BH12 no Dream Realization-log entry or operator doc — Boundaries: "Implement only the Surface named in tickets.toml Story 65.1", and that Surface names neither.
   - `[low]` `[reject]` BH13 production `assert`s narrowing optional fields, `data["plan"]` set twice, plain-text stderr on a usage error, `argparse.SUPPRESS` defaults — the module already narrows with `assert` (`assert station is not None`), argparse usage errors are plain stderr with exit 2, and the only `max_cycles`/`tick_seconds` reader uses `getattr`.
 - findings (Edge Case Hunter, 13):
   - `[low]` `[reject]` E1 the plan's ledger read runs `vcs.fetch` when the primary is not a clean `main` — real (a remote-tracking ref refresh, never a working-tree write; an offline failure is swallowed by `_station_ledger_statuses`); the contract mandates reusing that function, so the plan inherits the drain's freshness rule.
@@ -283,7 +281,7 @@ Blocking condition: none
 - `--all-stories` and `--check-env` without `--plan` are a usage error (exit 2), beyond the contract's list of launch-only flags; they are plan modifiers, and a silent no-op would let an operator believe the environment was checked.
 - Leftover worktree WIP (`MRS-DISP-036`) is reported as `MRS-DRAINPLAN-001` because the contract lists it among the would-be codes, although a launch proceeds over it; a re-dispatched story with leftover WIP therefore exits 4.
 
-## Criteria from v6 epics.md (Story 65.1)
+## Criteria (Story 65.1)
 
 As the operator about to start a drain,
 I want to ask it, before it launches anything, which story each station would dispatch next and every refusal it can already see,
@@ -294,12 +292,12 @@ So that a story that can never land, or one parked only in prose, is fixed or sk
 `--all-stories`, `--check-env`; `run_fleet_drain` answers `--plan` before any lock, journal, worktree or supervisor; the per-station
 queue computation extracted from `execute_fleet_cycle` into one read-only planner both call),
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py` (new, pure: the spec-binding predicate, the
-prose-park detector over a story's `epics.md` block and spec text, the inert-override check, the plan's findings),
+prose-park detector over a story's `tickets.toml` block and spec text, the inert-override check, the plan's findings),
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py` and `core/verdict.py` (`MRS-DRAINPLAN-001..005`), tests:
 `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py` (new),
 `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`.
 **Given** a fixture replaying steward's 2026-09-27 state — 44.3 and 44.12 `done`, 44.4–44.6 `backlog` with "Parked 2026-09-13 …
-do not dispatch" in their `epics.md` blocks, 44.4's spec without `## Verification`, `skip_policies: []`, and an `order_overrides`
+do not dispatch" in their `tickets.toml` blocks, 44.4's spec without `## Verification`, `skip_policies: []`, and an `order_overrides`
 list whose keys are all done
 **When** `marshal factory drain --plan --mode drain_to_zero --station pyforge-steward --format json` runs
 **Then** it names 44.4 as the next story with `MRS-DRAINPLAN-001` findings for the `MRS-GATE-010` binding refusal and the
@@ -309,6 +307,6 @@ exits 4, and the fakes record no write, worktree, journal line or lock
 fixture the plan's next story (serial) and wave members (parallel) equal what `execute_fleet_cycle` hands `dispatch_once`; the
 harness binary and authcheck probes run only with `--check-env`; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-220` (FR-220). Restored: `MARSHL-REQ-220` from `archive-v6/epics.md` line 7479 (Story 65.1's `**FR/AD:**` line: `FR-220`).
+The entry covers `MARSHL-REQ-220` (FR-220).

@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M2),
-via `bmad-spec` (HERALD-CAP-60, FR-12.1..FR-12.3; AD-21 amended). The workflow half of M2 is steward's (`pyforge-steward:STEWRD-CAP-168`,
+via `bmad-agent-po` (HERALD-CAP-60, FR-12.1..FR-12.3; AD-21 amended). The workflow half of M2 is steward's (`pyforge-steward:STEWRD-CAP-168`,
 Epic 102: `pages.yml` in upstream shape, the no-op skip, the six-hourly schedule, the artifact download, the release
 zip) and the producer is atlas's (`pyforge-atlas:ATLAS-CAP-62`, Story 30.1); this epic is what herald renders from what they
 hand it. **HARD boundaries:**
@@ -29,7 +29,7 @@ hand it. **HARD boundaries:**
 
 ## Outcome
 
-Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M2), via `bmad-spec` (HERALD-CAP-60, FR-12.1..FR-12.3; AD-21 amended).
+Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M2), via `bmad-agent-po` (HERALD-CAP-60, FR-12.1..FR-12.3; AD-21 amended).
 
 ## Requirements
 
@@ -50,4 +50,3 @@ Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (
 
 ## Notes
 
-- Converted from v6 `## Epic 42` (ledger key `epic-42`: done).

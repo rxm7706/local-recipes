@@ -104,7 +104,7 @@ Checked specifically for: exception handling (none needed — `partition()` has 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 As an **operator triaging a target**,
 I want every Finding gathered for that target sorted into `actionable`/`blocked`/`accepted-risk`,
@@ -118,6 +118,6 @@ So that a finding with no available fix is visibly tracked instead of either sil
 
 **Given** `pyforge.doctor.prescribe`, **When** it runs, **Then** it is a pure function over an already-gathered `list[Finding]` (AD-4) — it makes zero subprocess or MCP calls; a meta-test asserts no `subprocess`/MCP-client import exists in `doctor.prescribe`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-6` (FR-6). Restored `DOCTOR-REQ-6` on `archive-v6/epics.md` line 325: Story 3.1's heading names `FR-6`.
+The entry covers `DOCTOR-REQ-6` (FR-6).

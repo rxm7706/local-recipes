@@ -8,8 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '422491ee186400fc3ad1202343eedf0bd8d4fef8'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/stack.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-in-effect/tickets/story-cap-1-2-4-5-in-effect-held-runs-publisher-identi-plan.md
   - src/platform/tests/test_front_door_queries_supervisor.py
   - src/platform/tests/test_chart_invariants.py
@@ -113,9 +111,6 @@ attended CRC exercise itself is explicitly out of scope — see Non-Goals.
   (verified live against a running CRC 4.22.7 cluster 2026-09-12 — see this spec's own `warnings`).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md` —
   **APPEND** the incoming `src/platform/**` surface claim before this story's platform edits land.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/.memlog.md` —
-  **APPEND** a plain landing note on completion (mechanism tier only; the attended exercise stays
-  open — do not word this as MARSHL-CAP-226 being closed).
 
 ## Tasks & Acceptance
 
@@ -167,7 +162,7 @@ Stories 33.4/33.12/49.8):
   operator, after this story and Story 33.14 both land.
 - Story 33.14's MARSHL-CAP-228 deployed-profile login work — unrelated capability, separate story.
 - The `overlays/ocp/chart/` Route chart — untouched.
-- Rewriting CAP-3's or CAP-17's `verified:` line in any SPEC.md — that rides the actual attended
+- Rewriting CAP-3's or CAP-17's `verified:` line in any initiative ticket — that rides the actual attended
   exercise's own memlog entry, not this story's mechanism-tier landing.
 
 ## Spec Change Log
@@ -212,7 +207,7 @@ Status: done
 
 **Residual risks:** Attended CRC exercise and CAP-3/CAP-17 `verified:` rewrites remain explicitly out of scope per Non-Goals.
 
-## Criteria from v6 epics.md (Story 33.13)
+## Criteria (Story 33.13)
 
 **Type:** feature • **Effort:** M • **Deps:** S-33.4, S-33.12 • **FR/AD:** spec-run-state-one-publisher CAP-3 (mechanism tier only) • cross-station: touches `src/platform/**`, steward's surface — incoming claim recorded on `spec-pyforge-unifying-strategy`'s memlog before this lands
 **Surface:** `src/platform/tests/test_front_door_queries_supervisor.py` (new publish→exit→timing-survives case), `src/platform/tests/test_chart_invariants.py` (new no-`hostPath` invariant across every chart template), a new socket-guard test on the `/runs/` render path (pattern: `test_openfeature_file_flags.py:242-254`), `src/platform/deploy/overlays/ocp/core-overrides.yaml` (the DNS-egress selector fix for real OpenShift DNS)
@@ -221,6 +216,6 @@ Status: done
 **Then** `pixi run -e local-recipes platform-ci-local -- --test` gates all three mechanism-tier proofs alongside the existing suite, and MARSHL-CAP-226's own `verified:` line can name this tier as exercised (`spec-run-state-one-publisher/.memlog.md`, not this story's own diff, records that update)
 **And** the attended CRC exercise itself — deploying with the corrected NetworkPolicy set active, driving a real bmad-loop run through the credential flow, verifying egress-blocked + zero-`hostPath` + timing-survives-teardown on a live cluster, and writing `spec-run-state-one-publisher/verification-<date>.md` in Story 12.7's shape — is explicitly NOT this story's job; it is attended, documentary, and done separately once this story and Story 33.14 both land
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-226`. Restored: `MARSHL-CAP-226` from `archive-v6/epics.md` line 5312 (Story 33.13's `**FR/AD:**` line: `spec-run-state-one-publisher CAP-3`).
+The entry covers `MARSHL-CAP-226`.

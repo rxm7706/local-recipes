@@ -78,10 +78,8 @@ this story regardless of the decision recorded.
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   -- `campaign.re_scope_gate` (`reached`, `note`) populated; slice-2's `next_action` updated if
   the decision changes what unblocks it.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
   -- read-only source for remaining-slice sizes (Slice 2/3/4/5 canonical-script/wrapper/MCP-tool
   counts) and the known slice-2/slice-3 cross-slice ordering risk.
 - `.github/workflows/` -- read-only, checked for whether any CI workflow already runs the
@@ -220,7 +218,7 @@ None -- initial draft.
 
 ## Design Notes
 
-SPEC.md's own Open Questions §3 states explicitly: "Stopping after a clean first slice is an
+the initiative ticket's own Open Questions §3 states explicitly: "Stopping after a clean first slice is an
 allowed outcome of the gate, not a failure of the Spec." This story's decision is not a verdict
 on whether the pilot succeeded (it did, per Story 6.3's honest MASON-CAP-15 completion) -- it is a
 forward-looking judgment about whether to keep investing in slices that are, per `slice-map.md`,
@@ -247,7 +245,6 @@ CFE test suite/equivalence harness (advisory-only `detectors.yml`), the confirme
 (slice 2 ~7.3x, slice 3 ~12.3x slice 1's size; slice 4 smaller; slice 5 not independent).
 
 **Files changed:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   -- only file touched: `campaign.re_scope_gate.reached`/`decision`/`note` populated;
   slice-2's and slice-1's `next_action` and `campaign.next_story` updated to stay consistent
   with the new state
@@ -280,7 +277,7 @@ subagent):**
   Reconciliation exclusion
 - `.github/workflows/*.yml` grepped for `pytest`: only `platform-ci.yml`'s unrelated Django
   suite; `detectors.yml` line 135 confirmed literal `exit 0`
-- SPEC.md's Open Question 1 quote verified verbatim
+- the initiative ticket's Open Question 1 quote verified verbatim
 - `campaign-validate-state.py` run directly against this file: confirmed it targets an
   unrelated generic schema, not a regression this story caused
 - `python3 -c "import yaml; ..."` -- valid YAML, `reached: True`, `decision: "adjust"`,
@@ -299,7 +296,7 @@ real workflow; running the real tool later (pre-condition (b)) could in principl
 something the substitute missed. Two of the four pre-conditions ((a) CI enforcement, (d) the
 operator's station-ownership decision) require action beyond this story's own scope to close.
 
-## Criteria from v6 epics.md (Story 6.4)
+## Criteria (Story 6.4)
 
 **Given** the completed pilot **Then** a dated re-scope note in campaign state records the
 measured cost — including the dual-maintenance burden parallel-run adds — and the

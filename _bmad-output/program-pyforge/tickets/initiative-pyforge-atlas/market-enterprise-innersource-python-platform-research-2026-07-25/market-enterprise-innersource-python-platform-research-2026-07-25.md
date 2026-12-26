@@ -67,8 +67,8 @@ This research answers three questions:
   biases coverage toward projects already known by name and means **no claim is made about
   completeness of the competitive set** — e.g. a newer IDP or Python monorepo tool launched in
   2026 could exist and be absent here. Recorded as **OQ-M1**.
-- **The `cf_atlas` intelligence database was unavailable** in this worktree
-  (`.claude/data/conda-forge-expert/cf_atlas.db` absent — it is gitignored runtime state).
+- **The `conda_forge_atlas` intelligence database was unavailable** in this worktree
+  (`.claude/data/conda-forge-expert/conda_forge_atlas.db` absent — it is gitignored runtime state).
   Conda-forge availability facts were therefore sourced from `api.anaconda.org` per package
   rather than from a bulk atlas query, so per-package conda-forge coverage of the Constitution's
   full mandated stack is **spot-checked, not exhaustive**. Recorded as **OQ-M2**.
@@ -413,7 +413,7 @@ through **3.14 inclusive**. The stated blocker for Python 3.14 in the full-stack
 The `<3.14` ceiling on the `monorepo-full-stack` environment is therefore stale and should be
 re-tested rather than inherited. The *conda-forge-build* half of the note (whether conda-forge's
 dagster is built for 3.14) could not be verified in this run — the anaconda.org API response for
-dagster exceeded the fetch size limit, and cf_atlas was unavailable (§ Limitations). Recorded as
+dagster exceeded the fetch size limit, and conda_forge_atlas was unavailable (§ Limitations). Recorded as
 **OQ-M9**: re-verify conda-forge dagster's Python build matrix before setting the ceiling.
 
 > Source: [pypi.org/pypi/dagster/json](https://pypi.org/pypi/dagster/json)
@@ -545,7 +545,7 @@ Three transferable lessons, each of which contradicts something in the intake se
 | ID | Question | Why it matters | Owner |
 |---|---|---|---|
 | **OQ-M1** | Is the comparable set complete? WebSearch was unavailable; only named sources were fetched | A missed direct competitor changes positioning | Re-run discovery search when budget allows |
-| **OQ-M2** | Does **every** component of the Constitution's mandated stack exist on conda-forge, on every target platform? | Pixi-first + air-gap is void wherever it doesn't | Bulk `cf_atlas` query once the DB is available |
+| **OQ-M2** | Does **every** component of the Constitution's mandated stack exist on conda-forge, on every target platform? | Pixi-first + air-gap is void wherever it doesn't | Bulk `conda_forge_atlas` query once the DB is available |
 | **OQ-M3** | Should Unity's role matrix be expressed as a **spec-kit bundle** rather than a bespoke construct? | Avoids reinventing an upstream mechanism | Architecture |
 | **OQ-M4** | **Where is the boundary between spec-kit governance and BMAD planning?** Both are active in this repo | Highest-priority ambiguity; two governance systems can contradict | PRD (must resolve) |
 | **OQ-M5** | What is Unity's **Trusted-Committer-equivalent** role? Who approves a cross-team contribution? | The social half of innersource is essentially unspecified in the Constitution | PRD (must add) |

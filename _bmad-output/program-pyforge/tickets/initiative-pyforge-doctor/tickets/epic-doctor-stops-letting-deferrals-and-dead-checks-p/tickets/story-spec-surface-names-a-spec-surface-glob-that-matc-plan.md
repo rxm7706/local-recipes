@@ -80,7 +80,7 @@ Type / Effort / Deps: feature / S / S-38.1.
 **Never:**
 - Do not change any Spec's `surface:` list here.
 - Do not change the existing drift, coverage or `stale-allowlist` findings.
-- Do not hand-edit any `SPEC.md`.
+- Do not hand-edit any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -94,7 +94,7 @@ Type / Effort / Deps: feature / S / S-38.1.
 
 ## Code Map
 
-- `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` -- `_collect_surfaces` (l.2096) fills `specs[name]` with `globs` and a parallel compiled `res`; a Spec whose SPEC.md fails to parse never enters `specs`, so it is never judged. `_check_spec_surface` (l.2191) returns `(findings, presumed)`; `gather_spec_surface` emits `presumed` as WARN rows and still emits the OK verdict when `findings` is empty. `_glob_to_re` (l.1663) is the one governing matcher: no brace expansion, a trailing `/` matches no file.
+- `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` -- `_collect_surfaces` (l.2096) fills `specs[name]` with `globs` and a parallel compiled `res`; a Spec whose initiative ticket fails to parse never enters `specs`, so it is never judged. `_check_spec_surface` (l.2191) returns `(findings, presumed)`; `gather_spec_surface` emits `presumed` as WARN rows and still emits the OK verdict when `findings` is empty. `_glob_to_re` (l.1663) is the one governing matcher: no brace expansion, a trailing `/` matches no file.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py` -- real tmp-git-repo fixtures (`_write_spec`, `_write_allowlist`, `_add_commit`); `test_stale_allowlist_entry_reports_fail` (l.169) is the sibling to mirror.
 - `pixi.toml` l.1357 -- `spec-surface-check` runs `python -m pyforge.doctor.sources spec-surface`, so AC 4 exercises this code. `scripts/spec_surface_check.py` is the mutation-only baseline script: out of scope.
 
@@ -102,7 +102,7 @@ Type / Effort / Deps: feature / S / S-38.1.
 
 **Execution:**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` -- add `_stale_surface_findings(specs, files)`: per readable Spec, each distinct glob whose compiled regex matches no tracked file is one `stale-surface` item naming Spec and glob; call it from `_check_spec_surface` and append to `presumed` -- non-gating WARN, the OK verdict and every existing finding stay unchanged.
-- `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py` -- one test per matrix row and AC row (live and dead glob; trailing-slash and brace globs; unreadable SPEC.md; OK verdict kept); confirm they fail with the call removed.
+- `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py` -- one test per matrix row and AC row (live and dead glob; trailing-slash and brace globs; unreadable the initiative ticket; OK verdict kept); confirm they fail with the call removed.
 
 **Acceptance Criteria:**
 - Given the `## Acceptance Criteria` in the contract above, when the station suite and `spec-surface-check` run, then each holds and `spec-surface-check` exits 0 (read from `$?`, never a pipe).
@@ -143,12 +143,12 @@ Minted 2026-10-01 by operator ruling: the deferral burn-down's "stop the inflow"
 - verdicts: 20 findings — high 0, medium 0, low 13, false 7, maybe-false 0
 - findings:
   - `[low]` `[reject]` Blind Hunter: the dead glob is only in the message, `evidence` carries just the Spec name — no consumer of `stale-surface` keys on `evidence` (the doctor package has no dedup, and the live JSON run gave 25 distinct rows); the message names Spec and glob as AC 1 asks, and every other path-only kind here (`drift-blind`, `spec-surface-unevaluable`) does the same; a new evidence key changes an externally consumed, frozen report shape, more than a direct correction.
-  - `[low]` `[patch]` Blind Hunter: the message said "remove or fix it in the Spec's surface: list" (invites hand-editing SPEC.md, AGENTS.md § Policy) and did not explain the shapes the live run produced — patched: the one static detail string in `_stale_surface_findings` now says a trailing '/' and a '{a,b}' brace are not expanded (write `dir/**`, one glob per name) and that the owning Spec is re-derived with bmad-spec, never hand-edited; no new branch or key.
+  - `[low]` `[patch]` Blind Hunter: the message said "remove or fix it in the Spec's surface: list" (invites hand-editing the initiative ticket, AGENTS.md § Policy) and did not explain the shapes the live run produced — patched: the one static detail string in `_stale_surface_findings` now says a trailing '/' and a '{a,b}' brace are not expanded (write `dir/**`, one glob per name) and that the owning Spec is re-derived with bmad-agent-po, never hand-edited; no new branch or key.
   - `[low]` `[reject]` Blind Hunter: nothing stops the inflow and nothing tracks the 25 — the intent fixes the finding at WARN ("The finding is a WARN") and hands the 25 to the owning Specs; a FAIL promotion or acknowledgement path is new surface the intent excludes; Task 3 asked for the count in this log, and the listing is reproducible with the command.
   - `[false]` `[reject]` Blind Hunter: `surface-drift-exclude` entries are not judged — a dead exclude names a path that is not a governed file, so it cannot hide drift (`chain.py:1902` skips only governed files that exist); a renamed file shows as loud `drift`, not silence; the intent covers `surface:` globs only.
   - `[low]` `[reject]` Blind Hunter: a Spec with an empty `surface:` yields no row — measured 2026-10-01: 149 of 171 Specs have no surface globs (the shape `test_spec_governing_no_files_is_not_drift_blind` pins), so a row each would be 149 WARNs; there is no glob to judge, which is the intent's unit.
   - `[low]` `[patch]` Blind Hunter: AC 4's "lists the dead globs" half had no durable assertion — patched: `test_dead_glob_keeps_the_ok_verdict_and_the_exit_code` takes `capsys` and asserts the CLI listing contains `stale-surface` and `retired/**`; the exit-code assertion stays.
-  - `[false]` `[reject]` Blind Hunter: the unreadable-surface test covers only the non-UTF-8 branch — `_stale_surface_findings` iterates `specs`, which `_collect_surfaces` never fills for an unreadable SPEC.md or an unlistable directory (`chain.py:2137-2180`), so both branches are excluded by construction; `test_unreadable_spec_directory_names_what_went_dark` already pins the listing branch.
+  - `[false]` `[reject]` Blind Hunter: the unreadable-surface test covers only the non-UTF-8 branch — `_stale_surface_findings` iterates `specs`, which `_collect_surfaces` never fills for an unreadable the initiative ticket or an unlistable directory (`chain.py:2137-2180`), so both branches are excluded by construction; `test_unreadable_spec_directory_names_what_went_dark` already pins the listing branch.
   - `[low]` `[reject]` Blind Hunter: Code Map line numbers went stale after the change — the fix edits this build's spec; cosmetic.
   - `[low]` `[reject]` Blind Hunter: `warnings: [oversized]` is unexplained — the fix edits this build's spec; the template defines the flag with no explanation field and the spec is about 6.6 kB, over the 1600-token line.
   - `[low]` `[defer]` Edge Case Hunter: a tracked non-ASCII path arrives quoted from `git ls-files`, so a glob naming it is reported dead — reproduced in a scratch repo (`"docs/caf\303\251.md"`); the cause is the existing `_tracked_files` (`chain.py:1822`), the same string governs `ungoverned` and drift matching today, one non-ASCII path is tracked and no live row names one; the fix changes existing coverage and drift reading, which the Never list forbids here — deferred in frontmatter.
@@ -167,7 +167,7 @@ Minted 2026-10-01 by operator ruling: the deferral burn-down's "stop the inflow"
 
 Status: done
 
-**Summary.** `spec-surface` now reports each `surface:` glob of a readable Spec that matches no tracked file as one non-gating `stale-surface` WARN naming the Spec and the glob. The new rows ride `presumed`, so the OK verdict, the exit code and every drift, coverage and `stale-allowlist` finding are unchanged. A glob is judged by `_glob_to_re`, the matcher governance itself uses, so trailing-slash and brace globs report dead. A Spec whose SPEC.md could not be read is never in `specs` and is not judged. `pixi run -e pyforge-guild spec-surface-check` lists 25 `stale-surface` rows across 7 Specs and exits 0.
+**Summary.** `spec-surface` now reports each `surface:` glob of a readable Spec that matches no tracked file as one non-gating `stale-surface` WARN naming the Spec and the glob. The new rows ride `presumed`, so the OK verdict, the exit code and every drift, coverage and `stale-allowlist` finding are unchanged. A glob is judged by `_glob_to_re`, the matcher governance itself uses, so trailing-slash and brace globs report dead. A Spec whose initiative ticket could not be read is never in `specs` and is not judged. `pixi run -e pyforge-guild spec-surface-check` lists 25 `stale-surface` rows across 7 Specs and exits 0.
 
 **Files changed.**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` — `_stale_surface_findings` plus its one call in `_check_spec_surface`; docstring note on `gather_spec_surface`.
@@ -188,7 +188,7 @@ Status: done
 
 **Residual risks.** The deferred non-ASCII quoting (low). `pr-preflight` was not run in this session. `spec-pyforge-marshal` also lists `chain.py` and the test file in its surface; its memlog was not touched, as in Story 38.1, and the doctor memlog names both paths. The 25 dead globs stay for the owning Specs.
 
-## Criteria from v6 epics.md (Story 38.2)
+## Criteria (Story 38.2)
 
 As the operator relying on `spec-surface` to say what each Spec governs,
 I want a `surface:` glob that matches no tracked file reported, as a stale allowlist entry already is,
@@ -206,6 +206,6 @@ a glob in a Spec whose surface could not be read is not reported (the existing u
 `pixi run -e pyforge-guild spec-surface-check` lists the dead globs and exits 0; `pixi run --frozen -e pyforge-doctor
 pyforge-doctor-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-88` and `DOCTOR-REQ-21` (FR-21). Restored `DOCTOR-CAP-88` on `archive-v6/epics.md` line 2957: Story 38.2's `FR/AD` line names `CAP-88`; `DOCTOR-REQ-21` on `archive-v6/epics.md` line 2957: Story 38.2's `FR/AD` line names `FR-21`.
+The entry covers `DOCTOR-CAP-88` and `DOCTOR-REQ-21` (FR-21).

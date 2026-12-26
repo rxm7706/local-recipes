@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_retry.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py
@@ -21,7 +20,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** `core/dispatch_retry.py` classifies a dispatch verification refusal (`MRS-GATE-001`..`006`, `010`, `011`, `015`) as `TRANSIENT`, so a campaign's next cycle re-dispatches the story as a fresh bmad-build-auto session, and after `max_dev_attempts` failed attempts `resolve_dispatch_model_with_retry_escalation` (Story 33.6) floor-raises the dev model to the review tier. A finished session's work is thrown away and redone on a refusal that is usually mechanical. On 2026-10-03 the Epic 83 campaign re-ran 83.2 three times as full sessions (24.7 + 10.3 + 13.4 min, the third floor-raised to opus by Story 33.6), each refused at verification on the same unformatted line; every other Cursor story refused at verification (83.3, 83.6, 66.2, 84.1) was fixed by hand and re-dispatched for land-only, each fix costing about four more full-suite runs.
+**Problem:** `core/dispatch_retry.py` classifies a dispatch verification refusal (`MRS-GATE-001`..`006`, `010`, `011`, `015`) as `TRANSIENT`, so a campaign's next cycle re-dispatches the story as a fresh bmad-agent-dev session, and after `max_dev_attempts` failed attempts `resolve_dispatch_model_with_retry_escalation` (Story 33.6) floor-raises the dev model to the review tier. A finished session's work is thrown away and redone on a refusal that is usually mechanical. On 2026-10-03 the Epic 83 campaign re-ran 83.2 three times as full sessions (24.7 + 10.3 + 13.4 min, the third floor-raised to opus by Story 33.6), each refused at verification on the same unformatted line; every other Cursor story refused at verification (83.3, 83.6, 66.2, 84.1) was fixed by hand and re-dispatched for land-only, each fix costing about four more full-suite runs.
 
 **Approach:** A refusal at dispatch verification after a session finished its work is not retried by launching a new session. The story is parked for the operator with a finding naming the failed command, unless its branch head has moved since the refused verification (someone fixed it), in which case the campaign takes the land-only path (re-verify the existing branch, no session). Verification refusals no longer count toward Story 33.6's floor-raise; that escalation stays for failed sessions (a crash, a halt, a blocked run, a harness failure). When Story 85.1's flag is on, its single fix turn runs before the park.
 
@@ -106,7 +105,7 @@ Review: 0 patch-worthy findings on pass 2; followup_review_recommended false.
 
 Verification: `pyforge-marshal-test` pass (10917 tests); `pyforge-deps-test` pass; `lint-types` pass; `python scripts/spec_surface_reconcile.py` exit 0 after memlog reconcile on `spec-pyforge-marshal` and co-governor `spec-pyforge-core`.
 
-## Criteria from v6 epics.md (Story 83.10)
+## Criteria (Story 83.10)
 
 As the operator paying for every session minute,
 I want a story refused at dispatch verification to be parked (or landed once its branch is fixed), not relaunched,

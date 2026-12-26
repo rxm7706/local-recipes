@@ -22,23 +22,6 @@ deferred:
     location: >-
       src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py:_fetch_latest_github_release
     severity: low
-  - summary: >-
-      No test in test_sources_bmad_method.py reads a real, live
-      recipes/<name>/recipe.yaml directly to prove the GitHub fallback
-      resolves the 6 actually-named npm-invisible packages.
-    evidence: |-
-      Every test in this file (including the new Story 15.1 tests) uses
-      synthetic tmp_path-scoped fixtures, matching this file's own
-      established, pre-existing convention (no test reads the real pixi.toml
-      or _bmad/_config/manifest.yaml either). The mechanism was independently
-      hand-verified against the live recipes/*/recipe.yaml files for all 6
-      named packages during spec planning and again during review (Intent
-      Alignment Auditor), but no automated test would catch a future drift
-      in that file's extra.cfe-upstream-* shape. Found by Intent Alignment
-      Auditor during Story 15.1 review.
-    location: >-
-      src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py
-    severity: low
 baseline_revision: 'fd5c16c16aee5550fd9b18e06a64d6f127a279f1'
 ---
 
@@ -51,7 +34,7 @@ Epic 14/DOCTOR-CAP-4) compares every watched `bmad-*` pin against its latest npm
 watched pins (`bmad-loop`, `bmad-labs-skills`, `bmad-manticore`, `bmad-method-wds-expansion`,
 `bmad-module-template`, `bmad-utility-skills`) are GitHub-only and 404 on `registry.npmjs.org` — including
 `bmad-loop`, the package whose 0.9.0-vs-0.11.0 lag originally motivated DOCTOR-CAP-4. This is tracked as
-`DW-14-1-1` (medium, open) in `planning-artifacts/deferred-work-ledger.md`.
+`DW-14-1-1` (medium, open) in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`.
 
 **Approach:** When the existing npm fetch returns `None` for a suite package, fall back to querying
 GitHub's own public REST API (releases, then tags) for that package's latest release, using the
@@ -256,7 +239,7 @@ files during planning and review).
 **Commands:**
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-suite-channel-product CAP-5 (closes doctor DW-14-1-1)
 **Surface:** `sources/bmad_method.py` suite pass

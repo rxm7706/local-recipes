@@ -311,7 +311,7 @@ low patches are comment/test-hardening tier.)
   (`urlopen` timeouts are per-socket-operation idle timeouts) — documented in-code; the
   fleet-picture 15s subprocess bound retains positive margin.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Given** the `bmad-*` pins present in `pixi.toml` (the watched set is DERIVED from those
 pins — a hardcoded list omits exactly the newest tool) and the versions actually installed

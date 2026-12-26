@@ -17,7 +17,7 @@ projectName: 'pyforge-marshal'
 
 This document bridges TEA's test design outputs with BMAD's epic/story decomposition workflow
 (`create-epics-and-stories`). pyforge-marshal's epics/stories already exist (37 epics / 208
-stories in `epics.md`), so this handoff is used retroactively here — to recommend which *existing*
+stories in `tickets.toml`), so this handoff is used retroactively here — to recommend which *existing*
 epics should carry the new risk-driven test items, rather than to seed brand-new epics.
 
 ## TEA Artifacts Inventory
@@ -66,7 +66,7 @@ Recommended per-epic gates based on this risk assessment:
   candidates for acceptance criteria on whichever story in Epic 31 formalizes the verdict/
   supervisor properties TEA-equivalence depends on.
 - P0-003 (kill-mid-run durability) maps naturally to Epic 3 ("Supervised unattended runs") /
-  Epic 20, both of which already own the durability narrative in `epics.md`.
+  Epic 20, both of which already own the durability narrative in `tickets.toml`.
 - P0-004 (landing-grammar regression) maps to Epic 4/Epic 20 as above.
 
 ### Data-TestId Requirements
@@ -85,7 +85,7 @@ Not applicable — no UI surface (`detected_stack = backend`).
 | R-3 | SEC | 1×3=3 | Epic 18 (The governed tool surface) — redaction is a boundary property | Unit/meta |
 | R-4 | OPS | 2×2=4 | Epic 3 (supervisor independence) | Unit |
 | R-7 | OPS | 1×3=3 | Epic 1 / policy composition surface (no single epic owns policy alone — see FR-49..FR-54, § 7.7) | Unit |
-| R-9 | DATA | 1×3=3 | Part II — `marshal seed` (no dedicated epic number in `epics.md`; tracked under the PRD's § 15 satellite) | Integration |
+| R-9 | DATA | 1×3=3 | Part II — `marshal seed` (no dedicated epic number in `tickets.toml`; tracked under the PRD's § 15 satellite) | Integration |
 | R-10 | SEC | 1×3=3 | Epic 8 (Managed-Region Engine) | Unit/meta |
 | R-11 | TECH | 1×2=2 | Part II — `marshal seed` (accepted/monitor) | Unit |
 | R-12 | OPS | 1×2=2 | Part II — `marshal seed` (accepted/monitor) | Unit |

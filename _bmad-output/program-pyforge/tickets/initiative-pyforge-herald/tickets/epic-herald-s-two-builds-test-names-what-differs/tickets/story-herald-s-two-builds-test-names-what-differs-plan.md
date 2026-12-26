@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py'
   - 'src/shared/packages/pyforge-herald/tests/unit/test_pages_astro_differences_report.py'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -89,7 +88,7 @@ Ledger key: `62-1-herald-s-two-builds-test-names-what-differs`.
 - **AC2:** 1 passed.
 - **Cause:** not found. It did not recur in 23 local builds. The next failure will show the difference.
 
-## Criteria from v6 epics.md (Story 62.1)
+## Criteria (Story 62.1)
 
 As the operator reading a red herald shard,
 I want the two-builds test's failure to show how each differing file differs,
@@ -97,8 +96,7 @@ So that a one-off difference can be traced from the log that recorded it.
 
 **Type:** chore • **Effort:** S • **Deps:** herald 61.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py`, `src/shared/packages/pyforge-herald/tests/unit/test_pages_astro_differences_report.py` (new), `planning-artifacts/test-architecture.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-62-1-herald-s-two-builds-test-names-what-differs.md`
+**Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py`, `src/shared/packages/pyforge-herald/tests/unit/test_pages_astro_differences_report.py` (new), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md` (regenerated)
 **Given** the two-builds test failed once on CI (PR #2431, job 140707620970) naming only `pagefind/pagefind-entry.json`, passed on re-run, and did not recur in 23 local builds
 **When** `pages_astro.differences_report` names every differing path and shows a unified diff of the first few (a binary file's size and sha256), and the test's assertion carries it as its message
 **Then** a failure shows how each differing file differs, and the assertion holds exactly what it held

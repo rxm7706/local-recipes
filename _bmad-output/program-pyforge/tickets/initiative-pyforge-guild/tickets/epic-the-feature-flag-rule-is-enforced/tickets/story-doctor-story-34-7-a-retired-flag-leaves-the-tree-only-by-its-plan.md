@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-a-retired-flag-leaves-the-tree-only-by-its-owner-plan.md` (its status reads `done`).
 - The work that enforces the rule: `scripts/flag_gate_check.py` counts a retirement only from the key's owner and reds a reader left behind when a flag leaves the tree.
 
-## Covers (v7 ids)
+## Covers
 
 - FTFLAG-CAP-2: A check in `scripts/` shall red each flag-rule violation: no block or exemption, an unlisted exemption, a stray or unread key, a stale flag.
 

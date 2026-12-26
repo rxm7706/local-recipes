@@ -78,7 +78,7 @@ Type / Effort / Deps: feature / S / S-74.1.
 **Never:**
 - Do not render an object-store Deployment, StatefulSet or sidecar, in any overlay.
 - Do not open egress for any workload other than web and worker, or to anything but the configured endpoint.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -150,7 +150,7 @@ Deps: S-74.1 (the settings the chart feeds).
 - The operator ruling of 2026-10-03 (Spec Change Log) asked for the `s3:ListBucket` prerequisite in the chart values
   docs and in this story's acceptance criteria. The values docs had it; the acceptance criteria now do too, and
   `test_object_storage_values_name_the_credential_permissions` guards the values text. A stale `values.yaml` comment
-  ("no feature calls it yet") now names Story 74.1's store and this story's `objectStorage` block. epics.md marks Story
+  ("no feature calls it yet") now names Story 74.1's store and this story's `objectStorage` block. tickets.toml marks Story
   74.1 `done`, matching the ledger.
 - Re-run, each verdict read from its exit code: `flag-gate-check` 0, core `test_flags.py` (161 passed),
   `platform-ci-local -- --test` PASS with `helm` on PATH.
@@ -181,7 +181,7 @@ Verification:
 
 Residual risks: operators must set `networkPolicy.objectStorage.cidrs` when enabling object storage with default-deny policies; per-env flag overlay (Epic 76) still pending for production ON.
 
-## Criteria from v6 epics.md (Story 74.2)
+## Criteria (Story 74.2)
 
 As the operator deploying the platform into an environment,
 I want the Helm chart to carry that environment's bucket and prefix and to open egress only to the consumed endpoint,

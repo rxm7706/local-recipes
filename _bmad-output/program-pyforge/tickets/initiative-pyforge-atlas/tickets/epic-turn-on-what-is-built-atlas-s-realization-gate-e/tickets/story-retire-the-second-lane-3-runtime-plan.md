@@ -17,7 +17,7 @@ baseline_revision: 'e866da4ed6f94facde6ceb37975113d6eed142fa'
 ## Intent
 
 **Problem:** The legacy Panel/Bokeh `views/` package is a second Lane-3 runtime that reads
-SQLite `cf_atlas.db` via dynamic CLI imports, has zero production importers, and evades the F1
+SQLite `conda_forge_atlas.db` via dynamic CLI imports, has zero production importers, and evades the F1
 DuckDB-singularity gate — while the live Vizro/BSL dashboard (34 pages) is the sole operator
 surface.
 
@@ -73,12 +73,10 @@ supersession (`spec-atlas-query-dashboards` → `shipped`; close DW-14-2-1 / DW-
 - `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py:180` --
   28 → 34.
 - `src/shared/packages/pyforge-atlas/AGENTS.md:83` -- remove `views/` from module layout list.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-query-dashboards/SPEC.md:3-5`
-  -- status → `shipped`.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md:1857-1892` --
   close DW-14-2-1, DW-14-3-2.
 - Planning docs with dotted import-path grep hits -- reword to path-based or past-tense references
-  (`spec-14-1`, `spec-14-2`, `epics.md:2037`, steward research batch, marshal coverage baseline).
+  (`spec-14-1`, `spec-14-2`, `tickets.toml:2037`, steward research batch, marshal coverage baseline).
 
 ## Tasks & Acceptance
 
@@ -92,7 +90,7 @@ supersession (`spec-atlas-query-dashboards` → `shipped`; close DW-14-2-1 / DW-
 - `spec-atlas-query-dashboards/SPEC.md` + `.memlog.md` -- shipped + dated entry -- supersession recorded.
 - `deferred-work-ledger.md` -- close DW-14-2-1, DW-14-3-2 -- moot with module deletion.
 - Grep-scrub planning docs -- zero dotted import-path hits -- AC grep gate.
-- Tier-3 `sprint-status.yaml` + `sprint-ledger-sync` -- ledger `done` -- status promotion.
+- Tier-3 `tickets.toml` + `sprint-ledger-sync` -- ledger `done` -- status promotion.
 
 **Acceptance Criteria:**
 - Given `views/` deleted and deps dropped, when `grep -rn "atlas\.views"` runs across the repo,
@@ -138,11 +136,11 @@ to `shipped`, closed DW-14-2-1 and DW-14-3-2, and promoted ledger key `25-1-…`
 **Residual risks:** PR will need `maintenance` label (changes outside `recipes/`). Tier-3 feed
 updated on primary checkout; worktree ledger synced manually to match promote output.
 
-## Criteria from v6 epics.md (Story 24.1)
+## Criteria (Story 24.1)
 
 **Type:** code • **Effort:** S • **Deps:** — • **FR/AD:** `spec-atlas-query-dashboards` CAP-1..CAP-4 (superseded) • decision batch § 2.3 C1 / row atlas-B1
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/views/` (delete), `src/shared/packages/pyforge-atlas/tests/unit/views/` (delete), `src/shared/packages/pyforge-atlas/tests/unit/catalog/test_no_inline_io.py` (the Story 14.3 ASGI-containment test and its positive control both name `views/asgi.py`), `src/shared/packages/pyforge-atlas/pyproject.toml` (`bokeh`/`tornado`/`starlette` run-deps, declared for `views/` only), `src/shared/packages/pyforge-atlas/pixi.toml` (the mirrored AUD-ATLAS-010 run-dependency lines)
-**Given** the `views/` package has **no importer anywhere outside `tests/unit/views/`** — no CLI verb, no pixi task, no ASGI mount, even though `views/__init__.py:10-13` describes `asgi.py::app` as a mount target — and it reaches the legacy SQLite `cf_atlas.db` through `views/cli_bridge.py`, whose own docstring (`:11-17`) records that its dynamic-import shape keeps the F1 DuckDB-singularity gate green *while the loaded script imports `sqlite3`* — a private, non-BSL read against the ATLAS-CAP-19 ruling "no private DuckDB … BSL is the dashboard/agent SQL contract" and against `spec-pyforge-atlas`'s own Non-goal "Continued SQLite"
+**Given** the `views/` package has **no importer anywhere outside `tests/unit/views/`** — no CLI verb, no pixi task, no ASGI mount, even though `views/__init__.py:10-13` describes `asgi.py::app` as a mount target — and it reaches the legacy SQLite `conda_forge_atlas.db` through `views/cli_bridge.py`, whose own docstring (`:11-17`) records that its dynamic-import shape keeps the F1 DuckDB-singularity gate green *while the loaded script imports `sqlite3`* — a private, non-BSL read against the ATLAS-CAP-19 ruling "no private DuckDB … BSL is the dashboard/agent SQL contract" and against `spec-pyforge-atlas`'s own Non-goal "Continued SQLite"
 **When** the package and its unit-test directory are deleted, the `test_no_inline_io.py` assertions that exist only to fence `views/asgi.py` go with them, and the run-dependencies declared solely for this module (`bokeh`, `tornado`, `starlette` — verified to have zero other importer in `src/`, `tests/` or `tools/`) are dropped from **both** `pyproject.toml` and the member `pixi.toml`, kept byte-for-byte in step per AUD-ATLAS-010
 **Then** `grep -rn "atlas\.views"` across the repo returns nothing, `pixi run -e pyforge-atlas dashboard-dryrun` stays green, `pixi run -e pyforge-atlas pyforge-atlas-test` stays green, and the F1 singularity gate is green **with no dynamic-import evasion left in the tree to keep it that way**
 **And** the supersession is recorded, not merely performed: `spec-atlas-query-dashboards` notes ATLAS-CAP-44..ATLAS-CAP-47 superseded by the live Vizro/BSL board and moves `in-progress` → `shipped` on the strength of ATLAS-CAP-48..ATLAS-CAP-50; atlas ledger entries `DW-14-2-1` and `DW-14-3-2` close citing this story; the Dream (`docs/dreams/atlas-query-dashboards.md`, already `archived` / `archived-reason: retired`) keeps the narrative record

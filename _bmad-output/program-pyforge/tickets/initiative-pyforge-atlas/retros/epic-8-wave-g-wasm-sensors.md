@@ -6,7 +6,7 @@ wave: G
 title: Wave G — WebAssembly Portability & Event-Driven Sensors
 stories: 3
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #96/#97/#98)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #96/#97/#98)
 ---
 
 # Epic 8 · Wave G — WebAssembly Portability & Event-Driven Sensors

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 61.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-139"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "61-1-corridor-transports-upload-default"
+ledger_key = "61-1-corridor-transports-upload-default"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-140"]
 after = ["61.1"]
 hitl = false
 risk = "low"
-v6_key = "61-2-work-passport-and-core-schema"
+ledger_key = "61-2-work-passport-and-core-schema"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-141"]
 after = ["61.2"]
 hitl = false
 risk = "low"
-v6_key = "61-3-as-of-glass-and-mailed-query"
+ledger_key = "61-3-as-of-glass-and-mailed-query"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-142"]
 after = ["61.2"]
 hitl = false
 risk = "low"
-v6_key = "61-4-signed-outbound-slice"
+ledger_key = "61-4-signed-outbound-slice"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["STEWRD-CAP-143"]
 after = ["61.2"]
 hitl = false
 risk = "low"
-v6_key = "61-5-quarantine-mint-then-reject"
+ledger_key = "61-5-quarantine-mint-then-reject"

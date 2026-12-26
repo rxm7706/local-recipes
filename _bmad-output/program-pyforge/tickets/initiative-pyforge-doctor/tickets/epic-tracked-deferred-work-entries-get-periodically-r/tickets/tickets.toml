@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-1-due-for-verification-entries-are-selected-per-project"
+ledger_key = "11-1-due-for-verification-entries-are-selected-per-project"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["11.1"]
 hitl = false
 risk = "low"
-v6_key = "11-2-churn-based-cost-filtering-skips-entries-whose-code-has-not-moved"
+ledger_key = "11-2-churn-based-cost-filtering-skips-entries-whose-code-has-not-moved"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["11.2"]
 hitl = false
 risk = "low"
-v6_key = "11-3-mechanically-checkable-claims-are-verified-without-an-agent"
+ledger_key = "11-3-mechanically-checkable-claims-are-verified-without-an-agent"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["11.3"]
 hitl = false
 risk = "low"
-v6_key = "11-4-judgment-requiring-entries-get-an-evidence-grounded-verdict"
+ledger_key = "11-4-judgment-requiring-entries-get-an-evidence-grounded-verdict"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["11.4"]
 hitl = false
 risk = "low"
-v6_key = "11-5-verification-reaches-across-project-boundaries"
+ledger_key = "11-5-verification-reaches-across-project-boundaries"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["11.4"]
 hitl = false
 risk = "low"
-v6_key = "11-6-near-duplicate-entries-surface-as-one-defect-class"
+ledger_key = "11-6-near-duplicate-entries-surface-as-one-defect-class"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = []
 after = ["11.1"]
 hitl = false
 risk = "low"
-v6_key = "11-7-verification-staleness-surfaces-in-the-ambient-fleet-report"
+ledger_key = "11-7-verification-staleness-surfaces-in-the-ambient-fleet-report"

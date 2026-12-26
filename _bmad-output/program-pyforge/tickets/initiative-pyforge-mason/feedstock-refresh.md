@@ -1,6 +1,6 @@
 ---
 status: in-progress
-implemented_by: bmad-quick-dev
+implemented_by: bmad-agent-dev
 shipped_ref: "Track A (sole): Waves B–F shipped for the 252-recipe behind set (363537dd43 + 1fe1848b43, pushed origin/main, not submitted to cf); reopened 2026-06-21 for Wave H total-coverage (179 remaining), done as pyforge-mason Story 25.1. Track B (co): in progress since 2026-09-29 as pyforge-mason Epic 25 (Stories 25.2 and 25.4-25.14); per-story status lives in that station's sprint-status ledger."
 spec_updated: 2026-10-09
 ---
@@ -8,9 +8,9 @@ spec_updated: 2026-10-09
 
 > **Consolidated 2026-07-02** from `sole-maintainer-feedstock-refresh.md` ([Track A](#track-a))
 > and `co-maintainer-feedstock-refresh.md` ([Track B](#track-b)). The tracks are disjoint and
-> together cover **every feedstock rxm7706 can modify** (cf_atlas 2026-06-19: **537 sole + 232
+> together cover **every feedstock rxm7706 can modify** (conda_forge_atlas 2026-06-19: **537 sole + 232
 > co = 769**). Shared machinery: the three pillars (BMAD drives execution; the
-> `conda-forge-expert` skill is the authoritative interface for all conda-forge work; cf_atlas
+> `conda-forge-expert` skill is the authoritative interface for all conda-forge work; conda_forge_atlas
 > supplies the dependency/feedstock facts), the per-feedstock procedural core delegated to
 > `feedstock-platform-expansion.md`, and the bucket taxonomy (v1-refresh / v0-migration /
 > gh-numbering / compiled-platform-expansion). Track B's deltas: co-maintainer coordination
@@ -18,7 +18,7 @@ spec_updated: 2026-10-09
 > maintainer choices — park proposals in `# CFE comments`; PR-not-self-merge at submission)
 > plus a NEW no-local-recipe bucket (42 feedstocks with no `dir==conda` mirror). Per-track
 > status lives in each track's Status table; track bodies below are the original specs
-> verbatim. Run via `bmad-quick-dev` with the track named in the prompt.
+> verbatim. Run via `bmad-agent-dev` with the track named in the prompt.
 
 ---
 
@@ -26,12 +26,12 @@ spec_updated: 2026-10-09
 
 # Track A — Sole-maintainer feedstock refresh (in-progress; resume at Wave H)
 
-> Original frontmatter: `status: in-progress; implemented_by: bmad-quick-dev; shipped_ref: "Waves B–F (behind set, 252 recipes) SHIPPED: 363537dd43 + 1fe1848b43 (pushed origin/main, not submitted to cf). REOPENED 2026-06-21 for Wave H — total-coverage follow-up (155 not-behind-v0→v1 + 24 missing = 179 sole) per the 769-coverage analysis in co-maintainer-feedstock-refresh.md."; spec_updated: 2026-06-21`
+> Original frontmatter: `status: in-progress; implemented_by: bmad-agent-dev; shipped_ref: "Waves B–F (behind set, 252 recipes) SHIPPED: 363537dd43 + 1fe1848b43 (pushed origin/main, not submitted to cf). REOPENED 2026-06-21 for Wave H — total-coverage follow-up (155 not-behind-v0→v1 + 24 missing = 179 sole) per the 769-coverage analysis in co-maintainer-feedstock-refresh.md."; spec_updated: 2026-06-21`
 
 # Tech Spec: Sole-Maintainer Feedstock Refresh (bulk local-recipe ↔ feedstock version sync)
 
 > **BMAD intake document.** Parameterized, BMAD-consumable. Written for
-> `bmad-quick-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
+> `bmad-agent-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
 > per-feedstock procedure in `feedstock-platform-expansion.md` — it decides
 > *which* feedstocks to refresh and *in what order*, and delegates the
 > per-feedstock "how" to that guide + the `conda-forge-expert` skill.
@@ -90,7 +90,7 @@ Persisted at **`.claude/data/conda-forge-expert/feedstock-update/behind_verified
 (256 entries; fields `dir, conda, feedstock, local, target, fmt, fs_fmt, bucket, gh_numbering`),
 plus `sole_maint.txt` (the 535), `behind.json` (raw delta), `behind_summary.md` (bucket
 tables), and `behind_verified.prev_2026-06-13.json` (the prior 258 snapshot). The 256 split
-(against cf_atlas rebuilt 2026-06-19 21:55):
+(against conda_forge_atlas rebuilt 2026-06-19 21:55):
 
 | Bucket | Count | Status | What it needs |
 | ------ | ----- | ------ | ------------- |
@@ -123,7 +123,7 @@ meta.yaml is kept or deleted* (the `conda-forge-expert` skill's *Local-mirror fi
 ## Implementation Plan (waves)
 
 ### Wave A — Re-baseline (do first, every resume)
-- **A1 — refresh the atlas** if older than `<atlas_max_age_d>` (`build-cf-atlas`, maintainer profile). Records the current published versions.
+- **A1 — refresh the atlas** if older than `<atlas_max_age_d>` (`build-conda-forge-atlas`, maintainer profile). Records the current published versions.
 - **A2 — recompute sole-maintainer + version-delta** → regenerate `sole_maint.txt` + `behind.json` + `behind_verified.json` under `.claude/data/conda-forge-expert/feedstock-update/`.
 - **A3 — live re-verify** each BEHIND candidate against its feedstock + PyPI (GH-numbering guard): confirm `local < published` is REAL and `generate_recipe_from_pypi(version=published)` resolves (no 404). Re-bucket: v1-refresh / v0-migration / gh-numbering / compiled-platform / drop-false-positive.
 - **A4 — subtract the already-done** (~25 from the prior effort; check working-tree vs the list). Output the accurate remaining set + per-bucket counts. **Gate:** present the re-baselined counts before Wave B.
@@ -464,12 +464,12 @@ These surfaced during Waves C/D/E and are recorded here so they aren't lost. Non
 
 # Track B — Co-maintainer feedstock refresh (ready, unstarted)
 
-> Original frontmatter: `status: ready; implemented_by: bmad-quick-dev; shipped_ref: ""; spec_updated: 2026-06-21`
+> Original frontmatter: `status: ready; implemented_by: bmad-agent-dev; shipped_ref: ""; spec_updated: 2026-06-21`
 
 # Tech Spec: Co-Maintainer Feedstock Refresh (bulk local-recipe ↔ feedstock sync, co-maintained set)
 
 > **BMAD intake document.** Parameterized, BMAD-consumable. Written for
-> `bmad-quick-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
+> `bmad-agent-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
 > per-feedstock procedure in `feedstock-platform-expansion.md` — it decides
 > *which* co-maintained feedstocks to refresh and *in what order*, and delegates
 > the per-feedstock "how" to that guide + the `conda-forge-expert` skill.
@@ -498,7 +498,7 @@ These surfaced during Waves C/D/E and are recorded here so they aren't lost. Non
 
 | Field | Value |
 | ----- | ----- |
-| Status | **IN PROGRESS (2026-10-09) as `pyforge-mason` Epic 25:** Story 25.2 (Wave A and Wave 0), Stories 25.4-25.12 (the v1-refresh batches) and Stories 25.13-25.14 (Wave F); per-story status lives in that station's sprint-status ledger. Original intake status: **READY — intake complete, unimplemented.** Headline counts computed live from cf_atlas (build 2026-06-19 21:55): **232 co-maintained feedstocks**, of which **190 have a local recipe** (62 v1 + 128 v0) and **42 have no `dir==conda` local recipe** (mapping-resolve or net-new); rough version delta among the 190 = **~143 BEHIND, 8 AHEAD, 39 MATCH**. Wave A re-verifies exactly (atlas refresh + GH-numbering guard + dir↔conda mapping). No recipes processed yet. |
+| Status | **IN PROGRESS (2026-10-09) as `pyforge-mason` Epic 25:** Story 25.2 (Wave A and Wave 0), Stories 25.4-25.12 (the v1-refresh batches) and Stories 25.13-25.14 (Wave F); per-story status lives in that station's sprint-status ledger. Original intake status: **READY — intake complete, unimplemented.** Headline counts computed live from conda_forge_atlas (build 2026-06-19 21:55): **232 co-maintained feedstocks**, of which **190 have a local recipe** (62 v1 + 128 v0) and **42 have no `dir==conda` local recipe** (mapping-resolve or net-new); rough version delta among the 190 = **~143 BEHIND, 8 AHEAD, 39 MATCH**. Wave A re-verifies exactly (atlas refresh + GH-numbering guard + dir↔conda mapping). No recipes processed yet. |
 | Owner | rxm7706 |
 | Planning track | BMAD Quick Flow (tech-spec only) |
 | Scope | Every `recipes/<name>/` (and net-new where missing) that backs a **co-maintainer** conda-forge feedstock — i.e. rxm7706 is in the maintainer list but is **not** the sole maintainer. Disjoint from the sole-maintainer spec's set by construction. |
@@ -536,9 +536,9 @@ grayskull-era regressions. Closing this set **completes total coverage** — eve
 feedstock rxm7706 can modernize/optimize/platform-expand will then have a
 build-green local `recipe.yaml` with full `cfe-*` metadata.
 
-### The CO-MAINTAINED working set (cf_atlas 2026-06-19 21:55; Wave A re-verifies)
+### The CO-MAINTAINED working set (conda_forge_atlas 2026-06-19 21:55; Wave A re-verifies)
 
-Derived live from `cf_atlas.db` (`package_maintainers` ⋈ `maintainers`): packages
+Derived live from `conda_forge_atlas.db` (`package_maintainers` ⋈ `maintainers`): packages
 where maintainer `rxm7706` (id 32) appears AND the package has >1 distinct
 maintainer.
 
@@ -667,8 +667,8 @@ LAST; `cfe-forge-recipe-updates-needed` token discipline). Plus:
 ## Implementation Plan (waves)
 
 ### Wave A — Discovery + baseline (do first, every resume)
-- **A1 — refresh the atlas** if older than `<atlas_max_age_d>` (`build-cf-atlas`, maintainer profile).
-- **A2 — compute the co-maintained set** from `cf_atlas.db`: packages where `rxm7706` is a maintainer AND `COUNT(DISTINCT maintainer_id) > 1`. Persist `co_maint.txt` + `co_behind_verified.json` under `.claude/data/conda-forge-expert/feedstock-update/` (mirror the sole artifacts; reuse `_rebaseline_2026-06-19.py` adapted to the co list).
+- **A1 — refresh the atlas** if older than `<atlas_max_age_d>` (`build-conda-forge-atlas`, maintainer profile).
+- **A2 — compute the co-maintained set** from `conda_forge_atlas.db`: packages where `rxm7706` is a maintainer AND `COUNT(DISTINCT maintainer_id) > 1`. Persist `co_maint.txt` + `co_behind_verified.json` under `.claude/data/conda-forge-expert/feedstock-update/` (mirror the sole artifacts; reuse `_rebaseline_2026-06-19.py` adapted to the co list).
 - **A3 — resolve dir↔conda mapping** for the ~42 "no local" (atlas `conda_name` / `lookup_feedstock`); split into *mapping-artifact* (recipe exists elsewhere) vs *genuinely-missing* (net-new).
 - **A4 — live re-verify** each BEHIND candidate (GH-numbering guard; `local < published` is REAL; `generate_recipe_from_pypi(version=published)` resolves). Re-bucket: v1-refresh / v0-migration (C1/C2) / gh-numbering / compiled-platform / no-local-recipe / drop-false-positive.
 - **A5 — maintainer-list snapshot:** record each feedstock's deployed `extra.recipe-maintainers` so Waves B–F can verify the local set ⊇ deployed set (rule 1). **Gate:** present the bucketed counts before Wave B.
@@ -732,7 +732,7 @@ A co-maintained recipe is DONE when its local `recipe.yaml`:
   registry, two are net-new mirrors (`dbt-snowflake`, `zxing-cpp-python`: Story 25.13). The
   other 18 are mapping artifacts, outputs of `recipes/db-gpt` and `recipes/langflow`, so Story
   25.14 keeps them in those mirrors and creates no directory. The stories are in
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/epics.md` Epic 25
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml` Epic 25
   (`spec-pyforge-mason` MASON-CAP-35).
 - **Q3 — deliberate-vs-regression threshold.** Where exactly is the line between a
   grayskull regression (fix) and a deliberate co-maintainer choice (preserve + flag)?

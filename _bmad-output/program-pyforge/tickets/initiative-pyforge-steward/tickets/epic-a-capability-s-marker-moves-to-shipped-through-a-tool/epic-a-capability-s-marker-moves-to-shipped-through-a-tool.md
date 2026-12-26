@@ -24,14 +24,14 @@ A capability built by Stories that all read `done` reads `shipped` in the id map
 ## Requirements
 
 - STEWRD-CAP-215: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict.
-- STEWRD-REQ-86 (FR-87): `scripts/bmad_v7_fold.py` shall write a capability's `shipped` marker into the id map on request, refusing one whose covering Stories do not all read `done`. ← STEWRD-CAP-215
+- STEWRD-REQ-86 (FR-87): `scripts/capability_id_map.py --ship` shall write a capability's `shipped` marker into the id map, refusing one whose covering Stories do not all read `done`. ← STEWRD-CAP-215
 - STEWRD-REQ-87 (FR-88): `steward cutover plan --check` shall fail on a `ready` marker whose covering Stories all read `done`. ← STEWRD-CAP-215
 
 ## Done when
 
 - Story 179.1 is done.
 - `steward cutover plan --check` fails on a `ready` marker whose covering Stories all read `done`; the test that says so fails on the check as it stood.
-- The fold tool writes a capability's `shipped` marker and refuses one with a covering Story that does not read `done`.
+- The id-map tool writes a capability's `shipped` marker and refuses one with a covering Story that does not read `done`.
 - On the tree the check exits 0, every marker it would report having been moved through the tool.
 
 ## Boundaries

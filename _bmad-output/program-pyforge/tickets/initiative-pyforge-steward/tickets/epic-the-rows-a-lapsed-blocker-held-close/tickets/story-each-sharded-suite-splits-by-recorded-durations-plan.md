@@ -17,10 +17,9 @@ surface:
   - 'environment.yaml'
   - 'tests/scripts/**'
   - 'scripts/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -91,7 +90,7 @@ Ledger key: `136-7-each-sharded-suite-splits-by-recorded-durations`.
 - 2026-11-25: session lead, on the operator's ask of this date: `tests/durations/pyforge-doctor-live.json` is rewritten from a clean unsharded run of `pyforge-doctor-live-test`, exit 0, after the station-skill rebuilds of Story 136.10 had finished (1,542 timings); the earlier file came from a run with one failing test that read the tree mid-rebuild.
 - 2026-11-25: session lead, on PR #2388's `doctor-live-test (2)` job (exit 5): `pyforge-doctor-live-test` runs pytest twice and CI's `PYTEST_ADDOPTS` hands both runs the shard options; with timings recorded, `duration_based_chunks` put all four speed-budget tests in group 1 and group 2's second run collected none. That run now passes `--splitting-algorithm least_duration`, which gives each group at least one of the four. Both shards run locally with CI's options: group 1 exit 0 (779 then 1 passed), group 2 exit 0 (758 then 3 passed); unsharded exit 0.
 
-## Criteria from v6 epics.md (Story 136.7)
+## Criteria (Story 136.7)
 
 As the operator who pays for every CI minute,
 I want each sharded test job to split its tests by how long they take,
@@ -100,7 +99,6 @@ So that no shard runs far longer than its siblings because it drew the slow test
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (each station half runs as N shards sized by time; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the workflow already names the files)
 **Surface:** `tests/durations/**`, `.github/workflows/pyforge-station-tests.yml`, `pixi.toml`, `environment.yaml`, `tests/scripts/**`, `scripts/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-136-7-each-sharded-suite-splits-by-recorded-durations.md`
 **Given** `DW-steward-cutover-2026-11-10-11` reports that the workflow names six durations files and none exists
 **When** each file is written by one full unsharded run of its task with `--store-durations`
 **Then** `tests/durations/` holds a non-empty durations file for every `--durations-path` the workflow names, and a test fails when the workflow names one that is missing or empty

@@ -8,7 +8,6 @@ baseline_revision: 9d3ad9105b
 updated: '2026-08-26'
 baseline_commit: 9d3ad9105b
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
 warnings: []
 deferred: []
@@ -49,18 +48,17 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `38d1f8a33a` (2026-08-26, "Merge pull request #869 from rxm7706/steward/34-3-vectors-on-the-plane"). Ledger row `34-3-vectors-persist-on-the-plane: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-vectors-persist-on-the-plane-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_vectors.py`, `src/shared/packages/pyforge-atlas/tests/test_query_plane_vectors.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `38d1f8a33a` (2026-08-26, "Merge pull
+request #869 from rxm7706/steward/34-3-vectors-on-the-plane"). Ledger row `34-3-vectors-persist-on-the-plane: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 34.3)
+## Criteria (Story 34.3)
 
 As an agent,
 I want HNSW ranking on the plane writer,
@@ -72,6 +70,6 @@ So that RAG does not use a second `.duckdb` or an in-memory default.
 **And** the consumer only `LOAD`s `vss`
 **And** Atlas in-memory RAG default is replaced or injected through that writer
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 2342, the archived Story 34.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-19 / canopy:FR-48, FR-27 • canopy:AD-22
+The entry covers `UNIFY-CAP-19`.

@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-09-27 (late night) from the station Dream's entry of the same name: reading steward's drain queue by hand found
-44.4–44.6 parked only in prose in `epics.md`, 44.4's Deps `done` and its spec without `## Verification`. A drain would have
+44.4–44.6 parked only in prose in `tickets.toml`, 44.4's Deps `done` and its spec without `## Verification`. A drain would have
 dispatched it, `MRS-GATE-010` would have refused it after a whole session, and that gate's transient classification would
 have re-dispatched it every cycle. There is no dry run: `dispatch_once`'s first write is `git worktree add`. A new epic because
 Epic 64 is a different capability and Epic 63 is `done`. **HARD boundaries:** the plan never writes — no worktree, session,
@@ -26,7 +26,7 @@ unchanged.
 
 ## Outcome
 
-Minted 2026-09-27 (late night) from the station Dream's entry of the same name: reading steward's drain queue by hand found 44.4–44.6 parked only in prose in `epics.md`, 44.4's Deps `done` and its spec without `## Verification`.
+Minted 2026-09-27 (late night) from the station Dream's entry of the same name: reading steward's drain queue by hand found 44.4–44.6 parked only in prose in `tickets.toml`, 44.4's Deps `done` and its spec without `## Verification`.
 
 ## Requirements
 
@@ -43,4 +43,3 @@ Minted 2026-09-27 (late night) from the station Dream's entry of the same name: 
 
 ## Notes
 
-- Converted from v6 `## Epic 65` (ledger key `epic-65`: done).

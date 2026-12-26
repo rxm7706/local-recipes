@@ -55,7 +55,6 @@ Re-open `kedro-mcp`, or evaluate `kedro-builder`/`vscode-kedro` — separate, ou
 - `pixi.toml` (`[feature.pyforge-atlas]`) -- add the pinned pypi-dependency + tasks to run the CLI; pattern precedent at line ~1465 (`pypi-dependencies`) and ~1496 (`tasks.viz`, the existing `cwd`-scoped kedro CLI task).
 - `src/shared/packages/pyforge-atlas/conf/base/catalog.yml` -- ground truth for the audit (header comment + every entry's `metadata.layer` / `credentials:` / `${globals:...}` usage).
 - `src/shared/packages/pyforge-atlas/tests/catalog/test_conventions.py`, `test_credential_scoping.py`, `conftest.py` -- the enforced AD-invariants the guidance is audited against.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-kedro-org-tooling-adoption/SPEC.md` -- the epic-level contract this story fulfills (Capability 1); its upstream-contribution open question is closed by this story's audit report.
 - `docs/reference/library-llms-full.md` -- repo-wide dependency catalog; add a `kedro-skills` entry (CLAUDE.md-required, has its own `llms-full-check` drift gate).
 - `environment.yaml` -- regenerate via `pixi project export conda-environment -e build > environment.yaml` (CLAUDE.md ALWAYS-ON, ungated PR gate whenever `pixi.toml` changes).
 
@@ -64,7 +63,7 @@ Re-open `kedro-mcp`, or evaluate `kedro-builder`/`vscode-kedro` — separate, ou
 **Execution:**
 - [x] `pixi.toml` -- add `kedro-skills = "==0.1.1"` under `[feature.pyforge-atlas.pypi-dependencies]`, a `kedro-skills-audit` task (`cwd = "src/shared/packages/pyforge-atlas"`, `cmd = "kedro skills list"`), AND a second `kedro-skills-install` task (same `cwd`, `cmd = "kedro skills install catalog-config --ide claude"`) -- reproducible, exactly-pinned provisioning; no `bmad-module-provisioning` mechanism exists yet (still `draft` in pyforge-steward), so this is written as an adoptable precedent per the epic SPEC's constraint, not a one-off driver script. **Both** the list and the install commands need a discoverable task — a prior pass left the install command as prose-only, which is itself the "undiscoverable one-off command" pattern the epic SPEC forbids.
 - [x] Run `pixi run kedro-skills-audit`; confirm the registry still contains exactly one skill (`catalog-config`) -- re-verifies ground truth against the live package, not a cached read.
-- [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-kedro-org-tooling-adoption/kedro-skills-audit-report.md` -- new file: every guidance subsection gets a PASS/CONTRADICTS verdict with evidence. Prior investigation found: CONTRADICTS on "use `metadata.kedro-viz.layer`" (enforced convention is unnested `metadata.layer`, `tests/catalog/test_conventions.py:30-36`) and on the numbered `data/01_raw/...` 8-layer directory table (enforced convention is `data/<layer>/<name>/` with `LAYERS={raw,intermediate,primary,derived}`, `tests/catalog/conftest.py:58-59` + `test_conventions.py:39-58`); PASS on dataset-type naming, the doc-verification workflow, extras naming, factory-pattern specificity, and credentials-by-key-in-`conf/local/`-gitignored (this last one matches `test_credential_scoping.py` almost verbatim). **When citing the total check count of the `kedro-catalog-check` gate, get it from a live `pixi run kedro-catalog-check` run (report the number pytest actually prints) — do not copy the "38" figure from the epic context / parent SPEC, which is stale (the gate currently collects 47 tests).**
+- Prior investigation found: CONTRADICTS on "use `metadata.kedro-viz.layer`" (enforced convention is unnested `metadata.layer`, `tests/catalog/test_conventions.py:30-36`) and on the numbered `data/01_raw/...` 8-layer directory table (enforced convention is `data/<layer>/<name>/` with `LAYERS={raw,intermediate,primary,derived}`, `tests/catalog/conftest.py:58-59` + `test_conventions.py:39-58`); PASS on dataset-type naming, the doc-verification workflow, extras naming, factory-pattern specificity, and credentials-by-key-in-`conf/local/`-gitignored (this last one matches `test_credential_scoping.py` almost verbatim). **When citing the total check count of the `kedro-catalog-check` gate, get it from a live `pixi run kedro-catalog-check` run (report the number pytest actually prints) — do not copy the "38" figure from the epic context / parent SPEC, which is stale (the gate currently collects 47 tests).**
 - [x] Run `pixi run kedro-skills-install` from the atlas project root -- writes the real tool-managed files: `.agents/skills/catalog-config/SKILL.md` (canonical), `.agents/skills/.installed.json` (state/checksums), `AGENTS.md` (new nested file — the `agents_md` renderer runs unconditionally regardless of `--ide`, this cannot be suppressed), `.claude/skills/catalog-config/SKILL.md` (the file Claude Code's native skill loader reads).
 - [x] Append the SAME "## Atlas overrides" section (repo convention: AI/tooling corrections go at the bottom, never inline) to **both** `src/shared/packages/pyforge-atlas/.claude/skills/catalog-config/SKILL.md` **and** `src/shared/packages/pyforge-atlas/.agents/skills/catalog-config/SKILL.md`. This is the fix for the review-loop-1 finding: `AGENTS.md`'s injected block instructs every non-Claude-Code-native reader to "read `.agents/skills/catalog-config/SKILL.md` BEFORE writing... changes" — appending the override only to `.claude/` left that canonical, AGENTS.md-routed copy uncorrected, so Cursor/Copilot/any AGENTS.md-driven agent would apply the two contradicted conventions with no flag. Both appends intentionally register as drift for a future `kedro skills update` (verified empirically in review loop 1: `kedro skills update` without `--force` refuses and names the modified file, the override survives) — the desired re-audit trigger on a version bump, not a bug to work around.
 - [x] `docs/reference/library-llms-full.md` -- add a `kedro-skills` entry (version `==0.1.1`, dev/tooling-only, pyforge-atlas feature scope) per its regeneration convention.
@@ -280,17 +279,9 @@ beyond any AC):
 **Scope note:** this pass reviews only the repair diff below, not the full baseline diff (already
 covered by passes 1–2). The bmad-loop deterministic gate (`pixi run --frozen -e pyforge-atlas
 kedro-test`) failed post-merge on 2 tests, both outside this story's Code Map (`tests/dashboard/`).
-Root-caused before reviewing: (1) `test_dashboard_e2e_navigation_and_rendering` failed
-deterministically (3/3 local runs, not flaky) because AG Grid infers a column's `cellDataType` from
-row 0 alone — the factory-status page's "status" column has an ISO build-stamp in row 0 and plain
-status words in every other row, so auto-inference misread the column as a date and blanked every
-non-date-parseable status; reproduced independently on the canonical repo checkout at a newer,
-unrelated commit, confirming it predates and is unrelated to this story. (2) `test_factory_status_
-reads_the_real_sprint_status` asserted `d1-`/`d2-` sprint-status.yaml keys that PR #322 (2026-08-08,
-unrelated) had already renamed to `5-1-`/`5-2-` fleet-wide — confirmed identical between this
-worktree and the canonical repo. Neither failure touches the `<intent-contract>` or any kedro-skills
-file; fixed by patching the two unrelated files (`dashboard/app.py`, `tests/dashboard/
-test_dashboard_dryrun.py`) directly, then running the standard two-reviewer pass on that patch.
+Neither failure touches the `<intent-contract>` or any kedro-skills file; fixed by patching the two
+unrelated files (`dashboard/app.py`, `tests/dashboard/ test_dashboard_dryrun.py`) directly, then
+running the standard two-reviewer pass on that patch.
 
 - intent_gap: 0
 - bad_spec: 0
@@ -316,10 +307,10 @@ test_dashboard_dryrun.py`) directly, then running the standard two-reviewer pass
     already been renamed once) would break the gate again the same way. Changed to suffix-matching
     (`k.endswith(...)`) so the test survives any future leading-key-scheme change.
 
-**Deferred** (`deferred-work.md`): the live `sprint-status.yaml`'s `story_meta.depends_on` lists
+**Deferred** (`deferred-work.md`): the live `tickets.toml`'s `story_meta.depends_on` lists
 still reference the retired `d1-`/`d2-` spelling for Epic 5 (3 occurrences) even though PR #322
 renamed the matching `development_status` keys to `5-1-`/`5-2-` — inert today (no shipped code reads
-`depends_on` from this file) but drift-prone. Out of this repair's scope: `sprint-status.yaml` is a
+`depends_on` from this file) but drift-prone. Out of this repair's scope: `tickets.toml` is a
 generated, gitignored artifact outside this story's Code Map, and PR #322's sweep is what missed it,
 not this pass.
 
@@ -368,11 +359,11 @@ tests in `tests/dashboard/`, root-caused, fixed, and reviewed as a scoped repair
   misreading the mixed-content "status" column as a date and blanking non-date rows.
 - `src/shared/packages/pyforge-atlas/tests/dashboard/test_dashboard_dryrun.py` — added a fast offline
   regression test for the above; updated `test_factory_status_reads_the_real_sprint_status`'s
-  assertions from the retired `d1-`/`d2-` sprint-status.yaml key spelling to a suffix-match that
+  assertions from the retired `d1-`/`d2-` tickets.toml key spelling to a suffix-match that
   survives the current `5-1-`/`5-2-` convention (PR #322) and any future rename.
 
 **Review findings breakdown:** 3 patches applied (2 medium, 1 low — see Review pass 3), 1 deferred
-(low — `sprint-status.yaml` `depends_on` still spells the retired `d1-`/`d2-` keys, inert today), 7
+(low — `tickets.toml` `depends_on` still spells the retired `d1-`/`d2-` keys, inert today), 7
 rejected (speculative hardening / documentation-only nits, see Review pass 3 for each).
 
 **Follow-up review recommendation:** `false` — the repair is small, localized to 2 files, fully
@@ -400,7 +391,7 @@ artifact) is confirmed inert — no shipped code currently reads that field.
 
 - frontmatter `status` `shipped` → `done` (ledger row `11-1-kedro-skills-audit-then-adopt-fr-61: done`).
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 **Effort:** S • **Status:** done
 **Given** `kedro-skills` pinned at the evaluated version **When** it runs against the real
@@ -409,6 +400,6 @@ AD-invariants; passing content lands in `.claude/skills/` reproducibly; contradi
 content is excluded **with the contradiction recorded**; **And** "not yet" is a valid
 final verdict that closes the story.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-61` (FR-61). Restored on the evidence of `archive-v6/epics.md` line 1465: Story 11.1 heading names FR-61.
+The entry covers `ATLAS-REQ-61` (FR-61).

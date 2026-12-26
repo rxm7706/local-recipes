@@ -63,7 +63,6 @@ In the tables, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/`,
 | Command | Exit code and result |
 | --- | --- |
 | `python scripts/flag_gate_check.py`, first run after the `flag:` blocks | 1: `flag-test-file-missing` for Story 40.1, whose result file named test files by abbreviated paths; `83526bda` writes those paths in full |
-| doctor's source `docs-currency` | 2: `docs/reference/roadmap.md`, `docs/reference/station-cheat-sheet.md`, `docs/how-to/cut-over-to-bmad-v7.md`, `docs/explanation/platform-deployment-architecture.md`, `docs/explanation/herald-four-moments.md`. This Story made `docs/explanation/platform-deployment-architecture.md` stale: it lists `src/platform/config/flag-overlays.json` as a source |
 | doctor's source `home-path-citations` | 2: line 89 of the result file of doctor Story 89.2, which the lane started from. An earlier run also named two lines of the how-to; `c642d6f3` changes them |
 | `python scripts/bmad_tea_playwright.py --project pyforge-warden --check`, before `85cf7995` | 1: `missing story id(s) in matrix: 40.2` |
 | doctor's sources `ticket-trace`, `deferred-work`, `spec-lint` | 0, each |

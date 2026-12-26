@@ -1,7 +1,7 @@
 # Track field list (marshal relay)
 
 Frozen enumeration for one tracked `track.json` per bmad-loop / `marshal factory
-spin` run (steward Story 53.3, `hub:CAP-3` / B8). Marshal supplies the
+loop` run (steward Story 53.3, `hub:CAP-3` / B8). Marshal supplies the
 enumeration from existing run evidence (`journal.jsonl`, `gate-record.json`,
 `state.json`); steward encodes the list and writes the Track. Code constant:
 `pyforge.steward.track.TRACK_FIELDS`.

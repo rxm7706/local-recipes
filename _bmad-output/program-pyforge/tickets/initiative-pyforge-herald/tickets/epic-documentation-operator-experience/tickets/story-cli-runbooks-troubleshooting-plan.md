@@ -148,17 +148,18 @@ matching how every other piece of this repo actually gets support.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `2bf100082f` (2026-09-10, "Add regression tests for deploy promotion clean-only gate (Story 12.1)."); also `e329c9424d` (2026-08-21, "steward: Story 12.1 done (PR #605) — vanilla chart + OCP overlay landed"); also `473281c344` (2026-08-21, "steward: Story 12.1 spec finalize - status done, triage log, auto run result"). Ledger row `12-1-cli-runbooks-troubleshooting: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-regression-test-the-promotion-verifier-s-clean-o-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml`, `src/platform/tests/test_deploy_verify_promotion_clean_only.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `2bf100082f` (2026-09-10, "Add regression
+tests for deploy promotion clean-only gate (Story 12.1)."); also `e329c9424d` (2026-08-21, "steward: Story 12.1 done
+(PR #605) — vanilla chart + OCP overlay landed"); also `473281c344` (2026-08-21, "steward: Story 12.1 spec finalize -
+status done, triage log, auto run result"). Ledger row `12-1-cli-runbooks-troubleshooting: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.1)
+## Criteria (Story 12.1)
 
 **Status:** done  ·  **Ledger key:** `12-1-cli-runbooks-troubleshooting`

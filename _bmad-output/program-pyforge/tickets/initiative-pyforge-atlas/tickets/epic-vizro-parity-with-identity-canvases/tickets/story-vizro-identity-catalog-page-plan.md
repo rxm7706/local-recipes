@@ -6,9 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
+context: []
 warnings: []
 ---
 
@@ -318,7 +316,7 @@ xlsx-parsing logic, which this story does not touch or care about).
 - `pixi run -e pyforge-atlas kedro-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 - `pixi run -e pyforge-atlas kedro-catalog-check` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 21.2)
+## Criteria (Story 21.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **Status:** done • **Optional:** yes
 **Given** ranked export **When** page loads **Then** row counts match catalog canvas fixture.

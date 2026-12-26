@@ -31,8 +31,7 @@ No line of `AGENTS.md` was judged stale here, and none is proposed for it.
 
 ## Optional code follow-ups
 
-- `marshal adapters` still writes under `_bmad-output/projects/<slug>/planning-artifacts/` (`cli/adapters.py:2310`, `:2590`); DW-steward-165-9-7 is open for it.
-- Two findings of 164.20's review stay with no ledger row: a plan and a result file for one ticket that disagree, and a minted key equal to another entry's `v6_key`.
+- Two findings of 164.20's review stay with no ledger row: a plan and a result file for one ticket that disagree, and a minted key equal to another entry's `ledger_key`.
 - 164.19's result file says this branch's copy of the Story and its entry "still says two"; both now say one item.
 
 ## Verdict
@@ -41,7 +40,7 @@ No line of `AGENTS.md` was judged stale here, and none is proposed for it.
 
 A closure check will have to weigh:
 
-- **Two capabilities the estate records as not met.** STEWRD-CAP-195 reads "not met: no live file cites a capability in a form of before the move" (`capability-id-map.yaml:1971`, DW-steward-165-13-4, `low`, open). STEWRD-CAP-197 reads "not met: marshal's adapters matrix and models write no path of the v6 store" (`:1989`, DW-steward-165-9-7, `medium`, open).
+- **Two capabilities the estate records as not met.** STEWRD-CAP-195 reads "not met: no live file cites a capability in a form of before the move" (`capability-id-map.yaml:1971`, DW-steward-165-13-4, `low`, open).
 - **Two waiting on an operator's act.** STEWRD-CAP-191 and CAP-193 read "operator act open, DW-steward-164-7-2" (`:1935`, `:1953`): no session has shown Skill Forge compiling, exporting or updating a skill into the one tree.
 - **Two with unfinished Stories in other epics.** STEWRD-CAP-165 (`:1701`): entries 3, 4 and 5 of the session-hook epic are `blocked`. CAP-175 (`:1746`): entries 9 (`backlog`) and 51 (`blocked`) of the preflight epic.
 - **Stale requirement text.** The copies of CAP-15, CAP-193 and STEWRD-REQ-66 still say Skill Forge stays outside the lock or equals the conda package. Story 173.1 made it the module-set row `skf` (`docs/governance/bmad-module-set.toml:186`), so `Done when` asks for a state the tree has left. A line change goes through `bmad-agent-po`.
@@ -64,7 +63,7 @@ The text above stands as written on 2026-12-24. The epic closed on 2026-12-25; t
 - STEWRD-CAP-165: the live rulesets equal the declared ones (`protected-refs-ruleset-check`, exit 0 on 2026-12-25). Three harness hooks stay open.
 - STEWRD-CAP-191 and STEWRD-CAP-193: `skf-update-skill` and `skf-export-skill` ran on steward's own skill on 2026-12-16, as the plan of Story 165.10 records. What is unshown is the compile of a new skill.
 - STEWRD-CAP-195: DW-steward-165-13-4 is resolved; the marker names DW-steward-164-21-2 and DW-steward-164-21-3.
-- STEWRD-CAP-197: DW-steward-165-9-7 is resolved since marshal bug 139.31. One write of a v6 path stays for marshal Story 139.24 (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1923`).
+- STEWRD-CAP-197: DW-steward-165-9-7 is resolved since marshal bug 139.31.
 - STEWRD-CAP-199: the tag `pre-bmad-v7` is no longer on GitHub (DW-steward-164-21-6).
 - Stale requirement text: the copies of STEWRD-CAP-15, STEWRD-CAP-193 and STEWRD-REQ-66 now say Skill Forge comes from its module-set row.
 - Open rows: 57 rows that name this epic's Stories are open, 49 `low` and 8 `medium`. The new medium row is DW-steward-164-21-2.

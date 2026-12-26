@@ -10,7 +10,6 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a CI job, a test task or a preflight report (spec-feature-flag-governance Q1; roster list)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -50,7 +49,7 @@ Type / Effort / Deps: feature / M / none.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -95,7 +94,7 @@ Summary: built in the Wave 3 PR (2026-10-27). Registry rows `station-tests.guild
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.6)
+## Criteria (Story 117.6)
 
 As the operator whose every push and every PR waits on these gates,
 I want image builds leave the pull-request path for main and the nightly canary,
@@ -104,13 +103,12 @@ So that a green local run still means a green CI run, and both answer in minutes
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-xdist, buildx, the registry render are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`flag-exempt: detector-or-gate`: a CI job, a test task or a preflight report; `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`guild-container`: `needs: changes` output `container` on the Containerfile, `.dockerignore`, `pixi.toml`, `pixi.lock`, `.pixi/config.toml`, `scripts/guild_image_ci.sh`, `scripts/container-gates`; docker leg with `docker buildx build --cache-from/--cache-to type=gha`; podman leg main-only), `.github/workflows/platform-ci.yml` (`container`, `container-dbgpt`, `golden-path-promotion` run on push and dispatch, not `pull_request`; the "Free runner disk" steps go with them), `.github/workflows/ci-canary.yml` (nightly for every `trigger: main` surface), `docs/governance/ci-surfaces.yaml` (rows gain `trigger: main` and `canary:`), `scripts/ci_surface_gates.py --render`, steward `tests/unit/test_ci_status.py`, `tests/scripts/test_ci_surface_gates.py`
-**Spec:** `planning-artifacts/specs/spec-117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary.md`
 **Given** seven image builds run on every PR head — `guild-container` ×2 (no `needs: changes`, no layer cache, 283 + 350 s), Platform CI `container` ×2 (297 + 461 s with a 179 s disk-free step), `container-dbgpt` ×2, `golden-path-promotion` (three images, 253 s) — ~1400 runner-s that set the PR's wall clock
 **When** the registry declares each build surface `trigger: main` with a nightly canary, the render moves them to push-to-main, `workflow_dispatch` and `ci-canary.yml`, `guild-container`'s docker leg stays on a PR only when its inputs changed and builds with the GHA layer cache (operator ruling D1, 2026-10-27)
 **Then** a PR that touches no image input runs no image build, a `main` push still builds every image, the nightly canary builds them all, and `steward ci status` lists each surface with its trigger
 **And** `ci_surface_gates.py --check` and `detectors-ci` exit 0; the `cost: high` rows are unchanged in cost; nothing is paused, disabled or `continue-on-error`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 7930, the archived Story 117.6's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (extends spec-pyforge-steward CAP-159 and CAP-166; works with CAP-174, spec-pyforge-core:CAP-8, spec-c
+The entry covers `STEWRD-REQ-48` (FR-49).

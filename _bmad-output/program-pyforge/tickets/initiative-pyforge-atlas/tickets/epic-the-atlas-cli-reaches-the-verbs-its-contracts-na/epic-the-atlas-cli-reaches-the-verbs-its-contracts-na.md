@@ -48,4 +48,3 @@ Minted 2026-10-18 from the station Dream's entry of that date (the atlas CLI has
 
 ## Notes
 
-- Converted from v6 `## Epic 33` (ledger key `epic-33`: done).

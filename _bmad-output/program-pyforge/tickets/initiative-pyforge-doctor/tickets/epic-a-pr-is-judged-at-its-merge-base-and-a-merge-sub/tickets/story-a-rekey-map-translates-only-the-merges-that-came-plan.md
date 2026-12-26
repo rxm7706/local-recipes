@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-pr-is-judged-at-its-merge-base-and-a-merge-sub/tickets/story-ledger-direction-reads-the-station-s-rekey-map-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/rekey-2026-09-17.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
@@ -179,7 +178,7 @@ reviewer's comparison also found the old fixed-point walk had mis-chained 22 atl
 
 **followup_review_recommended:** false
 
-## Criteria from v6 epics.md (Story 27.6)
+## Criteria (Story 27.6)
 
 **Type:** fix • **Effort:** S • **Deps:** S-27.2 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-79 • reopens Epic 27 (Story 41.5)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` (`_rekey_sid_maps` keeps each map's own entries and the time the map reached the base ref's first-parent line; `gather_direction` reads each merge's committer time and translates a merge-derived id through a map only when the merge predates that map, one hop per map, maps in arrival order), `tests/unit/test_sources_ledger_direction.py` (Story 27.2's fixtures re-dated so the old-key merge predates its map; new fixtures for a post-map merge naming a current key and for a shift map).

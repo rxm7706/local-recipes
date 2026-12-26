@@ -35,4 +35,3 @@ Goal: FR-195: decomposes `spec-bmad-loop-liveness-footgun`'s CAP-1..3 (Spec land
 
 ## Notes
 
-- Converted from v6 `## Epic 24` (ledger key `epic-24`: done).

@@ -107,7 +107,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 As the repo maintainer,
 I want `steward provision --env <name>` to resolve `<name>` against pixi.toml's `[environments]` table and run `pixi install -e <name>`,
@@ -129,6 +129,6 @@ So that I never have to recall exact pixi invocation syntax for any of the ~14 e
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-12` (FR-12). Restored on the evidence of `archive-v6/epics.md` line 105, the archived FR Coverage Map (ruling (dq)): FR-12: Epic 3 (Provision) - Story 3.1 - environment materialization
+The entry covers `STEWRD-REQ-12` (FR-12).

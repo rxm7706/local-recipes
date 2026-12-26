@@ -32,7 +32,7 @@ wrap each as a `data-fact` mark; ground the Atlas-specific substance (the Kedro/
 dataflow, the sealed pipelines and their riders, the Boring Semantic Layer and Vizro read surface,
 the MCP face and the CLI ⇄ tool parity gate, the A2A channel, run admission, the degradation and
 exit contracts, the trending-candidates discovery engine and its Mason handoff, the Unity/Wasm
-satellites) in the Dream, `spec-pyforge-atlas/SPEC.md` and its companions, `epics.md`, the SKF
+satellites) in the Dream, `spec-pyforge-atlas/SPEC.md` and its companions, `tickets.toml`, the SKF
 content skill and the package's own module docstrings; render headless to a full-page PNG, look
 at it, fix every overlap; record the measured values in the deck README ledger (HERALD-CAP-16). The
 Design mirror push (HERALD-CAP-17) is left to the operator after review, recorded as `PENDING-PUSH`.
@@ -49,7 +49,6 @@ Design mirror push (HERALD-CAP-17) is left to the operator after review, recorde
   the accent colour.
 - Self-contained: Modernist tokens inlined in `<head>`; the Google Fonts `<link>` is the only
   remote resource; no `<x-dc>`, no `support.js`, no scripts, no raster images.
-- Touch only this deck's folder plus this story spec; physical paths only; never `bmad-switch`.
 
 **Never:**
 - Never print a number, version, status or date that has no ledger row — leave it out (the
@@ -79,7 +78,7 @@ Design mirror push (HERALD-CAP-17) is left to the operator after review, recorde
 **Execution:** hand-implemented 2026-09-13 in worktree `lr-wa-atlas` on branch
 `herald/20-3-pyforge-atlas-poster` from `origin/main` `b5fe5e46fc` (Wave A, one of four).
 
-**Acceptance Criteria (epics.md Story 20.3):** poster authored to the standard from `facts.yaml`
+**Acceptance Criteria (tickets.toml Story 20.3):** poster authored to the standard from `facts.yaml`
 (six act bands, ≥ 18 sections, ≥ 3 inline SVGs, ≥ 90 KB, every count/version/status/date a ledger
 row) ✓ · rendered headless to a full-page PNG and reviewed ✓ · README ledger carries the measured
 values against the floors, the render date and page height, "standalone ahead" for the head and
@@ -114,7 +113,7 @@ token resolved ✓ · PR carries `maintenance`, touches only this deck's folder 
   pandas, GX). Durations (TTL days, the 90-day velocity window), the frozen exit codes and story/CAP
   identifiers are kept as contract parameters and identifiers, not facts.
 
-## Criteria from v6 epics.md (Story 20.3)
+## Criteria (Story 20.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-atlas/project/PyForge Atlas Infographic standalone.html`, `presentations/pyforge-atlas/facts.yaml`, `presentations/pyforge-atlas/README.md` (sync ledger) • Design project `2acb0575-9997-442b-bb0e-6207d78f6648`

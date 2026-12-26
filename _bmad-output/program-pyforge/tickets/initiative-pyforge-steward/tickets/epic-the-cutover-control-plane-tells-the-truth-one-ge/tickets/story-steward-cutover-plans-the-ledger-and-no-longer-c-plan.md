@@ -24,7 +24,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/cutover.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -123,7 +122,7 @@ Parent: `spec-python-foundry-cutover` fnd:CUTOVR-CAP-8, fnd:CUTOVR-CAP-9
 - `test_cli.py` needs no change (it lists duty names only).
 - The kill switch is a new verb mode's switch, not a retrofit: the 2026-11-11 decision on the `spec-python-foundry-cutover` memlog reads the second addendum's ruling 5 ('No retrofit kill switch is added') as forbidding only switches retrofitted onto capabilities already shipped, so `pyforge.steward.cutover_ledger_write` stays (registered by Story 124.4).
 
-## Criteria from v6 epics.md (Story 121.2)
+## Criteria (Story 121.2)
 
 As the operator,
 I want `steward cutover plan` to regenerate, append and check the capability ledger, and `steward cutover apply` gone,
@@ -132,7 +131,6 @@ So that the verb does what fnd:CUTOVR-CAP-9 promises and no code can copy a tree
 **Type:** feature • **Effort:** L • **Deps:** S-121.1, S-121.6, S-124.4 • **FR/AD:** spec-python-foundry-cutover fnd:CUTOVR-CAP-8 (the verb surface) and fnd:CUTOVR-CAP-9 (realized) • fnd:AD-25 (Story 120.1); no FR
 **Flag:** `pyforge.steward.cutover_ledger_write` (default ON in dev, staging and production: a kill switch; read in `cutover.py` with `pyforge.core.flags.read_boolean(key, default=True)` on the two write modes only; OFF refuses `--regenerate` and `--append` with the usage code and writes nothing; `plan --check` and `flip` are not gated; registered by Story 124.4)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` (in `cli.py`, only `_HELP['cutover']` and `_add_cutover_subparsers`)
-**Spec:** `planning-artifacts/specs/spec-121-2-steward-cutover-plans-the-ledger-and-no-longer-copies-trees.md`
 **Given** ruling 2 retires `apply` and the move-manifest form of `plan`, and 20 of the 36 cutover tests pin the fold
 **When** `plan` takes a mutually exclusive `--regenerate | --append | --check` (bare `plan` is `--check`), `--ledger PATH` and `--json`; `CutoverDuty.run` calls the generator and the check (findings make it exit 1); the manifest and apply code and constants are deleted; `loops_running`, `flip_root` and the flip branch stay byte for byte
 **Then** `pyforge steward cutover apply --phase 1a` exits 2 (argparse: invalid choice), the module names no `shutil`, `_PHASE_RULES`, `manifest`, `CUTOVER_FOUNDRY_ROOT`, `apply_phase` or `src/shared/packages`, no test pins the fold, and `test_flip_refused_while_loop_running` keeps its nodeid

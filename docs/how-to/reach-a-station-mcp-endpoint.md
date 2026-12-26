@@ -186,7 +186,7 @@ sidecar only marshal's face is real, so reach the other six with the faces in-pr
 
 These run from a checkout that holds the pixi environments, so install `pyforge-guild`,
 `pyforge-mason` and `pyforge-warden` there (`mason recipe build` reads its pinning from
-`$CONDA_PREFIX`, no longer from `local-recipes`), and set this before you start the host:
+`$CONDA_PREFIX`), and set this before you start the host:
 
 ```bash
 export STATION_CLI_ROOT="$PWD"

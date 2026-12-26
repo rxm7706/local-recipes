@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - docs/governance/fr-baseline.json
 ---
@@ -39,7 +38,7 @@ Type / Effort / Deps: chore / S / 20.1.
 - **AC1 — 23 arrows.** Every NFR line carries `← CAP-m`; a diff against the pre-story PRD shows exactly 23 changed NFR lines.
 - **AC2 — Defined cites.** Each cited CAP is a definition line in `../../../initiative-pyforge-warden.md`; `fr-cap-unresolved` reports nothing for warden.
 - **AC3 — The baseline.** `docs/governance/fr-baseline.json` `projects.pyforge-warden` carries no NFR id after `--prune`.
-- **AC4 — The spellings (ruling of 2026-10-26).** No requirement id of this PRD is outside the grammar `N?FR-[A-Z]?\d+(\.\d+)*`: `findings.pyforge-warden` is empty after `--prune` and the station's `owners` entry is removed; the new spellings are carried by the PRD's live text, the spine's live text, `epics.md`'s live text and the 27 code comment, docstring and help-string lines of `src/shared/packages/pyforge-warden/`; dated records, memlogs, the Dream log and CHAIN-STANDARD's quoted examples keep the old spellings; the PRD's currency section carries the old → new table.
+- **AC4 — The spellings (ruling of 2026-10-26).** No requirement id of this PRD is outside the grammar `N?FR-[A-Z]?\d+(\.\d+)*`: `findings.pyforge-warden` is empty after `--prune` and the station's `owners` entry is removed; the new spellings are carried by the PRD's live text, the spine's live text, `tickets.toml`'s live text and the 27 code comment, docstring and help-string lines of `src/shared/packages/pyforge-warden/`; dated records, memlogs, the Dream log and CHAIN-STANDARD's quoted examples keep the old spellings; the PRD's currency section carries the old → new table.
 
 ## Boundaries & Constraints
 
@@ -47,7 +46,7 @@ Type / Effort / Deps: chore / S / 20.1.
 - Trace from the CAP's success text; keep the ids as spelled, except the eight the operator's ruling of 2026-10-26 re-spells (AC4), whose three P-family titles keep the word their old ids carried.
 
 **Never:**
-- Never count arrows; never change an NFR's text; never hand-edit `SPEC.md`.
+- Never count arrows; never change an NFR's text; never hand-edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -89,9 +88,9 @@ Status: done (built 2026-10-26 in its own PR on the operator's ruling of the sam
 
 ## Review Triage Log
 
-- 2026-10-26, the ruling this story needed (doctor Epic 50 retro, open item): the ruling sheet read the story spec, the PRD's 44 baseline rows and every citation of the 14 ids across `_bmad-output/projects/pyforge-warden/`, `src/shared/packages/pyforge-warden/`, `docs/` and `.claude/`, and found nothing pinned in code or tests (27 code lines, all comments, docstrings or argparse help text; no test asserts on them; no generated page captures `--help`), that `FR-NEW-A..F` are the journeys' working labels already crosswalked to FR15/FR22/FR23/FR26/FR20/FR21 on 2026-07-12, and that the `FR30` row is the traceability note, not the `FR-30` definition. Two options: (A) re-spell in place; (B) widen CHAIN-STANDARD § 6 and the detector to a suffix family (a doctor story and a Guild-chain amendment, still leaving `FR30`/`FR33`/`FR35` and the `FR-NEW` rows to re-spell). Operator: *"A: re-spell in place to the grammar as the sheet proposes (NFR-R3.1/R3.2, NFR-P2/P3/P4, FR-33/FR-35, FR-30 after the title, FR-NEW rows name their canonical FR); rewrite the PRD, spine, epics.md and the 27 code lines; leave dated records, memlogs, Dream log and CHAIN-STANDARD examples."* Applied as AC4. One deviation from "leave dated records", recorded here and in the PRD section: the 2026-10-25 reconciliation record's bullet `- FR33 (the license gate flags) and FR35 …` was the only remaining definition-shaped `FR33` once the § I definition read `FR-33`, so the detector read it as a new unhyphenated id; the bullet gains the lead words "The bullets" so it reads as the reference it is, its words otherwise untouched.
+- 2026-10-26, the ruling this story needed (doctor Epic 50 retro, open item): the ruling sheet read the story spec, the PRD's 44 baseline rows and every citation of the 14 ids across `_bmad-output/projects/pyforge-warden/`, `src/shared/packages/pyforge-warden/`, `docs/` and `.claude/`, and found nothing pinned in code or tests (27 code lines, all comments, docstrings or argparse help text; no test asserts on them; no generated page captures `--help`), that `FR-NEW-A..F` are the journeys' working labels already crosswalked to FR15/FR22/FR23/FR26/FR20/FR21 on 2026-07-12, and that the `FR30` row is the traceability note, not the `FR-30` definition. Two options: (A) re-spell in place; (B) widen CHAIN-STANDARD § 6 and the detector to a suffix family (a doctor story and a Guild-chain amendment, still leaving `FR30`/`FR33`/`FR35` and the `FR-NEW` rows to re-spell). Operator: *"A: re-spell in place to the grammar as the sheet proposes (NFR-R3.1/R3.2, NFR-P2/P3/P4, FR-33/FR-35, FR-30 after the title, FR-NEW rows name their canonical FR); rewrite the PRD, spine, tickets.toml and the 27 code lines; leave dated records, memlogs, Dream log and CHAIN-STANDARD examples."* Applied as AC4. One deviation from "leave dated records", recorded here and in the PRD section: the 2026-10-25 reconciliation record's bullet `- FR33 (the license gate flags) and FR35 …` was the only remaining definition-shaped `FR33` once the § I definition read `FR-33`, so the detector read it as a new unhyphenated id; the bullet gains the lead words "The bullets" so it reads as the reference it is, its words otherwise untouched.
 
-## Criteria from v6 epics.md (Story 20.2)
+## Criteria (Story 20.2)
 
 As a reader who asks which capability a warden NFR bounds,
 I want each of the 23 lettered NFR lines to cite the capability or capabilities whose success it bounds,
@@ -100,7 +99,6 @@ So that the NFR tier derives from capabilities the way the FR tier does, and the
 **Type:** chore • **Effort:** S • **Deps:** S-20.1 • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (amended 2026-10-26: an NFR cites the CAP(s) it bounds; the lettered family is sanctioned); CHAIN-STANDARD § 6 and § 12; the warden capabilities each NFR bounds, traced
 **Flag:** none (`type: chore`)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (the 23 lettered NFR lines gain `← CAP-m` traced from each capability's success); `docs/governance/fr-baseline.json` (`projects.pyforge-warden`, `findings.pyforge-warden` and the `owners` row leave through `scripts/fr_baseline.py --prune`); by the operator's ruling of 2026-10-26 (option A) the eight ids outside the grammar are re-spelled in the PRD, the spine, this file's live text and the 27 code comment, docstring and help-string lines of `src/shared/packages/pyforge-warden/` (dated records, memlogs, the Dream log and CHAIN-STANDARD's quoted examples keep the old spellings)
-**Spec:** `planning-artifacts/specs/spec-20-2-every-warden-nfr-names-the-capabilities-it-bounds.md`
 **Given** none of the 23 lettered NFR lines cites a capability (measured 2026-10-26), so they sit in `fr-baseline.json`'s `projects` map as the pre-rule population (ruling (c))
 **When** each NFR is traced against the Spec's capability successes
 **Then** every NFR line carries `← CAP-m`, each cited CAP is a definition line in `../../../initiative-pyforge-warden.md`, and the independent review reads each arrow

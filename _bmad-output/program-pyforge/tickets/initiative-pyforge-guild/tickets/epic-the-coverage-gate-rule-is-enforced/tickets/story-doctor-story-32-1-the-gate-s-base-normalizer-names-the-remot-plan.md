@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-diffs-against-the-remote-track/tickets/story-the-gate-s-base-normalizer-names-the-remote-trac-plan.md` (its status reads `done`).
 - The work that enforces the rule: `_normalize_base` in `scripts/coverage_gates_ci.py` names `refs/remotes/origin/<name>` for a bare branch name and for `origin/<name>`, and `tests/scripts/test_coverage_gates_ci_driver.py` holds the cases.
 
-## Covers (v7 ids)
+## Covers
 
 - GATCOV-CAP-4: The base normalizer of `scripts/coverage_gates_ci.py` shall name `refs/remotes/origin/<name>` for a bare branch name and for `origin/<name>`, never a local branch or tag.
 

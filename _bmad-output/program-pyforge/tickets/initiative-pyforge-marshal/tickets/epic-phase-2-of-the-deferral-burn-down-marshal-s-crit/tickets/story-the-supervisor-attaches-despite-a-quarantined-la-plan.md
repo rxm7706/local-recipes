@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 warnings: [oversized]
 deferred:
@@ -44,8 +43,8 @@ declared_low_risk: false
 - No `signal` handler exists anywhere in the package. `supervisor-detach` is written only when the tick loop ends
   (`:2625-2629`), so SIGTERM, SIGHUP or an operator's `pkill` leave an open `supervisor-attach` that reads like a healthy
   supervisor (DW-FU-3-4-6).
-- `cli/spin.py::_spawn_supervisor_sidecar` (`:1102`, called from launch at `:1831` and resume at `:2400`) spawns the
-  sidecar at `:1280` and reports the outcome only as `data["supervisor_pid"]` (`:1332`) or an `MRS-SPIN-007` (`:1306`); the
+- `cli/loop_run.py::_spawn_supervisor_sidecar` (`:1102`, called from launch at `:1831` and resume at `:2400`) spawns the
+  sidecar at `:1280` and reports the outcome only as `data["supervisor_pid"]` (`:1332`) or an `MRS-LOOP-007` (`:1306`); the
   run journal never records that supervision was attempted, succeeded or failed (DW-FU-3-4-7). `_writer_id`'s docstring
   (`:855-863`) pins "never appends a third entry".
 - The agent session can write the run's `journal.jsonl` through the Tier-3 backlink. Making it unwritable or replacing it
@@ -81,7 +80,7 @@ Type / Effort / Deps: fix / L / —.
 - Given a run directory whose only `run-launch` line is unparseable and whose watched pid is alive When the supervisor starts Then it journals a `supervisor-attach` carrying the quarantine count and an MRS-SUPV WARN, and keeps heartbeating
 - Given a journal with no launch entry and no quarantined line When the supervisor starts Then it stays inert with no journal write, as today
 - Given a running supervisor When it receives SIGTERM, SIGHUP or SIGINT Then its last journal entry is a `supervisor-detach` whose reason names the signal
-- Given `marshal factory spin` or `resume` When the sidecar spawn succeeds or raises Then the run journal holds one entry recording the sidecar pid or the error
+- Given `marshal factory loop` or `resume` When the sidecar spawn succeeds or raises Then the run journal holds one entry recording the sidecar pid or the error
 - Given a supervised run When the journal is replaced, truncated, or made read-only between ticks Then the supervisor stops the watched run through `HarnessPort.stop` and records why, and never exits leaving the run alive and unwatched
 - Given each fix removed in turn When its new test runs Then it fails (mutation)
 
@@ -113,9 +112,9 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
 - `M/src/pyforge/marshal/adapters/fs_local.py` -- `LocalFs.append_line` (`:296-344`, `O_WRONLY|O_APPEND|O_CREAT`, one `os.write`, short-write and
   embedded-newline guards); `acquire_advisory_lock`/`release_advisory_lock` (`:360-410`) are the held-descriptor precedent. This file is the only
   place `os.open`/`os.write` may live (`tests/meta/test_p01_write_primitives_only_in_fs.py`, `test_ad11_write_boundary.py`).
-- `M/src/pyforge/marshal/cli/spin.py` -- `_writer_id` docstring (`:855-863`, pins "never appends a third entry"); `_append_entry` (`:952-963`, the one write
-  path); `_spawn_supervisor_sidecar` (`:1102-1332`, spawn at `:1279-1298`, `ProcessError` -> `MRS-SPIN-007` at `:1299-1330`, success sets
-  `data["supervisor_pid"]` at `:1332`); callers `run_spin` (`:1831`) and `run_resume` (`:2400`, `launched_via="bmad-loop resume"`). Launch writes
+- `M/src/pyforge/marshal/cli/loop_run.py` -- `_writer_id` docstring (`:855-863`, pins "never appends a third entry"); `_append_entry` (`:952-963`, the one write
+  path); `_spawn_supervisor_sidecar` (`:1102-1332`, spawn at `:1279-1298`, `ProcessError` -> `MRS-LOOP-007` at `:1299-1330`, success sets
+  `data["supervisor_pid"]` at `:1332`); callers `run_loop` (`:1831`) and `run_resume` (`:2400`, `launched_via="bmad-loop resume"`). Launch writes
   counters 0 (intent) and 1 (outcome) under `_writer_id()`; resume the same.
 - `M/src/pyforge/marshal/core/findings.py` (`REGISTERED_CODES` tuple around `:1466-1478`; the long docstring above it narrates each story's codes)
   and `M/src/pyforge/marshal/core/verdict.py` (`:867-880` table, `MRS-SUPV-010` last in the SUPV family; highest `MRS-SPIN` is `-017`).
@@ -123,7 +122,7 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
   `build_entry` / `prepare_for_write`; observation kinds are free-form strings validated against `schemas/journal.json`.
 - Tests: `M/tests/unit/test_supervisor.py` (`FakeFs` `:68-117`, `FakeProcess`, `FakeHarness` `:287-350` records `stop_calls`, `_launch_outcome_line`
   `:474`; pins to change: `:922` missing sidecar blob, `:1119` and `:1156` append failure, `:5200` quarantined journal);
-  `M/tests/unit/test_publisher.py:329` (a second `FsPort` fake that drives `run_supervisor`, `:358`); `M/tests/unit/test_spin.py` (spawn tests,
+  `M/tests/unit/test_publisher.py:329` (a second `FsPort` fake that drives `run_supervisor`, `:358`); `M/tests/unit/test_loop_run.py` (spawn tests,
   `_fake_run_supervisor` at `:1604`); `M/tests/unit/test_fs_local.py`; `M/tests/unit/test_findings.py` (`:65` exact registry set);
   `M/tests/meta/test_ad9_supervisor_no_control_channel.py` (bans only `socket` and `multiprocessing`, so `import signal` is allowed).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- rows `DW-FU-3-4-3` (`:3545`), `DW-FU-3-4-6` (`:3585`),
@@ -141,10 +140,10 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
   `MRS-SUPV-011`; install and restore the three signal handlers around the run and break the tick loop on a signal; open the journal once, route
   `_write_entry` through the handle, check journal integrity each tick, and fail closed per D5. Rewrite the inert-check paragraph of the module
   docstring and add the signal and tamper paragraphs. Do not touch the idle ladder or the budget ceilings (Story 82.5).
-- `M/src/pyforge/marshal/cli/spin.py` -- fix 3 (D3): journal one `supervisor-spawn` observation from `_spawn_supervisor_sidecar` for launch and resume;
-  a failure to journal it adds `MRS-SPIN-018` (WARN) and never changes the launch outcome; correct `_writer_id`'s docstring.
+- `M/src/pyforge/marshal/cli/loop_run.py` -- fix 3 (D3): journal one `supervisor-spawn` observation from `_spawn_supervisor_sidecar` for launch and resume;
+  a failure to journal it adds `MRS-LOOP-018` (WARN) and never changes the launch outcome; correct `_writer_id`'s docstring.
 - `M/src/pyforge/marshal/core/findings.py`, `M/src/pyforge/marshal/core/verdict.py` -- register `MRS-SUPV-011`, `MRS-SUPV-012`, `MRS-SUPV-013`,
-  `MRS-SPIN-018`, all `Verdict.WARN`; extend the narrating docstring/comments in both files the way Story 3.9 and 33.4 did.
+  `MRS-LOOP-018`, all `Verdict.WARN`; extend the narrating docstring/comments in both files the way Story 3.9 and 33.4 did.
 - `M/tests/unit/test_supervisor.py`, `M/tests/unit/test_publisher.py` -- give both `FsPort` fakes the four new methods (the supervisor fake delegates
   `append_held` to `append_line` so `appended_lines` and `fail_append_line_on_call` keep working, and computes `held_file_state` from its journal text
   plus appended bytes with an override for a tampered state). Pass an explicit `FakeHarness` to every test that reaches a failing append, since a
@@ -152,8 +151,8 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
   now also stops the run).
 - `M/tests/unit/test_supervisor.py` -- one new test per acceptance criterion below, each named for its criterion; signal tests drive the real handlers with
   `signal.raise_signal` from inside the injected `sleep` and assert the previous handlers are restored afterwards.
-- `M/tests/unit/test_spin.py` -- spawn success and `ProcessError` each journal exactly one `supervisor-spawn` entry for `run_spin` and for `run_resume`; a
-  failing journal append for it yields `MRS-SPIN-018` and an unchanged exit code.
+- `M/tests/unit/test_loop_run.py` -- spawn success and `ProcessError` each journal exactly one `supervisor-spawn` entry for `run_loop` and for `run_resume`; a
+  failing journal append for it yields `MRS-LOOP-018` and an unchanged exit code.
 - `M/tests/unit/test_fs_local.py` -- `LocalFs` handle behaviour on a real `tmp_path`: append through the handle, same-file after other writers append,
   not-same-file after a rename-over, `present=False` after unlink, size shrink after truncate, `writable=False` after `chmod 0o444` while the held
   descriptor still accepts an append.
@@ -201,7 +200,7 @@ signal that arrives before the handlers exist kills the process before any attac
 `JournalEntryId(_writer_id(), 2)` through `_append_entry(fs, run_dir, entry, fsync=False)`. Payload: `{"supervisor_pid": <pid>, "watched_pid": <pid>,
 "launched_via": <str>}` on success; the same with `"supervisor_pid": None` plus `"error": str(exc)` on `ProcessError`. The entry is written after the
 sidecar may already be running, so the two writers' order is undefined; they are distinct writer ids and `append_line` is line-atomic, which is the
-property the journal relies on. Update `_writer_id`'s docstring and the "spawn stays last" comments in `run_spin` accordingly.
+property the journal relies on. Update `_writer_id`'s docstring and the "spawn stays last" comments in `run_loop` accordingly.
 
 **D4 -- held handle and integrity (fix 4).** `LocalFs.open_append` opens `O_WRONLY | O_APPEND` with no `O_CREAT`, so a removed journal is never silently
 recreated; it raises `FsError` on `OSError` and lets `ValueError` (NUL path) through like the other methods. `held_file_state` does `os.fstat(fd)` and
@@ -269,7 +268,7 @@ Closes: DW-FU-3-4-3, DW-FU-3-4-6, DW-FU-3-4-7, DW-FU-3-4-8.
   - `[medium]` `[patch]` (Blind Hunter 5) A signalled sleep skips the fresh liveness reading, so a watched process that exited during the sleep is detached as `signal-<NAME>` — Verified at the `break` after the sleep: `watched_alive` was last tick's `True`, so the post-loop `signal-` reason won and escalation detection (skipped when `detach_reason` is set) never ran. Fixed: one fresh `process.is_alive` reading before the `break`; new test `test_a_signal_during_the_sleep_after_the_watched_process_exited_keeps_the_natural_exit_reason`.
   - `[false]` `[reject]` (Blind Hunter 6) The unproven-ownership attach is heartbeat-only; pass the harness run id on argv to supervise it fully — Refuted: the intent's AC for fix 1 reads "keeps heartbeating"; a new argv positional changes the ten-positional contract the intent never asks to change.
   - `[low]` `[reject]` (Blind Hunter 7) The residual risks (same-size in-place rewrite, same-uid SIGKILL, root `os.access`, one-tick latency) sit in prose while DW-FU-3-4-8 is closed; the closed rows' `verified:` text cites a renamed test — SIGKILL and the same-size rewrite are the intent's stated limits; the `verified:` lines are dated history of a closed row.
-  - `[low]` `[reject]` (Blind Hunter 8) `MRS-SPIN-018` collides with Story 47.1's spec — Shares a root cause with Verification Gap 4. No collision exists on `main`; 47.1 never landed and its only mention is a triage-log row of a reverted attempt, so whichever story lands second takes the next free code under the registry's normal rule.
+  - `[low]` `[reject]` (Blind Hunter 8) `MRS-LOOP-018` collides with Story 47.1's spec — Shares a root cause with Verification Gap 4. No collision exists on `main`; 47.1 never landed and its only mention is a triage-log row of a reverted attempt, so whichever story lands second takes the next free code under the registry's normal rule.
   - `[low]` `[patch]` (Blind Hunter 9) `test_every_entry_goes_through_the_one_held_descriptor` fills `used_append_line_directly` and never asserts it — Shares a root cause with Verification Gap 1 and Edge Case Hunter 10. Fixed: `FakeFs.direct_append_line_calls` counts only direct `append_line` calls (held appends use a private helper), and the test asserts it is 0 and that entries were appended.
   - `[false]` `[reject]` (Blind Hunter 10) `_fail_closed` can leave the run alive when `stop` fails or raises something other than `HarnessError` — Refuted: a `False` or `HarnessError` result is recorded (`stopped: false`, `MRS-SUPV-012`) in the same shape as the existing `budget-stop` and `defer` stops; `LocalHarness.stop` converts every launch failure and timeout to `HarnessError` (`harness_bmadloop.py:1727-1733`), so nothing else escapes.
   - `[low]` `[reject]` (Blind Hunter 11) Stringly-typed tamper kinds, a handle with no closed marker, a port docstring that says "at most once" beside a double-close test — No caller can reach the `KeyError` (the four kinds are closed in one function), `close_append` runs once in the outermost `finally`, and the double-close test pins the documented never-raises behaviour.
@@ -278,7 +277,7 @@ Closes: DW-FU-3-4-3, DW-FU-3-4-6, DW-FU-3-4-7, DW-FU-3-4-8.
   - `[low]` `[patch]` (Verification Gap, other 1) The held-descriptor test claims more than it asserts — Same root cause and fix as Blind Hunter 9 (shares its route).
   - `[low]` `[reject]` (Verification Gap, other 2) A non-journal `ValueError` stops the watched run and no test drives it — Same root cause and verdict as Intent Alignment 1.
   - `[medium]` `[patch]` (Verification Gap, other 3) A signal during the sleep while the watched process exits in the same sleep is labelled `signal-<NAME>` — Same defect as Blind Hunter 5; one fix.
-  - `[low]` `[reject]` (Verification Gap, other 4) `MRS-SPIN-018` is claimed by two specs with no guard — Same root cause and verdict as Blind Hunter 8.
+  - `[low]` `[reject]` (Verification Gap, other 4) `MRS-LOOP-018` is claimed by two specs with no guard — Same root cause and verdict as Blind Hunter 8.
   - `[low]` `[reject]` (Edge Case Hunter 1) A non-journal `ValueError`/`FsError` stops a healthy run, labelled `journal-tampered` — Same root cause and verdict as Intent Alignment 1.
   - `[medium]` `[patch]` (Edge Case Hunter 2) The signal `break` precedes the liveness re-read, so `watched_alive` is stale — Same defect as Blind Hunter 5; one fix.
   - `[low]` `[reject]` (Edge Case Hunter 3) A second signal is ignored while a blocking call hangs — Same root cause and verdict as Intent Alignment 5.
@@ -305,7 +304,7 @@ Closes: DW-FU-3-4-3, DW-FU-3-4-6, DW-FU-3-4-7, DW-FU-3-4-8.
   - `[low]` `[reject]` (Intent Alignment 6) Every `FsError`/`ValueError` reaching the final handler fails closed, broader than "an append that fails" — carried: first pass's Intent Alignment 1 (a label difference over a path that already ended the supervisor with exit 1).
   - `[low]` `[reject]` (Intent Alignment 7) `os.access` read-only detection is true for root — carried: first pass's Intent Alignment 7.
   - `[low]` `[reject]` (Intent Alignment 8) The identity and size check misses a truncate-and-regrow within one tick and a same-size rewrite, has one tick of latency, and runs only while the watched process is alive — carried: first pass's Blind Hunter 7 (the intent's own stated limits, repeated under Residual risks).
-  - `[false]` `[reject]` (Intent Alignment 9) The spawn tests use fakes, the parent appends after the spawn so order against the sidecar's own appends is undefined, and the entry does not say the sidecar attached — Refuted: AC 4 asks for one entry recording the pid or the error, which `test_spin.py` pins; `append_line` is one `O_APPEND` write so interleaving cannot tear a line, the per-tick floor absorbs the growth, and "the sidecar attached" is the sidecar's own `supervisor-attach`.
+  - `[false]` `[reject]` (Intent Alignment 9) The spawn tests use fakes, the parent appends after the spawn so order against the sidecar's own appends is undefined, and the entry does not say the sidecar attached — Refuted: AC 4 asks for one entry recording the pid or the error, which `test_loop_run.py` pins; `append_line` is one `O_APPEND` write so interleaving cannot tear a line, the per-tick floor absorbs the growth, and "the sidecar attached" is the sidecar's own `supervisor-attach`.
   - `[false]` `[reject]` (Intent Alignment 10) The readers of the journal are unchanged: `status.py` ignores detach reasons and `_MARSHAL_INITIATED_DETACH_REASONS` lacks the new ones — carried: first pass's Blind Hunter 3 and Edge Case Hunter 14 (that set is fed by the dispatch journal's `stop_reason`, not by this supervisor's detach reasons); `cli/status.py` reads only `supervisor-attach` and `supervisor-heartbeat`, and the missing heartbeats of a detached supervisor correctly read as a stopped one.
   - `[false]` `[reject]` (Intent Alignment 11) The new detach reasons are not registered anywhere, only the four codes are — carried: first pass's Intent Alignment 6.
   - `[false]` `[reject]` (Intent Alignment 12) The mutation criterion is proved in prose, not by a repeatable artifact — carried: first pass's Intent Alignment 8.
@@ -350,7 +349,7 @@ Status: done
 
 1. A journal with no run-launch or run-resume entry for any run id but at least one quarantined line now attaches. `supervisor-attach` carries `quarantined: <n>` and `MRS-SUPV-011`, and supervision is heartbeat-only because no harness run id is recoverable. A launch or resume entry naming only another run id, or a journal with no quarantined line, stays inert.
 2. SIGTERM, SIGHUP and SIGINT journal a final `supervisor-detach` whose reason is `signal-<NAME>` and exit 0. The handlers raise only while the loop is sleeping, are restored on every exit, and are skipped off the main thread.
-3. `marshal factory spin` and `resume` journal one `supervisor-spawn` observation (counter 2) carrying the sidecar pid, or `supervisor_pid: None` plus the error. A failure to journal it is `MRS-SPIN-018` (WARN) and never changes the launch outcome.
+3. `marshal factory loop` and `resume` journal one `supervisor-spawn` observation (counter 2) carrying the sidecar pid, or `supervisor_pid: None` plus the error. A failure to journal it is `MRS-LOOP-018` (WARN) and never changes the launch outcome.
 4. The supervisor opens its journal once through a new `FsPort` held-descriptor family and checks it every tick for a removed, replaced, truncated or read-only file. A tamper or a failed append stops the watched run through `HarnessPort.stop`, records why on stderr and in a best-effort final `supervisor-detach` (`journal-tampered`, `MRS-SUPV-012`), and exits 1. With no harness run id it reports `MRS-SUPV-013` once and keeps watching.
 
 **Files changed** (under `src/shared/packages/pyforge-marshal/` unless rooted):
@@ -358,9 +357,9 @@ Status: done
 - `src/pyforge/marshal/ports/fs.py` -- `AppendHandle`, `HeldFileState` and the four held-descriptor methods on `FsPort`.
 - `src/pyforge/marshal/adapters/fs_local.py` -- the `LocalFs` implementation: `O_WRONLY | O_APPEND`, no `O_CREAT`, `append_line`'s newline and short-write guards, `fstat` compared with `stat`.
 - `src/pyforge/marshal/supervisor/__main__.py` -- unproven attach, signal handling, held descriptor, per-tick integrity check, `_fail_closed`, torn-tail terminator, module docstring.
-- `src/pyforge/marshal/cli/spin.py` -- `_journal_supervisor_spawn` for launch and resume, and the corrected `_writer_id` docstring.
-- `src/pyforge/marshal/core/findings.py`, `src/pyforge/marshal/core/verdict.py` -- `MRS-SUPV-011`, `MRS-SUPV-012`, `MRS-SUPV-013` and `MRS-SPIN-018`, all WARN.
-- `tests/unit/test_supervisor.py`, `test_publisher.py`, `test_spin.py`, `test_fs_local.py`, `test_findings.py` and `tests/meta/test_ad11_write_boundary.py` -- one test per acceptance criterion, real-`LocalFs` tamper tests, and the pins that counted two spin appends (now three).
+- `src/pyforge/marshal/cli/loop_run.py` -- `_journal_supervisor_spawn` for launch and resume, and the corrected `_writer_id` docstring.
+- `src/pyforge/marshal/core/findings.py`, `src/pyforge/marshal/core/verdict.py` -- `MRS-SUPV-011`, `MRS-SUPV-012`, `MRS-SUPV-013` and `MRS-LOOP-018`, all WARN.
+- `tests/unit/test_supervisor.py`, `test_publisher.py`, `test_loop_run.py`, `test_fs_local.py`, `test_findings.py` and `tests/meta/test_ad11_write_boundary.py` -- one test per acceptance criterion, real-`LocalFs` tamper tests, and the pins that counted two loop appends (now three).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- four rows closed with `resolved:` lines.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` and `.../spec-pyforge-core/.memlog.md` -- surface-reconcile `event` entries naming every governed path changed. No baseline was stamped.
 
@@ -374,7 +373,7 @@ Status: done
 - Rejected, grouped:
   - A non-journal `ValueError` or `FsError` also fails closed. That changes a diagnostic label only, satisfies the intent's invariant, and D5 designed it.
   - A mid-tick signal waits for the tick, which is bounded by subprocess timeouts.
-  - `MRS-SPIN-018` also appears in Story 47.1's never-landed review log. There is no collision on `main`.
+  - `MRS-LOOP-018` also appears in Story 47.1's never-landed review log. There is no collision on `main`.
   - Findings that restate an intent requirement: a heartbeat-only unproven attach, any quarantined line counting, a signal detach, and a failed `stop` recorded rather than retried.
 
 **Follow-up review pass (2026-10-02).** The first pass recommended this one: it patched two medium entries and named one unverified risk, that no test delivers a real signal to a separate supervisor process or races a live sidecar's `supervisor-spawn` append against the parent's.
@@ -412,11 +411,11 @@ Status: done
 
 - A same-size, same-inode in-place rewrite of the journal is not detectable by this check. Privilege separation stays out of scope per Boundaries.
 - The final `supervisor-detach` and the `supervisor-journal-fault` observation are best-effort and may land on an unlinked or truncated file. The stderr line in `supervisor.log` is the durable record, and detection lags up to one 60 s tick.
-- `MRS-SPIN-018` is also named in blocked Story 47.1's review log. Whichever story lands second takes the next free code.
+- `MRS-LOOP-018` is also named in blocked Story 47.1's review log. Whichever story lands second takes the next free code.
 - A tamper that leaves the journal replaced while no harness run id is known is reported but cannot be acted on.
 - A journal that is not valid UTF-8 still leaves the supervisor inert on a run Marshal started (deferred, medium; see `deferred:`). DW-FU-3-4-3 is closed for lines `fold` quarantines, not for this path: the ledger's `resolved:` line says what was fixed and does not claim it.
 
-## Criteria from v6 epics.md (Story 82.4)
+## Criteria (Story 82.4)
 
 As the operator relying on a run's journal as its record of supervision,
 I want the supervisor to watch a run whose launch line is unreadable, to journal its own spawn and every way it stops, and
@@ -426,25 +425,25 @@ So that a live run is never left unsupervised while its journal reads as healthy
 **Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** Story 3.4 (FR-11; NFR-4, NFR-5; AD-9, AD-20); `spec-pyforge-marshal`
 MARSHL-CAP-2 (a run is watched from outside by something the session cannot disable) • **Surface:**
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` (`run_supervisor`, `main`),
-`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (`_spawn_supervisor_sidecar`, `_writer_id`),
+`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` (`_spawn_supervisor_sidecar`, `_writer_id`),
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/fs.py`,
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`,
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`,
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`,
-`src/shared/packages/pyforge-marshal/tests/unit/` (the supervisor and spin tests)
+`src/shared/packages/pyforge-marshal/tests/unit/` (the supervisor and loop tests)
 **Given** a Marshal-started run whose `run-launch` journal line `core.journal.fold` quarantines
 **When** the supervisor starts (`supervisor/__main__.py:928-967`, today an inert `return 0` with one stderr line)
 **Then** it attaches and supervises, journaling a `supervisor-attach` that carries the quarantine count and a new MRS-SUPV
 WARN; a journal with neither a launch entry nor a quarantined line stays inert as today
 **And** SIGTERM, SIGHUP and SIGINT journal a `supervisor-detach` whose reason names the signal before the process exits (no
-`signal` import exists in the package today); `_spawn_supervisor_sidecar` (`cli/spin.py:1102`, spawn at `:1280`, outcome
-today only in `data["supervisor_pid"]` or `MRS-SPIN-007`) journals the spawn's pid or failure for launch and resume alike;
+`signal` import exists in the package today); `_spawn_supervisor_sidecar` (`cli/loop_run.py:1102`, spawn at `:1280`, outcome
+today only in `data["supervisor_pid"]` or `MRS-LOOP-007`) journals the spawn's pid or failure for launch and resume alike;
 a journal replaced, truncated or made unwritable under the supervisor (today `:2649-2667` prints one stderr line and
 returns 1) makes it stop the watched run and record why, never exit leaving the run unsupervised; removing each fix fails
 its new test (mutation); the story closes DW-FU-3-4-3, DW-FU-3-4-6, DW-FU-3-4-7 and DW-FU-3-4-8 in
 `deferred-work-ledger.md` (status `closed`, a `resolved:` line naming this story);
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-11` (FR-11). Restored: `MARSHL-REQ-11` from `archive-v6/epics.md` line 8508 (Story 82.4's `**FR/AD:**` line: `FR-11`).
+The entry covers `MARSHL-REQ-11` (FR-11).

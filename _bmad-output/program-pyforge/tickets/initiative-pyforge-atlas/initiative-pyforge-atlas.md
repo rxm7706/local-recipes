@@ -2,7 +2,7 @@
 type: initiative
 title: "pyforge-atlas"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md, ../../../../../../docs/dreams/pyforge-atlas.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md, docs/dreams/pyforge-atlas.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/signals.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/degradation-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/constitution-provenance.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/complete-export-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/capabilities-pyforge-atlas/capabilities-pyforge-atlas.md]
 after: []
 status: in-progress
@@ -14,14 +14,13 @@ surface-drift-exclude:
 owner-dream:
   pyforge-atlas: docs/dreams/pyforge-atlas.md
 covers-dreams:
-  pyforge-atlas: [docs/dreams/pyforge-atlas.md, archive/docs/dreams/artifactory-download-intelligence.md, archive/docs/dreams/atlas-kedro-catalog-expansion.md, archive/docs/dreams/atlas-query-dashboards.md, archive/docs/dreams/conda-forge-packaging-inventory-operations.md, archive/docs/dreams/enterprise-data-models-and-apis.md, archive/docs/dreams/kedro-org-tooling-adoption.md, archive/docs/dreams/microsoft-org-sweep.md, archive/docs/dreams/pyforge-atlas-intelligence-platform.md, archive/docs/dreams/unity-data-stack.md, archive/docs/dreams/upstream-discovery.md, archive/docs/dreams/wagtail-corporate-brain.md, archive/docs/dreams/wasm-analytics-stack.md]
+  pyforge-atlas: [docs/dreams/pyforge-atlas.md]
 ---
 
 # pyforge-atlas
 
 ## Description
 
-pyforge-atlas, converted from its v6 planning folder.
 
 ## Outcome
 
@@ -146,7 +145,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-CAP-33: Adapter results shall join the identity space that Phase C already maintains, so an Artifactory-observed package resolves to the same PyPI or conda-forge identity
 - ATLAS-CAP-34: Atlas shall flag a package pulled from Artifactory with no public PyPI counterpart as internal or private
 - ATLAS-CAP-35: Atlas shall ship the Artifactory work as the Kedro pipeline `artifactory_downloads`, which follows the phase conventions and writes five Parquet datasets under the data root
-- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CF_ATLAS_DB` or legacy `.claude/data/`
+- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CONDA_FORGE_ATLAS_DB` or legacy `.claude/data/`
 - ATLAS-CAP-37: Atlas shall declare every live source of the inventory verification matrix in `catalog.yml`, fetch it at the dataset layer and materialize it as Parquet
 - ATLAS-CAP-38: Kedro ingest of the PURL Associator, OT board, overlays and identity export shall replace the identity script's parallel HTTP and GraphQL fetches
 - ATLAS-CAP-39: The inventory scripts shall stop owning public-index fetch and identity join, and orchestrate only ranking, JFROG telemetry, dashboard canvases and optional issue creation
@@ -160,7 +159,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-CAP-47: Bokeh and Panel asset URLs shall resolve to locally served or mirrored assets, for static fragments and WebSocket apps alike (retired 2026-09-09)
 - ATLAS-CAP-48: The query plane shall serve its library face behind one pixi-sourced boot script and raise the HTTP face only when the platform stack is up
 - ATLAS-CAP-49: A named downstream plane pipeline shall derive the composed semantic stores that the dashboard pages bind to, leaving the seven closed pipelines sealed
-- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, porting the remaining 19 of 28 CLI pages BSL-routed once the CIS two-spine specs exist
+- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, every CLI page routed through the BSL
 - ATLAS-CAP-51: Atlas shall regenerate the packaging inventory on a clean workspace from live indexes and curated feeds materialized as Parquet, with an inspectable ranking
 - ATLAS-CAP-52: Atlas shall give each OT-universe library that lacks an `OT_Issue_URL` one tracking issue, and each ranked row its Mason handoff
 - ATLAS-CAP-53: The dataflow shall ingest GitHub-trending Python repos by HTML scrape with a GitHub Search API fallback, and never fail the pipeline on scrape drift
@@ -183,7 +182,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-CAP-70: Atlas shall audit every piece of `kedro-skills` guidance, run pinned against the real project, against its AD-invariants before it lands in `.agents/skills/`
 - ATLAS-CAP-71: Atlas shall commit an explicit adopt-or-defer decision on `vscode-kedro`, with its reason, where the next reader finds it
 - ATLAS-CAP-72: An operator or agent shall provision every atlas component from conda-forge through `pixi.toml`, scaffolded by `nebi`, on the Python 3.14 floor, including air-gapped
-- ATLAS-CAP-73: Atlas's Spec folder shall let a reader who has only that folder name everything that atlas exposes
+- ATLAS-CAP-73: Atlas's initiative folder shall let a reader who has only that folder name everything that atlas exposes
 
 ## Constraints
 
@@ -240,7 +239,7 @@ pyforge-atlas, converted from its v6 planning folder.
 ## Boundaries
 
 - Non-goal: **A public, versioned API tier** — access is agent-mediated (MCP + `a2a`) and no HTTP surface exists. **Deferred, not refused**: it is committed as a real future capability, tracked as **DC-1** in the PRD § 6.4. Non-goal *for this scope*, not forever.
-- Non-goal: **Live production bring-ups** — Dagster daemon, PostgreSQL servers and an RWX-capable storage class, live Wagtail, agno LLM synthesis, and the production `vss` retriever each ship a seam and run against local/embedded defaults. *(Storage kind re-pointed 2026-09-09, batch § 2.3 C16 / row atlas-B6: this line read "MinIO/PostgreSQL servers", a phrase inherited from atlas's own DW-H1 ledger heading rather than chosen here. `docs/dreams/pyforge-unifying-strategy.md:406-408` — "No MinIO as a fourth core kind", re-affirmed 2026-09-05. The Non-goal itself is unchanged: this Spec provisions no servers.)* Tracked as **DC-2…DC-6** in the PRD § 6.4. *(Each was properly deferred at build time — `DW-C1-1`/`DW-G3`, `DW-H1`…`DW-H4`. The live Tier-3 ledger is truncated to 9 and gitignored, but the complete set of **52** is consolidated and tracked at `planning-artifacts/deferred-work-ledger.md`; DC-2…DC-6 are the contract-level re-statement of the six that outlived the migration.)*
+- Non-goal: **Live production bring-ups** — Dagster daemon, PostgreSQL servers and an RWX-capable storage class, live Wagtail, agno LLM synthesis, and the production `vss` retriever each ship a seam and run against local/embedded defaults. *(Storage kind re-pointed 2026-09-09, batch § 2.3 C16 / row atlas-B6: this line read "MinIO/PostgreSQL servers", a phrase inherited from atlas's own DW-H1 ledger heading rather than chosen here. `docs/dreams/pyforge-unifying-strategy.md:406-408` — "No MinIO as a fourth core kind", re-affirmed 2026-09-05. The Non-goal itself is unchanged: this Spec provisions no servers.)* Tracked as **DC-2…DC-6** in the PRD § 6.4. *(Each was properly deferred at build time — `DW-C1-1`/`DW-G3`, `DW-H1`…`DW-H4`. The live Tier-3 ledger is truncated to 9 and gitignored, but the complete set of **52** is consolidated and tracked at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`; DC-2…DC-6 are the contract-level re-statement of the six that outlived the migration.)*
 - Non-goal: **A separate graph, vector, or dataframe engine** — one engine, by decision, not by omission.
 - Non-goal: **Continued SQLite and hand-rolled checkpoint-table orchestration.**
 - Non-goal: **Standalone binaries or JVM dependencies**, and any non-conda-forge provisioning path outside the two recorded exceptions.
@@ -293,7 +292,6 @@ pyforge-atlas, converted from its v6 planning folder.
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Dropped: ATLAS-REQ-23, ATLAS-REQ-24, ATLAS-REQ-25, ATLAS-REQ-26, ATLAS-REQ-27, ATLAS-REQ-28, ATLAS-REQ-29, ATLAS-REQ-30, ATLAS-REQ-31, ATLAS-REQ-32, ATLAS-REQ-33, ATLAS-REQ-34, ATLAS-REQ-35, ATLAS-REQ-36, ATLAS-REQ-37, ATLAS-REQ-38, ATLAS-REQ-39, ATLAS-REQ-40, ATLAS-REQ-41, ATLAS-REQ-42, ATLAS-REQ-43, ATLAS-REQ-44, ATLAS-REQ-45, ATLAS-REQ-46, ATLAS-REQ-47, ATLAS-REQ-48, ATLAS-REQ-49, ATLAS-REQ-50, ATLAS-REQ-51, ATLAS-REQ-52, ATLAS-REQ-53, ATLAS-REQ-54, ATLAS-REQ-55, ATLAS-REQ-56, ATLAS-REQ-57, ATLAS-REQ-58, ATLAS-REQ-59, ATLAS-REQ-60 — the Unity Data Stack satellite these FR-23 to FR-60 requirements came from is retired and was never built, so their text binds nothing (PRD `prd-pyforge-atlas-2026-07-17.md` line 3654, "Retire both", 2026-11-10); operator ruling 2026-12-19 (dt), 'Dropped (Recommended)', recorded on `docs/dreams/pyforge-steward.md`.
 - Assumption: The 2026-07-18 migration's story set was **complete** at 32 of 32; the station has added epics since, so this contract is written in the present tense as a standing description of what Atlas is, not a plan for building it, and each capability's marker says what is built, open or retired.
 - Assumption: The stack bets remain current: a 2026-07-25 currency review found every component actively maintained with no deprecations. The orchestration binding's single-maintainer bus factor is a confirmed **watch item**, not an active problem — the recorded exit ramps are the standing mitigation, and the replaceable-glue constraint is what makes them cheap.

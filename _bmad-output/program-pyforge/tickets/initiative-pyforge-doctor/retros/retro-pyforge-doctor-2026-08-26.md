@@ -6,7 +6,6 @@ updated: '2026-08-26'
 scope: 'Everything since the 2026-08-08 whole-build retro: Epics 5–18 (66 stories), the code→retro currency edge that fired at 2026-08-24 vs. 2026-08-08'
 evidence:
   - 'git log --oneline --since=2026-08-08 -- src/shared/packages/pyforge-doctor (65 commits)'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml (82/82 done, stamped 2026-08-26)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-*.md (Epic 5–18 story specs, 2026-08-09 → 2026-08-26)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/*-2026-08-08.md (the refresh wave this period opened with)'
 ---

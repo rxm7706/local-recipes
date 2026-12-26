@@ -190,7 +190,7 @@ Status: done
 
 **Residual risks:** Pre-existing portal import guard failure; pixi.toml regex parser may miss exotic task block shapes; no standalone pixi/detectors-ci entry for parity yet.
 
-## Criteria from v6 epics.md (Story 16.3)
+## Criteria (Story 16.3)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-packaging-factory (governs `.claude/tools/conda_forge_server.py`) • marshal `spec-agent-tool-surface` FR-155 / Story 18.2 (the primitive being extended) • CFE Rule 1 + Rule 2
 **Surface:** `.claude/tools/conda_forge_server.py` (a declared CLI↔tool mapping + any CLI-only/tool-only allowlist), a new parity meta-test under `.claude/skills/conda-forge-expert/tests/meta/`, `pixi.toml` (the task, if a new one is needed) + the `SCRIPTS` list in `tests/meta/test_all_scripts_runnable.py` if a script is added (the three-place rule)

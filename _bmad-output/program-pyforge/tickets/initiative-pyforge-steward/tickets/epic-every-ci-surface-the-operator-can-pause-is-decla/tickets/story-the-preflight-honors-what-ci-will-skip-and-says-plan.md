@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-every-ci-job-carries-its-pause-switch-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
@@ -126,7 +125,7 @@ Verification: pyforge-steward-test (2568 passed), test_preflight_ci + test_prefl
 - 2026-10-13: specced from Epic 99's Story 99.5 text ahead of its dependencies' landing so the steward chain runs
   unattended (operator direction 2026-10-13).
 
-## Criteria from v6 epics.md (Story 99.5)
+## Criteria (Story 99.5)
 
 As an author whose local pre-push gate cannot see which CI jobs are paused,
 I want `pr-preflight` to skip what CI will skip, say so before it runs, and let me override it,
@@ -141,6 +140,6 @@ So that the local twin judges a branch the way CI will, and a paused surface is 
 **And** the `pre-push` hook prints the same banner; `platform-ci-local` and `pyforge-steward-guild-image-build` print it for their paused CI twin and still run every requested stage; with the flag off, selection is Story 99.2's declared-state resolution with no snapshot and no banner.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6545, the archived Story 99.5's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

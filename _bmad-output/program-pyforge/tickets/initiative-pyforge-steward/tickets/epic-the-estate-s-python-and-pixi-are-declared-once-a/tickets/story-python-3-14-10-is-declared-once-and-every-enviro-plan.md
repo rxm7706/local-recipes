@@ -21,7 +21,6 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - scripts/target_version_check.py
 warnings: []
@@ -81,7 +80,7 @@ Ledger key: `148-1-python-3-14-10-is-declared-once-and-every-environment-locks-i
 - What followed from it in the full preflight: two tests that pinned an environment's feature list (`bmad-suite-full`, `pyforge-marshal`) now expect `interpreter` first; and marshal's live half, which had run on 3.15, met Python 3.14's dataclasses resolving string annotations through `sys.modules[cls.__module__]`. The two loaders in `test_promote_sprint_status_regressions.py` that run `scripts/promote_sprint_status.py` and `scripts/fleet_scan.py` from a file now register the module first, and the 16 errors in its eight tests are gone.
 - AC1: `target-version-check` exits 0. AC2: `llms-full-check` exits 0.
 
-## Criteria from v6 epics.md (Story 148.1)
+## Criteria (Story 148.1)
 
 As the operator of the estate,
 I want one Python declaration in `pixi.toml` that every environment composes,
@@ -90,7 +89,6 @@ So that no environment resolves a Python of its own, as `pyforge-marshal` did wi
 **Type:** chore • **Effort:** M • **Deps:** 66.1, 124.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml`, `docs/reference/library-llms-full.md`, `docs/governance/pin-policy.yaml`, `tests/packaging/test_bmad_suite_full_feature.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad65_lean_env_conda_forge.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py`
-**Spec:** `planning-artifacts/specs/spec-148-1-python-3-14-10-is-declared-once-and-every-environment-locks-it.md`
 **Given** eleven tables of `pixi.toml` name `python` at four different specs, fourteen environments compose none of them, and `pyforge-marshal` locks 3.15.0 where the rest lock 3.14.7
 **When** `[feature.interpreter.dependencies] python = "3.14.10.*"` is the only declaration, every environment lists the `interpreter` feature first, and the lock is re-solved with pixi 0.85.0
 **Then** every environment locks Python 3.14.10 on every platform

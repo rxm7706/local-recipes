@@ -5,7 +5,6 @@ ticket: 2
 created: 2026-09-07
 baseline_revision: e2734e550c
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
@@ -141,7 +140,6 @@ built.
      all? What does the CLAUDE.md/AGENTS.md managed-section diff look like?
   6. Remove the scratch worktree (`git worktree remove`) once findings are
      captured — nothing from it is committed or kept.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/cutover-readiness.md`
   - G5 row: state cell updated with the dated finding.
   - P10 row: state cell updated with the fnd:AD-12 key + snapshot-vs-re-render
     gap.
@@ -149,8 +147,6 @@ built.
 - `spec-python-foundry-cutover`'s own memlog (path confirmed before
   writing — read its directory first): one finding entry, IF the
   link-generation gap is confirmed as expected.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`:
-  `47-2-...: backlog` → `done`.
 
 ## Tasks & Acceptance
 
@@ -450,7 +446,7 @@ readiness.md` G5 and P10 both resolved with dated findings; the real
 `_bmad/skf/config.yaml` in this worktree shows zero drift throughout. Final
 suite: 1180 passed (unchanged, zero source-code changes).
 
-## Criteria from v6 epics.md (Story 47.2)
+## Criteria (Story 47.2)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-38 (G5, P10) • `fnd:AD-5`
 **Surface:** `_bmad/skf/config.yaml` (`skills_output_folder`, `snippet_skill_root_override` — exercised in a scratch copy, never edited in place), a scratch worktree, `cutover-readiness.md` G5/P10

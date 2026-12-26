@@ -368,7 +368,7 @@ with an operator rather than overwriting.
     combined case even though correct by inspection. New test:
     `test_environment_check_stale_and_nonzero_returncode_together_still_exit_failed` (`test_cli.py`).
   - `[low]` `[defer]` Story 4.4's spec has not been promoted from gitignored
-    `implementation-artifacts/` into the tracked `planning-artifacts/specs/` directory per
+    `implementation-artifacts/` into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` directory per
     CLAUDE.md's story-spec convention (Blind Hunter) -- a pre-existing gap shared by Stories
     4.1-4.3, not introduced by this story alone; a partial single-story promotion would leave the
     others inconsistently behind. Deferred as `DW-4-4-4`, to be resolved by a dedicated Epic
@@ -430,7 +430,7 @@ with an operator rather than overwriting.
 NOT applied or written, per this workflow's cascading-order rule):**
 
 `[medium]` `[intent_gap]` **Story 4.4's second epic acceptance criterion is not implemented and
-its omission is not recorded as a deviation.** `epics.md:1198-1200` (mirrored verbatim in
+its omission is not recorded as a deviation.** `tickets.toml:1198-1200` (mirrored verbatim in
 `epics-with-stories.md:1060` and `test-architecture.md:173`) requires: "*Given* a manifest changed
 since the lock was produced, *When* the check runs, *Then* it exits non-zero **and names which
 manifests drifted**." The frozen `<intent-contract>` silently dropped the attribution clause -- its
@@ -446,10 +446,10 @@ The gap cannot be closed from the spec, for three independent reasons:
    re-implementation of conda-lock's own content-hash algorithm."
 3. The binding requirement in the PRD -- `prd.md:503-509`, FR-28 "Lock verification" -- lists only
    "exits non-zero when the lockfile is stale relative to its manifests" and "emits JSON under
-   `--format json`". It requires no attribution at all, so `epics.md`'s AC is an elaboration
+   `--format json`". It requires no attribution at all, so `tickets.toml`'s AC is an elaboration
    *beyond* the FR the story declares it realizes.
 
-At least three defensible resolutions exist, so intent cannot be inferred: (a) amend `epics.md` /
+At least three defensible resolutions exist, so intent cannot be inferred: (a) amend `tickets.toml` /
 `epics-with-stories.md` / `test-architecture.md` to match FR-28 and drop the attribution clause;
 (b) amend the intent contract to permit a partial, engine-honest attribution by diffing the given
 manifest list against the lockfile's own `metadata.sources` (names manifests *added or removed*
@@ -471,9 +471,9 @@ story spec."* The story spec settled OQ-M3's staleness-definition half (input-ha
     exempting the file. Verified: substituting `yaml.unsafe_load` for `yaml.safe_load` in
     `_read_content_hash` leaves the meta suite green. Fix: add an `ast.Attribute` walk asserting
     `yaml.<attr>` is only ever `safe_load`.
-  - `[low]` `[patch]` FR-28 -- the sole FR this story realizes (`epics.md:114`, `:1210`) -- is cited
+  - `[low]` `[patch]` FR-28 -- the sole FR this story realizes (`tickets.toml:114`, `:1210`) -- is cited
     nowhere in the package: `grep -rn "FR-28" src tests` returns 0 hits, while FR-25 (mapped to
-    S-4.3 `environment lock`, `epics.md:111`) returns 17 and FR-27 returns 20. Every new Story 4.4
+    S-4.3 `environment lock`, `tickets.toml:111`) returns 17 and FR-27 returns 20. Every new Story 4.4
     docstring and comment (`errors.py:812`, `:870`, `:928`; `condalock.py:70`, `:242`;
     `cli.py:1371`) cites `FR-25, FR-27, FR-29` -- the sibling story's FRs, copied wholesale.
   - `[low]` `[patch]` `CondaLockCheckResult`'s docstring (`condalock.py:242-253`) says `stdout`
@@ -517,7 +517,7 @@ story spec."* The story spec settled OQ-M3's staleness-definition half (input-ha
     `except MasonError` (`cli.py:1456-1460`) prints `str(exc)` to stderr and returns `EXIT_FAILED`
     with stdout empty, so `mason environment check env.yml -l gone.yml --format json | jq .` is a
     parse error. Codebase-wide and pre-existing, but Story 4.4 is the first verb whose ACs put JSON
-    mode (`epics.md:1202-1204`) and a typed error path (`:1206-1208`) in the same contract.
+    mode (`tickets.toml:1202-1204`) and a typed error path (`:1206-1208`) in the same contract.
   - Rejected (already-deferred duplicates, or matching a prior pass's verbatim rejection): the JSON
     envelope reporting `status: "ok"`/`errors: []` while the exit code is `EXIT_FAILED` on a
     subprocess failure -- already `DW-4-4-3`, now with a live end-to-end reproduction against real
@@ -605,7 +605,7 @@ written. `cli.py`'s dispatch projects both `result.stale` and a non-zero `result
 - `pyproject.toml` / root `pixi.toml` / package `pixi.toml` / `pixi.lock` -- PyYAML runtime dep.
 - `tests/unit/{test_engines_condalock,test_environment,test_cli,test_errors}.py`,
   `tests/meta/test_no_config_file.py` -- coverage for the above.
-- `planning-artifacts/specs/spec-pyforge-mason/.memlog.md`, `scripts/.spec-surface-baseline.json`.
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md`, `scripts/.spec-surface-baseline.json`.
 
 ### Review findings breakdown (this pass)
 
@@ -620,7 +620,7 @@ The branch prescribes "Revert code changes." **The code was NOT reverted.** The 
 fleet-wide escalation policy is that escalation preserves work and hands over a restore-patch,
 never a from-scratch re-derivation. Reverting here would discard a complete, green implementation
 that fully satisfies its binding requirement (PRD FR-28) over a planning-artifact reconciliation
-whose most likely resolution is a one-line `epics.md` edit that requires no code change at all.
+whose most likely resolution is a one-line `tickets.toml` edit that requires no code change at all.
 HEAD is left at `b4e1d15873`, tree clean, so whichever resolution the operator picks can be applied
 as a patch on top.
 
@@ -638,7 +638,7 @@ as a patch on top.
 
 ### Residual risks
 
-- The shipped command meets PRD FR-28 but not `epics.md`'s AC #2 as written, and nothing in the
+- The shipped command meets PRD FR-28 but not `tickets.toml`'s AC #2 as written, and nothing in the
   code or planning artifacts records that as a deliberate deviation -- an Epic 4 readiness gate or
   retro would surface it again.
 - The three prior deferrals (`DW-4-4-1` platform default, `DW-4-4-2` no real conda-lock round-trip
@@ -654,7 +654,7 @@ as a patch on top.
 - frontmatter `status` `blocked` → `done` (ledger row `4-4-mason-environment-check: done`).
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 4.4)
+## Criteria (Story 4.4)
 
 As a **CI pipeline**,
 I want **a non-zero exit when the lockfile is stale**,
@@ -683,6 +683,6 @@ to synthesize one; resolved 2026-08-15, story 4.4 escalation)
 
 *Effort: S. Realizes FR-28.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-28` (FR-28).

@@ -9,7 +9,7 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - 'prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md'
   - 'architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
-  - 'epics.md'
+  - 'tickets.toml'
   - 'test-architecture.md'
 ---
 
@@ -20,7 +20,7 @@ Architecture/Dev side of the Marshal station. Serves as a contract between QA an
 what must be addressed before further test development proceeds.
 
 **Date:** 2026-09-07
-**Author:** Master Test Architect (bmad-testarch-test-design)
+**Author:** Master Test Architect (bmad-tea-test-design)
 **Status:** Architecture Review Pending
 **Project:** pyforge-marshal
 **PRD Reference:** `prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (FR-1..FR-195)
@@ -98,7 +98,7 @@ shared floor (Part III). 37 epics / 208 stories are already decomposed and large
    is the handoff doc's *risk-driven* Risk-to-Story Mapping table (populated only for identified
    risks, not every story). If Epic 31 needs an artifact that lists all 208 stories with their
    test files as a drop-in replacement for the generator's Story Coverage Matrix, that is new
-   scope for `bmad-testarch-trace` (mentioned in this skill's knowledge base as the coverage-
+   scope for `bmad-tea-trace` (mentioned in this skill's knowledge base as the coverage-
    completeness workflow), not for `test-design` (recommended owner: Marshal, decide before
    31.2 deletes the generator).
 3. **B-3: Contract-testing config is configured but not relevant here** — `tea_use_pactjs_utils`
@@ -344,10 +344,6 @@ to confirm no duplicate is being created.
 
 #### Assumptions
 
-1. This review treats the marshal-specific PRD/architecture (`prd-pyforge-marshal-2026-07-25/`,
-   `architecture-pyforge-marshal-2026-07-25/`) as the system-level source of truth
-   for pyforge-marshal, not the umbrella `PRD.md`/`architecture.md` at the planning-artifacts
-   root (which cover the whole 5-part `local-recipes` rebuild and predate the per-project split).
 2. NFR-14's numeric targets (`<10s`, `≤60s`) are carried as stated assumptions, not independently
    re-measured in this pass.
 3. `test_stack_type` was auto-detected as `backend`; no manual override was supplied.

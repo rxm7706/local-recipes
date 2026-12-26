@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
   - src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py
@@ -121,7 +120,7 @@ Status: done
   - `[defer]` `[defer]` AD-6 journal-before-success not implemented on `marshal preserve tag` — verb writes tag without a marshal journal entry; acceptable for 87.3 scope (local tag only); wire when producers journal in later MARSHL-CAP-287 stories — location: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve.py`
   - `[reject]` `[reject]` Intent alignment: draft research mentioned push to bare origin — rejected; story intent-contract explicitly limits this story to local tags only — diff matches intent-contract
 
-## Criteria from v6 epics.md (Story 87.3)
+## Criteria (Story 87.3)
 
 As the operator whose saved work had nine names and no parser,
 I want one stdlib-only module in `pyforge.core` that names, parses, snapshots and tags preserved work, and a `marshal preserve tag|list` verb over it,
@@ -130,12 +129,11 @@ So that every producer and reader speaks one grammar and a preserve is one comma
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234); AD-81, AD-73, AD-4 •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: the verb is listed disabled and refuses; the module has no caller)
 **Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py` (new) and pyforge-core tests; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve.py` (new), `cli/main.py`, the marshal MCP face (CLI⇄tool parity); `src/platform/config/flags.json`, `flag-overlays.json`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-87-3-preserved-work-has-one-grammar-and-one-verb.md`
 **Given** every producer and both name shapes
 **When** a name is rendered, then parsed
 **Then** it round-trips, no name carries a date, any other name under `refs/tags/preserve/` is rejected, and a meta-test reds a module outside `preserve_refs` that parses a `refs/tags/preserve/` name
 **And** `marshal preserve tag` on a dirty worktree writes one local annotated tag whose tree includes untracked files, with all seven trailers and no branch moved; the same object or story tree again is a no-op; `marshal preserve list --json` filters by station, story, producer and derived state; the flag off lists the verb disabled and refuses with the usage code; `test_cli_tool_parity` stays green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9451 (Story 87.3's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

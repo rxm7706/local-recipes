@@ -31,7 +31,7 @@ baseline_revision: 8c28d4ce8a
 
 ## Boundaries & Constraints
 
-**Never:** Edit `bmad_loop` package. Never implement 20.2–20.10. Never `scripts/bmad-switch`. Finalize marshal ledger only. Do not touch steward 15-4.
+**Never:** Edit `bmad_loop` package. Never implement 20.2–20.10. Finalize marshal ledger only. Do not touch steward 15-4.
 
 </intent-contract>
 
@@ -55,7 +55,7 @@ Merge SHA: 3a4a7bd8540a3deda68a77de5a9429fdac63649e
 Placement: `scripts/bmad_loop_baseline_drift_check.py` (loop-stall-check precedent; not `pyforge.doctor.sources`)
 Tests: `pixi run --frozen -e local-recipes pytest tests/scripts/test_bmad_loop_baseline_drift_check.py -q` → 5 passed
 
-## Criteria from v6 epics.md (Story 20.1)
+## Criteria (Story 20.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-188 (spec-bmad-loop-baseline-drift, MARSHL-CAP-50)
 **Surface:** detector home is this story's design decision — `scripts/*.py` (loop-stall-check precedent) or `pyforge.doctor.sources` (story-status-check precedent); run-home feeds read-only
@@ -65,6 +65,6 @@ feeds `bmad_loop` itself writes (`journal.jsonl`, `state.json`, `attempt-preserv
 baselines (`523e938c7978` real vs `26102ea12c6d` drifted), and the preserve ref; a clean run's
 feeds yield no finding. Scope=runtime like `loop-stall-check` — excluded from `detectors-ci`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-50` and `MARSHL-REQ-38` (FR-188). Restored: `MARSHL-CAP-50` from `archive-v6/epics.md` line 3330 (Story 20.1's `**FR/AD:**` line: `spec-bmad-loop-baseline-drift, CAP-1`); `MARSHL-REQ-38` from `archive-v6/epics.md` line 3330 (Story 20.1's `**FR/AD:**` line: `FR-188`).
+The entry covers `MARSHL-CAP-50` and `MARSHL-REQ-38` (FR-188).

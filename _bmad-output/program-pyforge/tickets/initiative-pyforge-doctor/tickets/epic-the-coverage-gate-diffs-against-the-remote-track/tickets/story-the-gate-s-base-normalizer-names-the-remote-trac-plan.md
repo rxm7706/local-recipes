@@ -78,7 +78,7 @@ Ledger status at mint: `backlog`.
   - [deferred] MEDIUM: `pyforge-station-tests.yml` picks stations from the same short `origin/${GITHUB_BASE_REF}` -- spec-pyforge-core CORE-CAP-8's lane (marshal Epic 52): `DW-marshal-station-tests-short-base-ref-2026-09-27`; the recipe workflows' same shape: `DW-mason-recipe-ci-short-base-ref-2026-09-27`.
 - **Review 2 (2026-09-27, same agent, delta) — PASS:** two LOW wording fixes applied -- the station-tests lane's owner is spec-pyforge-core, not mason (row split out), and the rendered DOCTOR-CAP-4 line now names the slash-name exception its memlog records.
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-coverage-gate-independence GATCOV-CAP-4 • `pyforge-doctor:DOCTOR-CAP-85`
 **difficulty:** low

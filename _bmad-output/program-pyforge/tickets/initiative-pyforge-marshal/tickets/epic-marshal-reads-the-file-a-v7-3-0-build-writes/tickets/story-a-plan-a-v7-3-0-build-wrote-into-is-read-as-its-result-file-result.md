@@ -17,7 +17,6 @@ The paths are short. In `src/shared/packages/pyforge-marshal/src/pyforge/marshal
 | MARSHL-REQ-267, such a file whatever baseline it names, with that heading or without it | supervisor `:937` | V `:327` | base: 7 cases failed; base 2: 4 cases failed; this source: passed |
 | MARSHL-REQ-267, a file with that heading and no `blocked_reason` is read by its baseline | supervisor `:939` | V `:385` | base and base 2: 1 case failed, the plan with `blocked_reason: null`, and the others passed; this source: passed |
 | MARSHL-REQ-267, a blocked plan with neither gives no signal | supervisor `:939` | V `:405` | base: passed; this source: passed |
-| MARSHL-REQ-267, a v6 story spec with a `blocked_reason` gives no signal | supervisor `:937` | H `:263` | base: passed; this source: passed |
 | The journal's reason for a plan and for a result file, as a sentence without quotes, a `\|` block and a `>` block, finalize switch on or off (DW-marshal-142-6-2) | reader `:417` | V `:208`, 12 cases | base 2: 3 plan cases failed, `['harness pro...tracked spec'] == ['waits on a ruling']`; this source: passed |
 | The same reason in the refusal of a relaunch, the drain's plan, the board and the stop before verification | reader `:417` | O `:54`, `:72`; N `:583`, `:627`, `:632`, `:658`, `:666` | base 2: the plan cases failed; this source: passed |
 | No session starts on the file the worktree's own tree joins to the ticket while it reads `blocked`, whichever file the checkout names, a renamed Story too | tree `:250`, launch `:3567` | A `:113`, `:123`, `:131` | base 2: 10 cases failed, `assert [] == ['MRS-DISP-045']` or a launch recorded; this source: passed |
@@ -118,7 +117,6 @@ Story 142.5 read a plan's `blocked_reason` as a scalar and a result file's as YA
 
 | Test at `96175d05` | Now |
 | --- | --- |
-| N `test_a_plan_s_blocked_reason_reads_as_before_story_142_1` | N `:583`: a plan and a result file by YAML, a v6 story spec by the scalar reader |
 | N `test_a_result_file_is_known_by_its_name` | N `:606`: a plan's name counts too |
 | N `test_the_supervisor_reads_a_halt_s_reason_by_the_file_s_name` | N `:627` |
 | N `test_the_supervisor_s_stop_before_verification_does_too`, `test_the_board_does_too`, `test_a_drain_s_block_facts_do_too` | the names stay, and the plan cases expect the reason |
@@ -173,9 +171,7 @@ the-launch-is-silent: exit 1, 10 failed, 62 passed
 the-drain-s-plan-is-silent: exit 1, 10 failed, 62 passed
 the-drain-s-plan-raises: exit 1, 10 failed, 62 passed
 baseline-first: exit 1, 12 failed, 626 passed
-v6-spec-too: exit 1, 1 failed, 637 passed
 plan-by-the-scalar-reader: exit 1, 14 failed, 624 passed
-v6-spec-by-name: exit 1, 8 failed, 630 passed
 unmutated-doctor: exit 0, 124 passed
 no-review: exit 1, 5 failed, 119 passed
 no-reason: exit 1, 2 failed, 122 passed

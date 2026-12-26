@@ -42,4 +42,3 @@ Retroactive.
 
 ## Notes
 
-- Converted from v6 `## Epic 58` (ledger key `epic-58`: done).

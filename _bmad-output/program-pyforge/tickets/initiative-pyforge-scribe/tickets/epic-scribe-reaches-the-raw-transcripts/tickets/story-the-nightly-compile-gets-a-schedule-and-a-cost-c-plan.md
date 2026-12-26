@@ -5,13 +5,13 @@ ticket: 3
 created: "2026-08-27"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md"
+recovery_source: "tickets.toml"
 recovery_date: "2026-09-18"
 ---
 
-<!-- RECOVERED 2026-09-18 Tier 3 (epics.md-derived Intent + ACs). No session
+<!-- RECOVERED 2026-09-18 Tier 3 (tickets.toml-derived Intent + ACs). No session
      transcript or bmad-loop worktree snapshot survived as a tracked story spec
-     — regenerated from epics.md per CLAUDE.md's recovery priority order. -->
+     — regenerated from tickets.toml per CLAUDE.md's recovery priority order. -->
 
 ## Intent
 
@@ -82,7 +82,7 @@ scan cache `transcript-scan-cache.json`; live re-measure 25 files / 651MB in
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.3)
+## Criteria (Story 3.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-3.2 • **FR/AD:** PRD SM-4 / FR-11 • RISK-2 (2026-08-08 technical report) • DW-FU-3-2-2 • scribe AD-6
 

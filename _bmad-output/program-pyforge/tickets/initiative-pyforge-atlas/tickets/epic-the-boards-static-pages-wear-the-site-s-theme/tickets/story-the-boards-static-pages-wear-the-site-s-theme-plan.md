@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_static_export.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
 deferred: []
@@ -80,7 +79,7 @@ Ledger key: `49-1-the-boards-static-pages-wear-the-site-s-theme`.
 
 **Commands:** the Acceptance Criteria above, each read from its exit code.
 
-## Criteria from v6 epics.md (Story 49.1)
+## Criteria (Story 49.1)
 
 As a reader who opens Dashboards from the site's menu,
 I want the boards' pages to follow the theme I chose and the index to tell me what each board is and how fresh,
@@ -89,7 +88,6 @@ So that the boards read as part of the site and I can pick one on a phone.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-63 (amended 2026-11-22); FR-71 ← ATLAS-CAP-63; no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/static_export.py`, `src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_static_export.py`
-**Spec:** `planning-artifacts/specs/spec-49-1-the-boards-static-pages-wear-the-site-s-theme.md`
 **Given** the 35 exported pages are white with browser-default links whatever theme the reader chose, and the index prints a path column, a full ISO stamp per row and `unavailable` the same as a stamp
 **When** `vizro-static-export` writes the tree
 **Then** every colour an exported page sets is a site theme variable with a fallback, in light and dark; the index names each board and the day its data was built with the full stamp in `datetime`, marks a board with no data as such, and has no path column; and index and board pages fit 375 px

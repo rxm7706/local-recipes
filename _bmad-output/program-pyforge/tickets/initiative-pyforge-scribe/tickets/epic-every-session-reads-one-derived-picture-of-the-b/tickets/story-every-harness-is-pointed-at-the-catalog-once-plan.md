@@ -59,13 +59,13 @@ Ledger status at mint: `backlog`; `done` 2026-09-29 after the review below.
 
 **Type:** config • **Effort:** S • **Deps:** S-24.2 • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-32, SCRIBE-CAP-27
 **Surface:** `AGENTS.md`, `docs/reference/README.md`, `docs/MAP.md`, the 2026-09-12 research record (addendum).
-See `epics.md` § Story 24.3 for the full Given / When / Then / And.
+See `tickets.toml` § Story 24.3 for the full Given / When / Then / And.
 
 ## Review 2026-09-29 (adversarial, independent session) — passed after fixes
 
 Findings addressed: the in-block Where-things-are line typed a count ("13-member"), against this story's Always; it now says "the suite roster" and the catalog states the count. The Running-and-verifying line implied `tea-test-review` runs from the Guild env; it is a `local-recipes` task and the line now says so. The block lines were shown to the operator and approved before the splice (bmad-project-context step 5); provenance re-stamped.
 
-## Criteria from v6 epics.md (Story 24.3)
+## Criteria (Story 24.3)
 
 As a session on any harness that reads `AGENTS.md`,
 I want one trigger row and one where-things-are line that name the estate catalog,

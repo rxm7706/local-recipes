@@ -5,13 +5,11 @@ ticket: 1
 created: '2026-10-14'
 status: done
 baseline_revision: '84bcb27e56a0f61a93ca7a04ecd317819b00e29c'
-flag-exempt: detector-or-gate   # a check that judges; gating it off would bring back the silent-off surface it names (spec-feature-flag-governance Q2; bmad-spec ruling 2026-10-14, memlog)
+flag-exempt: detector-or-gate   # a check that judges; gating it off would bring back the silent-off surface it names (spec-feature-flag-governance Q2; bmad-agent-po ruling 2026-10-14, memlog)
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/dreams/pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json
@@ -94,7 +92,7 @@ Type / Effort / Deps: feature / S / none (steward 99.3 is `done` on `main`).
   speed budget does not move). AD-11 does not bind it: it judges the CI surfaces, not steward's own conformance, and a
   broken or absent steward reads as `ci-pause-unobserved`.
 - **Flag:** `flag-exempt: detector-or-gate`. The source only judges; gating it off would reproduce the silent-off
-  surface it exists to name. Ruled by `bmad-spec` on 2026-10-14 (memlog), against the plan's proposed
+  surface it exists to name. Ruled by `bmad-agent-po` on 2026-10-14 (memlog), against the plan's proposed
   `pyforge.doctor.ci_pause_drift`.
 - **Origin.** `docs/dreams/pyforge-doctor.md` Realization log, the 2026-10-12 and 2026-10-14 (ci pause drift)
   entries; the plan's § 4.4, § 5 and § 6; the operator's rulings Q1–Q8 of 2026-10-12.
@@ -206,25 +204,24 @@ Verification: `pyforge-doctor-test` (3655 passed), `tests/scripts/test_fleet_pic
 
 - 2026-10-14: minted with DOCTOR-CAP-89 / FR-22 and Epic 45 from the Dream entries of 2026-10-12 and 2026-10-14 (ci pause
   drift), the plan's § 4.4, § 5 and § 6, and steward's landed `ci status` (Story 99.3). `type: feature`,
-  `flag-exempt: detector-or-gate` by `bmad-spec` ruling (memlog 2026-10-14), not the plan's proposed
+  `flag-exempt: detector-or-gate` by `bmad-agent-po` ruling (memlog 2026-10-14), not the plan's proposed
   `pyforge.doctor.ci_pause_drift`. The Dream's `monitor --fleet` `ci` axis is a recorded non-goal.
 
-## Criteria from v6 epics.md (Story 45.1)
+## Criteria (Story 45.1)
 
 As the operator whose Pages deploy sat stuck for six days while every check I run stayed green,
 I want `fleet-picture` to name each CI surface steward reports as drifted, stuck or past its review date, and to say so when it cannot read the report,
 So that a surface that is silently off reaches me within one run, without a second reader of GitHub.
 
 **Type:** feature • **Effort:** S • **Deps:** — (steward `99-3-the-operator-sees-the-pause-state-of-every-ci-surface-in-one-command` is `done` on `main`; no gate) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-89 (FR-22), consuming `spec-pyforge-steward:STEWRD-CAP-166`; AD-2, AD-3, AD-5, AD-12 • Dream 2026-10-12 and 2026-10-14 (ci pause drift) • operator direction 2026-10-14 "mint the CI-pause stories after steward 99.3"
-**Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2; bmad-spec ruling 2026-10-14, memlog)
+**Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2; bmad-agent-po ruling 2026-10-14, memlog)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` (a new `ci_pause_drift.py`; `__init__.py` `REGISTRY`; `__main__.py` `DISPATCH`), `models.py` (`Source`), `cli_bridge.py` (one new helper), their tests and fixtures under `src/shared/packages/pyforge-doctor/tests/`; `scripts/fleet_picture.py` (one ATTENTION probe) and its test under `tests/scripts/`
-**Spec:** `planning-artifacts/specs/spec-45-1-doctor-names-every-ci-surface-that-drifted-stuck-or-outlived-its-review-date.md`
 **Given** `8d04520770`, where `pyforge steward ci status --json` prints one row per CI surface with a verdict (`drift`, `stuck` and `overdue` among them) and `review_days_left`, exits 3 when it refuses and 1 with the report on stderr when one workflow's runs could not be read, and no Doctor source or `fleet-picture` line reads it
 **When** `python -m pyforge.doctor.sources ci-pause-drift` or `fleet-picture` runs
 **Then** each `drift` row is one `ci-pause-drift` WARN, each `stuck` row one `ci-pause-stuck` WARN, and each row whose `review_days_left` is below 0 one `ci-pause-overdue` WARN whatever its verdict, each naming the surface, switch, owner and steward's `detail`; a report with nothing to name is one OK row; a report the source cannot read (exit 3, exit 127, a timeout, a payload without `rows`) is one `ci-pause-unobserved` WARN and no OK; the partial read is judged plus one `ci-pause-partial` WARN; the dispatcher exits 0 on every fixture
 **And** one recorded fixture per rule (a drift row, an overdue row, the 2026-10-06 waiting-deploy replay, a five-cancelled streak, a stale canary), each validated against steward's shipped schema, yields exactly one WARN; `fleet-picture` prints one watch line per WARN and `could not check CI pauses` when the probe raises; no test runs a live `steward` or `gh`; each of these fails a named test (mutation): a finding turned FAIL, the overdue rule read from the verdict instead of `review_days_left`, an unreadable report returned as OK
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-22` (FR-22). Restored `DOCTOR-REQ-22` on `archive-v6/epics.md` line 3286: Story 45.1's `FR/AD` line names `FR-22`.
+The entry covers `DOCTOR-REQ-22` (FR-22).

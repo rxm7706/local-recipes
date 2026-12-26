@@ -41,7 +41,7 @@ ImportError skip).
 
 - SPEC CAP-4; companions `cluster-required.md`, `retire-skip.md`, diagrams.
 - Dreams: `mcp-era-isolation` sequence item 4; unifying Grounding pointer.
-- `epics.md` Epic 35 / 35.1.
+- `tickets.toml` Epic 35 / 35.1.
 - Story spec `spec-35-1-cluster-requires-mcp-host.md`.
 - PRD What Comes Next: 35.1 after 34.1.
 - Readiness addendum for Epic 35.

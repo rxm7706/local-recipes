@@ -19,7 +19,7 @@ LOOKS right" gap for Herald's entire deck pipeline: after this epic, one command
 built deck yields a PNG per slide, a contact sheet, and a gate-id-keyed machine-readable
 report — evidence a human or LLM reviewer actually looks at instead of trusting "the build
 didn't crash." Decomposes `spec-deck-visual-qa`
-(`planning-artifacts/specs/spec-deck-visual-qa/SPEC.md`).
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`).
 
 **Decomposition choice: HERALD-CAP-28 stays its own story, first — not folded into HERALD-CAP-26.** The
 report interface is the seam BOTH v1 gates and the three parked `.pptx`-contingent gates
@@ -47,4 +47,3 @@ Value delivered.
 
 ## Notes
 
-- Converted from v6 `## Epic 14` (ledger key `epic-14`: done).

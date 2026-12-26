@@ -132,9 +132,9 @@ Moved Herald webhook route literals to `/stations/herald/api/v1/webhooks/{on-shi
 - Signed webhook success through the full platform dispatcher is assumed from unchanged handler logic (only unsigned 401 tested at host boundary).
 - Herald-only PRs may not run platform-ci until path filters include `src/shared/packages/pyforge-herald/**`.
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-herald-moments-2-4-live-backend` LB-2 • `spec-pyforge-unifying-strategy` SPEC.md:497 (Always: station routes are `/stations/<name>/api/v<N>/`) • batch row C11
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-herald-moments-2-4-live-backend` LB-2 • `spec-pyforge-unifying-strategy` the initiative ticket:497 (Always: station routes are `/stations/<name>/api/v<N>/`) • batch row C11
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py` (`ON_SHIP_PATH` / `ON_PR_CLOSE_PATH`, `:183-184`), `src/shared/packages/pyforge-herald/src/pyforge/herald/webhook_host.py`, `src/platform/config/station_api.py` (herald v1 registration beside warden, `:146`), `.github/workflows/herald-live-demo.yml` (caller paths only), herald's CI-caller documentation
 **Given** `webhook.ON_SHIP_PATH = "/api/herald/webhooks/on-ship"` and `ON_PR_CLOSE_PATH = "/api/herald/webhooks/on-pr-close"`, which sit on the bare `/api/` namespace the platform FastAPI seam owns — `config/asgi.py:149-150` routes every `/api/*` path to `fastapi_application`, and only `_STATION_API_RE` paths are diverted to a station sub-app (`config/asgi.py:132-144`, `config/station_api.py:24-32`) — **When** the literals are re-pointed onto `/stations/herald/api/v1/webhooks/{on-ship,on-pr-close}` and herald v1 is registered on the seam beside warden **Then** a request to the new path reaches `webhook_host:application` rather than the platform stub, the HMAC verification path is unchanged, every caller (workflow, runbook, CLI doc) names the new path, and a test asserts the bare `/api/herald/...` form is no longer served
 **And** the change is contract-visible: the Spec's `surface:` block and `docs/` callers move in the same PR, because fixing this later means changing a documented CI-caller contract

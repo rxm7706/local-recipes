@@ -11,18 +11,16 @@ difficulty: easy
 story: '118.2'
 spec: pyforge-testing-charter
 surface:
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-testing-charter/SPEC.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-testing-charter/.memlog.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-testing-charter/station-tea-status.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/station-tea-status.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/station-tea-status.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml
   - scripts/fleet_scan.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
 warnings: []
@@ -42,7 +40,7 @@ Ledger key: `118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-
 ## Boundaries & Constraints
 
 **Always:**
-- `SPEC.md` moves only through the anchored script render, never by Edit or Write.
+- the initiative ticket moves only through the anchored script render, never by Edit or Write.
 - spec-pyforge-testing-charter:TEST-CAP-3, spec-pyforge-testing-charter:TEST-CAP-6 and spec-pyforge-testing-charter:TEST-CAP-7 read `(ready 2026-11-10)` at this render; Story 117.8 flips them to shipped inside the PR (operator ruling of 2026-11-10), so this story's AC1 holds at its own landing only.
 - The AD step is a no-op recorded in the memlog.
 
@@ -94,7 +92,7 @@ Ledger key: `118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-
 
   Expected: exit 0, prints `True`.
 
-- **AC6 — SPEC.md moved only through the bmad-spec render.**
+- **AC6 — the initiative ticket moved only through the bmad-agent-po render.**
 
   ```bash
   grep -ci 'self-validate.*2026-11-10.*Story 118\.2' _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
@@ -116,22 +114,21 @@ Ledger key: `118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-
 
 Parent: `spec-pyforge-testing-charter` (spec-pyforge-testing-charter:TEST-CAP-1..spec-pyforge-testing-charter:TEST-CAP-7; Spec truth and mint; memlog 2026-11-10); spec-one-chain-per-station:CHNSTN-CAP-6; no AD.
 
-- Epic: Epic 118 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 118.2: The testing charter says what was built, and carries Epic 118's capabilities`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
 ## Notes
 
-- Runs first in Epic 118 and is the only render of this `SPEC.md` before Story 117.8.
+- Runs first in Epic 118 and is the only render of this initiative ticket before Story 117.8.
 - Needed by Story 114.1: it writes FR-253 <- spec-pyforge-testing-charter:TEST-CAP-6 and FR-254 <- spec-pyforge-testing-charter:TEST-CAP-7 (the charter's FRs live in the marshal PRD, FR-128..FR-132) only after this render.
 - Deferred row (written by Story 116.5): DW-marshal-118-2-1 (the coverage gate judges the eight stations and neither shared package).
 - No build story appends a `Surface reconcile` line to another Spec's memlog or runs `spec_surface_check.py --write-baseline`: each Spec's own closer writes its reconcile event from `git diff --name-only origin/main...HEAD` (core and the testing charter: Story 117.8; marshal: Story 116.5; steward and the host: steward:S-122.5), and doctor:S-58.4 runs every scoped stamp once, after the last edit on the branch.
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-testing-charter` came first; this story renders `SPEC.md`.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-testing-charter` came first; this story renders the initiative ticket.
 
-## Criteria from v6 epics.md (Story 118.2)
+## Criteria (Story 118.2)
 
 As a reader rebuilding the testing kit from its Spec,
 I want the testing charter to say what was built, with this epic's capabilities and amendments rendered into it,
@@ -140,15 +137,14 @@ So that every charter capability carries a dated marker and no line names a file
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** renders spec-pyforge-testing-charter:TEST-CAP-6 and spec-pyforge-testing-charter:TEST-CAP-7 and the amendments of spec-pyforge-testing-charter:TEST-CAP-1, spec-pyforge-testing-charter:TEST-CAP-3 and spec-pyforge-testing-charter:TEST-CAP-4 with the marker sweep (memlog 2026-11-10); no AD; FR-253 and FR-254 follow in Story 114.1, after this render
 **Flag:** none (`type: docs`, `spec-feature-flag-governance` Q1: Spec text, no behaviour)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived, never by hand), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/station-tea-status.md`
-**Spec:** `planning-artifacts/specs/spec-118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-s-capabilities.md`
 **Given** at `82a2b18828` no charter capability carries a marker though Stories 19.1 to 19.5 are done, spec-pyforge-testing-charter:TEST-CAP-1 names `generate.py`, the surface comment says `net-new, not yet created`, and `station-tea-status.md`'s 2026-08-02 counts read as current; the mint appended the capability, change and marker-sweep entries of 2026-11-10
 **When** the story appends one change entry carrying each shipped date (derived with git) and renders once through the anchored script, logging both self-validate passes as `self-validate 2026-11-10 (Story 118.2)`
 **Then** the Spec holds seven capabilities, each with a dated marker, spec-pyforge-testing-charter:TEST-CAP-3, spec-pyforge-testing-charter:TEST-CAP-6 and spec-pyforge-testing-charter:TEST-CAP-7 at `(ready 2026-11-10)`; `companions` names `contract.md`, `updated: 2026-11-10`, no open question; `generate.py` and `not yet created` are gone; `station-tea-status.md` keeps its table under `## Snapshot at Spec authoring (2026-08-02)` and gains `## Live signal` with the two measuring commands and no number
 **And** `chain-completeness` and `fr-without-cap` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-253` (FR-253), `MARSHL-REQ-254` (FR-254), `TEST-CAP-1`, `TEST-CAP-3`, `TEST-CAP-4`, `TEST-CAP-6` and `TEST-CAP-7`. Restored: `MARSHL-REQ-253` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `FR-253`); `MARSHL-REQ-254` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `FR-254`); `TEST-CAP-1` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-1`); `TEST-CAP-3` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-3`); `TEST-CAP-4` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-4`); `TEST-CAP-6` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-6`); `TEST-CAP-7` from `archive-v6/epics.md` line 11929 (Story 118.2's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-7`).
+The entry covers `MARSHL-REQ-253` (FR-253), `MARSHL-REQ-254` (FR-254), `TEST-CAP-1`, `TEST-CAP-3`, `TEST-CAP-4`, `TEST-CAP-6` and `TEST-CAP-7`.
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-REQ-150` (FR-128). Restored: `MARSHL-REQ-150` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `TEST-CAP-1`, which Story 118.2 covers.

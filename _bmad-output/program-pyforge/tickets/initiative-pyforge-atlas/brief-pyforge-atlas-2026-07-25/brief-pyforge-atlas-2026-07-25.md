@@ -8,7 +8,6 @@ inputs:
   - 'docs/dreams/pyforge-charter.md § 3 Atlas'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/domain-dependency-intelligence-ecosystem-observability-r-2026-07-25/domain-dependency-intelligence-ecosystem-observability-r-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/technical-kedro-dagster-duckdb-stack-currency-research-2026-07-25/technical-kedro-dagster-duckdb-stack-currency-research-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/technical-atlas-post-ship-debt-and-cross-station-integra-2026-08-08/technical-atlas-post-ship-debt-and-cross-station-integra-2026-08-08.md  # folded in 2026-08-26'
@@ -22,18 +21,10 @@ type: brief
 
 # Product Brief: Atlas (pyforge-atlas)
 
-> **Consolidated 2026-08-02** — see
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-unity-data-stack-2026-07-25/brief.md`
-> and
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-wasm-analytics-stack-2026-07-25/brief.md`
-> for the original standalone documents (moved there intact, not deleted).
-> This brief now also carries the Unity Data Stack and
-> Wasm Analytics Stack product briefs verbatim as `## Satellite:` sections
-> below (per explicit user override of the dream-level-only consolidation
-> convention — see `docs/dreams/pyforge-atlas.md` § *The estate Atlas hosts*
-> and its Realization log). This document's own frontmatter `status:`
-> continues to describe the primary Atlas brief only; each satellite section
-> states its own status inline.
+> This brief now also carries the Unity Data Stack and Wasm Analytics Stack product briefs verbatim as `## Satellite:`
+> sections below (per explicit user override of the dream-level-only consolidation convention — see
+> `docs/dreams/pyforge-atlas.md` § *The estate Atlas hosts* and its Realization log). This document's own frontmatter
+> `status:` continues to describe the primary Atlas brief only; each satellite section states its own status inline.
 
 ## Executive Summary
 
@@ -54,7 +45,7 @@ grounds *why the bet was worth making*, not whether to make it.
 
 ## The Problem (as it stood before the migration)
 
-The legacy `cf_atlas` orchestrator worked — it shipped real signal for years — but its
+The legacy `conda_forge_atlas` orchestrator worked — it shipped real signal for years — but its
 cost was **chronic, not acute**: every new phase hand-rolled its own checkpointing, TTL
 gating, and backoff; data lineage lived in one developer's head; execution was
 observable only via stdout; and ad-hoc questions required hand-written SQL against a
@@ -129,7 +120,7 @@ the three external comparables expose about themselves to an outside observer.
   readiness intelligence through MCP tools with consistent semantics; receive
   structured signals via A2A (e.g., a Basilisk advisory hand-off to the recipe-
   authoring loop).
-- **BMAD execution agents** (`bmad-loop` / `bmad-dev-auto`) — the load-bearing user:
+- **BMAD execution agents** (`bmad-loop` / `bmad-agent-dev`) — the load-bearing user:
   extend the pipeline by adding a node, declaring its datasets, and inheriting
   checkpoint/TTL/backoff/contract machinery for free, verified by deterministic
   fixture gates rather than tribal knowledge.
@@ -249,7 +240,7 @@ this section records what is genuinely new.
 **The production data path is still the legacy orchestrator — by design, and now on
 the record.** The 08-08 post-ship research established that every daily-use read
 surface (the 17 atlas CLIs, `conda_forge_server.py`'s MCP tools, Doctor's watch
-axes) runs against `cf_atlas.db` built by the legacy `conda_forge_atlas.py`; the
+axes) runs against `conda_forge_atlas.db` built by the legacy `conda_forge_atlas.py`; the
 migrated Kedro package is code-complete and contract-tested but not yet the system
 of record, because the retirement chain (fixture recapture → credentialed parity →
 human sign-off → retirement, Cluster A) is a sequence of attended events none of
@@ -342,10 +333,7 @@ The operator accepted 23, rejected 6 and deferred 1. What moved upstream:
 
 ## Satellite: Unity Data Stack
 
-> **Folded in verbatim 2026-08-02** from
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-unity-data-stack-2026-07-25/brief.md`
-> (status at fold-in: `draft`). Content below is unmodified from the
-> standalone document; only this note and the heading level were added. See
+> Content below is unmodified from the standalone document; only this note and the heading level were added. See
 > that archived path for the original file, including its own frontmatter.
 
 ### Product Brief: Unity Data Stack
@@ -619,24 +607,15 @@ Consolidated from both research reports; ordered by decision urgency.
 | **OQ-D1** | Current OCP version / Kubernetes baseline / EUS lifecycle? (`docs.redhat.com` returned 403) | Architecture | Verify before pinning |
 | **OQ-D2** | Does `osv-scanner` cover `pylock.toml` / `pixi.lock` / conda? | Architecture | Verify at Warden integration |
 | **OQ-M1** | Is the comparable set complete? Web-search discovery was unavailable | Research | Re-run when budget allows |
-| **OQ-M2** | Does *every* mandated component exist on conda-forge, on every target platform? | Research | Bulk `cf_atlas` query when available |
+| **OQ-M2** | Does *every* mandated component exist on conda-forge, on every target platform? | Research | Bulk `conda_forge_atlas` query when available |
 | **OQ-M3** | Express the role matrix as a spec-kit *bundle*? | Architecture | Trade-off study |
 | **OQ-M6** | Independent 2025/26 innersource adoption data to ground the value claim? | Research | Follow-up |
 
-**Companion artifacts:** the two research reports named in this brief's frontmatter `inputs:`
-are still at their original, unmoved paths (`research/*-2026-07-25.md`); `addendum.md` (intake
-inventory and detail deferred from this brief) moved intact 2026-08-02 to
-`archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-unity-data-stack-2026-07-25/addendum.md`
-alongside the standalone `brief.md` this fold-in copied from — this fold-in copies only the
-rendered `brief.md` text, not the addendum.
 
 ## Satellite: Wasm Analytics Stack
 
-> **Folded in verbatim 2026-08-02** from
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-wasm-analytics-stack-2026-07-25/brief.md`
-> (status at fold-in: `draft`). Content below is unmodified from the
-> standalone document; only this note and the heading level were added. See
-> that archived path for the original file, including its own frontmatter.
+> Content below is unmodified from the standalone document; only this note and the heading level were added. See that
+> archived path for the original file, including its own frontmatter.
 
 ### Product Brief: Wasm Analytics Stack
 

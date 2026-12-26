@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 0070b97dc023db63
-story_count: 198
+source_fingerprint: 15239f633c70c382
+story_count: 196
 test_file_count: 199
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 198
-- **Epics parsed:** 59
+- **Stories parsed:** 196
+- **Epics parsed:** 57
 - **Test files inventoried:** 199 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `0070b97dc023db63`
+- **Source fingerprint:** `15239f633c70c382`
 
 ## Risk Assessment
 
@@ -76,8 +76,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 46: The atlas Spec says what is built, what is open and what is retired (spec-pyforge-atlas ATLAS-CAP-1, ATLAS-CAP-7, ATLAS-CAP-18..ATLAS-CAP-31, ATLAS-CAP-35, ATLAS-CAP-36, ATLAS-CAP-43..ATLAS-CAP-47, ATLAS-CAP-50..ATLAS-CAP-52, ATLAS-CAP-54..ATLAS-CAP-56, ATLAS-CAP-58..ATLAS-CAP-72)
 - Epic 41: Every atlas requirement derives from a capability (spec-pyforge-atlas ATLAS-CAP-72; spec-one-chain-per-station CHNSTN-CAP-5 amended)
 - Epic 42: Every pre-rule atlas runtime capability sits behind a kill switch (2 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)
-- Epic 44: The archived atlas Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
-- Epic 45: The absorbed atlas Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 48: The atlas package and its suite stand apart from A's tree and from what the operator retired (relay of spec-pyforge-steward:STEWRD-CAP-175; spec-pyforge-atlas ATLAS-CAP-44..ATLAS-CAP-47 retired; fixes under CAP-48 and CAP-69)
 - Epic 47: The atlas public contract is written and held to the code (spec-pyforge-atlas ATLAS-CAP-73, FR-78)
 - Epic 49: The boards' static pages wear the site's theme (spec-pyforge-atlas ATLAS-CAP-63, FR-71)
@@ -380,7 +378,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 19.4 | The CIS two-spine specs exist (CAP-7) | none observed |
 | 19.5 | Port the remaining nineteen Vizro pages (CAP-7) | none observed |
 | 20.1 | Relocate atlas data defaults and add pyforge-atlas-bootstrap | none observed |
-| 20.2 | Remove cf_atlas.db seeds from production datasets | none observed |
+| 20.2 | Remove conda_forge_atlas.db seeds from production datasets | none observed |
 | 20.3 | Tier 0 harden and `--live-catalog` contract | none observed |
 | 20.4 | Tier 1 catalog sources (SelfExplainML, Anaconda, Basilisk, AOSS) | none observed |
 | 20.5 | Tier 2 sources (about, curated orgs, Artifactory names) | none observed |
@@ -474,8 +472,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 42.2 | any manifest becomes one comparable inventory, behind one exit code sits behi... | none observed |
 | 42.3 | A developer runs one command that executes every check CI executes sits behin... | none observed |
 | 42.4 | 42.4: the retrofit kill switches retire on their cleanup date | none observed |
-| 44.1 | Atlas's twelve archived Dreams leave the live tree | none observed |
-| 45.1 | Atlas's absorbed Spec folders and spec-archive move to the archive home | none observed |
 | 46.1 | Each atlas capability's marker says what is built, open or retired | none observed |
 | 46.2 | The atlas capabilities describe the code that runs | none observed |
 | 47.1 | Atlas's public contract is written beside the Spec and a meta-test holds the ... | `src/shared/packages/pyforge-atlas/tests/meta/test_public_contract.py` |

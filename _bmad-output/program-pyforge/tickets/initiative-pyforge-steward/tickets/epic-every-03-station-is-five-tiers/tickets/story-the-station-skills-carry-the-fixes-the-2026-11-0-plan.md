@@ -8,7 +8,6 @@ baseline_revision: '836a2ee286'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-the-station-skills-are-recompiled-to-cover-the-v-plan.md
 deferred: []
@@ -84,7 +83,7 @@ Parent: `spec-pyforge-unifying-strategy` UNIFY-CAP-15
 - 2026-11-05: minted at `backlog` by marshal Story 113.18.
 - 2026-11-10: amended in place by the cutover-readiness mint (steward-station unit): Surface (the herald, scribe and mason source-text corrections move to those stations' stories of the PR; this story keeps the briefs, the compiled skills, this spec and the skills catalog with its map stamp), Deps (same-station S-121.2, S-122.4, S-124.5; cross-station warden:S-25.3, warden:S-26.1, scribe:S-33.2, mason:S-37.3, mason:S-39.1, atlas:S-47.1, atlas:S-48.2, herald:S-50.3, herald:S-50.4, herald:S-52.2, doctor:S-56.3, doctor:S-57.2, marshal:S-114.2, marshal:S-114.3, marshal:S-115.3, marshal:S-115.4: the last story of each station that moves its source lines, because a recompile pins `[SRC:]` line references), Effort M -> L (compiled skills across eight stations), AC4's stamp clause and AC5..AC7. What each requester asked the recompile to carry: atlas its 13 MCP tools in context-snippet.md; doctor `flags kill-switch`, backlog-intake detail and the sources dispatcher; herald 12 deck verbs, ids from the folded Spec, contract.md and bridge-protocol.md in the brief's scope; marshal `run_challenge`'s new line, `--section` and `--dream-section`, the context verbs, nine marshal-mcp tools and the seed exit domain; mason the eight MASON_ variables, the factory-island build and that `recipe update` writes by default; scribe the staleness rule against compiled_at, `index build` with no --target, the plane plugin and nine exports in metadata.json; warden a compile from the current package; steward `cutover plan|flip` with no `apply` and exit code 3. STW-R-F2 and STW-R-F3 stay out until Story 118.3. The `[SKF Skills]` block of AGENTS.md is re-exported by scribe. Never run `bmad-module-skill-forge uninstall`.
 
-## Criteria from v6 epics.md (Story 29.5)
+## Criteria (Story 29.5)
 
 As an autonomous agent working in this repo,
 I want the station skills recompiled with the fixes the audit accepted,
@@ -93,15 +92,14 @@ So that a skill tells me the exit codes, prerequisites and side effects its stat
 **Type:** fix • **Effort:** L • **Deps:** S-121.2, S-122.4, S-124.5 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-15 / canopy:FR-37 • canopy:AD-17; a fix, no new CAP • EGM audit 2026-11-05: accepted ATL-R-F1, HER-R-F1, HER-R-F17, HER-R-F27, HER-R-F28, MAR-R-F1, MAR-R-F2, MAR-R-F20, MAR-R-F47, MAR-R-F49, MAS-R-F2, MAS-R-F3, MAS-R-F5, MAS-R-F6, SCR-R-F3, STW-R-F4, STW-R-F7, WAR-R-F1, WAR-R-F2, WAR-R-F4; deferred DOC-R-F2, HER-R-F16, HER-R-F29, SCR-R-F1, STW-R-F5
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `.claude/skills/pyforge-<station>/skill-brief.yaml` and each recompiled skill, `src/shared/packages/pyforge-mason/README.md`, `src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py` (the `pull` and `status` help strings), `src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py` and `compile.py` (the staleness docstrings) (amended 2026-11-10 in place, cutover-readiness mint: the herald `cli.py` help strings, scribe's `models.py` and `compile.py` docstrings and mason's README are corrected by the herald, scribe and mason stories of that PR first; this story keeps `.claude/skills/pyforge-{atlas,doctor,herald,marshal,mason,scribe,steward,warden}/**`, this story spec, `docs/reference/skills-catalog.md` regenerated with `docs-skills-catalog` and its `docs/map.yaml` `stamp:` line, once, after the persona edits of Story 124.5, marshal-run-watch and the recompile; each skill takes its MCP tool names, exit codes and flag keys from its station's `contract.md` and points at it; it runs last, after every story that moves a station's source lines; the effort is L)
-**Spec:** `planning-artifacts/specs/spec-29-5-the-station-skills-carry-the-fixes-the-2026-11-05-audit-accepted.md`
 **Given** the audit of 2026-11-05 accepted 20 skill findings, each research file names them, and two skills inherit their errors from source text: herald's CAP citations from `cli.py` and scribe's staleness rule from `models.py` and `compile.py`
 **When** the source text is corrected first, then each brief or MANUAL region takes its fix and the skills recompile through `skf-update-skill`
 **Then** no `SKILL.md` is hand-edited outside a MANUAL region, marshal's skill says what `--audit` reads with its switches, block, pin, cost and exit codes, steward's lists exit code 3, mason's gives its JSON contract and ship states, warden's and herald's give their exit codes, and each skill says what its station's MCP runner does and does not run, as the code stands, whether or not the operator has ruled on `DW-steward-egm-2026-11-05-1`
 **And** STW-R-F2 and STW-R-F3 stay out: the `--yes` gate is not in the parser until Story 118.3, which recompiles them; `pyforge-steward-test` (the SKF meta-tests), `pyforge-herald-test`, `pyforge-scribe-test`, `governance-currency` and the instruction-surface parity test exit 0, the `spec-pyforge-unifying-strategy` surface is stamped `--spec pyforge-steward/spec-pyforge-unifying-strategy`, and the owning Specs' memlogs name the recompiled paths (amended 2026-11-10 in place: in the cutover-readiness PR no build story writes a Surface reconcile line or runs a stamp; closer Story 122.5 writes the host Spec's reconcile event and doctor Story 58.4 runs the scoped stamp)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-15`. Restored on the evidence of `archive-v6/epics.md` line 2126, the archived Story 29.5's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-15 / canopy:FR-37 • canopy:AD-17; a fix, no new CAP • EGM audit 2026-11-05: accepted ATL-R-F1, HER-R-F1,
+The entry covers `UNIFY-CAP-15`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-37` (FR-37), which its entry covers. The entry's `covers` carries it since the conversion.

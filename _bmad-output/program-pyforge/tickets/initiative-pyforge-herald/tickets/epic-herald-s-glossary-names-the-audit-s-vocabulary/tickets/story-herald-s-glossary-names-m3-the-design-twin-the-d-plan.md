@@ -8,8 +8,8 @@ difficulty: 'small'
 story: 65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream
 spec: spec-pyforge-herald
 surface:
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/glossary.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/glossary.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-glossary-names-the-audit-s-vocabulary/tickets/story-herald-s-glossary-names-m3-the-design-twin-the-d-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -53,7 +53,7 @@ Ledger key: `65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
 
-## Criteria from v6 epics.md (Story 65.1)
+## Criteria (Story 65.1)
 
 As an agent or operator relying on this station's contract,
 I want EGM sample finding(s) S15 fixed,
@@ -62,7 +62,6 @@ So that the text and the code say what is true.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/glossary.md`
-**Spec:** `planning-artifacts/specs/spec-65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream.md`
 **Given** the glossary lacks M3, design twin, dev overlay and token stream, and nothing maps the HER-M-*/HER-D-* ids to the 2026-11-01 audit research file
 **When** pointer lines and the id mapping are added
 **Then** herald's suites pass

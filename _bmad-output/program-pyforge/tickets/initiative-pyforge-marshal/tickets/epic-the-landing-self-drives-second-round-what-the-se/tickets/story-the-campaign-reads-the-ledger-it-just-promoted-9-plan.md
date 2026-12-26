@@ -60,11 +60,10 @@ fallback read each use their own existing, already-registered failure signal
 (`_resync_home_branch`'s `_MRS_LAND_009` WARN; the read path's own pre-existing
 `try/except` Finding at each of the three call sites) — no new Finding code is introduced.
 
-**Never:** No new `Finding` code, no new entry in `core/verdict.py`'s classification table.
-No change to `_promote_sprint_ledger`'s signature, body, or its MARSHL-CAP-5 no-touch-`root`
+**Never:** No new `Finding` code, no new entry in `core/verdict.py`'s classification table. No
+change to `_promote_sprint_ledger`'s signature, body, or its MARSHL-CAP-5 no-touch-`root`
 invariant. No change to `HarnessPort.ledger_story_statuses`'s contract (it keeps reading an
-explicit local path via `bmad_loop.sprintstatus.load`). No use of `scripts/bmad-switch` or the
-global switch-managed symlinks (this worktree has neither).
+explicit local path via `bmad_loop.sprintstatus.load`).
 
 ## I/O & Edge-Case Matrix
 
@@ -140,12 +139,11 @@ Verdicts: high=4, medium=6, low=2, false=5, maybe-false=0 (total=17)
 | EC4 | Edge Case Hunter | SHA-match gate doesn't confirm HEAD is attached to `refs/heads/main` (detached-HEAD-at-same-SHA edge case) | false | — | — |
 | EC5 | Edge Case Hunter | `canonical_repo_root(...)` call in `_station_ledger_statuses` allegedly runs outside its `try/except` | false | — | — |
 | IA1 | Intent Alignment Auditor | Diff implements "fast-forward when SHA matches," spec text says "fast-forward when clean AND SHA matches" -- readings diverge | high | Group 1 | bad_spec |
-| IA2 | Intent Alignment Auditor | Test suite never observes the resync's actual journaled outcome, only that a (mocked) function was called | medium | Group 3 | patch |
 | IA3 | Intent Alignment Auditor | Spec's own I/O matrix row 4 (remote-read failure) has no corresponding test | medium | Group 4 | patch |
 | IA4 | Intent Alignment Auditor | `home == git_repo_root` is a parameter combination with no precedent in `_resync_home_branch`'s own test history | medium | Group 3 | patch |
 | VG1 | Verification Gap Reviewer | `_station_ledger_statuses`'s remote-read fallback never calls `vcs.fetch` first, so `origin/main` may be a stale cached ref | high | Group 2 | patch |
 
-**Group 1 (BH2, EC3, IA1) -- `bad_spec`, high.** Verified directly: `_resync_home_branch` (cli/land.py:1612-1711) refuses only on a SHA mismatch between `home`'s checked-out commit and `head_branch`'s resolved tip; it never calls `has_uncommitted_changes`. This spec's own Code Map told the implementer that call "already implements... no new predicate needed," which is false and is the direct cause of the gap -- a dirty checkout sitting at `main`'s own local tip would pass the SHA check unchanged and still be fast-forwarded with the dirty changes in place, violating this same spec's "Always" line ("A dirty ... primary checkout is never fast-forwarded ... by either fix") and the epics.md acceptance criterion. Code Map and Tasks & Acceptance corrected above (2026-09-19) to require an explicit `vcs.has_uncommitted_changes(root)` gate in `dispatch_land_finalize/__main__.py` before calling `_resync_home_branch`, without modifying `_resync_home_branch` itself. `review_loop_iteration` incremented to 1.
+**Group 1 (BH2, EC3, IA1) -- `bad_spec`, high.** Verified directly: `_resync_home_branch` (cli/land.py:1612-1711) refuses only on a SHA mismatch between `home`'s checked-out commit and `head_branch`'s resolved tip; it never calls `has_uncommitted_changes`. This spec's own Code Map told the implementer that call "already implements... no new predicate needed," which is false and is the direct cause of the gap -- a dirty checkout sitting at `main`'s own local tip would pass the SHA check unchanged and still be fast-forwarded with the dirty changes in place, violating this same spec's "Always" line ("A dirty ... primary checkout is never fast-forwarded ... by either fix") and the tickets.toml acceptance criterion. Code Map and Tasks & Acceptance corrected above (2026-09-19) to require an explicit `vcs.has_uncommitted_changes(root)` gate in `dispatch_land_finalize/__main__.py` before calling `_resync_home_branch`, without modifying `_resync_home_branch` itself. `review_loop_iteration` incremented to 1.
 
 **Group 2 (VG1) -- `patch`, high.** Verified directly: `grep -n "vcs\.fetch\|\.fetch(" cli/dispatch.py` returns no matches -- nothing refreshes `refs/remotes/origin/main` anywhere in the fleet-cycle flow before `_station_ledger_statuses` reads it via `file_text_at_ref`. `_resync_home_branch`'s own `fetch` call (reached only via the write-side path, and only when the SHA-match precheck passes) does not cover the read side's own target scenarios (dirty/diverged primary), so in the exact scenario this story exists to fix, the fallback could silently serve a stale cached ref. Fix: call `vcs.fetch(repo_root, "origin", "main")` before `vcs.file_text_at_ref(...)` in `_station_ledger_statuses`; extend `FakeVcs` to record fetch calls and assert one happens in the fallback-path test.
 
@@ -202,7 +200,7 @@ No further findings from this pass. `followup_review_recommended` computed `fals
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-251`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` (post-ledger refresh step, reusing `cli/land.py::_resync_home_branch`), `.../cli/land.py::_promote_sprint_ledger` (unchanged single writer onto the remote tip), `.../cli/dispatch.py` (the fleet cycle's ledger read — `station_finalize_pending_story` / the `ledger_story_statuses(ledger_path)` call — falls back to `origin/main` when the primary is not a clean `main`), `.../core/dispatch_fleet.py::station_ledger_path`, tests.
 Ledger key: `51-9-the-campaign-reads-the-ledger-it-just-promoted-re-mint-of-51-3`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-9-the-campaign-reads-the-ledger-it-just-promoted-re-mint-of-51-3.md`. Re-mint of Story 51.3 (2026-09-19), which landed hollow — see its tracked spec; identical contract, `Deps: S-51.2`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-9-the-campaign-reads-the-ledger-it-just-promoted-re-mint-of-51-3.md`. Re-mint of Story 51.3 (2026-09-19), which landed hollow — see its tracked spec; identical contract, `Deps: S-51.2`.
 
 ## Verification
 
@@ -211,9 +209,9 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.9 (= 51.3) in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.9 (= 51.3) in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
-## Criteria from v6 epics.md (Story 51.9)
+## Criteria (Story 51.9)
 
 As a fleet operator running a multi-story drain,
 I want the campaign's next cycle to read the ledger finalize just promoted onto `origin/main` without my `git pull`,

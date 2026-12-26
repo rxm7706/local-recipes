@@ -358,7 +358,7 @@ oc get route -n platform
 ImageStream present, web pods pull the internal-registry image without
 `ImagePullBackOff`.
 
-**mcp-host (STEWRD-CAP-70, from the archived `spec-mcp-era-isolation`):** a `mcp-host` Deployment and
+**mcp-host (STEWRD-CAP-70):** a `mcp-host` Deployment and
 ClusterIP must be Ready. Web/worker must have `MCP_HOST_SIDECAR_BASE_URL`
 pointing at that Service. Helm refuses an empty `mcpHost.image.repository`.
 Sidecar not Ready is HTTP 502 on `/stations/<name>/mcp`, not a web CrashLoop.
@@ -376,8 +376,7 @@ postgres/redis under arbitrary UID is **Story 12.7** — not claimed here.
   maxmemory → Story 40.2 (`redis.broker.persistence`, `/data` mount)
 - Live Tier-3 verification record → Story 12.7
 - GKE/kind CI profiles → Stories 12.2 / 12.3 (unchanged)
-- `--docker-image` / host-socket deploy shortcuts → struck in the archived
-  `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-local-ocp-hybrid-environment/reconciliation-and-corrections.md`
+- `--docker-image` / host-socket deploy shortcuts: not a supported path here
 
 ## 12. GitHub Projects V2 → `github_metrics` (Story 12.8)
 

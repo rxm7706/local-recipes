@@ -40,7 +40,7 @@ status: done
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `9-1-scoped-recall-admits-the-projects-own-fact-ledger: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 9.1)
+## Criteria (Story 9.1)
 
 **Type:** feature • **Effort:** S • **Deps:** S-8.3 • S-8.5 • **FR/AD:** `spec-scribe-marshal-fact-visibility` CAP-1
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`

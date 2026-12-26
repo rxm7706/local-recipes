@@ -32,5 +32,4 @@ Minted 2026-11-27 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 70` (ledger key `epic-70`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 70.1 waits on Story 34.4, so this Epic waits on Epic 34 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.

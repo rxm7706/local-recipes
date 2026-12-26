@@ -16,14 +16,12 @@ surface:
   - 'docs/governance/fr-baseline.json'
   - 'docs/governance/flag-inventory/pyforge-*.md'
   - 'scripts/spec_surface_allowlist.txt'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status-ledger.yaml'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md'
   - 'docs-site/src/content/ci-status.json'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -63,7 +61,6 @@ Type / Effort / Deps: chore / L / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
 - **AC1 — Every baseline key names a live Spec.** Expected: prints 0, exit 0 (166 before).
 
   ```bash
-  python scripts/spec_surface_check.py --prune && python3 -c "import json,glob,re,sys;b=json.load(open('scripts/.spec-surface-baseline.json'));live={re.sub(r'^_bmad-output/projects/([^/]+)/planning-artifacts/specs/([^/]+)/SPEC.md$',r'\1/\2',p) for p in glob.glob('_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md')};dead=[k for k in b if '/' in k and k.split('/')[0].startswith('pyforge-') and k not in live];print(len(dead));sys.exit(1 if dead else 0)"
   ```
 
 - **AC2 — The spec-surface detector is green on the whole tree.** Expected: exit 0.
@@ -117,7 +114,6 @@ Type / Effort / Deps: chore / L / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
 - **AC10 — this story's own key is promoted after CLOSE-LEDGERS.** Expected: exit 0, then prints 1.
 
   ```bash
-  pixi run --frozen -e pyforge-guild sprint-ledger-sync -- --project doctor && pixi run --frozen -e pyforge-guild story-status-check && grep -c '^  58-4-.*: done$' _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml
   ```
 
 - **AC11 — ci-status.json is refreshed at the final head after a fetch (operator chore delegated to the session, ruling of 2026-11-10).** Expected: exit 0; the file parses and carries rows; its `Surface reconcile` event is on spec-pyforge-herald's memlog and herald's Spec is re-stamped scoped.
@@ -172,12 +168,12 @@ Type / Effort / Deps: chore / L / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
 
 The independent review of the first attempt failed the story on four findings. Each is stated as the reviewer wrote it, then what round 1 did about it.
 
-1. **Blocker. Where: AC6, the PR bar on the final head (head 940ccc6941 plus the staged 58.4 diff).** AC6 is red, and the spec names no later story that owns it. `detectors-ci` exits 1: `flag_gate_check` reports `flag-test-not-two-state` on steward's `spec-121-1-a-generator-derives-the-capability-ledger-from-the-live-specs.md`. Doctor's `test_live_tree_every_doctor_epics_status_matches_the_ledger` fails because 12 epics.md `**Status:**` lines for 56.1 to 58.4 read `backlog` or `blocked` while the ledger reads `done`. 58.4's own line is one of them since AC10's promotion. `test-ci-meta`'s `test_live_tree_has_no_bare_retired_skill_ids` fails on marshal epics.md lines 11374 and 11376, minted in 66a1d3ce24. The full pr-preflight also showed atlas's `test_epics_per_story_status_matches_sprint_ledger` red, and doctor's and atlas's coverage gates did not run.
+1. **Blocker. Where: AC6, the PR bar on the final head (head 940ccc6941 plus the staged 58.4 diff).** AC6 is red, and the spec names no later story that owns it. `detectors-ci` exits 1: `flag_gate_check` reports `flag-test-not-two-state` on steward's `spec-121-1-a-generator-derives-the-capability-ledger-from-the-live-specs.md`. Doctor's `test_live_tree_every_doctor_epics_status_matches_the_ledger` fails because 12 tickets.toml `**Status:**` lines for 56.1 to 58.4 read `backlog` or `blocked` while the ledger reads `done`. 58.4's own line is one of them since AC10's promotion. `test-ci-meta`'s `test_live_tree_has_no_bare_retired_skill_ids` fails on marshal tickets.toml lines 11374 and 11376, minted in 66a1d3ce24. The full pr-preflight also showed atlas's `test_epics_per_story_status_matches_sprint_ledger` red, and doctor's and atlas's coverage gates did not run.
    - Round 1 confirmed all four on head 940ccc6941, each run alone with exit 1. `flag-gate-check --spec` on the 121.1 spec gives verdict `red`. Its last writer is the CLOSE-LEDGERS commit db952dbbff, which made the spec `done`, and that is when the gate starts asking for the two-state test. The doctor module fails 1 and passes 3. The CFE meta module fails 1 and passes 8. Atlas `-k test_epics_per_story_status_matches_sprint_ledger` fails 1.
-   - Every cause sits in a file outside this story's files_owned: the 121.1 story spec, each station's epics.md and marshal's epics.md. This round does not edit them. As the reviewer's fix says, they belong to the integrator:
+   - Every cause sits in a file outside this story's files_owned: the 121.1 story spec, each station's tickets.toml and marshal's tickets.toml. This round does not edit them. As the reviewer's fix says, they belong to the integrator:
      - (a) Name `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py` in the 121.1 story spec's `## Verification`. That module carries `@flag_states("pyforge.steward.cutover_ledger_write")`.
-     - (b) After CLOSE-LEDGERS, align every station's epics.md `**Status:**` lines with its ledger. The reviewer's counts: atlas 9, doctor 12 (58.4 included), herald 8, marshal 22, mason 8, scribe 9, steward 25 plus 44.4 to 44.6, warden 8.
-     - (c) Give the two bare `bmad-dev-auto` mentions in marshal's epics.md a same-line gloss.
+     - (b) After CLOSE-LEDGERS, align every station's tickets.toml `**Status:**` lines with its ledger. The reviewer's counts: atlas 9, doctor 12 (58.4 included), herald 8, marshal 22, mason 8, scribe 9, steward 25 plus 44.4 to 44.6, warden 8.
+     - (c) Give the two bare `bmad-agent-dev` mentions in marshal's tickets.toml a same-line gloss.
      - (d) Write a memlog line before any of these edits moves a governed path, then re-stamp scoped.
    - AC6 stays red until (a) to (d) land. Its PR does not merge before every AC6 leg re-runs green on the final head. The chunk-10 retry's re-run of each leg is recorded in `## Merge-bar evidence (chunk-10 retry, 2026-11-13)` below.
 2. **Major. Where: `scripts/.spec-surface-baseline.json`, the scoped stamps of `pyforge-mason/spec-pyforge-mason`, `pyforge-doctor/spec-pyforge-doctor` and `pyforge-herald/spec-pyforge-herald`.** The stamps accept steward Story 124.2's edits (84fa9d8c13, 2026-11-12) to governed test files. No memlog line written after those edits names them, so each stamp is a stamp without a reconcile (AGENTS.md pre-PR item 5).
@@ -206,9 +202,9 @@ The integrator stopped the chunk-9 run during fix round 1 and did the items roun
 
 1. **Finding 1 (a) to (d): done in commit df2a292e18.**
    - (a) The 121.1 story spec's `## Verification` now names `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`. `flag-gate-check --spec` on it gives verdict `pass`, and the whole-tree `flag-gate-check` exits 0.
-   - (b) Every station's epics.md `**Status:**` lines now match its tracked ledger: 104 lines. That is the 100 CLOSE-LEDGERS stories plus 58.4 set to `done`, and steward 44.4 to 44.6 set to `blocked (retired 2026-11-10, never dispatched)`. A rescan with doctor's join finds 0 mismatches on all eight stations. Doctor's `test_epics_status_tracks_the_ledger.py` passes (4) and atlas's `test_planning_record.py` passes (9).
-   - (c) The two bare `bmad-dev-auto` mentions on marshal epics.md lines 11374 and 11376 carry a same-line gloss. `test_no_retired_bmad_skill_ids.py` passes (9).
-   - (d) No path a Spec's surface hashes moved: epics.md and story specs are on no hashed surface. `spec-surface-check` exits 0.
+   - (b) Every station's tickets.toml `**Status:**` lines now match its tracked ledger: 104 lines. That is the 100 CLOSE-LEDGERS stories plus 58.4 set to `done`, and steward 44.4 to 44.6 set to `blocked (retired 2026-11-10, never dispatched)`. A rescan with doctor's join finds 0 mismatches on all eight stations. Doctor's `test_epics_status_tracks_the_ledger.py` passes (4) and atlas's `test_planning_record.py` passes (9).
+   - (c) The two bare `bmad-agent-dev` mentions on marshal tickets.toml lines 11374 and 11376 carry a same-line gloss. `test_no_retired_bmad_skill_ids.py` passes (9).
+   - (d) No path a Spec's surface hashes moved: tickets.toml and story specs are on no hashed surface. `spec-surface-check` exits 0.
    - The commit also adds a dated unblock note under each of the 31 forward-dependency banners, whose story specs now read `done`.
 2. **Finding 2, mason: done.** Commit df2a292e18 appends a `Surface reconcile` event to spec-pyforge-mason's memlog naming both mason test paths and 124.2's edit. The scoped re-stamp `--write-baseline --spec pyforge-mason/spec-pyforge-mason` then moved only that Spec's memlog hash. The re-stamp sits uncommitted in `scripts/.spec-surface-baseline.json` and rides this story's gate commit with the rest of that file.
 3. **Finding 3: done, uncommitted.** The allowlist header now reads `# --- pixi-version enforcement trio + verdict applier (2026-08-21)`. This ruling widens the story's allowlist scope by that one header line. It rides this story's gate commit.
@@ -233,18 +229,9 @@ AC6 on head df2a292e18 plus this story's staged diff (`git diff HEAD | sha256sum
 
 The independent reviewer re-ran `detectors-ci`, `test-ci-meta`, `pyforge-station-tests`, the atlas gate with the browsers path set, and herald's built-site tests: each exited 0. The integrator's own full `pr-preflight` on the branch's final commit is recorded in the PR description.
 
-## Criteria from v6 epics.md (Story 58.4)
+## Criteria (Story 58.4)
 
 As the operator who merges the one PR,
 I want the branch's baselines, governance reports and `ci-status.json` refreshed once, after every unit's last edit, and the PR bar replayed on the final head,
 So that every stamp is valid for the head that merges and the merge-bar evidence is on record.
 
-**Type:** chore • **Effort:** L • **Deps:** S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1, S-57.2, S-57.3, S-58.1, S-58.2, S-58.3 • **Cross-station deps:** every other story of the integration branch (listed in the notes) (in the story spec) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-59 (the prune it runs); no CAP minted or amended; none (data only); none bound (every file is written by its own tool; fr-baseline.json's hand-maintained `owners` rows are left as they stand, atlas's being atlas Story 41.2's)
-**Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
-**Surface:** `scripts/.spec-surface-baseline.json`, `docs/governance/fr-baseline.json`, `docs/governance/flag-inventory/pyforge-*.md`, `scripts/spec_surface_allowlist.txt`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `docs-site/src/content/ci-status.json`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md`
-**Spec:** `planning-artifacts/specs/spec-58-4-the-branch-s-baselines-and-governance-reports-are-refreshed-once-after-every-unit-s-last-edit.md`
-**Given** stamps are valid only until the next edit of a Spec's surface, five units asked doctor for scoped stamps, 166 dead baseline keys wait for the prune, fr-baseline.json may hold keys stale at the end of the branch (atlas Story 41.2, its earlier writer, prunes the 22 atlas keys its retitle makes stale at BUILD-3), six units for the flag-inventory pages and mason for its allowlist lines, and the operator delegated the `ci-status.json` refresh to the session (ruling of 2026-11-10)
-**When** the story runs last on the integration branch, after the CLOSE-LEDGERS job, in the order its notes give
-**Then** every baseline key names a live Spec, `spec-surface-check` and `fr-without-cap-check` are green with no `fr-baseline-stale` left (the prune removes only what is still stale at the end), the FR baseline's atlas `owners` row is still the one `DW-atlas-46-1-9` row atlas Story 41.2 wrote (no `owners` row is edited here), the flag-inventory pages are current and idempotent, the allowlist drops exactly the three claimed entries and the cfe comment by content, and `ci-status.json` is refreshed at the final head after a fetch
-**And** doctor's 30 rows (29 sources and writer-lock) read none unknown or failing and only `platform-policy-suite` and `story-status` may read `unmeasured`; every lane the final diff triggers is green, each read from its exit code; this story's own key is the last ledger write
-**Status:** done

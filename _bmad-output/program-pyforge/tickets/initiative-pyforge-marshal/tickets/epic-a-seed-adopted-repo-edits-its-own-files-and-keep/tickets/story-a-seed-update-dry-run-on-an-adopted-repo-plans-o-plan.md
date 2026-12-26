@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-seed-adopted-repo-edits-its-own-files-and-keep/tickets/story-seed-accept-records-an-intended-edit-and-repo-ow-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-3-of-the-deferral-burn-down-marshal-s-rule/tickets/story-local-recipes-is-genesis-adopted-so-the-seed-ado-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-seed-check-judges-the-paths-the-manifest-means/tickets/story-seed-check-judges-the-paths-the-manifest-means-n-plan.md
@@ -34,14 +33,10 @@ left that check as a manual residual, and it does not hold: run at `f478cfbc5a` 
 Line numbers below are at `f478cfbc5a`.
 
 **The evidence (the 12 actions, and where each comes from):**
-- **Seven wholesale regenerations:** `bmad-switch`, `bmad-loop-worktree`, `detector-registry`,
-  `detectors-ci-workflow` and `dreams-readme` (`copied-managed`), and `gitignore` and `readme-badge` (hybrid
-  regions). `_wholesale_regenerate_actions` (`seed/verbs/update.py:500`-`:616`) plans one action for every state
-  record whose current class is in `_WHOLESALE_CLASSES` (`:257`), whatever its content. No whole-file payload ships
-  for any `copied-managed` entry (`adopt.py`'s known limitation (1)), so those five actions can only fail at `--run`:
-  `_staged_bytes_for` raises `InternalError` (`:704`-`:728`) where `materialize()` stages at all. The two hybrid
-  regions would be rewritten with the bytes they already hold: the packaged `model-ignores` and `model-badge`
-  fragments hash to the recorded `6dfa035c` and `f66b7e29`.
+- No whole-file payload ships for any `copied-managed` entry (`adopt.py`'s known limitation (1)), so those five
+  actions can only fail at `--run`: `_staged_bytes_for` raises `InternalError` (`:704`-`:728`) where `materialize()`
+  stages at all. The two hybrid regions would be rewritten with the bytes they already hold: the packaged
+  `model-ignores` and `model-badge` fragments hash to the recorded `6dfa035c` and `f66b7e29`.
 - **One loop-home entry in a primary checkout:** `bmad-loop-policy` (`.bmad-loop/policy.toml`, `required_in:
   loop-home`).
 - **One `unclassified-deferred` glob:** `claude-skills` (`.claude/skills/**`).
@@ -55,10 +50,7 @@ Line numbers below are at `f478cfbc5a`.
 
 **Approach.**
 1. **One scoping function.** `adopt` and `update` scope the manifest through the same function: `applies_to`,
-   `unclassified-deferred`, `required_in: loop-home` and slug rendering through `model.manifest.render_slug_paths`. It
-   lives in one module (`seed/model/manifest.py` beside `render_slug_paths`, or one `seed/verbs/` module both import),
-   and neither verb keeps its own copy. `seed update` gains `--project` with `adopt`'s resolution (`--project`, then
-   `BMAD_ACTIVE_PROJECT`, then the target's `_bmad/custom/.active-project` marker) and `adopt`'s loop-home detection.
+   `unclassified-deferred`, `required_in: loop-home` and slug rendering through `model.manifest.render_slug_paths`.
 2. **A regeneration is planned only when it would change something.** For each record the wholesale pass reads now,
    it computes what `--run` would write and plans an action only when that differs from the file on disk:
    - for a hybrid region, the body `_region_body_for` returns against the span's current body;
@@ -81,7 +73,7 @@ Type / Effort / Deps: fix / M / S-97.1.
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-15 (`seed update` writes a plan and changes nothing until
   `--run`), MARSHL-CAP-12 (Story 86.2's adoption of this repo, whose AC6 and AC8 this story makes true for `update`) and
   MARSHL-CAP-279 (Story 70.1's slug renderer and loop-home scope, which `check` and `adopt` already use). No CAP is minted,
-  and no `SPEC.md` text changes.
+  and no initiative ticket text changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: a dry run that plans actions its own
   `--run` cannot apply is the defect.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-12 (seed accept and repo-owned managed
@@ -103,9 +95,7 @@ Type / Effort / Deps: fix / M / S-97.1.
   `model-badge` fragments, the update dry run plans no action for `gitignore` or `readme-badge`. After the packaged
   body changes (a test `template_path` whose fragment differs), it plans one action for each, and `--run`
   substitutes the span byte for byte (FR-99).
-- **AC4 — No action without a payload.** For a `copied-managed` record with no packaged payload (`bmad-switch` with
-  the packaged template), the dry run plans no action and lists the id in `plan.skipped` with the no-payload reason.
-  The text renderer prints that reason, and `--json` carries it. With a test `template_path` that ships the file
+- The text renderer prints that reason, and `--json` carries it. With a test `template_path` that ships the file
   with different content, the dry run plans one action and `--run` writes it.
 - **AC5 — An adapter that is current is not rewritten.** A `generated-derived` adapter record (`cursor-rules`)
   whose file equals `render_adapter`'s output gets no action. A different file gets one.
@@ -161,7 +151,7 @@ Type / Effort / Deps: fix / M / S-97.1.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-15, MARSHL-CAP-12 and MARSHL-CAP-279. No CAP is minted, and no `SPEC.md`
+- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-15, MARSHL-CAP-12 and MARSHL-CAP-279. No CAP is minted, and no initiative ticket
   text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (seed accept and repo-owned managed
   artifacts) entry.
@@ -206,16 +196,13 @@ Type / Effort / Deps: fix / M / S-97.1.
 ## Review Triage Log
 
 ### 2026-10-12 — CI fix: environment-dependent skips in the update oracle (implementer)
-- **Failure:** the `oracle` check of PR #2163 (`marshal-local-recipes-seed-oracle`) red at `e340455e07`:
-  `test_local_recipes_update_dry_run_yields_empty_plan_with_documented_skips` reported
-  `extra=['implementation-artifacts-symlink', 'planning-artifacts-symlink']`. It passed in the dispatch worktree.
-- **Cause (reproduced):** `_bmad-output/planning-artifacts` and `_bmad-output/implementation-artifacts` are per-checkout
-  symlinks (gitignored; `scripts/bmad-switch` or `steward workspace start` creates them). A fresh clone has neither, so
-  `classify` reads both `absent`, `build_plan` plans their creation, and the genesis-recorded `state.skips` patterns move
-  both actions into `plan.skipped`. In a developer checkout both are `present-conformant` and `update` plans nothing for
-  them. The adopt leg is unaffected because its first-claim pass plans a present, unmanaged entry too, so the recorded
-  skip matches in both shapes. A `git clone --no-local --depth 1` of the branch reproduced the exact CI assertion (exit
-  1); the worktree passed (exit 0). The product behaviour is correct in both shapes; the oracle's expectation was not.
+- It passed in the dispatch worktree.
+- A fresh clone has neither, so `classify` reads both `absent`, `build_plan` plans their creation, and the
+  genesis-recorded `state.skips` patterns move both actions into `plan.skipped`. In a developer checkout both are
+  `present-conformant` and `update` plans nothing for them. The adopt leg is unaffected because its first-claim pass
+  plans a present, unmanaged entry too, so the recorded skip matches in both shapes. A `git clone --no-local --depth
+  1` of the branch reproduced the exact CI assertion (exit 1); the worktree passed (exit 0). The product behaviour is
+  correct in both shapes; the oracle's expectation was not.
 - **Change (test-only):** `test_local_recipes_empty_plan.py` gains `LOCAL_RECIPES_UPDATE_SKIPPED_WHEN_ABSENT` (the two
   ids and their recorded patterns) and `expected_update_dry_run_skipped(repo_root)`, which adds each id exactly when
   `(repo_root / path).exists()` is false (`classify`'s own presence test, symlinks followed). The update leg asserts
@@ -249,7 +236,7 @@ Type / Effort / Deps: fix / M / S-97.1.
 - **Follow-up review:** false
 - **Residual risk:** Repos that relied on unconditional wholesale refresh now see empty plans when content matches — intended per FR-94 / Story 86.2 AC6.
 
-## Criteria from v6 epics.md (Story 97.2)
+## Criteria (Story 97.2)
 
 As the operator whose Story 86.2 landing said a `seed update` dry run plans zero actions, when it plans 12 on this repo,
 I want `seed update` to scope the manifest the way `adopt` does and to plan an action only where the result would differ from what is on disk,
@@ -258,13 +245,12 @@ So that an update dry run on an adopted repo is empty when nothing would change,
 **Type:** fix • **Effort:** M • **Deps:** S-97.1 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-15 (update writes a plan and changes nothing until `--run`), MARSHL-CAP-12 (Story 86.2's AC6 and AC8) and MARSHL-CAP-279 (Story 70.1's slug renderer and loop-home scope); FR-94, FR-98, FR-99, FR-101; AD-55, AD-57 • Dream 2026-10-12 (seed accept and repo-owned managed artifacts) • operator ruling 2026-10-12 "Sign off + fix story (Recommended)" (the update half of the remedy it corrects)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/update.py` (`_manifest_for_update` :339-:347, `_wholesale_regenerate_actions` :500-:616, `run_update`), `seed/verbs/adopt.py` (`_manifest_for_adopt` :486-:513, which becomes the one shared scoping function), `seed/model/manifest.py` (if that function lands beside `render_slug_paths`), `cli/seed.py` (`--project` on `update`, `_render_update_plan_text`); their tests; `tests/integration/test_local_recipes_empty_plan.py` (an update leg)
-**Spec:** `planning-artifacts/specs/spec-97-2-a-seed-update-dry-run-on-an-adopted-repo-plans-only-real-changes.md`
 **Given** `f478cfbc5a`, where `marshal seed update --repo-root .` (dry run) plans 12 actions: wholesale regenerations of the five `copied-managed` files and of the `.gitignore` and `README.md` regions, `.bmad-loop/policy.toml` (owed only in a loop home), `.claude/skills/**` (`unclassified-deferred`) and three literal `{{ slug }}` paths. `_manifest_for_update` filters `applies_to` only, while `_manifest_for_adopt` has also dropped deferred, loop-home and unresolved-slug entries since Story 86.2. The wholesale pass plans an action for every managed record whatever its content. No whole-file payload ships, so `--run` cannot apply the `copied-managed` actions
 **When** `marshal seed update` plans against an adopted repository
 **Then** it scopes the manifest through the same function `adopt` uses, and `seed update --project` resolves the slug and loop-home placement the way `adopt` does. The wholesale pass plans an action only when the regenerated content differs from what is on disk. An artifact with no packaged payload gets no action and is named in `plan.skipped` with that reason. A dry run on this repo and on a fresh clone of it plans zero actions
 **And** the oracle gains an update leg that asserts zero actions, so Story 86.2's AC6 is checked in CI. Each of these fails a named test (mutation): update's `applies_to`-only filter restored, the unconditional wholesale pass restored, an action planned for an artifact with no payload, or `{{ slug }}` reaching a planned path
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-116` (FR-94), `MARSHL-REQ-120` (FR-98), `MARSHL-REQ-121` (FR-99) and `MARSHL-REQ-123` (FR-101). Restored: `MARSHL-REQ-116` from `archive-v6/epics.md` line 10108 (Story 97.2's `**FR/AD:**` line: `FR-94`); `MARSHL-REQ-120` from `archive-v6/epics.md` line 10108 (Story 97.2's `**FR/AD:**` line: `FR-98`); `MARSHL-REQ-121` from `archive-v6/epics.md` line 10108 (Story 97.2's `**FR/AD:**` line: `FR-99`); `MARSHL-REQ-123` from `archive-v6/epics.md` line 10108 (Story 97.2's `**FR/AD:**` line: `FR-101`).
+The entry covers `MARSHL-REQ-116` (FR-94), `MARSHL-REQ-120` (FR-98), `MARSHL-REQ-121` (FR-99) and `MARSHL-REQ-123` (FR-101).

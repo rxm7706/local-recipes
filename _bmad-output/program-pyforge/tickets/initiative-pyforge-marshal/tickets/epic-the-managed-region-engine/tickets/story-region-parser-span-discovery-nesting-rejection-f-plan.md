@@ -6,8 +6,7 @@ created: '2026-08-13'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 difficulty: 'heavy'
 baseline_revision: '7f51bc983846d6cdccd315ccf689496d4745c3b7'
@@ -353,7 +352,7 @@ branch and was restored by a clean fast-forward (verified: the reset point was a
 preserved commit, so nothing was overwritten) before Pass 2's diff was constructed. No code or
 spec content was lost; noted here for fleet-visibility only.
 
-## Criteria from v6 epics.md (Story 8.2)
+## Criteria (Story 8.2)
 
 As the detect stage,
 I want to locate every managed region in a file precisely and refuse malformed ones,

@@ -91,7 +91,6 @@ and a static import check, without implementing any real seed/pull/status/watch 
 - No wiring of `dispatch`/`bridge.run` into `cli.py`'s `_build_parser()`/`main()` — no subcommand
   exists yet to call them.
 - No `SIGINT`/`KeyboardInterrupt` handling in `cli.py` — out of this story's AC scope.
-- Do not touch `transport/`, `README.md`'s registry section, or any planning-artifacts file.
 
 ## I/O & Edge-Case Matrix
 
@@ -542,6 +541,6 @@ reaches a PR to `rxm7706/local-recipes` it touches files outside `recipes/` (`.g
 `src/`), so the `maintenance` label is required at PR-open time per the repo's always-on CI
 gate.
 
-## Criteria from v6 epics.md (Story 1.4)
+## Criteria (Story 1.4)
 
 **Status:** done  ·  **Ledger key:** `1-4-bridge-core-skeleton-state-errors-determinism-boundary`

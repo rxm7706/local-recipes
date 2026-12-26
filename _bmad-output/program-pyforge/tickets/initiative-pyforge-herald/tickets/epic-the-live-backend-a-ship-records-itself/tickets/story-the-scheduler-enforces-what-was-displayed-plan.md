@@ -124,7 +124,7 @@ unlike `dashboard.yml`'s git-history-derived data).
 
 **Deferred:** `DW-FU-13-5` (medium) — `claims.revalidate_all`'s sequential, unbounded-by-claim-count HTTP evidence checks are pre-existing (Story 9.5) but now reachable unattended via cron instead of only under an operator's eye; latent at today's claims-store scale. See `_bmad-output/implementation-artifacts/deferred-work.md`.
 
-**Rejected (noise, not this story's problem):** `herald scheduler run --json`'s structured error output "inconsistent" with `success validate --json` — pre-existing gap in `success validate` (never implemented `--json` output at all), not a regression in the new command, which implements it correctly · a claim that no Story 13.5 spec file exists anywhere in the repo — false; it exists at `_bmad-output/implementation-artifacts/spec-13-5-the-scheduler-enforces-what-was-displayed.md`, readable via the Tier-3 backlink, just outside a plain `git`-tracked search · `evidence.schedule_async_validation` left unused — a pre-existing (Story 6.4), already-dead lower-level utility; `claims.revalidate_all` (which the spec explicitly mandates reusing) is the correct, DB-aware integration point, not a gap · a second unsynchronized `list_records` read for the `records_aggregated` count vs. `write_snapshot`'s own read — a real but purely cosmetic race (an informational count) with a multi-microsecond window in a single-writer local cron job · no CLI/doc callout that the ungated write-refresh command now runs off cron as well as interactively — the ungated design is an explicit, spec-mandated reuse of `success validate`'s established precedent, not a new exposure · a challenge to "both jobs run unconditionally" (no in-code staleness filtering) as possibly under-specified by `epics.md` — already a reasoned, explicit Design Notes decision made during planning, not an oversight.
+**Rejected (noise, not this story's problem):** `herald scheduler run --json`'s structured error output "inconsistent" with `success validate --json` — pre-existing gap in `success validate` (never implemented `--json` output at all), not a regression in the new command, which implements it correctly · a claim that no Story 13.5 spec file exists anywhere in the repo — false; it exists at `_bmad-output/implementation-artifacts/spec-13-5-the-scheduler-enforces-what-was-displayed.md`, readable via the Tier-3 backlink, just outside a plain `git`-tracked search · `evidence.schedule_async_validation` left unused — a pre-existing (Story 6.4), already-dead lower-level utility; `claims.revalidate_all` (which the spec explicitly mandates reusing) is the correct, DB-aware integration point, not a gap · a second unsynchronized `list_records` read for the `records_aggregated` count vs. `write_snapshot`'s own read — a real but purely cosmetic race (an informational count) with a multi-microsecond window in a single-writer local cron job · no CLI/doc callout that the ungated write-refresh command now runs off cron as well as interactively — the ungated design is an explicit, spec-mandated reuse of `success validate`'s established precedent, not a new exposure · a challenge to "both jobs run unconditionally" (no in-code staleness filtering) as possibly under-specified by `tickets.toml` — already a reasoned, explicit Design Notes decision made during planning, not an oversight.
 
 ## Design Notes
 
@@ -212,13 +212,13 @@ files outside `recipes/` (docs, scripts, `src/`) -- per `CLAUDE.md`'s PR CI gate
 PR needs the `maintenance` label at open/update time; `pixi.toml` was not touched, so the
 `environment.yaml` sync gate does not apply.
 
-## Criteria from v6 epics.md (Story 13.5)
+## Criteria (Story 13.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-13.3 • **FR/AD:** LB-3
 **Surface:** scheduled-job module + config
 **Given** the 7-day evidence-staleness window **Then** the weekly aggregation and evidence
 revalidation actually run on schedule rather than being operator-remembered.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-39`. Restored on the evidence of `archive-v6/epics.md` line 346, the archived Story's `**FR/AD:**` field, which reads: LB-3. `spec-herald-moments-2-4-live-backend` LB-3 is `HERALD-CAP-39` (`provenance`).
+The entry covers `HERALD-CAP-39`.

@@ -4,25 +4,24 @@ type: feature
 ticket: 3
 status: done
 regenerated: '2026-07-25'
-source: 'epics.md (authoritative intent + acceptance criteria) + shipped code on main'
-original_spec: 'NEVER AUTHORED as a file — wave B9-H4 ran through the in-session agent loop, not bmad-create-story (which wrote files only for waves 0/A/B1-B8), confirmed by the migration session itself. Nothing was lost; there is no original to recover. Intent+ACs below are the real epics.md contract.'
+source: 'tickets.toml (authoritative intent + acceptance criteria) + shipped code on main'
 enriched: '2026-07-25 (merged PR #98 body + main commit log; dev narrative recovered, review-triage partial)'
 ---
 
 > **Contract-spec — no original ever existed (corrected 2026-07-25).** This story
 > (wave B9–H4) was built by the atlas migration's **in-session agent loop**, which —
-> unlike `bmad-create-story` (used only for waves 0/A/B1–B8) — never emitted a per-story
+> unlike `bmad-agent-po` (used only for waves 0/A/B1–B8) — never emitted a per-story
 > spec file. The atlas migration session (`01FYyQvBJuXwySiaMUUYCqBZ`) confirmed this
 > exhaustively: no such file exists in `implementation-artifacts/`, `.bmad-loop/runs/`
 > (which never existed for atlas), any git worktree, git history, or anywhere on disk.
 > **Nothing was lost — there is no original to recover.** This file carries the
 > load-bearing contract (Intent + Acceptance Criteria **verbatim** from the tracked
-> `planning-artifacts/epics.md`) plus a dev narrative reconstructed from the merged record
+> `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`) plus a dev narrative reconstructed from the merged record
 > (the "Dev narrative" section below). A fuller BMAD-story-format reconstruction (Dev
 > Agent Record + File List + Review Triage Log, built from the agent-loop transcripts) is
 > at `../../spec-archive/retro-story-files/8-3-g3.md` — the operator's web-session archive.
 
-## Contract (from epics.md — verbatim, authoritative)
+## Contract (from tickets.toml — verbatim, authoritative)
 
 ### Story G3 (8.3): Implement Dagster Sensors for near-real-time ingestion
 
@@ -54,7 +53,7 @@ So that ingestion is near-real-time and incremental instead of purely scheduled.
 
 ## Dev Notes
 
-**Planning metadata (from `epics.md`):**
+**Planning metadata (from `tickets.toml`):**
 
 - **FRs:** FR-6, spec § 5.9.
 - **Invariants:** AD-6, AD-23 (sensor-triggered runs ride the same job machinery), AD-5 (incremental via the dataset class).
@@ -109,7 +108,6 @@ yield `SkipReason`. `dagster definitions validate` and the AD-1 import-ban pass.
 
 ### References
 
-- [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md#Story-G3]
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#§9-Story-G3]
 - [Architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md]
 
@@ -143,14 +141,13 @@ yield `SkipReason`. `dagster definitions validate` and the AD-1 import-ban pass.
   166 +     0 -  src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/event_source.py
   128 +     1 -  src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py
     5 +     0 -  docs/specs/cfe-atlas-datapipeline-kedro-migration.md
-    1 +     0 -  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
 ```
 
 ## Dev Agent Record
 
 ### Agent Model Used
 
-In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-dev-story` story-file run.
+In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-agent-dev` story-file run.
 
 ### Completion Notes List
 
@@ -235,19 +232,20 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `f71a381c3c` (2026-08-15, "doctor: land Story 8.3 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `d2617c4036` (2026-08-15, "doctor: Story 8.3 -- deferred_work_promote.py, the --fix mode"). Ledger row `8-3-implement-dagster-sensors-for-near-real-time-ingestion: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-deferred-work-backlog-comes-home/tickets/story-the-fix-mode-promotes-the-backlog-and-refuses-on-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `f71a381c3c` (2026-08-15, "doctor: land
+Story 8.3 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `d2617c4036` (2026-08-15, "doctor: Story
+8.3 -- deferred_work_promote.py, the --fix mode"). Ledger row
+`8-3-implement-dagster-sensors-for-near-real-time-ingestion: done`. **Verification:** the station's `verify_commands`
+ran in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `shipped` → `done` (ledger row `8-3-implement-dagster-sensors-for-near-real-time-ingestion: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.3)
+## Criteria (Story 8.3)
 
 As the operator,
 I want the pipeline event-driven via Dagster Sensors on upstream events (PyPI/GitHub webhooks or RSS),
@@ -270,6 +268,6 @@ So that ingestion is near-real-time and incremental instead of purely scheduled.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-5`. Restored on the evidence of `archive-v6/epics.md` line 133: coverage map row FR-6 -> Epic 8, G3 (PRD arrow `FR-6 <- ATLAS-CAP-5`).
+The entry covers `ATLAS-CAP-5`.

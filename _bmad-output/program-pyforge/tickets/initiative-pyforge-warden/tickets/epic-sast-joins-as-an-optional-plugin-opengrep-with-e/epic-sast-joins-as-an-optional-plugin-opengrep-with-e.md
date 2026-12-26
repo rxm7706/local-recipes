@@ -39,4 +39,3 @@ Minted 2026-09-28 from the same Dream entry (ruling 3 and the rejections: CodeQL
 
 ## Notes
 
-- Converted from v6 `## Epic 15` (ledger key `epic-15`: done).

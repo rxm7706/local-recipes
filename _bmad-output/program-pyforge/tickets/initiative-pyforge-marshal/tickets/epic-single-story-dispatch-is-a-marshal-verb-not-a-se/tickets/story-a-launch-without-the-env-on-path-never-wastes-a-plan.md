@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -148,7 +147,7 @@ Type / Effort / Deps: fix / S / —.
 
 Status: done
 
-**Approach:** (B) — `dispatch_verify._argv_for_verify_execution` runs `[sys.executable, "scripts/spec_surface_reconcile.py"]` for the derived S-13.7 guard; the reported command string and loop `policy.toml` / bmad-build prompt text stay `python scripts/spec_surface_reconcile.py`.
+**Approach:** (B) — `dispatch_verify._argv_for_verify_execution` runs `[sys.executable, "scripts/spec_surface_reconcile.py"]` for the derived S-13.7 guard; the reported command string and loop `policy.toml` / bmad-agent-dev prompt text stay `python scripts/spec_surface_reconcile.py`.
 
 **Summary:** Dispatch verification, merge-tree re-verify (`run_verify_commands_only`), and fix-turn re-verification no longer depend on a `python` executable on the supervisor PATH; they use the interpreter already running marshal.
 
@@ -172,7 +171,7 @@ Status: done
 
 **Follow-up review recommended:** false
 
-## Criteria from v6 epics.md (Story 22.16)
+## Criteria (Story 22.16)
 
 As the operator whose herald, steward and warden dispatches of 2026-10-07 each ran a full session and were then refused because the supervisor could not find `python`,
 I want a dispatch whose verification could not run its own guard to be refused before its session starts, or the guard to run under the supervisor's own interpreter,
@@ -181,7 +180,6 @@ So that the way a dispatch was launched can never throw away the work its sessio
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-161 (← spec-marshal-single-story-dispatch CAP-3; Story 22.3), with the derived guard of MARSHL-CAP-261 (Story 53.1) • Dream 2026-10-07 (landing gaps, again)
 **Flag:** none
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (`_SURFACE_RECONCILE_COMMAND` and the comment block above it, about :413-:447), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py` (`_run_verify_command` about :267-:305, `_verify_commands_with_surface_guard` about :551-:612), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (`dispatch_once`'s pre-session refusals, about :2584-:2593); `core/findings.py` and `core/verdict.py` only if a new code is registered; marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-16-a-launch-without-the-env-on-path-never-wastes-a-finished-session.md`
 **Given** a supervisor whose PATH resolves no `python`, as on 2026-10-07, when three dispatches launched as `.pixi/envs/pyforge-guild/bin/marshal factory dispatch …` ran full sessions and were then refused with `verify command 'python scripts/spec_surface_reconcile.py' could not be run: executable not found: 'python'` (`MRS-GATE-002`; runs `pyforge-herald-20261007T055516715Z-20c28cc4`, `pyforge-steward-20261007T055444723Z-4d4c948e`, `pyforge-warden-20261007T055413377Z-abbfa51f`)
 **When** `marshal factory dispatch` runs a story
 **Then** either (A) `dispatch_once` refuses before it provisions a worktree or launches a session, with one ERROR finding naming the missing executable `'python'` and the `pixi run -e pyforge-guild marshal …` form, or (B) every supervisor-side run of the guard (dispatch verification, the land-only merge-tree re-verify, fix-turn re-verification) executes `[sys.executable, "scripts/spec_surface_reconcile.py"]`, so no executed argv starts with a bare `python`; the story records which it chose, and why, in its Auto Run Result

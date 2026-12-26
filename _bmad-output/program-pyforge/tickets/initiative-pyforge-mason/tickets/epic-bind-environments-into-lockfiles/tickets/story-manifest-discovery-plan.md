@@ -288,7 +288,7 @@ rather than assumed: `test_capability_tiers`/`test_dependency_direction`/`test_r
 `test_no_recipe_knowledge` all pass unmodified with `discover_manifests` and the new error class in
 place.
 
-## Criteria from v6 epics.md (Story 4.2)
+## Criteria (Story 4.2)
 
 As a **user**,
 I want **Mason to find my dependency manifests**,
@@ -314,6 +314,6 @@ So that **I do not have to enumerate them by hand**.
 
 *Effort: S. Realizes FR-26.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-26` (FR-26).

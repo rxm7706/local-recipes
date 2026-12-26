@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-the-pre-flight-diff-retrodicts-a-real-upgrade"
+ledger_key = "14-1-the-pre-flight-diff-retrodicts-a-real-upgrade"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-10"]
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "14-2-apply-is-deliberate-branched-and-never-clobbers-custom"
+ledger_key = "14-2-apply-is-deliberate-branched-and-never-clobbers-custom"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-11"]
 after = ["14.2"]
 hitl = false
 risk = "low"
-v6_key = "14-3-clobbered-custom-surfaces-are-caught-and-re-applied"
+ledger_key = "14-3-clobbered-custom-surfaces-are-caught-and-re-applied"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-4-the-pin-fan-out-is-enumerated-not-discovered-by-red-tests"
+ledger_key = "14-4-the-pin-fan-out-is-enumerated-not-discovered-by-red-tests"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-5-one-command-proves-the-upgrade-landed"
+ledger_key = "14-5-one-command-proves-the-upgrade-landed"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-14"]
 after = ["14.2"]
 hitl = false
 risk = "low"
-v6_key = "14-6-the-installer-is-driven-on-purpose-and-a-no-op-apply-is-a-refusal"
+ledger_key = "14-6-the-installer-is-driven-on-purpose-and-a-no-op-apply-is-a-refusal"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-15"]
 after = ["14.6"]
 hitl = false
 risk = "low"
-v6_key = "14-7-custom-modules-survive-the-core-apply"
+ledger_key = "14-7-custom-modules-survive-the-core-apply"
 
 [[entry]]
 id = 8
@@ -94,19 +94,19 @@ covers = ["STEWRD-CAP-16"]
 after = ["14.6"]
 hitl = false
 risk = "low"
-v6_key = "14-8-local-edits-to-installer-owned-files-are-found-before-and-re-applied-after"
+ledger_key = "14-8-local-edits-to-installer-owned-files-are-found-before-and-re-applied-after"
 
 [[entry]]
 id = 9
 type = "story"
 title = "The apply retires deprecation shims on purpose (`--no-shims`)"
-description = "the installer argv carries `--no-shims` after `--modules …`, the pre-flight report lists every shim the manifest names as \"to retire\" (21 at 6.12.0: the 20 `v6-shims` plus `bmad-generate-project-context`), and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
-verify = "the installer argv carries `--no-shims` after `--modules …`, the pre-flight report lists every shim the manifest names as \"to retire\" (21 at 6.12.0: the 20 `v6-shims` plus `bmad-generate-project-context`), and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
+description = "the installer argv carries `--no-shims` after `--modules …`, and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
+verify = "the installer argv carries `--no-shims` after `--modules …`, and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
 covers = ["STEWRD-CAP-17", "STEWRD-CAP-39"]
 after = ["14.6"]
 hitl = false
 risk = "low"
-v6_key = "14-9-the-apply-retires-deprecation-shims-on-purpose-no-shims"
+ledger_key = "14-9-the-apply-retires-deprecation-shims-on-purpose-no-shims"
 
 [[entry]]
 id = 10
@@ -118,4 +118,4 @@ covers = ["STEWRD-CAP-14", "STEWRD-CAP-16", "STEWRD-CAP-37"]
 after = ["14.9"]
 hitl = false
 risk = "low"
-v6_key = "14-10-the-next-rehearsal-exercises-cap-6s-fallback-and-cap-8s-conflict-path-report-only"
+ledger_key = "14-10-the-next-rehearsal-exercises-cap-6s-fallback-and-cap-8s-conflict-path-report-only"

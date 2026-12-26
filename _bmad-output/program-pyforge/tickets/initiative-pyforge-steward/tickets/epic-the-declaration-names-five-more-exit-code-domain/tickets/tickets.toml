@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 142.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-184", "CORE-CAP-3", "STEWRD-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-steward-scribe-and-atlas"
+ledger_key = "142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-steward-scribe-and-atlas"

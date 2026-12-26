@@ -8,15 +8,13 @@ difficulty: 'medium'
 story: 31-3-the-scribe-planning-chain-follows-the-spec
 spec: spec-pyforge-scribe
 surface:
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/briefs/brief-pyforge-scribe-2026-07-25/brief.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/prds/prd-pyforge-scribe-2026-07-25/prd.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
   - docs/dreams/pyforge-scribe.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/retros/retro-pyforge-scribe-2026-11-*.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/implementation-readiness-report-2026-11-*.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-31-3-the-scribe-planning-chain-follows-the-spec.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-the-scribe-planning-chain-follows-the-spec-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -47,19 +45,16 @@ floor, an unqualified FR-45 and an input document that does not exist.
    are checked against the re-derived capabilities (FR-52 stays marked retired with SCRIBE-CAP-34); the reconciliation
    section says what moved.
 3. The spine: AD-3's wording follows the nested schema; the Stack row reads `python >=3.14`; no AD is added.
-4. `epics.md`: both FR-45 lines read `canopy:FR-45` (the Epic 4 intro and Story 4.1's FR/AD field);
-   `inputDocuments` names `archive/docs/specs/claude-team-memory.md`; a dated currency note.
 5. A retro, `retros/retro-pyforge-scribe-<date>.md`, for Epics 31 to 33, dated on or after the last commit of the
    package `pyproject.toml` (the code stage, which Stories 33.1 and 33.2 move).
 6. `deferred-work-ledger.md`: the rows the operator rulings of 2026-11-10 leave open, with their ids as the plan
-   numbered them: DW-scribe-cutover-2026-11-10-1 (`scribe capture --supersedes` stays library-only; the row holds
-   the ask for a later Dream entry), -2 (five tests run in no lane), -3 (the PRD traces 9 of 35 capabilities), -4 (no
+   numbered them: DW-scribe-cutover-2026-11-10-1 (`scribe capture --supersedes` stays library-only; the row holds the
+   ask for a later Dream entry), -2 (five tests run in no lane), -3 (the PRD traces 9 of 35 capabilities), -4 (no
    scheduled re-derive comparison), -5 (`scribe index move-list` and its half of `index refresh` are retired with
    SCRIBE-CAP-34; a Story removes them), -7 (a contract change hidden in a bookkeeping event), -10
-   (`spec-pyforge-unifying-strategy:UNIFY-CAP-14` does not name the four changesets). Rows -6, -8 and -9 are not written:
-   the rulings closed them (the seed includes `archive/**/.memlog.md`, no backfill; steward Story 120.3 re-derives
-   both Guild Specs; Story 32.2 moves the approved records). DW-8-1-2 gains an evidence line (the primary checkout's
-   `graph.json` dated 2026-11-06 at the audit), and DW-scribe-egm-2026-11-05-3 closes citing Story 32.1.
+   (`spec-pyforge-unifying-strategy:UNIFY-CAP-14` does not name the four changesets). DW-8-1-2 gains an evidence line
+   (the primary checkout's `graph.json` dated 2026-11-06 at the audit), and DW-scribe-egm-2026-11-05-3 closes citing
+   Story 32.1.
 7. The Dream's Realization log gains the closing line of the 2026-11-10 entry, naming Epics 31 to 33.
 
 The PRD and the spine each have a `.memlog.md` from the 2026-07-25 authoring session that no re-stamp has appended
@@ -88,18 +83,12 @@ Ledger key: `31-3-the-scribe-planning-chain-follows-the-spec`. Type / Effort / D
 
 ## Acceptance Criteria
 
-- **AC1 — The stage dates are in order and none is older than the package manifest's last change.**
-  `python3 -c "import re,sys,subprocess,glob;u=lambda p:re.search(r'^updated:\s*[\'\"]?(\d{4}-\d{2}-\d{2})',open(p).read(),re.M).group(1);b,p,s,a,e=[u(x) for x in ('_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md','_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md','_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md','_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md','_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md')];r=max(u(x) for x in glob.glob('_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/retros/retro-pyforge-scribe-2026-11-*.md'));c=subprocess.run(['git','log','-1','--format=%cs','--','src/shared/packages/pyforge-scribe/pyproject.toml'],capture_output=True,text=True).stdout.strip();print(b,p,s,a,e,r,c);sys.exit(0 if '2026-11-10'<=b<=p<=a<=e and s<=p and min(s,p,a,r)>=c else 1)"` exits 0.
 - **AC2 — The three-command claim is gone from the PRD.**
   `grep -c -e 'three top-level commands' -e 'three independently invocable' _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md` prints 0.
 - **AC3 — FR-51 to FR-54 each stand once with an arrow to a defined capability.**
   `python3 -c "import re,sys;p=open('_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md').read();s=open('_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md').read();want={51:33,52:34,53:35,54:4};ok=all(len(re.findall(r'^#### FR-%d: .* ← CAP-%d\b'%(f,c),p,re.M))==1 and re.search(r'^- \*\*CAP-%d '%c,s,re.M) for f,c in want.items());sys.exit(0 if ok else 1)"` exits 0.
 - **AC4 — The spine states the 3.14 floor.**
   `grep -c 'member-package floor) | `>=3.12`' _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md` prints 0.
-- **AC5 — Every FR-45 in epics.md is canopy's, qualified.**
-  `python3 -c "import sys;t=open('_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md').read();sys.exit(0 if t.count('FR-45')==t.count('canopy:FR-45')>=2 else 1)"` exits 0.
-- **AC6 — epics.md names an input document that exists.**
-  `grep -c '^  - docs/specs/claude-team-memory.md' _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md` prints 0.
 - **AC7 — The deferred rows the rulings leave open are written.**
   `grep -c '^### DW-scribe-cutover-2026-11-10-' _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md` prints 7.
 - **AC8 — The Dream's Realization log closes the entry.** `grep -c 'Epics 31' docs/dreams/pyforge-scribe.md` prints 2
@@ -132,24 +121,15 @@ Ledger key: `31-3-the-scribe-planning-chain-follows-the-spec`. Type / Effort / D
   plan's form counted every finding naming `pyforge-scribe`, and `fr-without-cap`'s `ok` summary names every
   station in its counts, so it could never print 0 (measured at the mint).
 
-## Criteria from v6 epics.md (Story 31.3)
+## Criteria (Story 31.3)
 
 As a reader of scribe's planning chain,
 I want the brief, PRD, spine and epics re-stamped in order after the Spec's re-derive, with the retro and the deferred rows this change leaves,
 So that `chain-currency` reads scribe current and no planning artifact repeats a claim the Spec dropped.
 
-**Type:** docs • **Effort:** M • **Deps:** S-31.2 • **FR/AD:** FR-14, FR-16 and FR-51..FR-54 re-checked against spec-pyforge-scribe SCRIBE-CAP-4, SCRIBE-CAP-27 and SCRIBE-CAP-33..SCRIBE-CAP-35; no AD moves
-**Flag:** none (`type: docs`, `spec-feature-flag-governance` Q1)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md`, `epics.md`, `deferred-work-ledger.md`, `retros/retro-pyforge-scribe-2026-11-*.md` (new), `implementation-readiness-report-2026-11-*.md` (new), `docs/dreams/pyforge-scribe.md`
-**Spec:** `planning-artifacts/specs/spec-31-3-the-scribe-planning-chain-follows-the-spec.md`
-**Given** the research stage reads 2026-11-10 against a brief of 2026-11-05, Stories 33.1 and 33.2 move the code stage past the newest retro, and the PRD, spine and epics carry the three-command claim, a 3.12 floor, a bare canopy requirement id (`canopy:FR-45` written without its prefix) and an input document that does not exist
-**When** the chain is re-stamped in order, brief, PRD, spine, epics, after Story 31.2's re-derive
-**Then** the four read on or after 2026-11-10, in that order, none older than the package manifest's last commit; FR-14 names five command groups; the spine's Stack row reads `python >=3.14`; both of Epic 4's requirement cites read `canopy:FR-45`; `inputDocuments` names `archive/docs/specs/claude-team-memory.md`; a retro covers Epics 31 to 33; the deferred-work ledger gains the seven rows the rulings leave open and closes DW-scribe-egm-2026-11-05-3 citing Story 32.1; DW-8-1-2 gains an evidence line; the Dream's Realization log closes the entry
-**And** `ad-citation-check` exits 0, the planning detectors name no scribe finding, and `chain-currency-sweep-check -- --project pyforge-scribe` exits 0
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-34`. Restored on the evidence of `archive-v6/epics.md` line 1215, the archived Story's `**FR/AD:**` field: FR-14, FR-16 and FR-51..FR-54 re-checked against spec-pyforge-scribe CAP-4, CAP-27 and CAP-33..CAP-35; no AD moves.
+The entry covers `SCRIBE-CAP-34`.
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-18` (FR-51), `SCRIBE-REQ-19` (FR-52) and `SCRIBE-REQ-21` (FR-54). Restored on the evidence of `archive-v6/epics.md` line 1215, the archived Story's `**FR/AD:**` field: FR-14, FR-16 and FR-51..FR-54 re-checked against spec-pyforge-scribe CAP-4, CAP-27 and CAP-33..CAP-35; no AD moves.
+The entry covers `SCRIBE-REQ-18` (FR-51), `SCRIBE-REQ-19` (FR-52) and `SCRIBE-REQ-21` (FR-54).

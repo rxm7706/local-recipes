@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
   - docs/dreams/pyforge-marshal.md
@@ -36,13 +35,13 @@ nowhere. Line numbers are at `03a7aff5d9`.
 - How the six `egm_*` switches, `[challenge].enabled` and `stages` combine is in code only; `resolve` also needs
   `egm_challenge`, which MARSHL-CAP-303 does not say (MAR-M-C4).
 - No test composes a `[challenge]` block at the repo-default layer (MAR-D-R6).
-- The Assumption at `SPEC.md:1294` claims the Agent tool's `model` override applies to plugin agents (the code passes
+- The Assumption at `the initiative ticket:1294` claims the Agent tool's `model` override applies to plugin agents (the code passes
   `--model` instead) and a steward refresh verb re-verifies the pin (a deferred steward Kinship, memlog decision).
 - MARSHL-CAP-302's success line and FR-244 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md:3597`) name
   `.claude/skills/pyforge-<station>/SKILL.md`, a path SKF never writes; the code reads
   `.claude/skills/pyforge-<station>/active/pyforge-<station>/SKILL.md` first (`station_skill_path`,
   `cli/challenge.py:234-243`) (cluster MAR-CL10: MAR-E1, MAR-D-C1).
-- The Dream lists story specs in the audit at `docs/dreams/pyforge-marshal.md:13740` and leaves them out at `:13799`;
+- The Dream lists story specs in the audit at `docs/dreams/pyforge-marshal.md:10332` and leaves them out at `:10391`;
   the operator ruled on 2026-11-01 that `--audit` leaves story specs to the readiness stage.
 
 **Approach:**
@@ -55,7 +54,7 @@ nowhere. Line numbers are at `03a7aff5d9`.
   composes `policy.compose(repo_defaults={"challenge": BLOCK})` and asserts `REPO_DEFAULTS` provenance without reading
   a file (a live-tree read would need `_bmad-output/policy-defaults.toml` in the station-tests trigger map; 113.2 AC7).
 - **The contract follows the code.** The memlog events for every finding above are already on `spec-pyforge-marshal`
-  (commit `7dde4a0202`), with the operator's decisions. Re-derive with `bmad-spec`:
+  (commit `7dde4a0202`), with the operator's decisions. Re-derive with `bmad-agent-po`:
   - MARSHL-CAP-298: the pin is `[challenge].plugin_version`; the mechanism is one synchronous claude session from the packaged
     profile that orchestrates the Agent-tool spawns, reviewers inherit its `--model` through `model: inherit`, and its
     own `--settings` carries the plugin-cache Read rules; Claude Code >= 2.1.271 is refused below.
@@ -68,9 +67,9 @@ nowhere. Line numbers are at `03a7aff5d9`.
     `.claude/skills/pyforge-<station>/active/pyforge-<station>/SKILL.md` (SKF-compiled from `skill-brief.yaml`, never
     hand-edited; `station_skill_path`'s flat fallback stays as tolerance). FR-244's text in the PRD is fixed in the
     same cascade re-stamp. `AGENTS.md:39` belongs to the scribe rules-slice story, not here.
-  - The Assumption at `SPEC.md:1294` names Claude Code >= 2.1.271, drops the Agent-tool `model`-override claim, and
+  - The Assumption at `the initiative ticket:1294` names Claude Code >= 2.1.271, drops the Agent-tool `model`-override claim, and
     records the pin refresh as the deferred steward Kinship.
-  Then the cascade re-stamp (`updated:` on the PRD, the architecture spine and `epics.md`), `git add`, and the scoped
+  Then the cascade re-stamp (`updated:` on the PRD, the architecture spine and `tickets.toml`), `git add`, and the scoped
   stamp for every Spec `spec-surface-check` names.
 - **`type: fix`, no flag** (`spec-feature-flag-governance` Q1); the verb stays behind `pyforge.marshal.egm_challenge`.
 
@@ -96,7 +95,7 @@ Type / Effort / Deps: fix / M / —.
 - **AC3 — The repo-default layer.** A test composes a `[challenge]` block at `repo_defaults` and asserts its
   `REPO_DEFAULTS` provenance, with no file read.
 - **AC4 — The contract.** MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-302 and the Assumption read as the Approach states, re-derived
-  by `bmad-spec` (both self-validate passes logged); FR-244 names the `active/` skill path; `spec-surface-check`,
+  by `bmad-agent-po` (both self-validate passes logged); FR-244 names the `active/` skill path; `spec-surface-check`,
   `chain-currency-sweep-check`, `chain-completeness-check` and `fr-without-cap-check` exit 0.
 - **AC5 — Mutation.** Removing the version comparison fails AC1's `2.1.270` case. Restore it.
 - **AC6 — The suites.** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green.
@@ -111,7 +110,7 @@ Type / Effort / Deps: fix / M / —.
   code.
 
 **Never:**
-- Never hand-edit `SPEC.md`, a compiled station `SKILL.md` or `AGENTS.md`; never mint a new exit code.
+- Never hand-edit the initiative ticket, a compiled station `SKILL.md` or `AGENTS.md`; never mint a new exit code.
 - A story that fails its independent review twice drops to `backlog` and the landing PR proceeds without it (operator
   ruling 2026-11-01).
 
@@ -132,7 +131,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-298 and MARSHL-CAP-299 (a fix; no CAP 
 - Deps: —.
 - Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py`,
-  `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, the re-derived `SPEC.md` and
+  `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, the re-derived the initiative ticket and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (FR-244); within
   `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 by the EGM fleet audit (marshal Story 113.7); implemented in the Story 113.7 landing PR.
@@ -152,7 +151,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-298 and MARSHL-CAP-299 (a fix; no CAP 
 ## Auto Run Result
 
 Status: done (independent review passed 2026-11-01; see Review Triage Log)
-this story's; see below). AC4 belongs to the re-derive phase: the `bmad-spec` re-derive, the FR-244 text, the cascade
+this story's; see below). AC4 belongs to the re-derive phase: the `bmad-agent-po` re-derive, the FR-244 text, the cascade
 re-stamp and the scoped stamp are the session owner's, and the memlog events it reads are on `spec-pyforge-marshal`.
 
 **What changed.**
@@ -216,12 +215,12 @@ re-stamp and the scoped stamp are the session owner's, and the memlog events it 
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC4 is closed except for the `SPEC.md` render and the two self-validate passes that follow it. Earlier
+Status: blocked. AC4 is closed except for the initiative ticket render and the two self-validate passes that follow it. Earlier
 this session the auto-mode classifier refused the script-render route for Story 113.8's fix (`[Auto-Mode Bypass]`),
-and this round's brief forbids a `SPEC.md` write. This round did not attempt it: the route needs the operator's
+and this round's brief forbids an initiative ticket write. This round did not attempt it: the route needs the operator's
 go-ahead (the PR #1605 precedent). No code changed in this round.
 
-- **AC4, the re-derive (`bmad-spec`, headless).**
+- **AC4, the re-derive (`bmad-agent-po`, headless).**
   - The memlog decision is on `../../../.memlog.md`: `(decision) Re-derive 2026-11-01 (marshal Story
     113.11; EGM audit MAR-M-Z6, MAR-M-D3, MAR-M-C3, MAR-M-C4, MAR-D-C4, MAR-D-R6, MAR-E1, MAR-D-C1; …)`. Its sources
     are the Story 113.11 behaviour event, the Epic 113 build deviations, the Dream's *2026-11-01 (the synthesizer)*
@@ -243,19 +242,19 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
       and records the pin re-verification as the deferred steward Kinship.
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_11.py`.
-    It takes the `SPEC.md` path as its argument, and `--dry-run` checks without writing.
+    It takes the initiative ticket path as its argument, and `--dry-run` checks without writing.
   - The script changes 10 lines: the frontmatter `updated:` note, the MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300 and MARSHL-CAP-302 definition
     lines (provenance extended at the end) and success lines, and the Assumption. It asserts every needle once,
     undo-to-original byte for byte, an unchanged CAP definition count (303), an unchanged line count (1388), and that
     no stale clause (the `.claude/settings.json` pin, the Agent-tool override, the synthesizer in the roster) is left.
   - It overlaps neither `render_113_8.py` nor `render_113_10.py`, but it must run **last**: it prefixes the `updated:`
     note both of them anchor on.
-  - On scratch copies of the live `SPEC.md`, in
+  - On scratch copies of the live the initiative ticket, in
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/r11311/`,
     every run exits 0: the script alone (`--dry-run`), and `render_113_8.py`, then `render_113_10.py`, then this script
-    (dry run, then a write). A second run on the rendered copy exits 1, as expected. The live `SPEC.md` is untouched
+    (dry run, then a write). A second run on the rendered copy exits 1, as expected. The live the initiative ticket is untouched
     (`cmp` against the copy).
-  - **Not done:** writing `SPEC.md` and logging the two self-validate passes.
+  - **Not done:** writing the initiative ticket and logging the two self-validate passes.
 - **AC4, the cascade.**
   - PRD (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`): FR-244 names the `active/` compiled-skill path and leaves story
     specs to the `readiness` stage. The FR-240, FR-241 and FR-242 bodies follow the re-derive: the pin key and the
@@ -263,7 +262,7 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
     the `updated:` note is prefixed. No FR is added or renumbered, and no arrow moves.
   - Spine: § *Currency reconciliation — 2026-11-01 (Story 113.11)*, with readings on AD-1/AD-3, AD-7, AD-10/AD-50 and
     canopy:AD-11, and the `updated:` note prefixed. No AD is added, amended or removed.
-  - `epics.md`: the `updated:` note is prefixed; no epic or story moves.
+  - `tickets.toml`: the `updated:` note is prefixed; no epic or story moves.
   - None of the three is on marshal's spec surface (`spec-surface-check` 0), so no surface-reconcile event is needed.
     `AGENTS.md:39` stays with the scribe rules-slice story.
 - Commands, exit codes read from `$?`:
@@ -286,18 +285,18 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
      MARSHL-CAP-299 needles are the key list and the kill-switch sentence only.
   2. Append the two self-validate events with `uv run _bmad/scripts/memlog.py append --workspace
      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/spec-pyforge-marshal --type event --text "…"`:
-     - Pass 1 (coherence): "bmad-spec self-validate 2026-11-01, Pass 1 (coherence) on the Story 113.11 re-derive of
+     - Pass 1 (coherence): "bmad-agent-po self-validate 2026-11-01, Pass 1 (coherence) on the Story 113.11 re-derive of
        MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-302 and the EGM Assumption: PASS. Each capability keeps its id, title, intent
        and provenance, extended with its findings; each success stays testable against the shipped tree (the floor
        matrix and the REPO_DEFAULTS composition test in test_factory_challenge.py, the flag requirements in
        cli/challenge.py, the dispatch-hook floor test, station_skill_path); no CAP minted (303 definitions), no
        Constraint moved; the Assumption no longer claims an Agent-tool model override or a shipped steward verb.
-       SPEC.md script-rendered by render_113_11.py (needles asserted once, undo byte-equal, 10 lines changed, 1388
+       the initiative ticket script-rendered by render_113_11.py (needles asserted once, undo byte-equal, 10 lines changed, 1388
        lines)."
-     - Pass 2 (preservation): "bmad-spec self-validate 2026-11-01, Pass 2 (preservation) on the Story 113.11
+     - Pass 2 (preservation): "bmad-agent-po self-validate 2026-11-01, Pass 2 (preservation) on the Story 113.11
        re-derive: PASS. Every load-bearing claim of the Story 113.11 behaviour event, the Epic 113 build deviations
        (1)-(3) and (5), the Dream's 2026-11-01 (the synthesizer) line and the operator's ruling that story specs stay
-       out of --audit landed in SPEC.md: the pin key and its two checks, the one orchestrating session,
+       out of --audit landed in the initiative ticket: the pin key and its two checks, the one orchestrating session,
        model: inherit, the plugin-cache Read rules, no synthesizer, the floor and its journaled refusal on all three
        paths, plugin_version, the repo-default layer, the switch matrix, the plugin-absent MRS-DISP-067 WARN, the
        compiled skill path with its flat fallback, and the deferred steward Kinship. The Story 113.8 and 113.10
@@ -359,7 +358,7 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
   - Failures:
     1. AC4 is not met. Nothing in the contract has been re-derived:
        - MARSHL-CAP-298 still cites the `.claude/settings.json` pin and lists `egm:egm-synthesizer`;
-       - MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-302 and the Assumption are unchanged (`SPEC.md` has no diff);
+       - MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-302 and the Assumption are unchanged (the initiative ticket has no diff);
        - FR-244 (`prd.md:3597`) still names `.claude/skills/pyforge-<station>/SKILL.md`, not the `active/` path;
        - no self-validate pass is logged for this story;
        - `chain-currency-sweep-check` exits 1.
@@ -368,7 +367,7 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
        return the story to `in-review` after that.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code
-  (`origin/main..HEAD`), the rendered `SPEC.md` and the PRD against this spec, not against the Auto Run Result or
+  (`origin/main..HEAD`), the rendered the initiative ticket and the PRD against this spec, not against the Auto Run Result or
   the fix rounds. **Verdict: pass**; status set to `done`.
   - AC1 holds. `plugin_refusal` ends with `core.claude_code_version_refusal(claude_version())`.
     `test_claude_code_below_the_floor_or_unreadable_refuses_before_any_spawn` covers `2.1.270`, an unreadable
@@ -439,7 +438,7 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
       `test_challenge_harness.py`) exits 0 (158 passed). Each mutant was restored, and `git status` shows the live
       package untouched.
 
-## Criteria from v6 epics.md (Story 113.11)
+## Criteria (Story 113.11)
 
 As an operator or a harness running the challenger,
 I want the verb to refuse a Claude Code older than 2.1.271 before any spawn, and the Spec to state the challenger's pin, mechanism, switch matrix and rules targets as built,
@@ -447,14 +446,13 @@ So that a precondition the reviewers' isolation depends on is checked, not assum
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-298 (FR-240) and MARSHL-CAP-299 (FR-241); a fix, no new CAP; AD-3, AD-19 • EGM audit 2026-11-01 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, cluster MAR-CL6: MAR-M-Z6, MAR-M-D3, MAR-M-C3, MAR-M-C4, MAR-D-C4, MAR-D-R6; the MARSHL-CAP-302 re-derive of cluster MAR-CL10: MAR-E1, MAR-D-C1) • operator ruling 2026-11-01: `--audit` leaves story specs to the readiness stage; implemented in the Story 113.7 landing PR
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the verb stays behind Story 113.1's `pyforge.marshal.egm_challenge`)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`plugin_refusal` runs `claude --version`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (the module docstring's stale `.claude/settings.json` pin), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-spec`, never by hand), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (FR-244's rules-target path, in the cascade re-stamp)
-**Spec:** `planning-artifacts/specs/spec-113-11-the-challenger-checks-its-preconditions-before-it-spawns-a-reviewer.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`plugin_refusal` runs `claude --version`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (the module docstring's stale `.claude/settings.json` pin), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-agent-po`, never by hand), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (FR-244's rules-target path, in the cascade re-stamp)
 **Given** `03a7aff5d9`, where the version pin is `[challenge].plugin_version` (default `0.1.0`, checked against `~/.claude/plugins/installed_plugins.json` and the cache `plugin.json`) but MARSHL-CAP-298 and the `core/challenge.py` docstring (`:4-5`) still cite a `.claude/settings.json` pin, nothing states or checks the Claude Code 2.1.271 floor that `omitClaudeMd` needs, the switch matrix lives only in memlog deviation 5, no test composes a repo-default `[challenge]` layer, and MARSHL-CAP-302 and FR-244 name `.claude/skills/pyforge-<station>/SKILL.md`, a path SKF never writes
 **When** the story lands
 **Then** `plugin_refusal` (`cli/challenge.py:172`) runs `claude --version` and refuses anything below 2.1.271 with the usage code before any spawn, journaled like the other refusals; the `core/challenge.py` docstring names `[challenge].plugin_version`; a test in `test_factory_challenge.py` composes `policy.compose(repo_defaults={"challenge": BLOCK})` and asserts `REPO_DEFAULTS` provenance without reading a file
-**And** MARSHL-CAP-298 is re-derived to state the pin, the one synchronous claude session from the packaged profile (Agent-tool spawns, reviewers on `model: inherit` under its `--model`, its own `--settings` Read rules) and `plugin_version` in MARSHL-CAP-299's key list, plus the switch matrix (ad hoc: `egm_challenge`, `egm_policy_block` and an enabled block; drift adds `egm_retro_drift`; audit adds `egm_audit`; resolve: `egm_challenge` and `egm_resolve_bridge`; readiness: `egm_challenge`, `egm_dispatch_readiness`, `egm_policy_block`, an enabled block and `readiness` in `stages`; `stages` gates only the dispatch hook); MARSHL-CAP-300 says a plugin absent or refused lets dispatch proceed with an `MRS-DISP-067` WARN; MARSHL-CAP-302 says `--audit` leaves story specs to the readiness stage and names `.claude/skills/pyforge-<station>/active/pyforge-<station>/SKILL.md` (FR-244 in the PRD likewise); the Assumption at `SPEC.md:1294` names Claude Code >= 2.1.271, drops the Agent-tool `model`-override claim (the code passes `--model`) and records the steward pin refresh as the deferred steward Kinship; cascade re-stamp and scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
+**And** MARSHL-CAP-298 is re-derived to state the pin, the one synchronous claude session from the packaged profile (Agent-tool spawns, reviewers on `model: inherit` under its `--model`, its own `--settings` Read rules) and `plugin_version` in MARSHL-CAP-299's key list, plus the switch matrix (ad hoc: `egm_challenge`, `egm_policy_block` and an enabled block; drift adds `egm_retro_drift`; audit adds `egm_audit`; resolve: `egm_challenge` and `egm_resolve_bridge`; readiness: `egm_challenge`, `egm_dispatch_readiness`, `egm_policy_block`, an enabled block and `readiness` in `stages`; `stages` gates only the dispatch hook); MARSHL-CAP-300 says a plugin absent or refused lets dispatch proceed with an `MRS-DISP-067` WARN; MARSHL-CAP-302 says `--audit` leaves story specs to the readiness stage and names `.claude/skills/pyforge-<station>/active/pyforge-<station>/SKILL.md` (FR-244 in the PRD likewise); the Assumption at `the initiative ticket:1294` names Claude Code >= 2.1.271, drops the Agent-tool `model`-override claim (the code passes `--model`) and records the steward pin refresh as the deferred steward Kinship; cascade re-stamp and scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-240` (FR-240) and `MARSHL-REQ-241` (FR-241). Restored: `MARSHL-REQ-240` from `archive-v6/epics.md` line 11367 (Story 113.11's `**FR/AD:**` line: `FR-240`); `MARSHL-REQ-241` from `archive-v6/epics.md` line 11367 (Story 113.11's `**FR/AD:**` line: `FR-241`).
+The entry covers `MARSHL-REQ-240` (FR-240) and `MARSHL-REQ-241` (FR-241).

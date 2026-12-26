@@ -40,4 +40,3 @@ Close the `JFROG_API_KEY`/`sk-ant`-class gap and establish Steward's packaging s
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

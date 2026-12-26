@@ -14,7 +14,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -77,7 +76,7 @@ Ledger key: `117-26-the-workers-of-one-run-share-the-trigger-map-derivation`.
 - Four new tests: a shared derivation equals the in-process one, and a second worker reads the file rather than deriving again; a job another worker holds is skipped, then read; each of four workers starts on a different job and takes every job; outside xdist nothing is shared.
 - AC1: `pyforge-steward-live-test` exits 0 (1,908 passed). AC2: the module passes under `-n 4` (64 passed).
 
-## Criteria from v6 epics.md (Story 117.26)
+## Criteria (Story 117.26)
 
 As the operator whose PR runs steward's live half,
 I want the trigger-map module's derivation of every job's reads shared by the run's xdist workers,
@@ -86,13 +85,12 @@ So that the module no longer pins one worker for 37.6 s, and its shard is no lon
 **Type:** chore • **Effort:** S • **Deps:** 117.14, 124.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`
-**Spec:** `planning-artifacts/specs/spec-117-26-the-workers-of-one-run-share-the-trigger-map-derivation.md`
 **Given** the module is one xdist group because `real_derivation()`'s cache is per process (Story 117.14), and the derivation takes 27.1 s in one process over 20 independent jobs, the slowest 5.75 s
 **When** each job's reads are derived once by the first worker to claim the job, under a lock, and written for the run's other workers to read, each worker taking the jobs in its own order
 **Then** the module needs no xdist group, its tests spread over the workers, and every worker reads the same derivation
 **And** a run without xdist derives as before, no assertion changes, and a test holds that a shared derivation equals one derived in-process
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8251, the archived Story 117.26's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

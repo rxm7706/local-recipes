@@ -10,7 +10,7 @@ spec: spec-pyforge-marshal
 surface:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-sample-s-accepted-marshal-findings-are-fixed/tickets/story-the-challenge-prompt-maps-a-persona-s-blocker-ma-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -54,7 +54,7 @@ Ledger key: `130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-t
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
 
-## Criteria from v6 epics.md (Story 130.1)
+## Criteria (Story 130.1)
 
 As an agent or operator relying on this station's contract,
 I want EGM sample finding(s) S20 fixed,
@@ -63,7 +63,6 @@ So that the text and the code say what is true.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-298 (amended 2026-11-28); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py`
-**Spec:** `planning-artifacts/specs/spec-130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity.md`
 **Given** the challenge prompt never states how a reviewer persona's Blocker, Major and Nit map to the report's high, medium and low, so the orchestrator guesses
 **When** `render_prompt` states the map, and MARSHL-CAP-298's report shape names it
 **Then** a test fails when the rendered prompt omits the map

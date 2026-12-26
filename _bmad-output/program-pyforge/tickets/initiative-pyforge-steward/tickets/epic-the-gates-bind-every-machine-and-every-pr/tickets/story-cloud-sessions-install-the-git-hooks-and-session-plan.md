@@ -17,10 +17,9 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/session.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_session.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-gates-bind-every-machine-and-every-pr/tickets/story-cloud-sessions-install-the-git-hooks-and-session-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -52,7 +51,7 @@ Ledger key: `155-3-cloud-sessions-install-the-git-hooks-and-session-check-report
 **Never:**
 - Never write `.git/hooks` by hand.
 - Never make a bootstrap fail a session start on the hook step alone.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -116,9 +115,9 @@ Ledger key: `155-3-cloud-sessions-install-the-git-hooks-and-session-check-report
   - The finding calls `machine._probe_git_hooks` with a `_Run` over `production_deps(root)`, so the probe stays one function, and a test spies on it to prove so.
   - The session check now composes eight findings: the module docstring, the CLI help, the contract's session check row and the bootstrap how-to say so.
   - AC4 `pyforge-steward-live-test` exit 1, on the three causes named in Story 155.2's log only (the two chain findings and the steward skill's moved citations).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 155.3)
+## Criteria (Story 155.3)
 
 As an agent in a cloud session,
 I want the attribution refusal and the pre-push preflight to run where I commit,
@@ -127,7 +126,6 @@ So that a fresh clone is held to the same hooks as the primary checkout.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-154 (amended 2026-11-29); STEWRD-CAP-5 and STEWRD-CAP-162 (the session check, realized); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/hooks/session-start.sh`, `.cursor/environment.json`, `.github/workflows/copilot-setup-steps.yml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/meta/`
-**Spec:** `planning-artifacts/specs/spec-155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one.md`
 **Given** the three bootstraps run `steward session check` and never `steward setup` or `pre-commit install`, and `session check` has no git-hook finding, so cloud sessions get no `commit-msg` or `pre-push` hook
 **When** each bootstrap installs the set before its session check, and `session.py` gains a `git-hooks` finding that reuses `machine._probe_git_hooks` (`machine.py:794`)
 **Then** a `steward session check` on a checkout without the hooks reports the `git-hooks` finding not ok, and one with all three reports it ok

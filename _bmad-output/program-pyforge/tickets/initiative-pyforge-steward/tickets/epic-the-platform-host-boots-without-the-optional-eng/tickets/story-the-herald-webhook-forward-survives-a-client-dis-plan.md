@@ -10,7 +10,6 @@ followup_review_recommended: false
 landing_review: 'passed'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-herald-webhook-forward-closes-its-review-fin-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-host-forwards-herald-s-webhooks-to-the-mcp-h-plan.md
@@ -135,7 +134,7 @@ Type / Effort / Deps: fix / M / S-87.4.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-68 (the isolated mcp-host env and its task) and STEWRD-CAP-69 (the host
   forwards to the sidecar; sidecar down is loud), both from `spec-mcp-era-isolation`. These are the CAPs Stories 87.3
-  and 87.4 bound. This story fixes their realization, so it mints no CAP and changes no `SPEC.md`.
+  and 87.4 bound. This story fixes their realization, so it mints no CAP and changes no initiative ticket.
 - `spec-pyforge-unifying-strategy` UNIFY-CAP-10 stays met through Story 87.1: with the forward inactive, the host behaves
   exactly as 87.1 left it, now under the webhook prefix too.
 - pap:AD-2: `src/platform/` never imports `pyforge.*`, and `django_pyforge` never imports `pyforge.herald`. Module
@@ -247,7 +246,7 @@ host's packages. A fake sidecar records every request it receives.
 - Never turn the flag ON in staging or production.
 - Never edit 87.3's or 87.4's acceptance criteria, Review Triage Log or status. The implementing session never edits
   this spec's `landing_review:`, and never rewrites or removes a Review Triage Log entry it did not write.
-- Never run `pixi add`, `pixi update` or an unfrozen install, and never hand-edit `SPEC.md`, a ledger or a derived
+- Never run `pixi add`, `pixi update` or an unfrozen install, and never hand-edit the initiative ticket, a ledger or a derived
   file.
 
 **Accepted (not watched):**
@@ -290,7 +289,7 @@ host's packages. A fake sidecar records every request it receives.
   on this story, not on 87.3 or 87.4. 19.2's spec still names 87.3 as its gate. That text and the flip of 19.2's key
   are herald's to write, after this story is `done` on `main` with its independent review passed. This story flips no
   key.
-- Spec: the `spec-pyforge-steward` memlog records the ruling and this mint. No `SPEC.md` changes.
+- Spec: the `spec-pyforge-steward` memlog records the ruling and this mint. No initiative ticket changes.
 - Surface: Epic 87's `[epic_surfaces]` entry already holds every path in the Always list.
 
 ## Verification
@@ -452,7 +451,7 @@ Follow-up review recommended: false (no patched review findings this pass).
 
 Residual: independent landing review and draft PR hold per AC (9); ledger sync and scoped spec-surface stamps before merge PR.
 
-## Criteria from v6 epics.md (Story 87.5)
+## Criteria (Story 87.5)
 
 As the operator who turned the forward dark again after Story 87.4's independent review failed,
 I want the host's body read to stop on a client disconnect, the forward to leave Story 87.1's answers alone while it is inactive, and the tests to prove the forward through the host's real entry point in any order,
@@ -461,7 +460,6 @@ So that dev can turn the forward back ON, and herald 19.2's proof can run, only 
 **Type:** fix • **Effort:** M • **Deps:** S-87.4 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-68 and STEWRD-CAP-69 (both from `spec-mcp-era-isolation`), the CAPs Stories 87.3 and 87.4 bound; pap:AD-2 • Dream 2026-10-10 (herald forward disconnect) • operator ruling 2026-10-10 "Dark again + mint 87.5 (Recommended)" • landing held for an independent review (marshal Story 83.18: `landing_review: required` in the spec, dispatched with `--hold-landing`) • gates herald Story 19.2's live proof in place of 87.4 (cross-station; herald holds the gate as its own `blocked` row)
 **Flag:** none of its own (a fix, spec-feature-flag-governance Q1); it turns 87.3's `pyforge.steward.herald_webhook_sidecar` back ON in dev, last, and leaves staging and production OFF
 **Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/sidecar_forward.py` (`_read_webhook_body` `:74`-`:95`, `dispatch_herald_webhook_forward` `:112`-`:132`), `src/platform/mcp_host/app.py` (`_dispatch_herald_webhook` `:43`-`:66`), `src/platform/tests/` (`test_webhook_herald_forward_host.py`, `test_herald_webhook_sidecar.py`, `test_openfeature_file_flags.py`, new tests), `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, 87.3's spec (`flag.default`, its **Flag** bullet and one Spec Change Log line only), `docs/explanation/platform-deployment-architecture.md`, `docs/governance/flag-inventory/` (through its tool)
-**Spec:** `planning-artifacts/specs/spec-87-5-the-herald-webhook-forward-survives-a-client-disconnect-and-proves-ac-6-in-any-order.md`
 **Given** `main`, where 87.4 is `done` (merge `cd32c401cc`) and its spec's Review Triage Log records "Independent review of the landed merge `cd32c401cc`: FAIL (1 high, 1 medium, 3 low)", and `pyforge.steward.herald_webhook_sidecar` is OFF in dev again by the same day's hygiene change. `_read_webhook_body` `continue`s on every message that is not `http.request`, so a partial body followed by `http.disconnect` spins forever (100,001 `receive()` calls in the reproduction). The two flag-OFF tests of `test_webhook_herald_forward_host.py` share herald's cached `webhook_host._application` and fail run alone. With the flag OFF or the URL unset, a path under the webhook prefix that is not on the allowlist gets the host's generic 404 before the flag and URL are read. The sidecar answers 500 when `exc.name` is `pyforge`. The forward-ON tests build the ASGI scope by hand and never assert the forwarded headers or the sidecar's answer
 **When** a client disconnects mid-body, the forward is inactive, the sidecar's env lacks `pyforge`, or the forward-ON tests run
 **Then** `_read_webhook_body` stops on `http.disconnect` (and on any message that is not `http.request`) without contacting the sidecar and without spinning, and a test of a partial body then a disconnect asserts a bounded number of `receive()` calls and no sidecar request. With the flag OFF or the URL unset, every path under the prefix keeps Story 87.1's behaviour (the in-process herald or 87.1's 404 with the absent reason); the allowlist 404 applies only when the forward is active. The sidecar answers 404 when `exc.name` is `pyforge.herald`, its parent `pyforge`, or a module under `pyforge.herald.`, and re-raises any other. The forward-ON tests drive `config.asgi.application` through `httpx.ASGITransport` and assert that the three allowlisted headers reach the sidecar unchanged and the sidecar's status and JSON body reach the caller

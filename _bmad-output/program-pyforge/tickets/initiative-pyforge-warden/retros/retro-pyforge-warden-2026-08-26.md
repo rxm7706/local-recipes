@@ -10,7 +10,7 @@ evidence:
   - 'sprint-status-ledger.yaml (2026-08-26: 41/41 stories done, epics 1-10 done)'
   - 'deferred-work-ledger.md (open-item status re-checked)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/technical-warden-dependency-gate-refresh-2026-08-08.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/ (SPEC.md, convergence.md)'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/ (the initiative ticket, convergence.md)'
 ---
 
 # Retrospective — pyforge-warden, 2026-08-08 → 2026-08-26

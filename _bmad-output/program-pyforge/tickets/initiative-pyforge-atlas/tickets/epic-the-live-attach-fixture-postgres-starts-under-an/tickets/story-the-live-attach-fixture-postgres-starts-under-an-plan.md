@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-read-only-live-attach-plan.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/tests/unit/test_read_only_live_attach.py
@@ -74,7 +73,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-atlas` ATLAS-CAP-6** (one engine for compute, graph and vector). The read-only `ATTACH` joins a Postgres
   into the one DuckDB plane and never mints a second writable file (AD-4); these two tests prove that join and the
   refused write. This story makes their fixture start reliably. It changes no behaviour ATLAS-CAP-6 names, so it needs no new
-  CAP and no `SPEC.md` change.
+  CAP and no initiative ticket change.
 - **`spec-pyforge-unifying-strategy` UNIFY-CAP-19** (canopy:FR-46, read-only live attach). Steward Story 34.1 shipped the
   test under it; its `verified:` line cites this file. The CAP's text does not change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only a test fixture.
@@ -152,10 +151,10 @@ Type / Effort / Deps: fix / S / none.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-6 (one engine for compute, graph and vector; AD-4). The test was
   shipped by steward Story 34.1 under `spec-pyforge-unifying-strategy` UNIFY-CAP-19 (canopy:FR-46). No CAP is minted, and no
-  `SPEC.md` text changes.
+  the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-11 (live-attach fixture socket path) entry.
 - Epic: Epic 28 (new). No atlas epic owns the test: atlas mints none of `spec-pyforge-unifying-strategy` UNIFY-CAP-19's
-  stories (epics.md § Validation note — 2026-08-26). `epic-28` and `epic-28-retrospective` are minted with it.
+  stories (tickets.toml § Validation note — 2026-08-26). `epic-28` and `epic-28-retrospective` are minted with it.
 - Ledger key: `28-1-the-live-attach-fixture-postgres-starts-under-any-basetemp`.
 - Ledger status at mint: `backlog`.
 - Deps: none.
@@ -225,12 +224,11 @@ Status: done
 
 **Residual risk:** `_free_port` race unchanged (spec out of scope). PostgreSQL must accept empty `unix_socket_directories` (verified on estate PostgreSQL 17.x via scribe-pg env).
 
-## Criteria from v6 epics.md (Story 28.1)
+## Criteria (Story 28.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-6 • `spec-pyforge-unifying-strategy` UNIFY-CAP-19 (canopy:FR-46; steward Story 34.1 shipped the test) • AD-4, AD-11
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/tests/unit/test_read_only_live_attach.py` (`fixture_postgres`, :88-:209, only), the `spec-pyforge-atlas` and `spec-pyforge-unifying-strategy` memlogs (the surface reconcile), `scripts/.spec-surface-baseline.json` (the two scoped stamps)
-**Spec:** `planning-artifacts/specs/spec-28-1-the-live-attach-fixture-postgres-starts-under-any-basetemp.md`
 **Given** `2b5e0d649b`, where `fixture_postgres` starts PostgreSQL with `-k '<tmp_path>/pgsock'`, and a pytest basetemp longer than 107 bytes: warden 16.1's pr-preflight run red the `pyforge-atlas-test` lane on it ("5 passed, 2 errors" when reproduced with a 214-byte basetemp; the server log reads `Unix-domain socket path ".../pgsock/.s.PGSQL.<port>" is too long (maximum 107 bytes)`)
 **When** the fixture starts its server
 **Then** it opens no Unix socket (`-c unix_socket_directories=''` in place of `-k`, with no socket directory under `tmp_path`), and `test_federated_read_across_two_schemas` and `test_write_through_attach_is_refused` pass, not skip, under that basetemp when PostgreSQL binaries are present

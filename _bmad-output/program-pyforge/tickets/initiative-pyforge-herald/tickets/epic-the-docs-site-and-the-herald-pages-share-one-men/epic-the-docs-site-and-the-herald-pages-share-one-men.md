@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-10-12 from the station Dream's Realization log entry of the same date (the docs home leads to the herald
-pages), via `bmad-spec` (HERALD-CAP-58, FR-8.6, AD-21 amended). Since the unified Pages artifact the root is the docs shelf and
+pages), via `bmad-agent-po` (HERALD-CAP-58, FR-8.6, AD-21 amended). Since the unified Pages artifact the root is the docs shelf and
 herald's pages live under `/herald/`, but the docs home links none of them, and herald's menu has no way back. Operator
 rulings 2026-10-12: "Sidebar group + top menu (Recommended)", "Herald (Recommended)", "Seed on herald Dream
 (Recommended)". Epic 39 stays reserved by `docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md` (the CI surfaces tile).
@@ -28,7 +28,7 @@ rulings 2026-10-12: "Sidebar group + top menu (Recommended)", "Herald (Recommend
 
 ## Outcome
 
-Minted 2026-10-12 from the station Dream's Realization log entry of the same date (the docs home leads to the herald pages), via `bmad-spec` (HERALD-CAP-58, FR-8.6, AD-21 amended).
+Minted 2026-10-12 from the station Dream's Realization log entry of the same date (the docs home leads to the herald pages), via `bmad-agent-po` (HERALD-CAP-58, FR-8.6, AD-21 amended).
 
 ## Requirements
 
@@ -45,4 +45,3 @@ Minted 2026-10-12 from the station Dream's Realization log entry of the same dat
 
 ## Notes
 
-- Converted from v6 `## Epic 40` (ledger key `epic-40`: done).

@@ -10,8 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - docs/dreams/pyforge-steward.md
   - pixi.toml
   - scripts/pixi_version_registry.py
@@ -220,7 +218,7 @@ Surface reconcile memlog (`../../../.memlog.md`): `docs/governance/pin-policy.ya
 
 Scoped baseline stamp (`--write-baseline --spec …`) not run in this session — operator/steward PR step after merge prep.
 
-## Criteria from v6 epics.md (Story 100.1)
+## Criteria (Story 100.1)
 
 As the operator whose "do not move" list is a 28-exclude comment in three generations,
 I want one tracked policy naming every held package with its clause, reason, authority and retirement condition, and a
@@ -230,7 +228,6 @@ So that a lost cap, a flattened channel table or a lowered floor is a red findin
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (FR-40); AD-1; AD-8 • Dream 2026-10-13 (estate refresh)
 **Flag:** flag-exempt `detector-or-gate` (a registry and its check; a gated gate reports a silent green, spec-feature-flag-governance Q2)
 **Surface:** `docs/governance/pin-policy.yaml`, `docs/governance/pin-policy.schema.json`, `scripts/pin_policy_check.py`, `scripts/pin_policy_restore.py`, their tests and fixtures under `tests/scripts/`, `scripts/detectors.py` (one repo-scope entry), `pixi.toml` (the `pin-policy-check` task in the Guild tasks feature; the three comment lines at `:45-48` replaced by one pointer line; no pin moves), `docs/reference/detectors.md`
-**Spec:** `planning-artifacts/specs/spec-100-1-the-pin-policy-is-declared-once-and-an-upgrade-is-judged-against-it.md`
 **Given** `233e07909b`, where the policy is `pixi.toml:45-48` and the 2026-10-13 batch (plan § 2) lost five caps, two tables and two floors
 **When** the registry is seeded with every package the comment excludes as a `never-move` row with its reason and authority (`python`, `nodejs`, `pixi`, the `django` / `channels` / `daphne` / `asgiref` / `channels_redis` / `wagtail` / `coderedcms` family, `postgresql` / `psycopg` / `psycopg2` / `libpq` / `pgvector` under fnd:CUTOVR-CAP-12, the `conda-build` / `conda-index` / `conda-libmamba-solver` / `conda-forge-ci-setup` / `conda-forge-pinning` family, `grayskull`, `conda-recipe-manager`, `conda-smithy`, `shellcheck`, `frozendict`, `networkx`, `rattler-build-conda-compat`, `cachebox`), every declaration that carries a cap, an inline channel table or an exact pin as a `cap`, `channel` or `exact` row, and the defaults (`pinning_strategy: latest-up`, `floors_never_lower: true`)
 **Then** `python scripts/pin_policy_check.py --check` exits 0 on the tree and exits 1 naming package, feature and clause on each planted fixture: a `<` cap with no row, a `{ channel = … }` table with no row, a row naming a package no feature declares, a pointer line that differs from `--render-command`; `--diff <base-ref>` over the 2026-10-13 batch (a fixture pair committed under `tests/scripts/fixtures/`) yields exactly nine findings — five lost caps, two flattened tables, two lowered floors — and zero on a floor-only move; a row with no `until` is a warning, never a red

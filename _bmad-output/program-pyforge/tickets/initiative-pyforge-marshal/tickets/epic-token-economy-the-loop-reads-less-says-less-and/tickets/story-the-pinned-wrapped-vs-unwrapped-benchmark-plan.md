@@ -8,9 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 difficulty: medium
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -39,9 +36,7 @@ skipped), or the comparison is void.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-5-the-pinned-wrapped-vs-unwrapped-benchmark`.
+Ledger key `28-5-the-pinned-wrapped-vs-unwrapped-benchmark`.
 
 **Block If:** A change would let a savings number ship without the equivalence gate, or
 would auto-tighten ceilings from a single benchmark run.
@@ -64,13 +59,13 @@ would auto-tighten ceilings from a single benchmark run.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (artifact shape, equivalence gate, reproducibility). Land this spec in
-`planning-artifacts/specs/`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.5 and spec-marshal-token-economy CAP-9. The model to copy is
+Bind to tickets.toml Story 28.5 and spec-marshal-token-economy CAP-9. The model to copy is
 caveman's own counterfactual benchmark discipline (pinned benchmark, exact-answer checks) —
 measure on OUR workload. Weighted-token accounting reuses the existing tally
 (`cache_read_weight = 0.1`), never a second accounting scheme.
@@ -88,7 +83,7 @@ measure on OUR workload. Weighted-token accounting reuses the existing tally
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-09-01: implemented MARSHL-CAP-182 benchmark harness (`core/token_economy_benchmark.py`, `marshal benchmark compare`, unit tests)
 
 ## Review Triage Log
@@ -124,7 +119,7 @@ Verification: `pyforge-marshal-test` / `pyforge-deps-test` not executed in this 
 
 Residual risks: Live two-leg orchestration (spinning both runs automatically) remains operator-driven — `compare` accepts recorded JSON legs or completed run ids. Per-layer weighted-token breakdown beyond total story weighted tokens still maps through Story 28.4 savings fields until layers expose finer-grained token attribution.
 
-## Criteria from v6 epics.md (Story 28.5)
+## Criteria (Story 28.5)
 
 As a marshal operator,
 I want a re-runnable same-story benchmark with layers off vs on,
@@ -135,6 +130,6 @@ So that ceilings recalibrate against our measurement, not upstream marketing num
 **And** the on-leg lands the same story: same verdict, same gate results, reviewer never skipped
 **And** the ceiling-recalibration note cites the artifact
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-182`. Restored: `MARSHL-CAP-182` from `archive-v6/epics.md` line 4563 (Story 28.5's `**FR/AD:**` line: `token-economy CAP-9`).
+The entry covers `MARSHL-CAP-182`.

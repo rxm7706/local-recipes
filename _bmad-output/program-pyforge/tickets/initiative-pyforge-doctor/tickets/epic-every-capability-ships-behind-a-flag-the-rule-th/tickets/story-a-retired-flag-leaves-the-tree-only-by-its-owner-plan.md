@@ -11,7 +11,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/dreams/feature-flag-governance.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-the-flag-gate-ships-in-scripts-outside-every-sta-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-a-flag-key-shared-by-several-done-stories-is-jud-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-shows-the-fleet-and-the-guild-and/tickets/story-the-second-host-needs-no-flag-plan.md
@@ -75,7 +74,7 @@ deferred:
       Run to a scratch `--out-dir` on 2026-10-15 at the lane-C tree: every report but marshal's (14 changed lines)
       and steward's (30) matches apart from its SHA line. Marshal's "Runtime CAPs with no flag" drops from 26 to 24
       and five CAP rows turn `unresolved`, because the CAP join reads prose in a Surface line changed outside this
-      story (marshal Story 102.1, `_bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md:10010`) as code
+      story (marshal Story 102.1, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml:10010`) as code
       paths (the join's coverage gap is DW-doctor-34-4). This story regenerates nothing.
     location: docs/governance/flag-inventory/pyforge-marshal.md
     severity: low
@@ -86,7 +85,7 @@ deferred:
       `presentations/` (`*.mjs`, `*.js`); config held in `*.md` frontmatter; a runtime module inside a `test`-named
       folder; a workflow running a script under `tests/`; UTF-16 text, which the NUL probe takes for binary; and
       runtime config elsewhere in the planning tree. None is live (its `probe_excluded.py`). Two classes are now
-      read: the values of each station's `planning-artifacts/marshal-policy.toml`, and `*.spec.*`/`*.test.*` files
+      read: the values of each station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml`, and `*.spec.*`/`*.test.*` files
       that are not JS/TS code (`_is_retired_reader_candidate` in `scripts/flag_gate_check.py`). The block page lists
       the rest in the retiring story's own checklist.
     location: scripts/flag_gate_check.py:_is_retired_reader_candidate
@@ -132,7 +131,7 @@ declared_low_risk: false
 - **A reader left behind.** Every declared key the tree no longer holds is looked for, whoever declared it (the check
   only adds FAILs). The walk (`reader_files`) reads every tracked file that can act on a flag: code, configuration,
   workflows, templates and site content, including `docsite/`, `docs-site/`, `.github/`, `pixi.toml` and `_bmad/`,
-  and the values (not the comments) of each station's `planning-artifacts/marshal-policy.toml`, which dispatch runs.
+  and the values (not the comments) of each station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml`, which dispatch runs.
   Every mention counts, comments and docstrings included. It skips prose (`*.md`), tests (`tests`/`test` folders,
   `test_*.py`, `*_test.py`, `conftest.py`, and JS/TS test code: `*.test.<js|ts…>`, `*.spec.<js|ts…>`), binary
   files, the planning and history record (`_bmad-output/`, `archive/`, `docs/dreams/`, `presentations/`,
@@ -172,7 +171,7 @@ Type / Effort / Deps: feature / S / —.
 - Given the same tree with a tracked file that names the key and can act on a flag (under `src/`, `scripts/`,
   `docsite/`, `docs-site/`, `.github/`, `_bmad/`, `pixi.toml`, or a `docs`/`fixtures` folder of a package) When the
   gate runs Then each such file is one `flag-retired-still-read` FAIL naming the file, the key and the retiring spec.
-  A comment counts; so do a non-code `*.spec.json` and a value in a station's `planning-artifacts/marshal-policy.toml`
+  A comment counts; so do a non-code `*.spec.json` and a value in a station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml`
   (or the whole file, when it does not parse). Not readers: a test file (JS/TS test code included), a `*.md`, a
   binary file, the planning and history record (a marshal policy's comments included), `recipes/`, the spec-surface
   baseline, a file naming only a longer or dotted name that starts with the key (`_two`, `.head`), and a module path
@@ -221,7 +220,7 @@ Type / Effort / Deps: feature / S / —.
 - Add `retires-flag:` to `docs/reference/story-spec-flag-block.md`, with a third YAML example (a retiring story).
   `tests/scripts/test_flag_rule.py` checks that every example on that page classifies as written, so it
   learns the third.
-- Regenerate doctor's `planning-artifacts/test-architecture.md`
+- Regenerate doctor's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md`
   (`python _bmad/scripts/bmad_tea_playwright.py --project pyforge-doctor`) so its Story Coverage Matrix names 34.7:
   `tea-playwright-check` reds an epic story id the matrix lacks.
 
@@ -269,7 +268,7 @@ No `flag:` block may name such a key: `scripts/flag_rule.py` refuses one, since 
   story-mint event (DOCTOR-CAP-2 -> doctor 34.7), the surface-comment note, and the two self-validate events; then, after the
   independent review, an attribution correction (the contract is the orchestrator's, under the operator's ruling), a
   scoping note, the review-resolution decision, and a second render with pass 1 and a corrected pass 2; then, after
-  the re-review, the nits decision and a third render with both passes. `SPEC.md` is re-derived three times by
+  the re-review, the nits decision and a third render with both passes. the initiative ticket is re-derived three times by
   anchor-asserting scripts (operator-approved 2026-10-15).
 - Epic: Epic 34. A new story reopens its done epic (Story 41.5's rule; the 34.6 precedent), so `epic-34` reads
   `in-progress`.
@@ -327,13 +326,13 @@ Each has a `deferred:` entry above, promoted to doctor's `deferred-work-ledger.m
 
 - 2026-10-15: minted and built in one change on the one-PR Pages redesign branch (lane C), after the independent review
   of herald 42.3 + steward 102.5 found the gate change ungoverned (blocker) and the leak (should-fix). Chain: Dream
-  entry, Guild memlog decision and events, `SPEC.md` re-derived by script, epics Story 34.7, ledger row, this spec.
+  entry, Guild memlog decision and events, the initiative ticket re-derived by script, epics Story 34.7, ledger row, this spec.
 - 2026-10-15, iteration 1 (the independent review of `aac6036047`: FAIL, five should-fix, no blocker). Resolved after
   lane B was merged in (`9bd2422a0d`, which brought `test_pages_site_url.py`):
   - **The walk's reach (should-fix 1).** AC2, the matrix and the "Always" bullet that said "reuse the reader walk the
     orphan check uses" are amended: the retired-read walk reads every tracked file that can act on a flag, minus a
     named non-reader list. The block page names the `PYFORGE_*` stand-ins and their exporters as readers to remove.
-  - **SPEC.md overclaimed (should-fix 2).** The smaller honest change: the claims are scoped (a key a `done` spec's
+  - **the initiative ticket overclaimed (should-fix 2).** The smaller honest change: the claims are scoped (a key a `done` spec's
     block names; readers the gate can see; `metadata.owner` while the tree holds the key), through a memlog note, a
     second script render and a corrected pass 2.
   - **Keys with no station segment (should-fix 3).** The reader check runs for every declared key gone from the tree,
@@ -353,13 +352,13 @@ Each has a `deferred:` entry above, promoted to doctor's `deferred-work-ledger.m
 - 2026-10-15, iteration 2 (the re-review of `6b246ac938`: RESOLVED, six nits). All six swept:
   - **Never-reader classes.** Named on the block page's checklist and as a sixth `deferred:` entry
     (`DW-doctor-34-7-6`). Two were cheap to close: JS/TS test code is a test only with a code extension, so a
-    `*.spec.json` is read; and each station's `planning-artifacts/marshal-policy.toml` is read for its values, not
+    `*.spec.json` is read; and each station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml` is read for its values, not
     its comments (herald's policy has a comment naming the retired key, and a comment there is planning record).
   - **The block key's shape.** `scripts/flag_rule.py` now refuses a block key with no `pyforge.<station>.` prefix,
     instead of deferring it; 57 live blocks checked, none affected.
   - **`DW-doctor-34-7`'s evidence** names the edit-the-landed-block-away path (proofs B2, B3).
   - **Comments count.** The block page and this spec move comments from "cannot see" to "no reader may stay".
-  - **SPEC.md** drops "The retiring story removes those by hand." through a memlog decision and a third script render
+  - **the initiative ticket** drops "The retiring story removes those by hand." through a memlog decision and a third script render
     with both passes logged; DOCTOR-CAP-1 names the key's shape.
   - **`flag-owner-mismatch`'s `station`** is `pyforge-<station>`; the test asserts it.
   - **Deferral locations** cite symbols (`scripts/flag_gate_check.py:judge_retired_reads` and the like), not line
@@ -388,7 +387,7 @@ Built 2026-10-15 in the lane-C worktree of the one-PR Pages redesign, from `b673
 - `pyforge-doctor`'s `tests/meta/test_flag_gate_stays_outside_every_station.py`: exit 0.
 - Tier-3 feed: no worktree of this PR carries an `implementation-artifacts/` link to the primary checkout. The ledger
   row was synced from a worktree-local, gitignored `_bmad-output/projects/pyforge-doctor/implementation-artifacts/
-  sprint-status.yaml` (`.gitignore:12`), seeded from the tracked twin plus the 34-7 key, never from the shared
+  tickets.toml` (`.gitignore:12`), seeded from the tracked twin plus the 34-7 key, never from the shared
   primary store. The first sync on the primary after the merge restores the key from the twin.
 
 ### Iteration 1 (the independent review), 2026-10-15
@@ -433,7 +432,7 @@ From `6b246ac938`. Every verdict is an exit code.
   `chain-currency-sweep-check`, `dream-chain-check`, `dreams-hygiene-check`, `tea-playwright-check` and
   `docs-site-validate` (site) all exit 0.
 
-## Criteria from v6 epics.md (Story 34.7)
+## Criteria (Story 34.7)
 
 As the operator who removes a flag 90 days after it is ON everywhere (Q4),
 I want the gate to accept a removed key only through a retirement story of the key's owning station, and to red while any reader still names it,
@@ -441,10 +440,9 @@ So that removing a key can never silence the gate while code still reads the key
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-2 (the retirement path, memlog 2026-10-15) and FTFLAG-CAP-7 (the inventory names the retiring story) • operator ruling 2026-10-15 ("Doctor story in this PR") • reopens Epic 34 (Story 41.5) • Dream `docs/dreams/feature-flag-governance.md` 2026-10-15 (the retirement leg) • herald Story 42.3 (Kinship: the first retirement; its `retires-flag:` line stands) • `flag-exempt: detector-or-gate`
 **difficulty:** low
-**Surface:** `scripts/flag_gate_check.py` (`RETIRES_FIELD`, the owner rule, `flag-retirement-not-owner`, `flag-retired-still-read` and its wide reader walk, `flag-owner-mismatch`), `scripts/flag_rule.py` (`_classify_block`: a block key with no `pyforge.<station>.` prefix is refused), `scripts/flag_inventory.py` (the retired flag cell, owner retirements only), `tests/scripts/test_flag_gate_check.py`, `tests/scripts/test_flag_inventory.py`, `tests/scripts/test_flag_rule.py` (the block page's third YAML example), `docs/reference/story-spec-flag-block.md` (the `retires-flag:` field), `planning-artifacts/test-architecture.md` (regenerated: the Story Coverage Matrix gains 34.7)
-**Spec:** `planning-artifacts/specs/spec-34-7-a-retired-flag-leaves-the-tree-only-by-its-owner-and-never-while-read.md`
+**Surface:** `scripts/flag_gate_check.py` (`RETIRES_FIELD`, the owner rule, `flag-retirement-not-owner`, `flag-retired-still-read` and its wide reader walk, `flag-owner-mismatch`), `scripts/flag_rule.py` (`_classify_block`: a block key with no `pyforge.<station>.` prefix is refused), `scripts/flag_inventory.py` (the retired flag cell, owner retirements only), `tests/scripts/test_flag_gate_check.py`, `tests/scripts/test_flag_inventory.py`, `tests/scripts/test_flag_rule.py` (the block page's third YAML example), `docs/reference/story-spec-flag-block.md` (the `retires-flag:` field), `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md` (regenerated: the Story Coverage Matrix gains 34.7)
 **Given** herald Story 42.3 removed `pyforge.herald.pages_second_host` and taught the gate and the inventory a `retires-flag:` declaration from inside the herald story, with no owner check and no reader check: a backlog spec of any station that declares a key, with the key deleted from the tree and a `read_boolean` call left on it, reads exit 0
 **When** the gate runs, in tree mode or with `--spec`
 **Then** a `done` spec's flag key that the tree no longer holds is not `flag-key-not-in-tree` only when a story spec of the key's owning station (the key's `pyforge.<station>.` prefix, else the tree's normalised `metadata.owner` while the tree holds the key) declares `retires-flag: <key>`; a `retires-flag:` declared by a story spec of another station FAILs `flag-retirement-not-owner` naming that spec, at any status, when the key's owner is known, and never counts as a retirement; a `pyforge.<station>.` tree flag whose `metadata.owner` names another station FAILs `flag-owner-mismatch`
-**And** every declared key gone from the tree, whoever declared it, is looked for in every tracked file that can act on a flag (code, configuration, workflows, site content: `src/`, `scripts/`, `docsite/`, `docs-site/`, `.github/`, `_bmad/`, `pixi.toml`, and the values of each station's `planning-artifacts/marshal-policy.toml`; never prose, tests, binaries, the rest of the planning and history record, `recipes/` or the spec-surface baseline), matching the key by the gate's one boundary, comments included, and ignoring a module path on an import line, and each file that still names it FAILs `flag-retired-still-read`; a `flag:` block whose key has no `pyforge.<station>.` prefix classifies `neither`; a retirement declared while the key is still in the tree changes nothing; `flag_inventory.py` names an owner-retired key by its retiring story and never prints the key; `docs/reference/story-spec-flag-block.md` documents `retires-flag:` and the readers the walk cannot see; the live tree reads zero FAIL
+**And** every declared key gone from the tree, whoever declared it, is looked for in every tracked file that can act on a flag (code, configuration, workflows, site content: `src/`, `scripts/`, `docsite/`, `docs-site/`, `.github/`, `_bmad/`, `pixi.toml`, and the values of each station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml`; never prose, tests, binaries, the rest of the planning and history record, `recipes/` or the spec-surface baseline), matching the key by the gate's one boundary, comments included, and ignoring a module path on an import line, and each file that still names it FAILs `flag-retired-still-read`; a `flag:` block whose key has no `pyforge.<station>.` prefix classifies `neither`; a retirement declared while the key is still in the tree changes nothing; `flag_inventory.py` names an owner-retired key by its retiring story and never prints the key; `docs/reference/story-spec-flag-block.md` documents `retires-flag:` and the readers the walk cannot see; the live tree reads zero FAIL
 **Status:** done

@@ -16,7 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-a-verification-refusal-goes-back-to-the-session-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -162,7 +161,7 @@ Verification:
 
 Residual risks: Full landing in the tick loop after fix-turn verify green is not duplicated in unit tests (finalize marks verified only); Story 85.3 owns broader safety and flag enablement.
 
-## Criteria from v6 epics.md (Story 85.2)
+## Criteria (Story 85.2)
 
 As the operator who split Story 85.1 after two reviews,
 I want one fix turn to work end to end inside the supervisor, proved by a fake-harness test,
@@ -179,6 +178,6 @@ latest outcome, and lands; a still-red re-verify parks with MRS-DISP-060
 **And** a supervisor killed mid-turn neither loses the INTENT nor starts a second turn; a turn in flight reads LIVE;
 removing the call site, the one-turn bound or the sidecar read fails a test (mutation); the coverage gate passes
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9247 (Story 85.2's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

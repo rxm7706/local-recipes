@@ -26,6 +26,5 @@ Goal: with many loop homes live, the operator gets one view derived from ledgers
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).
 - Retrospective: epic-fleet-visibility-retrospective.md
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 1, 3, 4 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

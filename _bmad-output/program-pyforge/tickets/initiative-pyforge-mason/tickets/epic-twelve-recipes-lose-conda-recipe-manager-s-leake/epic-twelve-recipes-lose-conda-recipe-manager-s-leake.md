@@ -48,4 +48,3 @@ Minted 2026-09-28 (night) from the station Dream's entry of the same name and th
 
 ## Notes
 
-- Converted from v6 `## Epic 22` (ledger key `epic-22`: in-progress).

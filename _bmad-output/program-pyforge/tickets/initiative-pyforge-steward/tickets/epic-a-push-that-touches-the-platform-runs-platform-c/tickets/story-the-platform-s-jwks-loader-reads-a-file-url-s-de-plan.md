@@ -10,7 +10,7 @@ spec: spec-pyforge-unifying-strategy
 surface:
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py
   - src/platform/tests/test_django_pyforge_assertion.py
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-push-that-touches-the-platform-runs-platform-c/tickets/story-the-platform-s-jwks-loader-reads-a-file-url-s-de-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -60,7 +60,7 @@ Ledger key: `153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path`. 
 - 2026-11-29: minted from the steward Dream's entry "a push that touches the platform runs Platform CI's checks first" (its Found sentence) when Story 153.2's twin lane failed eight platform tests inside the preflight. The test failed first ("JWKS fetch failed"); with the decoded path the module's 50 tests pass.
 - 2026-11-29: done. An independent adversarial review read the branch's diff against the Spec (one blocker, four majors, four minors); the fixes landed, a verify pass by the same reviewer confirmed each, and the minors not fixed here are DW-steward-153-2-1 to -3. The full `pr-preflight` runs before the push.
 
-## Criteria from v6 epics.md (Story 153.3)
+## Criteria (Story 153.3)
 
 As an operator whose IdP keys sit in a JWKS file,
 I want the verifier to find that file wherever it lives,
@@ -69,7 +69,6 @@ So that a key file under a path with `@` or a space does not refuse every bearer
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-6 (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py`, `src/platform/tests/test_django_pyforge_assertion.py`
-**Spec:** `planning-artifacts/specs/spec-153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path.md`
 **Given** `JWKSKeySet._fetch_document` reads `Path(urlparse(url).path)` for a `file://` JWKS URL, and `Path.as_uri()` percent-encodes `@` as `%40` and a space as `%20`
 **When** it reads `Path(url2pathname(parsed.path))` instead
 **Then** a JWKS file in a directory named with `@` and a space loads, and a bearer signed with its key resolves

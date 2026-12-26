@@ -16,14 +16,13 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_upgrade_native_path_spot_checks.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_loop_home_root_follows_the_resolver.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md'
   - 'docs/how-to/upgrade-bmad-core.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-14-prove-landed-s-loop-home-gate-asks-marshal.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-prove-landed-s-loop-home-gate-asks-marshal-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-marshal-preflight-checks-a-loop-home-without-wri-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md
   - docs/dreams/pyforge-steward.md
@@ -58,7 +57,7 @@ Ledger key: `100-14-prove-landed-s-loop-home-gate-asks-marshal`. Type / Effort /
 **Never:**
 - Never run `bmad-loop validate` from the gate, and never run `marshal preflight` without `--check` from it.
 - Never run `marshal init`, or `prove-landed` without `--no-init`, from an agent session.
-- Never hand-edit `SPEC.md`: the amendment is a memlog decision line and the script render the operator approved for this session.
+- Never hand-edit the initiative ticket: the amendment is a memlog decision line and the script render the operator approved for this session.
 - Never change the drift-integrity gate, the CFE meta-test gate or the native spot checks.
 
 ## Acceptance Criteria
@@ -183,7 +182,7 @@ Ledger key: `100-14-prove-landed-s-loop-home-gate-asks-marshal`. Type / Effort /
 - 2026-12-06: the full local `pr-preflight` at `16c64739b5` passed every lane but `preflight-prove-rows`, which exited 2. The lane proves a `fixed` row at the commit that wrote its `fixed:` line, and this branch wrote the lines in record commits after the commits that fixed the code, so the lane read a record commit as the fix (`ba46c08744`) and could not judge the row. The operator, shown this, ruled "Already fixed (Recommended)": the row reads `already fixed`, naming the Story and its commit, and the by-hand fail-first run the how-to describes (`docs/how-to/run-a-deferral-burn-down.md`, step 2) is recorded here.
   - **`DW-steward-100-9`, by hand.** The row's cause was marshal's, and marshal's test proves it: on a scratch copy of marshal's package at commit `50c846cbac`, with `cli/init.py` as the commit's parent held it, `tests/unit/test_init.py::test_top_level_implementation_link_is_created_relative_on_fresh_provision` exits 1 on `assert None == PosixPath('projects/acme/implementation-artifacts')`, and with the file as the commit holds it exits 0 (marshal Story 136.8's change log has the run). This Story's own node, `test_gate_asks_marshal_preflight_check_and_never_bmad_loop_validate`, cannot run on the code without this Story: its module imports `MarshalLoopHome`, which this Story adds (the entry of this date that begins "implemented" recorded that import failure as the red run). The row's last evidence is the run itself: `prove-landed --no-init` exits 0 with 8/8 homes clean at `16c64739b5`.
 
-## Criteria from v6 epics.md (Story 100.14)
+## Criteria (Story 100.14)
 
 As the operator who reads one verdict after a BMAD core upgrade,
 I want the loop-home part of that verdict to come from the station that owns the loop homes,
@@ -192,7 +191,6 @@ So that the gate lists the homes marshal lists and judges each by marshal's own 
 **Type:** fix • **Effort:** M • **Deps:** marshal S-136.9 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-13 (post-apply verification gate), amended in its intent and success lines by the memlog decision of 2026-12-06; no AD moves • Dream 2026-12-06 (the third entry of that date, its second bullet)
 **Flag:** none (a fix, spec-feature-flag-governance Q1: the gate reached into another station's tree with a tool of its own choosing)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` (the loop-home gate and the report that names it), `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py`, the station contract's `prove-landed` row and its meta-tests, `docs/how-to/upgrade-bmad-core.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` (STEWRD-CAP-13 and STEWRD-CAP-15, by the approved render only), the memlog of each Spec the baseline names and `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-100-14-prove-landed-s-loop-home-gate-asks-marshal.md`
 **Given** `prove-landed` lists loop homes by reading a directory and judges each with `bmad-loop validate`, a tool of another station's tree, run with none of the settings marshal runs it with; marshal owns the homes, lists them with `marshal homes` and judges whether one can run with `marshal preflight`, which gains a read-only `--check` in marshal Story 136.9; and the operator ruled on 2026-12-06 "Also change the gate"
 **When** the gate takes its homes from `marshal homes --format json`, refreshes each home's hook relay with `bmad-loop init` unless `--no-init` is given, and asks `marshal preflight <slug> --check --format json` for each
 **Then** a home passes when marshal lists it as not desynced and its preflight check, of that home and no other, reads ok, and fails with marshal's finding codes otherwise; a root given to the duty selects among the homes marshal lists, and a root with none under it is a failed gate that refreshes nothing; with `--no-init` the gate runs no command that writes in a loop home; a machine where `marshal` is not on the path, or where it lists no home, is a failed gate that says so; and the report keeps its keys and its exit codes

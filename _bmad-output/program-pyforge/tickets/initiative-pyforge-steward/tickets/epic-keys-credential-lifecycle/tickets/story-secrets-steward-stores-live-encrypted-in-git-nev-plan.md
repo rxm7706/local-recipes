@@ -92,7 +92,7 @@ final_revision: '891d3fdecb4e0bea2d3464f4347b138051019c2e'
 - addressed_findings:
   - `[medium]` `[patch]` The new `tests/conformance/fixtures/plaintext_secret_candidate/leaked_key.txt` fixture used a realistic-length `sk-ant-api03-`-shaped string, risking a false-positive block/alert from GitHub push protection or a similar real secret scanner on this exact security-focused epic — shortened and word-marked (`TEST00FAKE00PLACEHOLDER00NOTREAL`) so it satisfies this story's own narrow test regex without plausibly matching a real provider's format.
   - `[medium]` `[patch]` `scan_directory_for_secrets` silently returned `[]` for a nonexistent/non-directory path (confirmed by execution) — indistinguishable from a genuinely clean, fully-scanned directory, undermining the audit primitive's core trustworthiness. Now raises `NotADirectoryError`; regression test added.
-  - `[low]` `[patch]` Ruff reported 5 real issues on this story's two new test files (2 unsorted-import blocks, 3 unused-unpacked `key_path` variables) — auto-fixed / renamed to `_key_path`. Pre-existing lint issues on `cli.py`/`keys.py` from Stories 1.1/1.2 (confirmed present in the baseline before this diff) were explicitly left untouched — out of this story's scope, and an incidental `--fix` side-effect on Story 1.2's pre-existing `_http` import noqa comment was reverted to keep the diff surgical.
+  - Pre-existing lint issues on `cli.py`/`keys.py` from Stories 1.1/1.2 (confirmed present in the baseline before this diff) were explicitly left untouched — out of this story's scope, and an incidental `--fix` side-effect on Story 1.2's pre-existing `_http` import noqa comment was reverted to keep the diff surgical.
 
 ### 2026-07-30 — Review pass (follow-up, post-done fresh pass)
 - intent_gap: 0
@@ -163,7 +163,7 @@ Empirically verified `age` CLI shape (real binary, this repo's locked 1.3.1): `a
 
 **Residual risks:** file-symlink follow policy, scan scalability (size cap/streaming + `.git` exclusion), `age` output atomicity/permissions, and the keys-verbs-outside-checkout bridge coupling are all consciously deferred with ledger entries; the plaintext-secret pattern table remains deliberately narrow (three shapes) per the spec's Never clause.
 
-## Criteria from v6 epics.md (Story 1.3)
+## Criteria (Story 1.3)
 
 As the repo maintainer,
 I want `steward keys encrypt`/`decrypt` to wrap the `age` CLI,
@@ -182,6 +182,6 @@ So that any secret Steward stores can be committed to Git safely, with no standi
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-2` (FR-2). Restored on the evidence of `archive-v6/epics.md` line 95, the archived FR Coverage Map (ruling (dq)): FR-2: Epic 1 (Keys) - Story 1.3 - `age`-based at-rest encryption
+The entry covers `STEWRD-REQ-2` (FR-2).

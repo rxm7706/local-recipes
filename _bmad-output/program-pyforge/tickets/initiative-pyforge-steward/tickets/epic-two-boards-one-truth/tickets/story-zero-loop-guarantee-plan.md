@@ -8,8 +8,7 @@ baseline_revision: 'd409cdca9c23511a4c9a10cbcfc120760e10ec6b'
 final_revision: 'cf7edf793b8a74eb6117c6f33973ac6d157c2a48'
 review_loop_iteration: 1
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-jira-github-projects-sync/SPEC.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -90,7 +89,7 @@ re-litigate AD-5/jira:AD-10 unilaterally.
 - [x] `test_sync_reconcile_propagation.py` -- add
   `test_zero_loop_survives_a_baseline_refresh_failure` -- covers the non-atomic
   baseline-refresh failure path (`sync.py:869-880`), required by the audit's dispatch note
-  (`epics.md:664-665`, `implementation-readiness-report-2026-08-10.md:15`). Reuse the existing
+  (`tickets.toml:664-665`, `implementation-readiness-report-2026-08-10.md:15`). Reuse the existing
   `test_baseline_exceeding_the_field_size_ceiling_is_a_named_failure_after_the_value_push`
   fixture shape (a status value over Jira's 255-char baseline-field ceiling
   `_JIRA_BASELINE_FIELD_CEILING`) driven through 3 `reconcile()` ticks against the SAME
@@ -148,7 +147,7 @@ for _ in range(4):  # rounds 2-5
 ```
 
 **Baseline-refresh-failure round trip (added review pass 1, per audit dispatch note
-`epics.md:664-665`):** unlike the other three round-trip tests, tick 1 here already fails
+`tickets.toml:664-665`):** unlike the other three round-trip tests, tick 1 here already fails
 (`ok is False`) — there is no successful round 1 to snapshot after, so snapshot
 `len(transport.write_calls())` after tick 1 (not before), same pattern as the other three tests,
 then assert it stays unchanged across ticks 2-3. The audit's dispatch note guessed "next tick
@@ -173,7 +172,7 @@ so the zero-loop property (no repeat writes) holds even in this persistent-failu
 - addressed_findings:
   - `[high]` `[bad_spec]` Tasks & Acceptance omitted a test for the non-atomic
     baseline-refresh-failure path (`sync.py:869-880`), explicitly required by the audit's
-    dispatch note (`epics.md:664-665`, `implementation-readiness-report-2026-08-10.md:15`).
+    dispatch note (`tickets.toml:664-665`, `implementation-readiness-report-2026-08-10.md:15`).
     Amended Tasks & Acceptance / Acceptance Criteria / Design Notes to add
     `test_zero_loop_survives_a_baseline_refresh_failure`; looped back to step-03 to re-derive.
 
@@ -197,7 +196,7 @@ so the zero-loop property (no repeat writes) holds even in this persistent-failu
 covered only the three happy-path N-round-trip scenarios (GH-initiated, Jira-initiated,
 convergent-same-value) and omitted the non-atomic baseline-refresh failure path
 (`sync.py:869-880`) — a test explicitly required by the audit's dispatch note
-(`epics.md:664-665`: "8.2's test must also cover the non-atomic baseline-refresh failure path";
+(`tickets.toml:664-665`: "8.2's test must also cover the non-atomic baseline-refresh failure path";
 `implementation-readiness-report-2026-08-10.md:15`: "the test must also cover the non-atomic
 baseline-refresh failure... a happy-path-only N-cycle test proves less than the AC claims").
 Hand-tracing the existing
@@ -322,7 +321,7 @@ audit-required failure path, but a future story or respec should absorb them (pe
 own established pattern for prior stories' deferred findings) rather than let them accumulate
 unowned.
 
-## Criteria from v6 epics.md (Story 8.2)
+## Criteria (Story 8.2)
 
 **FR/AD:** FR-28 (spec-pyforge-steward STEWRD-CAP-58) • **Effort:** M • **Deps:** S-8.1
 **Given** one human change **Then** N round-trips produce exactly ONE propagation, not N —

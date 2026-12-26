@@ -10,7 +10,6 @@ followup_review_recommended: false
 final_revision: '2db2d58f1bb3073b420a53495560027993f9414c'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -56,7 +55,7 @@ still-more-leaf sibling) but nothing besides this story's `DoctorReport` relocat
 pyforge.mason.doctor import DoctorReport` (used by `tests/unit/test_cli.py`) keeps working
 unchanged.
 
-**Block If:** none identified — the epics.md ACs, AD-3/AD-4, and Story 1.9's fixture fully specify
+**Block If:** none identified — the tickets.toml ACs, AD-3/AD-4, and Story 1.9's fixture fully specify
 this work.
 
 **Never:** wire any `mason recipe` verb into `cli.py`, or create `recipe.py` — no verb exists yet
@@ -344,7 +343,7 @@ Status: done
   -- by design (spec Never boundary); Stories 2.4-2.10 each add their own table entry and adapter as
   a thin use-case on top of this port.
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 As a **developer of Mason**,
 I want **one module that owns every conda-forge-expert invocation**,
@@ -383,6 +382,6 @@ one is present
 
 *Effort: M. Realizes FR-1, FR-4, NFR-1, NFR-16; AD-3, AD-4.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-1` (FR-1) and `MASON-REQ-4` (FR-4).

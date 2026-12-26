@@ -28,5 +28,4 @@ Reopened 2026-08-09 for S-3.9 + S-3.10.
 
 ## Notes
 
-- Converted from v6 `## Epic 3` (ledger key `epic-3`: done).
 - Retrospective: epic-supervised-unattended-runs-retrospective.md

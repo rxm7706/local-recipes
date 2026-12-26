@@ -42,7 +42,7 @@ declared_low_risk: false
 - removing the new markers re-terminalises the fixture (mutation test), and no existing classification changes (the current marker fixtures stay green)
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -57,7 +57,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-245`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_session.py` (`_QUOTA_MARKERS` becomes per-harness and covers Cursor's live text), `.../core/dispatch_retry.py` (no behaviour change expected; covered by test), tests with the real `pyforge-herald-20260918T132400673Z-194af3a0` session log as a fixture.
 Ledger key: `50-2-a-harness-s-own-usage-wall-wording-is-a-transient-outcome`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-50-2-a-harness-s-own-usage-wall-wording-is-a-transient-outcome.md`.
 
 ## Verification
 
@@ -112,7 +111,7 @@ source-of-truth grouping, not a new scoping mechanism, per the Approach's own
 
 **Residual risks:** the deferred harness-coverage gap (other harnesses still unrecognized) is the only open item, and is out of this story's scope per its Approach.
 
-## Criteria from v6 epics.md (Story 50.2)
+## Criteria (Story 50.2)
 
 As a fleet operator whose stations run on whichever harness has usage left this week,
 I want a session that dies on a harness quota/usage wall to classify `quota_exceeded` from the harness's
@@ -136,6 +135,6 @@ first preference entry for it
 **And** removing the new markers re-terminalises the fixture (mutation test), and no existing classification
 changes (the current marker fixtures stay green)
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-197` (FR-197). Ruled: `MARSHL-REQ-197` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-245`, which Story 50.2 covers.

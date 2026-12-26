@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As a fleet operator, I want a later-added unmarked forward dependency caught in CI, So that recurrence costs a red check rather than a burned dev attempt plus review cycles.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `38-3-a-permanent-detector-prevents-recurrence`.
 Ledger status (do not edit the ledger): `done`.
@@ -33,11 +32,11 @@ Type / Effort / Deps: feature / S / S-38.2.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: feature / S / S-38.2.
 
 ## Source
 
-Contract recovered from `epics.md` Story 38.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 38.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 38.3 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 38.3)
+## Criteria (Story 38.3)
 
 As a fleet operator,
 I want a later-added unmarked forward dependency caught in CI,
@@ -81,6 +80,6 @@ So that recurrence costs a red check rather than a burned dev attempt plus revie
 sweep reports 1 measured / 0 partial / 7 no-dispatch / 0 unmeasured, none silently clean;
 `test_sources_deps_forward_dependency.py` 24/24
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-55`. Restored: `MARSHL-CAP-55` from `archive-v6/epics.md` line 5660 (Story 38.3's `**FR/AD:**` line: `spec-bmad-loop-forward-dependency-blindness CAP-3`).
+The entry covers `MARSHL-CAP-55`.

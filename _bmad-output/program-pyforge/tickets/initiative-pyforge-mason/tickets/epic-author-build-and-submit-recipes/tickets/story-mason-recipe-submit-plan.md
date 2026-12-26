@@ -101,7 +101,7 @@ recipe-knowledge violation of AD-1.
 
 **Block If:** None identified -- the two-phase argv shape, `CFE_RECIPES_ROOT` mechanism, and
 `ShipTargetResult` state mapping are all resolved above from the real `submit_pr.py`/`_path_guard.py`
-and the epics.md 2026-08-10 correct-course note.
+and the tickets.toml 2026-08-10 correct-course note.
 
 **Never:**
 - No `ShipTarget` enum, no `ShipReceipt` aggregate -- both are explicitly out of scope (`ShipTarget`
@@ -357,7 +357,7 @@ Triage Log above.
 
 **Residual risk:** none identified beyond `DW-2-9-1`, already logged.
 
-## Criteria from v6 epics.md (Story 2.9)
+## Criteria (Story 2.9)
 
 > **Audit note (2026-08-10, correct-course):** CFE's `submit_pr.py` accepts an in-tree recipe
 > slug only (`_path_guard` confines to `<cfe-root>/recipes/`; PRD D-10 states this for
@@ -402,6 +402,6 @@ knob, no CFE-side change — and a test proves an out-of-tree recipe submits (AC
 
 *Effort: M. Realizes FR-13; AD-9, AD-11 (owner side).*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-13` (FR-13).

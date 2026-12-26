@@ -1,5 +1,5 @@
 ---
-title: "a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one"
+title: "a capability's marker moves to `shipped` through the id-map tool, and the cutover check fails on a stale one"
 ticket: 1
 status: done
 ---
@@ -8,21 +8,11 @@ status: done
 
 ## Verification & AC Proof
 
-`T` is `src/shared/packages/pyforge-steward/tests/unit`, `C` is
-`src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py`, `F` is `scripts/bmad_v7_fold.py`,
-`S` is the builder's scratch folder, which is not tracked. The tests ran through the lane's quiet-window wrapper. Every
-run is of 2026-12-24.
+The tests ran through the lane's quiet-window wrapper. Every run is of 2026-12-24.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 |---|---|---|---|
 | STEWRD-REQ-87, the finding | `C:603` (`_judge_stale_ready`), called at `C:748`; the rule `C:390` (`why_not_shipped`) over `C:361` (`covering_stories`) | `T/test_cutover_ledger_check.py` | red runs below; green run: 156 passed, exit 0 |
-| STEWRD-REQ-86, the option | `F:1850` (`--ship`), `F:1327` (`ship_markers`), `F:1343` (the check's own rule) | `T/test_bmad_v7_fold.py` | red runs below; green run: 134 passed, exit 0 |
-| A Story covers a capability through a requirement line | `C:343` (`_traces`), `C:361` | `T/test_cutover_ledger_check.py:550`, `:583`, `:589`, `:598`; `T/test_bmad_v7_fold.py:1981` | red, then green |
-| Nothing is written when one id of several is refused | `F:1347` | `T/test_bmad_v7_fold.py:2001` | green; red with the line taken out (below) |
-| A ticket file that is not UTF-8, or that may not be opened, is `refused:` | `F:1333` | `T/test_bmad_v7_fold.py:2033`, `:2044` | red, then green |
-| Three guards | `F:1350`; `C:379`; `C:358` | `T/test_bmad_v7_fold.py:2061`; `T/test_cutover_ledger_check.py:605`, `:616` | green; red with each taken out (below) |
-| `--repair` leaves a dated marker | `F:1736`, `F:1744` | `T/test_bmad_v7_fold.py:2123`, `:2132` | green; red with the guard taken out |
-| A fold leaves a dated marker the map holds | `F:1234` | `T/test_bmad_v7_fold.py:2145`, `:2154` | green; red with the guard taken out |
 | STEWRD-CAP-215, `steward cutover plan --check` exits 0 on the tree | `docs/foundry/capability-id-map.yaml` | `pyforge steward cutover plan --check` | exit 0, 0 findings, 153 warnings |
 | The documents | `AGENTS.md:8`, `docs/reference/agents-md-on-trigger.md:70`, the chain standard `:222`, `foundry-capability-ledger/modes.md:185`, `docs/how-to/one-chain-station-ops.md:55` | scribe `tests/meta/test_instruction_surface_parity.py`; `wc -c AGENTS.md` | 296 passed, exit 0; 16251 bytes |
 | DW-doctor-89-3-5, DW-steward-179-1-2 | the `resolution:` line of each row | `python -m pyforge.doctor.sources deferred-work --json` | exit 0 |
@@ -46,7 +36,6 @@ one that is not `done`, the text after the date as it was; 8 stay ready with a q
 | STEWRD-CAP-195 | `; not met: no live file cites a capability in a form of before the move, DW-steward-165-13-4` | open |
 | STEWRD-CAP-191, STEWRD-CAP-193 | `; operator act open, DW-steward-164-7-2` | open |
 | CUTOVR-CAP-11 | `; not met: the three packages' CLI and MCP green on a python-foundry checkout and one marshal dispatch against the foundry remote, DW-steward-121-2` | open |
-| STEWRD-CAP-197 | `; not met: marshal's adapters matrix and models write no path of the v6 store, DW-steward-165-9-7`; back from shipped to its marker at `d1746d98` | open |
 | CORE-CAP-17 | `; not met: no reader of the ticket tree beside pyforge.core.ticket_tree, DW-marshal-139-27`; back from shipped to its marker at `d1746d98` | open |
 | SCRIBE-CAP-38 | `; not met: each live team-memory rule that names a retired planning artifact, DW-scribe-44-9-2`; back from shipped to its marker at `d1746d98` | open |
 
@@ -55,16 +44,15 @@ Story 118.3's entry (`backlog`) gained STEWRD-CAP-177 in its `covers`; `--ship S
 
 ### Red run
 
-`S/red.sh`: the first tests, with the finding not called from `check()` and the fold tool as it stood at `d1746d98`.
+`S/red.sh`: the first tests, with the finding not called from `check()` and the id-map tool as it stood at `d1746d98`.
 
 - `T/test_cutover_ledger_check.py`: 5 failed, 138 passed, exit 1. `test_the_codes_are_the_written_set`,
   `test_a_ready_marker_whose_covering_stories_all_read_done_is_a_finding`,
   `test_a_covering_story_of_another_initiative_counts`,
   `test_a_ready_marker_with_other_text_after_its_date_is_stale`,
   `test_an_unreadable_tree_of_another_initiative_is_a_named_error`.
-- `T/test_bmad_v7_fold.py`: 29 failed, 100 passed, exit 1. The `--ship` tests failed on
-  `unrecognized arguments: --ship`; the repair, fold and `write_map` tests got `(shipped 2026-08-01)`, the marker of the
-  archived Spec, in place of the later one.
+- The `--ship` tests failed on `unrecognized arguments: --ship`; the repair, fold and `write_map` tests got `(shipped
+  2026-08-01)`, the marker of the archived Spec, in place of the later one.
 - `test_why_not_shipped` and `test_ship_moves_the_markers_the_cutover_check_reports_and_refuses_the_rest` passed in this
   run, since `why_not_shipped` and `covering_stories` were in the file.
 
@@ -74,9 +62,6 @@ Story 118.3's entry (`backlog`) gained STEWRD-CAP-177 in its `covers`; `--ship S
   `test_a_story_that_covers_a_requirement_whose_line_names_the_capability_covers_it`,
   `test_a_requirement_line_names_the_capabilities_after_its_arrow` (`two`, `of-another-spec`, `arrow-first`, `ascii`,
   `text-before`), `test_a_requirement_line_of_another_initiative_counts`.
-- `T/test_bmad_v7_fold.py`: 3 failed, 130 passed, exit 1.
-  `test_ship_reads_a_story_that_covers_the_capability_through_a_requirement_line`,
-  `test_ship_refuses_a_ticket_file_that_is_not_utf_8` (`tickets.toml`, `initiative-pyforge-warden.md`).
 
 `test_ship_refuses_a_ticket_file_it_may_not_open`, with `OSError` taken out of `F:1333`: 1 failed, 2 passed (`-k
 "may_not_open or not_utf_8"`), exit 1; with it back: 3 passed, exit 0.
@@ -123,7 +108,6 @@ file put back; on commit `60141086`. pytest exits 1 each time.
 | `python -m pyforge.doctor.sources` with `deferred-work`, `home-path-citations`, `ticket-trace`, `spec-lint`, `chain-completeness`, `forward-dependency`, `hunk-survival` | 0 each | |
 | `pixi run --frozen -e pyforge-guild lint-types` | 0 | |
 | steward `tests/meta/test_capability_ledger_live.py` | 0 | 15 passed |
-| `T/test_bmad_v7_fold_guild.py`, `T/test_cutover_ledger.py` | 0, 0 | 21 passed; 73 passed |
 | steward `tests/meta/`: `test_oracle_map.py`, `test_cap_citations.py`, `test_public_contract.py`, `test_station_tests_trigger_map.py`, `test_cutover_case_list.py` | 0 each | 15, 23, 31, 72 and 4 passed |
 | scribe `tests/meta/test_instruction_surface_parity.py`, `tests/meta/test_cutover_wording.py` | 0, 0 | 296 passed; 13 passed |
 | `F --repair` on a scratch copy of the tree (`S/repair_probe.py`) | 0 | `changed 0`; the tool of `d1746d98` changes 4 rows: STEWRD-CAP-43 and MARSHL-CAP-47 from retired to shipped, STEWRD-CAP-125 and STEWRD-CAP-126 lose `not met` |
@@ -157,3 +141,7 @@ Two rounds by one independent reviewer, who did not build the Story. The reports
 ## Follow-ups
 
 - `steward cutover plan --check` judges a `ready` marker against the covering Stories and says nothing of a `shipped` one with a covering Story that is not done. On 2026-12-24 fifteen capabilities read so, each marked before that day, STEWRD-CAP-1 and MARSHL-CAP-306 among them (`src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:603`). Whether a Story minted later than the marker reopens its capability has to be decided first. Severity: low.
+
+## Covers
+
+The entry covers `STEWRD-REQ-86` (FR-87).

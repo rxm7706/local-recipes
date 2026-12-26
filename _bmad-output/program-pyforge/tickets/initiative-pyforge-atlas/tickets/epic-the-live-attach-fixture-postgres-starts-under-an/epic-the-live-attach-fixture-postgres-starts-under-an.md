@@ -43,4 +43,3 @@ Minted 2026-10-11 from the station Dream's entry of that date (live-attach fixtu
 
 ## Notes
 
-- Converted from v6 `## Epic 28` (ledger key `epic-28`: done).

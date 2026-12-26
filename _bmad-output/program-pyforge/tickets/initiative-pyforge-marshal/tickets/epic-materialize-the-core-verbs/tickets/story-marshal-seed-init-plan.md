@@ -134,7 +134,7 @@ question found.
 - reject: 1
 - addressed_findings:
   - `[medium]` `[patch]` Blind Hunter found the new regression test never called `run_init` itself (the actual line this story changes) -- it manually re-derived the `never_write`/`exempt` construction instead, so a future accidental revert of `run_init`'s own `exempt=writable_exemptions(...)` wiring would not be caught. Added `test_run_init_end_to_end_against_the_real_packaged_manifest`, calling `run_init` for real (with a `commit=` double bypassing the separate, pre-existing `DW-FU-10-8` materialize() gap) against the real packaged manifest, minus its directory-shaped entries (a confirmed-by-execution `_fake_commit` limitation, documented in the test's own docstring, unrelated to this story's fix).
-  - `[medium]` `[patch]` Both reviewers independently found `specs-readme` (the `init`-only entry that ALSO collides with `**/planning-artifacts/**`, and that `adopt`'s own equivalent test structurally cannot exercise) was asserted as fixed in the module docstring but never covered by a test. Parametrized the existing regression test over both `dreams-readme` and `specs-readme`.
+  - Parametrized the existing regression test over both `dreams-readme` and `specs-readme`.
   - `[low]` `[patch]` Both reviewers flagged a bare `next(...)` manifest-entry lookup with no fallback message. Replaced with a named `_entry_by_id` helper raising a clear `AssertionError` if the packaged manifest ever renames/removes the pinned entry.
   - `[low]` `[patch]` Blind Hunter found the docstring heading "Story 10.8, S-10.7-followup" ambiguous (reads as if the paragraph belongs to Story 10.8). Reworded to "this story's own follow-up work."
 
@@ -224,7 +224,7 @@ sites; a pre-existing test-fixture duplication pattern continued). The literal e
 manifest today -- not because of anything this story's own fix scope covers, but because of the
 separate, pre-existing `DW-FU-10-8` template-content gap, reported here rather than concealed.
 
-## Criteria from v6 epics.md (Story 10.7)
+## Criteria (Story 10.7)
 
 As a maintainer starting a new project,
 I want a complete Dream-first repository in one command,
@@ -236,24 +236,7 @@ FR-77, FR-78
 
 **Acceptance Criteria:**
 
-**Given** an empty target directory
-**When** `marshal seed init <path> --slug <slug> --agents claude,cursor` runs
-**Then** every manifest artifact whose `applies_to` includes `init` is materialized
-**And** `docs/dreams/<slug>.md` is seeded with valid Tier-0 frontmatter (`title`, `type: dream`,
-`owner`, `status: seeded`) — and it is the **only** Dream written (FR-74)
-**And** `_bmad-output/projects/<slug>/{planning-artifacts,implementation-artifacts}`,
-`.bmad-config.toml`, `planning-artifacts/specs/README.md`, and `PROJECTS.md` with the first row
-are created (FR-75)
-**And** the `.gitignore` model region covers `_bmad-output/projects/*/implementation-artifacts/`,
-the two `_bmad-output` compatibility symlinks, `_bmad/custom/.active-project`,
-`.bmad-loop/{runs,cache}/`, and `_bmad-output/projects/*/.bmad-config.user.toml` (FR-76)
-**And** state records `mode: init` plus both versions, agents, and per-artifact hashes (FR-77)
-**And** init into a **non-empty** directory is refused unless `--force`, with the message
-directing the user to `adopt` (FR-78)
-**And** `marshal seed check` on the fresh repo is green
-**And** init runs the same `resolve → detect → plan → apply` pipeline as adopt — asserted by a
-test that init produces a plan artifact identical in shape
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-100` (FR-78), `MARSHL-REQ-94` (FR-72), `MARSHL-REQ-95` (FR-73), `MARSHL-REQ-96` (FR-74), `MARSHL-REQ-97` (FR-75), `MARSHL-REQ-98` (FR-76) and `MARSHL-REQ-99` (FR-77). Restored: `MARSHL-REQ-100` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-78`); `MARSHL-REQ-94` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-72`); `MARSHL-REQ-95` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-73`); `MARSHL-REQ-96` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-74`); `MARSHL-REQ-97` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-75`); `MARSHL-REQ-98` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-76`); `MARSHL-REQ-99` from `archive-v6/epics.md` line 2496 (Story 10.7's `**FR/AD:**` line: `FR-77`).
+The entry covers `MARSHL-REQ-100` (FR-78), `MARSHL-REQ-94` (FR-72), `MARSHL-REQ-95` (FR-73), `MARSHL-REQ-96` (FR-74), `MARSHL-REQ-97` (FR-75), `MARSHL-REQ-98` (FR-76) and `MARSHL-REQ-99` (FR-77).

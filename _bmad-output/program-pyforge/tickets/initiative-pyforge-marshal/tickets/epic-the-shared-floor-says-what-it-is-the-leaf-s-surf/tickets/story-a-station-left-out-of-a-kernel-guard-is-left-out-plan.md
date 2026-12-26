@@ -16,7 +16,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-unifying-strategy.md
   - src/shared/packages/pyforge-core/tests/meta/test_exception_root_sole_ownership.py
@@ -36,7 +35,7 @@ deferred: []
 
 **Approach:** Realizes the spec-pyforge-core:CORE-CAP-7 amendment (memlog 2026-11-10, rendered by Story 117.5). No product code changes. Two frozensets of relative paths, the shape of the subprocess guard's `_EXEMPT_RELATIVE_PATHS` and steward's `UNSPLIT_ON_A_STATION_SRC_EDIT`: `_UNREPARENTED_ROOTS` (`pyforge-<s>/src/pyforge/<s>/<path>::<Class>` for the exception guard's out-of-scope stations and for pyforge-core) and `_SUBPROCESS_FILES` (`pyforge-<s>/src/...` files for the subprocess guard's out-of-scope stations). The measurement imports the guards' own detectors from the sibling modules (`_root_violations`, `_subprocess_violations`, `_OUT_OF_SCOPE_STATIONS`; `from conftest import PACKAGES_ROOT, parse_module`), so the rule is not copied. Measured equals pinned: a new entry fails with `root it at pyforge.core.errors.PyforgeError` or `launch it through pyforge.core.process`; a pin with no measured entry fails with `lower the pin`. Paths, not counts: a count would hide a violation that moves files and would red a module split. `PyforgeError` itself (`class PyforgeError(Exception)` matches the detector) is excluded by name. The four synthetic proofs carry `fires`, the two scope tests `scope`. Plan-time measurement for the record (`f614d6a9b8`): roots in steward, doctor and pyforge-core (PyforgeError aside); subprocess files in steward, herald, mason, scribe, doctor and warden.
 
-Ledger key: `117-6-a-station-left-out-of-a-kernel-guard-is-left-out-path-by-path-and-the-list-only-shrinks`. Type / Effort / Deps: feature / M / S-115.1, S-115.2, S-115.3, S-115.4, S-117.1, S-117.2, S-117.3, S-117.4, S-117.5, S-117.7 (same-station keys, as in `epics.md`; the cross-station dependencies are in Notes).
+Ledger key: `117-6-a-station-left-out-of-a-kernel-guard-is-left-out-path-by-path-and-the-list-only-shrinks`. Type / Effort / Deps: feature / M / S-115.1, S-115.2, S-115.3, S-115.4, S-117.1, S-117.2, S-117.3, S-117.4, S-117.5, S-117.7 (same-station keys, as in `tickets.toml`; the cross-station dependencies are in Notes).
 
 ## Boundaries & Constraints
 
@@ -114,13 +113,12 @@ Ledger key: `117-6-a-station-left-out-of-a-kernel-guard-is-left-out-path-by-path
 
 Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-7, amended 2026-11-10; FR-163, body unchanged); AD-67, AD-68, AD-69.
 
-- Epic: Epic 117 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 117.6: A station left out of a kernel guard is left out path by path, and the list only shrinks`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
 ## Notes
 
-- Cross-station deps (every story of this PR that edits a station's `src/`, except steward:S-122.4, comment lines only): warden:S-25.3, scribe:S-33.2, mason:S-37.3, mason:S-39.1, atlas:S-48.2, atlas:S-48.3, herald:S-50.3, herald:S-52.2, doctor:S-56.1, doctor:S-56.2, doctor:S-56.3, doctor:S-56.4, doctor:S-56.5, steward:S-121.1, steward:S-121.2, steward:S-121.6, steward:S-122.3, steward:S-123.2, steward:S-123.3; same-project: S-115.1..S-115.4, S-117.1..S-117.5, S-117.7. Their code stories were asked not to grow these lists; any growth is named. The cross-station deps are not in the `epics.md` Deps line, because marshal's Deps parser drops a station prefix and would read each as a marshal key; only the integration branch's wave order (plan.json) holds them.
+- Cross-station deps (every story of this PR that edits a station's `src/`, except steward:S-122.4, comment lines only): warden:S-25.3, scribe:S-33.2, mason:S-37.3, mason:S-39.1, atlas:S-48.2, atlas:S-48.3, herald:S-50.3, herald:S-52.2, doctor:S-56.1, doctor:S-56.2, doctor:S-56.3, doctor:S-56.4, doctor:S-56.5, steward:S-121.1, steward:S-121.2, steward:S-121.6, steward:S-122.3, steward:S-123.2, steward:S-123.3; same-project: S-115.1..S-115.4, S-117.1..S-117.5, S-117.7. Their code stories were asked not to grow these lists; any growth is named. The cross-station deps are not in the `tickets.toml` Deps line, because marshal's Deps parser drops a station prefix and would read each as a marshal key; only the integration branch's wave order (plan.json) holds them.
 - Deferred rows (written by Story 116.5): DW-marshal-117-6-1 (six stations stay outside the kernel's exception-root and subprocess guards; this story pins them, it does not migrate them), DW-marshal-117-6-2 (the leaf's own exception classes are rooted at builtins, not at PyforgeError).
 - No build story appends a `Surface reconcile` line to another Spec's memlog or runs `spec_surface_check.py --write-baseline`: each Spec's own closer writes its reconcile event from `git diff --name-only origin/main...HEAD` (core and the testing charter: Story 117.8; marshal: Story 116.5; steward and the host: steward:S-122.5), and doctor:S-58.4 runs every scoped stamp once, after the last edit on the branch.
 
@@ -267,10 +265,10 @@ is lowered: the class rooted at `pyforge.core.errors.PyforgeError`, or the file'
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its Deps (Stories of Epics 115 and 117) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. Its cross-station deps are in Notes, not in the Deps line, and only the integration branch's wave order holds them, since marshal's Deps parser is station-local. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; `SPEC.md` is rendered by Story 117.5.
-- 2026-11-11: fix pass after the third review of the mint. The cross-station keys left the Deps line here and in `epics.md` (marshal's Deps parser read them as marshal keys, some done and unrelated, some absent); they stay in Notes, and the entry above no longer says marshal's drain holds them.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its Deps (Stories of Epics 115 and 117) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. Its cross-station deps are in Notes, not in the Deps line, and only the integration branch's wave order holds them, since marshal's Deps parser is station-local. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; the initiative ticket is rendered by Story 117.5.
+- 2026-11-11: fix pass after the third review of the mint. The cross-station keys left the Deps line here and in `tickets.toml` (marshal's Deps parser read them as marshal keys, some done and unrelated, some absent); they stay in Notes, and the entry above no longer says marshal's drain holds them.
 
-## Criteria from v6 epics.md (Story 117.6)
+## Criteria (Story 117.6)
 
 As the operator holding the floor,
 I want each station left out of a kernel sole-ownership guard left out by a pinned list of paths that only shrinks,
@@ -279,13 +277,12 @@ So that a new builtin-rooted exception class or a new raw subprocess call in an 
 **Type:** feature • **Effort:** M • **Deps:** S-115.1, S-115.2, S-115.3, S-115.4, S-117.1, S-117.2, S-117.3, S-117.4, S-117.5, S-117.7 • **FR/AD:** realizes the spec-pyforge-core:CORE-CAP-7 amendment (FR-163, body unchanged); AD-67, AD-68, AD-69
 **Flag:** none — `flag-exempt: detector-or-gate` (roster `flag_exemptions`): a gated guard reports a silent green
 **Surface:** `src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py` (new)
-**Spec:** `planning-artifacts/specs/spec-117-6-a-station-left-out-of-a-kernel-guard-is-left-out-path-by-path-and-the-list-only-shrinks.md`
 **Given** the exception-root guard leaves out steward and doctor, the subprocess guard six stations, and neither scans `pyforge-core` itself
 **When** two frozensets of relative paths, `_UNREPARENTED_ROOTS` (`path::Class`) and `_SUBPROCESS_FILES`, are measured with the guards' own detectors on the integration branch, after every story of this PR that edits a station's `src/`
 **Then** a new entry fails with the guard's remedy (`root it at pyforge.core.errors.PyforgeError` or `launch it through pyforge.core.process`) and a pin with no measured entry fails with `lower the pin`; the pinned stations equal each guard's `_OUT_OF_SCOPE_STATIONS`, plus `pyforge-core` for roots, and `PyforgeError` is excluded by name
 **And** the module is `live_tree`, at least four `fires` and two `scope` tests pass, the story spec lists every pin not in the plan-time measurement at `f614d6a9b8` with the story that added it (or says `none`), and `pyforge-core-test` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-7` and `MARSHL-REQ-185` (FR-163). Restored: `CORE-CAP-7` from `archive-v6/epics.md` line 11848 (Story 117.6's `**FR/AD:**` line: `spec-pyforge-core:CAP-7`); `MARSHL-REQ-185` from `archive-v6/epics.md` line 11848 (Story 117.6's `**FR/AD:**` line: `FR-163`).
+The entry covers `CORE-CAP-7` and `MARSHL-REQ-185` (FR-163).

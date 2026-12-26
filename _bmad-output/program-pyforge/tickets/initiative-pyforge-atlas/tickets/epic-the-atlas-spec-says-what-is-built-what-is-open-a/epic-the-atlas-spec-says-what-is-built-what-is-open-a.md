@@ -17,7 +17,7 @@ risk: low
 Minted 2026-11-10 from the station Dream's entry of the same date (cutover readiness) and the operator's rulings of
 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log, the entry of that date and its two addenda:
 "Accept all", "Retire both", "Accept all, run mint"). The cutover readiness audit at main `82a2b18828`
-(`planning-artifacts/research/cutover-readiness-audit-2026-11-10.md`) read the Spec against the tree: fourteen
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/cutover-readiness-audit-2026-11-10.md`) read the Spec against the tree: fourteen
 satellite capabilities read shipped with no code, ATLAS-CAP-44..ATLAS-CAP-47 read shipped for a runtime the operator retired on
 2026-09-09, six read plain shipped although an attended half never ran or a story is blocked, eight read ready with
 every story done, two carry no intent or success, and several count seven pipelines, cite companions that only exist
@@ -26,7 +26,7 @@ and trust a parity that was never signed. The Spec memlog logged each amendment 
 markers and Story 46.2 the text. A chore epic: no CAP minted (ATLAS-CAP-73 is Epic 47's), no FR, no flag, no code. One of
 the eight station units of the one cutover-readiness PR.
 **HARD boundaries:**
-- `SPEC.md` is never hand-edited: the 2026-11-10 memlog entries (plus a `correction` where the tree disagrees), then
+- the initiative ticket is never hand-edited: the 2026-11-10 memlog entries (plus a `correction` where the tree disagrees), then
   the anchor-asserting script render, both self-validate passes logged.
 - No CAP id is renumbered, reused or removed; a retired capability keeps its text as history.
 - Markers follow CHAIN-STANDARD § 4 as steward Story 120.3 amends it: `(retired <date>[: <reason>])`, and a qualifier
@@ -82,4 +82,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 
 ## Notes
 
-- Converted from v6 `## Epic 46` (ledger key `epic-46`: done).

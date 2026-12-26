@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/pyforge-mason/SKILL.md
@@ -17,7 +16,6 @@ context:
   - src/shared/packages/pyforge-mason/src/pyforge/mason/engines/condalock.py
   - src/shared/packages/pyforge-mason/src/pyforge/mason/errors.py
   - scripts/cfe_rebuild_guard_check.py
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
 deferred: []
 declared_low_risk: false
 ---
@@ -91,8 +89,8 @@ code before editing.
 - `DW-12-2-2` (medium) — `main()` skips `retro_commits_since`'s history walk when no slice has a `brief_path` (true on main since Story 15.1), so neither of the guard's two per-PR runs walks history; a test proves no walk happens.
 - `DW-12-4-3` (low) — Every clause renders `sl.get("id") or "<unknown-slice>"`, so an explicit `id: null` gets the placeholder (clauses (a), (b) and (d), near `:249`, `:277`, `:331`); test.
 - `DW-12-4-4` (low) — Status matching strips and case-folds before membership in `RE_SCOPE_GATE_SATISFIED_STATUSES` and `EQUIVALENCE_GATED_STATUSES` (`:119`, `:139`); a test proves `"Closed "` satisfies the gate.
-- `DW-12-4-2` (medium) — Clause (d) reads a self-reported pre-condition status. Story 15.1 closed the campaign, and no order-2+ slice carries a `brief_path` for clause (d) to gate: close on `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:80` (`current_focus: "campaign-closed"`) and the clause-(d) applicability line in the guard.
-- `DW-12-8-1` (medium) — Clause (d) never reads `re_scope_gate_2`. The row's own 2026-09-09 note rules it superseded once Story 15.1 lands, and 15.1 has landed: close on `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:80`.
+- `DW-12-4-2` (medium) — Clause (d) reads a self-reported pre-condition status.
+- `DW-12-8-1` (medium) — Clause (d) never reads `re_scope_gate_2`.
 - `DW-7-2-3` (medium) — `tests/scripts/` now runs in the `scripts-suite` job of `.github/workflows/detectors.yml` (near `:73`-`:96`), and the merge gate is `detectors-ci` measured as no new findings against main (AGENTS.md § Running and verifying): verify both and close on those lines.
 
 ### The skf audit scripts (2)
@@ -147,7 +145,7 @@ Minted 2026-10-03 from the operator's Phase 4+5 ruling of 2026-10-03 (open mediu
 - `low` **L3** — `spec-pyforge-core`'s memlog names the five foreign paths its stamp had ratified only on old mentions: herald's `deck_pipeline.py` and `transport/{agent_sdk_transport,base,mcp_transport}.py` (Stories 35.1/35.2) and marshal's `cli/drain_plan.py` (Story 83.12).
 - `low` **L4** — `test_engines_condalock.py`'s after-read test is renamed `test_check_raises_environment_check_temp_copy_unreadable_error_when_the_after_read_is_malformed`, naming the error it asserts.
 - `low` **L5** — `errors.py`'s `EnvironmentCheckTempCopyUnreadableError` docstring cites "Story 27.1, fix on Story 4.4 / FR-28".
-- `low` **L6** — `cli.py`'s `environment lock` registration comment and dispatch comment attribute FR-25 and FR-27 to Story 4.3 and FR-29 to Story 4.1 (`epics.md` FR map).
+- `low` **L6** — `cli.py`'s `environment lock` registration comment and dispatch comment attribute FR-25 and FR-27 to Story 4.3 and FR-29 to Story 4.1 (`tickets.toml` FR map).
 - `low` **L7** — the "Auto Run Result" section is marked superseded by this log.
 - Main moved during the review: `origin/main` (`ea042d5859`) is merged into the branch; the `spec-pyforge-core` memlog conflict resolved main's lines first, then only the branch's lines main lacked.
 
@@ -219,7 +217,7 @@ Verification: `pixi run --frozen -e pyforge-mason pyforge-mason-test` — 1598 p
 
 Residual risks: SKF script edits remain local patches until re-applied after `bmad-method install --action update` (Spec Change Log).
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 As the operator burning down mason's deferred-work ledger,
 I want every open medium and low row on Mason's package and the repo tooling it owns fixed where it sits,
@@ -227,7 +225,6 @@ So that each row closes on the line that fixed it and the ledger keeps only what
 
 **Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-4, MASON-CAP-5, MASON-CAP-7, MASON-CAP-16 (no new CAP; a fix carries no flag, `spec-feature-flag-governance` Q1); AD-1; AD-3; AD-15
 **Surface:** `src/shared/packages/pyforge-mason/` (`cli.py`, `errors.py`, `engines/condalock.py`, `tests/unit/`, `tests/meta/`), `src/shared/packages/django-mason/` (only if DW-16-3-1 is red on main), `scripts/cfe_rebuild_guard_check.py` and its test, the installer-owned `_bmad/skf/shared/scripts/` files DW-12-3-1 and DW-12-1-3 name with tests under `tests/scripts/`, and the deferred-work rows it closes. No CFE-surface path.
-**Spec:** `planning-artifacts/specs/spec-27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals.md` (the row-by-row fixes)
 **Closes (22; 11 medium, 11 low):** DW-4-4-11, DW-4-4-13, DW-4-4-6, DW-4-4-7, DW-4-4-8, DW-4-4-9, DW-4-4-12, DW-4-4-10, DW-4-4-5, DW-16-3-1, DW-12-7-3, DW-CANOPY-2026-08-24, DW-13-2-2, DW-12-1-1, DW-12-2-2, DW-12-4-3, DW-12-4-4, DW-12-4-2, DW-12-8-1, DW-7-2-3, DW-12-3-1, DW-12-1-3
 **Given** the rows above, each read against the live code first
 **When** each is fixed where its code lives

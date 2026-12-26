@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 114.9"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-steward.md
@@ -99,7 +98,7 @@ Summary: built and reviewed in the STEWRD-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 114.8)
+## Criteria (Story 114.8)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-unifying-strategy UNIFY-CAP-6 (One client, carrying identity) behind one flag that defaults ON,
@@ -108,7 +107,6 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-6 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.steward.station_client_identity` (default ON in dev, staging and production: a kill switch; an invariant switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/django-pyforge/src/django_pyforge/station_client.py`, `src/platform/tests/test_retrofit_station_client_flag.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-steward.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-114-8-one-client-carrying-identity-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `django_pyforge.station_client.StationHttpClient`, read through `django_pyforge.flags.evaluate_boolean` though the inventory's join does not read it as `runtime` (outside R1's measured population)
 **When** the retrofit lands
 **Then** `pyforge.steward.station_client_identity` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `django_pyforge.station_client.StationHttpClient`, read through `django_pyforge.flags.evaluate_boolean` through `pyforge.core.flags` or `django_pyforge.flags`; OFF: the shared client refuses to make a station call; no portal falls back to a raw HTTP request

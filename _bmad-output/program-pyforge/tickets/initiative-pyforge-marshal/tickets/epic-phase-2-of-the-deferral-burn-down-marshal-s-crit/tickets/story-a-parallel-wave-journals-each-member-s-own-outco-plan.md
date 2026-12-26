@@ -10,7 +10,6 @@ followup_review_recommended: false
 warnings: [oversized]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred:
   - summary: >-
@@ -185,7 +184,7 @@ Status: done
 - A serial cycle that attempts two stories (the `MRS-DISP-040` harness-done advance) now journals `members`, so the refused head's block survives the process; before, a dispatched follow-on dropped it and the head's land-only attempt re-ran each tick. This matches the documented design (`plan_station_queue`: a 040 head is a campaign block so the same story is never relaunched) and is pinned by a test.
 - `pr-preflight` was not run: the story's own `verify_commands`, `lint-types`, `spec-surface-check` and the reconcile guard were. The touched-module coverage floors are unchecked.
 
-## Criteria from v6 epics.md (Story 82.10)
+## Criteria (Story 82.10)
 
 As the operator whose drain launches parallel waves,
 I want each wave member's outcome journaled on its own, a refused member's with its own detail and refuse predicate,

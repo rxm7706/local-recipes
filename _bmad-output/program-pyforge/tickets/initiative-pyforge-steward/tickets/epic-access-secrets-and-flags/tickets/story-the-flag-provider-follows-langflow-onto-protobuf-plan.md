@@ -8,7 +8,6 @@ baseline_revision: '1206f34bc0b2cb39b1104d40e1009532b08424f9'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-access-secrets-and-flags/tickets/story-openfeature-packages-on-the-channel-plan.md
 warnings: []
 ---
@@ -58,7 +57,7 @@ warnings: []
 
 Landed with rxm7706/local-recipes PR #1610 (conda-forge graduations and floor refresh). The Policy suite passes locally.
 
-## Criteria from v6 epics.md (Story 26.5)
+## Criteria (Story 26.5)
 
 As a platform operator,
 I want the OpenFeature flagd provider on the protobuf-7 build,
@@ -69,8 +68,8 @@ So that the platform env solves with langflow 1.12.3.
 **And** the lock selecting the protobuf-6 0.5.0 build, or a spec admitting it, fails the policy test
 **And** `cachebox` stays `>=5.2.3,<6` and the four OpenFeature pins stay required (26.3 unchanged otherwise)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 1974, the archived Story 26.5's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-13 / canopy:FR-33 • canopy:AD-16
+The entry covers `UNIFY-CAP-13`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-33` (FR-33), which its entry covers. The entry's `covers` carries it since the conversion.

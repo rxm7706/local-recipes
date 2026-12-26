@@ -9,9 +9,6 @@ baseline_revision: 0d34c27d794c09a2b7f8c3508b02d990740f6a16
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-divergence-and-endgame-guard-proven-red-firs-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-re-scope-gate-measured-cost-recorded-decisio-plan.md
 warnings: []
@@ -27,7 +24,7 @@ deferred:
       note already instructs Story 12.5 to "populate this entry -- do not invent a
       second key" -- but spec-12-5.md itself was not updated to match.
     location: >-
-      _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md
     severity: medium
   - summary: >-
       Clause (d) checks a self-reported campaign.re_scope_gate.pre_conditions.<key>.status
@@ -93,9 +90,7 @@ fixture before it lands, matching Story 6.2's own discipline for clauses (a)-(c)
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-4-the-re-scope-gate-is-machine-enforced`.
+- Ledger key `12-4-the-re-scope-gate-is-machine-enforced`.
 - Add clause (d) inside `scripts/cfe_rebuild_guard_check.py`'s `scan()`, matching the file's
   existing style exactly (a `findings.append({...})` dict with `kind`/`ref`/`refs`/`detail`/
   `remedy`) — not a separate script.
@@ -122,7 +117,7 @@ starts.
   story is additive only.
 - Never gate clause (d) on `re_scope_gate.note`'s free-text prose via substring matching —
   the same anti-pattern Story 6.4's own review flagged for the `decision` field.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -143,7 +138,6 @@ starts.
   style.
 - `tests/scripts/test_cfe_rebuild_guard_check.py` — add fixture(s) proving clause (d) red
   before it lands, per the AC's own "matching Story 6.2's discipline."
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — needs a new structured field set recording the four pre-conditions' closed/waived state
   (e.g. under `campaign.re_scope_gate`, alongside the existing `reached`/`decision`/`note`) for
   clause (d) to read; today only free prose in `note` (lines ~180-203) names them.
@@ -224,7 +218,6 @@ the pre-clause-(d) script before it landed. Clause (d) reads only the structured
   `RE_SCOPE_GATED_ORDER_FLOOR`/`RE_SCOPE_GATE_PRE_CONDITION_KEYS`/
   `RE_SCOPE_GATE_SATISFIED_STATUSES` constants; docstring and clean-run message extended.
   Clauses (a)-(c) and `DEFAULT_SINCE` untouched.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — added `campaign.re_scope_gate.pre_conditions` (four structured entries), a doc-block
   mention of `order`'s new role, and a dated addendum closing GATHERED GAPS #5.
 - `tests/scripts/test_cfe_rebuild_guard_check.py` — 11 new fixtures covering all four I/O
@@ -250,7 +243,7 @@ low, 0 high. Score = 3×1(medium) + 1×1(low) = 4 (< 5 threshold, no high-severi
 - `python3 -c "import yaml..."` confirms `campaign-state.yaml` and the spec's own frontmatter
   (including the new `deferred` list) both still parse cleanly.
 - `git status --short` confirms only the 5 intended files touched — no edits under the CFE
-  surface, `epics.md`, or `sprint-status-ledger.yaml` (all forbidden per the spec's Never
+  surface, `tickets.toml`, or `sprint-status-ledger.yaml` (all forbidden per the spec's Never
   clauses).
 - Matrix Test Audit: all four I/O & Edge-Case Matrix rows independently confirmed covered by
   a passing test (rows 1/4 via pre-existing tests that now also exercise clause (d); rows 2/3
@@ -267,7 +260,7 @@ Story 12.5 or a future hardening pass.
 **Commands:**
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 12.4)
+## Criteria (Story 12.4)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-conda-forge-expert-rebuild CAP-3/CAP-4 (GATHERED GAPS #5)
 **Given** the gate is honored by session discipline alone (nothing reads

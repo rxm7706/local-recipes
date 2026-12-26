@@ -6,9 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
+context: []
 warnings: []
 ---
 
@@ -276,7 +274,7 @@ Verification:
 
 Residual risks: Census pane has no canvas JSON anchor (by design); Builds pane omits per-recipe-type breakdown (spec Never boundary).
 
-## Criteria from v6 epics.md (Story 21.3)
+## Criteria (Story 21.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **Status:** done • **Optional:** yes
 **Given** ranked export **When** four panes render **Then** pane totals match ops canvas fixture.

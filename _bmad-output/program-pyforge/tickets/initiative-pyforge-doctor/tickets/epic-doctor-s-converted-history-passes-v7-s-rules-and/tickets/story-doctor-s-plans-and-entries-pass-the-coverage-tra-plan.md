@@ -9,7 +9,6 @@ spec: spec-pyforge-doctor
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/epic-doctor-s-converted-history-passes-v7-s-rules-and.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - docs/dreams/pyforge-steward.md
@@ -30,18 +29,17 @@ its title lost its cover.
 Nothing in a requirement line changes (Story 84.1 did that); each edit is to `tickets.toml`, an epic file's `covers:` and
 `## Requirements`, an entry's `covers`, or a plan's body.
 
-- **Covers restored from `archive-v6/epics.md` (115 id-entry pairs on 59 entries).** Rule R1: an Epic that declares an id no
-  entry covers takes the id on each entry whose Story names it (the `FR/AD` line, or the heading's `(FR-n)` for Epics 1 to
-  4). Rule R2: an id no Epic covers takes the first Story, in build order, whose `FR/AD` line names it through the id map's
-  `cited_as` or as an own `CAP-n` or `FR-n` and whose Epic already declares covers (the deferral burn-down Epics 40 and 41
-  mention capabilities they only amended and declare none). Rule R3 (ruling (dq)): `DOCTOR-CAP-4` to `DOCTOR-CAP-8`, which no
-  Story's `FR/AD` line names as its own, take the entries that cover the requirement whose PRD arrow names them (`FR-9`
-  to `FR-13`, and the archive's FR coverage map rows, lines 143 to 147). Rule R0: `DOCTOR-CAP-10` takes Story 13.1 on the
-  archive's Epic 13 line, `CAP covered: spec-backlog-intake-check CAP-1` (line 179), which the id map's `cited_as` ties to
-  `DOCTOR-CAP-10`. Each change is five edits: the initiative `tickets.toml` Epic `covers`, the Epic file's `covers:`, the
-  Epic file's `## Requirements` (the parent's current line, no memlog entry for that copy), the entry's `covers` in the
-  Epic's `tickets.toml`, and a `## Covers (v7 ids)` section on the entry's plan naming the id and its evidence. Epic 13
-  had no `## Requirements` section (its `covers` were empty), so it gained one with its line.
+- Rule R2: an id no Epic covers takes the first Story, in build order, whose `FR/AD` line names it through the id
+  map's `cited_as` or as an own `CAP-n` or `FR-n` and whose Epic already declares covers (the deferral burn-down Epics
+  40 and 41 mention capabilities they only amended and declare none). Rule R3 (ruling (dq)): `DOCTOR-CAP-4` to
+  `DOCTOR-CAP-8`, which no Story's `FR/AD` line names as its own, take the entries that cover the requirement whose
+  PRD arrow names them (`FR-9` to `FR-13`, and the archive's FR coverage map rows, lines 143 to 147). Rule R0:
+  `DOCTOR-CAP-10` takes Story 13.1 on the archive's Epic 13 line, `CAP covered: spec-backlog-intake-check CAP-1` (line
+  179), which the id map's `cited_as` ties to `DOCTOR-CAP-10`. Each change is five edits: the initiative
+  `tickets.toml` Epic `covers`, the Epic file's `covers:`, the Epic file's `## Requirements` (the parent's current
+  line, no memlog entry for that copy), the entry's `covers` in the Epic's `tickets.toml`, and a `## Covers (v7 ids)`
+  section on the entry's plan naming the id and its evidence. Epic 13 had no `## Requirements` section (its `covers`
+  were empty), so it gained one with its line.
 - **Plans name ids (13 plans of Epic 6).** The entries already covered `DOCTOR-REQ-15` and `DOCTOR-REQ-16`; each plan
   gained a `## Covers (v7 ids)` section naming the id, with the archive line of the Story's `FR/AD` line.
 - **Waits declared (21 Epic-level `after` entries).** `fix_after2.py` read `tickets.py status` `undeclared_after` and wrote
@@ -81,7 +79,7 @@ Result.
 - `tickets.py trace` declares the same 147 ids before and after; `tickets.py status` counts every ticket outside Epic 84 as
   before and reports no `undeclared_after`, `unpinned_after` or `order_conflict`.
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test` exits 0 apart from the baseline test named in Result.
-- `chain-currency-sweep-check -- --project pyforge-doctor`, `memlog-fidelity-check`, `v6-planning-path-check` and
+- `chain-currency-sweep-check -- --project pyforge-doctor`, `memlog-fidelity-check`, `canonical-names-check` and
   `spec_lint.py --fail-on-findings` over doctor's files exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `git diff ff891140a7 -- _bmad/method/scripts src/shared/packages/pyforge-doctor` shows no change to the trace's rules,
   doctor's source or its baseline.
@@ -101,7 +99,7 @@ Result.
 `tickets.py trace` reports no dangling cover and no covers drift at any point; 147 ids declared.
 
 **What stays open, by the brief's own exclusion:** `DOCTOR-REQ-40` (`FR-40 <- DOCTOR-CAP-107`), the requirement the gate
-Stories 84.3 and 84.4 realize, names only those two entries (archive `epics.md` lines 5125 and 5139); their entries,
+Stories 84.3 and 84.4 realize, names only those two entries (archive `tickets.toml` lines 5125 and 5139); their entries,
 plans and story files are not this Story's to touch. When their lane builds them it closes all three rows: `covers`
 gains `DOCTOR-REQ-40` on entries 3 and 4, Epic 84's `covers` and `## Requirements` gain it, and each plan names
 `DOCTOR-CAP-107` and `DOCTOR-REQ-40`. It is listed for the operator in `uncovered-proposals.md` with the proposal `cover Epic 84`; the plan carries no `Parked:` or `Dropped:` line.
@@ -235,7 +233,7 @@ reds on each closed row until then).
 | `spec_lint.py --fail-on-findings` over the 88 files doctor's source hands | 0 |
 | `chain-currency-sweep-check -- --project pyforge-doctor` | 0 |
 | `memlog-fidelity-check` | 0 |
-| `v6-planning-path-check` | 0 |
+| `canonical-names-check` | 0 |
 | `pyforge-doctor-test` | 0 (3262 passed) |
 | `pyforge-doctor-live-test` | 1: one failure, `test_live_sources_ticket_trace.py::test_every_baseline_row_is_still_a_gap_on_the_tree` (closed rows still in `ticket-trace-baseline.json`, the lead's file); 1627 passed, the speed-budget test among them |
 | scribe `test_spec_not_behind_memlog.py` | 0 (26 passed) |
@@ -269,4 +267,4 @@ reds on each closed row until then).
 
 **Epic 5's table position:** before, Epic 5 stood before Epic 6 (table positions 5 and 6); after, it stands after it (positions 6 and 5).
 
-**Story 57.3's entry** (ruling (dr)): `after` before `['56.1', '56.2', '56.3', '56.4', '56.5', '57.1', '57.2', '58.1', '58.2']`, notes before `[]`; `after` after `['56.1', '56.2', '56.3', '56.4', '56.5', '57.1', '57.2']`, notes after `['waited on 58.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3817); kept as a note by ruling (dr)', 'waited on 58.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3817); kept as a note by ruling (dr)']`. Every other entry of Epic 57 keeps its `after` and notes.
+Every other entry of Epic 57 keeps its `after` and notes.

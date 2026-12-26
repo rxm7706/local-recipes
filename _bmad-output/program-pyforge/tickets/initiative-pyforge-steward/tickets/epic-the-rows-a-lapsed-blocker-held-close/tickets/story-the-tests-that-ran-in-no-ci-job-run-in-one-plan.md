@@ -21,11 +21,10 @@ surface:
   - 'src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py'
   - 'docs/reference/github-workflows.md'
   - 'docs/governance/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -110,7 +109,7 @@ Ledger key: `136-6-the-tests-that-ran-in-no-ci-job-run-in-one`.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff), its findings applied; the deferred-work row or rows are closed in their ledgers by the session lead, and the full local `pr-preflight` gates the PR that lands it (branch `named-blocker-rows-2026-11-25`).
 - 2026-11-25: session lead, on the review's findings. `scripts/run_named_tests.py` matched a count; it now matches each named node id to a case of the report, so a deselected test is not hidden by a parametrized sibling (three new tests, `tests/scripts/test_run_named_tests.py` exit 0, 10 passed); both tasks exit 0 after it. `scripts/run_named_tests.py` and its test are new files outside the surface first declared, added to it here. `docs/reference/github-workflows.md` is a generated page that lists a workflow's trigger paths, not its steps, so "says so" is met by the regenerated page naming the new path and by the two tasks' descriptions in `docs/how-to/pixi-tasks.md`.
 
-## Criteria from v6 epics.md (Story 136.6)
+## Criteria (Story 136.6)
 
 As the operator who reads a green CI run as every test having run,
 I want steward's two share-tree tests and scribe's five skipped tests to run in a CI job whose environment holds what they need,
@@ -119,13 +118,12 @@ So that a test that skips in its own station's environment is not a test that ru
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (a station suite runs once, as its two halves) and STEWRD-CAP-166 (every pausable CI surface is declared once; no row is added, by the operator ruling of 2026-11-25 "No new lane"); reads `spec-pyforge-scribe:SCRIBE-CAP-26` (no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix to CI coverage: no product behaviour moves)
 **Surface:** `.github/workflows/lint-types.yml`, `.github/workflows/pyforge-station-tests.yml`, `pixi.toml`, `environment.yaml`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py`, `docs/reference/github-workflows.md`, `docs/governance/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-136-6-the-tests-that-ran-in-no-ci-job-run-in-one.md`
 **Given** `DW-steward-cutover-2026-11-10-8`, `DW-steward-cutover-2026-11-10-12` and `DW-scribe-cutover-2026-11-10-2` report seven tests that skip in the only environment their suite runs in, and the operator rules "No new lane"
 **When** each test is run by node id as a step of an existing CI job whose environment holds its imports, through a pixi task, and the step fails when a named test skips
 **Then** the two share-tree tests pass in a job on `pyforge-guild`, the five scribe tests pass in the job on `pyforge-foundry-full`, each locally through its pixi task, and no CI job, ci-surfaces row, budget or dependency is added
 **And** a skip of any of the seven fails its step, each skip reason and scribe's skip-site guard name the task that runs the test, `docs/reference/github-workflows.md` says so, and the three rows read resolved
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 10362, the archived Story 136.6's `**FR/AD:**` field: spec-pyforge-steward CAP-175 (a station suite runs once, as its two halves) and CAP-166 (every pausable CI surface is declared once; no row
+The entry covers `STEWRD-CAP-166`.

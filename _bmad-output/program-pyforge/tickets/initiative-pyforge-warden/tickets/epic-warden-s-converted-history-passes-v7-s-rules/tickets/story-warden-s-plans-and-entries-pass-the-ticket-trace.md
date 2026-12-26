@@ -14,7 +14,6 @@ surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ticket
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-converted-history-passes-v7-s-rules/epic-warden-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - docs/foundry/capability-id-map.yaml
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
@@ -29,7 +28,7 @@ risk: low
 
 ## Description
 
-Every epic, entry and plan of warden's initiative is rewritten until v7's coverage trace and doctor's `ticket-trace` source report nothing on it, except the ids the operator rules on. A cover is restored only where the archived v6 epics or a done Story's plan proves it; every other uncovered id goes to the operator with a proposal (operator ruling 2026-12-18 (dj)).
+Every epic, entry and plan of warden's initiative is rewritten until v7's coverage trace and doctor's `ticket-trace` source report nothing on it, except the ids the operator rules on.
 
 ## Requirements
 
@@ -70,7 +69,6 @@ Every epic, entry and plan of warden's initiative is rewritten until v7's covera
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-converted-history-passes-v7-s-rules/epic-warden-s-converted-history-passes-v7-s-rules.md, section Description (HARD boundaries)
 - initiative — _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md, section Requirements
-- evidence — _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md, the `**FR/AD:**` line of each Story
 
 ## Notes
 
@@ -78,5 +76,4 @@ Every epic, entry and plan of warden's initiative is rewritten until v7's covera
 - needs: doctor:83.11
 - Decision: 2026-12-18 — operator ruling (dj), 'Restore, then I rule drops (Recommended)': a cover is restored only on evidence, and every other uncovered id goes to the operator in one batch with a proposal.
 - Decision: 2026-12-18 — operator ruling (dq), 'Accept, CAP-10 to Epic 5 (Recommended)': the 12 ids the build proposed are covered as proposed, `WARDEN-CAP-10` by Epic 5.
-- Decision: 2026-12-18 — operator ruling (dr), 'Later wait becomes a note (Recommended)': Story 26.2's wait on 25.4 (`archive-v6/epics.md:1485`) leaves its machine-read `after` and Epic 26's declaration, and stays a note on the entry.
 - Assumption: an archived Story's `**FR/AD:**` line that names an absorbed Spec's capability names the warden capability that `docs/foundry/capability-id-map.yaml` lists it under (`cited_as`).

@@ -22,7 +22,7 @@ with wall-clock-now at call time — this was CRITICALLY escalated and rejected:
 read-time stamp can never distinguish fresh data from stale (a month-old dataset
 reports "now"), violating AD-13 and the canonical AD-17 definition (a payload
 carries **the data's own build timestamp**, not a read receipt). The escalation was
-resolved: `epics.md` Story I4 now carries binding ACs C1-C6 requiring genuine
+resolved: `tickets.toml` Story I4 now carries binding ACs C1-C6 requiring genuine
 per-dataset-KIND provenance instead of a fabricated clock read.
 
 **Approach:** Add a new module, `pyforge.atlas.provenance`, that derives a
@@ -98,7 +98,7 @@ decision is required.
 | Unsupported dataset type (e.g. `json.JSONDataset`) | `read_dataset("sbom_normalized_bom_entry")` | `provenance_kind="unavailable"`; `build_stamp=null`; `reason` names the dataset's type | No error expected |
 | Unknown dataset name | `read_dataset("no_such_ds")` | No envelope constructed | Propagates `catalog.load`'s exception unchanged |
 | Dashboard grounded/bsl-shell page, backing Parquet present | `build_dashboard(data_root=<dir with a real file>)` | That page's Card text contains the file's mtime (ISO-8601) + `AD-17` | No error expected |
-| Dashboard bsl-shell page, composed store not yet materialized (today's default state) | `build_dashboard()` (default `data_root`) | `staleness-report`/`query-atlas`/`detail-cf-atlas` Cards state "unavailable" + `AD-17`; page still renders with an empty grid | No error expected |
+| Dashboard bsl-shell page, composed store not yet materialized (today's default state) | `build_dashboard()` (default `data_root`) | `staleness-report`/`query-atlas`/`detail-conda-forge-atlas` Cards state "unavailable" + `AD-17`; page still renders with an empty grid | No error expected |
 | Dashboard no-bsl-shell page | `behind-upstream` / `whodepends` | Card states no data function is registered + `AD-17` | No error expected |
 
 </intent-contract>
@@ -150,14 +150,6 @@ decision is required.
 - `src/shared/packages/pyforge-atlas/tests/mcp/test_no_business_logic_in_tool_bodies.py`
   -- add `"_provenance"` to `ALLOWED_CALL_ROOTS` (~lines 43-58), with a comment
   in the same style as the existing `_nl` entry.
-- `src/shared/packages/pyforge-atlas/tests/mcp/test_read_surface.py` -- unwrap
-  the 3 existing DataFrame/Series/ndarray/set-coercion assertions to read
-  `result["value"]`; add tests for `schema_version`+`dataset` presence, the
-  `unavailable`/`live-fetch` kinds, and — the epic's binding gate requirement —
-  a `row-fetched-at` test AND a `file-mtime` test each proving the reported
-  `build_stamp` is the dataset's OWN recorded time, not the moment `read_dataset`
-  was called (e.g. assert equality against a deliberately-old fixture value, not
-  merely "a stamp is present").
 - `src/shared/packages/pyforge-atlas/tests/mcp/test_kedro_mcp_absent.py` --
   line 102 unwrap to `["value"]`; add assertions that `schema_version`/`dataset`/
   `provenance_kind` are present (expect `"unavailable"` for the `MemoryDataset`
@@ -340,7 +332,7 @@ does not mistake it for a spec deviation.
 resolvable via existing `dashboard/data.py` constants — no new path logic
 needed): `feedstock-health` → `_data.FEEDSTOCK_HEALTH_PARQUET`; `my-feedstocks`
 → `_data.PACKAGE_MAINTAINERS_PARQUET`; `staleness-report` / `query-atlas` /
-`detail-cf-atlas` → `_data.PACKAGES_PARQUET` (today typically absent — the
+`detail-conda-forge-atlas` → `_data.PACKAGES_PARQUET` (today typically absent — the
 composed store is DW-D2-deferred, so these 3 pages report `unavailable` until
 that store lands, which is honest and correct, not a bug); `behind-upstream` /
 `whodepends` → no file, always `unavailable`.
@@ -645,7 +637,6 @@ disposition holds — cosmetic; the `expected_stamp in card.text` equality on
 the line above is what actually carries the proof).
 
 
-
 ## Auto Run Result
 
 Status: `done` — review pass 4 (a fresh follow-up review of the already-`done`
@@ -760,7 +751,7 @@ disproved hypothesis**. Nothing deferred.
 
 - frontmatter `status` `shipped` → `done` (ledger row `10-5-stamp-advisory-data-with-its-build-provenance-ad-17: done`).
 
-## Criteria from v6 epics.md (Story 10.5)
+## Criteria (Story 10.5)
 
 As an agent reading atlas data,
 I want every advisory response to carry the build stamp of the data behind it,
@@ -773,7 +764,7 @@ defect was in *this contract*, reverted rather than ship it, and escalated. The
 original AC said the envelope carries a `build_stamp` computed as wall-clock-**now**
 at call time. That can never distinguish fresh data from stale — every read of a
 month-old dataset reports "now" — which contradicts AD-13 ("republication never
-launders freshness"), SPEC.md's own AD-17 definition (a payload carries **the
+launders freshness"), the initiative ticket's own AD-17 definition (a payload carries **the
 pipeline's build timestamp**, not a read receipt), and the Wave-H `CompileCrew`
 precedent, which forwards *source* staleness into republished output rather than
 fabricating a fresh timestamp.

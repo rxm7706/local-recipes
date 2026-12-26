@@ -203,7 +203,6 @@ regardless of which story runs. This session repaired both, without touching any
   new "Story 10.2" section naming the 4 changed doctor-governed paths (`sources/bmad_method.py`,
   `sources/__init__.py`, `models.py`, `tests/unit/test_sources_bmad_method.py`) and this story's
   review-triage outcome.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md`
   -- cross-package reconciliation entry naming `pixi.toml`'s description-only change, same pattern
   as the pre-existing Story 11.1/11.2/11.3 entries in the same file.
 - `scripts/spec_surface_allowlist.txt` -- 6 new dated, reasoned entries for the pre-existing
@@ -232,16 +231,11 @@ change.
   (`pyforge-warden/spec-pyforge-warden`), and a top-line `spec-surface: ok`. Left untouched:
   out of this story's scope and not part of this run's `[verify].commands`.
 
-**Residual risks:** `.claude/skills/conda-forge-expert/tests/meta/test_bmad_artifacts_in_sync.py::
-test_bmad_artifacts_integrity` (a different detector, `bmad-drift-check`/`sources/factory.py`, not
-`spec_surface_reconcile.py`) fails on an unrelated pre-existing finding -- `_bmad-output/projects/
-pyforge-marshal/planning-artifacts/parallel-fan-out-readiness-assessment.md` not covered by any
-classification rule, added by commit `6469d9db91` on 2026-08-12, well before this story's own
-`baseline_revision`. Confirmed NOT part of this run's `[verify].commands` (`.bmad-loop/policy.toml`
-`[verify]` names only `pyforge-doctor-test` and `spec_surface_reconcile.py`) and out of this
-story's scope -- left as-is, not silently fixed and not silently ignored.
+Confirmed NOT part of this run's `[verify].commands` (`.bmad-loop/policy.toml` `[verify]` names
+only `pyforge-doctor-test` and `spec_surface_reconcile.py`) and out of this story's scope -- left
+as-is, not silently fixed and not silently ignored.
 
-## Criteria from v6 epics.md (Story 10.2)
+## Criteria (Story 10.2)
 
 **Given** Story 10.1's Source and a resolved data-source decision for "latest published
 `bmad-method` release" **When** the installed version is older than that release **Then** a

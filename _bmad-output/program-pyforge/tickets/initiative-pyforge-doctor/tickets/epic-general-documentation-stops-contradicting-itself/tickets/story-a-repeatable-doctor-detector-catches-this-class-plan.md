@@ -151,10 +151,10 @@ Verification: `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — 1622
 
 Residual risks: Live-repo integration test will need removal or rewrite once Story 22.1 fixes land at source; detector scope is intentionally limited to the two known contradiction patterns, not a general four-surface join engine.
 
-## Criteria from v6 epics.md (Story 22.3)
+## Criteria (Story 22.3)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-general-docs-consistency
-DOCTOR-CAP-62 (`SPEC.md` success)
+DOCTOR-CAP-62 (the initiative ticket success)
 **Note:** Fixture-based — replays the Story 22.1/22.2 contradictions as frozen before/after
 fixtures rather than depending on those stories landing first.
 **Surface:** a new or extended `pyforge.doctor.sources` module (mirrors

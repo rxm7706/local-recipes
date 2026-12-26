@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary"
+ledger_key = "35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-CAP-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory"
+ledger_key = "35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-true"
+ledger_key = "35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-true"

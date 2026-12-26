@@ -102,7 +102,7 @@ executed against.
   trust boundary instead of Herald-owned auth. All three deviations are recorded decisions
   in the story specs and reconciled into the PRD/arch on this date.
 - **Epic minting stopped at the Canopy boundary.** The 2026-08-24 obligations in
-  `epics.md` bind Herald to *not* duplicate steward Epics 18–30; Epics 16–17 were scoped
+  `tickets.toml` bind Herald to *not* duplicate steward Epics 18–30; Epics 16–17 were scoped
   as exactly the two station-local jobs (exporter hooks; skill/persona + one portal
   slice) and nothing more.
 

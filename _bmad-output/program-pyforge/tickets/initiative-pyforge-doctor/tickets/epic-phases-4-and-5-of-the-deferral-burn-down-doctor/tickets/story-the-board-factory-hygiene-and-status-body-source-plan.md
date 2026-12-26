@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -45,7 +44,7 @@ Type / Effort / Deps: fix / L / —.
 
 **Always:** Split the Dream openers byte-minimally (a line break after the dashes, nothing else), and reconcile and scoped-stamp the two steward-governed Dreams and any other Spec the detector names. Re-measure every live-tree count test the repair moves and record the old and new numbers. Re-verify each row at HEAD before fixing it: a row whose defect a later landing already removed closes citing the `path:line` of that fix and the test that pins it (adding the test when none exists), never on prose alone. Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. A governed file moves only with its owning Spec's memlog naming it, then a scoped stamp for exactly that Spec (AGENTS.md pre-PR item 5); `spec-pyforge-core` co-governs every station's `src/`.
 
-**Never:** Never rewrite a Dream's content beyond its opener, and never parse an unbounded opener leniently. Never close a row without a landed fix, a `resolution:` naming this story and a `verified:` line citing what was read. Never edit `SPEC.md` by hand or stamp a bare `--write-baseline`. Never weaken or delete a test to make a row pass. Never turn a warn-only finding into a gate.
+**Never:** Never rewrite a Dream's content beyond its opener, and never parse an unbounded opener leniently. Never close a row without a landed fix, a `resolution:` naming this story and a `verified:` line citing what was read. Never edit the initiative ticket by hand or stamp a bare `--write-baseline`. Never weaken or delete a test to make a row pass. Never turn a warn-only finding into a gate.
 
 </intent-contract>
 
@@ -67,7 +66,6 @@ Type / Effort / Deps: fix / L / —.
 - `DW-CHAIN-COMPLETENESS-3` (low) — `_parse_declared_cap_ids` recognises a capabilities heading case-insensitively and with trailing text (`## Scope (capabilities)`); a SPEC carrying CAP ids under no recognised heading is a named WARN, not a silent fall-back to the substring check.
 - `DW-CHAIN-COMPLETENESS-5` (low) — A source file with no `## ` heading goes through the same relevant-section rule, so it keeps nothing unless a decomposition heading is found and opens no false citation window.
 - `DW-FU-6-8-2` (low) — `factory.gather` computes `_ground_truth()` and `_live_version()` once and threads them into each check.
-- `DW-FU-6-8-6` (low) — `check_archive_hygiene` walks `implementation-artifacts/` recursively and `planning-artifacts/` for stray suffixes, so every stray file is reported once.
 - `DW-FU-6-8-7` (low) — `check_dream_owners`'s `dream-unowned` message derives the station count from `docs/governance/guild-roster.json`.
 - `DW-FU-6-8-8` (low) — `check_counts`'s four ground-truth probes report an unreadable source file as a named WARN instead of returning `0` or being skipped as `None`.
 - `DW-FU-6-8-9` (low) — `check_coverage` carries its classification summary (files classified per bucket) as an OK Finding's evidence on every run, clean ones included.
@@ -116,7 +114,7 @@ Governed paths named in memlogs: `../../../.memlog.md`, `spec-pyforge-core/.meml
 
 - 2026-10-04: Re-dispatch finished Phase 4+5 burn-down on branch `dispatch/pyforge-doctor/41.3`.
 
-## Criteria from v6 epics.md (Story 41.3)
+## Criteria (Story 41.3)
 
 As an operator or CI lane reading Doctor's chain-completeness, bmad-drift, hygiene and status-body verdicts,
 I want every doctor reader to bound frontmatter at the same fence, the board and factory checks to match whole tokens and survive odd inputs, and the docs pages they police to be true,

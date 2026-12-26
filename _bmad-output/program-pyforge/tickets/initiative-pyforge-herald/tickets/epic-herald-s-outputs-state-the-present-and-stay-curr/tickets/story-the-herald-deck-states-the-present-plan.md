@@ -12,10 +12,9 @@ followup_review_recommended: false
 declared_low_risk: false
 surface:
   - 'presentations/pyforge-herald/**'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-13-the-herald-deck-states-the-present.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-outputs-state-the-present-and-stay-curr/tickets/story-the-herald-deck-states-the-present-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md
@@ -79,7 +78,7 @@ Ledger key: `67-13-the-herald-deck-states-the-present`. Type / Effort / Deps: do
 - 2026-11-28: review fixes (verify round 2): README measurement re-taken — the poster measures 15,980 px at 1240 px.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 67.13)
+## Criteria (Story 67.13)
 
 As anyone the deck is shown to,
 I want the Herald deck to say what the tree is today,
@@ -88,13 +87,12 @@ So that the deck can be shown without a correction.
 **Type:** docs • **Effort:** L • **Deps:** S-67.5, S-67.6, S-67.7 • **FR/AD:** spec-pyforge-herald HERALD-CAP-65, HERALD-CAP-66 (minted 2026-11-28); FR-16.1 ← HERALD-CAP-65; FR-16.4 ← HERALD-CAP-66; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: documentation)
 **Surface:** `presentations/pyforge-herald/**`
-**Spec:** `planning-artifacts/specs/spec-67-13-the-herald-deck-states-the-present.md`
 **Given** the Herald deck's prose, facts and exports were last derived against an earlier tree and its prose names things the tree no longer has; among them, it teaches the Design seed and pull, which retire with HERALD-CAP-4
 **When** a refresh run merges any artifact edits by hand, re-derives its facts and derived files from hashed inputs, and rewrites every surface (the React/JSX deck, the poster, the Infographic Deck, the Executive Summary, the Marp sources and the narration extract) to state the present
 **Then** `deck_currency.py` reports no finding in `pyforge-herald`, `deck-facts pyforge-herald --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed
 **And** its README ledger is one current row, and a pptx is re-exported only where its input hash moved
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-54` (FR-16.1) and `HERALD-REQ-57` (FR-16.4). Restored on the evidence of `archive-v6/epics.md` line 3362, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-65, CAP-66 (minted 2026-11-28); FR-16.1 ← CAP-65; FR-16.4 ← CAP-66; no AD moves
+The entry covers `HERALD-REQ-54` (FR-16.1) and `HERALD-REQ-57` (FR-16.4).

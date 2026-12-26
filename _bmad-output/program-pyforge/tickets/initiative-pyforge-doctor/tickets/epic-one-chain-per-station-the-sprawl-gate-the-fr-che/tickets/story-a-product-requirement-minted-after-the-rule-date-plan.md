@@ -49,26 +49,26 @@ Parent Spec capability: `spec-one-chain-per-station CHNSTN-CAP-5`.
 Standard: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`.
 Surface: doctor sources/prd.py (or board.py) gather_fr_without_cap, sources registration + dispatcher, pixi.toml fr-without-cap-check, scripts/detectors.py, docs/governance/fr-baseline.json, doctor tests.
 Ledger key: `25-2-a-product-requirement-minted-after-the-rule-date-names-its-source-capability`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-25-2-a-product-requirement-minted-after-the-rule-date-names-its-source-capability.md`.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `065f73c9b5` (2026-09-16, "doctor: promote 25.1+25.2+25.3 to done (landed in #1385)"); also `52ebe88a18` (2026-09-10, "feat(atlas): a live Artifactory transport for Story 25.2's attended run (Story 25.4)"). Ledger row `25-2-a-product-requirement-minted-after-the-rule-date-names-its-source-capability: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `065f73c9b5` (2026-09-16, "doctor: promote
+25.1+25.2+25.3 to done (landed in #1385)"); also `52ebe88a18` (2026-09-10, "feat(atlas): a live Artifactory transport
+for Story 25.2's attended run (Story 25.4)"). Ledger row
+`25-2-a-product-requirement-minted-after-the-rule-date-names-its-source-capability: done`. **Verification:** the
+station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready` → `done` (ledger row `25-2-a-product-requirement-minted-after-the-rule-date-names-its-source-capability: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 25.2)
+## Criteria (Story 25.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5
-(`SPEC.md` success: "every FR minted after the rule date carries its source CAP; `fr-without-cap`
+(the initiative ticket success: "every FR minted after the rule date carries its source CAP; `fr-without-cap`
 holds it"; CHAIN-STANDARD § 2 "an FR cites its source CAP (`FR-n ← CAP-m`)")
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` or a new
 `sources/prd.py` (new `gather_fr_without_cap`), `sources/__init__.py`, `sources/__main__.py`,

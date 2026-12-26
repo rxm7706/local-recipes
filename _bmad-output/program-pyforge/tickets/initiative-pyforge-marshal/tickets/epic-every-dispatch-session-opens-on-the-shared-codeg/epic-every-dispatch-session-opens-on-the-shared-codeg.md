@@ -24,7 +24,7 @@ Epic 28 and Epic 55 are `done` (a done key never moves). **HARD boundaries:**
 - The primary checkout is read, never written (Story 64.1). `marshal context bootstrap` builds its base index, not
   dispatch.
 - `.codegraph/` stays gitignored, and no index is committed.
-- No harness or skill change: `bmad-build-auto`'s step 01 already reads a worktree index (Story 28.33).
+- No harness or skill change: `bmad-agent-dev`'s step 01 already reads a worktree index (Story 28.33).
 
 The story is a `fix`: the layer and its policy switch shipped; this realizes what the policy already declares.
 
@@ -47,4 +47,3 @@ Minted 2026-09-29 from the station Dream's entry of the same name and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 77` (ledger key `epic-77`: done).

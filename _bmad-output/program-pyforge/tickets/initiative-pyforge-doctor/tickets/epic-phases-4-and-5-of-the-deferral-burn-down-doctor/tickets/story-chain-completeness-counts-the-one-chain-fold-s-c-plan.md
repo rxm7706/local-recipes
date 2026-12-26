@@ -9,11 +9,9 @@ followup_review_recommended: false
 review_loop_iteration: 1
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/retros/retro-pyforge-doctor-2026-10-04.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py
-  - src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md
 deferred: []
 declared_low_risk: false
@@ -34,7 +32,7 @@ warden. Warden's finding names DOCTOR-CAP-2 and DOCTOR-CAP-5..22.
 - **Where it came from.** It was introduced in `26a298ed12` (`wip: 41.3 (auto-checkpoint)`) and landed with
   `bc562fc6b8` (`Merge pyforge-doctor/41-3 into main`). It fixed DW-CHAIN-COMPLETENESS-4: a `## Changelog`
   section could open a false citation window. Before it, each file's prose ran from its first `## ` heading.
-- **What it dropped.** Each station's `epics.md` opens with `## Fold provenance (2026-09-17)` (mason's spells it
+- **What it dropped.** Each station's `tickets.toml` opens with `## Fold provenance (2026-09-17)` (mason's spells it
   `## Fold provenance — 2026-09-17`). That section cites `spec-pyforge-<station> DOCTOR-CAP-1..N` and calls itself "the
   INV-A citation window". The one-chain pilot made that the remedy for a `ready` station Spec, whose reminted CAPs
   INV-A demands (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md`, 2026-09-16 pilot lesson 11; there,
@@ -72,10 +70,10 @@ Type / Effort / Deps: fix / S / —.
 ## Acceptance Criteria
 
 - Given the live tree When `board.gather_chain_completeness(repo_root)` runs Then no `spec-not-decomposed` finding
-  names `spec-pyforge-warden`, while warden's DOCTOR-CAP-23..DOCTOR-CAP-26 still read `ready` in its `SPEC.md`. None names
+  names `spec-pyforge-warden`, while warden's DOCTOR-CAP-23..DOCTOR-CAP-26 still read `ready` in its initiative ticket. None names
   `spec-pyforge-atlas`, `spec-pyforge-doctor`, `spec-pyforge-marshal`, `spec-pyforge-scribe` or
   `spec-pyforge-steward` either. A live-tree test in `tests/unit/test_sources_board.py` asserts it.
-- Given a project whose Spec declares DOCTOR-CAP-1..3 and whose `epics.md` `## Fold provenance (2026-09-17)` section cites
+- Given a project whose Spec declares DOCTOR-CAP-1..3 and whose `tickets.toml` `## Fold provenance (2026-09-17)` section cites
   that Spec's DOCTOR-CAP-1..2, and no epic, story or capabilities section cites DOCTOR-CAP-3 When INV-A runs Then one
   `spec-not-decomposed` FAIL names DOCTOR-CAP-3 alone. A truly undecomposed open CAP still fails.
 - Given the same Spec with a fold-provenance section citing DOCTOR-CAP-1..3 When INV-A runs Then there is no
@@ -98,7 +96,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Never exempt a CAP by its shipped, verified or retired status; the live tree shows the status plays no part.
 - Never add a Spec to `DEFERRED_SPECS` to clear a finding.
-- Never edit any station's `epics.md`, PRD or `SPEC.md` to make a finding pass.
+- Never edit any station's `tickets.toml`, PRD or the initiative ticket to make a finding pass.
 - Never widen the allowlist to PRD requirement sections, a `## Changelog`, or "any `## ` heading". That is an open
   question for a ruling (retro § Open questions), not this fix.
 - Never weaken or delete an existing INV-A test.
@@ -139,7 +137,7 @@ Type / Effort / Deps: fix / S / —.
 
 Status: done
 
-**Summary:** Extended `_DECOMP_SECTION_OPEN_RE` so `## Fold provenance` sections (parentheses or em-dash suffix) count as INV-A decomposition prose again, restoring fold-provenance citations in station `epics.md` files.
+**Summary:** Extended `_DECOMP_SECTION_OPEN_RE` so `## Fold provenance` sections (parentheses or em-dash suffix) count as INV-A decomposition prose again, restoring fold-provenance citations in station `tickets.toml` files.
 
 **Measured counts:** `spec-not-decomposed` on the six station Specs (`spec-pyforge-atlas`, `spec-pyforge-doctor`, `spec-pyforge-marshal`, `spec-pyforge-scribe`, `spec-pyforge-steward`, `spec-pyforge-warden`) — before fix: 6; after fix: 0.
 
@@ -164,7 +162,7 @@ Status: done
 
 **Residual risk:** None identified; mutation AC is satisfied by tests pinning the new regex alternative.
 
-## Criteria from v6 epics.md (Story 41.6)
+## Criteria (Story 41.6)
 
 As an operator or CI lane reading chain-completeness,
 I want INV-A to read a station's `## Fold provenance` section as decomposition, as it did before Story 41.3,
@@ -172,8 +170,7 @@ So that the station Specs whose reminted CAPs are cited there stop reading `spec
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-15 (Stories 6.6, 12.3), DOCTOR-CAP-57 •
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` (`_DECOMP_SECTION_OPEN_RE`); `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py`
-**Spec:** `planning-artifacts/specs/spec-41-6-chain-completeness-counts-the-fold-provenance-window-again.md`
-**Given** a station's `epics.md` whose `## Fold provenance` section cites `spec-pyforge-<station> DOCTOR-CAP-1..N`, the window the one-chain pilot sanctioned, and the 41.3 allowlist (`sources/board.py` `_DECOMP_SECTION_OPEN_RE`, from `26a298ed12`) that leaves it out
+**Given** a station's `tickets.toml` whose `## Fold provenance` section cites `spec-pyforge-<station> DOCTOR-CAP-1..N`, the window the one-chain pilot sanctioned, and the 41.3 allowlist (`sources/board.py` `_DECOMP_SECTION_OPEN_RE`, from `26a298ed12`) that leaves it out
 **When** `chain-completeness` runs INV-A
 **Then** those CAPs count as decomposed, and the live tree reports no `spec-not-decomposed` for `spec-pyforge-warden` while its DOCTOR-CAP-23..DOCTOR-CAP-26 stay `ready`, nor for the atlas, doctor, marshal, scribe and steward Specs the same allowlist reds today
 **And** a `## Changelog` section naming the slug near a CAP still credits nothing; an open CAP that no epic, story or fold window cites still fails; removing the rule fails its test (mutation)

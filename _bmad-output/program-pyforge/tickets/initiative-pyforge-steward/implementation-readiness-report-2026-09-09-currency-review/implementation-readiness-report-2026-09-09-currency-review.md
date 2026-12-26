@@ -19,10 +19,9 @@ the realization gate as Epic 49 — sixteen stories, ledger keys minted by `spri
 
 | Concern | Where | Why it does not block |
 |---|---|---|
-| ~~49.8 minted `backlog` while its own `Deps:` line says ledger `blocked` until marshal Epic 33's Track story exists~~ | `epics.md` 49.8; ledger | **Fixed at this gate** via `sprint_plan.py generate --set …=blocked` (the sanctioned path; no sync). 15 `blocked` rows now: 14 Epic 44 + 49.8. |
+| ~~49.8 minted `backlog` while its own `Deps:` line says ledger `blocked` until marshal Epic 33's Track story exists~~ | `tickets.toml` 49.8; ledger | **Fixed at this gate** via `sprint_plan.py generate --set …=blocked` (the sanctioned path; no sync). 15 `blocked` rows now: 14 Epic 44 + 49.8. |
 | `AGENTS.md:49` still mandates `sprint-ledger-sync --repair-feed` before any ledger write — the instruction the Dream and Spec now forbid | `AGENTS.md` managed block | Assigned to 48.1 via `bmad-project-context` refresh; the Dream's Order line and the Spec's Constraints already carry the correct rule. Until 48.1 lands, **no sync of any form on this project** |
-| The Tier-3 feed lags the tracked twin by all 20 new keys | `implementation-artifacts/sprint-status.yaml` | By design: a bare sync today silently drops twin-only keys and un-blocks Epic 44 (main() acts on `missing` only under `--repair-feed`; only 47.5's `done`/`blocked` divergence makes `lost` non-empty). 48.1 restores the feed as its last task |
-| `open_questions` now carries two entries on a `ready` Spec | `SPEC.md` frontmatter | Both are answered in-text by the operator on 2026-09-09; `realization-gate-home` is a re-homing trigger (Epic 49 moves to `hub:` by memlog when `spec-intelligence-hub` reaches `ready`), not an unmade decision. `chain-currency` coherence is green |
+| `open_questions` now carries two entries on a `ready` Spec | the initiative ticket frontmatter | Both are answered in-text by the operator on 2026-09-09; `realization-gate-home` is a re-homing trigger (Epic 49 moves to `hub:` by memlog when `spec-intelligence-hub` reaches `ready`), not an unmade decision. `chain-currency` coherence is green |
 | 48.6, 49.4, 49.7 are decision stories ("implement, or rewrite the criterion / delete the pillar") | their story text | Each records that the decision is the deliverable, with a dated ruling either way; no developer invents it — the operator makes it inside the story |
 | 49.2 adds a doctor source and a `detectors` membership | `pyforge-doctor` sources, `pixi.toml` | Doctor's advisory doctrine (never a second PR verdict; exit-code domain unchanged) is recorded in `AGENTS.md` and the doctor SKILL; `report-schema.json` changes are additive |
 | 48.2 (HPA/PDB) and 49.5 (eviction test) both touch chart autoscaling | `values.yaml`, `hpa.yaml` | 49.5's text says "HPA if 48.2 has not landed it"; dispatch 48.2 before 49.5 or accept the conditional |
@@ -42,7 +41,7 @@ the realization gate as Epic 49 — sixteen stories, ledger keys minted by `spri
 | Single-Spec merge (Dream Grounding "parked"; operator: now) | 48.8 |
 | `verified:` line per CAP (Spec Constraints 2026-09-09) | 49.1 |
 | Doctor effect check (advisory) | 49.2 |
-| CAP-4 criterion `SPEC.md` "multi-minute op across a simulated ingress disconnect" | 49.3 |
+| CAP-4 criterion the initiative ticket "multi-minute op across a simulated ingress disconnect" | 49.3 |
 | STEWRD-CAP-7 criterion "two users … provably different row sets" against the real board | 49.4 |
 | STEWRD-CAP-11 criterion "filling the cache to its eviction limit loses no queued task" | 49.5 |
 | STEWRD-CAP-12 criterion "removes portal access on the user's next request" | 49.6 |

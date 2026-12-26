@@ -35,7 +35,7 @@ declared_low_risk: false
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 43.1)
+## Criteria (Story 43.1)
 
 **Type:** fix • **Effort:** XS • **Deps:** S-32.6 (done) • **FR/AD:** spec-fleet-consistency-standard CAP-6 • `DW-AD-CITATION-2026-09-14-2`
 **Surface:** `scripts/ad_citation_check.py`, its test under `tests/scripts/`, `scripts/.ad-citation-baseline.json` and `scripts/.cap-citation-baseline.json` (the `recorded:` stamp only).

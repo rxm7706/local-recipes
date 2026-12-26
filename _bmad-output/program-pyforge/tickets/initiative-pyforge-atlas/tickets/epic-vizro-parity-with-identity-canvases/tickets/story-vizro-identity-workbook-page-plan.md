@@ -6,9 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
+context: []
 warnings: []
 ---
 
@@ -264,7 +262,7 @@ Added the `identity-workbook` Vizro page with two-source BSL join logic (`identi
 - frontmatter `status` `in-progress` → `done` (ledger row `21-4-vizro-identity-workbook-page: done`).
 - Auto Run Result `Status: in-progress` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 21.4)
+## Criteria (Story 21.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **Status:** done • **Optional:** yes
 **Given** enterprise Parquet absent or present **When** page loads **Then** honest shell or full

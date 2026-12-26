@@ -20,11 +20,10 @@ surface:
   - src/shared/packages/pyforge-testing-kit/tests/meta/test_flag_fixture_matches_the_platform_tree.py
   - src/shared/packages/pyforge-testing-kit/tests/meta/test_public_contract.py
   - src/shared/packages/pyforge-testing-kit/README.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-testing-charter/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-unifying-strategy.md
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/
@@ -155,7 +154,6 @@ Ledger key: `118-1-the-testing-kit-s-suite-runs-without-the-host-and-its-public-
 
 Parent: `spec-pyforge-testing-charter` (spec-pyforge-testing-charter:TEST-CAP-6, spec-pyforge-testing-charter:TEST-CAP-7 and the spec-pyforge-testing-charter:TEST-CAP-3 lane clause; memlog 2026-11-10, rendered by Story 118.2); FR-253 <- spec-pyforge-testing-charter:TEST-CAP-6 and FR-254 <- spec-pyforge-testing-charter:TEST-CAP-7, written by Story 114.1 after Story 118.2's render; no AD. Kinship: spec-pyforge-steward:STEWRD-CAP-175 (the mechanism).
 
-- Epic: Epic 118 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 118.1: The testing kit's suite runs without the host, and its public surface is written down`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
@@ -168,9 +166,9 @@ Parent: `spec-pyforge-testing-charter` (spec-pyforge-testing-charter:TEST-CAP-6,
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-118.2, later in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-testing-charter` came first; `SPEC.md` is rendered by Story 118.2.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-118.2, later in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-testing-charter` came first; the initiative ticket is rendered by Story 118.2.
 
-## Criteria from v6 epics.md (Story 118.1)
+## Criteria (Story 118.1)
 
 As a second root rebuilding the testing kit,
 I want the kit's suite to run without the host and the kit's public surface written in one companion,
@@ -179,13 +177,12 @@ So that the kit eight stations import can be rebuilt and judged from the package
 **Type:** feature • **Effort:** M • **Deps:** S-118.2 • **FR/AD:** realizes spec-pyforge-testing-charter:TEST-CAP-6, spec-pyforge-testing-charter:TEST-CAP-7 and the spec-pyforge-testing-charter:TEST-CAP-3 lane clause (FR-253, FR-254, written by Story 114.1); no AD • spec-pyforge-steward:STEWRD-CAP-175 (Kinship: the mechanism)
 **Flag:** none — `flag-exempt: detector-or-gate` (roster `flag_exemptions`): tests and a document; a gated gate reports a silent green
 **Surface:** `pyproject.toml`, `tests/conftest.py`, `tests/unit/test_station_api_contract.py`, `tests/unit/test_flags.py`, `tests/meta/test_testing_kit_lane_wired.py`, `tests/meta/test_flag_fixture_matches_the_platform_tree.py` (new), `tests/meta/test_public_contract.py` (new), `README.md`, each under `src/shared/packages/pyforge-testing-kit/`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md` (new)
-**Spec:** `planning-artifacts/specs/spec-118-1-the-testing-kit-s-suite-runs-without-the-host-and-its-public-surface-is-written-down.md`
 **Given** at `82a2b18828` the kit's conftest puts django-pyforge on `sys.path` and imports `django_pyforge` at session start, so no kit test collects on a root without the host
 **When** the conftest loses the path insertion and the Django bootstrap, the portal-and-CLI contract test configures Django in a module-scoped fixture and carries `live_tree`, the flag fixture's comparison with the platform tree moves to a new `live_tree` meta module, and `contract.md` is written with one heading per kit module, fixtures and markers, run-dependencies, estate-bound members and the Python floor
 **Then** the package half passes with no host on the path and from a copy of the package alone with no skip naming an outside path, the live half passes with django-pyforge on the path, the halves add up to the whole suite, and only `live_tree` modules name `django`
 **And** the contract test passes and its module headings equal the kit's modules, the README names every module, the lane-wired test accepts the whole-suite job or the two halves and reds a dropped half, and `pyforge-testing-kit-test` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-253` (FR-253), `MARSHL-REQ-254` (FR-254), `TEST-CAP-3`, `TEST-CAP-6` and `TEST-CAP-7`. Restored: `MARSHL-REQ-253` from `archive-v6/epics.md` line 11913 (Story 118.1's `**FR/AD:**` line: `FR-253`); `MARSHL-REQ-254` from `archive-v6/epics.md` line 11913 (Story 118.1's `**FR/AD:**` line: `FR-254`); `TEST-CAP-3` from `archive-v6/epics.md` line 11913 (Story 118.1's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-3`); `TEST-CAP-6` from `archive-v6/epics.md` line 11913 (Story 118.1's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-6`); `TEST-CAP-7` from `archive-v6/epics.md` line 11913 (Story 118.1's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-7`).
+The entry covers `MARSHL-REQ-253` (FR-253), `MARSHL-REQ-254` (FR-254), `TEST-CAP-3`, `TEST-CAP-6` and `TEST-CAP-7`.

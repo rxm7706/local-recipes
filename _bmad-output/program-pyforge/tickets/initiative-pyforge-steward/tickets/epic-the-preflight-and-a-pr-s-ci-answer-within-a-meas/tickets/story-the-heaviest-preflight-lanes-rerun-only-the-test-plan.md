@@ -14,7 +14,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py", "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/", "pixi.toml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-every-pytest-preflight-lane-is-measured-for-test-plan.md
 warnings: []
@@ -86,7 +85,7 @@ unblock
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.51)
+## Criteria (Story 117.51)
 
 As the operator who pushes a story's follow-up commits,
 I want the lanes a follow-up commit runs to rerun only the tests whose recorded reads the change since meets,
@@ -95,13 +94,12 @@ So that a follow-up commit's full preflight saves at least half of its lane work
 **Type:** feature • **Effort:** L • **Deps:** 117.49, 117.50 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (amended at this Story's unblock, and only on 117.50's go); no AD moves
 **Flag:** exempt, `detector-or-gate` (as Story 117.49). Opt-out: `PYFORGE_PREFLIGHT_REUSE=0` reruns every test
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/` (the recorder's home), `pixi.toml` (the measured lanes' tasks); the rest is named at unblock from 117.50's report
-**Spec:** `planning-artifacts/specs/spec-117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach.md`
 **Given** Story 117.50's verdict is go: test-level reuse in the lanes it measures is projected to save at least half of the follow-up lane work
 **When** a green full run records what each test of those lanes read, and a later full run on a commit that descends from it, on the same local day against the same `origin/main` commit with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the tests that started a subprocess, and the new and changed tests
 **Then** the follow-up run's lane work falls by at least the share 117.50 projected, less a tolerance its story spec states, measured on the same pairs
 **And** a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, and `PYFORGE_PREFLIGHT_REUSE=0` rerun every test, as does a test whose reads reach past the tree; CI still runs every test; and no lane, workflow, trigger or path filter moves
 **Status:** blocked (on Story 117.50's verdict; operator ruling of 2026-12-04, "50%")
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8652, the archived Story 117.51's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (amended at this Story's unblock, and only on 117.50's go); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

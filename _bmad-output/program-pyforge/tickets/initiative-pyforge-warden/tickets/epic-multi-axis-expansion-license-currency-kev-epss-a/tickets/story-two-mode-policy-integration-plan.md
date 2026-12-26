@@ -156,7 +156,7 @@ The freshness precondition is 6.4's KEV pattern verbatim: `kev_stale_finding(una
 
 All 2 patch fixes applied; full suite re-verified green (1649 passed, net +2 regression tests) after patching.
 
-### 2026-07-24 — Follow-up review pass (bmad-dev-auto, fresh Blind Hunter + Edge Case Hunter)
+### 2026-07-24 — Follow-up review pass (bmad-agent-dev, fresh Blind Hunter + Edge Case Hunter)
 
 - intent_gap: 0
 - bad_spec: 0
@@ -180,7 +180,7 @@ All 9 patch fixes applied; full suite re-verified green (1654 passed, net +5 tes
 
 ## Auto Run Result
 
-**Run:** 2026-07-24, bmad-dev-auto follow-up review pass (spec supplied at `status: done` → fresh step-04 review; no implementation phase). Baseline `c3c0e817f6` → final `627624fca12bc60ea1e60b26f6d7c153e36fbf7a`.
+**Run:** 2026-07-24, bmad-agent-dev follow-up review pass (spec supplied at `status: done` → fresh step-04 review; no implementation phase). Baseline `c3c0e817f6` → final `627624fca12bc60ea1e60b26f6d7c153e36fbf7a`.
 
 **Summary:** Two fresh adversarial reviewers (Blind Hunter, Edge Case Hunter) re-reviewed the full 6.5 diff (13 files, +1233/−163). They confirmed the shipped escalation logic correct and surfaced 12 deduplicated findings — triaged 9 patch / 2 defer / 1 reject, 0 intent_gap, 0 bad_spec. All 9 patches applied and committed.
 
@@ -200,7 +200,7 @@ All 9 patch fixes applied; full suite re-verified green (1654 passed, net +5 tes
 
 **Residual risks:** the two deferred items above; the `--warn-only`+`--warn-as-error` → exit 1 composition remains the pinned product decision (now regression-guarded); the bundled LTS registry re-stamp concern from the prior pass's defer stands (operational, not code).
 
-## Criteria from v6 epics.md (Story 6.5)
+## Criteria (Story 6.5)
 
 As the **owner of the never-false-green invariant**,
 I want unconfigured-axis verdicts visible without blocking AND configured axes gating in the same release,
@@ -212,8 +212,8 @@ So that `gating: false` is honesty, not invisibility, and a configured policy ac
 
 **Given** an axis whose policy flags are configured (FR-33/FR-35 — v1, D12), **When** `gating` flips true for that axis, **Then** the same outcomes escalate (`denied`/`eol` → `policy-violation`, `unknown` → `indeterminate`) **with no producer changes** — the escalation is a policy-table change only, proven by running the identical fixture set in both modes and diffing only the rungs/exit.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-33` (FR-33), `WARDEN-REQ-35` (FR-35) and `WARDEN-REQ-37` (FR-37). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-33` (FR-33), `WARDEN-REQ-35` (FR-35) and `WARDEN-REQ-37` (FR-37).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-11`. Restored: `WARDEN-CAP-11` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-35`, whose line's arrow names `WARDEN-CAP-11`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-11`.

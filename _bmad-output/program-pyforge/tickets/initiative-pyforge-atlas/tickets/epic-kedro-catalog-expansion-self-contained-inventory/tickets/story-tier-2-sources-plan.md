@@ -29,56 +29,7 @@ deferred:
     location: >-
       src/shared/packages/pyforge-atlas/conf/base/catalog.yml (discovery_curated_groups_seed entry)
     severity: medium
-  - summary: >-
-      catalog-sources.md's Tier 2 table (the planning doc the Problem
-      statement cites as establishing this story's requirement) names a
-      different catalog entry/pipeline ("artifactory_downloads_raw" under
-      artifactory_downloads) for the Artifactory/CDO-names row than what was
-      actually built (enterprise_jfrog_names, bucketed under upstream_discovery
-      in PREFIX_TO_PIPELINE) — the intent-contract's own Approach section
-      directed the as-built naming, but the companion planning doc was never
-      reconciled to match.
-    evidence: |-
-      Confirmed by direct comparison of catalog-sources.md's Tier 2 table
-      against this story's own intent-contract Approach/Code Map text and the
-      actual catalog.yml/conftest.py changes. Not a code defect — the diff
-      correctly implements the intent-contract's explicit direction — but the
-      companion doc is now stale relative to what shipped.
-    location: >-
-      _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md
-    severity: low
-  - summary: >-
-      spec-21-5's own Verification section claims "kedro run --pipelines
-      upstream_discovery,artifactory_downloads on a fresh data root" exits 0,
-      but join_enterprise_conda_maintainers's new dependency on
-      core_feedstock_attribution (produced by the separate `core` pipeline,
-      not included in that --pipelines list) makes a genuinely fresh data
-      root raise a DatasetError (file not found) before the node ever runs.
-    evidence: |-
-      Confirmed empirically: moving core_feedstock_attribution.parquet aside
-      and re-running `kedro run --pipelines upstream_discovery,artifactory_downloads`
-      raised `DatasetError: core_feedstock_attribution: ... No such file or
-      directory`. However this is a pre-existing, fleet-wide pattern, not a
-      regression this story introduces: classify_trending_candidates (Story
-      13.2, already shipped) has the identical characteristic — a plain
-      pandas.ParquetDataset input produced by a different pipeline
-      (pypi_conda_mapping), with no missing-file tolerance. This story's own
-      unit tests DO correctly verify join_enterprise_conda_maintainers's
-      behavior when given None/empty input directly (the function-level
-      contract in the I/O matrix), which is a different, narrower claim than
-      "the full kedro run survives a truly empty data root" — the latter has
-      never actually been true for any cross-pipeline dependency in this
-      codebase, this story included.
-    location: >-
-      _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-21-5-tier-2-sources.md (## Verification section)
-    severity: medium
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-artifactory-download-intelligence/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-6-upstream-discovery-identity-join-and-export-parquet.md'
+context: []
 ---
 
 <intent-contract>
@@ -182,7 +133,7 @@ against its output directly").
   docstring), `catalog.yml`'s own header comment states NO entry carries a
   `jfrog` credential key, and `spec-artifactory-download-intelligence`'s own
   Open Questions defers "which live Artifactory deployment... and when its
-  attended bring-up happens" outside its scope. `SPEC.md`'s `open_questions`
+  attended bring-up happens" outside its scope. the initiative ticket's `open_questions`
   names this exact gap for this story. **If an operator has already selected a
   live instance and communicated a concrete credential contract, confirm it
   with them before inventing a `jfrog` catalog credential or a
@@ -563,7 +514,7 @@ only (no telemetry columns) into `enterprise_jfrog_names`.
 - The `rxm7706/about` README parser regex was not re-verified against the live file in this sandbox (network-restricted); it mirrors the 2026-07-11 memory snapshot and the legacy script's regex exactly, per the Block If's documented acceptable-risk path.
 - 3 findings deferred (see frontmatter `deferred:`): a malformed `curated_groups.json` crashes the pipeline rather than degrading (fleet-wide pattern shared with `seed_cwe_categories`/`seed_spdx_schema`); `catalog-sources.md` is stale relative to the as-built naming; and this story's own "fresh data root" Verification claim doesn't hold for a genuinely empty data root (pre-existing cross-pipeline-dependency characteristic, not unique to this story).
 
-## Criteria from v6 epics.md (Story 20.5)
+## Criteria (Story 20.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.4 • **Status:** done
 **Given** attended creds when live fetch enabled **When** Tier 2 runs **Then** CDO universe

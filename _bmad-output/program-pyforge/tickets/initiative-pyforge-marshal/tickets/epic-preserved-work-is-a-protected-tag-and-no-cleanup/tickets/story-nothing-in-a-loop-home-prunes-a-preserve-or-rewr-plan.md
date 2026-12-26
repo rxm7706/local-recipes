@@ -87,7 +87,7 @@ Verification: `pyforge-marshal-test` 12033 passed; `pyforge-deps-test` 130 passe
 
 - No review has run yet.
 
-## Criteria from v6 epics.md (Story 87.13)
+## Criteria (Story 87.13)
 
 As the operator whose engine prunes `attempt-preserve/*` beyond 20 at every run start, and whose hourly poll rebases every loop branch,
 I want marshal to render `preserve_keep = 0` and the fleet poll to fast-forward only,
@@ -95,7 +95,6 @@ So that no scratch preserve is pruned before promotion and no station branch is 
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** AD-46, AD-78, AD-81 • **Flag:** none (operator ruling 2026-10-04: `preserve_keep = 0` ships unflagged)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` and its AD-78 pin tests; `scripts/fleet-poll-hourly.sh` and a `tests/scripts/` test
-**Spec:** `planning-artifacts/specs/spec-87-13-nothing-in-a-loop-home-prunes-a-preserve-or-rewrites-a-station-branch.md`
 **Given** a rendered loop-home policy
 **When** `bmad-loop validate` reads it
 **Then** `[scm] preserve_keep = 0` with zero warnings, and a pin test against the installed package fails if `0` stops meaning "never prune"

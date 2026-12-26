@@ -1,16 +1,16 @@
-# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "Complete the DuckDB consolidation + prove the cold-start claim"
-description = "all legacy-`cf_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked"
+description = "all legacy-`conda_forge_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked"
 verify = "no SQLite read or write path remains anywhere in the migrated surface (grep-gated: no `sqlite3` import outside the retired legacy tree)"
 covers = ["ATLAS-REQ-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim"
+ledger_key = "7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-11", "ATLAS-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-2-implement-the-data-validation-hook-and-inline-pandera-contracts"
+ledger_key = "7-2-implement-the-data-validation-hook-and-inline-pandera-contracts"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-REQ-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-3-implement-vector-similarity-search-rag-via-duckdb-vss"
+ledger_key = "7-3-implement-vector-similarity-search-rag-via-duckdb-vss"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["ATLAS-REQ-11", "ATLAS-REQ-14", "ATLAS-REQ-16", "ATLAS-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-4-dependency-hygiene-node-unified-ci-policy-gate"
+ledger_key = "7-4-dependency-hygiene-node-unified-ci-policy-gate"

@@ -22,10 +22,9 @@ surface:
   - 'src/shared/packages/pyforge-atlas/tests/unit/datasets/test_vcs_sources.py'
   - 'src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py'
   - 'src/shared/packages/pyforge-atlas/tests/unit/datasets/test_basilisk.py'
-  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
@@ -68,7 +67,7 @@ Ledger key: `52-1-the-sbom-intake-keeps-every-dependency-and-an-empty-intake-doe
 - Never change `parse_pixi_toml`, the requirements, pip-list and conda-list readers, the SBOM passthroughs, or a registry other than LuaRocks.
 - Never make a match report with no `components` key a failure (FR-16: not-applicable).
 - Never let a `ValueError` raised after the filters have passed exit 1.
-- Never hand-edit `SPEC.md`; the `contract.md` row is the one Spec-folder line this story moves.
+- Never hand-edit the initiative ticket; the `contract.md` row is the one Spec-folder line this story moves.
 
 ## Acceptance Criteria
 
@@ -152,7 +151,7 @@ Each command selects its test by name, so a test that was never written exits 5,
 - 2026-11-25: the story is implemented and in review: all six defects of `DW-atlas-review-2026-11-24-1` fixed, none closed as not a defect, and the review's three findings closed under the lead's rulings.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 52.1)
+## Criteria (Story 52.1)
 
 As the operator who reads atlas's compliance gate, its candidate CLI and its public data build,
 I want the six defects the review of 2026-11-24 named in atlas reproduced and then fixed,
@@ -161,7 +160,6 @@ So that a manifest's whole dependency list reaches the gate, an empty intake can
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-13, ATLAS-CAP-55, ATLAS-CAP-65, ATLAS-CAP-66, ATLAS-CAP-73 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: every dependency of a manifest reaches the inventory, the gate's exit follows the frozen domain, the latest version is the newest release, and a truncated walk is partial)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/sbom_intake.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/universal_sbom/gate.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/trending_candidates/__main__.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/trending_candidates/query.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py`, `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_sbom_intake.py`, `src/shared/packages/pyforge-atlas/tests/unit/policy_gate/test_policy_gate.py`, `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_vcs_sources.py`, `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py`, `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_basilisk.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md`
-**Spec:** `planning-artifacts/specs/spec-52-1-the-sbom-intake-keeps-every-dependency-and-an-empty-intake-does-not-pass-the-gate.md`
 **Given** `DW-atlas-review-2026-11-24-1` names six defects: `parse_pyproject_toml` ends the array at any line that holds `]`; `assemble_and_gate` reads a match of zero components as clean; `parse_environment_yml` reads `channel::name` as the channel and keeps the pip block after a dedent; `_luarocks_extract` ranks `scm-1` above numeric versions; `trending-candidates` returns 1 on a crash; and a Basilisk walk that meets a short page below the reported total ends complete
 **When** each is first written as a test that fails on the tree as it is, and then fixed: the pyproject reader parses with `tomllib` after dropping a leading byte-order mark, zero components is indeterminate, a channel prefix is stripped and the pip block ends on dedent, a numeric version outranks `scm`, the filters of `trending-candidates` are validated apart from the query so only a bad filter value exits 1 and any other failure exits 2, and `contract.md`'s row says so, and a page that leaves fewer items served than the reported total ends the walk partial, judged on the items the server served and never on the rows the parser kept
 **Then** a dependency with extras no longer hides the ones after it and a `pyproject.toml` saved with a byte-order mark reads the same as one without, a match of zero components exits 1 as indeterminate and halts the run while a report with no components stays not-applicable, `conda-forge::numpy` is the conda package `numpy` and a conda dependency after the pip block is conda, the LuaRocks latest of `scm-1` and `1.10-1` is `1.10-1`, a crash of `trending-candidates` exits 2 with one stderr line, a `ValueError` that is not a bad filter value included, while a bad filter value keeps 1, and a truncated Basilisk walk keeps the last-good store while a walk served every item is written even when the parser drops some of them

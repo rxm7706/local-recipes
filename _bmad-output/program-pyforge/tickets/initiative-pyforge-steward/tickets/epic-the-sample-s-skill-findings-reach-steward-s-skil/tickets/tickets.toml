@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 150.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona"
+ledger_key = "150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona"

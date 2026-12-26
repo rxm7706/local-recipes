@@ -15,7 +15,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py
 warnings: []
@@ -88,7 +87,6 @@ Ledger key: `116-3-the-four-largest-landing-and-challenge-test-modules-keep-thei
 
 Parent: `spec-pyforge-marshal:MARSHL-CAP-305` (memlog 2026-11-10; rendered by Story 114.1). FR-247 (written by Story 114.1).
 
-- Epic: Epic 116 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 116.3: The four largest landing and challenge test modules keep their package-local tests in the package half`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -188,9 +186,9 @@ derivation above is the `[marshal]` case's assertion, run by hand; AC2 is judged
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
-## Criteria from v6 epics.md (Story 116.3)
+## Criteria (Story 116.3)
 
 As steward's trigger map and a second root,
 I want the four largest landing and challenge test modules split, not marked whole,
@@ -199,13 +197,12 @@ So that about 420 package-local tests stay in the package half for the few that 
 **Type:** chore • **Effort:** L • **Deps:** S-116.2 • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-305 (FR-247, written by Story 114.1); no AD moves
 **Flag:** none (`type: chore`: tests only, no runtime behaviour)
 **Surface:** `src/shared/packages/pyforge-marshal/tests/**/*.py`
-**Spec:** `planning-artifacts/specs/spec-116-3-the-four-largest-landing-and-challenge-test-modules-keep-their-package-local-tests-in-the-package-half.md`
 **Given** `test_dispatch_landing.py` (137 tests), `test_dispatch_land_heal.py` (132), `test_factory_challenge.py` (79) and `test_dispatch_verify_fix.py` (72) each hold a few tests that read the tracked tree
 **When** each moves its reading tests to a `*_live_tree.py` sibling and rewrites a fixture literal that only names a fixture as a path join or a made-up name
 **Then** none of the four is marked `live_tree`, each sibling is, and steward's `package_half_reads_nothing` passes with the `[marshal]` case
 **And** the partition and the 90% floor hold, no test is lost, and both halves pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-247` (FR-247). Restored: `MARSHL-REQ-247` from `archive-v6/epics.md` line 11700 (Story 116.3's `**FR/AD:**` line: `FR-247`).
+The entry covers `MARSHL-REQ-247` (FR-247).

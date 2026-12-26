@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 69.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-67", "HERALD-REQ-60"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs"
+ledger_key = "69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["HERALD-CAP-67", "HERALD-REQ-60"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "69-2-each-published-infographic-has-a-history-page-on-the-site"
+ledger_key = "69-2-each-published-infographic-has-a-history-page-on-the-site"

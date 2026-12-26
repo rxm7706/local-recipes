@@ -32,7 +32,7 @@ deferred: []
 - `select_scanner_plugins` returns defaults plus only *enabled* optionals. Missing/not-enabled optional → omitted, not an error (Story 9.3 owns the fail-if-absence-is-failure test).
 - Scan/aggregate plugins contribute findings or engine factories. Only `publish_pr_gate_verdict` (owner `warden`) publishes the PR-gate verdict. `verdict.py` stays sole lattice + `exit_code_for`.
 - In-tree `scanner_plugin_registry()` — do not `load_entry_points()` the whole shared group in `_run_scan` (other stations' plugins would load).
-- Write this spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-warden`. Never `scripts/bmad-switch` or `bmad-loop`.
+- Write this spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-warden`.
 
 **Block If:** Story 9.1 `PR_GATE_SCAN` / `PR_GATE_AGGREGATE` / `PR_GATE_VERDICT` missing, or a change would add `pluggy` / `pyforge.warden.hooks`.
 
@@ -148,7 +148,7 @@ Verification: focused scanner/hooks/meta tests 34 passed; core plugin-registrati
 
 Residual: optional findings merge after policy/waivers (report extras, not lattice rungs). Named entry-point classes vs live `engine_factories()` wrappers can still drift. Third-party scanners still register in-process, not via `load_entry_points` on the scan path.
 
-## Criteria from v6 epics.md (Story 9.2)
+## Criteria (Story 9.2)
 
 As an operator,
 I want today's engines and commercial scanners as plugins,

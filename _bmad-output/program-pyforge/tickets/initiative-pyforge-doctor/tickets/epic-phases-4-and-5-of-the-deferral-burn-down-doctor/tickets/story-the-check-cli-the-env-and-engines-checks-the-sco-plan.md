@@ -9,7 +9,6 @@ baseline_revision: 30a18afa3a
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -44,7 +43,7 @@ Type / Effort / Deps: fix / L / —.
 
 **Always:** Keep `bmad_method.gather`'s "ok or warn, never fail" contract and its fail-open network budget. A `pixi.toml` change regenerates `environment.yaml` in the same change. A change under `.claude/skills/conda-forge-expert/` invokes the conda-forge-expert skill first and lands as one `retro(cfe):` commit with a CHANGELOG entry and semver bump. Re-verify each row at HEAD before fixing it: a row whose defect a later landing already removed closes citing the `path:line` of that fix and the test that pins it (adding the test when none exists), never on prose alone. Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. A governed file moves only with its owning Spec's memlog naming it, then a scoped stamp for exactly that Spec (AGENTS.md pre-PR item 5); `spec-pyforge-core` co-governs every station's `src/`.
 
-**Never:** Never raise the speed budget without a recorded measurement, and never let a repo-scope run reach the network. Never close a row without a landed fix, a `resolution:` naming this story and a `verified:` line citing what was read. Never edit `SPEC.md` by hand or stamp a bare `--write-baseline`. Never weaken or delete a test to make a row pass. Never turn a warn-only finding into a gate.
+**Never:** Never raise the speed budget without a recorded measurement, and never let a repo-scope run reach the network. Never close a row without a landed fix, a `resolution:` naming this story and a `verified:` line citing what was read. Never edit the initiative ticket by hand or stamp a bare `--write-baseline`. Never weaken or delete a test to make a row pass. Never turn a warn-only finding into a gate.
 
 </intent-contract>
 
@@ -64,7 +63,6 @@ Type / Effort / Deps: fix / L / —.
 - `DW-FU-10-1-3` (low) — The declared-floor Finding's evidence names the `pixi.toml` table that produced the winning floor.
 - `DW-FU-10-1-4` (low) — `_declared_floors` keeps every valid floor and reports an unparseable constraint as its own WARN instead of discarding the floors already found.
 - `DW-FU-10-1-6` (low) — The floor is extracted from a compound range (`>=6.11.0,<7`) and tolerates whitespace after the operator (parsed as a specifier set, not `_FLOOR_RE`'s exact shape).
-- `DW-FU-10-1-7` (low) — `bmad_method.gather` compares `_bmad/_config/manifest.yaml`'s `installation.version` with each module's `version` and WARNs when they diverge.
 - `DW-FU-10-2` (low) — The declared-floor (DOCTOR-CAP-13) and upstream (DOCTOR-CAP-14) Findings grade independently, so a DOCTOR-CAP-14 WARN fed to `score.grade` is never diluted to B by DOCTOR-CAP-13's OK.
 - `DW-FU-10-3` (low) — A test pins `bmad_method.gather`'s "ok or warn, never fail" contract, and `scripts/fleet_scan.py`'s `bmad_core_drift_findings()` degrades a non-zero exit to one watch line without relying on `check=True` (the file is governed by `spec-pyforge-marshal`: reconcile its memlog).
 - `DW-FU-10-3-2` (low) — `REGISTRY`'s `BMAD_METHOD_VERSION_DRIFT` entry declares its network read, and `--scope repo` honours it, so a repo-scope run stays offline.
@@ -134,7 +132,7 @@ Status: done
 
 **Follow-up review recommendation:** false (no high patches; one medium patch only after review).
 
-## Criteria from v6 epics.md (Story 41.4)
+## Criteria (Story 41.4)
 
 As an operator or Marshal running `doctor check`, `doctor monitor` or the bmad-method drift checks,
 I want every Finding a named check produces, every degradation it meets, and every version constraint shape the repo uses to reach the report, and the score to grade what could not be evaluated as `incomplete`,

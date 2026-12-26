@@ -10,10 +10,6 @@ verified: 2026-12-19
 
 # MASTER PROMPT V3.0 — Consolidated Inventory Replay (Reusable)
 
-:::note
-Story numbers on this page (21.x, 23.x) are the ones the quartet scripts print. Atlas's `epics.md` (now archived at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md`) was re-keyed on 2026-09-17 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/rekey-2026-09-17.md`): Epics 12 to 25 moved down one, so Story 21.7 is now 20.7, Story 23.4 is 22.4, and Stories 23.8 and 23.9 are 22.8 and 22.9. Story 27.1 is unchanged.
-:::
-
 **Canonical runner script:** [`scripts/conda-forge-packaging-inventory-operations_metrics.py`](https://github.com/rxm7706/local-recipes/blob/main/scripts/conda-forge-packaging-inventory-operations_metrics.py)  
 **Prompt:** [`docs/reference/conda-forge-packaging-inventory-operations_prompt.md`](conda-forge-packaging-inventory-operations_prompt.md)  
 **Curated groups config:** [`conf/conda-forge-packaging-inventory-operations_curated_groups.json`](https://github.com/rxm7706/local-recipes/blob/main/conf/conda-forge-packaging-inventory-operations_curated_groups.json)
@@ -36,10 +32,8 @@ Build a single, consolidated, verified package inventory from the Atlas Kedro da
 
 Local Inputs:
 1. Atlas data root (`PYFORGE_ATLAS_DATA_ROOT`) — **required** for all quartet scripts.
-2. OT export (`.tsv`) path (historical; universe now comes from Kedro).
-3. Curated groups config (`conf/conda-forge-packaging-inventory-operations_curated_groups.json`) (historical; Kedro owns ingestion).
 
-Historical: the analysis workbook (`Analysis_Dataset-2026-08-12.xlsx`, never tracked in this repository) and its tab names are retired as inputs (Story 23.9). Passing `--analysis-xlsx`, `--xlsx`, `--tab`, or `--tab-out` exits 2.
+The universe and the curated groups come from Kedro. No workbook is an input: passing `--analysis-xlsx`, `--xlsx`, `--tab`, or `--tab-out` exits 2.
 
 Required integrated sources:
 1. Anaconda Distribution latest package table (`2026.x`).
@@ -52,9 +46,9 @@ Required integrated sources:
 8. Curated groups from local config.
 
 Parsing requirements:
-1. Historical (workbook era): parse all workbook tabs dynamically, except output snapshot tabs `verified-all-packages`, `inventory-2026-08-12`, and `identity-2026-08-12` in the retired workbook (durable copies of prior-run output — never ingest as sources). `OUTPUT_TABS` is a dated hardcode: a differently-dated output tab (e.g. `identity-2026-08-20`) is NOT in this set and IS parsed as a source sheet — it contributes nothing only because its `Package` column isn't one of the known package columns (bullet 2). The workbook-free path (execution command 1, Story 23.8) removes this whole class of bug by construction (no sheet parsing at all).
+1. Read the package universe from `inventory_universe.parquet` (execution command 1); no spreadsheet is parsed.
 2. Extract package names from known package columns (`name`, `Package_Name`, `raw_names`, `Item`, etc.).
-3. Must-include: every parseable name from `CDO-ENT-JFROG` (JFrog/Artifactory consumption inventory; formerly `Analysis_Dataset-2026-07-19`) and from `CDO-ENT-CONDA` is in the final inventory. `10kOpen` is a clone of the JFrog tab — do not double-count.
+3. Must-include: every parseable name from `CDO-ENT-JFROG` (JFrog/Artifactory consumption inventory) and from `CDO-ENT-CONDA` is in the final inventory. `10kOpen` is a clone of the JFrog tab — do not double-count.
 4. OT 1:1: every parseable name in `CDO-ENT-JFROG` ∪ `CDO-ENT-CONDA` should have exactly one issue titled `[Conda-Forge Packaging] {name}` (OSS Enhancements project view; workbook `OT` tab is the snapshot). CVE `|` titles do not count. Report have / missing / surplus; 100% is the goal.
 5. Parse OT-style title patterns:
    - Rule (a): if `Title` contains `|`, package list is trailing text after `|`, split by comma/semicolon/slash.
@@ -92,20 +86,20 @@ Verification and classification:
 
 Deliverables (local files):
 1. Full inventory (14 columns) — `derived/inventory_verified_packages/inventory_verified_packages.parquet`; optional CSV `cdao_consolidated_inventory_verified_all_packages.csv`
-2. Dated OT 1:1 universe (`CDO-ENT-JFROG` ∪ `CDO-ENT-CONDA`) — `derived/identity_complete_export/identity_complete_export.parquet` (ranking + identity handoff columns). Historical workbook tab `inventory-2026-08-12` is retired.
+2. Dated OT 1:1 universe (`CDO-ENT-JFROG` ∪ `CDO-ENT-CONDA`) — `derived/identity_complete_export/identity_complete_export.parquet` (ranking + identity handoff columns).
 3. Identity snapshot — `identity_complete_export.parquet`, then **edit in place** the pinned secret gist files `mgmt-wf-python-modernization-identity.md` (row catalog) and `mgmt-wf-python-modernization-dashboards.md` (canvas summaries) (`scripts/conda-forge-packaging-inventory-operations_ot_identity.py`; gist id from `OT_IDENTITY_GIST_ID` / gitignored `conf/conda-forge-packaging-inventory-operations.local.env` (template: `conf/conda-forge-packaging-inventory-operations.local.env.example`) / `--gist-id`; `--skip-gist` when no id). Do not create a new gist. Do not commit the id. `--create-issues` is a separate, **live and irreversible** flag: it opens one GitHub issue (+ adds it to OT project 1) per record still missing `OT_Issue_URL`. Absent (the default), the run is dry-run only — it prints/returns what would be created and makes no `gh` mutation call.
 
-   **Story 21.7 (quartet thin-out):** `main()` no longer fetches
+   `main()` does not fetch
    `ASSOCIATOR_URL`, the OT board, `feedstock-outputs.json`, or
    staged-recipes PRs itself — it reads the pyforge-atlas Kedro catalog's
-   `identity_export_parquet` (Story 21.6's `upstream_discovery` Phase D
+   `identity_export_parquet` (the `upstream_discovery` Phase D
    join) via `PYFORGE_ATLAS_DATA_ROOT` (default `src/shared/packages/
    pyforge-atlas/data`; run `pixi run -e pyforge-atlas
    pyforge-atlas-bootstrap` first — a missing Parquet is a hard, named
    error, never a live-fetch fallback). The `--tab-in` / `--associator` /
    `--refresh-associator` / `--project-items` / `--feedstock-outputs` /
    `--staged-prs` / `--staged-open-prs` / `--recipes-dir` /
-   `--refresh-staged-prs` flags are retired along with that fetch. Once
+   `--refresh-staged-prs` flags do not exist. Once
    generated, the identity tab is ranked by `priority.py` as before.
    `Local_Recipes_URL`/`Local_Build_Status` are the two columns the Parquet
    does NOT supply: both are always freshly re-derived from a live
@@ -174,7 +168,7 @@ python3 scripts/conda-forge-packaging-inventory-operations_priority.py \
   --ranked-csv "identity-ranked.csv"
 ```
 
-**Retired flags (Story 23.9, exit 2 with pointer):** `--analysis-xlsx`, `--xlsx`, `--tab-out`, `--tab`.
+**Refused flags (exit 2 with a pointer):** `--analysis-xlsx`, `--xlsx`, `--tab-out`, `--tab`.
 
 4. `--live-catalog` detail (Story 23.8/23.9): Kedro materializes
    `inventory_universe.parquet`, `inventory_verified_packages.parquet`, and

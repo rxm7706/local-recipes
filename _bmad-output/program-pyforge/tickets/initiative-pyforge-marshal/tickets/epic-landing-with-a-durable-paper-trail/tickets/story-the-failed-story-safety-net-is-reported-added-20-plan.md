@@ -46,7 +46,7 @@ determined, raises exactly one WARN naming it. No failed patches anywhere yields
 only (AD-33). Never re-derives a second merge-subject-classification mechanism -- reuses
 `core.promotion.merged_story_keys` exactly as `_reconcile_ledger`/`cli/deploy.py`/`cli/land.py`
 already do. Never adds a new `FsPort` directory-listing primitive for this one read-only caller
--- bare `Path.glob`, mirroring `cli/spin.py::_latest_run_dir`'s own documented precedent. Never
+-- bare `Path.glob`, mirroring `cli/loop_run.py::_latest_run_dir`'s own documented precedent. Never
 blocks or changes `marshal status`'s exit code over a failed-patch finding -- WARN tier only,
 same as `unpushed_work`'s sibling findings. Never scans a home that isn't a `loop/<slug>`
 worktree in this sweep.
@@ -381,7 +381,7 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
   - `[medium]` `[patch]` A fourth inline copy of the best-effort story-key renderer, in a story
     whose stated discipline is "one owner" -- `core/status.py::_render_story_key_best_effort`
     already is that function, and `cli` may import `core` (only the reverse direction is
-    AD-3/AD-4-forbidden, which is why that helper cannot import `cli/spin.py`'s twin). Fixed by
+    AD-3/AD-4-forbidden, which is why that helper cannot import `cli/loop_run.py`'s twin). Fixed by
     reusing it: the same correction pass 1 applied to `_merged_keys_for_slug`.
   - `[low]` `[patch]` The exit-code guard tested `Finding.severity`, but the Boundary it defends
     is decided by `core/verdict.py`'s `_CLASSIFY_TABLE`; the two are only accidentally aligned
@@ -416,7 +416,7 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
     sanitization concern, re-verified and still true.
   - `[reject]` (Edge Case Hunter) A `.bmad-loop` or `runs/<id>` symlink pointing into another
     home would double-count a patch and classify the copy against the wrong project's policy.
-    Contrived: loop homes are created by `marshal factory spin`, never hand-symlinked, and no
+    Contrived: loop homes are created by `marshal factory loop`, never hand-symlinked, and no
     such layout exists anywhere in the live fleet.
   - `[reject]` (Blind Hunter) The default view is now permanently non-clean with two thirds of
     its live alarms known-false and no acknowledgement path. Both halves are already deferred --
@@ -461,7 +461,7 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
     story numbers repeat across stations by construction -- live, `pyforge-doctor` and
     `pyforge-warden` both carry a `6-9-*` patch, so the one sweep-wide WARN read `(6.9, 6.9)` and
     located neither. Now `<slug>/<story_key>`.
-  - `[low]` `[patch]` (Blind Hunter) This module's docstring claimed "No `sprint-status.yaml`,
+  - `[low]` `[patch]` (Blind Hunter) This module's docstring claimed "No `tickets.toml`,
     ledger, or any other hand-maintained feed is ever read for the fleet summary" -- false since
     this story, which reads each patch-carrying home's `marshal-policy.toml`. Corrected with the
     AD-5 reasoning that does still hold (it is CONFIGURATION, never a story-state claim).
@@ -560,7 +560,7 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
     unreadable or absent, never reaching `_merged_keys_for_slug` -- so for a station spun before
     its ledger lands, the remedy delivers a different finding. Message now states the
     precondition. (The withheld codes are named inline regardless, pass 4.)
-  - `[medium]` `[defer]` `bmad-dev-auto`'s mandated defer format writes bare `- source_spec:`
+  - `[medium]` `[defer]` `bmad-agent-dev`'s mandated defer format writes bare `- source_spec:`
     bullets carrying no `DW-<id>`, while `scripts/deferred_work_check.py` (Story 4.13 / FR-175)
     compares Tier-3 to the tracked ledger BY ID -- so this story's 11 deferrals are invisible to
     the detector built to guarantee deferrals reach a durable ledger, and it greens. Verified by
@@ -578,10 +578,8 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
     not as a memlog correction.
   - `[reject]` (Blind Hunter) A worktree on `loop/feature/x` yields slug `feature/x`, which
     `_is_valid_project_slug` rejects, so `MRS-POLICY-006` reaches a message about "this
-    project's own merge-subject policy". Contrived: loop homes are created by `marshal factory
-    spin` from a project slug and no such layout exists in the live fleet -- the same premise
-    pass 3 used to reject the symlinked-home case. The message also names `MRS-POLICY-006`
-    explicitly, so the real cause is not concealed.
+    project's own merge-subject policy". The message also names `MRS-POLICY-006` explicitly,
+    so the real cause is not concealed.
   - `[reject]` (Blind Hunter) `--format text` never names a "spent" patch. Pass 4 rejected this
     on the Code Map's explicit mandate of the counts-only `FAILED_PATCHES n= pending= unknown=`
     line; re-verified -- the Code Map still mandates exactly that string, so the premise is
@@ -689,11 +687,11 @@ command's exit code.
   plus three regression tests: multiline-git-error-cannot-forge-a-findings-line,
   sweep-wide-WARN-qualifies-a-repeated-key-by-run,
   non-newline-line-breaks-cannot-forge-a-findings-line.
-- `planning-artifacts/specs/spec-pyforge-marshal/.memlog.md` — pass-5 correction + notes,
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` — pass-5 correction + notes,
   naming the three governed paths that moved.
 
 **Review findings breakdown.** 6 patches applied (2 medium, 4 low); 1 deferred (medium — the
-`bmad-dev-auto` defer format carries no `DW-<id>`, so `scripts/deferred_work_check.py` cannot
+`bmad-agent-dev` defer format carries no `DW-<id>`, so `scripts/deferred_work_check.py` cannot
 see this story's 11 deferrals and greens); 6 rejected. One rejection is a correction of the
 reviewer: the claim that the memlog undercounts `test_status.py`'s pre-existing ruff errors at
 2 was tested and is false — `ruff check` reports exactly 2. Two rejections re-verified pass-4
@@ -733,7 +731,7 @@ the arm whose trigger is the ordinary failure path. The `_one_line` widening tou
 finding message this story emits, and `_name_patches`'s shape changed, so an independent pass
 over the message layer is warranted even though the classification itself is unchanged.
 
-## Criteria from v6 epics.md (Story 4.14)
+## Criteria (Story 4.14)
 
 As the operator,
 I want a killed story's preserved patch surfaced,
@@ -756,8 +754,8 @@ since the work demonstrably landed
 **And** a patch whose story is **not** `done` is a real finding: pending work on one disk
 **And** the check is silent when no such patch exists — an empty safety net is not a finding
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-26` (FR-176). Restored: `MARSHL-REQ-26` from `archive-v6/epics.md` line 1308 (Story 4.14's `**FR/AD:**` line: `FR-176`).
+The entry covers `MARSHL-REQ-26` (FR-176).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-91`. Restored: `MARSHL-CAP-91` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-26`, which Story 4.14 covers.

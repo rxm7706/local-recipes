@@ -14,7 +14,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py'
   - 'src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-herald/tests/conftest.py
@@ -76,7 +75,7 @@ Ledger key: `60-1-herald-s-build-groups-hold-only-the-builds-their-tests-share`.
 - The heaviest herald xdist group falls from 52.9 s to 19.5 s (`test_site_shell.py`'s shell). The agent-surface groups are now at most 8.6 s, and `built`'s is 17.5 s. pytest-split's estimates for the three live shards are 85.1, 85.3 and 84.6 s, so on four workers no group outlasts a shard's share.
 - Herald's live half passes with `HERALD_DOCS_SITE_REQUIRED=1`: 825 passed, none skipped (822 before; the three splits add three). On four workers it took 71.9 s, against 86.8 s before the split. The package half passes (1,560 passed).
 
-## Criteria from v6 epics.md (Story 60.1)
+## Criteria (Story 60.1)
 
 As the operator whose PR waits on herald's longest live shard,
 I want each build of a builder module to be its own module fixture, and each test to read only the builds it checks,
@@ -85,7 +84,6 @@ So that herald's heaviest xdist groups hold one build each and no longer set the
 **Type:** chore • **Effort:** S • **Deps:** herald 59.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py`
-**Spec:** `planning-artifacts/specs/spec-60-1-herald-s-build-groups-hold-only-the-builds-their-tests-share.md`
 **Given** the agent-surface module's five builds share one lazy fixture and so run in turn on one worker (52.9 s), and the one-generator module joins two builds through one test and keeps a self-building comparison in `built`'s group (47.5 s)
 **When** each build is its own module fixture, a test that reads two builds becomes one test per build, and the built-from comparison makes both its builds
 **Then** no herald xdist group holds more than one build of its module's fixtures, and the live half passes with every assertion it had

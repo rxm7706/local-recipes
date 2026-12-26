@@ -6,7 +6,7 @@ wave: A
 title: Wave A — nebi Scaffold & Catalog
 stories: 3
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #71/#72)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #71/#72)
 ---
 
 # Epic 2 · Wave A — `nebi` Scaffold & Catalog

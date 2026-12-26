@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 warnings: [oversized]
 deferred:
@@ -99,7 +98,7 @@ Paths below are under `src/shared/packages/pyforge-marshal/`; `seed/` is `src/py
 - `seed/apply/run.py:364-378` -- turns any drift line into the `stale-plan` `PreconditionFailure`; unchanged, so identity drift refuses apply for free.
 - `seed/verbs/preconditions.py:616-652` -- rung 5 `lstat` loop; add the `S_ISDIR` refusal there (no seventh rung). Module docstring still says rung 5 refuses only a symlink.
 - `seed/verbs/skips.py:344-386` -- `managed_after_skips` + `_HasArtifactId`; reuse `first_match`, `_normalize_relative_posix`, `_require_patterns` from the same file. `apply_skips` (`:333`) uses `dataclasses.replace`, so new fingerprint fields survive it.
-- `seed/verbs/adopt.py:1025` and `seed/verbs/update.py:1078-1090` -- call sites. `--skip` is declared only on the adopt subparser of `cli/seed.py` (`adopt_parser.add_argument("--skip", ..., action="append")`); `update_parser` (same file), the CLI wrapper `run_update` (`cli/seed.py:794`) and the verb `run_update` (`update.py:956`) take none. `epics.md` Story 82.12 requires the exemption "in `adopt` and `update` alike", and "no flag" in this epic means no feature flag (`epics.md` Epic 82 intro; Story 82.1 cites `spec-feature-flag-governance` Q1), not "no CLI option": `update` gains `--skip`. `apply_skips` (`skips.py`) works on any `Plan` and carries `plan.skipped` through, so it applies to update's merged plan as it does to adopt's; `_render_update_plan_text` already renders a user-pattern skip as `matched --skip`.
+- `seed/verbs/adopt.py:1025` and `seed/verbs/update.py:1078-1090` -- call sites. `--skip` is declared only on the adopt subparser of `cli/seed.py` (`adopt_parser.add_argument("--skip", ..., action="append")`); `update_parser` (same file), the CLI wrapper `run_update` (`cli/seed.py:794`) and the verb `run_update` (`update.py:956`) take none. `tickets.toml` Story 82.12 requires the exemption "in `adopt` and `update` alike", and "no flag" in this epic means no feature flag (`tickets.toml` Epic 82 intro; Story 82.1 cites `spec-feature-flag-governance` Q1), not "no CLI option": `update` gains `--skip`. `apply_skips` (`skips.py`) works on any `Plan` and carries `plan.skipped` through, so it applies to update's merged plan as it does to adopt's; `_render_update_plan_text` already renders a user-pattern skip as `matched --skip`.
 - `seed/migrate/registry.py:170-177`, `seed/plan/build.py` `load_plan` docstring, `seed/plan/types.py` opening docstring, `seed/verbs/preconditions.py` (module docstring ~79-90, `check_preconditions` docstring ~505-514, and the rung-3 repo-root comment ~572-581), `seed/verbs/update.py` comment at the `managed_after_skips` call -- text that the change makes stale or inaccurate (review pass 1).
 - Tests: `tests/unit/test_seed_{plan_types,plan_build,apply_run,verbs_preconditions,verbs_skips,verbs_update,verbs_adopt,cli_seed_update}.py` and `tests/meta/test_sc08_never_write_update_proof.py`; about 25 direct `RepoFingerprint(...)` constructions need the two new fields.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md:1220,1313,1328` -- DW-10-3-7, DW-10-4-4, DW-10-4-5 rows to close.
@@ -131,8 +130,8 @@ Paths below are under `src/shared/packages/pyforge-marshal/`; `seed/` is `src/py
 
 ### 2026-10-02 — review pass 1 (bad_spec, iteration 1)
 
-- **Triggering finding:** Blind Hunter, Edge Case Hunter and Intent Alignment Auditor each found, independently, that `update` was given no `--skip`, so the criterion "`--skip <pattern>` matching a hand-edited managed file exempts it from rung 6 in `adopt` and `update` alike" (`epics.md` Story 82.12) was delivered for `adopt` only. Verified: the `update` subparser in `cli/seed.py` declares no `--skip`, `run_update` takes no `skip`, and the first-pass Design Note justified this as "a flag is out of scope".
-- **Root cause:** the Design Note, the Code Map line and the Tasks line (all outside the `<intent-contract>`) read "no flag" in the contract's CAP line as "no CLI option". In this epic "no flag" means no feature flag (`epics.md` Epic 82 intro; Story 82.1 cites `spec-feature-flag-governance` Q1).
+- **Triggering finding:** Blind Hunter, Edge Case Hunter and Intent Alignment Auditor each found, independently, that `update` was given no `--skip`, so the criterion "`--skip <pattern>` matching a hand-edited managed file exempts it from rung 6 in `adopt` and `update` alike" (`tickets.toml` Story 82.12) was delivered for `adopt` only. Verified: the `update` subparser in `cli/seed.py` declares no `--skip`, `run_update` takes no `skip`, and the first-pass Design Note justified this as "a flag is out of scope".
+- **Root cause:** the Design Note, the Code Map line and the Tasks line (all outside the `<intent-contract>`) read "no flag" in the contract's CAP line as "no CLI option". In this epic "no flag" means no feature flag (`tickets.toml` Epic 82 intro; Story 82.1 cites `spec-feature-flag-governance` Q1).
 - **Amended:** Code Map (the `--skip` line, a new stale-text line, the test list), Tasks (a `cli/seed.py` + `update.py` task for `update --skip`, a stale-text task, extra test pins, the memlog task), the acceptance bullet for `update`, and the `update` Design Note. The `<intent-contract>` is unchanged.
 - **Known-bad state avoided:** dropping a hand-edited file's record from rung 6 on `update` without moving its wholesale-regenerate action into `plan.skipped` would let `update` overwrite the edit with no `--force`. Both halves ship together.
 - **KEEP (worked in pass 1, must survive re-derivation):**
@@ -145,7 +144,7 @@ Paths below are under `src/shared/packages/pyforge-marshal/`; `seed/` is `src/py
 
 ## Design Notes
 
-- **Why `update` needs both halves of a skip.** Its wholesale-regenerate pass emits an action for every managed `copied-managed`, `generated-derived` and `hybrid-managed-region` record, so dropping a hand-edited file's record from rung 6 without also moving that file's action into `plan.skipped` would let `update` overwrite the edit with no `--force` -- worse than the refusal. `apply_skips` moves the action; `managed_after_skips` drops the record by id (for the moved action) and by path (for a record no action exists for). A record whose entry was retired or reclassified has no wholesale action, so only the path match can reach it. This replaces the first-pass design note that left `update` without a pattern: that note read "no flag" in the contract's CAP line as "no CLI option", but it means no feature flag, and `epics.md` requires the exemption in `adopt` and `update` alike.
+- **Why `update` needs both halves of a skip.** Its wholesale-regenerate pass emits an action for every managed `copied-managed`, `generated-derived` and `hybrid-managed-region` record, so dropping a hand-edited file's record from rung 6 without also moving that file's action into `plan.skipped` would let `update` overwrite the edit with no `--force` -- worse than the refusal. `apply_skips` moves the action; `managed_after_skips` drops the record by id (for the moved action) and by path (for a record no action exists for). A record whose entry was retired or reclassified has no wholesale action, so only the path match can reach it. This replaces the first-pass design note that left `update` without a pattern: that note read "no flag" in the contract's CAP line as "no CLI option", but it means no feature flag, and `tickets.toml` requires the exemption in `adopt` and `update` alike.
 - **Identity is compared, not hashed into `dirty`.** Both fields are resolved paths, compared as strings; moving a repo is drift and takes a re-plan. A common directory is `None` outside git, so for a non-git target the root alone separates A from B.
 
 ## Binding
@@ -181,7 +180,7 @@ Closes: DW-10-3-7, DW-10-4-5, DW-10-4-4.
     - `[low]` `[reject]` the absolute `repo_root` in `plan.json` leaks a host path and makes the file location-specific — the intent says to record the resolved root in `plan.json`; the file is `.marshal/plan.json`, covered by the packaged `.gitignore` region; the `RepoFingerprint` docstring already says a moved repo takes a re-plan.
     - `[false]` `[reject]` `managed_after_skips` matches the record's `path` while `apply_skips` matches the action's `target_path`, so a pattern could drop the rung 6 guard for an artifact still written — an action writes only at its own `target_path`; a record whose path differs from every action target is never written by this run, and where they are equal both filters match the same pattern.
     - `[false]` `[reject]` the spec's Review Triage Log, Spec Change Log and verification record are empty — those sections are written by this step, and the finding's fix is to edit this build's spec.
-    - `[medium]` `[bad_spec]` the `update` half of the skip criterion was narrowed without being logged, and DW-10-4-4 is closed although `update` still has no pattern exemption — verified against `epics.md` ("in `adopt` and `update` alike") and the `update` subparser. Amendment: `update` gains `--skip`; see the Spec Change Log. Grouped with the two other members of this root cause.
+    - `[medium]` `[bad_spec]` the `update` half of the skip criterion was narrowed without being logged, and DW-10-4-4 is closed although `update` still has no pattern exemption — verified against `tickets.toml` ("in `adopt` and `update` alike") and the `update` subparser. Amendment: `update` gains `--skip`; see the Spec Change Log. Grouped with the two other members of this root cause.
     - `[false]` `[reject]` surface stamping is left pending, so `spec-surface-check` stays red — `python scripts/spec_surface_reconcile.py` exits 0 ("no drift") on this tree, and this run is forbidden from passing `--write-baseline`.
   - Edge Case Hunter
     - `[low]` `[reject]` a repo path with non-UTF-8 bytes puts surrogates in `repo_root`, and `write_plan` raises a raw `UnicodeEncodeError` — real but rare on a manifest-driven tool; a guard adds a new branch and a new typed failure, more than a direct correction.
@@ -205,7 +204,7 @@ Closes: DW-10-3-7, DW-10-4-5, DW-10-4-4.
 - Layers: Blind Hunter (13), Edge Case Hunter (7), Verification Gap (3: one gap, two other findings), Intent Alignment Auditor (7 divergences extracted from its descriptive report). Routing: no `intent_gap`, no `bad_spec`; one grouped `patch` entry per fix below, applied by re-engaging the implementation subagent; one `defer` group (2 members); the rest rejected.
 - findings:
   - Blind Hunter
-    - `[low]` `[patch]` test `test_a_directory_target_is_reported_by_rung_5_not_a_later_action_s_rung_3` is named the opposite of what it asserts — verified (it asserts `target-escapes-repo` wins). Fixed: renamed to `test_a_directory_target_does_not_pre_empt_a_later_actions_escaping_path`, docstring corrected, assertions unchanged.
+    - `[low]` `[patch]` test `test_a_directory_target_is_reported_by_rung_5_not_a_later_action_s_rung_3` is named the opposite of what it asserts — verified (it asserts `target-escapes-repo` wins).
     - `[low]` `[patch]` private Protocol `_HasArtifactId` now requires `artifact_id` and `path` — verified; two references only. Fixed: renamed `_ManagedLike` at the class and the `_RecordT` bound.
     - `[low]` `[patch]` `managed_after_skips` docstring says "Pure and total" but raises `UsageError` for a bare-string or blank pattern even when `managed` is empty — verified. Fixed: the sentence now says it is pure, reads no disk, and raises `UsageError`.
     - `[low]` `[reject]` `patterns=()` keeps the silent no-op reachable for a future caller that passes only `(managed, plan)` — both production callers pass patterns and are pinned by behaviour tests; the plan-only form is a valid use (migration-offered skips) and the signature is what the Tasks specify, so the fix means editing this build's spec and every plan-only test call.
@@ -233,7 +232,7 @@ Closes: DW-10-3-7, DW-10-4-5, DW-10-4-4.
   - Intent Alignment Auditor
     - `[low]` `[reject]` carried: the first two criteria are enforced at library seams (`fingerprint_drift`, `run_apply`, `load_plan`) because no shipped verb loads a `plan.json` or applies one plan to another directory — the criteria's own wording names those seams; the producer half (`build_plan` records identity) has its own tests.
     - `[low]` `[reject]` the legacy-plan refusal sits in the data-type module and keys on the exact legacy shape; an old-shape in-memory `Plan` is a `TypeError` — required fields are the contract (no default, like their siblings), the `types.py` and `load_plan` docstrings now say so, and a hand-built old-shape `Plan` is not a path any producer takes.
-    - `[false]` `[reject]` `update --skip` is new surface wider than the intent's wording — no bad outcome: `epics.md` Story 82.12 requires the exemption "in `adopt` and `update` alike", the criterion cannot be met without it, and the first pass recorded the amendment in the Spec Change Log.
+    - `[false]` `[reject]` `update --skip` is new surface wider than the intent's wording — no bad outcome: `tickets.toml` Story 82.12 requires the exemption "in `adopt` and `update` alike", the criterion cannot be met without it, and the first pass recorded the amendment in the Spec Change Log.
     - `[low]` `[reject]` the DW-10-4-4 premise holds differently per verb (`adopt`: no action, the pattern branch reaches it; `update`: a wholesale action, `apply_skips` protects it) and `update` does not persist the pattern — descriptive, and the per-verb split is exactly what the amended Design Note says; persistence is the Blind Hunter `state.skips` row.
     - `[low]` `[reject]` carried: the directory-target criterion is exercised at `check_preconditions` with a hand-built plan, not through a verb — the ladder is the surface the criterion names, and `update`'s wholesale action is the production route to it.
     - `[low]` `[reject]` "no write attempted" for a directory target is shown only by inspecting the directory afterwards — `check_preconditions` is read-only by construction (its module docstring: "performs no write of any kind"), and the test asserts the directory's contents are untouched.
@@ -281,7 +280,7 @@ Status: done
 - The deferred `migrations_applied` question above.
 - Not run: the full `pr-preflight` and the per-station coverage gate in this pass (the implementation subagent reported running the coverage gate on the first re-derivation, all seven touched modules at or above 80%; the reviewer did not re-run it); `dispatch/*` branches are supervisor-gated and skip the pre-push preflight.
 
-## Criteria from v6 epics.md (Story 82.12)
+## Criteria (Story 82.12)
 
 As the maintainer applying a seed plan,
 I want a plan bound to the repository it was built for, a directory target refused with a remedy, and `--skip` honoured for
@@ -311,6 +310,6 @@ applies no filter); reverting each fix fails its new test (mutation); the story 
 in `deferred-work-ledger.md` (status `closed`, a `resolved:` line naming this story);
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-105` (FR-83), `MARSHL-REQ-107` (FR-85), `MARSHL-REQ-108` (FR-86) and `MARSHL-REQ-109` (FR-87). Restored: `MARSHL-REQ-105` from `archive-v6/epics.md` line 8724 (Story 82.12's `**FR/AD:**` line: `FR-83`); `MARSHL-REQ-107` from `archive-v6/epics.md` line 8724 (Story 82.12's `**FR/AD:**` line: `FR-85`); `MARSHL-REQ-108` from `archive-v6/epics.md` line 8724 (Story 82.12's `**FR/AD:**` line: `FR-86`); `MARSHL-REQ-109` from `archive-v6/epics.md` line 8724 (Story 82.12's `**FR/AD:**` line: `FR-87`).
+The entry covers `MARSHL-REQ-105` (FR-83), `MARSHL-REQ-107` (FR-85), `MARSHL-REQ-108` (FR-86) and `MARSHL-REQ-109` (FR-87).

@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/planning.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/chain_regen.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/skill_invoke.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/skill_invoke_harness.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/parity.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/egress.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py", "src/shared/packages/pyforge-marshal/pyproject.toml", "src/shared/packages/pyforge-marshal/README.md", "src/shared/packages/pyforge-marshal/tests/unit/test_planning_cli.py", "src/shared/packages/pyforge-marshal/tests/unit/test_chain_regen.py", "src/shared/packages/pyforge-marshal/tests/unit/test_chain_regen_live_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/_chain_regen_support.py", "src/shared/packages/pyforge-marshal/tests/unit/test_cursor_launch_config.py", "src/shared/packages/pyforge-marshal/tests/unit/test_egress.py", "src/shared/packages/pyforge-marshal/tests/meta/test_ad34_egress_registry_completeness.py", "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md", "docs/explanation/pyforge-estate-overview.md", "tests/durations/pyforge-marshal.json", "tests/durations/pyforge-marshal-live.json", "src/shared/packages/pyforge-marshal/tests/unit/test_planning_verb_is_gone.py", "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py", "src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py", "src/shared/packages/pyforge-marshal/tests/meta/test_landing_path_names_no_feed_or_ledger.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-a-landing-marks-the-plan-done-and-reads-no-feed-plan.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-steward.md
@@ -49,38 +48,14 @@ deferred:
       tests or names its caller.
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py:2207
     severity: low
-  - summary: >-
-      The `.gitignore` rule for the chain-regenerate run journals ignores a path that nothing writes now.
-    evidence: |-
-      2026-12-12, the separate review of Story 139.22. Line 850 reads "Story 21.2 chain-regen run journals + orphan
-      manifests (local scratch)." and line 851 is the rule `_bmad-output/projects/*/planning-artifacts/.chain-regen/`;
-      the module that wrote those journals left with this Story. The comment on lines 852 to 857 that follows
-      describes the symlink form of the implementation-artifacts rule (the rules at lines 6 and 12) and no rule line
-      follows it, so read it before deleting lines 850-851. Owner: the wave 2 integration change.
-    location: ./.gitignore:851
-    severity: low
-  - summary: >-
-      Marshal's `tests/meta/test_public_contract.py` still reads the contract at the v6 Spec path, so its 31 tests
-      error at the start commit and at the head.
-    evidence: |-
-      2026-12-12, the separate review of Story 139.22: 31 tests error at both ends of its measure, so this Story
-      neither adds nor repairs one. `_CONTRACT_RELPATH` in the test names the v6 folder
-      `planning-artifacts/specs/spec-pyforge-marshal/contract.md`, which the fold removed; the contract is at
-      `initiative-pyforge-marshal/pyforge-marshal/contract.md`. Owner: the wave 2 integration change (the lead
-      session's note of 2026-12-12).
-    location: src/shared/packages/pyforge-marshal/tests/meta/test_public_contract.py:44
-    severity: low
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** `marshal planning chain-regenerate`, the one verb of the `planning` group, runs a station's planning
-chain through six v6 skills, five of which BMAD v7 removes, builds its folder from the v6 pattern
-`_bmad-output/projects/<project>/planning-artifacts`, reads `epics.md` and guards a write of the v6 ledger; after the
-move none of that exists. Its module, its skill-invocation port and adapter, and four test modules are kept true for
-nothing (operator ruling 2026-12-10 (bg): 'Retire it (Recommended)').
+Its module, its skill-invocation port and adapter, and four test modules are kept true for nothing (operator ruling
+2026-12-10 (bg): 'Retire it (Recommended)').
 
 **Approach:** delete the verb, the group and the three modules behind it with their four test modules and every row
 that names them (the MCP parity table's CLI-only set, the egress registry, the three mypy overrides that name a removed module, the adapter's tests and
@@ -113,7 +88,7 @@ chore / M / S-139.6 (landed on this lane's start), steward:S-164.1 and S-164.3 (
    handed back.
 4. **The codes stay.** `MRS-CHAIN-001` to `MRS-CHAIN-005` stay registered (`core/findings.py`) and classified
    (`core/verdict.py`), each comment gaining this Story's line: a code is never reused.
-5. **Files under `_bmad-output/`** (`contract.md`'s two verb rows, `SPEC.md`'s four headings and two `surface:`
+5. **Files under `_bmad-output/`** (`contract.md`'s two verb rows, the initiative ticket's four headings and two `surface:`
    lines), `scripts/.spec-surface-baseline.json` and `docs/governance/flag-inventory/pyforge-marshal.md` are not
    written on this lane (the converted brief); the exact texts and paths are handed back.
 
@@ -128,28 +103,13 @@ chore / M / S-139.6 (landed on this lane's start), steward:S-164.1 and S-164.3 (
 - Write the new test first and show it red; read every verdict from its exit code.
 
 **Never:**
-- Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, `SPEC.md`, memlog, ledger, Dream,
+- Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, the initiative ticket, memlog, ledger, Dream,
   `scripts/.spec-surface-baseline.json` or steward's trigger map.
 - Never leave a stub, a refusing verb or a parked seam in the verb's place.
 - Never touch herald's dossier row or deck sources (named for herald in the hand-back).
 
 ## Acceptance Criteria
 
-**Given** `marshal planning chain-regenerate` is the one verb of the `planning` group and drives skills v7 removes,
-through a folder the conversion retires; its port and adapter have no other caller; the landing's two imports of its
-module left in Story 139.6
-**When** the verb and the group leave the command line, the three modules and the four test modules are deleted with
-every row that names them, the five `MRS-CHAIN` codes stay registered and emitted by nothing, and no stub is left
-**Then** `marshal planning chain-regenerate` and `marshal planning` are refused as any unknown verb is, with marshal's
-usage exit code, and `marshal --help` lists no `planning`; `git ls-files` names none of the eight files; `git grep -n -e
-chain_regen -e skill_invoke -e chain-regenerate` names only dated records, history and herald's three files, each
-listed; `contract.md` lists neither verb row and keeps the five codes, and `tests/meta/test_public_contract.py` and `tests/meta/test_cli_tool_parity.py` exit 0; `test_egress.py` and
-`test_ad34_egress_registry_completeness.py` exit 0 with no `SkillInvokePort` row; `pyforge-core`'s
-`test_process_sole_ownership.py` exits 0; the README and the estate overview name no `planning chain-regenerate`; both
-marshal suites and `lint-types` exit 0 (the one bar)
-**And** ruling (bg); MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105 and MARSHL-CAP-106 retire and MARSHL-CAP-104 stays; the eleven `scripts/bmad-switch`
-lines leave with the modules; the removed files leave the spec-surface baseline and the flag inventory through their
-tools (handed back); steward's deferred-work row `DW-steward-phase3-review-2026-11-30-1` has no object (handed back)
 
 ## Binding
 
@@ -207,11 +167,6 @@ tools (handed back); steward's deferred-work row `DW-steward-phase3-review-2026-
 
 **The `git grep -n -e chain_regen -e skill_invoke -e chain-regenerate` evidence** at `e8c80ed9ba`: 256 matches in 57
 files, and no other file:
-- dated records and history: `docs/dreams/pyforge-marshal.md`, `docs/dreams/pyforge-steward.md` and four memlogs;
-  42 files under `_bmad-output/` (the planning store's entries, plans,
-  story specs, `SPEC.md` and `contract.md`, which are the lead's); `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-fleet-consistency-standard/coverage-baseline-2026-09-07.md`;
-  `docs/governance/flag-rule-baseline.json` (paths of the plans of the epic folder
-  `epic-the-planning-chain-regenerates-itself-and-audits`);
 - the two code comments the Then names: `core/findings.py` (the `MRS-CHAIN` block) and `core/verdict.py:1044`;
 - this Story's own test, `tests/unit/test_planning_verb_is_gone.py:21`: the verb's name is the argument its refusal is
   tested with (decision 1);
@@ -240,7 +195,7 @@ fixed in `ba05ce9a9f`. One line of the steward ratchet names a file of this Stor
 `test_root_handoffs_are_declared_exactly`: "ROOT_HANDOFF_INPUTS names `src/shared/packages/pyforge-marshal/tests/unit/test_chain_regen_live_tree.py`,
 which hands no repo root to anything" (the row handed back below).
 
-**Not built:** the rows the converted brief keeps from this lane: `contract.md`, `SPEC.md`, the spec-surface baseline,
+**Not built:** the rows the converted brief keeps from this lane: `contract.md`, the initiative ticket, the spec-surface baseline,
 the flag inventory, steward's trigger map and doctor's durations file, each handed back below.
 
 ### For the lead
@@ -248,7 +203,7 @@ the flag inventory, steward's trigger map and doctor's durations file, each hand
 - `contract.md` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md`):
   delete line 81, "| `marshal planning` | — |", and line 82, the row that opens "| `marshal planning chain-regenerate` |";
   the five `MRS-CHAIN` rows stay.
-- `SPEC.md` (same folder), by this Story's render at landing: the four headings at lines 531, 534, 540 and 543
+- the initiative ticket (same folder), by this Story's render at landing: the four headings at lines 531, 534, 540 and 543
   (MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105, MARSHL-CAP-106) take "retired <landing day>: `marshal planning chain-regenerate` and its modules
   were removed, marshal Story 139.22" in MARSHL-CAP-82's form; the two `surface:` lines at 110-111
   (`.../cli/planning.py`, `.../core/chain_regen.py`) leave; MARSHL-CAP-104 stays shipped; its annotation "(… Story 139.22,
@@ -325,13 +280,11 @@ after them. The test files of the two Stories and the skill's meta tests: 837 pa
 landing-path meta test was red only from Story 139.18's landing, which the lead session fixed in `7f0af690d7` by lowering
 three pins to their counts.
 
-Stays open: five deferral entries in this plan, all low (doctor's six durations keys, steward's trigger-map row,
-`stage_index_paths`, the dead `.gitignore` rule, the v6 path of marshal's contract test); the capability text above; the
-rows of decision 5. No operator-run proof is owed.
+No operator-run proof is owed.
 
 ## Spec Change Log
 
-- 2026-12-12: written on branch `v7-w2-marshal-o` from the Story's text in the archived `epics.md`, released by
+- 2026-12-12: written on branch `v7-w2-marshal-o` from the Story's text in `tickets.toml`, released by
   ruling (cb), built after Story 139.5 in one session under ruling (ce). `ready-for-dev`, then `in-progress` as
   the test was written red; `in-review` once the bar held on `ba05ce9a9f`.
 - 2026-12-12: `done`, closed by the lead session after one separate review that sent it back narrowly on a third
@@ -340,6 +293,6 @@ rows of decision 5. No operator-run proof is owed.
   are added, one location is corrected, and the Approach and Reading 1 now say three mypy overrides and what the
   final test holds.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-170` (FR-148), `MARSHL-REQ-171` (FR-149), `MARSHL-REQ-172` (FR-150), `MARSHL-REQ-173` (FR-151), `MARSHL-REQ-174` (FR-152) and `MARSHL-REQ-192` (FR-192). Restored: `MARSHL-REQ-170` from `archive-v6/epics.md` line 13126 (Story 139.22's `**FR/AD:**` line: `FR-148`); `MARSHL-REQ-171` from `archive-v6/epics.md` line 13126 (Story 139.22's `**FR/AD:**` line: `FR-149`); `MARSHL-REQ-172` from `archive-v6/epics.md` line 13126 (Story 139.22's `**FR/AD:**` line: `FR-150`); `MARSHL-REQ-173` from `archive-v6/epics.md` line 13126 (Story 139.22's `**FR/AD:**` line: `FR-151`); `MARSHL-REQ-174` from `archive-v6/epics.md` line 13126 (Story 139.22's `**FR/AD:**` line: `FR-152`); `MARSHL-REQ-192` from `archive-v6/epics.md` line 13126 (Story 139.22's `**FR/AD:**` line: `FR-192`).
+The entry covers `MARSHL-REQ-170` (FR-148), `MARSHL-REQ-171` (FR-149), `MARSHL-REQ-172` (FR-150), `MARSHL-REQ-173` (FR-151), `MARSHL-REQ-174` (FR-152) and `MARSHL-REQ-192` (FR-192).

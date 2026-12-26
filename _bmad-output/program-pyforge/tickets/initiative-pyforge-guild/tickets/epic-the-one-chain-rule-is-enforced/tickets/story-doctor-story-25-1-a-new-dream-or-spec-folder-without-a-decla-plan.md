@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-a-new-dream-or-spec-folder-without-a-declared-ex-plan.md` (its status reads `done`).
 - The work that enforces the rule: `gather_chain_sprawl` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the `chain-sprawl-check` task, run in `detectors-ci`) fails a new Dream or Spec folder without a valid `fold-exemption:`, judged against `docs/governance/chain-sprawl-baseline.json`. The `lock` and `exemption` verbs of CHNSTN-CAP-10 are this check; its `mop` verb is section 7 of `CHAIN-STANDARD.md`.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-1: Each station chain shall take new work as a dated Dream section, memlog append, `CAP-n` and Story, and a new folder only with `fold-exemption:`.
 - CHNSTN-CAP-2: A doctor source shall fail, in `detectors-ci`, any new Dream or Spec folder that lacks a valid `fold-exemption:`, judged against a dated baseline.

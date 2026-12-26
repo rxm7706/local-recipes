@@ -14,7 +14,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-station-tests-run-when-what-they-read-changes/tickets/story-station-tests-run-when-what-they-read-changes-plan.md
 warnings: []
@@ -177,7 +176,7 @@ sampler for the rest, 2026-12-05:
 - AC4 is not met by the dispatched variant (the live segment's wall grew 16%), and with no code landing there is
   nothing left to judge against it. Every run is in the table above.
 
-## Criteria from v6 epics.md (Story 117.52)
+## Criteria (Story 117.52)
 
 As the operator whose PR waits on steward's two suite halves,
 I want the trigger-map derivation computed once per run, and each prove-row scenario's git history built once per run,
@@ -186,13 +185,12 @@ So that the two modules that hold most of steward's test time stop repeating the
 **Type:** chore • **Effort:** M • **Deps:** 98.1, 157.1, 157.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` (the derivation read once per run), `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` (each scenario's history built once and copied), `src/shared/packages/pyforge-steward/tests/conftest.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run.md`
 **Given** profiles alone on `52e5953e03`: `pyforge-steward-test` 40 s and 386 CPU-seconds, 62% of its summed test time in `test_preflight_prove_row.py` (120 tests, each building a git history and running pytest in a subprocess); `pyforge-steward-live-test` 64 s and 676 CPU-seconds, 28% in `test_station_tests_trigger_map.py`, whose `real_derivation()` takes about 10 s and is computed again in each xdist worker that runs one of the module's tests
 **When** the derivation is computed once per run, under a lock in a directory that lives one run, and read by every worker; and the prove-row module's cost is first split between building histories and the node subprocesses `prove_row.run_node` starts, then the larger part is cut (a history built once and copied per test as a directory, or fewer node subprocesses where a test does not judge them)
 **Then** the trigger-map module computes the derivation once in a run on eight workers, the prove-row module's summed test time falls by at least a quarter (or its spec records why not and the story stops at the measurement), and each half's median of three runs takes less CPU than the profile and a wall within 10% of it
 **And** no assertion is removed or weakened, no test is skipped or re-marked, a test that writes into its history works on its own copy, and the coverage reports and floors are the same
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8668, the archived Story 117.52's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

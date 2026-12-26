@@ -174,21 +174,22 @@ AC ("backlinks visible in both directions," not "only published backlinks").
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9758f27ef9` (2026-08-21, "marshal: mark Story 11.3 done, promote its spec"); also `f749d937af` (2026-08-21, "marshal: Story 11.3 - migration registry and runner"); also `5f364b9856` (2026-08-15, "doctor: Story 11.3 follow-up review -- close two false-still-open gaps"). Ledger row `11-3-evidence-linking-cross-moment: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-derive-migrate-update/tickets/story-migration-registry-and-runner-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9758f27ef9` (2026-08-21, "marshal: mark
+Story 11.3 done, promote its spec"); also `f749d937af` (2026-08-21, "marshal: Story 11.3 - migration registry and
+runner"); also `5f364b9856` (2026-08-15, "doctor: Story 11.3 follow-up review -- close two false-still-open gaps").
+Ledger row `11-3-evidence-linking-cross-moment: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 11.3)
+## Criteria (Story 11.3)
 
 **Status:** done  ·  **Ledger key:** `11-3-evidence-linking-cross-moment`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-22` (FR-6.1), `HERALD-REQ-23` (FR-6.2) and `HERALD-REQ-24` (FR-6.3). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 134 maps FR-6.1 to FR-7.4 to Epic 11, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

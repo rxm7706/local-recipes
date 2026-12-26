@@ -13,10 +13,9 @@ declared_low_risk: false
 surface:
   - 'src/shared/packages/pyforge-marshal/pyproject.toml'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_loop_runner_hook.py'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred: []
@@ -79,7 +78,7 @@ An independent `bmad-review` pass read the diff against the stated intent only. 
 5. **The token came from the directory name.** Fixed: it comes from `[project].name`.
 6. **A synthetic case still used `dummy`.** Fixed: `core-dummy`.
 
-## Criteria from v6 epics.md (Story 125.1)
+## Criteria (Story 125.1)
 
 As a maintainer reading the shared hook group,
 I want marshal's plugins registered under marshal's name,
@@ -88,7 +87,6 @@ So that the name says whose plugin it is.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy:UNIFY-CAP-18 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: registration names the registry never selects by)
 **Surface:** `src/shared/packages/pyforge-marshal/pyproject.toml`, `src/shared/packages/pyforge-marshal/tests/unit/test_loop_runner_hook.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md`
-**Spec:** `planning-artifacts/specs/spec-125-1-marshal-s-loop-runner-plugin-is-registered-under-marshal-s-name.md`
 **Given** marshal registers `bmad-loop` on `pyforge.core.hooks`
 **When** it registers `marshal-runner-bmad-loop` instead
 **Then** the conformance test's name check passes for marshal, and `contract.md` names the new registration (the hook spec row says the default plugin's `plugin_id` is `bmad-loop`)

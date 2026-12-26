@@ -23,7 +23,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -57,7 +56,7 @@ Type / Effort / Deps: fix / M / —.
 
 **Never:**
 - Never move a source out of `detectors-ci` or change its scope; never make `unmeasured` fail the merge bar.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -140,7 +139,7 @@ Type / Effort / Deps: fix / M / —.
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
 
-## Criteria from v6 epics.md (Story 56.3)
+## Criteria (Story 56.3)
 
 As the operator who reads the detectors' summary as the merge bar,
 I want `scripts/detectors.py` to read a Doctor row whose findings are all gather failures as `unmeasured`, never `pass`,
@@ -149,13 +148,12 @@ So that a source that measured nothing is a visible warning instead of a green r
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-93 (amended 2026-11-10); FR-27 ← DOCTOR-CAP-93; AD-2, AD-3, AD-15
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
 **Surface:** `scripts/detectors.py`, `tests/scripts/test_detectors_doctor_sources.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/score.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_score.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_models.py`, `docs/reference/judgement-vocabulary.md`, `docs/how-to/run-and-understand-detectors.md`
-**Spec:** `planning-artifacts/specs/spec-56-3-the-aggregate-reads-a-source-that-measured-nothing-as-unmeasured-never-pass.md`
 **Given** at `82a2b18828` `scripts/detectors.py:378-381` reads every result without a FAIL as `pass`, and the predicate that tells a gather failure from a finding (`score._is_gather_failure`, DW-doctor-40-1) is never asked
 **When** the aggregate asks the one public predicate, `models.is_gather_failure`, of every Doctor row
 **Then** a row whose findings hold no FAIL and are all gather failures reads `unmeasured` (`○`) and is counted on the summary line; `()` reads `pass`; a WARN about a real subject reads `pass`; a FAIL beside an unevaluable WARN reads `FINDINGS`; the exit codes stay 0, 1 and 2, and `unmeasured` exits 0
 **And** `docs/reference/judgement-vocabulary.md` and `docs/how-to/run-and-understand-detectors.md` name the new word; the generated detector page needs no change; the phantom module name `pyforge.doctor.sources.fleet_scan` leaves the files this story owns
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-27` (FR-27). Restored `DOCTOR-REQ-27` on `archive-v6/epics.md` line 3729: Story 56.3's `FR/AD` line names `FR-27`.
+The entry covers `DOCTOR-REQ-27` (FR-27).

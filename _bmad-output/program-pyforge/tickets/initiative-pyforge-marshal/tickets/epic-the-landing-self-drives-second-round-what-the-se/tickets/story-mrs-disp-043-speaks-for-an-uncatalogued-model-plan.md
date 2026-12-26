@@ -9,9 +9,9 @@ followup_review_recommended: true
 context: []
 deferred:
   - summary: >-
-      The spin-engine sibling guard in `adapters/harness_bmadloop.py::render_policy_toml`
+      The loop-engine sibling guard in `adapters/harness_bmadloop.py::render_policy_toml`
       was not widened alongside this story's dispatch-engine guard, so a genuinely
-      foreign or mistyped tier-mapped model can still reach a live spin-engine launch
+      foreign or mistyped tier-mapped model can still reach a live loop-engine launch
       unwarned.
     evidence: |-
       Both the Edge Case Hunter and the Verification Gap Reviewer independently
@@ -43,7 +43,7 @@ baseline_revision: '66463b49860151f0a7ff4d0756cf679be95fe3a0'
 - removing the uncatalogued branch silences the fixture (mutation test); no second gate
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -58,7 +58,7 @@ baseline_revision: '66463b49860151f0a7ff4d0756cf679be95fe3a0'
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-253`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the guard at the `provider_declaring_model` / `resolved_provider` comparison), `.../core/model_cost.py::provider_declaring_model` (or a sibling predicate that knows the harness's own default/alias set), `.../core/findings.py` / `.../core/verdict.py` only if the finding text changes, tests.
 Ledger key: `51-5-mrs-disp-043-speaks-for-an-uncatalogued-model`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-5-mrs-disp-043-speaks-for-an-uncatalogued-model.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-5-mrs-disp-043-speaks-for-an-uncatalogued-model.md`.
 
 ## Verification
 
@@ -67,7 +67,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.5 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.5 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 ## Review Triage Log
 
@@ -80,9 +80,9 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
   - `[low]` `[false]` Blind Hunter: `is_harness_default_model` is harness-agnostic (flat allowlist, no `resolution.profile` check) and could misclassify a future harness with a differently-scoped native default id. Every currently configured harness profile (`data/harness_profiles/*.toml`) either passes `sonnet`/`opus`/`haiku` through verbatim or maps them, so no live harness config reaches the described misclassification today; the fix (threading harness identity through the predicate) would add a parameter and branches for a situation the program cannot currently reach — rejected as speculative, not a demonstrated defect.
   - `[low]` `[patch]` Blind Hunter: no test exercises `haiku` specifically, the third `HARNESS_DEFAULT_MODEL_IDS` member — only `sonnet` was covered. Fixed: added `test_dispatch_tier_mapped_haiku_on_claude_is_byte_identical`, parallel to the existing sonnet test.
   - `[low]` `[patch]` Blind Hunter: the new no-provider test asserted only finding count/severity, never `.message`, and the WARN message text was identical for "no catalog at all" and "catalog declared but model missing" — ambiguous between two distinct root causes. Resolved as a side effect of the `catalog_declared` fix above (the branch now only fires for the latter case); tightened the message wording ("despite a declared cost catalog") and added `.message` content assertions to the existing test.
-  - `[medium]` `[defer]` Edge Case Hunter: the sibling guard in `adapters/harness_bmadloop.py::render_policy_toml` (spin engine) was not widened alongside this story's dispatch-engine guard, so a genuinely foreign/mistyped model can still reach a live spin-engine launch unwarned. Confirmed unchanged by this diff and not in this story's declared Surface; the gap is identical in shape to how the dispatch guard read before Story 51.5, so it pre-dates this change rather than being caused by it — deferred, not patched.
+  - `[medium]` `[defer]` Edge Case Hunter: the sibling guard in `adapters/harness_bmadloop.py::render_policy_toml` (loop engine) was not widened alongside this story's dispatch-engine guard, so a genuinely foreign/mistyped model can still reach a live loop-engine launch unwarned. Confirmed unchanged by this diff and not in this story's declared Surface; the gap is identical in shape to how the dispatch guard read before Story 51.5, so it pre-dates this change rather than being caused by it — deferred, not patched.
   - `[high]` `[patch]` Verification Gap Reviewer: same root cause as the first Blind Hunter finding above — pre-verified via a live `dispatch_once` run against the atlas-shaped fixture (cursor harness + cursor model, no catalog), confirming the model override was dropped and a spurious MRS-DISP-043 WARN raised for a correctly configured dispatch. Same fix as above.
-  - `[medium]` `[defer]` Verification Gap Reviewer (Other findings): same spin-engine gap as the Edge Case Hunter finding above — same route.
+  - `[medium]` `[defer]` Verification Gap Reviewer (Other findings): same loop-engine gap as the Edge Case Hunter finding above — same route.
   - `[low]` `[reject]` Intent Alignment Auditor: intent's phrase "the harness's own default" is ambiguous between a harness-scoped reading (Reading B) and the harness-agnostic reading the diff implements (Reading A); no live harness profile makes the two readings diverge today — same reasoning and disposition as the `is_harness_default_model` finding above.
   - `[low]` `[patch]` Intent Alignment Auditor: the `haiku` addition is sourced from `claude.toml`'s own comment rather than from the Problem statement or `provider_declaring_model`'s (pre-fix) docstring, which named only sonnet/opus — same root cause as the docstring-staleness finding above, same fix.
   - `[low]` `[reject]` Intent Alignment Auditor: the spec's I/O & Edge-Case Matrix row is generic boilerplate ("the named fixture" / "the Then holds") rather than a concrete worked scenario. Pre-existing in `<intent-contract>` as minted, and any fix would mean editing this build's own spec's intent-contract — rejected per the rule against fixes that edit this build's spec.
@@ -107,11 +107,10 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test`: 130 passed, 3 skipped (exit 0).
 - Targeted `-k` run of all 8 Story-51.5-relevant tests (the 2 no-provider/no-catalog cases, sonnet/haiku byte-identical, cross-provider, and the 3 re-fixtured escalation tests): 8 passed (exit 0).
 - Manual check: Story 51.5's Then/And hold on the named fixture — confirmed via the passing `test_dispatch_drops_a_tier_mapped_model_catalogued_under_no_provider` (uncatalogued model raises MRS-DISP-043, override dropped) and `test_dispatch_tier_mapped_sonnet_on_claude_is_byte_identical` (harness default stays silent, override survives).
-- Live-verified the Verification Gap Reviewer's central claim directly against the real tracked policy files: `_bmad-output/projects/{pyforge-atlas,pyforge-mason,pyforge-scribe,pyforge-warden}/planning-artifacts/marshal-policy.toml` all declare `harness_preference = ["cursor"]` and real cursor models in `model_tier_map` with zero occurrences of `model_cost_catalog` across all four files.
 
-**Residual risks:** the real-policy-file follow-up named above; the deferred spin-engine sibling-guard gap (medium, tracked in frontmatter `deferred`).
+**Residual risks:** the real-policy-file follow-up named above; the deferred loop-engine sibling-guard gap (medium, tracked in frontmatter `deferred`).
 
-## Criteria from v6 epics.md (Story 51.5)
+## Criteria (Story 51.5)
 
 As a fleet operator whose tier map may name a model id no provider declares,
 I want the fails-safe guard to fire for a model catalogued under *no* provider, not only under a different one —
@@ -131,6 +130,6 @@ documented design — for `sonnet` / `opus` on claude
 byte-identical (no finding), and the cross-provider case is unchanged
 **And** removing the uncatalogued branch silences the fixture (mutation test); no second gate
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-205` (FR-205). Ruled: `MARSHL-REQ-205` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-253`, which Story 51.5 covers.

@@ -4,25 +4,24 @@ type: feature
 ticket: 1
 status: done
 regenerated: '2026-07-25'
-source: 'epics.md (authoritative intent + acceptance criteria) + shipped code on main'
-original_spec: 'NEVER AUTHORED as a file — wave B9-H4 ran through the in-session agent loop, not bmad-create-story (which wrote files only for waves 0/A/B1-B8), confirmed by the migration session itself. Nothing was lost; there is no original to recover. Intent+ACs below are the real epics.md contract.'
+source: 'tickets.toml (authoritative intent + acceptance criteria) + shipped code on main'
 enriched: '2026-07-25 (merged PR #84 body + main commit log; dev narrative recovered, review-triage partial)'
 ---
 
 > **Contract-spec — no original ever existed (corrected 2026-07-25).** This story
 > (wave B9–H4) was built by the atlas migration's **in-session agent loop**, which —
-> unlike `bmad-create-story` (used only for waves 0/A/B1–B8) — never emitted a per-story
+> unlike `bmad-agent-po` (used only for waves 0/A/B1–B8) — never emitted a per-story
 > spec file. The atlas migration session (`01FYyQvBJuXwySiaMUUYCqBZ`) confirmed this
 > exhaustively: no such file exists in `implementation-artifacts/`, `.bmad-loop/runs/`
 > (which never existed for atlas), any git worktree, git history, or anywhere on disk.
 > **Nothing was lost — there is no original to recover.** This file carries the
 > load-bearing contract (Intent + Acceptance Criteria **verbatim** from the tracked
-> `planning-artifacts/epics.md`) plus a dev narrative reconstructed from the merged record
+> `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`) plus a dev narrative reconstructed from the merged record
 > (the "Dev narrative" section below). A fuller BMAD-story-format reconstruction (Dev
 > Agent Record + File List + Review Triage Log, built from the agent-loop transcripts) is
 > at `../../spec-archive/retro-story-files/4-1-c1.md` — the operator's web-session archive.
 
-## Contract (from epics.md — verbatim, authoritative)
+## Contract (from tickets.toml — verbatim, authoritative)
 
 ### Story C1 (4.1): Integrate `kedro-dagster` for scheduling + execution
 
@@ -37,7 +36,7 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 **Then** schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)
 **And** the three bootstrap profiles (maintainer / admin / consumer) exist as named Dagster job configurations with the guide's override precedence (explicit run-config/env beats profile defaults)
 **And** retries + phase state are observable in the Dagster UI
-**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `cf_atlas_core` defect is demonstrably retired
+**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `conda_forge_atlas_core` defect is demonstrably retired
 **And** a `dagster-dryrun` verify task exists (definitions load, schedules enumerate — no live execution); the schedule bring-up itself is an attended event (Q2)
 **And** Phase P stays `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule.
 
@@ -55,13 +54,13 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 - [x] schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)
 - [x] the three bootstrap profiles (maintainer / admin / consumer) exist as named Dagster job configurations with the guide's override precedence (explicit run-config/env beats profile defaults)
 - [x] retries + phase state are observable in the Dagster UI
-- [x] timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `cf_atlas_core` defect is demonstrably retired
+- [x] timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `conda_forge_atlas_core` defect is demonstrably retired
 - [x] a `dagster-dryrun` verify task exists (definitions load, schedules enumerate — no live execution); the schedule bring-up itself is an attended event (Q2)
 - [x] Phase P stays `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule.
 
 ## Dev Notes
 
-**Planning metadata (from `epics.md`):**
+**Planning metadata (from `tickets.toml`):**
 
 - **FRs:** FR-6.
 - **Invariants:** AD-6, AD-1 (`kedro-dagster` is replaceable glue; no upward imports), AD-23 (one execution plane; run admission serializes per dataset set — **admission clause RESTORED 2026-07-29: retracted 2026-07-27 as unimplemented (`AUD-ATLAS-046`), built and gated by Story 10.6 (`admission.py` + `settings.HOOKS`), which closes `DW-AD23-1`. C1's `in_process` executor still only serializes ops within a run — and on the Dagster plane it is load-bearing for admission's release path, `DW-AD23-2`**).
@@ -91,7 +90,7 @@ execution path.
 
 **Per-op timeouts retire a real failure class.** Every op carries its own
 `dagster/max_runtime` budget from `NODE_TIMEOUTS`. The legacy orchestrator had a single
-`1800s` `cf_atlas_core` timeout that could silently drop a phase and still score the run
+`1800s` `conda_forge_atlas_core` timeout that could silently drop a phase and still score the run
 green. Making the budget per-op means an overrunning node can no longer abort its
 siblings — the coarse-cap silent-drop class is retired *structurally*, not by raising the
 cap.
@@ -120,7 +119,6 @@ attended boundary.
 
 ### References
 
-- [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md#Story-C1]
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#§9-Story-C1]
 - [Architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md]
 
@@ -163,7 +161,7 @@ attended boundary.
 
 ### Agent Model Used
 
-In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-dev-story` story-file run.
+In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-agent-dev` story-file run.
 
 ### Completion Notes List
 
@@ -178,7 +176,7 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - with precedence run-config > env > profile default.
   - - Per-op timeouts: each op carries its OWN dagster/max_runtime tag (no single
   - job/run-level timeout) — the structural retirement of the legacy 1800s
-  - cf_atlas_core monolith. Operative F/K/N-vs-Phase-R isolation is delivered by
+  - conda_forge_atlas_core monolith. Operative F/K/N-vs-Phase-R isolation is delivered by
   - job separation (R rides only weekly bootstrap; F/K/N are own scheduled jobs).
   - - Phase P admin-config-only, reachable ONLY via the unscheduled
   - phase_p_pypi_downloads job (AC-6).
@@ -246,7 +244,7 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 - frontmatter `status` `shipped` → `done` (ledger row `4-1-integrate-kedro-dagster-for-scheduling-execution: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 - **Delivered 2026-07-18 — PR #84.** Full record: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-c-orchestration-visualization/tickets/story-integrate-kedro-dagster-for-scheduling-execution-plan.md`.
 
@@ -261,7 +259,7 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 **Then** schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)
 **And** the three bootstrap profiles (maintainer / admin / consumer) exist as named Dagster job configurations with the guide's override precedence (explicit run-config/env beats profile defaults)
 **And** retries + phase state are observable in the Dagster UI
-**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `cf_atlas_core` defect is demonstrably retired
+**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `conda_forge_atlas_core` defect is demonstrably retired
 **And** a `dagster-dryrun` verify task exists (definitions load, schedules enumerate — no live execution); the schedule bring-up itself is an attended event (Q2)
 **And** Phase P stays `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule.
 
@@ -272,6 +270,6 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 - **Verify gate:** **builds `dagster-dryrun`**.
 - **Depends on:** Epic 3 complete (nodes + refresh assets to schedule).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 133: coverage map row FR-6 -> Epic 4, C1 (PRD arrow `FR-6 <- ATLAS-CAP-4`).
+The entry covers `ATLAS-CAP-4`.

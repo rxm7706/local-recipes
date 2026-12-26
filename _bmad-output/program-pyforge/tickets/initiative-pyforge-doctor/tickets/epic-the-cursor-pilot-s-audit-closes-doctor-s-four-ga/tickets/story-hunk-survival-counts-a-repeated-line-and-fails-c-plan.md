@@ -24,18 +24,17 @@ surface:
   - '.github/workflows/detectors.yml'
   - 'tests/scripts/test_detectors_blocking_steps.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md'
   - 'pixi.toml'
   - 'environment.yaml'
   - 'docs/how-to/pixi-tasks.md'
   - 'docs/how-to/run-a-deferral-burn-down.md'
   - 'docs/how-to/run-and-understand-detectors.md'
   - 'docs/map.yaml'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-cursor-pilot-s-audit-closes-doctor-s-four-ga/tickets/story-hunk-survival-counts-a-repeated-line-and-fails-c-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-resolved-row-carries-its-proof-and-its-fix-sur/tickets/story-a-resolved-row-s-fix-survives-the-branch-and-a-t-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-cursor-pilot-burns-down-four-small-warden-rows/tickets/story-the-cursor-pilot-s-four-warden-fixes-plan.md
   - docs/dreams/pyforge-doctor.md
@@ -347,7 +346,7 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
 - Never use `git apply`, and never write a temporary tree.
 - Never re-cite or reopen another station's row from a historical replay.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:` (Story 78.3's trigger).
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 </intent-contract>
 
@@ -663,7 +662,7 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   The story's review follow-ups are complete; status stays `in-review` (it reads `done` once the coordinator's AC14
   and the PR bar pass).
 
-## Criteria from v6 epics.md (Story 78.2)
+## Criteria (Story 78.2)
 
 As an operator merging a burn-down,
 I want a revert of one site of a repeated fix line, and a branch whose range cannot be read, to fail the blocking step,
@@ -672,7 +671,6 @@ So that a resolved row whose fix is gone cannot pass on a line that happens to o
 **Type:** feature • **Effort:** M • **Deps:** 78.1 (same PR; cross-station, same PR: AC10 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-102 (amended 2026-11-30); AD-15 (one clause added 2026-11-30)
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py`, `src/shared/packages/pyforge-doctor/tests/unit/doctor_source_child.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py`, `.claude/skills/pyforge-doctor/`, `.claude/skills/.export-manifest.json`, `AGENTS.md`, `.github/workflows/detectors.yml`, `tests/scripts/test_detectors_blocking_steps.py`, `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `pixi.toml`, `environment.yaml`, `docs/how-to/pixi-tasks.md`, `docs/how-to/run-a-deferral-burn-down.md`, `docs/how-to/run-and-understand-detectors.md`, `docs/map.yaml`
-**Spec:** `planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
 **Given** `_undone` tests membership, so a revert of one site of a fix whose line repeats elsewhere in the file reads as "stands", and an unresolvable base is a WARN that exits 0 in the blocking Detectors step
 **When** the undone rule counts each telling line against the fix commit's own post-image (a pure addition also needs its own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the blocking step runs the source with `--fail-unevaluable`
 **Then** the audit's two probes FAIL (only the `OsvEngine` site of `03a5cff7a6`, only the `cli.py:1857` line of `6469e67443`), a refactor that folds two copies into one helper passes, and a lost base or a gather that raises FAILs that step as `hunk-survival-unevaluable`

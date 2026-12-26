@@ -150,7 +150,7 @@ All 9 patch fixes applied; full suite re-verified green (1579 passed) after patc
 
 All 14 patch fixes applied; full suite re-verified green (1589 passed — net +10 tests) after patching.
 
-### 2026-07-23 — Review pass (second independent follow-up, bmad-dev-auto)
+### 2026-07-23 — Review pass (second independent follow-up, bmad-agent-dev)
 
 - intent_gap: 0
 - bad_spec: 0
@@ -212,7 +212,7 @@ All 12 patch fixes applied; full suite re-verified green (1600 passed — net +1
 
 **Residual risks:** the license axis retains a narrower reachable duplicate-id crash (per-ecosystem dispatch, same name+version unresolved in both ecosystems) — ledgered, orchestrator-owned; the bundled-registry canary converts future re-copy breakage into a named maintenance task but cannot future-proof fixture expectations against arbitrary data changes; `--require-lts` still gates without an LTS signal in the emitted data (already ledgered for Story 6.5).
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 As a **platform owner tracking supportability**,
 I want tiered, age-honest currency verdicts for components and the Python runtime, gateable the moment I configure a policy,
@@ -226,8 +226,8 @@ So that EOL exposure is visible by default and blockable in v1 (FR34/FR-35 — D
 
 **Given** `--max-lag` / `--require-lts` / `--fail-on-eol` (FR-35 — v1, D12), **When** any flag is set, **Then** the flags **parse into the FR-30 ConfigLoader tables** and `config.py` flips the currency axis's `gating` bool — **this story's producer never feeds a rung above `warn`** (producer meta-test); escalation (`eol`/over-lag → `policy-violation`, `unknown` → `indeterminate`, **freshness-preconditioned**: a stale bundled registry under an active currency policy → `indeterminate`, never a pass — NFR-S9) is **asserted end-to-end in story 6.5**. **And** this story consumes `feeds.py` (6.4's skeleton) for the endoflife cache — it builds no private cache and computes no staleness itself.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-34` (FR-34), `WARDEN-REQ-35` (FR-35) and `WARDEN-REQ-37` (FR-37). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-34` (FR-34), `WARDEN-REQ-35` (FR-35) and `WARDEN-REQ-37` (FR-37).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4` and `WARDEN-CAP-11`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-34`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6; `WARDEN-CAP-11` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-34`, `WARDEN-REQ-35`, whose line's arrow names `WARDEN-CAP-11`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4` and `WARDEN-CAP-11`.

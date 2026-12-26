@@ -66,7 +66,7 @@ code gap.
 |---|---|---|
 | `../initiative-pyforge-atlas.md` | ATLAS-CAP-8 (28 pages), Constraint "One execution plane" (false admission claim), § Success signal (retirement), `status: shipped` scope | **This change** |
 | `../gate-contract.md` | Attended-events table lists the benchmark; must not read as delivered | **This change** |
-| `planning-artifacts/README.md` | Documents "two spec shapes are deliberate" — contradicted by the operator's 045 decision | **This change** |
+| `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/README.md` | Documents "two spec shapes are deliberate" — contradicted by the operator's 045 decision | **This change** |
 | `specs/spec-a2*.md`, `specs/spec-b6*.md` | 73 vs live 86 | This change (or adopt PR #131) |
 | all 32 `specs/spec-<story>.md` | uniform `status: shipped` frontmatter | Adopt PR #131 + extend to the 12 |
 | `ARCHITECTURE-SPINE.md` AD-9 / AD-23 | demotions | **Adopt PR #131** |
@@ -150,7 +150,7 @@ not that every attended boundary event has been discharged.
 Amend the attended-boundary table so the three rows read as **outstanding**, not as completed
 ceremony. Add: *"None of these three has occurred as of 2026-07-27."*
 
-### 4.5 `planning-artifacts/README.md` — reverse the 045 guidance
+### 4.5 `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/README.md` — reverse the 045 guidance
 
 **OLD** — "The two spec shapes are deliberate… Normalizing the 12 would mean editing recovered
 originals, which costs more in provenance than it buys in uniformity."

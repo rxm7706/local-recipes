@@ -19,7 +19,6 @@ surface:
   - '.github/workflows/pyforge-station-tests.yml'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -89,7 +88,7 @@ working directory. That chain is the half's floor in one tree. `test_preflight_p
 and now runs beside it. Running builds side by side needs one copy of `docs-site/` per worker, which this story does
 not attempt.
 
-## Criteria from v6 epics.md (Story 58.1)
+## Criteria (Story 58.1)
 
 As the operator whose PR waits on `herald-live-test`,
 I want herald's halves to run under xdist with every module that builds the site in one group, and the live half's CI job in two shards,
@@ -98,7 +97,6 @@ So that 650 tests stop waiting on one core behind the site builds.
 **Type:** chore • **Effort:** M • **Deps:** steward 124.1, steward 124.2 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (herald's feature and its two suite tasks), `pixi.lock`, `environment.yaml`, `src/shared/packages/pyforge-herald/tests/conftest.py`, `src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py` (new), `.github/workflows/pyforge-station-tests.yml` (the `herald-live-test` job)
-**Spec:** `planning-artifacts/specs/spec-58-1-herald-s-suite-runs-under-xdist-its-site-builds-in-one-worker.md`
 **Given** `d039bc7de3`, where `pyforge-herald-live-test` is one process: `812 passed` in 230 s alone, 441 to 471 s inside a full preflight, 263 to 425 s as the CI job; about 160 s are tests that run `astro build` with `docs-site/` as their working directory
 **When** `pytest-xdist` is in herald's environment, both halves pass `-n auto --dist loadgroup`, each module that names the build helper `tests/meta/pages_astro.py`, the one module that runs Astro, carries one shared `xdist_group`, and the `herald-live-test` job runs as two `pytest-split` shards whose coverage reports the gate merges
 **Then** each half passes with the passed and skipped counts it had, the live half takes under 210 s alone on 16 threads (its builds, about 180 s, still run in turn in the one tree), the package half under 25 s, and herald's coverage gate passes on the merged reports

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,19 +10,19 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-1-relocate-atlas-data-defaults-and-add-pyforge-atlas-bootstrap"
+ledger_key = "20-1-relocate-atlas-data-defaults-and-add-pyforge-atlas-bootstrap"
 
 [[entry]]
 id = 2
 type = "story"
-title = "Remove cf_atlas.db seeds from production datasets"
+title = "Remove conda_forge_atlas.db seeds from production datasets"
 description = "no"
 verify = "no"
 covers = []
 after = ["21.1"]
 hitl = false
 risk = "low"
-v6_key = "20-2-remove-cf_atlas-db-seeds-from-production-datasets"
+ledger_key = "20-2-remove-conda_forge_atlas-db-seeds-from-production-datasets"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["21.2"]
 hitl = false
 risk = "low"
-v6_key = "20-3-tier-0-harden-and-live-catalog-contract"
+ledger_key = "20-3-tier-0-harden-and-live-catalog-contract"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "20-4-tier-1-catalog-sources-selfexplainml-anaconda-basilisk-aoss"
+ledger_key = "20-4-tier-1-catalog-sources-selfexplainml-anaconda-basilisk-aoss"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["21.4"]
 hitl = false
 risk = "low"
-v6_key = "20-5-tier-2-sources-about-curated-orgs-artifactory-names"
+ledger_key = "20-5-tier-2-sources-about-curated-orgs-artifactory-names"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["21.5"]
 hitl = false
 risk = "low"
-v6_key = "20-6-upstream_discovery-identity-join-and-export-parquet"
+ledger_key = "20-6-upstream_discovery-identity-join-and-export-parquet"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = ["21.6"]
 hitl = false
 risk = "low"
-v6_key = "20-7-quartet-thin-out-and-gist-wrapper"
+ledger_key = "20-7-quartet-thin-out-and-gist-wrapper"
 
 [[entry]]
 id = 8
@@ -94,8 +94,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-8-end-to-end-verification-gate"
-notes = ["v6 Deps names 21.7, which is no story of this station"]
+ledger_key = "20-8-end-to-end-verification-gate"
+notes = []
 
 [[entry]]
 id = 9
@@ -107,8 +107,8 @@ covers = ["ATLAS-CAP-40"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-9-vizro-bootstrap-health-pages-optional-cap-5"
-notes = ["v6 Deps names 21.8, which is no story of this station"]
+ledger_key = "20-9-vizro-bootstrap-health-pages-optional-cap-5"
+notes = []
 
 [[entry]]
 id = 10
@@ -120,5 +120,5 @@ covers = ["ATLAS-CAP-41"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-10-kedro-viz-ci-path-sync-optional-cap-6"
-notes = ["v6 Deps names 21.8, which is no story of this station"]
+ledger_key = "20-10-kedro-viz-ci-path-sync-optional-cap-6"
+notes = []

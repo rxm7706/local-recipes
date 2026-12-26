@@ -9,14 +9,13 @@ difficulty: 'medium'
 story: 31-1-scribe-s-public-contract-is-written-down-and-a-meta-test-holds-it
 spec: spec-pyforge-scribe
 surface:
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-31-1-scribe-s-public-contract-is-written-down-and-a-meta-test-holds-it.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-scribe-s-public-contract-is-written-down-and-a-m-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/cutover-readiness-audit-2026-11-10.md
   - docs/dreams/pyforge-scribe.md
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
@@ -75,7 +74,7 @@ Type / Effort / Deps: feature (flag-exempt: detector-or-gate) / M / none.
 **Never:**
 - Do not change a verb, a flag or an exit code: this story records the contract, it does not move it.
 - Do not import `django`, `django_scribe_portal` or `django_pyforge` from the test.
-- Do not edit `SPEC.md` (Story 31.2 re-derives it).
+- Do not edit the initiative ticket (Story 31.2 re-derives it).
 
 </intent-contract>
 
@@ -118,7 +117,7 @@ Type / Effort / Deps: feature (flag-exempt: detector-or-gate) / M / none.
 
 - 2026-11-11, `pixi run -e pyforge-scribe pyforge-scribe-test`: Story 33.1's split guard (`test_live_tree_split.py::test_the_suite_splits_on_live_tree_and_postgres_and_skips_only_listed_sites`) named `tests/meta/test_public_contract.py` for resolving the repository root at import (`ROOT = _repo_root()` in the module body). Fixed in that file: `_repo_root()` is cached with `functools.cache`, and the module constants are now the helpers `_packages()`, `_contract()` and `_mcp_asgi()`, called only inside the tests and fixtures. Both modules pass (37 tests), ruff check and format are clean, and the station suite exits 0 (533 passed, 5 skipped).
 
-## Criteria from v6 epics.md (Story 31.1)
+## Criteria (Story 31.1)
 
 As a second root that rebuilds scribe from its Spec,
 I want every verb, flag, MCP tool, flag key, environment variable and exit code scribe serves written in one companion and held by a test,
@@ -127,13 +126,12 @@ So that the contract a rebuild re-derives is the one the code serves, and a new 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-4 (amended 2026-11-10; FR-54); AD-7 (the CLI is the sole public contract)
 **Flag:** `flag-exempt: detector-or-gate` (a contract record and the meta-test that judges it; a gated gate reports a silent green, `spec-feature-flag-governance` Q2)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md` (new), `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` (new; `pytestmark = pytest.mark.live_tree`)
-**Spec:** `planning-artifacts/specs/spec-31-1-scribe-s-public-contract-is-written-down-and-a-meta-test-holds-it.md`
 **Given** at `82a2b18828` the Spec names three of the CLI's five command groups, no MCP tool and no environment variable, while `pyforge.scribe.cli.app` has five groups and django-scribe's MCP face serves `start_recall` and `get_recall`
 **When** this story lands
 **Then** `contract.md` has one table per family: the CLI verbs and flags (a row per verb path, starting `` | `scribe <path>` | ``; `index move-list` marked retired with SCRIBE-CAP-34), the MCP tools, the flag key `pyforge.scribe.bmad_estate_catalog`, the environment variables (the package's, the surface scripts', and those inherited through `pyforge.core`) and the exit codes; `test_public_contract.py` derives the code side (the click tree, an AST scan of `typer.Exit(code=)` and of `os.environ` reads, flag-key literals, the `*_TOOL` constants of django-scribe's `mcp_asgi.py` read as text) and exits 1 naming each item present in the code and absent from `contract.md`
 **And** a planted contract missing one item of each family is reported by name (`-k test_checker_names_a_missing`: 6 passed); the test imports no host or portal code; `pixi run --frozen -e pyforge-guild lint-types` exits 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-21` (FR-54). Restored on the evidence of `archive-v6/epics.md` line 1183, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-4 (amended 2026-11-10; FR-54); AD-7 (the CLI is the sole public contract).
+The entry covers `SCRIBE-REQ-21` (FR-54).

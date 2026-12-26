@@ -18,7 +18,7 @@ Minted 2026-12-07 from the station Dream's entry of the same date, "The operator
 
 **HARD boundaries:**
 - This Epic runs on `main` after the execution pull request has merged, on the v7 store and through the v7 dispatch; nothing of it is built on the execution branch. Its Stories are written in today's citation forms and are converted with the rest of doctor's plan.
-- A rewrite Story changes a requirement or invariant line of doctor's initiative ticket only through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first (ruling (n), "Through bmad-agent-po (Recommended)"). A rewrite changes how a line is written, never what it requires: a line whose meaning would have to move is listed for the operator and left. No rewrite edits a dated Dream entry, a file under `archive-v6/` or another station's initiative.
+- A rewrite Story changes a requirement or invariant line of doctor's initiative ticket only through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first (ruling (n), "Through bmad-agent-po (Recommended)"). A rewrite changes how a line is written, never what it requires: a line whose meaning would have to move is listed for the operator and left.
 - Nothing is exempted, and no baseline row is added to bring a count down (rulings (am) and (an)). The counts are the ones the two sources of Story 83.11 report; each Story takes them again at build, and the live count is the bar. The rehearsals measured warden's initiative only, so doctor's own counts are not known today.
 - Which files `spec-lint`'s count covers is this plan's reading (DOCTOR-CAP-106 as amended 2026-12-07), and what ruling (am) asks beyond the linter's own reach is an open question for the operator. Stories 84.1 and 84.4 take the answer that stands when each is built.
 - Stories 84.3 and 84.4 wait on every rewrite Story of the eight rewrite Epics, eighteen in all: the four of steward's 166 (166.1 and 166.2 for steward's initiative, 166.3 and 166.4 for the guild's, which has no station; that the guild's rewrite is steward's is steward's plan's choice and the operator's to confirm) and the two of each of marshal's 140, doctor's 84, herald's 75, scribe's 45, atlas's 58, mason's 52 and warden's 39. A Story that finds its count above zero, or one of those eighteen Stories not `done`, stops and changes nothing.
@@ -49,6 +49,5 @@ Minted 2026-12-07 from the station Dream's entry of the same date, "The operator
 
 ## Notes
 
-- Converted from v6 `## Epic 84` (ledger key `epic-84`: backlog).
 - Validation 2026-12-19 (chain-currency cascade, arch → epics, doctor Story 84.1): the tree was checked against the PRD and the architecture re-stamped the same day; neither moves a requirement, an epic's `covers` or an order, and `tickets.py trace` declares the same 147 ids as before.
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 84.1 waits on Stories 83.11, 83.12; Story 84.2 waits on Stories 83.11, 83.12, so this Epic waits on Epic 83 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.

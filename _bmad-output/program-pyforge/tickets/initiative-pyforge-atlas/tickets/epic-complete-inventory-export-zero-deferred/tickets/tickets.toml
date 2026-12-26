@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,8 +10,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-1-tier-3-bulk-os-indexes"
-notes = ["v6 Deps names 21.4; as `after` it would close a cycle"]
+ledger_key = "22-1-tier-3-bulk-os-indexes"
+notes = []
 
 [[entry]]
 id = 2
@@ -23,8 +23,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-2-enterprise-jfrog-consumption-parquet"
-notes = ["v6 Deps names 21.5; as `after` it would close a cycle"]
+ledger_key = "22-2-enterprise-jfrog-consumption-parquet"
+notes = []
 
 [[entry]]
 id = 3
@@ -36,8 +36,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-3-priority-rules-in-kedro-inventory_priority_assignments"
-notes = ["v6 Deps names 23.2, which is no story of this station", "waited on 21.6 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md:1969); kept as a note by ruling (dr)"]
+ledger_key = "22-3-priority-rules-in-kedro-inventory_priority_assignments"
+notes = []
 
 [[entry]]
 id = 4
@@ -49,8 +49,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-4-deliverable-a-packaging_candidate_status"
-notes = ["v6 Deps names 23.3, which is no story of this station", "v6 Deps names 23.8, which is no story of this station", "waited on 21.3 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md:1974); kept as a note by ruling (dr)"]
+ledger_key = "22-4-deliverable-a-packaging_candidate_status"
+notes = []
 
 [[entry]]
 id = 5
@@ -62,8 +62,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-5-identity_complete_export-parquet-canonical"
-notes = ["v6 Deps names 23.3, which is no story of this station", "v6 Deps names 23.4, which is no story of this station"]
+ledger_key = "22-5-identity_complete_export-parquet-canonical"
+notes = []
 
 [[entry]]
 id = 6
@@ -75,8 +75,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-6-bsl-gist-aggregates-cap-8d"
-notes = ["v6 Deps names 23.5, which is no story of this station"]
+ledger_key = "22-6-bsl-gist-aggregates-cap-8d"
+notes = []
 
 [[entry]]
 id = 7
@@ -88,8 +88,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-7-zero-deferred-e2e-gate"
-notes = ["v6 Deps names 23.5, which is no story of this station", "v6 Deps names 23.6, which is no story of this station", "v6 Deps names 23.8, which is no story of this station", "v6 Deps names 23.9, which is no story of this station"]
+ledger_key = "22-7-zero-deferred-e2e-gate"
+notes = []
 
 [[entry]]
 id = 8
@@ -101,8 +101,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-notes = ["waited on 21.4 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md:1996); kept as a note by ruling (dr)", "waited on 21.5 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md:1996); kept as a note by ruling (dr)"]
-v6_key = "22-8-workbook-free-metrics-universe-kedro-inventory_universe-analysis-xlsx-optional"
+notes = []
+ledger_key = "22-8-workbook-free-metrics-universe-kedro-inventory_universe-analysis-xlsx-optional"
 
 [[entry]]
 id = 9
@@ -114,5 +114,5 @@ covers = []
 after = ["22.1"]
 hitl = false
 risk = "low"
-v6_key = "22-9-quartet-workbook-retirement-thin-actuators-no-openpyxl-in-scripts"
-notes = ["v6 Deps names 23.4, which is no story of this station", "v6 Deps names 23.5, which is no story of this station", "v6 Deps names 23.6, which is no story of this station", "v6 Deps names 23.8, which is no story of this station"]
+ledger_key = "22-9-quartet-workbook-retirement-thin-actuators-no-openpyxl-in-scripts"
+notes = []

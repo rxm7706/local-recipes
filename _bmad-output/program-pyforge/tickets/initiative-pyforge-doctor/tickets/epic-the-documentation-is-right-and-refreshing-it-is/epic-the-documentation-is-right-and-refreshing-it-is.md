@@ -18,7 +18,7 @@ Minted 2026-09-19 (night) from `spec-pyforge-doctor` DOCTOR-CAP-83/84, seeded th
 Realization log at the review of PR #1529 (a parallel session's documentation PR: 14 authored pages with day-one errors,
 130 README stubs inside skill dirs, a map check that scanned everything `docs/MAP.md` excludes, ten laundering re-stamps,
 a hand-written Spec whose DOCTOR-CAP-82 / Epic 29 collided with #1526's). Research:
-`planning-artifacts/research/documentation-currency-and-repeatable-refresh-2026-09-19.md`. Extends Epics 22–23 (the
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/documentation-currency-and-repeatable-refresh-2026-09-19.md`. Extends Epics 22–23 (the
 Diátaxis map, the docs shelf) with enforcement and currency. **HARD boundaries:** the map's own scope contract (four
 quadrants) is the detector's scope; docs detectors start warn (DOCTOR-CAP-62) and are promoted to fail per check; generated pages
 are never hand-edited; skill directories hold only the Agent Skills layout; doctor owns the chain, a station owns the
@@ -44,4 +44,3 @@ Minted 2026-09-19 (night) from `spec-pyforge-doctor` DOCTOR-CAP-83/84, seeded th
 
 ## Notes
 
-- Converted from v6 `## Epic 30` (ledger key `epic-30`: done).

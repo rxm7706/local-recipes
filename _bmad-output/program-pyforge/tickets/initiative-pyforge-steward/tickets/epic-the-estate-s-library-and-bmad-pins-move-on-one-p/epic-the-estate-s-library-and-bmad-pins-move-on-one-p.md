@@ -67,4 +67,3 @@ Minted 2026-10-13 from the station Dream's entry of that date (estate refresh) a
 
 ## Notes
 
-- Converted from v6 `## Epic 100` (ledger key `epic-100`: done).

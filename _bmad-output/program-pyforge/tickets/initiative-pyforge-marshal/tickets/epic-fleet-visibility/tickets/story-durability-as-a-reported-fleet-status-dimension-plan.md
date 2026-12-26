@@ -83,7 +83,7 @@ baseline_revision: '8f8c22376765aeef9c6ff592ae797c06a59478dc'
 - reject: 0
 - addressed_findings:
   - `[critical]` `[patch]` **Degraded rows (`journal_unreadable`, `has_run=False`) structurally suppressed real unpushed-work evidence -- the exact false-green this whole story exists to eliminate.** Found by the Blind Hunter, specifically tasked with investigating a design gap the implementing engineer had already flagged in their own report. Confirmed the diff's own tests codified the bug as expected behavior (`test_*_never_surfaces_unpushed_work` asserted `unpushed_work is None` even given a real matching detector finding). Root cause: `build_fleet_row` hardcoded `"unpushed_work": None` in both degraded-row branches instead of reading `facts.unpushed_work` (an independently-sourced signal with no dependency on journal/run state at all). Fixed: both branches now report `facts.unpushed_work` verbatim; the existing WARN-emission gate (keyed off the resulting row, not `facts` directly) now correctly fires for degraded rows too. Both tests renamed and inverted to assert the finding DOES surface (`test_journal_unreadable_row_still_surfaces_real_unpushed_work`, `test_has_run_false_row_still_surfaces_real_unpushed_work`).
-  - `[medium]` `[patch]` **A bare `"python3"` was used to launch the detector subprocess instead of `sys.executable`, diverging from `cli/spin.py`'s own established precedent for spawning a Python child under the SAME interpreter Marshal itself runs under.** Found by the Edge Case Hunter. In a pixi/conda environment whose activated shell doesn't expose a bare `python3` on `PATH`, this would silently degrade every run to `MRS-STATUS-009` ("detector unavailable") -- failing safe, but defeating the whole feature in exactly the environments most likely to differ from a developer's default shell. Fixed: `sys.executable`.
+  - `[medium]` `[patch]` **A bare `"python3"` was used to launch the detector subprocess instead of `sys.executable`, diverging from `cli/loop_run.py`'s own established precedent for spawning a Python child under the SAME interpreter Marshal itself runs under.** Found by the Edge Case Hunter. In a pixi/conda environment whose activated shell doesn't expose a bare `python3` on `PATH`, this would silently degrade every run to `MRS-STATUS-009` ("detector unavailable") -- failing safe, but defeating the whole feature in exactly the environments most likely to differ from a developer's default shell. Fixed: `sys.executable`.
   - `[medium]` `[patch]` **A structurally-valid-but-incomplete detector finding entry (missing/wrong-typed `files`/`stat`/`remedy`) was still treated as "matched," producing a real `MRS-STATUS-008` WARN with garbage content (e.g. "carries None file(s)... (None) -- None") instead of degrading cleanly.** Found by the Edge Case Hunter. Fixed: `files`/`stat`/`remedy` are now type-validated (int/non-empty-str/non-empty-str); a malformed entry is skipped (never surfaced with placeholder content), without escalating the WHOLE sweep to "detector unavailable" over one bad entry.
   - `[low]` `[patch]` **The detector's own `stat` text was interpolated into the text-format renderer with no sanitization -- an embedded newline could break the "one line per row" contract every text-format consumer relies on.** Found by the Edge Case Hunter. Fixed: `stat` is newline-stripped before interpolation.
 - deferred: none this pass (the remaining low-priority "timeout budget claim vs. real NFR-14 enforcement" comment inaccuracy was corrected inline as part of this same patch pass, not deferred).
@@ -108,18 +108,18 @@ baseline_revision: '8f8c22376765aeef9c6ff592ae797c06a59478dc'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `3195f8c292` (2026-08-07, "Merge pull request #287 from rxm7706/marshal/5-5-durability-fleet-status-dimension"). Ledger row `5-5-durability-as-a-reported-fleet-status-dimension: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `3195f8c292` (2026-08-07, "Merge pull
+request #287 from rxm7706/marshal/5-5-durability-fleet-status-dimension"). Ledger row
+`5-5-durability-as-a-reported-fleet-status-dimension: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.5)
+## Criteria (Story 5.5)
 
 As the operator,
 I want unpushed work reported on the owning row in `marshal status`, not only in a separate detector's output,
@@ -138,6 +138,6 @@ So that "is the fleet's work saved?" never again needs a second command.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-68` (FR-62). Restored: `MARSHL-REQ-68` from `archive-v6/epics.md` line 1432 (Story 5.5's `**FR/AD:**` line: `FR-62`).
+The entry covers `MARSHL-REQ-68` (FR-62).

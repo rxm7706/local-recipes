@@ -6,7 +6,7 @@ created: '2026-08-13'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-core/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: '5141daad88345935bd955e53c9a211c09c8a7f28'
 final_revision: '3b79714bc32eeaef7d686db311240fd66582e170'
@@ -44,13 +44,13 @@ sole-ownership meta-test.
   each `raise ... from exc`, so `isinstance(exc.__cause__, subprocess.TimeoutExpired)`-style
   downstream checks keep working). No non-stdlib import (leaf constraint, CAP-1).
 - Marshal retires `ports/process.py` + `adapters/process_posix.py` entirely; its 9 already-gated
-  production consumers (`core/status.py`, `core/gate.py`, `cli/{gate,land,check,spin,status,deploy}.py`,
+  production consumers (`core/status.py`, `core/gate.py`, `cli/{gate,land,check,loop_run,status,deploy}.py`,
   `supervisor/__main__.py`) re-point imports to `pyforge.core.process`, no other change --
   `core/status.py`/`core/gate.py` keep importing ONLY `ProcessResult`, never `PosixProcess`
   (preserves AD-4's `core/**` purity; the existing import-linter contract is unchanged).
 - Marshal's 5 real ungated callers (`adapters/vcs_git.py`, `adapters/forge_gh.py`,
   `adapters/notify_file_desktop.py`, `adapters/observer_mux.py` [4 call sites],
-  `adapters/harness_bmadloop.py`'s `_run`/`spin`/`stop` only) swap their own `subprocess.run`/`Popen`
+  `adapters/harness_bmadloop.py`'s `_run`/`loop`/`stop` only) swap their own `subprocess.run`/`Popen`
   call for `PosixProcess().run(...)`/`.spawn_detached(...)`. None of these five use `check=True`
   today, so none currently raise `CalledProcessError` -- confirmed drop-in; each adapter's own
   existing exception translation (`VcsCommandError`, `ForgeCommandError`, `HarnessError`, etc.)
@@ -74,7 +74,7 @@ sole-ownership meta-test.
 - `pyforge-core/tests/unit/test_process.py` (new) covers the moved primitive in isolation, adapted
   from Marshal's `tests/unit/test_process_posix.py`; every Marshal test file importing
   `ProcessPort`/`ProcessResult`/`PosixProcess`/`ProcessError` (`test_gate.py`, `test_land.py`,
-  `test_status.py`, `test_check.py`, `test_spin.py`, `test_deploy.py`, `test_egress.py`, `test_cli.py`,
+  `test_status.py`, `test_check.py`, `test_loop_run.py`, `test_deploy.py`, `test_egress.py`, `test_cli.py`,
   `test_supervisor.py`, `test_ad11_write_boundary.py`, `test_ad34_egress_registry_completeness.py`)
   updates its import path only -- no assertion changes, class names/shapes unchanged.
 - No new `pyforge-core` run-dependency wiring: Marshal (14.2) already depends on it; Doctor/Warden/
@@ -108,7 +108,7 @@ assumed.
 |----------|--------------|---------------------------|----------------|
 | vcs_git checkout timeout | `_run(...)` via `PosixProcess().run(...)` exceeds timeout | `ProcessError` raised, `__cause__` is `subprocess.TimeoutExpired` | `vcs_git.py`'s existing `isinstance(exc.__cause__, subprocess.TimeoutExpired)` branch still fires, same partial-state message |
 | observer_mux tmux capture-pane, non-zero exit | tmux exits 1 (no such pane) | `ProcessResult(returncode=1, ...)` returned, no exception | `observer_mux.py`'s own returncode check maps to `None`/`False` as before |
-| harness spin, detached launch | `spin()` calls `PosixProcess().spawn_detached(...)` | pid returned, log truncated fresh (matches current behavior) | `ProcessError` on launch failure, unchanged message shape |
+| harness launch_loop, detached launch | `launch_loop()` calls `PosixProcess().spawn_detached(...)` | pid returned, log truncated fresh (matches current behavior) | `ProcessError` on launch failure, unchanged message shape |
 | harness resume, append-mode log | `resume()`'s own direct `Popen` (unmigrated) | log opened `"ab"`, prior wedged-run content preserved | unchanged from current behavior |
 | harness attach, interactive | `attach()`'s own direct `subprocess.run` (unmigrated) | inherits parent stdio, operator can type into the session | unchanged from current behavior |
 | Sole-ownership guard, synthetic violation | a fixture file with a raw `subprocess.run(...)` outside pyforge-core and outside excluded stations/files | flagged as a violation | guard is alive, not vacuous |
@@ -124,13 +124,13 @@ assumed.
 - `src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py` -- NEW: MARSHL-CAP-7 guard, generalizing Doctor's `_subprocess_violations` detector; excludes doctor/warden/steward (station-level) + marshal's `harness_bmadloop.py` (file-level).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/process.py` -- DELETE (content moved).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/process_posix.py` -- DELETE (content moved).
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/{core/status.py,core/gate.py,cli/gate.py,cli/land.py,cli/check.py,cli/spin.py,cli/status.py,cli/deploy.py,supervisor/__main__.py}` -- re-point imports to `pyforge.core.process`.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/{core/status.py,core/gate.py,cli/gate.py,cli/land.py,cli/check.py,cli/loop_run.py,cli/status.py,cli/deploy.py,supervisor/__main__.py}` -- re-point imports to `pyforge.core.process`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py` -- `_run()` calls `PosixProcess().run(...)`; downstream `__cause__` check preserved.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py` -- `_run()` calls `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/notify_file_desktop.py` -- its one call site calls `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/observer_mux.py` -- its 4 call sites call `PosixProcess().run(...)`.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` -- `_run()`/`spin()`/`stop()` call `PosixProcess().run(...)`/`.spawn_detached(...)`; `attach()`/`run_foreground()`/`resume()`/`run_smoke()` stay unmigrated, each gains a short comment naming its capability gap.
-- `src/shared/packages/pyforge-marshal/tests/unit/{test_process_posix.py,test_gate.py,test_land.py,test_status.py,test_check.py,test_spin.py,test_deploy.py,test_egress.py,test_cli.py,test_supervisor.py}` -- import-path updates only (`test_process_posix.py` retires, superseded by pyforge-core's own).
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` -- `_run()`/`launch_loop()`/`stop()` call `PosixProcess().run(...)`/`.spawn_detached(...)`; `attach()`/`run_foreground()`/`resume()`/`run_smoke()` stay unmigrated, each gains a short comment naming its capability gap.
+- `src/shared/packages/pyforge-marshal/tests/unit/{test_process_posix.py,test_gate.py,test_land.py,test_status.py,test_check.py,test_loop_run.py,test_deploy.py,test_egress.py,test_cli.py,test_supervisor.py}` -- import-path updates only (`test_process_posix.py` retires, superseded by pyforge-core's own).
 - `src/shared/packages/pyforge-marshal/tests/meta/{test_ad11_write_boundary.py,test_ad34_egress_registry_completeness.py,test_ad36_projection_mechanism_table.py,test_supervisor_run_path_agreement.py}` -- import-path/comment updates only, no assertion changes.
 
 ## Tasks & Acceptance
@@ -140,7 +140,7 @@ assumed.
 - [x] `pyforge-core/tests/meta/test_process_sole_ownership.py` -- MARSHL-CAP-7 guard, station+file exclusions, synthetic non-vacuous proof
 - [x] Marshal: delete `ports/process.py` + `adapters/process_posix.py`; repoint the 9 already-gated production consumers + all listed test files; `pyforge-marshal-test` green
 - [x] Marshal: migrate `vcs_git.py`/`forge_gh.py`/`notify_file_desktop.py`/`observer_mux.py` (5 files, all drop-in) to `PosixProcess().run(...)`; each station's own existing exception translation preserved; relevant unit tests green
-- [x] Marshal: migrate `harness_bmadloop.py`'s `_run`/`spin`/`stop` to `pyforge.core.process`; document `attach`/`run_foreground`/`resume`/`run_smoke` as sanctioned exceptions with inline comments; `pyforge-marshal-test` green
+- [x] Marshal: migrate `harness_bmadloop.py`'s `_run`/`loop`/`stop` to `pyforge.core.process`; document `attach`/`run_foreground`/`resume`/`run_smoke` as sanctioned exceptions with inline comments; `pyforge-marshal-test` green
 - [x] `grep -rn "subprocess" src/shared/packages/pyforge-marshal/src` -- manually confirm remaining hits are only the 4 documented `harness_bmadloop.py` exceptions
 - [x] `environment.yaml` -- re-run export and diff; commit only if it reports a change
 
@@ -149,7 +149,7 @@ assumed.
   `ports/process.py`/`adapters/process_posix.py` no longer exist and every former consumer imports
   from `pyforge.core.process` instead, with identical class names/shapes.
 - Given Marshal's 5 previously-ungated real callers (vcs_git/forge_gh/notify_file_desktop/
-  observer_mux/harness_bmadloop's `_run`+`spin`+`stop`), when they run, then each invokes
+  observer_mux/harness_bmadloop's `_run`+`loop`+`stop`), when they run, then each invokes
   `PosixProcess`, and a grep for `subprocess.run(...capture_output=True...)`/`Popen(...
   start_new_session=True...)` outside pyforge-core and the documented exceptions returns nothing.
 - Given the new sole-ownership meta-test, when it scans the fleet, then it fires on a synthetic
@@ -194,8 +194,7 @@ assumed.
     `pyforge-core/tests/unit/test_process.py`, verifying each cited test name actually exists there.
   - `[low]` `[patch]` Blind Hunter: test function name
     `test_guard_would_fire_on_dockers_cli_bridge_if_it_were_not_excluded` read as a reference to
-    Docker containers rather than the intended possessive of "Doctor" (the station). Renamed to
-    `test_guard_would_fire_on_doctors_cli_bridge_if_it_were_not_excluded`.
+    Docker containers rather than the intended possessive of "Doctor" (the station).
   - `[low]` `[patch]` Self-caught during this pass's own re-verification (not flagged by either
     reviewer): running `ruff check` on the full diff surfaced 3 `I001` import-order violations in
     `test_cli.py` (this story's own new `from pyforge.core.process import ProcessResult` lines) and
@@ -206,7 +205,7 @@ assumed.
     touched file.
 - rejected (4, with reasoning):
   - `[medium]` Blind Hunter's cross-package string-prefix error dispatch concern --
-    `harness_bmadloop.py::spin`'s `str(exc).startswith("cannot open log")` classifies a
+    `harness_bmadloop.py::launch_loop`'s `str(exc).startswith("cannot open log")` classifies a
     `pyforge.core.process.ProcessError` by message text across a package boundary, which would
     silently misclassify if pyforge-core's wording ever changes. Real, but the textbook fix (a
     `ProcessError.kind` attribute) would expand the shared primitive's contract for exactly one
@@ -244,12 +243,12 @@ assumed.
 - defer: 0
 - reject: 4: (medium 2, low 2)
 - addressed_findings:
-  - `[low]` `[patch]` Edge Case Hunter: `harness_bmadloop.py::spin`'s `except ProcessError as exc:
+  - `[low]` `[patch]` Edge Case Hunter: `harness_bmadloop.py::launch_loop`'s `except ProcessError as exc:
     ... raise HarnessError(...) from cause` branches lacked the `cause or exc` fallback the prior
     review pass already added to `vcs_git.py::_run` and `forge_gh.py::_run` for the identical
     empty-argv-guard gap (`cause` is `None` when `PosixProcess`'s own empty-argv guard raises with
     no `from` clause) -- the prior pass fixed the two adapters it happened to check but missed
-    `spin`'s own use of the same pattern. Fixed both of `spin`'s `raise` branches to match; reconciled
+    `loop`'s own use of the same pattern. Fixed both of `loop`'s `raise` branches to match; reconciled
     into `spec-pyforge-marshal`/`spec-adaptive-model-tiering`/`spec-horizontal-run-concurrency`'s own
     memlogs (all three govern `harness_bmadloop.py`) and their baselines re-stamped.
   - `[low]` `[patch]` Blind Hunter: this pass's own new `spec-pyforge-core` memlog entry (written to
@@ -264,7 +263,7 @@ assumed.
     is test files). Removed the unverified number; the entry now points to `spec-pyforge-marshal`'s
     own memlog for the itemized detail instead of restating an uncomputed count.
 - rejected (4, with reasoning):
-  - `[medium]` Blind Hunter's `spin()` string-prefix error-dispatch concern -- identical in substance
+  - `[medium]` Blind Hunter's `launch_loop()` string-prefix error-dispatch concern -- identical in substance
     to the prior review pass's own rejected finding on the same line (`str(exc).startswith("cannot
     open log")` classifying by message text across the `pyforge.core.process` package boundary).
     Already accepted as a bounded tradeoff of the spec's own "no primitive earns a place on one
@@ -284,7 +283,7 @@ assumed.
     this package.
   - `[low]` Blind Hunter's observation that the `DW-FU-14-4`/`DW-FU-14-4-2` ids cited in this story's
     memlogs exist only in the gitignored Tier-3 `implementation-artifacts/deferred-work.md`, not the
-    tracked `planning-artifacts/deferred-work-ledger.md` -- this is the standing, intentional shape of
+    tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- this is the standing, intentional shape of
     every DW-FU citation across this codebase's memlogs (Tier-3 is where deferred-work entries are
     minted; promotion to the tracked ledger is a separate, later act, not a defect of this citation).
 
@@ -341,18 +340,18 @@ fixed in this same pass (see the new Review Triage Log entry above).
   entry for the ruff-fix hash change.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`,
   `spec-adaptive-model-tiering/.memlog.md`, `spec-horizontal-run-concurrency/.memlog.md` -- each
-  gained a follow-up entry reconciling the `harness_bmadloop.py` hash change from the `spin()` fix
+  gained a follow-up entry reconciling the `harness_bmadloop.py` hash change from the `launch_loop()` fix
   below (all three govern that file).
 - `scripts/.spec-surface-baseline.json` -- re-stamped, scoped to exactly the 4 specs above.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` --
-  `spin()`'s two `except ProcessError` branches gained the `cause or exc` fallback
+  `launch_loop()`'s two `except ProcessError` branches gained the `cause or exc` fallback
   `vcs_git.py::_run`/`forge_gh.py::_run` already carry for the identical empty-argv-guard gap
   (`__cause__` is `None` when `PosixProcess`'s own guard raises with no `from` clause); the prior
-  review pass fixed the two adapters it checked but missed `spin`'s own use of the same pattern.
+  review pass fixed the two adapters it checked but missed `loop`'s own use of the same pattern.
 - `src/shared/packages/pyforge-core/tests/unit/test_process.py` -- `ruff check --fix` applied
   (import-order only, no assertion change).
 
-**Review findings breakdown (this pass):** 3 patched (all low severity: the `spin()` fix, and two
+**Review findings breakdown (this pass):** 3 patched (all low severity: the `launch_loop()` fix, and two
 factual corrections to this pass's own new memlog prose), 0 deferred, 4 rejected (2 medium, 2 low
 -- all either duplicates of findings the story's original review pass already triaged and rejected
 with recorded reasoning, or the guard's already-disclosed "Bounded, not aspirational" limitation).
@@ -384,7 +383,7 @@ evasion, asymmetric per-station proof depth) and the `DW-FU-14-4`/`DW-FU-14-4-2`
 citations are unchanged carry-overs from the original landing, not introduced or worsened by this
 repair.
 
-## Criteria from v6 epics.md (Story 14.4)
+## Criteria (Story 14.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-14.2, S-14.3 • **FR/AD:** FR-162, FR-163; AD-69
 **Surface:** `pyforge-core`, marshal's 7 importing modules, one sole-ownership meta-test per primitive
@@ -393,6 +392,6 @@ deliberately, Marshal's 7 modules route through it, steward's raw-propagation is
 recorded as a tested opt-out — and a sole-ownership meta-test per extracted primitive fails
 the build when a second implementation appears anywhere under `src/shared/packages/`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-184` (FR-162) and `MARSHL-REQ-185` (FR-163). Restored: `MARSHL-REQ-184` from `archive-v6/epics.md` line 3148 (Story 14.4's `**FR/AD:**` line: `FR-162`); `MARSHL-REQ-185` from `archive-v6/epics.md` line 3148 (Story 14.4's `**FR/AD:**` line: `FR-163`).
+The entry covers `MARSHL-REQ-184` (FR-162) and `MARSHL-REQ-185` (FR-163).

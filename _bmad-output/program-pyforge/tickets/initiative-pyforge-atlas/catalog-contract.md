@@ -1,6 +1,6 @@
 # The catalog contract — pipelines, datasets, TTLs, and identity
 
-Companion to `SPEC.md`. The kernel's Constraints declare the seven sealed domain pipelines and
+Companion to the initiative ticket. The kernel's Constraints declare the seven sealed domain pipelines and
 their five governed additions, the producer-owns-the-dataset rule, per-dataset TTLs, the fixed
 join keys, and additive-first schema evolution as normative. This file holds the tables those
 constraints compress: the pipeline-to-dataset allocation (every catalog dataset, named once under

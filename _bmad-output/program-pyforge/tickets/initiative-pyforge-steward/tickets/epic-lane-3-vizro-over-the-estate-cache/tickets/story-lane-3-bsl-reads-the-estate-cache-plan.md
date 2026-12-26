@@ -8,7 +8,6 @@ baseline_revision: 79fbe9fa65
 updated: '2026-08-26'
 baseline_commit: 79fbe9fa65
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -46,18 +45,17 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `d9ac225a4f` (2026-08-26, "Merge pull request #872 from rxm7706/steward/36-1-lane-3-bsl-estate-cache"). Ledger row `36-1-lane-3-bsl-reads-the-estate-cache: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-lane-3-vizro-over-the-estate-cache/tickets/story-lane-3-bsl-reads-the-estate-cache-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/data.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/__init__.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/models.py`, `src/shared/packages/pyforge-atlas/tests/test_estate_cache_bsl.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `d9ac225a4f` (2026-08-26, "Merge pull
+request #872 from rxm7706/steward/36-1-lane-3-bsl-estate-cache"). Ledger row `36-1-lane-3-bsl-reads-the-estate-cache:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 36.1)
+## Criteria (Story 36.1)
 
 As an operator,
 I want BSL to query the named estate Parquet cache,
@@ -67,6 +65,6 @@ So that Lane 3 dashboards do not hit OLTP.
 **Given** the 34.2 Parquet cache **When** the BSL model queries it **Then** planted rows return
 **And** the loader does not use an OLTP writer role
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 2400, the archived Story 36.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-19 / canopy:FR-47 • canopy:AD-22
+The entry covers `UNIFY-CAP-19`.

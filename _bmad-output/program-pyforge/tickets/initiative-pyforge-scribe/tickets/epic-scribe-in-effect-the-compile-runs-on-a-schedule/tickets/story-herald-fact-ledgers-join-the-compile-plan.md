@@ -85,23 +85,23 @@ presentations export tree.
 ## Spec Change Log
 
 - **2026-09-13:** minted from `spec-scribe-graphify-nightly-currency` CAP-3
-  and `epics.md` Story 8.3, kinship `spec-deck-family-currency`.
+  and `tickets.toml` Story 8.3, kinship `spec-deck-family-currency`.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `f71a381c3c` (2026-08-15, "doctor: land Story 8.3 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `d2617c4036` (2026-08-15, "doctor: Story 8.3 -- deferred_work_promote.py, the --fix mode"). Ledger row `8-3-herald-fact-ledgers-join-the-compile: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-deferred-work-backlog-comes-home/tickets/story-the-fix-mode-promotes-the-backlog-and-refuses-on-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `f71a381c3c` (2026-08-15, "doctor: land
+Story 8.3 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `d2617c4036` (2026-08-15, "doctor: Story
+8.3 -- deferred_work_promote.py, the --fix mode"). Ledger row `8-3-herald-fact-ledgers-join-the-compile: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `8-3-herald-fact-ledgers-join-the-compile: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.3)
+## Criteria (Story 8.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-2.2 • S-8.2 • **FR/AD:** `spec-scribe-graphify-nightly-currency` CAP-3 • `spec-deck-family-currency` CAP-2
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py`
@@ -110,6 +110,6 @@ presentations export tree.
 **And** `project/*.dc.html`, `src/slides/fragments/`, dated Marp sources, and copied `src/deck/` engines are not compile sources
 **And** the ingest is the existing text-file `doc` path (`_node_from_text_file`), not the graphify extra
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-8`. Restored on the evidence of `archive-v6/epics.md` line 518, the archived Story's `**FR/AD:**` field: `spec-scribe-graphify-nightly-currency` CAP-3 • `spec-deck-family-currency` CAP-2. `docs/foundry/capability-id-map.yaml` lists that capability under `SCRIBE-CAP-8` (`cited_as`).
+The entry covers `SCRIBE-CAP-8`.

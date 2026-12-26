@@ -22,11 +22,10 @@ baseline_revision: a38a2dbdfb
 
 ## Boundaries & Constraints
 
-**Always:** Physical `_bmad-output/projects/<slug>/…` paths; `BMAD_ACTIVE_PROJECT=<slug>` semantics without calling `scripts/bmad-switch`; reuse `promote_sprint_status.regressions` (never a second done-guard); report orphans, never delete; leave Story 17.3 `--layers` audit unchanged.
 
 **Block If:** Operator requires a live LLM skill backend as the default phase runner before this story can ship (that is Epic 21.2 / Q1).
 
-**Never:** Blind-delete orphans. Never rewrite `done` story keys. Never `scripts/bmad-switch`. Never mutate another station's tree. Never reimplement BMAD skill derivation. Finalize marshal ledger only.
+**Never:** Blind-delete orphans. Never rewrite `done` story keys. Never mutate another station's tree. Never reimplement BMAD skill derivation. Finalize marshal ledger only.
 
 ## I/O & Edge-Case Matrix
 
@@ -84,7 +83,7 @@ baseline_revision: a38a2dbdfb
 
 ## Design Notes
 
-- **Invocation shape (Story 17.4 slice):** `marshal chain regenerate` with injectable `PhaseRunner`. Default runner records planned skill names (`bmad-spec`→`bmad-prd`→`bmad-architecture`→`bmad-create-epics-and-stories`) and, on `--apply`, merges proposed statuses through `regressions` before any ledger write. Live LLM skill execution is explicitly Epic 21.2 (Q1 still open there).
+- **Invocation shape (Story 17.4 slice):** `marshal chain regenerate` with injectable `PhaseRunner`. Default runner records planned skill names (`bmad-agent-po`→`bmad-agent-pm`→`bmad-agent-architect`→`bmad-agent-po`) and, on `--apply`, merges proposed statuses through `regressions` before any ledger write. Live LLM skill execution is explicitly Epic 21.2 (Q1 still open there).
 - **Guard:** import `regressions` from `scripts/promote_sprint_status.py` — one guard, no fork.
 - **Orphans:** report-only; cleanup stays review-gated (operator deletes).
 
@@ -102,7 +101,7 @@ Merge SHA: 7aa120fe86084d5590366ce5b8538636dae403c0
 Tests: `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — 5786 passed, 12 deselected
 Layers audit: Story 17.3 `chain-completeness --layers` unchanged / still runnable
 
-## Criteria from v6 epics.md (Story 17.4)
+## Criteria (Story 17.4)
 
 **Type:** feature • **Effort:** L • **Deps:** S-17.3 • **FR/AD:** FR-148, FR-149, FR-151; AD-72
 **Surface:** new `cli/` verb + `core/` orchestration, `scripts/promote_sprint_status.py` guard reuse
@@ -111,6 +110,6 @@ every `done` story key is byte-identical after it (only backlog epics restructur
 guard the ledger already enforces, applied to the generator); orphaned specs/epics are
 reported with review-gated cleanup, nothing deleted without review.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-170` (FR-148), `MARSHL-REQ-171` (FR-149) and `MARSHL-REQ-173` (FR-151). Restored: `MARSHL-REQ-170` from `archive-v6/epics.md` line 3239 (Story 17.4's `**FR/AD:**` line: `FR-148`); `MARSHL-REQ-171` from `archive-v6/epics.md` line 3239 (Story 17.4's `**FR/AD:**` line: `FR-149`); `MARSHL-REQ-173` from `archive-v6/epics.md` line 3239 (Story 17.4's `**FR/AD:**` line: `FR-151`).
+The entry covers `MARSHL-REQ-170` (FR-148), `MARSHL-REQ-171` (FR-149) and `MARSHL-REQ-173` (FR-151).

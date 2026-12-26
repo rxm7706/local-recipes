@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 68.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-277", "MARSHL-REQ-223"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "68-1-a-landing-s-ledger-promotion-reaches-origin-main-and-a-failed-one-is-never-silent"
+ledger_key = "68-1-a-landing-s-ledger-promotion-reaches-origin-main-and-a-failed-one-is-never-silent"

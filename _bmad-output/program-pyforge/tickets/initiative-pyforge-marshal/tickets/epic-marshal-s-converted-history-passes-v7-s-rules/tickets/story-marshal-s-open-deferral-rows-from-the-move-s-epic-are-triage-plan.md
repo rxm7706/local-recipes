@@ -122,10 +122,6 @@ test-only row's line therefore reads `tested (a test-only row; ...)`, with its n
   tests `test_on_a_v7_tree_*` in `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_referenced_deps.py`;
   red on the start code, `pixi run --frozen -e pyforge-marshal python -m pytest -q <file> -k on_a_v7_tree` exit 1
   (3 failed, `red-139-17-5.log`); green with the fix, the whole module, exit 0 (24 passed).
-- `DW-marshal-139-17-10` (medium, test-only): `test_projects_index_region_body_is_repo_computed` in
-  `src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_update.py` now seeds a program `tickets.toml`; under
-  mutant m17 (the derivation fed the v6 projects path at `seed/verbs/update.py:884`) the new test exits 1
-  (`red-139-17-10.log`) and the old test exited 0 (`old-test-under-mutant-139-17-10.log`); restored, exit 0.
 - `DW-marshal-139-5-3` (low, test-only): `test_a_needs_line_with_spaces_around_it_is_still_a_dependency` in
   `src/shared/packages/pyforge-marshal/tests/unit/test_spec_deps.py`; red with the strip removed from `is_needs_line`,
   exit 1 (`red-139-5-3.log`); restored, exit 0.

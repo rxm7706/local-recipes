@@ -8,7 +8,6 @@ baseline_revision: '526da9eb661b8cf2087ba1c71deff0b44239799c'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
 warnings:
@@ -26,11 +25,11 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Hook weights: Liquibase −1 then migrate 0; both `post-install,pre-upgrade`. Same image as web. `preserveSchemaCase` off; schema names lowercase; Job JDBC URL carries `currentSchema` and the host is the chart's PostgreSQL Service, not a pooling proxy. Schemas are exactly `public`, `langflow_schema`, `dbgpt_schema`, `liquibase` (`liquibaseSchemaName=liquibase`). `run_state` and `mcp_handles` stay tables in `public`. Changeset ids are `distribution:seq`. App role `CREATE`/`ALTER`/`DROP` refused by PostgreSQL. No init container. Spec lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward`. Prefer helm render + SQL/policy tests; do not run 12-7 CRC.
+**Always:** Hook weights: Liquibase −1 then migrate 0; both `post-install,pre-upgrade`. Same image as web. `preserveSchemaCase` off; schema names lowercase; Job JDBC URL carries `currentSchema` and the host is the chart's PostgreSQL Service, not a pooling proxy. Schemas are exactly `public`, `langflow_schema`, `dbgpt_schema`, `liquibase` (`liquibaseSchemaName=liquibase`). `run_state` and `mcp_handles` stay tables in `public`. Changeset ids are `distribution:seq`. App role `CREATE`/`ALTER`/`DROP` refused by PostgreSQL. No init container. Prefer helm render + SQL/policy tests; do not run 12-7 CRC.
 
 **Block If:** Liquibase 5.0.4+ is missing from the platform env (27.1 must stay done).
 
-**Never:** 27-3 `sqlmigrate` CI gate. 27-4 test-runner rewrite (`manage.py test` still Django `migrate`). Fifth schema or promoting `run_state`/`mcp_handles` to schemas. Bare changeset id `001-initial`. Second image. Init container. Recipe authoring. `import pyforge` under `src/platform/`. `scripts/bmad-switch`. Start 27-3, 27-4, or 12-7.
+**Never:** 27-3 `sqlmigrate` CI gate. 27-4 test-runner rewrite (`manage.py test` still Django `migrate`). Fifth schema or promoting `run_state`/`mcp_handles` to schemas. Bare changeset id `001-initial`. Second image. Init container. Start 27-3, 27-4, or 12-7.
 
 ## I/O & Edge-Case Matrix
 
@@ -115,7 +114,7 @@ CREATE SCHEMA IF NOT EXISTS dbgpt_schema;
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 27.2)
+## Criteria (Story 27.2)
 
 As an auditor,
 I want schema change applied by a migration role before pods start,
@@ -128,8 +127,8 @@ So that the application cannot ALTER itself.
 **And** app role `CREATE`/`ALTER`/`DROP` is refused by PostgreSQL; no init container
 **And** changeset ids are `distribution:seq`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 1999, the archived Story 27.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-9 / canopy:FR-21a, canopy:FR-22, canopy:FR-24 • canopy:AD-9
+The entry covers `UNIFY-CAP-9`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-22` (FR-22) and `STEWRD-REQ-24` (FR-24), which its entry covers. The entry's `covers` carries it since the conversion.

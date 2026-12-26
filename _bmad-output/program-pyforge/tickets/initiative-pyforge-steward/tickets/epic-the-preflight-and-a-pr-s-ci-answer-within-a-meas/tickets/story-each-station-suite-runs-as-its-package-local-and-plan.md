@@ -10,7 +10,6 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a CI job, a test task or a preflight report (spec-feature-flag-governance Q1; roster list)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -50,7 +49,7 @@ Type / Effort / Deps: feature / L / none.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -93,7 +92,7 @@ Summary: built in the Wave 2 PR (2026-10-27), with doctor Story 55.4. The conven
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.4)
+## Criteria (Story 117.4)
 
 As the operator whose every push and every PR waits on these gates,
 I want each station suite runs as its package-local and live-tree halves,
@@ -102,13 +101,12 @@ So that a green local run still means a green CI run, and both answer in minutes
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-xdist, buildx, the registry render are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`flag-exempt: detector-or-gate`: a CI job, a test task or a preflight report; `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (per station `pyforge-<s>-test` collects the package-local tests, `pyforge-<s>-live-test` the live-tree readers; one convention — a `tests/live/` directory or a `live_tree` marker — for all), `.github/workflows/pyforge-station-tests.yml` (`changes` job: `<s>` output gated on the package + shared surface, `<s>_live` output on today's derived arrays; one `<s>-live-test` job per station), `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` (keys both jobs; a package-suite test with an outside read reds), steward's own live-tree files moved (`tests/meta/**` and the `ROOT_HANDOFF_INPUTS["steward"]` files); other stations move theirs on their own chains
-**Spec:** `planning-artifacts/specs/spec-117-4-each-station-suite-runs-as-its-package-local-and-live-tree-halves.md`
 **Given** the `*_paths` arrays are what each suite's tests read (Story 98.1), so a planning, `docs/dreams/`, `.claude/skills` or `src/platform` edit runs eight to ten unit suites (PRs #2323–#2327), while the readers that need them are a few dozen meta and gatherer tests per station
 **When** each station's task splits into a package-local half and a live-tree half, the workflow gates the package half on the package and the shared surface and the live half on the derived reads, and the trigger map keys both jobs so every read still fires exactly the job that runs its test (operator ruling D4, 2026-10-27)
 **Then** a steward-only `src/` edit runs `core-test`, `steward-test` and `steward-live-test` (plus the live jobs whose reads it touched) and no other unit suite; a planning-only edit runs live jobs only; `test_station_tests_trigger_map.py` passes with `PRESERVED` intact and its mutation tests reversed for the new shape
 **And** `pr-preflight` follows (it runs the `changes` shell); `test_preflight_selection.py` gains the split; no read is exempted and no array is narrowed by hand
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 7898, the archived Story 117.4's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (extends spec-pyforge-steward CAP-159 and CAP-166; works with CAP-174, spec-pyforge-core:CAP-8, spec-c
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -191,9 +191,6 @@ defined (a concurrent story landed first) -- reconcile with an operator rather t
 - defer: 1: (high 0, medium 1, low 0)
 - reject: 14: (high 0, medium 0, low 14)
 - addressed_findings:
-  - `[low]` `[patch]` `test_ship_pypi_forwards_an_explicit_target` passed `target="library"` -- identical
-    to the default -- proving nothing about forwarding; changed to a distinct value
-    (`"not-the-default"`) and asserted `build()` was called with that exact value.
   - Deferred as `DW-3-4-1`: `ship_pypi` unconditionally calls `build()`, which (Story 3.2's own
     pre-existing, unchanged design) always runs the pixi `.conda` engine too, so an `EngineAbsentError`
     from `pixi` specifically -- not just a genuine wheel/conda version mismatch -- can block an
@@ -292,7 +289,7 @@ used. No production or test code changed in this pass.
 so a pixi-only `EngineAbsentError` can block an otherwise-ready PyPI-only ship) remains open on the
 deferred-work ledger, root-caused in Story 3.2, out of this story's scope.
 
-## Criteria from v6 epics.md (Story 3.4)
+## Criteria (Story 3.4)
 
 As a **library maintainer**,
 I want **to publish my wheel to PyPI**,
@@ -320,6 +317,6 @@ So that **pip users get the release**.
 
 *Effort: M. Realizes FR-20, NFR-2; AD-6, AD-14.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-20` (FR-20).

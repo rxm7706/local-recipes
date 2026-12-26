@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-the-download-tables-fill-from-anaconda-s-monthly-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/tier3_sources.py
@@ -51,7 +50,7 @@ empty after the unattended refresh of 2026-10-17 (R4).
   index nests them under `packages`, where the key (`python313Packages.numpy`) is not the package's name (`numpy`).
   Spack turned each `{"name": ...}` record into its `str()`, and Fedora read no `rpms` map.
 - **Legacy reference:** legacy Phase Q lists these five ecosystems as stretch goals and implements none. The
-  `pypi_intelligence.in_homebrew` … `in_fedora` columns are NULL on all 918,223 rows of `cf_atlas.db`. So there is no parity
+  `pypi_intelligence.in_homebrew` … `in_fedora` columns are NULL on all 918,223 rows of `conda_forge_atlas.db`. So there is no parity
   oracle; the measure is that each store holds the index it names.
 - The Epic's Given says `tools/bootstrap.py` lists these five as expected stale. It does not: its
   `_FETCHER_LESS_DISCOVERY_STORES` names Basilisk, AOSS premium and Anaconda distribution, which are Story 34.6's.
@@ -150,7 +149,7 @@ Type / Effort / Deps: feature / M / Story 34.4 (the flag and `public_sources`).
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data), R4.
-- Epic 34 / Story 34.5 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.5 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 - Flag: `pyforge.atlas.live_public_sources` (`feature-flag-governance:FTFLAG-CAP-1`), registered by Story 34.4.
 
 ## Spec Change Log
@@ -180,7 +179,7 @@ Type / Effort / Deps: feature / M / Story 34.4 (the flag and `public_sources`).
   - Verification names its tests from the repo root, and the two-state test spells the flag key.
   Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.5)
+## Criteria (Story 34.5)
 
 As the cross-channel signal,
 I want the Homebrew, Nixpkgs, Spack, Debian and Fedora stores to own a public refresher,
@@ -195,6 +194,6 @@ So that `pypi_tier3_channel_flags` fills.
 **And** the bootstrap no longer lists the five as expected stale
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2508: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

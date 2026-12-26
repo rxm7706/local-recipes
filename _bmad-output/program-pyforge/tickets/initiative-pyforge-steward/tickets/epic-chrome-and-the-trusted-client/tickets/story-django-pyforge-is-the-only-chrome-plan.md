@@ -154,7 +154,7 @@ Follow-up review recommended: true (2 high patches; score 3×5 medium + 1×3 low
 Tests: 37 passed (`test_django_pyforge_chrome` + policy + import-linter). Full `pytest -v` not run locally (PostgreSQL).
 Residual: no pixi.lock install of the wheel; secrets-scan does not yet cover the chrome COPY.
 
-## Criteria from v6 epics.md (Story 18.1)
+## Criteria (Story 18.1)
 
 As a portal author,
 I want one installable chrome package with an AppConfig registration protocol,
@@ -168,8 +168,8 @@ So that adding a station does not edit the host URLconf or ship a second switche
 **And** AppConfig / discovery carries owner slug, backup, `work_class`, and promotion date; SLA body is not a chrome field
 **And** removing `django-pyforge` from `INSTALLED_APPS` breaks both portals identically
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-1` and `UNIFY-CAP-3`. Restored on the evidence of `archive-v6/epics.md` line 1643, the archived Story 18.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-1, CAP-3 / canopy:FR-1, canopy:FR-2 • canopy:AD-1, canopy:AD-3
+The entry covers `UNIFY-CAP-1` and `UNIFY-CAP-3`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-1` (FR-1) and `STEWRD-REQ-2` (FR-2), which its entry covers. The entry's `covers` carries it since the conversion.

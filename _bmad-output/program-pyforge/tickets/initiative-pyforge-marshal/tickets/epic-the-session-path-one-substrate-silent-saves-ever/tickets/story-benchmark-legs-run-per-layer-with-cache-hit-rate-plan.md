@@ -9,7 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 1
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -37,11 +36,11 @@ Type / Effort / Deps: feature / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -55,7 +54,7 @@ Type / Effort / Deps: feature / M / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.9 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.9 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Verification
 
@@ -89,7 +88,7 @@ Status: done
 
 **Residual risks:** Live orchestration of five isolated harness runs remains operator-driven (same as MARSHL-CAP-182 off/on); per-layer mode assumes `--layer-legs` JSON maps every `CONTEXT_LAYER_NAMES` entry to a recorded leg.
 
-## Criteria from v6 epics.md (Story 46.9)
+## Criteria (Story 46.9)
 
 As an operator trusting the savings numbers,
 I want `marshal benchmark compare` to run one leg per layer — each leg reporting
@@ -108,6 +107,6 @@ schema (cache-hit rate field).
 declared, and cache-hit rate, and a non-identical landing voids that leg only
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-196`. Restored: `MARSHL-CAP-196` from `archive-v6/epics.md` line 6362 (Story 46.9's `**FR/AD:**` line: `spec-marshal-token-economy CAP-23`).
+The entry covers `MARSHL-CAP-196`.

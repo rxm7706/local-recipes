@@ -98,7 +98,7 @@ Status: `done`.
 - The exhaustive sweep is bounded to findings-list lengths 1-3 (documented rationale: `compute_verdict`'s per-element max fold has no length-dependent state, so a 4th+ finding cannot introduce new aggregation behavior) -- not a risk given that reasoning, but noted since it was raised in review.
 - `status_for` now doubles as the "blocks progression" proxy in these tests; if a future architecture change ever decoupled "non-`ok` status" from "blocks progression" (neither planned nor foreseeable today), these tests would need revisiting alongside that change.
 
-## Criteria from v6 epics.md (Story 2.2)
+## Criteria (Story 2.2)
 
 As the operator,
 I want any check that cannot reach a definite pass to be a failure,
@@ -117,6 +117,6 @@ So that "could not determine" can never be read as "clean".
 **And** the lattice gains no new members
 **And** exit codes come solely from `core/verdict.py`, with `130` on interrupt
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-49` (FR-26). Restored: `MARSHL-REQ-49` from `archive-v6/epics.md` line 507 (Story 2.2's `**FR/AD:**` line: `FR-26`).
+The entry covers `MARSHL-REQ-49` (FR-26).

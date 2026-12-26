@@ -11,7 +11,7 @@ sources:
   - src/platform/deploy/charts/platform/templates
   - AGENTS.md
   - .agents/skills/bmad-agent-po/SKILL.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # PyForge Estate Overview
@@ -50,7 +50,7 @@ Work is divided among eight accountable "Smiths" (personas). Each holds a statio
 
 PyForge uses a hexagonal (ports-and-adapters) architecture at the package level and a modular monolith at the platform level. This monolithic design is known as the Canopy.
 
-The system runs on one Django and ASGI process, backed by PostgreSQL and Redis. Since steward Stories 74.1 and 74.2 it can also consume an ops-provided S3-compatible object store (behind the flag `pyforge.steward.object_store_consumer`); the chart names the bucket and prefix and never deploys a store. It has no per-station microservices or scattered process trees; the chart's other Deployments are the same image in other roles (workers, beat, event consumers), two sidecars (DB-GPT and the MCP host), and the backing services on their own images: the bundled Redis (cache and broker) and, under the default `oidc.profile: bundled`, Keycloak.
+The system runs on one Django and ASGI process, backed by PostgreSQL and Redis. It can also consume an ops-provided S3-compatible object store (behind the flag `pyforge.steward.object_store_consumer`); the chart names the bucket and prefix and never deploys a store. It has no per-station microservices or scattered process trees; the chart's other Deployments are the same image in other roles (workers, beat, event consumers), two sidecars (DB-GPT and the MCP host), and the backing services on their own images: the bundled Redis (cache and broker) and, under the default `oidc.profile: bundled`, Keycloak.
 
 ### Platform Host
 

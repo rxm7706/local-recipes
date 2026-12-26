@@ -27,8 +27,8 @@ declared_low_risk: false
 
 **Problem:** on 2026-10-26 a local `pr-preflight` failed 1 `test-ci` test, and the same test failed in a second
 worktree that day: `tests/unit/test_atlas_clis_smoke.py::test_whodepends_reverse_json`. `whodepends python --reverse
---limit 5 --json` returned `[]`. The `dependencies` table had 0 rows in every local `cf_atlas.db` (the primary
-checkout's, built 2026-10-18, and each worktree's copy), while `cf_atlas_meta.json` listed every phase as run. CI never
+--limit 5 --json` returned `[]`. The `dependencies` table had 0 rows in every local `conda_forge_atlas.db` (the primary
+checkout's, built 2026-10-18, and each worktree's copy), while `conda_forge_atlas_meta.json` listed every phase as run. CI never
 sees it: `needs_atlas` skips the atlas tests when no DB exists.
 
 Phase J, not Phase D, writes `dependencies`. The `phase_state` row "D completed, 916426 items" is the PyPI
@@ -87,7 +87,7 @@ Type / Effort / Deps: fix / M / —.
 
 ### Living CAP citations
 
-- `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence): "`cf_atlas.db` answers what to work on, whether it is safe, and
+- `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence): "`conda_forge_atlas.db` answers what to work on, whether it is safe, and
   what depends on it." This story restores the third answer. It is a fix, so no new CAP. A `fix` needs no flag
   (`spec-feature-flag-governance` Q1).
 
@@ -111,7 +111,7 @@ Type / Effort / Deps: fix / M / —.
 - **AC5 — Test edges.** Phase J writes `test` edges from `test.requires`, `outputs[].test.requires` and v1
   `tests[].requirements.{run,build}`.
 - **AC6 — Honest skip.** On a built atlas with an empty `dependencies` table and no split `node_attrs` cache,
-  `test_whodepends_reverse_json` skips. The reason names `PHASE_E_ENABLED=1 pixi run -e local-recipes build-cf-atlas`
+  `test_whodepends_reverse_json` skips. The reason names `PHASE_E_ENABLED=1 pixi run -e local-recipes build-conda-forge-atlas`
   and the `atlas-phase E` / `atlas-phase J` refresh. The smoke file exits 0. With the split cache present, an empty
   table fails the test.
 - **AC7 — Offline.** The new and existing Phase E/H/J/M tests pass with the network blocked (`unshare -rn`).
@@ -156,7 +156,7 @@ Rebuild the full atlas. Make Phases H, J or M download (they stay offline reader
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence). No CAP is minted, and no `SPEC.md` text
+- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence). No CAP is minted, and no initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-26 entry (the atlas's dependency graph and bot
   health read the conda-forge bot's split repos again).
@@ -241,7 +241,7 @@ Run 2026-10-26 in the worktree on `a3cfc63fcd`, every verdict read from its exit
   `surface-changed` warning. Its baseline is at CFE 8.91.8, ten releases before this story, so re-stamping it here
   would launder other stories' drift. It stays with marshal's SYNC-RUNBOOK re-ground.
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
 As a maintainer who asks the atlas what depends on a package,
 I want the atlas phases to read the bot's graph from the repos it now lives in, and to refuse a source that holds none of it,
@@ -254,7 +254,6 @@ fix carries no flag, `spec-feature-flag-governance` Q1); AD-1; AD-15; CFE Rule 1
 the atlas docs (`reference/atlas-phases-overview.md`, `guides/atlas-operations.md`, `reference/conda-forge-ecosystem.md`),
 gotcha G123 and the CFE version carriers (`.claude/skills/conda-forge-expert/{CHANGELOG.md,SKILL.md,MANIFEST.yaml,config/skill-config.yaml,config/failure-catalog.yaml}`),
 all in one `retro(cfe): …` commit.
-**Spec:** `planning-artifacts/specs/spec-34-1-the-atlas-reads-the-conda-forge-bot-s-split-graph-repos.md`
 **Given** GitHub serves `conda-forge/conda-forge-bot-data` for `regro/cf-graph-countyfair`, whose archive holds no
 `node_attrs/`, `pr_info/` or `version_pr_info/`, and Phase J deletes the `dependencies` table before it re-inserts
 **When** Phase E fetches `conda-forge/conda-forge-bot-data-{node_attrs,pr_info,version_pr_info,pr_json}`, validates
@@ -269,7 +268,7 @@ records
 - Phase M resolves live bot PRs from `-pr_json`, decoding only the referenced ids.
 - Phase J writes `test` edges from the recipe's test section (v0 `test.requires`, v1 `tests[].requirements`).
 - On a built atlas whose `dependencies` table is empty and that has no split `node_attrs` cache yet,
-  `test_whodepends_reverse_json` skips, naming `PHASE_E_ENABLED=1 pixi run -e local-recipes build-cf-atlas` and the
+  `test_whodepends_reverse_json` skips, naming `PHASE_E_ENABLED=1 pixi run -e local-recipes build-conda-forge-atlas` and the
   `atlas-phase E` / `atlas-phase J` refresh. With the split cache present, an empty table fails the test.
 - The new tests pass with the network blocked (`unshare -rn`).
 - The `retro(cfe):` commit lands a CFE `CHANGELOG.md` MINOR entry (v8.102.0) with gotcha G123.

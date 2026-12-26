@@ -45,7 +45,7 @@ Status: done
 
 **Verification:** `pyforge-marshal-test` green; slow egress strace pass (unshare skips without CAP_SYS_ADMIN).
 
-## Criteria from v6 epics.md (Story 12.3)
+## Criteria (Story 12.3)
 
 As an air-gapped adopter,
 I want proof that Genesis makes no network calls,

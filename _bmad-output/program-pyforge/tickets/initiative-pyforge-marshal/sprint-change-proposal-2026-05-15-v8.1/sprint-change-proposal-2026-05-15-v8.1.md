@@ -12,13 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-15
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-mcp-server.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/index.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-atlas-pypi-intelligence.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-intelligence-2026-05-15.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -40,7 +33,7 @@ created: '2026-05-15'
 
 ## 1. Issue Summary
 
-The `conda-forge-expert` skill shipped **v8.1.0** on 2026-05-15 via `bmad-quick-dev` against `docs/specs/atlas-pypi-intelligence.md`. All 8 spec open questions pre-resolved before BMAD intake; all 5 waves landed in 4 wave-commits + 1 closeout commit.
+The `conda-forge-expert` skill shipped **v8.1.0** on 2026-05-15 via `bmad-agent-dev` against `docs/specs/atlas-pypi-intelligence.md`. All 8 spec open questions pre-resolved before BMAD intake; all 5 waves landed in 4 wave-commits + 1 closeout commit.
 
 **MINOR bump trigger**: fully additive. No schema deletions, no existing-CLI changes, no breaking FR/NFR. New `pypi-intelligence` CLI and `pypi_intelligence` MCP tool are opt-in surfaces; existing `pypi-only-candidates` and all other CLIs continue to work unchanged.
 
@@ -66,17 +59,17 @@ Substantive deltas:
 | New MCP tools | 0 | 1 | +1 (`pypi_intelligence`) |
 | Skill test count | 989 (last fully-verified) | 1,064 | +75 (51 new v8.1.0 + 24 inherited that now run cleanly against v22) |
 | Skill MCP tool count | 36 | 37 | +1 |
-| `cf_atlas.db` size delta | — | ~25 MB | +25 MB (pypi_intelligence rows for top-5k candidates × 1KB; snapshot rows × 90d × 12B) |
+| `conda_forge_atlas.db` size delta | — | ~25 MB | +25 MB (pypi_intelligence rows for top-5k candidates × 1KB; snapshot rows × 90d × 12B) |
 | `bootstrap-data --profile maintainer` wall-clock delta | — | +5-30s | Phase O ~5s + Phase Q ~30s |
 | `bootstrap-data --profile admin` wall-clock delta | — | +35 min cold / +5 min warm | Phase R top-5k JSON fetches (~28 min cold; TTL-gated warm); Phase P BQ ~30s (when creds available); Phase Q ~2 min; Phase S ~10s |
 
 ## 3. Affected Artifacts (sync targets)
 
 - ✅ `PRD.md` — v1.2.0 → v1.3.0; source_pin → `conda-forge-expert v8.1.0`; edit-history entry for v8.1.0
-- ✅ `architecture-cf-atlas.md` — source_pin → v8.1.0 (schema v22 + 5 new phases documented in deeper edits, but pin bump is the minimum)
+- ✅ `architecture-conda-forge-atlas.md` — source_pin → v8.1.0 (schema v22 + 5 new phases documented in deeper edits, but pin bump is the minimum)
 - ✅ `architecture-conda-forge-expert.md` — skill version pin v8.0.0 → v8.1.0; Atlas Intelligence Layer heading; CHANGELOG release version reference
-- ✅ `epics.md` — sync_lineage entry for v8.1.0; source_pin bump
-- ✅ `project-parts.json` — skill version pin + cf-atlas description updated to mention schema v22 + 5 new phases + pypi-intelligence CLI
+- ✅ `tickets.toml` — sync_lineage entry for v8.1.0; source_pin bump
+- ✅ `project-parts.json` — skill version pin + conda-forge-atlas description updated to mention schema v22 + 5 new phases + pypi-intelligence CLI
 - ✅ `index.md` — source pin bump; re-sync lineage extended; release pointer
 - ✅ `implementation-artifacts/spec-atlas-pypi-intelligence.md` — status `in-progress` → `done`
 - ✅ `implementation-artifacts/retro-atlas-pypi-intelligence-2026-05-15.md` — NEW v8.1.0 retro per CLAUDE.md Rule 2
@@ -85,7 +78,7 @@ Substantive deltas:
 
 ## 4. Decision
 
-**Approved**. Pin-only updates across listed planning artifacts; substantive content updates concentrated in `architecture-cf-atlas.md` (the technical surface) and `project-parts.json` (the structured manifest). PRD MINOR bump (no FR/NFR scope shift; new pypi-intelligence CLI + MCP tool are backward-compatible UX additions; profile system extension is additive). No re-validation required — existing PRD validation report at `validation-report-PRD.md` remains current at the FR level.
+**Approved**. Pin-only updates across listed planning artifacts; substantive content updates concentrated in `architecture-conda-forge-atlas.md` (the technical surface) and `project-parts.json` (the structured manifest). PRD MINOR bump (no FR/NFR scope shift; new pypi-intelligence CLI + MCP tool are backward-compatible UX additions; profile system extension is additive). No re-validation required — existing PRD validation report at `validation-report-PRD.md` remains current at the FR level.
 
 ## 5. Outcome
 

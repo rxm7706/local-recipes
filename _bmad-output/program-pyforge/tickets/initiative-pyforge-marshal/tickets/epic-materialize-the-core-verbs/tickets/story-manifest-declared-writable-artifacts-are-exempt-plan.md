@@ -16,15 +16,6 @@ warnings: []
 
 ## Intent
 
-**Problem:** `effective_never_write` unions `manifest.never_write` GLOB patterns with legacy
-paths, but two manifest entries the extraction manifest itself marks writable —
-`dreams-readme` (`docs/dreams/README.md`, `copied-managed`, `applies_to: both`) and
-`specs-readme` (`.../planning-artifacts/specs/README.md`, `copied-seeded`, `applies_to: init`)
-— also match a broad `never_write` glob (`docs/dreams/*.md`, `**/planning-artifacts/**`).
-`check_preconditions` rung 4 and `fs._guard` both refuse on ANY pattern match with no
-per-artifact override, so `marshal seed adopt --apply` refuses its own `dreams-readme` write
-unconditionally (confirmed: `adopt` is already merged and already broken against the real
-manifest); the same collision blocks `init`'s `specs-readme` write once 10.7 lands.
 
 **Approach:** fnmatch globs cannot express "match `docs/dreams/*.md` except this one literal
 path" (no negation) — narrowing the glob string itself is not possible without silently
@@ -269,7 +260,7 @@ independently re-confirmed the adversarial case: an unrelated real file matching
 `docs/dreams/*.md` that is not a manifest-declared writable path is still refused
 (`NeverWriteViolation`) -- the exemption is scoped, not a widened glob.
 
-## Criteria from v6 epics.md (Story 10.8)
+## Criteria (Story 10.8)
 
 As a maintainer running `init` or `adopt`,
 I want a manifest entry the extraction manifest itself marks writable to actually be writable,
@@ -280,35 +271,9 @@ their own seeded files.
 **Surface:** `seed/detect/inventory.py::effective_never_write`, `seed/verbs/adopt.py`,
 `seed/verbs/init.py` — all under `src/shared/packages/pyforge-marshal/`
 
-**Why this exists.** Found live during Story 10.7's own implementation, independently
-verified: `docs/dreams/*.md` and `**/planning-artifacts/**` are `never_write` patterns, but
-the manifest also declares `dreams-readme` (`docs/dreams/README.md`) and `specs-readme`
-(`.../planning-artifacts/specs/README.md`) as `copied-managed` artifacts every `init`/`adopt`
-run must be able to write — both patterns the extraction manifest's own rationale table always
-named as intentional exceptions (`extraction-manifest.md`), a clause AD-61's original text
-never carried. `check_preconditions` refuses the ENTIRE plan atomically the instant it sees
-either action, leaving the target directory untouched: `marshal seed init` cannot complete a
-single real invocation today, and the already-shipped `marshal seed adopt --apply` (Story
-10.6) fails identically against any target repo missing one of those two files.
 
 **Acceptance Criteria:**
 
-**Given** the manifest declares an artifact as `copied-managed` or `copied-seeded` whose
-resolved path also matches a `never_write` pattern, and whose `applies_to` includes the verb
-being run
-**When** `effective_never_write` (or its call site) constructs the guard set
-**Then** that artifact's resolved path is excluded from the set — never in the set to begin
-with, not special-cased at the refusal site — so rung 4 of `check_preconditions` does not fire
-on it
-**And** a legacy artifact's path (`inventory.legacy`, AD-59) is NOT exempted this way even if
-it happens to also be a manifest-declared writable path at the same location — legacy still
-wins
-**And** `marshal seed init <empty-dir> --slug test` completes against the REAL packaged
-manifest (not a synthetic test fixture) and `marshal seed check` on the result is green
-**And** `marshal seed adopt --apply --yes` against a plain git repo missing both
-`docs/dreams/README.md` and `.../planning-artifacts/specs/README.md` completes and writes both
-**And** every other `never_write` pattern still refuses normally — this exempts named manifest
-entries only, never widens a glob
 
 **Deps:** S-10.6 (fixes an already-merged defect in it). Unblocks the resumption of S-10.7,
 whose own preserved implementation (`marshal/story-10-7-seed-init` branch) does not need to

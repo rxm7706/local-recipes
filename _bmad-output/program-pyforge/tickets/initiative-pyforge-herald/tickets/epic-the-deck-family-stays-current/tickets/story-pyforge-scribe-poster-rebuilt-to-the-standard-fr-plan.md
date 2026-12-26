@@ -58,8 +58,6 @@ the Design etag `PENDING-PUSH`.
 **Never:**
 - Never edit the Spec folder, `pixi.toml`, `docs/`, `scripts/`, sprint ledgers or
   `scripts/.spec-surface-baseline.json` (operator reconciles).
-- Never run `scripts/bmad-switch`; never restrict size at authoring time; never invent a fact
-  row; never merge the PR.
 
 ## I/O & Edge-Case Matrix
 
@@ -76,9 +74,6 @@ the Design etag `PENDING-PUSH`.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-authored 2026-09-13 in worktree `lr-wa-scribe` on branch
-`herald/20-8-pyforge-scribe-poster` from `origin/main` `fbefe6eea6` (Wave A, one of four
-parallel worktree agents; physical paths, no `bmad-switch`).
 
 **Acceptance Criteria:** poster meets every floor in `infographic-standard.md`; `--check`
 reports `0 unmarked, 0 mismatch`; full-page PNG reviewed in tiles with no clipped/overlapping/
@@ -129,7 +124,7 @@ Exit codes appear as code literals in separate cells, never as counts.
 true bottom crop; tag balance verified with `html.parser` (no stray, mismatched or unclosed
 tags); `spec-surface` verdict recorded in the PR body.
 
-## Criteria from v6 epics.md (Story 20.8)
+## Criteria (Story 20.8)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-scribe/project/PyForge Scribe Infographic standalone.html`, `presentations/pyforge-scribe/facts.yaml`, `presentations/pyforge-scribe/README.md` • Design project `a1e42dac-7cee-438b-9acc-2523985b5253`

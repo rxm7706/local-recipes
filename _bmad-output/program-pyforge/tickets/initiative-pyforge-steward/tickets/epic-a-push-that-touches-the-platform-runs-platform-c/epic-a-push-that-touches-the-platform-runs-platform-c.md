@@ -42,4 +42,3 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "a push that 
 
 ## Notes
 
-- Converted from v6 `## Epic 153` (ledger key `epic-153`: done).

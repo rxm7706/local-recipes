@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-matches-bmad-method-s-pattern/tickets/story-the-docs-shelf-builds-as-a-starlight-site-in-pla-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md
@@ -206,8 +205,8 @@ Type / Effort / Deps: fix / S / —.
 - Ledger status at mint: `backlog`.
 - Deps: none. Stories 27.2 and 27.3 build the site (`pages-build`, `docs-site-build`), so dispatch this story before
   them. Their `Deps:` lines are unchanged here.
-- Spec: `../../../.memlog.md` records the mint. No contract change; `SPEC.md` is untouched.
-- Dispatch note: Epic 27's `[epic_surfaces]` entry in `planning-artifacts/marshal-policy.toml` gains
+- Spec: `../../../.memlog.md` records the mint. No contract change; the initiative ticket is untouched.
+- Dispatch note: Epic 27's `[epic_surfaces]` entry in `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/marshal-policy.toml` gains
   `.github/workflows/pyforge-station-tests.yml` in the minting commit. `.gitignore`, `docs-site/**`, the herald tests,
   `scripts/.spec-surface-baseline.json` and every Spec memlog were already admitted.
 - Minted 2026-10-08 in one chain commit.
@@ -266,7 +265,7 @@ Status: done
 - `python scripts/spec_surface_reconcile.py` — OK (after memlog reconciles)
 - `git check-ignore -q docs-site/src/lib/site-url.mjs` — exit 1 (not ignored)
 
-## Criteria from v6 epics.md (Story 27.6)
+## Criteria (Story 27.6)
 
 As an operator who builds the docs site from a fresh clone or in CI,
 I want every file the Starlight config loads to be tracked, the URL helper vendored byte-identical from upstream, and a test that fails when a docs-site import resolves to a file git does not track,
@@ -275,13 +274,12 @@ So that `docs-site-build` works on any checkout and Stories 27.2–27.4 build on
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-52 (FR-8.1; D6); AD-21 rule 5 (re-vendor, never fork) and rule 4 (built outputs stay ignored); Story 27.1 shipped the site • repairs the divergence the PRD's and spine's § Currency reconciliation — 2026-10-07 recorded and did not repair • Dream 2026-10-08 (docs-site helper)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `docs-site/src/lib/site-url.mjs` (new and tracked: upstream `bmad-code-org/BMAD-METHOD` `docs-site/src/lib/site-url.mjs` at the recorded commit `561eeedf386bc7cb164c577c423dc4484056a759`, git blob `7bc47ba8b85f88ae009d6b322c730440c745a9da`, 1032 bytes, sha256 `734c233ba2d1e601771caf05b55a99d3db35576fe0305e8e341e5e18daeb3520`, byte-identical); `docs-site/README.md` (the helper joins the vendored sha256 table and leaves "Local-only files"); `.gitignore` (one negation, `!docs-site/src/lib/`, in the Story 27.1 docs-site block; the general `lib/` rule at `:40` stays); `src/shared/packages/pyforge-herald/tests/meta/test_docs_site_imports_tracked.py` (new); `.github/workflows/pyforge-station-tests.yml` (herald's job also runs on `docs-site/**`: both `paths:` lists and herald's `job_paths`, as Story 28.1 did for `presentations/**`)
-**Spec:** `planning-artifacts/specs/spec-27-6-the-docs-site-builds-from-a-clean-checkout.md`
 **Given** `docs-site/astro.config.mjs:4` importing `./src/lib/site-url.mjs`, a file the root `.gitignore` rule `lib/` (`:40`) ignores and git has never tracked, so a fresh clone's `pixi run -e site docs-site-build` exits 1 at "Unable to load your Astro config" (measured on `054bb4e795`), while `tests/meta/test_docs_site.py` never resolves the config's imports
 **When** the upstream helper is vendored and tracked behind a narrow `.gitignore` exception, and a meta test resolves every relative import in the tracked docs-site sources against `git ls-files`
 **Then** in a fresh `git clone` of the story's branch, with `SITE_URL` and `GITHUB_REPOSITORY` unset, `pixi run -e site docs-site-build` exits 0 and writes `docs-site/build/site/index.html` and `404.html` (64 HTML pages on 2026-10-08); `git check-ignore -q docs-site/src/lib/site-url.mjs` exits 1, and `git check-ignore --no-index -q` still exits 0 for `lib/probe.py` and `docs-site/lib/probe.mjs`
 **And** the meta test passes on the fixed tree, fails naming the path when the helper is untracked (`git rm --cached`, the mutation), and fails on a synthetic tree whose config imports an untracked or a missing file; `test_vendored_files_match_readme_sha256` checks the helper's sha256; `pixi run --frozen -e pyforge-herald pyforge-herald-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-29` (FR-8.1). Restored on the evidence of `archive-v6/epics.md` line 1092, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-52 (FR-8.1; D6); AD-21 rule 5 (re-vendor, never fork) and rule 4 (built outputs stay ignored); Story 27.1 shipped the site • repairs the divergence the PRD's and spine's § Currency reconciliation — ...
+The entry covers `HERALD-REQ-29` (FR-8.1).

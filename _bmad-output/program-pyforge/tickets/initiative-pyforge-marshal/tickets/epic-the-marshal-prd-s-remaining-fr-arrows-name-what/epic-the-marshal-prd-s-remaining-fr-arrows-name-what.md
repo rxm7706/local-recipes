@@ -23,7 +23,7 @@ added. Story 106.1 mints no CAP; Story 106.2 restores four. It is a new epic bec
 traceability, not any capability epic.
 **HARD boundaries:**
 - Only arrow text moves on FR lines; no FR title, body or number moves.
-- `SPEC.md` changes only by Story 106.2's render of the four restored capabilities from its memlog decision.
+- the initiative ticket changes only by Story 106.2's render of the four restored capabilities from its memlog decision.
 - No detector rule change.
 
 ## Outcome
@@ -51,4 +51,3 @@ Minted 2026-10-25 from the station Dream's entries of the same date (the seed in
 
 ## Notes
 
-- Converted from v6 `## Epic 106` (ledger key `epic-106`: done).

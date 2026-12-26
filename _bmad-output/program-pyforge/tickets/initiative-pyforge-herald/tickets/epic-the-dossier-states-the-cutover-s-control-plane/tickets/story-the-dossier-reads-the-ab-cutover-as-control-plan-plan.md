@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 - Do not edit `rxm7706/python-foundry`.
 - Do not state the cutover as flipped or B as a mirror of A.
 
@@ -52,7 +52,6 @@ Parent Spec capability: `spec-python-foundry-cutover fnd:CUTOVR-CAP-14`.
 Dream: `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*.
 Ledger key: `26-1-the-dossier-reads-the-a-b-cutover-as-control-plane-fact`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-26-1-the-dossier-reads-the-a-b-cutover-as-control-plane-fact.md`.
 
 ## Epic excerpt
 
@@ -95,7 +94,7 @@ Verified 2026-09-26:
 - `pixi run --frozen -e pyforge-herald pyforge-herald-test`: 1496 passed, 4 skipped.
 - ruff and ruff format are clean; `llms-full-check` and `pixi-version-check` exit 0.
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 As an operator or Smith running the strangler,
 I want the dossier's Estate, Foundation, Synthesis and Verified sections to state where the cutover stands, each claim tied to evidence,

@@ -123,7 +123,7 @@ Blocking condition: none
 Parent Spec capability: `spec-pyforge-core CORE-CAP-8`.
 Surface: `.github/workflows/pyforge-station-tests.yml` (a `core-test` job beside the eight station jobs, same shared-surface triggers, running `pixi run --frozen -e pyforge-core pyforge-core-test`), `pixi.toml` (`pr-preflight` depends on `pyforge-core-test`; `environment.yaml` regenerated), docs that list the lanes.
 Ledger key: `52-2-the-conformance-suite-is-a-pr-gate`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-52-2-the-conformance-suite-is-a-pr-gate.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-52-2-the-conformance-suite-is-a-pr-gate.md`.
 
 ## Verification
 
@@ -132,9 +132,9 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 52.2 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 52.2 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
-## Criteria from v6 epics.md (Story 52.2)
+## Criteria (Story 52.2)
 
 As the fleet's shared floor,
 I want `pyforge-core-test` — the whole `tests/` tree, meta-tests included — to run on every PR that touches
@@ -150,11 +150,11 @@ shared-surface triggers, running `pixi run --frozen -e pyforge-core pyforge-core
 **Then** the lane is green on `main` at merge, and a fixture branch introducing a second `subprocess.run` implementation
 under `src/shared/packages/` reds it
 **And** the job runs the pixi task — no hand-enumerated file list
-**Outcome (2026-09-19):** landed hand-driven (bmad-build-auto, four review layers, 20 findings triaged); `core-test`
+**Outcome (2026-09-19):** landed hand-driven (bmad-agent-dev, four review layers, 20 findings triaged); `core-test`
 job + `core` filter output, the core leg first in `pyforge-station-tests`, a structural meta-test pinning the wiring
 (`test_conformance_lane_wired.py`, filesystem-derived roster), docs corrected; fixture proof exit 1 → exit 0 recorded on
 the tracked spec. Epic 52 done.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-8`. Restored: `CORE-CAP-8` from `archive-v6/epics.md` line 7041 (Story 52.2's `**FR/AD:**` line: `spec-pyforge-core CAP-8`).
+The entry covers `CORE-CAP-8`.

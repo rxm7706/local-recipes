@@ -74,7 +74,7 @@ baseline_revision: 'b5af6aeb3673e0939303dc3caa97fe40ade214fe'
 - [x] `deferred-work.md` — log any scope narrowed during implementation.
 
 **Acceptance Criteria:**
-*(Story 4.4's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 4.4's ACs from `tickets.toml`, preserved as the contract of record.)*
 - Given a wave of merged stories, when the batch PR is opened, then title and body derive from the merged set and the journal, and the body lists stories with their gate verdicts
 - And it targets the configured base branch and is never opened against an upstream fork's default
 - And existing-PR detection updates rather than duplicating
@@ -171,18 +171,18 @@ baseline_revision: 'b5af6aeb3673e0939303dc3caa97fe40ade214fe'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `7ce11b7fb5` (2026-08-06, "Merge pull request #277 from rxm7706/marshal/4-4-batch-pr-hygiene-preflight"). Ledger row `4-4-batch-pull-request-with-hygiene-preflight: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/egress.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/forge.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json` (+8 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `7ce11b7fb5` (2026-08-06, "Merge pull
+request #277 from rxm7706/marshal/4-4-batch-pr-hygiene-preflight"). Ledger row
+`4-4-batch-pull-request-with-hygiene-preflight: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.4)
+## Criteria (Story 4.4)
 
 As the operator,
 I want one PR for a wave, with mechanical repository gates checked first,
@@ -204,6 +204,6 @@ So that landing does not red CI on something a machine could have told me.
 **And** PR text routes through the egress serializer and is redacted (AD-34)
 **And** the forge adapter is the only outbound network path; everything else is local (NFR-2)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-52` (FR-28), `MARSHL-REQ-53` (FR-29) and `MARSHL-REQ-59` (FR-35). Restored: `MARSHL-REQ-52` from `archive-v6/epics.md` line 1082 (Story 4.4's `**FR/AD:**` line: `FR-28`); `MARSHL-REQ-53` from `archive-v6/epics.md` line 1082 (Story 4.4's `**FR/AD:**` line: `FR-29`); `MARSHL-REQ-59` from `archive-v6/epics.md` line 1082 (Story 4.4's `**FR/AD:**` line: `FR-35`).
+The entry covers `MARSHL-REQ-52` (FR-28), `MARSHL-REQ-53` (FR-29) and `MARSHL-REQ-59` (FR-35).

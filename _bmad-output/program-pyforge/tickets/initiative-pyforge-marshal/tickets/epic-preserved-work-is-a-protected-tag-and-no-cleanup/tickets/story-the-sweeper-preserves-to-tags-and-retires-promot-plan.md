@@ -99,7 +99,7 @@ Verification: pyforge-marshal-test, pyforge-doctor-scripts-test (worktree_sweep)
 
 - No review has run yet.
 
-## Criteria from v6 epics.md (Story 87.8)
+## Criteria (Story 87.8)
 
 As the operator whose sweeper parks work as patch files on one host,
 I want PRESERVE-THEN-DELETE to write a `sweep` preserve tag and the sweeper to retire local engine scratch once it is preserved,
@@ -108,12 +108,11 @@ So that a swept worktree's work lives in git and scratch refs stop accumulating.
 **Type:** feature • **Effort:** M • **Deps:** S-87.1, S-87.3, S-87.15 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234); AD-81, AD-47 (as amended) •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: today's `format-patch` directories)
 **Surface:** `scripts/worktree_sweep.py`, `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
-**Spec:** `planning-artifacts/specs/spec-87-8-the-sweeper-preserves-to-tags-and-retires-promoted-engine-scratch.md`
 **Given** a PRESERVE-THEN-DELETE verdict
 **When** `--execute` runs
 **Then** a `preserve/…/sweep-<sha8>` tag exists before `git worktree remove` (local suffices; the push goes through the content gate or is reported as debt), and nothing is written under `~/.local/state/pyforge-marshal/worktree-preserve`
 **And** a local `refs/heads/attempt-preserve/*` or `refs/attempt-preserve-dirty/*` ref is retired only once its `preserve/` tag exists; a local branch whose deletion would orphan commits gets an archive twin first; `refs/tags/**` is never touched
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9525 (Story 87.8's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

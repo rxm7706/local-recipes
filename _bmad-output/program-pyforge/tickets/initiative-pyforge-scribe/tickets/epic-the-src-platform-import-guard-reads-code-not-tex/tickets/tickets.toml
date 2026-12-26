@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-31", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-1-the-src-platform-import-guard-reads-code-not-text"
+ledger_key = "34-1-the-src-platform-import-guard-reads-code-not-text"

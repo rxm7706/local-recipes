@@ -10,13 +10,13 @@ spec: spec-pyforge-scribe
 surface:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_cli.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
   - AGENTS.md
   - .claude/memory/README.md
   - .claude/memory/MEMORY.md
   - docs/reference/agent-memory-lifecycle.md
   - docs/how-to/station-cli-operations.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-37-4-scribe-capture-description-states-the-rule-in-the-hub-line.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-loads-the-hubs-not-every-record/tickets/story-scribe-capture-description-states-the-rule-in-th-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -79,8 +79,8 @@ of `--promote` and `--transcripts`.
 
 ## Review findings (round 1, 2026-11-28)
 
-- **Major, SCRIBE-CAP-1's oracle.** The amended success's unit-test command ran `test_capture.py` and `test_promote.py` only, while every `--description` check and test lives in `cli.py` and `test_cli.py`, so deleting the check left the oracle green. Fixed: a memlog amendment adds `test_cli.py` to the command, and SPEC.md is re-rendered.
-- **Minor, render wording.** SPEC.md read "the hub line, and one that is blank" where the memlog read "the hub line; one that is blank". Fixed by the same render; the memlog entry states the final wording.
+- **Major, SCRIBE-CAP-1's oracle.** The amended success's unit-test command ran `test_capture.py` and `test_promote.py` only, while every `--description` check and test lives in `cli.py` and `test_cli.py`, so deleting the check left the oracle green. Fixed: a memlog amendment adds `test_cli.py` to the command, and the initiative ticket is re-rendered.
+- **Minor, render wording.** the initiative ticket read "the hub line, and one that is blank" where the memlog read "the hub line; one that is blank". Fixed by the same render; the memlog entry states the final wording.
 - **Minor, synopses.** AGENTS.md, MEMORY.md, the memory README and station-cli-operations.md wrote `--description` unbracketed beside `[--hub]`, reading as required. Fixed: each says the flag is optional to the CLI and to pass it every time.
 - **Minor, status ladder.** The spec read `in-progress` under review. Fixed: `in-review`, then `done` once the fixes are verified.
 
@@ -88,7 +88,7 @@ of `--promote` and `--transcripts`.
 
 - Pass. One gap: `MEMORY.md` said only "always name the rule" and not that the flag is optional; fixed in the same commit that promotes the story.
 
-## Criteria from v6 epics.md (Story 37.4)
+## Criteria (Story 37.4)
 
 As an agent capturing a rule,
 I want to name the one-line description the hub shows,
@@ -97,7 +97,6 @@ So that the hub line states the rule instead of the first 120 characters of my t
 **Type:** fix • **Effort:** S • **Deps:** S-37.3 • **FR/AD:** SCRIBE-CAP-1 (amended again 2026-11-28); FR-1; AD-7 holds as written
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a hub line that does not state its rule defeats SCRIBE-CAP-36's index)
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md`, `AGENTS.md`, `.claude/memory/README.md`, `.claude/memory/MEMORY.md` (its preamble), `docs/reference/agent-memory-lifecycle.md`, `docs/how-to/station-cli-operations.md`
-**Spec:** `planning-artifacts/specs/spec-37-4-scribe-capture-description-states-the-rule-in-the-hub-line.md`
 **Given** `scribe capture` derives a record's description from the first 120 characters of `--text`, cut off with "…"
 **When** `--description <text>` is given
 **Then** the frontmatter description and the hub line carry exactly that text, whitespace collapsed

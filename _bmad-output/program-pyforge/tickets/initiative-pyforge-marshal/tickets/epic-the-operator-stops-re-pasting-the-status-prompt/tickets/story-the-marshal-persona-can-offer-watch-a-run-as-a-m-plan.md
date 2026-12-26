@@ -53,7 +53,7 @@ but no menu entry that watches a run.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 44.3)
+## Criteria (Story 44.3)
 
 As the Marshal station persona,
 I want a menu entry that dispatches `pyforge marshal watch ...` grammar,

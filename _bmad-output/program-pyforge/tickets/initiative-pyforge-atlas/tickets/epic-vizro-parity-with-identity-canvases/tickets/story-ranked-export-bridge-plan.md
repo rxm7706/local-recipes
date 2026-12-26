@@ -6,13 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-conda-forge-packaging-inventory-operations/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-8-end-to-end-verification-gate.md'
+context: []
 warnings: []
 ---
 
@@ -66,7 +60,7 @@ the rules into Kedro, not this story.
   `pyforge-atlas`; resolve `PYFORGE_ATLAS_DATA_ROOT` via a local `os.environ.get(...)` mirror,
   not a cross-env import.
 - After editing `priority.py`, re-stamp `scripts/.spec-surface-baseline.json` scoped to
-  `priority.py`'s OWNING spec (`spec-conda-forge-packaging-inventory-operations` — its `SPEC.md`
+  `priority.py`'s OWNING spec (`spec-conda-forge-packaging-inventory-operations` — its initiative ticket
   § surface lists this file explicitly), not this story's own
   `spec-atlas-kedro-catalog-expansion`: `python scripts/spec_surface_check.py --write-baseline
   --spec pyforge-atlas/spec-conda-forge-packaging-inventory-operations`, run AFTER `git add` of
@@ -134,7 +128,7 @@ ahead of that (as this document is); implementation must not dispatch until both
   names deliberately match these verbatim so Story 23.3's eventual Kedro port is a
   schema-compatible superset, not a rename exercise.
 - `scripts/.spec-surface-baseline.json` + `scripts/spec_surface_check.py` — `priority.py` is
-  governed by `spec-conda-forge-packaging-inventory-operations` (its `SPEC.md` § surface lists it
+  governed by `spec-conda-forge-packaging-inventory-operations` (its initiative ticket § surface lists it
   explicitly), a different spec than this story's own; re-stamp scoped to THAT spec.
 - `tests/packaging/test_ot_handoffs.py` — the precedent pattern for testing this quartet:
   `pytest.importorskip("openpyxl")` module-scope guard (so `-e pyforge-ci`'s
@@ -213,9 +207,9 @@ ahead of that (as this document is); implementation must not dispatch until both
 **This story cannot be dispatched yet.** As of this spec's drafting (2026-08-30), Story 21.6
 (`identity_export_parquet`'s producer) and Story 21.7 (quartet thin-out) have no landed code or
 even a drafted spec file yet (confirmed: no `spec-21-6-*.md` or `spec-21-7-*.md` under this
-project's `planning-artifacts/specs/`), and Story 21.8 (this story's other listed dependency) is
+project's `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/`), and Story 21.8 (this story's other listed dependency) is
 itself only `status: ready-for-dev`, not `done` — its own Design Notes record the same upstream
-chain being incomplete. Do not dispatch `bmad-build` / `bmad-loop` against this spec until
+chain being incomplete. Do not dispatch `bmad-agent-dev` / `bmad-loop` against this spec until
 Stories 21.6, 21.7, and 21.8 are all `status: done`.
 
 **Why `status: ready-for-dev` despite the hard dependency.** Mirrors Story 21.8's own precedent:
@@ -296,7 +290,7 @@ Story 21.6's `identity_export_parquet`, and adds an unconditional
 expectation) rather than the flat path named in this spec's Boundaries draft; override via
 `--ranked-export` if needed.
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 **Type:** feature • **Effort:** S • **Deps:** S-21.8 • **Status:** done
 **Given** `priority.py` on identity export **When** bridge runs **Then**

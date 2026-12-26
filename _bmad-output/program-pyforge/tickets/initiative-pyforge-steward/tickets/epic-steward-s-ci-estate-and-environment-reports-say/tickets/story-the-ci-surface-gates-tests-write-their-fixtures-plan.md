@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-ci-surfaces-are-declared-once-and-the-workfl-plan.md
   - tests/scripts/test_ci_surface_gates.py
   - scripts/ci_surface_gates.py
@@ -95,7 +94,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.1, the CI surfaces registry and its offline gate;
   Story 99.6 added the canary case). This story changes how the gate's tests build their cases, not what the gate
-  checks. It mints no CAP and changes no `SPEC.md`.
+  checks. It mints no CAP and changes no initiative ticket.
 - **Governance.** `tests/scripts/test_ci_surface_gates.py` is on `spec-pyforge-steward`'s surface
   (`scripts/.spec-surface-baseline.json`). The fixture files are on no Spec's baseline.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
@@ -184,7 +183,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.1's offline gate and its tests; Story 99.6's canary
-  case). No CAP is minted, and no `SPEC.md` text changes.
+  case). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   "Added the same day (ci-surface-gates fixture writes)" addition.
 - Epic: Epic 103, beside Stories 103.1-103.3. Epic 99, which shipped STEWRD-CAP-166, is `done`.
@@ -339,7 +338,7 @@ linked-worktree run under an exported `GIT_DIR` (21 passed, `core.bare` unchange
   bind past 60 s), in lanes this test-file change does not reach. The push of `66996b87bb` went out with a journaled
   `PYFORGE_PREFLIGHT_SKIP` (2026-10-15T00:53:50Z); GitHub CI on the merged head is the gate for landing.
 
-## Criteria from v6 epics.md (Story 103.4)
+## Criteria (Story 103.4)
 
 As the operator whose pushes the pre-push hook refuses after a green preflight verdict,
 I want the CI-surface gate's tests to build every case they check in their own temporary directory,
@@ -348,13 +347,12 @@ So that a test run leaves the tracked tree as it found it, and no push needs `PY
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-166 (Stories 99.1, 99.6) • Dream 2026-10-14 (CI and estate follow-ups; the ci-surface-gates fixture writes addition) • operator direction 2026-10-14 "be autonomous, keep merging ... complete as much as you can autonomously" and "pre-existing findings are fixed now"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `tests/scripts/test_ci_surface_gates.py` (the `FIXTURES` constant, the twelve tests that write under it, an autouse tree guard and its test), `tests/scripts/fixtures/ci_surface_gates/` (18 generated files, removed from git)
-**Spec:** `planning-artifacts/specs/spec-103-4-the-ci-surface-gates-tests-write-their-fixtures-under-tmp-path.md`
 **Given** `6e1918fea2`. Twelve of the file's 20 tests write workflow files, registries or workflow-state JSON into `tests/scripts/fixtures/ci_surface_gates/` in the tracked tree, and no test reads a file there that it did not write first. All 18 tracked files under it are those outputs, committed by the 99.1 and 99.6 dispatch auto-checkpoints (`2c6ff4dd4a`, `aa8abbe32e`). `test_fixture_unregistered_pause_var` dumps the live `docs/governance/ci-surfaces.yaml` into `unregistered/registry.yaml`, and `test_live_fixture_match_exits_zero` writes `workflows_match.json` from it, so since Story 102.1 renamed `dashboard.yml` to `pages.yml` every run leaves those two files modified, and pre-commit's `pre-push-preflight` hook fails with "files were modified by this hook" whatever the preflight verdict
 **When** the file runs in `pyforge-ci` or `pyforge-guild`, alone or inside `pyforge-doctor-scripts-test` under xdist
 **Then** every test builds what it generates under its own `tmp_path`, and none writes into the repository tree; the 18 generated files leave git, because no test reads one it did not write and so none is a checked-in input; an autouse guard fails any test after which `git status --porcelain --untracked-files=all -- tests/scripts/fixtures/ci_surface_gates` is not empty, and a named test proves that the guard is active and that its status read reports both an untracked and a modified file in a scratch repository
 **And** each test keeps its inputs, its detector arguments and every assertion; restoring one write into the repo tree fails the guard, and dropping untracked files from the status read fails the named test (mutations); `pyforge-doctor-scripts-test` (`pyforge-ci`), `pyforge-doctor-aggregate-scripts-test` and the file in `pyforge-guild` pass, `git status --porcelain` is empty after each and after `pr-preflight`, and the pre-push hook passes with no `PYFORGE_PREFLIGHT_SKIP`; `pixi.toml` and every import line stay as they are (Story 103.3's); the `spec-pyforge-steward` memlog reconciles the changed governed paths before one scoped stamp
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 7135, the archived Story 103.4's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (Stories 99.1, 99.6) • Dream 2026-10-14 (CI and estate follow-ups; the ci-surface-gates fixture writes additio
+The entry covers `STEWRD-CAP-166`.

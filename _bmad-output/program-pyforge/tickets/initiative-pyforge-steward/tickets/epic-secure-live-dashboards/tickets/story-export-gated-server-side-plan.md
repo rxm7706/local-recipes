@@ -9,8 +9,7 @@ final_revision: 'cfbee8bdf1'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md'
-  - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized']
 ---
 
@@ -49,7 +48,7 @@ is declared.
 scope depends on.
 
 **Never:**
-- Build Story 9.3's durable audit-trail model. 9.4 depends only on S-9.1 (epics.md), and 9.3 is
+- Build Story 9.3's durable audit-trail model. 9.4 depends only on S-9.1 (tickets.toml), and 9.3 is
   still backlog, so "recorded as a security event" here is a `logging` call, not a DB write — the
   natural integration point once 9.3 lands, not a substitute for it.
 - Add a `steward deploy` CLI verb for webhook/export wiring verification. The architecture map
@@ -183,7 +182,6 @@ covered by Story 9.1's existing precedent/deferrals), 0 intent_gap, 0 bad_spec.
 - `pixi run -e pyforge-steward steward --version` — `steward 0.1.0`, unchanged, confirms the base package still runs without the dashboard code path invoked.
 
 **Residual risks:**
-- The five deferred items are recorded only in the gitignored Tier-3 `implementation-artifacts/deferred-work.md` — per this repo's convention, they must be promoted into the tracked `planning-artifacts/deferred-work-ledger.md` (renamed to the `DW-9-4-<n>` shape) when this story lands, or they are lost with the run worktree.
 - No adopter export view exists yet to exercise `authorize_export`/`maybe_encrypt_export` end-to-end (Atlas's Vizro migration, and Stories 9.5/9.6, are where that wiring and its non-vacuous proof land) — this story's tests exercise the library functions directly, consistent with Story 9.1's/9.2's own testing shape at this stage of the epic.
 - **Landing gate:** every path in this diff is outside `recipes/`, so the PR needs the `maintenance` label (per CLAUDE.md's PR CI gates). `pixi.toml` was not touched, so the `environment.yaml` sync gate does not apply.
 
@@ -192,7 +190,7 @@ codebase's existing validation style, and each is pinned by a dedicated new test
 pass changed a public interface, added a dependency, or touched security-sensitive logic beyond
 tightening an existing check.
 
-## Criteria from v6 epics.md (Story 9.4)
+## Criteria (Story 9.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-9.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-113
 **Surface:** export endpoint

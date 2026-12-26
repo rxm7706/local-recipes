@@ -1,4 +1,4 @@
-# Adversarial Review — PRD: cf_atlas Kedro/Dagster/DuckDB Migration
+# Adversarial Review — PRD: conda_forge_atlas Kedro/Dagster/DuckDB Migration
 
 - **Reviewed**: `prd.md` + `addendum.md` (2026-07-17, headless intake)
 - **Cross-checked against**: `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` v5.6 (the declared authoritative contract), plus `intake-groundtruth-2026-07-17.md`
@@ -73,30 +73,6 @@ round-trips to a schema-valid CycloneDX BOM preserving `cfe:*` +
 the hygiene axis." Fold AC-3's substance (cadence table encoded; per-node
 timeout defect demonstrably retired — C1 AC) into SM-6 or a new SM, noting
 explicitly where the spec's AC list is being extended.
-
-### F3 — MEDIUM — Which project slug does the loop switch to? Spec's stale `bmad-switch local-recipes` never reconciled
-
-**Location**: `prd.md` § 6.2 ("Preconditions: hooks approval,
-`scripts/bmad-switch`, worktree symlink bootstrap…") vs § 9.6 and
-`addendum.md` § 6.
-
-**Evidence**: Spec § 2.5 and § 14 hard-code `scripts/bmad-switch
-local-recipes` — written before this intake created the new project slug
-`pyforge-atlas` (PRD § 9.6; addendum § 6:
-`planning_artifacts` symlinked to
-`projects/pyforge-atlas/planning-artifacts`). The PRD's
-§ 6.2 elides the slug entirely; nothing anywhere says "the spec's
-`local-recipes` switch target is superseded". CLAUDE.md documents precisely
-this failure mode as a live near-miss (2026-07-14): a marker/symlink pointing
-at the wrong project makes every BMAD write-skill "silently target the
-*other* project" — here, architecture/epics for this migration land in (or
-overwrite) `local-recipes` artifacts. An executor following spec § 14
-literally will do the wrong thing.
-
-**Fix**: State normatively in § 6.2: "Loop precondition: `scripts/bmad-switch
-pyforge-atlas` — supersedes spec § 2.5's pre-intake
-`local-recipes` literal; deviation recorded." Add to the § 12 Assumptions
-Index.
 
 ### F4 — MEDIUM — Spec § 2 obligations dropped: CIS two-spine design specs, TEA/atdd, § 2.1 agent-legible dashboards
 

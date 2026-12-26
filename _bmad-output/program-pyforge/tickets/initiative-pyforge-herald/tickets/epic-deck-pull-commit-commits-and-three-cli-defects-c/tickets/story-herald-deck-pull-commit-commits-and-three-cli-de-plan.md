@@ -30,7 +30,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
   - docs/dreams/pyforge-herald.md
 warnings: []
@@ -142,7 +141,7 @@ Ledger key: `54-1-herald-deck-pull-commit-commits-and-three-cli-defects-are-clos
 - 2026-11-25: the story is implemented and in review. The station skill's stale `--commit` sentence is left as a follow-up (§ Follow-ups), by the lead's ruling.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 54.1)
+## Criteria (Story 54.1)
 
 As the operator who pulls a designed deck back and records what shipped,
 I want `deck pull --commit` to commit, a ship from the checkout that holds the day's record to keep the day's figures, a malformed date refused when I enter it, and a misused flag to exit as a usage error,
@@ -151,7 +150,6 @@ So that no herald command fails after it has recorded its state, loses what I en
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-1, HERALD-CAP-4, HERALD-CAP-11, HERALD-CAP-12, HERALD-CAP-13, HERALD-CAP-38 and HERALD-CAP-54 (each realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: `deck pull --commit` commits what it pulled, a ship sends the day's recorded figures, a date is checked when it is entered, and a flag misuse exits with the documented code)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/claims.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/notices.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_pipeline.py`, `src/shared/packages/pyforge-herald/tests/unit/test_cli_pull.py`, `src/shared/packages/pyforge-herald/tests/unit/test_local_ship.py`, `src/shared/packages/pyforge-herald/tests/unit/test_webhook.py`, `src/shared/packages/pyforge-herald/tests/unit/test_claims.py`, `src/shared/packages/pyforge-herald/tests/unit/test_notices.py`, `src/shared/packages/pyforge-herald/tests/unit/test_cli_success.py`, `src/shared/packages/pyforge-herald/tests/unit/test_cli_notice_epic10.py`, `src/shared/packages/pyforge-herald/tests/unit/test_cli_progress.py`, `src/shared/packages/pyforge-herald/tests/unit/test_deck_exports_handlers.py`
-**Spec:** `planning-artifacts/specs/spec-54-1-herald-deck-pull-commit-commits-and-three-cli-defects-are-closed.md`
 **Given** `deck pull --commit` passes `.herald/bridge-state.json`, which `.gitignore` excludes, to `git add` after the etag is recorded; the on-ship body carries a station and a narrative and the handler upserts the day's record with every omitted field defaulted; `success create --shipped-date` and `notice author --deadline` store the string as given; `progress --update` with no positional station lists and exits 0; and `deck exports` on an unknown slug exits 1 (`DW-herald-review-2026-11-24-1`)
 **When** each of the five is reproduced by a failing test, and each one reproduced is fixed: the commit set is the deck directory alone, the etag is recorded after the commit, and a pull that stages nothing makes no commit; `herald-ship-local` sends the day's recorded compute, token and wall-clock figures and shipped capabilities in its on-ship body, read from the progress store under `--repo-root`, and the handler's specified same-day replace (`webhook.py`) is unchanged; a date that is not `YYYY-MM-DD` is refused at entry and a stored malformed `shipped_date` is left out of a ranged listing; `progress --update` with no station is a usage error; and `deck exports` on an unknown slug exits with the code `contract.md` documents
 **Then** `deck pull --commit` commits the deck, a commit that fails leaves the etag unrecorded, a deck that already matches HEAD is reported as not committed (`(nothing to commit)`, exit 0) with its etag recorded, a same-day ship from the checkout that holds the day's record keeps the figures already recorded, a malformed `--shipped-date` or `--deadline` exits 1 and stores nothing, `progress --update` with no station exits 2 and writes nothing, `deck exports` on an unknown slug exits 2 as `contract.md` documents for `DeckUsageError`, and herald's package half passes

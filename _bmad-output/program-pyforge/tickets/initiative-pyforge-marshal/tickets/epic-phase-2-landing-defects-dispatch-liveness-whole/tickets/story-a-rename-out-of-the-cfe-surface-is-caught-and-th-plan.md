@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-dispatch-never-commits-the-cfe-surface-outside-a-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_cfe_commit.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/worktree_checkpoint.py
@@ -105,7 +104,7 @@ Type / Effort / Deps: fix / M / —.
 - **Verification:** `pyforge-marshal-test` 11683 passed; `pyforge-ci pyforge-deps-test` 130 passed (prior run); `lint-types` exit 0; `python scripts/spec_surface_reconcile.py` exit 0 after memlog reconcile.
 - **Residual risks:** VCS test doubles without `status_porcelain_z_records` still fall back to path-only exclusion (documented in `non_retro_commit_paths`).
 
-## Criteria from v6 epics.md (Story 83.24)
+## Criteria (Story 83.24)
 
 As the operator who ruled that 83.19's review findings are fixed forward,
 I want a rename out of the CFE surface kept out of dispatch's own commits, the station guards reading the kit's CFE list, and the retro subject naming its own story,
@@ -113,7 +112,6 @@ So that no CFE path can land outside a retro and one list decides what the CFE s
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** Story 83.19 (Stories 34.2, 28.24) •
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_cfe_commit.py`, `core/worktree_checkpoint.py`, `dispatch_supervisor/__main__.py`, `dispatch_verify.py`, `core/dispatch_retry.py`, `adapters/vcs_git.py` (if the rename pathspec moves); the four station guards (atlas `tests/meta/test_skf_skill_and_persona.py`, marshal `tests/meta/test_skf_domain_skill.py`, steward `tests/meta/test_skf_steward_skill.py`, mason `tests/meta/test_persona_consults_cfe.py`); their unit tests
-**Spec:** `planning-artifacts/specs/spec-83-24-a-rename-out-of-the-cfe-surface-and-the-station-guards-read-the-one-cfe-owner.md`
 **Given** a session that renames a CFE-surface file out of the surface, and the kit's CFE pathspec list
 **When** dispatch commits, verifies and pushes, and each station guard runs
 **Then** neither side of the rename lands outside the retro commit, every guard reads the kit's list, and the retro subject names the dispatched story and the CFE version

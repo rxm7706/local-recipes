@@ -9,7 +9,6 @@ baseline_revision: c3f75232a15bb3c28730c546e8f955cda59054df
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -32,7 +31,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` literally. `BMAD_ACTIVE_PROJECT=pyforge-herald` only — never `scripts/bmad-switch`. Ledger key `17-2-first-portal-slice-deck-status-for-one-slug`.
+Ledger key `17-2-first-portal-slice-deck-status-for-one-slug`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -69,11 +68,11 @@ deferred: []
 
 ## Design Notes
 
-One slug is `pyforge-herald`. `invoke` signs and verifies the RS256 assertion in-process, then projects `deck status <slug>` — it does not open HTTP and does not import `pyforge.herald` from the portal package. Bind to epics.md Story 17.2 and the 2026-08-25 station-skill-portal SCP.
+One slug is `pyforge-herald`. `invoke` signs and verifies the RS256 assertion in-process, then projects `deck status <slug>` — it does not open HTTP and does not import `pyforge.herald` from the portal package. Bind to tickets.toml Story 17.2 and the 2026-08-25 station-skill-portal SCP.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 - 2026-08-26: planned Code Map, I/O matrix, and verification commands for 17.2
 
 ## Review Triage Log
@@ -99,7 +98,7 @@ Files:
 - `django_pyforge/assertion/client.py` — `invoke` (emit + verify + argv projection)
 - `tests/meta/test_portal_deck_status.py` — station AST/chrome gates
 - `src/platform/tests/test_herald_portal_deck_status.py` — happy path, argv, 403, invoke
-- `planning-artifacts/specs/spec-17-2-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md….md` — tracked story spec
 
 Review: 1 low patch applied; follow-up score 1 → false.
 Rejected: live Design/MCP HTTP from the portal; Lane 1 CMS; chrome copy; CFE replace; django_db Client GET (no local Postgres); pairing 17.1.
@@ -111,7 +110,7 @@ Verification: 3 passed (`test_portal_deck_status`); 4 passed (`test_herald_porta
 **Commands:**
 - `pixi run --frozen -e pyforge-herald pyforge-herald-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 17.2)
+## Criteria (Story 17.2)
 
 As a herald operator,
 I want `/stations/herald/` to show `herald deck status` for one slug,

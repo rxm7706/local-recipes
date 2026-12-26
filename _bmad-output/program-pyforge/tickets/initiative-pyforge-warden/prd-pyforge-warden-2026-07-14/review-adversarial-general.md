@@ -38,7 +38,7 @@ Method note: deliberately-marked history (the frontmatter `prioritizedRefinement
 - **Location:** § Project Scoping → "Nice-to-Have / Deferred to post-v1" (~line 484).
 - **Quote:** "**Nice-to-Have / Deferred to post-v1** *(as re-tiered by D12 — KEV, **EPSS**, the axis gates, baseline & grandfathering, and fix PRs **moved INTO v1 and left this list**):* SARIF output … · better conda↔PyPI reconciliation · **EPSS**."
 - **Why it burns:** The D12 fix edited the parenthetical but not the list body — the sentence announces EPSS's departure and then the list closes with "· EPSS". This is a contradiction *introduced by* the gap-fix pass, inside a single sentence-plus-list unit. A scoping/sprint-planning reader scanning the bullet list (not the italic preamble) de-scopes `--min-epss` and story 6.7 out of v1, in direct contradiction of FR36, D12, the Release map, and the spec's v1 DoD ("`--fail-on-kev` and `--min-epss` block").
-- **Fix:** Delete the trailing "· EPSS" token. Then re-audit the whole list against the D12 preamble (the rest checks out: SARIF, cf_atlas promotion, P6/J7, waiver-at-scale, per-section severity, coverage-floor default, deprecation machinery, SBOM freeze, alternate backends, fleet parallelism, name reconciliation).
+- **Fix:** Delete the trailing "· EPSS" token. Then re-audit the whole list against the D12 preamble (the rest checks out: SARIF, conda_forge_atlas promotion, P6/J7, waiver-at-scale, per-section severity, coverage-floor default, deprecation machinery, SBOM freeze, alternate backends, fleet parallelism, name reconciliation).
 
 ### H2 — Stale vulnerability DB: the PRD specifies three mutually exclusive outcomes (warn/exit-0 vs. ambiguous "degrade" vs. fail-loud/non-zero) and C0 makes one of them a mandatory test failure
 
@@ -113,11 +113,11 @@ Method note: deliberately-marked history (the frontmatter `prioritizedRefinement
 - **Why it burns:** Is DEP005 in scope or not? Trivial to fix now, an hour of confusion in a story review later.
 - **Fix:** Align both to the actual deptry rule set (DEP002–005 if DEP005 exists in the pinned engine range).
 
-### L3 — Growth Features places cf_atlas promotion in the v1.x bucket; the spec's release map explicitly evicts it to Future/backlog
+### L3 — Growth Features places conda_forge_atlas promotion in the v1.x bucket; the spec's release map explicitly evicts it to Future/backlog
 
-- **Location:** § Growth Features (~line 167: "cf_atlas promotion (FR-16/FR-18 MCP tool + pixi CLI)") vs spec § Release map v1.x-early row ("cf_atlas promotion lives in § Future/backlog").
+- **Location:** § Growth Features (~line 167: "conda_forge_atlas promotion (FR-16/FR-18 MCP tool + pixi CLI)") vs spec § Release map v1.x-early row ("conda_forge_atlas promotion lives in § Future/backlog").
 - **Why it burns:** Growth claims to be "= the spec's v1.x bucket as re-baselined" and then includes an item the spec's v1.x row explicitly excludes. Minor tier drift against the sole source of truth.
-- **Fix:** Move cf_atlas promotion into the PRD's post-v1 backlog framing (it already appears correctly in the deferred list at line 484).
+- **Fix:** Move conda_forge_atlas promotion into the PRD's post-v1 backlog framing (it already appears correctly in the deferred list at line 484).
 
 ### L4 — Success Criteria "User Success" and "What Makes This Special" still describe a two-axis product
 

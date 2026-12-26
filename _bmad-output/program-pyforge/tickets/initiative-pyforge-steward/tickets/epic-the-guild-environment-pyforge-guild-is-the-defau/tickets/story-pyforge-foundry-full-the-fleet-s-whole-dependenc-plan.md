@@ -76,7 +76,7 @@ Hand-driven 2026-09-20 in PR #1551.
 **Residual risks:** the union env is unexercised at runtime by design; install it deliberately when a cross-station integration needs the full closure.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 63.5)
+## Criteria (Story 63.5)
 
 **Type:** feature • **Effort:** S • **Deps:** S-63.1 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-151 • operator rulings 2026-09-20 10:10Z–10:30Z; hand-driven in the fleet PR #1551
 **Surface:** `pixi.toml` (`[environments] pyforge-foundry-full` = the union of every PyForge feature, `no-default-feature`; `bmad-eval-quality` pinned in `[feature.pyforge-steward.dependencies]`), `pixi.lock` (the union solved on all three platforms), `scripts/pixi_version_registry.py` (+ `docsite-check.yml`, an unregistered pin found by sweep); the union solve's findings fixed at their owners — `src/shared/packages/pyforge-mason/pixi.toml` + `engines/__init__.py` + `tests/meta/test_engine_version_range_sync.py` (engine ranges become floors, mason memlog decision) and `[feature.pyforge-warden.dependencies]` (`py-rattler` floor back to 0.25.0).

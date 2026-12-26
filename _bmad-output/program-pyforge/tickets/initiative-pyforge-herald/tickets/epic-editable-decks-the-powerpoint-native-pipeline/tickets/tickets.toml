@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-41", "HERALD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-template-parse-then-fill-produces-a-genuinely-editable-deck"
+ledger_key = "15-1-template-parse-then-fill-produces-a-genuinely-editable-deck"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["HERALD-CAP-40", "HERALD-CAP-42"]
 after = ["15.1"]
 hitl = false
 risk = "low"
-v6_key = "15-2-dense-content-renders-as-shapes-that-fit"
+ledger_key = "15-2-dense-content-renders-as-shapes-that-fit"

@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-exports-as-a-native-editable-pptx-through/tickets/story-a-deck-exports-as-a-native-editable-pptx-through-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
@@ -162,7 +161,7 @@ Type / Effort / Deps: fix / M / —.
 - Never commit a generated `.pptx`, and never edit a file under `presentations/`.
 - Never theme the output here. Fonts, colours and spacing from the design tokens are Story 32.3.
 - Never add a dependency or touch `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Never edit the PRD, the spine or `SPEC.md`.
+- Never edit the PRD, the spine or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -195,7 +194,7 @@ Type / Effort / Deps: fix / M / —.
 - Ledger key: `32-2-the-native-pptx-export-carries-every-speaker-note-and-every-text-block`.
 - Ledger status at mint: `backlog`.
 - Deps: none. Story 32.3 follows this story (`Deps: S-32.2`), because both change `pptx_native.py` and the driver.
-- Spec: `../../../.memlog.md` records the mint. No contract change; `SPEC.md` is untouched.
+- Spec: `../../../.memlog.md` records the mint. No contract change; the initiative ticket is untouched.
 - Dispatch note: Epic 32's `[epic_surfaces]` entry already admits the herald package and its tests,
   `scripts/.spec-surface-baseline.json` and every Spec memlog. No widening.
 - Minted 2026-10-08 in one chain commit with Stories 31.3 and 32.3.
@@ -252,7 +251,7 @@ Verification:
 
 Residual risk: overflow layout relies on pptxgenjs shrink/overflow; no pixel-perfect ordering guarantee under extreme slide density (accepted per intent-contract).
 
-## Criteria from v6 epics.md (Story 32.2)
+## Criteria (Story 32.2)
 
 As a presenter who edits a deck in PowerPoint,
 I want every speaker note, multi-line ones included, and every paragraph, list, heading, table and code block on a slide to reach the native `.pptx`,
@@ -261,13 +260,12 @@ So that the editable export is the whole deck, not its bullets.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-57 (FR-10.6; D7); AD-3 (amended 2026-09-28 (night), corrected 2026-10-08); Story 32.1 shipped the export • repairs the FR-10.6 divergence the PRD's § Currency reconciliation — 2026-10-08 recorded and did not repair • Dream 2026-10-08 (native pptx notes)
 **Flag:** none (a fix, spec-feature-flag-governance Q1; the verb stays behind `pyforge.herald.deck_export_native`)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_native.py` (notes from any comment that is not a Marp directive, single- or multi-line; an ordered list of body blocks after the title); `src/shared/packages/pyforge-herald/src/pyforge/herald/node/pptx_native.mjs` (draws each block as native text, in order); `tests/unit/test_pptx_native.py`, `tests/integration/test_pptx_native_render.py`, `tests/meta/test_pptx_native_live_decks.py` (new: the measure over the current Marp decks). Not touched: `pptx_pipeline.py`, `exporters.py`, `deck_versions.py`, `scripts/deck_export.py`, the flag, `presentations/**`
-**Spec:** `planning-artifacts/specs/spec-32-2-the-native-pptx-export-carries-every-speaker-note-and-every-text-block.md`
 **Given** `pptx_native.py:101` keeps a note only when one line opens and closes the comment, the body loop (`:121-143`) keeps only the first heading, the last table and `-`/`*` bullets, and the model (`:35-41`) and driver (`pptx_native.mjs:24-57`) have no body text. Measured on `8a2da2c010` with the parser over the 15 current decks (263 slides): all 50 multi-line notes (every `agentic-sdlc` note) are lost, and 410 paragraph lines, 26 numbered-list lines, 109 later headings, 12 fenced blocks and 10 inline-HTML lines are dropped
 **When** the parser keeps every non-directive comment as a note and every text block in source order, and the driver draws each one
 **Then** a fixture deck rendered and read back with python-pptx carries each slide's full notes (multi-line, several per slide) and every block's text in a text frame or table cell, in order; `<!-- _class: … -->` and `<!-- paginate: false -->` are not notes; no picture shape stands in for text
 **And** `tests/meta/test_pptx_native_live_decks.py` finds zero lost notes and zero lost text lines across the current decks; Story 32.1's assertions still hold; the Marp and pptx-fill paths are unchanged; `pyforge-herald-test` is green with the render tests run, not skipped
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-43` (FR-10.6). Restored on the evidence of `archive-v6/epics.md` line 1567, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-57 (FR-10.6; D7); AD-3 (amended 2026-09-28 (night), corrected 2026-10-08); Story 32.1 shipped the export • repairs the FR-10.6 divergence the PRD's § Currency reconciliation — 2026-10-08 recorded and did ...
+The entry covers `HERALD-REQ-43` (FR-10.6).

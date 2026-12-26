@@ -28,7 +28,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, which mints P
 - A fail-closed refusal is the hook's failure posture, never a `session_denials` id; a change to the roster's `session_denials` or its comment, a `trigger` text included (158.1's `outward-mcp-submission`, 158.6's `protected-ref-deletion`), is a governance act landed with its PR.
 - Only the operator flips a `blocked` key, installs a CLI, signs it in, trusts a project or folder, starts a cloud session or changes repository settings.
 - `steward init` still installs nothing and writes nothing; a new requirement is a row, and only a new kind of probe is code.
-- No `pixi add` and no `pixi update`; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No `pixi add` and no `pixi update`; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -54,4 +54,3 @@ Minted 2026-11-30 from the station Dream's entry of the same date, which mints P
 
 ## Notes
 
-- Converted from v6 `## Epic 158` (ledger key `epic-158`: in-progress).

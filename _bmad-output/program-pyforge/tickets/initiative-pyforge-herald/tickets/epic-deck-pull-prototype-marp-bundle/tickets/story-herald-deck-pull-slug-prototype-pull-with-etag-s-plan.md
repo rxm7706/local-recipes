@@ -15,9 +15,8 @@ warnings: []
 ## Intent
 
 **Problem:** Epic 1 built `herald deck seed` (HERALD-CAP-1, repo -> Design). HERALD-CAP-2 (Design -> repo) is the
-other half of the bridge and is entirely unwired: `deck_pipeline.py` has no `pull` function, and
-`cli.py`'s `deck` subparser group only knows `seed`. Without it, an operator who edits a deck's
-prototype in Claude Design has no repo-side way to bring that edit back.
+other half of the bridge and is entirely unwired: `deck_pipeline.py` has no `pull` function, and `cli.py`'s
+`deck` subparser group only knows `seed`.
 
 **Approach:** Implement `bridge-protocol.md` § *Pull* steps 1-4 for the prototype artifact only, as
 `deck_pipeline.pull_prototype`, wired to `herald deck pull <slug>` via `cli.py`'s second
@@ -217,6 +216,6 @@ defect the tests could have caught.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 **Status:** done  ·  **Ledger key:** `2-1-herald-deck-pull-slug-prototype-pull-with-etag-short-circuit`

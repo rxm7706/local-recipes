@@ -26,4 +26,3 @@ Does not copy Canopy 18–30.
 
 ## Notes
 
-- Converted from v6 `## Epic 17` (ledger key `epic-17`: done).

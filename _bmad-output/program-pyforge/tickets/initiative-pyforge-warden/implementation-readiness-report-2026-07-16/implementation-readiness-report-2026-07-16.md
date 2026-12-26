@@ -8,12 +8,12 @@ stepsCompleted:
   - step-06-final-assessment
 documentsIncluded:
   spec: docs/specs/pyforge-warden.md (upstream source of truth)
-  prd: planning-artifacts/prd.md
-  architecture: planning-artifacts/architecture.md
-  epics: planning-artifacts/epics.md
+  prd: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
+  architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md
+  epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
 assessmentScope: delta re-run after the D12 re-baseline (2026-07-16) — v1 absorbs the axis gates (flag-activated), EPSS, baseline & grandfathering, and the fix-PR actuator
-priorReport: planning-artifacts/implementation-readiness-report-2026-07-15.md (preserved; assessed the pre-D12 26-story shape)
+priorReport: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-2026-07-15/implementation-readiness-report-2026-07-15.md (preserved; assessed the pre-D12 26-story shape)
 date: 2026-07-16
 type: implementation-readiness
 title: "Implementation Readiness Assessment Report"
@@ -30,9 +30,7 @@ created: '2026-07-16'
 | Type | Status | File |
 |---|---|---|
 | **Spec (upstream)** | ✅ present — re-baselined by **D12** (owner-directed): the former "v1.1 NOW" bucket is now v1 | `docs/specs/pyforge-warden.md` |
-| **PRD** | ✅ present | `planning-artifacts/prd.md` (2026-07-16 — canonical **FR1–FR40**; new § L Adoption & Remediation; FR33/FR35/FR36/FR37 re-baselined) |
-| **Architecture** | ✅ present | `planning-artifacts/architecture.md` (2026-07-16 — two-mode policy, `first-epss` contract, `baseline.py` + `actuator.py`) |
-| **Epics & Stories** | ✅ present | `planning-artifacts/epics.md` (2026-07-16 — 6 epics / **29 stories**; Epic 6 = 6.1–6.9) |
+| **Epics & Stories** | ✅ present | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` (2026-07-16 — 6 epics / **29 stories**; Epic 6 = 6.1–6.9) |
 | UX Design | ⏭ N/A by design | — |
 
 **Duplicates/conflicts:** none. **Missing documents:** none.
@@ -114,8 +112,8 @@ None.
 
 ### 🟠 Major Issues (3)
 
-1. **`sprint-status.yaml` still stale** (now 29 stories) — carried from 07-15; re-run
-   `bmad-sprint-planning` before loop execution.
+1. **`tickets.toml` still stale** (now 29 stories) — carried from 07-15; re-run
+   `bmad-agent-po` before loop execution.
 2. **Architecture reconciled targetedly, not regenerated** — carried from 07-15.
 3. **New (D12): the C0c socket-deny carve-out for `actuator.py`** — the deny-by-default harness
    (story 1.2) must gain an actuator-scoped allowance without weakening the global guarantee.
@@ -131,7 +129,7 @@ None.
 
 ### Remediation
 
-(1) merge; (2) `bmad-sprint-planning`; (3) E1-tail → E6 execution per the build order, with
+(1) merge; (2) `bmad-agent-po`; (3) E1-tail → E6 execution per the build order, with
 per-epic gate review on 6.9's egress carve-out; (4) decks follow-up pass.
 
 ## Summary and Recommendations
@@ -148,7 +146,7 @@ None.
 ### Recommended Next Steps
 
 1. Merge PR #63 (adversarial review + spec re-tier + story-0.1 replan + D12 re-baseline).
-2. `bmad-sprint-planning` → refresh `sprint-status.yaml` for 29 stories.
+2. `bmad-agent-po` → refresh `tickets.toml` for 29 stories.
 3. Resume loop-driven implementation (E1 tail → wedge → E6).
 4. CFE Rules 1 & 2 retro at effort closeout (owed; recorded in the spec DoD).
 

@@ -18,14 +18,14 @@ declared_low_risk: true
 
 ## Intent
 
-**Problem:** `core/dispatch_prelaunch.py::find_prose_park` reports a story as parked in prose when its `epics.md` block or
+**Problem:** `core/dispatch_prelaunch.py::find_prose_park` reports a story as parked in prose when its `tickets.toml` block or
 its tracked spec has a line matching "parked" or "do not dispatch". It scans the whole spec, including the
 `<intent-contract>` block, where a feature's own rules live. On 2026-10-01 `drain --plan` reported 73.2 as parked
 (MRS-DRAINPLAN-002) on its Never bullet "Do not dispatch a follow-up whose row is closed or absent…", which describes
 what 73.2 builds, not a decision to hold 73.2.
 
 **Approach:** in the tracked spec, `find_prose_park` skips the `<intent-contract>` … `</intent-contract>` block; every
-other line of the spec, and the whole `epics.md` block, is scanned as today.
+other line of the spec, and the whole `tickets.toml` block, is scanned as today.
 
 Ledger key: `81-2-the-drain-plan-reads-a-prose-park-only-where-one-is-written-never-in-a-story-s-own-rules`.
 Type / Effort / Deps: fix / XS / —.
@@ -39,7 +39,7 @@ Type / Effort / Deps: fix / XS / —.
 
 - Given a spec whose only "do not dispatch" line is inside its `<intent-contract>` block When `find_prose_park` scans it Then it returns `None`
 - Given a spec with a "parked" or "do not dispatch" line outside the intent contract When it is scanned Then the park is reported as today
-- Given a story's `epics.md` block with such a line When it is scanned Then the park is reported as today
+- Given a story's `tickets.toml` block with such a line When it is scanned Then the park is reported as today
 - Given 73.2's tracked spec When `drain --plan` runs Then no MRS-DRAINPLAN-002 names 73.2
 - Given the intent-contract skip removed When the new test runs Then it fails (mutation)
 
@@ -65,7 +65,7 @@ Type / Effort / Deps: fix / XS / —.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py` -- strip each whole-line `<intent-contract>` ... `</intent-contract>` block from `spec_text` (not `epics_block`) before `_park_line`, per Design Notes (a tag counts only as its own line, so a backticked or mid-line mention never opens or closes a block); update the comment and docstring to say exactly that -- the contract holds a feature's own rules, not a hold decision
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_prelaunch.py` -- tests for the contract ACs: a contract-only line is `None` (mutation: this test fails with the skip removed); a line outside the contract (before it, after it, and between two blocks) still reports `source == "tracked spec"`; a contract line in an `epics_block` still reports; an opening tag line with no closing tag line scans the whole spec; a contract whose text mentions both tags in backticks stays skipped to its real closing line (the shape of this story's own spec); a mid-line opening-tag mention before a real park line does not hide that park; a block never joins the lines around it (`do not <block>dispatch` is not a park)
 - `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py` -- a plan over a spec whose only "do not dispatch" line is in its contract raises no MRS-DRAINPLAN-002
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` -- append a corrective surface-reconcile entry naming the changed governed paths and superseding the earlier 2026-10-01 Story 81.2 entry's regex description (a non-greedy mid-line strip) with the whole-line rule (via `_bmad/scripts/memlog.py`, never hand-edit `SPEC.md`), on this Spec and on each co-governor `spec-surface` names (`spec-pyforge-core`)
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` -- append a corrective surface-reconcile entry naming the changed governed paths and superseding the earlier 2026-10-01 Story 81.2 entry's regex description (a non-greedy mid-line strip) with the whole-line rule (via `_bmad/scripts/memlog.py`, never hand-edit the initiative ticket), on this Spec and on each co-governor `spec-surface` names (`spec-pyforge-core`)
 
 ## Spec Change Log
 
@@ -103,7 +103,7 @@ Minted 2026-10-01 by operator ruling: fix the defect now.
   - `[high]` `[bad_spec]` Blind Hunter: the contract regex matches tag text anywhere, so a backticked `</intent-contract>` inside the contract ends the strip early and the fix fails on this story's own spec — evidence: `find_prose_park` on the 81.2 spec returned the contract line "only "do not dispatch" inside its…"; 63 of 351 specs with tags are not exactly one open plus one close. Amended: Design Notes and Tasks now require whole-line tags.
   - `[medium]` `[bad_spec]` Blind Hunter: `test_a_stripped_block_never_joins_the_lines_around_it` pins mid-line tag matching and no test uses a prose mention of a tag — evidence: its fixture is `do not <intent-contract>`; same root cause as the row above. Amended: Tasks name the prose-mention tests; the join test moves to whole-line tags.
   - `[low]` `[bad_spec]` Blind Hunter: the code comment and docstring overclaim the unclosed-tag case — evidence: a stray open tag plus a later real block pairs up (reproduced); same root cause. Amended: Design Notes state the exact rule.
-  - `[low]` `[reject]` Blind Hunter: the 81.2 spec's own Execution bullet contains the trigger phrase outside the contract, so the plan flags the story — evidence: true (anchored probe still returns that bullet), but the fix is to edit this build's spec; the story's `epics.md` block carries the phrase as well (AC 3 keeps it a park), and the story leaves the queue at `done`.
+  - `[low]` `[reject]` Blind Hunter: the 81.2 spec's own Execution bullet contains the trigger phrase outside the contract, so the plan flags the story — evidence: true (anchored probe still returns that bullet), but the fix is to edit this build's spec; the story's `tickets.toml` block carries the phrase as well (AC 3 keeps it a park), and the story leaves the queue at `done`.
   - `[low]` `[reject]` Blind Hunter: AC 4 is checked only with a synthetic fixture — evidence: `drain --plan --all-stories` over the real marshal station evaluated 73.2 and raised no MRS-DRAINPLAN-002 for it; a unit test coupled to a mutable planning file is not worth adding.
   - `[low]` `[reject]` Blind Hunter: the plan-level test has no positive control, a vacuous `code == 0`, and a dead `_write_spec` — evidence: the test fails with the skip removed (mutation run), so it scans 22-8; the sibling `test_a_prose_park_in_the_tracked_spec_is_found` is the positive control and the other two points mirror it.
   - `[low]` `[reject]` Blind Hunter: MARSHL-CAP-274 text is not amended, only logged as `(event)` entries — evidence: MARSHL-CAP-274's intent and success text do not describe the tracked-spec scan region, so nothing is contradicted; the contract says a defect needs no CAP change.
@@ -134,7 +134,7 @@ Minted 2026-10-01 by operator ruling: fix the defect now.
   - `[low]` `[reject]` Blind Hunter: a stray own-line opening tag before the real block silently drops a park — evidence: reproduced, but 0 specs have a second own-line opening tag (corpus shapes of own-line tags: 1121 one open and one close, 40 one open and two closes, 5 one open and no close); the fix is a tempered pattern, added complexity for a shape that does not occur, and the Design Notes name it.
   - `[low]` `[reject]` Blind Hunter: the corpus evidence (63 of 351) describes the earlier substring rule, not the shipped one — evidence: true, a record point and not a defect in the shipped code; the before/after probe under the final rule over 1234 specs: 15 move from park to clear (73.2 is one), 0 move from clear to park, 18 still read as a park from a line outside their contract.
   - `[low]` `[reject]` Blind Hunter: the whitespace tolerance in the Design Notes is untested — evidence: dropping `[ \t]*` keeps the suite green, but no spec has an indented or trailing-space tag line (0 in the corpus), so no consumer observes it; the Verification Gap layer judged it no gap, and the fix adds a test for an input that does not occur.
-  - `[low]` `[reject]` Blind Hunter: this story's own spec carries more trigger phrases outside its contract (Triage Log and Change Log text) — evidence: true, but AC 3 keeps the story's `epics.md` block a park, the fix is to edit this build's spec, and the story leaves the queue at `done`.
+  - `[low]` `[reject]` Blind Hunter: this story's own spec carries more trigger phrases outside its contract (Triage Log and Change Log text) — evidence: true, but AC 3 keeps the story's `tickets.toml` block a park, the fix is to edit this build's spec, and the story leaves the queue at `done`.
   - `[low]` `[reject]` Blind Hunter: carried from the first pass — the plan-level test has no positive control, a `code == 0` that cannot fail on a warning, and a dead `_write_spec` — evidence: same claim at the same code; the test fails with the skip removed, the function-level tests pin over-stripping, and the dead call mirrors the sibling test and is harmless.
   - `[low]` `[reject]` Edge Case Hunter: a stray own-line opening tag pairs with the next closing line and drops the lines between — evidence: same as the stray-tag row above (reproduced, 0 corpus specs, a tempered pattern adds complexity).
   - `[low]` `[reject]` Edge Case Hunter: an own-line tag inside a fenced code block is read as a delimiter — evidence: 0 specs carry a tag line inside a code fence; masking fences adds a pass for no demonstrated input.
@@ -144,7 +144,7 @@ Minted 2026-10-01 by operator ruling: fix the defect now.
   - `[low]` `[reject]` Intent Alignment 1: carried from the first pass — AC 4 is met by a stand-in, no test reads the real 73.2 spec — evidence: the end-to-end plan over the real tree evaluated 73.2 with no MRS-DRAINPLAN-002 naming it, and the corpus probe moves 73.2's spec from park to clear.
   - `[low]` `[reject]` Intent Alignment 2: carried from the first pass — the plan-level test covers only the `_scan_prose_park` path, not `evaluate_story` — evidence: both callers pass the same text to the one pure function, which the unit tests pin.
   - `[false]` `[reject]` Intent Alignment 3: the whole-line delimiter rule is not in the intent, and an unclosed own-line opener leaves the contract scanned — evidence: descriptive, no bad outcome shown; the Design Notes record the rule, and scanning a malformed spec whole is the AD-8 direction.
-  - `[low]` `[reject]` Intent Alignment 4: carried from the first pass — this story's own spec still reads as a park through a line outside its contract, narrower than the title — evidence: AC 2 and AC 3 require lines outside the contract and in `epics.md` to stay parks, and the fix would edit this build's spec.
+  - `[low]` `[reject]` Intent Alignment 4: carried from the first pass — this story's own spec still reads as a park through a line outside its contract, narrower than the title — evidence: AC 2 and AC 3 require lines outside the contract and in `tickets.toml` to stay parks, and the fix would edit this build's spec.
   - `[false]` `[reject]` Intent Alignment 5: carried from the first pass — AC 5 is claimed by a docstring, not a committed harness — evidence: the mutation runs are recorded in this log: with the skip removed 7 tests fail, with the old unanchored rule 3 fail, with a greedy match 1 fails.
   - `[false]` `[reject]` Intent Alignment 6: carried from the first pass — files outside the intent's stated surface changed — evidence: the workflow and the reconcile rule require each of them; no bad outcome.
 
@@ -153,7 +153,7 @@ Minted 2026-10-01 by operator ruling: fix the defect now.
 Status: done
 Blocking condition: none
 
-**Summary of implemented change.** `find_prose_park` no longer reads a tracked spec's `<intent-contract>` block, so a feature's own rules stop registering as a park. Each tag counts only as a whole line of its own; a backticked or mid-line mention of a tag delimits nothing. The match is non-greedy, so a park between two blocks survives, and an own-line opening tag with no closing line after it matches nothing, so a malformed spec is scanned whole. Only `spec_text` is stripped; the `epics.md` block and every other spec line are scanned as before, the park regexes are unchanged, and the function stays pure.
+**Summary of implemented change.** `find_prose_park` no longer reads a tracked spec's `<intent-contract>` block, so a feature's own rules stop registering as a park. Each tag counts only as a whole line of its own; a backticked or mid-line mention of a tag delimits nothing. The match is non-greedy, so a park between two blocks survives, and an own-line opening tag with no closing line after it matches nothing, so a malformed spec is scanned whole. Only `spec_text` is stripped; the `tickets.toml` block and every other spec line are scanned as before, the park regexes are unchanged, and the function stays pure.
 
 **Files changed.**
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py` -- `_INTENT_CONTRACT_RE` (whole-line, non-greedy, `MULTILINE | DOTALL`) and the strip inside `find_prose_park`, with the comment and docstring stating the rule.
@@ -181,10 +181,10 @@ Blocking condition: none
 - A park written inside an `<intent-contract>` block is now invisible to the plan; that is the intent, and `skip_policies` stays the one mechanism that parks a story.
 - A stray own-line opening tag before the real block pairs with the next closing line and hides what lies between; 0 specs have that shape.
 - 40 specs have one opening and two closing tag lines and 5 have an opening with no closing line; none moves from clear to park.
-- This story's own spec and its `epics.md` block still read as a park to the plan until it leaves the queue, as AC 2 and AC 3 require.
+- This story's own spec and its `tickets.toml` block still read as a park to the plan until it leaves the queue, as AC 2 and AC 3 require.
 - `pr-preflight` was not run; the story's three verify commands, the reconcile guard and `spec-surface-check` were.
 
-## Criteria from v6 epics.md (Story 81.2)
+## Criteria (Story 81.2)
 
 As the operator reading `drain --plan`,
 I want a story's own intent-contract rules ("Do not dispatch a follow-up whose row is closed…") not reported as a park,
@@ -195,7 +195,7 @@ So that MRS-DRAINPLAN-002 names only stories someone actually parked in prose.
 `src/shared/packages/pyforge-marshal/tests/unit/` (the prelaunch tests)
 **Given** a tracked spec whose only "do not dispatch" line sits inside its `<intent-contract>` block (a rule of the feature)
 **When** `find_prose_park` scans it
-**Then** it returns no park; a "parked" or "do not dispatch" line outside the intent contract, or in the story's `epics.md`
+**Then** it returns no park; a "parked" or "do not dispatch" line outside the intent contract, or in the story's `tickets.toml`
 block, is still reported
 **And** `drain --plan` for 73.2 reports no MRS-DRAINPLAN-002; scanning the intent contract again fails the new test
 (mutation); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green

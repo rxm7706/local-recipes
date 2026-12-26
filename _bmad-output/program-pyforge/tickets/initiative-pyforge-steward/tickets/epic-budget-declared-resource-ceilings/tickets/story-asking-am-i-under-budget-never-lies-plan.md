@@ -105,7 +105,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.3)
+## Criteria (Story 4.3)
 
 As the repo maintainer,
 I want `steward budget check` to report "no metered spend source configured" via a distinct exit code when there's nothing to check against, rather than fabricating a pass/fail,
@@ -123,6 +123,6 @@ So that a script calling this command can tell the difference between "no data,"
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-18` (FR-18). Restored on the evidence of `archive-v6/epics.md` line 111, the archived FR Coverage Map (ruling (dq)): FR-18: Epic 4 (Budget) - Story 4.3 - manual check honest stub
+The entry covers `STEWRD-REQ-18` (FR-18).

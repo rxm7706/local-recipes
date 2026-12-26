@@ -56,7 +56,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-design-sync-loop CAP-2`.
 Surface: presentations/agentic-sdlc/README.md; six-quarter-roadmap/**; llm-knowledge-bases/**; _design-systems/{modernist,broadsheet,nocturne}/**..
 Ledger key: `23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries.md`.
 
 ## Verification
 
@@ -73,7 +72,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - findings:
   - `[medium]` `[patch]` Blind Hunter: `_NOT_A_DECK` (added this diff for `_design-systems`) doesn't also cover the two new non-pipeline twins `six-quarter-roadmap`/`llm-knowledge-bases`, so `scan_pitch()` scores them 1/6 and 0/6 forever — reproduced live (`scan_pitch()` run against the working tree before the fix). Fixed: extended `_NOT_A_DECK` in `scripts/fleet_scan.py` to include both slugs; added `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py` (2 tests, both green) since no test anywhere previously exercised `scan_pitch`.
   - `[low]` `[patch]` Blind Hunter: no test covered `scan_pitch()`'s `_NOT_A_DECK` exclusion at all — same fix as above closes this (new `test_fleet_scan_pitch_roster.py`).
-  - `[medium]` `[patch]` Blind Hunter: the mirrored `six-quarter-roadmap/project/*.dc.html` files load `./support.js`, `./deck-stage.js`, and `_ds/modernist-.../{styles.css,_ds_bundle.js}` by relative path, none of which were pulled — confirmed by `ls`/`grep` — so the "local twin" could not render standalone, unlike every other twin in the repo (verified `pyforge-atlas`/`agentic-sdlc` keep local `support.js`/`deck-stage.js`). Fixed: pulled all missing files live via the Claude Design MCP tools (byte-exact, sizes verified against `list_files`), recorded their etags in `.herald/bridge-state.json`, and corrected both new READMEs' claims that these files were deliberately not pulled. `node --check` confirms valid JS syntax on all three pulled `.js` files.
+  - `[medium]` `[patch]` Blind Hunter: the mirrored `six-quarter-roadmap/project/*.dc.html` files load `./support.js`, `./deck-stage.js`, and `_ds/modernist-.../{styles.css,_ds_bundle.js}` by relative path, none of which were pulled — confirmed by `ls`/`grep` — so the "local twin" could not render standalone, unlike every other twin in the repo (verified `pyforge-atlas`/`agentic-sdlc` keep local `support.js`/`deck-stage.js`).
   - `[low]` `[reject]` Blind Hunter: `six-quarter-roadmap/project/github.md`'s `## Last sync` (2026-09-10) has no matching `### 2026-09-10` entry in `## Sync history` — real, but this file is pulled byte-exact from Design per the intent's own mandate; "fixing" it means editing mirrored content, which the intent forbids. It's Design-side data, not a defect in this diff's logic.
   - `[low]` `[reject]` Blind Hunter + Intent Alignment (primary divergence, same root cause): the new `adopt()` (HERALD-CAP-30) has no `herald deck adopt` CLI verb, so there's no permanently-repeatable command to re-exercise the I/O matrix's "second pull writes nothing" scenario against the real repo artifacts. Not required by this story's `Binding` → `Surface` list (scoped to `presentations/**`, not `cli.py`) or by the Intent; adding a CLI verb is new public surface, not a direct correction. A future story (23.6, `sync-all`, per the implementation subagent's own note) is the natural home.
   - `[low]` `[reject]` Blind Hunter: `adopt()` silently skips README/registry writes when exactly one of `project_name`/`project_url` is given instead of raising, unlike its other guards. Verified by reading the code — real, but no current caller (all 4 call sites pass both-`None` or both-given) ever hits this, and the fix adds a new guard branch — more than a direct correction.
@@ -95,7 +94,6 @@ Follow-up review recommended: **true** (two `medium` entries were patched: the `
 
 ## Auto Run Result
 
-**Summary.** Every presentation now has a local twin resolving through `registry.read()` (14 `pyforge-*` decks + `agentic-sdlc` + `six-quarter-roadmap` + `llm-knowledge-bases` = 17, verified independently), and the three Claude Design design systems (Modernist, Broadsheet, Nocturne) are mirrored byte-exact to `presentations/_design-systems/<name>/`. `scan_pitch()` never scores any of the three non-pipeline surfaces (`_design-systems`, `six-quarter-roadmap`, `llm-knowledge-bases`) against the 6-artifact deck-family standard. `agentic-sdlc`'s missing registry section is now registered.
 
 **Files changed** (implementation subagent + this review pass's patches):
 - `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py` — new `adopt()` + `_windowed_read()` (HERALD-CAP-30), for pulling an existing, unregistered/untwinned Design project.
@@ -119,12 +117,11 @@ Follow-up review recommended: **true** (two `medium` entries were patched: the `
 - `pixi run --frozen -e pyforge-herald pyforge-herald-test` → 1411 passed, 4 skipped, 0 failed (run independently by this session, both before and after the patch pass).
 - `pixi run --frozen -e pyforge-doctor python -m pytest .../test_fleet_scan_pitch_roster.py` → 2 passed (new regression test for the `_NOT_A_DECK` fix).
 - Independently re-verified (not just taken from the implementation subagent's report): `registry.read()` resolves exactly the 17 expected surfaces and none other; `presentations/_design-systems/` carries no top-level `README.md` (never resolves through `registry.read`); `scan_pitch()` run live against the working tree, before and after the fix, confirming the 0/6 and 1/6 misscore and its resolution.
-- Missing-artifact fix verified independently: fetched all 7 missing files live via the Claude Design MCP tools, byte-size-matched every one against `list_files`' reported sizes (all exact after trimming two incidental trailing newlines on hand-transcribed JSON files), confirmed no leftover HTML-entity escaping, and confirmed valid JS syntax (`node --check`) on all three pulled `.js` files.
 - Matrix Test Audit: the I/O matrix's "second pull | already-twinned design system | writes nothing" row is covered by `test_adopt_second_call_against_unchanged_content_writes_nothing`, individually run and confirmed passing.
 
 **Residual risks:** the deferred `_windowed_read` pagination-loop guard (see frontmatter `deferred`); `adopt()` has no CLI entry point yet (rejected as out of scope — a future story's concern).
 
-## Criteria from v6 epics.md (Story 23.2)
+## Criteria (Story 23.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-23.1 • **FR/AD:** `spec-design-sync-loop` CAP-2
 **Surface:** `presentations/agentic-sdlc/README.md` (registry section), `presentations/six-quarter-roadmap/**` (new twin), `presentations/llm-knowledge-bases/**` (new twin), `presentations/_design-systems/{modernist,broadsheet,nocturne}/**` (new mirrors), `herald deck seed`/`pull` as needed, tests.

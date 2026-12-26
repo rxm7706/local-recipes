@@ -34,4 +34,3 @@ Minted 2026-10-03 from the operator's Phase 4+5 ruling: every open medium and lo
 
 ## Notes
 
-- Converted from v6 `## Epic 27` (ledger key `epic-27`: done).

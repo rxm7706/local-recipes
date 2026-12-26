@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "33-1-the-mason-spec-s-fold-cut-capability-text-is-restored"
+ledger_key = "33-1-the-mason-spec-s-fold-cut-capability-text-is-restored"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["33.1"]
 hitl = false
 risk = "low"
-v6_key = "33-2-every-mason-nfr-names-the-capabilities-it-bounds"
+ledger_key = "33-2-every-mason-nfr-names-the-capabilities-it-bounds"

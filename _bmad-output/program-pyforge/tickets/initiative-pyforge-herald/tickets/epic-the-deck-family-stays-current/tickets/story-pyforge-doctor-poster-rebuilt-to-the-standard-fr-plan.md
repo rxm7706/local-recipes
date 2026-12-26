@@ -49,8 +49,6 @@ the measurements in the deck README ledger with the Design etag `PENDING-PUSH`.
 **Never:**
 - Never edit the Spec folder, `pixi.toml`, `docs/`, sprint ledgers or
   `scripts/.spec-surface-baseline.json` (operator reconciles).
-- Never run `scripts/bmad-switch`; never restrict size at authoring time; never invent a fact
-  row; never merge the PR.
 
 ## I/O & Edge-Case Matrix
 
@@ -66,9 +64,6 @@ the measurements in the deck README ledger with the Design etag `PENDING-PUSH`.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-authored 2026-09-13 in worktree `lr-wa-doctor` on branch
-`herald/20-4-pyforge-doctor-poster` from `origin/main` `b5fe5e46fc` (Wave A, one of four
-parallel worktree agents; physical paths, no `bmad-switch`).
 
 **Acceptance Criteria:** poster meets every floor in `infographic-standard.md`; `--check`
 reports `0 unmarked, 0 mismatch`; full-page PNG reviewed with no clipped/overlapping/blank
@@ -107,7 +102,7 @@ code literals, not counts.
 Playwright full-page PNG at `.herald/deck-qa/pyforge-doctor/standalone.png` reviewed;
 tag balance verified with `html.parser`; `spec-surface-check` verdict recorded in the PR body.
 
-## Criteria from v6 epics.md (Story 20.4)
+## Criteria (Story 20.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-doctor/project/PyForge Doctor Infographic standalone.html`, `presentations/pyforge-doctor/facts.yaml`, `presentations/pyforge-doctor/README.md` • Design project `46dbbdea-6f8d-45c6-9309-15d1f297beeb`

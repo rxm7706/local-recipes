@@ -64,7 +64,7 @@ All of these run against a bare remote, the real `GitVcs`, and a forge fake that
 **Never:**
 - Do not change `_try_local_main_advance`.
 - Do not force-push anything.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 - Do not start a commit subject with `Story N.M:`, or with anything a landing-evidence parser reads as `Merge … into main`.
 
 ## I/O & Edge-Case Matrix
@@ -128,7 +128,7 @@ Verified closed by re-running review 1's probes: the fall-through (a refused ret
 - `[nit]` `[patch]` With `rerere.enabled` + `rerere.autoupdate` a recorded resolution staged itself past `resolutions`. **Fix:** `--no-rerere-autoupdate`.
 - `[nit]` `[patch]` "landing refused as before" for a failed fetch was inexact: the #985 advance is skipped too (fail closed). **Fix:** the I/O row says so.
 
-## Criteria from v6 epics.md (Story 59.1)
+## Criteria (Story 59.1)
 
 As the operator whose dispatch landings race other landings on the sprint ledger,
 I want the heal to merge `origin/main` into the dispatch branch with the ledger resolved three-way against the merge base,
@@ -147,6 +147,6 @@ ref), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py`
 **Then** the pushed head is a merge commit whose second parent is `origin/main`, its ledger holds both rows, and the retried forge merge succeeds
 **And** a same-row conflict heals to the precedence winner; `main`'s own `blocked` flip and retired row survive; a refused retry or a rejected push leaves remote `main` untouched and the PR open; a ledger-plus-other conflict escalates the other path with nothing committed or pushed; another project's ledger conflict escalates by name; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-215` (FR-215). Restored: `MARSHL-REQ-215` from `archive-v6/epics.md` line 7321 (Story 59.1's `**FR/AD:**` line: `FR-215`).
+The entry covers `MARSHL-REQ-215` (FR-215).

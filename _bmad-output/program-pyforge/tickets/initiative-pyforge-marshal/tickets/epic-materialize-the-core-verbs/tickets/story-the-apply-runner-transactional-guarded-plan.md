@@ -176,13 +176,8 @@ Paths under `src/shared/packages/pyforge-marshal/` unless noted; module prefix
   `dirty`; actioned file edited → names the artifact id; absent artifact created → names the
   artifact id; orphan hashed id → named. — proves the verifier, including the
   absent-then-appeared case a `current_state`-gated read would have missed.
-- [x] `.../planning-artifacts/specs/spec-pyforge-marshal/.memlog.md` — append an entry naming every
-  changed path and summarizing the story. — `spec_surface_reconcile.py`'s reconciliation contract.
 
 **Acceptance Criteria:**
-- Given `run_apply` is handed a plan and a `commit` that records what it is called with, when the
-  run succeeds, then `commit` was called exactly once per action, in `plan.actions` order, and
-  `ApplyResult.applied` lists the same ids in the same order.
 - Given a repo whose state changed since the plan was built, when `run_apply` runs, then it raises
   `PreconditionFailure` with `exit_code == 3` and a message containing `stale-plan`, and `commit`
   was never called and no file under `repo_root` changed.
@@ -544,7 +539,6 @@ test):
   symmetric duplicate-id check on `artifact_hashes`.
 - `.../tests/unit/test_seed_apply_run.py`, `.../tests/unit/test_seed_plan_build.py` — 9 regression
   tests; two fixture-fidelity corrections.
-- `.../planning-artifacts/specs/spec-pyforge-marshal/.memlog.md` — two entries naming every path.
 - `deferred-work.md` — `DW-FU-10-2` → `resolved`; `DW-FU-10-3-8` … `DW-FU-10-3-10` filed.
 
 **Review findings:** 0 intent_gap, 0 bad_spec, 11 patched (high 2, medium 4, low 5), 3 deferred,
@@ -576,7 +570,7 @@ test):
 - Rollback restores CONTENT only. Mode, directories, symlinks, and never-write targets remain
   documented residues with their own ledger entries.
 
-## Criteria from v6 epics.md (Story 10.3)
+## Criteria (Story 10.3)
 
 As a repo owner,
 I want apply to either complete or leave nothing behind,

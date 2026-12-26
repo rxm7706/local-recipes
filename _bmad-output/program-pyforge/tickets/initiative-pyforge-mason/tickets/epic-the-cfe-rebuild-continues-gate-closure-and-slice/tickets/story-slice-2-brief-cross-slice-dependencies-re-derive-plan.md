@@ -9,39 +9,10 @@ baseline_revision: 4717c334e335061ae88f953977dfb2cd79212f86
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-pilot-slice-recipe-generation-built-and-parallel-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-re-scope-gate-measured-cost-recorded-decisio-plan.md
 warnings: []
 deferred:
-  - summary: >-
-      campaign-state.yaml's top-of-file "HOW TO RESUME" protocol reads only
-      current_focus's own next_action, so a resuming session can miss a still-open
-      next_action on a different slice.
-    evidence: |-
-      Established in Story 6.1, predates this story. campaign.current_focus was
-      reassigned from slice-1 to slice-2 by this story; slice-1's own next_action
-      (a targeted github_updater.py re-port) remains open and unresolved. This
-      story added an adjacent comment flagging it, but the master resume-protocol
-      one-liner near the top of the file still only names current_focus's slice.
-    location: >-
-      _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:11-12
-    severity: medium
-  - summary: >-
-      slice-map.md classifies test-skill.py as one of Slice 2's own canonical
-      scripts, but it is a throwaway ad-hoc script unrelated to recipe lifecycle.
-    evidence: |-
-      slice-map.md documents test-skill.py as a 10-line ad-hoc script hitting
-      api.anaconda.org for a single package, with the real test-suite entrypoint
-      living elsewhere. This story's brief inherited the entry verbatim from
-      slice-map.md, which is this story's documented read-only Code Map source,
-      not a file it may correct.
-    location: >-
-      _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/slice-map.md
-    severity: low
   - summary: >-
       Slice 2's brief_path lands inside this ephemeral dispatch worktree's
       gitignored implementation-artifacts/ with no promotion-to-durable-storage
@@ -55,18 +26,6 @@ deferred:
       campaign's Tier-3 brief convention, not something this story introduced.
     location: >-
       _bmad-output/projects/pyforge-mason/implementation-artifacts/forge-data/cfe-recipe-lifecycle/skill-brief.yaml
-    severity: low
-  - summary: >-
-      Slice 1's own brief_path still points at pyforge-atlas's implementation-artifacts
-      tree rather than pyforge-mason's, a divergence from the parallel-agent
-      physical-path rule that this story's spec explicitly flagged as precedent.
-    evidence: |-
-      Documented in this story's own spec Boundaries section as slice 1's
-      atypical landing location. Pre-existing state from Story 12.1, unchanged
-      by this story, and out of this story's own boundaries (which govern only
-      slice 2's brief_path).
-    location: >-
-      _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml (slice-1-recipe-generation entry)
     severity: low
 ---
 
@@ -98,9 +57,7 @@ relevant gotchas verbatim, and set campaign-state slice 2 to `briefed` with `bri
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-6-slice-2-brief-cross-slice-dependencies-re-derived-first`.
+- Ledger key `12-6-slice-2-brief-cross-slice-dependencies-re-derived-first`.
 - **Block If run before Stories 12.2, 12.3, 12.4, and 12.5 land** (this story's own Deps) —
   do not invoke `skf-brief-skill` for slice 2 until all four are confirmed done in the tracked
   ledger, and (once 12.4 lands) until `cfe_rebuild_guard_check`'s new clause (d) would itself
@@ -120,12 +77,7 @@ relevant gotchas verbatim, and set campaign-state slice 2 to `briefed` with `bri
   `brief_path` set to wherever the brief actually lands.
 - Physical-path note: slice 1's brief atypically landed under
   `_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data/cfe-recipe-generation/`
-  even though this campaign is a pyforge-mason effort. Under this repo's parallel-agent rule
-  (`BMAD_ACTIVE_PROJECT=pyforge-mason`, physical paths, never `bmad-switch`), slice 2's brief
-  should land under pyforge-mason's own
-  `_bmad-output/projects/pyforge-mason/implementation-artifacts/forge-data/` instead — record
-  whichever path is actually used in `campaign-state.yaml`'s `brief_path`, and note the
-  divergence from slice 1's precedent if it recurs.
+  even though this campaign is a pyforge-mason effort.
 
 **Block If:** Any of the four pre-conditions is not actually closed when this story starts;
 also halt if re-checking the CVE-DB/Slice-3 ordering risk finds it has become a real blocker
@@ -139,7 +91,7 @@ up."
   live skill. `skf-brief-skill`'s output is a Tier-3 YAML brief, never a CFE-surface edit.
 - Never compile anything in this story — `skf-create-skill` (compilation) is Story 12.7's
   job; this story stops at `briefed`.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -158,20 +110,14 @@ up."
 
 - `_bmad/skf/skf-brief-skill/` — the skill to invoke, scoped to Slice 2's (Recipe Lifecycle)
   canonical-scripts/wrappers/MCP-tools list.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
   — Slice 2 section (canonical scripts, wrappers, MCP tools, and "Cross-slice dependencies")
   and the "Slice Ordering (fixed)" section's "Known ordering risk" note — read-only source to
   re-derive from, not just recite.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — `slice-2-recipe-lifecycle` entry (`status`, `brief_path`, `next_action` fields to update).
 - `src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py` — the sole sanctioned
   Mason→CFE call surface (`_CFE_SCRIPTS`); read-only reference for which 8 of slice 2's
   scripts already have live Mason callers (per slice-map.md's Mason Caller Inventory) —
   relevant context for the brief, not a file this story edits.
-- The Tier-3 brief output location itself (`_bmad-output/projects/pyforge-mason/implementation-artifacts/forge-data/`
-  or wherever `skf-brief-skill`'s forge-data folder resolves to for this project) — gitignored;
-  not to be confused with the tracked planning-artifacts specs directory this task's own HARD
-  RULE governs.
 
 ## Review Triage Log
 
@@ -284,7 +230,7 @@ classification gap as work to resolve before or alongside compiling.
 **Commands:**
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 12.6)
+## Criteria (Story 12.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-12.2, S-12.3, S-12.4, S-12.5 • **FR/AD:** spec-conda-forge-expert-rebuild CAP-2/CAP-4 (re-scope pre-condition (c))
 **Given** the gate's pre-conditions closed **Then** skf-brief-skill produces slice 2's brief

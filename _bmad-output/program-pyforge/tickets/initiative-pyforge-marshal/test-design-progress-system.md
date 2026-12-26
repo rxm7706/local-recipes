@@ -10,14 +10,13 @@ lastSaved: '2026-09-07'
 inputDocuments:
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/{risk-governance,probability-impact,nfr-criteria,adr-quality-readiness-checklist,test-levels-framework,test-quality}.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/{risk-governance,probability-impact,nfr-criteria,adr-quality-readiness-checklist,test-levels-framework,test-quality}.md'
 ---
 
 # Workflow checkpoint (Story 31.1)
 
-This is the `bmad-testarch-test-design` workflow's own per-run checkpoint, produced by a real
+This is the `bmad-tea-test-design` workflow's own per-run checkpoint, produced by a real
 Create-mode run against the ACTIVE project `pyforge-marshal` (the same shape as every other
 station's own `test-design-progress-system.md` under Story 31.1). See `test-design-architecture.md`
 and `test-design-qa.md` in this directory for the generated documents themselves.
@@ -28,9 +27,9 @@ and `test-design-qa.md` in this directory for the generated documents themselves
 → Prefer System-Level Mode first") — pyforge-marshal has both a dedicated
 PRD (`prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`, FR-1..FR-195) and
 architecture set (`architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`,
-AD-1..AD-80) *and* a fully decomposed `epics.md` (37 epics / 208 stories).
+AD-1..AD-80) *and* a fully decomposed `tickets.toml` (37 epics / 208 stories).
 Per this workflow's own priority order, PRD+ADR wins over epic/story
-presence, so System-Level is correct even though `sprint-status.yaml`
+presence, so System-Level is correct even though `tickets.toml`
 (file-based tiebreaker B) also exists under implementation-artifacts.
 
 **Prerequisite check:** PRD ✅, architecture/ADRs ✅ (AD-1..AD-80), tech-spec
@@ -66,7 +65,7 @@ station rather than loaded in depth.
 
 **Artifacts loaded:** PRD (marshal-specific, not the umbrella `PRD.md`),
 architecture (marshal-specific, not the umbrella `architecture.md`),
-`epics.md` (37 epic headings + Epic 31 in full, since Epic 31 — "TEA
+`tickets.toml` (37 epic headings + Epic 31 in full, since Epic 31 — "TEA
 replaces the generator" — is the epic this very run is evidence for),
 existing `test-architecture.md` (the mechanical generator's prior output,
 read for comparison, never edited by this run).

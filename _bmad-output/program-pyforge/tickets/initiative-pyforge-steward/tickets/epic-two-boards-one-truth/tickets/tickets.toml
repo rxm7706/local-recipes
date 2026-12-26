@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "8-1-bidirectional-propagation"
+ledger_key = "8-1-bidirectional-propagation"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-58"]
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-2-zero-loop-guarantee"
+ledger_key = "8-2-zero-loop-guarantee"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-59"]
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-3-idempotent-update-processing"
+ledger_key = "8-3-idempotent-update-processing"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-4-the-schedule-trigger-enumerates-real-candidates"
+ledger_key = "8-4-the-schedule-trigger-enumerates-real-candidates"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-60"]
 after = ["8.1", "8.4"]
 hitl = false
 risk = "low"
-v6_key = "8-5-fail-loud-fail-alone"
+ledger_key = "8-5-fail-loud-fail-alone"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-61"]
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-6-explicit-status-vocabulary-translation"
+ledger_key = "8-6-explicit-status-vocabulary-translation"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["STEWRD-CAP-57"]
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-7-assignee-and-identity-link-propagation"
+ledger_key = "8-7-assignee-and-identity-link-propagation"

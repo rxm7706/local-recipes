@@ -9,9 +9,7 @@ followup_review_recommended: true
 difficulty: medium
 baseline_revision: 'b4b361354454173e7a1d439de517a817811036e1'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compile-surface-extras-graphify-and-cocoinde/tickets/story-the-graphify-ingest-extra-and-its-move-list-verb-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
 warnings:
   - "Marshal Story 28.9 (planning-graph retrieval, pyforge-marshal project) consumes the `stale` field via the scribe grammar only, as its fifth acceptance criterion — no graphifyy/scribe internals import inside `pyforge.marshal`. Declared as an external consumer, not a co-dependency: this story ships and is verifiable standalone."
 ---
@@ -51,9 +49,7 @@ points at it. Zero LLM calls, zero new dependency.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-scribe` only — never `scripts/bmad-switch`. Ledger
-key `6-3-the-graph-node-staleness-flag`.
+Ledger key `6-3-the-graph-node-staleness-flag`.
 
 **Block If:** A change would call an LLM, add a new external dependency, or alter Story
 2.3's `supersedes:` semantics rather than layering on top of them.
@@ -78,13 +74,13 @@ stale by any signal other than its own source file's git history.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (stale-flagged on moved+undeclared source, never flagged on unchanged/superseded source, no
-LLM call or new dependency introduced). Land this spec in `planning-artifacts/specs/`.
+LLM call or new dependency introduced). Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 6.3 and `spec-marshal-token-economy` CAP-13. This is compile.py's
+Bind to tickets.toml Story 6.3 and `spec-marshal-token-economy` CAP-13. This is compile.py's
 general surface, not the graphify extra specifically — every compiled surface (memlog,
 changelog, retro, git, transcript) gets the same staleness signal, since Story 2.3's
 supersession already applies epic-wide, not just to graphify nodes. Epic-homed under 6
@@ -186,12 +182,12 @@ medium 3, low 1 → score = 3×3 + 1×1 = 10 ≥ 5.
   convention in the same module.
 - AC3's "the consumer falls back to its non-graph path" is implemented and tested
   only at scribe's own `recall.py` surface. The actual external-consumer fallback
-  behavior (marshal's `bmad-build-auto` step-01 routing on a stale node) belongs to
+  behavior (marshal's `bmad-agent-dev` step-01 routing on a stale node) belongs to
   marshal Story 28.9 (`ready-for-dev`), per this spec's own frontmatter `warnings`
   and Design Notes — confirmed intentional two-station decomposition, not a gap in
   this story.
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 As a scribe operator,
 I want compile_graph to flag a node `stale: true` when its source has moved since compile with no declared supersession,

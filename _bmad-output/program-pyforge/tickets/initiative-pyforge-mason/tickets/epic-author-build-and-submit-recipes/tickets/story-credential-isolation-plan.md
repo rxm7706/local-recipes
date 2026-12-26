@@ -10,7 +10,6 @@ followup_review_recommended: true
 final_revision: '79c2c8c8cb'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -262,7 +261,7 @@ explicitly when that story lands; that is expected, not a violation of this one.
     `test_adapter_sole_caller.py`'s AD-3 guard already bans them outside `cfe.py`. Disclosed as a
     named residual in the module docstring instead.
   - `[reject]` Blind Hunter's "the story's deferred residual was never promoted to the tracked
-    `planning-artifacts/deferred-work-ledger.md`" — premature, not missing: the ledger's own
+    `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md`" — premature, not missing: the ledger's own
     entries show the orchestrator's landing pass performing exactly this promotion (`promoted:
     2026-08-11 (landing pass, mason 2-2 / marshal 7-4)`), and 2-3 has not landed yet. Per the
     invocation's standing instruction, the orchestrator owns ledger entry status and resolution.
@@ -560,7 +559,7 @@ Seven mutations planted and reverted (table above); all red the intended asserti
 - Guard 2's HTTP ban remains scoped to today's zero-HTTP baseline; Epic 3 must loosen it
   explicitly (spec Never boundary).
 
-## Criteria from v6 epics.md (Story 2.3)
+## Criteria (Story 2.3)
 
 As a **user behind a corporate proxy**,
 I want **Mason to never touch my credentials**,
@@ -587,6 +586,6 @@ So that **the blast radius of a credentialed HTTP layer stays inside the process
 
 *Effort: S. Realizes FR-6, NFR-2; AD-14.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-6` (FR-6).

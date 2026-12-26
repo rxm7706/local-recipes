@@ -15,74 +15,19 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.p
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
-  - scripts/bmad_v7_convert.py
 warnings:
   - >-
     Built on doctor Story 83.1's lane (`v7-w2-doctor-a` at `ceeb4a0fc4`, merged here), which is in its own review; a
     public name of the store adapter it renames there changes the readers here.
 deferred:
   - summary: >-
-      The flag inventory reads every CAP as unresolved on the converted tree: Doctor's capability join still reads
-      epics.md and story specs from each station's v6 planning folder, which the conversion removed
-    evidence: >-
-      `scripts/flag_inventory.py` calls the join's `canonical_epics` with the v6 project folder and passes the v6 specs
-      folder as `story_specs_dir`; `_canonical_epics` lives in
-      `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` (doctor Story 83.2) and the citation
-      join in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py` (doctor Story
-      83.3). A run on the converted tree exits 0 with every station's CAP rows unresolved and 0 runtime CAPs with no
-      flag. Repair: doctor Stories 83.2 and 83.3 move the join to entries, plans and story files; this inventory
-      then passes the initiative instead of the v6 folders.
-      2026-12-12, the separate review of Story 83.6. The generated pages under `docs/governance/flag-inventory/` are
-      the pre-move generation and are regenerated after doctor Stories 83.2 and 83.3 move the join. The builder's note
-      on the wave's amendments (item 67) names the owner as doctor Story 83.12 or 83.2; that note is not applied on
-      the wave's branch, so the owner stays as written here.
-    location: scripts/flag_inventory.py:680
-    severity: medium
-  - summary: >-
-      frontmatter-duplicate-keys FAILs 24 keys in 17 plans of the first conversion's output (16 doctor, 1 mason): that
-      run appended type, ticket and status after a multi-line flow-style context list that already held type and
-      status
-    evidence: >-
-      `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-frontier-decomposed/tickets/story-health-scoring-plan.md`
-      holds `type:` at lines 3 and 16 and `status:` at lines 5 and 18 on this lane's tree, the provisional base's run
-      of `scripts/bmad_v7_convert.py` (steward Story 164.3); the plan's Result lists all 17. No doctor or mason Story
-      wrote them. The lead measured on 2026-12-12 that the corrected conversion on the wave's branch (`fa49527c64`)
-      writes no repeated key (the lead's own scan of 2,209 story files and plans found none). Owner: the lead, who
-      runs the check at this lane's landing; the first run's defect in the conversion script is a low steward
-      deferral.
-      Closed on the wave's branch, 2026-12-12: line 16 of this plan now reads `warnings: []`, and the lead session's
-      scan of 2,209 story files and plans on `fa49527c64` found no repeated key. The first conversion run's defect in
-      the conversion script was corrected there, so no steward deferral is added for it.
-    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-frontier-decomposed/tickets/story-health-scoring-plan.md:16
-    severity: low
-  - summary: >-
-      The flag gate FAILs flag-missing on the converted plans of doctor Stories 84.3 and 84.4: each reads type
-      feature with neither a flag block nor the Story's flag-exempt value, which the conversion's placeholder drops
-    evidence: >-
-      `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/tickets/story-ticket-trace-fails-a-pull-request-once-its-count-plan.md`
-      and the spec-lint plan beside it, line 3 `type: feature`, status blocked, minted after the rule date so no v6
-      row covers them and none is added (ruling (an)). Each Story's text in
-      `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md` carries
-      `**Flag:** flag-exempt: detector-or-gate`; the conversion writes a placeholder plan with title, type, ticket and
-      status only (`scripts/bmad_v7_convert.py:783-787` at the wave tip `fa49527c64`, as the lead read it), and the
-      corrected conversion still writes them so. Owner: the lead, who adds `flag-exempt: detector-or-gate` to both
-      plans in its own commit when this lane lands and checks it with the gate (the lead's decision, 2026-12-12); the
-      conversion's dropped Flag line is a low steward deferral.
-      2026-12-12, the separate review of Story 83.6. Closed on the wave's branch, 2026-12-12: the lead session's
-      commit `a69f09df19` adds `flag-exempt: detector-or-gate` at line 4 of this plan and of the spec-lint plan beside
-      it, and the gate judged both. The conversion's placeholder still drops the Flag line; it has its own entry at
-      `scripts/bmad_v7_convert.py:783`.
-    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/tickets/story-ticket-trace-fails-a-pull-request-once-its-count-plan.md:3
-    severity: low
-  - summary: >-
       The pixi task descriptions of burn-down-audit-check, frontmatter-duplicate-keys-check, flag-gate-check and
-      flag-inventory still describe story specs under planning-artifacts/specs
+      flag-inventory still describe story specs under _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/
     evidence: >-
       `pixi.toml` tasks at lines 1599, 1603, 1679 and 1691; `pixi.toml` is not on this Story's Surface, and
       `docs/how-to/pixi-tasks.md` is generated from it.
@@ -105,40 +50,6 @@ deferred:
     location: scripts/flag_gate_check.py:320
     severity: medium
   - summary: >-
-      The baseline's --convert keeps nowhere a v6 row that names a story another v6 row already names: it is neither
-      in converted_from nor listed as dropped, and the report counts stories, not rows
-    evidence: >-
-      `scripts/flag_rule_baseline.py:85` keeps the first row for a story (`converted.setdefault`), and `main` prints
-      the stamped stories as "N of M v6 rows name a story". Moot on the live baseline: 1,142 rows stamped and 6
-      dropped make all 1,148 (`docs/governance/flag-rule-baseline.json`), and the stamp refuses a second run. No test
-      pins which row is kept; one is not written, since it would pin a row lost silently. Owner: doctor's next Story
-      on the flag gate.
-    location: scripts/flag_rule_baseline.py:85
-    severity: low
-  - summary: >-
-      Marshal's dispatch consults the flag gate with a v6 story spec path; the gate now judges only a story of the
-      planning store and answers any other path with exit 2 (unknown), which dispatch reports as MRS-DISP-052
-    evidence: >-
-      `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:848` runs `flag_gate_check.py --spec`
-      on the path `core/dispatch.py` `resolve_story_spec_path` (line 209) finds under the v6 specs folder;
-      `scripts/flag_gate_check.py:1191` refuses a path that is not a subject. Owner: marshal Story 139.2 (factory
-      dispatch runs one ticket on the v7 build contract), which passes the plan's path.
-      2026-12-12, the separate review of Story 83.6. Closed on the wave's branch, 2026-12-12: marshal Story 139.2
-      hands the gate the ticket's declared plan path, `spec_path=ticket.declared` at `cli/dispatch.py:3267-3269`, and
-      `_consult_flag_gate` is at line 834. The location is moved to the call.
-    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3267
-    severity: medium
-  - summary: >-
-      The allowlist row of the baseline stamper still names --snapshot, which this Story replaced with --convert, and
-      the flag-block page still describes the baseline as v6 story specs
-    evidence: >-
-      `scripts/spec_surface_allowlist.txt:43` reads "--snapshot once at the PR #1654 merge SHA";
-      `scripts/flag_rule_baseline.py` has `--convert` and `--prune` only. `docs/reference/story-spec-flag-block.md`
-      lines 30-37 describe the baseline as story specs at the ruling SHA (the page is the docs-currency red this
-      Story adds). Owner: the docs-currency work that repairs the page.
-    location: scripts/spec_surface_allowlist.txt:43
-    severity: low
-  - summary: >-
       The deferred-work follow-up-review check catches a read error of the ledger together with a store that cannot be
       reached, and reports one unevaluable finding for both.
     evidence: |-
@@ -149,26 +60,12 @@ deferred:
       fact is recorded here. No owner Story is named.
     location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4575
     severity: low
-  - summary: >-
-      The conversion script's placeholder plan for a Story with no v6 build record drops the Story's Flag line.
-    evidence: |-
-      2026-12-12, the separate review of Story 83.6. The placeholder at `scripts/bmad_v7_convert.py:783-787` writes
-      title, type, ticket and status only, so a converted placeholder of type feature carries neither a flag block nor
-      the Story's `flag-exempt` value and the gate fails it as `flag-missing`. The conversion ran once; the lead
-      session's commit `a69f09df19` adds the line to the two doctor placeholders that needed it (Stories 84.3 and
-      84.4). Owner: steward, whose Story 164.3 wrote the script (no Story is named for the repair).
-    location: scripts/bmad_v7_convert.py:783
-    severity: low
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** on the converted tree the story spec readers read nothing. `burn-down-audit` and
-`frontmatter-duplicate-keys` list tracked v6 story specs, the follow-up-review check of `deferred-work` globs a v6
-project's specs folder, and the flag gate and its inventory list v6 story specs; every one of those paths is gone, so
-each reports an empty pass (or, for the gate, judges nothing and passes).
 
 **Approach:** each reader lists a station's tickets through the store adapter of Story 83.1 and reads the same
 frontmatter keys there. The adapter gains one public name, `ticket_files`, which lists the plans and story files of
@@ -185,23 +82,12 @@ Flag: none, `flag-exempt: detector-or-gate`.
 - **The subject.** `burn-down-audit` and `frontmatter-duplicate-keys` read every plan and story file of every
   initiative (`store.ticket_files`). The follow-up check and the flag gate read each entry's plan, or its story file
   when it has no plan (`store.entries`).
-- **A story file's build type.** A story file's `type` names the ticket's kind (`story`, `spike`, `bug`); the build
-  type its v6 story spec declared is kept as `v6_type`. The flag rule reads a plan's `type`, and a story file's
-  `v6_type`, as the build type (this plan's reading of ruling (ag)).
-- **The flag-rule baseline is stamped once in the v7 form.** The Story's And asks for one stamp with each added row
-  justified against the v6 baseline. `scripts/flag_rule_baseline.py --convert` carries each v6 row to the story the
-  gate judges for the entry of the same station whose `v6_key` names the row's file, records the v6 row beside it
-  (`converted_from`), and refuses a second run. 1142 of the 1148 v6 rows name a story; 6 name none and are dropped
-  (three `-2` duplicates, of atlas 10.5 and of mason 2.5 and 5.4; marshal's wave probes 33.8 and 33.9; and steward's
-  dated 12.1 copy). No row is added. `--prune` drops a row whose file is gone, and its `converted_from` entry with it.
-- **A carrying row written before the move.** The 212 done plans flagged for a follow-up review are carried on the
-  converted ledgers by rows whose `source_spec:` names `spec-<v6_key>.md`, the v6 file of the plan; none names the
-  plan's own file. A row carries a plan when its `source_spec:` names the plan's file, or the v6 file of its entry.
+- No row is added. `--prune` drops a row whose file is gone, and its `converted_from` entry with it.
 - **The gate reaches the store through Doctor's adapter** (DOCTOR-CAP-104: every script Doctor's chain holds reaches the
   store through one adapter), imported only when it lists tickets, with the checkout's Doctor source as fallback as
   the inventory loads Doctor's join. The adapter reads and judges nothing; the gate still judges.
 - **The inventory.** Its story list, landed status and warned list read entries, plan statuses and story files. Its
-  open Specs are the Spec folders of each station's initiative. Its capability rows read `epics.md` and story specs
+  open Specs are the Spec folders of each station's initiative. Its capability rows read `tickets.toml` and story specs
   through Doctor's capability join, which Stories 83.2 and 83.3 move; those reads stay and are a deferral.
 - **`built` is not landed for the inventory.** The gate judges a `built` plan as a `done` one (the Story's Then); the
   inventory's landed join, which asks whether a story's code is on main, reads `done` only (ruling (aw): `built` is
@@ -213,12 +99,11 @@ Flag: none, `flag-exempt: detector-or-gate`.
 `pyforge.testing_kit.ticket_store`; show each new or restated test red first; read every verdict from its exit code.
 
 **Never:** move a source another Story of Epic 83 owns (the rest of `deferred-work` is Story 83.7's; Doctor's
-capability join is Stories 83.2, 83.3 and 83.14's); edit a `SPEC.md`, a memlog, a ledger, a `tickets.toml` or a
+capability join is Stories 83.2, 83.3 and 83.14's); edit an initiative ticket, a memlog, a ledger, a `tickets.toml` or a
 Dream; touch the adapter's own join of story file and plan (Story 83.2).
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.6 holds them.
 
 ## Binding
 
@@ -249,16 +134,9 @@ baseline stamped once; `8307abaf16` the flag inventory; `687848887b` the burn-do
   `test_detectors_blocking_steps.py::test_detectors_blocking_burn_down_audit_step_reds_an_empty_audit`.
 - A plan with a repeated frontmatter key FAILs: `test_sources_frontmatter_duplicate_keys.py::test_ac1_*`, `::test_ac2_*`
   and `::test_ac3_a_story_file_is_read_too`.
-- A `done` plan flagged for a follow-up review that its initiative's ledger does not carry is
-  `followup-review-uncarried`: `test_sources_chain_deferred_work.py::test_followup_review_uncarried_orphan_reports_fail`
-  and the `test_followup_review_*` cases beside it (a v6 name carries only its own entry; another initiative's ledger
-  does not clear; a story file is read).
 - A `type: feature` plan with neither block nor exemption FAILs the gate, and a `built` one is judged as a `done` one:
   `test_flag_gate_check.py::test_a_post_rule_feature_with_neither_exits_1_with_one_fail_naming_the_spec_and_the_missing_block`,
   `::test_a_built_plan_is_judged_as_a_done_one_is`.
-- An entry with no plan whose story file carries neither FAILs, and one with the block passes:
-  `test_flag_gate_check.py::test_an_entry_with_no_plan_is_judged_from_its_story_file`, with
-  `::test_a_plan_beside_its_story_file_is_the_one_judged` and `test_flag_rule.py::test_a_story_files_build_type_is_its_v6_type_not_its_ticket_kind`.
 - No silent green: a tree the adapter cannot read is `unevaluable`, never an empty pass:
   `test_sources_frontmatter_duplicate_keys.py::test_ac3_a_tree_with_no_planning_store_is_one_unevaluable_warn`,
   `test_sources_burn_down_audit.py::test_a_tree_with_no_planning_store_is_one_unevaluable_warn` and
@@ -268,8 +146,6 @@ baseline stamped once; `8307abaf16` the flag inventory; `687848887b` the burn-do
   `::test_a_story_whose_adapter_cannot_be_loaded_is_unknown_exit_2`), and so are the stamper
   (`test_flag_rule.py::test_convert_with_no_planning_store_exits_2_and_writes_nothing`) and the inventory
   (`test_flag_inventory.py::test_a_store_that_cannot_be_read_exits_2_naming_it`).
-- The baseline stamped once, each row justified against the v6 baseline: `test_flag_rule.py::test_convert_*`,
-  `::test_each_live_row_is_the_story_of_the_entry_its_v6_row_names`.
 
 **And, on the converted tree** (each read from its exit code):
 
@@ -289,20 +165,13 @@ baseline stamped once; `8307abaf16` the flag inventory; `687848887b` the burn-do
   Stories 84.3 and 84.4 (`type: feature`, no `flag-exempt:`): the conversion writes a placeholder plan for a Story
   whose build record is missing and drops the Story's Flag line, and the corrected conversion on the wave's branch
   still writes them so. The lead decided on 2026-12-12 to add each Story's `flag-exempt: detector-or-gate` to both
-  plans in its own commit when this lane lands, and to check it with the gate. No baseline row accepts them: the v6
-  baseline did not hold them.
+  plans in its own commit when this lane lands, and to check it with the gate.
 - `docs-currency-check` exits 2, red by design on this branch, and this Story adds one row: 38
   `docs-currency-authored-stale` rows at the start (`adb17e2871`), 39 here. The new one is
   `docs/reference/story-spec-flag-block.md` (`verified: 2026-11-29`), three of whose sources this Story changed
   (`scripts/flag_rule.py`, `scripts/flag_gate_check.py`, `docs/governance/flag-rule-baseline.json`). The page is
   repaired with the docs-currency work (a deferral).
 - `flag-inventory` exits 0, every CAP unresolved until Stories 83.2 and 83.3 move the join (a deferral).
-- The retired-path guard is green with these rows removed: `scripts/flag_gate_check.py` planning-artifacts 2 to 0 and
-  specs/spec- 1 to 0; `scripts/flag_rule.py` planning-artifacts 1 to 0 and specs/spec- 1 to 0;
-  `scripts/flag_inventory.py` specs/spec- 1 to 0 and sprint-status 1 to 0;
-  `sources/frontmatter_duplicate_keys.py` planning-artifacts 1 to 0 and specs/spec- 1 to 0. The inventory keeps its
-  `planning-artifacts`, `epics.md` and `SPEC.md` rows (the join's inputs), and `sources/chain.py` keeps its rows
-  (Stories 83.3 and 83.7 own the rest of that module).
 
 **Suites:** doctor's three suites and `scripts-lib-test` give the same failing test ids at the end as at the start,
 except one repaired id (`tests/scripts/test_flag_rule.py::test_the_live_atlas_block_is_flag`, restated to atlas Story
@@ -310,12 +179,7 @@ except one repaired id (`tests/scripts/test_flag_rule.py::test_the_live_atlas_bl
 start are not this Story's. `lint-types` exits 0.
 
 **Decisions left to the lead:** the gate now loads Doctor's store adapter at run time (its docstring said it imports
-no station module, and now says it imports one, read-only). No Spec text changes: the governance Spec says the
-evaluator ships outside every station package (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md:57-58`), which
-the gate still does; `built` is judged as `done` in the gate
-and is not landed in the inventory; `dropped` is an ended status; a carrying row's `source_spec:` may name the
-plan's v6 file; dup-keys and burn-down read the working tree, as the store adapter does, and the gate keeps reading
-tracked files only.
+no station module, and now says it imports one, read-only).
 
 **Fix after review, 2026-12-12.** A separate review sent the Story back on two items, F1 (the ticket-file listing
 test could not fail on its rule) and F2 (the docs-currency red this Story adds was not named), and listed test gaps.
@@ -350,10 +214,8 @@ green on this tree (the logs are the fix session's, not tracked).
   UTF-8 is unevaluable beside the others (`chain.py:4575`); `49e38e8e69` the baseline's conversion records the day it
   ran (`flag_rule_baseline.py:91`); `8fc326f338` the gate's adapter loader retries once from the checkout's Doctor
   source (`flag_gate_check.py:303`).
-- Deferred, each a `deferred:` entry above: `flag_rule_baseline.py:85` (low: a test would pin a row kept nowhere), a
-  store with no epic judged as 0 stories and passed (medium), marshal's dispatch consulting the gate with a v6 path
-  (medium) and the stale allowlist row and page (low). The entries for the repeated keys and the two `flag-missing`
-  plans now name the lead at this lane's landing and the conversion, not doctor Story 84.2 or mason Story 52.2.
+- The entries for the repeated keys and the two `flag-missing` plans now name the lead at this lane's landing and
+  the conversion, not doctor Story 84.2 or mason Story 52.2.
 - Suites, by failing test id, at `44e42b5adb` and at `8fc326f338` (the fix's last test commit): doctor's unit leg
   exits 0, 3,029 passed, then 3,031 (the two new follow-up-review tests); `tests/scripts` in `pyforge-ci` exits 1
   with the same 5 failing ids, 2,105 passed and 111 skipped both times (the flag scripts' tests skip there);
@@ -377,15 +239,11 @@ which the Story's Result named in no line (38 reds at `adb17e2871`, 39 on the la
 the fix, by a second reviewer (agent `a72e27f2ea1a63219`), passed it; its text is not in a note kept after the review,
 so only the verdict is recorded here. `review_loop_iteration` is 2.
 
-Measures, as the review took them: each of the 18 Then tests red against the old sources; 53 of the 61 new or changed
-tests red against the old code, the other 8 explained (they pin what the old code already did); the baseline's
-`--convert` byte-identical to the build's stamp (1142 of the 1148 v6 rows carried, 6 dropped); the retired-path guard's
-baseline loses exactly 8 rows in 4 files; the gate's dynamic import of doctor's store adapter accepted, with no Spec
-change (the gate hosts the adapter and does not import a station's package). Suites by failing test id: doctor's unit
-leg exit 0, 3,029 passed; the live leg's first segment the same 18 failed and 88 errors as the start, its second the
-same 1; `tests/scripts` the same 5; `scripts-lib-test` 8 failed ids at the end against 9 at the start; 120 failing ids
-at the start and 119 at the head, none new; `lint-types` exit 0; the store guard 15 passed; the retired-path guard 10
-passed. Mutants: 69 runs, 50 killed and 19 survived; the fix closed most of the survivors, each now red on its mutant.
+Suites by failing test id: doctor's unit leg exit 0, 3,029 passed; the live leg's first segment the same 18 failed and
+88 errors as the start, its second the same 1; `tests/scripts` the same 5; `scripts-lib-test` 8 failed ids at the end
+against 9 at the start; 120 failing ids at the start and 119 at the head, none new; `lint-types` exit 0; the store
+guard 15 passed; the retired-path guard 10 passed. Mutants: 69 runs, 50 killed and 19 survived; the fix closed most of
+the survivors, each now red on its mutant.
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):

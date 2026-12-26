@@ -172,10 +172,10 @@ Status: done
 
 **Residual risks:** Inbound links from `CLAUDE.md`, `AGENTS.md`, and §-anchored references remain until Story 22.6.
 
-## Criteria from v6 epics.md (Story 22.5)
+## Criteria (Story 22.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.4 (needs the map's quadrant boundaries
-decided first) • **FR/AD:** spec-general-docs-consistency CAP-5 (`SPEC.md` success)
+decided first) • **FR/AD:** spec-general-docs-consistency CAP-5 (the initiative ticket success)
 **Surface:** new quadrant homes per Story 22.4's map; source content currently in `README.md`'s
 "Common Commands," `docs/reference/developer-guide.md`, and skill-scoped guides.
 **Given** the Tutorials/Getting-Started and How-to-Guides roles have no discoverable home

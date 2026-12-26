@@ -118,7 +118,7 @@ Verification: `pyforge-core-test`, `pyforge-marshal-test`, `pyforge-guild lint-t
 
 Follow-up review recommended: false
 
-## Criteria from v6 epics.md (Story 87.15)
+## Criteria (Story 87.15)
 
 As the operator of a public repository whose preserves cannot be deleted once pushed,
 I want every preserve and archive push to pass a purge list, a secret scan and a size cap, one refspec per tag, under caps,
@@ -127,12 +127,11 @@ So that no secret, purged history or runaway volume enters a tag nobody can remo
 **Type:** feature • **Effort:** M • **Deps:** S-87.3 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234); AD-81, AD-11 (as amended) •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: `push` and `retire` are listed disabled and refuse; nothing is pushed)
 **Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py` (gate, push, caps, retirement ledger read), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve.py` (`push`, `retire`), the marshal MCP face; `docs/governance/preserve-purge-list.json` (new), the tracked retirement ledger, `docs/how-to/purge-preserved-refs.md` (new), `docs/MAP.md`; `.github/workflows/copilot-setup-steps.yml`; tests
-**Spec:** `planning-artifacts/specs/spec-87-15-a-preserve-reaches-origin-only-through-the-content-gate.md`
 **Given** a preserve whose commit descends from a purge-listed sha, carries a purge-listed path, adds a blob the secret scan flags, or adds a file over the size cap
 **When** `marshal preserve push` runs
 **Then** the tag stays local with a finding naming the reason, and a clean tag is pushed by one explicit refspec, verified by `ls-remote`
 **And** exceeding the per-run or per-story cap is a HARD finding and the tags stay local; `retire` appends to the tracked retirement ledger and never writes or deletes a tag; a tag push starts no workflow; the operator-gated steps (GitHub cache purge request, non-provider secret-scanning patterns) each wait for explicit operator confirmation
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9626 (Story 87.15's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

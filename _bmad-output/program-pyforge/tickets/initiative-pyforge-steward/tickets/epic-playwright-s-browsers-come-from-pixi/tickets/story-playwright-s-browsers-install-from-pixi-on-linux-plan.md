@@ -19,7 +19,6 @@ surface:
   - '.claude/skills/conda-forge-expert/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -86,7 +85,7 @@ Ledger key: `131-1-playwright-s-browsers-install-from-pixi-on-linux-64-osx-arm64
 - 2026-11-21: minted from the station Dream's 2026-11-21 entry and the operator's ruling of the same date.
 - 2026-11-23: closed. The 15 packages are on `SelfExplainML` (operator upload 2026-11-23; every sha256 matches `pixi.lock`), PR #2376's CI is green on every workflow, and the full `pr-preflight` passed all 48 lanes. Renumbered from 129.1, then 130.1, as main landed its own Epics 129 and 130.
 
-## Criteria from v6 epics.md (Story 131.1)
+## Criteria (Story 131.1)
 
 As the operator who develops on a macOS laptop and runs the browser checks there and in CI,
 I want one Playwright driver across the estate, the six browser recipes building for linux-64, osx-arm64 and win-64, and the browser-driving environments taking them from a channel,
@@ -95,7 +94,6 @@ So that no environment downloads a browser at run time and the browser a test dr
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (realized, no text change); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `recipes/playwright-*/**`, `pixi.toml`, `pixi.lock`, `environment.yaml`, `.claude/skills/conda-forge-expert/**`
-**Spec:** `planning-artifacts/specs/spec-131-1-playwright-s-browsers-install-from-pixi-on-linux-64-osx-arm64-and-win-64.md`
 **Given** pixi resolves the `playwright` driver to 1.63 in some environments and 1.64 in others, and the six browser recipes build for linux-64 only, at the 1.63 driver's revisions
 **When** one driver is pinned across the estate, each recipe carries a download and a sha256 per platform at that driver's revisions and builds locally, and the browser-driving environments name the packages from a channel
 **Then** every environment resolves one `playwright` version, each recipe builds for linux-64 and osx-arm64 (win-64 built or its blocker named), and a browser check runs on macOS with no `playwright install`

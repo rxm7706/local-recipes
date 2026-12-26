@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - scripts/spec_surface_check.py
@@ -144,7 +143,7 @@ Status: done
 
 **Residual risk:** Expansion runs only when `scripts/spec_surface_check.py` exists in the worktree (full dispatch checkout); a partial tree skips expansion silently, same as pre-53.4 verdict-only path.
 
-## Criteria from v6 epics.md (Story 53.4)
+## Criteria (Story 53.4)
 
 As the operator who hand-named marshal 46.10 and 70.2's paths on `spec-pyforge-core` before its scoped stamp would run,
 I want a dispatch landing to name every path it changed on every Spec that governs it, co-governors included,
@@ -153,7 +152,6 @@ So that no later landing or hand PR meets an MRS-DISP-048 refusal for a path a d
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-261 (Story 53.2) • Dream 2026-10-06 (landing gaps)
 **Flag:** none
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (`_reconcile_spec_surface_drift` / `_group_surface_findings`, about :274-:470); marshal tests with a real-git fixture
-**Spec:** `planning-artifacts/specs/spec-53-4-a-dispatch-landing-leaves-every-spec-it-touched-stampable.md`
 **Given** marshal 46.10 (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/copilot.toml`) and 70.2 (`seed/apply/run.py`, `seed/detect/skip_match.py`) landed by dispatch on 2026-10-05; their journals carry no `MRS-DISP-047` reconcile row; and on `6b55df1123` `python scripts/spec_surface_check.py --write-baseline --spec pyforge-marshal/spec-pyforge-core` refused naming exactly those three paths, although `spec-pyforge-marshal`'s memlog named them
 **When** the cause is traced (for example, the doctor verdict reports a co-governor's path as `drift-presumed` only in some states, or the reconcile stops once the owning Spec is clean) and fixed
 **Then** a real-git fixture where a branch changes a path governed by its own station Spec and by `spec-pyforge-core`, with core's memlog already moved by another story, lands with both Specs naming the path and both scoped stamps succeeding; the fix names the cause in the story's Auto Run Result

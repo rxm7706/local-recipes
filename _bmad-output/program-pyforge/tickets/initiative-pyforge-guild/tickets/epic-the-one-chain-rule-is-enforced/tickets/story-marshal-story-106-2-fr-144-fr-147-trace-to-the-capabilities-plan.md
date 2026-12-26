@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-prd-s-remaining-fr-arrows-name-what/tickets/story-fr-144-fr-147-trace-to-the-capabilities-the-fold-plan.md` (its status reads `done`).
 - The work that enforces the rule: FR-144 to FR-147 trace to the four capabilities the marshal fold dropped, MARSHL-CAP-293 to MARSHL-CAP-296, restored to the marshal Spec.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, sharding live, PRD re-derived.
 

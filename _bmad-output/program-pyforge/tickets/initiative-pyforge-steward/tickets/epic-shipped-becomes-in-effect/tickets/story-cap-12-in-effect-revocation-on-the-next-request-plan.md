@@ -112,9 +112,9 @@ Follow-up review recommended: false
 Verification: `pixi run --frozen -e platform-ci-test pytest tests/test_idp_revoke_next_request.py` — 9 passed. `pixi run --frozen -e pyforge-steward pyforge-steward-test` — 1206 passed, 1 failed (pre-existing `bmad-eval-quality` adoption-register drift, unrelated to this story).
 Blocking condition: none
 
-## Criteria from v6 epics.md (Story 49.6)
+## Criteria (Story 49.6)
 
-**Type:** feat • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-12 (`SPEC.md` success) • Story 26.1 deferral
+**Type:** feat • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-12 (the initiative ticket success) • Story 26.1 deferral
 **Surface:** `src/platform/config/settings/base.py:214-215`, `production.py`, `platformapp/users/current_claims.py`
 **Given** `IDP_CLAIMS_SNAPSHOT = None` / `IDP_USERINFO = None` in the deployed default so revocation lands on the next login **When** the claims source is set in the deployed default with a bounded cache **Then** revoking a role at the IdP removes portal access on the user's next request, proven by a test that fails on the login-time path
 **And** it is decided **together with Story 48.9** — one deployment decision, not two: 48.9 names the provider (Keycloak in-cluster as the default profile, `COMPONENT_OIDC_*` kept as the BYO seam) and this story sets the claims source that points at it. Neither story may name a provider the other contradicts (fleet readiness 2026-09-09, stB-B1)

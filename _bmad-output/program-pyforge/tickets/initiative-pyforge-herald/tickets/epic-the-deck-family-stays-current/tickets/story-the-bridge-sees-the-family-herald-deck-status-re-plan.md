@@ -35,9 +35,7 @@ it.
 - `registry.register` writes the span; the canonical body is exactly two lines and the `file_url`
   names the deck's **prototype** `.dc.html`, the field the section round-trips.
 - History the rewrite displaces moves to `### Provenance` immediately below — which also bounds the
-  machine-owned span for every future `register`. Only atlas (seeded late) and warden (renamed from
-  "Python deptry OSV scanner") had any; the other eight bodies were boilerplate the canonical
-  section states exactly.
+  machine-owned span for every future `register`.
 - The bootstrap reads the READMEs, never the other way round: they are the durable record and
   `.herald/bridge-state.json` is the gitignored operational half.
 - `registry.read` must round-trip every one of the ten after the rewrite.
@@ -86,13 +84,13 @@ decks unlinked as designed; `stale_mirror` false everywhere. Before this story: 
 **Residual risks:** the state file is gitignored, so every clone runs the bootstrap once; the chain
 decks' sections stay malformed until their own wave re-registers them.
 
-## Criteria from v6 epics.md (Story 20.13)
+## Criteria (Story 20.13)
 
 **Type:** fix • **Effort:** S • **Deps:** S-20.3–S-20.12 • **FR/AD:** `spec-deck-family-currency` CAP-4 • `spec-pyforge-herald` HER-3 (status)
 **Surface:** `presentations/pyforge-*/README.md` (`## Design project` sections normalized to the canonical two-line shape through `registry.register`), the `.herald/bridge-state.json` bootstrap (gitignored — its derivation documented in `docs/how-to/presentation-deck.md`), and `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py` only if `_status_for_slug` is found not to read the README registry fallback
 **Given** `herald deck status --repo-root .` reported all fifteen decks `linked: false` on 2026-09-13 because no bridge state exists and every README section predates the canonical shape (DW-1-5-1) — **When** the ten README sections are registered canonically and the state is bootstrapped from them — **Then** `herald deck status` lists the ten PyForge-branded decks `linked: true` with their project ids, and a fresh clone reproduces that answer from the READMEs alone
 **And** no second registry is invented — the README section stays the human-readable record and `bridge-state.json` the operational one, exactly as `registry.py` and `state.py` already divide them
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-3`. Restored on the evidence of `archive-v6/epics.md` line 736, the archived Story's `**FR/AD:**` field, which reads: `spec-deck-family-currency` CAP-4 • `spec-pyforge-herald` HER-3 (status). `spec-pyforge-herald` HER-3 is `HERALD-CAP-3` in `docs/foundry/capability-id-map.yaml`.
+The entry covers `HERALD-CAP-3`.

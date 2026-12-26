@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "47-1-the-readiness-checklist-is-live-and-the-pre-flight-is-its-p7-signal"
+ledger_key = "47-1-the-readiness-checklist-is-live-and-the-pre-flight-is-its-p7-signal"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "47-2-skf-export-is-proven-to-accept-the-foundry-skills-root"
+ledger_key = "47-2-skf-export-is-proven-to-accept-the-foundry-skills-root"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "47-3-bmad-joins-epic-44s-surface-and-projects-md-carries-the-cutover-layout"
+ledger_key = "47-3-bmad-joins-epic-44s-surface-and-projects-md-carries-the-cutover-layout"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "47-4-the-foundry-stack-carries-a-bmad-floor-row"
+ledger_key = "47-4-the-foundry-stack-carries-a-bmad-floor-row"
 
 [[entry]]
 id = 5
@@ -58,5 +58,4 @@ covers = ["STEWRD-CAP-38"]
 after = ["14.9", "30.2"]
 hitl = false
 risk = "low"
-v6_key = "47-5-epic-44-depends-on-the-era-tail-and-44-13s-scope-names-the-spines"
-notes = ["needs: marshal:30.5"]
+ledger_key = "47-5-epic-44-depends-on-the-era-tail-and-44-13s-scope-names-the-spines"

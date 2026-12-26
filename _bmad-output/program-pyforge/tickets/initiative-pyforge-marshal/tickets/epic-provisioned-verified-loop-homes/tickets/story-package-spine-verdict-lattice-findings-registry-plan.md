@@ -10,7 +10,6 @@ baseline_revision: 'd2ee6c50e1b00d6795c5394a554499a7ce6d3f1b'
 final_revision: 'f49bea7b71fdfe48f501b006c1e0b06388d8bfb1'
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal/architecture-pyforge-marshal.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md'
 warnings: ['oversized']
 ---
 
@@ -119,7 +118,7 @@ warnings: ['oversized']
   - `[low]` `[patch]` The `tomlkit>=0.13,<0.13.3` ceiling in `pyproject.toml`/`pixi.toml` had no comment explaining the specific upper bound. Added a one-line comment pointing at the root `pixi.toml`'s own identical cap (for `dagster-dg-core`) and the architecture Stack table's rationale.
   - `[low]` `[patch]` `cli/main.py`'s module docstring overclaimed "`core/verdict.py` is the sole module permitted to call an exit primitive," which its own `raise SystemExit(main())` line technically contradicts (the meta-test only flags a *literal* guarded exit-code constant, not any call to an exit primitive). Tightened the wording to describe what the meta-test actually enforces.
   - `defer`: the `pyforge-mason`/`pyforge-steward`/`pyforge-warden` `*-build-conda` tasks use a `pixi build --manifest-path` flag the installed pixi (0.73.0) doesn't have (confirmed live) — pre-existing, outside this story's surface. Logged to `deferred-work.md`.
-  - `reject` (9, noise or already-addressed): declaring PyYAML/tomlkit/psutil/jsonschema as dependencies with no current caller (explicitly mandated by the epics.md AC, not speculative); the AD-3 import-linter contract's `adapters`-package exclusion (already documented in three places — spec Design Notes, `pyproject.toml` comment, and a dedicated meta-test assertion); the AST-scan meta-test's size/complexity ("the meta-tests that enforce them" is this story's own named deliverable); `require_registered` raising a raw `TypeError` on non-`str` input; `main()` on non-`str` `argv` elements; the exit-literal detector's bool-literal exclusion; an undetected bare `raise SystemExit`; `sys`/`os` aliased via plain assignment rather than `import`; `Verdict` imported under an alias when spelling the lattice order — the last five are narrow, contrived adversarial patterns absent from any code this story actually ships, consistent with the AST scanner's own documented best-effort bounds and the unmodified sibling precedent it mirrors.
+  - `reject` (9, noise or already-addressed): declaring PyYAML/tomlkit/psutil/jsonschema as dependencies with no current caller (explicitly mandated by the tickets.toml AC, not speculative); the AD-3 import-linter contract's `adapters`-package exclusion (already documented in three places — spec Design Notes, `pyproject.toml` comment, and a dedicated meta-test assertion); the AST-scan meta-test's size/complexity ("the meta-tests that enforce them" is this story's own named deliverable); `require_registered` raising a raw `TypeError` on non-`str` input; `main()` on non-`str` `argv` elements; the exit-literal detector's bool-literal exclusion; an undetected bare `raise SystemExit`; `sys`/`os` aliased via plain assignment rather than `import`; `Verdict` imported under an alias when spelling the lattice order — the last five are narrow, contrived adversarial patterns absent from any code this story actually ships, consistent with the AST scanner's own documented best-effort bounds and the unmodified sibling precedent it mirrors.
 
 ### 2026-07-26 — Review pass (follow-up, fresh pass on the done spec)
 - intent_gap: 0
@@ -205,7 +204,7 @@ warnings: ['oversized']
 - **Follow-up review recommendation: true.** 17 patched findings with 5 medium and API-visible behavior changes (the envelope now rejects inputs it previously accepted; the wire schema pattern changed; the AD-7 detector broadened) is significant by both volume and contract impact — same standard the second pass applied at comparable volume. Severity is trending down across passes (no high ever; medium 7→6→5), so convergence is plausible next pass.
 - **Residual risks:** `pixi.lock` still lacks a `pyforge-marshal` environment entry (deliberate — a solve from a canonical checkout should add it, not one from a temp worktree that bakes its absolute path into the local-channel URL); the AD-7 scanner's documented best-effort bounds (helper indirection, arithmetic, getattr) remain, per design; the schema's `$(?!\n)` tail is inert under ECMA-262 but has not been exercised against a non-Python validator.
 
-## Criteria from v6 epics.md (Story 1.1)
+## Criteria (Story 1.1)
 
 As the Marshal builder,
 I want a clean package skeleton whose architectural invariants are machine-enforced from the first commit,
@@ -226,6 +225,6 @@ So that every later story is checked by machinery rather than by memory.
 **And** `tests/meta` fails the build when: any module outside `adapters/harness_bmadloop.py` references the harness (AD-3, via an import-linter contract with import-linter provisioned in `pixi.toml`); `core/**` imports `subprocess`, `os`, `time`, or `adapters` (AD-4); an exit code is constructed outside `core/verdict.py` (AD-7); or `status`/`verdict`/max-finding-severity are mutually inconsistent (AD-39)
 **And** Marshal declares PyYAML, tomlkit, psutil and jsonschema as its **own** direct dependencies rather than inheriting them from the harness, with tomlkit capped `<0.13.3` per the environment
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-84` (FR-55) and `MARSHL-REQ-86` (FR-57). Restored: `MARSHL-REQ-84` from `archive-v6/epics.md` line 195 (Story 1.1's `**FR/AD:**` line: `FR-55`); `MARSHL-REQ-86` from `archive-v6/epics.md` line 195 (Story 1.1's `**FR/AD:**` line: `FR-57`).
+The entry covers `MARSHL-REQ-84` (FR-55) and `MARSHL-REQ-86` (FR-57).

@@ -9,7 +9,6 @@ baseline_revision: f91a7123ea57c1d93988d38c14e50bd8e39f0e12
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-lint-gate-covers-the-django-portal-packages/tickets/story-the-lint-gate-covers-the-nine-django-portal-pack-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-host-s-django-pages-load-without-herald-inst/tickets/story-the-herald-portal-loads-without-herald-and-says-plan.md
   - scripts/lint_types.py
@@ -76,7 +75,7 @@ Type / Effort / Deps: fix / S / cross-station gate on steward 93.1 (a ledger `bl
   django-herald portal, and Stories 30.2 and 37.1 edited it under this CAP. **HERALD-CAP-54** (each current export is also
   kept in object storage) covers the deck-export projection files Story 29.2 added: `deck_export_routes.py`,
   `deck_export_sync.py` and `management/commands/refresh_deck_exports.py`. A lint fix changes neither CAP's behaviour,
-  so no CAP is minted and no `SPEC.md` text changes.
+  so no CAP is minted and no initiative ticket text changes.
 - **The gate:** `spec-pyforge-steward:STEWRD-CAP-153`, through steward Story 93.1, which ships the table and the list.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag.
 - **Origin.** `docs/dreams/pyforge-herald.md` Realization log, 2026-10-11 (django-herald lint clean). The operator's
@@ -232,7 +231,7 @@ Status: done
 
 **Residual risk:** Once off `NOT_YET_CLEAN`, new django-herald lint findings fail `lint-types`; marshal pre-verify ruff passes cover `pyforge-*` only (story spec residual risk).
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As the owner of the herald portal,
 I want django-herald to pass the lint gate's ruff check and ruff format check, and to leave the not-yet-clean list,
@@ -249,7 +248,6 @@ So that a new lint finding in herald's portal fails the gate like one in any `py
 - The memlogs of every Spec `spec-surface-check` names (`spec-pyforge-unifying-strategy` governs the portal's files,
   `spec-pyforge-steward` governs `lint_types.py`), and `scripts/.spec-surface-baseline.json`.
 
-**Spec:** `planning-artifacts/specs/spec-38-1-django-herald-is-lint-clean-and-leaves-the-not-yet-clean-list.md`
 **Given** steward Story 93.1 has landed, so django-herald carries the nine packages' `[tool.ruff]` table and is listed
 in `NOT_YET_CLEAN` for `ruff` and `ruff-format`. Under that table, measured on `2b5e0d649b`, it has five check findings
 (I001 in `deck_export_routes.py`, `deck_export_sync.py`, `deck_twin_routes.py` and

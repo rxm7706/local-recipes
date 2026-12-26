@@ -29,4 +29,3 @@ Decomposes `spec-bmad-suite-channel-product` CAP-5 (steward-owned chain, detecti
 
 ## Notes
 
-- Converted from v6 `## Epic 15` (ledger key `epic-15`: done).

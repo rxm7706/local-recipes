@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As a fleet operator, I want the fabricated `test-architecture.md`, the `[role]`/`[responsibilities]` README placeholders and the drifted `project-context.md` files regenerated against live ground truth, So that no planning document asserts something its own project contradicts.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `41-2-templated-fiction-is-replaced-with-real-content`.
 Ledger status (do not edit the ledger): `done`.
@@ -33,11 +32,11 @@ Type / Effort / Deps: docs / M / S-41.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: docs / M / S-41.1.
 
 ## Source
 
-Contract recovered from `epics.md` Story 41.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 41.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 41.2 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 41.2)
+## Criteria (Story 41.2)
 
 As a fleet operator,
 I want the fabricated `test-architecture.md`, the `[role]`/`[responsibilities]` README
@@ -73,20 +72,12 @@ truth,
 So that no planning document asserts something its own project contradicts.
 
 **Type:** docs • **Effort:** M • **Deps:** S-41.1 • **FR/AD:** spec-bmad-output-hygiene CAP-3, CAP-4, CAP-6
-**Given** the bulk commit left fabricated prose in place **When** this story lands **Then**
-Genesis's `test-architecture.md` makes no claim its own PRD/architecture contradicts
-**And** no literal `[role]`/`[responsibilities]` token survives, and no README describes
-archived scaffolding as live
-**And** mason's and herald's `project-context.md` counts match their ledgers
-**Status:** done — shipped `8e9c84a101` / `5c5e372782` / `9c7acb39bb` (2026-08-02).
-**Scope corrections found mid-execution, recorded rather than smoothed over:** the README
-placeholders actually lived in each station's project-root README, not `planning-artifacts`
-as the Spec first assumed; and the Dream's own "real" counts had themselves gone stale
-(Mason 4/38→4/48, Herald 4/17→4/27). **Two of the three verified artifacts no longer exist
-today** — Genesis as a project, and `project-context.md` (superseded by BMAD 6.12's
-`bmad-project-context`) — *verified once, then their surface legitimately retired*, not
-regressed
+**Given** the bulk commit left fabricated prose in place **When** this story lands **Then** Genesis's
+`test-architecture.md` makes no claim its own PRD/architecture contradicts **And** no literal
+`[role]`/`[responsibilities]` token survives, and no README describes archived scaffolding as live **And**
+mason's and herald's `project-context.md` counts match their ledgers **Status:** done — shipped
+`8e9c84a101` / `5c5e372782` / `9c7acb39bb` (2026-08-02).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-69`, `MARSHL-CAP-70` and `MARSHL-CAP-72`. Restored: `MARSHL-CAP-69` from `archive-v6/epics.md` line 5878 (Story 41.2's `**FR/AD:**` line: `spec-bmad-output-hygiene CAP-3`); `MARSHL-CAP-70` from `archive-v6/epics.md` line 5878 (Story 41.2's `**FR/AD:**` line: `CAP-4`); `MARSHL-CAP-72` from `archive-v6/epics.md` line 5878 (Story 41.2's `**FR/AD:**` line: `CAP-6`).
+The entry covers `MARSHL-CAP-69`, `MARSHL-CAP-70` and `MARSHL-CAP-72`.

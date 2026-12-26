@@ -13,7 +13,6 @@ surface: ["scripts/fleet_scan.py", "tests/scripts/test_fleet_scan_fold_dating.py
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - scripts/fleet_scan.py
-  - tests/scripts/test_fleet_scan_fold_dating.py
 warnings:
   - >-
     Built on doctor's lane `v7-w3-doctor-a` from the integration branch tip `6211c987f1`, after Story 30.6 in the same
@@ -21,18 +20,6 @@ warnings:
     decision of 2026-12-12; this Story edits `_commit_patches`, `_is_citation_rewrite`, `_CITED_ID` and the one call in
     `_content_touched_uncached`, and nothing else in it.
 deferred:
-  - summary: >-
-      One cited `.md` path swapped for another still reads as the fold's rewrite of a path, so a commit that only
-      repoints a citation from `docs/a.md` to `docs/b.md` in a file with no date of its own is read as bookkeeping
-    evidence: >-
-      2026-12-17, planning this Story. `scripts/fleet_scan.py` `_CITED_PATH` masks every cited `.md` path to one token,
-      and the fold's own rewrites of a path are of many shapes: a v6 `spec-<station>/SPEC.md` to the initiative ticket,
-      a recomputed `../` path, a path below `_bmad-output/projects/` to one below the initiative (`rewrite_reference` in
-      `scripts/bmad_v7_fold.py` and `rebase_moving`). No rule on the two paths alone tells a swap from a rewrite; only
-      the commit can (a fold commit, as DW-doctor-83-10-3 proposes for a memlog line). Left open for that reason; the
-      Story's other two cases, a changed number and a reordered line, are closed.
-    location: scripts/fleet_scan.py:1440
-    severity: low
   - summary: >-
       `_CITED_ID` does not see the fold's backtick-quoted Spec name dropped with its id, a two-qualifier form or a
       lettered id, so 68 of the 1023 files of the citation rewrite `edef7ec09d` still read as edits, as they did before.

@@ -19,7 +19,6 @@ inherits:
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md`
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md`
 - Derived: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md`
-- History: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/specs/spec-pyforge-scribe/SPEC.md`
 - Grammar: `scribe` / `pyforge scribe …`. Do not import `pyforge.scribe` internals.
 - Recall never invents an uncited answer. Default recall omits `kind=code`.
 - Frame files under `docs/foundry/frames/` are the git store; do not graph-ingest Frames unless a later Spec says so.

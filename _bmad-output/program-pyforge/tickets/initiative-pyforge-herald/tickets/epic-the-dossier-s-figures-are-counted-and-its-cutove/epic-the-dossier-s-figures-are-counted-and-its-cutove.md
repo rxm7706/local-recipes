@@ -52,5 +52,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 
 ## Notes
 
-- Converted from v6 `## Epic 51` (ledger key `epic-51`: done).
 - Decision: 2026-12-19 (herald Story 75.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories 51.1 and 51.2 wait on Story 52.1, so this Epic waits on Epic 52 in the initiative's `tickets.toml`, and its table moves after Epic 52's.

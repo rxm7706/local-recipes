@@ -21,7 +21,7 @@ rewrite `docs-site/public/`; two herald tests failed with `[UNRESOLVED_ENTRY] Ca
 astro/entrypoints/prerender`, and the suite alone passed 2058. A defect against STEWRD-CAP-159's "concurrent lanes share no
 mutable state", so no CAP is minted; a new epic because Epics 71, 88, 90 and 104 are `done` and Epic 103's theme is
 reports. **HARD boundaries:**
-- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no `SPEC.md` change.
+- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no initiative ticket change.
 - The lanes CI's rules select, the journal's keys, the exit codes, `pixi.toml` and the pre-push hook do not change.
   The one workflow edit is Story 98.1's rule: `pyforge-station-tests.yml`'s steward job runs when the `docs-site/`
   scripts and `src/lib/` modules its new meta test reads change.
@@ -46,4 +46,3 @@ Minted 2026-10-15 from the station Dream's Realization log entry of the same dat
 
 ## Notes
 
-- Converted from v6 `## Epic 105` (ledger key `epic-105`: done).

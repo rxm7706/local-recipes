@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Decomposes **`spec-wagtail-corporate-brain`**
-(`planning-artifacts/specs/spec-wagtail-corporate-brain/SPEC.md`, ATLAS-CAP-58..ATLAS-CAP-60).
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, ATLAS-CAP-58..ATLAS-CAP-60).
 
 **Value delivered.** The shipped `LaSuiteClient`/`WikiSyncer` (Story 9.3) stops waiting
 on an improvised server: the minimal live Wagtail/La Suite instance is DEFINED against
@@ -28,7 +28,7 @@ citing the spec. `factory/lasuite.py` stays a read-only contract surface through
 
 ## Outcome
 
-Decomposes `spec-wagtail-corporate-brain` (`planning-artifacts/specs/spec-wagtail-corporate-brain/SPEC.md`, ATLAS-CAP-58..ATLAS-CAP-60).
+Decomposes `spec-wagtail-corporate-brain` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, ATLAS-CAP-58..ATLAS-CAP-60).
 
 ## References
 
@@ -36,4 +36,3 @@ Decomposes `spec-wagtail-corporate-brain` (`planning-artifacts/specs/spec-wagtai
 
 ## Notes
 
-- Converted from v6 `## Epic 15` (ledger key `epic-15`: done).

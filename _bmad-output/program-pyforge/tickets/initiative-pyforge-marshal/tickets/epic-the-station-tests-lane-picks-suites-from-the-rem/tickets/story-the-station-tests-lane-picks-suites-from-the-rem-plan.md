@@ -80,7 +80,7 @@ Ledger status at mint: `backlog`.
   (`origin/main...` then a quote), and a literal `origin/<b>` handed to `git diff|log|merge-base|rev-list|rev-parse|show`
   and `origin/$1` are caught; still exactly the five pre-fix lines on `origin/main`'s workflows.
 
-## Criteria from v6 epics.md (Story 63.1)
+## Criteria (Story 63.1)
 
 As the fleet whose pull requests the station-tests lane gates,
 I want the lane's `changes` job to diff from `refs/remotes/origin/${GITHUB_BASE_REF}`,
@@ -95,6 +95,6 @@ So that a pushed tag named `origin/main` can never empty the selection into a PR
 **And** `pyforge-station-tests.yml`'s pull_request `BASE` is `refs/remotes/origin/${GITHUB_BASE_REF}`; the test fails on the
 pre-fix tree and passes after; `pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-10`. Restored: `CORE-CAP-10` from `archive-v6/epics.md` line 7420 (Story 63.1's `**FR/AD:**` line: `spec-pyforge-core CAP-10`).
+The entry covers `CORE-CAP-10`.

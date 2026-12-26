@@ -22,7 +22,7 @@ evidence:
 
 ## Epic summary
 
-**Epic.** Epic 50, *Every requirement arrow resolves to a defined capability* (`epics.md` § Epic 50), one story.
+**Epic.** Epic 50, *Every requirement arrow resolves to a defined capability* (`tickets.toml` § Epic 50), one story.
 The operator ruled on 2026-10-26 that a PRD requirement cites one or more defined capabilities and nothing else
 (`spec-one-chain-per-station` CHNSTN-CAP-5 as amended; CHAIN-STANDARD § 12). Story 50.1 is Doctor's half: the gate.
 

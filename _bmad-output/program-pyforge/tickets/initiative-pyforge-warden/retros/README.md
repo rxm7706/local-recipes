@@ -1,16 +1,10 @@
-# pyforge-warden — retrospectives (tracked, promoted 2026-08-08)
+# pyforge-warden — retrospectives
 
-All 8 retro files, promoted here from gitignored `implementation-artifacts/`
-where they'd sat untracked since the epics landed. Mirrors Atlas's
-`planning-artifacts/retros/` convention.
+Tracked, because the Tier-3 folder is gitignored and dies with its worktree. What a retrospective is and who writes it:
+[`_bmad-output/EXEMPLAR-STANDARD.md`](../../../../EXEMPLAR-STANDARD.md) § *The initiative folder in detail*.
 
-**Canonical set (6, one per epic):** `epic-1-retro-2026-07-25.md` through
-`epic-6-retro-2026-07-25.md` — one per shipped epic, all 6 epics / 31 stories.
+| Files | What they cover |
+|---|---|
+| `retro-pyforge-warden-<date>.md`, `retro-warden-<date>-*.md` | the station's work in the window that ends on that date |
 
-**Source material (2, combined, superseded by the individual splits above):**
-`epic-1-and-2-retro-2026-07-17.md` (the original combined Epic 1+2 retro,
-run 2026-07-17, before the per-epic convention existed) and
-`epic-5-and-6-retro-2026-07-25.md` (the combined closeout retro for the
-final two epics — its content was then split into the individual
-`epic-5-retro-2026-07-25.md` / `epic-6-retro-2026-07-25.md` files). Kept for
-provenance; the individual per-epic files are the ones to read first.
+A retrospective of one epic sits beside its epic file, `../tickets/epic-<slug>/epic-<slug>-retrospective.md`.

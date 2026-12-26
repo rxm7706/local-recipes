@@ -10,7 +10,7 @@ context: []
 warnings: ['oversized']
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript 5ebb7fa7-4c1e-4abe-a838-51e00b960567.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript 5ebb7fa7-4c1e-4abe-a838-51e00b960567.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -109,19 +109,22 @@ _EGRESS_ACTIVE: ContextVar[bool] = ContextVar("_EGRESS_ACTIVE", default=False)
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `b8131a1df6` (2026-08-07, "docs: promote marshal Story 6.9 + steward Epic 4 story specs to tracked planning-artifacts"); also `5cf23f9d33` (2026-08-07, "marshal: sync sprint-status ledger — Story 6.9 done, Epic 6 fully closed (9/9)"); also `8bd05ca2e2` (2026-08-07, "marshal: fix Story 6.9 review finding (relative-path cwd-dependent resolvability)"). Ledger row `6-9-fix-pr-actuator: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-portability-proven/tickets/story-tool-surface-rendering-and-preflight-probe-added-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-a-ceiling-can-be-declared-machine-readably-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-the-declared-ceiling-is-one-command-away-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-asking-am-i-under-budget-never-lies-plan.md`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. Ledger row `6-9-fix-pr-actuator: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
+**Files changed:**
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-portability-proven/tickets/story-tool-surface-rendering-and-preflight-probe-added-plan.md`,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-a-ceiling-can-be-declared-machine-readably-plan.md`,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-the-declared-ceiling-is-one-command-away-plan.md`,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-asking-am-i-under-budget-never-lies-plan.md`
+**Residual risks:** none recorded — no run record survived to carry them. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `draft` → `done` (ledger row `6-9-fix-pr-actuator: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.9)
+## Criteria (Story 6.9)
 
 As a **platform engineer running the gate at fleet scale**,
 I want findings to open remediation PRs automatically when I opt in,
@@ -133,6 +136,6 @@ So that the gate drives fixes, not just red builds (FR40 — D12).
 
 **Given** `--fix-prs-dry-run`, **When** the actuator runs, **Then** it shares the real code path up to the egress seam, writes its intent into the same `actuation` report section (stdout stays ONE pure document, NFR-I3), and **opens no sockets** (the carve-out does not apply to dry-run). **And** a failed PR-open is recorded in the `actuation` section + stderr — **never an FR20 rung**; verdict, status, and exit code unchanged. **And** duplicate protection: an existing open PR for the same finding ID is detected and skipped, never re-opened.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-40` (FR-40). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-40` (FR-40).

@@ -10,13 +10,12 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/tier3_sources.py
   - src/shared/packages/pyforge-atlas/pyproject.toml
   - src/shared/packages/pyforge-atlas/pixi.toml
   - tests/packaging/test_dependency_completeness.py
-  - .claude/memory/feedback/a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc.md
+  - .agents/memory/feedback/a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc.md
 deferred: []
 ---
 
@@ -127,7 +126,7 @@ unrecorded; AC5 not met. 1 must-fix, 2 should-fix, 4 nits.
   conda names map to one PyPI name, and the CONDA_ONLY ratchet compares conda names against a PyPI-keyed set (latent,
   harmless with one entry; not changed); the ratchet test does not check the mapped PyPI name (the parity tests do).
 
-## Criteria from v6 epics.md (Story 34.13)
+## Criteria (Story 34.13)
 
 As the operator installing pyforge-atlas outside the conda-forge env,
 I want the package to declare the brotli module its nixpkgs Tier-3 store imports,
@@ -136,13 +135,12 @@ So that a pip install decodes `packages.json.br` instead of marking the store st
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-64 (FR-72) • AUD-ATLAS-010 (an undeclared import is a runtime dependency) • Dream 2026-10-25 (the nixpkgs store decodes brotli by luck) • operator ruling 2026-10-25 • closes `DW-atlas-34-5-1`
 **Flag:** none (a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/pyproject.toml` (`brotli>=1.2`), `src/shared/packages/pyforge-atlas/pixi.toml` (`brotli-python = ">=1.2"`), `pixi.lock` (the pyforge-atlas source entries' run-dependencies), `tests/packaging/test_dependency_completeness.py` (the PyPI-to-conda name map), `docs/reference/library-llms-full.md` (the catalog bullet)
-**Spec:** `planning-artifacts/specs/spec-34-13-atlas-declares-the-brotli-its-nixpkgs-store-decodes.md`
 **Given** `datasets/tier3_sources.py` imports `brotli` through a guarded `importlib.import_module`, and the env has it only through conda-forge `urllib3`'s `brotli-python` dependency
 **When** the story lands
 **Then** both manifests declare it at `>=1.2`, `pixi.lock` records that string for every pyforge-atlas source entry, and a fresh pixi installs the env `--locked`
 **And** `pyforge-deps-test` passes with the name map, `llms-full-check` passes, and `pixi run -e pyforge-atlas pyforge-atlas-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2625: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

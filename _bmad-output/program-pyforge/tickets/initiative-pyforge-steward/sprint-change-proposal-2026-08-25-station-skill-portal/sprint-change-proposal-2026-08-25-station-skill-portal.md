@@ -22,7 +22,7 @@ Canopy Epics 18–32 and peer STEWRD-CAP-18 hooks are landed. Steward 29 proved 
 
 | Artifact | Change |
 |---|---|
-| Steward `epics.md` | **Epic 33** (S-33.1 skill+persona, S-33.2 provision-list portal). Not added to Canopy 18–30 list. |
+| Steward `tickets.toml` | **Epic 33** (S-33.1 skill+persona, S-33.2 provision-list portal). Not added to Canopy 18–30 list. |
 | Peer stations | Own epics (atlas 19, warden 10, doctor 18, herald 17, marshal 27, mason 11, scribe 5) |
 | Canopy SPEC / spine | Unchanged. No second architecture. |
 | CRC / Liquibase | Ops: CRC Stopped this session; `:17`/`:18` not applied |

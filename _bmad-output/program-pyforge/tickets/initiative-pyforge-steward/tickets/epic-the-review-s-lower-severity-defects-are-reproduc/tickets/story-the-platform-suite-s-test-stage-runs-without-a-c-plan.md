@@ -14,10 +14,9 @@ surface:
   - 'scripts/platform-ci-local.sh'
   - 'tests/scripts/test_platform_ci_local_host.py'
   - 'src/platform/tests/test_redis_cache_eviction_broker_survival.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -121,7 +120,7 @@ Ledger key: `133-3-the-platform-suite-s-test-stage-runs-without-a-container-engi
 - 2026-11-25: the story is implemented and in review. Left to the session lead under the rulings above: the AC3 run, the `pixi.toml` task description and its generated page, and closing `DW-steward-review-2026-11-24-3`.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 133.3)
+## Criteria (Story 133.3)
 
 As a developer who runs the platform suite on a laptop with no container engine,
 I want `platform-ci-local -- --test` to ask only for what the test stage uses and to build its database in UTF-8,
@@ -130,7 +129,6 @@ So that the stage runs under any locale and fails only on a test.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the test stage runs on the laptop it is documented for, whatever the locale)
 **Surface:** `scripts/platform-ci-local.sh`, `tests/scripts/test_platform_ci_local_host.py`, `src/platform/tests/test_redis_cache_eviction_broker_survival.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-133-3-the-platform-suite-s-test-stage-runs-without-a-container-engine-on-a-utf-8-database.md`
 **Given** `DW-steward-review-2026-11-24-3` reports that the script exits 2 when its container engine is not on `PATH` even for `--test`, that `initdb` runs with no encoding so a `C` locale gives an `SQL_ASCII` cluster and two policy tests error, and that one Redis eviction test failed with a `maxmemory` error not traced to a cause
 **When** each is first reproduced on the unchanged tree, and then the engine is checked only for the stages that call it, `initdb` is given UTF-8 and a fixed locale, and the Redis test is traced on a clean main
 **Then** `--test` with no engine on `PATH` and `LC_ALL=C` passes its prerequisite check and builds a UTF-8 cluster, a stage that uses the engine still exits 2 naming it, and the Redis test passes or its cause is fixed where it lies in this surface

@@ -127,7 +127,7 @@ Review: 9 patches applied (6 medium, 3 low; follow-up score 21); 8 rejected (19.
 Verification: 68 passed under platform-ci-test with local PostgreSQL 17 + Redis 7 (`DATABASE_URL=postgres://postgres:platform@127.0.0.1:5432/platform`).
 Residual: shells do not call `PortalClient.emit` yet (no service face until Epic 21); rebase onto origin/main (Warden 9-3) before merge.
 
-## Criteria from v6 epics.md (Story 19.2)
+## Criteria (Story 19.2)
 
 As a platform operator,
 I want every station reachable at `/stations/<name>/` in one session,
@@ -140,8 +140,8 @@ So that I do not re-authenticate to change tools.
 **And** portal Django models are projections, not a second write path
 **And** the switcher does not tile a `work_class` 01 or 02 registration as a first-class station
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-3` and `UNIFY-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 1699, the archived Story 19.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-3, CAP-6 / canopy:FR-9, canopy:FR-10 • canopy:AD-2, canopy:AD-18
+The entry covers `UNIFY-CAP-3` and `UNIFY-CAP-6`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-9` (FR-9) and `STEWRD-REQ-10` (FR-10), which its entry covers. The entry's `covers` carries it since the conversion.

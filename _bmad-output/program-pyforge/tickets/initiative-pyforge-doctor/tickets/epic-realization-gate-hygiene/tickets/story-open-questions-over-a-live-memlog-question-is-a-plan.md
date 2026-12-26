@@ -52,7 +52,7 @@ contradiction without proposing text — reconciliation belongs to the
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Live Charter case | `SPEC.md:16` declares `open_questions: []`; `.memlog.md:9` carries an unclosed `(open)` question from 2026-07-31 | Fires, citing both line numbers | n/a |
+| Live Charter case | `the initiative ticket:16` declares `open_questions: []`; `.memlog.md:9` carries an unclosed `(open)` question from 2026-07-31 | Fires, citing both line numbers | n/a |
 | Closed question | Memlog question is followed by a `(decision)` entry that closes it | No finding | n/a |
 | No memlog | Spec has no companion `.memlog.md` | `ok`, not an error | n/a |
 | Question and `open_questions` agree | `open_questions` frontmatter lists the same open question the memlog shows | No finding | n/a |
@@ -112,7 +112,7 @@ Status: done
 
 **Residual risks:** Agreement is count-based (memlog has unclosed question ∧ `open_questions` count is 0); a Spec listing a different question than the memlog's last unclosed entry does not fire — intentional per spec focus on hidden questions.
 
-## Criteria from v6 epics.md (Story 21.13)
+## Criteria (Story 21.13)
 
 **Type:** feature • **Effort:** S • **Deps:** S-21.12 • **FR/AD:** spec-status-body-consistency CAP-2 • batch § 2.4 D1 • guild-B1/E-5
 **Surface:** the same new source module, `tests/unit/`

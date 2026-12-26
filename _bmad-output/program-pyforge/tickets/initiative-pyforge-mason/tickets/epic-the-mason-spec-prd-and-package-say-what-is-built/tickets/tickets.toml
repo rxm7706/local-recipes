@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-CAP-8", "MASON-CAP-37", "MASON-REQ-59", "MASON-CAP-9", "MASON-C
 after = ["38.1", "38.2", "38.3", "39.1"]
 hitl = false
 risk = "low"
-v6_key = "37-1-the-mason-spec-defines-each-capability-once-and-marks-it-as-it-stands"
+ledger_key = "37-1-the-mason-spec-defines-each-capability-once-and-marks-it-as-it-stands"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-27", "MASON-REQ-63", "MASON-REQ-64"]
 after = ["37.1", "37.3"]
 hitl = false
 risk = "low"
-v6_key = "37-2-the-mason-brief-prd-and-spine-are-reviewed-against-the-spec-they-derive-from"
+ledger_key = "37-2-the-mason-brief-prd-and-spine-are-reviewed-against-the-spec-they-derive-from"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-CAP-2", "MASON-CAP-5", "MASON-CAP-6"]
 after = ["38.1"]
 hitl = false
 risk = "low"
-v6_key = "37-3-mason-s-package-states-what-it-does-update-s-help-the-python-floor-and-the-readme"
+ledger_key = "37-3-mason-s-package-states-what-it-does-update-s-help-the-python-floor-and-the-readme"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = ["37.1", "37.2", "37.3", "38.1", "38.2", "38.3", "39.1"]
 hitl = false
 risk = "low"
-v6_key = "37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger"
+ledger_key = "37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger"

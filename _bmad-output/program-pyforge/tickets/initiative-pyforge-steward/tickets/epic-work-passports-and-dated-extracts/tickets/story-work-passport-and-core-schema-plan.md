@@ -53,7 +53,6 @@ baseline_revision: 'b338a1c7b968255480f18d70cd5e45e6f9b1f681'
 Parent Spec capability: `spec-work-passports-dated-extracts CAP-2`.
 Surface: the existing Postgres join store..
 Ledger key: `61-2-work-passport-and-core-schema`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-2-work-passport-and-core-schema.md`.
 
 ## Code Map
 
@@ -299,7 +298,7 @@ so the work is treated as converged.
 - The `maintenance` PR label (deferred above) — mechanical, owed at PR-open time.
 - No ledger/PR mechanics were run: `sprint-status-ledger.yaml` still reads `backlog` for
   `61-2-work-passport-and-core-schema` (ledger promotion via `sprint-ledger-sync` and any
-  PR/label mechanics are a separate step, per AGENTS.md, from this single-story `bmad-build-auto`
+  PR/label mechanics are a separate step, per AGENTS.md, from this single-story `bmad-agent-dev`
   dispatch); no `pr-preflight`/shared-surface station suite was run since this branch touches
   only `pyforge-steward`'s own tree and no `pixi.toml`/`pyforge-core` shared surface.
 - No wiring exists yet from an actual uploaded vendor extract file's individual rows into
@@ -317,7 +316,7 @@ admin and a flag-gated `passport_sync` — STEWRD-CAP-140's identity rule realiz
 story's declared surface (no `vendor_id`; not the existing Postgres join store; 61.1's corridor not
 landed). This story builds on that model; it does not mint a second one.
 
-## Criteria from v6 epics.md (Story 61.2)
+## Criteria (Story 61.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-61.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-140
 **Surface:** the existing Postgres join store.

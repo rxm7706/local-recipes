@@ -12,7 +12,6 @@ scope: 'Epics 25, 26 and 27 of the single cutover-readiness PR (branch cutover-r
 evidence:
   - 'range e48d98cdeb^..HEAD on cutover-readiness-2026-11-10 (HEAD bf0b000be4 at the time of reading): 50 commits, 0 merges (merge_count 0, merges_measured 0); scripts/git_evidence.py output kept in the build scratch folder'
   - 'story commits: e48d98cdeb (the mint), 6a48762004 (25.1, 25.3, 25.4, 26.1, 26.3, 27.1; waves BUILD-1 and BUILD-2), fd92346310 (26.2, BUILD-3); bf0b000be4 (steward 124.3, the package pixi.toml floor); Story 25.2 is uncommitted at the time of writing (the wave gate commits it)'
-  - 'sprint_status.py detect-epic --epic 25, 26 and 27 on implementation-artifacts/sprint-status.yaml (2026-11-12)'
   - 'pixi run --frozen -e pyforge-warden pyforge-warden-test (2251 + 264 passed) and pyforge-warden-live-test (148 passed), 2026-11-12'
 ---
 
@@ -31,14 +30,9 @@ evidence:
   BUILD-2), 26.2 (`fd92346310`, BUILD-3). Each build commit records an independent review and a wave gate. Story 25.2 is
   the story writing this document (BUILD-14). The cross-station dependencies landed first: steward 121.7 (`d2951f07fd`,
   the capability ledger's warden rows) and steward 124.3 (`bf0b000be4`, the package `pixi.toml` floor).
-- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
-  `implementation-artifacts/sprint-status.yaml`, 2026-11-12): Epic 25: 25-1, 25-2, 25-3, 25-4; Epic 26: 26-1, 26-2,
-  26-3; Epic 27: 27-1. The tracked ledger reads the same (five `backlog`, three `blocked`; 76 of 84 stories done). The
-  change's ledger close promotes every key, after this retro.
-- **Evidence inventory.** Available: `planning-artifacts/epics.md` § Epic 25 to § Epic 27, the eight story specs
-  (`planning-artifacts/specs/spec-25-*` to `spec-27-*`), the build commits, the gate records two story specs carry
-  (25.4 and 26.3 § *Gate findings*), the Spec memlog, both suite halves and the three contract tests run today.
-  Missing: the build agents' session logs (not kept in the tree), so process lessons come from the gate records and
+- The tracked ledger reads the same (five `backlog`, three `blocked`; 76 of 84 stories done). The change's ledger
+  close promotes every key, after this retro.
+- Missing: the build agents' session logs (not kept in the tree), so process lessons come from the gate records and
   the commits, nothing else.
 
 ## Findings
@@ -66,7 +60,7 @@ next one.
    *Instance:* fixed now in Story 25.2 (healed tissue in a file it owns; recorded in the PRD's Story 25.2 section).
    *Next:* the audit grep for a removed claim (here "volatile-field") runs over every chain artifact, not only the one
    the finding was read in.
-3. **WARDEN-CAP-28 reads shipped once its three stories are built.** Source: `SPEC.md` WARDEN-CAP-28 heading (now
+3. **WARDEN-CAP-28 reads shipped once its three stories are built.** Source: the initiative ticket WARDEN-CAP-28 heading (now
    `(shipped 2026-11-11)`), the Story 25.2 capability entry and two self-validate events in `.memlog.md`, and
    `tests/meta/test_public_contract.py`, `tests/meta/test_contract_surface.py`, `tests/meta/test_capability_proof_map.py`
    (119 passed, 2026-11-12). *Instance:* accept. *Next:* nothing.
@@ -143,11 +137,11 @@ The change moved no runtime behaviour (documentation, manifests and tests only; 
 
 ## Previous-retro follow-through
 
-The previous retro is `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retros/retro-pyforge-warden-2026-09-20.md` (the fleet lint and type gate). It records two
-carry-forward lessons and no tracked action items; `implementation-artifacts/sprint-status.yaml` carries no
-`action_items` key at all, so nothing is addressable by id. Its one open note, the `call-arg` mypy baseline to fix
-"when that module is next touched", still stands (`pyproject.toml:120`, `disable_error_code = ["call-arg"]`); no
-module it covers was touched by Epics 25 to 27, so no evidence it landed and no status to propose.
+The previous retro is
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retros/retro-pyforge-warden-2026-09-20.md` (the fleet
+lint and type gate). Its one open note, the `call-arg` mypy baseline to fix "when that module is next touched", still
+stands (`pyproject.toml:120`, `disable_error_code = ["call-arg"]`); no module it covers was touched by Epics 25 to 27,
+so no evidence it landed and no status to propose.
 
 ## Action items
 

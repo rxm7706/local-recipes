@@ -43,4 +43,3 @@ Retroactive decomposition.
 
 ## Notes
 
-- Converted from v6 `## Epic 39` (ledger key `epic-39`: done).

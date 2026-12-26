@@ -92,10 +92,6 @@ who only edited the executive summary in Design has no reason to force a redunda
 no-op unchanged-check against the other two. Narrower, composable scope; a future `--target
 marp-all` convenience wrapper is a trivial addition if it turns out to matter.
 
-**Judgment call: `--target` (not a separate `pull-marp` subcommand).** Keeps `herald deck pull
-<slug>` the single verb `bridge-protocol.md` names for all of HERALD-CAP-2's read/etag/decode variants,
-consistent with the epics AC framing ("pulls, and syncs Claude Design decks" as one bridge, not four
-separate commands per artifact kind).
 
 ## Verification
 
@@ -140,6 +136,6 @@ separate commands per artifact kind).
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.3)
+## Criteria (Story 2.3)
 
 **Status:** done  ·  **Ledger key:** `2-3-marp-source-pull`

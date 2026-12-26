@@ -81,7 +81,7 @@ status moves.
   never lists `marshal`. A tracked entry is never changed or removed, a hidden hand edit is refused, never discarded,
   and the home's `git status --porcelain` stays empty (AD-12, AD-36 and AD-43 as amended).
 - No new exit code: the refusal is `MRS-DISP-003`'s, and the skip is `MRS-DISP-068`'s.
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -117,4 +117,3 @@ Minted 2026-11-30 from the station Dream's entry of the same date, on Phase 3 of
 
 ## Notes
 
-- Converted from v6 `## Epic 136` (ledger key `epic-136`: in-progress).

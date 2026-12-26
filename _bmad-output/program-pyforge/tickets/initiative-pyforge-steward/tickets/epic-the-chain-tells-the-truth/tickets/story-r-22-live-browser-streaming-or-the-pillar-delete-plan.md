@@ -15,7 +15,6 @@ context:
   - src/shared/packages/django-pyforge/src/django_pyforge/events/
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/
   - src/shared/packages/pyforge-steward/pyproject.toml
-  - docs/dreams/archive/pyforge-unifying-strategy-2026-08-23-topology.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
 warnings: []
 deferred: []
@@ -143,7 +142,7 @@ Status: done
 
 **Residual risks:** Relay tails from `$` only (no backlog on connect). Empty/missing broker URL accepts then sends nothing. HTMX query-string token exposure remains a documented trade-off.
 
-## Criteria from v6 epics.md (Story 48.6)
+## Criteria (Story 48.6)
 
 **Type:** decision+feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-6` • red-team T-8 • spec-pyforge-unifying-strategy UNIFY-CAP-8
 **Surface:** `django_pyforge/events/`, a Channels consumer, or the Dream's pillar text

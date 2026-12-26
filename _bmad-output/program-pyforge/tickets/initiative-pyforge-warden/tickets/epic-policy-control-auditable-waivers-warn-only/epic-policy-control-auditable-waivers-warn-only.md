@@ -40,5 +40,4 @@ Make E1's `Policy` interface configurable + waivable, and add the adoption on-ra
 
 ## Notes
 
-- Converted from v6 `## Epic 3` (ledger key `epic-3`: done).
 - Retrospective: epic-policy-control-auditable-waivers-warn-only-retrospective.md

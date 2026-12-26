@@ -24,13 +24,12 @@ surface:
   - src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_extras_cocoindex_flow.py
   - src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-stale-guard-fires-on-every-store-and-refresh/tickets/story-the-stale-guard-fires-on-every-store-and-refresh-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
   - docs/dreams/pyforge-scribe.md
 warnings: []
@@ -68,7 +67,7 @@ Ledger key: `35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-t
 - Never issue DDL from the PostgreSQL store.
 - Never add a relation, a column, a changeset or a runtime DDL statement for `compiled_at`, on any store.
 - Never add a GraphStore Protocol method, a flag, or an exit code that `contract.md` does not list.
-- Never hand-edit `SPEC.md`; never fix a defect the tree did not reproduce.
+- Never hand-edit the initiative ticket; never fix a defect the tree did not reproduce.
 
 ## Acceptance Criteria
 
@@ -178,7 +177,7 @@ One line per defect: the command run on the unchanged tree, its exit code, and `
 - 2026-11-25: defect 3: also closed on the `open_graph_store` path - `graph_store_plugins.py` cut the environment's DSN at its `?` before the PostgreSQL plugin read it, so `SCRIBE_GRAPH_DSN=...?sslmode=require` still connected without `sslmode` from the CLI; `test_graph_store_pg.py::test_open_graph_store_passes_the_dsn_query_string_to_the_driver` (exit 1 before the fix, on `SCRIBE_GRAPH_DSN` and on `DATABASE_URL`) and the DSN now passes through whole; `tests/unit/conftest.py::require_pg_dsn` cut it the same way and hands the store the whole DSN too; `graph_store_plugins.py`, `conftest.py` and `tests/meta/test_live_tree_split.py` (its closed list of skip sites gains the plane stamp test) join the surface. `test_graph_store_plane.py::test_compile_stamp_round_trips_against_live_duckdb` runs the plane store's stamp against real DuckDB (it skips where `duckdb` is absent, as that file's other DuckDB tests do).
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 35.1)
+## Criteria (Story 35.1)
 
 As a developer or agent who runs `scribe recall --semantic` against the shared store,
 I want the stale guard to fire on every shipped store, a refresh that sees every graphify target, a DSN that keeps its query string, and a lock or plugin error told in one line,
@@ -187,13 +186,12 @@ So that a source committed after the compile is never served from the store that
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-33, SCRIBE-CAP-9, SCRIBE-CAP-3 and SCRIBE-CAP-4 (realized, no text change); SCRIBE-CAP-26 as amended 2026-11-25 (every shipped store keeps the compile time in its existing schema; operator ruling of that date); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the guard SCRIBE-CAP-26 states fires on every store, refresh recomputes when any ingested target changed, the DSN reaches the driver whole, and an error exits by the contract)
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_pg.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plane.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plugins.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_recall.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_recall_semantic.py`, `src/shared/packages/pyforge-scribe/tests/unit/conftest.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_pg.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_extras_cocoindex_flow.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md`
-**Spec:** `planning-artifacts/specs/spec-35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract.md`
 **Given** `compile_graph` stamps `compiled_at` only on a store that has the attribute and `PostgresGraphStore` and `PlaneGraphStore` have none, `index refresh` fingerprints `DEFAULT_GRAPHIFY_TARGET` alone while the ingest walks `DEFAULT_GRAPHIFY_TARGETS`, `_normalize_dsn` cuts the DSN at its `?`, and `capture`, `recall`, `graph compile` and `index` catch neither a lock's `TimeoutError` (the capture lock, the flat-file store's commit lock) nor a `PluginError` from `open_graph_store`
 **When** each of the four defects is first reproduced by a failing test, then the PostgreSQL and the plane store keep the compile time as one reserved row of the node relation they already have, a refresh with no `--target` fingerprints every target of `DEFAULT_GRAPHIFY_TARGETS` that exists, the DSN keeps its query string, and the lock and plugin errors end as one line on stderr with exit 2, a code `contract.md` already lists
 **Then** a store reloaded after a compile still knows `compiled_at` and recall withholds a node whose source was committed after it, lexical and semantic, on the flat file, PostgreSQL and the plane, an edit under `src/platform/` or `scripts/` recomputes `graphify-ingest`, a DSN with `?sslmode=require` reaches `psycopg.connect` with it, and no lock or plugin error prints a traceback, on `capture` (`--type`/`--text` and `--promote`), `recall`, `graph compile`, `index build` and both modes of `index refresh`
 **And** the reserved row is never a graph node (no scan, citation lookup, similarity query, compile count or recall answer returns it) and no relation, column or changeset is added for it; a defect the tree does not reproduce is recorded in the story spec as not a defect, with the command run and what it showed, and no code moves for it; the PostgreSQL store issues no DDL; both halves of scribe's suite pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-26`. Restored on the evidence of `archive-v6/epics.md` line 1467, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-33, CAP-9, CAP-3 and CAP-4 (realized, no text change); CAP-26 as amended 2026-11-25 (every shipped store keeps the compile time in its existing schema; operator ruling of that date); no AD moves.
+The entry covers `SCRIBE-CAP-26`.

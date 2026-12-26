@@ -119,7 +119,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.6)
+## Criteria (Story 1.6)
 
 As the repo maintainer,
 I want `steward keys audit --drift` to scan this repo's tracked scripts/config for HTTP-credential-attachment code paths that are not host-scoped,
@@ -138,6 +138,6 @@ So that a future `JFROG_API_KEY`-class defect is caught by a command, not by an 
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-4` (FR-4). Restored on the evidence of `archive-v6/epics.md` line 97, the archived FR Coverage Map (ruling (dq)): FR-4: Epic 1 (Keys) - Story 1.6 - credential audit / drift detection
+The entry covers `STEWRD-REQ-4` (FR-4).

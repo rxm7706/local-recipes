@@ -42,4 +42,3 @@ Minted and fixed 2026-10-14 from the station Dream's Realization log entry of th
 
 ## Notes
 
-- Converted from v6 `## Epic 104` (ledger key `epic-104`: done).

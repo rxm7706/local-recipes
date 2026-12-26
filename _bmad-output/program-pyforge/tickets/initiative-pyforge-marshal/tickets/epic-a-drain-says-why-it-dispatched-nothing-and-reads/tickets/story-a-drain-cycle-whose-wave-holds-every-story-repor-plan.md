@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred: []
 declared_low_risk: true
 ---
@@ -114,7 +113,7 @@ Minted 2026-10-01 by operator ruling: fix the defect now.
   - `[low]` `[reject]` Blind Hunter: a production `assert held_wave is not None` in a never-crash fix — it matches the neighbouring `assert wave is not None` / `assert plan is not None` idiom and is unreachable (serial always dispatches its head; parallel either sets the wave or returns through `live_stories`); a guard would add a branch for a state that cannot occur.
   - `[false]` `[reject]` Blind Hunter: `cycle.deps_graph or {}` could hide the unmet-Deps cause — `plan_station_cycle` sets `deps_graph` in the same `replace()` that sets the wave, so in the empty-wave branch it is never `None`.
   - `[low]` `[patch]` Blind Hunter: stale text — the `unresolved` comment in `execute_fleet_cycle`, the `campaign_complete` docstring, and the playbook line saying "for unmet Deps" while a wave refusal also reads `held` — all three updated.
-  - `[low]` `[patch]` Blind Hunter: edits outside the epics.md Surface line with no memlog entry or reconcile — appended a reconcile entry naming every governed path to `spec-pyforge-marshal` and its co-governor `spec-pyforge-core`; `spec-surface-check` and `spec_surface_reconcile.py` exit 0. The epics.md Surface line stays as minted; the memlog entry and the Code Map record the actual files.
+  - `[low]` `[patch]` Blind Hunter: edits outside the tickets.toml Surface line with no memlog entry or reconcile — appended a reconcile entry naming every governed path to `spec-pyforge-marshal` and its co-governor `spec-pyforge-core`; `spec-surface-check` and `spec_surface_reconcile.py` exit 0. The tickets.toml Surface line stays as minted; the memlog entry and the Code Map record the actual files.
   - `[low]` `[patch]` Blind Hunter: `DW-marshal-65-1-3`, the defect's own row, stays open — set `status: resolved` with a `resolution:` line naming this story; `deferred-work-check` exits 0.
   - `[low]` `[patch]` Blind Hunter: shared helpers split across layers and `_held_reason`'s `head` parameter is misleading — renamed the parameter to `story`; the one-line wrapper stays because existing tests pin `drain_plan._held_reason`, and `wave_held_stories` stays in `cli/dispatch.py` because `StationCyclePlan` lives there (moving the dataclass is beyond this fix).
   - `[low]` `[patch]` Blind Hunter: the text-mode report for a held station is untested (`render_cycle_summary` drops `detail`) — added `test_dispatch_stories_on_a_held_wave_says_why_in_text_mode`; the reason is on the WARN finding the text report prints.
@@ -142,7 +141,6 @@ Status: done
 - `src/pyforge/marshal/cli/dispatch.py` -- `wave_held_stories`, both idle sites mapped, the empty-wave held result and WARN
 - `src/pyforge/marshal/cli/drain_plan.py` -- delegates to the shared helpers
 - `tests/unit/test_drain_plan.py`, `tests/unit/test_dispatch_fleet.py` -- tests per criterion, the mapping's totality, terminal and mixed-fleet behaviour, the refused-head dedupe, text-mode output
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/fleet-drain-playbook.md` -- `held` among the terminal statuses
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- `DW-marshal-65-1-3` resolved
 - `.memlog.md` of `spec-pyforge-marshal` and `spec-pyforge-core` -- surface reconcile entries naming every governed path
 
@@ -160,9 +158,9 @@ Status: done
 **Residual risks.**
 - **Judgement call for the operator:** `held` is terminal (the `BLOCKED` precedent). A campaign whose every remaining station is held ends as `complete`, lists the stations under `unresolved`, and spawns no supervisor; a Dep that lands later is picked up by re-running. The alternative, a non-terminal `held`, would poll an unbounded campaign for a Dep nothing in it can land. The intent is silent on this and `DW-marshal-65-1-3` called it a supervisor-semantics decision; flip it by removing `HELD` from `TERMINAL_STATION_STATUSES` (and its two tests).
 - `MRS-DRAIN-016` is reused rather than a new finding code, so a held head and a wave refusal share a code and differ in wording.
-- The epics.md Surface line for 81.1 was left as minted and is narrower than the files changed.
+- The tickets.toml Surface line for 81.1 was left as minted and is narrower than the files changed.
 
-## Criteria from v6 epics.md (Story 81.1)
+## Criteria (Story 81.1)
 
 As the operator launching `marshal factory dispatch --stories` or a drain,
 I want a cycle whose only eligible story is held out of the wave by unmet Deps to say so,

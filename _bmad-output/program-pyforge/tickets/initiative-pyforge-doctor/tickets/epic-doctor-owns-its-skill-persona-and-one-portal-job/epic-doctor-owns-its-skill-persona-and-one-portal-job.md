@@ -26,5 +26,4 @@ Does not copy Canopy 18–30.
 
 ## Notes
 
-- Converted from v6 `## Epic 18` (ledger key `epic-18`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 18.1 waits on Story 17.1, so this Epic waits on Epic 17 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.

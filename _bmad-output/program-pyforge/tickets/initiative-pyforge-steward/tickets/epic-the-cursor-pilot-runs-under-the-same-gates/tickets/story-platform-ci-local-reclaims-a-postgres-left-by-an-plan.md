@@ -14,10 +14,9 @@ surface:
   - 'scripts/platform-ci-local.sh'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cursor-pilot-runs-under-the-same-gates/tickets/story-platform-ci-local-reclaims-a-postgres-left-by-an-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -48,7 +47,7 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 **Never:**
 - Never kill by port alone.
 - Never touch a Postgres on port 5433 (scribe's shared cluster).
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -102,9 +101,9 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
   - **The live check.** No preflight holds a lock file on its scratch directory; its lanes carry `TMPDIR` under it, so a live process whose `TMPDIR` or working directory lies there is what "a live preflight names that directory" reads as.
   - **The stop.** `kill -INT` (Postgres's fast shutdown), up to 30 s, then `kill -KILL`; the port is read again and refused if anything still holds it.
   - AC3 `pyforge-steward-live-test` exit 1, on the two causes this PR closes later: the ledger keys not yet `done`, and the steward skill's moved citations.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 156.4)
+## Criteria (Story 156.4)
 
 As an agent whose last preflight was interrupted,
 I want the next run to reclaim the Postgres the old scratch left on the port,
@@ -113,7 +112,6 @@ So that a leftover never becomes a refused run that a session then skips.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (realized, no text change: Story 125.1's port refusal, which this widens); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/platform-ci-local.sh`, `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py`, `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch.md`
 **Given** `_is_our_postgres` (`scripts/platform-ci-local.sh:297`) reclaims only a Postgres whose `-D` is this run's `WORK`, and `_refuse_port_in_use` (`:288`) refuses a busy port, so a Postgres left under an older `pyforge-preflight-*` scratch dir blocks every later run
 **When** the predicate also recognises a Postgres whose `-D` lies under any `pyforge-preflight-*` scratch dir (the prefix at `preflight.py:62`) of this user, whose directory is no longer held by a live preflight
 **Then** a unit test with a planted leftover under an older scratch dir shows it reclaimed and the run started, and one whose `-D` lies elsewhere is still refused

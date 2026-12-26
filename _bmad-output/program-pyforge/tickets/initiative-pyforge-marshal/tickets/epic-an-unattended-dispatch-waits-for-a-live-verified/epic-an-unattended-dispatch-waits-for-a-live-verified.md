@@ -20,7 +20,7 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "an unattende
 - The gate reads marshal's own dispatch profiles; the `hook_live_verified` field is written only by the live-verification step (steward Story 156.5), and a repo overlay may clear it, never set it (AD-27).
 - No new exit code: the refusal is `MRS-DISP-003`'s.
 - The binary and authcheck walk and `--harness` precedence (MARSHL-CAP-165, MARSHL-CAP-246) are otherwise unchanged; an interactive session is not gated.
-- `flag-exempt: detector-or-gate`; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- `flag-exempt: detector-or-gate`; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -40,4 +40,3 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "an unattende
 
 ## Notes
 
-- Converted from v6 `## Epic 135` (ledger key `epic-135`: done).

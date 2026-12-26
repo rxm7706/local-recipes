@@ -1,10 +1,10 @@
 ---
 sources:
   - docs/dreams/pyforge-steward.md
-  - docs/dreams/knowledge-packs.md
-  - docs/dreams/django-kedro.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t3-publishing-channels.md
+  - docs/dreams/pyforge-knowledge-packs.md
+  - docs/dreams/pyforge-pipeline-workbench.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/test-design-pyforge-knowledge-packs-2026-12-25/test-design-pyforge-knowledge-packs.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/research/t3-publishing-channels.md
 verified: 2026-12-26
 ---
 
@@ -180,7 +180,7 @@ word ("merge pr 54", 2026-12-26).
 ## After each release
 
 Refine the product's epics, Stories and roadmap after every release (the operator's words above). Each later release
-is revisited before it is built (`docs/dreams/knowledge-packs.md`, ruling 30). The operator, 2026-12-25, of the running
+is revisited before it is built (`docs/dreams/pyforge-knowledge-packs.md`, ruling 30). The operator, 2026-12-25, of the running
 of the products: "a new session that coordinates between the shared way to plan a PyForge product and the two products, products builds and release communicate up to the main session - constantly refining the shared methodology ; ebabling consistency and resuse".
 
 The lead session's reading, not ruled: a lesson that binds more than one product comes to this page, and a lesson on
@@ -197,7 +197,7 @@ On 2026-12-25 they still waited on each other, and this is not solved:
 - Every planning change of both products lands on one `main`, and a gate is run again when `main` has moved.
 - Both edit the same files: `docs/reference/roadmap.md` (generated); `scripts/.spec-surface-baseline.json`;
   `scripts/.cap-citation-baseline.json`, which names a file and line in steward's ticket and memlog, so a line added above
-  one moves it; and steward's ticket, memlog and Dream. A unit kept in another station's ticket, as `knowledge-packs` is
+  one moves it; and steward's ticket, memlog and Dream. A unit kept in another station's ticket, as `pyforge-knowledge-packs` is
   in scribe's, shares less.
 - The estate's shared rules, such as the flag exemption a product's Stories carry, change for both at once.
 - Heavy test runs in one worktree may fail another's gate: on 2026-12-25 two lanes of a full gate failed and passed
@@ -250,7 +250,7 @@ Learned on the workbench product, each at the price of a failed review or gate.
 - After writing a set of tickets, run the detector suite, not only the ticket store's tools.
 - A decision's wording on a memlog is final once committed. Review it first.
 
-Learned on the knowledge-packs product's review.
+Learned on the pyforge-knowledge-packs product's review.
 
 - The trial that could sink the product is its own epic, listed first, and every other Story of the first release
   waits on it.
@@ -267,7 +267,7 @@ Learned on the knowledge-packs product's review.
 
 ## Release rules
 
-From research of 2026-12-25 (`research/t3-publishing-channels.md` in the knowledge-packs folder), not yet exercised by
+From research of 2026-12-25 (`research/t3-publishing-channels.md` in the pyforge-knowledge-packs folder), not yet exercised by
 either product.
 
 - One ordinary release workflow file for each product. PyPI's trusted publishing does not accept a reusable workflow.

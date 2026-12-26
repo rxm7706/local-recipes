@@ -2,10 +2,8 @@
 
 - **Pass:** Finalize / input-reconciliation
 - **Date:** 2026-07-17
-- **Spine:** `_bmad-output/planning-artifacts/architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md`
 - **Inputs checked:**
   1. `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` + `addendum.md`
-  2. `_bmad-output/projects/local-recipes/planning-artifacts/research/technical-agentic-sdlc-kedro-migration-execution-research-2026-07-16.md`
 
 ## Verdict
 
@@ -63,17 +61,12 @@ a verify command after its wave, or (b) wire `test-all` into every in-loop verif
 wave throughput. Neither violates the spine as written.
 *Suggested landing:* two clauses appended to AD-11's rule.
 
-**R-4. Wave-0 precondition set in AD-18 is incomplete: hooks approval and the live groundtruth re-check are missing.**
-PRD § 6.2 lists the loop preconditions as: **hooks approval**; `bmad-switch
-pyforge-atlas`; worktree symlink bootstrap (A3); heaviest-story budget review.
-AD-18 carries the last three and omits the first — and selective enumeration reads as complete.
-The research grounds it: the one-time human hooks-approval "is a hard precondition for any run."
-Separately, PRD § 9.6/§ 12 record that intake groundtruth was git-surface-only ("live
-`bmad-groundtruth`/`bmad-drift-check` could not run in this container — the live CLI re-check
-remains a Wave-0 precondition"); the spine's Decisions § only carries the live re-check for
-conditional Phase T, not the general Wave-0 groundtruth re-check.
-*Suggested landing:* both added to AD-18's rule (or a Wave-0 preconditions line in the deployment
-envelope).
+**R-4. AD-18 carries the last three and omits the first — and selective enumeration reads as complete. The research
+grounds it: the one-time human hooks-approval "is a hard precondition for any run." Separately, PRD § 9.6/§ 12 record
+that intake groundtruth was git-surface-only ("live `bmad-groundtruth`/`bmad-drift-check` could not run in this
+container — the live CLI re-check remains a Wave-0 precondition"); the spine's Decisions § only carries the live
+re-check for conditional Phase T, not the general Wave-0 groundtruth re-check. *Suggested landing:* both added to
+AD-18's rule (or a Wave-0 preconditions line in the deployment envelope).
 
 **R-5. The three-observation-planes posture dropped; spine names only the pipeline plane.**
 Research (Observation layer + Observability integration): three unjoined planes — bmad-loop TUI
@@ -149,7 +142,6 @@ this pass's inputs). Recorded for the epics pass to confirm rather than as a def
 - **Three-domain data architecture** (research): deployment envelope final bullet + the
   sampled-fixtures convention ("generated attended, once, from operator runtime data — gates never
   read `.claude/data/`") in Consistency Conventions.
-- **Worktree × symlink seam** and A3-as-smoke, `bmad-switch` supersession (PRD § 9.11): AD-18.
 - **Keystone budget pre-raises** (B1/B2/F1): AD-18.
 - **Counter-metrics SM-C1/SM-C3**: AD-4 (honest AC-7 scoping) / AD-19 (no new sources).
 - **Glossary contracts**: node/dataset/domain-pipeline/wave/verify-gate/bootstrap-profile/

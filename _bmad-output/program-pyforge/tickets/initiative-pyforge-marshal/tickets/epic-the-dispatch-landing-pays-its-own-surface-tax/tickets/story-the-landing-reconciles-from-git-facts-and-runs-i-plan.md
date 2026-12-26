@@ -108,7 +108,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-261` (b).
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (the reconcile step between verify and merge), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py` (`MRS-DISP-047`, `MRS-DISP-048`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` (intake), tests in `tests/unit/` with the 2026-09-20 fixture.
 Ledger key: `53-2-the-landing-reconciles-from-git-facts-and-runs-intake`.
-Minted 2026-09-20 from `epics.md`; dispatch after 53.1.
+Minted 2026-09-20 from `tickets.toml`; dispatch after 53.1.
 
 ## Verification
 
@@ -168,7 +168,7 @@ Minted 2026-09-20 from `epics.md`; dispatch after 53.1.
 
 **Residual risks:** the three deferred items above (B1/E3, B3, E4), plus the named follow-up risk (untested restore-failure branch in `_run_deferred_work_intake`). None are blocking per this story's Boundaries; all have a named location and severity in `deferred:` frontmatter or this section.
 
-## Criteria from v6 epics.md (Story 53.2)
+## Criteria (Story 53.2)
 
 As a fleet operator,
 I want `dispatch_land` to name the branch's changed governed paths on the owning Spec and every co-governor from `git diff`, stamp exactly those Specs, and finalize to run intake — journaling that it had to,

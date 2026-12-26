@@ -23,19 +23,19 @@ context:
 deferred:
   - id: platform-worker-runs-no-station-cli
     summary: "The platform image runs no station CLI: it has no repo checkout, its Containerfile copies pyforge core, steward, mason and herald source only, and no pixi environment holds both Celery and all seven CLIs. Wired start tools work on a laptop checkout and fail honestly in the image until a worker image carries Celery, the CLIs and a checkout, on a chart Deployment consuming the station queues. Read from the Containerfile, not from a running image: django_warden_fabric.tasks and atlas's runner import pyforge.warden and pyforge.atlas, which that file does not copy, so check both when the image is built."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-1-a-worker-runs-a-station-verb-from-one-closed-table.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-a-worker-runs-a-station-verb-from-one-closed-tab-plan.md:22
     severity: medium
   - id: revoke-leaves-a-running-verb
     summary: "revoke_subject signals the pool child, whose default SIGTERM ends it with no cleanup, so a revoked or worker-killed run leaves its verb's process group running. A timeout and the soft limit do stop the group. Read from the code, not run."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-1-a-worker-runs-a-station-verb-from-one-closed-table.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-a-worker-runs-a-station-verb-from-one-closed-tab-plan.md:22
     severity: medium
   - id: a-cli-runs-as-the-worker-user
     summary: "The environment scrub stops inheritance only. A CLI runs as the worker's user, so it can read /proc/<ppid>/environ, HOME and a .env in the checkout, and start_build runs third-party build scripts for any pyforge:station:mason assertion. The worker image should run CLIs as another user, or in a sandbox."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-1-a-worker-runs-a-station-verb-from-one-closed-table.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-a-worker-runs-a-station-verb-from-one-closed-tab-plan.md:22
     severity: medium
   - id: begin-attempt-races-the-claim
     summary: "begin_attempt's redelivered branch and heartbeat_held_run each read and rewrite RunState.result without a lock, and that blob holds the at-most-once marker. A write between their read and write could drop the marker. Unreachable today, because the visibility timeout exceeds any task; move the marker to its own column or lock those writes."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-1-a-worker-runs-a-station-verb-from-one-closed-table.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-a-worker-runs-a-station-verb-from-one-closed-tab-plan.md:22
     severity: low
 ---
 
@@ -104,7 +104,7 @@ Built by hand in `wire-start-tools-2026-11-06`, in one PR with Stories 119.1 to 
 
 **Live proof.** `STATION_CLI_LIVE_ROOT` named the primary checkout, through `platform-ci-local -- --test`: 1501 passed, 14 skipped, exit 0, and all nine tests in `test_station_cli_live.py` ran. Doctor, scribe, three steward duties and warden returned real reports. `mason recipe build` built `runs` to a `.conda` artifact, with `data.returncode` 0. Herald's own refusal came back, because the tree holds no notice. `start_loop` was refused with the shipped flag, and no real dispatch ran.
 
-## Criteria from v6 epics.md (Story 119.1)
+## Criteria (Story 119.1)
 
 As an autonomous agent,
 I want a start tool to run one fixed station CLI verb through one closed table,
@@ -113,13 +113,12 @@ So that a caller can ask for a station's work without being able to name a verb 
 **Type:** feature • **Effort:** M • **Deps:** 21.6 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-20 / canopy:FR-51 • canopy:AD-24
 **Flag:** `pyforge.steward.start_tool_cli` (default ON in dev, staging and production: a kill switch; OFF ends the run `FAILED` with nothing started)
 **Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py`, `supervisor.py`, `tasks.py`, `src/platform/config/settings/base.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/platform/tests/`
-**Spec:** `planning-artifacts/specs/spec-119-1-a-worker-runs-a-station-verb-from-one-closed-table.md`
 **Given** seven runners that fail honestly and a worker that has no way to reach a station CLI safely
 **When** a row in the closed table names the verb, target validator, result exit codes, pixi environment and timeout
 **Then** the worker runs that verb with no shell, from `STATION_CLI_ROOT`, under an allowlisted environment, and records exit code and output in the run
 **And** an unset root, a missing executable, the kill switch off, a refused target, an exit code outside the row's list and a timeout each end the run `FAILED` with a message that says what happened; a test pins the table and refuses any token the session hook denies
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-20`. Restored on the evidence of `archive-v6/epics.md` line 9219, the archived Story 119.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-20 / canopy:FR-51 • canopy:AD-24
+The entry covers `UNIFY-CAP-20`.

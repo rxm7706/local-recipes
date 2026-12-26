@@ -55,7 +55,7 @@ declared_low_risk: false
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 44.4)
+## Criteria (Story 44.4)
 
 As an operator using the browser portal,
 I want to see `marshal watch`'s report for a project or run I select, without a terminal,
@@ -69,6 +69,6 @@ alongside `chrome_home`) and `urls.py` (new route).
 **Then** the new view renders Story 44.1's report for that selection, with no terminal required
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-158`. Restored: `MARSHL-CAP-158` from `archive-v6/epics.md` line 6103 (Story 44.4's `**FR/AD:**` line: `spec-marshal-run-watch CAP-5`).
+The entry covers `MARSHL-CAP-158`.

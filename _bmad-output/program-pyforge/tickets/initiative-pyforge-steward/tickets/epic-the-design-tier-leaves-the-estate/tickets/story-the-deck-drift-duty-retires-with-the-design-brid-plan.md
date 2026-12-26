@@ -16,15 +16,15 @@ surface:
   - src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py
   - src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py
   - src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md
   - docs/how-to/read-steward-registers.md
   - docs/reference/station-cheat-sheet.md
   - .claude/skills/pyforge-steward/**
   - .claude/skills/.export-manifest.json
   - .claude/skills/export-skill-result-latest.json
   - AGENTS.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-152-1-the-deck-drift-duty-retires-with-the-design-bridge.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-design-tier-leaves-the-estate/tickets/story-the-deck-drift-duty-retires-with-the-design-brid-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -40,7 +40,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** steward's `deck-drift` duty (Story 59.4, `spec-pyforge-steward` STEWRD-CAP-135) fingerprints the files herald pulls from Claude Design, reading each etag from `.herald/bridge-state.json`. Standalone Claude Design closes on 2026-12-14 and herald's Epic 67 retires the pull, so no pull writes that file again and the duty watches nothing. It still counts as one of steward's 31 duties, `estate reconcile` still runs it as a warn-only step (`steward-deck-drift`, `estate_reconcile.py` `WARN_CHECKS`), and the contract, the oracle map, the how-to page, the generated cheat sheet, the steward skill and AGENTS.md's steward block all describe it.
+It still counts as one of steward's 31 duties, `estate reconcile` still runs it as a warn-only step (`steward-deck-drift`, `estate_reconcile.py` `WARN_CHECKS`), and the contract, the oracle map, the how-to page, the generated cheat sheet, the steward skill and AGENTS.md's steward block all describe it.
 
 **Approach:** remove the duty and everything that reads or counts it, and nothing else:
 
@@ -63,7 +63,7 @@ Ledger key: `152-1-the-deck-drift-duty-retires-with-the-design-bridge`. Type / E
 
 **Always:** remove the duty and its readers in one change, so no test or page names a duty that no longer exists; keep `estate reconcile`'s other steps and exit rule as they are; regenerate the cheat sheet and the skill through their own generators.
 
-**Never:** touch a vocabulary clause of STEWRD-CAP-135, the deck's teaching-only wording or `DW-VOCAB-2026-09-14-3`; edit herald's code (herald's Epic 67 retires the bridge and `.herald/bridge-state.json`'s writers); run `pixi add` or `pixi update`; hand-edit `SPEC.md`, the cheat sheet or the skill export; delete a historic story spec (`spec-59-4-...`, `spec-100-3-...` and `spec-75-1-...` name the duty as it was) or an older skill version directory.
+**Never:** touch a vocabulary clause of STEWRD-CAP-135, the deck's teaching-only wording or `DW-VOCAB-2026-09-14-3`; edit herald's code (herald's Epic 67 retires the bridge and `.herald/bridge-state.json`'s writers); run `pixi add` or `pixi update`; hand-edit the initiative ticket, the cheat sheet or the skill export; delete a historic story spec (`spec-59-4-...`, `spec-100-3-...` and `spec-75-1-...` name the duty as it was) or an older skill version directory.
 
 </intent-contract>
 
@@ -108,7 +108,7 @@ Ledger key: `152-1-the-deck-drift-duty-retires-with-the-design-bridge`. Type / E
 - 2026-11-28: review follow-up (adversarial review). The retired duty's leftovers outside the package go: the 15 `tests/unit/test_deck_drift_duty.py` keys leave `tests/durations/pyforge-steward.json` (shape and key order kept), and the `.gitignore` comment above `.steward/deck-integrity-baseline.json` describes the retired duty in the past tense; the rule stays, because a machine that ran the duty may still hold the file (Residual risk).
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 152.1)
+## Criteria (Story 152.1)
 
 As the operator of the estate,
 I want steward to stop carrying a duty that watches files no pull writes any more,
@@ -117,7 +117,6 @@ So that the duty count, the `estate reconcile` steps, the contract and the skill
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-135 (amended; the duty it shipped retires); spec-python-foundry-cutover deck-carriage (amended, text only); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/deck_integrity.py` (retires), `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py`, `src/shared/packages/pyforge-steward/tests/unit/test_deck_drift_duty.py` (retires), `src/shared/packages/pyforge-steward/tests/unit/test_cli.py`, `src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py`, `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py`, `src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md`, `docs/how-to/read-steward-registers.md`, `docs/reference/station-cheat-sheet.md` (generated), `.claude/skills/pyforge-steward/**`, `.claude/skills/.export-manifest.json`, `.claude/skills/export-skill-result-latest.json`, `AGENTS.md` (the steward SKF block's duty count).
-**Spec:** `planning-artifacts/specs/spec-152-1-the-deck-drift-duty-retires-with-the-design-bridge.md`
 **Given** steward lists 31 duties with `deck-drift` among them, `estate reconcile` runs it as a warn-only step, and no pull will write `.herald/bridge-state.json` again
 **When** the duty, its module and its tests, its `estate reconcile` step, and its entries in the contract, the oracle map, the skill, the how-to page and the generated cheat sheet are removed
 **Then** `steward --help` lists 30 duties without `deck-drift`, and `estate reconcile` runs only its other warn-only step

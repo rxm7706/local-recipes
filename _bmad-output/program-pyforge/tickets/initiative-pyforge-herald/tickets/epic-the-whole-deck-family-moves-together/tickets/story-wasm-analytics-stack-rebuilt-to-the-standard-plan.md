@@ -76,18 +76,19 @@ the real content.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `095c9a50c9` (2026-09-17, "Merge pull request #1418 from rxm7706/herald/21-7-wasm-analytics-stack-fix"); also `ce9c791abc` (2026-09-17, "Merge pull request #1407 from rxm7706/herald/21-7-wasm-analytics-stack-blocked-corrupt-pos"). Ledger row `21-7-wasm-analytics-stack-rebuilt-to-the-standard: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-wasm-analytics-stack-rebuilt-to-the-standard-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml`, `presentations/wasm-analytics-stack/README.md`, `presentations/wasm-analytics-stack/project/Wasm Analytics Stack Infographic standalone.html`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `095c9a50c9` (2026-09-17, "Merge pull
+request #1418 from rxm7706/herald/21-7-wasm-analytics-stack-fix"); also `ce9c791abc` (2026-09-17, "Merge pull request
+#1407 from rxm7706/herald/21-7-wasm-analytics-stack-blocked-corrupt-pos"). Ledger row
+`21-7-wasm-analytics-stack-rebuilt-to-the-standard: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.7)
+## Criteria (Story 21.7)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.3 • **FR/AD:** HERALD-CAP-4 • Wave C
 **Surface:** `presentations/wasm-analytics-stack/{project/Wasm Analytics Stack Infographic standalone.html,facts.yaml,README.md}` • Design project `45c841c6-e807-4fee-a92a-f8e89cb890b4`

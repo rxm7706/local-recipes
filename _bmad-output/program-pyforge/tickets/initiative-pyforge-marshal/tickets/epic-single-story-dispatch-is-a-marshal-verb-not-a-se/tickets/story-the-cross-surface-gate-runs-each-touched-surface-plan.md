@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - docs/reference/story-spec-flag-block.md
@@ -39,7 +38,6 @@ declared_low_risk: false
 |---|---|
 | `src/platform/` | `pixi run -e pyforge-guild platform-ci-local -- --test` (unchanged) |
 | `.claude/skills/` | `pixi run -e pyforge-guild bmad-estate-check` |
-| `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `_bmad-output/projects/` + `/planning-artifacts/specs/spec-` | `pixi run -e pyforge-guild flag-gate-check` |
 
 Run every matching rule's command once, keyed on the diff alone, all under the same `MRS-GATE-015` code. A failing
 command's output reaches the fix turn as today, so `bmad_estate_check`'s own remedy line (`run pixi run -e
@@ -61,8 +59,6 @@ Type / Effort / Deps: fix / S / —.
   `bmad-estate-check` runs and `platform-ci-local` does not.
 - Given a diff touching `src/platform/config/flags.json` When verification runs Then both `platform-ci-local` and
   `flag-gate-check` run, each once.
-- Given a diff touching a story spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/` When
-  verification runs Then `flag-gate-check` runs.
 - Given `bmad-estate-check` exits non-zero When verification runs Then it refuses under `MRS-GATE-015` with that
   command's output, exactly as `platform-ci-local` refuses today.
 - Given a diff touching none of the prefixes When verification runs Then no cross-surface command runs.
@@ -131,17 +127,9 @@ Status: done
 - **Verification:** `pyforge-marshal-test` 11726 passed; `pyforge-deps-test` 130 passed; `lint-types` ok after ruff-format; `python scripts/spec_surface_reconcile.py` ok; `spec-surface-check` ok.
 - **Surface reconcile paths named:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_gate.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification.py` on `spec-pyforge-marshal` and co-governor `spec-pyforge-core`.
 
-## Criteria from v6 epics.md (Story 22.14)
+## Criteria (Story 22.14)
 
 As the operator whose `main` went red on `bmad_estate_check` after mason 19.1 landed a station skill,
 I want the cross-surface gate to map each shared surface to its own check, not only `src/platform/` to `platform-ci-local`,
 So that a story that adds a skill or a feature flag is verified against the check that guards it, and its fix turn sees that check's own remedy.
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-170 (← spec-marshal-single-story-dispatch CAP-12; Story 22.12) • Dream 2026-10-06 (landing gaps)
-**Flag:** none
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py` (`SHARED_SURFACE_PREFIX` / `CROSS_SURFACE_VERIFY_COMMAND`, about :621-:639, become a small rule table of path prefixes to commands), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py` (about :954, run every matching rule's command); marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-14-the-cross-surface-gate-runs-each-touched-surface-s-own-check.md`
-**Given** a story diff that touches `.claude/skills/`, or `src/platform/config/flags.json` / `flag-overlays.json`, or a story spec under `_bmad-output/projects/*/planning-artifacts/specs/`
-**When** dispatch verification runs
-**Then** `pixi run -e pyforge-guild bmad-estate-check` runs for a `.claude/skills/` change and `pixi run -e pyforge-guild flag-gate-check` for a flag-tree or story-spec change, each refusing under `MRS-GATE-015` with its own output when it fails; `src/platform/` still runs `platform-ci-local` exactly as today
-**And** a diff touching none of the surfaces runs none of the commands; a command runs once however many of its paths changed; the rule is keyed on the diff alone, never on the dispatching station; removing a rule fails its new test (mutation)

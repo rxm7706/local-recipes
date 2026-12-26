@@ -53,12 +53,11 @@ If Steward succeeds, "no privilege outlives its deployment" stops being a motto 
 
 ## Research Grounding
 
-This brief is derived from two 2026-07-25 research reports (both tracked under `planning-artifacts/research/`): the domain-research report (comparable-tool landscape per duty, incident anchoring, epic-sequencing recommendation `keys → deploy → provision → budget`) and the technical-research report (packaging/architecture recommendations, cloning the `pyforge-warden` precedent). Both reports' `open_questions[]` are carried forward below rather than silently resolved.
+This brief is derived from two 2026-07-25 research reports (both tracked under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/`): the domain-research report (comparable-tool landscape per duty, incident anchoring, epic-sequencing recommendation `keys → deploy → provision → budget`) and the technical-research report (packaging/architecture recommendations, cloning the `pyforge-warden` precedent). Both reports' `open_questions[]` are carried forward below rather than silently resolved.
 
 ## assumptions[]
 
-- **A1**: Ran headless/express per the calling task's directive — elicitation gates in the underlying `bmad-product-brief` skill (Fast path vs. Coaching path choice, section-by-section review) were self-resolved rather than presented interactively.
-- **A2**: The output workspace folder is named `brief-pyforge-steward-2026-07-25` rather than the literal `run_folder_pattern` substitution (`brief-{project_name}-{date}`), because `{project_name}` resolves globally to `local-recipes` (repo-level `_bmad/bmm/config.yaml`) even with `pyforge-steward` active as the per-project override — there is no `core.project_name` key in the project-layer `.bmad-config.toml` to shadow it. Using the literal resolved value would have produced a misleadingly-named folder for a pyforge-steward artifact; this is a deliberate, noted deviation, not a silent one.
+- Using the literal resolved value would have produced a misleadingly-named folder for a pyforge-steward artifact; this is a deliberate, noted deviation, not a silent one.
 - **A3**: This brief treats the pyforge maintainer as Steward's sole user (no external customer) per the Dream's own framing — not independently re-validated with the user this session.
 
 ## open_questions[]
@@ -155,36 +154,22 @@ No Scope, Success Criteria, or open-question change. `updated:` bumped to close 
 
 ## Currency reconciliation — 2026-09-09
 
-Fired by the `research→brief` staleness edge: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/currency-review-pyforge-unifying-strategy-2026-09-09.md`
-landed under this station's research folder (four parallel audits of the Unifying Strategy chain
-against `main` `fe4025ea90`, every headline re-verified), and the brief's stamp sat at 2026-08-31.
-Checked against this brief's mission and scope — **no change to Steward's charter.** The research
-is chain-scoped to `spec-pyforge-unifying-strategy` (which Steward owns as the estate's post) and
-was consumed the same day by `bmad-correct-course`: operator-approved
-`sprint-change-proposal-2026-09-09-currency-review.md` minted **Epic 48** (the chain tells the
-truth — the ledger syncer's `blocked` and missing-key guards, R-18..R-22 promoted out of the
-deferred-work ledger, the CAP-axis namespace pass, the Single-Spec merge) and **Epic 49** (shipped
-becomes in effect — a `verified:` line per capability, a doctor-owned advisory effect check, six
-effect stories for CAP-4/-7/-11/-12/-14/-17). One operator ruling recorded upstream: the living
-Dream's ≤400-line constraint is retired. Nothing here adds a capability to Steward the station;
-the realization gate is a definition-of-done discipline the whole estate inherits, and its binding
-home is the Spec's open question `realization-gate-home`.
+Fired by the `research→brief` staleness edge:
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/currency-review-pyforge-unifying-strategy-2026-09-09.md`
+landed under this station's research folder (four parallel audits of the Unifying Strategy chain against `main`
+`fe4025ea90`, every headline re-verified), and the brief's stamp sat at 2026-08-31. One operator ruling recorded
+upstream: the living Dream's ≤400-line constraint is retired. Nothing here adds a capability to Steward the station;
+the realization gate is a definition-of-done discipline the whole estate inherits, and its binding home is the Spec's
+open question `realization-gate-home`.
 
 ## Currency reconciliation — 2026-09-14
 
-Fired by the `research→brief` staleness edge again, and for the same structural reason as
-2026-09-09: two research passes landed under this station's research folder on 2026-09-14 —
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/technical-vocabulary-three-source-reconciliation-2026-09-14.md` (BMAD-METHOD v6.12.0
-× the PyForge Lexicon × the Intelligence Hub / Frame-spec terms, three parallel read-only
-passes at `main` `445976e5be`) and `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/technical-identifier-shapes-inventory-2026-09-14.md`
-(nine identifier surfaces measured at the same head) — while this brief's stamp sat at
-2026-09-09.
 
 **No change to Steward's charter.** Both documents are **chain-scoped to
 `vocabulary-one-name-one-job`**, both carry `status: draft`, and both state in their own
 opening that they **take no decision**. They are Dream-tier inputs: `docs/dreams/vocabulary-one-name-one-job.md`
 (`status: dreamt`, owner steward) cites them as its two sources, and
-`planning-artifacts/specs/spec-vocabulary-one-name-one-job/` is where the contract will be
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` is where the contract will be
 derived. Steward is the owning station because vocabulary and governance currency are its
 post — which is exactly what this brief already says — so the research confirms the charter
 rather than extending it.
@@ -198,7 +183,7 @@ Steward measures anything:**
    are not like that. This is the measurement baseline any future standardization works
    against.
 2. **The identifier sweep was run against a dirty working tree and says so, in bold, in its
-   own method section** (36 modified paths, three `epics.md` files with uncommitted edits, one
+   own method section** (36 modified paths, three `tickets.toml` files with uncommitted edits, one
    result materially affected). That caveat is the reason the document is usable: a
    measurement that names its own contamination can be re-run; one that does not gets adopted
    as a baseline and quietly poisons everything downstream. Recorded here as the standard this
@@ -317,7 +302,7 @@ work. **Content changed:** this section and `updated:`.
 
 ## Currency reconciliation — 2026-12-06 (the move to BMAD v7)
 
-*Chain-currency cascade, steward's part of the move to BMAD v7 planned.* 2026-12-06: the operator ruled the shape of the estate's move from BMAD 6.12.4 to v7.2.0 (rulings (a) to (k), recorded on the station Dream), and the station Dream's entry of that day decomposes steward's share. Provisioning the engines the factory runs on is already this brief's first duty, and the move changes which installer, lock and planning store that duty works with, not the duty. This brief's vision, problem, scope and success criteria do not change. It is carried downstream: `spec-pyforge-steward` gained nine capabilities, the PRD registered FR-65 to FR-73, and Epics 164 and 165 hold the work, every Story `blocked`. **Content changed:** this section and `updated:`.
+Provisioning the engines the factory runs on is already this brief's first duty, and the move changes which installer, lock and planning store that duty works with, not the duty. This brief's vision, problem, scope and success criteria do not change. It is carried downstream: `spec-pyforge-steward` gained nine capabilities, the PRD registered FR-65 to FR-73, and Epics 164 and 165 hold the work, every Story `blocked`. **Content changed:** this section and `updated:`.
 
 ## Currency reconciliation — 2026-12-07 (the review of the move to BMAD v7)
 

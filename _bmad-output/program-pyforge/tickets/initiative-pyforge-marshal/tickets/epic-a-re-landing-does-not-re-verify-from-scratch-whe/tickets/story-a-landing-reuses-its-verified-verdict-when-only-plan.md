@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
@@ -99,14 +98,11 @@ GitHub CI again, even when not one byte of the story's own code changed. Line nu
     the worktree's diff, then the cross-surface rules) digests to the `gate_digest` the full verdict journaled (review
     fix 1); and the story's tracked spec resolves in the worktree (review fix 6).
 
-  A **planning path** is anywhere under exactly `_bmad-output/projects/<one segment>/planning-artifacts/`, under
-  `docs/dreams/` or `.claude/memory/`, a Spec memlog under `docs/governance/`, or `scripts/.spec-surface-baseline.json`
-  (review fix 4 anchors the match). Never planning: a path with an empty, `.` or `..` segment, a Python file, every
-  `marshal-policy.toml` (it holds the verify commands) and the story's own tracked spec (its success signal and
-  declared surface bind the verification). Anything else is **not exempt** and names one reason:
-  `no-verified-verdict`, `gate-set-changed`, `no-story-spec`, `dirty-worktree`, `no-story-diff`,
-  `not-on-first-parent-chain`, `story-commit`, `octopus-merge`, `merge-not-of-main`,
-  `merge-conflict-outside-planning`, `merge-touches-policy`, `merge-touches-story-file`,
+  Never planning: a path with an empty, `.` or `..` segment, a Python file, every `marshal-policy.toml` (it holds the
+  verify commands) and the story's own tracked spec (its success signal and declared surface bind the verification).
+  Anything else is **not exempt** and names one reason: `no-verified-verdict`, `gate-set-changed`, `no-story-spec`,
+  `dirty-worktree`, `no-story-diff`, `not-on-first-parent-chain`, `story-commit`, `octopus-merge`,
+  `merge-not-of-main`, `merge-conflict-outside-planning`, `merge-touches-policy`, `merge-touches-story-file`,
   `merge-resolution-outside-planning`, `merge-stale-against-main`, `git-read-failed`.
 - **The git reads (`dispatch_verify.py`, beside the commit checks).** Read-only `git` through the `ProcessPort`
   seam, as `check_branch_commit_attribution` reads (`gather_reuse_facts`): one `rev-list --first-parent --parents V..H`, the story diff,
@@ -194,7 +190,7 @@ Type / Effort / Deps: fix / M / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-161** (← `spec-marshal-single-story-dispatch` CAP-3, FR-193): verification is the
   product; before any landing the driver itself runs the gates, and no landing occurs on self-report. This story lets
   a re-landing reuse the driver's own verdict when the story's code is unchanged. It mints no CAP and changes no
-  `SPEC.md` text.
+  the initiative ticket text.
 - **`spec-pyforge-marshal` MARSHL-CAP-162** (← single-story-dispatch MARSHL-CAP-162): the landing composes the existing machinery,
   unchanged. **MARSHL-CAP-284:** the landing waits for its PR's checks and refuses on a red one, unchanged. **MARSHL-CAP-166:** policy
   composition, the validation this key rides.
@@ -258,7 +254,7 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Never land on a session's self-report, and never reuse a refused verdict.
 - Never edit `dispatch_land.py`'s check wait or `MRS-DISP-056`, and never skip the CI wait.
-- Never add a flag, a CAP or a `SPEC.md` text change; never edit `AGENTS.md` or `flags.json` (steward 103.6 owns
+- Never add a flag, a CAP or an initiative ticket text change; never edit `AGENTS.md` or `flags.json` (steward 103.6 owns
   them).
 - Never write git state from the decision: every git call it makes is a read (`merge-tree --write-tree` writes only
   unreferenced objects, as the landing's own merge preview does).
@@ -303,7 +299,7 @@ Type / Effort / Deps: fix / M / —.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3, FR-193). No
-  CAP is minted, and no `SPEC.md` text changes.
+  CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-15 (a landing re-verifies when only main
   moved) entry.
 - Epic: Epic 102 (new), minted with this story, because Epic 101 is a different concern and still `backlog`.
@@ -370,8 +366,6 @@ Independent review of PR #2238 at `8a60bfb8e4` (2026-10-15): **PASS**, no blocke
     `test_a_path_main_moved_again_after_the_merge_re_verifies`. Mutation: dropping the staleness check fails both,
     exit 1.
 - **nit 4: anchored planning paths** (`core/dispatch_reverify.py`).
-  - Planning is anywhere under exactly `_bmad-output/projects/<one segment>/planning-artifacts/`, under
-    `docs/dreams/` or `.claude/memory/`, a `docs/governance/` memlog, or the baseline.
   - Never planning: a Python file, or a path with an empty, `.` or `..` segment.
   - Tests: `test_the_planning_rule_is_anchored`, and probe 7 as
     `test_a_conftest_under_a_nested_planning_artifacts_directory_re_verifies`.
@@ -456,7 +450,7 @@ Residual risk: as in Boundaries. A supervisor still running the old code compose
 `landing_reverify` as `MRS-POLICY-002` and falls back to the default block until it restarts. For herald, atlas and
 doctor that default is what they had. For steward it is the 15-minute fix turn; no steward dispatch is live.
 
-## Criteria from v6 epics.md (Story 102.1)
+## Criteria (Story 102.1)
 
 As the operator whose re-landing re-runs a 20-to-50-minute verification after nothing but a merge of `main` moved its branch,
 I want a station to opt in to reusing its verified verdict when the story's own code is unchanged since that verdict,
@@ -465,13 +459,12 @@ So that a conflict with `main` costs a narrow re-check and a CI wait, not a full
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-161 (← spec-marshal-single-story-dispatch CAP-3, FR-193); CAP-162, CAP-284 and CAP-7 unchanged; AD-4, AD-16 • Dream 2026-10-15 (a landing re-verifies when only main moved) • operator rulings 2026-10-15
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the opt-in is the policy key `dispatch.landing_reverify`, default `"always"`)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (`landing_reverify`, `resolve_landing_reverify`); `schemas/policy.json`; `core/dispatch_reverify.py` (new, pure); `dispatch_verify.py` (the git reads and the narrow re-check: `gather_reuse_facts`, `run_reuse_recheck`, `attempt_verdict_reuse`, `verification_head_sha`); `dispatch_verification_journal.py`; `cli/dispatch.py` (`_verification_verdict_for_cap4`, `_journal_cap4_verification`); `dispatch_supervisor/__main__.py` (`_run_and_journal_verification`); their tests; the `marshal-policy.toml` of herald, steward, atlas and doctor
-**Spec:** `planning-artifacts/specs/spec-102-1-a-landing-reuses-its-verified-verdict-when-only-a-merge-of-main-moved-the-branch.md`
 **Given** `fccf4f3ee7`, where the land-only path (`cli/dispatch.py:3402` → `_attempt_harness_done_cap4`, `:1296`) always runs `evaluate_dispatch_verification` in full, and a `dispatch-verification` OUTCOME records no head
 **When** a station's policy sets `[dispatch] landing_reverify = "on-code-change"` and its re-landed branch moved since its latest full verified verdict only by merges of `main` and planning-only commits, with no conflict, story-file overlap or hand-made change outside planning paths
 **Then** the land-only path runs only the narrow re-check (the S-13.7 guard, `story-status-check`, `deferred-work-check` and the two commit checks), journals `verdict: verified`, `mode: reused`, the reused verdict's id and head and the exempt-file evidence, and lands through `execute_dispatch_land` with its CI wait unchanged; anything else, a red narrow re-check included, re-verifies in full with the declined reason journaled
 **And** `"always"` (the default) is today's behaviour exactly; an unknown value is `MRS-POLICY-002`; dropping the replayed conflict check, treating a story-file commit as exempt and ignoring the mode each fail a named test (mutation); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 10255 (Story 102.1's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

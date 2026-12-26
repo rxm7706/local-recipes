@@ -12,11 +12,10 @@ followup_review_recommended: false
 declared_low_risk: false
 surface:
   - 'src/platform/tests/test_mcp_host_sidecar.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cursor-pilot-runs-under-the-same-gates/tickets/story-a-pin-test-keeps-the-mcp-client-fixture-module-s-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -48,7 +47,7 @@ Ledger key: `156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped`. Type 
 **Never:**
 - Never close `DW-steward-87-5-2`: the hang itself is not fixed by a pin.
 - Never import `pyforge.*` under `src/platform/`.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -90,9 +89,9 @@ Ledger key: `156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped`. Type 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
 - 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). The pin test `test_mcp_client_fixture_stays_module_scoped` sits in `src/platform/tests/test_mcp_host_sidecar.py` beside the fixture and cites `DW-steward-87-5-2`. It reads the scope pytest registered: `_fixture_function_marker` (pytest 8.4 and later) or `_pytestfixturefunction` (earlier). Red first, with the fixture's scope flipped to `function`: the test exit 1. Restored to `module`: the whole module exit 0 (15 passed). AC1 `platform-ci-local -- --test` exit 0 (ruff, format, mypy, the policy suite and the full suite: 1626 passed, 23 skipped). AC2 exit 0: the row stays `open` and gains a dated `note:` line naming the pin test. Status `in-review` until the independent code review (Step 4).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 156.3)
+## Criteria (Story 156.3)
 
 As an agent fixing a deferred row that says a fixture hangs,
 I want a test that fails if I change the fixture's scope the way the triage once recommended,
@@ -101,7 +100,6 @@ So that the 87-5-2 hang cannot be reintroduced from a row's own fix text.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-69 (the host proxies; realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/platform/tests/test_mcp_host_sidecar.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped.md`
 **Given** `DW-steward-87-5-2` is open, the triage's fix line recommended function scope, Cursor made that change (`496601f322`), it hung at teardown, and the audit's `f6e92c548e` restored module scope (`src/platform/tests/test_mcp_host_sidecar.py:64`)
 **When** a test in the same module asserts that the `mcp_client` fixture is module-scoped, citing `DW-steward-87-5-2` in its docstring
 **Then** the test fails when the scope is changed to `function` and passes on the module scope

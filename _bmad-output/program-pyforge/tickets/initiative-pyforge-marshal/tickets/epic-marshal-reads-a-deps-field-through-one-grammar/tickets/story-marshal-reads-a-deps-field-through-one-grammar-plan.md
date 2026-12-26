@@ -18,10 +18,9 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_deps_parsers_agree_on_the_fleets_epics.py'
   - 'docs/how-to/manage-worktrees-with-bmad.md'
   - 'docs/how-to/troubleshoot-bmad-agent-loops.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-138-1-marshal-reads-a-deps-field-through-one-grammar.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-a-deps-field-through-one-grammar/tickets/story-marshal-reads-a-deps-field-through-one-grammar-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -50,8 +49,8 @@ Ledger key: `138-1-marshal-reads-a-deps-field-through-one-grammar`. Type / Effor
 
 **Never:**
 - Never add a second Deps regex anywhere in marshal.
-- Never touch the text of MARSHL-CAP-187 or MARSHL-CAP-152 in `SPEC.md`.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never touch the text of MARSHL-CAP-187 or MARSHL-CAP-152 in the initiative ticket.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -87,7 +86,7 @@ Ledger key: `138-1-marshal-reads-a-deps-field-through-one-grammar`. Type / Effor
 - 2026-12-03: an independent review in a fresh session found no blocker. Fixed from it: the two call sites are pinned by tests that fail without the station (shown red by removing it); the live-tree test has an edge floor and pins steward Epic 159's chain; the counts in the texts say what they count (207 Deps fields with bare ids and no `S-` id, 190 Stories gaining edges); the MARSHL-CAP-152 wording follows the Spec; the module docstring no longer claims doctor's grammar; steward Epic 159's sentence that the queue's parser reads none of its Deps is updated.
 - 2026-12-03: left as it was, named in Epic 138: only the id directly after another station's name is skipped (a list tail such as `steward 157.3, 157.4`, and a version-like number in prose, still read as own ids in both parsers, about 40 across the fleet against 78 before), because a comma list after a station name is as often own ids as foreign ones; steward's restated `parse_deps_text` (`sprint_ledger_query.py`, with its own parity test) is another station's module and is unchanged; more edges can make a cycle among all-`backlog` Stories (scribe 43.1 to 43.4 would), where a serial queue falls back to ledger order and its plan warns `MRS-DRAINPLAN-004`.
 
-## Criteria from v6 epics.md (Story 138.1)
+## Criteria (Story 138.1)
 
 As an operator who drains a station serially,
 I want the queue's order and the gate to read a Deps field the same way,
@@ -96,7 +95,6 @@ So that a bare id orders the queue as a prefixed one does.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-187 and MARSHL-CAP-152 (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_deps.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deps_parsers_agree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_deps_parsers_agree_on_the_fleets_epics.py`
-**Spec:** `planning-artifacts/specs/spec-138-1-marshal-reads-a-deps-field-through-one-grammar.md`
 **Given** `spec_deps` reads a bare id and `dispatch_fleet.parse_epics_dependencies` requires the `S-` prefix, so Epic 159's six Stories (bare ids) read as no dependency in the serial queue's order, and 219 Stories across the eight stations' epics files read differently in the two parsers
 **When** the grammar lives only in `spec_deps` (`parse_deps_field`, the `S-` prefix optional, a `station:` qualifier or another known station's name in front of an id skipped, `S-12.*` kept as a whole-epic dependency) and `parse_epics_dependencies` and `story_deps_from_epics` both read a field through it, with the two call sites in `cli/dispatch.py` passing the station slug
 **Then** a live-tree test holds that the two parsers agree on every Story of every station's epics files, Epic 159's Deps read as the chain 159.1, 159.2, 159.3, 159.4, 159.5, 159.6, and marshal's package half, live-tree half and `lint-types` exit 0

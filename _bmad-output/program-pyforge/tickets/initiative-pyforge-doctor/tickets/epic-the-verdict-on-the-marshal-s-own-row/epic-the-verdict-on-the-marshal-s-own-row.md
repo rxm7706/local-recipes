@@ -36,5 +36,4 @@ Value delivered.
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after` and `order_conflict`): Story 5.2 waits on Story 6.1, so this Epic waits on Epic 6 in the initiative's `tickets.toml`, with `needs` naming the Stories. The Epic's table also moves after Epic 6's: the build order now puts the Epic a Story waits on first. No id changes.

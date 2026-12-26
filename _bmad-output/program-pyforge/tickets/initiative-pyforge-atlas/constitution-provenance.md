@@ -1,18 +1,9 @@
-> **Folded in verbatim 2026-08-02** from
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-unity-data-stack/constitution-provenance.md`
-> (the Unity Data Stack satellite's companion, moved there intact, not
-> deleted). `AD-27`/`AD-25`/`AD-26` below (were `AD-4`/`AD-2`/`AD-3` in the
-> standalone document) are renumbered to match the merged
-> `ARCHITECTURE-SPINE.md`. `FR-n` below is local to
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-unity-data-stack-2026-07-25/prd.md`'s own numbering, independent
-> of the primary Spec's `FR-1`..`FR-22`. See that archived path for the
-> original.
+> See that archived path for the original.
 
 # Constitution provenance — the 14-Article requirement spine
 
-Source: `docs/intake/gists/spec-kit/constitution.md` v1.2.0 (ratified 2025-11-20; next-review
-2026-02-20 — already overdue). Full detail: PRD § 14 (`archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-unity-data-stack-2026-07-25/prd.md`).
-Every Mandate in the Constitution traces to the FR that carries it, or to its disposition below.
+Source: `docs/intake/gists/spec-kit/constitution.md` v1.2.0 (ratified 2025-11-20; next-review 2026-02-20 — already
+overdue). Every Mandate in the Constitution traces to the FR that carries it, or to its disposition below.
 
 ## Articles I–XIV — disposition
 

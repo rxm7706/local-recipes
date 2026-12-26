@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-151", "MARSHL-REQ-154"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-one-generator-produces-every-stations-test-architecture"
+ledger_key = "19-1-one-generator-produces-every-stations-test-architecture"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-152"]
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "19-2-the-shared-test-support-kit"
+ledger_key = "19-2-the-shared-test-support-kit"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-153"]
 after = ["19.1"]
 hitl = false
 risk = "low"
-v6_key = "19-3-coverage-gates-that-name-the-module"
+ledger_key = "19-3-coverage-gates-that-name-the-module"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-154", "MARSHL-REQ-193", "TEST-CAP-5"]
 after = ["19.1"]
 hitl = false
 risk = "low"
-v6_key = "19-4-test-architecture-stays-current-as-stories-land"
+ledger_key = "19-4-test-architecture-stays-current-as-stories-land"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["MARSHL-REQ-152", "TEST-CAP-3", "TEST-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-5-the-testing-kit-s-own-suite-runs-in-ci"
+ledger_key = "19-5-the-testing-kit-s-own-suite-runs-in-ci"

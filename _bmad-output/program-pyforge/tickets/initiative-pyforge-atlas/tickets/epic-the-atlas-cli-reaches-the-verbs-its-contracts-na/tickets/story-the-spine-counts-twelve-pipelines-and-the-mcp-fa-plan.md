@@ -110,12 +110,8 @@ the SKF skill (one line of its text changes, in place).
   re-pinned by hand, as Story 33.1 did, and the skill's note names this story.
 - should-fix: AD-3 said `semantic_packages` sits downstream of `core` and `vcs_health`; since Story 38.1 it also reads
   `derived_artifacts`. Fixed.
-- nits, fixed: the test `test_pipeline_trigger_tools_match_the_registered_pipelines` renamed to
-  `..._match_the_mcp_triggerable_pipelines`; the audit test's two pre-rekey "Story 20.3" citations read "Story 19.3
-  (pre-rekey 20.3)"; this spec's 20.3 edit now has a Change Log line; `SKILL.md`'s `PIPELINE_NAMES` entry no longer
-  calls it a "static registry mirror".
 
-## Criteria from v6 epics.md (Story 33.2)
+## Criteria (Story 33.2)
 
 As an operator or agent reading AD-3 or calling `list_atlas_pipelines`,
 I want the spine to name every registered pipeline and the MCP face to say its eight names are the MCP-triggerable set,
@@ -124,7 +120,6 @@ So that neither text claims a pipeline count the registry no longer has.
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-9 • AD-3 • Dream 2026-10-25 (twelve pipelines, eight triggers) • retro-pyforge-atlas-2026-10-25 Finding 7 (candidate fixes 4 and 5)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** the spine's AD-3 amendment parenthetical (in place) and a `## Currency reconciliation` entry; `mcp/server.py` (`list_atlas_pipelines` docstring, the served tool description), `mcp/tools.py` (`TOOL_SPECS` `list_pipelines` description, the `PIPELINE_NAMES` comment, `list_pipelines` docstring), `tests/unit/mcp/test_audit_mapping.py` (module docstring), `.claude/skills/pyforge-atlas/` (the `list_pipelines` line)
-**Spec:** `planning-artifacts/specs/spec-33-2-the-spine-counts-twelve-pipelines-and-the-mcp-face-names-its-eight.md`
 **Given** `register_pipelines()` registers twelve pipelines (`catalog_index` outside `__default__`), while AD-3's amendment says its rule "holds across all ten" and the MCP texts call `PIPELINE_NAMES`' eight "the registered pipelines"
 **When** the story lands
 **Then** AD-3's amendment names the twelve and which run in `__default__`, and every MCP text names the eight as the MCP-triggerable pipelines, the other four CLI-only by design

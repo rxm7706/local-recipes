@@ -62,7 +62,7 @@ Ledger key: `117-33-herald-s-live-half-runs-as-four-shards`.
 
 - By the probe run's runner times over pytest-split's own chunking of the 839 collected tests, the four shards hold 150, 110, 126 and 151 s of tests, with xdist groups of at most 24.8, 35.0, 14.9 and 39.2 s. Three shards held 184, 137 and 215 s.
 
-## Criteria from v6 epics.md (Story 117.33)
+## Criteria (Story 117.33)
 
 As the operator whose PR waits on herald's longest live shard,
 I want herald's live half split four ways on CI,
@@ -71,13 +71,12 @@ So that no shard holds far more of the runner's test time than four workers clea
 **Type:** chore • **Effort:** S • **Deps:** 117.21, herald 63.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`
-**Spec:** `planning-artifacts/specs/spec-117-33-herald-s-live-half-runs-as-four-shards.md`
 **Given** herald's built-site tests cost two to three times their laptop timings on the runner, so three shards balanced by the laptop file left the third with about 215 s of tests for four workers (66 to 72 s of tests, the job 111 s)
 **When** the `herald-live-test` job runs four shards (`--splits 4`, groups 1 to 4)
 **Then** by the runner's own test times each shard holds at most about 150 s of tests and no xdist group more than 40 s
 **And** the same tests run, each once, and the coverage gate merges every shard's report as before
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8364, the archived Story 117.33's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

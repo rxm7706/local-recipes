@@ -117,7 +117,7 @@ Status: done
 Summary: Repackaged the shipped Warden portal as django-warden / django_warden_fabric / warden_fabric at /stations/warden/; /compliance/ is a 308 prefix redirect; app-label migration preserves jobs and history; warden specs README maps the old name.
 Tests: 71 passed (rename + chrome + phases + assertion + import-linter + policy) under platform-ci-test with local PostgreSQL 17 + Redis 7.
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 As a compliance auditor,
 I want Warden at `/stations/warden/` with `/compliance/` still working,
@@ -131,6 +131,6 @@ So that bookmarks survive the uniform prefix.
 **And** this story completes **before** any Epic 27 story that revokes app-role DDL
 **And** pyforge-warden planning artifacts that named the old app still resolve
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-3`. Restored on the evidence of `archive-v6/epics.md` line 1685, the archived Story 19.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-3 / canopy:FR-9a, canopy:FR-9b • canopy:AD-2, canopy:AD-4
+The entry covers `UNIFY-CAP-3`.

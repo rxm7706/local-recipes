@@ -9,9 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 difficulty: heavy
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings:
   - headroom-ai is ACTIVE in pixi since 2026-08-30 (0.37.0, all platforms — the
     pixi-candidate-currency click wall fell; `headroom` CLI verified live). The seam must
@@ -20,20 +17,20 @@ warnings:
     the design constraint did not.
 deferred:
   - summary: >-
-      The bmad-loop engine (`marshal factory spin`) is never wrapped; an enabled wire
+      The bmad-loop engine (`marshal factory loop`) is never wrapped; an enabled wire
       layer only reports its own inapplicability there.
     evidence: |-
       Marshal launches `bmad-loop run` on that engine and bmad-loop, not marshal,
       launches the coding CLI, so this seam has no argv to prefix. Confirmed reachable
       rather than impossible: bmad-loop's `adapters/profile.py` exposes `binary` /
       `launch_args` / `env`, `.bmad-loop/profiles/*.toml` is an overlay marshal already
-      reads, and marshal already writes into the loop home at spin time. The missing
-      piece is a loop-home-provisioned launcher shim, which epics.md places in Story
+      reads, and marshal already writes into the loop home at loop time. The missing
+      piece is a loop-home-provisioned launcher shim, which tickets.toml places in Story
       28.3 ("Genesis seeds the token-economy kit ... verifies caveman-skill deployment,
       CCR store dir"). Mitigating: `factory dispatch --fleet` is the drain engine, and
       it IS wrapped.
     location: >-
-      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
     severity: medium
   - summary: >-
       Two concurrent wrapped dispatches share the first launcher's proxy and therefore
@@ -54,21 +51,21 @@ deferred:
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
     severity: medium
   - summary: >-
-      `factory spin` composes policy without the repo-defaults layer, so a repo-wide
+      `factory loop` composes policy without the repo-defaults layer, so a repo-wide
       `[context.wire]` is invisible AND unreported there while dispatch acts on it.
     evidence: |-
       `cli/dispatch.py::_compose_policy` folds in `read_repo_policy_defaults()`;
-      `cli/spin.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does
+      `cli/loop_run.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does
       not. A `[context.wire] enabled = true` in `_bmad-output/policy-defaults.toml`
       therefore wraps a factory dispatch and produces neither a wrap nor an
-      `MRS-SPIN-017` on spin — the silent no-op this story set out to eliminate. The
+      `MRS-LOOP-017` on `factory loop` — the silent no-op this story set out to eliminate. The
       asymmetry PRE-DATES this story (the same shape feeds Story 28.1's
       `render_policy_toml` block); this change is what makes it produce a wrong report.
-      Fixing it properly changes resolution for all 30 policy keys on spin, which is
+      Fixing it properly changes resolution for all 30 policy keys on `factory loop`, which is
       out of proportion to this seam. No test covers the repo-defaults layer for
       `[context]` on either engine.
     location: >-
-      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
     severity: medium
   - summary: >-
       A `[wrapper]` may legally declare no store at all, in which case headroom falls
@@ -92,7 +89,7 @@ deferred:
     evidence: |-
       No mapping to any wrapper knob exists — no rung-specific argv token, no
       rung-specific env. An operator reading `wire: applied=True aggressiveness=high`
-      will reasonably conclude a rung took effect. The graduated ladder is epics.md
+      will reasonably conclude a rung took effect. The graduated ladder is tickets.toml
       Story 28.6 (token-economy CAP-?), so the value is declaration-only until then;
       the payload does not say so.
     location: >-
@@ -118,7 +115,7 @@ deferred:
       `WireWrap.journal_payload()` emits `applied`/`reason`/`store_dir`/`aggressiveness`;
       neither the resolved wrapper binary path nor the launch argv is journaled. The
       wrapper version and invocation shape — the things that determine actual savings —
-      are unrecoverable after the fact, which epics.md Story 28.5 (the pinned
+      are unrecoverable after the fact, which tickets.toml Story 28.5 (the pinned
       wrapped-vs-unwrapped benchmark, deps S-28.2 + S-28.3) will need.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py
@@ -164,14 +161,14 @@ uncompressed — the dominant, unbounded per-iteration token sink. Marshal's har
 launch the coding CLI bare.
 
 **Approach:** Harness profiles gain an optional wrapper field (e.g. `headroom wrap <cli>` /
-transparent proxy for base-URL-only tools), applied at spin/dispatch when the `[context]`
+transparent proxy for base-URL-only tools), applied at loop/dispatch when the `[context]`
 wire layer is enabled (Story 28.1's block). The CCR (compress-cache-retrieve) store is
 loop-home-scoped, torn down with the worktree. The wrapper is injectable so the seam is
 testable without the real instrument.
 
 ## Acceptance Criteria
 
-- Given an enabled wire layer, when spin/dispatch launches a session, then the launched
+- Given an enabled wire layer, when loop/dispatch launches a session, then the launched
   command is demonstrably wrapped (profile-resolved, journal-visible) and the CCR store path
   is inside the loop home.
 - Given a compressed artifact in the CCR store, when retrieved, then it is byte-exact to the
@@ -185,9 +182,7 @@ testable without the real instrument.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-2-wire-compression-at-the-harness-seam`.
+Ledger key `28-2-wire-compression-at-the-harness-seam`.
 
 **Block If:** A change would compress the story spec/ACs/gate verdicts/escalation context,
 rewrite the prompt prefix (NFR-14 violation), or wire the BSL-1.1 `@caveman-ai/cli` proxy.
@@ -206,12 +201,12 @@ store-of-record by the back door; Scribe's capture/recall (`.claude/memory/` +
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/*.toml`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py` (the one launch path that composes a coding-CLI argv, so the only one this seam can prefix)
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` + `cli/dispatch.py`
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` + `cli/dispatch.py`
 
 Corrected at review (2026-08-31): the draft also listed
 `adapters/harness_bmadloop.py` as a launch path this story would touch. It is not — that
 adapter launches `bmad-loop run`, not a coding CLI, so it carries no argv for a harness-seam
-wrapper to prefix. The story leaves it untouched and `cli/spin.py` reports the layer's
+wrapper to prefix. The story leaves it untouched and `cli/loop_run.py` reports the layer's
 inapplicability instead; see the dated SCOPE NOTE in the Change Log and the `deferred:`
 entry for the bmad-loop engine.
 
@@ -219,13 +214,13 @@ entry for the bmad-loop engine.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (wrapper injection, CCR byte-exactness, prefix byte-comparison, graceful-degradation
-finding). Land this spec in `planning-artifacts/specs/`.
+finding). Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.2 and spec-marshal-token-economy CAP-2. The admission requirement
+Bind to tickets.toml Story 28.2 and spec-marshal-token-economy CAP-2. The admission requirement
 is live-zone-only compression (provider cache hot zone untouched) — headroom's documented
 design; the test proves the property, not the vendor claim. Profile wrapper field follows the
 harness-profile packaging convention (Story 1.10 / harness_profile.py precedent).
@@ -238,7 +233,7 @@ harness-profile packaging convention (Story 1.10 / harness_profile.py precedent)
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-08-30: added the Never against headroom's cross-agent SharedContext memory (second memory SoR risk; Scribe owns the memory face per the unifying-strategy Grounding)
 - 2026-08-31: implemented. The seam is a profile-level `[wrapper]` table
   (`core/harness_profile.py`: `HarnessWrapper`/`parse_wrapper`, `WireWrap`/`resolve_wire_wrap`,
@@ -255,11 +250,11 @@ harness-profile packaging convention (Story 1.10 / harness_profile.py precedent)
   convention: a wrapper `argv` token carrying any launch placeholder is a
   `HarnessProfileError` (NFR-14 — the wrapper is a prefix, never a re-render), and
   `reversible` must be declared `true` (reversible-or-absent). Degradation is reported as
-  `MRS-DISP-033` (WARN) on factory dispatch and `MRS-SPIN-017` (WARN) on `factory spin`.
-- 2026-08-31: SCOPE NOTE — `marshal factory spin` cannot apply this seam. Marshal launches
+  `MRS-DISP-033` (WARN) on factory dispatch and `MRS-LOOP-017` (WARN) on `factory loop`.
+- 2026-08-31: SCOPE NOTE — `marshal factory loop` cannot apply this seam. Marshal launches
   `bmad-loop run` there and bmad-loop, not marshal, launches the coding CLI, so there is no
   coding-CLI argv for a harness-seam wrapper to prefix. An enabled wire layer on that engine
-  therefore reports what did NOT happen (`MRS-SPIN-017`, WARN, run proceeds unwrapped) rather
+  therefore reports what did NOT happen (`MRS-LOOP-017`, WARN, run proceeds unwrapped) rather
   than silently no-op'ing. Making it real there needs a loop-home-provisioned launcher shim
   plus a bmad-loop profile overlay pointing its `binary` at that shim (bmad-loop's own
   `adapters/profile.py` exposes `binary`/`env`, so it is reachable) — loop-home provisioning
@@ -318,7 +313,7 @@ harness-profile packaging convention (Story 1.10 / harness_profile.py precedent)
     `dispatch()` would turn a compression misconfiguration into a failed dispatch).
   - `[low]` `[patch]` `cli/dispatch.py` omitted `data["wire"]` on the `BuildHarnessError`
     path, contradicting `ports/build_harness.py`'s "a recorded fact of every dispatch" and
-    diverging from spin's unconditional echo. The off-payload is now seeded as soon as the
+    diverging from loop's unconditional echo. The off-payload is now seeded as soon as the
     `[context]` payload it derives from exists, then overwritten by the real decision.
   - `[low]` `[patch]` The off/degraded payload dict was hand-spelled at three sites beside a
     `WireWrap.journal_payload()` that produces exactly it, so a new `WireWrap` field would
@@ -361,12 +356,12 @@ must be declared true, and `wrapper.argv` must name the profile's own `binary`.
   `DispatchLaunchResult`, `wire_layer` on the port method.
 - `src/.../cli/dispatch.py` — passes only the `wire` entry to the seam; echoes and journals the
   decision on every envelope; raises `MRS-DISP-033` (WARN) on degradation.
-- `src/.../cli/spin.py` — states the layer's disposition in JSON and text; raises
-  `MRS-SPIN-017` (WARN) when an enabled layer cannot apply on the bmad-loop engine.
+- `src/.../cli/loop_run.py` — states the layer's disposition in JSON and text; raises
+  `MRS-LOOP-017` (WARN) when an enabled layer cannot apply on the bmad-loop engine.
 - `src/.../core/findings.py`, `core/verdict.py` — the two new codes, both `WARN`.
 - `src/.../data/harness_profiles/claude.toml` — the one packaged wrapper.
 - `.gitignore` — `**/.marshal/wire/` (the CCR store only, not the seed namespace).
-- `tests/unit/{test_harness_profile,test_harness_bmadbuild,test_dispatch,test_spin,test_findings}.py`
+- `tests/unit/{test_harness_profile,test_harness_bmadbuild,test_dispatch,test_loop_run,test_findings}.py`
   and `tests/meta/test_wire_store_ignored_not_the_seed_namespace.py` — station-owned coverage.
 
 ### Review findings breakdown
@@ -389,7 +384,7 @@ is ≥ 5. No high-severity patch was applied; the recommendation rests on volume
 - Mutation checks: reverting each guard individually fails exactly its own tests and nothing
   else (wire branch in `render_dispatch_argv` → 4; re-broadened `.gitignore` → 3; removed
   binary binding → 6; removed reversibility re-check → 2; removed pre-launch `wire` seed → 1;
-  re-hand-spelled spin payload → 2). All restored and re-verified green.
+  re-hand-spelled loop payload → 2). All restored and re-verified green.
 - Vendor claims re-verified against the installed headroom-ai 0.37.0 rather than trusted:
   `paths.py::workspace_dir`, `cache/compression_store.py::_create_default_ccr_backend`,
   `cli/wrap.py:658-661` (`HEADROOM_MODE` → `--mode`), and `wrap claude --help`'s `--` passthrough
@@ -403,8 +398,8 @@ is ≥ 5. No high-severity patch was applied; the recommendation rests on volume
 The nine `deferred:` entries carry the full detail. The three that matter most:
 
 1. **The bmad-loop engine is never wrapped.** AC 1 is satisfied on factory dispatch only.
-   `factory spin` reports `MRS-SPIN-017` instead of silently no-op'ing, and the launcher-shim
-   provisioning it needs is epics.md Story 28.3's surface. `factory dispatch --fleet` is the
+   `factory loop` reports `MRS-LOOP-017` instead of silently no-op'ing, and the launcher-shim
+   provisioning it needs is tickets.toml Story 28.3's surface. `factory dispatch --fleet` is the
    drain engine, so the wrapped engine is the one the fleet actually runs on.
 2. **Concurrent wrapped dispatches share the first launcher's proxy and CCR store**, so the
    second session's store is not inside its own loop home and dies when the first worktree is
@@ -421,18 +416,18 @@ Not this story's problem, recorded for the landing operator: the station-wide
 files outside `recipes/`, so the PR needs the `maintenance` label. `pixi.toml` is untouched, so
 no `environment.yaml` regeneration is required.
 
-## Criteria from v6 epics.md (Story 28.2)
+## Criteria (Story 28.2)
 
 As a marshal operator,
 I want sessions launched through the wire-compression layer when policy enables it,
 So that tool outputs, logs, and file reads compress before the provider call — reversibly.
 
 **Type:** feature • **Effort:** L • **Deps:** S-28.1 • **FR/AD:** token-economy MARSHL-CAP-175
-**Given** an enabled `[context]` wire layer **When** spin/dispatch launches a session **Then** the harness-profile wrapper demonstrably wraps the CLI and the CCR store is loop-home-scoped
+**Given** an enabled `[context]` wire layer **When** loop/dispatch launches a session **Then** the harness-profile wrapper demonstrably wraps the CLI and the CCR store is loop-home-scoped
 **And** a compressed artifact is retrievable byte-exact via the store
 **And** the prompt prefix (system prompt, tool defs, older turns) is byte-identical wrapped vs unwrapped
 **And** when the instrument is unavailable the layer disables with a named finding, never a blocked run
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-175`. Restored: `MARSHL-CAP-175` from `archive-v6/epics.md` line 4529 (Story 28.2's `**FR/AD:**` line: `token-economy CAP-2`).
+The entry covers `MARSHL-CAP-175`.

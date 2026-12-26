@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 135.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-183", 
 after = []
 hitl = false
 risk = "low"
-v6_key = "135-1-steward-init-reads-its-checks-from-a-tracked-file-and-reports-the-desktop-profile"
+ledger_key = "135-1-steward-init-reads-its-checks-from-a-tracked-file-and-reports-the-desktop-profile"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-CAP-176", "STEWRD-CAP-183", "STEWRD-REQ-56"]
 after = ["135.1"]
 hitl = false
 risk = "low"
-v6_key = "135-2-the-container-pod-ocp-and-nkp-profiles-say-what-each-needs"
+ledger_key = "135-2-the-container-pod-ocp-and-nkp-profiles-say-what-each-needs"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-183", "DOCTOR-CAP-84", "STEWRD-REQ-56"]
 after = ["135.2"]
 hitl = false
 risk = "low"
-v6_key = "135-3-one-onboarding-tutorial-takes-a-bare-machine-to-a-ready-verdict-per-profile"
+ledger_key = "135-3-one-onboarding-tutorial-takes-a-bare-machine-to-a-ready-verdict-per-profile"

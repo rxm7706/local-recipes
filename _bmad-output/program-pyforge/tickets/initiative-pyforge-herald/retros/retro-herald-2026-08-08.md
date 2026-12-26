@@ -1,7 +1,7 @@
 # pyforge-herald — Whole-Build Retrospective (Epics 1–12)
 
 **Date:** 2026-08-08 · **Facilitator:** Amelia (Developer, adapted) · **Project Lead:** rxm7706
-**Scope:** All 12 epics / 47 stories, from the first Dream-first bmad-spec run (`e8f8abb978`,
+**Scope:** All 12 epics / 47 stories, from the first Dream-first bmad-agent-po run (`e8f8abb978`,
 2026-07-25) through Epic 12's docs close-out (`58a1c6dd07`, 2026-08-08). Herald is **47/47 stories
 done**, merged to `main` via PRs #111, #114, #116, and #308–#316 (plus the earlier bmad-loop
 scaffold/spike commits that predate the PR-per-epic pattern: #111 for 1.1, #114/#116 for 1.2).
@@ -13,10 +13,8 @@ scaffold/spike commits that predate the PR-per-epic pattern: #111 for 1.1, #114/
 
 ## 1. Summary
 
-Herald shipped two genuinely different products under one name. **Epics 1–5** (17 stories) are
-the `herald deck` bridge CLI — seed/pull/status/watch/push against Claude Design's MCP surface,
-the actual "Moment 1: Pitch" mechanism the constitutive Dream named. **Epics 6–12** (30 stories)
-are the CLI + web dashboard for the three still-missing proclamation moments (Progress, Success,
+Herald shipped two genuinely different products under one name. **Epics 6–12** (30 stories) are
+the CLI + web dashboard for the three still-missing proclamation moments (Progress, Success,
 Operations) — but built to a radically scaled-down architecture after a same-day scope
 correction (§4) that never made it into the epics doc that still describes them. The whole-suite
 test count grew from 3 (Story 1.1) to 614+ passed / 2 skipped by Epic 9, holding through Epics
@@ -84,13 +82,13 @@ test count grew from 3 (Story 1.1) to 614+ passed / 2 skipped by Epic 9, holding
   (`write` refused a bad slug type; `read` returned `None` instead, masking a caller bug as
   "no state yet"). Getting a single module's error boundary to actually be airtight took real,
   repeated adversarial pressure — no single review pass found it all.
-- **The whole Epics 6–12 chain shipped against a planning doc (`epics.md`) that never got
-  updated after the scope correction.** `epics.md` still describes Story 8.2 as "On-Ship Webhook
+- **The whole Epics 6–12 chain shipped against a planning doc (`tickets.toml`) that never got
+  updated after the scope correction.** `tickets.toml` still describes Story 8.2 as "On-Ship Webhook
   + Weekly Cron Automation" and Story 9.2 as "Auto-Extract + Operator Review Gate" — the actual
   shipped stories (`spec-8-2-implement-on-ship-webhook-and-weekly-cron-automation.md` titled
   "CLI-Triggered Progress Creation (scaled down from On-Ship Webhook & Weekly Cron)",
   `spec-9-2-cli-triggered-draft-creation.md`) carry the real scope, but a reader consulting
-  `epics.md` alone would get the wrong architecture. The individual specs are internally honest
+  `tickets.toml` alone would get the wrong architecture. The individual specs are internally honest
   about the divergence; the epic-level document is not.
 
 ## 4. Corrections to the skill / process — the live-backend architecture pivot
@@ -121,14 +119,14 @@ recorded explicitly rather than silently substituted:**
   designed so realizing it later only needs to swap what *triggers* the storage-layer functions
   (a webhook handler calling `progress.upsert` instead of a CLI handler), not reshape the
   storage layer or the CLI/web-tab contract an operator will have already learned.
-- `epics.md` and `epics-with-stories.md` were **not** updated to reflect this — they are frozen
+- `tickets.toml` and `epics-with-stories.md` were **not** updated to reflect this — they are frozen
   planning artifacts describing the pre-correction shape. Every implementing spec for 8.2/9.2
   onward explicitly quotes the epics doc's line numbers and states the deviation; a reader who
-  only skims `epics.md` would not know the pivot happened.
+  only skims `tickets.toml` would not know the pivot happened.
 
 **Lesson:** catching an architecture/spec mismatch mid-chain and redirecting explicitly, with the
 original preserved as a Dream rather than deleted, is the right call and was executed cleanly.
-The gap is documentation currency, not judgment — the planning-tier `epics.md` should have
+The gap is documentation currency, not judgment — the planning-tier `tickets.toml` should have
 carried at least a pointer note the way the individual specs do, so it stops actively
 misinforming a reader who doesn't also read the per-story specs. This is exactly the "Keeping
 BMAD artifacts in sync with the live repo" problem CLAUDE.md's sync-loop section names for
@@ -181,7 +179,7 @@ These indicate systemic gaps worth carrying forward, not one-off mistakes:
 
 1. **A scaled-down architecture correction needs a pointer in the epic-level planning doc, not
    just in each implementing spec.** The per-story specs did this right (explicit "Approach
-   (scaled-down, scope decision)" sections, a preserved Dream for the deferred shape); `epics.md`
+   (scaled-down, scope decision)" sections, a preserved Dream for the deferred shape); `tickets.toml`
    itself never got even a one-line "Note: see spec-8-2 for the as-shipped scope" annotation.
    Future BMAD efforts that pivot mid-chain should treat the epic-level doc as needing the same
    currency discipline CLAUDE.md's sync-loop section already applies to `pyforge-marshal`'s
@@ -214,7 +212,7 @@ These indicate systemic gaps worth carrying forward, not one-off mistakes:
 
 | # | Action | Owner | Status |
 |---|---|---|---|
-| A1 | Add a one-line pointer note in `epics.md` (and `epics-with-stories.md`) at Stories 8.2/9.2 pointing to the actual shipped specs and `docs/dreams/herald-moments-2-4-live-backend.md`, so a reader who only opens the epic doc isn't misinformed about the architecture. | rxm7706 | open |
+| A1 | Add a one-line pointer note in `tickets.toml` (and `epics-with-stories.md`) at Stories 8.2/9.2 pointing to the actual shipped specs and `docs/dreams/herald-moments-2-4-live-backend.md`, so a reader who only opens the epic doc isn't misinformed about the architecture. | rxm7706 | open |
 | A2 | Fold the "structural error boundary sweep" checklist (§6.2: missing-field / wrong-type / sibling-exception-class / read-write symmetry) into the review-lens guidance used for any new state/storage module, in whichever skill or shared review doc governs adversarial review across stations. | rxm7706 (next skill/process touch) | open |
 | A3 | Name "record success only after the last irreversible step" as an explicit review-checklist item (§6.3) for any module doing multi-step writes with recoverable failure between steps. | rxm7706 | open |
 | A4 | When a doc-heavy epic (like Epic 12) ships multiple files with a shared prerequisite, factor it into one referenced fragment instead of copy-pasting a Prerequisites section per file — would have avoided the same fix landing three times in one Epic 12 review pass. | rxm7706 (next doc-heavy story) | open |
@@ -238,7 +236,7 @@ already recorded this same non-applicability for that epic.
   branch pattern before the PR-per-epic convention took over.
   A repo-hygiene pass (`44aed22e77`) has already refreshed the fleet dashboard to reflect Herald
   Epics 6–12 done.
-- **Architecture honesty:** ⚠️ live (not blocking) — `epics.md`/`epics-with-stories.md` describe
+- **Architecture honesty:** ⚠️ live (not blocking) — `tickets.toml`/`epics-with-stories.md` describe
   the pre-pivot live-backend shape for Epics 8–10; the as-shipped scaled-down architecture is
   correct and complete in every implementing spec and in the new Dream, but the epic-level doc
   itself was never annotated (A1).

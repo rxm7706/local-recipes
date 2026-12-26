@@ -1,16 +1,16 @@
-# One [[entry]] per `### Story 120.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "The cutover Spec and its decisions name one writer, no fold and a self-hosted Launch"
 description = "`spec-python-foundry-cutover`, `cutover.md`, a new `launch-slice.md` and the spine's cutover satellite to say one writer, no fold and a self-hosted Launch"
-verify = "SPEC.md, `cutover.md` and `launch-slice.md` name no `move`, `moved` or `moving` and no `apply --phase`; all 15 CAP headings carry a dated marker; SPEC.md (once), `cutover.md` (twice) and the satellite (fnd:AD-17 and fnd:AD-22) state the flip rule, by hand, with no loop running, once the Launch slice is proven, and none calls the trigger open or names `after 44.5 today`"
+verify = "the initiative ticket, `cutover.md` and `launch-slice.md` name no `move`, `moved` or `moving` and no `apply --phase`; all 15 CAP headings carry a dated marker; the initiative ticket (once), `cutover.md` (twice) and the satellite (fnd:AD-17 and fnd:AD-22) state the flip rule, by hand, with no loop running, once the Launch slice is proven, and none calls the trigger open or names `after 44.5 today`"
 covers = ["CUTOVR-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-1-the-cutover-spec-and-its-decisions-name-one-writer-no-fold-and-a-self-hosted-launch"
+ledger_key = "120-1-the-cutover-spec-and-its-decisions-name-one-writer-no-fold-and-a-self-hosted-launch"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["CAPBLT-CAP-1", "CAPBLT-CAP-3", "REGEN-CAP-1", "REGEN-CAP-2", "REGEN-C
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once"
+ledger_key = "120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-3-epic-44-the-epic-bindings-and-the-chain-standard-say-what-is-true"
+ledger_key = "120-3-epic-44-the-epic-bindings-and-the-chain-standard-say-what-is-true"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-6", "STEWRD-CAP-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-4-the-nine-frames-point-at-the-seed-and-agree-with-the-rulings"
+ledger_key = "120-4-the-nine-frames-point-at-the-seed-and-agree-with-the-rulings"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["REGEN-CAP-1"]
 after = ["120.1"]
 hitl = false
 risk = "low"
-v6_key = "120-5-the-case-list-counts-itself-and-covers-the-launch-slice"
+ledger_key = "120-5-the-case-list-counts-itself-and-covers-the-launch-slice"

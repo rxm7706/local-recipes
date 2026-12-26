@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verification.py
   - .pre-commit-config.yaml
@@ -74,7 +73,7 @@ Verification: `pyforge-marshal-test` (11468 passed), `pyforge-deps-test` (130 pa
 Surface reconcile memlog: `../../../.memlog.md` and `../../../.memlog.md` (2026-10-04 Story 83.17 entry names all governed paths below).
 Deferred: Cursor dispatch launch attribution opt-out (`cursor.toml` / `CURSOR_CONFIG_DIR`) not landed — epic surface scoped verification-only; follow-up when a per-launch config path exists without a full cli-config.json tree.
 
-## Criteria from v6 epics.md (Story 83.17)
+## Criteria (Story 83.17)
 
 As the operator who found a Cursor co-author trailer on a story branch,
 I want dispatch verification to run the commit-msg rule over the branch's commits,

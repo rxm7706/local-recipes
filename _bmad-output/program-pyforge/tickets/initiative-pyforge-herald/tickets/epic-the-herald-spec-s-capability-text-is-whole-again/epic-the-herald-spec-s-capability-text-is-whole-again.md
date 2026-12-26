@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit. Story 46.1 made every herald arrow point at the right capability; this epic makes the capabilities readable: the 2026-09-17 fold left 20 titles as `from spec-<old>`, 12 bullets as 'See absorbed Spec memlog' and 8 cut mid-sentence. Story 47.1 restores them by script from the pre-fold text, with the 15 authored lines recorded in the memlog for review. A chore epic under `spec-one-chain-per-station` CHNSTN-CAP-5 as amended; no CAP, no flag, no PRD requirement changes.
 **HARD boundaries:**
-- `SPEC.md` is never hand-edited: memlog decision, then the script render, both self-validate passes logged; 61 capability lines before and after.
+- the initiative ticket is never hand-edited: memlog decision, then the script render, both self-validate passes logged; 61 capability lines before and after.
 - No CAP id, order, provenance or status moves; no PRD requirement changes.
 
 ## Outcome
@@ -37,4 +37,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 47` (ledger key `epic-47`: done).

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
@@ -149,7 +148,7 @@ Type / Effort / Deps: fix / M / —.
 - On the next real landing that meets a baseline conflict, the journal shows the heal's re-stamp (`MRS-DISP-047`, or nothing when the merged tree already reads clean), and `pixi run -e pyforge-guild spec-surface-check` is green on `main` after the merge.
 - `pixi run --frozen -e pyforge-guild spec-surface-check`: exit 0 after the memlog reconciles and scoped stamps.
 
-## Criteria from v6 epics.md (Story 22.18)
+## Criteria (Story 22.18)
 
 As the operator who merged `origin/main` into marshal 22.17's branch by hand after its landing was refused on `scripts/.spec-surface-baseline.json`,
 I want the CAP-4 heal to resolve a baseline conflict by taking `main`'s baseline and re-running the landing's own scoped reconcile on the merged tree,
@@ -158,7 +157,6 @@ So that two landings that both stamped the baseline both land, with no hand merg
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-137 (← spec-marshal-drain-self-resolution CAP-3; Story 28.20, the CAP-4 heal) on MARSHL-CAP-162's dispatch landing (← spec-marshal-single-story-dispatch CAP-4; Story 22.4), reusing MARSHL-CAP-261's scoped reconcile (Story 53.2, Story 82.3) and MARSHL-CAP-284's healed-head check wait (Story 80.1) • Dream 2026-10-07 (baseline conflict)
 **Flag:** none
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py` (`is_mechanical_conflict_path` about :173, `unknown_conflict_paths` about :202: the baseline becomes mechanical; a pure helper names the Specs whose baseline entries changed between two baseline texts), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py` (`try_heal_dispatch_land_merge` about :69-:197, `_resolve_mechanical_conflicts` about :200-:275, `_try_union_heal` about :278-:343), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (`_reconcile_spec_surface_drift` about :374-:826, reused and never copied; the heal call and its `MRS-DISP-038` refusal about :1582-:1625); marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-18-a-landing-heals-a-spec-surface-baseline-conflict-by-re-stamping-on-main-s-baseline.md`
 **Given** a dispatch branch whose landing reconcile stamped a Spec, and a `main` that stamped the same Spec after the branch's merge base, as marshal 22.17 (PR #1899, run `pyforge-marshal-20261007T090238879Z-39903546`) and warden 14.2 / steward 74.2 both did with `spec-pyforge-core` on 2026-10-07, so `forge.merge_pr` fails and the heal finds `scripts/.spec-surface-baseline.json` among the conflicted paths
 **When** `try_heal_dispatch_land_merge` runs
 **Then** it takes `origin/main`'s baseline as the merge result for that path, re-runs the landing's own scoped reconcile on the merged tree (`--write-baseline` with `--spec` for each Spec whose baseline entry the branch changed since the merge base and each further Spec the verdict names for the branch's own paths, and `--accept` for the branch's own paths only), commits it, pushes once, waits for the healed head's checks (Story 80.1) and retries the merge; the landed baseline holds `main`'s entry byte for byte for every Spec the branch did not stamp, and `spec-surface-check` is green on the landed tree

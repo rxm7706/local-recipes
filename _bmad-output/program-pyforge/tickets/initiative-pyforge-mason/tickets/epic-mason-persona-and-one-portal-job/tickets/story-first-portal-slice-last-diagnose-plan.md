@@ -9,7 +9,6 @@ baseline_revision: c3f75232a15bb3c28730c546e8f955cda59054df
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -32,7 +31,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally. `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key `11-2-first-portal-slice-recipe-diagnose`.
+Ledger key `11-2-first-portal-slice-recipe-diagnose`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -71,13 +70,13 @@ deferred: []
 
 ## Design Notes
 
-Bind to epics.md Story 11.2 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 11.2 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 Last diagnose is an in-process PortalClient job, not CFE on GET and not MinIO. The equivalent snapshot is a portal projection so django-mason never imports `pyforge.mason`.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 - 2026-08-26: planning pass — Code Map, I/O matrix, PortalClient.last_diagnose
 
 ## Review Triage Log
@@ -102,7 +101,7 @@ Files:
 - `src/shared/packages/django-mason/src/django_mason_portal/` — register job, call client from `chrome_home`, render `#mason-last-diagnose`
 - `src/shared/packages/pyforge-mason/tests/meta/test_portal_last_diagnose.py` — station AST/surface gates
 - `src/platform/tests/test_mason_portal_last_diagnose.py` — mason-role render + forbidden-without-client
-- `planning-artifacts/specs/spec-11-2-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md….md` — tracked story spec
 
 Review: 1 low patch applied; follow-up score 1 → false. Rejected live CFE-on-GET, Client+Postgres E2E, HTMX hx- extras, and generic multi-station PortalClient jobs.
 
@@ -115,7 +114,7 @@ Residual risks: last diagnose is a portal-owned equivalent snapshot, not a live 
 **Commands:**
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 11.2)
+## Criteria (Story 11.2)
 
 As a mason operator,
 I want `/stations/mason/` to show one `mason diagnose` (or equivalent) result,

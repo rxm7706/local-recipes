@@ -71,7 +71,7 @@ Ledger key: `117-38-warden-s-package-half-runs-as-two-shards`.
 
 Scored by the runner's times, the two shards hold 55 and 53 s of the suite's 108 summed seconds. Locally at four workers the two groups pass and hold all 2,544 tests (1,535 and 121, 745 and 143 across the task's two segments).
 
-## Criteria from v6 epics.md (Story 117.38)
+## Criteria (Story 117.38)
 
 As the operator whose PR waits on warden's package half,
 I want `warden-test` split in two as the other station suites are,
@@ -80,13 +80,12 @@ So that its one 88 to 92 s job becomes two shorter ones.
 **Type:** chore • **Effort:** S • **Deps:** 117.35 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`warden-test`, `warden-gate`), `tests/durations/pyforge-warden.json`, `pixi.toml` (`pyforge-warden-coverage-gate` reads `warden-unit*.json`, as the other sharded suites' gates do; the `pyforge-warden` feature declares `pytest-split`, as every other sharded suite's does), `pixi.lock` (`pytest-split` 0.11.0 joins the `pyforge-warden` environment, nothing else moves)
-**Spec:** `planning-artifacts/specs/spec-117-38-warden-s-package-half-runs-as-two-shards.md`
 **Given** `warden-test` is one job of 88 to 92 s, 55 to 65 s of it the suite, and every other long station suite runs in shards (Story 117.10)
 **When** it runs as two shards by `tests/durations/pyforge-warden.json`, written from the runner's times, each shard uploading its own coverage report, and `warden-gate` and its local twin `pyforge-warden-coverage-gate` reading `warden-unit*.json`
 **Then** scored by the runner's times each shard holds about 54 s of the suite's 108 summed seconds, and the gate merges both reports with the live half's
 **And** the local preflight still runs the task unsharded
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8444, the archived Story 117.38's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -33,11 +32,11 @@ Type / Effort / Deps: docs / L / S-37.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: docs / L / S-37.1.
 
 ## Source
 
-Contract recovered from `epics.md` Story 37.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 37.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 37.2 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 37.2)
+## Criteria (Story 37.2)
 
 As a fleet operator,
 I want all 68 remaining stories given one of five verdicts with `file:line` or
@@ -87,6 +86,6 @@ corrected with tests, each traceable to its verdict row
 OQ-A1 ("corrected to 24 valid (6 unfalsifiable)"), so 68/68 includes six rows whose premise
 could not be settled
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-26`, `MARSHL-CAP-28` and `MARSHL-CAP-29`. Restored: `MARSHL-CAP-26` from `archive-v6/epics.md` line 5530 (Story 37.2's `**FR/AD:**` line: `spec-artifact-chain-reconciliation CAP-2`); `MARSHL-CAP-28` from `archive-v6/epics.md` line 5530 (Story 37.2's `**FR/AD:**` line: `CAP-4`); `MARSHL-CAP-29` from `archive-v6/epics.md` line 5530 (Story 37.2's `**FR/AD:**` line: `CAP-5`).
+The entry covers `MARSHL-CAP-26`, `MARSHL-CAP-28` and `MARSHL-CAP-29`.

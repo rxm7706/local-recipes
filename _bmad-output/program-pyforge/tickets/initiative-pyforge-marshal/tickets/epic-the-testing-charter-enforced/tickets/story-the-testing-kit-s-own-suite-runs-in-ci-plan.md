@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - .github/workflows/pyforge-station-tests.yml
   - pixi.toml
   - src/shared/packages/pyforge-testing-kit/tests/unit/test_flags.py
@@ -98,7 +97,7 @@ Type / Effort / Deps: fix / S / —.
 - LOW 4, the job comment sat above the header and so inside `core-test`'s block: moved under the header, which restores the meta test's full path.
 - LOW 5, the env-matrix refresh and the stamp catch-up were unrecorded: recorded above; the leg mutation test pins its message.
 
-## Criteria from v6 epics.md (Story 19.5)
+## Criteria (Story 19.5)
 
 As the operator who relies on `pyforge-testing-kit` in every station's meta tests,
 I want the kit's own suite to run in CI and in the local station-tests twin,
@@ -106,12 +105,11 @@ So that a change to the kit or to an input it reads cannot leave it red unseen.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-130 (Story 19.2), spec-pyforge-testing-charter TEST-CAP-3, TEST-CAP-4 •
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `pixi.toml` (`pyforge-station-tests`), `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/flags.py` (docstring), `src/shared/packages/pyforge-testing-kit/tests/unit/test_flags.py`, `src/shared/packages/pyforge-testing-kit/tests/meta/test_testing_kit_lane_wired.py` (new)
-**Spec:** `planning-artifacts/specs/spec-19-5-the-testing-kit-s-own-suite-runs-in-ci.md`
 **Given** a pull request that touches the kit, an input its suite reads, or the shared surface
 **When** `pyforge-station-tests` runs, or `pyforge-station-tests` runs locally
 **Then** the kit's suite runs through its pixi task, and it passes on `main`
 **And** a station-only pull request skips it; removing the job, its gate, a trigger or the local leg fails the kit's meta test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-152` (FR-130), `TEST-CAP-3` and `TEST-CAP-4`. Restored: `MARSHL-REQ-152` from `archive-v6/epics.md` line 3309 (Story 19.5's `**FR/AD:**` line: `FR-130`); `TEST-CAP-3` from `archive-v6/epics.md` line 3309 (Story 19.5's `**FR/AD:**` line: `spec-pyforge-testing-charter CAP-3`); `TEST-CAP-4` from `archive-v6/epics.md` line 3309 (Story 19.5's `**FR/AD:**` line: `CAP-4`).
+The entry covers `MARSHL-REQ-152` (FR-130), `TEST-CAP-3` and `TEST-CAP-4`.

@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -245,7 +244,7 @@ finding is a real, expected reconciliation task for whoever lands this branch ag
 `main` (which already carries Story 2.4's `new()` in this same first-verb position) -- not a defect
 in this diff, but worth flagging explicitly for the landing step.
 
-## Criteria from v6 epics.md (Story 2.5)
+## Criteria (Story 2.5)
 
 As a **user**,
 I want **to validate a recipe against conda-forge policy**,
@@ -388,7 +387,6 @@ exemption, not `optimize()`/`scan()`'s scoped-probe pattern).
   - `[medium]` `[patch]` Blind Hunter found every failing-`CfeResult` assertion in `test_cli.py`/`test_recipe.py` forced `--format json`, leaving `recipe validate`'s default text-mode rendering of a failing result untested -- added `test_recipe_validate_failing_cfe_result_text_mode_still_renders_ok_and_exits_failed` asserting `EXIT_FAILED` plus the rendered text body, with no JSON flag. Suite now 992 passed (was 991).
 
 
-
 The exit-code projection is the one non-obvious decision here: every sibling verb
 (`build`/`diagnose`/`optimize`/`scan`/`submit`/`update`) always returns `EXIT_OK` from `cli.py`
 regardless of the wrapped tool's own outcome ("the gap is data," `doctor`'s established precedent).
@@ -448,6 +446,6 @@ test marked `slow`. `git diff --stat` confirms exactly the five intended files c
 architecture-scoped (see breakdown above) -- none is a regression or a gap this story introduced in
 isolation.
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-8` (FR-8).

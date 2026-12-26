@@ -50,4 +50,3 @@ Minted 2026-10-17 from the station Dream's entry of that date (kedro-viz-publish
 
 ## Notes
 
-- Converted from v6 `## Epic 32` (ledger key `epic-32`: done).

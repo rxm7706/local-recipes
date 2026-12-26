@@ -53,4 +53,3 @@ Goal: A user can install `mason`, run it, and trust its output and its self-repo
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

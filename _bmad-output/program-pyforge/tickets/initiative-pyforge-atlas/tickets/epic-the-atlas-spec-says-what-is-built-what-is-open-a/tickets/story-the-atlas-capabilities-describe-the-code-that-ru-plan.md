@@ -11,13 +11,13 @@ difficulty: medium
 story: '46.2'
 spec: pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/SPEC.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/.memlog.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/live-sources.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-46-2-the-atlas-capabilities-describe-the-code-that-runs.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-spec-says-what-is-built-what-is-open-a/tickets/story-the-atlas-capabilities-describe-the-code-that-ru-plan.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
@@ -26,7 +26,6 @@ context:
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py
-  - archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-conda-forge-packaging-inventory-operations/.memlog.md
 warnings: []
 deferred: []
 ---
@@ -41,7 +40,7 @@ deferred: []
 - **The memlog is already written.** The mint of 2026-11-10 logged the `change`, `correction` and `constraint` entries for CAP-1, CAP-35, CAP-36, CAP-43, CAP-50..CAP-52, CAP-54..CAP-56, CAP-59, CAP-64, CAP-65, CAP-69..CAP-72 and the two Constraints. Read each against the tree and append a `correction` where it disagrees; then render through the anchored script with both self-validate passes logged, as Story 46.1 does.
 - **ATLAS-CAP-64 and ATLAS-CAP-65 (ruled).** Ruling 4 of the second addendum: both hold to the story-close figures `live-sources.md` records. The text says so; `live-sources.md`'s header paragraph gains the sentence that begins 'A root with no legacy database' and says such a root is held to those recorded figures. Only the header paragraph of `live-sources.md` changes.
 - **The spine.** AD-3's heading becomes 'AD-3 — Seven sealed domain pipelines, five governed additions; producer owns the dataset (FR-2)' and the first sentence of its Rule 'the sealed migration set is exactly spec § 5.2 (…); twelve pipelines are registered (see the amendment below)'. The 2026-08-26 / 2026-11-01 amendment on the same rule stays. The naming-convention row and the structural seed gain the five governed additions. The id `AD-3` and its `Binds:` line do not move.
-- **The cascade.** The PRD, the spine and `epics.md` each gain one dated `Currency reconciliation — 2026-11-10 (Story 46.2)` section recording these edits.
+- **The cascade.** The PRD, the spine and `tickets.toml` each gain one dated `Currency reconciliation — 2026-11-10 (Story 46.2)` section recording these edits.
 - MUST 3's companion half (`catalog-contract.md`, `gate-contract.md`) is Story 47.2's; the record of every outside read is `contract.md`, Story 47.1's. Ledger modes are not this story's.
 
 Ledger key: `46-2-the-atlas-capabilities-describe-the-code-that-runs`.
@@ -110,7 +109,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 - Cite an archived companion by a full path that exists.
 
 **Never:**
-- Never hand-edit `SPEC.md`; never move a file under `archive/`.
+- Never hand-edit the initiative ticket; never move a file under `archive/`.
 - Never name an env inline for `dashboard-dryrun` or `dashboard-serve`: cite `gate-contract.md`.
 - Never change `live-sources.md` beyond its header paragraph.
 
@@ -141,7 +140,7 @@ Status: backlog (minted 2026-11-10).
 
 Build 2026-11-11 (wave BUILD-2; the status moves at the ledger close, not here):
 - Memlog first: four `correction` entries read the 2026-11-10 entries against the tree, then the anchored script
-  render of `SPEC.md` (26 anchors, each asserted once after a check-only run), then both self-validate passes logged
+  render of the initiative ticket (26 anchors, each asserted once after a check-only run), then both self-validate passes logged
   as `event` entries.
 - Where the tree disagreed with the logged text: `artifactory_downloads` writes five Parquet datasets and one TSV
   partition, not "4 catalog entries"; twelve pipelines are registered at the default of ATLAS-CAP-13's kill switch (eleven
@@ -165,7 +164,7 @@ Build 2026-11-11 (wave BUILD-2; the status moves at the ledger close, not here):
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 46.2)
+## Criteria (Story 46.2)
 
 As a reader who rebuilds atlas from its Spec alone,
 I want each capability to describe the pipelines, legacy reads, data-root resolvers, flags and exit codes the code has,
@@ -173,8 +172,7 @@ So that a rebuild from the Spec builds what runs, not what the 2026-09-17 fold r
 
 **Type:** chore • **Effort:** M • **Deps:** S-46.1 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-1, ATLAS-CAP-35, ATLAS-CAP-36, ATLAS-CAP-43, ATLAS-CAP-50, ATLAS-CAP-51, ATLAS-CAP-52, ATLAS-CAP-54, ATLAS-CAP-55, ATLAS-CAP-56, ATLAS-CAP-59, ATLAS-CAP-64, ATLAS-CAP-65, ATLAS-CAP-69, ATLAS-CAP-70, ATLAS-CAP-71, ATLAS-CAP-72 and the Constraints 'One frozen exit-code convention' and 'Public sources live by default'; no FR; AD-3 (its heading and the first sentence of its Rule), AD-12 (the bring-up tool's exception)
 **Flag:** none (`type: chore`)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, `.memlog.md` and `live-sources.md` (header paragraph only); the PRD, the spine (AD-3's heading and Rule sentence, the naming row, the structural seed) and `epics.md` (one dated `Currency reconciliation — 2026-11-10 (Story 46.2)` section each)
-**Spec:** `planning-artifacts/specs/spec-46-2-the-atlas-capabilities-describe-the-code-that-runs.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, `.memlog.md` and `live-sources.md` (header paragraph only); the PRD, the spine (AD-3's heading and Rule sentence, the naming row, the structural seed) and `tickets.toml` (one dated `Currency reconciliation — 2026-11-10 (Story 46.2)` section each)
 **Given** the Spec says seven pipelines where twelve are registered, two capabilities are hollow, six cite companions that exist only under `archive/`, and the data-root precedence covers one of four resolvers
 **When** the story renders the Spec memlog's 2026-11-10 entries for these capabilities and the two Constraints
 **Then** CAP-1 counts seven sealed pipelines and five governed additions, ATLAS-CAP-51 and ATLAS-CAP-52 carry their restored intent and success, every archived companion cite is a path that exists, ATLAS-CAP-36 lists the legacy reads, ATLAS-CAP-64 and ATLAS-CAP-65 name `pyforge.atlas.live_public_sources` and hold to the story-close figures in `live-sources.md`, ATLAS-CAP-69 states the four resolvers, ATLAS-CAP-72 names the `SelfExplainML` channel, and AD-3 no longer says the pipeline set is seven

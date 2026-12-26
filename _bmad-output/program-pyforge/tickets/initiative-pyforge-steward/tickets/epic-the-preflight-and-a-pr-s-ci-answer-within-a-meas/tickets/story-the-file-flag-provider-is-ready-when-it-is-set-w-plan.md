@@ -14,7 +14,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/django-pyforge/src/django_pyforge/flags.py", "src/platform/tests/test_openfeature_file_flags.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
 warnings: []
@@ -129,7 +128,7 @@ Ledger key: `117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polli
   - `[false]` `[reject]` Docstring formatting broken — fixed in patch pass.
   - `[false]` `[reject]` Story cites line 285 for error prefix — line moved with new tests; matchers unchanged.
   - `[low]` `[reject]` `test_unreadable_tree_raises_after_timeout` name stale — spec forbids renaming tests; behavior still raises with `FILE provider not ready`.
-  - `[low]` `[defer]` `epics.md` backlog vs story `in-progress` — ledger sync is harness-owned; not introduced by this diff.
+  - `[low]` `[defer]` `tickets.toml` backlog vs story `in-progress` — ledger sync is harness-owned; not introduced by this diff.
   - `[false]` `[reject]` Memlog STEWRD-CAP-175 vs STEWRD-CAP-175/FR-49 wording — both memlogs name the same paths; cosmetic cross-spec phrasing only.
   - `[false]` `[reject]` Memlog “realized” overstates AC4/AC5 — STEWRD-CAP-175 text unchanged per story; performance evidence recorded below.
 
@@ -148,7 +147,7 @@ Status: done
 
 ### Review
 - Patches applied: 2 (`low`).
-- Deferred: 1 (`epics.md` status sync).
+- Deferred: 1 (`tickets.toml` status sync).
 - Rejected: 7 (AC5 triple-run vs main not automated in-session; stale test name per spec constraints).
 
 ### Verification
@@ -205,7 +204,7 @@ Reviewed in a session separate from the implementer's:
 - The one change: a team-memory record the run added (`.claude/memory/project/story-117-53-...`) described the story,
   not a reusable rule, so it is removed with its hub line.
 
-## Criteria from v6 epics.md (Story 117.53)
+## Criteria (Story 117.53)
 
 As the operator whose PR waits on Platform CI's test job and its local twin,
 I want `configure_file_provider` to register its provider synchronously instead of polling until it is ready,
@@ -214,13 +213,12 @@ So that the flag tests stop sleeping 50 ms for every provider they set.
 **Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/flags.py` (`configure_file_provider` registers through `api.set_provider_and_wait`), `src/platform/tests/test_openfeature_file_flags.py` (no sleep, and the failure cases, tested)
-**Spec:** `planning-artifacts/specs/spec-117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait.md`
 **Given** a profile on `3cc9e99816`: `platform-ci-local-test` alone took 144 s and 299 CPU-seconds, its full-suite step 92 s at `-n 4`; `test_openfeature_file_flags.py` alone took 70 s of wall and 21 CPU-seconds, each of its 1,356 `configure_file_provider` calls sleeping in `wait_until_ready`'s 50 ms loop, while twenty synchronous registrations took 0.019 s
 **When** `configure_file_provider` registers its provider with `api.set_provider_and_wait`
 **Then** it returns with the provider READY without sleeping; the module alone takes under 20 s; and the lane's full-suite step, median of three runs alone the same day at `-n 4`, is shorter than on main's files, with no step's median longer by more than 10% and 2 s
 **And** a file the provider cannot load still raises `RuntimeError`; callers see the same values and environment variables; no assertion is removed or weakened, and no test is skipped or re-marked
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8684, the archived Story 117.53's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

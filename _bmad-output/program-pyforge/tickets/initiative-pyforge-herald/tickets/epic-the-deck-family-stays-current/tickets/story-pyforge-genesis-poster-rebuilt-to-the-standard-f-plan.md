@@ -39,12 +39,7 @@ the seed (greenfield/brownfield), the fleet, and the Dream tier by status. Rende
 full-page PNG at 1240 px, look at it in tiles, fix clipping/overlap, record the measurements in
 the deck README ledger with the Design etag `PENDING-PUSH`.
 
-**Grounding sources (tracked only):** `docs/dreams/pyforge-charter.md`,
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, `archive/docs/governance/spec-pyforge-genesis/SPEC.md`,
-`docs/governance/guild-roster.json`, `docs/dreams/README.md`, `AGENTS.md`,
-`docs/dreams/agentic-sdlc-autonomy.md`, `docs/dreams/pyforge-unifying-strategy.md`, and the
-prior poster's still-true prose. No number, version, status or date from any of them ships
-without a `facts.yaml` row.
+No number, version, status or date from any of them ships without a `facts.yaml` row.
 
 ## Boundaries & Constraints
 
@@ -64,8 +59,6 @@ without a `facts.yaml` row.
 **Never:**
 - Never edit the Spec folder, `pixi.toml`, `docs/`, `scripts/`, the sprint ledgers or
   `scripts/.spec-surface-baseline.json` (operator reconciles).
-- Never run `scripts/bmad-switch`; never touch the primary checkout or another deck's folder;
-  never restrict size at authoring time; never invent a fact row; never merge the PR.
 - Never use "Canopy" as a product name — retired by `pyforge-unifying-strategy`'s 2026-08-24
   grounding; the enterprise/air-gap section says "the estate" instead.
 
@@ -86,9 +79,6 @@ without a `facts.yaml` row.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-authored 2026-09-13 in worktree `lr-wb-genesis` on branch
-`herald/20-11-pyforge-genesis-poster` from `origin/main` `bc8ae85dd1` (Wave B; physical paths,
-no `bmad-switch`, primary checkout untouched).
 
 **Acceptance Criteria:** poster meets every floor in `infographic-standard.md`; `--check`
 reports `0 unmarked, 0 mismatch`; full-page PNG reviewed with no clipped/overlapping/blank
@@ -157,7 +147,7 @@ than a dirty working copy, and the poster re-rendered and re-inspected.
 `.herald/deck-qa/pyforge-genesis/standalone.png` plus ten 2500 px tiles reviewed by eye;
 `python -m pyforge.doctor.sources spec-surface` verdict recorded in the PR body.
 
-## Criteria from v6 epics.md (Story 20.11)
+## Criteria (Story 20.11)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave B
 **Surface:** `presentations/pyforge-genesis/project/PyForge Genesis Infographic standalone.html`, `presentations/pyforge-genesis/facts.yaml`, `presentations/pyforge-genesis/README.md` • Design project `6af4c28d-d510-4e9b-b788-6c0e5d651183`

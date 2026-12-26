@@ -35,4 +35,3 @@ Minted 2026-11-10 with Epics 122 and 123.
 
 ## Notes
 
-- Converted from v6 `## Epic 124` (ledger key `epic-124`: done).

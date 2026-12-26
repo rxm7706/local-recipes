@@ -9,7 +9,6 @@ baseline_revision: '8efd0d51dbdde6cc799be03c459064a06c6793fa'
 review_loop_iteration: 1
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -42,7 +41,7 @@ Type / Effort / Deps: fix / L / —.
 
 **Always:** Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. Keep `warden scan` the sole PR verdict and the frozen report schema additive-only. Reconcile every Spec `spec-surface` names for a governed path (a memlog entry naming the path, then a scoped stamp; AGENTS.md pre-PR item 5).
 
-**Never:** Never add a second verdict or change the exit-code lattice. Never change what an adapter emits per observation (reconciliation belongs to the union). Never close a row without its landed fix and a cited `verified:` line. Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** Never add a second verdict or change the exit-code lattice. Never change what an adapter emits per observation (reconciliation belongs to the union). Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 </intent-contract>
 
@@ -79,7 +78,7 @@ Minted 2026-10-03 from the operator's Phase 4+5 rulings (open medium and low def
 ### 2026-10-03 — Second landing review (independent reviewer); fixed by the operator session
 All send-back code items hold; every gate exits 0; the seven follow-up-review rows are byte-identical to main. The operator session fixed what remained, so the story lands without another session:
 - `medium` Four `verified:` citations had drifted with this pass's edits: now `eligibility.py:101` (the recorded set), `eligibility.py:118` (the re-derivation), `eligibility_sbom.py:95` (the saved property) and `sources.py:275` (the specVersion check).
-- `medium` The seven follow-up-review ids and their criterion are withdrawn from this spec and from `epics.md` (above). The triage entry below that rejects this as read-only is superseded.
+- `medium` The seven follow-up-review ids and their criterion are withdrawn from this spec and from `tickets.toml` (above). The triage entry below that rejects this as read-only is superseded.
 - `medium` Re-deriving the status was untested where the override changes the outcome (two mutants survived): `tests/unit/test_eligibility_rederive.py` adds an override that flips the outcome and a hand-built result whose stored status disagrees with its policy.
 - `low` `test_sources.py`: the missing-specVersion assertion now checks `spec_version is None` (its `or` half was always true). Restored main's one-line `ingest` and the `key` name in the union loop (churn left by the reverted changes). The DW-FU-7-1 citation is `eligibility.py:166` (the triage entry below says `:168`).
 
@@ -126,7 +125,7 @@ Verification: `pixi run --frozen -e pyforge-warden pyforge-warden-test` — pass
 
 Residual risk: Seven follow-up-review deferrals remain open until marshal review-agent batches run; intent-contract AC text still lists eleven row closures — operator ruling in Spec Change Log governs scope.
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 As a consumer of warden's eligibility answer,
 I want warden's open medium and low deferred-work rows fixed where they live,
@@ -138,4 +137,3 @@ So that the answer is reproducible from its result alone and the deferral burn-d
 **When** each is fixed where its behaviour lives and the one whose fix already landed is re-read and pinned
 **Then** each eligibility result records the effective required authority set, one package identity yields one result whose provenance keeps every observation, and an unsupported CycloneDX `specVersion` is refused
 **And** each row is closed with a `resolution:` naming this story and a `verified:` line citing the `path:line` it fixed; `warden scan` stays the sole verdict; `pixi run --frozen -e pyforge-warden pyforge-warden-test` green
-**Spec:** `planning-artifacts/specs/spec-17-1-eligibility-records-its-policy-and-warden-s-other-open-deferrals-close.md`

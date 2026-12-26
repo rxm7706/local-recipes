@@ -35,7 +35,6 @@ context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -516,7 +515,7 @@ The three windows the 2026-11-12 ruling planned are now closed.
 
 The integrator's own full `pr-preflight` on the branch's final commit is recorded in the PR description.
 
-## Criteria from v6 epics.md (Story 124.2)
+## Criteria (Story 124.2)
 
 As a station whose suite is split,
 I want its live-tree half to run as its own CI job that fires on exactly what it reads,
@@ -525,7 +524,6 @@ So that Story 124.1's split drops no `live_tree` test from CI, and a planning ed
 **Type:** feature • **Effort:** L • **Deps:** S-120.5, S-121.1, S-121.2, S-121.3, S-121.6, S-121.7, S-122.2, S-122.3, S-123.1, S-123.2, S-123.3, S-124.1, S-124.4 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 and STEWRD-CAP-166 (a registry row per job) • no new CAP, no AD moves
 **Flag:** none (`type: feature`, `flag-exempt: detector-or-gate`: CI jobs and a gate)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `docs/governance/ci-surfaces.yaml`, `docs/governance/preflight-budgets.toml` (a governance act: the first measured medians), `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py`, `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py`
-**Spec:** `planning-artifacts/specs/spec-124-2-each-split-suite-runs-its-live-tree-half-as-its-own-ci-job.md`
 **Given** STEWRD-CAP-175 says each suite is two tasks and two CI jobs; only steward and doctor have a live job, and every story of this PR that adds, renames or re-marks a station test module has landed
 **When** each split suite gets a `<s>-live-test` job on steward-live-test's shape (its own pixi env, a coverage upload; scribe's with the pgvector pg17 service; warden's checkout holding pixi.lock, pixi.toml, .claude/skills/** and src/**), the package jobs fire on their package and the shared surface, the path arrays are derived, ROOT_HANDOFF_INPUTS declares every root handoff (doctor's `test_live_<x>.py` renames included), and `docs/foundry/capability-ledger.yaml` joins doctor's and steward's live paths
 **Then** a live job exists for every split suite; every read fires a job and no package half reads outside its package; the registry matches the workflow; path filters agree; budgets name the new lanes and the budget report runs

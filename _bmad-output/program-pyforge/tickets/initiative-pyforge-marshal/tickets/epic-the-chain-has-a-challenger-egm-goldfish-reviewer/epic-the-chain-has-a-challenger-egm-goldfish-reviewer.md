@@ -27,7 +27,7 @@ all five stages in v1; a red readiness report only reports in v1. **HARD boundar
 (no CI failure, no ledger write, no `blocked` flip, no `status` move); a reviewer receives the target, the Spec's
 `glossary.md`, the cited Dream entry and the stage's standard as absolute paths and never `AGENTS.md`, `CLAUDE.md`,
 a memlog, a URL or session text; reports live under Tier 3 `implementation-artifacts/egm/`; `egm-bootstrap` is never
-run on this repo; `SPEC.md` is never hand-edited (memlog event, then the anchor-asserting script render, both
+run on this repo; the initiative ticket is never hand-edited (memlog event, then the anchor-asserting script render, both
 self-validate passes logged). The doctor advisory source, the steward estate pin row and the scribe
 instruction-surface line are Kinship entries on those stations' Dreams, minted when their stories are reached.
 
@@ -60,4 +60,3 @@ Minted 2026-11-01 from `spec-pyforge-marshal` MARSHL-CAP-298..MARSHL-CAP-303 (it
 
 ## Notes
 
-- Converted from v6 `## Epic 113` (ledger key `epic-113`: done).

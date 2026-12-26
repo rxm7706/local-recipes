@@ -47,4 +47,3 @@ Minted 2026-09-28 from the station Dream's entry *Mason packages the intake tool
 
 ## Notes
 
-- Converted from v6 `## Epic 21` (ledger key `epic-21`: done).

@@ -8,8 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - docs/reference/enterprise-deployment.md
-  - src/platform/deploy/README.md
   - src/platform/deploy/charts/platform/values.yaml
   - src/platform/deploy/charts/platform/templates/_helpers.tpl
   - src/platform/config/settings/base.py
@@ -119,7 +117,7 @@ Follow-up review recommended: false
 
 The enterprise profile stays outside the platform image: ESO syncs Vault → Kubernetes Secret; the chart consumes `secretKeyRef` only (canopy:AD-19). Assertion keys are documented in the ESO example for operators who inject them via env (chart wiring is a follow-on); dual-key rotation leverages the five-minute assertion TTL rather than code changes to multi-key JWKS.
 
-## Criteria from v6 epics.md (Story 48.4)
+## Criteria (Story 48.4)
 
 **Type:** docs+feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-4` • red-team X-7 • `canopy:AD-19`
 **Surface:** `docs/reference/enterprise-deployment.md`, `src/platform/deploy/overlays/` (an `ExternalSecret` example), `pyforge-steward` keys runbook

@@ -73,10 +73,10 @@ Type / Effort / Deps: feature / M / S-16.1.
 ### Living CAP citations
 
 - `spec-pyforge-warden` WARDEN-CAP-26 (FR-43): the inventory is published as data other stations read, never through an
-  import. This is the project-item extension the operator's 2026-10-11 option text names. WARDEN-CAP-26's `SPEC.md` text still
+  import. This is the project-item extension the operator's 2026-10-11 option text names. WARDEN-CAP-26's the initiative ticket text still
   says "a GitHub Enterprise organisation" and "GHE credentials come from Steward (steward Story 75.1)". For this story
-  and Story 16.1 the 2026-10-11 decision entries in the Spec memlog govern where the two differ, until `bmad-spec`
-  re-derives `SPEC.md`. WARDEN-CAP-16 (the service skeleton, keys-not-blobs).
+  and Story 16.1 the 2026-10-11 decision entries in the Spec memlog govern where the two differ, until `bmad-agent-po`
+  re-derives the initiative ticket. WARDEN-CAP-16 (the service skeleton, keys-not-blobs).
 - `spec-feature-flag-governance:FTFLAG-CAP-1`.
 
 ## Acceptance Criteria
@@ -184,7 +184,7 @@ Deps: S-16.1.
 
 - 2026-10-11: minted `ready-for-dev` (ledger `backlog`, Deps S-16.1) from the operator's rulings of that date, which
   chose "Whole org + 2 projects". Bound to WARDEN-CAP-26 (FR-43). The flag is `pyforge.warden.fleet_project_items`.
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 16.5 Surface line now also names `django_warden_fabric/fleet_project_items.py`, `pyforge/warden/fleet_github_graphql.py` and Story 16.1's `fleet_inventory.py`, where the work landed, in full paths (EGM audit WAR-D-C3). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 16.5 Surface line now also names `django_warden_fabric/fleet_project_items.py`, `pyforge/warden/fleet_github_graphql.py` and Story 16.1's `fleet_inventory.py`, where the work landed, in full paths (EGM audit WAR-D-C3). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
 ## Review Triage Log
 
@@ -268,7 +268,7 @@ Send-back of the minors before landing: F1-F5 in one pass; the orchestrator re-v
 
 - No review yet (minted 2026-10-11). Implementation and review stay separate.
 
-## Criteria from v6 epics.md (Story 16.5)
+## Criteria (Story 16.5)
 
 As the operator,
 I want warden to inventory the items of the GitHub Projects I designated in the fleet's organisation,
@@ -277,13 +277,12 @@ So that the estate can read what those projects track, and in which state, witho
 **Type:** feature • **Effort:** M • **Deps:** S-16.1 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43), the project-item extension the operator's 2026-10-11 ruling names • spine Decision 2 • Dream 2026-10-11
 **Flag:** `pyforge.warden.fleet_project_items` (OFF: no project-item inventory exists; the action is listed as disabled and refuses)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/` (`fleet.py` a query-only GraphQL client over 16.1's credential provider and config reader, `tasks.py` a keys-not-blobs Celery task, `management/commands/warden_fleet_project_items.py`, the portal action, the JSON project-items export; no model, no migration), `src/platform/tests/`, `src/platform/config/flags.json` and `flag-overlays.json`, `src/shared/packages/django-warden/src/django_warden_fabric/fleet_project_items.py` (the project-items reader and its export), `src/shared/packages/pyforge-warden/src/pyforge/warden/fleet_github_graphql.py` (the query-only GraphQL client), `src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py` (Story 16.1's config reader and credential provider, reused), `src/platform/tests/test_warden_fleet_project_items.py`, `src/shared/packages/pyforge-warden/tests/unit/test_fleet_github_graphql.py` (amended 2026-11-01 in place: the GraphQL client landed in `fleet_github_graphql.py` and the reader in `fleet_project_items.py`, not `fleet.py`; the modules are named in full, EGM audit WAR-D-C3)
-**Spec:** `planning-artifacts/specs/spec-16-5-warden-inventories-the-items-of-the-operator-designated-github-projects.md`
 **Given** Story 16.1's credential provider and the project numbers in the gitignored `.warden/fleet-target.toml`
 **When** the operator starts a project-items inventory
 **Then** each item of each designated project is one entry in a gitignored JSON export (project number, content type, title, state, repository full name, `Status` value, updated-at), every page read, rewritten whole on a re-run
 **And** every request is a `POST /graphql` carrying a single `query` operation; a `mutation` or `subscription` is refused before a socket opens, and nothing edits a project, an item or a field
 **And** a fictional fixture organisation (`example-org`) with two fixture projects yields the expected export with no real network in the suite; the token is never persisted, and an unknown project, a GraphQL `errors` array or a missing login is a typed error with no partial export
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1052, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43).
+The entry covers `WARDEN-REQ-43` (FR-43).

@@ -231,7 +231,7 @@ mapping. No CLI wiring (Story 3.9's scope), matching the frozen intent contract.
 medium, 7 low), all fixed in the same commit; 8 rejected as noise or matching deliberate
 spec/precedent; 0 defer, 0 bad_spec, 0 intent_gap.
 
-**Repair pass (this session, 2026-08-13/14, bmad-dev-auto resume):** the prior session's work
+**Repair pass (this session, 2026-08-13/14, bmad-agent-dev resume):** the prior session's work
 (commit `ce442b3eee`) failed bmad-loop's own S-13.7 deterministic verify gate --
 `python scripts/spec_surface_reconcile.py` reported 6 `[drift]` findings because the owning Spec
 (`spec-pyforge-mason`)'s `.memlog.md` did not name the six changed paths. No code or intent-contract
@@ -251,7 +251,7 @@ governance memlog and baseline stamp; no code or test content changed in this pa
 **Residual risks:** None identified. This story adds no CLI wiring by design; the vocabulary and
 dry-run planner are exercised only by direct unit tests until Story 3.9 wires the `ship` verb.
 
-## Criteria from v6 epics.md (Story 3.3)
+## Criteria (Story 3.3)
 
 As a **user**,
 I want **a small, explicit set of ship targets that default to doing nothing**,
@@ -275,6 +275,6 @@ So that **I cannot publish by accident**.
 
 *Effort: S. Realizes FR-16, FR-19, NFR-9.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-16` (FR-16) and `MASON-REQ-19` (FR-19).

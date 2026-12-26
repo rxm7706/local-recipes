@@ -50,4 +50,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (marshal's own
 
 ## Notes
 
-- Converted from v6 `## Epic 103` (ledger key `epic-103`: done).

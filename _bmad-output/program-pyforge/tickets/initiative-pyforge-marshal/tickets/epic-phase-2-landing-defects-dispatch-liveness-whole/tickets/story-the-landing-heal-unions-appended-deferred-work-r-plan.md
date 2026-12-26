@@ -8,7 +8,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 declared_low_risk: false
 baseline_revision: '5a03be8691ce47485a9a0ff684e8e74d4333251a'
 ---
@@ -43,7 +42,6 @@ baseline_revision: '5a03be8691ce47485a9a0ff684e8e74d4333251a'
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py` -- Contains `is_mechanical_conflict_path` that needs to recognize deferred-work-ledger.md and `union_memlog_texts` as reference implementation
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py` -- Contains `_resolve_mechanical_conflicts` that needs to handle deferred work ledger conflicts similar to memlogs
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py` -- Contains tests for `union_memlog_texts` that need parallel tests for deferred work union function
-- `_bmad-output/projects/*/planning-artifacts/deferred-work-ledger.md` -- Target files that use `### DW-` entry format with metadata fields
 
 ## Tasks & Acceptance
 
@@ -92,7 +90,7 @@ The union function should treat each complete `### DW-` section as an atomic uni
 
 ## Review Triage Log
 
-### 2026-10-03 — Review pass (bmad-build-auto)
+### 2026-10-03 — Review pass (bmad-agent-dev)
 - verdicts: 4 findings — high 0, medium 0, low 0, false 2, maybe-false 0, reject 2
 - findings:
   - `false` `reject` branch_after_main duplicate when branch repeats main's block — heal VCS texts are parallel from merge-base, not branch-on-main with duplicate tail; no repro in landing path.
@@ -111,8 +109,8 @@ The union function should treat each complete `### DW-` section as an atomic uni
 - `high` `patch` **Duplicate entry.** When both sides append the same block and the branch appends another, `branch_only` is computed but the whole branch tail is appended. Probe: base + main `[A]` + branch `[A, B]` renders `A, A, B`. Fix: append only the `branch_only` blocks.
 - `medium` `patch` **Separator lost.** The base is `rstrip`ped and the next block starts with one newline. Probe on the live ledger: `status: closed\n### DW-probe-a`, with no blank line between entries. Fix: join appended blocks with the ledger's blank-line separator, and assert exact bytes in the live-ledger test.
 
-### 2026-10-03 — Review pass (bmad-build-auto)
-### 2026-10-03 — Review pass (bmad-build-auto)
+### 2026-10-03 — Review pass (bmad-agent-dev)
+### 2026-10-03 — Review pass (bmad-agent-dev)
 - verdicts: 3 findings — high 1, medium 1, low 1, false 0, maybe-false 0
 - findings:
   - `high` `patch` Data loss from `_validate_dw_entry` filtering — Removed validation; `_opaque_dw_blocks` keeps every `### DW-` section byte-identical; live ledger probe holds 482+2 entries.
@@ -162,7 +160,7 @@ The union function should treat each complete `### DW-` section as an atomic uni
 
 **Residual Risks**: `branch_after_main` fast path does not counter-dedupe when branch extends main with a repeated block; parallel-from-base merges use the dedup path.
 
-## Criteria from v6 epics.md (Story 83.3)
+## Criteria (Story 83.3)
 
 As the operator running stories as a parallel wave,
 I want the landing heal to resolve a conflict in which both sides only appended rows to the station's own
@@ -181,6 +179,6 @@ landing merges
 (MRS-DISP-038); no row is dropped or duplicated; removing the ledger rule fails its new test (mutation); `pixi run
 --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-230` (FR-230). Restored: `MARSHL-REQ-230` from `archive-v6/epics.md` line 8830 (Story 83.3's `**FR/AD:**` line: `FR-230`).
+The entry covers `MARSHL-REQ-230` (FR-230).

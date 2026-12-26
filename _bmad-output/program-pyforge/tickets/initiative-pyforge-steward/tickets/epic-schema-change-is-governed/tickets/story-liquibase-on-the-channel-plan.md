@@ -8,7 +8,6 @@ baseline_revision: '1e3c1f95dbd0ead43ad389d2497cda3c63079bcc'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
 warnings: []
@@ -24,11 +23,11 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Pins live on `feature.python-agent-platform.dependencies` so both `python-agent-platform` and composed `platform-dev` consume them. Workspace channels stay `conda-forge` + `SelfExplainML`. Do not rebuild published packages (`liquibase` 5.0.4; `liquibase-postgresql` 42.7.13 with JDBC under `share/liquibase/lib`). Spec path is `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward`. After `pixi.toml` change: `pixi project export conda-environment -e build > environment.yaml` and update `pixi.lock`. Cite canopy:FR-21 / canopy:AD-16.
+**Always:** Pins live on `feature.python-agent-platform.dependencies` so both `python-agent-platform` and composed `platform-dev` consume them. Workspace channels stay `conda-forge` + `SelfExplainML`. Do not rebuild published packages (`liquibase` 5.0.4; `liquibase-postgresql` 42.7.13 with JDBC under `share/liquibase/lib`). After `pixi.toml` change: `pixi project export conda-environment -e build > environment.yaml` and update `pixi.lock`. Cite canopy:FR-21 / canopy:AD-16.
 
 **Block If:** `pixi install -e python-agent-platform` cannot solve from those channels without authoring or rebuilding recipes.
 
-**Never:** Author or rebuild recipes. Introduce a new Containerfile/image. Helm Job / DML-only app role (Story 27.2). `sqlmigrate` CI gate (27.3). Test-runner rewrite (27.4). Start 27-2, 27-3, 27-4, or 12-7. `import pyforge` under `src/platform/`. `scripts/bmad-switch`.
+**Never:** Author or rebuild recipes. Introduce a new Containerfile/image. Helm Job / DML-only app role (Story 27.2). `sqlmigrate` CI gate (27.3). Test-runner rewrite (27.4).
 
 ## I/O & Edge-Case Matrix
 
@@ -96,7 +95,7 @@ Status: done
 
 `pixi install -e python-agent-platform` exit 0. Lock selects `liquibase` 5.0.4 and `liquibase-postgresql` 42.7.13 from SelfExplainML. Policy suite 6/6 green. Did not start 27-2.
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 As a platform operator,
 I want Liquibase 5.0.4+ inside the platform image,
@@ -106,8 +105,8 @@ So that production DDL has an auditable tool.
 **Blocked:** operator-owned packaging (`liquibase` ≥5.0.4, vendored PostgreSQL JDBC, no new image). This story does **not** author recipes.
 **Given** the package on the channel the platform env consumes **When** the env solves **Then** S-27.2 may start
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 1989, the archived Story 27.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-9 / canopy:FR-21 • canopy:AD-16
+The entry covers `UNIFY-CAP-9`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-21` (FR-21), which its entry covers. The entry's `covers` carries it since the conversion.

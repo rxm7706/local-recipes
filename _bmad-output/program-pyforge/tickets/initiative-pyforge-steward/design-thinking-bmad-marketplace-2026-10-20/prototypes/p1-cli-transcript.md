@@ -161,14 +161,14 @@ Kept pyforge-scribe (installed as a dependency; remove with --deps). Kept _bmad/
 
 ```console
 $ bmp new skill @dana/artifactory-auth
-Scaffolding with bmad-builder (bmad-workflow-builder)…
+Scaffolding with bmad-builder (bmad-toolsmith)…
   ✓ skills/dana/artifactory-auth/SKILL.md        frontmatter: name, description, tasks, owners
   ✓ skills/dana/artifactory-auth/steps.md        human-readable runbook (renders on the Pages card)
   ✓ skills/dana/artifactory-auth/listing.yaml    index entry (P2 schema), lane: instructions-only
 Next: edit, then `bmp lint` and `bmp publish`.
 
 $ bmp new agent @dana/release-captain
-Scaffolding with bmad-builder (bmad-agent-builder)…
+Scaffolding with bmad-builder (bmad-toolsmith)…
   ✓ agents/dana/release-captain/SKILL.md          persona-as-skill
   ✓ agents/dana/release-captain/customize.toml    BMAD agent menu
   ✓ agents/dana/release-captain/listing.yaml      kind: agent, requires: [], adapters: auto

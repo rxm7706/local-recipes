@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to scan for compliance with warden

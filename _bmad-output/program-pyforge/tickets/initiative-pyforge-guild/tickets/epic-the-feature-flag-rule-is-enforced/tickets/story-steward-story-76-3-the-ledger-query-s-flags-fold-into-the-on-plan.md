@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-one-flag-tree-can-say-what-the-flag-rule-nee/tickets/story-the-ledger-query-s-flags-fold-into-the-one-tree-plan.md` (its status reads `done`).
 - The work that enforces the rule: The ledger query's flags fold into the one tree and evaluate through OpenFeature.
 
-## Covers (v7 ids)
+## Covers
 
 - FTFLAG-CAP-5: The one flag tree shall hold per-environment overlays and, in flagd `metadata`, each flag's owner, story key and lifecycle dates.
 

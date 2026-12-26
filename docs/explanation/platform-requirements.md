@@ -8,9 +8,8 @@ verified: 2026-12-17
 
 # Platform Python dependencies — pixi is the sole authority
 
-The former `base.txt` / `production.txt` / `local.txt` install chains in the
-platform host's `requirements/` directory were retired by steward Story 16.1 (CAP-5 of
-`spec-platform-fifteen-factors`, a Spec since archived). That directory no longer exists.
+Every Python dependency of the platform host comes from a pixi environment of the repository's
+one `pixi.toml` and its lock. The platform host has no `requirements/` directory.
 
 | Need | Use |
 |------|-----|
@@ -18,5 +17,5 @@ platform host's `requirements/` directory were retired by steward Story 16.1 (CA
 | Local platform host + engines | env `platform-dev` (composes `python-agent-platform` + `platform-dev`) |
 | Container image (same env as host) | `[feature.python-agent-platform.dependencies]` |
 
-Do **not** reintroduce `*.txt` requirement files there as an install source.
-`pixi run -e pyforge-guild platform-ci-test-requirements-check` fails if they return.
+Do **not** add `*.txt` requirement files as an install source:
+`pixi run -e pyforge-guild platform-ci-test-requirements-check` fails on one.

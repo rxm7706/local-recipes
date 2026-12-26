@@ -8,8 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '74a53731f475c180d684bcbdc9fd3ccd50ecf530'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/stack.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-in-effect/tickets/story-cap-1-2-4-5-in-effect-held-runs-publisher-identi-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/login.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/publisher_host.py
@@ -151,8 +149,6 @@ operator later drives the attended CRC exercise (Story 33.13's own deferred half
   hitting `/assertion/mint/` with `station=marshal`. Tear the compose service down in a `finally`.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md` —
   **APPEND** the incoming surface claim before the two realm-file edits land.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/.memlog.md` —
-  **APPEND** the landing note (full or documented-partial, per this spec's own `warnings`).
 
 ## Tasks & Acceptance
 
@@ -255,7 +251,7 @@ Verification:
 
 Residual risks: live integration test requires `local-recipes` env (pyjwt) when run manually; default `pyforge-marshal-test` skips slow tests and jwt-less env skips the module.
 
-## Criteria from v6 epics.md (Story 33.14)
+## Criteria (Story 33.14)
 
 **Type:** feature • **Effort:** L • **Deps:** S-33.12 • **FR/AD:** spec-run-state-one-publisher CAP-5 (deployed-profile half; local-profile already landed in Story 33.12) • cross-station: touches `src/platform/compose/keycloak/realms/platform-realm.json` and `src/platform/deploy/charts/platform/templates/keycloak-realm-configmap.yaml`, steward's surface — incoming claim recorded on `spec-pyforge-unifying-strategy`'s memlog before this lands
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/pkce.py` (new, pure), `adapters/oidc_pkce.py` (new, the loopback listener + token exchange), `cli/login.py` (new `--pkce`/`--issuer`/`--client-id` mode beside the existing local-profile positional-persona mode), `src/platform/compose/keycloak/realms/platform-realm.json` (a new public `pyforge-cli` client — PKCE required, `redirectUris: ["http://127.0.0.1:*"]`, the same audience+groups mappers `platform-web` already carries — plus a seeded `marshal-operator` user in `/pyforge:station:marshal`), `src/platform/deploy/charts/platform/templates/keycloak-realm-configmap.yaml` (the `pyforge:station:marshal` group added to the bundled/deployed realm's `groups` list — no seeded user here; production realms don't ship test credentials)
@@ -264,6 +260,6 @@ Residual risks: live integration test requires `local-recipes` env (pyjwt) when 
 **Then** the bearer is written to `PYFORGE_IDP_BEARER_FILE` at 0600 with nothing else printed but the file path, no token value appears in stdout/stderr/any journal line, and a mint for station `marshal` using that bearer returns 200 against the repo's own docker-composed Keycloak stack (`src/platform/compose/keycloak/`, per operator direction 2026-09-12 — verification target is the local compose stack, not a customer-owned IdP)
 **And** `pyforge:station:marshal` exists as a real realm group in both the compose realm export and the chart's bundled realm template (the deployed-profile half of MARSHL-CAP-228's own success wording), so the CRC exercise (Story 33.13's own deferred half, run separately) can mint against it without further chart changes; if the full live end-to-end PKCE round-trip cannot complete in one dispatch, land the PKCE mechanics with mocked-transport unit coverage and document the deferred live-Keycloak integration test explicitly in this story's Review Triage Log and `spec-run-state-one-publisher/.memlog.md`, per that Spec's "Realized on effect, never on ledger" constraint
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-228`. Restored: `MARSHL-CAP-228` from `archive-v6/epics.md` line 5320 (Story 33.14's `**FR/AD:**` line: `spec-run-state-one-publisher CAP-5`).
+The entry covers `MARSHL-CAP-228`.

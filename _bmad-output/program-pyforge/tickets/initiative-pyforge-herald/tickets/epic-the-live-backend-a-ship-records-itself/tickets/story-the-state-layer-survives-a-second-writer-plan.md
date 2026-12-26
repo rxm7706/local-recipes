@@ -737,7 +737,7 @@ implementation stands.
   read-network-write spans, `notices._write_markdown`'s non-atomic write, and `registry.register`'s
   unlocked RMW are all still open (pass-5 ledger entries).
 
-## Criteria from v6 epics.md (Story 13.1)
+## Criteria (Story 13.1)
 
 **Type:** foundation • **Effort:** M • **Deps:** none • **FR/AD:** LB-prereq (Spec Constraint 1)
 **Surface:** `src/pyforge/herald/state.py`, `progress.py`, `claims.py`, `notices.py`, tests

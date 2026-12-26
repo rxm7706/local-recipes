@@ -38,4 +38,3 @@ A developer or agent asks "why did we do X" and gets a grounded, cited answer, c
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).

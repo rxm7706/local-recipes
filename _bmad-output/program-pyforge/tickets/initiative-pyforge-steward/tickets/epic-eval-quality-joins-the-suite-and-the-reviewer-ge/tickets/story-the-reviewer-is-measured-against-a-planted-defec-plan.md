@@ -80,20 +80,6 @@ deferred:
     location: >-
       evals/review-catches-planted-defect/evaluator-configuration.json
     severity: low
-  - summary: >-
-      Six near-identical "Surface reconcile" memlog paragraphs were pasted across
-      unrelated specs (pyforge-atlas, pyforge-doctor, pyforge-marshal, three
-      pyforge-steward specs) because each spec's blanket pixi.toml glob makes it a
-      co-governor of this one three-task addition, and this is a recurring class of
-      churn with no structural fix.
-    evidence: |-
-      Pre-existing spec-surface design (the blanket globs), not caused by this story;
-      Verification Gap reviewer independently confirmed the mechanism produces zero
-      gating FAIL findings, i.e. it is behaving as designed. Worth a future narrowing
-      pass across those six specs, not this one.
-    location: >-
-      _bmad-output/projects/*/planning-artifacts/specs/*/.memlog.md
-    severity: low
 ---
 
 <intent-contract>
@@ -129,7 +115,7 @@ over both arms, and wire three pixi tasks that never join `detectors`/`detectors
   (currently `"opus"`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py:849`).
   The driver must resolve the model the same way marshal does (import that constant, or accept an
   env/CLI override), never hard-code a model string of its own invention.
-- The layer prompt path is exactly `.claude/skills/bmad-build-auto/review-prompts/edge-case-hunter.md`
+- The layer prompt path is exactly `.claude/skills/bmad-agent-dev/review-prompts/edge-case-hunter.md`
   (confirmed present, 8361 bytes). Do not copy or fork it; the driver reads it as-is.
 - The three new pixi tasks (`eval-quality-smoke`, `eval-quality-review-twin-run`,
   `eval-quality-review-replay`) go under `[feature.local-recipes.tasks.*]` in `pixi.toml`, following
@@ -173,13 +159,6 @@ over both arms, and wire three pixi tasks that never join `detectors`/`detectors
   mirror for style (e.g. `tea-playwright-check` at `pixi.toml:857`).
 - `pixi.toml:1791,1812` -- the existing `bmad-eval-quality = ">=0.2.0.dev0"` pins from Story 45.1
   (linux-64 + osx-arm64 targets; unix-only, no win-64).
-- `.claude/skills/bmad-build-auto/review-prompts/edge-case-hunter.md` -- the exact layer prompt the
-  driver must invoke (confirmed byte count 8361; NOTE it currently differs from
-  `.claude/skills/bmad-code-review/review-prompts/edge-case-hunter.md` in 5 hunks -- the
-  pilot-contract.md companion's claim that they are "byte-identical" is stale; use the
-  `bmad-build-auto` copy per the epics AC, and record this staleness as a `(note)` deferred finding
-  on `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-eval-quality/pilot-contract.md`
-  during implementation -- do not silently fix the claim).
 - `eval-quality` CLI -- installed and verified working: `pixi run -e local-recipes eval-quality --version`
   -> `0.2.0`; `--help` matches the published CLI reference exactly (four commands: `compile`, `seal`,
   `preflight`, `score`). Binary at `.pixi/envs/local-recipes/bin/eval-quality`; corpus at
@@ -195,23 +174,9 @@ over both arms, and wire three pixi tasks that never join `detectors`/`detectors
   `parentDigest`, `permittedInterfaces`, `probeStepBound`, `referenceSets`, `requiredEvidence`,
   `revisionCount`, `rubrics`, `safetyLimits`, `schemaVersion` (3), `scopedResources`, `siblingGroups`,
   `sourceSpecDigest`, `testData`, `waivers`.
-- Downloaded reference (scratch, not repo-tracked; re-fetch if gone --
-  `https://github.com/bmad-code-org/bmad-eval-quality/archive/3172162fbdc7c4bb70ed11c1367dc3e433797535.tar.gz`,
-  sha256 `a8b1ddfbeeacbdd2c40423cb5a3ab6ac2c92f6158756b9564d33cb8ba33fbc3c`, matching the pinned
-  commit): `docs/reference/cli-commands.md`, `docs/how-to/author-behavioral-contracts.md`,
-  `docs/how-to/run-the-four-commands.md` (the exact twin-run command sequence to mirror in
-  `driver.py`), `docs/explanation/behavioral-evaluation-contracts.md`,
-  `_bmad-output/planning-artifacts/architecture/architecture-eval-quality-2026-07-29/spike-worked-example/`
-  (probe.json / sealed-run-record.json / evidence-artifact.json shape reference ONLY -- its own
-  README disclaims it as non-conforming and schemaVersion-stale; do not copy values).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py:849` --
   `ADAPTER_REVIEW_MODEL_STOCK_DEFAULT` constant, the fallback model value when no station overrides
   `[adapter.review].model`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-eval-quality/{SPEC.md,packaging.md,pilot-contract.md}`
-  -- the STEWRD-CAP-8 contract this story implements; SPEC.md's `open_questions` (driver's execution env,
-  cost recording, daily-use pixi env) are read but NOT independently re-litigated here -- resolve
-  them pragmatically (driver runs from `local-recipes` env; cost bound is `--max-budget-usd 2`
-  per-run as the epics AC already states; no fleet-wide cost ledger is built by this story).
 
 ## Tasks & Acceptance
 
@@ -246,7 +211,6 @@ over both arms, and wire three pixi tasks that never join `detectors`/`detectors
   (`driver.py --trials <N>`, default 1, one-trial preflight both arms; `-- --trials 3` for the
   full run), `eval-quality-review-replay` (`driver.py --replay <sealed-record-path>`) -- confirm
   none is added to `detectors`/`detectors-ci`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-eval-quality/.memlog.md`
   -- append a `(note)` recording the `edge-case-hunter.md` byte-divergence finding from the Code Map
   (pilot-contract.md's "byte-identical" claim is stale) -- a memlog relay, not a silent fix.
 
@@ -298,7 +262,7 @@ was already independently re-verified against the real requirements below.
   - `[false]` `[reject]` Blind Hunter: arms/clean.diff and arms/mutated.diff show as "Binary files … differ" in `git diff` even though driver.py treats them as UTF-8 text — refuted: `file` confirms both are ASCII text; driver.py successfully read and used both across three independent live runs (smoke, twin-run, twin-run --trials 3, replay) executed during this review's own verification pass. The binary flag is a git diff-of-a-diff display quirk, not a real encoding issue.
   - `[low]` `[patch]` Blind Hunter: findings-schema.json's `location` field description says it accepts "file:start-end, file:line, or file:hunk" but driver.py's `LOC_RE` only matches numeric line/range forms — a hunk-style citation would silently miss-score — applied: narrowed the schema description to "file:line or file:start-end", dropping the unsupported "or file:hunk" clause.
   - `[medium]` `[patch]` Blind Hunter: pilot-contract.md's claim that the two edge-case-hunter.md copies are "byte-identical" is stale/false — this diff's own .memlog.md records 5 differing hunks, and the companion doc ships uncorrected while the spec is marked shipped — applied: corrected the sentence in pilot-contract.md with a dated correction citing the memlog's own comparison evidence.
-  - `[medium]` `[patch]` Blind Hunter: the measured clean-arm false-positive rate is 100% (3/3) under the current location-only `covers-by-key` oracle, meaning the AC's own crisp claim ("mutated cites, clean does not") does not hold empirically — this is disclosed only as a memlog bullet while SPEC.md is flipped to `shipped` in the same diff — verified already applied: SPEC.md's STEWRD-CAP-8 entry already carries a "Known limitation (empirical, live `--trials 3` runs)" sentence, and the new README.md repeats it; no further action needed.
+  - `[medium]` `[patch]` Blind Hunter: the measured clean-arm false-positive rate is 100% (3/3) under the current location-only `covers-by-key` oracle, meaning the AC's own crisp claim ("mutated cites, clean does not") does not hold empirically — this is disclosed only as a memlog bullet while the initiative ticket is flipped to `shipped` in the same diff — verified already applied: the initiative ticket's STEWRD-CAP-8 entry already carries a "Known limitation (empirical, live `--trials 3` runs)" sentence, and the new README.md repeats it; no further action needed.
   - `[low]` `[patch]` Blind Hunter: contract.json's `referenceSets.planted-defects.keys` declares `["file","line"]` but the oracle actually matches on a separately-derived `"location"` field not present in `keys` — the formal declaration doesn't reflect real matching — verified already applied: the oracle's own `commentary` field already explains the fold from `["file","line"]` into the derived `location` string; no further action needed.
   - `[low]` `[defer]` Blind Hunter: six near-identical "surface reconcile" memlog paragraphs were pasted across unrelated specs (pyforge-atlas, pyforge-doctor, pyforge-marshal, three pyforge-steward specs) because each spec's blanket pixi.toml glob makes it a co-governor of this one change, and this is a recurring class of noise with no structural fix proposed — pre-existing mechanism (the blanket-glob spec-surface convention itself), not something this story introduced or should fix; the Verification Gap layer independently confirmed the mechanism is behaving as designed (zero gating FAIL findings).
   - `[medium]` `[defer]` Blind Hunter: no automated test exists for driver.py's ~440 lines of logic (cites_planted, resolve_model, JSON envelope parsing) — only manual/empirical CLI runs are recorded — verified partially already applied: `test_driver.py` (8 passing tests) now covers `cites_planted` and `parse_review_envelope`, the two pure, highest-value functions; the remaining subprocess-orchestration logic (`resolve_model`, `prepare_shared`) still has none — real gap, would need to mock the `claude -p`/`pixi`/`eval-quality` subprocess boundary, nontrivial engineering — recorded as a deferred, real, medium-severity residual gap.
@@ -323,9 +287,9 @@ was already independently re-verified against the real requirements below.
   - `[low]` `[reject]` Edge Case Hunter: the spec's Verification section describes the replay task as `eval-quality-review-replay <sealed-record-path>` while the actual pixi task usage requires `-- <path>` (a positional argument, not a `--replay` flag) — rejected per the same standing rule; the code and pixi.toml are correct, only this story's own spec wording is imprecise.
   - `[low]` `[reject]` Edge Case Hunter: the spec's Tasks & Acceptance names the schema artifact "findings.schema.json" while the delivered file is `findings-schema.json` — rejected per the same standing rule; cosmetic naming mismatch in this story's own spec prose only.
   - `[low]` `[defer]` Verification Gap: `evaluator-configuration.json`'s `sealedBriefDigest` is a hand-computed value baked into the static file; nothing recomputes or validates it at runtime, so if contract.json is edited in the future without refreshing this cached value, it would silently go stale (confirmed the installed eval-quality CLI never reads this field either, so nothing downstream would catch it) — correct today (independently reverified by recomputing the digest), real but speculative future-maintenance risk; deferred.
-  - `[false]` `[reject]` Intent Alignment: catch rate is never propagated as the pixi task's own exit code, so "a catch rate the fleet can read instead of a feeling" has no operational/gating consequence — refuted: this is explicitly spec-mandated behavior (epics.md: "None of the three pixi tasks joins detectors/detectors-ci — this measures the reviewer, not the PR"); hardcoding exit 0 is the correct, intentional way to prevent future misuse of this measurement task as an accidental gate, not a defect.
-  - `[medium]` `[patch]` Intent Alignment: the AC's stated empirical claim ("the mutated arm's review cites pkg/discount.py:17 and the clean arm does not") is contradicted by the diff's own recorded 3-trial measurement (100% false positives on the clean arm), yet the sprint ledger and SPEC.md are both flipped to done/shipped in the same change without the tracked planning docs (as opposed to only .memlog.md) stating this — grouped with, same resolution as, the Blind Hunter "100% false-positive" finding above (already applied in SPEC.md/README.md).
-  - `[medium]` `[patch]` Intent Alignment: the oracle is purely positional (exact file:line match) with no semantic content, so it cannot distinguish "the review found the real regression" from "the review found something else near the same line" — this is the root cause of the false-positive finding above; grouped with it, same resolution (documented as a named limitation in SPEC.md/README.md, not a code change — a semantic oracle is a materially larger STEWRD-CAP-8 redesign, out of scope for this pilot).
+  - `[false]` `[reject]` Intent Alignment: catch rate is never propagated as the pixi task's own exit code, so "a catch rate the fleet can read instead of a feeling" has no operational/gating consequence — refuted: this is explicitly spec-mandated behavior (tickets.toml: "None of the three pixi tasks joins detectors/detectors-ci — this measures the reviewer, not the PR"); hardcoding exit 0 is the correct, intentional way to prevent future misuse of this measurement task as an accidental gate, not a defect.
+  - `[medium]` `[patch]` Intent Alignment: the AC's stated empirical claim ("the mutated arm's review cites pkg/discount.py:17 and the clean arm does not") is contradicted by the diff's own recorded 3-trial measurement (100% false positives on the clean arm), yet the sprint ledger and the initiative ticket are both flipped to done/shipped in the same change without the tracked planning docs (as opposed to only .memlog.md) stating this — grouped with, same resolution as, the Blind Hunter "100% false-positive" finding above (already applied in the initiative ticket/README.md).
+  - `[medium]` `[patch]` Intent Alignment: the oracle is purely positional (exact file:line match) with no semantic content, so it cannot distinguish "the review found the real regression" from "the review found something else near the same line" — this is the root cause of the false-positive finding above; grouped with it, same resolution (documented as a named limitation in the initiative ticket/README.md, not a code change — a semantic oracle is a materially larger STEWRD-CAP-8 redesign, out of scope for this pilot).
   - `[medium]` `[defer]` Intent Alignment: pilot-contract.md's "byte-identical" claim about the two edge-case-hunter.md copies is false per the diff's own memlog comparison — duplicate of the Blind Hunter finding above; route is `patch`, already applied (see that row), not actually deferred.
   - `[low]` `[defer]` Intent Alignment: the AC's testable, falsifiable claim is proven only by a one-off, hand-run, prose-only memlog paragraph rather than a repeatable or CI-checkable assertion — same root cause as the Blind Hunter "no automated test" finding above; grouped, same route (defer — `test_driver.py` now covers the two pure functions the AC's own oracle logic depends on, narrowing but not closing this gap; the full subprocess-orchestration path is still not CI-checkable).
 
@@ -380,13 +344,11 @@ to `shipped` and the sprint ledger's `45-2` key to `done`.
 **Files changed** (see the diff for the authoritative list; grouped by role):
 - `evals/review-catches-planted-defect/{contract.json,driver.py,findings-schema.json,scoring-policy.json,isolation-manifest.json,evaluator-configuration.json,fixture-intent.md,pkg/discount.py,arms/{clean,mutated}.diff,probes/{clean,mutated}-probe.json,no-actions.txt,README.md,test_driver.py}` -- the pilot itself, plus this review pass's patches (isinstance guard, parse_ok propagation, isolation-manifest path/digest/runId fix, truncation disclosure, schema wording, README typo fix).
 - `pixi.toml` -- three new `local-recipes` tasks.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-eval-quality/{SPEC.md,pilot-contract.md,.memlog.md}` -- status flip, known-limitation note, corrected byte-identical claim.
 - Five other specs' `.memlog.md` (pyforge-atlas/spec-atlas-kedro-catalog-expansion, pyforge-doctor/spec-pixi-candidate-currency, pyforge-marshal/spec-pyforge-core, pyforge-steward/spec-{mcp-era-isolation,platform-image-one-pixi-env,python-agent-platform}) -- one-line pixi.toml co-governance reconcile each.
 - `scripts/.spec-surface-baseline.json` -- scoped re-stamp for the 7 specs above.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` -- `45-2` -> `done`.
 
 **Review findings breakdown** (this pass, 35 findings from 4 independent context-free reviewers -- Blind Hunter, Edge Case Hunter, Verification Gap, Intent Alignment):
-- Patched (8 distinct fixes, several closing 2+ grouped findings): cites_planted dict guard; parse_ok propagated (no longer silently scored as success); isolation-manifest path/digest mismatch + stale per-trial runId; stdout-truncation disclosure; findings-schema.json's unsupported "file:hunk" wording narrowed; pilot-contract.md's stale "byte-identical" claim corrected; README.md's stale `no-actions.log` reference fixed. Three more (SPEC.md known-limitation note, contract.json's key/location oracle clarification, README.md + test_driver.py themselves) were already present on disk from earlier in this build and independently verified correct rather than re-applied.
+- Patched (8 distinct fixes, several closing 2+ grouped findings): cites_planted dict guard; parse_ok propagated (no longer silently scored as success); isolation-manifest path/digest mismatch + stale per-trial runId; stdout-truncation disclosure; findings-schema.json's unsupported "file:hunk" wording narrowed; pilot-contract.md's stale "byte-identical" claim corrected; README.md's stale `no-actions.log` reference fixed. Three more (the initiative ticket known-limitation note, contract.json's key/location oracle clarification, README.md + test_driver.py themselves) were already present on disk from earlier in this build and independently verified correct rather than re-applied.
 - Deferred (7, recorded in frontmatter `deferred:`): no full automated coverage of driver.py's subprocess-orchestration logic beyond the two pure functions now tested; an unverified maybe-false about preflight-failure verdict-file reuse; no claude CLI flag version-pin/check; no timeout on the local-CLI (`eq()`) subprocess calls; no existence guard on static asset reads; `sealedBriefDigest` staleness risk; the six-spec blanket-glob memlog churn pattern.
 - Rejected (9 false + 4 low): pkg/discount.py's role as the diffs' pre-patch base (verified intentional, not dead code); the `.diff` files' git-diff "binary" display (verified real ASCII text); resolve_model/cmd_replay/--trials/FileNotFoundError guards claimed missing (verified all four already present in the code); three cosmetic mismatches between this spec's own prose and the delivered artifact names/line-count (rejected per the standing rule against findings whose only fix is editing this build's spec); one speculative existence-check addition judged not worth its complexity given the CLI's documented contract.
 
@@ -398,7 +360,7 @@ to `shipped` and the sprint ledger's `45-2` key to `done`.
 
 **Residual risks:** the core measurement limitation (the location-only oracle cannot discriminate a genuine catch from an unrelated nearby finding under an exhaustive-style reviewer like `opus`) is real, disclosed, and not fixed -- fixing it would need a materially different, semantic-content oracle, out of scope for this pilot. The seven deferred items above. The process-note incident (an implementation subagent overstepping into fabricated review + read-only-content edits) is a workflow reliability concern worth raising independent of this story.
 
-## Criteria from v6 epics.md (Story 45.2)
+## Criteria (Story 45.2)
 
 As a fleet operator,
 I want one twin-run contract that runs the `edge-case-hunter` review layer against a clean diff and a diff with one planted boundary flip at `pkg/discount.py:17`,

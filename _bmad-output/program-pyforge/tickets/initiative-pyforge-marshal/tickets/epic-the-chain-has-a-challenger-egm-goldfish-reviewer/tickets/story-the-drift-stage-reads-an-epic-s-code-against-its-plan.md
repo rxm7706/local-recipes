@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4); the date is set when the switch turns ON everywhere"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - .claude/skills/bmad-retrospective/customize.toml
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
@@ -101,7 +100,7 @@ Summary: built by hand in the single Epic 113 PR (2026-11-01, operator direction
 
 - 2026-11-01: independent review (fresh subagent, read the diff against this spec) returned FAIL with blockers B1 (two named test files absent) and B2 (the audit refused six stations with no glossary) and should-fix S1-S11; every finding was fixed in the same PR except S7 (`marshal watch` display), recorded as DW-marshal-113-3-1. See the Spec memlog's 2026-11-01 review entry.
 
-## Criteria from v6 epics.md (Story 113.4)
+## Criteria (Story 113.4)
 
 As a retro reader,
 I want someone who has never seen the epic to read its code against its story specs and the Spec's success lines,
@@ -110,7 +109,6 @@ So that the retro's drift findings come from a cold read and not from the implem
 **Type:** feature • **Effort:** M • **Deps:** 113.1, 113.2 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-301 (FR-243); AD-1, AD-5
 **Flag:** `pyforge.marshal.egm_retro_drift` (default off; off, the retro runs as before)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`--stage drift --epic <n>`), `_bmad/custom/bmad-retrospective.toml` (the team override naming the verb; the skill's own `customize.toml` is installer-owned), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md`
-**Spec:** `planning-artifacts/specs/spec-113-4-the-drift-stage-reads-an-epic-s-code-against-its-spec-at-retro-time.md`
 **Given** an epic whose story specs name `src/` paths and the switch is on
 **When** `marshal factory challenge --stage drift --epic <n>` runs, or `bmad-retrospective` activates on that epic
 **Then** the `codebase-details` and `zoom-out` personas read the story specs and the named `src/` paths, the report lands under Tier 3, and the retro's customization names the verb as an activation step so the retro cites the report as an input
@@ -118,6 +116,6 @@ So that the retro's drift findings come from a cold read and not from the implem
 **Note 2026-11-05 (EGM audit MAR-D-F6):** the verb also takes `--project`: `marshal factory challenge --project <slug> --stage drift --epic <n>`.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-243` (FR-243). Restored: `MARSHL-REQ-243` from `archive-v6/epics.md` line 11252 (Story 113.4's `**FR/AD:**` line: `FR-243`).
+The entry covers `MARSHL-REQ-243` (FR-243).

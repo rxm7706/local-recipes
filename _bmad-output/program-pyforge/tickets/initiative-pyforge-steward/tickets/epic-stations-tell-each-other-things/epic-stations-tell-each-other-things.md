@@ -39,4 +39,3 @@ Events ride redis-broker from Story 20.2.
 
 ## Notes
 
-- Converted from v6 `## Epic 24` (ledger key `epic-24`: done).

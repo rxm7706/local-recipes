@@ -21,7 +21,6 @@ surface:
   - 'src/shared/packages/pyforge-mason/tests/unit/test_recipe.py'
   - 'src/shared/packages/pyforge-mason/tests/unit/test_package.py'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
 warnings: []
 deferred: []
@@ -76,7 +75,7 @@ Ledger key: `47-1-mason-s-types-are-checked-whole`.
 
 An independent `bmad-review` pass read the diff against the stated intent only (the skill files excluded, being regenerated). It found nothing blocking; it confirmed each narrowing: `ensure_cfe_root`'s new `root is None` refusal cannot fire for a value from `resolve_cfe_root`; the package.py version and path guards are unreachable (`engines/pep517.py` and `engines/pixi.py` set a version only with its path); the ship loop keeps order and the single rehearsal; `parse_ship_targets` never yields an unnamed CHANNEL target; and `recipe.build(docker=True, config=None)`'s `ValueError` matches `cfe.build_docker`'s own refusal of a missing config, now raised before the interpreter resolves. The CLI is `recipe.build`'s only caller and refuses `--docker` without `--config` first.
 
-## Criteria from v6 epics.md (Story 47.1)
+## Criteria (Story 47.1)
 
 As a maintainer of mason,
 I want mypy to check every mason module with no exemption,
@@ -85,7 +84,6 @@ So that a None the type allows cannot reach a parameter that needs a value unnot
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-5 (no text change); no AD moves
 **Flag:** none (a type fix; no behaviour is switched)
 **Surface:** `src/shared/packages/pyforge-mason/pyproject.toml`, `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/recipe.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/package.py`, `src/shared/packages/pyforge-mason/tests/unit/test_cfe.py`, `src/shared/packages/pyforge-mason/tests/unit/test_recipe.py`, `src/shared/packages/pyforge-mason/tests/unit/test_package.py`
-**Spec:** `planning-artifacts/specs/spec-47-1-mason-s-types-are-checked-whole.md`
 **Given** four mypy exemptions hide 28 errors in `cli`, `cfe`, `package` and `recipe`
 **When** the exemptions are removed and each error is fixed at its cause
 **Then** `lint-types` exits 0 with no mason override, and each newly refused path has a test

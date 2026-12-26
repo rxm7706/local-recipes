@@ -10,7 +10,6 @@ followup_review_recommended: false
 warnings: [oversized]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -44,7 +43,7 @@ declared_low_risk: false
 - Freshness is monotonic: the supervisor records the monotonic reading at which it first observed each distinct
   `state.json` mtime, and a sample is stale when the monotonic time since then exceeds the window; an mtime ahead of the wall
   clock is unevaluable, never fresh.
-- The staleness window is its own value, no shorter than the rendered session timeout, which `cli/spin.py` passes the
+- The staleness window is its own value, no shorter than the rendered session timeout, which `cli/loop_run.py` passes the
   supervisor beside `idle_threshold_minutes`.
 - A per-story breach journals a story-scoped observation (the story, metric, observed and limit values) with a new MRS-SUPV
   finding and leaves the run going; a per-run breach still stops the run as today. A per-story breach is reported once per
@@ -97,7 +96,7 @@ Line anchors re-verified at HEAD 3df4ea57b7 (the contract's anchors still hold).
   (`usage_stale` `:1117`, `last_acted_rung` `:1370`); `_act_on_budget_transition` (`:1477`, `harness.stop` `:1590`,
   `detach_reason` `:1639`); staleness gate (`:1838-1887`); sample build, history trim and ladder (`:1936-2037`, the trim
   compares raw panes at `:1999-2001`); `main()` argv parse (`:2780-2871`); module docstring usage line (`:4`).
-- `cli/spin.py` -- spawn argv (`:1279-1295`); `idle_threshold_minutes` is read at `:1237`. The new window is passed
+- `cli/loop_run.py` -- spawn argv (`:1279-1295`); `idle_threshold_minutes` is read at `:1237`. The new window is passed
   beside it.
 - `adapters/harness_bmadloop.py` -- `_POLICY_TEMPLATE` carries `session_timeout_min = 180` (`:292`) and is never
   overwritten by `render_policy_toml`; precedent for deriving a module constant from it:
@@ -107,7 +106,7 @@ Line anchors re-verified at HEAD 3df4ea57b7 (the contract's anchors still hold).
 - `tests/unit/test_supervise.py`, `tests/unit/test_supervisor.py` (`FakeObserver` `:211`, `AdvancingClock` `:169`,
   existing guards `test_an_unobservable_session_is_never_treated_as_idle` `:1640`,
   `test_a_flaky_pane_capture_never_re_arms_the_idle_window` `:1689`,
-  `test_a_channel_that_breaks_mid_run_is_never_treated_as_idle` `:2360`), `tests/unit/test_spin.py`,
+  `test_a_channel_that_breaks_mid_run_is_never_treated_as_idle` `:2360`), `tests/unit/test_loop_run.py`,
   `tests/unit/test_cli.py`, `tests/unit/test_policy.py` -- the argv shape is asserted in the last three.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- DW rows at `:3711`, `:3752`,
   `:3891`, `:3905`, `:3933`.
@@ -146,13 +145,13 @@ Read-only evidence driving the design:
   `judge_usage_freshness` -- the pure decisions for ACs 1-3, 6, 7
 - `adapters/harness_bmadloop.py` -- export `RENDERED_SESSION_TIMEOUT_MIN` derived from `_POLICY_TEMPLATE` -- one source for
   the window floor
-- `cli/spin.py` -- pass `max(idle_threshold_minutes, RENDERED_SESSION_TIMEOUT_MIN)` as the eleventh argv value -- AC 1
+- `cli/loop_run.py` -- pass `max(idle_threshold_minutes, RENDERED_SESSION_TIMEOUT_MIN)` as the eleventh argv value -- AC 1
 - `supervisor/__main__.py` -- accept the optional window (argv and `run_supervisor`), replace the wall-clock gate with
   `judge_usage_freshness`, make a per-story breach an observation, hold on a dark tick and journal it once, use
   `shows_fresh_output` in the trim -- ACs 1-7
 - `core/findings.py`, `core/verdict.py` -- register `MRS-SUPV-014` (story budget breach) and `MRS-SUPV-015` (idle channels
   unobservable), both WARN -- boundary rule
-- `tests/unit/test_supervise.py`, `tests/unit/test_supervisor.py`, `tests/unit/test_spin.py`, `tests/unit/test_cli.py`,
+- `tests/unit/test_supervise.py`, `tests/unit/test_supervisor.py`, `tests/unit/test_loop_run.py`, `tests/unit/test_cli.py`,
   `tests/unit/test_policy.py` -- one failing-on-revert test per fix; `FakeObserver` default moves off `inf`; argv
   assertions gain the new value -- AC 8
 - `deferred-work-ledger.md` -- close DW-FU-3-6-5, DW-FU-3-6-6, DW-FU-3-6-8, DW-FU-3-5-6, DW-FU-3-5-9 with a `resolved:`
@@ -185,10 +184,10 @@ Closes: DW-FU-3-6-5, DW-FU-3-6-6, DW-FU-3-6-8, DW-FU-3-5-6, DW-FU-3-5-9.
 
 ### 2026-10-02 — Landing refused on a merge conflict with Story 82.4 (operator fix)
 - PR #1740 conflicted with `main` after Story 82.4 landed (MRS-DISP-038): both stories minted `MRS-SUPV-011`/`012` with different meanings, and both appended tests at the end of `tests/unit/test_supervisor.py`.
-  - `[high]` `[patch]` 82.5's two codes renumbered to the next free ones: `MRS-SUPV-014` (per-story budget breach) and `MRS-SUPV-015` (idle channels unobservable), in this spec, `core/findings.py`, `core/verdict.py`, `supervisor/__main__.py` and both tests. 82.4 keeps `011`-`013` and `MRS-SPIN-018`.
+  - `[high]` `[patch]` 82.5's two codes renumbered to the next free ones: `MRS-SUPV-014` (per-story budget breach) and `MRS-SUPV-015` (idle channels unobservable), in this spec, `core/findings.py`, `core/verdict.py`, `supervisor/__main__.py` and both tests. 82.4 keeps `011`-`013` and `MRS-LOOP-018`.
   - `[high]` `[patch]` `test_supervisor.py` resolved as the 3-way merge of both bodies plus both appended blocks; 82.4's `test_a_signal_never_overrides_a_budget_stop_reason` now drives a per-RUN breach (`budget-run-tokens-exceeded`), because under this story a per-story breach no longer stops the run. `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exit 0 (10005 passed); pyforge-core's suite exit 0 (2156 passed); `pixi run --frozen -e pyforge-guild lint-types` exit 0.
 
-## Criteria from v6 epics.md (Story 82.5)
+## Criteria (Story 82.5)
 
 As the operator whose overnight wave runs under budget ceilings and the idle ladder,
 I want usage staleness judged on a clock that cannot jump over a window that fits a real session, a story's ceiling breach
@@ -200,7 +199,7 @@ nudged or stopped because its observer failed.
 AD-32); `spec-pyforge-marshal` MARSHL-CAP-2 • **Surface:**
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` (the usage-staleness gate,
 `_act_on_budget_transition`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` (`Sample`,
-`_anchor_index`, `evaluate_idle`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (the supervisor
+`_anchor_index`, `evaluate_idle`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` (the supervisor
 argv), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`,
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`,
 `src/shared/packages/pyforge-marshal/tests/unit/` (the supervisor and supervise tests)
@@ -220,6 +219,6 @@ whole-string `!=`); reverting each fix fails its new test (mutation); the story 
 DW-FU-3-6-8, DW-FU-3-5-6 and DW-FU-3-5-9 in `deferred-work-ledger.md` (status `closed`, a `resolved:` line naming this
 story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-12` (FR-12), `MARSHL-REQ-13` (FR-13) and `MARSHL-REQ-14` (FR-14). Restored: `MARSHL-REQ-12` from `archive-v6/epics.md` line 8538 (Story 82.5's `**FR/AD:**` line: `FR-12`); `MARSHL-REQ-13` from `archive-v6/epics.md` line 8538 (Story 82.5's `**FR/AD:**` line: `FR-13`); `MARSHL-REQ-14` from `archive-v6/epics.md` line 8538 (Story 82.5's `**FR/AD:**` line: `FR-14`).
+The entry covers `MARSHL-REQ-12` (FR-12), `MARSHL-REQ-13` (FR-13) and `MARSHL-REQ-14` (FR-14).

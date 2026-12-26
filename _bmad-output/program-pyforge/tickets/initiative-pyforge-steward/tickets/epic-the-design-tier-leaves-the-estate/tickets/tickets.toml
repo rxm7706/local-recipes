@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 152.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-135"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "152-1-the-deck-drift-duty-retires-with-the-design-bridge"
+ledger_key = "152-1-the-deck-drift-duty-retires-with-the-design-bridge"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status"
+ledger_key = "152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status"
 notes = ["needs: herald:67.3"]
 
 [[entry]]
@@ -35,5 +35,5 @@ covers = ["STEWRD-CAP-5", "HERALD-CAP-66"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency"
+ledger_key = "152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency"
 notes = ["needs: herald:67.3", "needs: herald:67.5"]

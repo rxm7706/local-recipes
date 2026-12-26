@@ -1,12 +1,11 @@
 # Bridge protocol — the proven loop the herald CLI wraps
 
-> **Retired 2026-11-28 with spec-pyforge-herald HERALD-CAP-4** (standalone Claude Design closes on 2026-12-14; operator
-> rulings of that day, "Repo-first"). The loop below no longer runs: the repository is the only source of every deck
-> (HERALD-CAP-1, HERALD-CAP-30), and an edit made on a published Claude Artifact reaches it by the refresh run's hand merge
-> (HERALD-CAP-66). The verbs, `transport/` and `bridge.py` leave the tree with herald Story 67.3. This file is kept as the
-> record of the retired loop; the Standing note below is the 2026-11-12 check of it.
+> The loop below no longer runs: the repository is the only source of every deck (HERALD-CAP-1, HERALD-CAP-30), and an
+> edit made on a published Claude Artifact reaches it by the refresh run's hand merge (HERALD-CAP-66). The verbs,
+> `transport/` and `bridge.py` leave the tree with herald Story 67.3. This file is kept as the record of the retired
+> loop; the Standing note below is the 2026-11-12 check of it.
 
-Companion to `SPEC.md` (SPEC-design-code-bridge). This is the HOW-evidence: the exact
+Companion to the initiative ticket (SPEC-design-code-bridge). This is the HOW-evidence: the exact
 tool sequence proven in the 2026-07-23 pilot, which HERALD-CAP-1/HERALD-CAP-2 formalize. Tool names
 are the `claude-design` MCP surface's.
 

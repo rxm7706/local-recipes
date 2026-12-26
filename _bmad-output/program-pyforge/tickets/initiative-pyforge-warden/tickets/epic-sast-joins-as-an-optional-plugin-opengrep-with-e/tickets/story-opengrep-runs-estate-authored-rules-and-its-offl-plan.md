@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-sast-joins-as-an-optional-plugin-opengrep-with-e/tickets/story-opengrep-is-an-optional-sast-scanner-that-inform-plan.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/sast.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py
@@ -33,7 +32,7 @@ deferred: []
 - With `WARDEN_OPTIONAL_SCANNERS=opengrep` and the flag `pyforge.warden.sast_opengrep` off, `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py` (about
   :1334-1335) strips opengrep silently. Story 15.1's Flag line says "as today", which at mint meant a `PluginError`;
   `test_cli_filters_opengrep_when_flag_off` does not call the CLI, so the shipped behaviour is unpinned. The flip is
-  already recorded in `epics.md` § Currency reconciliation — 2026-10-10; Story 15.1's text is not edited.
+  already recorded in `tickets.toml` § Currency reconciliation — 2026-10-10; Story 15.1's text is not edited.
 
 WAR-M-D6's WARDEN-CAP-23 half is rejected (Story 11.2 decided that runner errors fail open with no note; Story 13.2 narrows
 that for a started run). EGM audit 2026-11-01, cluster WAR-CL-10; findings WAR-M-C4, WAR-D-C6, WAR-M-D6, accepted by
@@ -49,7 +48,7 @@ the operator on 2026-11-01; residue `_bmad-output/program-pyforge/tickets/initia
 - Extend `test_opengrep_engine_argv_capture` to capture `kwargs["env"]` and assert the three telemetry-off settings.
 - Make `test_cli_filters_opengrep_when_flag_off` drive `warden scan` and pin today's flag-off behaviour (stripped, no
   error).
-- WARDEN-CAP-25 success names the telemetry-off argv and env through a `bmad-spec` re-derive.
+- WARDEN-CAP-25 success names the telemetry-off argv and env through a `bmad-agent-po` re-derive.
 
 Ledger key: `15-2-opengrep-runs-estate-authored-rules-and-its-offline-flags-are-pinned-by-test`.
 Type / Effort / Deps: fix / M / —.
@@ -76,7 +75,7 @@ Type / Effort / Deps: fix / M / —.
   (mutation, reverted).
 - **AC5 — Flag-off is pinned through the CLI.** Given `WARDEN_OPTIONAL_SCANNERS=opengrep` and the flag off, When
   `warden scan` runs, Then opengrep does not run, no error is recorded, and the exit code equals a default run.
-- **AC6 — The contract follows.** WARDEN-CAP-25 success names the telemetry-off argv and env through a `bmad-spec` re-derive,
+- **AC6 — The contract follows.** WARDEN-CAP-25 success names the telemetry-off argv and env through a `bmad-agent-po` re-derive,
   never a hand edit.
 - **AC7 — Green.** `pixi run --frozen -e pyforge-warden pyforge-warden-test` passes.
 
@@ -86,7 +85,7 @@ Type / Effort / Deps: fix / M / —.
 package's data and are never fetched from a registry; an absent binary is omit-not-error (Story 9.3).
 
 **Never:** add a registry `--config`; change the `ComplianceReport` version (1.1.0); edit Story 15.1's text in
-`epics.md` (its Flag and Deps lines stay as the 2026-10-10 currency section records them); hand-edit `SPEC.md`.
+`tickets.toml` (its Flag and Deps lines stay as the 2026-10-10 currency section records them); hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -123,7 +122,7 @@ Status: done
 
 Summary: implemented 2026-11-01 in the EGM audit landing worktree (branch `egm-audit-2026-11`), uncommitted for the
 session owner to land. AC1-AC5 and AC7 are met and tested. AC6 is handed to the re-derive phase as a memlog event,
-because `SPEC.md` is never hand-edited.
+because the initiative ticket is never hand-edited.
 
 ### Dev notes: what changed
 
@@ -204,7 +203,7 @@ because `SPEC.md` is never hand-edited.
 
 ### Open for the session owner
 
-- **Re-derive WARDEN-CAP-25 success (AC6).** Run `bmad-spec` from the second 2026-11-01 memlog event.
+- **Re-derive WARDEN-CAP-25 success (AC6).** Run `bmad-agent-po` from the second 2026-11-01 memlog event.
 - **Co-governor reconcile.** `spec-pyforge-core` co-governs `sast.py` and the moved
   `data/sast-rules/planted-opengrep-match.yaml` in `scripts/.spec-surface-baseline.json`.
 - **Scoped stamps.** Stamp `spec-pyforge-warden` and `spec-pyforge-core`.
@@ -222,11 +221,11 @@ because `SPEC.md` is never hand-edited.
   - Common evidence (one run for all eight stories, exit codes read from `$?`): `pixi run --frozen -e pyforge-warden pyforge-warden-test` exit 0 (2255 unit+meta, 265 other); the twelve touched warden unit/meta test files together exit 0 (290 passed, 0 skipped; opengrep 1.30.2 and osv-scanner present); `ruff check` and `ruff format --check` over every changed warden, django-warden and platform test file exit 0; `python scripts/lint_types.py ruff-format` exit 0 and `python scripts/lint_types.py mypy` exit 0 (`pyforge-warden ok`); `pixi run --frozen -e pyforge-guild lint-types` exit 1 only from `pyforge-doctor`'s I001 in `tests/unit/test_sources_pages_liveness.py`, another station's in-flight file (`pyforge-warden` and `django-warden` ruff legs ok); `pixi run -e pyforge-guild platform-ci-local -- --test` (private ports) exit 0, RESULT: PASS, 1377 passed / 14 skipped; touched warden modules' unit coverage all at or above 81%. Mutations ran on scratch copies only (warden via `PYTHONPATH`, django-warden via `pytest -o pythonpath=`), never on the worktree.
   - `test_sast_opengrep.py`: 33 passed, 0 skipped, so AC2 ran on the real opengrep 1.30.2.
   - Mutations: removing `--disable-version-check`, `SEMGREP_SEND_METRICS` or `OPENGREP_ENABLE_VERSION_CHECK` from `engines.py` turns `test_opengrep_engine_argv_capture` red each time (AC4); disabling the `cli.py` flag-off strip turns `test_cli_filters_opengrep_when_flag_off` red (AC5); `cwd=target` instead of `target.absolute()` turns 4 red.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Open for the session owner: stage the rename (the deletion under `data/sast-rules/` and the new fixture together); `scripts/.spec-surface-baseline.json` still names the old path, so `spec-pyforge-core` (co-governor of `sast.py` and that path) needs its reconcile and scoped stamp.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 As the operator who enables opengrep on the PR-gate hook book,
 I want warden to ship estate-authored SAST rules, and a test that pins opengrep's telemetry-off argv and environment,
@@ -235,14 +234,13 @@ So that the SAST scanner detects real patterns and its offline posture cannot re
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-25 (FR-42); a fix, no new CAP • EGM audit 2026-11-01 (WAR-M-C4, WAR-D-C6, WAR-M-D6's WARDEN-CAP-25 half; cluster WAR-CL-10)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/data/sast-rules/` (the estate rules; `planted-opengrep-match.yaml` leaves for the tests' fixtures), `src/shared/packages/pyforge-warden/tests/fixtures/` (the planted rule, and one tripping fixture per estate rule), `src/shared/packages/pyforge-warden/src/pyforge/warden/sast.py` (`bundled_sast_rules_dir`), `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (the opengrep argv and env, about :465 and :502-503 at `03a7aff5d9`), `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py` (the flag-OFF filter, about :1334-1335), `src/shared/packages/pyforge-warden/tests/unit/test_sast_opengrep.py` (`test_opengrep_engine_argv_capture`, `test_cli_filters_opengrep_when_flag_off`)
-**Spec:** `planning-artifacts/specs/spec-15-2-opengrep-runs-estate-authored-rules-and-its-offline-flags-are-pinned-by-test.md`
 **Given** the package's `data/sast-rules/`, which today holds only the planted test marker `planted-opengrep-match.yaml`, so a production run detects nothing
 **When** the story lands
 **Then** the bundled rules are estate-authored rules drawn from the Spec's constraints (`subprocess` with `shell=True`, unsafe `yaml.load`, `eval`/`exec`), each with a fixture that trips it, and the planted marker sits under the tests' fixtures, every test that used it passing `rules_dir`
 **And** `test_opengrep_engine_argv_capture` captures `kwargs["env"]` and asserts `--disable-version-check`, `SEMGREP_SEND_METRICS=off` and `OPENGREP_ENABLE_VERSION_CHECK=0`, so dropping any one turns it red
-**And** `test_cli_filters_opengrep_when_flag_off` drives `warden scan` with `WARDEN_OPTIONAL_SCANNERS=opengrep` and the flag off, and pins what the code does today (opengrep stripped, no error); the advisory notes never change the status or the exit code; WARDEN-CAP-25 success names the telemetry-off argv and env through a `bmad-spec` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
+**And** `test_cli_filters_opengrep_when_flag_off` drives `warden scan` with `WARDEN_OPTIONAL_SCANNERS=opengrep` and the flag off, and pins what the code does today (opengrep stripped, no error); the advisory notes never change the status or the exit code; WARDEN-CAP-25 success names the telemetry-off argv and env through a `bmad-agent-po` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-42` (FR-42). Restored on the evidence of `archive-v6/epics.md` line 971, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-25 (FR-42).
+The entry covers `WARDEN-REQ-42` (FR-42).

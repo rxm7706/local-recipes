@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-guild-environment-pyforge-guild-is-the-defau/tickets/story-no-station-code-assumes-the-local-recipes-enviro-plan.md
   - pixi.toml
   - scripts/deck_export.py
@@ -108,7 +107,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-5: `pyforge-guild` is the default environment for every agent,
   and the Guild tasks live in it (Story 63.1). STEWRD-CAP-152: no station code assumes `local-recipes` at runtime, so
   `deck-export` moved into `guild-tasks` with its `pyforge-herald` import (Story 63.6). This story closes the one
-  dependency that move missed. It mints no CAP and changes no `SPEC.md`.
+  dependency that move missed. It mints no CAP and changes no initiative ticket.
 - **Governance.** `pixi.toml` is on the surface of `spec-pyforge-unifying-strategy`, `spec-pyforge-core`,
   `spec-pyforge-marshal`, `spec-pixi-candidate-currency`, `spec-deck-family-currency`, `spec-deck-family-lockstep`
   and `spec-pyforge-pages`; `scripts/deck_export.py` is on `spec-design-code-bridge`'s and `spec-modernist-identity`'s;
@@ -196,7 +195,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-5 (`pyforge-guild` is the default for every agent; Story 63.1),
-  with STEWRD-CAP-152 (Story 63.6) for the task's move. No CAP is minted, and no `SPEC.md` text changes.
+  with STEWRD-CAP-152 (Story 63.6) for the task's move. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (marp in the Guild env) entry.
 - Epic: Epic 63 (`done` before this mint). A fix-forward story goes under the epic it belongs to, never a new epic
   (operator rule 2026-10-04); doctor Story 41.5's `epic_reopened_by_new_story` rule lets `epic-63` leave `done` with
@@ -259,7 +258,7 @@ promoted by `dispatch_land_finalize`.
 
 - 2026-10-14 (landing): `docs/foundry/sbom-gaps.md` loses its `pin:marp-cli` row. The derivation (`scripts/sbom_gap_derive.py`) stops yielding the key once marp-cli is a Guild-feature pin composed into pyforge-foundry-full, and `tests/scripts/test_sbom_gap_derive.py::test_live_document_matches_derivation` redded the pre-push preflight on the stale row. Added to the surface; `sbom-gaps-check` exits 0 after.
 
-## Criteria from v6 epics.md (Story 63.8)
+## Criteria (Story 63.8)
 
 As the operator who ran the 2026-10-14 deck-family currency sweep with `PATH="$PWD/.pixi/envs/local-recipes/bin:$PATH"` prepended to every export,
 I want `pixi run -e pyforge-guild deck-export <slug>` to find `marp` on its own, and every usage line for a Guild task to name `-e pyforge-guild`,
@@ -268,7 +267,6 @@ So that herald's deck pipeline and a session's hand-run export work from the ses
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (Story 63.1; `deck-export` moved into `guild-tasks` by Story 63.6 under STEWRD-CAP-152); AD-1 • reopens Epic 63 (doctor Story 41.5) • Dream 2026-10-14 (marp in the Guild env)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `pixi.toml` (`[feature.pyforge-guild.dependencies]` gains `marp-cli = ">=4.2.3"`; the `deck-export`, `deck-facts` and `deck-trio` descriptions' usage lines; the `guild-tasks` banner), `pixi.lock` (every env that composes the Guild feature), `environment.yaml` (re-exported from `[feature.build]`; unchanged), `scripts/deck_export.py` (the docstring's usage lines and `run_marp`'s hint), `tests/scripts/test_deck_export.py` (the hint names the Guild env), `docs/how-to/presentation-deck.md` (the Pixi note and § Generation), `docs/how-to/pixi-tasks.md`, `docs/reference/environments.md` and the measured env matrix in `docs/dreams/pyforge-unifying-strategy.md` (regenerated), `src/shared/packages/pyforge-steward/tests/meta/test_marp_in_guild_env_story_63_8.py` (new)
-**Spec:** `planning-artifacts/specs/spec-63-8-marp-resolves-in-the-guild-env-so-deck-export-runs-where-every-agent-runs.md`
 **Given** `846d8383f5`. `marp-cli = ">=4.2.3"` is declared only in `[feature.local-recipes.dependencies]`; `deck-export` — a `guild-tasks` task since Story 63.6, shelled by herald's `deck pull`, `deck sync-all` and the deck pipeline as `pixi run -e pyforge-guild deck-export <slug>` — calls `shutil.which("marp")`, finds nothing in the Guild env (`.pixi/envs/pyforge-guild/bin/marp` does not exist; `local-recipes`'s does) and exits 1 with `'marp' not on PATH — run via: pixi run -e local-recipes deck-export ...`, the form the session hook refuses; the three task descriptions, the script's docstring and hint and the deck how-to say `-e local-recipes`
 **When** `marp-cli` is pinned in `[feature.pyforge-guild.dependencies]` at the `local-recipes` floor, `pixi lock` and `pixi install --frozen -e pyforge-guild` run, and every usage line is corrected
 **Then** `pixi run --frozen -e pyforge-guild marp --version` and `pixi run --frozen -e pyforge-guild deck-export pyforge-scribe` exit 0 with no `PATH` prefix (the standalone HTML is byte-identical; the PPTX and stamps regenerate and are restored with `git checkout`); `pixi.lock` carries `marp-cli` 4.2.3 in `pyforge-guild`, `default`, `pyforge-foundry-full` and `pyforge-foundry-full-stack` on every platform they solve; no `guild-tasks` task description, `scripts/deck_export.py` or `docs/how-to/presentation-deck.md` sends a Guild task to `-e local-recipes`

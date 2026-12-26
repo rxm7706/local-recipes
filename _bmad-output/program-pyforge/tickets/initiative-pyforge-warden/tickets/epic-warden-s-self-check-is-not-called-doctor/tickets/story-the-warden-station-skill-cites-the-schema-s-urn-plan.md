@@ -12,9 +12,8 @@ followup_review_recommended: false
 declared_low_risk: true
 surface:
   - '.claude/skills/pyforge-warden/0.1.2/pyforge-warden/SKILL.md'
-  - '_bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - docs/dreams/pyforge-warden.md
 warnings: []
 deferred: []
@@ -69,7 +68,7 @@ prose lines through a regeneration, so the edit survives it and desynchronises n
 
 An independent `bmad-review` pass confirmed every claim against the files: lines 192 and 193 of `report.py` were the same at the Story 33.3 commit and the skill's source commit, so the row counted one line off; the two new citations hit the urn and `prog=TOOL_NAME`; all 38 citations resolve; the provenance verifier exits 0 on the edited skill (15 matched, 0 stale, 0 citation findings); `manual-verify` hashes only `[MANUAL]` interiors. Findings and what was done: (1) Epic 33's boundary contradicted this story; an amendment line and the deviation above record it. (2) Prose citations match no provenance entry, so no tool re-checks them when the source moves; the row's resolution now says the check was by hand at `afdc9099df`. (3) `SKILL.md:70` cites pyforge-core's `dispatch.py` from the repository root while the others are package-relative; it resolves from the root, and the skill's cross-package citations have no other form, so it stays. (4) A wording nit in the resolution, fixed.
 
-## Criteria from v6 epics.md (Story 33.4)
+## Criteria (Story 33.4)
 
 As an agent following warden's compiled skill to the source,
 I want every fact it states to carry a citation that points at it,
@@ -78,7 +77,6 @@ So that a claim can be checked in one step.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-8 (no text change); no AD moves
 **Flag:** none (two citations in a compiled skill; nothing is switched)
 **Surface:** `.claude/skills/pyforge-warden/0.1.2/pyforge-warden/SKILL.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-33-4-the-warden-station-skill-cites-the-schema-s-urn-and-the-parser-s-prog.md`
 **Given** DW-warden-33-3-1 reports two citations a line off, and the skill states the schema's urn and the parser's `prog` without citing where
 **When** each citation is read against main and the two missing ones are added
 **Then** `report.py:192` (the schema version) and `report.py:193` (`TOOL_NAME`) are confirmed, and `data/report-schema.json:3` and `cli.py:446` are cited

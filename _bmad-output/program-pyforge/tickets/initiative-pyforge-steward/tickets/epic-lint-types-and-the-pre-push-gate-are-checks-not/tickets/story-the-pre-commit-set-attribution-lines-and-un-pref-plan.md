@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py
   - AGENTS.md
 warnings: []
@@ -80,7 +79,7 @@ Ledger status (do not edit the ledger): `done`.
 **Residual risks:** `pr-preflight` costs ~20 minutes per push; the opt-out is journaled, not forbidden — the journal is the operator's to read.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 66.2)
+## Criteria (Story 66.2)
 
 As the operator who found today's coverage-floor miss and a `Co-Authored-By` rule that lives only in prose,
 I want a `.pre-commit-config.yaml` whose `commit-msg` hook refuses attribution trailers and whose `pre-push` hook runs `pr-preflight`, installed by `steward setup` / `initrepo`,

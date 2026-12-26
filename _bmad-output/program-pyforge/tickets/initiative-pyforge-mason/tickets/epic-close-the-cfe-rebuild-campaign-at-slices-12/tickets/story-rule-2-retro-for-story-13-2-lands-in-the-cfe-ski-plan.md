@@ -93,7 +93,6 @@ no re-port regardless of which scripts this retro touches.
   moved as part of this retro.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md` — close
   `DW-13-2-1` (currently ~line 1415) with a dated resolution note.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   (read/verify) — advance `brief_mirrored_through` for the affected compiled slice if the retro
   touches a mirrored script.
 - `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` (read-only
@@ -152,7 +151,7 @@ no re-port regardless of which scripts this retro touches.
 
 ## Review Triage Log
 
-### 2026-09-11 — Review pass (bmad-build-auto dispatch)
+### 2026-09-11 — Review pass (bmad-agent-dev dispatch)
 - verdicts: 10 findings — high 0, medium 0, low 3, false 2, defer 3, reject 2
 - findings:
   - `[low]` `[patch]` SKILL.md Version History lacked v8.90.2 bullet — added matching CHANGELOG TL;DR entry.
@@ -186,7 +185,6 @@ Files changed:
 - `.claude/skills/conda-forge-expert/MANIFEST.yaml`, `config/skill-config.yaml` — version 8.90.2
 - `.claude/skills/conda-forge-expert/config/failure-catalog.yaml` — regenerated (source_sha256 refresh)
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md` — `DW-13-2-1` closed
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` — `brief_mirrored_through` advanced to `ab0cb3b2a0` (docs-only, no byte re-port)
 
 Review findings: 1 low patch applied (failure-catalog + campaign-state); 2 deferred (pre-existing portal test, commit-attribution policy on prior auto commits); 1 false (guard-clean claim timing).
 
@@ -220,7 +218,7 @@ Residual risks: `sprint-status-ledger.yaml` still lists 15-2 as `backlog` — ne
   `ruff format --check` findings on it are pre-existing (confirmed identical on
   `origin/main`'s own copy), not touched.
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** CLAUDE.md **Rule 2** (non-optional, non-deferrable) • `DW-13-2-1` • CFE Rule 1 + Rule 2
 **Surface:** `.claude/skills/conda-forge-expert/SKILL.md` (G26 gains the Story-13.2 case study), `.claude/skills/conda-forge-expert/CHANGELOG.md` (a dated version entry), `.claude/skills/conda-forge-expert/MANIFEST.yaml` + `config/skill-config.yaml` (version bump), `config/failure-catalog.yaml` (regenerated if a gotcha's title or body moves), `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md` (close `DW-13-2-1`)

@@ -15,7 +15,7 @@ surface:
   - src/shared/packages/pyforge-steward/tests/**
   - AGENTS.md
   - docs/how-to/**
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-push-that-touches-the-platform-runs-platform-c/tickets/story-pr-preflight-runs-a-ci-job-s-registered-local-tw-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -79,7 +79,7 @@ Ledger key: `153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane`
 - 2026-11-29: the review's verify pass found one new minor: a lock this user cannot open (another user's, or a protected `/tmp` under `fs.protected_regular`) printed `flock: 9: Bad file descriptor` and a false "lock held longer than". The script now refuses it at once by name (exit 2, naming `PLATFORM_CI_LOCAL_LOCK`), with `test_a_lock_this_user_cannot_open_is_refused_by_name` failing first; the 28 lock tests pass.
 - 2026-11-29: done. An independent adversarial review read the branch's diff against the Spec (one blocker, four majors, four minors); the fixes landed, a verify pass by the same reviewer confirmed each, and the minors not fixed here are DW-steward-153-2-1 to -3. The full `pr-preflight` runs before the push.
 
-## Criteria from v6 epics.md (Story 153.2)
+## Criteria (Story 153.2)
 
 As an agent running the merge bar before a push,
 I want `pr-preflight` to run Platform CI's local twin whenever CI would run Platform CI for my diff,
@@ -88,7 +88,6 @@ So that a full preflight that passes means Platform CI passes too, and the next 
 **Type:** fix • **Effort:** M • **Deps:** 153.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (amended 2026-11-29), FR-32; no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (if lane selection moves there), `pixi.toml` (a `platform-ci-local-test` task in `pr-preflight-lanes`), `docs/governance/ci-surfaces.yaml` (the Platform CI rows' `local_twin`), the steward unit and meta tests of lane selection and the new twin-coverage meta-test, `AGENTS.md` and the preflight how-to where they list what the preflight covers
-**Spec:** `planning-artifacts/specs/spec-153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane.md`
 **Given** `pr-preflight` selects a lane only when a workflow step runs its task or its command line, so Platform CI, whose steps call `ruff`, `mypy` and `pytest` directly, never selects its twin `platform-ci-local --test`
 **When** a lane that `docs/governance/ci-surfaces.yaml` names as a CI job's `local_twin` takes that job as its CI counterpart, and `pr-preflight-lanes` gains the Platform CI twin
 **Then** a diff under `src/platform/` (or `src/platform/config/flags.json` alone) selects the Platform CI twin lane, and a diff inside a station tree Platform CI does not watch (marshal) does not

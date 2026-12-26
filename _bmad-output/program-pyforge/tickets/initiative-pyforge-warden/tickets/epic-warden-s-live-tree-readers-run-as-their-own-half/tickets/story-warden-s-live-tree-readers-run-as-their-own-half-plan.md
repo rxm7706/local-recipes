@@ -87,14 +87,13 @@ Type / Effort / Deps: chore / M / —.
 
 ## Binding
 
-- Story: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md` § *Story 27.1: Warden's live-tree readers run as their own half*.
 - Dream: `docs/dreams/pyforge-warden.md`, Realization log, *2026-11-10 (the cutover readiness audit)*; the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log, second addendum).
 - Ledger key: `27-1-warden-s-live-tree-readers-run-as-their-own-half`.
 - Deps: —.
 - Flag: none (`flag-exempt: detector-or-gate`).
 - Cross-station: `steward:S-124.1` (the pixi task halves, the workflow job, the coverage merge) and `steward:S-124.2` (the trigger map). Until they land, `pyforge-warden-test` still collects both halves, so nothing is unrun; AC5 passes once they are on the branch.
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 As a second root that runs warden's package tests as its oracle,
 I want every warden test that reads outside the package marked `live_tree`, and the package half to pass from an export outside this repository,
@@ -103,7 +102,6 @@ So that the oracle runs where the repository is not, and the live-tree guards fa
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (relay: each station suite runs as its package-local and live-tree halves); no warden CAP or FR
 **Flag:** none (`flag-exempt: detector-or-gate`)
 **Surface:** `src/shared/packages/pyforge-warden/pyproject.toml`; `src/shared/packages/pyforge-warden/tests/meta/test_station_persona.py`, `test_skf_domain_skill.py`, `test_portal_audit_start_get.py`, `test_engine_version_range_sync.py`, `test_pixi_range_floor_matches_workspace.py` (new), `test_live_tree_marker.py` (new); `src/shared/packages/pyforge-warden/tests/integration/test_pixi_lock_environment_scope.py`, `test_fix_solver_real_pixi.py`; `src/shared/packages/pyforge-warden/tests/unit/test_currency.py`, `test_currency_cfe_parity.py` (new)
-**Spec:** `planning-artifacts/specs/spec-27-1-warden-s-live-tree-readers-run-as-their-own-half.md`
 **Given** seven warden test modules that read this repository outside the package, two of which skip when the tree is absent
 **When** the `live_tree` marker is registered beside `slow`, every outside reader carries it (two modules split so their package-local tests stay in the package half), and `tests/meta/test_live_tree_marker.py` guards the split
 **Then** the two halves together collect exactly what the default suite collected, the live half is not empty, and the package half passes from a `git archive` export outside this repository

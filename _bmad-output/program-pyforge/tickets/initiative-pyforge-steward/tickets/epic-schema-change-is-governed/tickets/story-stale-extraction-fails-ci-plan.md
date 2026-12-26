@@ -8,7 +8,6 @@ baseline_revision: '23f8562970fa83083ab4fac93f43c4adf56693a4'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-schema-change-is-governed/tickets/story-pre-upgrade-job-and-dml-only-app-role-plan.md
@@ -26,11 +25,11 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Reuse the 27.2 changelog tree (`src/platform/db/changelog/`, ids `python-agent-platform:N`). Gate first-party production migration modules (platform local apps + `django-*` packs in INSTALLED_APPS), not Django/Wagtail/allauth contrib. Wire through Platform CI pytest/policy lane (`tests/policy`) plus a named `sqlmigrate` step; no CRC/live cluster. Spec at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward`.
+**Always:** Reuse the 27.2 changelog tree (`src/platform/db/changelog/`, ids `python-agent-platform:N`). Gate first-party production migration modules (platform local apps + `django-*` packs in INSTALLED_APPS), not Django/Wagtail/allauth contrib. Wire through Platform CI pytest/policy lane (`tests/policy`) plus a named `sqlmigrate` step; no CRC/live cluster.
 
 **Block If:** A change would rewrite the 27.2 Helm Job contract or `manage.py test`.
 
-**Never:** 27-4 test-runner rewrite. Helm `liquibase-job.yaml` / `migrate --fake` edits. Fifth schema. Bare id `001-initial`. Second changelog tree. `import pyforge` under `src/platform/`. Recipes. `scripts/bmad-switch`. Story 12-7.
+**Never:** 27-4 test-runner rewrite. Helm `liquibase-job.yaml` / `migrate --fake` edits. Fifth schema. Bare id `001-initial`. Second changelog tree. `import pyforge` under `src/platform/`. Story 12-7.
 
 ## I/O & Edge-Case Matrix
 
@@ -103,7 +102,7 @@ First-party = migration modules whose path sits under `src/platform/` or `src/sh
 - frontmatter `status` `in-review` → `done` (ledger row `27-3-stale-extraction-fails-ci: done`).
 - Auto Run Result `Status: in-review` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 27.3)
+## Criteria (Story 27.3)
 
 As a developer,
 I want a model change without a changeset to break the build,
@@ -112,8 +111,8 @@ So that production DDL cannot drift from what was reviewed.
 **Type:** feature • **Effort:** M • **Deps:** S-27.2 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-9 / canopy:FR-23 • canopy:AD-9
 **Given** a model change with no matching Liquibase changeset **When** CI runs `sqlmigrate` extraction **Then** the check fails and names the missing changeset
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 2012, the archived Story 27.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-9 / canopy:FR-23 • canopy:AD-9
+The entry covers `UNIFY-CAP-9`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-23` (FR-23), which its entry covers. The entry's `covers` carries it since the conversion.

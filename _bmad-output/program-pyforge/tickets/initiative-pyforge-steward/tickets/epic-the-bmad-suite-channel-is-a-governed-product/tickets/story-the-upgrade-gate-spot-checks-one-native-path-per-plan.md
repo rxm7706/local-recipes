@@ -51,7 +51,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Auto-merge. Never invent native commands not in the matrix. Never `scripts/bmad-switch`. Steward 12-7 remains skipped. Finalize steward ledger only. Do not touch marshal 19-4 / PR #679.
+**Never:** Auto-merge. Never invent native commands not in the matrix. Steward 12-7 remains skipped. Finalize steward ledger only. Do not touch marshal 19-4 / PR #679.
 
 </intent-contract>
 
@@ -74,7 +74,7 @@ Status: done
 ### Summary
 CAP-5 prove-landed now advisory-spot-checks one cited native path per install-matrix class (dashboards check-by-doc only). Spot-check failures do not flip verdict/DutyResult.ok.
 
-## Criteria from v6 epics.md (Story 15.4)
+## Criteria (Story 15.4)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-24
 **Surface:** install-matrix.md (the tracked contract), steward Epic 14 CAP-5 gate orbit

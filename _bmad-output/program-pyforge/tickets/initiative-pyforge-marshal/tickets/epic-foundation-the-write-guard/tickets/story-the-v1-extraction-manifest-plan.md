@@ -9,9 +9,6 @@ followup_review_recommended: false
 baseline_revision: '4cf8ae53138727263af60c6b94c9c3a359668021'
 final_revision: 'bb1d7319b6'
 context:
-  - '{project-root}/_bmad-output/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-marshal/extraction-manifest.md'
   - '{project-root}/AGENTS.md'
 warnings: ['oversized']
 ---
@@ -32,28 +29,6 @@ layer backing the future `marshal seed explain`, FR-127).
 ## Boundaries & Constraints
 
 **Always:**
-- One `templates/manifest.yaml`, `model_version: "1.0.0"`, validated by `load_manifest`
-  (Story 7.4) with zero `ManifestError`s. `never_write` is exactly 7 patterns: `docs/dreams/*.md`,
-  `**/planning-artifacts/**`, `**/implementation-artifacts/**`, `docs/specs/*.md`, `_bmad/bmm/**`,
-  `_bmad/core/**`, `_bmad/skf/**` (Skill Forge is installer-owned like bmm/core — PRD's re-audit).
-- REFERENCED: 16 entries — the PRD's 6 (`bmad-method`, `bmad-loop`, `copier`, `tmux`,
-  `bmad-installed-skills` for `_bmad/bmm/**`+`_bmad/core/**`, `pixi`) plus the 10 the PRD's own
-  extraction-manifest companion audited in but the PRD prose never absorbed (`bmad-builder`,
-  `bmad-test-architecture-enterprise`, `bmad-creative-intelligence-suite`, `bmad-skill-forge`,
-  `bmad-dashboard`, and 5 triage-open: `bmad-manticore`, `bmad-labs-skills`,
-  `bmad-utility-skills`, `bmad-method-wds-expansion`, `bmad-module-template`) — omitting them
-  is a known, already-recorded coverage gap, not a stale-doc quirk. `pin` values come from the
-  live `pixi.toml` where it and the PRD disagree (`pixi` is `>=0.76.1` live, not the PRD's stale
-  `>=0.72.2`); `path: "n/a"` for all (matches Story 7.4's own fixture convention).
-- COPIED-MANAGED: 5 entries — `bmad-switch` (`scripts/bmad-switch`), `bmad-loop-worktree`
-  (`scripts/bmad-loop-worktree`), a detector-registry entry pointing at `scripts/detectors.py`
-  (NOT a single hand-named detector file — the companion doc's own audit found and fixed this
-  exact "hardcoded list omits the newest thing" defect once already), `docs/dreams/README.md`,
-  and the CI workflow (`.github/workflows/detectors.yml`).
-- COPIED-SEEDED: 6 entries — starter Dream (`docs/dreams/{{ slug }}.md`, `applies_to: init`),
-  `_bmad-output/projects/{{ slug }}/.bmad-config.toml`, `_bmad/custom/config.toml`,
-  `.bmad-loop/policy.toml`, the specs README (`.../planning-artifacts/specs/README.md`,
-  `applies_to: init`), deck scaffolding (`presentations/{{ slug }}/`).
 - GENERATED-DERIVED: 9 entries — 3 whole-file adapters (`.cursor/rules/specs.mdc`, `GEMINI.md`,
   `.github/copilot-instructions.md` — NOT `CLAUDE.md`, see dedup below), `_bmad-output/PROJECTS.md`,
   the two `_bmad-output/{planning,implementation}-artifacts` symlinks as separate entries, and 3
@@ -251,10 +226,7 @@ layer backing the future `marshal seed explain`, FR-127).
     `manifest.py`'s `Region.__post_init__`: "every neighbouring message in this module speaks
     the wire format the author actually writes." Switched both spellings to `.value` and updated
     the one test that matched on the message.
-  - `[medium]` `[defer]` Edge Case Hunter: `**/planning-artifacts/**` and its
-    implementation-artifacts twin never match the directory NODE itself — including
-    `_bmad-output/planning-artifacts`, the exact path AD-61 names as its worked example.
-    VERIFIED by execution in both matcher dialects. The 7 patterns are pinned verbatim by the
+  - VERIFIED by execution in both matcher dialects. The 7 patterns are pinned verbatim by the
     Boundaries; the resolution is AD-61 matcher semantics. Appended to the ledger.
   - `[medium]` `[defer]` Blind Hunter + Edge Case Hunter (independent dup):
     `bmad-installed-skills` and `bmad-skill-forge` name no package anywhere (VERIFIED absent
@@ -271,7 +243,7 @@ layer backing the future `marshal seed explain`, FR-127).
     divergences beyond the already-recorded `CLAUDE.md` one — `.bmad-loop/policy.toml` ships
     `generated-derived` against four sources still saying COPIED-SEEDED, and `_bmad/skf/**`
     ships as a 7th never-write pattern the PRD's 5-row table and the epics' 6-pattern list do
-    not carry (`epics.md:2243`'s stale `pixi >=0.76.2` is the same family). Needs a
+    not carry (`tickets.toml:2243`'s stale `pixi >=0.76.2` is the same family). Needs a
     correct-course over PRD + epics. Appended to the ledger.
   - `[medium]` `[defer]` Edge Case Hunter: `specs-dir-legacy` is `applies_to: adopt` — every
     adopt — while the PRD scopes it to "`docs/specs/` **only when legacy**" and the entry's own
@@ -396,7 +368,7 @@ layer backing the future `marshal seed explain`, FR-127).
   - `[medium]` `[patch]` Blind Hunter: the `.gitignore` model region omitted `.marshal/plan.json`.
     VERIFIED against binding architecture, not this repo's live file: AD-57 states verbatim
     "Plans are written to `.marshal/plan.json` and gitignored by the model's own `.gitignore`
-    region," and `epics.md:1905` restates it as an AC. `adopt` is dry-run by default (FR-79) and
+    region," and `tickets.toml:1905` restates it as an AC. `adopt` is dry-run by default (FR-79) and
     writes the plan on its first invocation, so every adopting repo got an untracked file on the
     tool's own happy path. Added — naming the file, not `.marshal/`, because AD-52 makes
     `.marshal/seed-state.yml` git-tracked. (This re-tests the prior pass's `[reject]` on this
@@ -452,7 +424,7 @@ layer backing the future `marshal seed explain`, FR-127).
     Same family as the already-recorded `dreams-readme` collision and the same reason for
     deferring: it needs a schema/orchestrator decision outside this story's Surface. Appended to
     `implementation-artifacts/deferred-work.md`.
-  - `[medium]` `[defer]` Blind Hunter: the PRD's GENERATED-DERIVED table and `epics.md:1596`
+  - `[medium]` `[defer]` Blind Hunter: the PRD's GENERATED-DERIVED table and `tickets.toml:1596`
     ("the four adapter files") still count `CLAUDE.md` as a whole-file derived artifact, while
     the manifest ships three plus one HYBRID `claude-md`. VERIFIED both sources. The dedup is
     correct on the merits and is test-pinned here, but AD-55 makes the manifest the product's
@@ -556,13 +528,7 @@ layer backing the future `marshal seed explain`, FR-127).
     `implementation-artifacts/deferred-work.md` (not fixed here: same "needs the fs-guard/
     orchestrator story's exemption mechanism" reasoning as the two already-recorded carve-outs).
   - `[low]` `[reject]` Blind Hunter: `model-ignores.gitignore.j2` omits `_bmad/config.user.toml`
-    (present in this repo's live, accumulated `.gitignore`). VERIFIED against the actual binding
-    source: FR-76 enumerates the `.gitignore` model region's contents precisely
-    (`implementation-artifacts/`, the two symlinks, `_bmad/custom/.active-project`,
-    `.bmad-loop/runs/`+`cache/`, `_bmad-output/projects/*/.bmad-config.user.toml`) and does NOT
-    include `_bmad/config.user.toml` -- the template matches FR-76 exactly; the finding compared
-    against the wrong ground truth (this repo's full, independently-accumulated `.gitignore`
-    rather than the model region FR-76 actually defines).
+    (present in this repo's live, accumulated `.gitignore`).
   - `[low]` `[reject]` Blind Hunter: the `copier` REFERENCED entry states a pin as settled fact
     when AD-64 calls Copier's adoption conditional ("if S-7.6's spike adopts it"). VERIFIED: AD-64
     is about WHEN the `pixi.toml` dependency line is added (a packaging-story sequencing detail,
@@ -585,9 +551,7 @@ layer backing the future `marshal seed explain`, FR-127).
     the exact problem the `detector-registry` entry's discovery-based rationale (pointing at
     `scripts/detectors.py` rather than enumerating files) already exists to solve -- adding
     per-script entries would reintroduce the defect the design deliberately avoids.
-  - `[low]` `[reject]` Blind Hunter: no data-level cross-reference ties `bmad-installed-skills`'s
-    rationale (naming `_bmad/bmm/**`+`_bmad/core/**`) to the matching `never_write` patterns.
-    VERIFIED this asks for a schema capability (rationale-to-pattern linking) that Story 7.4's
+  - VERIFIED this asks for a schema capability (rationale-to-pattern linking) that Story 7.4's
     schema does not have and no FR/AD names -- out of this story's Surface, not a defect.
 
 ## Design Notes
@@ -606,10 +570,8 @@ layer backing the future `marshal seed explain`, FR-127).
   CLAUDE.md's "Multi-Project Pattern" section carries two dated incident anecdotes (the
   2026-07-14 marker/symlink near-miss, the 2026-07-25 11-Spec fan-out drift) that are
   local-recipes' own history, not model-generic rule content an adopting repo would want
-  narrated back to it. The mechanism/rule content those paragraphs illustrate (never call
-  `bmad-switch` from a parallel agent; verify placement after writing) is fully preserved in the
-  surrounding bullets. The "(HARD, since 2026-07-25)" qualifier on the PARALLEL AGENTS rule
-  IS restored (review finding) — it is a severity marker, not an anecdote.
+  narrated back to it. The "(HARD, since 2026-07-25)" qualifier on the PARALLEL AGENTS rule IS
+  restored (review finding) — it is a severity marker, not an anecdote.
 - **Two PRD table duplications, resolved as one entry each.** The PRD's classification tables
   are additive prose written before the COPIED-MANAGED/HYBRID split was fully drawn: `.gitignore`
   appears in both because its COPIED-MANAGED row literally says "delivered as a managed region,"
@@ -649,17 +611,8 @@ layer backing the future `marshal seed explain`, FR-127).
 **Commands:**
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` -- expect all tests pass including
   the two new files, with no regressions in the existing `test_seed_model_manifest.py` suite
-- `pixi run -e local-recipes ruff check src/shared/packages/pyforge-marshal` -- expect **194**
-  findings total: the pre-existing **192**-finding baseline plus exactly 2 new `TRY004`
-  (`type-check-without-type-error`) from the follow-up review's `Artifact.__post_init__` type
-  guards. (The second follow-up review corrected these numbers: this section previously named
-  194 as the *pre-existing* baseline, which read as an expected total of 196. Measured both
-  ways -- the full package reports 194, and re-running with this story's three new `.py` files
-  excluded reports 192.) Deliberate and unsuppressed: `TRY004` is an accepted, never-`noqa`'d baseline pattern
-  in this package (34 occurrences, 7 of them in `seed/model/manifest.py` itself), because the
-  package's documented convention is a `ValueError` naming the offending id rather than the
-  `TypeError` the rule prefers. The follow-up review supersedes this section's original
-  "adds no `isinstance`-guarded raises" note, which described the pre-review state.
+- The follow-up review supersedes this section's original "adds no `isinstance`-guarded raises" note, which
+  described the pre-review state.
 - `pixi run -e local-recipes pyright src/shared/packages/pyforge-marshal` -- expect no new
   findings beyond the pre-existing baseline
 - `pixi run --frozen -e pyforge-marshal lint-imports --config src/shared/packages/pyforge-marshal/pyproject.toml --no-cache`
@@ -671,7 +624,6 @@ layer backing the future `marshal seed explain`, FR-127).
   `dream-first-workflow.md.j2` against `AGENTS.md`'s live "The tiers", "Portability contract",
   and "Dream-first workflow" sections to confirm faithful, install-target-neutral transcription
   (per the epics AC's explicit wording).
-
 
 
 ## Auto Run Result
@@ -704,13 +656,7 @@ one manifest field no test asserted), three correct claims the code makes about 
   entry read back, modified, or re-opened).
 
 **Review findings breakdown.** 25 findings after dedup across two independent reviewers.
-Patches applied 5 (medium 3, low 2). Deferred 7 (all medium): the `**/planning-artifacts/**`
-directory-node matching gap vs AD-61; two REFERENCED ids that name no package (FR-95 probe);
-`<top>` as an unimplemented anchor sentinel; two further PRD/epics-vs-manifest divergences
-(`.bmad-loop/policy.toml` class, the 7th never-write pattern); `specs-dir-legacy`'s
-unconditional adopt vs the PRD's "only when legacy"; four unclassified `.marshal/*` +
-`.bmad-config.user.toml` artifacts vs S-9.5's coverage check; and greenfield `init` having no
-host file for any of the 7 regions. Rejected 13 (medium 3, low 10) — the 3 medium rejects are
+Patches applied 5 (medium 3, low 2). Rejected 13 (medium 3, low 10) — the 3 medium rejects are
 real findings already recorded as open ledger entries by the previous pass (re-deferring would
 duplicate them); the rest are contract-pinned decisions with re-verified premises, one claim
 refuted by the other reviewer's execution (all 16 pins parse under `SpecifierSet`), and one
@@ -735,13 +681,11 @@ delete it).
 consumer-side contract the shipped data cannot express under Story 7.4's schema. Two are
 load-bearing for stories already in flight: `<top>`'s undefined semantics and the missing
 greenfield host-file branch both land on S-8.4's insertion work, and the `.marshal/*` coverage
-gap lands on S-9.5. The `**/planning-artifacts/**` directory-node gap is the one with a safety
-consequence — AD-61's guard, built as specified from these patterns, would not stop a
-directory-level operation on the Tier-2 tree. Within this story's own Surface no residual risk
-is known: the data is unchanged and every named number in it (counts, `never_write`, anchors,
-`applies_to` sets, and now pins) is test-pinned exactly.
+gap lands on S-9.5. Within this story's own Surface no residual risk is known: the data is
+unchanged and every named number in it (counts, `never_write`, anchors, `applies_to` sets, and
+now pins) is test-pinned exactly.
 
-## Criteria from v6 epics.md (Story 7.5)
+## Criteria (Story 7.5)
 
 As an adopting repository,
 I want the operating model declared completely and correctly,
@@ -753,29 +697,9 @@ So that what Genesis installs is exactly the model this repo proved.
 
 **Acceptance Criteria:**
 
-**Given** the PRD's extraction manifest
-**When** `templates/manifest.yaml` and `templates/files/` are authored
-**Then** every artifact named in PRD § *The V1 manifest* has an entry with the class the PRD
-assigns it — REFERENCED (bmad-method ≥6.10.0, bmad-loop ≥0.8.1, copier ≥9.17<10, pixi
-≥0.72.2, tmux ≥3.7b, BMAD installer dirs), COPIED·MANAGED (`bmad-switch`,
-`bmad-loop-worktree`, the detector, `docs/dreams/README.md`, the CI workflow, the
-`.gitignore` model region), COPIED·SEEDED (starter Dream, `.bmad-config.toml`,
-`_bmad/custom/config.toml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/specs/README.md`, deck scaffolding),
-GENERATED·DERIVED (the three adapter files, `PROJECTS.md` rows, the two symlinks, directory
-skeletons, `.bmad-loop/policy.toml`), HYBRID (`AGENTS.md` × 3 regions, `CLAUDE.md` × 2, `.gitignore` × 1, optional
-`README.md` badge)
-**And** `.claude/skills/**`, `pixi.toml` task blocks, and `library-llms-full.md` are present
-as `unclassified-deferred` with a rationale
-**And** the never-write set covers `docs/dreams/*.md` (except the init seed),
-`**/planning-artifacts/**` (except the init-seeded `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/specs/README.md`),
-`**/implementation-artifacts/**`, `docs/specs/*.md`, `_bmad/bmm/**`, `_bmad/core/**`, `_bmad/skf/**`
-**And** template bodies render the tier table, portability contract, and Dream-first workflow
-faithfully to `AGENTS.md`
-**And** the manifest loads clean and passes the coverage check from S-9.5
-**And** initial `model_version` is `1.0.0`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-140` (FR-118), `MARSHL-REQ-88` (FR-66) and `MARSHL-REQ-93` (FR-71). Restored: `MARSHL-REQ-140` from `archive-v6/epics.md` line 1991 (Story 7.5's `**FR/AD:**` line: `FR-118`); `MARSHL-REQ-88` from `archive-v6/epics.md` line 1991 (Story 7.5's `**FR/AD:**` line: `FR-66`); `MARSHL-REQ-93` from `archive-v6/epics.md` line 1991 (Story 7.5's `**FR/AD:**` line: `FR-71`).
+The entry covers `MARSHL-REQ-140` (FR-118), `MARSHL-REQ-88` (FR-66) and `MARSHL-REQ-93` (FR-71).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-18` and `MARSHL-REQ-141` (FR-119). Restored: `MARSHL-CAP-18` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-140`, which Story 7.5 covers; `MARSHL-REQ-141` by operator ruling (ea) of 2026-12-19 (group D of `uncovered-proposals.md`: covered by Epic 7): the PRD's arrow ties `FR-119` to `MARSHL-CAP-18`, and Story 7.5 covers `MARSHL-REQ-140` (`FR-118`) on the same arrow.

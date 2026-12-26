@@ -191,7 +191,7 @@ All Herald pitch decks follow a **six-act narrative arc** plus appendix. The fra
 **Example CTAs**:
 - **Marshal**: "github.com/pyforge-guild/marshal • #marshal on Slack • marshal.readthedocs.io"
 - **Warden**: "github.com/pyforge-guild/warden • Join the compliance guild • Report issues: issues.new"
-- **Atlas**: "cf-atlas.readthedocs.io • GitHub: gh-api • Try: `pip install cf-atlas`"
+- **Atlas**: "conda-forge-atlas.readthedocs.io • GitHub: gh-api • Try: `pip install conda-forge-atlas`"
 
 ---
 
@@ -339,6 +339,5 @@ All Herald pitch decks follow a **six-act narrative arc** plus appendix. The fra
 
 ## Companion Resources
 
-- **Modernist Design System** (Claude Design project) — Live component pages, typography scales, color swatches, grid rules
 - **Design Tokens** (`tokens.json`) — Machine-readable Archivo scale, palette, grid spec; imports into Figma, PPTX, web
 - **Deck Engine** (Vite + Marp) — Live preview server, hot-reload on edit, browser inspect tools

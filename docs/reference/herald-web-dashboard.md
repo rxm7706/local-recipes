@@ -7,7 +7,7 @@ sources:
   - src/shared/packages/pyforge-herald/scripts
   - src/shared/packages/pyforge-herald/src/pyforge/herald/progress.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/scheduler.py
-verified: 2026-12-19
+verified: 2026-12-26
 ---
 
 # Herald web dashboard

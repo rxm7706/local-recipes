@@ -29,7 +29,7 @@ baseline_revision: 69298271500222597047416a4edbf7104280ceb7
 
 ## Boundaries & Constraints
 
-**Never:** Implement 13.4 teardown/reporting. Own-worktrees-only HARD rule still holds. Never `scripts/bmad-switch`.
+**Never:** Implement 13.4 teardown/reporting. Own-worktrees-only HARD rule still holds.
 
 </intent-contract>
 
@@ -71,7 +71,7 @@ baseline_revision: 69298271500222597047416a4edbf7104280ceb7
 - **Review findings:** none requiring patch.
 - **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 13.3)
+## Criteria (Story 13.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-13.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-76
 **Given** a declarative `[projects.<slug>]` repo set **Then** `steward workspace start

@@ -6,7 +6,7 @@ created: '2026-09-14'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['spec-deck-family-lockstep/SPEC.md']
+context: []
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -75,7 +75,7 @@ during dev/review. For the actual landing record, see `spec-deck-family-lockstep
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `spec-deck-family-lockstep` CAP-1
 **Surface:** `scripts/deck_trio.py` (new), `pixi.toml` (a `deck-trio` task), `tests/scripts/test_deck_trio.py`, `docs/how-to/presentation-deck.md` (§ *Artifact dependency tree* — the head becomes derived)

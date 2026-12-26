@@ -131,8 +131,8 @@ declared_low_risk: false
 
 ## Design Notes
 
-- **Why `commits_behind` gates instead of a file-intersection check:** the epics.md When-clause says "behind `origin/main` on any file the branch touches," but the Spec's own Binding section names exactly ONE new git primitive (the `--write-tree` sibling of `merge_tree_conflict_paths`) — not a second one for computing `origin/main`'s own touched-file set since the fork point. `commits_behind(worktree, "origin/main") > 0` is a safe superset of "behind on a touched file" (it never misses a real case, and only costs an extra merge-tree preview + verify run on the rare land that overlaps zero files with `origin/main`'s recent history) and needs no new primitive beyond what's already named. This is the reading consistent with the Binding section's explicit scope.
-- **Why `verify_commands` only, not the full `evaluate_dispatch_verification`:** `changed_files`'s own diff is `git diff -M --name-status {base}...HEAD` (`adapters/vcs_git.py:654`) — the TRIPLE-DOT form, which diffs `HEAD` against `merge-base(base, HEAD)`, not against `base` itself. Pointing `worktree` at the merge-tree preview commit (parent = the branch's own tip) leaves `merge-base(origin/main, preview)` at the branch's OLD fork point, so the diff would include every file `origin/main` itself changed since that fork point — folding `origin/main`'s own independent commits into the "changed files" set and spuriously widening the scope check. Re-running only `verify_commands` sidesteps this entirely and matches the epics.md When-clause literally: "runs the station's own `verify_commands` against that tree."
+- **Why `commits_behind` gates instead of a file-intersection check:** the tickets.toml When-clause says "behind `origin/main` on any file the branch touches," but the Spec's own Binding section names exactly ONE new git primitive (the `--write-tree` sibling of `merge_tree_conflict_paths`) — not a second one for computing `origin/main`'s own touched-file set since the fork point. `commits_behind(worktree, "origin/main") > 0` is a safe superset of "behind on a touched file" (it never misses a real case, and only costs an extra merge-tree preview + verify run on the rare land that overlaps zero files with `origin/main`'s recent history) and needs no new primitive beyond what's already named. This is the reading consistent with the Binding section's explicit scope.
+- **Why `verify_commands` only, not the full `evaluate_dispatch_verification`:** `changed_files`'s own diff is `git diff -M --name-status {base}...HEAD` (`adapters/vcs_git.py:654`) — the TRIPLE-DOT form, which diffs `HEAD` against `merge-base(base, HEAD)`, not against `base` itself. Pointing `worktree` at the merge-tree preview commit (parent = the branch's own tip) leaves `merge-base(origin/main, preview)` at the branch's OLD fork point, so the diff would include every file `origin/main` itself changed since that fork point — folding `origin/main`'s own independent commits into the "changed files" set and spuriously widening the scope check. Re-running only `verify_commands` sidesteps this entirely and matches the tickets.toml When-clause literally: "runs the station's own `verify_commands` against that tree."
 - **Why the new commit is never referenced by any ref:** mirrors `is_branch_merged`'s existing `commit-tree`-for-comparison-only discipline exactly — the object exists solely so `git worktree add` has a commit-ish to check out; nothing ever points to it, and it is garbage-collected normally once the worktree referencing it is removed.
 
 ## Binding
@@ -140,7 +140,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-249`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (the hook before `forge.merge_pr`; the MRS-DISP-038 branch), `.../dispatch_verify.py::evaluate_dispatch_verification` (a merged-tree checkout is another `worktree` path), `.../ports/vcs.py` + `.../adapters/vcs_git.py` (a `--write-tree` sibling of `merge_tree_conflict_paths` that materialises the tree), `.../core/dispatch_landing.py` (pure eligibility), `.../dispatch_supervisor/__main__.py` (`_run_and_journal_landing`, only if a new journal kind is needed), tests.
 Ledger key: `51-1-verification-sees-the-merge-result`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-1-verification-sees-the-merge-result.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-1-verification-sees-the-merge-result.md`.
 
 ## Verification
 
@@ -190,7 +190,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - The named unverified risk above (real-filesystem cleanup-fallback coverage), driving the `true` follow-up recommendation.
 - The rejected TOCTOU race (`maybe-false`, bounded `low` if true) remains theoretically possible but unverified and unactioned, per the maybe-false/only-low rejection rule.
 
-## Criteria from v6 epics.md (Story 51.1)
+## Criteria (Story 51.1)
 
 As a fleet operator whose stations land on shared modules within the same hour,
 I want `dispatch land` to verify the tree `main` will actually contain — the merge of the branch onto `origin/main` —
@@ -216,6 +216,6 @@ merge lands, and a branch whose baseline already equals `origin/main` verifies e
 **And** removing the merged-tree run lets the 50.4/27.5 fixture land green (mutation test); marshal never performs the merge
 and no new gate or verdict owner appears
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-201` (FR-201). Ruled: `MARSHL-REQ-201` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-249`, which Story 51.1 covers.

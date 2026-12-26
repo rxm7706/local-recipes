@@ -16,7 +16,6 @@ surface:
   - 'docs/how-to/manage-worktrees-with-bmad.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - scripts/lint_types.py
 warnings: []
@@ -79,7 +78,7 @@ Ledger key: `117-24-a-new-workspace-starts-with-the-mypy-caches-of-the-last-one`
 - `docs/how-to/manage-worktrees-with-bmad.md`, which declares `workspace.py` as a source, says what `start` and `clean` now do with the caches and is re-verified (`docs-currency` reds a page whose source moved after its `verified` date).
 - AC1: `pyforge-steward-test` and `pyforge-steward-live-test` exit 0.
 
-## Criteria from v6 epics.md (Story 117.24)
+## Criteria (Story 117.24)
 
 As the operator who starts a worktree for each effort,
 I want the first preflight of a new worktree to find mypy's caches warm,
@@ -88,13 +87,12 @@ So that its mypy lanes take seconds, not the 30 to 49 s a cold cache costs.
 **Type:** chore • **Effort:** S • **Deps:** 13.1, 117.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 and STEWRD-CAP-159 (realized, no text change); STEWRD-CAP-104, STEWRD-CAP-107 (no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py`, `src/shared/packages/pyforge-steward/tests/unit/test_workspace_mypy_caches.py`, `docs/how-to/manage-worktrees-with-bmad.md`
-**Spec:** `planning-artifacts/specs/spec-117-24-a-new-workspace-starts-with-the-mypy-caches-of-the-last-one.md`
 **Given** a new worktree has no mypy cache, so its first preflight's mypy lanes took 48.8 and 30.4 s against 3.5 to 4.5 s warm, and the primary checkout holds no per-environment cache to copy
 **When** `workspace clean` removes a worktree, and `workspace start` makes the next one
 **Then** clean first copies the worktree's mypy caches into the checkout it runs from, and start copies that checkout's caches into the new worktree
 **And** a cache is only copied, never shared by two worktrees, and a failed copy never fails `start` or `clean`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8219, the archived Story 117.24's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 and CAP-159 (realized, no text change); CAP-104, CAP-107 (no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

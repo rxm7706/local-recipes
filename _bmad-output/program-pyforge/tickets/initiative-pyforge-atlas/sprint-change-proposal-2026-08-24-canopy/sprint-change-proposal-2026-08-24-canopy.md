@@ -26,9 +26,7 @@ planning artifacts could silently re-scope steward work (second MCP server, Lane
 DW-H3, Vizro behind `pyforge.steward.dashboard`, duplicate DuckDB-writer gates, or a second
 chrome/public port).
 
-**Trigger:** headless/express `bmad-correct-course` for station **pyforge-atlas**, Phase 5.
-Written only under physical
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` (no `bmad-switch`).
+**Trigger:** headless/express `bmad-agent-po` for station **pyforge-atlas**, Phase 5.
 
 ## 2. Impact Analysis
 
@@ -44,7 +42,7 @@ Written only under physical
 
 | Artifact | Change |
 |---|---|
-| `epics.md` | Append `## Canopy obligations (2026-08-24)` — five binding non-goals/cooperations |
+| `tickets.toml` | Append `## Canopy obligations (2026-08-24)` — five binding non-goals/cooperations |
 | `deferred-work-ledger.md` | Append `DW-CANOPY-2026-08-24`; `lane1-serves-dw-h3` **still open** |
 | `spec-wagtail-corporate-brain/SPEC.md` | **No edit** — not re-minted under Canopy Lane 1 |
 
@@ -70,9 +68,9 @@ Alternatives rejected:
 
 ## 4. Detailed Change Proposals
 
-### 4.1 `epics.md` — append `## Canopy obligations (2026-08-24)`
+### 4.1 `tickets.toml` — append `## Canopy obligations (2026-08-24)`
 
-Five points (see applied section in `epics.md`):
+Five points (see applied section in `tickets.toml`):
 
 1. **`lane1-serves-dw-h3`** — joint open question with steward; Canopy Lane 1 must not absorb or
    re-mint `spec-wagtail-corporate-brain`. Epic 16 + `LaSuiteClient` REST (`POST /api/v1/documents/`
@@ -100,7 +98,7 @@ Consolidates Phase 5 canopy obligations and explicitly leaves **`lane1-serves-dw
 **Success criteria**
 
 1. `sprint-change-proposal-2026-08-24-canopy.md` exists with `status: approved`.
-2. `epics.md` carries `## Canopy obligations (2026-08-24)` after Epic 17 with **no Epic 18**.
+2. `tickets.toml` carries `## Canopy obligations (2026-08-24)` after Epic 17 with **no Epic 18**.
 3. `deferred-work-ledger.md` ends with `DW-CANOPY-2026-08-24`; `lane1-serves-dw-h3` recorded
    **open**, not answered.
 4. No artifact re-scopes `spec-wagtail-corporate-brain` into Canopy Lane 1.
@@ -113,4 +111,4 @@ Consolidates Phase 5 canopy obligations and explicitly leaves **`lane1-serves-dw
 (`POST /api/v1/documents/` etc. in `src/shared/packages/pyforge-atlas/src/pyforge/atlas/factory/lasuite.py`). Lane 1 does not satisfy DW-H3.
 DW-H3 remains open until the attended bring-up of a server that speaks that contract.
 `spec-wagtail-corporate-brain` is not absorbed. Recorded on steward unifying SPEC, atlas
-`epics.md` canopy obligations, and `DW-CANOPY-2026-08-24`.
+`tickets.toml` canopy obligations, and `DW-CANOPY-2026-08-24`.

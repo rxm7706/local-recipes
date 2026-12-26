@@ -7,7 +7,7 @@ status: done
 baseline_revision: 'e8d2da55642b04eefe38398166dbadd65bcb99d8'
 review_loop_iteration: 0 # incremented by step-04 before each review loopback
 followup_review_recommended: false # set by step-04 on status: done; step-01 READS this — false HALTs, true allows one follow-up then forces false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-recall-in-the-loop/SPEC.md']
+context: []
 deferred: [] # append-only machine-readable deferred review findings; each item carries summary/evidence and optional location/severity
 declared_low_risk: false
 ---
@@ -83,7 +83,7 @@ Verification:
 
 Residual risk: none identified; harness integration for grounded miss remains covered by existing `test_harness_bmadloop_recall.py` rows.
 
-## Criteria from v6 epics.md (Story 47.4)
+## Criteria (Story 47.4)
 
 As an operator relying on this layer's honesty,
 I want a scoped recall query with no relevant hits to inject nothing into the session's context,

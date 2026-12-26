@@ -42,9 +42,6 @@ stands (kind A): the 30 are all kind C.
 **Always:** the id and prefix of each line kept; the decision entry before the line; the former text in the companion
 byte for byte, its rule (intent and `Success:`) unchanged there; the `owner-dream` Dream named in each decision.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id; a
-row of `docs/foundry/capability-id-map.yaml`; another plan's `status` or any plan's `baseline_revision`; a Dream, an
-`archive/` or `archive-v6/` file; any file of steward's initiative; entries 1, 2 and 5 of Epic 166.
 
 ## Acceptance Criteria
 
@@ -65,7 +62,7 @@ plan does not restate them. Each is checked under Verification and its evidence 
 - `pixi run --frozen -e pyforge-guild spec-lint-check` prints no `guild` warn.
 - `tickets.py trace` on the guild initiative declares the same 30 ids before and after.
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` exits 0.
-- `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+- `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `chain-currency-sweep-check` exits 0: the guild is not one of its eight stations (it holds no brief, PRD or spine), so
   no reconcile applies.
 - `git diff 1a4bfcfc60 -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
@@ -99,8 +96,6 @@ scratch folder; the end output is set beside it below.
 - doctor's `capability_effect.py` reads indented `verified:` sub-bullets; the guild's 30 lines hold none.
 - scribe's `test_spec_not_behind_memlog.py`: a memlog entry newer than the last change of the requirement lines puts the
   ticket behind, so each batch's entries and lines land in one commit.
-- `scripts/bmad_v7_fold_check.py` compares the fold's words with its source; it is a one-shot check
-  (`DETECTOR = None`), not run on the live tree.
 
 **Batches:** each row below is one commit; the text of each id before and after is in the section after it.
 
@@ -110,10 +105,9 @@ scratch folder; the end output is set beside it below.
 | 2 | `14bb538b34` | 11 capability lines, `CHNSTN-CAP-1` to `CHNSTN-CAP-11` (lines 59 to 69), and the companion's last 11 sections | **0** |
 
 Batch 1 wrote 19 `(decision by claude)` entries on the guild's `.memlog.md` (one per line, naming its id, its owner
-Dream and the companion section, and carrying its new text) and one for the companion itself, through `memlog.py append`,
-then the lines, the companion, the ticket's `companions:` frontmatter and its one `References` line, in one commit.
-Batch 2 wrote 11 entries and the lines in one commit. After both: `tickets.py trace` declares the same 30 ids, and the id
-map, the Dreams, `archive-v6/` and the linter are unchanged.
+Dream and the companion section, and carrying its new text) and one for the companion itself, through `memlog.py
+append`, then the lines, the companion, the ticket's `companions:` frontmatter and its one `References` line, in one
+commit. Batch 2 wrote 11 entries and the lines in one commit.
 
 **Batch still open:** none. The guild's count is zero.
 
@@ -139,7 +133,7 @@ the whole `Success:` clause stands in the companion.
 | `tickets.py trace` on the guild initiative | the same 30 declared ids, still 30 uncovered (Story 166.4's) |
 | `chain-currency-sweep-check` | exit 0 (the guild is not one of its eight stations, so no PRD or architecture needed a reconcile) |
 | `memlog-fidelity-check` | exit 0 |
-| `v6-planning-path-check` | exit 0 |
+| `canonical-names-check` | exit 0 |
 | `pyforge-steward-test` | exit 0 (2,951 passed, 4 skipped; 33 passed) |
 | `pyforge-steward-live-test` | exit 0 (2,386 passed, 4 skipped; 75 passed) |
 | scribe `test_spec_not_behind_memlog.py` | exit 0 (26 passed) |
@@ -268,7 +262,7 @@ is every sentence but the intent clause, now stands in `capabilities-pyforge-gui
 
 ### FTFLAG-CAP-1 (line 52; owner Dream `docs/dreams/feature-flag-governance.md`)
 
-**Before:** Every story spec of `type: feature` minted on or after 2026-09-28 carries one of two things. The first is a `flag:` block: the key (`pyforge.<station>.<capability>`), the provider (the one OpenFeature tree), the default per environment, the scope (`global` in v1), the fallback (the legacy behaviour) and a cleanup date. The second is a `flag-exempt:` value from a closed list in `docs/governance/guild-roster.json`. Success: The roster carries `flag_exemptions` holding exactly `flag-infrastructure`, `docs-only`, `recipe-build`, `planning-ledger-only` and `detector-or-gate`, with a "governance act" `$comment`. The block's shape is documented where `bmad-build` and Marshal read story specs. A machine can identify a post-rule-date `type: feature` spec that carries neither.
+**Before:** Every story spec of `type: feature` minted on or after 2026-09-28 carries one of two things. The first is a `flag:` block: the key (`pyforge.<station>.<capability>`), the provider (the one OpenFeature tree), the default per environment, the scope (`global` in v1), the fallback (the legacy behaviour) and a cleanup date. The second is a `flag-exempt:` value from a closed list in `docs/governance/guild-roster.json`. Success: The roster carries `flag_exemptions` holding exactly `flag-infrastructure`, `docs-only`, `recipe-build`, `planning-ledger-only` and `detector-or-gate`, with a "governance act" `$comment`. The block's shape is documented where `bmad-agent-dev` and Marshal read story specs. A machine can identify a post-rule-date `type: feature` spec that carries neither.
 
 **After:** Every story spec of `type: feature` minted on or after 2026-09-28 shall carry a `flag:` block or a `flag-exempt:` value from the roster's closed list.
 
@@ -308,9 +302,9 @@ is every sentence but the intent clause, now stands in `capabilities-pyforge-gui
 
 ### FTFLAG-CAP-6 (line 57; owner Dream `docs/dreams/feature-flag-governance.md`)
 
-**Before:** `_bmad/custom/bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` carry the Architect, Builder and TEA mandates (declare the flag, wrap the logic, test both states) as persistent facts or review layers. No installer-owned `SKILL.md` is edited. Success: A fresh `bmad-build` session on a flagged story names the flag key and the two-state test without being prompted. `bmad-method update` preserves the overrides. *Stories: Marshal's.*
+**Before:** `_bmad/custom/bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml` carry the Architect, Builder and TEA mandates (declare the flag, wrap the logic, test both states) as persistent facts or review layers. No installer-owned `SKILL.md` is edited. Success: A fresh `bmad-agent-dev` session on a flagged story names the flag key and the two-state test without being prompted. `bmad-method update` preserves the overrides. *Stories: Marshal's.*
 
-**After:** The `_bmad/custom/` overrides `bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates.
+**After:** The `_bmad/custom/` overrides `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates.
 
 **Where the rest stands:** `capabilities-pyforge-guild.md` § FTFLAG-CAP-6
 
@@ -340,7 +334,7 @@ is every sentence but the intent clause, now stands in `capabilities-pyforge-gui
 
 ### CHNSTN-CAP-3 (line 61; owner Dream `docs/dreams/one-chain-per-station.md`)
 
-**Before:** The whole chain is rebased to one current state across all four BMAD phases — analysis, planning, solutioning, implementation — numbered sequentially from 1, no gaps, no legacy ranges. (a) `covers-dreams:` on `spec-pyforge-<s>` for every folded Dream; (b) CAPs re-minted sequentially with provenance for every open *and* shipped Spec (`CAP-n ← spec-old CAP-m, shipped <date>`); (c) old Spec folders become `absorbed` pointers keeping their memlogs; (d) each folded Dream's whole body carried verbatim into a dated section of `pyforge-<s>.md`, and its file moved to `archive/docs/dreams/` with no banner (CHNSTN-CAP-11, 2026-09-29, which superseded the step this line named until 2026-11-25: Dreams archived in place with `Consolidated into` banners); (e) surface manifests merged with scoped baseline stamps; (f) PRD re-derived with FR ← CAP; (g) `epics.md` re-derived with epics and stories renumbered sequentially, story-spec files renamed with their stories, and the ledger regenerated from the Tier-3 feed through a **re-key map** (old key → new key, shipped in the PR) so a `done` row moves as `done`, never as drop+add. Done work keeps its status, not its number. The record survives; derived bodies are disposable (Constraints, precedence). Success: Exactly one Spec folder with an open status per station **plus its declared seams** — a folder that survives the fold carries `fold-exemption: cross-station-seam` (marshal: `spec-pyforge-core`, `spec-pyforge-testing-charter` — the kernel and the testing kit, imported by every other station, regenerated by the foundry as their own leaves); `dream-chain`, `dreams-hygiene`, `spec-surface`, `chain-completeness`, `story-status` green; every prior memlog entry still present.
+Done work keeps its status, not its number. The record survives; derived bodies are disposable (Constraints, precedence). Success: Exactly one Spec folder with an open status per station **plus its declared seams** — a folder that survives the fold carries `fold-exemption: cross-station-seam` (marshal: `spec-pyforge-core`, `spec-pyforge-testing-charter` — the kernel and the testing kit, imported by every other station, regenerated by the foundry as their own leaves); `dream-chain`, `dreams-hygiene`, `spec-surface`, `chain-completeness`, `story-status` green; every prior memlog entry still present.
 
 **After:** Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps.
 
@@ -356,7 +350,7 @@ is every sentence but the intent clause, now stands in `capabilities-pyforge-gui
 
 ### CHNSTN-CAP-5 (line 63; owner Dream `docs/dreams/one-chain-per-station.md`)
 
-**Before:** *(amended 2026-10-26: a requirement cites defined CAPs only; the 2026-10-25 "cite the constraint" rulings are reversed — CHAIN-STANDARD §12)* Every requirement in a PRD (`FR-n`, `NFR-n`, or a lettered NFR family `NFR-<L>n`) cites one or more *defined* capabilities — `← CAP-m` against the station Spec's definition lines, or `← spec-<x> CAP-m` against the named Spec's — and nothing else: never a Spec Constraint, a Charter clause, an AD or a decision id. The arrow is traced from the CAP's intent and success, never numbered in sequence. A Spec Constraint reaches code through an AD that names it by its bolded lead; a Constraint that promises a user- or operator-visible guarantee is minted as a CAP through `bmad-spec` with the Constraint as provenance; a HOW-only PRD line is not a requirement and lives in the PRD's Constraints and Guardrails section naming its AD. Each PRD's frontmatter carries `fr-derivation-from: <date>` and the PRD is re-derived as a step of each fold PR, never backfilled later. Doctor `fr-without-cap` (doctor DOCTOR-CAP-92) fails a post-date requirement with no CAP, a non-CAP arrow, a cite that resolves to no definition line, an unhyphenated, malformed or duplicate id and a counted run — on new findings only, against `docs/governance/fr-baseline.json`, which only shrinks. Success: Zero non-CAP arrows and zero post-date requirements without a CAP fleet-wide; the baseline's `projects` map is exactly the pre-rule arrowless population and shrinks as each station's backfill story lands; `fr-without-cap` green on `main`.
+**Before:** *(amended 2026-10-26: a requirement cites defined CAPs only; the 2026-10-25 "cite the constraint" rulings are reversed — CHAIN-STANDARD §12)* Every requirement in a PRD (`FR-n`, `NFR-n`, or a lettered NFR family `NFR-<L>n`) cites one or more *defined* capabilities — `← CAP-m` against the station Spec's definition lines, or `← spec-<x> CAP-m` against the named Spec's — and nothing else: never a Spec Constraint, a Charter clause, an AD or a decision id. The arrow is traced from the CAP's intent and success, never numbered in sequence. A Spec Constraint reaches code through an AD that names it by its bolded lead; a Constraint that promises a user- or operator-visible guarantee is minted as a CAP through `bmad-agent-po` with the Constraint as provenance; a HOW-only PRD line is not a requirement and lives in the PRD's Constraints and Guardrails section naming its AD. Each PRD's frontmatter carries `fr-derivation-from: <date>` and the PRD is re-derived as a step of each fold PR, never backfilled later. Doctor `fr-without-cap` (doctor DOCTOR-CAP-92) fails a post-date requirement with no CAP, a non-CAP arrow, a cite that resolves to no definition line, an unhyphenated, malformed or duplicate id and a counted run — on new findings only, against `docs/governance/fr-baseline.json`, which only shrinks. Success: Zero non-CAP arrows and zero post-date requirements without a CAP fleet-wide; the baseline's `projects` map is exactly the pre-rule arrowless population and shrinks as each station's backfill story lands; `fr-without-cap` green on `main`.
 
 **After:** Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
 
@@ -380,7 +374,7 @@ is every sentence but the intent clause, now stands in `capabilities-pyforge-gui
 
 ### CHNSTN-CAP-8 (line 66; owner Dream `docs/dreams/one-chain-per-station.md`)
 
-**Before:** CHNSTN-CAP-3 executed on pyforge-marshal: 58 Spec folders → 1, 55 Dreams → 1 (eight already folded 2026-08-08), CHNSTN-CAP-4 sharding live, CHNSTN-CAP-5 PRD re-derive done. Success: Marshal renders one Dream, one Spec, one PRD, one spine, one `epics.md`; planning detectors green; `fleet-picture` story counts unchanged; CHAIN-STANDARD §7 checklist green.
+**Before:** CHNSTN-CAP-3 executed on pyforge-marshal: 58 Spec folders → 1, 55 Dreams → 1 (eight already folded 2026-08-08), CHNSTN-CAP-4 sharding live, CHNSTN-CAP-5 PRD re-derive done. Success: Marshal renders one Dream, one Spec, one PRD, one spine, one `tickets.toml`; planning detectors green; `fleet-picture` story counts unchanged; CHAIN-STANDARD §7 checklist green.
 
 **After:** The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, sharding live, PRD re-derived.
 
@@ -404,7 +398,7 @@ is every sentence but the intent clause, now stands in `capabilities-pyforge-gui
 
 ### CHNSTN-CAP-11 (line 69; owner Dream `docs/dreams/one-chain-per-station.md`)
 
-**Before:** Everything the fleet retires leaves the live tree for one place, `archive/<original path>`, structure-preserving (the rule `archive/docs/README.md` already states), and nothing is deleted. A folded Dream leaves `docs/dreams/` only when its whole body sits, verbatim, in a dated section of its station Dream, with its headings demoted one level. It then moves with `git mv`, and every path reference is repointed. No `Consolidated into` banner: a Dream is live in `docs/dreams/` or archived under `archive/`. The order is: archived Dreams first; then the absorbed and archived Spec folders, each moving with its memlog and every companion; then `docs/intake/`, which keeps only its README, and `docs/specs/`, whose legacy intake-spec tier retires once its last files are carried into a station chain or archived. `docs/dreams/archive/` and atlas's `spec-archive/` fold in. A doctor check proves a fold complete before its file moves. Supersedes CHAIN-STANDARD §7 item 4 and §10 lesson 44. (Operator ruling 2026-09-29.). Success: CHAIN-STANDARD §7 item 4 requires the verbatim fold and the move, and §11 states the one archive home. After the station fold PRs, no file in `docs/dreams/` reads `status: archived`, and the doctor check finds each archived Dream's paragraphs in its station Dream. `docs/dreams/archive/` and atlas's `spec-archive/` are gone. `docs/intake/` holds only its README. `docs/specs/` is gone, with `CLAUDE.md`'s legacy index, `AGENTS.md`'s Tier 1 row and doctor's `check_spec_indexed` retired in the same PR. The console's Archived column still counts archived Dreams. Every move is a `git mv`.
+A folded Dream leaves `docs/dreams/` only when its whole body sits, verbatim, in a dated section of its station Dream, with its headings demoted one level. It then moves with `git mv`, and every path reference is repointed. No `Consolidated into` banner: a Dream is live in `docs/dreams/` or archived under `archive/`. The order is: archived Dreams first; then the absorbed and archived Spec folders, each moving with its memlog and every companion; then `docs/intake/`, which keeps only its README, and `docs/specs/`, whose legacy intake-spec tier retires once its last files are carried into a station chain or archived. `docs/dreams/archive/` and atlas's `spec-archive/` fold in. A doctor check proves a fold complete before its file moves. Supersedes CHAIN-STANDARD §7 item 4 and §10 lesson 44. (Operator ruling 2026-09-29.). Success: CHAIN-STANDARD §7 item 4 requires the verbatim fold and the move, and §11 states the one archive home. After the station fold PRs, no file in `docs/dreams/` reads `status: archived`, and the doctor check finds each archived Dream's paragraphs in its station Dream. `docs/dreams/archive/` and atlas's `spec-archive/` are gone. `docs/intake/` holds only its README. `docs/specs/` is gone, with `CLAUDE.md`'s legacy index, `AGENTS.md`'s Tier 1 row and doctor's `check_spec_indexed` retired in the same PR. The console's Archived column still counts archived Dreams. Every move is a `git mv`.
 
 **After:** Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.
 

@@ -12,7 +12,7 @@ baseline_revision: '3de107081ee0a27c82619583b7273d54272aed42'
 final_revision: 'e43b5688f311000133fb06f3dff22d090b09f017'
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-6-2-license-axis-producer-gate-flags.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-6-2-license-axis-producer-gate-flags.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -244,7 +244,7 @@ Status: done
 
 - frontmatter `status` `in-review` → `done` (ledger row `6-2-license-axis-producer-gate-flags: done`).
 
-## Criteria from v6 epics.md (Story 6.2)
+## Criteria (Story 6.2)
 
 As a **compliance-conscious maintainer**,
 I want every resolved component to carry an honest SPDX license verdict, gateable the moment I configure a policy,
@@ -258,8 +258,8 @@ So that license exposure is visible by default and blockable in v1 (FR32/FR-33 �
 
 **Given** `--allow-licenses` and/or `--deny-licenses` (FR-33 — v1, D12), **When** either flag is set, **Then** the flags **parse into the FR-30 ConfigLoader policy tables** (CLI overrides config, per-key precedence) and `config.py` flips the license axis's `gating` bool — **this story's producer never feeds a rung above `warn`** — and 6.2 **delivers** the no-Status-above-warn producer meta-test as a parameterized suite over every registered axis producer (6.3 registers into it); the actual escalation (denied → `policy-violation`, unknown → `indeterminate`, never a silent clean) is **asserted end-to-end in story 6.5**, which solely owns it.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-32` (FR-32), `WARDEN-REQ-33` (FR-33) and `WARDEN-REQ-37` (FR-37). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-32` (FR-32), `WARDEN-REQ-33` (FR-33) and `WARDEN-REQ-37` (FR-37).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-32`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`.

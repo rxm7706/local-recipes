@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 ---
 
@@ -30,7 +29,7 @@ warnings: []
 
 **Block If:** Implementation would add MinIO/S3/boto3, put `pyforge.*` under `src/platform/`, or add a pixi package for an object-store client.
 
-**Never:** Start 26.1+. MinIO/S3/boto3. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers. A second index in chrome (`django-mason`) that bypasses mason. Object-store scan.
+**Never:** Start 26.1+. Other stations' ledgers. A second index in chrome (`django-mason`) that bypasses mason. Object-store scan.
 
 ## I/O & Edge-Case Matrix
 
@@ -107,7 +106,7 @@ Verification: mason unit 5 passed; platform `test_restarts_reconcile` + `test_no
 
 Residual: `SqliteIndexStore` is stdlib sqlite with PostgreSQL-compatible upsert SQL, not a live cluster DSN.
 
-## Criteria from v6 epics.md (Story 25.4)
+## Criteria (Story 25.4)
 
 As a mason operator,
 I want a killed boot to re-index without duplicating rows,
@@ -118,8 +117,8 @@ So that restarts are safe.
 **And** reconcile is against PostgreSQL (and RWX files if any), **not** MinIO
 **And** the test fails if reconciliation is removed
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-10`. Restored on the evidence of `archive-v6/epics.md` line 1917, the archived Story 25.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-10 / canopy:FR-29 • resilience BS-8 • canopy:AD-13
+The entry covers `UNIFY-CAP-10`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-29` (FR-29), which its entry covers. The entry's `covers` carries it since the conversion.

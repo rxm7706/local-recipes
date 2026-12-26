@@ -8,7 +8,6 @@ baseline_revision: '88fc0218759906310b38ed32b64a4a1f6b190757'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-schema-change-is-governed/tickets/story-liquibase-on-the-channel-plan.md
 warnings: []
 ---
@@ -59,7 +58,7 @@ warnings: []
 
 Verified locally 2026-09-26 in a scratch env built from exactly those three packages plus PostgreSQL 17.11 and pgvector. `liquibase --version` lists `lib/liquibase-postgresql-5.0.4.jar` and `lib/postgresql.jar` (PostgreSQL JDBC Driver 42.7.13). The driver carried the changelog into PostgreSQL. On an empty database the run stopped at changeset 18 (`third-party-0001`: FK to `django_site`), which the master changelog includes before `sites-0001` (changeset 10). That ordering defect predates this story. With the sites includes moved ahead of changeset 18 in a scratch copy, all 27 changesets applied and the four schemas matched Story 27.2.
 
-## Criteria from v6 epics.md (Story 27.5)
+## Criteria (Story 27.5)
 
 As a platform operator,
 I want the PostgreSQL JDBC driver from `pgjdbc` and `liquibase-postgresql` from conda-forge,
@@ -70,8 +69,8 @@ So that each package name means what conda-forge means by it.
 **And** a spec or lock selecting SelfExplainML's `liquibase-postgresql` 42.7.13 (the retired driver build under the colliding name) fails the policy test
 **And** `liquibase` stays `>=5.0.4`; `pgjdbc` comes from SelfExplainML until conda-forge publishes it (staged-recipes #34956), then from conda-forge on the next lock refresh
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 2031, the archived Story 27.5's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-9 / canopy:FR-21 • canopy:AD-16
+The entry covers `UNIFY-CAP-9`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-21` (FR-21), which its entry covers. The entry's `covers` carries it since the conversion.

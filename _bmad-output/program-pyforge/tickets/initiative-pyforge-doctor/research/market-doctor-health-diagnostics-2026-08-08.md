@@ -82,12 +82,12 @@ unconditional-injection class of finding).
   the missing piece; today a silently-not-running monitor is invisible. Named gap, not v1 debt.
 - **Renovate Dependency Dashboard / Dependabot** (covered in depth in the 2026-07-25 domain
   report): per-repo surfaces that don't natively aggregate cross-repo. The prediction that
-  cf_atlas gives Doctor the fleet-scale data model Renovate users hand-roll **held in
+  conda_forge_atlas gives Doctor the fleet-scale data model Renovate users hand-roll **held in
   practice**: `monitor --fleet` shipped with zero new data pipeline — four axes
   (staleness/cve/abandonment/adoption) all read existing atlas tools over MCP-or-CLI.
 
 **Verdict:** no external monitor substitutes, because the differentiator is the data
-source (cf_atlas) not the monitoring shape. The one borrowable idea not yet borrowed is
+source (conda_forge_atlas) not the monitoring shape. The one borrowable idea not yet borrowed is
 the dead-man's-switch on the pulse itself.
 
 ### 1.3 `doctor diagnose --prescribe` — triage and remediation ordering

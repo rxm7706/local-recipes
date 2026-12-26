@@ -265,7 +265,7 @@ This grounds the architecture skill in concrete, verifiable file paths rather th
 
 ### Next Steps Recommendations
 
-Feed this alongside the domain-research report into `bmad-product-brief`, then `bmad-prd` → `bmad-architecture` (which should directly read `pyforge-warden`'s `cli.py` and `interfaces.py` contents to close this report's one open framework question) → `bmad-create-epics-and-stories`.
+Feed this alongside the domain-research report into `bmad-agent-analyst`, then `bmad-agent-pm` → `bmad-agent-architect` (which should directly read `pyforge-warden`'s `cli.py` and `interfaces.py` contents to close this report's one open framework question) → `bmad-agent-po`.
 
 ---
 
@@ -288,7 +288,7 @@ Feed this alongside the domain-research report into `bmad-product-brief`, then `
 
 **Refresh date:** 2026-08-08. **Basis:** direct read of the shipped modules
 (`src/shared/packages/pyforge-steward/src/pyforge/steward/{cli,interfaces,keys,deploy,provision,budget}.py`),
-`../retros/retro-steward-2026-08-08.md` (written today), `epics.md`, and the steward-owned
+`../retros/retro-steward-2026-08-08.md` (written today), `tickets.toml`, and the steward-owned
 Dreams `docs/dreams/unified-container.md` (read in full), `bmad-module-provisioning.md`,
 and `enterprise-airgap.md`.
 
@@ -460,7 +460,7 @@ approximately: one `Containerfile` (multi-stage: pixi-install a lean composed en
 checkout to `/pyforge` → entrypoint `marshal`), one composed `pyforge-container` pixi env,
 a secret-hygiene image gate (`keys audit --secrets` over the rootfs), and smoke gates
 (`steward provision --verify`, each station's CLI `--help`) — **an epic-sized effort
-(roughly 4-6 stories), not a rearchitecture**, with `bmad-spec` on the Dream as the correct
+(roughly 4-6 stories), not a rearchitecture**, with `bmad-agent-po` on the Dream as the correct
 next step. The two genuine design decisions to resolve at Spec time: (1) baked-checkout vs
 bind-mount as the primary mode (recommend: baked, bind-mount as dev override), (2) worktree
 placement for in-container runners (defer to Mode I; Mode L can run loops against a mounted
@@ -472,7 +472,7 @@ are steward-owned.
 
 ## A4. Refreshed recommendations
 
-1. Treat A3 as the pre-read for running `bmad-spec` on `unified-container.md`; the Spec
+1. Treat A3 as the pre-read for running `bmad-agent-po` on `unified-container.md`; the Spec
    should bind to the checkout-anchoring constraint (A3.1) and the no-baked-secrets rule
    (A3.4) as invariants, and to `pyforge-ci` as the env-composition precedent (A3.2).
 2. Sequence `provision --module` (bmad-module-provisioning) ahead of or alongside the

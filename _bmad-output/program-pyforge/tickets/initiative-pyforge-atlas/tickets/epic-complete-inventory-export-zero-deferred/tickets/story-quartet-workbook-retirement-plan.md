@@ -8,15 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/sprint-change-proposal-2026-08-30/sprint-change-proposal-2026-08-30.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-conda-forge-packaging-inventory-operations/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-8-workbook-free-metrics-universe.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-4-deliverable-a-packaging-candidate-status.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-5-identity-complete-export-parquet.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-6-bsl-gist-aggregates.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-7-quartet-thin-out-and-gist-wrapper.md'
 warnings: []
 ---
 
@@ -234,7 +225,7 @@ Residual risks:
 - addressed_findings:
   - none
 
-## Criteria from v6 epics.md (Story 22.9)
+## Criteria (Story 22.9)
 
 **Type:** feature • **Effort:** L • **Deps:** S-23.4, S-23.5, S-23.6, S-23.8, S-22.1 • **Status:** done
 **Given** the Atlas exports **When** the four quartet scripts run **Then** identity/priority/

@@ -8,12 +8,11 @@ difficulty: 'easy'
 story: 25-10-the-epics-file-s-frontmatter-counts-match-its-epics-and-stories
 spec: spec-pyforge-marshal
 surface:
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/test-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md
   - docs/dreams/pyforge-marshal.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-25-10-the-epics-file-s-frontmatter-counts-match-its-epics-and-stories.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-aligned-to-the-installed-bmad-era/tickets/story-the-epics-file-s-frontmatter-counts-match-its-ep-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -27,7 +26,7 @@ declared_low_risk: true
 
 ## Intent
 
-**Problem:** `DW-marshal-25-8`. The frontmatter of marshal's `epics.md` read `epicCount: 121` and `storyCount: 555`,
+**Problem:** `DW-marshal-25-8`. The frontmatter of marshal's `tickets.toml` read `epicCount: 121` and `storyCount: 555`,
 set 2026-11-10. The file held 136 epics and 590 stories. The file's own note calls those two fields "the up-to-date,
 actively-maintained totals". No script reads them, so nothing caught the drift. The operator asked on 2026-12-06: "now
 close DW-steward-100-15-4 and DW-marshal-25-8".
@@ -59,8 +58,8 @@ none.
 
 | Fact | Value | How measured |
 |---|---|---|
-| `## Epic N` headings | 136 | `grep -c '^## Epic [0-9]' epics.md` (the `## Epic List` heading is not counted) |
-| `### Story` headings | 591, this story included | `grep -c '^### Story ' epics.md` |
+| `## Epic N` headings | 136 | `grep -c '^## Epic [0-9]' tickets.toml` (the `## Epic List` heading is not counted) |
+| `### Story` headings | 591, this story included | `grep -c '^### Story ' tickets.toml` |
 | Ledger `epic-N` keys | 136 | `grep -cE '^  epic-[0-9]+:' sprint-status-ledger.yaml` |
 | Ledger story keys | 591 after this change's sync | `grep -cE '^  [0-9]+-[0-9]+-' sprint-status-ledger.yaml` |
 
@@ -82,22 +81,13 @@ none.
 
 - 2026-12-06: minted from the station Dream's entry of the same date, carried in one PR with steward Story 100.16.
 
-## Criteria from v6 epics.md (Story 25.10)
+## Criteria (Story 25.10)
 
 Minted 2026-12-06 from the station Dream's entry of the same date ("the epics file's frontmatter counts match its epics and stories"), a fix-forward of Story 25.8, which filed `DW-marshal-25-8`.
 
-As an agent or operator reading marshal's `epics.md`,
+As an agent or operator reading marshal's `tickets.toml`,
 I want the `epicCount` and `storyCount` fields the file calls its up-to-date totals to equal its headings,
 So that a reader who trusts the file's own word gets the real size of the plan.
 
-**Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-39 (the living factory docs, realized with no text change); no AD moves • Dream 2026-12-06 (the epics file's frontmatter counts match its epics and stories)
-**Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md` (frontmatter `epicCount`, `storyCount`, `updated`), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-25-10-the-epics-file-s-frontmatter-counts-match-its-epics-and-stories.md`
-**Given** `epicCount: 121` and `storyCount: 555`, set 2026-11-10, while the note at the old summary block names those two fields "the up-to-date, actively-maintained totals"
-**When** both fields are set to the counts of the `## Epic N` and `### Story` headings, this story included, with a dated note at the head of each trailing comment
-**Then** `epicCount` and `storyCount` equal the headings and the ledger's `epic-N` and story keys, and `chain_currency_sweep_check.py --project pyforge-marshal` exits 0
-**And** `DW-marshal-25-8` is closed with its evidence
-**Status:** done
 
 ---

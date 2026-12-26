@@ -10,7 +10,7 @@ Ground truth, checked directly against the repo (not the dashboard, not any
 station's own claims) at spec-authoring time. Re-verify before trusting this
 table after any station lands more stories.
 
-| Station | Real tests (`src/shared/packages/pyforge-<slug>/tests/test_*.py`) | `planning-artifacts/test-architecture.md` | Notes |
+| Station | Real tests (`src/shared/packages/pyforge-<slug>/tests/test_*.py`) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md` | Notes |
 |---|---:|---|---|
 | Herald  | 20 | Real (2077 lines, epic/story-grounded) | Only station with both a real doc and a package-tests dir already wired to a pixi `-test` task from day one. |
 | Marshal | 20 | Real (438 lines, epic/story/FR/AD-grounded) | Also has 4 real shared-support mocks under `_bmad-output/projects/pyforge-marshal/tests/mocks/` (`mock_github_api.py` 89 ln, `mock_worktree.py` 42 ln, `mock_supervisor.py` 61 ln, `mock_runner.py` 54 ln) and a 299-line `conftest.py` at that same planning-scaffold location — real, not boilerplate, but not yet consumed by any other station. |
@@ -68,5 +68,4 @@ stale on the day it lands.
   is none):
 
   ```bash
-  grep -c TBD _bmad-output/projects/pyforge-<s>/planning-artifacts/test-architecture.md
   ```

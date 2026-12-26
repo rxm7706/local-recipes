@@ -20,7 +20,6 @@ surface:
   - 'AGENTS.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad/_config/files-manifest.csv
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -33,8 +32,6 @@ deferred: []
 **Problem:** `lint-types` checks the ten `pyforge-*` packages and the nine `django-*` packages, but nothing checks the
 six scripts in `_bmad/scripts/`.
 
-- Five of them belong to the BMAD installer. `_bmad/_config/files-manifest.csv` lists them with their hashes, and an
-  upgrade rewrites them.
 - The sixth is the repository's own: the TEA generator, `bmad_tea_playwright.py`. Its tests are in
   `pyforge-marshal`.
 
@@ -101,18 +98,9 @@ Ledger key: `93-2-the-lint-gate-covers-the-repository-s-own-scripts-in-bmad-scri
   `pyforge-mason`'s and `pyforge-warden`'s `test-architecture.md`. Both generators write those fingerprints the same
   way.
 
-## Criteria from v6 epics.md (Story 93.2)
+## Criteria (Story 93.2)
 
 As the operator whose lint gate skips the TEA generator,
 I want `lint-types` to check and format-check the scripts in `_bmad/scripts/` that the repository owns,
 So that the TEA generator meets the rules every station's code meets, and the installer's scripts stay as the installer writes them.
 
-**Type:** feature • **Effort:** S • **Deps:** 93.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (realized, no text change) • Dream 2026-11-27 (no lane lints `_bmad/scripts/`) • operator ruling 2026-11-27 "lint _bmad/scripts next"
-**Flag:** exempt, `detector-or-gate` (the story changes the lint gate, as Story 93.1)
-**Surface:** `scripts/lint_types.py` (`bmad_scripts()`, the ruff verbs' last target, the docstring), `_bmad/scripts/bmad_tea_playwright.py` (formatted only), `.github/workflows/lint-types.yml` (two path triggers and the header comment), `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` (new), `pixi.toml` (the `ruff` and `ruff-format` descriptions), `AGENTS.md` (the *Lint and types* line), what `steward estate reconcile` regenerates, `planning-artifacts/specs/spec-pyforge-steward/oracle-map.md` (the STEWRD-CAP-153 row), the TEA matrices
-**Spec:** `planning-artifacts/specs/spec-93-2-the-lint-gate-covers-the-repository-s-own-scripts-in-bmad-scripts.md`
-**Given** nothing lints `_bmad/scripts/`, whose six scripts are five the BMAD installer's manifest lists with their hashes and the TEA generator, which passes `ruff check` under the shared `pyforge-*` rules and fails `ruff format --check`
-**When** `pixi run -e pyforge-guild lint-types` runs
-**Then** its `ruff` and `ruff-format` verbs check every `_bmad/scripts/*.py` that `_bmad/_config/files-manifest.csv` does not list, with `pyforge-marshal`'s `[tool.ruff]`, and report it as `_bmad/scripts`; an unreadable manifest is a could-not-run (2); the installer's scripts are neither checked nor edited
-**And** the TEA generator is formatted and writes the same eight documents as before; the Lint and types workflow fires on `_bmad/scripts/**` and the manifest; a meta-test holds the set, the exclusion, the shared rules and the triggers
-**Status:** done

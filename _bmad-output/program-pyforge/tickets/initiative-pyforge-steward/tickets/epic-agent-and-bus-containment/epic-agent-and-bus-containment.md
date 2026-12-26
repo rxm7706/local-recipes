@@ -28,4 +28,3 @@ Transport authorization, per-subject limits, real delivery semantics with a depl
 
 ## Notes
 
-- Converted from v6 `## Epic 42` (ledger key `epic-42`: done).

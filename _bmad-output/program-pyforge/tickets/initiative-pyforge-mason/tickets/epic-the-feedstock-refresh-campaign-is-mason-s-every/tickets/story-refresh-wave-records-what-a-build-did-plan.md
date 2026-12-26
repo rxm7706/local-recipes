@@ -72,7 +72,7 @@ Parent: `spec-pyforge-mason` MASON-CAP-35
 
 - 2026-11-05: minted and landed with Story 25.19, which needs the driver's records to be true.
 
-## Criteria from v6 epics.md (Story 25.20)
+## Criteria (Story 25.20)
 
 As the maintainer of the feedstock refresh campaign,
 I want `refresh-wave` to stamp a clean build with an unsolvable test environment as G95, and to stamp nothing when every variant is skipped,
@@ -81,13 +81,14 @@ So that a recipe's `cfe-local-build-*` record says what its build did.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-35 (FR-57); a fix, no new CAP; AD-1; CFE Rule 1 + Rule 2 • Found by Story 25.19's independent review, 2026-11-05
 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/conda-forge-expert/scripts/refresh_wave.py`, `.claude/skills/conda-forge-expert/tests/unit/test_refresh_wave.py`, and the CFE retro surface
-**Spec:** `planning-artifacts/specs/spec-25-20-refresh-wave-records-what-a-build-did.md`
 **Given** rattler-build reports an unsolvable test environment as `failed to setup test environment`, and a recipe with every variant skipped as `Starting build of 0 outputs` with exit 0
 **When** `refresh-wave --build` classifies that output
 **Then** the first stamps `build-clean-test-blocked` when an artifact exists, and the second reports `skipped`, stamps nothing and does not fail the run
 **And** a failure before any artifact exists still stamps `failed`, and the change lands in a `retro(cfe):` commit with its tests and CHANGELOG entry
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3471 (Story 25.20's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

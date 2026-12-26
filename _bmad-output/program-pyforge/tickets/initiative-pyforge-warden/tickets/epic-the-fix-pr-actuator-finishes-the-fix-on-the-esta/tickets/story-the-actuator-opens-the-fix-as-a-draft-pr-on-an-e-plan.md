@@ -130,20 +130,19 @@ Status: done
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `epics.md`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `tickets.toml`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 14.3)
+## Criteria (Story 14.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-14.2 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-24 (FR-41)
 **Flag:** `pyforge.warden.fix_draft_pr_estate` (OFF: today's empty-tree PR)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py` (`GitHubForgeClient.open_pull_request`: blobs and a tree from the Story 14.2 diff, `draft: true`; the estate allowlist), `tests/unit/test_actuator.py`, `src/platform/config/flags.json`
-**Spec:** `planning-artifacts/specs/spec-14-3-the-actuator-opens-the-fix-as-a-draft-pr-on-an-estate-repo.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** Story 14.2's edited manifest and re-solved lock, and a forge repo of `rxm7706/local-recipes` or `rxm7706/python-foundry`
 **When** the actuator runs with `--open-fix-prs`
 **Then** the diff arrives as one commit on a `warden/fix/` branch behind a **draft** PR, through the Git Data endpoints only
 **And** a repo outside the estate allowlist gets no manifest-edit PR (recorded as `skipped` in `actuation`), and the existing dedup (`existing_open_pr`, the 422 branch-exists skip) is unchanged
 **And** a failed PR-open is captured in `actuation` and never changes the status or the exit code
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-41` (FR-41). Restored on the evidence of `archive-v6/epics.md` line 919, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-24 (FR-41).
+The entry covers `WARDEN-REQ-41` (FR-41).

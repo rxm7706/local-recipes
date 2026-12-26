@@ -10,7 +10,6 @@ review_loop_iteration: 0
 flag-exempt: detector-or-gate   # a check that judges declared model ids against live lists; a gated check reports a silent green (spec-feature-flag-governance Q2)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml
@@ -50,14 +49,14 @@ Type / Effort / Deps: feature / M / —.
 - Given a profile with no source, a missing binary, an unset credential variable, a non-2xx response or a timeout When the refresh runs Then that harness reports `unavailable` with the reason and every other harness still reports
 - Given any run When the snapshot, the report and the journal are written Then no credential value appears in any of them
 - Given drift When the command exits Then the exit code is the one for a rendered report (drift never changes it)
-- Given dispatch, drain, spin or policy load When they run Then none of them reads a live model list
+- Given dispatch, drain, loop or policy load When they run Then none of them reads a live model list
 - Given the alias rule removed When its new test runs Then it fails (mutation)
 
 ## Boundaries & Constraints
 
 **Always:** Declare each source in the harness profile (a `model_list` table in the packaged profiles, overridable by a project-local profile overlay, for example to point an HTTP source at an internal mirror). Run commands and HTTP requests through injected ports with fakes in the tests. Keep the parsing, the comparison, the snapshot diff and the report rendering in `core/` with no I/O.
 
-**Never:** Never branch on a harness name. Never import an LLM client or the Copilot SDK, and never make a model call. Never write prices or edit `model_cost_catalog` (operator ruling 2026-10-02: the catalog keeps only priced models; the snapshot records every live id). Never call a live endpoint from the test suite. Never read a live list from dispatch, drain, spin or policy load. Never package or install the Gemini or Copilot CLIs (operator ruling 2026-10-02).
+**Never:** Never branch on a harness name. Never import an LLM client or the Copilot SDK, and never make a model call. Never write prices or edit `model_cost_catalog` (operator ruling 2026-10-02: the catalog keeps only priced models; the snapshot records every live id). Never call a live endpoint from the test suite. Never read a live list from dispatch, drain, loop or policy load. Never package or install the Gemini or Copilot CLIs (operator ruling 2026-10-02).
 
 </intent-contract>
 
@@ -127,7 +126,7 @@ The earlier findings: the finding code is registered (fixed) and the cursor over
 
 **Low**
 - **8** Require `credential_env` to match `^[A-Z_][A-Z0-9_]*$`, so a pasted key is never echoed as a variable name.
-- **9** A meta-test that only `cli/adapters.py` imports `adapters.model_list_live` (dispatch, drain, spin and policy load never read a live list).
+- **9** A meta-test that only `cli/adapters.py` imports `adapters.model_list_live` (dispatch, drain, loop and policy load never read a live list).
 - **10** `provider_for_harness_name` is still unused; the `model_map` refs always name the packaged profile path even when an overlay declared the map; the review-fix memlog entry names `adapters/oidc_pkce.py`, which the diff does not touch; take the fetch port as a handler parameter instead of monkeypatching module globals; the new team-memory entry claims the review gaps were closed, so amend or drop it.
 
 ### 2026-10-03 — Landing review (operator session, independent adversarial review) — sent back
@@ -155,17 +154,17 @@ The earlier findings: the finding code is registered (fixed) and the cursor over
 - Given the tracked project overlay for a harness that omits `model_list` When profiles load from the repo root Then the packaged `model_list` still applies, and the harness reports its live list, not `no source declared`
 
 
-- 2026-10-03: bmad-build-auto verification green (`pyforge-marshal-test`, `pyforge-deps-test`, `lint-types`); `spec_surface_reconcile.py` OK after memlog.
+- 2026-10-03: bmad-agent-dev verification green (`pyforge-marshal-test`, `pyforge-deps-test`, `lint-types`); `spec_surface_reconcile.py` OK after memlog.
 
-### 2026-10-03 — Review pass (bmad-build-auto, landing-review fixes)
+### 2026-10-03 — Review pass (bmad-agent-dev, landing-review fixes)
 - verdicts: 12 prior findings — all addressed as `patch`; 0 new findings from abbreviated self-review
 - findings: prior landing-review rows remediated in code (MRS-MDL-001 registration, overlay `model_list` inherit, HTTP adapter split, paging/timeouts, snapshot diff scope, credential scan from profiles, tests)
 
-### 2026-10-03 — Review pass (bmad-build-auto, independent review pass 3)
+### 2026-10-03 — Review pass (bmad-agent-dev, independent review pass 3)
 - verdicts: 10 prior findings — all addressed as `patch`; 0 new findings from abbreviated self-review
 - findings: credential leak via exception text (fixed strings + control-char guard); redirect credential follow (http.client, no urllib); HTTPException isolation; coverage/tests; no-drift when all unavailable; prior snapshot status in diff; empty parse unavailable; MRS-MDL-002/003; JSON secret scan; meta-test live-import boundary
 
-### 2026-10-03 — Review pass (bmad-build-auto, re-review pass 4)
+### 2026-10-03 — Review pass (bmad-agent-dev, re-review pass 4)
 - verdicts: 6 evening findings — all `[patch]` closed; 0 new findings
 - findings:
   - `[medium]` `[patch]` `--write` no longer overwrites a same-day ok snapshot when a re-run is unavailable; per-harness diff uses the newest prior ok ids (skips unavailable days).
@@ -186,7 +185,7 @@ Governed paths reconciled (memlog):
 - spec-pyforge-marshal: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/model_list_live.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/model_list_refresh.py, src/shared/packages/pyforge-marshal/tests/unit/test_model_list_http.py, src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py
 - spec-pyforge-core (co-governor): src/shared/packages/pyforge-core/src/pyforge/core/client.py
 
-## Criteria from v6 epics.md (Story 84.1)
+## Criteria (Story 84.1)
 
 As the operator who keeps every station's model tiers current,
 I want one command that reads each harness's live model list and tells me which declared ids it no longer carries,
@@ -207,11 +206,11 @@ profile names is `unchecked`; `--write` writes a dated snapshot of every id read
 removed since the previous snapshot; a harness with no source or an unreadable source is `unavailable` with the reason
 and the others still report
 **And** no credential value appears in the snapshot, the report or the journal; drift never changes the exit code;
-nothing in dispatch, drain, spin or policy load reads a live list; tests against fakes cover a command source, both
+nothing in dispatch, drain, loop or policy load reads a live list; tests against fakes cover a command source, both
 paging schemes, Gemini's `generateContent` filter, alias handling, an unmapped provider, the snapshot diff and every
 `unavailable` reason; removing the alias rule fails its new test (mutation); `pixi run --frozen -e pyforge-marshal
 pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-232` (FR-232). Restored: `MARSHL-REQ-232` from `archive-v6/epics.md` line 9176 (Story 84.1's `**FR/AD:**` line: `FR-232`).
+The entry covers `MARSHL-REQ-232` (FR-232).

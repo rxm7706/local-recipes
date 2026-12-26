@@ -9,8 +9,6 @@ baseline_revision: 8519bd3a835fad95a455b4b9e7eb198910693bb0
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-fleet-wide-drain-is-a-marshal-orchestrated-mode-plan.md
 warnings: []
 deferred:
@@ -89,7 +87,7 @@ branches; never a second derivation site.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger key `22-9-a-dispatch-branch-names-its-station`. One derivation function; consumers import it.
+Ledger key `22-9-a-dispatch-branch-names-its-station`. One derivation function; consumers import it.
 
 **Block If:** Story 22.7 has not landed (its in-flight session edits `cli/dispatch.py`; implementing first manufactures a merge conflict). A change would strand the three preserved legacy branches (`marshal/20.1`, `marshal/12.1`, `marshal/22.7`, pushed to origin 2026-08-27) without a documented resolution path.
 
@@ -346,7 +344,7 @@ the implementer's report):
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 22.9)
+## Criteria (Story 22.9)
 
 **Type:** bug • **Effort:** S • **Deps:** S-22.7 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-160/MARSHL-CAP-163)
 **Surface:** `core/dispatch.py::dispatch_worktree_branch`, `cli/dispatch.py::_ensure_dispatch_worktree`, landing/status consumers of the branch name, tests
@@ -364,6 +362,6 @@ collide on a shared story key, in-flight or preserved branches under the legacy
 of the branch name (worktree lookup, in-flight conflict guard, landing, status overlay)
 agrees on the one derivation.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3666 (Story 22.9's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

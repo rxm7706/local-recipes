@@ -369,7 +369,7 @@ established, deliberate no-cross-package-`nodes.py`-import convention, not a new
 noted for awareness. Story 15.3's own spec should account for `join_identity`'s per-call index
 rebuild cost if it is ever invoked more than once per full pipeline run.
 
-## Criteria from v6 epics.md (Story 14.2)
+## Criteria (Story 14.2)
 
 **Effort:** M • **Deps:** S-15.1 • **Status:** done
 **Given** adapter rows for a public package and a mock-only package **When** they join
@@ -379,6 +379,6 @@ resolves to the identical identity row Phase C/C.5 would produce — no new PyPI
 or conda-forge-crossref fetch path in the diff **And** exactly the mock-only package
 carries the queryable internal/private flag; identity is enriched, never forked.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-33` and `ATLAS-CAP-34`. Restored on the evidence of `archive-v6/epics.md` line 1587: Story 14.2 heading names CAP-2 and CAP-3 of `spec-artifactory-download-intelligence` (= ATLAS-CAP-33, ATLAS-CAP-34).
+The entry covers `ATLAS-CAP-33` and `ATLAS-CAP-34`.

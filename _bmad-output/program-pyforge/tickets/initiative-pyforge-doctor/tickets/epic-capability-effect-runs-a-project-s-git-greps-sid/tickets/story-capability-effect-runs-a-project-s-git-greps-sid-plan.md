@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
 warnings: []
 deferred: []
@@ -65,7 +64,7 @@ Ledger key: `68-1-capability-effect-runs-a-project-s-git-greps-side-by-side`.
 - `test_prefetched_greps_fill_the_cache_as_serial_lookups_would` holds that the prefetch greps each uncached symbol once, keeps a failed grep's `None`, leaves a cached symbol alone, and fills the cache as serial lookups would.
 - AC1: 33 passed.
 
-## Criteria from v6 epics.md (Story 68.1)
+## Criteria (Story 68.1)
 
 As the operator whose preflight and CI wait on `detectors-ci`,
 I want the capability-effect detector's per-symbol greps to run at once,
@@ -74,7 +73,6 @@ So that the detector and doctor's longest live test stop waiting on 45 greps in 
 **Type:** chore • **Effort:** S • **Deps:** 21.9 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py`
-**Spec:** `planning-artifacts/specs/spec-68-1-capability-effect-runs-a-project-s-git-greps-side-by-side.md`
 **Given** the detector runs one `git grep` per symbol over the whole tree, 45 of them in turn, 14 of its 15.6 s
 **When** each project's symbols not yet cached are grepped side by side and fill the same cache
 **Then** the detector's findings are line for line the same, and it and its live test run in under half the time

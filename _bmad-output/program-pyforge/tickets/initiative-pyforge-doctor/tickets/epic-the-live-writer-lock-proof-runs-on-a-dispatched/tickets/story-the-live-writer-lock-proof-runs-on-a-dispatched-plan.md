@@ -75,7 +75,7 @@ Ledger key: `71-1-the-live-writer-lock-proof-runs-on-a-dispatched-branch-run`.
   - a checkout of `main` has the ref and exits at the first check.
 - On the simulated dispatched clone, `writer_lock.gather` reads OK ("is the writer") with the step. Without the step it reads the CI failure's message.
 
-## Criteria from v6 epics.md (Story 71.1)
+## Criteria (Story 71.1)
 
 As the operator who dispatches `PyForge station tests` on a branch to run its push-only jobs before merging,
 I want `doctor-live-test` to find the merge base of `origin/main` and the branch on that run,
@@ -84,7 +84,6 @@ So that a dispatched run is red only for a real failure.
 **Type:** fix • **Effort:** S • **Deps:** 57.3 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-100 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: CI wiring)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`doctor-live-test`'s step "Name the base tip as origin/main")
-**Spec:** `planning-artifacts/specs/spec-71-1-the-live-writer-lock-proof-runs-on-a-dispatched-branch-run.md`
 **Given** Story 57.3's step names the base tip as `origin/main` only on a pull request, so a run dispatched on a branch, whose two-commit checkout holds only the branch, fails `test_writer_lock_reports_this_checkout_is_the_writer` with "no merge base of origin/main and HEAD" (runs 46072884555 and 46096009355)
 **When** the step also runs on `workflow_dispatch` and, when the ref is missing, fetches `main` and deepens both sides (25, then 100, then 400 commits) until `git merge-base` resolves
 **Then** a simulated dispatched checkout of a branch at `main`'s tip and of a branch forked 11 commits behind it resolve the right merge base, a dispatch on `main` keeps its own ref, and `writer_lock.gather` reads OK where it read the CI failure's message

@@ -18,7 +18,7 @@ declared_low_risk: false
 
 **Problem:** `ledger-regression` on a PR compares the tracked ledgers at the tip of `origin/main` against `HEAD`, so once `marshal factory dispatch` merges a story unattended and promotes its row on `main` before the PR's checks run, the stale PR head "un-finishes" a row it never touched (herald PR #1465, 18:17Z: `done-key-regressed: pyforge-herald: 1 story key(s) moved out of done`). Separately `sources/marshal.py:87` hardcodes `Merge {key} into main`, so a sibling station's `Merge 13-5 into main` reads as atlas's 13.5 landed (`ledger-direction`: atlas 13-5/14-4/15-3 `landed-but-unpromoted` all day).
 
-**Approach:** When `base` ≠ `head`, compare the ledgers at `merge-base(base, head)` vs `head` and carry `merge_base` / `base_requested` in evidence (the push-to-main first-parent fallback stays). Attribute a templated merge subject to a station only when it renders from that station's own `merge_subject_template`, read from `_bmad-output/projects/<slug>/planning-artifacts/marshal-policy.toml` as TOML (legacy default only when the policy declares none).
+**Approach:** When `base` ≠ `head`, compare the ledgers at `merge-base(base, head)` vs `head` and carry `merge_base` / `base_requested` in evidence (the push-to-main first-parent fallback stays).
 
 ## Boundaries & Constraints
 
@@ -47,7 +47,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-doctor DOCTOR-CAP-78`.
 Surface: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py`; `.../sources/marshal.py`; `scripts/ledger_regression_check.py`; tests.
 Ledger key: `27-1-a-pr-is-judged-at-its-merge-base-and-a-merge-subject-names-its-station`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-27-1-a-pr-is-judged-at-its-merge-base-and-a-merge-subject-names-its-station.md`.
 
 ## Verification
 
@@ -89,29 +88,18 @@ Blocking condition: implementation verification failed
 
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-78
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` (`gather`: when `base` and
-`head` differ, compare against `merge-base(base, head)` and carry `merge_base` / `base_requested` in evidence; the
-push-to-main first-parent fallback unchanged), `.../sources/marshal.py` (`_MERGE_SUBJECT_TEMPLATE` replaced by a
-per-station read of `merge_subject_template` from `_bmad-output/projects/<slug>/planning-artifacts/marshal-policy.toml`,
-falling back to the legacy default only when the policy declares none; a templated match counts only when the
-rendered slug segment, if the template has one, is that station's), `scripts/ledger_regression_check.py` (the
-mutation-only residual keeps parity), `.github/workflows/detectors.yml` (no change expected — the step's command is
-unchanged), tests with two fixtures: herald PR #1465's shape and a repo whose `main` carries a sibling's
-`Merge 13-5 into main`.
-**Given** on 2026-09-18 `ledger-regression` on PR #1465's `detectors` lane ran at 18:17Z against an `origin/main`
-that already carried `34f1df91d4 marshal: promote sprint-status ledger for 'pyforge-herald' (1 key(s) -> done)` and
+**Given** on 2026-09-18 `ledger-regression` on PR #1465's `detectors` lane ran at 18:17Z against an `origin/main` that
+already carried `34f1df91d4 marshal: promote sprint-status ledger for 'pyforge-herald' (1 key(s) -> done)` and
 reported `done-key-regressed: pyforge-herald: 1 story key(s) moved out of done` for a branch that never touched that
-row, and `ledger-direction` reported `pyforge-atlas/13-5`, `14-4`, `15-3` `landed-but-unpromoted` because
-`Merge 13-5 into main` / `Merge 14-4 into main` / `Merge 15-3 into main` on `main` belong to other stations
-**When** a PR-shaped comparison (`base` ≠ `head`) reads the ledgers at `merge-base(base, head)` instead of at `base`'s
-tip, and a templated merge subject is attributed to a station only when it renders from *that* station's own
-`merge_subject_template` (slug included when the template carries one)
-**Then** the PR #1465 fixture reports `ok` and a fixture branch that genuinely flips a `done` row to `backlog` still
-FAILs; the sibling-merge fixture reports no `landed-but-unpromoted` row for atlas while `Merge pyforge-atlas/13-5 into
-main` still counts; and the eight tracked ledgers' existing `done` rows keep their evidence under each station's
-current template (regression fixture)
-**And** the evidence payload of every `ledger-regression` finding names `merge_base` and `base_requested` when a
-substitution happened, and the detector's exit-code domain (`{0, 2, 130}`) is untouched
+row, and `ledger-direction` reported `pyforge-atlas/13-5`, `14-4`, `15-3` `landed-but-unpromoted` because `Merge 13-5
+into main` / `Merge 14-4 into main` / `Merge 15-3 into main` on `main` belong to other stations **When** a PR-shaped
+comparison (`base` ≠ `head`) reads the ledgers at `merge-base(base, head)` instead of at `base`'s tip, and a templated
+merge subject is attributed to a station only when it renders from *that* station's own `merge_subject_template` (slug
+included when the template carries one) **Then** the PR #1465 fixture reports `ok` and a fixture branch that genuinely
+flips a `done` row to `backlog` still FAILs; the sibling-merge fixture reports no `landed-but-unpromoted` row for
+atlas while `Merge pyforge-atlas/13-5 into main` still counts; and the eight tracked ledgers' existing `done` rows
+keep their evidence under each station's current template (regression fixture) **And** the evidence payload of every
+`ledger-regression` finding names `merge_base` and `base_requested` when a substitution happened, and the detector's
+exit-code domain (`{0, 2, 130}`) is untouched

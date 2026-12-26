@@ -191,7 +191,7 @@ the dropdown nor in the panel echo.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 7.2)
+## Criteria (Story 7.2)
 
 **Status:** done  ·  **Ledger key:** `7-2-implement-web-tooltips-inline-help`
 

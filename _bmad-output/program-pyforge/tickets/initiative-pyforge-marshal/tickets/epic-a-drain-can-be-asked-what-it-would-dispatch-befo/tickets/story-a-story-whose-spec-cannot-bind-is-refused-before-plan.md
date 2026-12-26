@@ -9,7 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred: []
@@ -42,13 +41,12 @@ Type / Effort / Deps: fix / S / S-65.1 (the shared `core/dispatch_prelaunch.py` 
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 65.2. Reuse 65.1's binding predicate from `core/dispatch_prelaunch.py` — one evaluator for the plan, the pre-launch refusal and (through `gate.check_spec_binding`) the post-session gate. Bind against the same guard-appended commands the post-session gate uses, and the same primary-checkout spec text `dispatch_once` already read.
+**Always:** Implement only the Surface named in `tickets.toml` Story 65.2. Reuse 65.1's binding predicate from `core/dispatch_prelaunch.py` — one evaluator for the plan, the pre-launch refusal and (through `gate.check_spec_binding`) the post-session gate. Bind against the same guard-appended commands the post-session gate uses, and the same primary-checkout spec text `dispatch_once` already read.
 
 **Never:**
 - Do not provision, launch, journal or create a run directory for a spec that cannot bind.
 - Do not change the post-session gate in `dispatch_verify.py` or the transient classification in `core/dispatch_retry.py`.
 - Do not refuse on anything but `MRS-GATE-010`/`011` from the binding predicate (a spec with a `## Verification` section that declares no commands binds, exactly as `check_spec_binding` already rules).
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -97,7 +95,7 @@ Verification: `pyforge-marshal-test` and `pyforge-deps-test` green; `python scri
 
 Follow-up review recommendation: false
 
-## Criteria from v6 epics.md (Story 65.2)
+## Criteria (Story 65.2)
 
 As the operator whose drain relaunches a story every cycle,
 I want `dispatch_once` to refuse a story whose tracked spec cannot bind before it provisions anything,
@@ -119,6 +117,6 @@ the drain records a campaign block rather than a transient retry
 that binds launches unchanged; after the refused spec gains its `## Verification` the drain's re-preflight clears the block and
 the next cycle dispatches; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-220` (FR-220). Restored: `MARSHL-REQ-220` from `archive-v6/epics.md` line 7505 (Story 65.2's `**FR/AD:**` line: `FR-220`).
+The entry covers `MARSHL-REQ-220` (FR-220).

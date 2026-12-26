@@ -3,7 +3,6 @@ stepsCompleted: [1, 2, 3, 4]
 inputDocuments:
   - docs/dreams/pyforge-genesis.md
   - docs/dreams/ecosystem-crew.md
-  - archive/docs/bmad-setup-plan.md
   - AGENTS.md
   - _bmad-output/PROJECTS.md
 workflowType: 'research'
@@ -336,15 +335,9 @@ files that are purely mechanical.
 
 ### F5 — Greenfield and brownfield differ in *first step*, not in machinery
 
-This repo's own origin document reached this conclusion independently and states it
-crisply: the install is "project-type-agnostic"; the two tracks differ only in the
-planning chain (brownfield starts with `bmad-document-project` to capture what must be
-respected; greenfield starts with PRD + architecture to design from scratch) and in
-whether `project-context.md` *preserves* or *establishes* conventions — "never the
-loop mechanics" (`archive/docs/bmad-setup-plan.md`, § *Greenfield vs Brownfield*).
 Nx's generators make the same claim ("scaffold new projects **or** augment existing
-projects"), and spec-kit names both modes while sharing one toolchain. **`genesis
-init` and `genesis adopt` should therefore be thin front-ends over one shared engine**,
+projects"), and spec-kit names both modes while sharing one toolchain. **`genesis init`
+and `genesis adopt` should therefore be thin front-ends over one shared engine**,
 differing in a preflight/inventory phase and in defaults — not two implementations.
 
 ### F6 — Brownfield safety is an inventory problem
@@ -438,10 +431,6 @@ the manifest):
   repo-owned forever* — and per spec-kit's point 4 these must upgrade on a **separate
   track** from the model, i.e. a model upgrade must be structurally incapable of
   touching them.
-- **`scripts/bmad-switch` and `scripts/bmad-loop-worktree`** are executable model
-  machinery with known sharp edges (the marker/symlink desync incident recorded in
-  `CLAUDE.md` and in the script's own docstring) → *copied, managed*, because bug
-  fixes must propagate to installed repos.
 
 ---
 
@@ -530,8 +519,3 @@ the manifest):
 - [Nx — Automate Updating Dependencies (`nx migrate`)](https://nx.dev/docs/features/automate-updating-dependencies)
 - [Backstage — Software Templates](https://backstage.io/docs/features/software-templates/)
 
-**In-repo primary sources** (the model being extracted):
-`docs/dreams/pyforge-genesis.md` · `docs/dreams/ecosystem-crew.md` ·
-`docs/dreams/README.md` · `AGENTS.md` · `CLAUDE.md` · `_bmad-output/PROJECTS.md` ·
-`archive/docs/bmad-setup-plan.md` · `scripts/bmad-switch` ·
-`docs/intake/gists/how-we-operate/HOW-WE-OPERATE.md`

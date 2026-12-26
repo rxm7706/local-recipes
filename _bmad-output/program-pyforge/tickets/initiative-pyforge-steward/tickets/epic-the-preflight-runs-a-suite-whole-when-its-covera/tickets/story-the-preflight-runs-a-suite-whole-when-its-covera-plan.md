@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_suite_reduction.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -70,7 +69,7 @@ Ledger key: `145-1-the-preflight-runs-a-suite-whole-when-its-coverage-gate-only-
 
 Two full preflights of the JSON-output change failed on `pyforge-mason-coverage-gate`: "pyforge.mason.cli: 34.3% (threshold 80% unit)". In each, `pyforge-mason-test` logged "1802 deselected" and then a `--collect-only` run, and `mason-unit.json` held 13.2% for the module. Run by hand, `pyforge-mason-test` then `pyforge-mason-live-test` then `pyforge-mason-coverage-gate` exit 0, with the module at 99.2%.
 
-## Criteria from v6 epics.md (Story 145.1)
+## Criteria (Story 145.1)
 
 As someone running `pr-preflight` on a change that touches a station module,
 I want the station's suite lane to run whole when its coverage gate only judges reports,
@@ -79,7 +78,6 @@ So that the gate judges the coverage the suite really gives, not an empty report
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (the pr-preflight; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: flagging it keeps the false red reachable)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_suite_reduction.py`
-**Spec:** `planning-artifacts/specs/spec-145-1-the-preflight-runs-a-suite-whole-when-its-coverage-gate-only-judges-reports.md`
 **Given** every station's coverage gate carries `--report` and judges the suite's own reports, while the preflight reduces the suite lane as if the gate ran the unit tests
 **When** `build_suite_lane_overrides` meets a gate whose command carries `--report`
 **Then** the suite lane is not reduced and its journal names the reason, before any gate plan is asked for; a gate without `--report` is reduced as before; and a test fails when a station gate in `pixi.toml` stops carrying `--report`

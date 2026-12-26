@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-1-steward-init-shell-init-detect-and-prepare-the-machine"
+ledger_key = "17-1-steward-init-shell-init-detect-and-prepare-the-machine"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-CAP-48"]
 after = ["17.1"]
 hitl = false
 risk = "low"
-v6_key = "17-2-steward-setup-initrepo-take-the-machine-to-green"
+ledger_key = "17-2-steward-setup-initrepo-take-the-machine-to-green"

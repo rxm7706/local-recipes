@@ -14,7 +14,7 @@ risk: medium
 
 ## Description
 
-MARSHL-CAP-47 retires: bmad-build and bmad-build-auto left the estate (steward Story 170.5), so the .cursor/rules/*.mdc pilot generator-detector, its test, its two pixi tasks, its detectors.md row and its task-match entry are removed, and the marshal Dream and docs/how-to/pixi-tasks.md are glossed. Builds after Story 1.
+Builds after Story 1.
 
 ## Requirements
 

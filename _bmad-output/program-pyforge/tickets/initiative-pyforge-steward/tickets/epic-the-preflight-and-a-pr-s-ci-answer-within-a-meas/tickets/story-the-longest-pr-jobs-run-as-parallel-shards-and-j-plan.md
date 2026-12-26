@@ -21,7 +21,6 @@ surface:
   - 'src/shared/packages/pyforge-doctor/tests/meta/test_preflight_mirrors_scripts_suite.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -84,7 +83,7 @@ The independent review found that herald's live task runs a second pytest over `
 
 CI is measured on this story's own PR run (its description records it).
 
-## Criteria from v6 epics.md (Story 117.21)
+## Criteria (Story 117.21)
 
 As the operator landing a PR,
 I want the jobs that bound a PR's CI to run as parallel shards and jobs,
@@ -93,13 +92,12 @@ So that a PR's CI waits on its slowest shard, not on suites in a row.
 **Type:** chore • **Effort:** M • **Deps:** 117.10, 117.18, 117.20, herald 59.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); STEWRD-CAP-166 (the CI surfaces registry); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `.github/workflows/detectors.yml`, `docs/governance/ci-surfaces.yaml`, `tests/durations/pyforge-herald.json`, `tests/durations/pyforge-steward-live.json`, `tests/durations/pyforge-marshal-live.json`
-**Spec:** `planning-artifacts/specs/spec-117-21-the-longest-pr-jobs-run-as-parallel-shards-and-jobs.md`
 **Given** a PR that runs every workflow took 242 s, bound by `herald-live-test`'s two shards (181 and 204 s, 12 to 15 s of each installing `uv`, which herald's pixi environment holds), and a warm PR 168 s, bound by `scripts-suite`'s four suites in a row; `marshal-live-test` is one job of 85 to 103 s of tests and `steward-live-test`'s shards are uneven (101, 86, 23 and 21 s)
 **When** herald's live half runs as three shards without `setup-uv`, `scripts-suite` as two jobs side by side, marshal's live half as two shards whose coverage the gate merges, and the live halves' shard durations are measured again
 **Then** a PR that runs every workflow finishes in under 150 s and no job of a warm PR runs longer than 120 s
 **And** every step, task, environment and trigger path a job had is still run, each new job is a registered CI surface, and the workflow meta-tests pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8171, the archived Story 117.21's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); CAP-166 (the CI surfaces registry); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

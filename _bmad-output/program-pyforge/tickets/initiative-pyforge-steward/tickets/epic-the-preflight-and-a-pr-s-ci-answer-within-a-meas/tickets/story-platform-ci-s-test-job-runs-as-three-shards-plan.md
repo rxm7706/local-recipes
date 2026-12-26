@@ -23,7 +23,6 @@ surface:
   - 'src/platform/tests/test_pixi_environment_first_use.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -94,7 +93,7 @@ PR #2407's `test` job: Initialize containers 26 s, checkout 6 s, Install test de
 - `tests/durations/platform.json` is therefore measured on CI: each test's time is the gap between it and the test before it on the same xdist worker, read from the six shard logs of both runs and averaged (a worker's first test keeps its local time, since its gap holds the worker's start). The groups then hold 547, 383 and 663 tests at 130 to 133 s of CI test time each. The whole PR's CI now ends at 170 s (196 s on PR #2407), on herald's gate; Platform CI's test job is no longer its longest path.
 - Fix: a session fixture in `src/platform/conftest.py`, `pyforge_warden_env`, runs `pixi install -e pyforge-warden` once, under an exclusive lock in the parent of the base temporary directory (shared by the xdist workers). The three modules that run the environment use it. `tests/test_pixi_environment_first_use.py` reds a module that runs a pixi environment without its install fixture. From a fresh `pyforge-warden` environment, the three modules passed 3 runs of 3 under `-n 4`. `platform-ci-local -- --test` passes (1,573 passed, 23 skipped).
 
-## Criteria from v6 epics.md (Story 117.23)
+## Criteria (Story 117.23)
 
 As the operator whose PR runs Platform CI,
 I want Platform CI's test job to run as three shards, as the station suites do,
@@ -103,13 +102,12 @@ So that its suite stops being the longest job of a PR that runs every workflow.
 **Type:** chore • **Effort:** S • **Deps:** 117.10, 117.12, 117.21 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves; STEWRD-CAP-166 (a matrix adds no CI surface)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml`, `pixi.lock`, `.github/workflows/platform-ci.yml`, `tests/durations/platform.json`, `tests/scripts/test_durations_files.py`, `src/platform/conftest.py`, `src/platform/tests/` (three modules that run `pyforge-warden`, one new test)
-**Spec:** `planning-artifacts/specs/spec-117-23-platform-ci-s-test-job-runs-as-three-shards.md`
 **Given** after PR #2407 a PR that runs every workflow took 196 s of CI, and Platform CI's `test` job was its longest: 141 s of suite under `pytest -n 4` on one runner, because `pytest-split` is not in the `platform-ci-test` environment
 **When** `pytest-split` joins that environment, locked with the pinned pixi, and the job runs as three shards over durations measured from the suite
 **Then** every test still runs in exactly one shard and the longest shard ends before 120 s
 **And** every step, service and timeout of the job stays, and the local twin runs the suite unsharded
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8203, the archived Story 117.23's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves; CAP-166 (a matrix adds no CI surface)
+The entry covers `STEWRD-REQ-48` (FR-49).

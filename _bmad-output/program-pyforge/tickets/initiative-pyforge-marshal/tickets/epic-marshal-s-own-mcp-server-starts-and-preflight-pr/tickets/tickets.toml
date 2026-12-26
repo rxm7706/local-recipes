@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 103.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-1", "MARSHL-CAP-21", "MARSHL-CAP-22", "MARSHL-REQ-175", "M
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-1-the-marshal-mcp-server-starts-on-the-official-sdk-and-preflight-proves-it"
+ledger_key = "103-1-the-marshal-mcp-server-starts-on-the-official-sdk-and-preflight-proves-it"

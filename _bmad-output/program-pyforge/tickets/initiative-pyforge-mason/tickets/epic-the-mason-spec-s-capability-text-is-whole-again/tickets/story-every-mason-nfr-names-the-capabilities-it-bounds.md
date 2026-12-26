@@ -4,8 +4,7 @@ type: story
 parent: epic-the-mason-spec-s-capability-text-is-whole-again
 after: ['33.1']
 hitl: false
-v6_type: chore
-v6_status: backlog
+build_type: chore
 created: '2026-10-26'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -14,7 +13,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - docs/governance/fr-baseline.json
 id: 2
@@ -49,7 +47,7 @@ Type / Effort / Deps: chore / S / 33.1.
 - Trace from the CAP's success text; keep the ids as spelled.
 
 **Never:**
-- Never count arrows; never change an NFR's text; never hand-edit `SPEC.md`.
+- Never count arrows; never change an NFR's text; never hand-edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

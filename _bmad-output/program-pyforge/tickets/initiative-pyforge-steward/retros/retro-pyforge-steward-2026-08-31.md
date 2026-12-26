@@ -2,7 +2,7 @@
 title: "pyforge-steward — retrospective, post-Canopy-era reconciliation window"
 created: "2026-08-31"
 updated: "2026-08-31"
-covers: "Everything since retro-pyforge-steward-2026-08-26.md (commit 112d6099a8) through 2026-08-31 — 21 commits touching src/shared/packages/pyforge-steward, src/platform, or this project's planning-artifacts"
+covers: "Everything since retro-pyforge-steward-2026-08-26.md (commit 112d6099a8) through 2026-08-31 — 21 commits touching src/shared/packages/pyforge-steward, src/platform, or this project's planning files"
 evidence: "git log --oneline 112d6099a8..HEAD -- src/shared/packages/pyforge-steward src/platform _bmad-output/projects/pyforge-steward; pixi run -e pyforge-steward pyforge-steward-test"
 ---
 

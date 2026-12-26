@@ -17,25 +17,9 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Four confirmed, independent decay findings sit in this repo's two
-highest-visibility docs. (1) `README.md:241-243`'s "GitHub Actions Workflows" section lists
-only a handful of the repo's real 19 workflow files under `.github/workflows/*.yml` and claims
-CI is "manual trigger only to preserve quota" — false for the several automatic PR-gate
-workflows it omits (at minimum `detectors.yml`, `staged-recipes-linter.yml`,
-`coverage-gates.yml`, `pyforge-station-tests.yml`, `platform-ci.yml` — verify the current full
-set live, do not trust this list as exhaustive). (2) `README.md`'s own project-structure tree
-(around lines 150-160) cites `docs/developer-guide.md` and `docs/bmad-setup-plan.md`, neither
-of which exists at those paths — the real paths, `docs/reference/developer-guide.md` and
-`archive/docs/bmad-setup-plan.md`, are already cited correctly elsewhere in the SAME file
-(lines 172, 252). (3) The "Active-project resolution priority" list is duplicated verbatim
-between `README.md:183` and `CLAUDE.md:66`, with `CLAUDE.md`'s copy substantially richer
-(carries the two-symlink mechanism and the parallel-agents hazard `README.md`'s copy omits
-entirely) — one fact, two unequal owners. (4) `CLAUDE.md:30` names all 8 PyForge Guild stations
-(atlas, doctor, herald, marshal, mason, scribe, steward, warden); `CLAUDE.md:291`'s own "SKF
-Skills" block says "7 skills" and lists 7 — silently omitting Mason. Mason's own missing
-`.claude/skills/pyforge-mason/` is confirmed deliberate policy (documented in `AGENTS.md`,
-covered by Story 22.1's sibling scope, not a gap) — but the SKF block itself gives the reader
-no explanation, so a reader hits an unexplained-looking discrepancy.
+Mason's own missing `.claude/skills/pyforge-mason/` is confirmed deliberate policy (documented
+in `AGENTS.md`, covered by Story 22.1's sibling scope, not a gap) — but the SKF block itself
+gives the reader no explanation, so a reader hits an unexplained-looking discrepancy.
 
 **Approach:** Four independent, surgical corrections. (1) Rewrite the workflow section to
 accurately distinguish automatic PR-gate workflows from on-demand/manual ones, verified live
@@ -70,7 +54,6 @@ short note to `CLAUDE.md`'s SKF block explaining Mason's deliberate skill omissi
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
 | Workflow section accuracy | `README.md` lists 4-of-19 workflows, claims "manual trigger only" | Section accurately distinguishes automatic PR-gate workflows from on-demand/manual ones, verified against real `on:` blocks | n/a — content fix |
-| Broken project-structure paths | Tree cites `docs/developer-guide.md`, `docs/bmad-setup-plan.md` (don't exist) | Tree cites the real paths (`docs/reference/developer-guide.md`, `archive/docs/bmad-setup-plan.md`), matching this same file's own prose elsewhere | n/a — content fix |
 | Duplicated priority list | Verbatim in both `README.md` and `CLAUDE.md`, unequal copies | Exists once in `CLAUDE.md` (richer copy); `README.md` points to it | n/a — content fix |
 | Station-count self-contradiction | `CLAUDE.md` names 8 stations, SKF block says "7 skills" with no explanation | SKF block gains a short note naming Mason's deliberate skill omission | n/a — content fix |
 
@@ -126,7 +109,6 @@ short note to `CLAUDE.md`'s SKF block explaining Mason's deliberate skill omissi
   - `[medium]` `[patch]` Reusable-workflow sentence grouped linter reusable with platform test reusables incorrectly — fixed by separating `test-{linux,macos,windows}.yml` (invoked by `test-all.yml`) from `reusable-staged-recipes-linter.yml` (selftest only).
   - `[medium]` `[patch]` `herald-live-demo.yml` and `linter_issue_comment.yml` listed under PR gates despite non-`pull_request` triggers — moved to push/schedule/other automatic section; PR-gates intro narrowed to `pull_request` events.
   - `[false]` `[reject]` Missing standalone test-linux/test-macos dispatch rows — both workflows are `workflow_call` only; direct `gh workflow run` is not valid.
-  - `[low]` `[patch]` On-demand section title said recipe builds but listed infra workflows — renamed to "On-demand / manual workflows".
   - `[false]` `[reject]` Missing link to github-workflows.md — out of intent scope (surgical four-fix pass).
   - `[false]` `[reject]` AGENTS.md SKF block lacks Mason note — spec scoped Mason explanation to CLAUDE.md only.
   - `[low]` `[defer]` Ledger out of sync during review — resolved via Tier-3 feed + `sprint-ledger-sync` before finalize.
@@ -156,24 +138,7 @@ Status: done
 
 **Residual risks:** Project-structure tree still shows `docs/enterprise-deployment.md` and `docs/mcp-server-architecture.md` without the `reference/` prefix (pre-existing, explicitly out of this story's scope).
 
-## Criteria from v6 epics.md (Story 22.2)
+## Criteria (Story 22.2)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-general-docs-consistency CAP-2
-(`SPEC.md` success)
-**Surface:** `README.md`, `CLAUDE.md`.
-**Given** `README.md`'s "GitHub Actions Workflows" section lists 4 of 19 real workflow files
-and falsely claims CI is "manual trigger only"; `README.md`'s own project-structure tree cites
-`docs/bmad-setup-plan.md`/`docs/developer-guide.md`, neither of which exists at those paths
-(real paths: `archive/docs/bmad-setup-plan.md`, `docs/reference/developer-guide.md`) while the
-same file's own prose elsewhere cites the correct paths; the active-project-resolution-priority
-list is duplicated verbatim in `README.md` and `CLAUDE.md`, `CLAUDE.md`'s copy substantially
-richer; `CLAUDE.md` names 8 PyForge Guild stations in one place and "7 skills" (silently
-omitting Mason) in its own SKF Skills block **When** all four facts are corrected **Then**
-`README.md`'s workflow section accurately distinguishes automatic PR-gate workflows from
-on-demand/manual ones, against the real `.github/workflows/*.yml` trigger types
-**And** `README.md`'s tree cites only paths that exist
-**And** the priority list exists in exactly one place (`CLAUDE.md`), with `README.md` pointing
-to it rather than duplicating it
-**And** `CLAUDE.md`'s SKF block and its 8-station list agree, with Mason's deliberate
-skill-omission noted rather than silent
-**Status:** done
+(the initiative ticket success) **Surface:** `README.md`, `CLAUDE.md`.

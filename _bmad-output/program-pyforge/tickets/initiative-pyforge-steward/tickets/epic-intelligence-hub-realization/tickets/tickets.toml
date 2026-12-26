@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 53.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-1-the-charter-carries-the-hub-vocabulary-map"
+ledger_key = "53-1-the-charter-carries-the-hub-vocabulary-map"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["53.1"]
 hitl = false
 risk = "low"
-v6_key = "53-2-company-and-eight-station-frames-pass-in-repo-preflight"
+ledger_key = "53-2-company-and-eight-station-frames-pass-in-repo-preflight"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["53.1"]
 hitl = false
 risk = "low"
-v6_key = "53-3-one-tracked-track-json-per-run"
+ledger_key = "53-3-one-tracked-track-json-per-run"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["53.1"]
 hitl = false
 risk = "low"
-v6_key = "53-4-guards-as-a-library-without-a-second-verdict"
+ledger_key = "53-4-guards-as-a-library-without-a-second-verdict"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["53.2"]
 hitl = false
 risk = "low"
-v6_key = "53-5-adopt-the-frame-spec-v0-3-working-draft"
+ledger_key = "53-5-adopt-the-frame-spec-v0-3-working-draft"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = []
 after = ["53.5"]
 hitl = false
 risk = "low"
-v6_key = "53-6-frame-identity-is-the-qualified-ref-identifier-not-the-name"
+ledger_key = "53-6-frame-identity-is-the-qualified-ref-identifier-not-the-name"
