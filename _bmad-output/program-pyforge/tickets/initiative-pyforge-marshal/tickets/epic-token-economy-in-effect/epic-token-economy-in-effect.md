@@ -26,6 +26,9 @@ run-state-as-a-service (marshal imports `django_pyforge` zero times). Minted by
 *Addendum (2026-09-09)* and the operator-approved fleet-readiness decision batch
 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`,
 rows **C5**, **C6**, **C10**, **D6**).
+Specs: `spec-marshal-token-economy` (CAP-1..CAP-18), `spec-risk-tiered-review-depth`,
+`spec-adaptive-model-tiering` CAP-2, `spec-marshal-parallel-dispatch-fanout` CAP-6,
+`spec-bmad-loop-baseline-drift`, `spec-bmad-loop-intent-gap-work-preservation` and the scope-enforcement Spec.
 
 **HARD boundaries:** **Story 33.1 dispatches first and alone** — the Dream's own measurement-first gate,
 which Epic 28 bypassed; no layer is enabled on any engine before a benchmark artifact records the off-leg,
@@ -38,6 +41,7 @@ epic are always qualified: the Track is **`hub:CAP-3`** (not token-economy CAP-3
 seeding), savings telemetry is token-economy **MARSHL-CAP-180**, and run-state-as-a-service is **Unifying
 MARSHL-CAP-190** — token-economy has its own unrelated MARSHL-CAP-190 (`scope_violation_mode`). A Story's
 ledger key is the `ledger_key` of its entry in the epic's `tickets/tickets.toml`.
+No fork subagent is used to dispatch any story here.
 
 
 ## Outcome

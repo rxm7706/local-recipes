@@ -16,7 +16,9 @@ risk: low
 
 **Spec binding.** Decomposes `spec-backlog-intake-check` (this station's `specs/` dir; split 2026-08-21 from
 `spec-deferred-work-resolution-sweep`'s former DOCTOR-CAP-33, owner-dream
-`docs/dreams/deferred-work-resolution-sweep.md`).
+`docs/dreams/deferred-work-resolution-sweep.md`). Trigger mechanism resolved in that Spec's Assumptions (not left as an
+Open Question): a `pyforge.doctor.sources` detector / `doctor` CLI verb, invoked manually by a drafting session —
+matching every other Doctor capability's shape, not a hook into a Story-drafting skill's own prompt instructions.
 
 ## Outcome
 

@@ -29,6 +29,7 @@ A story or wave that passes its gates now lands itself, end to end, with no step
 
 1. Keep running Blind Hunter + Edge Case Hunter in parallel, with NO shared context, on every story going forward — the N=6 convergence rate this epic is strong enough evidence to treat this as load-bearing process, not optional overhead.
 2. No epic-plan change needed for Epic 5 — its fleet-visibility surface builds directly on primitives Epic 4 already shipped (4.10's `list_worktrees`-based fleet enumeration, 4.4–4.9's landing-surface reporting shapes). Confirms readiness, doesn't change scope.
+3. No action on the "oversized" SCOPE STANDARD pattern from Epic 2/3's own retros — Epic 4's specs were hand-authored directly (not run through the token-budget check of the Story-drafting skill of that release), so it wasn't separately re-measured this epic; logged for continuity, not treated as a blocker.
 
 ## Readiness for Epic 5
 

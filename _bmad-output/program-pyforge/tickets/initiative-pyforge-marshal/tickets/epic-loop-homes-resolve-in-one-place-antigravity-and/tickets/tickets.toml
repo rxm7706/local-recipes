@@ -36,7 +36,7 @@ after = ["136.2"]
 hitl = false
 risk = "low"
 ledger_key = "136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified"
-notes = ["needs: scribe:43.3", "needs: steward:158.3"]
+notes = ["needs: scribe:43.3", "needs: steward:158.3", "Deps names 158.3, which is no story of this station"]
 
 [[entry]]
 id = 4
@@ -73,7 +73,7 @@ after = ["136.2"]
 hitl = false
 risk = "low"
 ledger_key = "136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli"
-notes = ["needs: steward:158.5", "needs: steward:158.5"]
+notes = ["needs: steward:158.5", "needs: steward:158.5", "Deps names 158.5, which is no story of this station"]
 
 [[entry]]
 id = 7

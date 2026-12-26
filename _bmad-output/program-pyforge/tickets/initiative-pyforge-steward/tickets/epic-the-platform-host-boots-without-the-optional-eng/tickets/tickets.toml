@@ -23,7 +23,7 @@ after = ["87.1"]
 hitl = false
 risk = "low"
 ledger_key = "87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it"
-notes = []
+notes = ["dropped: its story spec reads superseded and names no successor; its ledger row read blocked"]
 
 [[entry]]
 id = 3

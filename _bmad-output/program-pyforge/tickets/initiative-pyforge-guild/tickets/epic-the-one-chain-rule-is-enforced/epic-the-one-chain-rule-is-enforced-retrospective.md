@@ -23,8 +23,8 @@ headless: true
 
 ### What does not
 
-- Its sequence runs `bmad-agent-po` (line 139). The page says it wins over any artifact that disagrees. Its frontmatter's last update is 2026-11-11.
-- **CAP-6 as written is not true.** It says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there. Entries 4.8 and 4.9 cover the line with marshal's capability markers and stale-name test; neither checks a Spec's status.
+- **The chain standard describes the earlier store** (CAP-9 and the Outcome's "the chain standard says what is true"). Its hierarchy puts each station under a project folder of its own with a Spec file, story specs `spec-<E>-<S>-<slug>.md` and an epics file (lines 65-72). Its sequence runs the Spec skill of that release (line 139). Lines 200 and 298 name the project switch script. None of that skill, that script or the PRD skill's override file exists. The page says it wins over any artifact that disagrees. Its frontmatter's last update is 2026-11-11.
+- **CAP-6 as written is not true.** It says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there. Those folders exist only in the archive, and all eight initiative tickets read `in-progress`. Entries 4.8 and 4.9 cover the line with marshal's capability markers and stale-name test; neither checks a Spec's status.
 - **CAP-8's line still says "sharding live".** The mechanism was dropped with CAP-4. Steward 166.4's plan states that entries 4.6 and 4.7 do not prove that leg.
 - **CAP-3's "numbered from 1 with no gaps"**: entries 4.4 and 4.5 are a re-key reader and a text restore. Neither names a check of the numbering.
 

@@ -65,6 +65,7 @@ Parent Spec capability: `fnd:CUTOVR-CAP-5`; `fnd:CUTOVR-CAP-8` (consumer 3, amen
 Surface: named on the story in tickets.toml
 Ledger key: `44-8-the-working-set`.
 Ledger status at mint (unchanged): `blocked`.
+Minted 2026-09-18 from the station's epics file so `marshal factory dispatch` can resolve this Story.
 
 ## Epic excerpt
 

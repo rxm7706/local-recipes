@@ -103,4 +103,7 @@ that record; `docs/dreams/atlas-kedro-catalog-expansion.md` moves `specified` �
 
 ## Criteria (Story 24.2)
 
+**Type:** ops • **Effort:** M • **Deps:** — (ATTENDED; ledger status `blocked` on the credentialed path) • **FR/AD:** ATLAS-CAP-43 • decision batch § 2.2 row atlas-B5 + § 2.3 C6
+**Surface:** the `derived_artifacts` / `artifactory_downloads` pipelines and `conf/base/catalog.yml` (`identity_complete_export`, `enterprise_jfrog_consumption` — read, not edited), a tracked run record in atlas's initiative folder, `docs/dreams/atlas-kedro-catalog-expansion.md` (status), atlas `deferred-work-ledger.md` (`DW-FU-23-5`, `DW-D2-3`)
+
 One precondition, two Specs — they must not disagree about whether it has been met.

@@ -17,7 +17,7 @@ risk: low
 Added 2026-07-27 by `sprint-change-proposal-2026-07-27.md`, after the migration
 shipped. An independent spec-to-code audit (a different model, run against main)
 raised 49 findings; the atlas-owned subset was re-verified claim by claim, and the
-survivors are closed here.
+survivors are closed here. The audit branch (PR #131) is abandoned and will never merge.
 
 Two conventions govern this epic:
 

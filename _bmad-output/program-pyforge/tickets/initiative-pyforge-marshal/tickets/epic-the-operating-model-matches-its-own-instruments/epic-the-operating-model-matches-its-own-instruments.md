@@ -14,6 +14,13 @@ risk: low
 
 ## Description
 
+**Goal:** `spec-fleet-consistency-standard` CAP-1..CAP-6 — the standard that defines the Dream-to-Code model is
+accurate to the installed BMAD and derives what it can (MARSHL-CAP-107), the fleet speaks one test-suite vocabulary
+(MARSHL-CAP-108), no artifact survives that the toolchain no longer produces (MARSHL-CAP-109), dated artifacts are
+machine-classifiable (MARSHL-CAP-110), every package's declared Python floor is the floor its environment installs
+(MARSHL-CAP-111), and a detector fails when a governance document references something that no longer exists
+(MARSHL-CAP-112).
+
 Dream `docs/dreams/pyforge-marshal.md` § *The frontier — Fleet consistency standard*. Companion
 `_bmad-output/EXEMPLAR-STANDARD.md`. **HARD boundaries:** `EXEMPLAR-STANDARD.md` keeps its path — `pixi.toml`'s
 `dream-chain` detector names it as its `Contract:` and 33 files reference it, so it is rewritten in place, never
@@ -25,6 +32,7 @@ capability, amended here, not re-minted.
 
 ## Outcome
 
+Goal: `spec-fleet-consistency-standard` CAP-1..CAP-6 — the standard that defines the Dream-to-Code model is accurate to the installed BMAD and derives what it can (MARSHL-CAP-107), the fleet speaks one test-suite vocabulary (MARSHL-CAP-108), no artifact survives that the toolchain no longer produces (MARSHL-CAP-109), dated artifacts are machine-classifiable (MARSHL-CAP-110), every package's declared Python floor is the floor its environment installs (MARSHL-CAP-111), and a detector fails when a governance document references something that no longer exists (MARSHL-CAP-112).
 
 ## References
 

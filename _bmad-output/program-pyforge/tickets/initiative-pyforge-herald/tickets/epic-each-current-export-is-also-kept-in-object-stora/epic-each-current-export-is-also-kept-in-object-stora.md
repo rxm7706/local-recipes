@@ -14,6 +14,8 @@ risk: low
 
 ## Description
 
+Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the
+airgapped-decks intake.
 The operator ruled that decks stay tracked and that each current export is *also* published to
 the object store with a metadata row; bytes in PostgreSQL were rejected. Decisions D1–D4 are on
 the Spec memlog, and AD-22 is new on the spine.
@@ -39,6 +41,7 @@ marshal's `Deps:` parser is station-local.
 
 ## Outcome
 
+Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the airgapped-decks intake.
 
 ## Requirements
 
