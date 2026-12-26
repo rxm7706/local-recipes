@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 ledger_key = "139-1-one-resolver-and-one-reader-for-the-planning-store-in-pyforge-core"
-notes = ["needs: steward:164.2", "needs: steward:164.3"]
+notes = ["needs: steward:164.3"]
 
 [[entry]]
 id = 2
@@ -111,7 +111,6 @@ after = ["139.2"]
 hitl = false
 risk = "low"
 ledger_key = "139-9-marshal-s-build-session-rules-are-overrides-and-gates"
-notes = ["needs: steward:164.2"]
 
 [[entry]]
 id = 10
@@ -124,7 +123,6 @@ after = ["139.1"]
 hitl = false
 risk = "low"
 ledger_key = "139-10-a-dispatch-worktree-is-its-own-project-root"
-notes = ["needs: steward:164.2"]
 
 [[entry]]
 id = 11
@@ -200,7 +198,6 @@ after = ["139.1", "139.3"]
 hitl = false
 risk = "low"
 ledger_key = "139-16-the-test-matrix-reads-the-initiative-and-runs-from-scripts"
-notes = ["needs: steward:164.2"]
 
 [[entry]]
 id = 18
@@ -276,7 +273,7 @@ after = ["139.1", "139.2", "139.3", "139.4", "139.5", "139.6", "139.7", "139.8",
 hitl = false
 risk = "low"
 ledger_key = "139-20-marshal-s-skill-and-persona-read-v7"
-notes = ["needs: steward:164.2", "needs: steward:164.7", "needs: steward:164.9", "needs: steward:165.4"]
+notes = ["needs: steward:164.7", "needs: steward:164.9"]
 
 [[entry]]
 id = 24

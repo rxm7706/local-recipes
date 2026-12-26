@@ -59,4 +59,3 @@ after = ["14.9", "30.2"]
 hitl = false
 risk = "low"
 ledger_key = "47-5-epic-44-depends-on-the-era-tail-and-44-13s-scope-names-the-spines"
-notes = ["needs: marshal:30.5"]

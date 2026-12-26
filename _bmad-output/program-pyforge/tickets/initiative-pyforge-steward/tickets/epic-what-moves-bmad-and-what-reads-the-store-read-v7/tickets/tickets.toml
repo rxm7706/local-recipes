@@ -87,7 +87,7 @@ after = ["164.3", "164.10", "165.5"]
 hitl = false
 risk = "low"
 ledger_key = "165-8-the-tiers-and-the-session-hook-name-the-v7-store"
-notes = ["needs: marshal:139.1", "needs: marshal:139.17"]
+notes = ["needs: marshal:139.1"]
 
 [[entry]]
 id = 10

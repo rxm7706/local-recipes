@@ -36,7 +36,7 @@ after = []
 hitl = false
 risk = "low"
 ledger_key = "44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records"
-notes = ["needs: steward:164.1", "needs: steward:164.2", "needs: steward:164.9"]
+notes = ["needs: steward:164.1", "needs: steward:164.9"]
 
 [[entry]]
 id = 4
@@ -62,7 +62,7 @@ after = []
 hitl = false
 risk = "low"
 ledger_key = "44-5-the-root-contract-claude-md-and-the-invariants-card-state-the-ticket-tree-chain"
-notes = ["needs: marshal:139.2", "needs: marshal:139.11", "needs: marshal:139.17", "needs: marshal:139.19", "needs: steward:164.2", "needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.9", "needs: steward:165.7", "needs: doctor:83.4"]
+notes = ["needs: marshal:139.2", "needs: marshal:139.11", "needs: marshal:139.19", "needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.9", "needs: steward:165.7", "needs: doctor:83.4"]
 
 [[entry]]
 id = 6
@@ -75,7 +75,7 @@ after = ["44.5"]
 hitl = false
 risk = "low"
 ledger_key = "44-6-the-on-trigger-and-notes-pages-and-the-harness-rule-files-follow-the-root"
-notes = ["needs: marshal:139.17", "needs: marshal:139.19", "needs: steward:164.4", "needs: steward:164.10"]
+notes = ["needs: marshal:139.19", "needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
 id = 7
@@ -140,7 +140,7 @@ after = ["44.1", "44.2", "44.3", "44.4", "44.6", "44.7"]
 hitl = false
 risk = "low"
 ledger_key = "44-11-the-scribe-skill-and-persona-are-rebuilt-on-the-v7-store"
-notes = ["needs: steward:164.2", "needs: steward:164.7", "needs: steward:164.9", "needs: steward:165.4"]
+notes = ["needs: steward:164.7", "needs: steward:164.9"]
 
 [[entry]]
 id = 12

@@ -22,4 +22,4 @@ covers = ["ATLAS-CAP-8", "ATLAS-CAP-69"]
 after = []
 hitl = false
 risk = "low"
-notes = ["closes: DW-steward-165-6", "needs: marshal:139.1", "needs: marshal:139.3", "needs: marshal:139.23", "needs: steward:165.4", "needs: steward:165.6", "the lead session decided that the port is a new atlas Story (steward's Dream entry of 2026-12-12, decision 2; the deferred-work row dates it 2026-12-16); the frame's row shape and the single planning_root parameter are this mint's reading of the row's plan, for the build to confirm in review"]
+notes = ["closes: DW-steward-165-6", "needs: marshal:139.1", "needs: marshal:139.3", "needs: marshal:139.23", "needs: steward:165.6", "the lead session decided that the port is a new atlas Story (steward's Dream entry of 2026-12-12, decision 2; the deferred-work row dates it 2026-12-16); the frame's row shape and the single planning_root parameter are this mint's reading of the row's plan, for the build to confirm in review"]
