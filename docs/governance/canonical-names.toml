@@ -70,6 +70,18 @@ path = "tests/scripts/fixtures/antigravity_hooks"
 reason = "recorded hook payloads of real sessions, kept byte for byte"
 
 [[check.skip]]
+path = "tests/scripts/fixtures/cursor_hooks"
+reason = "recorded hook payloads of real sessions, kept byte for byte"
+
+[[check.skip]]
+path = "tests/scripts/fixtures/claude_hooks"
+reason = "recorded hook payloads of real sessions, kept byte for byte"
+
+[[check.skip]]
+path = "src/shared/packages/pyforge-scribe/tests/fixtures/claude-compact-observed-43-2.jsonl"
+reason = "a recorded session payload, kept byte for byte"
+
+[[check.skip]]
 path = ".agents/skills/conda-forge-expert/tests/data/bom-1.6.schema.json"
 reason = "CycloneDX's published schema, in its publisher's words"
 

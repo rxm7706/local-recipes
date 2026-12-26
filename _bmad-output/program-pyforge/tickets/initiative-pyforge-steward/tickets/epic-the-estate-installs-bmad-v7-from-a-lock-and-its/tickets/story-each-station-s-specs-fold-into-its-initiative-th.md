@@ -13,7 +13,6 @@ review_loop_iteration: 2
 surface: ["docs/foundry/capability-id-map.yaml", "docs/foundry/capability-ledger.yaml", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py", "src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py", ".github/workflows/pyforge-station-tests.yml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/**"]
 context:
   - docs/dreams/pyforge-steward.md
-  - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
 warnings: []
