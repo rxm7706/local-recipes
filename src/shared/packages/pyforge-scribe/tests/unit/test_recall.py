@@ -193,7 +193,7 @@ def test_unresolvable_citation_falls_through_to_next_candidate(repo_with_citatio
 
 def test_stale_node_is_excluded_from_default_answer(repo_with_citation: Path) -> None:
     """Story 6.3, AC3: a stale-flagged node is never served, the same way a
-    superseded node isn't -- the consumer falls back rather than seeing it."""
+    node another record supersedes isn't -- the consumer falls back rather than seeing it."""
     store = FlatFileGraphStore(repo_with_citation / "graph.json")
     store.reset()
     store.upsert_node(_node(stale=True))

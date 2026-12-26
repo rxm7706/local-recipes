@@ -27,7 +27,7 @@ from pathlib import Path
 
 from pyforge.testing_kit import ticket_store as kit
 
-#: The plan statuses that compile as one node (CAP-10 as amended 2026-12-06), and the ones that do not.
+#: The plan statuses that compile as one node (CAP-10), and the ones that do not.
 IN_FLIGHT = ("ready-for-dev", "in-progress", "in-review", "built")
 NOT_IN_FLIGHT = ("done", "dropped", "blocked", "draft")
 

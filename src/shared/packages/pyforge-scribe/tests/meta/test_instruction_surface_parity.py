@@ -79,7 +79,7 @@ POINTER_FILES = (
     "GEMINI.md",
     ".github/copilot-instructions.md",
     ".cursor/rules/specs.mdc",
-    # Story 42.4 (CAP-27 amended 2026-11-29, ruling D12): Cursor's legacy rules file is a pointer of a few lines.
+    # Story 42.4 (CAP-27, ruling D12): Cursor's `.cursorrules` file is a pointer of a few lines.
     ".cursorrules",
 )
 # Every Cursor rule is loaded beside AGENTS.md, so none may repeat one of its sections.
@@ -728,9 +728,8 @@ def test_skf_end_state_guard_names_each_broken_clause(mutate, clause: str) -> No
     assert len(breaks) == 1 and clause in breaks[0], breaks
 
 
-#: Story 42.4 (CAP-27 amended 2026-11-29, ruling D12): the legacy instruction files that contradicted AGENTS.md, and
-#: the export debris, are retired. `.windsurfrules` said to read CLAUDE.md first and `.junie/guidelines.md` pointed at a
-#: missing file; `.cursor/pyforge-fleet-drain/` and the SKF export results are per-run output.
+#: Story 42.4 (CAP-27, ruling D12): paths the tree does not track. `.windsurfrules` and `.junie/` are harness
+#: instruction files beside AGENTS.md; `.cursor/pyforge-fleet-drain/` and the SKF export results are per-run output.
 RETIRED_PATHS = (".windsurfrules", ".junie", ".cursor/pyforge-fleet-drain", ".claude/skills/export-skill-result")
 #: `.cursorrules` stays as a pointer: at most this many lines, naming AGENTS.md and nothing else of the contract.
 CURSORRULES_MAX_LINES = 8
@@ -758,7 +757,7 @@ def test_cursorrules_is_a_pointer_of_a_few_lines_to_agents_md() -> None:
     assert "CLAUDE.md" not in text, ".cursorrules names AGENTS.md only"
 
 
-#: Story 42.3 (CAP-27 amended 2026-11-29: the first 16 KiB holds the non-negotiable rules; ruling D6): Devin reads the
+#: Story 42.3 (CAP-27: the first 16 KiB holds the non-negotiable rules; ruling D6): Devin reads the
 #: first 16 KiB of AGENTS.md, Antigravity 24,000 bytes and Codex 32 KiB, so the rules every harness must not lose sit
 #: inside the smallest of those cuts.
 FIRST_READ_BYTES = 16 * 1024
@@ -781,7 +780,7 @@ def test_agents_md_first_16_kib_holds_policy_dream_first_and_the_merge_bar() -> 
 def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> None:
     """Mutation: move one clause past the cut; exactly that clause is reported.
 
-    Story 43.1 (review B9): the root now fits inside the first 16 KiB, so the end of the file is no longer past the
+    Story 43.1 (review B9): the root fits inside the first 16 KiB, so the end of the file is not past the
     cut. The clause is removed, ``FIRST_READ_BYTES`` bytes of filler are appended, then the clause, so it sits past
     the cut whatever the file's size."""
     text = _agents_md().read_text(encoding="utf-8")
@@ -792,7 +791,7 @@ def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> 
 
 
 # ---------------------------------------------------------------- Story 43.2: the invariants card
-# Story 43.2 (SCRIBE-CAP-27 as amended 2026-11-30 under rulings D42 and D47; rulings D6, D31, D37):
+# Story 43.2 (SCRIBE-CAP-27; rulings D6, D31, D37, D42 and D47):
 # one invariants card of at most 2,048 bytes, re-read after compaction. Claude Code prints it from a
 # `SessionStart` hook matched on `compact` (documented, and observed once before `done`); Cursor and Antigravity
 # carry it as always-on rules, unverified after compaction. The card is the one per-tool restatement scribe's
@@ -975,14 +974,14 @@ def _anchor_breaks(card: str, agents_text: str, anchors: dict[str, tuple[tuple[s
             if len(hits) != 1:
                 breaks.append(f"card clause {clause!r}: AGENTS.md H2 {heading!r} matches {hits}, not one section")
             elif " ".join(phrase.split()) not in sections[hits[0]]:
-                breaks.append(f"card clause {clause!r}: AGENTS.md § {hits[0]!r} no longer carries {phrase!r}")
+                breaks.append(f"card clause {clause!r}: AGENTS.md § {hits[0]!r} does not carry {phrase!r}")
     return breaks
 
 
 def _agents_md_card_line_breaks(agents_text: str) -> list[str]:
     outside = agents_text.replace(_managed_block(agents_text), "")
     if INVARIANTS_CARD not in outside:
-        return [f"AGENTS.md no longer names the invariants card {INVARIANTS_CARD} outside the bmad:context block"]
+        return [f"AGENTS.md does not name the invariants card {INVARIANTS_CARD} outside the bmad:context block"]
     return []
 
 
@@ -1085,9 +1084,7 @@ def test_anchor_check_reds_an_unanchored_clause_and_a_dropped_phrase() -> None:
         "'trust a green CI tick' has no CARD_ANCHORS row" in b for b in _anchor_breaks(planted, agents, CARD_ANCHORS)
     )
     dropped = agents.replace("fails with its fix reverted", "fails without its fix")
-    assert any(
-        "no longer carries 'fails with its fix reverted'" in b for b in _anchor_breaks(card, dropped, CARD_ANCHORS)
-    )
+    assert any("does not carry 'fails with its fix reverted'" in b for b in _anchor_breaks(card, dropped, CARD_ANCHORS))
 
 
 def test_agents_md_names_the_invariants_card() -> None:
@@ -1103,7 +1100,7 @@ def test_card_line_check_reds_when_agents_md_drops_the_line() -> None:
 
 
 # ---------------------------------------------------------------- Story 43.1: the root fits every harness's window
-# Story 43.1 (SCRIBE-CAP-27 and SCRIBE-CAP-29 as amended 2026-11-30; rulings D6, D32, D48 worded by D52): the
+# Story 43.1 (SCRIBE-CAP-27 and SCRIBE-CAP-29; rulings D6, D32, D48 worded by D52): the
 # root AGENTS.md is at most 16,384 bytes and under 200 lines (D6; Devin reads 16 KiB, Antigravity 24,000 bytes, Codex
 # 32 KiB), and what left it is read on trigger from one page, behind one pointer row beside the nine kept rows.
 D6_MAX_BYTES = 16384
@@ -1415,7 +1412,7 @@ def test_pitfall_stray_line_guard_names_each_break(page: str, expected: list[str
 
 
 # ---------------------------------------------------------------- Story 44.6: the pages and rule files follow the root
-# Story 44.6 (SCRIBE-CAP-27 as amended 2026-12-06 and 2026-12-07; rulings (aj), (be) and (bd)): a live line of the
+# Story 44.6 (SCRIBE-CAP-27; rulings (aj), (be) and (bd)): a live line of the
 # on-trigger page, of a notes-page section a pointer names, or of a per-harness file names no skill by a
 # `.claude/skills/` path and cites no capability in a colon or slug form; and each numbered rule of the root keeps its
 # phrase on the on-trigger page. A line between `governance-currency:ignore-start` and `-end` is kept as written
@@ -1725,8 +1722,8 @@ def test_phrase_guard_names_each_break(page: str, expected: list[str]) -> None:
     assert phrase_breaks(_PHRASE_ROOT, page) == expected
 
 
-# Story 44.10 (SCRIBE-CAP-38 amended 2026-12-07; operator ruling (ax), 'Retire both (Recommended)'): the two files
-# that described the 6.x line leave the tree, and no live instruction line or hub line names either.
+# Story 44.10 (SCRIBE-CAP-38; operator ruling (ax)): the tree does not track the two files that described the
+# 6.x line, and no live instruction line or hub line names either.
 RETIRED_6X_FILES = ("bmad-method-llms-full.txt", "bmad-skill-customization-mechanics.md")
 RETIRED_6X_DIR = ".claude/docs/"
 INSTRUCTION_FILES = ("AGENTS.md", "CLAUDE.md", INVARIANTS_CARD)
@@ -1818,7 +1815,7 @@ def test_retired_file_guard_names_each_break(
 
 
 # ---------------------------------------------------------------- Story 43.4: each harness's window, skills and hooks
-# Story 43.4 (SCRIBE-CAP-27 as amended 2026-11-30 under rulings D42 and D46; rulings D6, D8, D9, D39): four
+# Story 43.4 (SCRIBE-CAP-27; rulings D6, D8, D9, D39, D42 and D46): four
 # pure guards over a file map, each with fixture trees and one live assertion. The vendor numbers below were read on
 # 2026-11-29 from each vendor's live documentation, cited per row.
 
@@ -2437,7 +2434,7 @@ def test_no_tracked_file_shadows_agents_md() -> None:
 
 
 # ---------------------------------------------------------------- Story 44.5: the root states the ticket-tree chain
-# Story 44.5 (SCRIBE-CAP-27 as amended 2026-12-06 and 2026-12-07; operator rulings 2026-12-06 (b) and (n), 2026-12-07
+# Story 44.5 (SCRIBE-CAP-27; operator rulings 2026-12-06 (b) and (n), 2026-12-07
 # (aj), (ak), (ao), (as), (bd) and (be)): the root, `CLAUDE.md` and the invariants card state the ticket-tree chain.
 # Guideline 6 ends `in-review → built → done`; the card's item 8 names `bmad-agent-po`; and no live line of the
 # three (the root's SKF block aside: its `root:` lines move only through `skf-export-skill`) names a skill by a

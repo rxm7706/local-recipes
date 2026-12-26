@@ -1,13 +1,13 @@
 """Scribe names no planning-store path of its own (scribe Story 44.1, SCRIBE-CAP-2).
 
-After the move to BMAD v7 the planning store's place is answered by ``pyforge.core.planning_store`` alone (marshal
+The planning store's place is answered by ``pyforge.core.planning_store`` alone (marshal
 Story 139.1), and its guard, ``tests/scripts/test_planning_store_has_one_resolver.py``, reads only Python sources
 outside ``tests/``. This check holds the rest of scribe's package: it fails, naming the file and the line, when any
 file under the package's ``src/`` or ``tests/`` (a source, a test, a fixture file of any kind) holds the program's
 folder name, the initiative prefix or the ticket-tree script's relative path, outside ``PINS``; the package's
 ``README.md`` and its ``ops/`` folder are read too, and a name a Python source splits across strings (``"a" + "b"``,
 or two literals side by side) is found by the line that starts it. A pin is a file that may hold a name, with its
-reason; a pin whose file no longer holds one is stale and fails too, so the pins only shrink. The one pin is this
+reason; a pin whose file holds none is stale and fails too, so the pins only shrink. The one pin is this
 module, which spells each name in two pieces to search for it: a scribe test builds its ticket tree with the testing
 kit's builder, which takes its paths from the resolver. It reads only scribe's own package.
 """

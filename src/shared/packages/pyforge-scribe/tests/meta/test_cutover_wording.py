@@ -1,10 +1,9 @@
-"""Story 32.1 / SCRIBE-CAP-27 (amended 2026-11-10) -- the block states the writer lock and the seed.
+"""Story 32.1 / SCRIBE-CAP-27 -- the block states the writer lock and the seed.
 
 Ruling 1 of 2026-11-10 (docs/dreams/pyforge-unifying-strategy.md, Realization log) says A writes every
 Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips, B reads A at a pinned
-SHA, the seed is Dream plus memlog and a Frame is a pointer. AGENTS.md's bmad:context block stated the reverse until scribe
-Story 32.1 refreshed it. This guard reads the block and names each required clause that is missing
-and each superseded clause that came back, so the wording cannot drift back unseen.
+SHA, the seed is Dream plus memlog and a Frame is a pointer. This guard reads AGENTS.md's bmad:context block and names
+each required clause that is missing and each ruled-out clause the block holds.
 """
 
 from __future__ import annotations
@@ -36,7 +35,7 @@ REQUIRED_CLAUSES: dict[str, tuple[str, ...]] = {
     "the mode table is the capability ledger": ("the mode table, `docs/foundry/capability-ledger.yaml`",),
 }
 
-#: Clause name -> the pattern of a superseded sentence the block must no longer carry.
+#: Clause name -> the pattern of a sentence the ruling rules out: the block must not carry it.
 SUPERSEDED_CLAUSES: dict[str, re.Pattern[str]] = {
     "the seed as Frame + Spec": re.compile(r"Frame \+ Spec"),
     "the writer lock given to B": re.compile(r"\bare B[’']s\b"),
@@ -74,7 +73,7 @@ def _cutover_wording_breaks(agents_text: str) -> list[str]:
         if not all(phrase in block for phrase in phrases)
     ]
     breaks += [
-        f"the block carries the superseded clause: {name}"
+        f"the block carries the ruled-out clause: {name}"
         for name, pattern in SUPERSEDED_CLAUSES.items()
         if pattern.search(block)
     ]
@@ -104,7 +103,7 @@ _REMOVALS = [
     for phrase in phrases
 ]
 
-#: One mutation per superseded clause: the sentence the 2026-11-10 refresh replaced comes back into the block.
+#: One mutation per ruled-out clause: its sentence is planted in the block.
 _PLANTS = [
     pytest.param(
         lambda text, s=sentence: text.replace(BLOCK_END, f"- {s}\n{BLOCK_END}"),
@@ -136,7 +135,7 @@ def test_cutover_wording_guard_names_each_broken_clause(mutate, clause: str) -> 
 
 
 def test_cutover_wording_guard_reads_only_between_the_markers() -> None:
-    """A superseded sentence quoted outside the block (as the notes file does) is not the block's text."""
+    """A ruled-out sentence quoted outside the block (as the notes file does) is not the block's text."""
     live = _agents_md()
     quoted = live + "\nThe 2026-11-01 block said B's engines were rebuilt from Frame + Spec.\n"
     assert _cutover_wording_breaks(quoted) == []

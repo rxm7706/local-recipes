@@ -22,7 +22,7 @@ Entries are parsed and classified by ``scripts/fleet_scan.py`` (``_parse_memlog_
 chain currency keeps the edge it was written for (ruling (al)). This module defines none, and normalises a tag the way
 that function does (the kind is the text before `` by ``). An uncommitted change of the lines counts as a change. In a
 shallow clone (CI checks out two commits) C collapses to the base tip or the head, so the same rule judges exactly the
-entries the change under test added without a change of the lines; the shrink rule (a known row that is no longer
+entries the change under test added without a change of the lines; the shrink rule (a known row that is not
 behind fails) runs only with full history, which is the local merge bar.
 
 Known rows live in ``data/spec_behind_memlog_known.json``: initiative name -> rows of ``fingerprint`` (the first 16
@@ -294,7 +294,7 @@ def judge(root: Path, known: Mapping[str, list[dict[str, str]]], names: Iterable
         if full_history:
             current = {entry.fingerprint for entry in entries}
             problems += [
-                f"{name}: known row {row['fingerprint']} ({row['kind']}, owner {row['owner']}) is no longer behind; "
+                f"{name}: known row {row['fingerprint']} ({row['kind']}, owner {row['owner']}) is not behind; "
                 f"drop it from {KNOWN_FILE.name}"
                 for row in rows
                 if row["fingerprint"] not in current
@@ -610,7 +610,7 @@ def test_fixture_stale_known_row_fails_with_full_history(tmp_path: Path) -> None
     assert not is_shallow(store.repo)
     problems = judge(store.repo, known, names=(SCRIBE,))
     assert len(problems) == 1, problems
-    assert f"known row {fingerprint(line)}" in problems[0] and "no longer behind" in problems[0]
+    assert f"known row {fingerprint(line)}" in problems[0] and "is not behind" in problems[0]
     assert judge(store.repo, {}, names=(SCRIBE,)) == []
     assert judge(store.repo, {"guild": [_row(line, "correction")]}, names=(SCRIBE,)) == [
         f"guild: known rows for an initiative the test does not collect; drop them from {KNOWN_FILE.name}"

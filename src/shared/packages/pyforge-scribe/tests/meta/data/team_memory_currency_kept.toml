@@ -7,9 +7,9 @@
 #
 # [[kept]] holds = "enforcement": the record predates the tier rule and has no line yet. It holds nothing else: a record
 #   that has a line must have a right one, and a new feedback record is written with its line.
-# [[kept]] holds = "path": the record is kept as written and cites each path in `cites` that the tree no longer has.
+# [[kept]] holds = "path": the record is kept as written and cites each path in `cites` that the tree does not have.
 #
-# The list only shrinks. A row whose record has gained its line, no longer cites the path or has moved fails the test,
+# The list only shrinks. A row whose record has its line, does not cite the path or has moved fails the test,
 # and the test holds the row count to KEPT_ROW_LIMIT; remove the row and lower the bound in the same change. A record
 # that is given its line leaves the list; a row is never added for a record that could be corrected, only for one that
 # is kept as written or older than the rule.

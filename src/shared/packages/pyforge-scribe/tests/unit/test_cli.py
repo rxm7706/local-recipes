@@ -626,7 +626,7 @@ def test_capture_transcripts_confirm_yes_writes_full_sentence_at_truncation_boun
     transcript_root = tmp_path / "transcripts"
     transcript_root.mkdir()
     long_sentence = (
-        "We decided to migrate the entire ingestion pipeline from the legacy REST "
+        "We decided to migrate the entire ingestion pipeline from the hourly REST "
         "polling architecture to a fully event-driven Kafka-based system after "
         "benchmarking showed a forty percent reduction in end-to-end latency "
         "during peak load testing."
@@ -656,7 +656,7 @@ def test_capture_transcripts_forwards_cap_warnings_to_stderr(tmp_path: Path, mon
     transcript_root.mkdir()
     for name, sentence in (
         ("aaa-old.jsonl", "We decided to archive the oldest ingestion job."),
-        ("bbb-mid.jsonl", "We chose to deprecate the legacy webhook retry queue entirely."),
+        ("bbb-mid.jsonl", "We chose to deprecate the shared webhook retry queue entirely."),
         ("ccc-new.jsonl", "Settled on keeping the build script single-threaded for now."),
     ):
         _scaffold_transcript_entry(transcript_root, name, [_assistant_transcript_line(sentence)])
@@ -689,7 +689,7 @@ def test_capture_transcripts_confirm_yes_writes_every_candidate_in_batch(
         "session-a.jsonl",
         [
             _assistant_transcript_line("We decided to use SQLite for the local cache."),
-            _assistant_transcript_line("We chose to deprecate the legacy webhook retry queue entirely."),
+            _assistant_transcript_line("We chose to deprecate the shared webhook retry queue entirely."),
         ],
     )
 

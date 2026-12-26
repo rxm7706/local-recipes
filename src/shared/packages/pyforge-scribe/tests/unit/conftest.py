@@ -18,7 +18,7 @@ import pytest
 from pyforge.scribe.graph_store import FlatFileGraphStore, GraphStore
 
 _DEFAULT_PG_DSN = "postgres://postgres:scribe@127.0.0.1:5433/scribe_graph"
-# Story 41.3 / CAP-9: the driver no longer creates its own relations, so the
+# Story 41.3 / CAP-9: the driver does not create its own relations, so the
 # test database is provisioned the way production is -- from the governed
 # Liquibase changesets, which are the one source of this DDL.
 _SCRIBE_CHANGESETS = "pyforge-scribe-*.sql"

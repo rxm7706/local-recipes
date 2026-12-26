@@ -24,8 +24,8 @@ fault, the record and the cause:
 
 The kept list, ``data/team_memory_currency_kept.toml``, names each record the check lets through, with its reason: a
 record that predates the tier rule and has no line yet (``holds = "enforcement"``), and a record kept as written that
-cites a path the tree no longer has (``holds = "path"``, with the paths it ``cites``). It only shrinks: a row whose
-record no longer needs it, or whose file is gone, is a finding too, and ``KEPT_ROW_LIMIT`` is the list's own bound.
+cites a path the tree does not have (``holds = "path"``, with the paths it ``cites``). It only shrinks: a row whose
+record does not need it, or whose file is gone, is a finding too, and ``KEPT_ROW_LIMIT`` is the list's own bound.
 A wrong line (two lines, a tier that is not one of three, an enforcer that does not resolve) is never kept: a record
 that has a line must have a right one.
 
@@ -399,12 +399,12 @@ def kept_findings(memory: Path, findings: Sequence[Finding], kept: Sequence[Kept
             report.append(str(finding))
     for key, row in rows.items():
         if not (memory / row.path).is_file():
-            report.append(f"kept row {row.path} ({row.holds}): the file no longer exists; remove the row")
+            report.append(f"kept row {row.path} ({row.holds}): the file does not exist; remove the row")
         elif key not in used:
-            report.append(f"kept row {row.path} ({row.holds}): the record no longer needs it; remove the row")
+            report.append(f"kept row {row.path} ({row.holds}): the record does not need it; remove the row")
         else:
             report += [
-                f"kept row {row.path} cites `{cited}`, which the record no longer cites as missing; remove it"
+                f"kept row {row.path} cites `{cited}`, which the record does not cite as missing; remove it"
                 for cited in row.cites
                 if cited not in used[key]
             ]
@@ -1019,25 +1019,25 @@ def test_a_kept_row_never_holds_a_wrong_line(tmp_path: Path) -> None:
     findings = _findings(tmp_path, [_enforcement_row()])
     assert len(findings) == 2, findings
     assert findings[0].startswith("feedback/a-rule.md names the enforcement tier `advisory`")
-    assert findings[1] == "kept row feedback/a-rule.md (enforcement): the record no longer needs it; remove the row"
+    assert findings[1] == "kept row feedback/a-rule.md (enforcement): the record does not need it; remove the row"
 
 
 def test_a_kept_row_whose_record_gained_its_line_fails(tmp_path: Path) -> None:
     _plant_clean_tree(tmp_path)
     findings = _findings(tmp_path, [_enforcement_row()])
-    assert findings == ["kept row feedback/a-rule.md (enforcement): the record no longer needs it; remove the row"]
+    assert findings == ["kept row feedback/a-rule.md (enforcement): the record does not need it; remove the row"]
 
 
 def test_a_kept_row_for_a_record_that_needs_no_line_fails(tmp_path: Path) -> None:
     _plant_clean_tree(tmp_path)
     findings = _findings(tmp_path, [_enforcement_row("project/a-decision.md")])
-    assert findings == ["kept row project/a-decision.md (enforcement): the record no longer needs it; remove the row"]
+    assert findings == ["kept row project/a-decision.md (enforcement): the record does not need it; remove the row"]
 
 
 def test_a_kept_path_row_whose_record_cites_it_no_more_fails(tmp_path: Path) -> None:
     _plant_clean_tree(tmp_path)
     findings = _findings(tmp_path, [_path_row("docs/gone.md")])
-    assert findings == ["kept row feedback/a-rule.md (path): the record no longer needs it; remove the row"]
+    assert findings == ["kept row feedback/a-rule.md (path): the record does not need it; remove the row"]
 
 
 def test_a_kept_path_row_that_cites_one_path_too_many_fails(tmp_path: Path) -> None:
@@ -1050,7 +1050,7 @@ def test_a_kept_path_row_that_cites_one_path_too_many_fails(tmp_path: Path) -> N
 def test_a_kept_row_whose_file_is_gone_fails(tmp_path: Path) -> None:
     _plant_clean_tree(tmp_path)
     findings = _findings(tmp_path, [_enforcement_row("feedback/moved.md")])
-    assert findings == ["kept row feedback/moved.md (enforcement): the file no longer exists; remove the row"]
+    assert findings == ["kept row feedback/moved.md (enforcement): the file does not exist; remove the row"]
 
 
 @pytest.mark.parametrize(

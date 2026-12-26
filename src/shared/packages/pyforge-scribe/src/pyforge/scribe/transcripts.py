@@ -120,8 +120,7 @@ class TranscriptCandidate:
     (truncated, index-line only). Display-only does not mean in-memory
     only: Story 3.2's compile surface persists `snippet` as a transcript
     `GraphNode.title` (its display field) while `text` carries the full
-    sentence, so an earlier "never written to disk" claim here no longer
-    holds (review finding).
+    sentence.
     """
 
     source_file: Path
@@ -353,9 +352,9 @@ def _scan_one_file(jsonl_path: Path, per_file_timeout_s: float | None) -> tuple[
     this call per-file so one unreadable/mis-encoded file never aborts the
     rest of the multi-file scan. The per-line `try/except` around
     `json.loads` below is a separate, narrower guard: it only tolerates a
-    single malformed JSON line, not a file-level failure. Dedup no longer
-    happens here (Story 3.3): raw matches must be cacheable independent of
-    the curated-memory state at scan time, so the overlap check moved to
+    single malformed JSON line, not a file-level failure. Dedup does not
+    happen here (Story 3.3): raw matches must be cacheable independent of
+    the curated-memory state at scan time, so the overlap check runs in
     `scan_transcripts()`'s post-cache dedup phase.
     """
     deadline = None if per_file_timeout_s is None else time.monotonic() + per_file_timeout_s

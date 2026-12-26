@@ -208,11 +208,12 @@ def answer(
 ) -> RecallAnswer:
     """Deterministic, cited retrieval over the compiled graph (AD-6/AD-8).
 
-    Only `is_current` nodes are candidates -- a superseded fact (Story 2.3)
-    stays queryable via `store.query_by_citation()`/`iter_nodes()`, but
-    never surfaces here as if it were still current. Lexical candidates are
-    ranked by query/node token-overlap (desc), then ``valid_from`` (desc,
-    newest first), then node id (asc) on a full tie.
+    Only `is_current` nodes are candidates -- a fact another record
+    supersedes (Story 2.3) stays queryable via
+    `store.query_by_citation()`/`iter_nodes()`, but never surfaces here as
+    current. Lexical candidates are ranked by query/node token-overlap
+    (desc), then ``valid_from`` (desc, newest first), then node id (asc) on
+    a full tie.
     Semantic candidates come from `store.query_similar` (Story 28.2) — the
     caller does not select a driver. Then citation resolvability filters
     the ranked list -- an unresolvable top match is skipped, never returned.

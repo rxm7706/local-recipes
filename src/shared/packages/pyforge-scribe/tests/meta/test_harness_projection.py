@@ -447,7 +447,7 @@ def test_one_constant_re_points_every_copy(tmp_path: Path) -> None:
         text = (root / rel).read_text(encoding="utf-8")
         assert f"{_OTHER_HOME}/MEMORY.md" in text, rel
         assert f"{live}/" not in text, rel
-    # The live script, run on the same tree, no longer finds the copies where it looks for them.
+    # The live script, run on the same tree, does not find the copies where it looks for them.
     assert _run_generator(root).returncode != 0
 
 

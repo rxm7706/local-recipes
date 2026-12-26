@@ -144,8 +144,8 @@ class GraphNode(BaseModel):
     when this node was/is in effect; `valid_until is None` means the node is
     currently active. Supersession NEVER deletes a node -- it sets
     `valid_until` + `superseded_by` on the prior node via
-    `GraphStore.invalidate_edge()`, so a superseded fact stays queryable and
-    traceable (`query_by_citation()`), just no longer current.
+    `GraphStore.invalidate_edge()`, so a fact another record supersedes stays
+    queryable and traceable (`query_by_citation()`), though it is not current.
 
     `citation` is always verified resolvable before `recall.py` surfaces a
     node: a repo-relative file path or `"commit:<sha>"` for a git-history

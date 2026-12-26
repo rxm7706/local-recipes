@@ -209,7 +209,7 @@ def test_classify_stale_missing_referenced_path(source_root: Path, memory_root: 
         "feedback_stale_path.md",
         "---\n"
         "name: stale-path\n"
-        "description: References a module that no longer exists.\n"
+        "description: References a module that does not exist.\n"
         "type: feedback\n"
         "---\n"
         "See `src/pyforge/scribe/nonexistent_module.py` for details.\n",

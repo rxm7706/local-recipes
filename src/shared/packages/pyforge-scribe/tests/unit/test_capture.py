@@ -185,7 +185,7 @@ def test_different_types_land_in_matching_subdirectory_and_section(memory_root: 
     assert reference_result.memory_index_line in (hubs / "reference.md").read_text(encoding="utf-8")
 
 
-# ---- Story 37.3 (CAP-1 as amended 2026-11-28): capture files each line under a hub
+# ---- Story 37.3 (CAP-1): capture files each line under a hub
 
 
 def test_capture_never_touches_memory_md(memory_root: Path) -> None:

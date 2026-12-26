@@ -1069,8 +1069,8 @@ def _apply_supersession(
     store: GraphStore,
     warnings: list[str],
 ) -> int:
-    """For every memory record whose frontmatter names a prior record as
-    superseded (`supersedes: "<type>/<slug>"`), invalidate the prior node's
+    """For every memory record whose frontmatter names a prior record it
+    supersedes (`supersedes: "<type>/<slug>"`), invalidate the prior node's
     validity in the graph (AD-4: mark ended, never delete). A dangling
     reference (the named prior record does not exist / was never a node in
     this compile) is logged and skipped -- an unattended nightly compile
