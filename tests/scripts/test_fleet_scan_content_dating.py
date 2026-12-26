@@ -1,25 +1,20 @@
-"""The fold's own work is bookkeeping to ``scripts/fleet_scan.py``'s currency dates (doctor Story 83.10, fix pass).
+"""A sweep of the tree is bookkeeping to ``scripts/fleet_scan.py``'s currency dates (doctor Story 83.10).
 
-The fold of the station Specs into their initiatives (steward Story 164.4) moves and rewrites files in one commit
-dated the day it ran. Read as a touch, that commit made every station's Spec and every research file it re-committed
-look newer than the PRD and the brief they feed, and the chain-currency sweep went red fleet-wide with findings no
-honest act could clear. The scan reads what the fold wrote as bookkeeping, by its shape and never by its date:
+A commit that moves files or rewrites the ids and the paths they cite is dated the day it ran. Read as a touch, it
+would make every file it re-commits look newer than the documents that file feeds, with findings no honest act could
+clear. The scan reads such work as bookkeeping, by its shape and never by its date:
 
-* the fold's own memlog lines (``(note) why, from spec-x: ...`` and ``(event) folded spec-x/ into initiative-x.md``),
-  and any memlog line the fold carried in from the Spec's memlog, are not contract entries;
-* a Spec folded into its initiative ticket is dated by its archived ``SPEC.md`` (moved byte for byte, so its
-  frontmatter ``updated:`` survives the move), not by the ticket, which the fold and every later repair rewrite;
+* a station's Spec is dated by the last contract entry of the initiative's memlog, never by the ticket, whose
+  frontmatter and notes move for other reasons; an entry only a root commit wrote has no date;
 * a file with no date of its own is dated by the last commit that changed its content, across a move, and a commit
   that only moved it or only rewrote its capability ids and the paths it cites is not one;
-* the code stage is such a file (a station's ``pyproject.toml``), so the wave's citation rewrite (steward Story
-  165.13, which drops the Spec's name that stood before a cited id and writes the plain prefixed id) is not code
-  motion, and a retro written for the code before it is not made stale by it.
-
+* the code stage is such a file (a station's ``pyproject.toml``), so a citation rewrite, which drops the Spec's name
+  that stood before a cited id and writes the plain prefixed id, is not code motion, and a retro written for the code
+  before it is not made stale by it;
 * a commit that moves, reorders or renumbers a line is an edit (doctor Story 83.16): the check reads each hunk's
   removed and added lines one for one, in the order the diff has them, with the number of each cited id and the Spec
   a retained qualifier names compared beside the masked text.
 
-Each test below was red on ``scripts/fleet_scan.py`` as it stood before the fix; the plan's Result names the logs.
 Loaded the way ``test_fleet_scan_ticket_tree.py`` loads the script (this directory runs in ``pyforge-ci``).
 """
 
@@ -43,11 +38,6 @@ _SCAN = _REPO_ROOT / "scripts" / "fleet_scan.py"
 _NAMES = itertools.count()
 
 pytestmark = pytest.mark.skipif(not _SCAN.is_file(), reason="scripts/fleet_scan.py required")
-
-_INITIATIVE = "initiative-pyforge-atlas"
-_WHY = "(note) why, from spec-pyforge-atlas: a pain already paid daily"
-_FOLDED = "(event) folded spec-pyforge-atlas/ into initiative-pyforge-atlas.md; CAP-1 is R79, CAP-2 is R80"
-
 
 def _load(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
     name = f"_fleet_scan_fold_dating_{next(_NAMES)}"
@@ -95,7 +85,6 @@ def _rows(monkeypatch: pytest.MonkeyPatch, root: Path, *, dream_status: str = "r
     fs = _load(monkeypatch)
     monkeypatch.setattr(fs, "REPO_ROOT", root)
     monkeypatch.setattr(fs, "DREAMS_DIR", root / "docs" / "dreams")
-    monkeypatch.setattr(fs, "ARCHIVE_DREAMS_DIR", root / "archive" / "docs" / "dreams")
     return {row["slug"]: row for row in fs.scan_fleet({}, None)["rows"]}
 
 
@@ -103,156 +92,106 @@ def _feeds(row: dict, up: str, down: str) -> list[dict]:
     return [f for f in row["staleBy"] if f["kind"] == "feeds" and (f["stage"], f["than"]) == (up, down)]
 
 
-def _initiative_dir(root: Path) -> Path:
-    return planning_store.initiative_dir(root, "atlas")
-
-
-# ---- the fold's own memlog lines --------------------------------------------------------------------------------
+# ---- a memlog's bookkeeping lines -------------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
-    ("tag", "text"),
+    ("tag", "text", "bookkeeping"),
     [
-        ("note", "why, from spec-pyforge-atlas: A pain, already paid daily."),
-        ("note", "success signal, from spec-pyforge-warden: On any Python repository one `warden scan` returns a verdict."),
-        ("note", "frontmatter surface, from spec-pyforge-charter: surface: ⏎   - docs/dreams/pyforge-charter.md"),
-        ("note", "text before the first section, from spec-pyforge-charter: > **Canonical contract.**"),
-        ("event", "folded spec-pyforge-atlas/ into initiative-pyforge-atlas.md; CAP-1 is R79, CAP-2 is R80"),
-        ("event", "folded spec-coverage-gate-independence/ into initiative-pyforge-guild.md"),
+        ("event", "Surface reconcile 2026-11-29 (a reconcile): paths", True),
+        ("event", "Story 12.3 landed (PR 7)", True),
+        ("event by claude", "Surface reconcile 2026-11-29: paths", True),
+        ("decision", "Surface reconcile 2026-11-29: paths", False),
+        ("event", "Self-validate: PASS - chain-verify only, no new contract content", False),
+        ("note", "why, from the review: the Spec reads two ways", False),
     ],
 )
-def test_a_line_the_fold_wrote_is_bookkeeping(monkeypatch: pytest.MonkeyPatch, tag: str, text: str) -> None:
-    fs = _load(monkeypatch)
-    assert fs._memlog_entry_is_bookkeeping(tag, text)
-
-
-@pytest.mark.parametrize(
-    ("tag", "text"),
-    [
-        # A contract entry a person wrote that only resembles the fold's lines is still a contract entry.
-        ("decision", "folded spec-pyforge-atlas/ into initiative-pyforge-atlas.md"),
-        ("note", "why, from the review: the Spec reads two ways"),
-        ("note", "Cross-station reconcile from pyforge-marshal Story 32.2 (spec-fleet-consistency-standard CAP-5): x"),
-        ("event", "folded the cupboard into the drawer"),
-        ("event", "Self-validate: PASS - chain-verify only, no new contract content"),
-        ("direction", "why, from spec-pyforge-atlas: a direction is never the fold's line"),
-    ],
-)
-def test_a_line_only_shaped_like_the_folds_is_a_contract_entry(
-    monkeypatch: pytest.MonkeyPatch, tag: str, text: str
+def test_only_a_reconcile_or_a_landing_event_is_bookkeeping(
+    monkeypatch: pytest.MonkeyPatch, tag: str, text: str, bookkeeping: bool
 ) -> None:
     fs = _load(monkeypatch)
-    assert not fs._memlog_entry_is_bookkeeping(tag, text)
+    assert fs._memlog_entry_is_bookkeeping(tag, text) is bookkeeping
 
 
-# ---- a Spec folded into its initiative's ticket -------------------------------------------------------------------
+# ---- a station's Spec -------------------------------------------------------------------------------------------
 
 
-def _folded_station(
-    root: Path, monkeypatch: pytest.MonkeyPatch, *, archived_updated: str, after_the_fold: str | None = None
+_RECONCILE = "- (event) Surface reconcile 2026-11-29 (a reconcile): paths\n"
+
+
+def _memlog(updated: str, entries: str) -> str:
+    return f"---\ntopic: atlas\nupdated: {updated}T10:00\n---\n\n{entries}"
+
+
+def _spec_station(
+    root: Path, monkeypatch: pytest.MonkeyPatch, *, entry_on: str | None = None, reconciled: bool = True
 ) -> dict:
-    """Atlas as the fold leaves it, committed in the two steps the fold's history has, and its scanned row.
+    """Atlas with a PRD dated 2026-11-29, whose memlog and ticket a root commit wrote, and its scanned row.
 
-    Before: a Spec folder (``SPEC.md`` rendered ``archived_updated``, a memlog with one contract entry), the
-    initiative's own memlog (the PRD's, one line) and a PRD dated 2026-11-29 in its folder's name. The fold, on
-    2026-12-12: ``SPEC.md`` moves byte for byte into ``archive-v6/specs/``, the Spec's memlog entries are appended to
-    the initiative's memlog with the fold's own lines after them (and its frontmatter ``updated:`` moves to the
-    fold's minute, as the real memlogs' did), and the ticket gains the capability lines. ``after_the_fold`` is a
-    contract entry a person appends to the memlog on the given day, after the fold.
+    The ticket's notes are edited on 2026-12-12, with no change of the contract. ``entry_on`` is the day a contract
+    entry is appended to the memlog; ``reconciled`` ends the memlog with a reconcile line.
     """
-    spec_dir = "spec-pyforge-atlas"
+    tail = _RECONCILE if reconciled else ""
+    entries = f"- (decision) a contract entry\n{tail}"
     kit.build_store(
         root,
         [
             kit.Initiative(
                 "atlas",
                 epics=[kit.Epic(1, "First", frontmatter={"created": "2026-11-01", "updated": "2026-11-01"})],
-                body="",
-                memlog=(
-                    "---\ntopic: atlas PRD\nupdated: 2026-07-16T03:04\n---\n\n- (decision) the PRD's own line\n"
-                ),
-                files={
-                    "prd-pyforge-atlas-2026-11-29/prd-pyforge-atlas-2026-11-29.md": "# prd\n",
-                    f"{spec_dir}/SPEC.md": f"---\nupdated: \"{archived_updated}\"\n---\n\n# the Spec\n",
-                    f"{spec_dir}/.memlog.md": (
-                        "---\ntopic: atlas Spec\nupdated: 2026-11-29\n---\n\n- (decision) a contract entry\n"
-                        "- (event) Surface reconcile 2026-11-29 (a reconcile): paths\n"
-                    ),
-                },
+                body="## Requirements\n\n- ATLAS-CAP-1: the scan reads the store\n",
+                memlog=_memlog("2026-11-20", entries),
+                files={"prd-pyforge-atlas-2026-11-29/prd-pyforge-atlas-2026-11-29.md": "# prd\n"},
             )
         ],
     )
     _git(root, "init", "-q")
-    _commit(root, "2026-11-01T10:00:00", "the store before the fold")
-    home = _initiative_dir(root)
-    (home / "archive-v6" / "specs" / spec_dir).mkdir(parents=True)
-    _git(
-        root,
-        "mv",
-        str((home / spec_dir / "SPEC.md").relative_to(root)),
-        str((home / "archive-v6" / "specs" / spec_dir / "SPEC.md").relative_to(root)),
-    )
-    memlog = home / ".memlog.md"
-    memlog.write_text(
-        "---\ntopic: atlas PRD\nupdated: 2026-12-12T09:14\n---\n\n- (decision) the PRD's own line\n"
-        "- (decision) a contract entry\n"
-        "- (event) Surface reconcile 2026-11-29 (a reconcile): paths\n"
-        f"- {_WHY}\n- {_FOLDED}\n",
-        encoding="utf-8",
-    )
-    (home / spec_dir / ".memlog.md").unlink()
-    ticket = home / f"{_INITIATIVE}.md"
-    ticket.write_text(ticket.read_text(encoding="utf-8") + "\n- ATLAS-CAP-1 (CAP-1): the Spec folded in\n", encoding="utf-8")
-    _commit(root, "2026-12-12T16:54:00", "fold the Spec into its initiative")
-    if after_the_fold:
-        # An append to a memlog moves its frontmatter `updated:` too, as every real append does.
-        text = memlog.read_text(encoding="utf-8").replace("updated: 2026-12-12T09:14", f"updated: {after_the_fold}T10:00")
-        memlog.write_text(text + "- (decision) a contract entry after the fold\n", encoding="utf-8")
-        _commit(root, f"{after_the_fold}T10:00:00", "a contract entry after the fold")
+    _commit(root, "2026-12-20T01:00:00", "the whole tree, one snapshot")
+    home = planning_store.initiative_dir(root, "atlas")
+    ticket = home / f"{home.name}.md"
+    ticket.write_text(ticket.read_text(encoding="utf-8") + "\n## Notes\n\n- a note\n", encoding="utf-8")
+    _commit(root, "2026-12-22T10:00:00", "a note in the ticket")
+    if entry_on:
+        text = _memlog(entry_on, f"- (decision) a contract entry\n- (decision) a later contract entry\n{tail}")
+        (home / ".memlog.md").write_text(text, encoding="utf-8")
+        _commit(root, f"{entry_on}T10:00:00", "a contract entry")
     return _rows(monkeypatch, root)["pyforge-atlas"]
 
 
-def test_the_fold_does_not_make_a_folded_spec_newer_than_the_prd_it_feeds(
+def test_a_note_in_the_ticket_does_not_make_the_spec_newer_than_the_prd_it_feeds(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    row = _folded_station(tmp_path, monkeypatch, archived_updated="2026-11-29")
-    assert _feeds(row, "spec", "prd") == []
+    assert _feeds(_spec_station(tmp_path, monkeypatch), "spec", "prd") == []
 
 
-def test_a_folded_spec_rendered_after_the_prd_is_still_its_finding(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize("reconciled", [True, False])
+def test_a_contract_entry_of_the_memlog_dates_the_spec(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, reconciled: bool
 ) -> None:
-    row = _folded_station(tmp_path, monkeypatch, archived_updated="2026-12-05")
-    assert [f["at"] for f in _feeds(row, "spec", "prd")] == ["2026-12-05"]
-
-
-def test_a_contract_entry_appended_after_the_fold_is_still_its_finding(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    row = _folded_station(tmp_path, monkeypatch, archived_updated="2026-11-29", after_the_fold="2026-12-14")
-    assert [f["at"][:10] for f in _feeds(row, "spec", "prd")] == ["2026-12-14"]
+    row = _spec_station(tmp_path, monkeypatch, entry_on="2026-12-24", reconciled=reconciled)
+    assert [f["at"][:10] for f in _feeds(row, "spec", "prd")] == ["2026-12-24"]
 
 
 # ---- a file with no date of its own ---------------------------------------------------------------------------
 
 
 _RESEARCH = "research/market-and-requirements-analysis.md"
-_V6_RESEARCH = "_bmad-output/projects/pyforge-atlas/planning-artifacts/" + _RESEARCH
+_FIRST_HOME = "docs/notes/market-and-requirements-analysis.md"
 _TEXT = "---\ntitle: market\nslug: atlas-pitch\ncreated: 2026-08-01\n---\n\n# Market\n\n#### FR-1: Round-trip (CAP-1)\n\nA requirement.\n"
 
 
 def _research_station(
-    root: Path, monkeypatch: pytest.MonkeyPatch, *, edit_after_fold: str | None = None
+    root: Path, monkeypatch: pytest.MonkeyPatch, *, edit_after: str | None = None
 ) -> dict:
-    """Atlas whose one undated research file went through the conversion's move and the fold's id rewrite.
+    """Atlas whose one undated research file went through a move and an id rewrite.
 
-    The file is written on 2026-08-08 at its v6 place; the conversion moves it (on 2026-12-12, no byte changed); the
-    fold rewrites ``CAP-1`` to ``ATLAS-CAP-1`` in it (the same day, later). The brief it feeds is dated 2026-12-07.
-    ``edit_after_fold`` is the day of a real sentence a person adds after both.
+    The file is written on 2026-08-08 at its first place; a commit moves it (on 2026-12-12, no byte changed), and
+    another rewrites ``CAP-1`` to ``ATLAS-CAP-1`` in it (the same day, later). The brief it feeds is dated 2026-12-07.
+    ``edit_after`` is the day of a real sentence a person adds after both.
     """
-    v6 = root / _V6_RESEARCH
-    v6.parent.mkdir(parents=True)
-    v6.write_text(_TEXT, encoding="utf-8")
+    first = root / _FIRST_HOME
+    first.parent.mkdir(parents=True)
+    first.write_text(_TEXT, encoding="utf-8")
     _init(root)
     _commit(root, "2026-08-08T10:00:00", "the research file, written")
     kit.build_store(
@@ -268,19 +207,19 @@ def _research_station(
             )
         ],
     )
-    moved = _initiative_dir(root) / _RESEARCH
+    moved = planning_store.initiative_dir(root, "atlas") / _RESEARCH
     moved.parent.mkdir(parents=True, exist_ok=True)
-    _git(root, "mv", _V6_RESEARCH, str(moved.relative_to(root)))
-    _commit(root, "2026-12-12T12:46:00", "the conversion moves the file")
+    _git(root, "mv", _FIRST_HOME, str(moved.relative_to(root)))
+    _commit(root, "2026-12-12T12:46:00", "the file moves")
     moved.write_text(_TEXT.replace("(CAP-1)", "(ATLAS-CAP-1)"), encoding="utf-8")
-    _commit(root, "2026-12-12T16:54:00", "the fold rewrites its ids")
-    if edit_after_fold:
+    _commit(root, "2026-12-12T16:54:00", "its ids are rewritten")
+    if edit_after:
         moved.write_text(moved.read_text(encoding="utf-8") + "A new finding, added by hand.\n", encoding="utf-8")
-        _commit(root, f"{edit_after_fold}T10:00:00", "a real edit")
+        _commit(root, f"{edit_after}T10:00:00", "a real edit")
     return _rows(monkeypatch, root)["pyforge-atlas"]
 
 
-def test_a_file_the_conversion_moved_and_the_fold_rewrote_keeps_the_date_of_its_last_real_edit(
+def test_a_file_moved_and_its_ids_rewritten_keeps_the_date_of_its_last_real_edit(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     row = _research_station(tmp_path, monkeypatch)
@@ -288,8 +227,8 @@ def test_a_file_the_conversion_moved_and_the_fold_rewrote_keeps_the_date_of_its_
     assert _feeds(row, "research", "brief") == []
 
 
-def test_a_real_edit_after_the_fold_is_still_the_files_date(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    row = _research_station(tmp_path, monkeypatch, edit_after_fold="2026-12-10")
+def test_a_real_edit_after_both_is_the_files_date(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    row = _research_station(tmp_path, monkeypatch, edit_after="2026-12-10")
     assert row["updatedAt"]["research"] == "2026-12-10"
     assert [f["at"] for f in _feeds(row, "research", "brief")] == ["2026-12-10"]
 
@@ -300,11 +239,11 @@ def test_a_real_edit_after_the_fold_is_still_the_files_date(tmp_path: Path, monk
         (["#### FR-1: Round-trip (CAP-1)"], ["#### FR-1: Round-trip (HERALD-CAP-1)"], True),
         (["- R1 (FR-1): the scan reads the store"], ["- ATLAS-REQ-1 (FR-1): the scan reads the store"], True),
         (
-            ["See spec-pyforge-atlas/SPEC.md for the contract."],
+            ["See docs/dreams/pyforge-atlas.md for the contract."],
             ["See _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md for the contract."],
             True,
         ),
-        # Steward 165.13's rewrite drops the Spec's name from the id it cites, in the forms the comments held.
+        # A rewrite drops the Spec's name from the id it cites.
         (
             ["# Story 66.1 (spec-pyforge-steward CAP-153, 2026-09-20): the lint gate"],
             ["# Story 66.1 (STEWRD-CAP-153, 2026-09-20): the lint gate"],
@@ -324,7 +263,7 @@ def test_a_real_edit_after_the_fold_is_still_the_files_date(tmp_path: Path, monk
         (["one line (CAP-1)"], ["one line (ATLAS-CAP-1)", "and a new line"], False),
         ([], ["a line added"], False),
         (["a line taken out"], [], False),
-        # The fold's rewrite keeps a retained qualifier and every number (doctor Story 83.16).
+        # A rewrite keeps a retained qualifier and every number (doctor Story 83.16).
         (["# the lint gate (spec-pyforge-steward CAP-153) runs"], ["# the lint gate (spec-pyforge-steward STEWRD-CAP-153) runs"], True),
         (["# the lint gate (spec-pyforge-steward:CAP-153) runs"], ["# the lint gate (spec-pyforge-steward CAP-153) runs"], True),
         (["# (fnd:CAP-12): stays"], ["# (fnd:CUTOVR-CAP-12): stays"], True),
@@ -346,7 +285,7 @@ def test_a_change_of_ids_and_cited_paths_alone_is_not_an_edit(
         (["version = '1'", "requires-python = '3'"], ["requires-python = '3'", "version = '1'"]),
         # Two cited lines swapped, each id rewritten: the masked text hides which line is which.
         (["- CAP-1 x", "- CAP-2 y"], ["- ATLAS-CAP-2 y", "- ATLAS-CAP-1 x"]),
-        # A number changed under the prefix the fold writes.
+        # A number changed under the prefix a rewrite writes.
         (["# CAP-12 x"], ["# ATLAS-CAP-13 x"]),
         (["# CAP-12 x"], ["# CAP-13 x"]),
         (["# R7 x"], ["# ATLAS-REQ-8 x"]),
@@ -440,7 +379,7 @@ def _code_station(
     reshape_after_rewrite: tuple[str, Callable[[str], str]] | None = None,
 ) -> dict:
     """Atlas whose station package was last edited on 2026-11-11, its retro written the day after, and whose
-    ``pyproject.toml`` the wave's citation rewrite (steward Story 165.13) then re-committed on 2026-12-17.
+    ``pyproject.toml`` a citation rewrite then re-committed on 2026-12-17.
 
     ``edit_after_rewrite`` is the day of a real edit (a dependency bump) a person makes after the rewrite;
     ``reshape_after_rewrite`` is the day and the function of one that moves lines of the file and changes no word.

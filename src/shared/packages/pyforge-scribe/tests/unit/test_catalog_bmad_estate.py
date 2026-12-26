@@ -50,7 +50,7 @@ _LOCKED: dict[str, tuple[str, str]] = {
     "bmad-review": (_BMAD_METHOD, "v7.2.1"),
     "bmod-core-tools": (_BMAD_METHOD, "v7.2.1"),
     "bmad-agent-dev": (_BMAD_METHOD, "v7.2.1"),
-    "bmad-walkthrough": (_BMAD_METHOD, "v7.2.1"),
+    "bmad-eval": (_BMAD_METHOD, "v7.2.1"),
     "bmod-method": (_BMAD_METHOD, "v7.2.1"),
     "bmad-creative-agent-director": (_BMAD_METHOD, "v7.2.1"),
     "bmad-tea": (_TEA_REPO, "v4.10.3"),
@@ -98,13 +98,13 @@ _RECORDS: dict[str, str] = {
     "bmod-method": (
         '[bmod]\ncode = "method"\nversion = "7.2.1"\n'
         'update_source = "github:bmad-code-org/BMAD-METHOD/skills/method"\n'
-        'skills = ["bmad-agent-dev", "bmad-walkthrough"]\n'
+        'skills = ["bmad-agent-dev", "bmad-eval"]\n'
     ),
     "bmad-agent-dev": (
         '[skill]\nbmod = "bmod-method"\nsource = "github:bmad-code-org/BMAD-METHOD/skills/method"\n\n'
         '[skill.help]\npersona = "Amelia, Developer"\nphase = "implement"\n'
     ),
-    "bmad-walkthrough": (
+    "bmad-eval": (
         '[skill]\nbmod = "bmod-method"\nsource = "github:bmad-code-org/BMAD-METHOD/skills/method"\n\n'
         '[skill.help]\nphase = "implement"\nafter = ["bmad-agent-po", "bmad-agent-architect"]\n'
     ),
@@ -226,7 +226,7 @@ _MODULE_SKILLS = (
     "bmad",
     "bmad-review",
     "bmad-agent-dev",
-    "bmad-walkthrough",
+    "bmad-eval",
     "bmad-creative-agent-director",
     "bmad-tea",
 )
@@ -274,7 +274,7 @@ def estate_root(tmp_path: Path) -> Path:
     _skill(root, "bmad", "The BMad Agent.")
     _skill(root, "bmad-review", "Runs review lenses.")
     _skill(root, "bmad-agent-dev", "Amelia, the developer.")
-    _skill(root, "bmad-walkthrough", '"Turns work into reviewed code."')
+    _skill(root, "bmad-eval", '"Turns work into reviewed code."')
     _skill(root, "bmad-creative-agent-director", "Clio, the Creative Director.")
     _skill(root, "bmad-tea", "Murat, the test architect.")
     _skill(root, "bmad-loop-setup", "Set up a bmad-loop run.")
@@ -334,10 +334,10 @@ def test_a_record_with_no_skills_key_is_a_module_whose_one_skill_is_its_own_fold
     assert creative.refs == ("v7.2.1",)
     director = _by_name(estate)["bmad-creative-agent-director"]
     assert (director.owner, director.membership) == ("creative", catalog.MEMBERSHIP_RECORD_FOLDER)
-    assert _by_name(estate)["bmad-walkthrough"].membership == catalog.MEMBERSHIP_LISTED
+    assert _by_name(estate)["bmad-eval"].membership == catalog.MEMBERSHIP_LISTED
     text = catalog.render(estate, today=date(2026, 12, 12))
     assert "| `bmad-creative-agent-director` | the record's own folder |" in text
-    assert "| `bmad-walkthrough` | the `skills` list |" in text
+    assert "| `bmad-eval` | the `skills` list |" in text
 
 
 def test_a_module_record_folder_is_read_as_a_record_and_never_listed_as_a_skill(estate_root: Path) -> None:
@@ -352,20 +352,20 @@ def test_a_module_record_folder_is_read_as_a_record_and_never_listed_as_a_skill(
 
 def test_each_module_skill_carries_its_module_its_lock_entry_and_its_phase(estate_root: Path) -> None:
     estate = catalog.derive(estate_root)
-    build = _by_name(estate)["bmad-walkthrough"]
+    build = _by_name(estate)["bmad-eval"]
     assert (build.kind, build.owner) == (catalog.KIND_MODULE, "method")
-    assert (build.source, build.ref, build.content_hash) == (_BMAD_METHOD, "v7.2.1", _hash("bmad-walkthrough"))
+    assert (build.source, build.ref, build.content_hash) == (_BMAD_METHOD, "v7.2.1", _hash("bmad-eval"))
     assert build.description == "Turns work into reviewed code."
-    assert build.path == f"{catalog.SKILLS_RELPATH.as_posix()}/bmad-walkthrough/SKILL.md"
+    assert build.path == f"{catalog.SKILLS_RELPATH.as_posix()}/bmad-eval/SKILL.md"
     phases = {row.skill: row for row in estate.phase_rows}
-    assert (phases["bmad-walkthrough"].module, phases["bmad-walkthrough"].phase) == ("method", "implement")
-    assert phases["bmad-walkthrough"].after == ("bmad-agent-po", "bmad-agent-architect")
+    assert (phases["bmad-eval"].module, phases["bmad-eval"].phase) == ("method", "implement")
+    assert phases["bmad-eval"].after == ("bmad-agent-po", "bmad-agent-architect")
     assert phases["bmad-creative-agent-director"].module == "creative"
     assert phases["bmad-tea"].phase == ""
     assert set(phases) == set(_MODULE_SKILLS)
     text = catalog.render(estate, today=date(2026, 12, 12))
-    assert "| `bmad-walkthrough` | `method` | implement | `bmad-agent-po`, `bmad-agent-architect` |" in text
-    assert f"| `bmad-walkthrough` | the `skills` list | `v7.2.1` | `{_hash('bmad-walkthrough')[:12]}` |" in text
+    assert "| `bmad-eval` | `method` | implement | `bmad-agent-po`, `bmad-agent-architect` |" in text
+    assert f"| `bmad-eval` | the `skills` list | `v7.2.1` | `{_hash('bmad-eval')[:12]}` |" in text
 
 
 def test_a_locked_skill_with_no_module_record_is_a_plain_tracked_skill_under_its_source(estate_root: Path) -> None:
@@ -460,14 +460,14 @@ def test_a_modules_skill_count_is_of_the_names_the_tree_holds(estate_root: Path)
     _record(
         estate_root,
         "bmod-method",
-        _RECORDS["bmod-method"].replace('"bmad-walkthrough"]', '"bmad-walkthrough", "bmad-ghost"]'),
+        _RECORDS["bmod-method"].replace('"bmad-eval"]', '"bmad-eval", "bmad-ghost"]'),
     )
     estate = catalog.derive(estate_root)
     method = next(module for module in estate.modules if module.code == "method")
     assert "bmad-ghost" in method.members and "bmad-ghost" not in _by_name(estate)
     row = next(line for line in catalog.render(estate, today=date(2026, 12, 12)).splitlines() if "| `method` |" in line)
     held = [skill.name for skill in estate.skills if skill.owner == "method"]
-    assert held == ["bmad-agent-dev", "bmad-walkthrough"]
+    assert held == ["bmad-agent-dev", "bmad-eval"]
     assert row.split("|")[-2].strip() == str(len(held))
 
 
@@ -479,7 +479,7 @@ def test_a_skill_outside_every_module_is_kept_out_of_the_phase_table_though_its_
     estate = catalog.derive(estate_root)
     assert _by_name(estate)["bmad-os-changelog"].kind != catalog.KIND_MODULE
     assert "bmad-os-changelog" not in {row.skill for row in estate.phase_rows}
-    assert {row.skill for row in estate.phase_rows} >= {"bmad", "bmad-walkthrough"}
+    assert {row.skill for row in estate.phase_rows} >= {"bmad", "bmad-eval"}
 
 
 def test_a_second_record_of_one_module_code_is_set_aside_never_listed_as_a_skill(estate_root: Path) -> None:
@@ -555,8 +555,8 @@ def test_a_present_but_unreadable_skills_key_is_could_not_run(estate_root: Path,
 
 
 def test_a_record_that_is_not_toml_is_could_not_run(estate_root: Path) -> None:
-    _record(estate_root, "bmad-walkthrough", "[skill\nbmod = ")
-    with pytest.raises(catalog.CatalogSourceError, match=r"bmad-walkthrough/bmod\.toml is not valid TOML"):
+    _record(estate_root, "bmad-eval", "[skill\nbmod = ")
+    with pytest.raises(catalog.CatalogSourceError, match=r"bmad-eval/bmod\.toml is not valid TOML"):
         catalog.derive(estate_root)
 
 
