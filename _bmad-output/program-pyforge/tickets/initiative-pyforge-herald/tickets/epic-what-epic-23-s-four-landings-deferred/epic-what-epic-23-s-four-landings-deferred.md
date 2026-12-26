@@ -43,4 +43,3 @@ Minted 2026-09-18 from the station Dream's same-day Realization-log entry (Dream
 
 ## Notes
 
-- Converted from v6 `## Epic 24` (ledger key `epic-24`: done).

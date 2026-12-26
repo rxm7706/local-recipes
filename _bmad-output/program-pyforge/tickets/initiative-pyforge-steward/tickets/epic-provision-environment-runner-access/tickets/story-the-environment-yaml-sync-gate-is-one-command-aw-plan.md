@@ -90,18 +90,20 @@ warnings: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `8344d21bd3` (2026-08-07, "steward: sync sprint-status ledger — Epic 3 done (Stories 3.1-3.4)"); also `ee77f7ffb5` (2026-08-07, "steward: Story 3.4 — the environment.yaml sync gate is one command away, not a remembered "); also `5403ab5e52` (2026-08-07, "doctor: Story 3.4 — doctor diagnose --target … --prescribe CLI wiring, --json"). Ledger row `3-4-the-environment-yaml-sync-gate-is-one-command-away-not-a-remembered-incantation: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `8344d21bd3` (2026-08-07, "steward: sync
+sprint-status ledger — Epic 3 done (Stories 3.1-3.4)"); also `ee77f7ffb5` (2026-08-07, "steward: Story 3.4 — the
+environment.yaml sync gate is one command away, not a remembered "); also `5403ab5e52` (2026-08-07, "doctor: Story 3.4
+— doctor diagnose --target … --prescribe CLI wiring, --json"). Ledger row
+`3-4-the-environment-yaml-sync-gate-is-one-command-away-not-a-remembered-incantation: done`. **Verification:** the
+station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.4)
+## Criteria (Story 3.4)
 
 As the repo maintainer,
 I want `steward provision --verify` to wrap the existing `environment.yaml` ↔ `pixi.toml` sync-gate check and report drift,
@@ -119,6 +121,6 @@ So that I don't have to remember `pixi project export conda-environment -e build
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-15` (FR-15). Restored on the evidence of `archive-v6/epics.md` line 108, the archived FR Coverage Map (ruling (dq)): FR-15: Epic 3 (Provision) - Story 3.4 - sync-gate check
+The entry covers `STEWRD-REQ-15` (FR-15).

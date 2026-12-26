@@ -46,14 +46,14 @@ Import from the module; the package itself (`pyforge.core`) exports only
 
 ### The planning store and the ticket tree
 
-After the move to BMAD v7 every station finds its stories through these two modules (marshal Story 139.1), never by
+Every station finds its stories through these two modules (marshal Story 139.1), never by
 building a path under `_bmad-output/` or running the tree's script itself; `tests/scripts/test_planning_store_has_one_resolver.py`
 reds a file that does.
 
 - `pyforge.core.planning_store`: `store_root`, `initiative_dir`, `initiatives`, `active_station`, `tickets_script`,
   `execution_dir`, and `PlanningStoreError` for a name that is no initiative. It reads one environment variable,
   `BMAD_ACTIVE_PROJECT` (`read`), in `active_station`, and opens no file.
-- `pyforge.core.ticket_tree`: `read_statuses` and `v6_keys`, which start no process, return `TicketRow`s and a map;
+- `pyforge.core.ticket_tree`: `read_statuses` and `ledger_keys`, which start no process, return `TicketRow`s and a map;
   `status`, `next_tickets`, `find`, `trace`, `mark` and `program_status`, which run the script v7 ships through
   `uv`; `TicketStoreRefused` (the script's exit 2) and `TicketTreeError` (any other failure).
 
@@ -77,8 +77,7 @@ station CLI is reachable because forwarding has no allowlist; CI generates
 a parity matrix from sibling `pyproject.toml` files plus AST introspection
 (`add_parser` / Typer commands). If those two surfaces drift, the build
 fails. A CLI that cannot be introspected (atlas Kedro/Click today) must
-name a tracked story spec (today `spec-24-3-atlas-s-mcp-tools-pass-the-cli-tool-parity-gate`,
-which superseded the preparatory `spec-22-prep-atlas-kedro-cli-introspection`, now under `archive/`);
+name a tracked story spec (today `spec-24-3-atlas-s-mcp-tools-pass-the-cli-tool-parity-gate`);
 silently omitting the station is a test failure.
 
 ## Develop

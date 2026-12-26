@@ -15,7 +15,7 @@ surface: ["scripts/bmad_cursor_mdc_check.py", "tests/scripts/test_bmad_cursor_md
 
 ## Intent
 
-`MARSHL-CAP-47`'s `.cursor/rules/*.mdc` pilot had only `bmad-build` and `bmad-build-auto` as
+`MARSHL-CAP-47`'s `.cursor/rules/*.mdc` pilot had only `bmad-agent-dev` as
 subjects. They left the estate in steward Story 170.5, so the pilot retires with them.
 
 ## Tasks

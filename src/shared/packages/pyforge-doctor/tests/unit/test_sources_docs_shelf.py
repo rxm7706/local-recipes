@@ -81,20 +81,20 @@ def test_allow_listed_root_entries_do_not_false_positive(tmp_path: Path):
 
 def test_the_planning_store_and_the_backlog_are_allowed_and_a_stray_is_still_named(tmp_path: Path):
     """Doctor Story 83.8: the v7 store (`_bmad-output/program-pyforge`, the folder the store adapter names) and
-    v7's backlog folder are allowed at the root, `projects` stays allowed as Tier 3's home, and a stray directory,
-    a retired v6 switch link among them, is still the shelf finding."""
+    v7's backlog folder are allowed at the root, `projects` is allowed as Tier 3's home, and a stray directory or
+    link is still the shelf finding."""
     kit.build_store(tmp_path, (kit.Initiative(name="doctor"),))
     root = tmp_path / "_bmad-output"
     (root / "backlog").mkdir()
     (root / "projects" / "pyforge-doctor").mkdir(parents=True)
     (root / "stray-folder").mkdir()
-    (root / "planning-artifacts").symlink_to(root / "projects")
+    (root / "stray-link").symlink_to(root / "projects")
 
     findings = docs_shelf.find_bmad_output_root_leftovers(tmp_path)
 
     assert sorted(f.evidence["path"] for f in findings) == [
-        "_bmad-output/planning-artifacts",
         "_bmad-output/stray-folder",
+        "_bmad-output/stray-link",
     ]
     assert {f.check for f in findings} == {"docs-shelf-bmad-output-root"}
 
@@ -161,29 +161,6 @@ def test_airgap_named_doc_outside_the_four_quadrants_is_out_of_scope(tmp_path: P
 
 def test_missing_docs_dir_is_silent(tmp_path: Path):
     assert docs_shelf.find_extra_airgap_docs(tmp_path) == ()
-
-
-def test_stale_archive_root_citation_warns(tmp_path: Path) -> None:
-    doc = tmp_path / "docs" / "how-to" / "example.md"
-    doc.parent.mkdir(parents=True)
-    doc.write_text("See `_bmad-output/DREAM-TRIAGE-2026-08-08.md` for the triage.\n", encoding="utf-8")
-
-    findings = docs_shelf.find_stale_archive_root_citations(tmp_path)
-
-    assert len(findings) == 1
-    assert findings[0].check == "docs-shelf-stale-archive-citation"
-    assert findings[0].evidence["path"] == "docs/how-to/example.md"
-
-
-def test_archive_prefixed_citation_is_not_stale(tmp_path: Path) -> None:
-    doc = tmp_path / "docs" / "how-to" / "example.md"
-    doc.parent.mkdir(parents=True)
-    doc.write_text(
-        "See `archive/_bmad-output/DREAM-TRIAGE-2026-08-08.md` for the triage.\n",
-        encoding="utf-8",
-    )
-
-    assert docs_shelf.find_stale_archive_root_citations(tmp_path) == ()
 
 
 # --- gather() combines both checks; never a second PR gate ------------------

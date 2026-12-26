@@ -22,12 +22,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-53-2-company-and-eight-station-frames-pass-in-repo-preflight.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 
 ## I/O & Edge-Case Matrix
@@ -35,18 +35,17 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | B11 says author now **When** this story lands **Then** one Company Frame and eight station Frames that `inherits` it exist in git | this story lands **Then** one Company Frame and eight station Frames that `inherits` it exist in git | one Company Frame and eight station Frames that `inherits` it exist in git | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | each passes the in-repo four-field preflight and names its owner | n/a |
-| And-clause from epics.md | when the story lands | no Community Frame or registry is required for success | n/a |
+| And-clause from tickets.toml | when the story lands | each passes the in-repo four-field preflight and names its owner | n/a |
+| And-clause from tickets.toml | when the story lands | no Community Frame or registry is required for success | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: Company + eight station `.frame.md` (git store); in-repo four-field
 Ledger key: `53-2-company-and-eight-station-frames-pass-in-repo-preflight`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-53-2-company-and-eight-station-frames-pass-in-repo-preflight.md`.
 
 ## Epic excerpt
 
@@ -71,18 +70,18 @@ never a Frame element in any version (the field is `maintainer`; see
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `dea36a14b3` (2026-09-13, "Merge pull request #1333 from rxm7706/steward-53-2-frames"). Ledger row `53-2-company-and-eight-station-frames-pass-in-repo-preflight: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/SKILL.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `docs/foundry/frames/README.md`, `docs/foundry/frames/pyforge.frame.md`, `docs/foundry/frames/stations/atlas.frame.md`, `docs/foundry/frames/stations/doctor.frame.md`, `docs/foundry/frames/stations/herald.frame.md`, `docs/foundry/frames/stations/marshal.frame.md`, `docs/foundry/frames/stations/mason.frame.md`, `docs/foundry/frames/stations/scribe.frame.md`, `docs/foundry/frames/stations/steward.frame.md` (+4 more)
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `dea36a14b3` (2026-09-13, "Merge pull
+request #1333 from rxm7706/steward-53-2-frames"). Ledger row
+`53-2-company-and-eight-station-frames-pass-in-repo-preflight: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 53.2)
+## Criteria (Story 53.2)
 
 **Type:** feature • **Effort:** M • **Deps:** 53.1 • **FR/AD:** spec-pyforge-steward
 STEWRD-CAP-53 (B9/B11; D4 later-caps)

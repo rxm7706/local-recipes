@@ -3,7 +3,7 @@ title: Sprint Change Proposal — red-team HIGH set (Epics 41–43)
 date: 2026-09-02
 project: pyforge-steward
 chain: spec-pyforge-unifying-strategy
-status: approved — operator 2026-09-02: "approve steward Epics 40 through 43 and Mason Epic 13"
+status: "approved — operator 2026-09-02: \"approve steward Epics 40 through 43 and Mason Epic 13\""
 trigger: Red-team architecture review (../research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md) — directives R-3 … R-16 (HIGH + the DR CRITICAL); R-17 … R-25 to the deferred-work ledger
 mode: batch
 scope: moderate
@@ -72,7 +72,7 @@ Risk Medium, concentrated in 42.1 (auth on a hot path), 42.4 (queue routing),
 - **Stories (new):** fourteen tracked specs `specs/spec-41-*.md`, `spec-42-*.md`,
   `spec-43-*.md`, each with intent, ACs, Always/Block-If/Never, tasks,
   verification, and the review ids it closes.
-- **Epics:** Epics 41–43 appended to `epics.md` before the currency notes.
+- **Epics:** Epics 41–43 appended to `tickets.toml` before the currency notes.
 - **SPEC:** `### Correct-course 2026-09-02 — red-team HIGH set` block appended to
   Constraints: one Always/Never pair per story. Intent and success clauses
   untouched.
@@ -96,7 +96,7 @@ order). Route to Product Owner / Developer.
 | Atlas | 41.2 writer declaration; 43.5 option (b) if chosen. |
 | Scribe | 41.3 driver assert-only path. |
 | Doctor | 43.1 hygiene finding; 42.3 consumer for `remedy.requested`. |
-| Developer agent (`bmad-build`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger via `sprint-ledger-sync`. |
+| Developer agent (`bmad-agent-dev`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger through the status sync. |
 | Warden | PR gate as usual; no second verdict. |
 
 **Success criteria.** Each story's fail-without/pass-with test exists; per
@@ -108,8 +108,8 @@ may start.
 ## 6. Applied
 
 - `specs/spec-41-1 … 43-5` (fourteen files, `ready-for-dev`)
-- `epics.md` Epics 41–43
-- `sprint-status-ledger.yaml` (14 story keys, 3 epics, 3 retrospectives)
+- `tickets.toml` Epics 41–43
+- Ledger (14 story keys, 3 epics, 3 retrospectives)
 - `initiative-pyforge-steward.md` Constraints block
 - `deferred-work-ledger.md` DW-RT-2026-09-02-1..9
 - `docs/dreams/pyforge-unifying-strategy.md` Grounding + Realization

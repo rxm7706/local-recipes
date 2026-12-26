@@ -15,15 +15,10 @@ review_loop_iteration: 4
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-the-public-pages-build-loads-no-third-party-reso-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-one-generator-renders-the-whole-pages-site/tickets/story-astro-renders-the-dossier-from-dossier-yml-plan.md
-  - docsite/assets/_dossier.css
-  - docsite/assets/_site-chrome.css
-  - docsite/assets/fonts
-  - docsite/build.py
   - docs-site/package.json
   - docs-site/package-lock.json
   - docs-site/astro.config.mjs
@@ -119,7 +114,7 @@ Type / Effort / Deps: feature / S / 43.1.
 - Do not delete `docsite/assets/fonts/` or its sha256 table here (Story 43.7); the Jinja path still serves them.
 - Do not add a font the dossier does not use, or change the families the dossier's headings and body use.
 - Do not edit Starlight's own stylesheets or the vendored validators.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -484,7 +479,7 @@ follow here are the first implementation's run, kept as its record.
   2026-10-13 entry (M3), against `docsite/assets/` and `docs-site/package.json` as they stand on 2026-10-14. The five
   `@fontsource` package names are Epic 43's.
 
-## Criteria from v6 epics.md (Story 43.4)
+## Criteria (Story 43.4)
 
 As a reader switching between the docs and the dossier,
 I want one typography, one colour system and one dark mode across every prefix,
@@ -493,13 +488,12 @@ So that the site reads as one place and no font file is a hand-vendored artifact
 **Type:** feature • **Effort:** S • **Deps:** 43.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.4), on AD-21 (zero third-party origins) and the Story 31.3 vendoring it replaces
 **Flag:** `pyforge.herald.pages_one_generator` (shared with 43.1)
 **Surface:** `docs-site/package.json` (`@fontsource/big-shoulders-display`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-mono`, `@fontsource/archivo`, `@fontsource-variable/archivo`), a shared stylesheet mapping the dossier's tokens onto Starlight's theme variables with dark mode, `docsite/assets/fonts/` (retired with the Jinja path in 43.7; unused by the Astro path from here), tests
-**Spec:** `planning-artifacts/specs/spec-43-4-fonts-and-theme-come-from-one-design-system.md`
 **Given** Story 31.3 vendored 25 `woff2` files with a hand-written sha256 table so no herald page loads Google Fonts, and the herald pages carry their own stylesheet beside Starlight's
 **When** the site builds with the flag on
 **Then** every herald page loads its faces from `@fontsource` imports bundled by Astro, the computed `font-family` of the dossier's headings and body match the Jinja path's, dark mode follows Starlight's theme toggle on herald pages, and the origin check finds no font loaded from another origin
 **And** the five vendored upstream files are byte-identical to their recorded hashes; `pages-check` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-35` (FR-12.4). Restored on the evidence of `archive-v6/epics.md` line 2099, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.4), on AD-21 (zero third-party origins) and the Story 31.3 vendoring it replaces
+The entry covers `HERALD-REQ-35` (FR-12.4).

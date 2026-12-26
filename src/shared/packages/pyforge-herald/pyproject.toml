@@ -10,8 +10,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }
 authors = [{ name = "rxm7706" }]
-# The MCP SDK left with the Claude Design transport (herald Story 67.3 retired
-# it; steward Story 152.3 dropped the declaration): no module imports `mcp`.
+# No module imports `mcp`, so the MCP SDK is not declared.
 # Story 6.4 declares `httpx2`: evidence.py imports it directly.
 # Story 14.2: deck_qa.py's render_gate imports `playwright.sync_api` and
 # `PIL` directly, so both are real runtime dependencies of this package, not
@@ -81,8 +80,7 @@ packages = ["src/pyforge"]
 # tests/conftest.py's egress-deny fixture -- a real daphne subprocess bound
 # to a real LOOPBACK socket, never reaching an external host. Its own skipif
 # on HERALD_LIVE_WEBHOOK is what keeps it out of the default
-# pyforge-herald-test gate. (The `live` marker for the claude-design
-# transport spike retired with the transport, herald Story 67.3.)
+# pyforge-herald-test gate.
 #
 # Story 52.1 (STEWRD-CAP-175, the convention of steward Story 117.4): a module that reads the live
 # tree outside this package carries `pytestmark = pytest.mark.live_tree`; once steward's task halves land,

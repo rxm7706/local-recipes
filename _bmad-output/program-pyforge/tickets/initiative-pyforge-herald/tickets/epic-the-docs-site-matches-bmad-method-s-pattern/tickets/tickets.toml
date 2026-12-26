@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-52", "HERALD-REQ-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-1-the-docs-shelf-builds-as-a-starlight-site-in-place"
+ledger_key = "27-1-the-docs-shelf-builds-as-a-starlight-site-in-place"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-52", "HERALD-REQ-30"]
 after = ["27.1"]
 hitl = false
 risk = "low"
-v6_key = "27-2-one-pages-artifact-carries-the-docs-site-the-dossier-and-the-dashboard"
+ledger_key = "27-2-one-pages-artifact-carries-the-docs-site-the-dossier-and-the-dashboard"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-CAP-52", "HERALD-REQ-31"]
 after = ["27.1"]
 hitl = false
 risk = "low"
-v6_key = "27-3-the-sidebar-is-generated-from-docs-map-yaml-order"
+ledger_key = "27-3-the-sidebar-is-generated-from-docs-map-yaml-order"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["HERALD-CAP-52", "HERALD-REQ-32"]
 after = ["27.2", "27.3"]
 hitl = false
 risk = "low"
-v6_key = "27-4-the-docs-validators-gate-every-pr"
+ledger_key = "27-4-the-docs-validators-gate-every-pr"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["HERALD-CAP-52", "STEWRD-CAP-159", "HERALD-REQ-33"]
 after = ["27.2"]
 hitl = false
 risk = "low"
-v6_key = "27-5-pr-preflight-runs-the-pages-build-check-only-when-docsite-check-yml-s-paths-change"
+ledger_key = "27-5-pr-preflight-runs-the-pages-build-check-only-when-docsite-check-yml-s-paths-change"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["HERALD-CAP-52", "HERALD-REQ-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-6-the-docs-site-builds-from-a-clean-checkout"
+ledger_key = "27-6-the-docs-site-builds-from-a-clean-checkout"

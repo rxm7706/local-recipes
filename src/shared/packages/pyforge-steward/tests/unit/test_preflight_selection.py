@@ -16,9 +16,8 @@ says it does:
   reason;
 * ``pyforge-deps-test`` -- the same job's fourth step (steward Story 71.14), always-on for the same
   reason;
-* ``pages-check`` -- herald Story 27.5 replaced ``pr-preflight``'s always-on ``site-check`` leg with
-  ``pages-check``, selected when ``pages.yml``'s ``pull_request`` ``paths`` fire (Story 102.2).
-  ``site-check`` retired with ``docsite/`` (herald Story 43.7); ``pages-check`` is the one build check.
+* ``pages-check`` -- selected when ``pages.yml``'s ``pull_request`` ``paths`` fire (herald Story 27.5,
+  Story 102.2); it is the one build check.
 
 Likewise ``docs/how-to/**`` is one of ``pages.yml``'s trigger paths, so a ``docs/how-to/``
 diff also fires the three ``docs-site-validate-*`` lanes. The tests assert the spec's lanes
@@ -206,8 +205,8 @@ def make_repo(
     _git(repo, "init", "-q", "-b", "main")
     shutil.copytree(REPO_ROOT / ".github" / "workflows", repo / ".github" / "workflows")
     for name, text in (extra_workflows or {}).items():
-        # A workflow the live tree no longer carries but whose shape a test still exercises (Story 117.2
-        # retired coverage-gates.yml; its fromJSON matrix is the one matrix-expansion case these tests have).
+        # A workflow the live tree does not carry but whose shape a test exercises (coverage-gates.yml:
+        # its fromJSON matrix is the one matrix-expansion case these tests have).
         (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8")
     for name, old, new in edits:
         path = repo / ".github" / "workflows" / name
@@ -409,7 +408,7 @@ def test_marshal_selection_journals_the_workflow_and_rule_that_skipped_each_lane
 
 
 def test_pixi_toml_triggers_lint_and_station_lanes_not_pages(tmp_path: Path) -> None:
-    """``pixi.toml`` is not a ``pages.yml`` path (Story 102.2); it no longer selects pages-check. It fires herald's job,
+    """``pixi.toml`` is not a ``pages.yml`` path (Story 102.2); it does not select pages-check. It fires herald's job,
     whose step runs docs-site-install before herald's suite (herald Story 45.1), so the install is selected and the
     build is not."""
     repo = make_repo(tmp_path, {"pixi.toml": (REPO_ROOT / "pixi.toml").read_text(encoding="utf-8") + "\n# touched\n"})
@@ -664,7 +663,7 @@ def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
         {"src/shared/packages/django-herald/src/x.py": "x\n"},
         {"scripts/lint_types.py": "# touched\n"},
         # Story 164.11: one commit changes a file of an estate skill and one of a locked skill.
-        {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-build/SKILL.md": "x\n"},
+        {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-review/SKILL.md": "x\n"},
     ],
     ids=[
         "marshal",
@@ -1150,7 +1149,7 @@ def test_a_ref_atom_on_a_push_only_site_is_unevaluable() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Steward Story 153.2 (CAP-159 amended 2026-11-29): a CI job's registered local twin is a lane
+# Steward Story 153.2 (CAP-159): a CI job's registered local twin is a lane
 # ---------------------------------------------------------------------------
 
 PLATFORM_TEST_FILE = "src/platform/tests/test_openfeature_file_flags.py"
@@ -1271,7 +1270,7 @@ def test_a_twin_runs_only_when_its_job_s_own_if_holds(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Steward Story 117.48 (CAP-159 amended 2026-12-04): a twin of a job that runs only on main is judged as the push
+# Steward Story 117.48 (CAP-159): a twin of a job that runs only on main is judged as the push
 # ---------------------------------------------------------------------------
 
 CFE_NET_TWIN = "test-ci"
@@ -1491,7 +1490,7 @@ def test_a_run_without_the_twin_installs_none_of_its_environments(tmp_path: Path
 
 
 # ---------------------------------------------------------------------------
-# Story 155.5 (STEWRD-CAP-165, amended 2026-11-29; ruling D20): lint-types reports on every pull request
+# Story 155.5 (STEWRD-CAP-165; ruling D20): lint-types reports on every pull request
 # ---------------------------------------------------------------------------
 
 
@@ -1520,7 +1519,7 @@ def test_preflight_ci_skips_lint_types_through_its_changes_job_for_a_recipes_onl
 def test_a_skill_edit_selects_the_cfe_net_and_a_planted_harness_filter_does_not(tmp_path: Path) -> None:
     """Steward Story 164.11: an edit of the skill's real folder selects the net's pull-request lane; the same edit
     under a filter planted below the harness link (the old `.claude/skills/<skill>/**`) selects none."""
-    files = {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-build/SKILL.md": "x\n"}
+    files = {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-review/SKILL.md": "x\n"}
     (tmp_path / "real").mkdir()
     (tmp_path / "planted").mkdir()
     assert "test-ci-meta" in selected_tasks(select(make_repo(tmp_path / "real", files)))
@@ -1547,9 +1546,9 @@ def _select_for_a_link(tmp_path: Path, folder: str, skill: str) -> list[prefligh
 
 
 @pytest.mark.usefixtures("workflow_changes_bash")
-@pytest.mark.parametrize("skill", ["bmad-build", "bmad-agent-po", "conda-forge-expert", "pyforge-scribe"])
+@pytest.mark.parametrize("skill", ["bmad-nobody", "bmad-agent-po", "conda-forge-expert", "pyforge-scribe"])
 def test_a_devin_link_selects_the_lanes_its_claude_twin_selects(tmp_path: Path, skill: str) -> None:
-    """Steward Story 173.4: a name outside the tree (``bmad-build``), a persona, the recipe skill, a station skill."""
+    """Steward Story 173.4: a name outside the tree (``bmad-nobody``), a persona, the recipe skill, a station skill."""
     claude = _select_for_a_link(tmp_path / "claude", ".claude/skills", skill)
     devin = _select_for_a_link(tmp_path / "devin", ".devin/skills", skill)
 

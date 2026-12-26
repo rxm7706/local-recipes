@@ -22,7 +22,7 @@ sources:
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - docs/reference/bmad-v7-agent-card.md
   - docs/reference/bmad-v7-field-guides.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Configure Your Coding Agent for This Repo
@@ -58,7 +58,7 @@ The mod's default mode, `claude-md-or-agents-md`, stays out of any project that 
 }
 ```
 
-Merge that into `~/.claude/settings.json`, or pick it interactively with `/config` under "Project instructions". The legacy key `projectInstructions: "both"` maps to the same mode.
+Merge that into `~/.claude/settings.json`, or pick it interactively with `/config` under "Project instructions". The key `projectInstructions: "both"` maps to the same mode.
 
 In `claude-md-and-agents-md` every `AGENTS.md` loads beside `CLAUDE.md`, deduplicated by path, so the root file is never loaded twice through the import. A nested `AGENTS.md` attaches the first time you `Read` a file beneath it, which is how the atlas subtree rules reach the agent.
 
@@ -112,7 +112,7 @@ Cursor also gets the repository's MCP server from the tracked `.cursor/mcp.json`
 | VS Code Copilot chat | `.vscode/mcp.json` | held |
 | Gemini CLI | the `mcpServers` entry of `.gemini/settings.json` | held |
 
-A file is tracked only when every harness that reads it has a live-verified MCP deny hook (steward Story 158.1, rulings D10, D29 and D40), so the check reports each other file `held` with the Story whose live proof would admit it. The Gemini MCP server `gemini_server.py` left the repository under the archive rule (ruling 2026-12-19 (et)): its tools send a prompt to another vendor's model, and no session starts one without the operator's explicit ask. No generated configuration names it.
+A file is tracked only when every harness that reads it has a live-verified MCP deny hook (steward Story 158.1, rulings D10, D29 and D40), so the check reports each other file `held` with the Story whose live proof would admit it. The manifest holds no server whose tools send a prompt to another vendor's model (ruling 2026-12-19 (et)): no session starts one without the operator's explicit ask.
 
 ## Your machine's own settings against the repository's policy
 
@@ -120,7 +120,7 @@ A file is tracked only when every harness that reads it has a live-verified MCP 
 
 | Row | Reports |
 | --- | --- |
-| `machine-allows` | each allow entry, in a harness's user-level settings or in the checkout's local settings (from a worktree also the main checkout's, where Claude Code keeps that file), that permits a command the policy forbids, whether written plainly or behind `sudo`, `git -C <dir>` or `gh api --method`: an allow of `git push origin main`, of `pkill` or of the retired `scripts/bmad-switch` |
+| `machine-allows` | each allow entry, in a harness's user-level settings or in the checkout's local settings (from a worktree also the main checkout's, where Claude Code keeps that file), that permits a command the policy forbids, whether written plainly or behind `sudo`, `git -C <dir>` or `gh api --method`: an allow of `git push origin main` or of `pkill` |
 | `machine-guards` | each guard the machine lacks: the git hooks, a harness's folder trust for the checkout, a harness's own commit attribution switched off |
 | `machine-only-denials` | each denial the machine holds that the checked-in settings lack, as a candidate for the repository |
 
@@ -132,7 +132,7 @@ The checked-in `.claude/settings.json` switches the same attribution off for thi
 
 ## The team-memory index in every harness
 
-`AGENTS.md` tells every harness to read the team-memory index, `.agents/memory/MEMORY.md`, at session start, and only Claude Code used to receive it without being asked. Each harness now gets it through the surface it loads on its own, one row each in the table at the top of `scripts/harness_projection.py`, which also records the vendor behaviour the row rests on and the documentation address:
+`AGENTS.md` tells every harness to read the team-memory index, `.agents/memory/MEMORY.md`, at session start, and each harness gets it through the surface it loads on its own, one row each in the table at the top of `scripts/harness_projection.py`, which also records the vendor behaviour the row rests on and the documentation address:
 
 | Harness | What it loads | Level |
 |---|---|---|
@@ -164,7 +164,7 @@ Two rules keep a grade honest. A quote counts as `shown` only when the session's
 | GitHub Copilot | absent | none recorded | not yet run |
 | Devin | absent | none recorded | not yet run |
 
-## BMAD v7 boot
+## BMAD boot
 
 BMAD Method 7.3.0 is already installed. Do not run `npx bmad-method`, `npx skills add`, or a plugin marketplace install on this repository.
 

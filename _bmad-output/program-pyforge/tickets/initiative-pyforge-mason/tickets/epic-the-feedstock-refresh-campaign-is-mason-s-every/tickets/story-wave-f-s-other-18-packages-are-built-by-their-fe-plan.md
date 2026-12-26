@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - .claude/skills/conda-forge-expert/scripts/refresh_wave.py
@@ -22,7 +21,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-six-duplicate-recipe-directories-retire-into-rec-plan.md
 deferred:
   - summary: "Map co-maintained packages to feedstocks via atlas packages.feedstock_name (Wave A step A3), never by recipes/<name>/ directory name alone."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/feedstock-refresh.md
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
   - id: refresh-wave-suite-context-version-only
     summary: "refresh-wave moves context.version only (refresh_recipe compares lv/tv from context.version); G72 suites keep sdk_version and bundle context pins behind unless hand-synced or re-mirrored."
     location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:701
@@ -224,7 +223,7 @@ Type / Effort / Deps: feature / M / S-25.7, S-25.13, S-25.15.
   after Story 25.7 is `done`.
 - Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):` commit. Do not touch
   `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -364,7 +363,7 @@ Status: done
 
 Summary: Wave F outputs inside feedstock mirrors; db-gpt CFE corrected; langflow unchanged after 25.7; retro(cfe) v8.99.9; `pyforge-mason-test` and `spec_surface_reconcile.py` green.
 
-## Criteria from v6 epics.md (Story 25.14)
+## Criteria (Story 25.14)
 
 As a co-maintainer of `db-gpt-feedstock` and `langflow-feedstock`,
 I want each output those feedstocks publish built at its published version by the feedstock's own local mirror,
@@ -391,7 +390,6 @@ four `lfx-*` bundles Wave A misread as ahead: `lfx-arxiv`, `lfx-docling`, `lfx-d
 to 0.1.3 against published 0.1.5 to 0.2.5.
 **Surface:** `recipes/db-gpt/` and `recipes/langflow/` (the latter after Story 25.7); the station deferred-work ledger
 row from Story 25.2's Wave F deferral, if it is there; the CFE retro surface, committed alone as `retro(cfe): …`.
-**Spec:** `planning-artifacts/specs/spec-25-14-wave-f-s-other-18-packages-are-built-by-their-feedstock-s-own-mirror.md`
 **Given** the operator answered Track B Q2 "create them", and the 18 are outputs of `db-gpt-feedstock` and
 `langflow-feedstock`. The `feedstock-outputs` registry assigns each name there, and no feedstock exists under any of
 the 18 names. Wave A matched packages to directories by name, so it missed both mirrors
@@ -409,6 +407,8 @@ files gap 5 and the mapping rule as `deferred:` rows. Nothing leaves the local r
 semver entry, and `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3243 (Story 25.14's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

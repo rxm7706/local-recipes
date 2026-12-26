@@ -97,7 +97,7 @@ def test_message_id_is_deterministic(insight: AtlasInsight):
 # --------------------------------------------------------------------------------------
 def test_analytical_to_authoring_hand_off(insight: AtlasInsight, alert: AtlasAlert):
     inbox = AuthoringInbox()  # the conda-forge-expert authoring side
-    got_insight = hand_off(insight, inbox)  # cf_atlas analytical side hands off
+    got_insight = hand_off(insight, inbox)  # conda_forge_atlas analytical side hands off
     got_alert = hand_off(alert, inbox)
     assert got_insight == insight and got_alert == alert
     # the authoring agent received BOTH payloads, in order, exactly.

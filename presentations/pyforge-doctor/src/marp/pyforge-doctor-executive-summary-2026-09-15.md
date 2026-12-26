@@ -27,7 +27,7 @@ DOCTOR · The Physician · `docs/dreams/pyforge-doctor.md`
 
 ### Sound machinery before the run. A finger on the pulse after the ship.
 
-Doctor is the health and diagnostics authority of the factory: pre-flight checks so the loop never starts on broken machinery, continuous monitoring so shipped packages never rot silently, prescriptions — not bare reports — so every finding arrives with its ordered fix, and the standing verdict on every other station's artifacts. It consolidates instruments the factory already runs across cf_atlas and Warden.
+Doctor is the health and diagnostics authority of the factory: pre-flight checks so the loop never starts on broken machinery, continuous monitoring so shipped packages never rot silently, prescriptions — not bare reports — so every finding arrives with its ordered fix, and the standing verdict on every other station's artifacts. It consolidates instruments the factory already runs across conda_forge_atlas and Warden.
 
 ---
 
@@ -53,8 +53,8 @@ Every detector whose subject is another station's artifact is a Doctor source th
 | --- | --- |
 | Tracked recipes in the estate the pulse watches | <span data-fact="recipes_count">8075</span> |
 | Verbs behind one schema-validated report | <span data-fact="doctor_verbs">5</span> |
-| Capabilities shipped · ready on the Spec | <span data-fact="caps_shipped">78</span> · <span data-fact="caps_ready">5</span> |
-| Doctor's ticket tree, stories done | <span data-fact="stories_done_total">244/250</span> |
+| Capabilities shipped · ready on the Spec | <span data-fact="caps_shipped">89</span> · <span data-fact="caps_ready">2</span> |
+| Doctor's ticket tree, stories done | <span data-fact="stories_done_total">265/267</span> |
 | Advisory overlays feeding triage | **KEV · EPSS · CWE** |
 
 ---
@@ -75,4 +75,4 @@ Doctor · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

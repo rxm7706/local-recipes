@@ -3,7 +3,7 @@ title: Sprint Change Proposal — currency review and the realization gate (Epic
 date: 2026-09-09
 project: pyforge-steward
 chain: spec-pyforge-unifying-strategy
-status: approved — operator 2026-09-09: "Approve; Unifying now, re-home later; merge now before any 44.x flip"
+status: "approved — operator 2026-09-09: \"Approve; Unifying now, re-home later; merge now before any 44.x flip\""
 trigger: Currency review (../research/currency-review-pyforge-unifying-strategy-2026-09-09.md) + Dream § "Where next — the unification strategy at 2026-09-09"; operator ruling 2026-09-09 retiring the ≤400-line constraint
 mode: batch
 scope: moderate
@@ -45,7 +45,7 @@ live hazard:
 4. **The CAP namespace collapsed at ~185 sites.** `b8b142db63` normalised the AD and FR axes and
    never touched CAP (68 in the foundry spine, 61 in the bmad-suite spine, 9 in
    secure-live-dashboards, 34 in Epics 45–47).
-5. **Operator ruling 2026-09-09:** the ≤400-line living-Dream constraint (`SPEC.md:488`, from 43.1)
+5. **Operator ruling 2026-09-09:** the ≤400-line living-Dream constraint (`the initiative ticket:488`, from 43.1)
    is retired — "not helpful for a detailed evergreen strategy that drives the future of pyforge".
    The Dream records it in Grounding; this proposal amends the Spec.
 
@@ -56,15 +56,15 @@ live hazard:
 | 1.1 | Triggering story | Done | None; trigger is the review + Dream § Where next. Root causes span the syncer (`scripts/`), shipped Epics 21/23/24/26/28/34 (the six CAPs), the 2026-09-08 normalisation pass, and the Spec's own frontmatter. |
 | 1.2 | Problem type | Done | Mixed: *technical limitation* (syncer guards only `done`), *misunderstanding of done* (mechanism ≠ effect), *documentation drift* (residual, namespace, floor), *strategic pivot* (operator retires the length constraint; the realization gate becomes the definition of done). |
 | 1.3 | Evidence | Done | Review § 0–1 with file:line for every claim, each re-verified by the reviewing session; Dream § Where next table of nine instances. |
-| 2.1 | Current epics completable | Done | Epics 18–47 unchanged; nothing reopened. Epic 44 stays `blocked` as gated. 44.2's scope shrinks by the two `SPEC.md` floor lines this proposal fixes directly. |
+| 2.1 | Current epics completable | Done | Epics 18–47 unchanged; nothing reopened. Epic 44 stays `blocked` as gated. 44.2's scope shrinks by the two initiative ticket floor lines this proposal fixes directly. |
 | 2.2 | Epic-level change | Done | **Add Epics 48 and 49.** 48 = the chain tells the truth (syncer, residue, namespace, merge). 49 = shipped becomes in effect (the realization gate + six effect stories). Two epics, not one: 49's *home* is an open operator decision (§ 3). |
-| 2.3 | Remaining epics | Done | Epic 44: Order gains "Epic 47 P1–P18 green" before 44.3 (already in the Dream; epics.md paragraph updated here). 44.5 already carries `S-14.9` (47.5). Marshal Epic 33 (token economy) is cross-referenced, minted by marshal's own correct-course. |
+| 2.3 | Remaining epics | Done | Epic 44: Order gains "Epic 47 P1–P18 green" before 44.3 (already in the Dream; tickets.toml paragraph updated here). 44.5 already carries `S-14.9` (47.5). Marshal Epic 33 (token economy) is cross-referenced, minted by marshal's own correct-course. |
 | 2.4 | Obsolete / new | Done | Nothing obsolete. New: 48, 49. |
 | 2.5 | Order / priority | Done | **48.1 first** (safety, hours). Then 49.1–49.2 (they define the gate) ∥ 48.7 ∥ 48.2–48.6. Then 48.8 before any 44.x flip. Then 49.3–49.8. All drain in `local-recipes`; none waits on foundry. |
 | 3.1 | PRD conflicts | Done | None. No FR added; the realization gate is a definition-of-done discipline, not a requirement. § 14 gains a dated paragraph (precedent). |
 | 3.2 | Architecture conflicts | Done | None to the canopy/foundry/suite spines. Story 49.1's verified column is a Spec shape, not an AD. If the operator homes the gate on `hub:`, that Spec's own spine carries it. |
 | 3.3 | UI/UX conflicts | N/A | None. |
-| 3.4 | Other artifacts | Done | `scripts/promote_sprint_status.py` + its regression test (48.1); `AGENTS.md:49` via `bmad-project-context` refresh (48.1, managed block); `marshal-policy.toml [epic_surfaces]` "48"/"49"; deferred-work ledger dispositions; `sprint-status-ledger.yaml` **via `sprint_plan.py generate` only — never via sync until 48.1 lands**. |
+| 3.4 | Other artifacts | Done | the status syncer script + its regression test (48.1); `AGENTS.md:49` via `bmad-project-context` refresh (48.1, managed block); `marshal-policy.toml [epic_surfaces]` "48"/"49"; deferred-work ledger dispositions; the Story keys **via `sprint_plan.py generate` only — never via sync until 48.1 lands**. |
 | 4.1 | Option 1 Direct adjustment | Done | **Chosen.** Additive: two epics, one constraint amendment, one residual block, two factual floor fixes. |
 | 4.2 | Option 2 Rollback | Done | Rejected. Nothing shipped is wrong; it is unexercised. |
 | 4.3 | Option 3 MVP review | Done | Rejected. No scope reduction; the opposite — effect becomes part of scope. |
@@ -93,8 +93,8 @@ behind `done` today.
 **Why not fold the six CAPs into 44.2 or the existing epics.** Those epics are `done`. Reopening
 shipped epics for effect work would say the mechanism was wrong; it was not. Effect is new work.
 
-**Effort / risk.** 48.1 S (two guards + a test; the regression test at
-`test_promote_sprint_status_regressions.py:55` pins the bug and is rewritten). 48.2–48.6 M each
+**Effort / risk.** 48.1 S (two guards + a test; marshal's regression test
+of the syncer pins the bug and is rewritten). 48.2–48.6 M each
 (real platform work; 48.6 is a decision story — R-22's own text says "or delete the pillar"). 48.7
 S (mechanical, scoped by satellite range). 48.8 M (copy `pap:CAP-*` text, retarget Epics 10–12,
 supersede the parent — never renaming the pixi env). 49.1 S (docs), 49.2 S (a doctor source
@@ -133,7 +133,7 @@ OLD: `Django \`>=5.2.15,<6\` and Python \`3.12.*\`` (both sites)
 NEW: `Django \`>=5.2.17,<6\` and Python \`3.14.*\`` (both sites), with a trailing `(43.6, 2026-09-03; corrected 2026-09-09)`.
 
 Rationale: pure drift, contradicted by the Dream, the measured matrix and `pixi.toml` at every pin
-site; 44.2 is `blocked` and its scope never covered `SPEC.md`. The Django bump landed `daa35ee171`.
+site; 44.2 is `blocked` and its scope never covered the initiative ticket. The Django bump landed `daa35ee171`.
 
 **(d) Replace "Residual: none" (`:52-53`) with a dated `## Residual (2026-09-09)` section** before
 § Open Questions:
@@ -153,7 +153,7 @@ this chain or re-homes to `hub:CAP-*` on `spec-intelligence-hub` — the operato
 `extends:` — the Dream has called for a named story since 2026-09-01"). `updated:` → 2026-09-09.
 `companions:` gains the currency review.
 
-### 4.2 `epics.md` — Epics 48 and 49 (appended before the currency notes)
+### 4.2 `tickets.toml` — Epics 48 and 49 (appended before the currency notes)
 
 Heading and story shape mirror Epic 47. Ledger keys minted by `sprint_plan.py generate` only.
 
@@ -182,7 +182,7 @@ Heading and story shape mirror Epic 47. Ledger keys minted by `sprint_plan.py ge
   the Dream's pillar deleted with a dated ruling. Closes `-6`.
 - **48.7 The CAP-axis namespace pass.** Type docs · S · Deps — · Surface `ARCHITECTURE-SPINE.md`
   satellites (foundry 578–896 → `fnd:`; bmad-suite 1426+ → `suite:`; secure-live-dashboards →
-  `sld:`), `epics.md` Epics 9, 39, 45–47, the Dream's five sites already fixed. Given
+  `sld:`), `tickets.toml` Epics 9, 39, 45–47, the Dream's five sites already fixed. Given
   `b8b142db63`'s AD/FR convention When the same pass runs on the CAP axis, scoped by satellite range
   Then no non-canopy satellite cites a bare `CAP-n`, the six double-prefix artifacts and two
   space-form stragglers are cleaned, and the AD-citation check gains the CAP form.
@@ -196,7 +196,7 @@ Heading and story shape mirror Epic 47. Ledger keys minted by `sprint_plan.py ge
 HARD boundary: no story here reopens a shipped epic or re-mints a shipped CAP; each exercises a
 criterion the Spec already states. Binding home is open (§ 4.1(e)); stories re-home by memlog.
 
-- **49.1 The verified column.** Type docs · S · Deps — · Surface `SPEC.md` § Capabilities. Given
+- **49.1 The verified column.** Type docs · S · Deps — · Surface the initiative ticket § Capabilities. Given
   the review's per-CAP grading When each CAP-1..19 gains a `**verified:**` line Then it names
   which success clause has a live exercise (artifact, deployed check, measured number) and which
   is fixture-only, with file:line; eleven read fully verified today, six read partial.
@@ -205,24 +205,24 @@ criterion the Spec already states. Binding home is open (§ 4.1(e)); stories re-
   whose `verified:` line names an unexercised clause — advisory, never a second PR verdict; wired
   into `detectors` beside `story-status`.
 - **49.3 CAP-4 in effect.** Type feat · M · `start`/`get` on all eight stations and a disconnect
-  test that actually interrupts transport across a multi-minute op (`SPEC.md:146`).
+  test that actually interrupts transport across a multi-minute op (`the initiative ticket:146`).
 - **49.4 STEWRD-CAP-7 in effect.** Type feat · M · Atlas's real Vizro/BSL board reachable through the
   host under the isolation pattern, **or** the criterion rewritten to name the fixture as the
-  deliverable (`SPEC.md:180`; `test_host_board_row_isolation.py:213` currently asserts the real
+  deliverable (`the initiative ticket:180`; `test_host_board_row_isolation.py:213` currently asserts the real
   board is absent).
 - **49.5 STEWRD-CAP-11 in effect.** Type test · M · a test that fills the cache to its eviction limit and
-  proves no queued task is lost (`SPEC.md:214`); HPA if 48.2 has not landed it.
+  proves no queued task is lost (`the initiative ticket:214`); HPA if 48.2 has not landed it.
 - **49.6 STEWRD-CAP-12 in effect.** Type feat · M · `IDP_USERINFO` / claims snapshot set in the deployed
-  default so revocation lands on the next *request* (`SPEC.md:222`; `base.py:214-215`).
+  default so revocation lands on the next *request* (`the initiative ticket:222`; `base.py:214-215`).
 - **49.7 STEWRD-CAP-14 in effect.** Type feat · M · semantic recall backed by a real model over the plane
   (not the 7-entry synonym map), **or** the criterion rewritten honestly; the dual-write decision
-  recorded (`SPEC.md:234`).
+  recorded (`the initiative ticket:234`).
 - **49.8 STEWRD-CAP-17 in effect.** Type feat · M · marshal publishes bmad-loop run state to the
-  supervisor; marshal and doctor stop reading `~/.bmad-loops` (`SPEC.md:264`). **Shares its seam
+  supervisor; marshal and doctor stop reading `~/.bmad-loops` (`the initiative ticket:264`). **Shares its seam
   with the Hub's Track (`hub:CAP-3` on `spec-intelligence-hub`, published by marshal Epic 33) and the token economy's savings telemetry (STEWRD-CAP-7)** — one publisher, landed
   together, cross-station: ledger `blocked` on marshal 33's Track story once it exists.
 
-### 4.3 `epics.md` — Epic 44 paragraph
+### 4.3 `tickets.toml` — Epic 44 paragraph
 
 Append to the Epic 44 heading paragraph: "**Order amended 2026-09-09:** Epic 47's P1–P18 readiness
 lines precede the operator's 44.3 flip (47's HARD boundary); 48.1 precedes any ledger write on
@@ -252,10 +252,10 @@ ruling. Record: `sprint-change-proposal-2026-09-09-currency-review.md`."
 list + `src/platform/**`, `src/shared/packages/django-*/**`, `src/shared/packages/pyforge-marshal/**`,
 `src/shared/packages/pyforge-doctor/**`, `src/shared/packages/pyforge-scribe/**`.
 
-### 4.8 `sprint-status-ledger.yaml`
+### 4.8 Ledger keys
 
 Sixteen story keys + `epic-48`, `epic-49`, two retrospectives, all `backlog` — minted by
-`sprint_plan.py generate` (safe: sticky since `f527e526f0`). **Do not run `sprint-ledger-sync` in
+`sprint_plan.py generate` (safe: sticky since `f527e526f0`). **Do not run a status sync in
 any form until 48.1 lands**; the feed will lag the twin by these keys and that is correct.
 
 ### 4.9 `AGENTS.md:49`
@@ -277,7 +277,7 @@ Owner / Developer.
 | Doctor | 49.2 effect check; 48.7 AD-citation check gains the CAP form. |
 | Atlas | 49.4 (the real board); 49.3 (`start`/`get` reference). |
 | Scribe | 49.7. |
-| Developer agent (`bmad-build`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; **ledger via `sprint_plan.py generate` only until 48.1 lands.** |
+| Developer agent (`bmad-agent-dev`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; **ledger via `sprint_plan.py generate` only until 48.1 lands.** |
 | Warden | PR gate as usual; no second verdict. `capability-effect-check` is advisory. |
 
 **Success criteria.** 48.1: a test proves both guards fail-without / pass-with, and
@@ -295,15 +295,15 @@ Unifying now, re-home later; `single-spec-merge-timing` = now, before any 44.x f
 - `initiative-pyforge-steward.md` — `:488` amended; `:73` / `:315` floor → `3.14.*`;
   Constraints block *Correct-course 2026-09-09*; § Residual (2026-09-09); two `open_questions`;
   `updated: 2026-09-09`; two research companions; the two false `GraphStore` sites annotated.
-- `epics.md` — Epics 48 (8 stories) and 49 (8 stories); Epic 44 order paragraph.
+- `tickets.toml` — Epics 48 (8 stories) and 49 (8 stories); Epic 44 order paragraph.
 - `docs/dreams/pyforge-unifying-strategy.md` — Realization entry (correct-course).
 - PRD § 14 — dated paragraph.
 - `deferred-work-ledger.md` — `DW-RT-2026-09-02-2..6` `open → promoted` (→ 48.2–48.6);
   `DW-CC-2026-09-04-1` `open → resolved`.
 - `marshal-policy.toml` — `[epic_surfaces]` "48", "49".
-- `sprint-status-ledger.yaml` — 16 story keys + `epic-48`, `epic-49` + retrospectives via
+- Ledger — 16 story keys + `epic-48`, `epic-49` + retrospectives via
   `sprint_plan.py generate`; **no sync run** (see below).
 - `AGENTS.md:49` — **not** applied here; it is Story 48.1's task through `bmad-project-context`.
 - `implementation-readiness-report-2026-09-09-currency-review.md` — stamped by
-  `bmad-sprint-planning`.
+  `bmad-agent-po`.
 

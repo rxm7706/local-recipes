@@ -49,7 +49,7 @@ The factory ships constantly. Herald makes sure **anyone can see it** — and th
 ## Invisible engineering is failed engineering
 
 - The work is real; its story lives in commit logs and scrollback.
-- A page written from memory is wrong by the next merge — a count that moved, a command the station no longer has.
+- A page written from memory is wrong by the next merge — a count that moved, a command the station does not have.
 - Herald **derives, never declares**: every number a ledger row, every command one its station's contract lists.
 
 ---
@@ -236,4 +236,4 @@ Herald · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

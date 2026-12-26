@@ -11,10 +11,9 @@ difficulty: 'medium'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: true
-surface: ["_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse.md"]
+surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-every-pytest-preflight-lane-is-measured-for-test-plan.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-a-full-preflight-reuses-a-lane-s-green-verdict-f-plan.md
 warnings: []
@@ -1028,7 +1027,7 @@ that touches its station carries its touched weight.
 - AC4: met. The verdict is stop: 1.0% under this spec's rules, 1.3% relaxed, 23.3% at the optimistic ceiling, all
   below 50%. Story 117.51 stays blocked; this record is why.
 
-## Criteria from v6 epics.md (Story 117.50)
+## Criteria (Story 117.50)
 
 As the operator deciding whether to build test-level reuse,
 I want each test of every pytest preflight lane to record what it reads in one run, and twenty past pairs of commits replayed against those records,
@@ -1037,13 +1036,12 @@ So that test-level reuse is built only if it would save at least half of the fol
 **Type:** spike • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (measured, no text change); no AD moves
 **Flag:** none (`type: spike`; no product code ships)
 **Surface:** the story spec's own report; the recorder and the replay script live in the run's scratch, never in a tracked file
-**Spec:** `planning-artifacts/specs/spec-117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse.md` (the ledger key keeps the slug of the title it was minted with)
 **Given** lane reuse (Story 117.49) stopped at its measurement: the 32 of the 34 lanes it would always run that have a budget row hold 92.5% of the budgeted work of the 51 lanes with a row, and by the same rows the seven lanes this story first named hold 40% of it, without the heaviest lane (`test-ci@cfe`) or the third (`pyforge-marshal-test`) (the station Dream's entry of 2026-12-05; operator ruling "Amend, then dispatch")
 **When** every lane `list_preflight_lanes` lists runs once at a named `origin/main` commit `R` without a recorder, each in its own cgroup, for its CPU weight; every pytest lane, and each detector of `detectors-ci` alone, runs again at `R` with a recorder from the run's scratch that notes, per test and from every xdist worker, its opened files, checked paths, listed directories, `socket.connect` events, process starts and duration, and each lane's reads and time outside its tests; and twenty pairs from main's first-parent merge history are replayed by commit: a test reruns when a file it read or a directory it listed changed, when it started a process, when it read past the tree (any network connection among it), when its file is new or changed, or when the pair changes `pixi.lock` or `pixi.toml`, and reads outside a test's window count for every test of its lane
 **Then** the story spec reports, per lane, per pair and in total, the follow-up lane work and what test-level reuse would leave (each measured lane leaving its weight times its rerun and outside-test time over its total time, each unmeasured lane its whole weight), the recording overhead, and the counts the recorder cannot see
 **And** the verdict reads go at a total saving of 50% or more over the twenty pairs, and stop below it (operator ruling of 2026-12-04, "50%"); a go leaves Story 117.51 blocked until the operator unblocks it; no tracked file outside the story spec changes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8636, the archived Story 117.50's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (measured, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

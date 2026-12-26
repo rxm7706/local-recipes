@@ -8,7 +8,7 @@ difficulty: 'medium'
 story: 50-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-mason
 surface:
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   - .claude/skills/conda-forge-expert/scripts/
   - .claude/skills/conda-forge-expert/tests/unit/
   - .claude/skills/conda-forge-expert/guides/
@@ -19,7 +19,7 @@ surface:
   - src/shared/packages/pyforge-mason/tests/unit/
   - src/shared/packages/pyforge-mason/src/pyforge/mason/engines/
   - src/shared/packages/pyforge-mason/tests/meta/
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-50-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -49,7 +49,7 @@ Ledger key: `50-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or a plan's `status`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -78,7 +78,7 @@ Ledger key: `50-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 - 2026-11-29: final state after an independent audit of the branch. DW-1-4-1 is fixed here (it was closed as a duplicate of DW-1-3-1, which guarded only stderr). DW-2-9-1's stdout excerpt, removed by a later commit to keep a pinned test green, is back with that test updated. DW-1-8-1 (the nested value was still one line) and DW-2-2-7 (the narrowed match missed a path followed by a space, quote or colon) are completed. DW-1-4-2, DW-2-8-1, DW-2-7-1, DW-3-1-1, DW-3-5-1, DW-3-6-1, DW-3-6-2, DW-3-6-3, DW-mason-37-1, DW-2-3-3, DW-2-2-6 and DW-1-10-6 gained the failing-first tests AC2 asks for. The compiled skill's line anchors are re-derived after the last source edit. `tests/meta/test_persona_consults_cfe.py` is main's again (the branch had narrowed what counts as a mason story), except that its 11.1 platform check skips two named commits of this branch that are not mason stories (operator ruling 2026-11-29). `render.write` drops only a BrokenPipeError, so a full disk still fails the command. DW-mason-25-4-4 and DW-mason-egm-2026-11-2 are fixed in conda-forge-expert v8.106.10.
 - 2026-11-29: an independent review of the audit fixes found DW-5-5-4 untested; conda-forge-expert v8.106.11 adds `TestSelectorGatedPythonMin` and deletes the regex the fix left unused. The row is reopened: the reader still takes its input from the gitignored `.pixi` pinning file, where every `python_min` item is selector-gated, so a real checkout always gets the default floor; a real fix evaluates the selectors for a chosen platform.
 
-## Criteria from v6 epics.md (Story 50.2)
+## Criteria (Story 50.2)
 
 As an operator clearing mason's small deferred rows,
 I want each quick fix made and proved by a test,
@@ -87,7 +87,6 @@ So that the row can close without a new capability.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md`, `.claude/skills/conda-forge-expert/scripts/`, `.claude/skills/conda-forge-expert/tests/unit/`, `.claude/skills/conda-forge-expert/guides/`, `.claude/skills/conda-forge-expert/`, `pixi.toml`, `src/shared/packages/pyforge-doctor/tests/unit/`, `src/shared/packages/pyforge-mason/src/pyforge/mason/`, `src/shared/packages/pyforge-mason/tests/unit/`, `src/shared/packages/pyforge-mason/src/pyforge/mason/engines/`, `src/shared/packages/pyforge-mason/tests/meta/`
-**Spec:** `planning-artifacts/specs/spec-50-2-the-burn-down-s-quick-fixes.md`
 **Given** the triage lists 34 mason quick fixes, sorted with the worst first, each still to be re-read against the tree
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `mason`'s package suite, live-tree suite and `lint-types` exit 0

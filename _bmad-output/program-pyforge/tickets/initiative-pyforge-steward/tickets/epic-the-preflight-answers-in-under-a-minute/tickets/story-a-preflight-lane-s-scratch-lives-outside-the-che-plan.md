@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-selected-lanes-run-concurrently-and-share-no-mut-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-the-large-suites-run-under-pytest-xdist-locally-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-the-one-minute-budget-is-a-check-that-reads-the-plan.md
@@ -100,7 +99,7 @@ Type / Effort / Deps: fix / S / S-71.7.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32): "each lane gets its own temp dir, pytest basetemp
   and cache dir, and coverage data file", built by Story 71.3. STEWRD-CAP-159 names no location; this fix moves it and
-  keeps the property. It mints no CAP and changes no `SPEC.md` text.
+  keeps the property. It mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.7. Stories 71.5, 71.6 and 71.7 are `backlog` and queued; none moves the scratch. 71.5 (in flight on
   `dispatch/pyforge-steward/71.5` at `01484e98ac`) touches `scripts/detectors.py`, `pixi.toml` and `tests/scripts/`,
@@ -157,7 +156,7 @@ Type / Effort / Deps: fix / S / S-71.7.
   `.steward/preflight/` trees stay until the operator removes them).
 - Never let a scratch-removal failure change the exit code.
 - Never change `scripts/pre_push_preflight.sh`, `pixi.toml` or `.github/workflows/`.
-- Never hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `.gitignore` in 14 Specs' surfaces at `09bdfcf17b`; append the reconcile to the memlog of every Spec
@@ -186,7 +185,7 @@ Type / Effort / Deps: fix / S / S-71.7.
 - Ledger key: `71-8-a-preflight-lane-s-scratch-lives-outside-the-checkout`.
 - Ledger status at mint: `backlog`.
 - Deps: S-71.7 (and through it 71.5 and 71.6).
-- Spec: `../../../.memlog.md` records the mint; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; the initiative ticket untouched.
 - Surface: `preflight.py`, its unit tests, `.gitignore`. Epic 71 declares no `[epic_surfaces]` entry in
   steward's `marshal-policy.toml`, so marshal's derived default applies (`src/shared/packages/pyforge-steward/**`,
   steward's specs and implementation artifacts, `.gitignore`, `pixi.toml`, `pixi.lock`, `environment.yaml`,
@@ -243,7 +242,7 @@ Status: done
 
 **Residual risk:** SIGINT test is timing-sensitive; full suite passed once in this run.
 
-## Criteria from v6 epics.md (Story 71.8)
+## Criteria (Story 71.8)
 
 As the operator whose every hand push runs `pr-preflight` through the `pre-push` hook,
 I want each lane's temp dir, pytest basetemp and cache, coverage file and log to live outside the checkout,
@@ -254,7 +253,6 @@ So that tests that need a temp dir outside any git work tree pass locally as the
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`RUN_SCRATCH_RELATIVE` `:35`, `_lane_scratch_env` `:165`,
 `_run_lane_in_pool` `:300`, `run_preflight`'s scratch root `:447`), its tests under `src/shared/packages/pyforge-steward/tests/unit/`
 (`test_preflight_concurrency.py`'s `test_each_lane_gets_isolated_scratch_env` names the old place), `.gitignore`
-**Spec:** `planning-artifacts/specs/spec-71-8-a-preflight-lane-s-scratch-lives-outside-the-checkout.md`
 **Given** `09bdfcf17b`, where every lane's `TMPDIR`, `--basetemp`, `cache_dir`, `COVERAGE_FILE` and log sit under `.steward/preflight/<run-id>/`
 inside the checkout, nothing removes that tree, and `.gitignore` does not name it; with the lane's environment, `pyforge-doctor-scripts-test`
 fails four tests that need `git` in `tmp_path` to fail (measured on `21141248ca`: 4 failed, 1242 passed; 1246 passed with the default temp dir)

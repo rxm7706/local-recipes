@@ -8,7 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-platform-fifteen-factors/SPEC.md
   - src/platform/config/settings/base.py
   - src/platform/config/settings/production.py
   - src/platform/config/startup/stage_one.py
@@ -16,8 +15,6 @@ context:
   - src/platform/compose/keycloak/realms/platform-realm.json
   - src/platform/deploy/charts/platform/values.yaml
   - src/platform/deploy/charts/platform/templates/_helpers.tpl
-  - src/platform/deploy/README.md
-  - docs/reference/enterprise-deployment.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -37,7 +34,7 @@ declared_low_risk: false
 
 **Always:** pap:AD-12 holds — chart never renders `kind: Secret`; `COMPONENT_OIDC_CLIENT_SECRET` and Keycloak admin/DB passwords arrive via `existingSecret` secretKeyRef only. Keycloak is a chart `Deployment`, not a new infra kind — state lives in existing PostgreSQL (separate `keycloak` database). Realm JSON mirrors compose groups/clients/mappers. NetworkPolicy: web/worker egress to keycloak; keycloak ingress from web (+ ingress controller namespace for browser login); keycloak egress to postgres + DNS. Co-decision with Story 49.6 is naming-only here — do **not** set `IDP_CLAIMS_SNAPSHOT` / `IDP_USERINFO` (49.6 owns that). Update AD-1 image inventory test to include Keycloak image (sixth workload image).
 
-**Never:** No SaaS IdP as default. No Vault HTTP clients. No fourth backing-service kind beyond PostgreSQL + Redis + Kubernetes. No hand-edit of `sprint-status-ledger.yaml`.
+**Never:** No SaaS IdP as default. No Vault HTTP clients. No fourth backing-service kind beyond PostgreSQL + Redis + Kubernetes. No change to a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -135,7 +132,7 @@ Status: done
 - `pytest tests/test_chart_invariants.py -k test_image_inventory` — passed
 - `pytest tests/test_startup_required_settings.py` — 23 passed
 
-## Criteria from v6 epics.md (Story 48.9)
+## Criteria (Story 48.9)
 
 **Type:** decision+feat • **Effort:** M • **Deps:** S-48.4 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-86 (production half) • fleet readiness 2026-09-09, stB-B1 • co-decided with Story 49.6
 **Surface:** `src/platform/deploy/charts/platform/templates/` (a Keycloak `Deployment` + `Service` + its chart values), `src/platform/config/settings/production.py`, `src/platform/config/settings/base.py:564-580` (`COMPONENT_OIDC_*`), `docs/reference/enterprise-deployment.md`

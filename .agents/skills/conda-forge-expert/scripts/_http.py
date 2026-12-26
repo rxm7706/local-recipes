@@ -370,9 +370,9 @@ def _pixi_configured_hosts(config: dict | None = None) -> set[str]:
         except Exception as exc:  # noqa: BLE001 — best-effort, never fatal
             # `read_pixi_config` builds its layer list with `Path.home()`,
             # which raises RuntimeError when neither HOME nor a passwd entry
-            # resolves (rootless / arbitrary-UID containers). That used to be
-            # confined to the resolver paths; this gate put it on EVERY
-            # outbound request, so an unguarded raise would take down all HTTP.
+            # resolves (rootless / arbitrary-UID containers). This gate runs on
+            # EVERY outbound request, not on the resolver paths alone,
+            # so an unguarded raise would take down all HTTP.
             _log(f"_http: skipping pixi-config host derivation ({exc})")
             cfg = {}
     else:

@@ -1060,7 +1060,7 @@ def test_a_repository_missing_from_the_answer_clears_its_values(tmp_path):
         if "organization" in body["query"]:
             return _NO_ARCHIVED
         answer = _feedstock_answer(body)
-        del answer["data"]["r0"]  # no node, no error: GitHub no longer knows it
+        del answer["data"]["r0"]  # no node, no error: GitHub does not know it
         return answer
 
     ds.fetch_github((), ["fs000", "fs001"], fetcher=fetch)

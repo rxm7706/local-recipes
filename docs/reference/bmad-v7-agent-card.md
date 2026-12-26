@@ -4,12 +4,12 @@ sources:
   - docs/reference/bmad-estate-llms-full.md
   - docs/governance/bmad-module-set.toml
   - skills-lock.json
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # BMAD v7 operating card
 
-Harness-neutral card for Claude, Cursor, Copilot and Devin. The dated snapshot stays at `.claude/docs/bmad-v7-knowledge-base.md`; this page is the card every harness can open.
+Harness-neutral card for Claude, Cursor, Copilot and Devin. The detail behind it is the knowledge base, `.claude/docs/bmad-v7-knowledge-base.md`; this page is the card every harness can open.
 
 ## What is installed
 
@@ -40,16 +40,16 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | Write a PRD, UX or architecture document | John (`bmad-agent-pm`), Sally (`bmad-agent-ux-designer`), Winston (`bmad-agent-architect`) |
 | Research, brief, business case | Mary (`bmad-agent-analyst`), `bmad-deep-recon`, `bmad-brainstorming`, `bmad-forge-idea`, `bmad-distill` |
 | Find the next ready story | `uv run _bmad/method/scripts/tickets.py next [dir]`, or ask Sofia "what's next?" |
-| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch`; `marshal factory spin` is parked and refuses with `MRS-SPIN-019` |
+| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch`, one session per Story; `marshal factory loop`, which runs the bmad-loop engine over a station's Stories, is parked and refuses with `MRS-LOOP-019` |
 | Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`) where it has no plan: `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Accept a built story | `tickets.py mark <ref> done`, or tell Sofia. The build skill never writes `done` |
 | Review code | `bmad-code-review`. Implementation and review stay separate sessions |
 | Close an epic | `bmad-retrospective` on the epic, then Sofia closes it |
-| Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` (v7.3.0 ships no `spec_lint.py`) |
+| Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` |
 | Change how a skill behaves | `bmad-customize`. It writes sparse files under `_bmad/custom/` |
 | Add or remove a module | Ask `bmad`. An upgrade of the estate goes through steward |
 
-## Rules that hold in v7
+## Rules that hold
 
 - Never edit an installed skill folder or `_bmad/config.toml`. Team changes go in `_bmad/custom/`.
 - Keep overrides sparse. A key the skill does not declare halts rendering.
@@ -57,33 +57,16 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 - Statuses in order: `draft`, `ready-for-dev`, `in-progress`, `in-review`, `built`, `done`; plus `blocked`, `dropped`.
 - This repo: Dream, Spec, Story before code. Work in a steward worktree. Land through a PR.
 
-## Name lookup, v6 to v7
-
-| v6 name you know | v7 |
-|---|---|
-| bmad-help | `bmad` |
-| bmad-spec, bmad-create-epics-and-stories, bmad-sprint-planning, bmad-correct-course | `bmad-agent-po` (Sofia) |
-| bmad-prd, bmad-product-brief, bmad-prfaq | `bmad-agent-pm`, `bmad-agent-analyst` |
-| bmad-architecture, bmad-ux | `bmad-agent-architect`, `bmad-agent-ux-designer` |
-| v6 epic list and sprint status file | tickets.toml, plan or result-file frontmatter, `tickets.py status` |
-| SPEC.md plus .memlog.md | The container ticket plus a per-ticket memlog |
-| Story spec file | story ticket, then a story plan or a result file |
-| bmad-agent-builder, bmad-workflow-builder, bmad-module-builder | `bmad-toolsmith` |
-| bmad-eval-runner | `bmad-eval` |
-| bmad-cis skills | `bmad-creative-agent-director` |
-| bmad-testarch skills, bmad-teach-me-testing | `bmad-tea` skills |
-| 6.x config.yaml files | `_bmad/config.toml` and `_bmad/custom/config.toml` |
-
 ## Source ranking
 
-Installed skills beat official docs. Official docs at https://docs.bmad-method.org/ beat field guides. Field guides beat bmadcode.com. `bmadcode.com/method` may still describe v6.
+Installed skills beat official docs. Official docs at https://docs.bmad-method.org/ beat field guides. Field guides beat bmadcode.com.
 
 ## Upgrade
 
 Move BMAD only through `pyforge steward upgrade bmad-core`. Never unpinned `npx bmad-method`, a bare `bmad setup`, or a plugin-marketplace install on top of this tree.
 
-## Related
+## More detail
 
 - Field guides: `docs/reference/bmad-v7-field-guides.md`
-- Snapshot addendum of 2026-12-23: `.claude/docs/bmad-v7-knowledge-base.md` section 17
+- Knowledge base: `.claude/docs/bmad-v7-knowledge-base.md`
 - Boot how-to: `docs/how-to/configure-your-coding-agent.md`

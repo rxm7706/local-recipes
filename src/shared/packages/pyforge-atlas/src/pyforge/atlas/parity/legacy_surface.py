@@ -1,16 +1,16 @@
-"""The legacy-surface view registry + the AD-14 parity-scope boundary (B4).
+"""The parity-view registry (``LEGACY_SURFACE_VIEWS``) + the AD-14 parity-scope boundary (B4).
 
-Q1's adopted default (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §11 / ARCHITECTURE-SPINE AD-19):
+Q1's adopted default (ARCHITECTURE-SPINE AD-19):
 parity is proven by **exact row-count + value parity on the ``v_actionable_packages``-family views**,
 with timestamp/ordering-only diffs documented benign. This module freezes that
-family (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.3 view discipline; cf-atlas-legacy
-``engineering-contracts.md`` § View discipline) and encodes the **AD-14 boundary**: B4 compares LEGACY-SURFACE
+family (the views conda-forge-expert's
+``scripts/conda_forge_atlas.py`` creates) and encodes the **AD-14 boundary**: B4 compares LEGACY-SURFACE
 outputs only — the B8/B9/B10 new-signal datasets (basilisk / release-velocity /
 migration-readiness) are NEVER parity-gated.
 
 Pure data + helpers only — no IO. The credentialed comparator (in ``tests/unit/parity/``)
 consumes this registry: in CREDENTIALED mode it reads ``SELECT * FROM <view>`` from
-the real legacy ``cf_atlas.db`` (which already defines these views) and composes the
+the real ``conda_forge_atlas.db`` (which defines these views) and composes the
 comparable frame from the named Kedro Parquet datasets. The per-view composition
 detail is finalized at the attended event against the real schema (DW-B4); in-loop
 the registry is exercised with synthetic data (fixture mode).
@@ -23,13 +23,13 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class LegacySurfaceView:
-    """One legacy-surface view in the Q1 parity set.
+    """One view of the Q1 parity set.
 
-    - ``view``: the legacy ``cf_atlas.db`` view name — the credentialed comparator
-      reads ``SELECT * FROM <view>`` directly (the legacy DB already defines it).
+    - ``view``: the ``conda_forge_atlas.db`` view name — the credentialed comparator
+      reads ``SELECT * FROM <view>`` directly (that database defines it).
     - ``kedro_datasets``: the migrated Parquet output(s) that BACK the view; the
       comparator composes the Kedro-side comparable frame from these.
-    - ``scope_note``: the ``# scope:`` justification (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.3
+    - ``scope_note``: the ``# scope:`` justification (the view-discipline
       meta-test).
     """
 
@@ -78,10 +78,9 @@ LEGACY_SURFACE_VIEWS: tuple[LegacySurfaceView, ...] = (
 
 # --- AD-14: the parity-scope boundary -------------------------------------
 # B8/B9/B10 are additive NEW-SIGNAL stories, NEVER parity-gated
-# (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §9 preamble;
-# ARCHITECTURE-SPINE AD-14). Their output datasets are OUT of B4's parity set. The
+# (ARCHITECTURE-SPINE AD-14). Their output datasets are OUT of B4's parity set. The
 # names below are the planned new-signal outputs; the invariant that MATTERS is
-# that NONE of them is ever a legacy-surface view (test_legacy_surface_scope).
+# that NONE of them is ever a parity view (test_legacy_surface_scope).
 @dataclass(frozen=True)
 class NewSignalDataset:
     name: str
@@ -101,12 +100,12 @@ EXCLUDED_NEW_SIGNAL_DATASETS: frozenset[str] = frozenset(d.name for d in NEW_SIG
 
 
 def legacy_surface_view_names() -> tuple[str, ...]:
-    """The names of the Q1 legacy-surface views compared at B4."""
+    """The names of the Q1 parity views compared at B4."""
     return tuple(v.view for v in LEGACY_SURFACE_VIEWS)
 
 
 def parity_scoped_kedro_datasets() -> frozenset[str]:
-    """Every Kedro Parquet dataset that backs a legacy-surface view — the full
+    """Every Kedro Parquet dataset that backs a parity view — the full
     set of outputs in B4's parity scope. Used to assert the parity scope never
     reaches into a B8/B9/B10 new-signal dataset (AD-14)."""
     return frozenset(ds for v in LEGACY_SURFACE_VIEWS for ds in v.kedro_datasets)
@@ -116,4 +115,4 @@ def view_by_name(name: str) -> LegacySurfaceView:
     for v in LEGACY_SURFACE_VIEWS:
         if v.view == name:
             return v
-    raise KeyError(f"{name!r} is not a legacy-surface parity view")
+    raise KeyError(f"{name!r} is not a parity view")

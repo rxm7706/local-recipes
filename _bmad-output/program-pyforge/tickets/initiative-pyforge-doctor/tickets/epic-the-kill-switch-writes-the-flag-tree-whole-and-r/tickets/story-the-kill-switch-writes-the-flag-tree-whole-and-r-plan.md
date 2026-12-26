@@ -16,11 +16,10 @@ surface:
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_live_flag_kill_switch.py'
   - 'src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - docs/dreams/pyforge-doctor.md
   - src/shared/packages/pyforge-core/src/pyforge/core/atomic_write.py
@@ -57,7 +56,7 @@ Ledger key: `62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-rea
 **Never:**
 - Never add a second file the actuator writes (a journal, a textfile metric): the flag tree is its one write under DOCTOR-CAP-96 and NFR-1, and a third sanctioned write is a Spec change this story does not carry.
 - Never add an environment variable, a flag, an option or an exit code, and never remove the counter. The named refusal is exit 2, the code `contract.md` already gives a refused actuator.
-- Never hand-edit a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a generated page.
 
 ## Acceptance Criteria
 
@@ -120,7 +119,7 @@ Ledger key: `62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-rea
 - 2026-11-25: the story is implemented and in review. Not this story's to write, left with the lead: the row's closure in the deferred-work ledger, the ledger key, the memlog and spec-surface stamp for `contract.md`, and the epics and Dream wording.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 62.1)
+## Criteria (Story 62.1)
 
 As the operator who turns a capability off with `doctor flags kill-switch`,
 I want the flag tree replaced in one step and the reason I gave printed with the result,
@@ -129,7 +128,6 @@ So that no reader sees a half-written tree while the switch is thrown, and the r
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-96 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a reader of the flag tree sees the old tree or the new one, never a partial one, and the operator's reason is on record after the command exits)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/actuators/flag_kill_switch.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_flag_kill_switch.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`
-**Spec:** `planning-artifacts/specs/spec-62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-reason.md`
 **Given** `disable_flag` writes `flags.json` with `Path.write_text`, which truncates the file before it writes, and `record_kill_switch_metric` increments a counter that no scrape reads before the one-shot command exits
 **When** each of the two defects of `DW-doctor-61-1-2` is first reproduced against the tree, and then the tree is written through `pyforge.core.atomic_write` with the file's own mode kept, and the command's result line names the reason
 **Then** a failure during the write leaves `flags.json` byte-identical and no temporary file beside it, a symlinked tree is still a symlink and its target reads DISABLED, a tree whose directory the process cannot write is a named refusal at exit 2 with the file byte-identical, the one result line of a successful run carries the flag, the path, the state change and the reason, and the read-only guard still proves the actuator module writes and still fails when a third module does

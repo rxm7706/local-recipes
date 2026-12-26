@@ -21,7 +21,7 @@ evidence:
 
 ## Epic summary
 
-- **Epics and stories.** Seven one-story epics (`epics.md` lines 11814 to 11975), each minted from a dated entry on
+- **Epics and stories.** Seven one-story epics (`tickets.toml` lines 11814 to 11975), each minted from a dated entry on
   `docs/dreams/pyforge-marshal.md` and an operator line quoted in the epic header:
   - **119** (*A challenge run past its ceiling is checked without a race*, `spec-pyforge-marshal:MARSHL-CAP-298`, fix, minted
     2026-11-21): `test_a_session_past_its_ceiling_exits_1_with_outcome_error` waits up to 2 s for its fake session's pid
@@ -46,7 +46,7 @@ evidence:
   - **125** (*Marshal's loop-runner plugin is registered under marshal's name*, `spec-pyforge-unifying-strategy:UNIFY-CAP-18`,
     chore, 2026-11-26): the `pyforge.core.hooks` entry point `bmad-loop` becomes `marshal-runner-bmad-loop` in
     `pyproject.toml`. Selection stays by `plugin_id`.
-- **Status.** Every story key and `epic-119` to `epic-125` read `done` in `sprint-status-ledger.yaml` (lines 136 and
+- **Status.** Every story key and `epic-119` to `epic-125` read `done` in the tracked ledger (lines 136 and
   143 to 148; 618 to 633). Every story spec's frontmatter reads `status: 'done'`. The `epic-N-retrospective` keys read
   `optional`. No `pending_stories`: the completeness gate passes on the tracked ledger.
 - **Landing.** Six stories are on `origin/main` (`3556bd1f2e`), each by `git merge-base --is-ancestor`; the evidence
@@ -57,7 +57,7 @@ evidence:
   stage root behind a symlinked temp directory. Story 126.4 (`bfa5fe8db8`) changed `dispatch_verify.py`,
   `adapters/session_group_psutil.py`, `seed/detect/findings.py` and `seed/detect/optout.py`, so marshal reads a zombie
   without `/proc` and its remedies name commands that exist. Marshal's memlog names both (entries 2387 to 2390).
-- **Evidence inventory.** Available: `epics.md`, the seven story specs, the ledger, the marshal Spec memlog (entries
+- **Evidence inventory.** Available: `tickets.toml`, the seven story specs, the ledger, the marshal Spec memlog (entries
   2386 to 2406 cover the window), the deferred-work ledger, the commits and merges, `git_evidence.py` output, and the
   acceptance commands re-run today. The Review section of `spec-125-1-...` is in the working tree and not yet committed:
   another agent is editing it on this branch now, and this retro reads it as found. Missing: the build agents' session
@@ -74,7 +74,7 @@ prevents the next one.
    `deferred-work-ledger.md` lines 9237 (`DW-marshal-114-2-3`), 9259 (`DW-marshal-114-3-2`) and 9314
    (`DW-marshal-116-4-1`) all read `status: open`. `tests/meta/test_spec_names_live_paths.py:120-121` still carries the
    two `MARSHL-CAP-305` ALLOW entries, with the reason "open while MARSHL-CAP-305 reads ready". `grep -nE
-   'MRS-CHAIN-005|MRS-PREFLIGHT-016|MRS-REFRESH-008' core/verdict.py` exited 1 today. Epics 122 and 124 edited
+   'MRS-CHAIN-005|MRS-PREFLIGHT-016' core/verdict.py` exited 1 today. Epics 122 and 124 edited
    `core/verdict.py` and `cli/main.py`, the modules next to two of these rows, and left both rows alone.
    *Instance:* defer; each row stays open (action items 1 to 3). *Prevention:* when a story edits a module that an open
    row names, its mint lists that row and either folds it in or says why not. AGENTS.md behavioural guideline 3 makes
@@ -173,7 +173,7 @@ Run 2026-11-26 in this worktree. Each verdict comes from the exit code; the coun
 ## Previous-retro follow-through
 
 The 2026-11-13 retro's verdict was **rejected** because every key of Epics 114 to 118 was then `backlog` or `blocked`.
-The ledger now reads `done` for all 22 story keys and for `epic-114` to `epic-118` (`sprint-status-ledger.yaml` lines
+The ledger now reads `done` for all 22 story keys and for `epic-114` to `epic-118` (the tracked ledger lines
 114 to 135 and 608 to 616), so the condition that forced that verdict is gone. Its six action items:
 
 | # (2026-11-13) | State on 2026-11-26 | Evidence |
@@ -206,7 +206,7 @@ All are proposed; this retrospective applies none of them.
 | # | Action | Owner | Kind |
 |---|---|---|---|
 | 1 | Amend `spec-pyforge-marshal:MARSHL-CAP-305`'s guard clause to name the off-tree start (memlog change entry and render), closing `DW-marshal-116-4-1`. Carried from 2026-11-13. | marshal (next Spec story) | spec reconciliation |
-| 2 | Add verdict-lattice rows for `MRS-CHAIN-005`, `MRS-PREFLIGHT-016` and `MRS-REFRESH-008`, closing `DW-marshal-114-3-2`. Carried. | marshal | remediation |
+| 2 | Add verdict-lattice rows for `MRS-CHAIN-005` and `MRS-PREFLIGHT-016`, closing `DW-marshal-114-3-2`. Carried. | marshal | remediation |
 | 3 | Drop the two dead `MARSHL-CAP-305` ALLOW entries, closing `DW-marshal-114-2-3`. Carried. | marshal | remediation |
 | 4 | Decide whether `ad-citation-check` scans `django-*` portals and data files, or records why it does not (finding 4). | the owner of `spec-one-chain-per-station` | tooling |
 | 5 | Test fakes match argv tokens; a test that reads a file a subprocess writes waits a bounded time (finding 5). | marshal (story authors) | process lesson |
@@ -230,7 +230,7 @@ missing from 119.1 and 120.1 (finding 6). Story 125.1 is accepted on its branch 
 ## Assumptions
 
 - The epics were taken from the invocation (119 to 124 landed on `origin/main`, plus 125 on this branch), not
-  auto-detected. The completeness check read the tracked `sprint-status-ledger.yaml`. `sprint_status.py detect-epic`
+  auto-detected. The completeness check read the tracked ledger. `sprint_status.py detect-epic`
   was not run, because this worktree's `implementation-artifacts/` feed is not part of the evidence for a landed
   window.
 - The EGM drift stage (the activation append step in `_bmad/custom/bmad-retrospective.toml`) was skipped:
@@ -242,5 +242,5 @@ missing from 119.1 and 120.1 (finding 6). Story 125.1 is accepted on its branch 
 - Phase 5's `sprint_status.py update` was not run, and no `--set-action-status` transitions were written. This run
   writes no ledger or feed, so `epic-119-retrospective` to `epic-125-retrospective` stay `optional`, and the action
   items above are recorded only here.
-- The document lives at `planning-artifacts/retros/retro-pyforge-marshal-2026-11-26.md`, the station's tracked retro
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/retro-pyforge-marshal-2026-11-26.md`, the station's tracked retro
   home that the chain-currency sweep reads, not at the skill's default Tier-3 path.

@@ -22,12 +22,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-58-2-a-station-with-no-real-app-keeps-the-slice-1-stub-unchanged.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 
 ## I/O & Edge-Case Matrix
@@ -35,18 +35,17 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | only marshal has a real app **When** this story lands **Then** `spec-mcp-era-isolation`'s CAP-1..145 acceptance (dual-era handshake, protocol-version negotiati… | this story lands **Then** `spec-mcp-era-isolation`'s CAP-1..145 acceptance (dual-era handshake, protocol-version negoti… | `spec-mcp-era-isolation`'s CAP-1..145 acceptance (dual-era handshake, protocol-version negotiation, 405 on non-POST) still holds unchanged for every station without one | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | `_apps` covers all 9 default stations while `_real_apps` covers only `{"marshal"}` | n/a |
-| And-clause from epics.md | when the story lands | a `django.setup()` failure for any reason falls back to the stub for **every** station, covered directly by a mocked-failure unit test on that isolation seam | n/a |
+| And-clause from tickets.toml | when the story lands | `_apps` covers all 9 default stations while `_real_apps` covers only `{"marshal"}` | n/a |
+| And-clause from tickets.toml | when the story lands | a `django.setup()` failure for any reason falls back to the stub for **every** station, covered directly by a mocked-failure unit test on that isolation seam | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
-Surface: named on the story in epics.md
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: named on the story in tickets.toml
 Ledger key: `58-2-a-station-with-no-real-app-keeps-the-slice-1-stub-unchanged`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-58-2-a-station-with-no-real-app-keeps-the-slice-1-stub-unchanged.md`.
 
 ## Epic excerpt
 
@@ -78,7 +77,7 @@ managers starting cleanly
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 58.2)
+## Criteria (Story 58.2)
 
 As a platform operator,
 I want every station without a real in-process MCP app to keep answering exactly as

@@ -9,10 +9,9 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
-  - .claude/memory/MEMORY.md
+  - .agents/memory/MEMORY.md
 deferred: []
 declared_low_risk: false
 ---
@@ -110,7 +109,7 @@ No co-governor Spec required a second memlog entry (`spec_surface_reconcile.py` 
 
 **Residual risk.** Preamble-only parallel appends on the live index are covered by the same insertion helper but are rare in practice.
 
-## Criteria from v6 epics.md (Story 83.13)
+## Criteria (Story 83.13)
 
 As the operator reading a healed team-memory index,
 I want the union to insert appended lines without reflowing the file,

@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-every-derived-surface-regenerates-from-the-lock-plan.md
@@ -153,7 +152,7 @@ Type / Effort / Deps: fix / S / none.
   bmad-suite floors from the batch (Story 103.2). `spec-pyforge-steward` STEWRD-CAP-166 (FR-39): `steward ci status` judges
   every CI surface (Story 99.3) and marks the ones the master switch pauses (Story 103.1). This story makes the first
   run the generator it names and say when one fails, and the second hold 103.1's retired-row rule. It mints no CAP
-  and changes no `SPEC.md`.
+  and changes no initiative ticket.
 - **Governance.** `estate_reconcile.py` and `ci.py` are on `spec-pyforge-steward`'s surface and on
   `spec-pyforge-core`'s (every station's `src/`); `scripts/pixi_env_matrix.py` and the two test files on
   `spec-pyforge-steward`'s.
@@ -275,7 +274,7 @@ the real `run_status` with a fake `gh` runner over a fixture registry and workfl
 ## Binding
 
 - Parent Spec capabilities: fixes under `spec-pyforge-steward` STEWRD-CAP-167 (`estate reconcile`) and STEWRD-CAP-166
-  (`steward ci status`). No CAP is minted, and no `SPEC.md` text changes.
+  (`steward ci status`). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-17 (reconcile's env matrix never
   regenerates, and a retired row reads paused by the master) entry.
 - Epic: Epic 108 (new), Story 108.1; `epic-108` and `epic-108-retrospective` are minted with it. A new epic because
@@ -294,7 +293,7 @@ the real `run_status` with a fake `gh` runner over a fixture registry and workfl
 
 ## Epic excerpt
 
-Story 108.1 in `epics.md` § Epic 108: `estate reconcile` reds on a failed generator, and a retired CI row is never
+Story 108.1 in `tickets.toml` § Epic 108: `estate reconcile` reds on a failed generator, and a retired CI row is never
 paused by the master.
 
 ## Verification
@@ -483,7 +482,7 @@ never through a pipe.
   after), tea-playwright-check, ad-citation, frontmatter-duplicate-keys, governance-currency and llms-full-check, each
   exit 0; `python scripts/ci_surface_gates.py --check` exit 0. `bmad_tea_playwright.py --project pyforge-steward`
   exit 0 (388 stories, 140 test files).
-- `sprint-ledger-sync -- --project steward` from a worktree-local feed seeded from the tracked twin: exit 0, `wrote
+- the status sync for steward, from a worktree-local feed seeded from the tracked twin: exit 0, `wrote
   steward (604)`; `story-status-check` exit 0 after it.
 - `spec-surface-check`: exit 0, last, after the memlog entries on `spec-pyforge-steward` and `spec-pyforge-core` (the
   two Specs whose surfaces hold the changed paths) and one scoped stamp each; the baseline moves only those Specs'
@@ -495,7 +494,7 @@ never through a pipe.
 - Not run here: the full `pr-preflight` (left to the orchestrator before the push), and the station suites other than
   steward's and core's; no other station's tests read a changed line.
 
-## Criteria from v6 epics.md (Story 108.1)
+## Criteria (Story 108.1)
 
 As the operator who lands an estate refresh or reads `steward ci status` while `PAUSE_ALL_CI` is on,
 I want every reconcile generator to run as its script expects and any failure to red the run by name, and a retired
@@ -504,14 +503,13 @@ So that a green reconcile means every derived surface regenerated, and the pause
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fix under spec-pyforge-steward STEWRD-CAP-167 (FR-40; Stories 100.3, 103.2) and STEWRD-CAP-166 (FR-39; Stories 99.3, 103.1); AD-1, AD-8 • Dream 2026-10-17 (reconcile's env matrix never regenerates, and a retired row reads paused by the master) • closes `DW-steward-103-3-2`, `DW-steward-101-1-2` • orchestrating session's brief, 2026-10-17
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1); the story spec records `flag-exempt: detector-or-gate`
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py` (`_build_generators` about :108-:121, `GATING_CHECKS` about :142, `_run_generator` about :238, `run_reconcile` about :370-:485); `src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py` (`_row_gated_by_master` about :500); `scripts/pixi_env_matrix.py` (the usage docstring only); `src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py`; `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py`; `.github/workflows/pyforge-station-tests.yml` (steward's `changes` paths gain `scripts/pixi_env_matrix.py`); `planning-artifacts/deferred-work-ledger.md` (the two rows closed); `planning-artifacts/test-architecture.md` (regenerated by `bmad_tea_playwright.py`)
-**Spec:** `planning-artifacts/specs/spec-108-1-estate-reconcile-reds-on-a-failed-generator-and-a-retired-ci-row-is-never-paused-by-the-master.md`
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py` (`_build_generators` about :108-:121, `GATING_CHECKS` about :142, `_run_generator` about :238, `run_reconcile` about :370-:485); `src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py` (`_row_gated_by_master` about :500); `scripts/pixi_env_matrix.py` (the usage docstring only); `src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py`; `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py`; `.github/workflows/pyforge-station-tests.yml` (steward's `changes` paths gain `scripts/pixi_env_matrix.py`); `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` (the two rows closed); `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md` (regenerated by `bmad_tea_playwright.py`)
 **Given** `ab38be642f`, where `_build_generators` runs `pixi_env_matrix.py --update <Dream>` with the Dream positional, which the script's parser refuses with exit 2, writing nothing; `run_reconcile` acts on a generator's exit only for `generate-bmad-suite`, and `GATING_CHECKS` has no matrix check; the BMAD-estate catalog generator runs `sys.executable -m pyforge.scribe.cli`, which the `pyforge-steward` env the duty runs in cannot import (exit 1); and `_row_gated_by_master` leaves out rows of `kind` `value` or `retired`, though the registry records retirement in `state` and its schema has no `retired` kind
 **When** `estate reconcile` runs its generators and checks, or `ci status` reads a retired row whose workflow file still exists and reads `PAUSE_ALL_CI` while it is `true`
 **Then** the `env-matrix` generator runs `--update --dream docs/dreams/pyforge-unifying-strategy.md`, which the script's own parser accepts; the BMAD-estate catalog generator runs in `pyforge-guild` (`pixi run --as-is -x -e pyforge-guild python -m pyforge.scribe.cli catalog bmad-estate --write`), so every generator runs in an env that carries what it imports; every generator's journal row carries its label; a generator that exits non-zero reds the run with exit 1, naming its label, exit code and command, after the remaining generators, every check and the spec-surface reconcile have run and been journaled; `GATING_CHECKS` gains `pixi-env-matrix-check` (`pixi_env_matrix.py --check --dream` the same Dream, in the Guild env); and the retired row carries `paused_by_master` `false`, with verdict `drift` ("retired but … still exists")
 **And** with every generator green, the run's summary and exit are what they were at `ab38be642f`, and its checks are those plus the one new row; a unit test runs the generator's and the check's argv against a scratch copy of the script (exit 0, the matrix written and current) and the old argv against it (exit 2, nothing written); every generator's argv is pinned as a literal list; each new rule's mutation fails a named test; `pixi run --frozen -e pyforge-steward pyforge-steward-test` and `pixi run --frozen -e pyforge-guild lint-types` green; each governing Spec's memlog reconciles the changed paths before its scoped stamp
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 7363, the archived Story 108.1's `**FR/AD:**` field: fix under spec-pyforge-steward CAP-167 (FR-40; Stories 100.3, 103.2) and CAP-166 (FR-39; Stories 99.3, 103.1); AD-1, AD-8
+The entry covers `STEWRD-CAP-166`.

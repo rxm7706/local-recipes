@@ -1,7 +1,7 @@
 """Parity-evidence + retirement-gate tests (Story B4, AC-3).
 
-The retirement gate is the machine encoding of AD-19/FR-4: the legacy orchestrator
-may be marked for retirement ONLY after every legacy-surface view has a
+The retirement gate is the machine encoding of AD-19/FR-4: conda-forge-expert's orchestrator
+may be marked for retirement ONLY after every parity view has a
 credentialed, zero-material-drift, human-signed parity record. In-loop (no
 credentialed records, no sign-off) the gate MUST refuse — the honest state until
 the attended event.

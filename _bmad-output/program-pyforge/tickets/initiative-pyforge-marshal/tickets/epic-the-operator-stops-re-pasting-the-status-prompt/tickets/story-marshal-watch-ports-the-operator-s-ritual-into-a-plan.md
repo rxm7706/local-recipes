@@ -16,7 +16,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Watching a live `bmad-loop` run or `bmad-build-auto` dispatch today means an
+**Problem:** Watching a live `bmad-loop` run or `bmad-agent-dev` dispatch today means an
 operator hand-driving a ritual through a chat session: `bmad-loop status <run_id> --json`,
 `bmad-loop list --json`, `marshal status --project <slug>`, diffing the result against what was
 true minutes ago, and deciding how long to wait before checking again. That ritual was worked
@@ -49,21 +49,21 @@ status engine.
   status <run_id> --json` for per-story detail, `bmad-loop list --json` for overall run status.
   `marshal status --project <slug>`'s `dispatch_*` fields are consulted ONLY for supervisor
   liveness (`data.homes[0].state`), never as this pattern's per-story ground truth — they can
-  describe a stale, unrelated prior `bmad-build-auto` dispatch for the same slug.
-- For the `bmad-build-auto` pattern (no live/paused `bmad-loop` row for the slug), ground truth is
+  describe a stale, unrelated prior `bmad-agent-dev` dispatch for the same slug.
+- For the `bmad-agent-dev` pattern (no live/paused `bmad-loop` row for the slug), ground truth is
   entirely `marshal status --project <slug>`'s `dispatch_*` fields
   (`dispatch_run_id`/`dispatch_completion_verdict`/`dispatch_verification_verdict`/
   `dispatch_supervisor_alive`/`current_story`/`escalation_reason`).
 - Auto-detect pattern and run_id when `--run` is omitted: check for a `running`/`paused` row in
   `bmad-loop list --json` first (bmad-loop pattern wins if present), else fall back to
-  `marshal status`'s `dispatch_run_id` (bmad-build-auto pattern).
+  `marshal status`'s `dispatch_run_id` (bmad-agent-dev pattern).
 - Persist the last observation as a small local JSON cache (one file per pinned
   slug+run_id, one shared file for `--fleet`), under
   `.claude/data/marshal-run-watch/<slug>__<run_id>.json` / `.claude/data/marshal-run-watch/__fleet__.json`
   — mirroring the skill's own cache convention. Missing or unreadable cache means "first
   observation," never a fabricated delta.
 - Compute `changed` from: any story's `phase`/`commit_sha` (bmad-loop) or
-  `dispatch_completion_verdict`/`dispatch_verification_verdict` (bmad-build-auto); the run's
+  `dispatch_completion_verdict`/`dispatch_verification_verdict` (bmad-agent-dev); the run's
   overall status; a new `paused_reason`/`escalation_reason`; the loop branch's SHA (`git
   rev-parse origin/loop/<slug>`, best-effort — a `git` failure is a finding, not a crash).
 - Recommend a next-check delay in the report: `min(300, seconds_to_next_half_hour_boundary)`
@@ -92,7 +92,7 @@ status engine.
 | Pinned bmad-loop run, story completed | A story's `phase`/`commit_sha` changed since cache | Full report surfaces the completion under Session Completions / Delta | No error expected |
 | Stale unrelated dispatch record present | `marshal status --project X`'s `dispatch_*` describes a different, older run than live `bmad-loop status` | Report uses only the `bmad-loop` result for per-story detail and states the stale record was ignored | No error expected |
 | Station scope, no run given | `--project X` alone, live bmad-loop row exists | Auto-detects bmad-loop pattern + that run's id, proceeds as pinned | No error expected |
-| Station scope, no run given | `--project X` alone, no bmad-loop row, dispatch record exists | Auto-detects bmad-build-auto pattern from `marshal status`'s `dispatch_run_id` | No error expected |
+| Station scope, no run given | `--project X` alone, no bmad-loop row, dispatch record exists | Auto-detects bmad-agent-dev pattern from `marshal status`'s `dispatch_run_id` | No error expected |
 | Fleet scope | `--fleet` | Compact per-project snapshot, escalated/paused sorted first, discovered live from `_bmad-output/projects/*/` | No error expected |
 | Run paused/escalated | `bmad-loop status`'s `paused_stage == "escalation"` | User Action Required section states the blocking condition; delay recommendation is boundary-only | No error expected |
 | Run finished | `bmad-loop status`'s `finished: true` | Report states completion; no next-check delay recommended | No error expected |
@@ -161,7 +161,7 @@ status engine.
 
 **Pattern auto-detection.** Reuse the skill's own Step 0 logic verbatim: check
 `~/.bmad-loops/<slug>/.bmad-loop/runs/` existence and `bmad-loop list --json` for a
-`running`/`paused` row first; only fall back to the `bmad-build-auto`/`dispatch_run_id` reading
+`running`/`paused` row first; only fall back to the `bmad-agent-dev`/`dispatch_run_id` reading
 when no such row exists. This ordering matters — a station can have BOTH a live `bmad-loop` run
 and a stale `dispatch_*` record simultaneously (observed live 2026-09-15 on pyforge-herald), and
 the `bmad-loop` row must win.
@@ -185,13 +185,13 @@ local-timezone drift between the CLI and whatever `/loop` session recommends a d
 
 ## Auto Run Result
 
-## Criteria from v6 epics.md (Story 44.1)
+## Criteria (Story 44.1)
 
 As a fleet operator,
 I want a `marshal watch` CLI verb that gathers ground truth for a pinned run, a station's
 current run, or the whole fleet, diffs it against the last observation, and reports only
 what changed plus a recommended next-check delay,
-So that watching a live `bmad-loop` run or `bmad-build-auto` dispatch is a marshal capability
+So that watching a live `bmad-loop` run or `bmad-agent-dev` dispatch is a marshal capability
 I can run from any terminal, not a chat ritual I re-paste by hand every time.
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-marshal-run-watch CAP-1, CAP-2
@@ -199,7 +199,7 @@ I can run from any terminal, not a chat ritual I re-paste by hand every time.
 `cli/main.py` (subparser wiring, mirroring `status`/`homes`/`check`), and its test suite under
 `src/shared/packages/pyforge-marshal/tests/`. Reuses `bmad-loop status <run_id> --json` /
 `bmad-loop list --json` (bmad-loop pattern) and `marshal status --project <slug>`'s `dispatch_*`
-fields (bmad-build-auto pattern) as ground truth — no new data source.
+fields (bmad-agent-dev pattern) as ground truth — no new data source.
 **Given** `marshal watch --project <slug> --run <run_id>` is invoked against a live `bmad-loop`
 run, or `marshal watch --project <slug>` with no run pinned (auto-detecting the station's
 current run, either pattern), or `marshal watch --fleet` (every project under

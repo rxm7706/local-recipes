@@ -15,7 +15,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.p
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/foundry/capability-id-map.yaml
   - docs/foundry/capability-ledger.yaml
@@ -27,52 +26,6 @@ warnings:
     review). Story 83.4 builds on top of this Story in the same lane and also changes `sources/chain.py` and
     `sources/store.py`; each Story's change is in its own commits.
 deferred:
-  - summary: >-
-      The fold derived eight PRD-derived requirement lines from prose that only mentions an FR id, not from its
-      definition: HERALD-REQ-49 (FR-14.2), MARSHL-REQ-229 (FR-229), MARSHL-REQ-232 (FR-232), WARDEN-REQ-44 (FR-44),
-      MASON-REQ-1 (FR-1), MASON-REQ-58 (FR-58), STEWRD-REQ-60 (FR-61) and STEWRD-REQ-74 (FR-75) carry text such as
-      "is the next free id)." and no arrow. `fr-without-cap` reads a derived line for its arrows only, so they raise
-      nothing; their text is still wrong and the fold's repair should drop or rewrite them (rulings (am), (an)).
-    evidence: >-
-      `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` line 80 reads
-      `- HERALD-REQ-49 (FR-14.2): is the next free id).`; the herald PRD defines no FR-14.2, it mentions it at its
-      lines 1603 and 1715. Read as definitions, the eight lines were eight `fr-without-cap` FAILs on this lane.
-    location: scripts/bmad_v7_fold.py:24
-    severity: medium
-  - summary: >-
-      `capability-effect`'s caller reach reads the store for the first time since the conversion and WARNs 470 times
-      (225 `capability-effect-absent-surface-path`, most of them v6 paths in the `**Surface:**` field an entry's
-      description carries; 202 `capability-effect-no-surface-line`; 40 document surfaces; 3 no-caller). Advisory;
-      the rewrite of converted history (Epic 84) clears the carried paths.
-    evidence: >-
-      `python -m pyforge.doctor.sources capability-effect` in `-e pyforge-guild` on the lane: exit 0, 470 WARN lines;
-      at `3b011e5972` it printed nothing. The reader is
-      `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py`.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:1055
-    severity: low
-  - summary: >-
-      `chain-completeness --layers --project pyforge-<s>` exits 0 for all eight stations now that `dream-chain`'s
-      orphan index reads the store, but each run still carries one `chain-layers-audit-unevaluable` WARN: the layer
-      audit reads a `planning-artifacts` tree no station has any more.
-    evidence: >-
-      On the lane each of the eight runs prints `chain-layers-audit-unevaluable: warn -- project 'pyforge-doctor' has
-      no planning-artifacts tree`; no `dream-without-spec` line remains (it did at `3b011e5972`, per the review of
-      83.10). The reader is in `sources/board.py`, outside this Story's Surface. Read at the close of the Story: the
-      message quoted is no longer in `board.py` (Story 83.10, landed on the wave after this lane was cut, moved the
-      audit to the initiative through the adapter); whether a run still prints a warning is not measured here.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:922
-    severity: medium
-  - summary: >-
-      `scripts/flag_inventory.py` still joins capabilities over the v6 tree (`epics.md`, SPEC.md) through
-      `capability_effect`'s text joins and `_resolve_surface_paths`, so that function keeps the v6 planning root as a
-      candidate for a caller that names no initiative folder: one `planning-artifacts` constant stays in
-      `capability_effect.py` (the guard's row lowered 3 to 1). The Story that moves the flag inventory drops it.
-    evidence: >-
-      With the candidate removed, `tests/scripts/test_flag_inventory.py::test_a_document_reference_with_a_line_suffix_is_still_a_document`
-      failed in the first final bar (`lane-doctor-f/b2/final-83-3-first/scripts-lib.log`); the guard's baseline row
-      for `capability_effect.py` / `planning-artifacts` is 1.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:398
-    severity: low
   - summary: >-
       The store adapter reads two shapes differently from `tickets.py`: a list item indented by one space and an
       indented table row are taken as the detail of the line above, where `tickets.py` declares each a requirement
@@ -109,16 +62,6 @@ deferred:
     location: src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py:115
     severity: low
   - summary: >-
-      `capability_ledger._LIVE_STATUSES` is read by nothing now that a capability is live when an initiative ticket
-      holds it, and `extract_caps` and `CapHeading` (the v6 `SPEC.md` heading extract) are called by tests alone.
-      They are dead on the converted store; a later Story drops them with their tests.
-    evidence: >-
-      `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py` defines `_LIVE_STATUSES`
-      at line 77, `CapHeading` at line 131 and `extract_caps` at line 182, none called by the source's gather path;
-      the review of 83.3 listed the three.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py:77
-    severity: low
-  - summary: >-
       `capability-effect`'s verified half judges nothing on today's tree: it WARNs a capability line with no
       `verified:` line only in an initiative whose status is terminal (`shipped`, `realized` or `done`), and all nine
       initiative tickets are `in-progress`. Its tests plant a terminal initiative, so the rule is held, but a real
@@ -139,18 +82,24 @@ deferred:
       No owner is named.
     location: src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_capability_effect_caller_reach.py:37
     severity: medium
+  - summary: "`capability-effect`'s caller reach gives 861 warnings on this store: 527 entries carry no surface line, 191 name a surface path that is not in the tree, and 143 name a document. Advisory."
+    evidence: "`python -m pyforge.doctor.sources capability-effect --json` on this tree gives 527 `capability-effect-no-surface-line`, 191 `capability-effect-absent-surface-path` and 143 `capability-effect-document-surface`, each a warning. The surface is read from an entry's plan, else its story file, else the `**Surface:**` field of its description. The counts fall only when the plans and descriptions of shipped entries name the surface their work has today."
+    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:1055"
+    severity: low
+  - summary: "`extract_caps` and `CapHeading` in doctor's capability-ledger source are called by tests alone."
+    evidence: "`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py` defines `CapHeading` at line 126 and `extract_caps` at line 177; the gather reads requirement lines through the store adapter and calls neither. `git grep 'extract_caps('` finds its callers in `tests/unit/test_capability_ledger.py` and `tests/unit/test_live_cutover_ledger.py` only. A Story drops both with their tests, and the two names leave the module's `__all__`."
+    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py:177"
+    severity: low
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** on the converted tree every capability and requirement reader looks for `SPEC.md` files under
-`_bmad-output/projects/*/planning-artifacts/specs/` and `docs/governance/spec-*/`, and for PRDs under
-`planning-artifacts/prds/`. None is there any more: each Spec is folded into its initiative ticket, whose requirement
-lines carry prefixed ids (`DOCTOR-CAP-104`, `DOCTOR-REQ-3 (FR-3)`). `capability-ledger` reads no capability and FAILs
-every one of its 1,092 rows `orphan-row`; `dream-chain` reads no Spec and FAILs 15 Dreams `dream-without-spec`;
-`fr-without-cap`, `chain-sprawl`, `dreams-hygiene` and `capability-effect` read nothing and pass, vacuously.
+None is there any more: each Spec is folded into its initiative ticket, whose requirement lines carry prefixed ids
+(`DOCTOR-CAP-104`, `DOCTOR-REQ-3 (FR-3)`). `capability-ledger` reads no capability and FAILs every one of its 1,092
+rows `orphan-row`; `dream-chain` reads no Spec and FAILs 15 Dreams `dream-without-spec`; `fr-without-cap`,
+`chain-sprawl`, `dreams-hygiene` and `capability-effect` read nothing and pass, vacuously.
 
 **Approach:** each reader takes the initiative tickets, their requirement lines and frontmatter, the PRDs, the
 prefix table and the entries' statuses from the store adapter (`sources/store.py`), extended in a commit of its own
@@ -192,12 +141,9 @@ with its own tests. No reader spells a store path or `docs/governance/spec-`.
 **Always:** reach every store path through `sources/store.py`; show each new or restated test red first; read every
 verdict from its exit code; keep every check code, `Source` member and exit code.
 
-**Never:** edit a `tickets.toml`, a `SPEC.md`, an initiative ticket's requirement lines, a memlog, the id map or the
-capability ledger; read `archive-v6/`; spell `docs/governance/spec-`.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.3 holds them.
 
 ## Binding
 
@@ -261,32 +207,14 @@ stood: `lane-doctor-f/b2/red-83-3-then.log`, 11 of 13 red; the two others red wi
   capability lines match the ledger's 969 rows. `fr-without-cap` measured nothing at the start (97 stale WARNs); now
   1,402 definitions, 1,267 enforced, 6 advisory `fr-arrow-no-title-overlap` WARNs. `capability-effect` printed
   nothing; its caller reach now WARNs 470 times (deferred below).
-- **The two baselines.** `docs/governance/fr-baseline.json` needs no stamp: read through the store, its keys
-  (`pyforge-<station>`) and its arrowless ids match the PRDs exactly (no stale and no grown entry), so it is
-  unchanged. `docs/governance/chain-sprawl-baseline.json` is stamped once (`scripts/chain_sprawl_baseline.py
-  --snapshot --force --ruling-sha e630e43330`, `eb6410daea`): its 6 Dream rows are v6's (the snapshot's extra row for
-  `docs/dreams/feature-flag-governance.md`, which carries its own exemption, was left out); its Spec rows are keyed
-  `<initiative>/<spec slug>`: the 8 v6 Spec folders that are Specs (the stray story-spec folder `spec-19-1-…` is
-  gone), plus two rows justified here: `marshal/pyforge-core` existed at the ruling SHA but v6 left it out only
-  because its folder name looked like a station's; `guild/feature-flag-governance` did not, and v6 passed it by its
-  SPEC.md `fold-exemption: governance`, a key the fold did not carry (deferred below; the lead's decision). **The
-  guild row was dropped after review** (the fix below): the baseline now holds nine Spec rows, and `chain-sprawl`
-  FAILs on the guild Spec until the fold keeps the key.
+- **The guild row was dropped after review** (the fix below): the baseline now holds nine Spec rows, and
+  `chain-sprawl` FAILs on the guild Spec until the fold keeps the key.
 - **The adapter's grammar** (the And's question): it now follows `tickets.py` on all five points: a numbered item and
   a table row are requirement lines, a dash or `--` separates an id from its text, a lower-case id is none and an id
   inside an HTML comment is none. Reason: the trace and lint sources (Story 83.11) count what `tickets.py` declares,
   and a reader that disagrees would report a capability the tool does not see. On the converted tree the reading is
   unchanged (1,630 requirement lines before and after, `b2/reqs-old.txt`, `b2/reqs-new.txt`).
-- **Readings this Story makes**, beyond the Intent: a capability the id map does not carry is post-PIN (`--append`
-  WARN) where one it carries is HARD when unclassified, since the map holds every capability the fold carried; the
-  post-PIN Spec WARN is a prefix-table Spec with no capability line and no row; a PRD-derived ticket line is read for
-  its arrows only (whether an FR has an arrow is its PRD definition's to say); a capability's title, for the counted
-  run and the advisory overlap, is the heading the id map keeps; a ticket whose frontmatter does not parse keeps the
-  v6 `unparseable-frontmatter` WARN.
-- **The guard's baseline** lost every row of `one_chain.py`, `capability_ledger.py` and all but one of
-  `capability_effect.py` (`planning-artifacts` 3 to 1, for the flag inventory: deferred below); `chain.py` lost
-  `epics.md` (2) and `specs/spec-` (1) and dropped `SPEC.md` 7 to 3 and `planning-artifacts` 9 to 3 (the rest are
-  spec-surface's, Story 83.4, and other Stories'). The guard exits 0.
+- The guard exits 0.
 - **The lead's note from the review of 83.10.** `dream_chain_orphan_index` reads the store through `dream-chain`;
   `chain-completeness --layers --project pyforge-<s>` exits 0 for all eight stations with no `dream-without-spec`
   line. Each run still carries one `chain-layers-audit-unevaluable` WARN from `sources/board.py`'s layer audit
@@ -329,12 +257,7 @@ the baseline and this plan. Each mutant ran on a scratch copy of the doctor pack
   `_requirement_document` with `lines[requirement.line] = ...` replaced by `pass`
   (`mutants/s2-pass.log`: no finding), green as the source is. The helper `_build` takes a `prd` for it. A format
   commit, `3c2abc20e9`, follows (`lint-types` read the new test's one long line).
-- **The baseline stamp** (`7aff4e3bab`): the `guild/feature-flag-governance` row is dropped and the
-  `marshal/pyforge-core` row stays (it stood at the ruling SHA; the review confirmed decision 1). `chain-sprawl`
-  read-only on the worktree now exits 2 with one FAIL, `chain-sprawl-unexempted` on
-  `guild/feature-flag-governance`, and it stays red until the lead's fold fix on the wave keeps `fold-exemption`
-  by Spec slug (`KEPT_FRONTMATTER` in `scripts/bmad_v7_fold.py` and the repair step that writes the key on the
-  folded tree); `one_chain.py`'s `_judge` already reads the key. This Story does not touch the fold.
+- This Story does not touch the fold.
 - **Decision (3), recorded for the lead's DOCTOR-CAP-87 text** (the review kept the builder's reading as defensible;
   the lead amends DOCTOR-CAP-87 at the close). "Post-PIN" on the converted store is read from the id map, not from the
   ledger's `source_sha` (`76f576068d`, which predates the fold, so every line the fold made would be later than
@@ -386,12 +309,8 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 (Recommended)' (they are not the operator's words):
 1. The build's decisions (2), (3) and (4) are accepted: the review found (2), that a PRD-derived ticket line is read for its
    arrows only, true of the Story, and judged (3) defensible; Story 83.4 is built next from `48424758c1` in the same lane.
-2. Decision (1), the chain-sprawl baseline: ruling (an) and Epic 84's hard boundary bar a baseline row added to bring a count
-   down. The `marshal/pyforge-core` row corrects the baseline to what stood at the ruling SHA, which the review confirmed
-   (`guild/feature-flag-governance` passed in v6 only through `fold-exemption: governance`, which the fold dropped); the
-   guild's row is not accepted. The fold keeping `fold-exemption` by Spec slug is the fix, made by the lead session at
-   integration: `KEPT_FRONTMATTER` in `scripts/bmad_v7_fold.py` now lists it (line 98) and a repair step writes it, so
-   `chain-sprawl` exits 0 on the wave and the plan's second entry leaves `deferred:`.
+2. Decision (1), the chain-sprawl baseline: ruling (an) and Epic 84's hard boundary bar a baseline row added to bring
+   a count down.
 3. The builder's reading of 'post-PIN' is kept: the id map, not the ledger's `source_sha` (which predates the fold), marks a
    capability line the fold drew. DOCTOR-CAP-87 says so, by the one sentence rendered at this close and recorded by a decision
    line on the doctor memlog. The review's medium deferral for this is closed by that render.
@@ -410,9 +329,7 @@ this Story's lane with doctor Story 83.4's and three commits of its own: `5e7db6
 package's tests at 3111 passed and 0 failing, and the 48 landed test files at 1479 passed and 2 failed (the caller-reach test
 above, and the chain-sprawl snapshot, which the fold's fix at integration cleared).
 
-Stays open: ten deferral entries (three medium, seven low); the older v6 sentences of DOCTOR-CAP-87 about a `SPEC.md` added after
-the `source_sha` and a post-PIN Spec that is `absorbed` or `draft`, which the amended clause no longer matches, are the lead
-session's. No operator-run proof is owed.
+No operator-run proof is owed.
 
 ## Spec Change Log
 

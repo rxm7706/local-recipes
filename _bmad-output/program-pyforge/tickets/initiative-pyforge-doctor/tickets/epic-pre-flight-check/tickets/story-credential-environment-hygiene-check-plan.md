@@ -15,7 +15,7 @@ context: [
   '{project-root}/src/shared/packages/pyforge-doctor/tests/meta/test_sources_warden_no_subprocess.py',
   '{project-root}/src/shared/packages/pyforge-warden/src/pyforge/warden/hygiene.py',
   '{project-root}/.claude/skills/conda-forge-expert/scripts/_http.py',
-  '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
   '{project-root}/_bmad-output/implementation-artifacts/deferred-work.md',
 ]
 warnings: ['oversized']
@@ -131,9 +131,9 @@ warnings: ['oversized']
 
 ## Design Notes
 
-**Design Decision — severity default is `WARN`, not `FAIL`.** PRD §8 Open Question 1 and epics.md's own AC (`status=warn_or_fail`) both punt this to the implementing story. Resolved here as `WARN`: AD-2 frames Doctor's exit code as an *operability* signal, reserving `FAIL` for the machine being unsound (Story 1.2's engine checks); a hand-written heuristic pattern-match — Doctor's first, with no wrap-a-proven-instrument precedent — has an unproven false-positive rate on arbitrary scanned trees, so it should surface without blocking `doctor check`'s exit code by itself in v1. `WARN` still guarantees the finding is reported (AC1/AC2), just doesn't gate.
+**Design Decision — severity default is `WARN`, not `FAIL`.** PRD §8 Open Question 1 and tickets.toml's own AC (`status=warn_or_fail`) both punt this to the implementing story. Resolved here as `WARN`: AD-2 frames Doctor's exit code as an *operability* signal, reserving `FAIL` for the machine being unsound (Story 1.2's engine checks); a hand-written heuristic pattern-match — Doctor's first, with no wrap-a-proven-instrument precedent — has an unproven false-positive rate on arbitrary scanned trees, so it should surface without blocking `doctor check`'s exit code by itself in v1. `WARN` still guarantees the finding is reported (AC1/AC2), just doesn't gate.
 
-**Design Decision — generalization boundary is the epics AC's own wording, not broader.** PRD §8 Open Question 2 asks how far past `JFROG_API_KEY` to generalize. epics.md's ACs already fix the boundary concretely: "env-var read feeds an HTTP-header/auth assignment with no accompanying host-scope conditional" — implemented as the direct-expression, `headers[...]`-keyed, if-guard-stack check below. Two other real repo shapes surfaced during investigation (`dependency-checker.py`'s `return {"X-JFrog-Art-Api": api_key}`, `gemini_server.py`'s `headers = {"x-goog-api-key": ...}` single-endpoint tool) use dict-literal construction, not subscript assignment, and are NOT required by any AC — deliberately out of v1 scope (see deferred-work.md task above), not chased speculatively.
+**Design Decision — generalization boundary is the epics AC's own wording, not broader.** PRD §8 Open Question 2 asks how far past `JFROG_API_KEY` to generalize. tickets.toml's ACs already fix the boundary concretely: "env-var read feeds an HTTP-header/auth assignment with no accompanying host-scope conditional" — implemented as the direct-expression, `headers[...]`-keyed, if-guard-stack check below. Two other real repo shapes surfaced during investigation (`dependency-checker.py`'s `return {"X-JFrog-Art-Api": api_key}`, `gemini_server.py`'s `headers = {"x-goog-api-key": ...}` single-endpoint tool) use dict-literal construction, not subscript assignment, and are NOT required by any AC — deliberately out of v1 scope (see deferred-work.md task above), not chased speculatively.
 
 **Sketch (illustrative, not literal code to paste):**
 
@@ -189,7 +189,7 @@ class _CredentialInjectionVisitor(ast.NodeVisitor):
 
 **Residual risks:** the early-return guard-clause idiom still WARNs on correctly host-gated code (documented boundary, ledgered — will fire on any remediated `_http.py` until a statement-flow-aware v2); negation forms beyond pure-negation Compares conservatively suppress (ledgered); `gather_one`'s first-match filter semantics for multi-file matches remain Story 1.5's decision (ledgered pass 1); the golden-fixture test reds by design the day `_http.py` is actually fixed — update the fixture expectation in the same change that fixes it.
 
-## Criteria from v6 epics.md (Story 1.4)
+## Criteria (Story 1.4)
 
 As an **operator**,
 I want `doctor check --env` to detect unconditional-credential-injection-shaped configuration (the `JFROG_API_KEY` pattern in `_http.py` as the worked example),
@@ -205,6 +205,6 @@ So that Doctor catches this class of finding automatically instead of relying on
 
 **Given** a file with a host-scoped credential attach (a conditional gating the header assignment on destination host), **When** scanned, **Then** it does **not** produce a Finding — the check generalizes past the one worked example without false-positiving on already-correct code.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-3` (FR-3). Restored `DOCTOR-REQ-3` on `archive-v6/epics.md` line 239: Story 1.4's heading names `FR-3`.
+The entry covers `DOCTOR-REQ-3` (FR-3).

@@ -92,7 +92,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not install helm on the runner outside pixi.
 - Do not delete or loosen any chart test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -240,7 +240,7 @@ One review pass, four layers (Blind Hunter, Edge Case Hunter, Verification Gap, 
 - **Baseline stamp reverted.** The implementer ran a scoped `--write-baseline` for `spec-pyforge-unifying-strategy`. It re-stamped about 40 paths, of which only five are this story's (`pixi.toml`, the two new test files and the two edited modules); the rest were other stories' (78.1, 77.1, 76.2) pending drift, which a producer must not accept. This run's rule is never to pass `--write-baseline`, so the orchestrator restored `scripts/.spec-surface-baseline.json` to the baseline revision (`git restore --source=423056819c2ecb0f2d244e3109edbe0df03621a4`, that one path). Both `spec_surface_reconcile.py` and `spec-surface-check` exit 0 without it. The stamp stays the operator's, at landing, from a clean tree.
 - The `.memlog.md` entries (and the new-file docstrings before the orchestrator's edit) say 73 chart tests; the true count is 74 (67 in `test_chart_invariants.py`, 7 in `test_openfeature_file_flags.py`). The memlog is append-only: a correction entry (73 → 74) was appended and the earlier figure stands; the two new files no longer state a count. The 73 in this spec's Problem line is inside the read-only `<intent-contract>`.
 
-## Criteria from v6 epics.md (Story 80.1)
+## Criteria (Story 80.1)
 
 As the operator relying on Platform CI's chart invariants,
 I want the `test` job to have helm, and a chart test that would skip there to fail,

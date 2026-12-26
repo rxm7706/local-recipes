@@ -50,8 +50,8 @@ _LEDGER_ROW = re.compile(r"^\s+(\d+)-(\d+[a-z]?)-[^:]*:\s*(\S+)\s*$")
 
 
 def _seed_marshal_tree(repo: Path, ledger: str) -> None:
-    """The marshal initiative of a kit-built ticket tree holding the stories ``ledger`` lists in the v6 ledger's
-    shape (marshal Story 139.18: fleet-picture reads the ticket tree, the v6 ledger twin before). A ``backlog``
+    """The marshal initiative of a kit-built ticket tree holding the stories ``ledger`` lists as
+    ``<key>: <status>`` lines (marshal Story 139.18: fleet-picture reads the ticket tree). A ``backlog``
     story has a story file and no plan; any other status is its plan's."""
     epics: dict[int, list] = {}
     for line in ledger.splitlines():
@@ -169,7 +169,7 @@ _FINALIZE_FAILED = [
     {
         "code": "MRS-DISP-020",
         "severity": "error",
-        "message": "dispatch land finalize (promote + ledger) failed for 46.6: exit 1",
+        "message": "dispatch land finalize (promote + plan mark) failed for 46.6: exit 1",
     }
 ]
 _LEDGER_46_6_DONE = "development_status:\n  epic-46: in-progress\n  46-6-a-persistence-advisory: done\n"
@@ -178,8 +178,8 @@ _LEDGER_46_6_BACKLOG = "development_status:\n  epic-46: in-progress\n  46-6-a-pe
 
 def test_main_lists_a_refusal_landed_since_and_done_as_not_waiting_on_you(fleet, monkeypatch, capsys, tmp_path):
     """Story 56.1 (CAP-266): a refusal whose story is on `main` (marshal
-    status's `dispatch_landing_superseded`) AND reads `done` in the tracked
-    ledger is history, not a decision owed -- the not-blocking list names
+    status's `dispatch_landing_superseded`) AND reads `done` in the ticket
+    tree is history, not a decision owed -- the not-blocking list names
     the dispatch run's own story, and the `>>` block has no line for it."""
     rc = _run_main_with_live(
         fleet,
@@ -199,9 +199,9 @@ def test_main_lists_a_refusal_landed_since_and_done_as_not_waiting_on_you(fleet,
 
 
 def test_main_keeps_a_post_merge_finalize_failure_in_attention(fleet, monkeypatch, capsys, tmp_path):
-    """Review 1 (high): a finalize (promote + ledger) that failed AFTER the
+    """Review 1 (high): a finalize (promote + plan mark) that failed AFTER the
     merge journals the same MRS-DISP-020 and the story is on `main` -- but
-    its ledger key is not `done`, so the promotion is still owed."""
+    its story does not read `done`, so the plan mark is still owed."""
     rc = _run_main_with_live(
         fleet,
         monkeypatch,
@@ -213,8 +213,8 @@ def test_main_keeps_a_post_merge_finalize_failure_in_attention(fleet, monkeypatc
 
     assert rc == 0
     assert (
-        "  >> marshal: landing refused (1 finding(s)) -- MRS-DISP-020 -- 46.6 is on main but its ledger key "
-        "is not done: finish the promote + ledger"
+        "  >> marshal: landing refused (1 finding(s)) -- MRS-DISP-020 -- 46.6 is on main but its plan "
+        "is not marked done: finish the promote + plan mark"
     ) in out
     assert "not waiting on you" not in out
 
@@ -224,7 +224,7 @@ _FINALIZE_EXITED_64_1 = [
         "code": "MRS-DISP-020",
         "severity": "error",
         "message": (
-            "dispatch land finalize (promote + ledger) failed for 64.1: finalize exited with code 1: "
+            "dispatch land finalize (promote + plan mark) failed for 64.1: finalize exited with code 1: "
             "finding MRS-DISP-051: the landed story's ledger key does not read done on origin/main"
         ),
     }
@@ -234,8 +234,8 @@ _LEDGER_64_1_BACKLOG = "development_status:\n  epic-64: in-progress\n  64-1-a-la
 
 def test_main_names_the_owed_promote_for_a_landing_whose_finalize_exited_non_zero(fleet, monkeypatch, capsys, tmp_path):
     """Story 68.1 (CAP-277): `dispatch land` now turns a finalize exit code into `MRS-DISP-020` / REFUSED,
-    and the refusal is journaled for a story that IS on `main` while its tracked ledger still reads
-    `backlog` (64.1's landing, 2026-09-28) -- ATTENTION names the promote + ledger still owed (Story 56.1's
+    and the refusal is journaled for a story that IS on `main` while its story still reads
+    `backlog` (64.1's landing, 2026-09-28) -- ATTENTION names the promote + plan mark still owed (Story 56.1's
     rendering), it is never filed as history."""
     rc = _run_main_with_live(
         fleet,
@@ -248,8 +248,8 @@ def test_main_names_the_owed_promote_for_a_landing_whose_finalize_exited_non_zer
 
     assert rc == 0
     assert (
-        "  >> marshal: landing refused (1 finding(s)) -- MRS-DISP-020 -- 64.1 is on main but its ledger key "
-        "is not done: finish the promote + ledger"
+        "  >> marshal: landing refused (1 finding(s)) -- MRS-DISP-020 -- 64.1 is on main but its plan "
+        "is not marked done: finish the promote + plan mark"
     ) in out
     assert "not waiting on you" not in out
 
@@ -362,5 +362,5 @@ def test_a_suffixed_finalize_failure_stays_in_attention_when_only_its_base_story
     out = capsys.readouterr().out
 
     assert rc == 0
-    assert "6.1a is on main but its ledger key is not done" in out
+    assert "6.1a is on main but its plan is not marked done" in out
     assert "not waiting on you" not in out

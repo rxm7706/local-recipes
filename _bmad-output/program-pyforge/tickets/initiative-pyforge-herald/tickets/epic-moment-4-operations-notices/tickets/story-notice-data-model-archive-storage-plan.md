@@ -168,21 +168,22 @@ pyforge-herald-test` -- 599 passed, 2 skipped; `ruff format --check`/`ruff check
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `5d9e598c2c` (2026-08-15, "Story 10.1: bmad-method-version-drift Source (HERALD-CAP-1)"); also `b5976d4a41` (2026-08-08, "herald: Story specs 10.1-10.6 (Epic 10, Operations Notices)"); also `d50fa325b1` (2026-08-08, "herald: Story 10.1/10.3/10.6 — notice storage, redirects, lifecycle"). Ledger row `10-1-notice-data-model-archive-storage: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md`, `pixi.toml`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_models.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `5d9e598c2c` (2026-08-15, "Story 10.1:
+bmad-method-version-drift Source (HERALD-CAP-1)"); also `b5976d4a41` (2026-08-08, "herald: Story specs 10.1-10.6 (Epic
+10, Operations Notices)"); also `d50fa325b1` (2026-08-08, "herald: Story 10.1/10.3/10.6 — notice storage, redirects,
+lifecycle"). Ledger row `10-1-notice-data-model-archive-storage: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 10.1)
+## Criteria (Story 10.1)
 
 **Status:** done  ·  **Ledger key:** `10-1-notice-data-model-archive-storage`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-16` (FR-5.1). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 130 maps FR-5.1 to FR-5.6 to Epic 10, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

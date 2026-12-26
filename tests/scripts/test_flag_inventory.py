@@ -112,7 +112,7 @@ PREFIX = "ALPHA"
 @dataclass(frozen=True)
 class _Ticket:
     title: str
-    v6_key: str | None
+    ledger_key: str | None
     text: str | None = None  # the plan's whole text, written over the kit's plan
     plan: object | None = None  # a kit.Plan, or None for no plan
     covers: tuple[str, ...] = ()
@@ -165,7 +165,7 @@ def _build_store(root: Path):
                 kit.Entry(
                     id=entry,
                     title=ticket.title,
-                    v6_key=ticket.v6_key,
+                    ledger_key=ticket.ledger_key,
                     plan=ticket.plan if ticket.text is None else kit.Plan(),
                     covers=ticket.covers,
                     description=ticket.description,
@@ -246,7 +246,7 @@ def _entries(
             station,
             _Ticket(
                 title=f"story {number}",
-                v6_key=f"1-{number}-story-{number}",
+                ledger_key=f"1-{number}-story-{number}",
                 plan=kit.Plan(status=status, frontmatter=frontmatter),
                 covers=tuple(_cap(n, prefix) for n in numbers),
             ),
@@ -266,9 +266,9 @@ def _story_spec(
     text = f"---\ntitle: a story\ntype: {type_}\nstatus: {status}\n{frontmatter}---\n\n{body}\n"
     stem = Path(name).stem
     match = re.match(r"^spec-(\d+)-(\d+)-", stem)
-    v6_key = stem.removeprefix("spec-") if match else None
+    ledger_key = stem.removeprefix("spec-") if match else None
     epic, entry = (int(match.group(1)), int(match.group(2))) if match else (1, 1)
-    return _add_ticket(root, station, _Ticket(title=stem, v6_key=v6_key, text=text), epic, entry)
+    return _add_ticket(root, station, _Ticket(title=stem, ledger_key=ledger_key, text=text), epic, entry)
 
 
 def _run(root: Path, out: Path, capsys: pytest.CaptureFixture[str]) -> tuple[int, str, str]:
@@ -358,7 +358,7 @@ def test_the_surface_is_the_plans_else_the_story_files_else_the_descriptions(
         "atlas",
         _Ticket(
             title="story 1",
-            v6_key="1-1-story-1",
+            ledger_key="1-1-story-1",
             plan=kit.Plan(status="done", frontmatter=plan),
             covers=(_cap(1),),
             story={"surface": ["cli.py"]} if where == "story" else None,
@@ -458,7 +458,7 @@ def test_an_entry_with_no_plan_has_not_landed(tmp_path: Path, capsys: pytest.Cap
     _add_ticket(
         root,
         "atlas",
-        _Ticket(title="story 1", v6_key="1-1-story-1", covers=(_cap(1),), description="**Surface:** `cli.py`\n"),
+        _Ticket(title="story 1", ledger_key="1-1-story-1", covers=(_cap(1),), description="**Surface:** `cli.py`\n"),
         1,
         1,
     )
@@ -497,7 +497,7 @@ def test_a_store_that_cannot_be_read_exits_2_naming_it(tmp_path: Path, capsys: p
 def test_the_open_specs_are_the_prefixes_of_the_tickets_capability_lines_under_their_id_map_slugs(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
-    """Doctor Story 83.15: a Spec folder in the initiative is not read; each prefix of a capability line is an open
+    """Doctor Story 83.15: a companion of the ticket is not read; each prefix of a capability line is an open
     Spec, named by the id map's slug (else by the prefix), with the ticket's status; a requirement line of another
     kind is no capability."""
     root = _fixture(tmp_path)
@@ -508,7 +508,7 @@ def test_the_open_specs_are_the_prefixes_of_the_tickets_capability_lines_under_t
     _build_store(root)
     _write(
         root,
-        f"{_initiative('atlas')}/spec-v6/SPEC.md",
+        f"{_initiative('atlas')}/gamma/capabilities.md",
         "---\nstatus: ready\n---\n\n## Capabilities\n\n- **CAP-9 - x.**\n",
     )
 
@@ -523,7 +523,7 @@ def test_the_open_specs_are_the_prefixes_of_the_tickets_capability_lines_under_t
         "| BETA-CAP-1",
     ]
     assert "Open Specs read: 3." in report
-    assert "spec-v6" not in report
+    assert "gamma" not in report
     assert "CAP-9" not in report
     assert "REQ" not in report
 
@@ -704,7 +704,7 @@ def test_a_v7_storys_key_gates_its_cap_from_the_story_file_a_result_file_stands_
         "cleanup": "90 days after ON",
     }
     story_file = {"covers": [_cap(1)], "flag": block}  # `tickets.py pull` copies the entry's `covers`
-    flagged = _Ticket(title="flagged", v6_key=None, covers=(_cap(1),), story=story_file)
+    flagged = _Ticket(title="flagged", ledger_key=None, covers=(_cap(1),), story=story_file)
     _add_ticket(root, "atlas", flagged, 1, 2)
     [story] = root.glob("_bmad-output/**/story-flagged.md")
     story.with_name("story-flagged-result.md").write_text(
@@ -771,7 +771,7 @@ def test_another_stations_retirement_leaves_the_key_reading_not_in_tree(
 
 
 def test_flag_cell_keeps_naming_an_unretired_missing_key_beside_a_retired_one() -> None:
-    retired = {"pyforge.test.gone": "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-9-9-retire.md"}
+    retired = {"pyforge.test.gone": "_bmad-output/program-pyforge/tickets/x/spec-9-9-retire.md"}
     cell = flag_inventory.flag_cell(["pyforge.test.gone", "pyforge.test.typo"], {}, retired)
     assert cell == "none (key pyforge.test.typo not in tree; retired by 9-9-retire)"
     assert flag_inventory.flag_cell(["pyforge.test.gone"], {"pyforge.test.gone": {}}, retired) == "`pyforge.test.gone`"
@@ -1178,7 +1178,7 @@ def test_a_warned_storys_status_is_read_from_the_result_file_beside_its_story_fi
     """Doctor Story 89.2: a Story file carries no status; the result file a build of BMAD v7.3.0 writes does."""
     root = _fixture(tmp_path)
     title = "old feature"
-    ticket = _Ticket(title=title, v6_key="3-2-old-feature", story={"v6_type": "feature"})
+    ticket = _Ticket(title=title, ledger_key="3-2-old-feature", story={"build_type": "feature"})
     _add_ticket(root, "atlas", ticket, 3, 2)
     [story] = root.glob("_bmad-output/**/story-old-feature.md")
     story.with_name("story-old-feature-result.md").write_text(

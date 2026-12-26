@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,20 +10,20 @@ covers = ["WARDEN-CAP-28", "WARDEN-REQ-45"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-warden-s-public-contract-is-one-companion-and-a-test-holds-the-code-to-it"
+ledger_key = "26-1-warden-s-public-contract-is-one-companion-and-a-test-holds-the-code-to-it"
 
 [[entry]]
 id = 2
 type = "story"
 title = "Every warden capability names the test modules that prove it"
 description = "a proof map that names, per capability, the test modules that prove it, their lane and the command that runs them"
-verify = "every capability `SPEC.md` defines (29) has a row, every cited module exists, each row's lane agrees with the module's marker or path, and every gap names a ledger row from `DW-warden-cutover-2026-11-10-12` up"
+verify = "every capability the initiative ticket defines (29) has a row, every cited module exists, each row's lane agrees with the module's marker or path, and every gap names a ledger row from `DW-warden-cutover-2026-11-10-12` up"
 covers = ["WARDEN-CAP-28", "WARDEN-REQ-45"]
 after = ["26.1", "26.3", "27.1"]
 hitl = false
 risk = "low"
-notes = ["Waits on 25.4 (archive-v6/epics.md:1485, Deps S-25.4) as a note, not a machine-read after: operator ruling 2026-12-18 (dr), 'Later wait becomes a note (Recommended)', since Story 25.2 waits on this Story"]
-v6_key = "26-2-every-warden-capability-names-the-test-modules-that-prove-it"
+notes = []
+ledger_key = "26-2-every-warden-capability-names-the-test-modules-that-prove-it"
 
 [[entry]]
 id = 3
@@ -35,4 +35,4 @@ covers = ["WARDEN-CAP-28", "WARDEN-REQ-45"]
 after = ["26.1"]
 hitl = false
 risk = "low"
-v6_key = "26-3-the-contract-names-what-other-code-imports-where-each-capability-lives-and-the-open-slots"
+ledger_key = "26-3-the-contract-names-what-other-code-imports-where-each-capability-lives-and-the-open-slots"

@@ -116,7 +116,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not add a repo-wide corpus check here. It would red `main` until 22.1 lands. The corpus check is 22.1's.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
 - Do not change the v0 `meta.yaml` path or the external-lint path (`run_external_lint`).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -189,7 +189,7 @@ Verification:
 - `python scripts/spec_surface_reconcile.py` — OK
 - Commit `43c8d99415` — `retro(cfe): v8.94.0 — validate_recipe reds non-string keys and object reprs`
 
-## Criteria from v6 epics.md (Story 22.2)
+## Criteria (Story 22.2)
 
 As a recipe author whose next v0→v1 conversion might leak the same way,
 I want `validate_recipe` to refuse a `recipe.yaml` whose parsed tree holds a non-string mapping key or a Python object's
@@ -213,6 +213,8 @@ object repr
 green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-54` (FR-54). `MASON-REQ-54` is restored from `archive-v6/epics.md` line 2441 (Story 22.2's `FR/AD` line: `spec-pyforge-mason CAP-32 (FR-54)`).
+## Covers
+
+The entry covers `MASON-REQ-54` (FR-54).

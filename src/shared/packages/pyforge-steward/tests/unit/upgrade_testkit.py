@@ -40,7 +40,7 @@ ESTATE_SCRIPT = "_bmad/scripts/estate_tool.py"
 
 # (row name, repo, path, ref, commit, skills)
 ROWS = (
-    ("core-tools", BMAD_METHOD, "skills/core-tools", CURRENT_REF, CURRENT_SHA, ("bmad-help",)),
+    ("core-tools", BMAD_METHOD, "skills/core-tools", CURRENT_REF, CURRENT_SHA, ("bmad-delta",)),
     (
         "method",
         BMAD_METHOD,
@@ -208,7 +208,7 @@ def target_tree(root: Path, *, extra_question: bool = False) -> Path:
         "bmod-method/migration-2.toml": MIGRATION_2,
     }
     write(root, {f"skills/method/{rel}": body for rel, body in method.items()})
-    write(root, {f"skills/core-tools/{rel}": body for rel, body in _skill_body("bmad-help", TARGET_REF).items()})
+    write(root, {f"skills/core-tools/{rel}": body for rel, body in _skill_body("bmad-delta", TARGET_REF).items()})
     return root
 
 

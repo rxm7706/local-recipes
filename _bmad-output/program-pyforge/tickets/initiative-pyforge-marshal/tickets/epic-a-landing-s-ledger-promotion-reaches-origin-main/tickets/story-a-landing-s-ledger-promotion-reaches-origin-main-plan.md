@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - scripts/pre_push_preflight.sh
 warnings: []
 deferred:
@@ -49,12 +48,12 @@ deferred:
 Measured over this checkout's journals: since the hook landed on 2026-09-20, 0 of 9 promotion intents reached `origin/main`; before it, 74 of 74 did.
 
 **Approach:**
-- **The opt-out, proof-carrying.** `commit_paths_onto_remote_tip` gains a keyword-only `preflight_skip_reason: str | None = None`. When a caller passes one, the adapter checks the commit it built before pushing: `git diff --name-only <tip> <new>` must name no path outside the written set, and every written path must lie under `_bmad-output/projects/<slug>/planning-artifacts/`. Anything else is a `VcsCommandError` before any push. When the check passes, it sets `PYFORGE_PREFLIGHT_SKIP=1` and a `PYFORGE_PREFLIGHT_SKIP_REASON` naming the new sha, the paths and the caller's reason, for that one `git push`, through the POSIX `env` utility, exactly as `GitVcs.push` does for Story 57.1. Where `env` is absent, the push runs the preflight. With no reason, the push is unchanged.
+- **The opt-out, proof-carrying.** `commit_paths_onto_remote_tip` gains a keyword-only `preflight_skip_reason: str | None = None`. Anything else is a `VcsCommandError` before any push. When the check passes, it sets `PYFORGE_PREFLIGHT_SKIP=1` and a `PYFORGE_PREFLIGHT_SKIP_REASON` naming the new sha, the paths and the caller's reason, for that one `git push`, through the POSIX `env` utility, exactly as `GitVcs.push` does for Story 57.1. Where `env` is absent, the push runs the preflight. With no reason, the push is unchanged.
 - **Every caller names its story.** `_promote_sprint_ledger` passes the promoted keys, finalize's intake publish passes the story key, and the supervisor's `_promote_blocked_twin` passes its story key.
 - **Never silent.**
   - `_promote_sprint_ledger` writes its OUTCOME `ok: false` with the error when the publish fails (AD-6).
   - Finalize carries every finding it collected, all severities, in its resync observation.
-  - After the promotion step, finalize reads `origin/main`'s tracked `sprint-status-ledger.yaml` (the ref the promotion writes). When the landed key is absent, reads another status, or cannot be read, it adds `MRS-DISP-051` (ERROR, "the landed story's ledger key does not read done on origin/main"), which makes it exit 1 through its existing rule.
+  - After the promotion step, finalize reads `origin/main`'s tracked ledger (the ref the promotion writes). When the landed key is absent, reads another status, or cannot be read, it adds `MRS-DISP-051` (ERROR, "the landed story's ledger key does not read done on origin/main"), which makes it exit 1 through its existing rule.
   - `dispatch land` keeps finalize's `ProcessResult`. A non-zero exit becomes `MRS-DISP-020` (ERROR, naming the exit code and finalize's stderr) and `DispatchLandingVerdict.REFUSED` with the PR facts, the branch a finalize launch failure already takes. Story 56.1 already renders that in `marshal status` and in `fleet-picture`'s ATTENTION as "is on main but its ledger key is not done: finish the promote + ledger".
   - A failed blocked-twin publish is journaled by the supervisor as a WARN instead of returned silently.
 
@@ -70,7 +69,6 @@ Type / Effort / Deps: fix / M / —.
 ## Acceptance Criteria
 
 - Given a real repository with a bare remote and a `pre-push` hook that sleeps past the push timeout unless `PYFORGE_PREFLIGHT_SKIP=1` (and then appends `PYFORGE_PREFLIGHT_SKIP_REASON` to a log) When `GitVcs.commit_paths_onto_remote_tip` publishes a ledger-only write with `preflight_skip_reason` set Then the push completes, the remote's `main` holds the commit, and the logged reason names the new sha, the ledger path and the caller's story
-- Given the same fixture When the built commit also names a path outside the written set, or a written path outside `_bmad-output/projects/<slug>/planning-artifacts/` Then `VcsCommandError` is raised and the remote's `main` is unchanged (no push attempted)
 - Given a publish with no `preflight_skip_reason` When it pushes Then the hook runs as today (no opt-out variables reach it)
 - Given `commit_paths_onto_remote_tip` raising `VcsCommandError("git command timed out after 120.0s: …")` When `_promote_sprint_ledger` runs Then it journals the INTENT and an OUTCOME `ok: false` naming the error, appends `MRS-LAND-011`, and returns `()`
 - Given that failure inside finalize for story 64.1, with `origin/main`'s ledger reading `64-1 … backlog` When `finalize_dispatch_land` runs Then its resync observation carries `MRS-LAND-011` and `MRS-DISP-051`, and it returns 1
@@ -84,7 +82,7 @@ Type / Effort / Deps: fix / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 68.1. Check the built commit's paths in the adapter before setting the opt-out, every time. Name the story in every reason. Read "reached `done`" from `origin/main`'s ledger, never from `_promote_sprint_ledger`'s return value alone.
+**Always:** Implement only the Surface named in `tickets.toml` Story 68.1. Check the built commit's paths in the adapter before setting the opt-out, every time. Name the story in every reason. Read "reached `done`" from `origin/main`'s ledger, never from `_promote_sprint_ledger`'s return value alone.
 
 **Never:**
 - Do not change `scripts/pre_push_preflight.sh`, `.pre-commit-config.yaml` or `pr-preflight`; the hook is steward's.
@@ -92,7 +90,6 @@ Type / Effort / Deps: fix / M / —.
 - Do not raise the push timeout to outlast the preflight.
 - Do not rewrite, revert or re-merge a landed PR because its bookkeeping failed.
 - Do not change `pyforge-core`'s process primitive here. A git process killed on timeout leaving its hook's children running is `DW-marshal-git-timeout-orphans-hook-children-2026-09-28` (spec-pyforge-core).
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -100,7 +97,6 @@ Type / Effort / Deps: fix / M / —.
 |----------|--------------|---------------------------|----------------|
 | ledger promotion, hook present | reason set; ledger-only commit | push completes; hook logs the reason | none |
 | extra path in the commit | diff names a path not written | refused before push | `VcsCommandError` → `MRS-LAND-011` |
-| path outside planning-artifacts | a write to `src/…` with a reason | refused before push | `VcsCommandError` |
 | no reason | any caller that passes none | pushes as today, preflight runs | as today |
 | no `env` utility | reason set, `env` absent | pushes through the preflight | as today |
 | push times out | 64.1's shape | OUTCOME `ok: false`; `MRS-LAND-011` + `MRS-DISP-051`; finalize 1; land REFUSED `MRS-DISP-020` | ATTENTION: finish the promote + ledger |
@@ -128,7 +124,7 @@ All paths under `src/shared/packages/pyforge-marshal/` (`src/pyforge/marshal/` f
 
 **Execution:**
 - `src/pyforge/marshal/ports/vcs.py` -- add keyword-only `preflight_skip_reason: str | None = None`; document the proof and the no-`env` fallback -- the port is the contract.
-- `src/pyforge/marshal/adapters/vcs_git.py` -- with a reason set: refuse before any write or fetch when a written path is not `_bmad-output/projects/<slug>/planning-artifacts/...` in normalized form; after the commit, refuse when `git diff --name-only -z <tip> <new>` names a path outside the written set; then push through `env PYFORGE_PREFLIGHT_SKIP=1 PYFORGE_PREFLIGHT_SKIP_REASON=<new sha, paths, reason>` when `env` exists. No reason: byte-identical push -- the opt-out is proof-carrying, never blanket.
+- No reason: byte-identical push -- the opt-out is proof-carrying, never blanket.
 - `src/pyforge/marshal/cli/land.py` -- pass the promoted keys (wave keys on a feed-only sync) as the reason; on `VcsCommandError` write OUTCOME `ok: false` + `error` before the `MRS-LAND-011` WARN and `return ()` -- AD-6, no INTENT without an OUTCOME.
 - `src/pyforge/marshal/dispatch_land_finalize/__main__.py` -- intake publish passes the story; after the promotion, fetch and read `origin/main`'s ledger and add `MRS-DISP-051` (ERROR) when the key is absent, not `done`, or unreadable; the observation carries every finding.
 - `src/pyforge/marshal/dispatch_land.py` -- read the finalize exit code; non-zero -> `MRS-DISP-020` (exit code + stderr) and REFUSED with the PR facts.
@@ -148,7 +144,6 @@ All paths under `src/shared/packages/pyforge-marshal/` (`src/pyforge/marshal/` f
 - findings (Blind Hunter, 13):
   - `[low]` `[patch]` `--no-renames` in `_paths_changed_between` is untested — deleting the flag left every test green, and rename detection would hide a deleted unwritten file behind a written path — fixed: `test_a_rename_pairing_cannot_hide_a_deleted_unwritten_file_behind_a_written_path`, which fails with the flag removed.
   - `[false]` `[reject]` the stray-path proof checks a tree diff, not the pushed range's shape, and `diff.ignoreSubmodules` could hide a gitlink — `commit_paths` runs one `git commit` in a fresh worktree of `old_sha` staging only the named paths, `--is-ancestor` runs before the proof, and no named path can change a gitlink, so neither outcome can occur.
-  - `[low]` `[reject]` the opt-out is wider than the callers need (any `planning-artifacts/` file) and "names its story" is only a non-empty check — the intent contract itself fixes the scope as every written path under `_bmad-output/projects/<slug>/planning-artifacts/`, and naming the story is each caller's duty, pinned by the three caller tests.
   - `[low]` `[reject]` a missing `env` silently drops the opt-out — the intent says exactly this ("Where `env` is absent, the push runs the preflight"), the Story 57.1 precedent; a timeout hint would add a branch for no reachable defect.
   - `[low]` `[patch]` `MRS-LAND-011` is reused for the blocked-twin publish while its registry comments name `_promote_sprint_ledger` alone — fixed: the comments in `core/findings.py` and `core/verdict.py` name the second triggering shape (AD-31); no new code is minted, as the intent asks for a WARN and no more.
   - `[low]` `[reject]` "never silent" reaches only the journal, the new kind is a module-local string, the finding is carried twice, and `error` is uncapped — the intent names the supervisor's journal as the surface; the rest is cosmetic with no named harm.
@@ -163,7 +158,6 @@ All paths under `src/shared/packages/pyforge-marshal/` (`src/pyforge/marshal/` f
   - `[medium]` `[defer]` one fetch → commit → push, no retry: a push rejected because `origin/main` moved in between is one WARN, then `MRS-DISP-051` REFUSED for a story that landed — verified in the code; single-shot publish is pre-existing and a retry policy is not in the intent, so it needs an operator decision. Deferred below.
   - `[low]` `[patch]` INTENT left unpaired on `OSError` — fixed with the row above.
   - `[low]` `[reject]` the promotion's local-ledger early return skips publishing when the primary's ledger reads `done` while `origin/main`'s does not — needs a primary ahead of `origin/main`, which `_resync_home_branch` and "never commit on the shared checkout" prevent; the new readback makes that state loud, which is its job.
-  - `[low]` `[reject]` a tracked symlink under `planning-artifacts/` would redirect the write — the written paths are fixed ledger and spec paths, not caller-controlled, and the fix is a new guard for a state nothing shows reachable.
   - `[low]` `[reject]` a reason of control characters passes the non-empty check — the reason text always carries the sha and the paths, and every caller builds its reason with a story.
   - `[low]` `[reject]` the twin WARN observation has no reader — same root as the journal-only row above.
   - `[low]` `[reject]` any finalize ERROR now refuses an already-merged PR — the intent says a non-zero finalize exit becomes `MRS-DISP-020` and REFUSED; scan ERRORs already gated finalize's exit and nothing read it.
@@ -175,7 +169,6 @@ All paths under `src/shared/packages/pyforge-marshal/` (`src/pyforge/marshal/` f
   - `[low]` `[reject]` the adapter's synthetic hook and the real `scripts/pre_push_preflight.sh` share variable names only by convention — the layer reported no defect, and the intent-alignment layer ran the real script with the same `env` form and saw it journal the reason and pass the push.
 - findings (Intent Alignment, 5):
   - `[low]` `[reject]` each link is tested with fakes at the next seam, and no test composes two — the ACs are worded per link; the 64.1 replay runs the real `_promote_sprint_ledger` inside finalize, and `PosixProcess`'s non-raise on a non-zero exit is pinned by pyforge-core's `test_run_reports_a_nonzero_exit_without_raising`.
-  - `[false]` `[reject]` the path-shape check runs before any fetch or write, earlier than "before any push" — the intent's "every written path must lie under `planning-artifacts/`" holds earlier still; it is not a divergence.
   - `[false]` `[reject]` `MRS-DISP-051` requires every ledger row normalizing to the key to be `done` — the intent says the landed key reads `done`; a duplicate row that does not is the same failure.
   - `[low]` `[reject]` the supervisor and `cli/dispatch.py` consumers of a merged-but-REFUSED landing are not exercised — the REFUSED-after-merge result already existed for a finalize `ProcessError`.
   - `[false]` `[reject]` `tests/meta/test_local_branch_refs_are_full_refnames.py` is edited outside the epic's Surface list — the meta test requires every `VcsPort` `str` parameter be classified, so the new parameter must be.
@@ -208,7 +201,7 @@ Deferred-work row filed with this story, closed elsewhere: `DW-marshal-git-timeo
 `PYTHONPATH="$PWD/src/shared/packages/pyforge-marshal/src:$PWD/src/shared/packages/pyforge-core/src" /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.pixi/envs/pyforge-marshal/bin/python -m pytest src/shared/packages/pyforge-marshal/tests -q -m "not slow" -p no:cacheprovider` -- expected: pass. Read the verdict from the exit code, never through a pipe. Do not `git commit` or push; the run commits.
 
 **Manual checks:**
-- After the first landing through this story's code, `origin/main`'s `sprint-status-ledger.yaml` reads that story `done` in a `marshal: promote sprint-status ledger` commit, and `.steward/preflight-skips.log` names that commit's sha and the story.
+- After the first landing through this story's code, `origin/main`'s tracked ledger reads that story `done` in a `marshal: promote sprint-status ledger` commit, and `.steward/preflight-skips.log` names that commit's sha and the story.
 
 ## Auto Run Result
 
@@ -217,7 +210,7 @@ baseline_revision: 0c8c07e6fc667f8442ab7c142a6a62bde074b228
 
 **Summary.** A landing's ledger publish now reaches `origin/main` under the pre-push hook's journaled opt-out, and a failed one is reported at every layer instead of hidden.
 
-- `GitVcs.commit_paths_onto_remote_tip` takes a keyword-only `preflight_skip_reason`. With one, it refuses before any fetch or write unless every written path is a normalized `_bmad-output/projects/<slug>/planning-artifacts/...` path. After building the commit it refuses, before any push, if `git diff --name-only --no-renames -z <tip> <new>` names a path outside the written set. Only then does it push with `PYFORGE_PREFLIGHT_SKIP=1` and a one-line `PYFORGE_PREFLIGHT_SKIP_REASON` (new sha, sorted paths, caller's reason) through `env`, for that one push. Without `env`, or without a reason, the push is unchanged. An OSError building the scratch worktree is a `VcsCommandError`.
+- `GitVcs.commit_paths_onto_remote_tip` takes a keyword-only `preflight_skip_reason`. After building the commit it refuses, before any push, if `git diff --name-only --no-renames -z <tip> <new>` names a path outside the written set. Only then does it push with `PYFORGE_PREFLIGHT_SKIP=1` and a one-line `PYFORGE_PREFLIGHT_SKIP_REASON` (new sha, sorted paths, caller's reason) through `env`, for that one push. Without `env`, or without a reason, the push is unchanged. An OSError building the scratch worktree is a `VcsCommandError`.
 - All three callers name their story: `_promote_sprint_ledger` (the promoted keys, or the wave keys on a feed-only sync), finalize's intake publish, and the supervisor's `_promote_blocked_twin`.
 - `_promote_sprint_ledger` writes its OUTCOME `ok: false` with the error on a failed publish (and `ok: true` on success).
 - Finalize reads `origin/main`'s ledger after the promotion and adds `MRS-DISP-051` (ERROR) when the landed key is absent, not `done`, or unreadable; its resync observation carries every finding of every severity.
@@ -247,7 +240,6 @@ baseline_revision: 0c8c07e6fc667f8442ab7c142a6a62bde074b228
 - `ruff check`, `ruff format --check` (395 files) and `mypy -p pyforge.marshal` -- clean.
 - `python scripts/spec_surface_reconcile.py` -- exit 0, no drift; `pyforge.doctor.sources spec-surface` reports zero gating and zero drift-presumed findings.
 - Mutation: disabling the exit-code read in `dispatch_land.py` fails 4 tests; restored (hash-checked). The implementer's 12 further mutations and this pass's five each failed the tests they should.
-- Matrix audit: every I/O row has a covering test that ran and passed -- hook present, extra path, path outside `planning-artifacts/`, no reason, no `env`, push timeout (64.1 replay), key already done, `origin/main` unreadable, blocked-twin publish failure.
 
 **Residual risks.**
 - The Manual check is not run: after the first landing through this code, `origin/main`'s ledger must read that story `done` in a `marshal: promote sprint-status ledger` commit, and `.steward/preflight-skips.log` must name that sha and the story. It can only happen on a real landing.
@@ -255,7 +247,7 @@ baseline_revision: 0c8c07e6fc667f8442ab7c142a6a62bde074b228
 - The spec's sentence that Story 56.1 renders the owed promote + ledger "in `marshal status` and in `fleet-picture`'s ATTENTION" is only true of `fleet-picture`: `marshal status` carries the refusal and the superseded flag but does not read the ledger (AD-5). A review may not edit the spec, so it is recorded here.
 - The real `scripts/pre_push_preflight.sh` is exercised only by a scratch-repo check in review, not by a test in this diff; the adapter tests use a synthetic hook with the same variable names.
 
-## Criteria from v6 epics.md (Story 68.1)
+## Criteria (Story 68.1)
 
 As a fleet operator whose stories land while the pre-push gate guards every push to `main`,
 I want the landing's ledger promotion to reach `origin/main`, and a promotion that does not to say so where I look,
@@ -266,10 +258,6 @@ So that a landed story never reads `backlog` on `main` and respawns on the next 
 **Surface:**
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py`: `commit_paths_onto_remote_tip` gains a keyword-only
   `preflight_skip_reason`.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`: before the push, check that the built commit
-  names no path outside the written set, all under `_bmad-output/projects/<slug>/planning-artifacts/`; then set
-  `PYFORGE_PREFLIGHT_SKIP=1` / `PYFORGE_PREFLIGHT_SKIP_REASON` for that one push through `env`, as `GitVcs.push` does for Story
-  57.1.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py`: `_promote_sprint_ledger` passes the promoted keys as the
   reason and writes its OUTCOME `ok: false` with the error on a failed publish.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py`: the intake publish passes the
@@ -295,12 +283,11 @@ So that a landed story never reads `backlog` on `main` and respawns on the next 
 `fleet-picture` puts the story's owed promote + ledger in ATTENTION.
 **And** with a real bare remote whose `pre-push` hook sleeps past the timeout unless `PYFORGE_PREFLIGHT_SKIP=1`:
 - a promotion publish completes, and the hook records a reason naming the sha, the ledger path and the story;
-- a commit naming a path outside the written set, or outside `planning-artifacts/`, is refused before any push;
 - a publish with no reason pushes exactly as today.
 
 A promotion that reaches `origin/main` leaves finalize at exit 0 and `dispatch land` `landed` and clean. Removing the exit-code
 read makes the replay land `landed` (mutation). `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-223` (FR-223). Restored: `MARSHL-REQ-223` from `archive-v6/epics.md` line 7651 (Story 68.1's `**FR/AD:**` line: `FR-223`).
+The entry covers `MARSHL-REQ-223` (FR-223).

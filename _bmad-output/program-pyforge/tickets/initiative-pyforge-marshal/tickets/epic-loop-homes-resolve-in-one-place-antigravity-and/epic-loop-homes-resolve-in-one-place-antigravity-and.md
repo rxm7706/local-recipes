@@ -22,7 +22,7 @@ amendment added reads `(unbuilt; Story n.m)` until that Story lands; the re-revi
 third look at `61b3b08a40` (a marshal Story fixes the advisory-lock primitive in the Phase 3 PR, and 136.2 depends on
 it), and D57 from the fourth look at `af667ccc03` (Cursor's record in `cursor.toml` stands until steward Story 158.7
 writes a new one; 158.1 re-verifies Claude only). The fourth look's lock findings ride Story 136.7 with no ruling,
-fix-now as the default, and so do the fifth look's at `5719903647` (its Medium on `sprint-ledger-sync` under win-64
+fix-now as the default, and so do the fifth look's at `5719903647` (its Medium under win-64
 and its 136/43 Lows). The seventh look at `a68f8a10f1` brought D66 (each row-fixing Story's independent review, and its
 follow-ups, land before any dependent Story's first commit: doctor 78.3's before 136.1, and 136.7's before 136.4); its
 Medium M-d and its 136.x Lows ride Story 136.7 and Story 136.1, fix-now. That look's D60 and D61 touch marshal's Cursor profile, not this Epic: dispatch reads the
@@ -81,7 +81,7 @@ status moves.
   never lists `marshal`. A tracked entry is never changed or removed, a hidden hand edit is refused, never discarded,
   and the home's `git status --porcelain` stays empty (AD-12, AD-36 and AD-43 as amended).
 - No new exit code: the refusal is `MRS-DISP-003`'s, and the skip is `MRS-DISP-068`'s.
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 
@@ -117,4 +117,3 @@ Minted 2026-11-30 from the station Dream's entry of the same date, on Phase 3 of
 
 ## Notes
 
-- Converted from v6 `## Epic 136` (ledger key `epic-136`: in-progress).

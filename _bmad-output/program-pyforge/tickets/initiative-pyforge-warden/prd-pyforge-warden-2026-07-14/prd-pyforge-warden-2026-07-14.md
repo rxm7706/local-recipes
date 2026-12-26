@@ -15,8 +15,8 @@ stepsCompleted:
   - step-10-nonfunctional
   - step-11-polish
   - step-12-complete
-updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (warden's TEA advisory runs the skill, Epic 40): chain-currency cascade (spec -> PRD); FR-51 registered
-currency_review: "Reviewed 2026-09-14 — chain-currency sweep. spec-pyforge-warden moved to 2026-09-12 (a 2-path surface-drift-exclude block; twelve dated verified: CAP lines from the 2026-09-11 sweep; three open_questions hoisted into frontmatter 2026-09-11; the story-set Assumption re-grounded from 31/6 to 43 keys/11 epics) while this PRD sat at 2026-09-07. Reconciled in § Currency reconciliation — 2026-09-14. ONE REAL GAP RECORDED, independently re-verified: `review_required` — named in FR9, in the acceptance matrix and in the bypass success criteria — occurs ZERO times in shipped src/ or tests/. Recorded, NOT repaired: adding the field is a behaviour + schema change needing its own Dream/Spec. The Spec's three open questions remain OPERATOR-OWNED and unanswered; the station's coherence checkpoint stays red by design until they are answered. Prior — Reviewed 2026-09-07 — reconciled against Epic 11 (bmad-os-review-pr/findings-triage + tea-test-review, both advisory lenses, landed since the 2026-08-26 pass) and the DW-FU-11-2 fail-closed judgment call. v1 FR1-FR40 content verified unchanged; post-v1 growth recorded in § Currency reconciliation — 2026-09-07 (and the 2026-08-26 entry above it)."
+updated: "2026-12-24"
+currency_review: "Reviewed 2026-09-14 — chain-currency sweep. spec-pyforge-warden moved to 2026-09-12 (a 2-path surface-drift-exclude block; twelve dated verified: CAP lines from the 2026-09-11 sweep; three open_questions hoisted into frontmatter 2026-09-11; the story-set Assumption restated from 31/6 to 43 keys/11 epics) while this PRD sat at 2026-09-07. Reconciled in § Currency reconciliation — 2026-09-14. ONE REAL GAP RECORDED, independently re-verified: `review_required` — named in FR9, in the acceptance matrix and in the bypass success criteria — occurs ZERO times in shipped src/ or tests/. Recorded, NOT repaired: adding the field is a behaviour + schema change needing its own Dream/Spec. The Spec's three open questions remain OPERATOR-OWNED and unanswered; the station's coherence checkpoint stays red by design until they are answered. Prior — Reviewed 2026-09-07 — reconciled against Epic 11 (bmad-os-review-pr/findings-triage + tea-test-review, both advisory lenses, landed since the 2026-08-26 pass) and the DW-FU-11-2 fail-closed judgment call. v1 FR1-FR40 content verified unchanged; post-v1 growth recorded in § Currency reconciliation — 2026-09-07 (and the 2026-08-26 entry above it)."
 classification:
   projectType: cli_tool
   projectTypeNote: "Non-interactive CI/CD policy/quality-gate CLI; primary consumer is a pipeline, not a human terminal. report-schema.json is the data contract (an output_formats concern). developer_tool label dropped (no public SDK/IDE surface). Interactive/shell-completion UX deprioritized."
@@ -66,7 +66,7 @@ replan:
   date: 2026-07-15
   story: "0.1"
   upstream: docs/specs/pyforge-warden.md
-  note: "Spec-first replan: the spec is the sole source of truth (v1 / v1.x / vision tiering); this PRD was re-derived from it. prioritizedRefinements above are historical intake labels (pre-replan). Evidence: planning-artifacts/adversarial-review-pyforge-warden-spec-2026-07-15.md"
+  note: "Spec-first replan: the spec is the sole source of truth (v1 / v1.x / vision tiering); this PRD was re-derived from it. prioritizedRefinements above are historical intake labels (pre-replan). Evidence: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/adversarial-review-pyforge-warden-spec-2026-07-15.md"
   rebaseline: "2026-07-16 (D12, owner-directed): v1 absorbs the axis gates (flag-activated), EPSS --min-epss, baseline & grandfathering (FR39), and the fix-PR actuator (FR40). FR space grown to FR1-FR40."
 type: prd
 title: "Product Requirements Document - pyforge-warden"
@@ -78,18 +78,35 @@ created: '2026-07-14'
 **Author:** rxm7706
 **Date:** 2026-07-11 · **Replanned:** 2026-07-15 (story 0.1)
 
-> **⚠️ Story-0.1 Replan (2026-07-15) — WINS over everything below.** This PRD was re-derived from `docs/specs/pyforge-warden.md` (the sole source of truth, tiered **v1 / v1.x / vision**). The product is a **pluggable multi-axis compliance gate**; per **D12 (2026-07-16)** v1 ships all four axes **with their gates**: hygiene + security (CISA-KEV **and** EPSS) gate by default; license + currency gates are **flag-activated** (unconfigured → visible `warn`, never a silent pass) — plus **baseline & grandfathering** (FR39) and the **fix-PR actuator** (FR40). Canonical FRs grew **FR32–FR40** (sections I–L below); **NFR-S9** added. Where any earlier text — including the 2026-07-11 reconciliation note — conflicts with the spec or this replan, **the spec wins**. Evidence base: `planning-artifacts/adversarial-review-pyforge-warden-spec-2026-07-15.md`.
+> **⚠️ Story-0.1 Replan (2026-07-15) — WINS over everything below.** This PRD was re-derived from `docs/specs/pyforge-warden.md` (the sole source of truth, tiered **v1 / v1.x / vision**). The product is a **pluggable multi-axis compliance gate**; per **D12 (2026-07-16)** v1 ships all four axes **with their gates**: hygiene + security (CISA-KEV **and** EPSS) gate by default; license + currency gates are **flag-activated** (unconfigured → visible `warn`, never a silent pass) — plus **baseline & grandfathering** (FR39) and the **fix-PR actuator** (FR40). Canonical FRs grew **FR32–FR40** (sections I–L below); **NFR-S9** added. Where any earlier text — including the 2026-07-11 reconciliation note — conflicts with the spec or this replan, **the spec wins**. Evidence base: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/adversarial-review-pyforge-warden-spec-2026-07-15.md`.
 
-> **⚠️ Post-Architecture Reconciliation (2026-07-11) — authoritative.** The architecture phase (`planning-artifacts/architecture.md`, status: complete) revised **7 decisions** after adversarial roundtable review (the sharpest catch: the pre-architecture design shipped a *green-by-default on a bare `recipe.yaml`* — the beachhead's most common artifact). Where inline PRD text below predates these, **the reconciliation wins**; `architecture.md` § Core Architectural Decisions carries the full detail.
-> 1. **New verdict state `indeterminate`** in the J9 lattice **above `warn`** (`error > policy-violation > indeterminate > warn > bypassed > clean > not-applicable`). Gap-C withheld/skipped/unresolved outcomes route **here, never to `not-applicable`** (so a clean sibling axis can't mask "we couldn't scan what existed"); `indeterminate` → **non-zero exit, never a silent 0**. (Revises the status vocabulary + FR20 + the exit projection.)
-> 2. **Name-level CVE tier** — for a mapped-but-unversioned dep, flag "carries known critical CVEs across any version" (a risk surface + lock-nudge, not a dead coverage number). **Guardrail:** coverage improves **only** by resolving (read the lock) or name-level flagging — **never** by assuming a version. (Extends FR13.)
-> 3. **DEP001 (missing dependency) blocks by default**, gated on conda↔pypi name-mapping confidence (high-confidence → block, ambiguous → `warn`); DEP002–005 → `warn`. Hygiene is a **separate axis** from the CVSS gate; the hygiene→status + CVSS-threshold tables live in the FR-30 `ConfigLoader`. (Refines FR18/FR8, Gap A.)
-> 4. **Bundled static conda→pypi map** — a v1 asset (the offline CLI can't call the MCP `get_conda_name` mapper), generated from the atlas `export-purls` TSVs. It powers the Gap-C ecosystem-identity predicate (`pypi_identity`) that prevents the silent `pytorch`→`torch` false-green.
-> 5. **Coverage is a function of artifact resolvability** — kill the symmetric "hygiene AND vuln for conda" claim: **pixi.lock = the vuln hero path**; a **bare `recipe.yaml` = hygiene + a vuln risk-surface + a lock-nudge**. The coverage block states **`direct-only` vs `locked-closure`** (a loose manifest lists direct deps only; transitive vulns are invisible without a lockfile).
-> 6. **Library policy** — NFR-P1 "stdlib-only" → **"lean, targeted conda-provisioned deps"** (PyYAML, packaging, cyclonedx-python-lib, jsonschema); NFR-S1 reframed to **"no *execution* of untrusted input"** (AST-denylist: no `eval`/`exec`/`subprocess`-in-extractor/**Jinja render**, `yaml.safe_load` only). The scaffold's `dependencies = []` becomes a targeted list. Every "stdlib-only extraction" phrasing below is superseded by "stdlib-lean + targeted safe libs."
-> 7. **E1 supported-construct matrix** is now an **owned deliverable** (grounded in the conda-forge-expert recipe-format refs): `compiler()`/`stdlib()` → build-tool-exclude; `pin_subpackage()` → internal-subpackage-exclude; `# [sel]`/`if-then-else` → union both branches + mark; expression logic → degrade to name-only+marked. *(D1/FR9 does **not** change — the waiver stays `.yaml` via `yaml.safe_dump`; the earlier TOML-reversal is withdrawn.)*
+> Where inline PRD text below predates these, **the reconciliation wins**; `architecture.md` § Core Architectural
+> Decisions carries the full detail. 1. **New verdict state `indeterminate`** in the J9 lattice **above `warn`**
+> (`error > policy-violation > indeterminate > warn > bypassed > clean > not-applicable`). Gap-C
+> withheld/skipped/unresolved outcomes route **here, never to `not-applicable`** (so a clean sibling axis can't mask
+> "we couldn't scan what existed"); `indeterminate` → **non-zero exit, never a silent 0**. (Revises the status
+> vocabulary + FR20 + the exit projection.) 2. **Name-level CVE tier** — for a mapped-but-unversioned dep, flag
+> "carries known critical CVEs across any version" (a risk surface + lock-nudge, not a dead coverage number).
+> **Guardrail:** coverage improves **only** by resolving (read the lock) or name-level flagging — **never** by
+> assuming a version. (Extends FR13.) 3. **DEP001 (missing dependency) blocks by default**, gated on conda↔pypi
+> name-mapping confidence (high-confidence → block, ambiguous → `warn`); DEP002–005 → `warn`. Hygiene is a **separate
+> axis** from the CVSS gate; the hygiene→status + CVSS-threshold tables live in the FR-30 `ConfigLoader`. (Refines
+> FR18/FR8, Gap A.) 4. **Bundled static conda→pypi map** — a v1 asset (the offline CLI can't call the MCP
+> `get_conda_name` mapper), generated from the atlas `export-purls` TSVs. It powers the Gap-C ecosystem-identity
+> predicate (`pypi_identity`) that prevents the silent `pytorch`→`torch` false-green. 5. **Coverage is a function of
+> artifact resolvability** — kill the symmetric "hygiene AND vuln for conda" claim: **pixi.lock = the vuln hero
+> path**; a **bare `recipe.yaml` = hygiene + a vuln risk-surface + a lock-nudge**. The coverage block states
+> **`direct-only` vs `locked-closure`** (a loose manifest lists direct deps only; transitive vulns are invisible
+> without a lockfile). 6. **Library policy** — NFR-P1 "stdlib-only" → **"lean, targeted conda-provisioned deps"**
+> (PyYAML, packaging, cyclonedx-python-lib, jsonschema); NFR-S1 reframed to **"no *execution* of untrusted input"**
+> (AST-denylist: no `eval`/`exec`/`subprocess`-in-extractor/**Jinja render**, `yaml.safe_load` only). The scaffold's
+> `dependencies = []` becomes a targeted list. Every "stdlib-only extraction" phrasing below reads as
+> "stdlib-lean + targeted safe libs." 7. **E1 supported-construct matrix** is now an **owned deliverable** (grounded
+> in the conda-forge-expert recipe-format refs): `compiler()`/`stdlib()` → build-tool-exclude; `pin_subpackage()` →
+> internal-subpackage-exclude; `# [sel]`/`if-then-else` → union both branches + mark; expression logic → degrade to
+> name-only+marked. *(D1/FR9 does **not** change — the waiver stays `.yaml` via `yaml.safe_dump`; the earlier
+> TOML-reversal is withdrawn.)*
 
-> **⚠️ Phase-0 review corrections (2026-07-12) — second reconciliation pass.** A full-corpus review (findings: gist `326be5f25e702e0fcce343046c70a6b2`) landed these corrections: **(a)** the exit projection is pinned — **`indeterminate` → exit 1** (exit 2 stays reserved for operational error; FR20); **(b)** J1's "warn at minimum," FR16's "clean at N%," and the offline-DB state-machine cell predated the `indeterminate` state and are corrected inline; **(c)** **FR19 is repurposed** as the warn-only coverage guardrail (post-triad, any coverage gap already exits non-zero via `indeterminate`); **(d)** persona **P8 (local developer / workstation mode)** + Journey 10 added — the `--bypass`→commit flow is local-only by design; the primary consumer remains the pipeline; **(e)** "parallel execution" in Growth means *fleet/multi-manifest* parallelism — the two engines are parallel in v1 (NFR-P4); **(f)** the 2026-07-12 ecosystem surveys (nebi + the prefix-dev org) folded in: **nebi workspaces are pixi workspaces** (scannable with zero new code; nebi-versioned envs + decision-determinism ⇒ diffable reports), the bundled map gains a **parselmouth-direct** refresh mode (regenerable without the atlas — multi-org), **py-rattler `LockFile`** serves as a *test-side* lockfile oracle (never a run-dep), **pixi-pack** + **nebi** join `pixi global` as Story-1.4 distribution-channel candidates, and **`rattler-build-parser-tests`** feeds 5.2's adversarial corpus; **(g)** implementation executes **loop-driven** — `bmad-loop` v0.8.1 orchestrating `bmad-dev-auto` (BMAD 6.10) with graduated gates (per-story-spec-approval for 1.1/1.2 → per-epic from Epic 2) and the scanner's own test suite as the deterministic verify command — see `docs/specs/bmad-loop-adoption.md` (user decision "Option B", 2026-07-12).
 
 ## Executive Summary
 
@@ -140,7 +157,7 @@ Two coverage paths, by where the dependencies are sourced:
 ### Business Success
 
 - **3-month:** gate on local-recipes CI + N pilot Python projects (PyPI- and conda-sourced). Metric: ≥ 98% of the repo's own conda recipes scan without an `error` status.
-- **12-month:** promoted into cf_atlas (FR-16/FR-18); default fleet gate. False-positive rate low enough teams don't disable it.
+- **12-month:** promoted into conda_forge_atlas (FR-16/FR-18); default fleet gate. False-positive rate low enough teams don't disable it.
 - **Anti-metric:** gate-disabled events (false-green / false-red storm) → **target 0**. *(Not in-tool-measurable — telemetry is out of scope; tracked via measurable **proxies**: false-green = 0 (C0/Measurable Outcomes), a warn-only on-ramp exists (FR23), and an auditable expiring bypass exists (FR24). The chain prevents disablement; the proxies are how we evidence it.)*
 
 ### Technical Success
@@ -148,7 +165,7 @@ Two coverage paths, by where the dependencies are sourced:
 - **PyPI path:** correct **delegation** — deptry consumes `pyproject.toml`/`requirements.txt`, osv-scanner consumes the native lockfile (`poetry.lock`/`uv.lock`/`pdm.lock`/`Pipfile.lock`/`pylock.toml`/`requirements.txt`); no bespoke parsing; results unified.
 - **Conda/pixi path (E1 bridge):** corpus-conformance — **0 uncaught exceptions** across all `recipes/*/{recipe.yaml,meta.yaml}` (~1,950 real files as of 2026-07-11; globbed at runtime) + sampled `environment.yml`/`pixi.toml`; unparseable rate **< 2%**, surfaced per-manifest.
 - **Honest contract + severity gate:** schema-validated; `status ∈ {error, policy-violation, indeterminate, warn, bypassed, clean, not-applicable}` (the frozen 7-rung lattice; canonical token `warn`); **severity-tiered exit 0/1/2** (default block on **critical CVE or CISA-KEV-listed** — FR18/FR36; `--min-epss` v1 per D12); typed `error_kind` (unparsable-manifest → developer, engine-unavailable → platform, internal-error → CLI maintainers); the gate decides on report **content + severity**, never a subprocess returncode.
-- **Auditable bypass:** `--bypass` emits a committed, **expiring** waiver (default 14d; config + per-repo override); exits 0 with `status: bypassed` — the frozen lattice's dedicated rung for exactly this, sitting between `warn` and `clean` — plus the stanza's `authorized_by`/`reason`/timestamps as the audit trail *(amended 2026-09-14; was `+ review_required: true`, a field that was never built and which `spec-3-3` explicitly says not to build)*; the tool never writes the repo (NFR3). An **expired** waiver re-blocks.
+- **Auditable bypass:** `--bypass` emits a committed, **expiring** waiver (default 14d; config + per-repo override); exits 0 with `status: bypassed` — the frozen lattice's dedicated rung for exactly this, sitting between `warn` and `clean` — plus the stanza's `authorized_by`/`reason`/timestamps as the audit trail; the tool never writes the repo (NFR3). An **expired** waiver re-blocks.
 - **SBOM:** a **CycloneDX BOM** is emitted and validates against the committed CycloneDX schema; components carry correct purls (`pkg:pypi/…` vs `pkg:conda/…?channel=`); a **partial** BOM when coverage < 100%.
 - **Determinism + no mutation (NFR-R3):** **decision-deterministic** by default (same inputs + DB snapshot → same exit code + findings set); **byte-identical** output in `--deterministic` mode; no host/source mutation; cleanup on success + failure.
 - **Lightweight (NFR-P2..P4):** stdlib-lean bridge (NFR-S1: no execution of untrusted input); cheap concurrent 20k-repo runs (per-invocation cost independent of fleet size). Conda + wheel + sdist build green.
@@ -170,7 +187,7 @@ Two coverage paths, by where the dependencies are sourced:
 
 ### Growth Features (Post-MVP)
 
-*(= the spec's **v1.x** bucket as re-baselined 2026-07-16, D12 — the axis gates, EPSS, baseline ratchet, and fix PRs moved INTO v1.)* Public PyPI + conda-forge publish · channel/index-provenance axis (must read pixi config layers, not just locks) · **SARIF output** · **vendor-support backlog** · **registry perimeter** (JFrog block/allow + quarantine) · engine-swappability (`fawltydeps`, `pip-check-reqs` via `--engine`; pluggable vuln backends) · client provisioner (perimeter-scoped) · `vers` ranges · more osv-native lockfiles · better conda↔PyPI name reconciliation *(the v1 axes already run in parallel — NFR-P4; cf_atlas promotion lives in the post-v1 backlog per the spec's § Future/backlog; waivers already cover vuln findings in v1 — FR24/J4)*.
+*(= the spec's **v1.x** bucket as re-baselined 2026-07-16, D12 — the axis gates, EPSS, baseline ratchet, and fix PRs moved INTO v1.)* Public PyPI + conda-forge publish · channel/index-provenance axis (must read pixi config layers, not just locks) · **SARIF output** · **vendor-support backlog** · **registry perimeter** (JFrog block/allow + quarantine) · engine-swappability (`fawltydeps`, `pip-check-reqs` via `--engine`; pluggable vuln backends) · client provisioner (perimeter-scoped) · `vers` ranges · more osv-native lockfiles · better conda↔PyPI name reconciliation *(the v1 axes already run in parallel — NFR-P4; conda_forge_atlas promotion lives in the post-v1 backlog per the spec's § Future/backlog; waivers already cover vuln findings in v1 — FR24/J4)*.
 
 ### Vision (Future)
 
@@ -191,7 +208,7 @@ Axes 5–6 (Sigstore/SLSA provenance; OpenSSF Scorecard maintenance) · maliciou
 | **P6** | Durable-evidence consumer / auditor | **Enterprise / post-v1** | Historical SBOM+report as audit evidence (sole human justification for the durability property; v1 *emits* the artifacts, retention is the CI system's job) |
 | **P7** | Schema / release owner (the CFE-skill owner here) | Maintainer | Owns report `schema_version`, severity mapping, pinned engine versions; the person "one exit code you can trust" actually depends on |
 | **P8** | Local developer at a terminal (workstation mode) | **Secondary consumer (v1, added 2026-07-12)** | Pre-push testing, waiver authoring (the `--bypass`→commit flow is local-only by design), environment debugging — same gate, zero prompts |
-| **M1** | The CI pipeline / cf_atlas | Machine consumer | A stable, self-describing data contract (schema report + SBOM) |
+| **M1** | The CI pipeline / conda_forge_atlas | Machine consumer | A stable, self-describing data contract (schema report + SBOM) |
 
 *Cut from the roster (this is the gap where a "P5" would sit):* a standalone **risk-approver/EM** persona — in the beachhead a solo maintainer triages, authorizes, and audits one waiver in a single motion; the authorization *moment* is captured as a **waiver-schema field (`authorized_by` / `signed`)**, not a distinct person. The J4 authorization beat still proves the tool works whether those roles collapse to one human (beachhead) or split across three (enterprise). *Logged as a dependency risk, not a persona:* the upstream deptry/osv maintainers, whose output formats the tool's parsing contract is hostage to (absorbed by J3's engine-drift handling + FR10).
 
@@ -258,13 +275,13 @@ Every one of these is **exit 2, explicitly not clean** — the absence of an exp
 - **Self-declaring partial SBOM.** A partial BOM carries a BOM-level `extraction:complete=false`; an SBOM that can't tell you it's incomplete is worse than none for a downstream consumer.
 - **Source-registry purls.** A component's purl reflects the **source registry of the manifest it came from** — `pkg:pypi/…` vs `pkg:conda/…?channel=` — never a guess (conda name ≠ PyPI name; the mapping is unreliable). An unresolved registry-of-truth is **marked, not guessed** into a purl.
 
-**Resolution.** The exit code gates the build today; the schema'd report + honest SBOM make the tool a first-class data source for cf_atlas (FR-16/FR-18, post-v1) tomorrow — `schema_version` lets old and new reports coexist without a breaking rewrite.
+**Resolution.** The exit code gates the build today; the schema'd report + honest SBOM make the tool a first-class data source for conda_forge_atlas (FR-16/FR-18, post-v1) tomorrow — `schema_version` lets old and new reports coexist without a breaking rewrite.
 
 *Reveals:* E4 schema + `schema_version`; FR8 CycloneDX SBOM; empty-extraction guard; partial-SBOM self-declaration; source-registry purls. *Implies FR-22 (no-meaningful-scan guard).*
 
 ### Journey 6 — First-run adoption on a dirty legacy repo *(the anti-metric on-ramp)*
 
-**Opening.** A maintainer turns the gate on over a legacy feedstock with accumulated debt. First run: 40 findings. If CI hard-fails immediately, they rip the gate out — and `gate-disabled events → 0` is blown.
+**Opening.** A maintainer turns the gate on over a long-lived feedstock with accumulated debt. First run: 40 findings. If CI hard-fails immediately, they rip the gate out — and `gate-disabled events → 0` is blown.
 
 **Rising action → resolution.** A **warn-only** first-run mode reports everything but exits 0 (findings surface as `warn`, loud in the report), letting the team adopt without a day-one red wall and burn the backlog down deliberately. This is the pressure-release valve, distinct from the severity gate — it *is* the on-ramp. *(D12 2026-07-16: the new-findings-only **baseline & grandfathering ratchet ships v1** (FR39) — the on-ramp is FR39 + warn-only. License/currency unknowns feed `warn` by default (FR37), so first contact is honest but not red.)*
 
@@ -356,16 +373,16 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 
 ### Integration Requirements
 - **KEV gate tier — deferral REVERSED 2026-07-15 (D3 → FR36, story 6.4).** osv-scanner does **not** natively supply CISA KEV, so we join it ourselves: a cached CISA KEV feed (US-gov public domain; offline default, opt-in online never silent) enriches each finding (`kev`, `kev_date`) and **gates in v1** (`--fail-on-kev`, in the FR18 default). The second-data-source/staleness costs the original deferral cited are owned by story 6.4 (cache lifecycle + max-age) and FR36's feed-absence semantics (absent/stale under a KEV policy → `indeterminate`, never a silent no-op). *(EPSS: **v1** per D12 — FIRST.org cached feed, `--min-epss`, story 6.7.)*
-- **cf_atlas ingestion** (FR-16 / FR-18, post-v1) — schema report + SBOM as an atlas signal.
+- **conda_forge_atlas ingestion** (FR-16 / FR-18, post-v1) — schema report + SBOM as an atlas signal.
 - **Downstream SBOM consumers** — the CycloneDX BOM is consumable by Dependency-Track-class tooling.
 
 ### Risk Mitigations (domain risk posture)
-- **Cardinal rule — asymmetric failure cost.** A missed CVE (false-negative) is catastrophic; a blocked build (false-positive) is costly but recoverable. Bias = **fail-loud, never false-green** (enforced by the Step-4 guards + the mandatory offline staleness warning). *(Historical note: this asymmetry once justified deferring KEV — superseded 2026-07-15/16; KEV and EPSS now gate in v1 with feed-absence → `indeterminate`, FR36.)*
+- **Cardinal rule — asymmetric failure cost.** A missed CVE (false-negative) is catastrophic; a blocked build (false-positive) is costly but recoverable. Bias = **fail-loud, never false-green** (enforced by the Step-4 guards + the mandatory offline staleness warning). *(KEV and EPSS gate in v1 with feed-absence → `indeterminate`, FR36.)*
 - **Advisory churn** — advisories get withdrawn / disputed; a waiver keyed to a now-withdrawn advisory should not silently outlive it (FR9 expiry bounds this).
 - **Actionability (FR7)** — every finding carries advisory ID + affected/fixed version + severity + manifest location; no theoretical noise. *(Out of scope: install-time typosquat / name-confusion — the tool scans **declared** deps, not resolver substitution.)*
 
 ### 🚩 Cross-step decision to carry into Step 9 (Functional Requirements)
-> **[SUPERSEDED by D3 (2026-07-15) + D12 (2026-07-16) — retained as history.]** The v1 default gate blocks on **CVSS-critical AND CISA-KEV-listed** (FR18/FR36); `--min-epss` ships v1; hygiene per the DEP001 table. The original Step-5 text deferred the KEV tier post-v1 and made KEV annotation-only — that decision was reversed; see § Functional Requirements sections C/K. Original (historical): blocks on CVSS-critical, warn on high/med/low + all hygiene; KEV deferred, annotation only, never a v1 gate input. *(Supersedes FR5's original "block on critical CVE or KEV-affecting-current" wording for v1.)*
+> The v1 default gate blocks on **CVSS-critical AND CISA-KEV-listed** (FR18/FR36); `--min-epss` ships v1; hygiene per the DEP001 table (decisions D3 and D12); see § Functional Requirements sections C/K.
 
 ### Architecture open questions (from this step)
 1. `--offline` vs `--offline-vulnerabilities` for the air-gapped path (the transitive-resolution egress leak).
@@ -405,7 +422,7 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 
 ## CLI Tool Specific Requirements
 
-*Project type: `cli_tool` — a **single-command, strictly non-interactive CI/CD gate**. CSV-guided (`command_structure` / `output_formats` / `config_schema` / `scripting_support`; `visual_design` / `ux_principles` / `touch_interactions` skipped — N/A). Hardened via advanced-elicitation (ADR + red-team + interface-consistency) and a party-mode roundtable (Architect / Dev / PM); the consensus reframe: the CLI surface is **a public contract consumed by a 20k-repo fleet + cf_atlas**, so it is **under-taxonomized, not over-built** — inputs, outputs, and the exit-code enum evolve by different rules.*
+*Project type: `cli_tool` — a **single-command, strictly non-interactive CI/CD gate**. CSV-guided (`command_structure` / `output_formats` / `config_schema` / `scripting_support`; `visual_design` / `ux_principles` / `touch_interactions` skipped — N/A). Hardened via advanced-elicitation (ADR + red-team + interface-consistency) and a party-mode roundtable (Architect / Dev / PM); the consensus reframe: the CLI surface is **a public contract consumed by a 20k-repo fleet + conda_forge_atlas**, so it is **under-taxonomized, not over-built** — inputs, outputs, and the exit-code enum evolve by different rules.*
 
 ### Project-Type Overview
 `pyforge-warden scan <path>` (default `.`) + global `--version` / `--help` (part of the frozen contract — CI provenance + M1 discovery). One verb; no interactive subcommands; **no prompts ever** (even `--bypass` takes `--reason` inline). Room for `report` / `explain` subcommands post-v1.
@@ -415,7 +432,6 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 - **Gate/policy:** `--fail-on=<severity>` (default `critical`+KEV, FR18), `--warn-only` (report + exit 0 — the sanctioned J6 adoption on-ramp), `--fail-under-coverage=<pct>` (default off), `--require-full-coverage` (residual role post-triad: under `--warn-only`, re-escalates skipped/partial-coverage axes to non-zero — the default path already routes skipped → `indeterminate`), `--allow-empty` (downgrades the no-manifest guard for monorepo sweeps).
 - **Axis gates (D12, v1 — flag-activated):** security `--fail-on-kev` (in the default) + `--min-epss <0..1>`; license `--allow-licenses <SPDX,…>` / `--deny-licenses <SPDX,…>`; currency `--max-lag <n>` / `--require-lts` / `--fail-on-eol` (freshness-preconditioned). Setting any axis flag flips that axis to gating (FR-33/FR-35/FR36).
 - **Adoption & remediation (D12, v1):** `--baseline <file>` + `--baseline-emit` (FR39 — read-only, stdout stanza); `--open-fix-prs` + `--fix-prs-dry-run` (FR40 — opt-in post-verdict actuator, env credentials).
-- **Self-check:** `scan --self-check` (D8 — flag on the one verb; exit 0 healthy / 2 typed error, never 1; renamed from `--doctor` by Story 33.1, the old spelling removed by Story 33.2).
 - **Data source:** `--offline` / `--offline-vulnerabilities`, (contradictory combos like `--offline` + an online-only feature → typed exit-2 error, never silent last-wins).
 - **Bypass:** `--bypass --reason "<text>"` (inline, never prompts).
 - **Output control:** `--format text|json` (default `text`), `--output <file>` (report), `--sbom-output <file>` (SBOM — **orthogonal** to `--output`; `--format` governs the report only; the SBOM is always CycloneDX; file extension is not a contract), `--no-color` (auto-off when stdout isn't a TTY), `--quiet` (lowers **our** diagnostics only).
@@ -423,7 +439,7 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 ### Output Formats
 - **Human (default, stdout):** findings by severity, per-manifest split coverage (hygiene/vuln), waiver notices, verdict line, **and a self-selling on-ramp nudge** when non-enforcing — e.g. `23 findings (18 waivable). Currently --warn-only — set --fail-on=high to enforce.` (adoption is a UX problem, tied to the `gate-disabled=0` anti-metric).
 - **Machine (`--format json`):** **stdout is a valid `ComplianceReport` document OR empty — never partial/non-JSON.** On an early fatal error (bad flag, config-parse, nonexistent path) stdout is empty and the error is on stderr. Tested via chatty-engine + pseudo-TTY (`pty`) fixtures.
-- **SBOM (`--sbom-output`):** CycloneDX **1.6**, self-declaring partiality, emitted **`experimental`** (schema not frozen) until cf_atlas actually ingests it.
+- **SBOM (`--sbom-output`):** CycloneDX **1.6**, self-declaring partiality, emitted **`experimental`** (schema not frozen) until conda_forge_atlas actually ingests it.
 - **Streams discipline:** report → **stdout**; all progress/diagnostics/warnings → **stderr**; text output + stderr are **explicitly unstable** (may change any release — declaring non-contract is itself a stability statement).
 - **Engine invocation environment normalization (load-bearing — a single `_engine_env()` helper every engine call goes through):** force each engine's machine output to a **temp file** (deptry `--json-output`, osv `--format json --output`) and read the file (sidesteps "warning prepended to JSON"); `NO_COLOR=1` in the child env unconditionally; `stdin=DEVNULL` (no engine can block on a prompt); capture engine stdout/stderr to a system-temp diagnostics sink (never the scanned tree, NFR3); explicit `encoding="utf-8"` decode → undecodable engine output maps to a typed `error_kind` (FR10/FR-21), never a raw traceback. *Built in the first engine-integration slice — cheap now, ruinous to retrofit.*
 
@@ -459,7 +475,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 
 ### Deferred to post-v1
 - **SARIF output** (GitHub code-scanning / P3 fleet integration) — **reserve the `--format` value space now** so `--format sarif` is additive, not a breaking widening.
-- Deprecation lifecycle machinery; SBOM schema freeze (emit `experimental` until cf_atlas consumes).
+- Deprecation lifecycle machinery; SBOM schema freeze (emit `experimental` until conda_forge_atlas consumes).
 
 ### Architecture open questions (from this step)
 1. The exact **"expected-a-manifest" heuristic** for the fail-closed no-manifest guard (D2).
@@ -487,7 +503,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 - **CLI contract:** single `scan` verb; frozen exit enum `{0,1,2,130}`; dual-TOML config (`pyproject.toml` + `pixi.toml`, per-key precedence); stability-as-behavior (3 contract families); `--version` / `--help`.
 - **Offline-first vuln data** + mandatory DB provenance/staleness; **corpus-conformance test** (J8, ratcheted unparseable-rate, NFR3 twice-run).
 
-**Nice-to-Have / Deferred to post-v1** *(as re-tiered by D12 — KEV, EPSS, the axis gates, baseline & grandfathering, and fix PRs moved INTO v1 and left this list):* SARIF output (`--format` value-space reserved) · cf_atlas promotion (FR-16/18) · P6 + J7 compliance-audit retrieval (enterprise) · waiver-at-scale / renewal · per-section (dev/test) severity policy · coverage-floor *default* policy (the `--fail-under-coverage` knob ships v1, default off) · deprecation lifecycle machinery · SBOM schema freeze · alternate hygiene backends (fawltydeps) · fleet/multi-manifest parallelism (engines are parallel in v1) · better conda↔PyPI reconciliation.
+**Nice-to-Have / Deferred to post-v1** *(as re-tiered by D12 — KEV, EPSS, the axis gates, baseline & grandfathering, and fix PRs moved INTO v1 and left this list):* SARIF output (`--format` value-space reserved) · conda_forge_atlas promotion (FR-16/18) · P6 + J7 compliance-audit retrieval (enterprise) · waiver-at-scale / renewal · per-section (dev/test) severity policy · coverage-floor *default* policy (the `--fail-under-coverage` knob ships v1, default off) · deprecation lifecycle machinery · SBOM schema freeze · alternate hygiene backends (fawltydeps) · fleet/multi-manifest parallelism (engines are parallel in v1) · better conda↔PyPI reconciliation.
 
 **Vision (future):** non-Python osv ecosystems · container/artifact scanning · default fleet supply-chain gate · optional external distribution (OD5).
 
@@ -500,7 +516,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 
 *THE binding v1 capability contract — any capability not listed here will not exist unless explicitly added. Synthesized from the exec summary, success criteria, 9 journeys, domain + innovation + CLI-tool sections, then completeness-stress-tested via advanced-elicitation + a party-mode roundtable (Analyst traceability / Architect connective-tissue / PM scope). The roundtable's decisive finding: the promise is "honest coverage," and coverage is a claim about a **scope** — so the contract now owns the **discovery / routing / reconciliation** capabilities between "a directory exists" and "extract from a manifest," giving coverage a defined denominator.*
 
-> **⚠️ Requirement-ID conventions (read first).** **FR1–FR40 in this section are canonical and binding** (FR32–FR38 added by the 2026-07-15 story-0.1 replan; FR39–FR40 + the FR-33/FR-35/FR36/FR37 re-baseline added 2026-07-16 per D12). Any `FRn` cited *earlier* in this document (frontmatter `prioritizedRefinements`, journeys, domain, CLI, scoping) is an **intake-spec working label** from an earlier drafting step and is **superseded** by this block. Crosswalk of the colliding labels:
+> **⚠️ Requirement-ID conventions (read first).** **FR1–FR40 in this section are canonical and binding** (FR32–FR38 added by the 2026-07-15 story-0.1 replan; FR39–FR40 + the FR-33/FR-35/FR36/FR37 re-baseline added 2026-07-16 per D12). Any `FRn` cited *earlier* in this document (frontmatter `prioritizedRefinements`, journeys, domain, CLI, scoping) is an **intake-spec working label**; this block **governs**. Crosswalk of the colliding labels:
 >
 > | Working label (narrative) | means | Canonical FR |
 > |---|---|---|
@@ -514,7 +530,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 > | FR-K1 / FR-L1 / FR-L2 / FR-C1 / FR-C2 *(spec working labels, 2026-07-15)* | KEV+EPSS enrichment+gates / license axis / license gate / currency axis / currency gate | **FR36 / FR32 / FR-33 / FR34 / FR-35** |
 > | FR-B1 / FR-A1 *(spec working labels, 2026-07-16 — D12)* | baseline & grandfathering / fix-PR actuator | **FR39 / FR40** |
 >
-> **NFR IDs:** the intake-spec `NFR3` = **NFR-R3.1** (no-mutation) + **NFR-R3.2** (determinism); `NFR5` = **NFR-R2**; `NFR1/NFR2` = **NFR-P2..P4** (the intake `NFR-P1` "stdlib-only" label was retired on 2026-07-15 into NFR-S1); `NFR4` = **C0 / NFR-R1**. **`cf_atlas FR-16/FR-18`** (post-v1 atlas promotion) refer to the **atlas's own** requirements — **not** this PRD's FR16 (qualified verdict) / FR18 (severity gate).
+> **NFR IDs:** the intake-spec `NFR3` = **NFR-R3.1** (no-mutation) + **NFR-R3.2** (determinism); `NFR5` = **NFR-R2**; `NFR1/NFR2` = **NFR-P2..P4** (NFR-S1 carries the intake `NFR-P1` "stdlib-only" label); `NFR4` = **C0 / NFR-R1**. **`conda_forge_atlas FR-16/FR-18`** (post-v1 atlas promotion) refer to the **atlas's own** requirements — **not** this PRD's FR16 (qualified verdict) / FR18 (severity gate).
 
 ### A. Manifest Discovery, Ingestion & Extraction
 - **FR-1** ← WARDEN-CAP-2: Given a target path, the tool can **discover and classify** candidate manifests (`recipe.yaml` / `meta.yaml` / `environment.yml` / `pixi.toml` / `pyproject.toml`), apply a **deterministic selection/precedence policy** across coexisting manifests, and report the **resolved scan set** (the coverage denominator).
@@ -583,7 +599,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 ### Traceability & boundary notes
 - **J3 (fleet ops) is satisfied by composition** — N invocations of FR29, with cross-repo aggregation delegated to the CI system — a by-design non-capability, **not** a fleet-aggregation FR.
 - **FR9-was-KEV — cut REVERSED 2026-07-15 (D3 → FR36):** the original cut ("a KEV annotation with no gate delivers no decision value while pulling in the deferred CISA-KEV data source") is answered on **both** clauses: v1 ships the annotation **with a gate** (`--fail-on-kev`, in the FR18 default) **and** the data-source cost is owned (feed provisioning/cache/max-age = story 6.4; absence semantics in FR36 — an absent feed under a KEV policy is `indeterminate`, never a silent no-op).
-- **Requirements deferred to post-v1 (not v1 FRs — all tiered v1.x or vision in the spec's release map):** SARIF output (v1.x) · cf_atlas promotion (FR-16/18) · compliance-audit retrieval (P6/J7) · waiver-at-scale renewal · per-section severity policy · coverage-floor *default* tuning (the `--fail-under-coverage` / `--require-full-coverage` flags ship v1, off) · alternate hygiene backends (v1.x). *(Removed from this list by D12, 2026-07-16 — pulled into v1: the baseline & grandfathering ratchet (FR39), EPSS (FR36), the axis gates (FR-33/FR-35), automated fix PRs (FR40); KEV was pulled in 2026-07-15.)*
+- **Requirements deferred to post-v1 (not v1 FRs — all tiered v1.x or vision in the spec's release map):** SARIF output (v1.x) · conda_forge_atlas promotion (FR-16/18) · compliance-audit retrieval (P6/J7) · waiver-at-scale renewal · per-section severity policy · coverage-floor *default* tuning (the `--fail-under-coverage` / `--require-full-coverage` flags ship v1, off) · alternate hygiene backends (v1.x). *(Removed from this list by D12, 2026-07-16 — pulled into v1: the baseline & grandfathering ratchet (FR39), EPSS (FR36), the axis gates (FR-33/FR-35), automated fix PRs (FR40); KEV was pulled in 2026-07-15.)*
 
 ### → NFR handoffs (Step 10 will formalize these as non-functional requirements)
 Offline-operation *property* (mechanism behind FR11) · noise-free machine-output stream · interface stability / forward-compatibility of the report + SBOM schemas · the "code-review-is-the-integrity-boundary" waiver security assumption (rationale behind FR26) · corpus robustness (**0 uncaught exceptions across ~1,950 recipe files**, ratcheted unparseable rate — proves the E1-cluster / typed-error / no-meaningful-scan FRs across the real distribution, J8) · no-mutation (NFR-R3.1) + two-tier determinism (NFR-R3.2) · lightweight fleet-scale footprint.
@@ -650,7 +666,7 @@ Offline-operation *property* (mechanism behind FR11) · noise-free machine-outpu
 
 ## Architecture Open Questions (consolidated)
 
-*Re-stamped 2026-07-16 (bmad-prd reviewer gate): the architecture phase is COMPLETE — items it decided moved to "Resolved v1 assumptions" with their deciding reference; only genuinely-open items remain below. Originally the single source of truth for the architecture phase; consolidates the open-question fragments that were scattered across the Domain, CLI-Tool, and Functional-Requirements sections. Split into **resolved v1 assumptions** (recorded — do not relitigate) and **genuinely-open** decisions the architect must make. Ordered by how much of the v1 build sits on top of them.*
+*The architecture phase is COMPLETE — items it decided sit under "Resolved v1 assumptions" with their deciding reference; only genuinely-open items remain below. This section consolidates the open-question fragments of the Domain, CLI-Tool, and Functional-Requirements sections. Split into **resolved v1 assumptions** (recorded — do not relitigate) and **genuinely-open** decisions the architect must make. Ordered by how much of the v1 build sits on top of them.*
 
 ### Resolved v1 assumptions (recorded — do not relitigate)
 - **Coverage-floor default = OFF** — `--fail-under-coverage` / `--require-full-coverage` ship v1 but default off (protects first-run adoption).
@@ -667,10 +683,10 @@ Offline-operation *property* (mechanism behind FR11) · noise-free machine-outpu
 - **Waiver write-target = stdout — RESOLVED:** the `--bypass` stanza is emitted for the human to commit, never written into the repo tree by the tool (FR24 / NFR-S4; reconciles D1's read/write path; moved out of open item 8, 2026-07-16).
 
 ### Open — architect must decide (blocking items first)
-1. **[superseded by Gap A resolution above — retained number for cross-references; no open content]** *(historical text follows — the recommendation below was decided the OTHER way by FR18: DEP001 blocks by default)* deptry hygiene findings carry no CVSS; decide whether a hygiene finding can reach `policy-violation`/exit-1 or is capped at `warn`. The two models yield **different exit-code state machines**, and FR20 / E4 (the report engine) sit directly on top of this. *Recommended default for the architect to confirm: hygiene is a **separate `warn`-axis**, not an input to the severity gate.*
-2. **[superseded — see Gap B resolution above]** *(historical text follows)* ComplianceReport ↔ CycloneDX shared-inventory model. One artifact or two (CLI implies two: `--output` + `--sbom-output`); embedded / referenced / independent; do findings **and** SBOM components key off one **resolved-inventory** object? ("BOM component count == resolved-inventory count" implies a shared object that is never named as a first-class model.) Define it — it is the spine of E4.
-3. **[superseded — see Gap C resolution above]** *(historical text follows)* osv input contract + offline-DB provisioning. What osv-scanner does with a **name-only / range** dependency (fed-and-dropped vs withheld-and-marked `vulnerability-indeterminate`, FR13); where the offline OSV DB lives; how it is provisioned; the snapshot-timestamp source; and the checksum / trust anchor (NFR-S8). *(OD2 — the #1 complexity hotspot; fully deferred today.)*
-4. **[superseded — union coverage, see above]** ~~Multi-manifest selection precedence (FR1)~~.
+1. **Decided by the Gap A resolution above (FR18: DEP001 blocks by default); the number is kept for cross-references.**
+2. **Decided: see the Gap B resolution above** (the ComplianceReport and CycloneDX shared-inventory model).
+3. **Decided: see the Gap C resolution above** (the osv input contract and offline-DB provisioning).
+4. **Decided: union coverage, see above** (multi-manifest selection precedence, FR1).
 5. **conda range-native version vs FR13** — define "range-but-queryable" vs "genuinely unresolved" so FR13 does not over-fire on every recipe.
 6. **Cross-ecosystem dedup key** (FR7 / FR27) — the `(ecosystem, name, version)` identity for gating vs SBOM component identity; `pkg:conda?channel=` channel-qualifier semantics.
 7. **`--offline` vs `--offline-vulnerabilities`** for the air-gapped path (the transitive-resolution egress leak); DB-staleness threshold + timestamp source. *(The osv-scanner/deptry version-range choice is now story 6.6's deliverable, not an open architecture question.)*
@@ -697,9 +713,9 @@ the four axes, the frozen 7-rung lattice and `{0,1,2,130}` exit domain, the
 `ComplianceReport` at schema 1.1.0, waivers/baseline, the fix-PR actuator — matches the
 shipped package (2026-08-08 technical research re-measured it; nothing in the FR text
 required correction in this pass). All 31 v1 stories plus the ten post-v1 stories below
-read `done` in `sprint-status-ledger.yaml` (2026-08-26).
+read `done` (2026-08-26).
 
-**What grew beyond this PRD — governed by the 2026-08-22 specs + `epics.md`, not
+**What grew beyond this PRD — governed by the 2026-08-22 specs + `tickets.toml`, not
 retrofitted into the FR text above:**
 
 1. **Epic 7 — estate-wide eligibility** (decomposes
@@ -736,7 +752,7 @@ retrofitted into the FR text above:**
 **Growth/Vision bookkeeping — no silent scope creep the other way.** SARIF output,
 public PyPI/conda-forge publish, engine-swappability via `--engine`, and axes 5–6
 (Sigstore/SLSA provenance; OpenSSF Scorecard maintenance) remain **unbuilt** and stay
-in Growth/Vision. The "cf_atlas promotion" consumption seam is now complemented (not
+in Growth/Vision. The "conda_forge_atlas promotion" consumption seam is now complemented (not
 replaced) by the portal + MCP faces.
 
 **Upstream watch folded from the 2026-08-08 technical research:** osv-scanner v2.5.0
@@ -750,11 +766,11 @@ suite is unscheduled) and DW-5-2-7 (the 2027-07-24 baseline expiry cliff).
 
 *Trigger: the chain-currency sweep's `spec→prd` staleness checkpoint (`spec-pyforge-warden`'s
 memlog moved 2026-09-07 for a CI/hygiene-sweep bug fix; this PRD had not moved since
-2026-08-26). Reconciled against `epics.md`'s Epic 11 (landed since the prior pass) and the
+2026-08-26). Reconciled against `tickets.toml`'s Epic 11 (landed since the prior pass) and the
 as-built `pyforge.warden.tea_advisory` module.*
 
 **Epic 11 — two advisory lenses beside the gate** (both stories `done`,
-`sprint-status-ledger.yaml`, 2026-09-07): `bmad-os-review-pr`/`bmad-os-findings-triage`
+2026-09-07): `bmad-os-review-pr`/`bmad-os-findings-triage`
 (Story 11.1) and TEA's `tea-test-review` (Story 11.2) are now warden-wielded advisory
 lenses, per `spec-bmad-suite-lifecycle` CAP-3/CAP-4. Both stay inside the FR20/J9 verdict
 contract this PRD already states: a lens produces `warn`-severity findings only, never
@@ -768,7 +784,7 @@ should do when the suite:AD-9 roster lacks a `tea` entry entirely — silently f
 originally implemented) or hard-refuse. Resolved fail-closed for that specific case
 (`TeaRosterMissingError`, surfaced as a real `config-validation` ERROR rung — not a
 finding-schema change, not a second verdict), keeping fail-open only for the narrower
-"roster has tea but its binary is merely unreachable on PATH" case. `epics.md`'s Story 11.2
+"roster has tea but its binary is merely unreachable on PATH" case. `tickets.toml`'s Story 11.2
 GWT was the stale side and is now corrected; suite:AD-10 needed no edit. This is a compliance-tool
 posture decision (fail-closed on an unverifiable prerequisite), not a scope or FR change —
 recorded here for the PRD's own audit trail, not as new product surface.
@@ -778,7 +794,7 @@ changes in this pass.
 
 ## Currency reconciliation — 2026-09-14
 
-*Chain-currency sweep: `spec-pyforge-warden`'s SPEC.md moved to 2026-09-12 while this PRD
+*Chain-currency sweep: `spec-pyforge-warden`'s the initiative ticket moved to 2026-09-12 while this PRD
 sat at 2026-09-07 — five days, past the runbook's 2-day grace window. The station also
 carries an unresolved **coherence** finding; see the last section below.*
 
@@ -823,7 +839,7 @@ look for a key that is not in the report.
 the report schema — a **behaviour and schema change** to a producer this Spec explicitly
 closes at `1.1.0` ("exactly ONE sanctioned amendment was paid... no other story may widen
 the schema"). Under this repo's Dream-first rule that enters through
-`docs/dreams/<slug>.md` → `bmad-spec` → a Story, not through a currency sweep. The
+`docs/dreams/<slug>.md` → `bmad-agent-po` → a Story, not through a currency sweep. The
 decision it needs is genuinely open: **widen the schema** (pay a second amendment against
 a closed producer), or **amend FR9** to describe the audit trail that actually ships
 (`status=bypassed` + the stanza) and drop the field. This note is the record; the choice
@@ -841,7 +857,7 @@ is the operator's.
 2. **A 2-path `surface-drift-exclude:` block** (`extract/__init__.py`,
    `extract/lockfiles.py`, both also governed by `pyforge-marshal/spec-pyforge-core`).
    Detector bookkeeping; coverage unchanged.
-3. **The story-set Assumption was re-grounded** from "31 stories across 6 epics" to "43
+3. **The story-set Assumption was restated** from "31 stories across 6 epics" to "43
    story keys across eleven epics, plus a twelfth minted 2026-09-09." **That figure is
    itself now behind.** Measured this pass with the real parser
    (`fleet_scan.parse_sprint_status`, not a regex): **49/49 stories `done` across 12/12
@@ -856,13 +872,13 @@ The station's `chain-audit-checkpoint-coherence` is **`overtaken`**: the Spec's
 questions were hoisted into frontmatter on 2026-09-11, and **all three are operator
 decisions this sweep has no standing to make**:
 
-1. **Is v1 *released* or *story-complete*?** All stories merged, but the legacy spec's v1
+1. **Is v1 *released* or *story-complete*?** All stories merged, but the Tier-1 spec's v1
    Definition of Done still carries unchecked release-level items — the CFE Rule-2
    closeout retro (the engine mirror recipes lack CHANGELOG entries) and the internal
    JFrog PyPI+conda publish behind the engine version-range gate.
-2. **What becomes of the legacy Tier-1 spec?** `docs/specs/pyforge-warden.md` still reads
+2. **What becomes of the Tier-1 spec?** `docs/specs/pyforge-warden.md` still reads
    `status: in-progress` and its Goals block still describes the pre-D12 tiering.
-   Re-stamp it shipped-and-superseded, or freeze it as a historical record?
+   Stamp it shipped and replaced, or freeze it as a historical record?
 3. **What promotes provenance and maintenance out of vision** — and until something does,
    does the product describe itself as **four-axis or six-axis**?
 
@@ -885,17 +901,6 @@ PRD re-derived FR ← CAP for the one-chain warden fold. FR-1..FR-40 cite remint
 
 *Chain-currency sweep: `spec-pyforge-warden`'s `.memlog.md` moved 2026-09-20 (py-rattler test-oracle floor 0.26.0 → 0.25.0 for the pyforge-foundry-full union solve; surface reconcile) while this document sat at 2026-09-17. Bookkeeping on an already-decomposed surface — no FR added or changed. `updated:` bumped to record that the check ran.*
 
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
-check ran.*
-
 ## Currency reconciliation — 2026-09-27
 
 *Trigger: the chain-currency sweep's `spec→prd` edge — `spec-pyforge-warden`'s `.memlog.md` moved 2026-09-27 for
@@ -911,17 +916,14 @@ the lens is post-v1 advisory surface, recorded in these sections rather than FR1
 
 ## Currency reconciliation — 2026-09-28
 
-*Trigger: the chain-currency `spec→prd` edge — `spec-pyforge-warden` gained WARDEN-CAP-24, WARDEN-CAP-25 and WARDEN-CAP-26 on 2026-09-28
-(the station Dream's entry *the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the
-enterprise fleet*, triaged from `archive/docs/intake/system_architecture_specification.md` under operator rulings of
-that date) while this PRD sat at 2026-09-27. Each FR is derived from its CAP (`one-chain-per-station`).*
+Each FR is derived from its CAP (`one-chain-per-station`).*
 
 ### The FR space: FR-41..FR-43 registered
 
 The v1 space is FR1–FR40 (written `FR-1`..`FR-40` since the 2026-09-17 fold). FR-41, FR-42 and FR-43 are the next free
-ids. Two older citations in this PRD's and `epics.md`'s Epic 9 history read `FR-43` / `FR-44` unqualified; they are
+ids. Two older citations in this PRD's and `tickets.toml`'s Epic 9 history read `FR-43` / `FR-44` unqualified; they are
 **canopy's** (`canopy:FR-43` shared hook-spec registration, `canopy:FR-44` Warden owns the PR-gate hooks, steward's PRD),
-never this PRD's. The one in § Currency reconciliation — 2026-08-26 item 3 is qualified in place today, and `epics.md`
+never this PRD's. The one in § Currency reconciliation — 2026-08-26 item 3 is qualified in place today, and `tickets.toml`
 Epic 9 and the spine's matching line are qualified in the same change, so no reader can take them for the ids below.
 The tracked story specs 9.1 and 9.2 (done) still say `FR-43` unqualified in their prose; their Binding sections cite the
 canopy chain.
@@ -935,10 +937,6 @@ opens a **draft** PR carrying that diff, on the estate's own repos: the estate a
 key (default `rxm7706/local-recipes`, `rxm7706/python-foundry`). FR-40's promises hold unchanged: forge egress only in
 the actuator, strictly post-verdict, inert without the flag, never writing the scanned working tree, a failed step
 recorded in `actuation` and never a rung or an exit code.
-
-*Amended 2026-11-01 (EGM fleet audit re-derive of WARDEN-CAP-24, findings WAR-M-Z1, WAR-M-D2, WAR-M-C1, WAR-M-Z5, WAR-M-C5,
-WAR-D-C2, WAR-D-R1, WAR-M-D5; Story 14.4): the bounded solver, the estate allowlist and its per-call fleet
-authorization, and every failure path join the consequences.*
 
 **Consequences (testable):**
 - Candidates are every `ECOSYSTEM`/`SEMVER` `fixed` event of the matching `affected[]` entry at or above the current
@@ -968,10 +966,6 @@ Opengrep takes the SAST slot on the PR-gate hook book (canopy:FR-44's optional-p
 run offline with its metrics and version check off. Its results are advisory notes, the TEA lens's shape: they inform
 the report's reader and never publish a verdict. CodeQL is rejected on its licence.
 
-*Amended 2026-11-01 (EGM fleet audit re-derive of WARDEN-CAP-25, findings WAR-M-Z5, WAR-M-C4, WAR-D-C6, WAR-M-D6; Story
-15.2): the shipped estate rules and the telemetry-off argv and environment join the consequences; the Story 9.3
-pointer becomes the behaviour it named.*
-
 **Consequences (testable):**
 - The package ships the estate rules `subprocess-shell-true`, `yaml-unsafe-load` and `eval-exec`, and no test-only
   marker rule.
@@ -987,9 +981,8 @@ pointer becomes the behaviour it named.*
 
 #### FR-43: Warden scans the enterprise fleet, one verdict per repo ← WARDEN-CAP-26, WARDEN-CAP-29
 
-*Amended 2026-11-10 (the cutover readiness mint; the operator's ruling of 2026-11-10 splits WARDEN-CAP-26): the arrow gains
-WARDEN-CAP-29, the fleet's portal half in `django-warden`. The consequences below are unchanged: the read-only GitHub clients
-and the non-Python security axis trace to WARDEN-CAP-26, the run, its exports, the proposals and the approve to WARDEN-CAP-29.*
+*The read-only GitHub clients and the non-Python security axis trace to WARDEN-CAP-26; the run, its exports, the proposals
+and the approve trace to WARDEN-CAP-29, the fleet's portal half in `django-warden` (the operator's ruling of 2026-11-10).*
 
 A fleet run, started only by an operator action, inventories an operator-designated github.com organisation (its name
 lives in a gitignored local config, and the leak guard keeps it out of warden's own files) and scans each repo with `warden scan`. This lifts two Non-goals by operator ruling
@@ -997,12 +990,6 @@ lives in a gitignored local config, and the leak guard keeps it out of warden's 
 pass/fail) and *Non-Python osv-scanner ecosystems* (the security axis over osv-scanner's native lockfile parsers;
 container and artifact scanning stay out). Fixes on fleet repos wait in a proposal queue and open only on the operator's
 approval.
-
-*Amended 2026-11-01 (EGM fleet audit re-derive of WARDEN-CAP-26, findings WAR-M-Z1..Z4, WAR-M-D1..D4, WAR-M-C1..C3,
-WAR-D-C1, WAR-D-R3, WAR-D-R4, WAR-D-C5; the operator's rulings of 2026-10-11 and 2026-11-01; Stories 16.6–16.10): the
-github.com host and `gh`-login read path replace GitHub Enterprise and Steward's credentials, and the export fields,
-time bounds, approve rules, non-Python proposal outcome and unknown-then-warn license and currency rows join the
-consequences.*
 
 **Consequences (testable):**
 - The inventory and the items of the operator-designated GitHub Projects are read through the operator's `gh` login
@@ -1023,7 +1010,7 @@ consequences.*
   the run stays succeeded as a job while it records its failed and skipped repo counts.
 - A planned fleet fix on a PyPI or conda component is a queued proposal holding the dry-run target; an npm, Go or Cargo
   finding queues nothing. No forge call is made until an approve action, which refuses an approval older than the
-  expiry (default seven days), re-clones, re-scans and refuses a finding the fresh report no longer lists, re-solves on
+  expiry (default seven days), re-clones, re-scans and refuses a finding the fresh report does not list, re-solves on
   the clone, and opens that one proposal as a draft PR through FR-41's path whose one commit carries the manifest edit;
   an approve with no manifest edit records `failed` with zero forge writes.
 - A fixture npm `package-lock.json` pinning a known-vulnerable version, scanned offline against a per-ecosystem
@@ -1056,7 +1043,7 @@ metric changes.
 ## Currency reconciliation — 2026-10-07
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-warden`'s `.memlog.md` gained nine surface-reconcile
-entries from 2026-10-03 to 2026-10-07, after this PRD's 2026-10-03 (Phase 4+5) re-stamp. `SPEC.md` itself is unchanged
+entries from 2026-10-03 to 2026-10-07, after this PRD's 2026-10-03 (Phase 4+5) re-stamp. the initiative ticket itself is unchanged
 since 2026-09-28. No CAP is added.*
 
 ### What the Spec's memlog carries
@@ -1102,7 +1089,7 @@ since 2026-09-28. No CAP is added.*
 ## Currency reconciliation — 2026-10-10
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-warden`'s memlog gained a contract entry on 2026-10-10, three
-days after this PRD's 2026-10-07 re-stamp. `SPEC.md` is unchanged. No CAP is added or amended, and no FR moves.*
+days after this PRD's 2026-10-07 re-stamp. the initiative ticket is unchanged. No CAP is added or amended, and no FR moves.*
 
 - **Stories 15.1 and 16.1's gates cleared (2026-10-10).** Mason Story 21.4 (the opengrep recipe) and steward Story 75.1
   (the GHE read identity) are done on main, and the operator ruled "yes flip the six cleared stories and dispatch them". Both keys move from `blocked` to `backlog`,
@@ -1121,13 +1108,13 @@ days after this PRD's 2026-10-07 re-stamp. `SPEC.md` is unchanged. No CAP is add
 ## Currency reconciliation — 2026-10-11
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-warden`'s memlog gained the operator's 2026-10-11 rulings
-and how they were applied. `SPEC.md` is unchanged. No CAP is added, and no FR moves.*
+and how they were applied. the initiative ticket is unchanged. No CAP is added, and no FR moves.*
 
 - **FR-43's fleet is re-designated (2026-10-11).** The operator designated the fleet as an organisation on github.com.
   It is read through the operator's existing `gh` login at run time, and no tracked file names it. FR-43's text above
   says "inventories a GitHub Enterprise organisation" and "GHE credentials come from Steward (steward Story 75.1)", and
   is left as written. For Stories 16.1 and 16.5 the Spec memlog's 2026-10-11 decision entries govern where they
-  differ, until `bmad-spec` re-derives the Spec and this PRD follows.
+  differ, until `bmad-agent-po` re-derives the Spec and this PRD follows.
 - **Story 16.1 is re-scoped, and Story 16.5 is minted.** 16.1 keeps its key. 16.5 inventories the items of the
   operator-designated GitHub Projects. Both decompose FR-43 ← WARDEN-CAP-26, and their consequences have the same shape:
   - read-only (REST `GET`, GraphQL `query`), enforced in the client;
@@ -1173,7 +1160,7 @@ number or spelling moved, and no FR was registered or removed. `updated:` bumped
 
 ## Currency reconciliation — 2026-10-26 (Story 20.2)
 
-*Trigger: CHAIN-STANDARD § 6 and § 12 (`spec-one-chain-per-station` CHNSTN-CAP-5 as amended 2026-10-26): every NFR cites the
+*Trigger: CHAIN-STANDARD § 6 and § 12 (`spec-one-chain-per-station` CHNSTN-CAP-5): every NFR cites the
 capability or capabilities it bounds, and every requirement id is spelled to the one grammar `N?FR-[A-Z]?\d+(\.\d+)*`.
 At the amendment none of this PRD's 23 lettered NFR lines cited a capability, five NFR ids and two FR definitions were
 outside the grammar, one traceability note and six journey-table rows were definition-shaped under labels that are not
@@ -1187,7 +1174,7 @@ comments, docstrings or argparse help text, no test asserting on them, no genera
 the `FR-NEW-*` labels are the journeys' working labels this PRD's own crosswalk (§ Functional Requirements, 2026-07-12)
 already maps to canonical FRs. Operator, 2026-10-26: *"A: re-spell in place to the grammar as the sheet proposes
 (NFR-R3.1/R3.2, NFR-P2/P3/P4, FR-33/FR-35, FR-30 after the title, FR-NEW rows name their canonical FR); rewrite the PRD,
-spine, epics.md and the 27 code lines; leave dated records, memlogs, Dream log and CHAIN-STANDARD examples."* Recorded
+spine, tickets.toml and the 27 code lines; leave dated records, memlogs, Dream log and CHAIN-STANDARD examples."* Recorded
 as the decision entry of that date in `spec-pyforge-warden`'s memlog, beside the NFR trace table.
 
 **The arrows (23 NFR lines).** Each traced from the capability's intent and success text as Story 20.1 restored it,
@@ -1225,7 +1212,7 @@ never numbered in sequence; the memlog's decision entry quotes the success text 
 |---|---|---|
 | `NFR-R3a` | `NFR-R3.1` | `NFR-R3` stays the parent family |
 | `NFR-R3b` | `NFR-R3.2` | |
-| `NFR-P-warm` | `NFR-P2` (warm: our overhead) | `NFR-P1` is the intake "stdlib-only" label retired on 2026-07-15 into NFR-S1, so the family starts at P2; the three titles keep the word the old id carried |
+| `NFR-P-warm` | `NFR-P2` (warm: our overhead) | `NFR-P1` is the intake "stdlib-only" label that NFR-S1 carries, so the family starts at P2; the three titles keep the word the old id carried |
 | `NFR-P-cold` | `NFR-P3` (cold: first-run DB) | |
 | `NFR-P-concurrency` | `NFR-P4` (concurrency) | |
 | `FR33` | `FR-33` | the § I definition; no other `FR-33` definition existed |
@@ -1236,7 +1223,7 @@ never numbered in sequence; the memlog's decision entry quotes the success text 
 **Where the new spellings went.** This PRD's live text (the frontmatter stamp history and the dated reconciliation
 records from 2026-08-26 on keep their spellings, with one exception: the 2026-10-25 record's bullet that opened
 `FR33 (the license gate flags)` was, once § I read `FR-33`, the only definition-shaped `FR33` left, so it gains the
-lead words "The bullets" and reads as the reference it is); the spine's live text; the live text of `epics.md` (the
+lead words "The bullets" and reads as the reference it is); the spine's live text; the live text of `tickets.toml` (the
 Epic 19 record keeps the spellings it describes); and 27 comment, docstring and help-string lines in
 `src/shared/packages/pyforge-warden/`. Dated records (done story specs, the 2026-07 readiness, review and test-design
 documents), memlogs, the Dream log and CHAIN-STANDARD's quoted examples keep the old spellings on purpose.
@@ -1255,7 +1242,7 @@ target moved otherwise; no FR registered or removed. `updated:` bumped.
 
 ## Currency reconciliation — 2026-11-01
 
-*Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-warden`'s `SPEC.md` and memlog moved 2026-11-01 with the
+*Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-warden`'s the initiative ticket and memlog moved 2026-11-01 with the
 EGM fleet audit re-derive (marshal Story 113.7) while this PRD sat at 2026-10-26.* Reconciled against the re-derived
 Spec, the audit's residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md` and the as-built fix stories.
 
@@ -1272,7 +1259,7 @@ Spec, the audit's residue `_bmad-output/program-pyforge/tickets/initiative-pyfor
   PyPI and conda, per-ecosystem offline databases, and unknown-then-warn license and currency (Stories 16.6–16.10).
   The *No silent egress* and *Runtime shape* Constraints and the fleet-verdict Non-goal are re-worded, and
   `glossary.md` joins the companions. CAP ids and markers are kept.
-- **FR-41, FR-42 and FR-43** carry the dated *Amended 2026-11-01* notes written with the re-derive. Each consequence
+- **FR-41, FR-42 and FR-43**: each consequence
   list was read against its CAP's re-derived intent and success and contradicts neither; each now names its command
   and exit code. WARDEN-CAP-23 still has no FR (§ Currency reconciliation — 2026-09-27): its skip record is an advisory note
   inside the FR20/J9 verdict contract.
@@ -1323,7 +1310,7 @@ failing, and is the only publisher of the PR-gate verdict.
 
 #### FR-45: The public contract ← WARDEN-CAP-28
 
-`contract.md` beside `SPEC.md` lists every CLI flag, config key, exit code, status rung, error kind, feature-flag key,
+`contract.md` beside the initiative ticket lists every CLI flag, config key, exit code, status rung, error kind, feature-flag key,
 environment variable, MCP tool, management command, plugin entry point, open report slot, engine range and imported
 symbol; `proof-map.md` names the tests that prove each capability; and a test fails when the code and the lists differ.
 

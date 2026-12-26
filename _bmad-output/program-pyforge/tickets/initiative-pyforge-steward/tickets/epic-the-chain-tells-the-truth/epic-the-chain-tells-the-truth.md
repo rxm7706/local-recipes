@@ -21,7 +21,7 @@ merge the Dream has named since 2026-09-01. Minted by
 `sprint-change-proposal-2026-09-09-currency-review.md` from
 `research/currency-review-pyforge-unifying-strategy-2026-09-09.md`. **HARD boundaries:** no shipped
 epic reopened, no shipped CAP re-minted; Story 48.1 dispatches first and alone, and **no
-`sprint-ledger-sync` of any form runs on this project until it lands** (the feed lagging the twin by
+status sync of any form runs on this project until it lands** (the feed lagging the twin by
 this epic's keys is correct); 48.8 never renames `[feature.python-agent-platform]`.
 
 ## Outcome
@@ -34,4 +34,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 48` (ledger key `epic-48`: done).

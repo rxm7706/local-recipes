@@ -73,7 +73,6 @@ bring-up; this definition specifies the *required* shape, not a proof it already
   evidence that Steward currently exposes no deploy/credential-mint verb for an arbitrary external
   service (its real surface is the program-console dashboard + the `bmb` provision module); cited
   to support the Design Notes' credential-minting gap callout, read-only, not edited.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/SPEC.md`
   -- parent SPEC; its `open_questions` (substrate, DW-H1 dependency) get a resolution
   cross-reference.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` -- DW-H3 entry
@@ -87,13 +86,8 @@ bring-up; this definition specifies the *required* shape, not a proof it already
 - [x] `_bmad-output/implementation-artifacts/spec-16-1-instance-deploy-definition.md` -- finalize
   the Design Notes below as the complete deploy definition (substrate, storage, API surface,
   air-gap requirements, credential-minting note, Steward-gap flag) -- this spec, once promoted to
-  `planning-artifacts/specs/`, is the durable artifact Story 16.2 and the attended DW-H3 session
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/`, is the durable artifact Story 16.2 and the attended DW-H3 session
   build against.
-- [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/SPEC.md`
-  -- in `open_questions` (frontmatter list and the `## Open Questions` prose), mark the deployment
-  substrate and DW-H1-dependency questions as resolved, each pointing at
-  `spec-16-1-instance-deploy-definition.md` -- prevents the parent contract from reading as
-  unresolved once the answer exists.
 - [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` -- append a
   short annotation to the DW-H3 entry noting the substrate/storage open questions are now resolved
   by S-16.1 (cite this spec's path), without changing DW-H3's `status` (it stays DEFERRED/ATTENDED
@@ -147,11 +141,11 @@ bring-up; this definition specifies the *required* shape, not a proof it already
     "mirrored-channel installable," but only django-lasuite is confirmed on the real conda-forge
     channel — Wagtail has only an unpublished local recipe. Rewrote the Substrate section to state
     the asymmetry explicitly and specify which mirrored channel applies to which package.
-  - `[low]` `[patch]` ledger cited the story spec by bare filename while SPEC.md used a full
+  - `[low]` `[patch]` ledger cited the story spec by bare filename while the initiative ticket used a full
     relative path — gave the ledger citation a directory-qualified relative path instead.
   - `[low]` `[patch]` credential-minting claim (Steward has no deploy verb) had no citation trail —
     added `pyforge-steward`'s `cli.py`/`deploy.py`/`provision.py` to the Code Map and inline text.
-  - `[low]` `[reject]` suggestion to add evidence files (recipes/, docs/reference/) to SPEC.md's
+  - `[low]` `[reject]` suggestion to add evidence files (recipes/, docs/reference/) to the initiative ticket's
     `surface:` list — that field denotes implementation-touched files, not evidence citations;
     conflating the two risks unintended effects on `spec_surface_check.py`'s drift/coverage gate.
   - `[low]` `[reject]` suggestion to bump parent SPEC's `status: ready` → `in-progress` — re-checked
@@ -177,13 +171,13 @@ bring-up; this definition specifies the *required* shape, not a proof it already
     cited this story's own spec via the literal, unresolved template token
     `{implementation_artifacts}/spec-16-1-instance-deploy-definition.md` — replaced it with the
     working relative path `../../../../../implementation-artifacts/spec-16-1-instance-deploy-definition.md`,
-    matching the precedent already established in the same directory's `SPEC.md` frontmatter
+    matching the precedent already established in the same directory's initiative ticket frontmatter
     comment. Baseline re-stamped again for `pyforge-atlas/spec-wagtail-corporate-brain` only after
     the fix; `spec_surface_reconcile.py` confirmed clean (`OK: every tracked file governed or
     allowlisted; no drift.`).
   - `[low]` `[reject]` "short annotation undersells" the ~8-line DW-H3 addition — the phrase
     mirrors this story's own Task 3 wording ("append a short annotation"); not a defect.
-  - `[low]` `[reject]` same resolution paraphrased across DW-H3 / SPEC.md / the new memlog entry
+  - `[low]` `[reject]` same resolution paraphrased across DW-H3 / the initiative ticket / the new memlog entry
     with no single source of truth — inherited from Story 16.1's own content (already reviewed and
     accepted under that story's "Precedent alignment" design note); not caused by this repair.
   - `[low]` `[reject]` no mitigation named for same-day-recurrence risk against the churning
@@ -192,11 +186,6 @@ bring-up; this definition specifies the *required* shape, not a proof it already
   - `[low]` `[reject]` new memlog entry inserted above "pass 2" with only day-level, not
     time-of-day, granularity — matches this file's pre-existing dated-heading convention, and
     `git log` confirms the chronological order (Story 16.1 after pass 2) is correct as placed.
-  - `[low]` `[reject]` sibling specs (`pyforge-doctor/spec-fleet-hygiene-verification-exemplar-program`,
-    `pyforge-atlas/spec-pyforge-atlas`, `pyforge-marshal/spec-bmad-switch-scope-enforcement`) also
-    list `deferred-work-ledger.md` in their `surface:` — re-ran the full, unscoped
-    `spec_surface_reconcile.py` (not just this spec) after the fix and confirmed zero drift
-    anywhere in the repo, so no sibling spec is left stale.
   - `[low]` `[reject]` suggestion to independently verify the new baseline hash against
     `git hash-object` — already verified by reproducing it via a clean re-run of
     `spec_surface_check.py --write-baseline --spec ...` before and after the patch.
@@ -298,7 +287,7 @@ introduced.
   dependency) have explicit, concrete answers; the four routes + Bearer-auth shape are restated
   exactly, not altered; air-gap requirements are stated (mirrored channel, zero CDN, env-only
   credential); the Steward credential-minting gap is named rather than silently assumed solved.
-- Confirm `spec-wagtail-corporate-brain/SPEC.md`'s `open_questions` now cross-reference this spec
+- Confirm the `spec-wagtail-corporate-brain` Spec's `open_questions` now cross-reference this spec
   for the two resolved items, and the DW-H3 ledger entry carries the short resolution annotation
   without its `status` changing.
 
@@ -312,11 +301,10 @@ session. This session's only job was a repair: bmad-loop's external S-13.7 spec-
 annotation) without that spec's own `.memlog.md` being reconciled. Fixed by adding a dated
 `.memlog.md` entry naming the change and re-stamping that spec's baseline in isolation
 (`--spec pyforge-atlas/spec-wagtail-corporate-brain`). No content from Story 16.1's own diff
-(`deferred-work-ledger.md`, `spec-wagtail-corporate-brain/SPEC.md`, `factory/lasuite.py`) was
+(`deferred-work-ledger.md`, the `spec-wagtail-corporate-brain` Spec, `factory/lasuite.py`) was
 touched.
 
 **Files changed (this repair, commit `9c5d3aa94e`):**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/.memlog.md`
   — new dated entry reconciling the ledger change.
 - `scripts/.spec-surface-baseline.json` — re-stamped, scoped to
   `pyforge-atlas/spec-wagtail-corporate-brain` only (verified via diff that no other spec's entry
@@ -324,7 +312,7 @@ touched.
 
 **Review findings breakdown (repair-diff pass):** 1 patch (low — a `.memlog.md` citation used the
 literal, unresolved template token `{implementation_artifacts}/...` instead of a working relative
-path; fixed to match the precedent already set in the same directory's `SPEC.md`), 9 reject (all
+path; fixed to match the precedent already set in the same directory's initiative ticket), 9 reject (all
 low — pre-existing patterns, hypotheses the reviewers' own verification already ruled out, or
 tool-design questions out of scope for a repair pass). Full breakdown in the Review Triage Log
 entry above.
@@ -342,13 +330,13 @@ entry above.
   part of Story 16.1's own prior verification.
 
 **Residual risks:** None identified for this repair. The pre-existing pattern of the same
-resolution being paraphrased in three places (DW-H3, SPEC.md, this spec's Design Notes) is
+resolution being paraphrased in three places (DW-H3, the initiative ticket, this spec's Design Notes) is
 inherited from Story 16.1's own content and was already reviewed and accepted there
 ("Precedent alignment" design note); not re-opened here. `DW-FU-16-1` (post-merge promotion of
-this story's own spec into `planning-artifacts/specs/`) remains open from Story 16.1's original
+this story's own spec into `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/`) remains open from Story 16.1's original
 review pass, unaffected by this repair.
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Effort:** M • **Deps:** none (consumes Steward's deploy/credential verbs as the mechanism — Charter §5; atlas grows no deploy code) • **Status:** done
 **Given** `LaSuiteClient`'s frozen REST contract **When** the minimal-instance deploy
@@ -362,6 +350,6 @@ air-gap-deployable: mirrored indexes only, admin/site static assets served local
 zero CDN references, endpoint + token via env/secret-mount — never a committed
 credential.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-58`. Restored on the evidence of `archive-v6/epics.md` line 1620: Story 15.1 heading names CAP-1 of `spec-wagtail-corporate-brain` (= ATLAS-CAP-58).
+The entry covers `ATLAS-CAP-58`.

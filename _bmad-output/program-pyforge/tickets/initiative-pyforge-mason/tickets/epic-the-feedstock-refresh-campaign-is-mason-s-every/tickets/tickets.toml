@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-track-a-s-wave-h-refreshes-the-sole-maintainer-recipes-the-first-waves-missed"
+ledger_key = "25-1-track-a-s-wave-h-refreshes-the-sole-maintainer-recipes-the-first-waves-missed"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work"
+ledger_key = "25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-3-cfe-gains-a-tracked-bulk-recipe-refresh-driver-that-the-refresh-waves-run-through"
+ledger_key = "25-3-cfe-gains-a-tracked-bulk-recipe-refresh-driver-that-the-refresh-waves-run-through"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason"
+ledger_key = "25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3", "25.15"]
 hitl = false
 risk = "low"
-v6_key = "25-5-track-b-batch-1-refreshes-airflow-code-editor-through-django-countries"
+ledger_key = "25-5-track-b-batch-1-refreshes-airflow-code-editor-through-django-countries"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-6-track-b-batch-2-refreshes-django-fsm-log-through-import-linter"
+ledger_key = "25-6-track-b-batch-2-refreshes-django-fsm-log-through-import-linter"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-7-track-b-batch-3-refreshes-jhub-apps-through-niquests"
+ledger_key = "25-7-track-b-batch-3-refreshes-jhub-apps-through-niquests"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-8-track-b-batch-4-refreshes-ocrmypdf-through-pysqlite3"
+ledger_key = "25-8-track-b-batch-4-refreshes-ocrmypdf-through-pysqlite3"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-9-track-b-batch-5-refreshes-redshift-connector-through-zxing-cpp"
+ledger_key = "25-9-track-b-batch-5-refreshes-redshift-connector-through-zxing-cpp"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-10-track-b-batch-6-refreshes-opentelemetry-s-core-packages-and-exporters"
+ledger_key = "25-10-track-b-batch-6-refreshes-opentelemetry-s-core-packages-and-exporters"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-11-track-b-batch-7-refreshes-opentelemetry-instrumentation-from-distro-through-httpx"
+ledger_key = "25-11-track-b-batch-7-refreshes-opentelemetry-instrumentation-from-distro-through-httpx"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.3"]
 hitl = false
 risk = "low"
-v6_key = "25-12-track-b-batch-8-refreshes-opentelemetry-instrumentation-from-mysql-through-wsgi"
+ledger_key = "25-12-track-b-batch-8-refreshes-opentelemetry-instrumentation-from-mysql-through-wsgi"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-13-wave-f-mirrors-the-two-co-maintained-feedstocks-that-have-no-local-recipe"
+ledger_key = "25-13-wave-f-mirrors-the-two-co-maintained-feedstocks-that-have-no-local-recipe"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = ["25.7", "25.13", "25.15"]
 hitl = false
 risk = "low"
-v6_key = "25-14-wave-f-s-other-18-packages-are-built-by-their-feedstock-s-own-mirror"
+ledger_key = "25-14-wave-f-s-other-18-packages-are-built-by-their-feedstock-s-own-mirror"
 
 [[entry]]
 id = 15
@@ -178,7 +178,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow"
+ledger_key = "25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow"
 
 [[entry]]
 id = 16
@@ -190,7 +190,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-16-three-dbt-adapter-recipes-are-re-mirrored-from-their-own-feedstocks"
+ledger_key = "25-16-three-dbt-adapter-recipes-are-re-mirrored-from-their-own-feedstocks"
 
 [[entry]]
 id = 17
@@ -202,7 +202,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-17-epic-25-s-recipes-carry-the-build-records-their-stories-claim"
+ledger_key = "25-17-epic-25-s-recipes-carry-the-build-records-their-stories-claim"
 
 [[entry]]
 id = 18
@@ -214,7 +214,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas"
+ledger_key = "25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas"
 
 [[entry]]
 id = 19
@@ -226,7 +226,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build"
+ledger_key = "25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build"
 
 [[entry]]
 id = 20
@@ -238,7 +238,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-20-refresh-wave-records-what-a-build-did"
+ledger_key = "25-20-refresh-wave-records-what-a-build-did"
 
 [[entry]]
 id = 21
@@ -250,7 +250,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-21-refresh-wave-keeps-build-logs-render-checks-first-and-renders-url-expressions"
+ledger_key = "25-21-refresh-wave-keeps-build-logs-render-checks-first-and-renders-url-expressions"
 
 [[entry]]
 id = 22
@@ -262,7 +262,7 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = ["25.21"]
 hitl = false
 risk = "low"
-v6_key = "25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped"
+ledger_key = "25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped"
 
 [[entry]]
 id = 23
@@ -274,4 +274,4 @@ covers = ["MASON-CAP-35", "MASON-REQ-57"]
 after = ["25.22"]
 hitl = false
 risk = "low"
-v6_key = "25-23-reactpy-django-retires"
+ledger_key = "25-23-reactpy-django-retires"

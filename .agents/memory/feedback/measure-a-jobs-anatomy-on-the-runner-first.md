@@ -11,4 +11,3 @@ Read the job's own log (`gh api repos/<repo>/actions/jobs/<id>/logs`) for each s
 
 **How to apply:** Write down setup, start-up and test time per job from the runner log first; pick the lever from those numbers.
 
-**Source:** archive/.claude/memory/feedback/traps-met-rebalancing-the-live-halves-ci-shards-and-cutting.md item (8), archive/.claude/memory/feedback/traps-met-sharding-atlas-s-live-half-2026-11-27-pr-2419-stew.md item (3), archive/.claude/memory/feedback/traps-met-cutting-platform-ci-s-service-wait-2026-11-27-pr-2.md item (4), item (1), archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (10), archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (2), archive/.claude/memory/feedback/traps-met-rebalancing-herald-s-live-shards-and-fixing-its-pa.md item (1)

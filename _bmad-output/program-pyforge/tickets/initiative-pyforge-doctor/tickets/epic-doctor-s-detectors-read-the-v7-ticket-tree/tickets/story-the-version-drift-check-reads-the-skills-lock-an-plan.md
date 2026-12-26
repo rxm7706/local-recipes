@@ -15,7 +15,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_me
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/bmad-module-set.toml
@@ -27,17 +26,6 @@ warnings:
     Built on doctor's earlier lane (`v7-w2-doctor-b` at `44e42b5adb`): Story 83.1 is reviewed, Story 83.6 is in its
     own review. This Story reads no planning-store path, so neither changes what it reads.
 deferred:
-  - summary: >-
-      The retired-path guard reads only string constants, so a source that joins a retired path from parts escapes
-      it: the version-drift check read `_bmad/_config/manifest.yaml` as `target / "_bmad" / "_config" /
-      "manifest.yaml"` and carried no baseline row. This Story removes that read; the guard's blind spot stays.
-    evidence: >-
-      `src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py` matches
-      `RETIRED` literals inside one `ast.Constant`; the start commit's
-      `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py` line 1458 joined the path from
-      four parts and `retired_planning_path_baseline.json` holds no row for it.
-    location: src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py:115
-    severity: low
   - summary: >-
       Doctor's contract has no `Computed check sites` row for the `unevaluable` helper Story 83.6 added to
       `sources/chain.py` (`"kind": finding.check`), so `test_computed_sites_check_rows_equal_the_ast` reds once the
@@ -91,9 +79,6 @@ deferred:
 
 ## Intent
 
-**Problem:** on the v7 tree `bmad-method-version-drift` reads `_bmad/_config/manifest.yaml` for the installed core and
-the built-in modules. v7's cleanup deletes that file, so the check gives one degraded WARN naming
-`FileNotFoundError` and compares nothing: it cannot say whether the installed BMAD-METHOD meets `pixi.toml`'s floor.
 
 **Approach:** read what is installed where v7 records it. The installed version of each BMAD-METHOD module is the
 ref `skills-lock.json` locks its skills at; the module records are cross-checked against the lock; the suite's
@@ -140,11 +125,10 @@ say. A lock that cannot be read is one `bmad-method-version-drift-unevaluable` W
 every verdict from its exit code; keep the check's codes that other readers parse (`fleet_picture.py`).
 
 **Never:** run `bmad setup`, an installer, the Skills CLI or a Skill Forge compile; reach the network in a test or in
-this build's runs of the check; edit a `SPEC.md`, a memlog, a ledger, a `tickets.toml` or a Dream.
+this build's runs of the check; edit an initiative ticket, a memlog, a ledger, a `tickets.toml` or a Dream.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.9 holds them.
 
 ## Binding
 
@@ -160,7 +144,6 @@ retired-path guard.
 
 ## Result
 
-Built on `v7-w2-doctor-c` from `44e42b5adb`. `sources/bmad_method.py` no longer reads `_bmad/_config/manifest.yaml`:
 
 - DOCTOR-CAP-1 and DOCTOR-CAP-2 compare the oldest ref `skills-lock.json` holds a BMAD-METHOD module's skills at; DOCTOR-CAP-1's evidence
   gains `locked_refs`, one ref per module.
@@ -191,8 +174,7 @@ Nine rule-level reverts, each on a scratch copy of the new source, turn their ow
 
 On this tree, with the network refused, the check reports one OK row: "installed bmad-method 7.2.1 meets
 pixi.toml's declared floor >=7.2.1". `locked_refs` lists v7.2.1 for core-tools, creative, founder, method and
-toolsmith; the six records agree with the lock. The start commit's source on the same tree gave one degraded WARN,
-`FileNotFoundError` on `_bmad/_config/manifest.yaml`.
+toolsmith; the six records agree with the lock.
 
 ### Fix after review, 2026-12-12
 
@@ -236,7 +218,7 @@ the package half 3052 passed; the live half the same 106 ids at both ends; `test
 guard 16 passed; `lint-types` exit 0; the doctor contract test through a plugin 1 failed, the deferred row of
 `chain.py:4557`. The reading that module records are the `[bmod]` tables under `.agents/skills/` is right (installed
 `bmad-method` 7.2.1's `modules.yaml`, `installed.js`, `bmod_utils.py:508` and `setup.py:2742`), and the six records agree
-with the lock. The Story's own words, records "under `_bmad/`", cannot be met as written (`epics.md:4985`).
+with the lock. The Story's own words, records "under `_bmad/`", cannot be met as written (`tickets.toml:4985`).
 The builder's hand-back adds: `modules.yaml` names bmad-loop's record
 `bmod-bmad-loop`, which this tree does not hold; TEA's conda pin is 1.27.2 against 4.10.3 locked; bmad-loop's conda
 pin is 0.12.0 against 0.13.2 locked; and a speed test of the suite pass is red at the start and at the head (medians of
@@ -256,11 +238,10 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 - The lane was landed by cherry-pick, 9 commits, `319eeea966` (the plan, `ready-for-dev`) to `7670412ede`. One conflict,
   in the stamp of `docs/how-to/pixi-tasks.md`, took the lane's lines; the page is generated from `pixi.toml`.
 
-Not met as the Story's text says: its Then for records "under `_bmad/`" (above). Not read by the check: `_bmad/skf/VERSION`,
-`_bmad/_config/skf-manifest.yaml` and the bmb block of `_bmad/config.yaml`, which are tracked. Two cases report
-nothing: with the lock unevaluable, a `bmad-method-floor-unparseable` finding is dropped; and with no `pixi.lock`, a
-pinned member and no conda-meta, the suite pass reports nothing (the fail-open of DOCTOR-CAP-4). The spec-surface baseline
-hashes of three doctor files move with the lead session's scoped stamp.
+Not met as the Story's text says: its Then for records "under `_bmad/`" (above). Two cases report nothing: with the
+lock unevaluable, a `bmad-method-floor-unparseable` finding is dropped; and with no `pixi.lock`, a pinned member and
+no conda-meta, the suite pass reports nothing (the fail-open of DOCTOR-CAP-4). The spec-surface baseline hashes of
+three doctor files move with the lead session's scoped stamp.
 
 Stays open: five deferrals in this plan, one medium (the trigger map, the wave 2 integration change) and four low. No
 operator-run proof is open.
@@ -278,6 +259,6 @@ operator-run proof is open.
 
 </intent-contract>
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-15` and `DOCTOR-CAP-16`. Restored `DOCTOR-CAP-15` on `archive-v6/epics.md` line 4991: Story 83.9's `FR/AD` line names `CAP-15`; `DOCTOR-CAP-16` on `archive-v6/epics.md` line 4991: Story 83.9's `FR/AD` line names `CAP-16`.
+The entry covers `DOCTOR-CAP-15` and `DOCTOR-CAP-16`.

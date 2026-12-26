@@ -72,7 +72,7 @@ def test_the_four_entries_read_done_built_blocked_and_no_plan(program: Path) -> 
         ("1.4", "backlog"),
     ]
     assert [e.plan is not None for e in entries] == [True, True, True, False]
-    assert [e.v6_key for e in entries] == [
+    assert [e.ledger_key for e in entries] == [
         "1-1-a-story-that-is-done",
         "1-2-a-story-that-is-built",
         "1-3-a-story-that-is-blocked",
@@ -248,7 +248,7 @@ def test_entries_without_their_joins_and_epic_statuses_read_no_plan_or_story_fil
 
     monkeypatch.setattr(store, "_frontmatter_of", _never)
     bare = store.entries(program, "doctor", joins=False)
-    assert [(e.ref, e.status, e.v6_key) for e in bare] == [(e.ref, e.status, e.v6_key) for e in joined]
+    assert [(e.ref, e.status, e.ledger_key) for e in bare] == [(e.ref, e.status, e.ledger_key) for e in joined]
     assert all(e.plan is None and e.story_file is None for e in bare)
     assert store.epic_statuses(program, "doctor") == expected
     assert store.epic_statuses(program, "doctor", listed=bare) == expected
@@ -410,6 +410,44 @@ def test_the_files_beside_an_initiative_ticket_are_handed(tmp_path: Path) -> Non
     assert store.initiative_ticket_path(tmp_path, "atlas") is None
     listing = [(doctor / name).relative_to(tmp_path).as_posix() for name in ("rekey-2026-09-17.md", "rekey-notes.txt")]
     assert store.tracked_rekey_maps(tmp_path, [*listing, "docs/rekey-2026-09-17.md"]) == {"doctor": (listing[0],)}
+
+
+def test_the_retirement_maps_of_a_tree_listing_are_handed_by_initiative(tmp_path: Path) -> None:
+    """A ``retired-<date>.md`` beside an initiative's ticket is a retirement map. A file of another name, one with no
+    date, one below the initiative's folder and one outside the store are not, and a re-key map is no retirement map."""
+    doctor = kit.build_store(tmp_path, (kit.Initiative(name="doctor"),)).initiatives["doctor"].relative_to(tmp_path)
+    names = (
+        "retired-2026-12-27.md",
+        "retired-2026-12-26.md",
+        "retired-notes.md",
+        "retired-2026-12-26.txt",
+        "tickets/retired-2026-12-26.md",
+        "rekey-2026-12-26.md",
+    )
+    listing = [(doctor / name).as_posix() for name in names]
+
+    found = store.tracked_retirement_maps(tmp_path, [*listing, "docs/retired-2026-12-26.md"])
+
+    assert found == {"doctor": (listing[1], listing[0])}
+    assert store.tracked_rekey_maps(tmp_path, listing) == {"doctor": (listing[5],)}
+
+
+def test_the_plans_git_records_under_a_new_path_are_read_from_one_diff(tmp_path: Path) -> None:
+    """The one ``git diff`` lists plans and result files only, with rename detection on and unlimited whatever the
+    repository's settings say, and its NUL-separated output reads as ``{path at base: path at head}``."""
+    kit.build_store(tmp_path, (kit.Initiative(name="doctor"),))
+    argv = store.plan_rename_argv(tmp_path, "base-rev", "head-rev")
+
+    assert argv[:8] == ["diff", "-M", "-l0", "-z", "--name-status", "--diff-filter=R", "base-rev", "head-rev"]
+    assert argv[8] == "--"
+    assert argv[9:] == store.plan_grep_argv(tmp_path, "head-rev")[-2:]
+    assert [spec.rsplit("*", 1)[1] for spec in argv[9:]] == list(store.PLAN_SUFFIXES)
+    output = "R092\0a/story-x-result.md\0b/story-y-result.md\0R100\0c/story-z-plan.md\0d/story-z-plan.md\0"
+    assert store.renamed_plans(output) == {
+        "a/story-x-result.md": "b/story-y-result.md",
+        "c/story-z-plan.md": "d/story-z-plan.md",
+    }
+    assert store.renamed_plans("") == {}
 
 
 def test_an_epic_status_is_its_ticket_s_else_read_from_its_entries(tmp_path: Path) -> None:
@@ -926,11 +964,10 @@ def test_the_ticket_tree_script_is_named_relative_to_a_checkout_root() -> None:
 
 
 def test_the_linter_is_handed_every_ticket_file_and_nothing_else_beside_the_ticket(tmp_path: Path) -> None:
-    """The initiative ticket, each listed epic's ticket and each story file, whatever its status; no plan, nothing under
-    ``archive-v6/``, no ledger, no memlog, no research and no companion folder."""
+    """The initiative ticket, each listed epic's ticket and each story file, whatever its status; no plan, no ledger,
+    no memlog, no research and no companion folder."""
     fixture = _fixture()
     files = {
-        "archive-v6/archived.md": "# An archived copy\n",
         "research/notes.md": "# Research\n",
         "prd-doctor-2026-07-25/prd-doctor-2026-07-25.md": "# PRD\n",
         "architecture-doctor-2026-07-25/architecture-doctor-2026-07-25.md": "# Architecture\n",

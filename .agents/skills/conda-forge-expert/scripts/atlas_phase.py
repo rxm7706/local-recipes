@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-atlas-phase — invoke a single cf_atlas phase against the existing DB.
+atlas-phase — invoke a single conda_forge_atlas phase against the existing DB.
 
 Useful when you've already built the atlas once and want to refresh just
 one phase (e.g. nightly Phase H to pull new PyPI versions, or rerun Phase
 F after switching `PHASE_F_SOURCE`). Avoids the ~30-45 min cost of a full
-`build-cf-atlas` run.
+`build-conda-forge-atlas` run.
 
 Usage:
   atlas-phase <PHASE_ID> [--reset-ttl]
@@ -71,7 +71,7 @@ def _reset_ttl(conn, phase_id: str) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run a single cf_atlas phase against the existing DB."
+        description="Run a single conda_forge_atlas phase against the existing DB."
     )
     parser.add_argument("phase_id", nargs="?",
                         help="Phase to run (e.g. B, F, H, G')")

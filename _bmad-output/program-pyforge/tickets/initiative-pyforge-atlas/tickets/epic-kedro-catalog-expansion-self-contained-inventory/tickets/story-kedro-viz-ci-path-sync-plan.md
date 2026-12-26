@@ -7,9 +7,7 @@ status: done
 baseline_revision: 'be3bc828eeb82daed33a62900fb24b987c7498b7'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/operator-surfaces.md'
+context: []
 ---
 
 <intent-contract>
@@ -158,7 +156,6 @@ static kedro-viz DAG export.
 
 **Files changed:**
 - `.github/workflows/kedro-viz-publish.yml` — added 3 path triggers after existing `pipelines/**` entry
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-10-kedro-viz-ci-path-sync.md` — spec status + run result
 
 **Review findings:** No patch/defer/intent_gap findings in inline review pass (single-file CI config change matching spec verbatim).
 
@@ -179,7 +176,7 @@ static kedro-viz DAG export.
 
 **Commit:** `f294288959` on branch `dispatch/pyforge-atlas/21.10` (clean working tree).
 
-## Criteria from v6 epics.md (Story 20.10)
+## Criteria (Story 20.10)
 
 **Type:** chore • **Effort:** S • **Deps:** S-21.8 • **Status:** done • **Optional:** yes
 **Given** a catalog-only PR **When** merged to main **Then** `kedro-viz-publish.yml` republishes
@@ -187,6 +184,6 @@ the static DAG export.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-41`. Restored on the evidence of `archive-v6/epics.md` line 1908: Story 20.10 heading names CAP-6 of `spec-atlas-kedro-catalog-expansion` (= ATLAS-CAP-41).
+The entry covers `ATLAS-CAP-41`.

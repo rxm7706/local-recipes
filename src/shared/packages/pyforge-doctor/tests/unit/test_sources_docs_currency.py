@@ -1052,7 +1052,7 @@ def test_a_cited_skill_file_given_under_a_harness_link_is_dated_by_its_real_path
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, verified: str, status: DoctorStatus
 ):
     """Git matches no path below a link: a page that cites ``.claude/skills/<name>/SKILL.md`` is judged by the
-    real file's last commit, red when it changed after ``verified:`` and green once re-stamped (doctor Story 83.14)."""
+    real file's last commit, red when it changed after ``verified:`` and green once stamped again (doctor Story 83.14)."""
     _init_repo(tmp_path)
     pages = [
         _POINTER_PAGE,
@@ -1322,7 +1322,7 @@ def test_a_bmad_token_naming_a_check_task_is_not_dead(tmp_path: Path):
     assert findings[0].evidence["dead_references"] == ["bmad-bar"]
 
 
-# --- Story 74.2 (CAP-84 amended 2026-11-28): the herald pages and the roadmap row -------------------------------
+# --- Story 74.2 (CAP-84): the herald pages and the roadmap row --------------------------------------------------
 #
 # No new check class: a herald page is an authored row whose stamp names herald's contract.md and the deck check
 # script, and the roadmap is a generated row whose generator is scripts/docs_roadmap.py. These trees show the two

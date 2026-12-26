@@ -4,8 +4,7 @@
 # "infrastructure is exactly PostgreSQL + Redis + Kubernetes"). Langflow
 # still matches that: Epic 11 mounts it inside the `platform` image as a
 # pluggable Django app (Pattern A), never a sidecar. DB-GPT does NOT --
-# Story 10.5 (AD-14 Pattern B deviation, dream doc
-# archive/docs/dreams/db-gpt-django-plugin.md, 2026-08-21 entry) moved it to its own
+# Story 10.5 (AD-14 Pattern B deviation) gives it its own
 # `dbgpt` service below, because `dbgpt-app` transitively pins
 # `fastapi <0.113.0` while `langflow-base` (already resident in the shared
 # `python-agent-platform` env) needs `fastapi >=0.135.0` -- disjoint ranges,
@@ -190,7 +189,8 @@ services:
       # mounted Langflow only starts with a superuser password -- and this is a
       # REFERENCE, never a literal: compose reads it from the env file next to this
       # one (`.env`, git-ignored) or your shell, and refuses to bring the stack up
-      # without it. Langflow itself rejects an empty or its legacy default password.
+      # without it. Langflow itself rejects an empty password and the value of its
+      # own `LEGACY_DEFAULT_SUPERUSER_PASSWORD`.
       LANGFLOW_SUPERUSER_PASSWORD: ${LANGFLOW_SUPERUSER_PASSWORD:?set LANGFLOW_SUPERUSER_PASSWORD in src/platform/compose/.env or your shell}
     depends_on:
       postgres:
@@ -374,8 +374,7 @@ services:
       # parent dir (not just the .db file) also captures the
       # alembic/versions/*.py migration script DB-GPT autogenerates into the
       # same subtree on first boot. So `docker compose down && up` doesn't
-      # silently lose all session/conversation state, per
-      # archive/docs/dreams/db-gpt-django-plugin.md's own storage rule.
+      # silently lose all session/conversation state.
       #
       # Story 10.5 called this "interim, pending Story 11.2's PostgreSQL
       # wiring" -- Story 11.2 investigated that wiring and found it is NOT

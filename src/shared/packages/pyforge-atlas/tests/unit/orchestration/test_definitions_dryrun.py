@@ -134,7 +134,7 @@ def test_every_op_has_its_own_timeout(defs):
 
 
 def test_timeouts_are_not_a_single_monolith(defs):
-    """The legacy 1800s cf_atlas_core monolith is retired: timeouts vary per op
+    """No single 1800s conda_forge_atlas_core monolith stands here: timeouts vary per op
     and live on the OPS, never as one job-level timeout wrapping the DAG."""
     values = {node.tags[MAX_RUNTIME_TAG] for job in _kedro_jobs(defs) for node in job.graph.nodes}
     assert len(values) > 1, "all ops share one timeout — monolith not retired"

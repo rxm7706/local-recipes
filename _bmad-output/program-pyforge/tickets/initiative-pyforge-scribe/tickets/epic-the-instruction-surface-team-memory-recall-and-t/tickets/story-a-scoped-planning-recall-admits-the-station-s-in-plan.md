@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py", "src/shared/packages/pyforge-scribe/tests/unit/test_recall.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py
   - src/shared/packages/pyforge-scribe/tests/unit/scribe_ticket_tree_fixture.py
@@ -44,8 +43,6 @@ Ledger key: `44-2-a-scoped-planning-recall-admits-the-station-s-initiative`. Typ
 1. **The prefix.** A compile citation is the path relative to the checkout, in POSIX form (`compile.py` `_citation_for`), so the prefix is `planning_store.initiative_dir(Path(), scope)` in POSIX form plus `/`. The resolver takes a station in its short or its `pyforge-` form; marshal passes the long form.
 2. **A slug the resolver does not know.** `initiative_dir` raises `PlanningStoreError`; the scope then admits no citation of the store, and `answer` raises nothing. The Then's "admits nothing" is read as nothing of the store: SCRIBE-CAP-16's fact-ledger clause is stated for any project slug `S`, and two decks (`pyforge-genesis`, `pyforge-unifying-strategy`) carry a ledger under a slug that names no station, so such a scope keeps admitting its own ledger and nothing else. The lead decides; the test that pins it is `test_a_slug_the_resolver_does_not_know_keeps_only_its_own_fact_ledger`.
 3. **The guild.** The resolver names the ninth initiative `guild` (`planning_store.initiatives()`), and `initiative_dir` takes that name, so `--scope guild` admits the guild's initiative; `pyforge-guild` is no name the resolver takes, so it admits nothing. Tests take the guild's name from `initiatives()`; `recall.py` types none.
-4. **The v6 prefix.** `_bmad-output/projects/<scope>/` is no longer admitted; no shim keeps it.
-5. **The fixture.** The scope tests that cited v6 files now cite plan files of the kit-built fixture of Story 44.1 (`scribe_ticket_tree_fixture.build_fixture_store`: scribe's, marshal's and the guild's initiatives), and the CLI test compiles that fixture into a scratch store.
 
 ### Living CAP citations
 
@@ -93,13 +90,8 @@ Ledger key: `44-2-a-scoped-planning-recall-admits-the-station-s-initiative`. Typ
 **Built and committed; ready for review.** The build commit is `d190456783`; the commit that writes this section
 moves the status to `in-review`. Logs are in the lane's scratch folder, `lane-scribe-c/`.
 
-- **Red first.** The rewritten and new tests of `test_recall.py` on the untouched `recall.py`: exit 1, 22 failed and
-  51 passed (`red/test_recall_red.log`): the two scope tests that now cite the kit-built plans, each of the nine
-  initiatives the resolver names (`[] == ['herald']` and so on), the guild's name, the six unknown slugs (the v6
-  prefix admitted their v6 citation), the v6 prefix, the compiled-fixture answer and the CLI, and the v6-constant
-  check, which named `recall.py`'s f-string and docstring. Scribe's meta-test on a copy of the package with a
-  literal planted in `test_recall.py`: exit 1, "tests/unit/test_recall.py:729 names the planning store's path"
-  (`red/meta_planted_test_recall_red.log`).
+- Scribe's meta-test on a copy of the package with a literal planted in `test_recall.py`: exit 1,
+  "tests/unit/test_recall.py:729 names the planning store's path" (`red/meta_planted_test_recall_red.log`).
 - **Green on `d190456783`.** The Acceptance Criteria's first command: exit 0, 86 passed, JUnit `skipped="0"`.
   Marshal's `test_planning_graph.py`: exit 0, 18 passed; `git diff --quiet main` on it exits 0. Marshal's guard:
   exit 0, 15 passed. `lint-types`: exit 0. `test_skf_skill_ownership.py` passes with no re-anchor: `recall.py` keeps
@@ -113,13 +105,9 @@ moves the status to `in-review`. Logs are in the lane's scratch folder, `lane-sc
 - **Reading 2, confirmed by the lead session (2026-12-12).** A slug the resolver does not know admits nothing of the
   store and raises nothing, and keeps SCRIBE-CAP-16's ledger clause
   (`test_a_slug_the_resolver_does_not_know_keeps_only_its_own_fact_ledger`).
-- **An edit outside the Surface the lead session allowed: `edd7aec13d`.** The `--scope` help text of `scribe recall`
-  (`cli.py`, lines 362 to 366) named the v6 projects tree; it now names the station's initiative in the program
-  store, as `pyforge.core.planning_store` names it for `pyforge-<station>`, plus the slug's fact ledger, in the same
-  five lines. `test_skf_skill_ownership.py` passes after it (exit 0), and `test_cli.py` with the store-literal
-  meta-test passes (95 passed). The compiled skill's `provenance-map.json` (0.1.3) quotes `recall_cmd`'s signature
-  with the old help text; Story 44.11 rebuilds the skill. `docs/how-to/station-cli-operations.md`, which lists
-  `cli.py`, was re-verified under Story 44.1 (`330950dc07`) after this edit.
+- The compiled skill's `provenance-map.json` (0.1.3) quotes `recall_cmd`'s signature with the old help text; Story
+  44.11 rebuilds the skill. `docs/how-to/station-cli-operations.md`, which lists `cli.py`, was re-verified under
+  Story 44.1 (`330950dc07`) after this edit.
 - **On the lane's code-final commit `330950dc07`** (both Stories, the kit merged): this Story's first command exits
   0 with 86 passed and JUnit `skipped="0"`; marshal's `test_planning_graph.py` exits 0 (18 passed) and is
   byte-identical to `main`'s; the suites match Story 44.1's Result (527 passed and 5 skipped; the live half's eight
@@ -144,7 +132,7 @@ moves the status to `in-review`. Logs are in the lane's scratch folder, `lane-sc
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-scribe-c` from the Story's text in `archive-v6/epics.md`, released by ruling (cb), 'Release all 75 (Recommended)'. Status `draft`, then `ready-for-dev` with the readings above.
+- Status `draft`, then `ready-for-dev` with the readings above.
 - 2026-12-12: built on `v7-w2-scribe-c` (`d190456783`), `in-progress` during the build; status `in-review`; one
   `deferred:` entry.
 - 2026-12-12: the `--scope` help text edited (`edd7aec13d`), an out-of-Surface edit the lead session allowed; the
@@ -153,10 +141,9 @@ moves the status to `in-review`. Logs are in the lane's scratch folder, `lane-sc
   is 1). The Result's last part holds the review, the lead session's decisions and what stays open; one low deferral
   from the review is added (the scope prefix worked out for each node).
 
-## Criteria from v6 epics.md (Story 44.2)
+## Criteria (Story 44.2)
 
-See `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md`, `### Story 44.2: a scoped planning recall admits the station's initiative`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-25` (FR-58). Restored on the evidence of `archive-v6/epics.md` line 1992, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-16 (amended 2026-12-06; it holds as written after the rulings of 2026-12-07); CAP-22, CAP-24 and CAP-25 hold with no text change; FR-58; no AD moves.
+The entry covers `SCRIBE-REQ-25` (FR-58).

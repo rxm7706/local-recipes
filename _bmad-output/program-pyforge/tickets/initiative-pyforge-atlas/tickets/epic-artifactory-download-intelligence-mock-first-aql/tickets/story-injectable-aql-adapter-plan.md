@@ -164,7 +164,7 @@ a separate, later, attended step outside this story.
   - `[low]` `[patch]` The test file's `MockArtifactory.__call__` routed on `request.url.split("/api", 1)[-1]`, a substring split fragile to a host containing the literal text `/api` (e.g. an `api.` subdomain) — switched to `urlparse(request.url).path`.
   - `[low]` `[patch]` `test_mock_only_package_passes_through_unflagged`'s `hasattr(rows[0], "internal"/"private")` assertions were tautological (guaranteed by `DownloadRow`'s fixed dataclass fields for any input, not specific to a mock-only package) — removed them; the existing `rows == [DownloadRow(...)]` equality assertion already proves the intended "flows through like any other row" behavior.
   - `[low]` `[patch]` The module docstring claimed to follow "the exact shape proven by LaSuiteClient" while intentionally omitting `LaSuiteConfig`'s env-driven resolver (a deliberate choice per this spec's Design Notes) — softened the wording to "the same injectable-transport pattern" and added a pointer to `ArtifactoryConfig`'s docstring for why no resolver exists.
-  - `[medium]` `[defer]` Epic 15's `spec-artifactory-download-intelligence` SPEC.md's `surface:` glob matches zero real tracked files (a pre-existing `scripts/spec_surface_check.py::glob_to_re` anchoring gap for wildcard-less directory patterns), leaving the whole epic invisible to the repo's spec-surface drift gate — pre-existing, not touched by this diff; deferred as `DW-FU-15-1`.
+  - `[medium]` `[defer]` Epic 15's `spec-artifactory-download-intelligence` the initiative ticket's `surface:` glob matches zero real tracked files (a pre-existing `scripts/spec_surface_check.py::glob_to_re` anchoring gap for wildcard-less directory patterns), leaving the whole epic invisible to the repo's spec-surface drift gate — pre-existing, not touched by this diff; deferred as `DW-FU-15-1`.
   - `[reject x8]` Real-AQL-query-syntax fidelity (explicitly out of scope per this spec's own Design Notes — mock-first, no wire format pinned); empty backing-repos list handling (a valid degenerate case, not a defect); negative download-count validation (speculative business-value validation beyond spec scope); pagination handling (explicitly deferred to the out-of-scope live bring-up); unwrapped injected-transport exceptions, unvalidated `AqlResponse.status_code` type, un-quoted `virtual_repo` path segment, and unvalidated `base_url` scheme (all four match `lasuite.py`'s own established reference behavior exactly — not a deviation this story introduced).
 
 ## Design Notes
@@ -219,7 +219,7 @@ code, no pipeline wiring, no identity join — those stay out of scope per the i
 6 patch (2 medium, 4 low) -- all auto-fixed: malformed-row error wrapping, non-string backing-repo
 validation, dropped the misleading lexical version-sort in favor of plain insertion order, fixed
 the test mock's fragile URL-substring routing, removed a tautological test assertion pair,
-softened an overclaiming docstring line. 1 defer (medium) -- `DW-FU-15-1`: Epic 15's SPEC.md
+softened an overclaiming docstring line. 1 defer (medium) -- `DW-FU-15-1`: Epic 15's the initiative ticket
 `surface:` glob matches zero real files (a pre-existing `spec_surface_check.py` anchoring gap),
 pre-existing and not caused by this diff. 8 reject -- speculative/out-of-scope hardening (real-AQL
 wire-format fidelity, negative-count/status-code/URL-quoting/scheme validation, pagination,
@@ -244,7 +244,7 @@ to the ledger. The adapter's request/response wire shape is intentionally invent
 constraint) — Story 15.3's live bring-up will need to reconcile it against whatever real AQL
 shape is eventually chosen, which is explicitly out of this story's scope.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Effort:** M • **Deps:** — • **Status:** done
 **Given** a mock AQL transport serving canned topology + download responses **When** the
@@ -254,6 +254,6 @@ fails loudly (no network default), no test path opens a live connection, and cre
 route only through `_http.py`'s existing truststore + JFrog chain — never a second
 bespoke credential path.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-32`. Restored on the evidence of `archive-v6/epics.md` line 1578: Story 14.1 heading names CAP-1 of `spec-artifactory-download-intelligence` (= ATLAS-CAP-32).
+The entry covers `ATLAS-CAP-32`.

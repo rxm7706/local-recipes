@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-a-fix-turn-that-turns-verification-green-lands-a-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-the-fix-turn-s-redaction-never-hangs-the-supervi-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
@@ -157,7 +156,7 @@ Type / Effort / Deps: fix / S / S-85.4.
 - Residual risk: in-flight intents without `worktree_head_before_turn`; stub-heavy tests vs real memlog/stamp chain (see frontmatter `deferred`).
 - Follow-up review recommendation: false (follow-up pass complete; no new high/medium patches).
 
-## Criteria from v6 epics.md (Story 85.5)
+## Criteria (Story 85.5)
 
 As the operator who hand-landed atlas 27.3 and marshal 86.8 after their fix turns refused on spec-surface drift,
 I want the supervisor to reconcile the fix turn's own changed paths, the way `dispatch land` does, before it re-verifies,
@@ -166,12 +165,11 @@ So that a fix turn that adds or edits a governed file is judged on what it fixed
 **Type:** fix • **Effort:** S • **Deps:** S-85.4 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-286 (FR-233), MARSHL-CAP-261b (Story 53.2) •
 **Flag:** none; `pyforge.marshal.verify_fix_loop` is unchanged
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (the shared reconcile); marshal tests
-**Spec:** `planning-artifacts/specs/spec-85-5-the-verify-fix-turn-s-edits-get-the-spec-surface-reconcile-before-re-verification.md`
 **Given** a fix turn that adds a governed test file after the session reconciled its own paths (atlas 27.3's shape)
 **When** the supervisor commits the turn's edits
 **Then** it runs `dispatch land`'s own memlog reconcile over the paths the turn changed, commits it to the story branch, and re-verification passes the surface guard
 **And** drift that names a path the turn did not change is never absorbed, so re-verification refuses and the story parks with MRS-DISP-060; a reconcile that cannot be applied parks without re-verifying; one reconcile implementation serves both call sites; removing the step fails its new test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9298 (Story 85.5's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

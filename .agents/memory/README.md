@@ -187,31 +187,11 @@ classifies any stubbed entry `already-promoted` and skips it — no
 re-proposal, no re-write, no duplicate `.agents/memory/` file. Promotion is
 therefore safe to re-invoke.
 
-## Retired planning artifacts
-
-Since the move to BMAD v7, a live rule never sends a session to an artifact
-the move retired: the v6 Spec, story and ledger files, the removed planning
-skills, the project switch script, the two 6.x reference files, or a path
-below `.claude/skills/` (every skill is real under `.agents/skills/`, and git
-neither stages nor diffs a path below a link).
-`src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py`
-holds the rule (SCRIBE-CAP-38): it reads every line of
-`MEMORY.md` and of each hub, and each record's description and *How to
-apply* (a `project` record's description only), and fails, naming the file
-and the name, on a name from the closed list in
-`src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml`;
-a *Why* paragraph and `archive/.claude/memory/` stay as written. The same
-file's kept list names the files that still carry such a name, each with its
-reason (Story 44.9 left only records kept as written, a ruling or a rule held until
-the Tier-3 feed retires, and the hub lines that carry their descriptions), and only
-shrinks: when a file stops naming a retired artifact, remove its name from
-the row in the same change.
-
 ## Currency: cited paths and the enforcement line
 
 `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` holds
 the rule (SCRIBE-CAP-41; operator ruling 2026-12-19 (ek), principles P2 and P4). It
-reads every record under `feedback/`, `project/` and `reference/` (never the archive)
+reads every record under `feedback/`, `project/` and `reference/`
 and fails, naming the record, on:
 
 - **A cited path that is gone.** A backticked span, a fenced line or a link that names
@@ -219,7 +199,11 @@ and fails, naming the record, on:
   `src/…`) cites it; a `:line` suffix, a `#anchor` and a `::test` suffix are cut first,
   and a path with a placeholder or glob (`<name>`, `*`, `{a,b}`) names no one file.
   A path `.gitignore` covers (a build folder, a Tier-3 link, a runtime stub) is not
-  judged, and nor is a retired name of the closed list above: that test judges those.
+  judged.
+- **A skill cited below a harness folder.** Every skill is real under `.agents/skills/`,
+  and git neither stages nor diffs a path below a harness folder's link, so a record's
+  description or *How to apply* names no path below `.claude/skills/` or
+  `.devin/skills/`. A *Why* paragraph stays as written.
 - **An enforcement line that is missing or wrong.** A `feedback` record ends with one
   line, `Enforcement: <tier> — <enforcer>`, and a record of another type may carry one:
   - `detector` names a detector `scripts/detectors.py` registers (its script name,
@@ -244,11 +228,10 @@ when you touch it; never add a row for a record you could correct.
 ## When to prune
 
 Humans decide. When a rule becomes obsolete (a skill changes, a project
-ships or gets retired, a check starts enforcing it), move the record with
-`git mv` to `archive/.agents/memory/<type>/` and remove its line from its
-hub — standard git workflow, no tooling required. Nothing is deleted
-(CHAIN-STANDARD § 11); a record a live surface cites (an instruction file,
-a test, a script, a docs page) keeps its path, and a dated record that
-cites a moved one resolves at `archive/<original path>`. A record pruned
-before the move to this neutral home (2026-12-19, Story 46.5) stays under
-`archive/.claude/memory/`, as written.
+ships or gets retired, a check starts enforcing it), remove the record with
+`git rm` and its line from its hub in the same change — standard git
+workflow, no tooling required. Git keeps earlier versions. A record that a
+live surface cites (an instruction file, a test, a script, a docs page)
+goes with that citation, or stays and is reworded to what holds now. A
+record whose rule still holds and whose words do not is reworded, never
+left with a note on what it said before.

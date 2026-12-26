@@ -32,7 +32,7 @@ def test_help_returns_zero_and_prints_usage(capsys):
 
 def test_no_args_is_a_usage_error_exit_two(capsys):
     # Top-level subparsers are required=True (mirrors pyforge-warden): a
-    # bare `doctor` with no subcommand no longer silently returns 0.
+    # bare `doctor` with no subcommand is a usage error, never a silent 0.
     exit_code = main([])
     assert exit_code == 2
     captured = capsys.readouterr()

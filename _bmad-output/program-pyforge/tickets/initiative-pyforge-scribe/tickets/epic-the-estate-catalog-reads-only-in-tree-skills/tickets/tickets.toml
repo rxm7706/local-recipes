@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-32"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-the-estate-catalog-skips-skill-directories-git-ignores"
+ledger_key = "25-1-the-estate-catalog-skips-skill-directories-git-ignores"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["SCRIBE-CAP-32"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-2-the-estate-catalog-writes-and-checks-byte-stably"
+ledger_key = "25-2-the-estate-catalog-writes-and-checks-byte-stably"

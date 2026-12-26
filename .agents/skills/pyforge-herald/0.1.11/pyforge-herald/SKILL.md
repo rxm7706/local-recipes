@@ -18,46 +18,9 @@ agentskills.io content skill for the **herald** station. Source: local path
 `src/shared/packages/pyforge-herald`, read as it stands on `edef7ec09d`
 (`source_ref: local`). Forge tier: **Forge** (SKF `skf-extract-public-api`
 over ast-grep 0.45.3; T1).
-First compiled from `865b95dc951` (Story 29.1); recompiled in place at 0.1.0 on
-2026-11-12 (steward Story 29.5, the EGM audit of 2026-11-05); rebuilt with
-`skf-update-skill` as 0.1.1 (steward Story 126.5), 0.1.2 (steward Story 134.3), 0.1.3
-(steward Story 136.10) and 0.1.4 (herald Story 66.1, EGM sample S59).
-Updated to 0.1.5 on 2026-11-28 (herald Story 67.3) by `skf-update-skill` at the same
-tier: the Claude Design bridge retired (spec-pyforge-herald:CAP-4), and with it 32 of
-the 49 exports 0.1.4 documented, the `transport/` package, five deck verbs and exit
-codes `3` and `4`; `sync_all.py` joins the scope. Updated in place within the same
-change for herald Stories 67.4, 67.5 and 67.7: `deck currency`, `deck hand-merge` and
-`deck record-publish` join the deck verbs, `sync-all` derives only where an input hash
-moved behind `pyforge.herald.deck_refresh`, and `deck-trio` writes no Design-wrapped head.
-Rebuilt as 0.1.6 on 2026-11-28 by `skf-update-skill` at the same tier, from the source at
-`7f7282a814`, where herald Stories 67.4, 67.5 and 67.7 landed: 13 exports moved in
-`cli.py`, `deck_pipeline.py` and `sync_all.py`, `select_exporter` takes `force`,
-`skipped_targets` is new in `deck_pipeline.py`, and every citation is read at its
-current line.
-Rebuilt as 0.1.7 on 2026-11-28 by `skf-update-skill` at the same tier, from the source at
-`7888b4e731`, on the operator's ruling of 2026-11-28 that widened the scope: `currency.py`,
-`refresh.py` and `published.py` join it, and their 25 exports (22 functions, 3 classes)
-join the extract; no export of the other modules moved.
-Rebuilt as 0.1.8 on 2026-11-28 by `skf-update-skill` at the same tier, from the source at
-`78c2f24ecb`, the final build of herald Epic 67 after the review rounds (0.1.7 was never
-merged, and `skf-update-skill` writes each version into a folder of its own):
-`published.py` gains `check_slug`, `check_artifact_name`, `check_version` and
-`check_url`, `refresh.py` gains `module_digest`, `html_tools`, `target_tools`,
-`bundled_font_inputs` and `marp_inputs`, `tool_versions` takes `modules`, and 29 exports
-moved. `record-publish` takes only a plain `https://claude.ai/<path>` url and refuses a
-slug, artifact name or version id outside its rule; stamps never write `uncommitted`;
-every stamp hashes the bundled fonts and records herald's own modules by content hash.
-Rebuilt as 0.1.9 on 2026-11-29 by `skf-update-skill` at the same tier, from the herald
-Story 69.1 working tree on `6591bea0c0` (spec-pyforge-herald:CAP-67): `history.py` joins
-the scope with its 12 exports (8 functions, 4 classes), `herald deck history` joins the
-deck verbs (eleven now), and `main` and `dispatch` moved in `cli.py`; no export of the
-other modules moved.
-Rebuilt as 0.1.10 on 2026-12-17 by `skf-update-skill` at the same tier, from the source as
-it stands on `0502d09f65` (herald Story 74.5, which moved the station contract to the v7
-program store): no export was added, moved or removed, and the contract is cited at its v7
-ticket-tree path, `initiative-pyforge-herald/contract.md`.
-Rebuilt as 0.1.11 on 2026-12-17 by `skf-update-skill` at the same tier, from the source as it stands on
-`edef7ec09d` (herald Story 74.7, so that skill-check passes the body): no export was added, moved or removed.
+Version 0.1.11, built on 2026-12-17 by `skf-update-skill` at the same tier, from the source as it stands on
+`edef7ec09d` (herald Story 74.7, so that skill-check passes the body). The tree holds the active version alone; git
+holds the ones before it.
 Quick Start keeps the entry points, the grammar and one line per verb with its gotcha; the verb-by-verb contracts
 (§ *Full Verb Contracts*), § *Full API Reference* and § *Full Type Definitions* are in `references/`, each linked
 from the body, which fits 500 lines and 5000 tokens.
@@ -82,10 +45,8 @@ also the Herald Moments 2-4 CLI (`progress`, `success`, `notice`) and the `sched
 **The repository is the only source of every deck.** Each deck's sources are tracked
 under `presentations/<slug>/`, and every derived file derives from them in the
 repository (spec-pyforge-herald:CAP-1, CAP-30) [SRC:src/pyforge/herald/deck_pipeline.py:L1-L21].
-The Claude Design round trip (the `seed`, `pull`, `status`, `watch` and `push` verbs,
-the `claude-design` MCP transport and the bridge state) retired on 2026-11-28 with
-spec-pyforge-herald:CAP-4: standalone Claude Design closes on 2026-12-14
-[SRC:src/pyforge/herald/cli.py:L6-L10]. Herald has no verb that publishes to
+No verb pulls a deck from a remote store or pushes one to it
+(spec-pyforge-herald:CAP-4) [SRC:src/pyforge/herald/cli.py:L6-L10]. Herald has no verb that publishes to
 claude.ai; that is the operator's act [SRC:src/pyforge/herald/sync_all.py:L31-L34].
 
 **The public contract** is
@@ -94,8 +55,7 @@ claude.ai; that is the operator's act [SRC:src/pyforge/herald/sync_all.py:L31-L3
 realizes, the MCP tools, the feature-flag keys, the environment variables, the error
 classes and the exit codes. The MCP tool names, exit codes, flag keys and capability
 ids in this skill are rows of that file; where they differ, the contract and the code
-win. `bridge-protocol.md` in the same initiative folder is only the record of the retired
-Design loop.
+win.
 
 ## Quick Start
 
@@ -204,7 +164,7 @@ and read the JSON report.
 Public SKF extract (`skf-extract-public-api`, ast-grep): `main` [AST:src/pyforge/herald/cli.py:L754]
 and `dispatch` [AST:src/pyforge/herald/cli.py:L1776] in `cli.py`; the other 71 exports are in
 § *Full API Reference* and § *Full Type Definitions*. Console script:
-`herald = pyforge.herald.cli:main` [SRC:pyproject.toml:L64-L65].
+`herald = pyforge.herald.cli:main` [SRC:pyproject.toml:L63-L64].
 Top-level commands: `deck`, `progress`, `success`, `notice`, `scheduler`
 [SRC:src/pyforge/herald/cli.py:L90].
 
@@ -231,8 +191,8 @@ artifact name, version id or url its checks refuse; a `deck history` unknown slu
 commit, `--out` inside `presentations/`, kind with no output at that commit, or `--at`
 without `--out`; `progress --update` without a
 station; `deck currency` when
-`scripts/deck_currency.py` cannot run, its own `2` passed through). That is the closed set: exit
-codes `3` and `4` retired with the Design bridge [SRC:src/pyforge/herald/errors.py:L10-L15].
+`scripts/deck_currency.py` cannot run, its own `2` passed through). That is the closed set: the
+projection never answers exit code `3` or `4` [SRC:src/pyforge/herald/errors.py:L10-L15].
 A `KeyboardInterrupt` returns `130`, outside the closed set
 [SRC:src/pyforge/herald/cli.py:L781-L784]. `dispatch` writes one line to stderr (one
 JSON object with `--json`) and returns the code [AST:src/pyforge/herald/cli.py:L1776].
@@ -269,7 +229,7 @@ of a deck's outputs; off, the verb stays listed in `--help`, marked disabled, an
 
 ## Architecture at a Glance
 
-- **Deck** — eleven verbs, none of them reaching Claude Design or claude.ai: publish /
+- **Deck** — eleven verbs, none of them reaching claude.ai: publish /
   exports / sync-all / qa / hand-merge / record-publish / currency / history /
   pptx-spec / pptx-fill / pptx-native
   [SRC:src/pyforge/herald/cli.py:L231-L456].

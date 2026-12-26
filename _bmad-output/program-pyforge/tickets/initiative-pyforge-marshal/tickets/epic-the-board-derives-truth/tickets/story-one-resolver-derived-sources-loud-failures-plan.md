@@ -8,10 +8,7 @@ baseline_revision: '51262819e76bde4d19c9511b20925e815b1c0503'
 final_revision: '828ec6836c46da308d2377bd55032e5331df05c3'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-dashboard-project-path-derivation/SPEC.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-dashboard-project-path-derivation/.memlog.md',
-]
+context: []
 warnings: ['oversized']
 difficulty: 'heavy'
 ---
@@ -45,8 +42,8 @@ naming itself.
   `src/pyforge/doctor/sources/board.py` dynamically `exec_module`s this file and reads them by
   name (`gen.PROJECT_SOURCES`, `gen._KEY_SLUG_OVERRIDE`, `gen._DERIVE_EXCLUDE`); that consumer
   is out of this story's surface.
-- Project discovery (the CI-safe basis) reuses `scan_projects()`'s existing tracked-`epics.md`
-  glob — never requires the gitignored Tier-3 `sprint-status.yaml` to exist.
+- Project discovery (the CI-safe basis) reuses `scan_projects()`'s existing tracked-`tickets.toml`
+  glob — never requires the gitignored Tier-3 `tickets.toml` to exist.
 - Newly discovered project directories resolve with zero override-table edits; absorbed
   satellites resolve to the owning Smith's tree including non-default artifact filenames
   (table data); the dissolved case (`pyforge-genesis`) is its own data shape
@@ -75,7 +72,6 @@ in this spec's Code Map might depend on — HALT and report before renaming/remo
 | Bare-key happy path | `resolve_project("marshal")` | `project_dir="pyforge-marshal"`, default epics/sprint-status/ledger paths | No error |
 | Slug≠directory override | `resolve_project("presenton-pixi-image")` | `project_dir="pyforge-mason"`, explicit `epics_path` pointing at `epics-presenton-pixi-image.md` — proves the divergence mechanism | No error |
 | Dissolved, no tree | `resolve_project("pyforge-genesis")` | `project_dir=None`, `redirect="docs/governance"`, no epics/sprint-status/ledger paths | No error |
-| New station, zero edits | A new `_bmad-output/projects/pyforge-<x>/planning-artifacts/epics.md` appears, no table edit | Resolves via discovery with default paths | No error |
 | Unresolvable slug | A roster/campaign slug with no override and no matching `_bmad-output/projects/<dir>` | Generation halts | Exits non-zero, message names the offending slug (FR-143) |
 
 </intent-contract>
@@ -163,7 +159,7 @@ in this spec's Code Map might depend on — HALT and report before renaming/remo
   - `low` `patch` `PROJECT_SOURCES`'s import-time construction can raise `UnresolvableProjectError` before `main()`'s own try/except runs, if a discovered directory ever violated the constitutive `pyforge-<key>` naming rule (Charter Identity & Vocabulary) — still a loud, non-zero-exit, slug-naming failure per FR-143 (via an uncaught traceback), just not the polished `[resolve] FAIL` message. Documented in place rather than code-changed: a real fix would need speculative round-trip repair for a repo state the Charter already forbids elsewhere.
   - `low` `patch` Dead `rel` loop variable in `scan_readiness()` (`for key, rel in sorted(PROJECT_SOURCES.items())`, `rel` unused) — dropped.
   - `medium` `defer` `pyforge-doctor`'s `board.py` independently re-derives a project directory via its own `_KEY_SLUG_OVERRIDE` fallback instead of calling `resolve_project()` — agrees today only because that dict is empty on both sides; a future `_PROJECT_OVERRIDES` entry could silently diverge from doctor's board. Pre-existing (doctor package untouched by this diff), out of this story's surface (`Never: edit src/shared/packages/pyforge-doctor/`) — logged to `deferred-work.md`.
-  - `low` `defer` The canonical `spec-dashboard-project-path-derivation/SPEC.md`'s Constraints still names the retired `epics-genesis-installer.md`/`genesis-installer` slug as a live absorbed-satellite example; that slug was retired 2026-08-08, before this story. Pre-existing prose staleness this story didn't touch — logged to `deferred-work.md`.
+  - `low` `defer` The canonical `spec-dashboard-project-path-derivation`'s Constraints still names the retired `epics-genesis-installer.md`/`genesis-installer` slug as a live absorbed-satellite example; that slug was retired 2026-08-08, before this story. Pre-existing prose staleness this story didn't touch — logged to `deferred-work.md`.
   - `low` `reject` `check_project_coverage()`'s new `try/except UnresolvableProjectError` is unreachable in the current call graph — valid defensive style, not a flaw.
   - `low` `reject` A literal reading of the spec's "byte-identical... modulo genesis redirect" boundary against the raw `data.js` JSON (which gained `epics_path`/`redirect` fields on every row, per CAP-3) — the actual constraint is rendered/visible board content, independently verified unchanged.
   - `low` `reject` `data.js` regeneration bundles concurrent live-fleet-state noise (other stations' in-flight progress) alongside the schema change — inherent, documented behavior of a live-regenerating dashboard tool, not an artifact of this change.
@@ -180,7 +176,6 @@ class ProjectResolution:
     project_dir: str | None        # e.g. "pyforge-marshal"; None = no tree
     epics_path: str | None
     sprint_status_path: str | None  # Tier-3 gitignored; existence checked lazily by callers
-    ledger_path: str | None         # tracked planning-artifacts/sprint-status-ledger.yaml
     redirect: str | None            # explicit link target only when project_dir is None
 ```
 
@@ -207,7 +202,7 @@ Blocking condition: none
 **Summary:** Consolidated five independent hand-authored slug->project-directory mechanisms
 in `pyforge.doctor.sources.fleet_scan` into one `resolve_project(slug) -> ProjectResolution` function
 backed by one `_PROJECT_OVERRIDES` table (CAP-1). `PROJECT_SOURCES` is now derived via the same
-tracked-`epics.md` discovery `scan_projects()` uses, not hand-declared (CAP-2). Every
+tracked-`tickets.toml` discovery `scan_projects()` uses, not hand-declared (CAP-2). Every
 planning/build-campaign row now ships its resolver-computed `epics_path`/`redirect` fields in
 `data.js`, and `index.html` lost both of its slug->path JS special cases (the `pyforge-genesis`
 redirect literal and the `epics_path in r` fallback), reading the shipped fields directly
@@ -223,7 +218,6 @@ untouched and still 26/26 green.
   otherwise unchanged, verified by controlled before/after diff).
 - `.claude/skills/conda-forge-expert/tests/meta/test_dashboard_resolve_project.py` -- new, 18
   tests covering the I/O Matrix plus the review-pass validation guards.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/{spec-dashboard-project-path-derivation,spec-pyforge-testing-charter,spec-sprint-status-auto-promote}/.memlog.md`
   + `scripts/.spec-surface-baseline.json` -- spec-surface reconciliation (this story's own spec
   SHIPPED entry, plus co-governed-touch notes on the two other specs governing the same file).
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- 2 new entries (see below).
@@ -232,7 +226,7 @@ untouched and still 26/26 green.
 to 10 distinct findings): 5 `patch` (0 high, 3 medium, 2 low) -- all auto-fixed same pass; 2
 `defer` (0 high, 1 medium, 1 low) -- logged as `DW-FU-16-1` (pyforge-doctor's `board.py` still
 independently re-derives a project directory, bypassing the new resolver -- pre-existing,
-out-of-surface) and `DW-FU-16-1-2` (the canonical Tier-2 SPEC.md's Constraints still name a
+out-of-surface) and `DW-FU-16-1-2` (the canonical Tier-2 the initiative ticket's Constraints still name a
 retired `epics-genesis-installer.md` example -- pre-existing prose staleness); 3 `reject` (noise
 -- an unreachable-but-valid defensive `try/except`, a too-literal reading of "byte-identical"
 against a JSON artifact when rendered content was verified unchanged, and `data.js` naturally
@@ -263,7 +257,7 @@ and already tested -- no security, data-integrity, or API-surface impact.
 **Residual risks:** the two deferred findings above; otherwise none identified beyond normal
 code-review residue.
 
-## Criteria from v6 epics.md (Story 16.1)
+## Criteria (Story 16.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-140, FR-141, FR-142, FR-143 — realizes spec-dashboard-project-path-derivation CAP-1..CAP-4 (that Spec's own owning surface)
 **Surface:** `pyforge.doctor.sources.fleet_scan`, `docs/dashboard/index.html`, `docs/dashboard/data.js`
@@ -273,6 +267,6 @@ dissolved project resolves to its owner); resolution ships computed in `data.js`
 carries no slug special case — incl. removing the retired `pyforge-genesis` one); an
 unresolvable slug exits non-zero naming itself.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-82`, `MARSHL-REQ-162` (FR-140), `MARSHL-REQ-163` (FR-141), `MARSHL-REQ-164` (FR-142) and `MARSHL-REQ-165` (FR-143). Restored: `MARSHL-CAP-82` from `archive-v6/epics.md` line 3192 (Story 16.1's `**FR/AD:**` line: `CAP-1..CAP-4`); `MARSHL-REQ-162` from `archive-v6/epics.md` line 3192 (Story 16.1's `**FR/AD:**` line: `FR-140`); `MARSHL-REQ-163` from `archive-v6/epics.md` line 3192 (Story 16.1's `**FR/AD:**` line: `FR-141`); `MARSHL-REQ-164` from `archive-v6/epics.md` line 3192 (Story 16.1's `**FR/AD:**` line: `FR-142`); `MARSHL-REQ-165` from `archive-v6/epics.md` line 3192 (Story 16.1's `**FR/AD:**` line: `FR-143`).
+The entry covers `MARSHL-CAP-82`, `MARSHL-REQ-162` (FR-140), `MARSHL-REQ-163` (FR-141), `MARSHL-REQ-164` (FR-142) and `MARSHL-REQ-165` (FR-143).

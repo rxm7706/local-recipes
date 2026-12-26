@@ -52,4 +52,3 @@ Minted 2026-10-10 from the station Dream's two entries of that date (herald abse
 
 ## Notes
 
-- Converted from v6 `## Epic 87` (ledger key `epic-87`: in-progress).

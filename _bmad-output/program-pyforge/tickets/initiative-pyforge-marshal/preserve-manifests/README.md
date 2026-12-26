@@ -1,6 +1,10 @@
 # Preserve manifests (marshal)
 
-Operator-facing JSON manifests produced by recovery tooling — not generated during CI.
+Operator-facing JSON records of the refs that preserved work sits under. CI does not produce them.
 
-- **`orphan_tip_archive.py`** (Story 87.16) writes `orphan-tip-archive-<YYYY-MM-DD>.json` after a dry run. Review rows, mark `reviewed` when ready, then run with `--execute` on the primary clone. Push only after Story 87.15's content gate and explicit operator confirmation.
-- **`legacy_preserve_promote.py`** (Story 87.12) writes `legacy-preserve-promote-<YYYY-MM-DD>.json` listing legacy refs, proposed `preserve/` or `archive/` twins, `rescue/dangling-*` classifications (no tag changes), and operator-gate rows for ruleset/roster updates. Run `--execute` on the primary clone after review; use `--push-reviewed` only on rows marked `reviewed` in the manifest.
+- **`legacy-preserve-promote-2026-10-22.json`** lists the older preservation refs, the archive tag each one has or
+  needs, and whether the operator has reviewed the row.
+- **`scripts/orphan_tip_archive.py`** writes its own dated manifest here, for branch tips that nothing else reaches. It
+  is a dry run unless `--execute` is given, which writes local archive tags only. Run it on the primary checkout.
+- Pushing a tag is a separate act: `marshal preserve push` passes it through the content gate, on the operator's
+  confirmation.

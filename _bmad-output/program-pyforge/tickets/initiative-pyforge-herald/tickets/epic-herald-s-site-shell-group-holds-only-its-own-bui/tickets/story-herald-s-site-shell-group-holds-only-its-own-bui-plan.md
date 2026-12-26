@@ -14,9 +14,8 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py'
   - 'src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py'
   - 'tests/durations/pyforge-herald.json'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-53-3-kedro-viz-opens-under-the-site-header-with-a-way-back.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-reads-as-one-product/tickets/story-kedro-viz-opens-under-the-site-header-with-a-way-plan.md'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -83,7 +82,7 @@ Ledger key: `63-1-herald-s-site-shell-group-holds-only-its-own-build`.
 - By the probe run's runner times, the longest xdist group of the shard holding `test_site_shell.py` falls from 55.1 s to 39.2 s.
 - AC1: 53 passed, 1 skipped (the agent-surface module's check, which needs that module in the run).
 
-## Criteria from v6 epics.md (Story 63.1)
+## Criteria (Story 63.1)
 
 As the operator whose PR waits on herald's longest live shard,
 I want a test that builds a site of its own to take no module fixture of its module,
@@ -91,8 +90,7 @@ So that its build runs on a free worker instead of after its group's build on th
 
 **Type:** chore • **Effort:** S • **Deps:** herald 60.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py`, `src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py`, `tests/durations/pyforge-herald.json`, `planning-artifacts/specs/spec-53-3-kedro-viz-opens-under-the-site-header-with-a-way-back.md` (the test's new name), `planning-artifacts/test-architecture.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-63-1-herald-s-site-shell-group-holds-only-its-own-build.md`
+**Surface:** `src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py`, `src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py`, `tests/durations/pyforge-herald.json`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-reads-as-one-product/tickets/story-kedro-viz-opens-under-the-site-header-with-a-way-plan.md` (the test's new name), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md` (regenerated)
 **Given** `test_53_3_no_framed_page_without_the_export_or_without_the_shell` reads `shell` for one check and then builds a site of its own, so on the runner its 16.0 s build ran after the group's 25.6 s build, on the same worker
 **When** it becomes `test_53_3_no_framed_page_without_the_export` (the check on `shell`) and `test_53_3_no_framed_page_without_the_shell` (the build, with no module fixture), and the durations file names both
 **Then** the `shell` group holds one build, and a guard reds any test of a builder module that takes one of its module fixtures and starts a build of its own

@@ -11,7 +11,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-every-gap-and-every-fat-only-pin-has-a-dispositi-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-an-agent-session-never-writes-outside-this-repos-plan.md
   - docs/foundry/sbom-gaps.md
@@ -110,7 +109,6 @@ a CFE gotcha, or a story's deferred row. Nothing says who files it, whether anyo
   | `sbom-conda-smithy-co-solve` | `sbom-gaps:feature:conda-smithy` | `sbom-gaps.md:11`; `pixi.toml` `[feature.conda-smithy.dependencies]` (`:121`, the CalVer 2026.x line needs the `conda` package); the SBOM comment at `:1114`-`:1119` (conda-smithy caps py-rattler `<0.26` and conda `<26.3`); warden's py-rattler note at `:2642` | `conda-forge/conda-smithy-feedstock` (or `conda-forge/conda-smithy`, whichever owns the cap) |
   | `sbom-crm-click-cap` | `sbom-gaps:feature:crm` | `sbom-gaps.md:12`; `pixi.toml:1114`-`:1119` (crm 0.8+ caps click `<=8.4.1` while mcp's httpx2 needs click `>=8.4.2`; feedrattler needs a conda-smithy capping py-rattler/conda). Read 2026-10-10 by GET: `conda-forge/conda-recipe-manager-feedstock` PR #44 ("Modify click dependency to match source") was closed **unmerged** on 2026-09-01; PR #46 (merged 2026-09-03, "Widens range of click versions…") superseded it, and the feedstock now pins `click >=8.2.1,<=8.4.1` in its v0 recipe `recipe/meta.yaml:29` (version 0.10.6, feedstock `3c6421e854`; it has no `recipe/recipe.yaml`), and it has no open issue or PR. The latest click is 8.5.0 (`conda-forge/click-feedstock` `recipe/recipe.yaml`, `b31cd6c16d`). `pixi.lock` on `8046e1b83d` resolves click 8.4.1 only in `grayskull` and `local-recipes`, the two environments that carry conda-recipe-manager 0.10.6, and click 8.5.0 in every other environment that carries click except `dbgpt-sidecar` (8.1.8), so every environment that composes crm is held below the estate's click. Upstream `conda/conda-recipe-manager` caps click in its own `pyproject.toml` since #555 (2026-08-31): `click==8.4.1` at tag v0.10.6, `>=8.2.1,<=8.4.1` on `main` after #559. Stale in-repo wording, recorded as evidence: `pixi.toml:102` and `:2220`-`:2223` still call the pin `click==8.2.1` and #44 "the unpin PR" (the same wording at `:2120`, `:2152`, `:2203` and `:2446`) | `conda-forge/conda-recipe-manager-feedstock`, or `conda/conda-recipe-manager` if the dispatch finds the cap starts there (it has since #555). No open issue covers it, so the seed is `drafted` and never `tracking`. The draft names #44 (closed unmerged) and #46 (merged, cap `<=8.4.1`), and asks to lift the upper bound so click 8.5.x resolves: an unpinned `click`, or at least `<9` |
   | `sbom-python-agent-platform-co-solve` | `sbom-gaps:feature:python-agent-platform` | `sbom-gaps.md:23`; `docs/dreams/pyforge-unifying-strategy.md:806`-`:808` (langflow vs pandas / onnxruntime keeps the platform in its own environment); mason Story 13.1 (`langflow-base`'s onnxruntime pin, `done`) | `conda-forge/langflow-feedstock` (the dispatch re-solves to name the pin that still blocks) |
-  | `staged-recipes-lfx-bundles-superseded` | `finding:mason-25.15` | mason Story 25.15's deferred row (`spec-25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow.md`, AC 9; minted on branch `chain-mason-retire-dups-2026-10-09`); `archive/docs/specs/langflow-conda-forge.md:155`-`:156` (#33977 `lfx-arxiv`, #33978 `lfx-docling`) | `conda-forge/staged-recipes`, kind `pr-close`: the operator closes their own PRs #33977 and #33978, since `langflow-feedstock` publishes both bundles |
   | `crm-sentinel-type-key-leak` | `finding:cfe-G121` | `.claude/skills/conda-forge-expert/SKILL.md` G121 (`:4384`); `CHANGELOG.md` v8.98.0; mason Stories 22.1 and 22.3 (12 `recipe.yaml` files carried `<conda_recipe_manager.types.SentinelType object at 0x…>` keys; crm 0.10.6 exits 100) | `conda/conda-recipe-manager` |
   | `crm-parse-crash-on-valid-indentation` | `finding:cfe-G93-addendum` | CFE `SKILL.md` G93 and its v8.99.1 addendum (`:3871`-`:3881`); `CHANGELOG.md` v8.99.1 (`recipes/mem0ai/recipe.yaml`: a comment deeper than its keys, crm 0.10.6 `IndexError` in `_construct_parse_tree`, surfaced as conda-smithy lint's ParsingException); mason Story 25.2 | `conda/conda-recipe-manager` (the parser; conda-smithy only surfaces it) |
 
@@ -198,7 +196,7 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
 ## Boundaries & Constraints
 
 **Always:**
-- Change only the Surface named in `epics.md` for this story. Use PyYAML (`pyforge-guild` carries it). The test file
+- Change only the Surface named in `tickets.toml` for this story. Use PyYAML (`pyforge-guild` carries it). The test file
   guards with `pytest.importorskip("yaml")`, as the `tests/scripts/test_docs_*` files do.
 - Keep `scripts/sbom_gap_derive.py` and `docs/foundry/sbom-gaps.md` byte-identical. This story reads them and never
   edits them.
@@ -214,7 +212,7 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
 - Never set `filed`, `tracking`, `resolved` or `retired` on a seed. Those are the operator's.
 - Never add a `session_denials` entry or touch `.claude/hooks/pre-shell.py`.
 - Never make `sbom-gaps-check` a detector or change its task in this story. Its gap is named below.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 - Never flip any Epic 44 `blocked` key or `pyforge.cutover_root`, and never edit `rxm7706/python-foundry`.
 
 ## I/O & Edge-Case Matrix
@@ -240,11 +238,11 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
   `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-10 (upstream to-dos) entry (the re-scope).
 - Ledger key: `67-4-upstream-tickets-for-the-gaps-that-need-one`.
 - Ledger status: minted `blocked` 2026-09-25. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling,
-  through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`; the memlogs of both Specs
+  through the Tier-3 feed; the memlogs of both Specs
   record it.
 - Spec: `../../../.memlog.md` and `../../../.memlog.md` record the ruling, the binding
-  and the re-scope. No `SPEC.md` text changed, and no CAP was minted. The cutover Spec's Constraints sentence naming
-  "STEWRD-CAP-13's upstream filing (Story 67.4)" among the outward items is corrected at its next `bmad-spec` pass, per that
+  and the re-scope. No initiative ticket text changed, and no CAP was minted. The cutover Spec's Constraints sentence naming
+  "STEWRD-CAP-13's upstream filing (Story 67.4)" among the outward items is corrected at its next `bmad-agent-po` pass, per that
   memlog.
 - Surface: `docs/foundry/**`, `pixi.toml`, `environment.yaml` and the specs are already in Epic 67's `[epic_surfaces]`.
   The check, its test, the regenerated docs pages, the how-to, `docs/map.yaml` and `docs/MAP.md` are added to it with
@@ -300,7 +298,7 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
 
 - No review has run yet.
 
-## Criteria from v6 epics.md (Story 67.4)
+## Criteria (Story 67.4)
 
 As the operator,
 I want every fix this estate needs from upstream listed in the repo with its evidence and a paste-ready draft, and to be the one who files, tracks and retires each,
@@ -316,6 +314,6 @@ So that a gap outside this estate has an owner outside it, and no agent writes o
 **And** nothing leaves the repository: the check makes no network call (a test arms every outbound seam to raise), the story files, comments on and closes nothing, and an agent writes an operator-only state only when the operator says so in chat (Story 85.8's denials already refuse the outward forms); the how-to tells the operator how to file, track, resolve and retire an entry and what to say in chat for an agent to record it, and states in one line that the gate keeping `docs/foundry/sbom-gaps.md` current with `pixi.toml` is `tests/scripts/test_sbom_gap_derive.py::test_live_document_matches_derivation`, run on every PR by the `scripts-suite` job of `.github/workflows/detectors.yml` and locally by `pr-preflight`'s `pyforge-doctor-scripts-test` leg, and that `sbom-gaps-check` is the pixi task that runs the same derivation by hand (operator ruling 2026-10-10, "Drop + note in 67.4": no registration story); `governance-currency`, `docs-map-hygiene-check` and `flag-gate-check` stay green; `pixi run --frozen -e pyforge-steward pyforge-steward-test` and `pixi run --frozen -e pyforge-ci pytest tests/scripts/test_upstream_todos_check.py` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 4656, the archived Story 67.4's `**FR/AD:**` field: fnd:CAP-13 (the gap list, its `upstream` disposition and "upstream filing is outward and operator-flipped"); spec-pyforge-steward CAP-5 cit
+The entry covers `CUTOVR-CAP-13`.

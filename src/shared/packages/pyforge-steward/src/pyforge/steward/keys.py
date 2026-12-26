@@ -48,7 +48,7 @@ recognized provider like JFrog, scope-name-specific) manual remediation
 guidance alongside it. Epic 1 (Keys) is now complete: encrypt/decrypt
 (1.3), rotate (1.4), list (1.5), audit (1.6), revoke (1.7).
 
-Story 75.1 slice (CAP-164 / FR-37, AD-2 amended 2026-09-28): the GitHub
+Story 75.1 slice (CAP-164 / FR-37, AD-2): the GitHub
 Enterprise host. `HostScopedCredential.bearer_token` lets an inventory-issued
 enterprise identity be attached by this module itself, only for the enterprise
 host `_http.py`'s `GITHUB_API_BASE_URL` row names (`enterprise_host`,
@@ -168,7 +168,7 @@ class HostScopedCredential:
     Matching is by exact canonical hostname — ports, brackets, and trailing
     root dots are normalized away, and subdomains of an entry do NOT match.
 
-    ``bearer_token`` (Story 75.1, AD-2 amended 2026-09-28) is set only for an
+    ``bearer_token`` (Story 75.1, AD-2) is set only for an
     inventory-issued identity `keys` attaches itself — the GitHub Enterprise
     host, to which `_http.py`'s `auth_headers_for` never sends a GitHub token.
     It rides on the object (``repr=False``, ``compare=False``: never printed,
@@ -1178,7 +1178,7 @@ def revoke_identity(inventory_path: str | Path, *, scope: str) -> KeyIdentityEnt
 
 # ── The GitHub Enterprise host: two issued scopes, one delivery path (Story 75.1) ──
 #
-# CAP-164 / FR-37, AD-2 amended 2026-09-28. `_http.py`'s `auth_headers_for`
+# CAP-164 / FR-37, AD-2. `_http.py`'s `auth_headers_for`
 # never sends a GitHub token to a GHES host (it falls to the JFrog branch or
 # netrc), and `_http.py` does not change here (no CFE retro is owed) — `keys`
 # attaches its OWN inventory-issued identity, only for the one host the

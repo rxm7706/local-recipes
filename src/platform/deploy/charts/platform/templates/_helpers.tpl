@@ -690,7 +690,7 @@ in-cluster Services.
 {{- end }}
 
 {{/*
-Story 76.1 / canopy AD-11 (amended 2026-09-28): the environment the flag tree
+Story 76.1 / canopy AD-11: the environment the flag tree
 is rendered for. Required and one of the three -- there is no default, so a
 release that forgot it fails naming the value instead of taking another
 environment's flag values.

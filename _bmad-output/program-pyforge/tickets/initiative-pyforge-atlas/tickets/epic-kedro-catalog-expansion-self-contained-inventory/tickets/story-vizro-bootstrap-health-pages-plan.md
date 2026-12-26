@@ -5,12 +5,7 @@ ticket: 9
 created: '2026-08-30'
 status: done
 review_loop_iteration: 0
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/operator-surfaces.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
+context: []
 ---
 
 <intent-contract>
@@ -128,13 +123,10 @@ shape needed to write correct `Dimension`/`Measure` declarations is fully docume
   automatically via `PAGE_INVENTORY`), `test_packages_shell_pages_are_bsl_wired_and_light_up_with_data`
   (~L175, the pattern for a page-specific BSL-equality test with real fixture data) — extend
   the two dicts with the 3 new page ids; add one BSL-driven-equality test per new page.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md`
   — Tier 0/1 table (~L7–31) + scale sanity gates (~L47–57) — the row-count-floor reference for
   `bootstrap-index-health`'s success check.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md`
   — `identity_export_parquet` (~L24, ~L52) + export columns (~L37–44) — the schema
   `identity-export-snapshot` binds to.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md`
   — the inventory-field → Kedro-source table (~L7–21) — the BOOL-coverage fields
   `live-catalog-coverage` aggregates.
 - `pixi.toml` — `dashboard-dryrun` (~L961), `dashboard-serve` (~L956) task descriptions —
@@ -236,12 +228,12 @@ fixed; only the concrete filepath is TBD.
 - frontmatter `status` `in-progress` → `done` (ledger row `20-9-vizro-bootstrap-health-pages-optional-cap-5: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 20.9)
+## Criteria (Story 20.9)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.8 • **Status:** done • **Optional:** yes
 **Given** post-bootstrap Parquet **When** `dashboard-serve` **Then** three BSL health pages
 render non-empty tables.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-40`. Restored on the evidence of `archive-v6/epics.md` line 1903: Story 20.9 heading names CAP-5 of `spec-atlas-kedro-catalog-expansion` (= ATLAS-CAP-40).
+The entry covers `ATLAS-CAP-40`.

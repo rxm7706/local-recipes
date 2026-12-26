@@ -285,7 +285,7 @@ fully tested, realizes FR-18's third bullet and AD-10's conda-forge mechanism no
 - frontmatter `status` `in-progress` → `done` (ledger row `3-7-asymmetric-receipts-partial-failure-and-idempotence: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.7)
+## Criteria (Story 3.7)
 
 As a **user shipping to several places at once**,
 I want **a receipt that distinguishes done from queued and survives a retry**,
@@ -328,6 +328,6 @@ local state file
 
 *Effort: L. Realizes FR-17, FR-18, NFR-8; AD-9, AD-10.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-17` (FR-17) and `MASON-REQ-18` (FR-18).

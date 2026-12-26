@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred:
   - summary: >-
@@ -206,7 +205,7 @@ Status: done
 - `MRS-STATUS-014` counts per slug, so a repo with no templated merge subject and no native-shape merge for a project reads that project's patches `null`, not `false`.
 - Pre-existing, untouched: the slow test `test_preflight_end_to_end_converges_seeds_and_acknowledges` fails on a hardcoded `harness_version: 0.11.0` against the installed bmad-loop 0.12.0.
 
-## Criteria from v6 epics.md (Story 82.8)
+## Criteria (Story 82.8)
 
 As the operator asking `marshal status` what needs attention, and tearing a loop home down,
 I want status to judge landings from the refs `deploy promote` reads, to say when `main` shows no merge history, and to
@@ -234,6 +233,6 @@ refuses without `--force` when one has uncommitted changes, and prunes the regis
 (mutation); the story closes DW-FU-4-14-9, DW-FU-4-14-10, DW-FU-4-14-12 and DW-1-8-5 in `deferred-work-ledger.md` (status
 `closed`, a `resolved:` line naming this story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-26` (FR-176), `MARSHL-REQ-6` (FR-6) and `MARSHL-REQ-65` (FR-38). Restored: `MARSHL-REQ-26` from `archive-v6/epics.md` line 8617 (Story 82.8's `**FR/AD:**` line: `FR-176`); `MARSHL-REQ-6` from `archive-v6/epics.md` line 8617 (Story 82.8's `**FR/AD:**` line: `FR-6`); `MARSHL-REQ-65` from `archive-v6/epics.md` line 8617 (Story 82.8's `**FR/AD:**` line: `FR-38`).
+The entry covers `MARSHL-REQ-26` (FR-176), `MARSHL-REQ-6` (FR-6) and `MARSHL-REQ-65` (FR-38).

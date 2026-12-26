@@ -16,8 +16,7 @@
 #
 # Steward Story 173.2 (STEWRD-CAP-214, 2026-12-24): the lens runs the skill
 # `bmad-tea-test-review`, which the module set installs
-# (`docs/governance/bmad-module-set.toml`, the `tea` row). The command line it
-# ran before came from TEA's conda package, which left the lock.
+# (`docs/governance/bmad-module-set.toml`, the `tea` row).
 
 [[workflow.lenses]]
 code = "tea-test-review"

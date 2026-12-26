@@ -49,10 +49,10 @@ The Pages site through one workflow, the pixi estate on one pin policy, the plat
 | Metric | Value |
 | --- | --- |
 | Duties behind one CLI and one exit-code owner | **<span data-fact="steward_verbs">30</span>** |
-| Pixi environments in the estate | **<span data-fact="groundtruth_pixi_envs">36</span>** |
-| Capabilities shipped on the Spec | **<span data-fact="caps_shipped">182</span>** |
-| Capabilities ready, next on the Spec | **<span data-fact="caps_ready">17</span>** |
-| Stories done in the ticket tree | **<span data-fact="stories_done_total">637/663</span>** |
+| Pixi environments in the estate | **<span data-fact="groundtruth_pixi_envs">34</span>** |
+| Capabilities shipped on the Spec | **<span data-fact="caps_shipped">202</span>** |
+| Capabilities ready, next on the Spec | **<span data-fact="caps_ready">12</span>** |
+| Stories done in the ticket tree | **<span data-fact="stories_done_total">666/1046</span>** |
 
 ---
 
@@ -60,7 +60,7 @@ The Pages site through one workflow, the pixi estate on one pin policy, the plat
 
 ## The promise
 
-Nothing the factory needs is missing — and nothing it no longer needs stays privileged.
+Nothing the factory needs is missing — and nothing it does not need stays privileged.
 
 **Provision the line. Hold the keys. Keep the lights on.**
 
@@ -72,4 +72,4 @@ Steward · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

@@ -72,13 +72,13 @@
 
 ### F6 — If 6.2 lands before 6.1, the shipped `report.py` *silently drops* the new axis's coverage claim while the gate flags still flip exit codes — and every per-story gate stays green
 
-**The two units.** Agent A lands **Story 6.2** first (bmad-loop picked it up; nothing mechanical enforces the wedge order — epics.md's order is "recommended", and the sprint feed is regenerated YAML). Agent B has landed only the **frozen 1.x contract** (shipped `report.py`: `_REPORT_AXES = (AXIS_HYGIENE, AXIS_VULNERABILITY)`; coverage is assembled per that tuple — an `EngineResult.coverage` entry for `axis="license"` matches nothing and vanishes; the architecture itself states this: "without which a new axis's coverage claim is silently dropped").
+**The two units.** Agent A lands **Story 6.2** first (bmad-loop picked it up; nothing mechanical enforces the wedge order — tickets.toml's order is "recommended", and the sprint feed is regenerated YAML). Agent B has landed only the **frozen 1.x contract** (shipped `report.py`: `_REPORT_AXES = (AXIS_HYGIENE, AXIS_VULNERABILITY)`; coverage is assembled per that tuple — an `EngineResult.coverage` entry for `axis="license"` matches nothing and vanishes; the architecture itself states this: "without which a new axis's coverage claim is silently dropped").
 
 **How both comply.** A registers behind the open `Engine` seam with `axis="license"` — the architecture says this is the sanctioned mechanism, "no new interface". A's findings pass through `DefaultPolicy` fine (findings are axis-open), so A's unit fixtures pass. A does **not** widen the schema — which is exactly what the "no other story widens the schema" conformance rule demands. B's contract tests pass untouched.
 
 **How they diverge.** Integrated pre-6.1: license findings appear and (post-F2 fix) gate — but the license axis's `AxisCoverage` is silently discarded, `gating` has no schema slot, and the `license` section doesn't exist. The report claims full coverage over 2 axes while a third axis assessed components and influenced the exit code — a coverage lie invisible to every existing gate, in a tool whose acceptance spine is coverage honesty. Note this is not only an ordering accident: the same silent-drop fires for any future axis typo (`axis="licence"`).
 
-**Closing rule.** Two teeth: (1) make the drop loud — a standing invariant (land it in 6.1): *"`report.assemble_report` MUST raise / feed an `error` rung when any `EngineResult` carries a finding or coverage claim whose axis ∉ `_REPORT_AXES`"* — unknown axes become fail-loud, converting the ordering hazard into an unmissable red. (2) Encode `6.1 ≺ {6.2, 6.3, 6.4, 6.7, 6.8, 6.9}` as a **hard dependency in `sprint-status.yaml`/the loop policy**, not prose ("recommended") order.
+**Closing rule.** Two teeth: (1) make the drop loud — a standing invariant (land it in 6.1): *"`report.assemble_report` MUST raise / feed an `error` rung when any `EngineResult` carries a finding or coverage claim whose axis ∉ `_REPORT_AXES`"* — unknown axes become fail-loud, converting the ordering hazard into an unmissable red. (2) Encode `6.1 ≺ {6.2, 6.3, 6.4, 6.7, 6.8, 6.9}` as a **hard dependency in `tickets.toml`/the loop policy**, not prose ("recommended") order.
 
 ### F7 — The per-axis `gating` bool has two writers: the report field and the verdict behavior can disagree
 
@@ -86,7 +86,7 @@
 
 **How both comply.** The architecture assigns `gating` to the schema (6.1) and the flip to "a policy-table flip" (6.5) but never states the single source the report field is rendered FROM. A reading "the axis's gating flips true" (6.2 AC3 — phrased as a property *of the axis*) plumbs it via the producer; B reading "policy-table change only" puts truth in `config.py`. Both are quotes.
 
-**How they diverge.** Producer-carried `gating` and table-carried escalation update independently: a config-file (non-CLI) policy activation flips B's table but not A's producer-carried bool → the report prints `gating: false` while the run exits 1 on that axis (or the inverse). The machine contract lies about its own gate — downstream fleet tooling (the cf_atlas consumer) keys dashboards on that field.
+**How they diverge.** Producer-carried `gating` and table-carried escalation update independently: a config-file (non-CLI) policy activation flips B's table but not A's producer-carried bool → the report prints `gating: false` while the run exits 1 on that axis (or the inverse). The machine contract lies about its own gate — downstream fleet tooling (the conda_forge_atlas consumer) keys dashboards on that field.
 
 **Closing rule.** One sentence in § Multi-axis reconciliation: *"`gating` is computed only by the FR30 ConfigLoader (flag/config resolution) and injected into `report.py` at assembly; producers never see or emit it."* Plus a conformance fixture asserting report-`gating` ⇔ escalation behavior on the same run (config-file-activated, no CLI flag — the path most likely to desync).
 

@@ -20,7 +20,7 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "The kedro-vi
 - No capability text moves: the mirror is under no capability; the real export (ATLAS-CAP-62) is unchanged.
 - History keeps the mirror: it is deleted, not archived.
 - The lab's dependency table (`[feature.local-recipes.dependencies]`) is the operator's and is not edited, comments included.
-- No flag (`type: chore`, `spec-feature-flag-governance` Q1). No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No flag (`type: chore`, `spec-feature-flag-governance` Q1). No hand edit of the initiative ticket or a Story's status.
 
 ## Outcome
 
@@ -40,4 +40,3 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "The kedro-vi
 
 ## Notes
 
-- Converted from v6 `## Epic 57` (ledger key `epic-57`: done).

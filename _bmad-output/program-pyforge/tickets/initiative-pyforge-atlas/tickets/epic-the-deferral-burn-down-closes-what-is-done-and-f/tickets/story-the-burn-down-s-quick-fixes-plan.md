@@ -8,7 +8,7 @@ difficulty: 'medium'
 story: 56-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-steward/tests/meta/
   - .github/workflows/
   - pixi.toml
@@ -29,7 +29,7 @@ surface:
   - src/shared/packages/pyforge-atlas/tests/
   - src/shared/packages/pyforge-atlas/wasm/
   - src/shared/packages/pyforge-atlas/tests/integration/wasm/
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-56-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -59,7 +59,7 @@ Ledger key: `56-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or a Story's status; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -86,7 +86,7 @@ Ledger key: `56-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 - 2026-11-29: status done. The station's quick-fix list is closed.
 - 2026-11-29: an independent audit of the branch found fixes reverted, wrong or untested. Now: DW-13-5-1 is reopened (`trending_candidates/__main__.py` keeps the closed-pipe exit 1 that `contract.md` states; moving it needs a ruling and a contract change); DW-12-2-5 and DW-12-2-6 are reopened (the boundary lookahead in `tools/normalize_viz_build.py` leaked a home path; the file is main's again); DW-10-4-3 is fixed in `wasm/index.html` itself; DW-atlas-egm-2026-11-1 stays open (treating one empty subdir as a failed fetch fails a fresh-root run whose other subdirs are empty, `tests/integration/test_plain_run_fresh_root.py`, so the rule needs its own Story); DW-13-1-8, DW-13-1-4, DW-10-4-1, DW-atlas-25-1-3 and DW-atlas-25-1-5 had incomplete fixes, now completed; and DW-10-5-3, DW-10-5-4, DW-10-5-6, DW-10-5-8, DW-13-1-3 and DW-13-1-6 gained the failing-first tests AC2 asks for. Each row's resolution line names its test. The WASM smoke passes on the rebuilt artifact.
 
-## Criteria from v6 epics.md (Story 56.2)
+## Criteria (Story 56.2)
 
 As an operator clearing atlas's small deferred rows,
 I want each quick fix made and proved by a test,
@@ -95,7 +95,6 @@ So that the row can close without a new capability.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`, `src/shared/packages/pyforge-steward/tests/meta/`, `.github/workflows/`, `pixi.toml`, `docs/how-to/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/`, `src/shared/packages/pyforge-atlas/tests/unit/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/`, `src/shared/packages/pyforge-atlas/tests/unit/datasets/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/upstream_discovery/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/vulnerability/`, `src/shared/packages/pyforge-atlas/tests/unit/mcp/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/trending_candidates/`, `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/`, `src/shared/packages/pyforge-atlas/tests/unit/observability/`, `src/shared/packages/pyforge-atlas/tests/unit/query_plane/`, `src/shared/packages/pyforge-atlas/tools/`, `src/shared/packages/pyforge-atlas/tests/`, `src/shared/packages/pyforge-atlas/wasm/`, `src/shared/packages/pyforge-atlas/tests/integration/wasm/`
-**Spec:** `planning-artifacts/specs/spec-56-2-the-burn-down-s-quick-fixes.md`
 **Given** the triage lists 25 atlas quick fixes, sorted with the worst first, each still to be re-read against the tree
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `atlas`'s package suite, live-tree suite and `lint-types` exit 0

@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/foundry/capability-ledger.yaml
@@ -38,8 +37,8 @@ carry them. Line numbers are at `fd06415e4d`.
 **Approach:**
 - **The decision is the contract.** `spec-pyforge-marshal`'s memlog carries the four capabilities' text (the 2026-10-25
   decision entry "the four capabilities Story 106.2 restores"), derived from the source Spec at `1e845b55fc^`. It is
-  rendered into `SPEC.md` after MARSHL-CAP-292 by an anchor-asserting script (the operator's ruling named that route), and both
-  `bmad-spec` self-validate passes are logged on the memlog.
+  rendered into the initiative ticket after MARSHL-CAP-292 by an anchor-asserting script (the operator's ruling named that route), and both
+  `bmad-agent-po` self-validate passes are logged on the memlog.
 - **The rewrite.** FR-144 ← MARSHL-CAP-293, FR-145 ← MARSHL-CAP-294, FR-146 ← MARSHL-CAP-295, FR-147 ← MARSHL-CAP-296; only the arrow text changes.
 - **The ledgers.** The capability ledger classifies the four (`rebuild`, as every other `spec-pyforge-marshal` CAP), and
   `DW-marshal-105-1` is closed with its resolution.
@@ -57,7 +56,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-293..MARSHL-CAP-296** (restored by this story): the capabilities FR-144..FR-147 derive from.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs) and **CHNSTN-CAP-8** (the marshal pilot): the fold that
   dropped them.
-- No `SPEC.md` text changes except the capabilities this story restores, rendered from the memlog decision.
+- No initiative ticket text changes except the capabilities this story restores, rendered from the memlog decision.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (FR-144..FR-147's capabilities were dropped by the fold) entry; the operator's ruling of 2026-10-25 "Restore 4 marshal CAPs (Recommended)" on DW-marshal-105-1.
 
 ## Acceptance Criteria
@@ -74,7 +73,7 @@ Type / Effort / Deps: chore / S / —.
 
 **Always:**
 - Change only the arrow text of the lines in the table, and re-stamp what chain currency requires in the same commit.
-- Render `SPEC.md` only from the memlog decision, by an anchor-asserting script; log both self-validate passes.
+- Render the initiative ticket only from the memlog decision, by an anchor-asserting script; log both self-validate passes.
 
 **Never:**
 - Never change an FR's number, title or body, a detector.
@@ -125,7 +124,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
 
 - 2026-10-25: minted from the Dream entry of 2026-10-25 (FR-144..FR-147's capabilities were dropped by the fold) at the operator's ruling of 2026-10-25 "Restore 4 marshal CAPs (Recommended)" on DW-marshal-105-1. `type: chore`, no flag.
 - 2026-10-25: implemented in the chain PR; moved to `in-review`.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -135,7 +134,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
   source Spec's scope items faithfully (MARSHL-CAP-295's log sits in `pyforge-doctor/docs/`, where Story 17.1 put it; MARSHL-CAP-296's
   table-sync and realization-log clauses come from Story 17.2 and the code, not invented). No change needed.
 
-## Criteria from v6 epics.md (Story 106.2)
+## Criteria (Story 106.2)
 
 As the operator reading the marshal PRD's detector self-verification section,
 I want FR-144..FR-147 to cite capabilities the Spec carries,
@@ -143,14 +142,13 @@ So that the four requirements Stories 17.1 and 17.2 delivered trace to a contrac
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-293, MARSHL-CAP-294, MARSHL-CAP-295, MARSHL-CAP-296 (restored, shipped; ← spec-dream-to-code-model-self-verification Capabilities 1..4) / FR-144..FR-147; spec-one-chain-per-station CHNSTN-CAP-5 and CHNSTN-CAP-8 • Dream 2026-10-25 (FR-144..FR-147's capabilities were dropped by the fold) • operator ruling 2026-10-25 on DW-marshal-105-1
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/specs/spec-pyforge-marshal/SPEC.md` (MARSHL-CAP-293..MARSHL-CAP-296, script-rendered from the memlog decision); `planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md` (four FR heading arrows and § 46); the spine and epics `updated:` re-stamps; `docs/foundry/capability-ledger.yaml` (four rows); the deferred-work ledger (`DW-marshal-105-1` closed)
-**Spec:** `planning-artifacts/specs/spec-106-2-fr-144-to-fr-147-trace-to-the-capabilities-the-fold-dropped.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (MARSHL-CAP-293..MARSHL-CAP-296, script-rendered from the memlog decision); `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (four FR heading arrows and § 46); the spine and epics `updated:` re-stamps; `docs/foundry/capability-ledger.yaml` (four rows); the deferred-work ledger (`DW-marshal-105-1` closed)
 **Given** `fd06415e4d`, where FR-144..FR-147 cite the fold's counted MARSHL-CAP-102..MARSHL-CAP-105 (fleet chain-completeness capabilities) and no capability carries detector self-verification
 **When** the story lands
 **Then** `spec-pyforge-marshal` declares MARSHL-CAP-293..MARSHL-CAP-296 with the memlog decision's text, FR-144..FR-147 cite them one to one, each is classified in the capability ledger, and `DW-marshal-105-1` reads closed
 **And** `fr-without-cap`, `capability-ledger-check` and the planning detectors stay green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-166` (FR-144), `MARSHL-REQ-167` (FR-145), `MARSHL-REQ-168` (FR-146) and `MARSHL-REQ-169` (FR-147). Restored: `MARSHL-REQ-166` from `archive-v6/epics.md` line 10390 (Story 106.2's `**FR/AD:**` line: `FR-144..FR-147`); `MARSHL-REQ-167` from `archive-v6/epics.md` line 10390 (Story 106.2's `**FR/AD:**` line: `FR-144..FR-147`); `MARSHL-REQ-168` from `archive-v6/epics.md` line 10390 (Story 106.2's `**FR/AD:**` line: `FR-144..FR-147`); `MARSHL-REQ-169` from `archive-v6/epics.md` line 10390 (Story 106.2's `**FR/AD:**` line: `FR-144..FR-147`).
+The entry covers `MARSHL-REQ-166` (FR-144), `MARSHL-REQ-167` (FR-145), `MARSHL-REQ-168` (FR-146) and `MARSHL-REQ-169` (FR-147).

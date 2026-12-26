@@ -18,8 +18,7 @@ and ``measure_promissory_language_precision``.
 Story 21.15 (CAP-4): reconcile a frontmatter ``status:`` comment naming an epic or
 story key against that key's live status. Warn-only, read-only, fail-open.
 
-Doctor Story 83.5 (CAP-73 and CAP-75, amended 2026-12-06): v7 retires the sprint ledger, the
-story spec files and each Spec's own file. A story's status is its plan's frontmatter and an
+Doctor Story 83.5 (CAP-73 and CAP-75): a story's status is its plan's frontmatter and an
 epic's is its epic ticket's (else read from its entries); the documents scanned are the Dreams,
 each of the nine initiative tickets with the ``.memlog.md`` beside it (the guild's among them),
 and every plan and story file, all reached through the store adapter (``sources/store.py``).
@@ -74,10 +73,9 @@ __all__ = (
 #: value, not a parallel source of truth. Live calls derive the Spec-side
 #: member ("shipped") from `guild-roster.json`'s `spec_statuses_terminal` /
 #: `spec_statuses_ended_acts` (`terminal - ended_acts` yields exactly
-#: `{"shipped"}`) and union it with the literal `"realized"` (Dream
-#: vocabulary) / `"done"` (Story vocabulary, dead for this module's own
-#: inputs -- it only ever scans Dream `*.md` and `SPEC.md` files, never Story
-#: files -- kept for parity with this fallback).
+#: `{"shipped"}`) and union it with the literals `"realized"` (Dream
+#: vocabulary) and `"done"` (an initiative ticket's, whose status is the
+#: ticket tree's).
 TERMINAL_STATUSES = frozenset({"realized", "shipped", "done"})
 
 _GUILD_ROSTER_REL = "docs/governance/guild-roster.json"
@@ -396,17 +394,16 @@ def measure_promissory_language_precision(target: Path) -> PromissoryLanguageMea
     )
 
 
-# Measured at Story 21.14 ship time against the full live tier: herald Dream+Spec
-# both fire, zero false positives elsewhere (document-level precision 1.0).
-# Re-measured 2026-09-14: the Spec side was cleaned up and no longer fires,
-# leaving only the Dream -- still zero false positives, still precision 1.0.
+# Measured against the full live tier (Story 21.14); the live pin,
+# ``test_live_sources_status_body_promissory.py``, holds the measurement: no live
+# hit, zero false positives, accepted.
 PROMISSORY_LANGUAGE_ACCEPTED = True
 
 
 def iter_terminal_tier_documents(
     target: Path, terminal_statuses: frozenset[str] | None = None
 ) -> tuple[tuple[Path, str], ...]:
-    """Dream ``*.md`` and ``SPEC.md`` paths whose frontmatter ``status`` is terminal.
+    """Dream and initiative ticket paths whose frontmatter ``status`` is terminal.
 
     ``terminal_statuses`` is the live-derived (or fallback) terminal set --
     pass it down from a caller that has already resolved it once per call
@@ -681,8 +678,8 @@ def open_questions_frontmatter_count(
 
 
 def iter_spec_documents(target: Path) -> tuple[Path, ...]:
-    """Each of the nine initiative tickets, where the fold carries a station's Spec and the guild's the four
-    governance Specs, each with the ``.memlog.md`` beside it (doctor Story 83.5; every ``SPEC.md`` before it)."""
+    """Each of the nine initiative tickets, a station's Spec and the guild's four governance Specs, each with the
+    ``.memlog.md`` beside it (doctor Story 83.5)."""
     return _initiative_tickets(target)
 
 
@@ -702,29 +699,8 @@ class StatusCommentScanStats:
     unresolvable: int = 0
 
 
-def _parse_ledger_statuses(text: str) -> dict[str, str]:
-    """``key: value`` pairs under ``development_status:`` (Story 21.15 / CAP-4)."""
-    out: dict[str, str] = {}
-    in_block = False
-    for raw in text.splitlines():
-        if raw.startswith("development_status:"):
-            in_block = True
-            continue
-        if not in_block:
-            continue
-        if raw and not raw.startswith((" ", "\t")):
-            break
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        key, sep, value = line.partition(":")
-        if sep:
-            out[key.strip()] = value.strip()
-    return out
-
-
 def _store_statuses(target: Path) -> dict[str, dict[str, str]]:
-    """Each initiative's statuses by project slug (doctor Story 83.5): each entry's status under its ``v6_key`` and
+    """Each initiative's statuses by project slug (doctor Story 83.5): each entry's status under its ``ledger_key`` and
     its ``<epic>-<id>`` key, and each epic's under ``epic-<id>``. An initiative whose tickets cannot be read has none."""
     out: dict[str, dict[str, str]] = {}
     try:
@@ -736,7 +712,7 @@ def _store_statuses(target: Path) -> dict[str, dict[str, str]]:
         try:
             listed = store.entries(target, name, joins=False)
             for entry in listed:
-                for key in (entry.v6_key, f"{entry.epic.id}-{entry.id}"):
+                for key in (entry.ledger_key, f"{entry.epic.id}-{entry.id}"):
                     if key:
                         statuses.setdefault(key, entry.status)
             for epic_id, status in store.epic_statuses(target, name, listed=listed).items():
@@ -751,7 +727,7 @@ def load_ledger_status_index(
     target: Path, by_project: dict[str, dict[str, str]] | None = None
 ) -> dict[str, tuple[str, str]]:
     """Map story and epic keys to ``(project_slug, live_status)`` across every initiative (doctor Story 83.5: a
-    story's plan, an epic's ticket; every tracked sprint ledger before it).
+    story's plan, an epic's ticket).
 
     A key (``epic-14``, a story key) is not fleet-unique — every
     station numbers its own epics/stories from scratch, so two stations can
@@ -881,8 +857,7 @@ def parse_status_comment_references(comment: str) -> tuple[StatusCommentRef, ...
 
 
 def iter_frontmatter_documents(target: Path) -> tuple[Path, ...]:
-    """Dreams, the nine initiative tickets, and every plan and story file of the store (doctor Story 83.5; Dreams,
-    ``SPEC.md`` files and story specs before it)."""
+    """Dreams, the nine initiative tickets, and every plan and story file of the store (doctor Story 83.5)."""
     docs: list[Path] = []
 
     dreams_dir = target / "docs" / "dreams"
@@ -1118,55 +1093,6 @@ def _rel_path(path: Path, target: Path) -> str:
         return path.as_posix()
 
 
-# Doctor Story 21.18 (DOCTOR-CAP-109, DOCTOR-REQ-41; operator ruling 2026-12-19): a paragraph under a dated
-# "(folded from X)" heading is history, not a progress claim, when X's archive copy carries it verbatim. The
-# boundary is the one ``fold-complete`` checks (``one_chain._gather_fold_complete``): the same long paragraphs of
-# ``archive/docs/dreams/X.md``. Own text, a dated entry after a fold and a whole Dream are never skipped.
-_FOLD_HEADING_RE = re.compile(r"^## \d{4}-\d{2}-\d{2} — .*\(folded from ([^)\s]+)\)\s*$")
-_DATED_HEADING_RE = re.compile(r"^## \d{4}-\d{2}-\d{2} — ")
-
-
-def _collapse_ws(text: str) -> str:
-    return " ".join(text.split())
-
-
-def _archive_paragraphs(target: Path, slug: str) -> frozenset[str]:
-    """The long paragraphs of ``archive/docs/dreams/<slug>.md``; empty when unreadable (fail-open)."""
-    from pyforge.doctor.sources.one_chain import _ARCHIVE_DREAMS_REL, long_paragraphs
-
-    try:
-        text = (target / _ARCHIVE_DREAMS_REL / f"{slug}.md").read_text(encoding="utf-8")
-    except OSError, UnicodeDecodeError:
-        return frozenset()
-    return frozenset(long_paragraphs(text))
-
-
-def folded_history_lines(body: str, target: Path) -> frozenset[int]:
-    """1-based body line numbers inside a dated fold whose paragraph the fold's archive copy carries verbatim."""
-    exempt: set[int] = set()
-    slug: str | None = None
-    archive: frozenset[str] = frozenset()
-    block: list[tuple[int, str]] = []
-
-    def _flush() -> None:
-        if slug is not None and block and _collapse_ws(" ".join(line for _, line in block)) in archive:
-            exempt.update(line_no for line_no, _ in block)
-        block.clear()
-
-    for line_no, line in enumerate(body.splitlines(), start=1):
-        if not line.strip() or _HEADING_LINE_RE.match(line):
-            _flush()
-            fold = _FOLD_HEADING_RE.match(line)
-            if fold:
-                slug, archive = fold.group(1), _archive_paragraphs(target, fold.group(1))
-            elif _DATED_HEADING_RE.match(line):
-                slug, archive = None, frozenset()
-            continue
-        block.append((line_no, line))
-    _flush()
-    return frozenset(exempt)
-
-
 def _progress_phrase_message(*, rel: str, line_no: int, status: str, matched: str) -> str:
     return f"{rel}:{line_no} reads {matched!r} under status: {status!r}"
 
@@ -1217,8 +1143,7 @@ def gather_progress_phrase(target: Path) -> tuple[Finding, ...]:
 
         scanned_terminal += 1
         body = _body_after_frontmatter(text)
-        folded = folded_history_lines(body, target)
-        matches = tuple(m for m in scan_body_for_incomplete_progress(body) if m.line_no not in folded)
+        matches = scan_body_for_incomplete_progress(body)
         if not matches:
             silent += 1
             continue
@@ -1491,8 +1416,7 @@ def gather_promissory_language(target: Path) -> tuple[Finding, ...]:
 
         scanned_terminal += 1
         body = _body_after_frontmatter(text)
-        folded = folded_history_lines(body, target)
-        matches = tuple(m for m in scan_body_for_promissory_language(body) if m.line_no not in folded)
+        matches = scan_body_for_promissory_language(body)
         if not matches:
             silent += 1
             continue

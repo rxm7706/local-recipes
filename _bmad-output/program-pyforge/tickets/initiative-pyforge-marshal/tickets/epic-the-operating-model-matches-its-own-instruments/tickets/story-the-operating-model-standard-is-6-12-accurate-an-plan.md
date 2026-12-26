@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -15,7 +14,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** The operating-model standard is 6.12-accurate and derives what it can (contract recovered from epics.md Intent + ACs).
+**Problem:** The operating-model standard is 6.12-accurate and derives what it can (contract recovered from tickets.toml Intent + ACs).
 
 **Approach:** `_bmad-output/EXEMPLAR-STANDARD.md`
 
@@ -29,15 +28,14 @@ Type / Effort / Deps: docs / M / —.
 
 ## Acceptance Criteria
 
-- Given the standard named four skills removed or renamed in 6.11–6.12 (`bmad-document-project`, `bmad-create-story`, `bmad-check-implementation-readiness`, `bmad-dev-auto`) plus three research skills 6.12 consolidated into `bmad-deep-recon`, and carried dated conformance snapshots its own text warned go stale When the 16-stage skill-mapping table and the conformance-status sections are removed rather than refreshed, and the file is declared a companion of this Spec Then no skill, script or path named in it fails to resolve, INV-0..INV-5 / the conformance table / the kernel-companion rule / the provenance rules survive intact, and the self-invalidating "pyforge-atlas is right and this document is stale" clause is replaced by a reconciliation order And the conformance table gains rows 12–14 (suite standard, hyphenated-ISO naming, tested Python floor) so each new normative claim has its enumeration in the same place as the old ones
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +47,7 @@ Type / Effort / Deps: docs / M / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 32.1 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 32.1 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,13 +62,9 @@ Contract recovered from `epics.md` Story 32.1 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
-**Type:** docs • **Effort:** M • **Deps:** — • **FR/AD:** spec-fleet-consistency-standard CAP-1
-**Surface:** `_bmad-output/EXEMPLAR-STANDARD.md`
-**Given** the standard named four skills removed or renamed in 6.11–6.12 (`bmad-document-project`, `bmad-create-story`, `bmad-check-implementation-readiness`, `bmad-dev-auto`) plus three research skills 6.12 consolidated into `bmad-deep-recon`, and carried dated conformance snapshots its own text warned go stale **When** the 16-stage skill-mapping table and the conformance-status sections are removed rather than refreshed, and the file is declared a companion of this Spec **Then** no skill, script or path named in it fails to resolve, INV-0..INV-5 / the conformance table / the kernel-companion rule / the provenance rules survive intact, and the self-invalidating "pyforge-atlas is right and this document is stale" clause is replaced by a reconciliation order
-**And** the conformance table gains rows 12–14 (suite standard, hyphenated-ISO naming, tested Python floor) so each new normative claim has its enumeration in the same place as the old ones
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-107`. Restored: `MARSHL-CAP-107` from `archive-v6/epics.md` line 5151 (Story 32.1's `**FR/AD:**` line: `spec-fleet-consistency-standard CAP-1`).
+The entry covers `MARSHL-CAP-107`.

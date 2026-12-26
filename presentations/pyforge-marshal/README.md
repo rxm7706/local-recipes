@@ -63,4 +63,4 @@ Published Claude Artifacts are where people view, comment and edit; their edits 
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Marshal Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 7 tables · facts 203/203 | as of 2026-11-28; page 16,946 px at 1240 px; Infographic Deck derived from it |
+| `PyForge Marshal Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 7 tables · facts 203/203 | as of the tree `facts.yaml` records; page 17,100 px at 1240 px; Infographic Deck derived from it |

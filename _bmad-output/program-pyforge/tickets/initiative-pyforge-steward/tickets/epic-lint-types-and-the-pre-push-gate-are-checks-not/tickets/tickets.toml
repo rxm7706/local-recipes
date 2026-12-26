@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 66.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-153"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "66-1-lint-and-types-gate-the-ten-packages-locally-and-on-the-runners-alike"
+ledger_key = "66-1-lint-and-types-gate-the-ten-packages-locally-and-on-the-runners-alike"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-154"]
 after = ["66.1"]
 hitl = false
 risk = "low"
-v6_key = "66-2-the-pre-commit-set-attribution-lines-and-un-preflighted-pushes-are-refused-by-hooks"
+ledger_key = "66-2-the-pre-commit-set-attribution-lines-and-un-preflighted-pushes-are-refused-by-hooks"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-154"]
 after = ["66.2", "68.2"]
 hitl = false
 risk = "low"
-v6_key = "66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail"
+ledger_key = "66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail"

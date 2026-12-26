@@ -7,7 +7,7 @@ paradigm: 'event-sourced capture with a derived, rebuildable read-model (CQRS-li
 scope: 'Scribe capture/promotion (Wave 1, FR-1..FR-8) + graph compile/recall (Wave 2, FR-9..FR-13) + package/CLI surface (FR-14/FR-15)'
 status: final
 created: '2026-07-25'
-updated: "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs joins; prd->arch cascade for the PRD's section of this title; no AD moves). Prior "2026-12-25"   # AMENDED 2026-12-25 (second review of the knowledge-pack plan; prd->arch cascade for the PRD's fourth section of this date; AD-10 amended). Prior "2026-12-25"   # AMENDED 2026-12-25 (SCRIBE-CAP-49 and SCRIBE-CAP-50; prd->arch cascade for the PRD's third section of this date; AD-10 amended). Prior "2026-12-25"   # AMENDED 2026-12-25 (SCRIBE-REQ-33 and SCRIBE-REQ-34; prd->arch cascade for the PRD's second section of this date; AD-10 added the same day). Prior "2026-12-25"   # AMENDED 2026-12-25 (SCRIBE-CAP-46, SCRIBE-CAP-47, SCRIBE-CAP-48; prd->arch cascade for the PRD's section of this date; AD-10 added). Prior "2026-12-24"   # RE-STAMPED 2026-12-24 (the memory path of SCRIBE-CAP-43 in the undated sections; no AD added or removed, the path in AD-2, AD-3 and AD-9 follows the tree; see § Currency reconciliation — 2026-12-24 (the memory path)). Prior "2026-12-23"   # RE-STAMPED 2026-12-23 (SCRIBE-CAP-45; prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-23). Prior "2026-12-22"   # RE-STAMPED 2026-12-22 (SCRIBE-CAP-44; prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-22). Prior "2026-12-19"   # RE-STAMPED 2026-12-19 (scribe Story 45.1 review revision: chain-currency cascade (prd -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-19). Prior "2026-12-18"   # RE-STAMPED 2026-12-18 (scribe's requirement lines in EARS form, scribe Story 45.1: chain-currency cascade (prd -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-18). Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: prd->arch cascade for the PRD's section of that date, which restates FR-16, FR-53, FR-58 and FR-59 to what Epic 44's built Stories carry; no AD added, amended or removed; see § Currency reconciliation — 2026-12-17). Prior 2026-12-10: RE-STAMPED 2026-12-10 (operator rulings (bj) and (bk) of that date): prd->arch cascade for the two answers the PRD records; no AD added, amended or removed; see § Currency reconciliation — 2026-12-10. Earlier   # RE-STAMPED 2026-12-07, later (scribe's part of the operator's answers (s) to (bf) of that day): prd->arch cascade after FR-16, FR-53, FR-57, FR-58 and FR-59 were amended in place; no AD added, amended or removed; see § Currency reconciliation — 2026-12-07 (the operator's answers (s) to (bf)). Prior "2026-12-07"   # RE-STAMPED 2026-12-07 (the hand-edit rule is ruled, operator ruling 2026-12-06 (n)): prd->arch cascade after FR-16 and FR-53 were amended with CAP-27 and CAP-35; no AD added, amended or removed; see § Currency reconciliation — 2026-12-07. Prior "2026-12-06"   # RE-STAMPED 2026-12-06 (scribe's part of the move to BMAD v7, the operator's rulings (a) to (k) of that day; Epic 44): prd->arch cascade after FR-57, FR-58 and FR-59 were registered and FR-16 amended; no AD added, amended or removed; see § Currency reconciliation — 2026-12-06. Prior "2026-11-30"   # RE-STAMPED 2026-11-30 (every harness reads the whole contract, its card and its skills, operator rulings D30 to D33 of 2026-11-30; Epic 43): prd->arch cascade after FR-16 (<- CAP-27) was amended and CAP-29 amended, then again after the Fable review (D39, D42) and its re-review (D46, D47; the AD-2 citation corrected to its rule's words); no AD added, amended or removed; see § Currency reconciliation — 2026-11-30. Prior "2026-11-29"   # RE-STAMPED 2026-11-29 (the rulings and the lessons reach every harness, operator rulings of 2026-11-29; Epic 42): prd->arch cascade after FR-16 (<- CAP-27) was amended; no AD added, amended or removed; see § Currency reconciliation — 2026-11-29. Prior "2026-11-28"   # RE-STAMPED 2026-11-28 (two-tier team memory, operator rulings 2026-11-28; Epic 37): prd->arch cascade after FR-55 (<- CAP-36) and CAP-1's amendment; the structural seed gains .claude/memory/hubs/; no AD added or amended. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): prd->arch cascade after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time, in its existing schema); no AD names the stamp or the stores' schema, so no AD moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (cutover readiness); AD-3's rule and AD-9's input contract state the nested metadata.type schema as the Spec's AD-3 and AD-9 do; the Stack row reads python >=3.14; the Naming convention names the five command groups; sources re-point the legacy spec to archive/; no AD added, removed or renumbered. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (CAP-27 and CAP-29..32 re-derived; fix stories 19.4, 22.2, 23.2, 25.2); checked against every AD, no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 29): prd->arch cascade; no decision changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 27.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 27.1) (the instruction surface; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 27.1). Prior "2026-10-15"   # RE-STAMPED 2026-10-15: prd->arch cascade after the 2026-10-15 PRD re-stamp (a stale surface glob re-pointed); no AD amended. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 26, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28: chain-currency cascade (prd -> spine) after the 2026-09-28 PRD re-stamp; no AD change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
+updated: "2026-12-25"
 currency_review: "Reviewed 2026-09-17 — one-chain scribe fold remint; no AD added or changed."
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15]
 sources:
@@ -15,7 +15,6 @@ sources:
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/market-agent-team-memory-research-2026-07-25/market-agent-team-memory-research-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/domain-team-knowledge-graph-domain-research-2026-07-25/domain-team-knowledge-graph-domain-research-2026-07-25.md'
-  - 'archive/docs/specs/claude-team-memory.md (legacy — adopted as Wave 1 scope)'
   - 'src/shared/packages/pyforge-warden/ (shipped sibling package — packaging precedent)'
 companions: []
 title: "Architecture Spine — pyforge-scribe"
@@ -36,7 +35,7 @@ is the **read path**: it queries the compiled projection only, never the raw
 capture log directly, keeping query logic decoupled from capture format.
 
 This is not a borrowed abstraction — it is the shape this repo's own
-`bmad-spec` `.memlog.md` discipline already proves out (append-only log,
+`bmad-agent-po` `.memlog.md` discipline already proves out (append-only log,
 derived artifacts re-rendered from it on demand), and it is the
 storage-engine-agnostic version of Graphiti's bi-temporal fact-supersession
 pattern the domain research flagged as the one piece of prior art worth
@@ -84,14 +83,14 @@ graph TD
 ### AD-2 — Promotion boundary: user-local memory is foreign input, mutated only via the pointer-stub write
 
 - **Binds:** FR-3, FR-5, FR-6, FR-7
-- **Prevents:** Scribe's write surface leaking into files or directories it doesn't own (the failure mode the legacy spec's FR-7 protected against); accidental double-promotion of an already-promoted entry
+- **Prevents:** Scribe's write surface leaking into files or directories it doesn't own (the failure mode FR-7 protects against); accidental double-promotion of an already-promoted entry
 - **Rule:** the only write Scribe performs outside `.agents/memory/` and its own package/graph-store paths is the pointer-stub rewrite (FR-5) of a confirmed-promoted user-local entry — and that happens only after explicit human confirmation (FR-3), gated by the idempotent `promoted: true` check (FR-6). No other file under `~/.claude/projects/<encoded-path>/memory/` is ever touched.
 
 ### AD-3 — Frontmatter/type-taxonomy parity is byte-compatible with user-local auto-memory `[ADOPTED — legacy FR-1/FR-8]`
 
 - **Binds:** FR-1, FR-8
 - **Prevents:** a translation layer that could silently drop or corrupt fields during promotion, or diverge from Claude Code's own auto-memory schema
-- **Rule:** `.agents/memory/<type>/*.md` frontmatter is `name`, `description` and a nested `metadata.type`, identical in shape to Claude Code's user-local auto-memory schema (`CaptureRecord.to_frontmatter` writes it); `metadata.type` ∈ `{feedback, project, reference}` exactly; no other key is required, and `supersedes` is optional, written only when set (AD-9). *(Wording amended 2026-11-11, Story 31.3, to follow the Spec's AD-3: the 2026-07-25 text placed `type` at the top level, which no record or writer uses. The decision is unchanged.)*
+- **Rule:** `.agents/memory/<type>/*.md` frontmatter is `name`, `description` and a nested `metadata.type`, identical in shape to Claude Code's user-local auto-memory schema (`CaptureRecord.to_frontmatter` writes it); `metadata.type` ∈ `{feedback, project, reference}` exactly; no other key is required, and `supersedes` is optional, written only when set (AD-9).
 
 ### AD-4 — Fact supersession, never deletion (storage-engine-agnostic)
 
@@ -137,7 +136,7 @@ graph TD
   - **Layout.** A pack is `.agents/skills/<pack>/`, and `<pack>` ends in `-knowledge`. `SKILL.md` is the card: at most 150 lines, with `name` equal to the folder's name and a `description`; `compatibility` only where a pack serves one harness. `references/` holds one file for each snapshot, under the file name it had in `.claude/docs/`, its body unchanged but for the lines that name a sibling snapshot's file. A card whose `metadata` reads `draft: true` marks a pack not yet filled. Each pack is named in the group `knowledge` under `[groups]` of `docs/governance/estate-skills.toml` and has its link in each link folder. `references/questions.md` holds the pack's questions. The five packs: `bmad-v7-knowledge`, `conda-forge-upstream-knowledge`, `kedro-knowledge` (three snapshots), `vizro-knowledge`, `egm-knowledge`.
   - **Record.** YAML frontmatter at the head of each snapshot: `captured` (a quoted date), `refresh` (`addendum` or `rewrite`) and `verified-against`, a mapping of pin name to quoted version. The conda-forge snapshot's record of 2026-12-23 holds `verified-against` already and gains the other two keys.
   - **Questions.** Each question in `references/questions.md` is a list item with an `Answer:` line, a `Source:` line that names a snapshot file and one of its headings, and an `Expect:` line of one or more quoted strings. Each `Expect:` string is in the text under the heading its `Source:` names, so a refresh that removes an answer fails the standard. A heading survives an edit that moves lines. A pack holds at least ten; a draft pack holds placeholders and is exempt from the count.
-  - **Registry.** `docs/governance/knowledge-packs.toml`, `schema = 1`. It holds where each version is read, and no version. `[[pack]]` has `name` and `owner`. `[[pack.snapshot]]` has `file` and `refresh`. `[[pack.snapshot.pin]]` has `name`, `source` (one of `lock`, `pixi-toml`, `skills-lock`, `module-set`, `plugin-commit`, `conda-build-config`), `key`, `rule` (`equal` or `floor`) and, for `lock`, `environments` and `platforms`: a lock pin speaks only for the pairs it names. `[[pack.upstream]]` has `repo` (`owner/name`), `pin` (the pin whose recorded version an upstream release is compared with), `tags` (a Python regular expression with one group, the version in a release tag) and, where upstream publishes one, `docs`. Where the pin is a commit, the comparison is with the commit the newest matching tag points to. `[[known-gap]]` has `pack`, `snapshot`, `pin` or `statement`, `recorded`, `tree`, `reason` and `since`. A gap that names a `statement` is listed and never judged against the tree.
+  - **Registry.** `docs/governance/pyforge-knowledge-packs.toml`, `schema = 1`. It holds where each version is read, and no version. `[[pack]]` has `name` and `owner`. `[[pack.snapshot]]` has `file` and `refresh`. `[[pack.snapshot.pin]]` has `name`, `source` (one of `lock`, `pixi-toml`, `skills-lock`, `module-set`, `plugin-commit`, `conda-build-config`), `key`, `rule` (`equal` or `floor`) and, for `lock`, `environments` and `platforms`: a lock pin speaks only for the pairs it names. `[[pack.upstream]]` has `repo` (`owner/name`), `pin` (the pin whose recorded version an upstream release is compared with), `tags` (a Python regular expression with one group, the version in a release tag) and, where upstream publishes one, `docs`. Where the pin is a commit, the comparison is with the commit the newest matching tag points to. `[[known-gap]]` has `pack`, `snapshot`, `pin` or `statement`, `recorded`, `tree`, `reason` and `since`. A gap that names a `statement` is listed and never judged against the tree.
   - **The join.** A record and its registry row join on the pin's name, both ways: a pin in one and not in the other is a finding, and so is a pack folder or a snapshot the registry lacks, and a registry row whose folder or snapshot the tree lacks. A draft pack is listed, and no pin of it is judged.
   - **Check.** `scripts/knowledge_currency_check.py`, the pixi task `knowledge-currency-check`, repo scope, exit 0 current, 1 findings, 2 cannot judge. Its tests are `tests/scripts/test_knowledge_currency_check.py`.
   - **Marks.** For a snapshot refreshed by rewrite, and for every addendum written from 2026-12-25: `[read]`, `[run]`, `[corrected]`, `[reading]`, `[unverified]`, `[docs differ]`, `[experimental]` and `[main]`. `[obs]` becomes `[run]` and `[inferred]` becomes `[reading]`. A mark is a bracket, outside code spans and fenced blocks, whose text begins with one of those marks or with an old one; what follows inside the bracket is a qualifier and stays, as in `[run with 4.2.11]` or `[run, docs differ]`. A bracket that begins with any other word, as `[str]`, is no mark. A statement with no mark was read in the source its section names. A snapshot refreshed by addendum keeps the marks and the legend of its body.
@@ -154,7 +153,7 @@ graph TD
 | Concern | Convention |
 |---|---|
 | Naming (entities, files, modules) | CLI commands: `scribe capture`, `scribe graph compile`, `scribe recall` (verb-first, matching the Dream's CLI Cadence exactly); five command groups since Epics 6 and 24 (`capture`, `recall`, `graph`, `index`, `catalog`; FR-14, recorded in the Spec's `contract.md`). Python modules: `pyforge/scribe/{cli,capture,promote,compile,recall,graph_store,models}.py`. Captured record files: same convention as `.agents/memory/<type>/<slug>.md` (Wave 1, AD-3); graph-store-internal naming is engine-specific and owned by the concrete adapter (Deferred). |
-| Data & formats | Captured records are Pydantic models internally (id, type, text, supersedes: id \| None, captured_at UTC, source), serialized to the `.agents/memory/` frontmatter+body shape at the promotion boundary (AD-2/AD-3) — matching this repo's `deckcraft` precedent of one Pydantic model family as the inter-module contract. Timestamps: UTC, ISO 8601, matching the legacy spec's pointer-stub `YYYY-MM-DD` convention for human-facing dates and full `datetime` for internal record ordering. |
+| Data & formats | Captured records are Pydantic models internally (id, type, text, supersedes: id \| None, captured_at UTC, source), serialized to the `.agents/memory/` frontmatter+body shape at the promotion boundary (AD-2/AD-3) — matching this repo's `deckcraft` precedent of one Pydantic model family as the inter-module contract. Timestamps: UTC, ISO 8601, matching the pointer-stub `YYYY-MM-DD` convention for human-facing dates and full `datetime` for internal record ordering. |
 | State & cross-cutting | No component mutates the graph store except `compile.py` (AD-1). No component writes outside its FR-7/AD-2 boundary. All network-touching code paths consult an offline gate before any call (AD-6). Structured logging over `print()`, matching the `deckcraft` precedent (`P-10`), for compile-step audit trails. |
 | CLI exit codes | `0` success, non-zero on capture/compile/recall failure; `scribe recall` returning "no grounded answer found" is exit `0` (a valid, non-error result) — only a hard failure (unreadable graph store, malformed input) is non-zero. |
 
@@ -248,7 +247,7 @@ brief, research reports, and the shipped `pyforge-warden` precedent already
 settled.
 
 1. **Paradigm, packaging convention, and the `GraphStore` port are `[ADOPTED]`/derived**, not invented — the PRD's D-1 supersession decision settled that Scribe is a real package; `pyforge-warden`'s shipped `pyproject.toml`/`pixi.toml` shape is the only in-repo precedent and is followed exactly rather than re-derived.
-2. **Altitude = feature**: this spine keeps Wave 1 and Wave 2 (the PRD's two features-worth of scope) coherent; per-story detail belongs to `bmad-create-epics-and-stories`. `[ASSUMPTION]`
+2. **Altitude = feature**: this spine keeps Wave 1 and Wave 2 (the PRD's two features-worth of scope) coherent; per-story detail belongs to `bmad-agent-po`. `[ASSUMPTION]`
 3. **Stack verification** was performed against the live root `pixi.toml` and the shipped `pyforge-warden` package (2026-07-25) rather than fresh web lookups for already-in-env dependencies (`typer`, `gitpython`, `duckdb`) — consistent with the atlas spine's precedent that the in-repo conda-forge-resolved environment is ground truth over upstream declarations. `pydantic`'s exact version was **not** verified (commented out in the intake `pixi.toml` at two feature blocks) — flagged, not assumed.
 4. **Graph storage engine is deliberately left open** (AD-5, Deferred) — this is a direct, explicit carry-forward of the PRD's Open Question 1 and the domain research's KuzuDB-archival finding; the spine's job was to fix the *port*, not force a premature engine choice.
 5. **`scribe recall`'s LLM-optionality (AD-6, PRD Open Question 3)** is resolved here only to the extent of "must not be required" — the concrete decision (pure retrieval+citation vs. optional local-LLM synthesis) is Deferred to epics/implementation.
@@ -353,7 +352,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
+and let the hand sync roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
 check ran.*
 
@@ -447,9 +446,8 @@ Each change upstream was checked against every AD:
 - *The suite split (Story 33.1).* The `live_tree` and `postgres` markers split the tests; the `PostgresGraphStore`
   driver stays behind the port (AD-5), and its tests fail, never skip, without the server.
 
-No port, adapter, store or package boundary moves, and no scribe module imports `src/platform/`. **Content
-changed:** AD-3's rule and AD-9's rule (wording), the Naming row, the Stack row, `sources:` (the legacy spec
-re-pointed to `archive/docs/specs/claude-team-memory.md`) and this section. No AD added, removed or renumbered.
+No port, adapter, store or package boundary moves, and no scribe module imports `src/platform/`. No AD added,
+removed or renumbered.
 
 ## Currency reconciliation — 2026-11-28 (two-tier team memory)
 
@@ -507,19 +505,15 @@ boundary of scribe, so no decision moves.
 ## Currency reconciliation — 2026-12-06 (scribe's part of the move to BMAD v7)
 
 *Chain-currency cascade (PRD -> arch), Epic 44.* FR-57, FR-58 and FR-59 are registered and FR-16 is amended in place
-(the PRD's section of this date). No decision moves. The compile still rebuilds a derived read-model from named
-surfaces (AD-1): the planning surfaces change where they are read from, the v7 ticket tree in place of the v6 planning
-folders, and the read goes through the one store-path resolver and ticket-tree reader of `pyforge-core`, a package
-scribe already depends on, so no port, adapter or store is added and the `GraphStore` port does not move (AD-5). The
-resolver and the reader are local, so the compile and recall still make no network call (AD-6). Recall still returns
-a cited answer or "no grounded answer found" (AD-8), and a scope still filters by citation prefix. The estate catalog
-changes its sources and not its shape: it still derives and never decides. The team-memory test reads
-`.claude/memory/` and writes nothing. Re-pointing or archiving a record is a human-confirmed edit under git, outside
-Scribe's write path: capture stays the tool's only mutation path and stays append-only (AD-1), and the promotion
-boundary does not move (AD-2). The instruction files, the invariants card and the curated links touch no port,
-adapter, store or package boundary of scribe. Cross-station: the resolver is marshal's (Story 139.1), and the store
-conversion and the fold are steward's (Stories 164.3 and 164.4); neither is decided here.
-**Content changed:** this section and `updated:`. No AD added, removed or renumbered.
+(the PRD's section of this date). No decision moves. The resolver and the reader are local, so the compile and recall
+still make no network call (AD-6). Recall still returns a cited answer or "no grounded answer found" (AD-8), and a
+scope still filters by citation prefix. The estate catalog changes its sources and not its shape: it still derives and
+never decides. The team-memory test reads `.claude/memory/` and writes nothing. Re-pointing or archiving a record is a
+human-confirmed edit under git, outside Scribe's write path: capture stays the tool's only mutation path and stays
+append-only (AD-1), and the promotion boundary does not move (AD-2). The instruction files, the invariants card and
+the curated links touch no port, adapter, store or package boundary of scribe. Cross-station: the resolver is
+marshal's (Story 139.1), and the store conversion and the fold are steward's (Stories 164.3 and 164.4); neither is
+decided here. **Content changed:** this section and `updated:`. No AD added, removed or renumbered.
 
 ## Currency reconciliation — 2026-12-07 (the hand-edit rule is ruled)
 
@@ -646,8 +640,8 @@ path of their day. No decision changed in meaning.
 
 **Content changed:** AD-10 amended; this section; `updated:`. No AD is added or removed.
 
-## Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit joins)
+## Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit joins)
 
-*Chain-currency cascade (prd -> arch).* The PRD's section of this title records that a Spec unit `knowledge-packs` joins the initiative with one Constraints line and no capability. No AD of this spine moves: AD-10 stays the contract of the estate's own packs, and the product's Dream names it as where the product's contract starts. The product's own spine would hold its decisions, cited here as `knowledge-packs:AD-n`.
+*Chain-currency cascade (prd -> arch).* The PRD's section of this title records that a Spec unit `pyforge-knowledge-packs` joins the initiative with one Constraints line and no capability. No AD of this spine moves: AD-10 stays the contract of the estate's own packs, and the product's Dream names it as where the product's contract starts. The product's own spine would hold its decisions, cited here as `pyforge-knowledge-packs:AD-n`.
 
 **Content changed:** this section and `updated:`. No AD is added, amended or removed.

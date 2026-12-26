@@ -4,11 +4,9 @@
 # ///
 """Resolve BMad's central TOML layers to JSON, with the local-recipes per-project overlay.
 
-The estate's own copy (steward Story 164.2, STEWRD-CAP-192) of the multi-project logic the 6.x
-``_bmad/scripts/resolve_config.py`` carried. v7 setup writes its own ``resolve_config.py`` and ``config_utils.py``
-into ``_bmad/scripts/``, so this copy is self-contained: the strict TOML loading and the structural merge it took
-from the 6.x ``config_utils.py`` are copied in below. It is kept until marshal's Story 139.1 gives project
-addressing its v7 home.
+BMad's own ``_bmad/scripts/resolve_config.py`` reads the central layers alone; this script adds the station's two
+(steward Story 164.2, STEWRD-CAP-192). It is self-contained: the strict TOML loading and the structural merge are
+in it.
 
     python scripts/bmad_resolve_config.py --project-root . [--key core.output_folder] [--project <slug>]
 
@@ -24,8 +22,7 @@ Layers, highest priority last:
 Active project (only layers 5 and 6 read it):
   a. --project <slug>                              (per call; highest priority)
   b. BMAD_ACTIVE_PROJECT environment variable
-  c. {project-root}/_bmad/custom/.active-project   (one-line slug marker, gitignored)
-  d. none: layers 5 and 6 are skipped.
+  c. none: layers 5 and 6 are skipped.
 
 EXIT  0 resolved · 1 a layer cannot be used · 2 an invalid project slug
 """
@@ -40,7 +37,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-# ---- copied from the 6.x _bmad/scripts/config_utils.py (strict TOML layers, structural merge) ----
+# ---- strict TOML layers, structural merge ----
 
 
 class ConfigError(ValueError):
@@ -174,8 +171,7 @@ def resolve_active_project(project_root: Path, cli_project: str | None) -> str |
     Resolve the active project slug using the documented precedence:
       1. --project flag (cli_project)
       2. BMAD_ACTIVE_PROJECT env var
-      3. _bmad/custom/.active-project marker file
-      4. None
+      3. None
     Validates slug format (lowercase alphanumeric + hyphens/underscores).
     Returns the slug, or None if no active project is set.
     """
@@ -183,14 +179,6 @@ def resolve_active_project(project_root: Path, cli_project: str | None) -> str |
         ("--project flag", cli_project),
         ("BMAD_ACTIVE_PROJECT env", os.environ.get("BMAD_ACTIVE_PROJECT")),
     ]
-    marker_path = project_root / "_bmad" / "custom" / ".active-project"
-    if marker_path.exists():
-        try:
-            marker_value = marker_path.read_text(encoding="utf-8").strip()
-            candidates.append((f"{marker_path}", marker_value or None))
-        except OSError as error:
-            sys.stderr.write(f"warning: failed to read {marker_path}: {error}\n")
-
     for source, value in candidates:
         if not value:
             continue
@@ -227,8 +215,7 @@ def main() -> int:
     parser.add_argument(
         "--project",
         help=(
-            "Active project slug — overrides BMAD_ACTIVE_PROJECT env and the "
-            ".active-project marker for this call."
+            "Active project slug — overrides BMAD_ACTIVE_PROJECT env for this call."
         ),
     )
     parser.add_argument(

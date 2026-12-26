@@ -1575,7 +1575,7 @@ def real_derivation() -> dict[str, JobReads]:
 # it is declared, and a stale declaration fails too); every declared glob goes through the same
 # fire check as a derived read. A declaration only adds inputs.
 
-# The planning store is the program tree (Story 164.3's conversion); a project's README.md stays beside it
+# The planning store is the program tree; a project's README.md stays beside it
 # (Story 165.5).
 _PLAN = ("_bmad-output/program-pyforge/**", "_bmad-output/projects/*/README.md")
 _PYTHON_TREES = ("src/**", "scripts/**", ".agents/scripts/**")
@@ -1607,7 +1607,7 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "the identity gist export classifies every recipe directory under repo_root/recipes",
     ),
     "DOCTOR_WHOLE_CHECK": (
-        ("docs/dreams/**", "docs/governance/**", "archive/**", "pixi.toml", ".claude/skills/**", *_PLAN),
+        ("docs/dreams/**", "docs/governance/**", "pixi.toml", ".claude/skills/**", *_PLAN),
         "`doctor check <root>` runs every registered source over the live tree",
     ),
     "PYTHON_SOURCES": (_PYTHON_TREES, "env_hygiene discovers every python file under the root"),
@@ -1667,7 +1667,6 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
             "docs/intake/**",
             "docs/reference/**",
             "docs/tutorials/**",
-            "archive/**",
             "_bmad-output/program-pyforge/**",
             "AGENTS.md",
             "CLAUDE.md",
@@ -1678,7 +1677,7 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         ),
         "doctor Story 86.2 (DOCTOR-CAP-111): home_path_citations lists the root's tracked files with `git ls-files -s` "
         "and reads the markup, TOML, YAML and JSON ones under the real skill tree, team memory, the Cursor rules, every "
-        "folder of docs/ and its top-level pages, archive/ and the planning store, the root instruction files, and "
+        "folder of docs/ and its top-level pages, the planning store, the root instruction files, and "
         "skills-lock.json (which names the vendored skills it leaves out)",
     ),
     "POLICY_ENFORCERS": (
@@ -1696,11 +1695,11 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "name, and parses each test file a row of the map names",
     ),
     "DOCTOR_PLANNING_AND_DOCS": (
-        (*_PLAN, "docs/dreams/**", "docs/governance/**", "archive/**", "recipes/*/recipe.yaml"),
-        "the hygiene gatherer reads the sprint ledgers, dreams and recipes under the root",
+        (*_PLAN, "docs/dreams/**", "docs/governance/**", "recipes/*/recipe.yaml"),
+        "the hygiene gatherer reads the ticket trees, dreams and recipes under the root",
     ),
     "DOCTOR_CHAIN": (
-        (*_PLAN, "docs/dreams/**", "docs/governance/**", "archive/**", "recipes/*/recipe.yaml"),
+        (*_PLAN, "docs/dreams/**", "docs/governance/**", "recipes/*/recipe.yaml"),
         "the chain, one-chain and status-body gatherers read every dream, spec, ledger and recipe under the root",
     ),
     "PLANNING": (_PLAN, "the gatherer reads the planning artifacts of every project under the root"),
@@ -1735,9 +1734,8 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "markers), its contract.md and its ticket tree -- and git's tracked and ignored paths",
     ),
     "PLANNING_SPECS_TRACKED": (
-        ("archive/_bmad-output/projects/*/planning-artifacts/specs/**",),
-        "`git ls-files` at the root, then the tracked story specs' frontmatter; the conversion (Story 164.3) moved the "
-        "story specs under archive/",
+        ("_bmad-output/program-pyforge/tickets/*/tickets/**",),
+        "`git ls-files` at the root, then the frontmatter of every tracked plan of the ticket tree",
     ),
     "HARNESS_PROFILES": (
         ("_bmad-output/harness-profiles/*.toml",),
@@ -1845,8 +1843,8 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-core/tests/unit/test_league_measure_reads_the_tracked_catalog.py": (
             ("_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/measure-catalog.md",),
             "marshal Story 117.1 (spec-pyforge-core:CAP-14): validate_measure_cite reads steward's tracked measure "
-            "catalog from the root it is handed; the fold moved the catalog into the steward initiative's companions "
-            "folder (steward Story 165.11)",
+            "catalog from the root it is handed; the catalog is one of the steward initiative's companions "
+            "(steward Story 165.11)",
         ),
         "src/shared/packages/pyforge-core/tests/unit/test_ticket_tree_reads_the_tracked_store.py": (
             ("_bmad/method/scripts/**", "_bmad-output/program-pyforge/**"),
@@ -1902,11 +1900,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "the child runs detectors-ci's own doctor-source path from scripts/detectors.py",
         ),
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_checks_env_hygiene.py": _H["PYTHON_SOURCES"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_hygiene_definitions.py": (
-            ("_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",),
-            "doctor Story 58.1 as restated by steward Story 165.6: planning_store.initiative_dir names doctor's "
-            "initiative folder at the root, where the archived v6 sprint ledger is the fixture a predicate judges",
-        ),
         # Doctor Story 57.3 (DOCTOR-CAP-94, DOCTOR-CAP-95,
         # DOCTOR-CAP-100): frozen-path-changed, capability-ledger and
         # writer-lock gather this checkout.
@@ -1921,9 +1914,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_due_for_verification.py": _H[
             "DOCTOR_CHAIN"
         ],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_source_spec_resolution.py": _H[
-            "DOCTOR_CHAIN"
-        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_docs_shelf.py": _H["DOCS_DIATAXIS"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_factory.py": _H["DOCTOR_FACTORY"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_general_docs_consistency.py": _H["DOCS_ALL"],
@@ -1936,9 +1926,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "LIVE_PROOF_CATALOGUE"
         ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py": _H["DOCTOR_CHAIN"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py": _H[
-            "DOCTOR_CHAIN"
-        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py": _H["DOCTOR_CHAIN"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py": (
             (
@@ -1948,7 +1935,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
                 "AGENTS.md",
                 "CLAUDE.md",
                 "_bmad/**",
-                "archive/**",
                 "docs/**",
                 "pixi.toml",
                 "scripts/**",
@@ -1965,9 +1951,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "DOCTOR_CHAIN"
         ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_promissory.py": _H["DOCTOR_CHAIN"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_status_comment.py": _H[
-            "DOCTOR_CHAIN"
-        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py": _H[
             "TICKET_STORE_AND_SCRIPT"
         ],
@@ -2076,13 +2059,12 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
                 ".claude/**",
                 ".github/copilot-instructions.md",
                 "_bmad/**",
-                "archive/**",
                 "docs/**",
                 "scripts/**",
                 "src/**",
             ),
             "marshal Story 114.2 (spec-pyforge-marshal:CAP-229): every path, file name and `*_check` name a live "
-            "capability of marshal's SPEC.md carries must resolve in `git ls-files` at the root; these are the trees "
+            "capability of marshal's initiative carries must resolve in `git ls-files` at the root; these are the trees "
             "those names resolve in",
         ),
         "src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
@@ -2179,23 +2161,18 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "marshal Story 139.17: read_state reads the checkout's seed state from the root, and the seeded regions "
             "of .gitignore and README.md are compared with their templates",
         ),
-        "src/shared/packages/pyforge-marshal/tests/unit/test_spin_live_tree.py": (
+        "src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py": (
             (
                 "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
                 "_bmad-output/policy-defaults.toml",
             ),
-            "marshal Stories 3.11 and 116.4: spin renders marshal's tracked policy, in its initiative folder, and the "
+            "marshal Stories 3.11 and 116.4: factory loop renders marshal's tracked policy, in its initiative folder, and the "
             "wire layer reads the repo default at the root",
         ),
         "src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py": (
             ("_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json",),
             "marshal Story 139.8: initiative_dir names marshal's initiative folder, where the tracked upstream "
             "register is read",
-        ),
-        "src/shared/packages/pyforge-marshal/tests/unit/test_v6_switch_launcher_absent_live_tree.py": (
-            ("scripts/bmad-loop-worktree",),
-            "marshal Story 139.17: git ls-files at the root proves the retired launcher and its two test modules are "
-            "untracked (they match nothing tracked by design) and the surviving sibling is tracked",
         ),
     },
     "mason_live": {
@@ -2278,12 +2255,12 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 168.2: load_policy reads the policy file from the root it is handed, and the check reads the "
             "checkout's tracked .claude/settings.json as the project layer of Claude Code's settings",
         ),
-        # Story 122.3 (STEWRD-CAP-179): steward's SPEC.md, oracle-map.md and contract.md,
-        # CHAIN-STANDARD.md and every live Spec, globbed at the root; since the fold, all in the program tree.
+        # Story 122.3 (STEWRD-CAP-179): steward's ticket, oracle-map.md and contract.md, and CHAIN-STANDARD.md, all in the
+        # program tree.
         "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py": (
             ("_bmad-output/program-pyforge/**",),
-            "Story 165.5: the steward Spec's archived SPEC.md, its companions, the guild's CHAIN-STANDARD.md and "
-            "every archived Spec, reached through the planning store at the root",
+            "Story 165.5: steward's initiative ticket and its companions and the guild's CHAIN-STANDARD.md, reached "
+            "through the planning store at the root",
         ),
         # Story 158.1 (STEWRD-CAP-165; Story 156.6's checks folded in): every MCP config is read from the
         # root's index, with the packaged harness profiles that gate it and Story 158.5's recorded Devin answer.
@@ -3075,7 +3052,6 @@ def _declared_globs(job: str) -> list[str]:
     [
         ("doctor_live", "docs/dreams/a-dream.md"),
         ("doctor_live", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml"),
-        ("doctor_live", "archive/_bmad-output/x.md"),
         ("marshal_live", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml"),
         ("marshal_live", f"{PACKAGES}/pyforge-atlas/tests/unit/test_x.py"),
     ],
@@ -3188,7 +3164,7 @@ def test_a_filter_naming_only_the_harness_folder_fails_the_meta_test(workflow_te
 
 @pytest.mark.usefixtures("workflow_changes_bash")
 def test_a_filter_naming_only_the_real_tree_fails_the_meta_test(workflow_text: str) -> None:
-    """Story 164.9: an array that drops the harness folder no longer fires when the link a test reads through changes."""
+    """Story 164.9: an array that drops the harness folder does not fire when the link a test reads through changes."""
     mutant = without_array_entry(workflow_text, "mason_live", ".claude/skills")
     failures = fire_failures(mutant, _targets("mason_live", _CFE_SKILL_READ))
     assert len(failures) == 1
@@ -3200,7 +3176,7 @@ def test_a_filter_naming_only_the_real_tree_fails_the_meta_test(workflow_text: s
 # arrays and the conda-forge-expert net must fire on it.
 _CFE_NET_REL = ".github/workflows/cfe-regression-net.yml"
 _ESTATE_SKILL = "conda-forge-expert"  # an estate skill (estate-skills.toml): mason's, on the CFE surface
-_LOCKED_SKILL = "bmad-build"  # a locked BMAD skill (skills-lock.json), of steward's module set
+_LOCKED_SKILL = "bmad-review"  # a locked BMAD skill (skills-lock.json), of steward's module set
 _SKILL_EDIT_JOBS = ("mason_live", "steward_live")  # the owning stations' live halves
 
 
@@ -3343,7 +3319,7 @@ def test_no_trigger_the_workflow_had_before_is_lost(workflow_text: str) -> None:
         if outputs[path].get(job) != "true"
     ]
     lost += [
-        f"{path}: no longer matches on.pull_request.paths"
+        f"{path}: does not match on.pull_request.paths"
         for path in PRESERVED
         if not preflight_ci.filter_matches(patterns, path)
     ]

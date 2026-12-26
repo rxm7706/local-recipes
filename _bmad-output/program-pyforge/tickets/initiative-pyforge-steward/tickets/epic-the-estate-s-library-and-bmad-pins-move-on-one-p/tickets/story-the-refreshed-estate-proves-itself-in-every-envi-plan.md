@@ -16,15 +16,12 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-one-command-moves-the-library-pins-on-the-policy-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-a-moved-pin-is-realized-not-just-locked-plan.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py
   - scripts/sbom_laptop_gate.py
-  - scripts/ensure-local-recipes-env.sh
   - docs/governance/ci-surfaces.yaml
   - pixi.toml
 declared_low_risk: false
@@ -168,7 +165,7 @@ Operator smoke (not run in CI): `pixi run --frozen -e pyforge-steward pyforge st
   probes.
 - 2026-10-13: Story 100.4 implemented (estate verify + status platform lines).
 
-## Criteria from v6 epics.md (Story 100.4)
+## Criteria (Story 100.4)
 
 As the operator who learned from CI what the batch broke,
 I want `estate verify` to install the environments, run every lane CI would run and every realization probe, in a tree that has never been installed into,

@@ -14,12 +14,10 @@ surface:
   - '.claude/memory/feedback/'
   - '.claude/memory/project/'
   - '.claude/memory/hubs/'
-  - 'archive/.claude/memory/feedback/merge-only-after-the-operator-says-merge-it.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-burn-down-rules-and-the-operator-s-rulings-r-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
   - AGENTS.md
 warnings: []
@@ -51,14 +49,10 @@ Ledger key: `42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memo
 **Never:**
 - Never cite a home-directory file from a team record.
 - Never delete a record; prune by moving it to the archive.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
-**Given** the rules that map to PR #2460's failures live only in the operator's personal Claude memory, and the team record `merge-only-after-the-operator-says-merge-it` contradicts the standing ruling D2
-**When** `scribe capture --promote` promotes `your_own_prior_claim_is_not_evidence`, `verify_the_detector_not_just_the_artifact`, `parallel_adversarial_review_validated`, `reviewer_in_a_shared_worktree_commit_first`, `pre_push_hook_stashes_dirty_tree`, `exit_zero_is_not_a_verdict`, `a_green_build_does_not_license_a_recipe_fix`, `negative_claims_need_the_systems_own_listing` and the D2 cluster (`merge_own_prs_when_green`, `open_landing_prs_proactively`, `check_open_prs_every_event`), each with a `--description` and a hub, and `scribe capture --type project --hub project` records D1, D2 and every later ruling of 2026-11-29 (D29 among them), and D15, the Cursor attribution switch (`attributeCommitsToAgent` and `attributePRsToAgent` false in `~/.cursor/cli-config.json`), is held as an open operator act: its project record and a steward deferred-work row with `operator act open`, which the Cursor pilot (D22) waits on
-**Then** `scribe recall "merge own PRs" --mode memory`, on a store compiled from this checkout, cites a `.claude/memory/` record that names D2, and each promoted rule has one hub line
-**And** `merge-only-after-the-operator-says-merge-it` leaves the index by the pruning rule (moved to `archive/.claude/memory/feedback/`, its hub line removed), reworded in its successor as "quote the standing ruling when the permission check asks"; scribe's team-memory meta-tests pass
 
 - **AC1 — D2 is found.** Expected: exit 0 from both. `scribe recall` itself exits 0 on a miss, and a worktree with no compiled store misses everything ("No grounded answer found"), so compile first and read the cited `[source: …]` paths.
 
@@ -123,25 +117,16 @@ Ledger key: `42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memo
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
 - 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). The operator confirmed the promotion in this session ("Confirm all 11"), after a proposal run that wrote nothing.
   - **The promotion.** The 11 named rules were reworded for every harness (no Claude-only mechanism, no home-directory path, one rule per record, each with a `--description` of 120 characters or fewer) into a scratch source, and `scribe capture --promote --source <scratch>` promoted all 11 under `.claude/memory/feedback/`. Their hub lines were then moved from `hubs/feedback.md` to their topic hubs: `landing-ledger` (the D2 cluster), `git-worktree-hooks` (2), `station-contracts`, `skills-tooling` and `chain-planning` (1 each); three stay in `feedback`. The personal originals are marked `promoted: true` with a pointer, keeping the detail the team records leave out, so a later `--promote` pass classifies them `already-promoted`.
-  - **The successor of `merge-only-after-the-operator-says-merge-it`** is `merge-own-prs-when-green`, which states ruling D2 and says to quote the standing ruling when the permission check asks. The old record moved to `archive/.claude/memory/feedback/` (`git mv`) and its line left `hubs/landing-ledger.md`.
+  - **The successor of `merge-only-after-the-operator-says-merge-it`** is `merge-own-prs-when-green`, which states ruling D2 and says to quote the standing ruling when the permission check asks.
   - **The rulings.** 30 project records under hub `project`, one per ruling of 2026-11-29 (D1, D2, D2a, D3 to D29), each citing the Tier-3 gap analysis as provenance.
   - **D15.** Held open: its project record, and the steward row `DW-steward-harness-parity-2026-11-29-1` with `operator act open`; the Cursor pilot (D22) waits on it.
   - **Green.** AC1 exit 0 (`scribe graph compile` exit 0; `scribe recall "merge own PRs" --mode memory` cites `.claude/memory/feedback/merge-own-prs-when-green.md`, which names D2). AC2 exit 0 (18 passed). AC3 prints 0. AC4 `pyforge-scribe-test` exit 0. AC6 exit 0. Status `in-review` until the independent code review (Step 4).
   - AC5 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` finds the scribe, marshal and steward Specs behind their memlogs, from the Step 2 planning review's event and decision entries of 2026-11-29 and the operator's D27 render ruling of 2026-11-30. Those renders are the effort's last step (D27, asked of the operator before the push).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and a hand sync, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 42.1)
+## Criteria (Story 42.1)
 
 As an agent on any harness,
 I want the rules that would have stopped the last burn-down's failures in the team memory I read,
 So that they survive outside one operator's personal memory.
 
-**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-1 (realized, no text change); SCRIBE-CAP-36 (the hubs, realized); no AD moves
-**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `.claude/memory/feedback/`, `.claude/memory/project/`, `.claude/memory/hubs/`, `archive/.claude/memory/feedback/merge-only-after-the-operator-says-merge-it.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory.md`
-**Given** the rules that map to PR #2460's failures live only in the operator's personal Claude memory, and the team record `merge-only-after-the-operator-says-merge-it` contradicts the standing ruling D2
-**When** `scribe capture --promote` promotes `your_own_prior_claim_is_not_evidence`, `verify_the_detector_not_just_the_artifact`, `parallel_adversarial_review_validated`, `reviewer_in_a_shared_worktree_commit_first`, `pre_push_hook_stashes_dirty_tree`, `exit_zero_is_not_a_verdict`, `a_green_build_does_not_license_a_recipe_fix`, `negative_claims_need_the_systems_own_listing` and the D2 cluster (`merge_own_prs_when_green`, `open_landing_prs_proactively`, `check_open_prs_every_event`), each with a `--description` and a hub, and `scribe capture --type project --hub project` records D1, D2 and every later ruling of 2026-11-29 (D29 among them), and D15, the Cursor attribution switch (`attributeCommitsToAgent` and `attributePRsToAgent` false in `~/.cursor/cli-config.json`), is held as an open operator act: its project record and a steward deferred-work row with `operator act open`, which the Cursor pilot (D22) waits on
-**Then** `scribe recall "merge own PRs" --mode memory`, on a store compiled from this checkout, cites a `.claude/memory/` record that names D2, and each promoted rule has one hub line
-**And** `merge-only-after-the-operator-says-merge-it` leaves the index by the pruning rule (moved to `archive/.claude/memory/feedback/`, its hub line removed), reworded in its successor as "quote the standing ruling when the permission check asks"; scribe's team-memory meta-tests pass
-**Status:** done

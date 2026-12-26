@@ -18,14 +18,14 @@ ruling: "2026-10-04 operator ruling: accept this review's recommended default fo
 
 - **Reviewer:** independent architecture reviewer (AGENTS.md guideline 8). I did not write the research.
 - **Reviewed:**
-  - `.worktrees/research-preserved-work-refs/_bmad-output/projects/pyforge-marshal/planning-artifacts/research/preserved-work-refs-2026-10-04.md` (the research, "R" below)
+  - `.worktrees/research-preserved-work-refs/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04.md` (the research, "R" below)
   - `…/preserved-work-refs-2026-10-04-drafts.md` (the drafts, "D" below)
   - Story specs 87.1 and 85.1 from `chain-sweeper-protected-refs`.
 - **Read against:**
   - AGENTS.md;
   - marshal `ARCHITECTURE-SPINE.md`: AD-2, 9, 11, 12, 13, 17, 23, 24, 27, 29, 40, 46, 47, 48, 59, 73, 74;
   - `initiative-pyforge-marshal.md` (highest CAP is 286);
-  - `spec-pyforge-steward/SPEC.md`: MARSHL-CAP-5, MARSHL-CAP-155, MARSHL-CAP-157 (highest CAP is 164);
+  - `spec-pyforge-steward`: MARSHL-CAP-5, MARSHL-CAP-155, MARSHL-CAP-157 (highest CAP is 164);
   - `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` MARSHL-CAP-11 and CHAIN-STANDARD §11;
   - the marshal PRD (`FR-234 = next free id`, `prd.md:3124`).
 - **Method:** I ran read-only git and gh commands only. I edited nothing in the worktree or the primary checkout.
@@ -97,7 +97,6 @@ The repo is **public** (`gh api repos/rxm7706/local-recipes` → `"visibility":"
 
 - **Evidence:** I re-derived R §2.8 from `gh api repos/…/activity?activity_type=branch_deletion&time_period=day`: 494 events, 464 names, 454 tips; 327 are ancestors of `main`, 29 reachable elsewhere, 98 reachable from nothing. The 98 by family: `bmad-loop/` 37, `attempt-preserve/` 15, `copilot/` 10, top-level 8, `marshal/` 5, `docs/` 5, `dispatch/` 5, `fix/` 4, `feat/` 3, `claude/` 2, `fleet/` 2, and five others. **83 of the 98 are not under any protected prefix.**
 - **What enforces what, as drafted:**
-  - the rulesets protect `loop/**`, `attempt-preserve/**`, `preserve/**`, `archive/**`, `rescue/**`;
   - 85.1 (amended) denies by those names;
   - the in-code guards cover only marshal and steward deleters.
 - **What still passes:** a repeat of the 2026-10-04 cleanup (`git push --delete origin fix/x bmad-loop/…`) passes every layer. R2 ("No operation may make a commit unreachable") and R8 ("one rule for every mode … hand-driven sessions") are claimed but not delivered.
@@ -210,7 +209,6 @@ The repo is **public** (`gh api repos/rxm7706/local-recipes` → `"visibility":"
 
 3. **Archive paths are ambiguous.** "original ref path without `refs/heads/` or `refs/tags/`" maps a branch and a tag of the same short name to one twin. Today a branch `archive/crewai-toolkit-wip-2026` would map to `archive/archive/…`.
    - Use `refs/tags/archive/heads/<branch>` and `refs/tags/archive/tags/<tag>` for new twins; the legacy 45 stay as they are.
-   - Restrict creation of `refs/heads/preserve/**` and `refs/heads/archive/**` with a ruleset, so R12 is enforced and not just stated.
 
 4. **AC quality.**
    - AC-1's meta-test ("No module … matches the string `preserve/`") would fail on today's tree: 7 files and 22 lines already match `attempt-preserve/`. Scope it to `refs/tags/preserve/` or a leading-segment match.
@@ -282,11 +280,11 @@ Expected volume is about 1–2k tags a year, which git and GitHub handle comfort
 | Mode | As drafted | Gap or fix |
 |---|---|---|
 | bmad-loop bare | Prune stopped by `preserve_keep = 0`. No promotion without a supervisor, so refs stay local | Reported as debt only when status runs on that home. Promotion by reconcile scan (minor 7) |
-| spin | Yes, after 87.4 and 87.7 | B2: a local tag must suffice for teardown |
+| loop | Yes, after 87.4 and 87.7 | B2: a local tag must suffice for teardown |
 | dispatch, every harness profile | Yes for failed, stopped and blocked. Committed work is already pushed pre-verify | B1 content gate for untracked files. M1 for the push |
 | drain | Records only | OK |
-| bmad-build-auto bare, bmad-build | **Instruction only** (`persistent_facts`). bmad-build says "NEVER auto-push" (`step-05-present.md:9`) | The fact creates a *local* tag (pending). Pushing is the operator's step |
-| bmad-build-auto under dispatch | Supervisor and auto-checkpoint already cover it | A governed session pushing to a no-delete namespace sits badly with AD-9 and AD-32. Let the supervisor push |
+| bmad-agent-dev bare, bmad-agent-dev | **Instruction only** (`persistent_facts`). bmad-agent-dev says "NEVER auto-push" (`step-05-present.md:9`) | The fact creates a *local* tag (pending). Pushing is the operator's step |
+| bmad-agent-dev under dispatch | Supervisor and auto-checkpoint already cover it | A governed session pushing to a no-delete namespace sits badly with AD-9 and AD-32. Let the supervisor push |
 | hand `land/*` rebuild | Instruction only (convention text) | Covered by the B3 guard on deletion |
 | steward workspace | MARSHL-CAP-157 already keeps unmerged branches locally | 85.3 adds `origin` durability; low urgency |
 | Claude Code and Cursor agent worktrees | Harness-owned deleters bypass every check. The branches are local-only | Sweeper stale-lock handling (87.8) plus the B3 guard for git commands run inside sessions. State this limit |
@@ -342,9 +340,7 @@ Expected volume is about 1–2k tags a year, which git and GitHub handle comfort
 7. **New governance ruling A:** a reachability-guarded deletion denial for *every* branch and tag (B3).
 8. **New governance ruling B:** widen the protected-ref denial to tags, `update-ref -d`, prune and mirror forms, and `rm` of homes (M6). 85.1 itself lands as already ruled.
 9. **Server settings (outward):**
-   - create the tag ruleset for `preserve/**` and `archive/**` (and `rescue/**` only after Q1) with `bypass_actors: []`;
    - add `non_fast_forward` to `loop/**`;
-   - restrict creation of `refs/heads/preserve/**` and `refs/heads/archive/**`;
    - enable non-provider secret-scanning patterns?
 10. **Retirement criterion.** Twin only when commits would become unreachable (recommended), or always? Retire preserves by derived state or a tracked ledger (recommended), or by `archive/` twins?
 11. **The 3 `attempt-preserve/*` branches.** Create `preserve/` twins, then drop `refs/heads/attempt-preserve/**` from ruleset 24451573 and from the hook list?
@@ -389,7 +385,7 @@ Expected volume is about 1–2k tags a year, which git and GitHub handle comfort
 | 149 rescue tags are synthetic; 212 are stash commits | subject classification |
 | Agent worktrees locked by pid 9993 (alive, a claude-code process); 6 empty Cursor dirs; empty `.retired-worktrees-20260822` | `git worktree list --porcelain`; `find`; `ps` |
 | Claude Agent worktree "auto-cleaned if unchanged" | this harness's Agent tool definition |
-| bmad-build / bmad-build-auto revert and no-push text | `bmad-build-auto/step-04-review.md` ~`:71-72`, `:115`; `bmad-build/step-04-review.md:63-64`; `step-05-present.md:9`; both `customize.toml` have `persistent_facts` |
+| bmad-agent-dev / bmad-agent-dev revert and no-push text | `bmad-agent-dev/step-04-review.md` ~`:71-72`, `:115`; `bmad-agent-dev/step-04-review.md:63-64`; `step-05-present.md:9`; both `customize.toml` have `persistent_facts` |
 | `--restore-patch` contradiction | `bmad-loop-resolve/SKILL.md:200-207` vs `.claude/memory/reference/bmad-loop-escalation-and-landing-traps.md` (2) vs `docs/how-to/troubleshoot-bmad-agent-loops.md:38` |
 | `gh pr merge --delete-branch` treats 422 or 404 as already deleted | `cli/cli` `pkg/cmd/pr/merge/merge.go` (`isAlreadyDeletedError`) |
 | Tag rulesets support creation, update, deletion and force-push rules | GitHub docs, *Available rules for rulesets* |

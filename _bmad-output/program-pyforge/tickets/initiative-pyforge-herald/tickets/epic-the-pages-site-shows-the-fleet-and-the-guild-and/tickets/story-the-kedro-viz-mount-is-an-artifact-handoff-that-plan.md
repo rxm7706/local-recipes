@@ -9,15 +9,9 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-matches-bmad-method-s-pattern/tickets/story-one-pages-artifact-carries-the-docs-site-the-dos-plan.md
-  - docsite/tools/assemble_pages.py
-  - docsite/content/site.yml
-  - docsite/templates/shell_page.html.j2
-  - docsite/templates/page_index.html.j2
-  - docsite/build.py
   - docs-site/astro.config.mjs
   - docs/dashboard/README.md
   - .github/workflows/kedro-viz-publish.yml
@@ -119,7 +113,7 @@ Type / Effort / Deps: feature / S / steward 102.4 (downloads `kedro-viz-export` 
 - Do not delete `docs/dashboard/kedro-viz/` here (atlas Story 30.1 owns that removal) and do not keep copying it once
   the input exists: the build input is the one source of the mount.
 - Do not hand-keep a list of redirects (AD-21 rule 1); the `/kedro-viz/` redirect is written from the mount's presence.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 **Landed with atlas 30.1 in one PR, operator 2026-10-15** (old PR 2236): marshal refused this
 story's own dispatch (`MRS-DISP-034`, surface overlap with herald 43.1), and atlas 30.1's removal of the tracked
@@ -155,7 +149,7 @@ redirect need (§ Spec Change Log, 2026-10-15).
 - Ledger status at mint: `backlog`.
 - Deps: steward Story 102.4 (the download) and atlas Story 30.1 (the producer and the manifest). The story builds and
   tests on a fixture export before either lands; until the Guild step downloads a real export the production build takes
-  the absent path and shows no mount. Named here and in `epics.md`, never as a `blocked` row. `marshal factory dispatch`
+  the absent path and shows no mount. Named here and in `tickets.toml`, never as a `blocked` row. `marshal factory dispatch`
   stamps `baseline_revision` with the launch commit.
 - Surface: `marshal-policy.toml` `[epic_surfaces]."42"`.
 - Flag: none — `flag-exempt: docs-only` (`spec-feature-flag-governance` Q2).
@@ -260,7 +254,7 @@ the pipelines page and the nav tile name the manifest's commit and date; with no
     `docsite-check.yml` → `pages.yml`, the workflow it was folded into), `docs/MAP.md`,
     `docs/explanation/enterprise-deployment.md`, and atlas's `docs/dashboard/README.md`.
 
-## Criteria from v6 epics.md (Story 42.2)
+## Criteria (Story 42.2)
 
 As a reader of the pipelines page,
 I want `/dashboard/kedro-viz/` to show the real export with its commit and date when atlas has published one, and the
@@ -270,13 +264,12 @@ So that a paused producer never breaks the site and a stale export can no longer
 **Type:** feature • **Effort:** S • **Deps:** steward 102.4 (downloads `kedro-viz-export` into the build input), atlas 30.1 (produces it with a `manifest.json`) • **FR/AD:** spec-pyforge-herald HERALD-CAP-60 (FR-12.2), on AD-21 and AD-23
 **Flag:** none — `flag-exempt: docs-only` (`spec-feature-flag-governance` Q2): the documentation site's own build assembly; no CLI verb, portal or runtime path
 **Surface:** `docsite/tools/assemble_pages.py` (`_copy_dashboard`, `_ensure_kedro_viz_redirect`, the nav), `docsite/content/site.yml` (the Kedro-Viz neighbour becomes conditional), `docsite/templates/shell_page.html.j2`, tests and a fixture export with a manifest under herald's tests
-**Spec:** `planning-artifacts/specs/spec-42-2-the-kedro-viz-mount-is-an-artifact-handoff-that-tolerates-absence.md`
 **Given** `assemble_pages.py` copies `docs/dashboard/` into `/dashboard/` and exits 1 when `dashboard/kedro-viz/index.html` is missing, and the committed export (11 MB, 215 files, 2026-08-15) leaves git under atlas Story 30.1
 **When** the site builds with a downloaded export (a tree plus `manifest.json` naming commit, date and kedro-viz version) in the build input, and again with none
 **Then** with the export the mount is written under `/dashboard/kedro-viz/`, the `/kedro-viz/` redirect exists, and the pipelines page and the nav tile name the manifest's commit and date; with no export the build exits 0, no `/dashboard/kedro-viz/` path and no `/kedro-viz/` redirect are written, and no page links them
 **And** `pages-check` exits 1 on an export whose `manifest.json` is missing or lacks `commit` or `date`; `pyforge-herald-test` is green
 **Status:** done (landed with atlas 30.1 in PR #2236, merge 10ed86d0bc, 2026-10-15)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-46` (FR-12.2). Restored on the evidence of `archive-v6/epics.md` line 1984, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-60 (FR-12.2), on AD-21 and AD-23
+The entry covers `HERALD-REQ-46` (FR-12.2).

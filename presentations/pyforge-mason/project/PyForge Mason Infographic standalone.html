@@ -93,10 +93,10 @@ table.tbl tr.hi td { background:#fbe4de; }
   <header style="border-bottom:3px solid var(--color-text); padding-bottom:28px;">
     <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:12px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:22px;">
       <span style="color:var(--color-accent-700);">PYFORGE GUILD · THE ARTISAN BUILDER · MASON CHAIN · SPEC-PYFORGE-MASON</span>
-      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">in-progress</span> · as of <span data-fact="tree_commit_date">2026-12-19</span></span>
+      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">in-progress</span> · as of <span data-fact="tree_commit_date">2026-12-26</span></span>
     </div>
     <h1 class="xp" style="font-weight:900; font-size:78px; line-height:0.94; letter-spacing:-0.02em; margin:0;">PyForge Mason</h1>
-    <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-mason · module pyforge.mason · console script <span data-fact="console_entry">mason</span> · spec-pyforge-mason <span data-fact="spec_capabilities">MASON-CAP-1..37</span></div>
+    <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-mason · module pyforge.mason · console script <span data-fact="console_entry">mason</span> · spec-pyforge-mason <span data-fact="spec_capabilities">MASON-CAP-1..38</span></div>
     <p style="max-width:1030px; font-size:20px; line-height:1.45; margin:20px 0 0; font-weight:500;">The repository's packaging craft is real and proven: a full recipe lifecycle, a corpus of hard-won gotchas and an MCP tool surface — and on its own it lives inside an agent session in one repository, behind pixi tasks in one manifest. The half it never had is the half nobody has: no single tool ships a library to PyPI <i>and</i> conda-forge. <b>Mason is the installable face of that craft plus the missing half:</b> <span class="code">mason recipe</span> wraps <span class="code">conda-forge-expert</span> through one port and never forks it; <span class="code">mason package</span> builds and ships to both ecosystems in one motion with a receipt that tells the truth; <span class="code">mason environment</span> binds conflicting worlds into one lockfile. <span style="color:var(--color-accent-700); font-weight:700;">Packaging a library should be a sentence, not an afternoon of YAML archaeology.</span></p>
     <div style="display:flex; gap:8px; margin-top:22px; flex-wrap:wrap;">
       <span class="tag tag-outline code">mason &lt;noun&gt; &lt;verb&gt;</span>
@@ -112,15 +112,15 @@ table.tbl tr.hi td { background:#fbe4de; }
   <div style="display:grid; grid-template-columns:repeat(5,1fr); border-bottom:2px solid var(--color-divider);">
     <div style="padding:20px 20px 20px 0; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Stories done</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">149/155</span> in the ticket tree</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">149/154</span> in the ticket tree</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Epics done</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="epics_done_total">48/52</span> in the ticket tree</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="epics_done_total">47/51</span> in the ticket tree</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Capabilities</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="caps_shipped">24</span> shipped · <span data-fact="caps_ready">1</span> ready</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="caps_shipped">24</span> shipped · <span data-fact="caps_ready">2</span> ready</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Package</div>
@@ -331,7 +331,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <span class="num">04</span>
       <h2>The contract at a glance — what Mason holds today</h2>
     </div>
-    <p class="lede">Every capability carries a success criterion written to fail when it is absent. The kernel is the CLI and its seam; around it sit the parts of the packaging factory the station owns — the recipe mirror, the machine-checked catalog, the craft's own machinery — plus the skill tier, the factory-island build and three sockets. Of <span data-fact="spec_capabilities">37</span> ids, <span data-fact="caps_shipped">24</span> are shipped, <span data-fact="caps_ready">1</span> is ready and <span data-fact="caps_retired">12</span> are retired; the Spec reads <span data-fact="spec_status">in-progress</span> and the Dream <span data-fact="dream_status">specified</span>.</p>
+    <p class="lede">Every capability carries a success criterion written to fail when it is absent. The kernel is the CLI and its seam; around it sit the parts of the packaging factory the station owns — the recipe mirror, the machine-checked catalog, the craft's own machinery — plus the skill tier, the factory-island build and three sockets. Of <span data-fact="spec_capabilities">38</span> ids, <span data-fact="caps_shipped">24</span> are shipped, <span data-fact="caps_ready">2</span> is ready and <span data-fact="caps_retired">12</span> are retired; the Spec reads <span data-fact="spec_status">in-progress</span> and the Dream <span data-fact="dream_status">specified</span>.</p>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:2px solid var(--color-divider); border-left:2px solid var(--color-divider);">
       <div style="border-right:2px solid var(--color-divider); border-bottom:2px solid var(--color-divider); padding:14px 16px; background:var(--color-accent-100);">
         <div style="display:flex; gap:6px; align-items:center;"><span style="font-size:11px; font-weight:800; color:var(--color-accent-700);">CAP-1</span><span class="chip ok">the seam</span></div>
@@ -381,7 +381,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <div style="border-right:2px solid var(--color-divider); border-bottom:2px solid var(--color-divider); padding:14px 16px;">
         <div style="display:flex; gap:6px; align-items:center;"><span style="font-size:11px; font-weight:800; color:var(--color-accent-700);">CAP-23 · 24 · 25 · 26</span><span class="chip">the craft</span></div>
         <div style="font-size:14px; font-weight:800; margin:5px 0 3px;">The machinery Mason wraps</div>
-        <div style="font-size:11.5px; color:color-mix(in srgb, var(--color-text) 68%, transparent);">the autonomous recipe loop of the <span class="code">conda-forge-expert</span> skill; <span class="code">cf_atlas.db</span> answering what to work on and what depends on it; the conda-forge MCP server; the Rule-2 retro that lands every skill edit with a <span class="code">CHANGELOG.md</span> semver entry.</div>
+        <div style="font-size:11.5px; color:color-mix(in srgb, var(--color-text) 68%, transparent);">the autonomous recipe loop of the <span class="code">conda-forge-expert</span> skill; <span class="code">conda_forge_atlas.db</span> answering what to work on and what depends on it; the conda-forge MCP server; the Rule-2 retro that lands every skill edit with a <span class="code">CHANGELOG.md</span> semver entry.</div>
       </div>
       <div style="border-right:2px solid var(--color-divider); border-bottom:2px solid var(--color-divider); padding:14px 16px;">
         <div style="display:flex; gap:6px; align-items:center;"><span style="font-size:11px; font-weight:800; color:var(--color-accent-700);">CAP-27 · 28 · 30</span><span class="chip">the floor</span></div>
@@ -430,23 +430,23 @@ table.tbl tr.hi td { background:#fbe4de; }
     <p class="lede">The station is the post, not the person: each is a lifecycle stage plus its independent verdict, under the doctrine's sharpest line — <b>the hand that builds is never the gate that judges.</b> Atlas maps the terrain, Warden clears the perimeter, then Mason takes raw ingredients and binds them into structures that install correctly on every platform a user might bring. Mason ships; Warden decides whether shipping was allowed. The roster: <span data-fact="guild_stations">herald, marshal, atlas, warden, mason, doctor, scribe, steward</span>. Chips show each station's initiative in the ticket tree, stories done over stories total.</p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">210/214</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">209/214</span></span></div>
         <h3>Herald</h3>
         <div class="role">Visual Media Engine &amp; System Messenger</div>
         <div class="motto">"Capture the dream. Illustrate the telemetry. Proclaim the release."</div>
-        <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">Renders each Dream and its tracked sources into the deck family — this poster among them — and keeps every deck current: one refresh run re-derives facts and exports from hashed inputs, and a currency check names any claim the tree no longer backs. Progress, success stories and notices are Herald's too; when Mason ships, the receipt is the notable Herald publishes.</p>
+        <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">Renders each Dream and its tracked sources into the deck family — this poster among them — and keeps every deck current: one refresh run re-derives facts and exports from hashed inputs, and a currency check names any claim the tree does not back. Progress, success stories and notices are Herald's too; when Mason ships, the receipt is the notable Herald publishes.</p>
         <div class="verbs code">herald deck sync-all · deck currency · deck qa · deck hand-merge · progress · success · notice · scheduler</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">614/624</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">618/628</span></span></div>
         <h3>Marshal</h3>
         <div class="role">Autonomous Build Factory Supervisor &amp; BMAD Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
         <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The one owner of execution: turns a Spec into validated code through gated, journaled story runs, sequencing on verdicts it never authors. Its dev sessions reach Mason's knowledge through the craft without becoming Mason — Rule 1 binds every agent to invoke <span class="code">conda-forge-expert</span> before producing recipe code, and Mason is what that craft looks like installed.</p>
-        <div class="verbs code">marshal factory dispatch · factory spin · gate evaluate · land · context retrieve · status</div>
+        <div class="verbs code">marshal factory dispatch · factory loop · gate evaluate · land · context retrieve · status</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">03 · The Navigator</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="atlas_stories_done_total">177/183</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">03 · The Navigator</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="atlas_stories_done_total">190/196</span></span></div>
         <h3>Atlas</h3>
         <div class="role">Dependency Mapper &amp; Data Pipeline Architect</div>
         <div class="motto">"Chart the dependencies. Map the world. Define the floor."</div>
@@ -454,7 +454,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">pyforge atlas run · package · ipython</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">101/103</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">102/102</span></span></div>
         <h3>Warden</h3>
         <div class="role">Multi-Axis Dependency Compliance Gate</div>
         <div class="motto">"Halt the threat. Clear the axes. Protect the perimeter."</div>
@@ -464,7 +464,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
       <div class="station me">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">05 · The Artisan Builder</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="mason_stories_done_total">149/155</span> · <span data-fact="mason_epics_done_total">48/52</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">05 · The Artisan Builder</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="mason_stories_done_total">149/154</span> · <span data-fact="mason_epics_done_total">47/51</span></span></div>
         <h3>Mason</h3>
         <div class="role">Package &amp; Release Craftsman</div>
         <div class="motto">"We forge the blocks. We bind the environment. We ship the structure."</div>
@@ -472,7 +472,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">mason recipe new · validate · build · diagnose · optimize · scan · submit · update · package build · ship · environment lock · check · self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">244/250</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">265/267</span></span></div>
         <h3>Doctor</h3>
         <div class="role">Ecosystem Health &amp; Diagnostics Officer</div>
         <div class="motto">"Check the vitals. Diagnose the fault. Keep the ecosystem alive."</div>
@@ -480,7 +480,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">doctor check · monitor --fleet · diagnose · backlog-intake · flags kill-switch</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">07 · The Chronicler</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="scribe_stories_done_total">101/106</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">07 · The Chronicler</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="scribe_stories_done_total">114/181</span></span></div>
         <h3>Scribe</h3>
         <div class="role">Knowledge Curator &amp; Team Memory Keeper</div>
         <div class="motto">"Capture the decision. Keep the graph. Answer from memory."</div>
@@ -488,7 +488,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">scribe capture · recall · graph compile · index build · catalog bmad-estate</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">637/663</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">666/1046</span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -496,7 +496,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">steward workspace start · estate plan · preflight · provision · keys audit · deploy · ci status · cutover plan</div>
       </div>
     </div>
-    <div class="box" style="margin-top:18px;"><span><b>Fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2233/2298</span> stories and <span data-fact="fleet_epics_done_total">623/655</span> epics done across the guild-roster stations — each read from its plan's status, never a regex, never a prior poster.</span><span class="muted" style="display:block; margin-top:6px;">Epics done: herald <span data-fact="herald_epics_done_total">73/75</span> · marshal <span data-fact="marshal_epics_done_total">132/138</span> · atlas <span data-fact="atlas_epics_done_total">52/57</span> · warden <span data-fact="warden_epics_done_total">37/38</span> · doctor <span data-fact="doctor_epics_done_total">82/84</span> · scribe <span data-fact="scribe_epics_done_total">43/45</span> · steward <span data-fact="steward_epics_done_total">156/166</span></span></div>
+    <div class="box" style="margin-top:18px;"><span><b>Fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2349/2824</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done across the guild-roster stations — each read from its plan's status, never a regex, never a prior poster.</span><span class="muted" style="display:block; margin-top:6px;">Epics done: herald <span data-fact="herald_epics_done_total">71/72</span> · marshal <span data-fact="marshal_epics_done_total">129/136</span> · atlas <span data-fact="atlas_epics_done_total">52/57</span> · warden <span data-fact="warden_epics_done_total">36/36</span> · doctor <span data-fact="doctor_epics_done_total">85/87</span> · scribe <span data-fact="scribe_epics_done_total">46/68</span> · steward <span data-fact="steward_epics_done_total">163/207</span></span></div>
   </section>
 
   <!-- 06 · THE ENGINES ON THE BENCH -->
@@ -850,8 +850,8 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr class="hi"><td><b>The craft it wraps</b></td><td>conda-forge-expert <span data-fact="groundtruth_skill_version">8.110.4</span> · <span data-fact="groundtruth_mcp_tools">46</span> MCP tools · gotchas to G<span data-fact="groundtruth_gotcha_max">132</span></td><td>a location resolved at run time, never a dependency: the scripts tier is what the port spawns; the import floor is probed under the selected interpreter before first use</td><td><span class="code">SKILL.md</span> frontmatter · <span class="code">bmad-groundtruth</span></td></tr>
         <tr><td><b>Build</b></td><td>hatchling · pixi build</td><td>wheel, sdist and <span class="code">.conda</span> from one <span class="code">pyforge-mason-build</span> task — the artifacts "Mason ships Mason" must reproduce</td><td><span class="code">pixi.toml</span> tasks</td></tr>
         <tr><td><b>Tests</b></td><td>pytest · a fake CFE root</td><td>the whole suite runs against a fixture root of stub scripts with canned output — no real installation, network or recipe directory; the one delegation-fidelity exception is slow-marked and skips cleanly; the station-tests CI lane runs a real <span class="code">mason recipe build</span></td><td><span class="code">pyforge-mason-test</span> · <span class="code">-test-slow</span> · <span class="code">-recipe-build-smoke</span></td></tr>
-        <tr><td><b>The factory around it</b></td><td>BMAD core <span data-fact="bmad_core_version">7.2.1</span> · bmad-loop <span data-fact="bmad_loop_version">0.12.0</span></td><td>the planning chain and the story loop every change to the station runs through; Rule 1 and Rule 2 bind every session that touches a recipe</td><td><span class="code">pixi.lock</span></td></tr>
-        <tr><td><b>The estate it ships into</b></td><td><span data-fact="groundtruth_pixi_envs">36</span> pixi environments · cf_atlas schema <span data-fact="groundtruth_schema_version">29</span> · <span data-fact="groundtruth_atlas_phases">22</span> atlas phases · <span data-fact="recipes_count">8075</span> recipes</td><td>the ground truth <span class="code">bmad-groundtruth</span> reports — the mirror Mason's recipes live in and the intelligence surface that tells it what to package next</td><td><span class="code">pixi run -e pyforge-guild bmad-groundtruth</span></td></tr>
+        <tr><td><b>The factory around it</b></td><td>BMAD core <span data-fact="bmad_core_version">7.3.0</span> · bmad-loop <span data-fact="bmad_loop_version">0.13.2</span></td><td>the planning chain and the story loop every change to the station runs through; Rule 1 and Rule 2 bind every session that touches a recipe</td><td><span class="code">pixi.lock</span></td></tr>
+        <tr><td><b>The estate it ships into</b></td><td><span data-fact="groundtruth_pixi_envs">34</span> pixi environments · conda_forge_atlas schema <span data-fact="groundtruth_schema_version">30</span> · <span data-fact="groundtruth_atlas_phases">22</span> atlas phases · <span data-fact="recipes_count">8075</span> recipes</td><td>the ground truth <span class="code">bmad-groundtruth</span> reports — the mirror Mason's recipes live in and the intelligence surface that tells it what to package next</td><td><span class="code">pixi run -e pyforge-guild bmad-groundtruth</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -946,7 +946,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <div class="card"><div class="k">The conda-forge reviewer</div><p>Recipes that arrive already through the craft's own gates — validate, optimize, scan, a green linux-64 build — with finding identifiers untouched and the two-phase submission preserved. Mason adds no dialect: what the reviewer sees is what <span class="code">conda-forge-expert</span> would have produced.</p></div>
       <div class="card"><div class="k">The platform and security lead</div><p>A tool that reads no credential variable of its own, checks upload credentials for presence before building and never logs a value; every engine a declared conda run-dependency, nothing fetched at runtime; every mutating verb a dry run unless confirmed. The attack surface is the inherited environment, and nothing else.</p></div>
       <div class="card"><div class="k">The skill's own maintainer</div><p>A wrapper that cannot drift into a fork: a deny-list with planted violations, a sole-caller test, a one-entry allow-list, a governance check over merged history. Every gotcha added to the skill reaches every Mason install with no change to Mason — the loop that governs the domain keeps governing it.</p></div>
-      <div class="card"><div class="k">The executive reader</div><p>The repository's most-exercised capability, installable: <span data-fact="mason_stories_done_total">149/155</span> stories across <span data-fact="mason_epics_done_total">48/52</span> epics in the station's ticket tree, a Spec that reads <span data-fact="spec_status">in-progress</span>, a Dream that reads <span data-fact="dream_status">specified</span> — with the one honest caveat written down: the public publish of <span class="code">pyforge-mason</span> itself is proven only at the rehearsal tier.</p></div>
+      <div class="card"><div class="k">The executive reader</div><p>The repository's most-exercised capability, installable: <span data-fact="mason_stories_done_total">149/154</span> stories across <span data-fact="mason_epics_done_total">47/51</span> epics in the station's ticket tree, a Spec that reads <span data-fact="spec_status">in-progress</span>, a Dream that reads <span data-fact="dream_status">specified</span> — with the one honest caveat written down: the public publish of <span class="code">pyforge-mason</span> itself is proven only at the rehearsal tier.</p></div>
     </div>
   </section>
 
@@ -1003,7 +1003,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="k">Now — shipped and running</div>
         <ul style="margin:12px 0 0; padding-left:18px; font-size:14px; line-height:1.55;">
           <li><span data-fact="mason_verbs">recipe, package, environment, self-check</span> behind <span class="code">pyforge mason …</span> — one port, one envelope, one exit-code owner, the public surface held to <span class="code">contract.md</span> by a meta-test</li>
-          <li><span data-fact="caps_shipped">24</span> capabilities shipped and <span data-fact="caps_ready">1</span> ready, of <span data-fact="spec_capabilities">MASON-CAP-1..MASON-CAP-37</span></li>
+          <li><span data-fact="caps_shipped">24</span> capabilities shipped and <span data-fact="caps_ready">2</span> ready, of <span data-fact="spec_capabilities">MASON-CAP-1..MASON-CAP-38</span></li>
           <li>The seam-holds suite green: deny-list with planted violations, sole caller, one-entry allow-list, governance over merged history, delegation fidelity</li>
           <li>The skill tier — <span class="code">pyforge-mason</span>, the craft and campaign skills, <span class="code">conda-forge-expert</span> — and the persona that consults it; the <span class="code">/stations/mason/</span> portal and its one supervised build</li>
           <li>A factory-island build from either root, and the build-engine hook, the air-gap contract and the boot re-index as sockets</li>
@@ -1038,7 +1038,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <div class="xp" style="font-weight:900; font-size:52px; line-height:1.02; letter-spacing:-0.015em; margin-top:14px; max-width:1000px;">We forge the blocks. We bind the environment. We ship the structure.</div>
     <p style="font-size:18px; line-height:1.5; margin:18px 0 0; max-width:960px; opacity:0.94;">Structural integrity is not optional. Deterministic, binary-compatible, reproducible — or it does not ship. The craft stays where it is governed and improves through the loop that governs it; Mason is its installable face, honest about every edge, with a receipt that never calls a queue a release. The hand that builds is never the gate that judges.</p>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:36px; padding-top:20px; border-top:2px solid var(--color-bg); font-size:13px; font-weight:600;">
-      <span><b>PyForge Mason</b> · mason chain · <span class="code">spec-pyforge-mason</span> · <span data-fact="spec_capabilities">MASON-CAP-1..37</span> · <span class="code">pyforge-mason</span> <span data-fact="package_version">0.1.0</span></span>
+      <span><b>PyForge Mason</b> · mason chain · <span class="code">spec-pyforge-mason</span> · <span data-fact="spec_capabilities">MASON-CAP-1..38</span> · <span class="code">pyforge-mason</span> <span data-fact="package_version">0.1.0</span></span>
       <span>docs/dreams/pyforge-mason.md · <span class="code">src/shared/packages/pyforge-mason/</span> · PyForge Guild · Dream to Code</span>
     </div>
   </section>

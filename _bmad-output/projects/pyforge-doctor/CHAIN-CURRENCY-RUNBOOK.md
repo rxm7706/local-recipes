@@ -1,11 +1,11 @@
 # Chain-Currency Runbook — the planning-spine reconciler sweep
 
-Dream: `archive/docs/dreams/chain-currency-sweep.md` (owner: doctor). Capabilities: DOCTOR-CAP-20 to DOCTOR-CAP-25
-in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`. Detector side: the
-sweep (`pixi run -e pyforge-guild chain-currency-sweep-check`) and, for one station, the chain-layers audit
-(`pixi run -e pyforge-guild chain-layers-audit-check -- --project pyforge-<station>`). This runbook is the reconciler
-side — the marshal `SYNC-RUNBOOK.md` two-layer pattern generalized to the fleet's planning spines. First validation
-run: the 2026-08-26 26-finding clearance (Worked Example 1, complete — see § Worked Examples).
+Capabilities: DOCTOR-CAP-20 to DOCTOR-CAP-25 in
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`. Detector side: the
+sweep (`pixi run -e pyforge-guild chain-currency-sweep-check`) and, for one station, the chain-layers audit (`pixi
+run -e pyforge-guild chain-layers-audit-check -- --project pyforge-<station>`). This runbook is the reconciler side —
+the marshal `SYNC-RUNBOOK.md` two-layer pattern generalized to the fleet's planning spines. First validation run: the
+2026-08-26 26-finding clearance (Worked Example 1, complete — see § Worked Examples).
 
 Rewritten 2026-12-12 for the BMAD v7 ticket tree (doctor Story 83.10): the stages, the skills and the paths below are
 the ones that exist after the move. The Worked Examples are dated record and keep the names of their day.
@@ -69,15 +69,12 @@ findings instead of clearing them.
    it cites (the conversion's, the fold's and its repairs', and the citation rewrite's of steward Story 165.13, which
    also drops the Spec's name that stood before an id and writes the plain prefixed id) is bookkeeping, never a touch. That reading applies to the stages that feed another (research, brief, PRD, architecture and code, the
    code stage being each station's `pyproject.toml`), so a sweep of the tree is never a finding.
-5. **Spec contract date for `spec→prd` only** — the edge compares the PRD to the Spec's own date. For a Spec folded
-   into its initiative ticket (steward Story 164.4) that is the later of the archived `SPEC.md`'s `updated:`
-   (`archive-v6/specs/spec-<station>/SPEC.md`, moved byte for byte, so the date survives the move) and the memlog's
-   *contract* date; the ticket's own date is not read for it, because the fold and each repair of its citations write
-   the ticket. Memlog bookkeeping is ignored: `(event…)` lines beginning `Surface reconcile` or `Story N.M landed`,
-   the fold's own lines (`(note) <section>, from spec-<name>: …` and `(event) folded spec-<name>/ into <ticket>.md…`,
-   read by their shape and never by their date) and each entry the fold's commit carried in from the Spec's memlog.
-   An entry written after the fold, or a render of `SPEC.md` after it, is a contract change and counts. The spec
-   stage's displayed date, `behind-code`, shelf life and every other feeds pair are unchanged.
+5. **Spec contract date for `spec→prd` only** — the edge compares the PRD to the Spec's own date. Memlog bookkeeping
+   is ignored: `(event…)` lines beginning `Surface reconcile` or `Story N.M landed`, the fold's own lines (`(note)
+   <section>, from spec-<name>: …` and `(event) folded spec-<name>/ into <ticket>.md…`, read by their shape and never
+   by their date) and each entry the fold's commit carried in from the Spec's memlog. An entry written after the fold,
+   or a render of the initiative ticket after it, is a contract change and counts. The spec stage's displayed date,
+   `behind-code`, shelf life and every other feeds pair are unchanged.
 6. **`behind-code`** (spec/PRD/arch older than last code motion) is **suppressed once the Dream is `realized`** —
    that flag is aimed at chains still being built.
 7. **`overtaken`** = a Spec's `open_questions` list is non-empty while its PRD and arch already exist. Only emptying
@@ -144,10 +141,8 @@ Per station, with the real detector — never a hand regex, never the board alon
 pixi run -e pyforge-guild chain-layers-audit-check -- --project pyforge-<station>
 ```
 
-Until doctor Story 83.3 has landed, this per-station step reads red on every station for a reason no cascade causes (read
-red on all eight stations on 2026-12-16): the audit's orphan checkpoint asks `dream_chain_orphan_index` in
-`sources/chain.py`, which still collects Specs from the v6 folders. Story 83.3 moves that reader to the ticket tree; once
-it has landed, this step is green on a current station. Until then the whole sweep below is the bar.
+Story 83.3 moves that reader to the ticket tree; once it has landed, this step is green on a current station. Until
+then the whole sweep below is the bar.
 
 Then the whole sweep, which must exit 0:
 
@@ -175,31 +170,26 @@ optional confirmation, not the measure.
 
 ## Worked Examples
 
-- **Run 2026-12-17, later — after the wave's close batches and its citation rewrite; 7 stations red, all cleared by reading one commit as bookkeeping, and one station's PRD and architecture restated.** Entry: `chain-currency-sweep-check` exit 1 under `-e pyforge-guild`: `chain-audit-checkpoint-staleness` on atlas, doctor, herald, mason, scribe, steward and warden, each `code→retro` (the code stage 2026-12-17 against the retro's 2026-11-11 to 2026-12-12), and `behind-code` on atlas's and warden's Spec stage and on steward's and warden's PRD and architecture (no `spec→prd`, `prd→arch` or `arch→epics` edge: g3's reconciles had set each PRD, spine and epic ticket to 2026-12-17). Cause: no fault in the contract and none in the code. The citation rewrite's output commit (`edef7ec09d`, steward Story 165.13) changed one comment line in each station's `pyproject.toml` (a Spec's name and a bare id became the plain prefixed id), and the code stage, which `fleet_scan.py` dated by git's last touch alone, took the rewrite's day; the bookkeeping reading of rule 4 reached the four upstream stages but neither the code stage nor an id with its Spec's name dropped. Remedy: the lead's decision of 2026-12-12 applied again, in `scripts/fleet_scan.py` and not in the planning documents: the code stage is dated by content (`_CONTENT_DATED` loses its exception for it), and a commit that rewrites an id with its Spec's name or short tag before it to the plain prefixed id is a citation rewrite (`_CITED_ID`); the plants are in `tests/scripts/test_fleet_scan_fold_dating.py`, each red before the fix. A retro written for unchanged code, or a bump of seven stations' `updated:`, would have been a stamp without a reconcile. The one genuine reconcile: herald's PRD and architecture, whose section of this date said Stories 74.2 and 74.5 were unbuilt, restated in place and extended for their closes (the two Stories landed after the first reconcile of the day). Every other station's memlog entries since the first reconcile are surface reconciles that move no capability text, and each PRD and architecture was read against them with nothing found false, so none was stamped. Exit: all eight stations current. Not done, the lead's: steward's PRD (2026-12-11) and architecture (2026-12-10) precede that Spec's decisions of 2026-12-12 (the amendments and retirements of Story 165.1 and the decisions of Stories 165.2 and 165.3), one day apart and inside the two-day grace, so no sweep names them; a reconcile of them is a cascade of its own.
+- **Run 2026-12-17, later — after the wave's close batches and its citation rewrite; 7 stations red, all cleared by reading one commit as bookkeeping, and one station's PRD and architecture restated.** Entry: `chain-currency-sweep-check` exit 1 under `-e pyforge-guild`: `chain-audit-checkpoint-staleness` on atlas, doctor, herald, mason, scribe, steward and warden, each `code→retro` (the code stage 2026-12-17 against the retro's 2026-11-11 to 2026-12-12), and `behind-code` on atlas's and warden's Spec stage and on steward's and warden's PRD and architecture (no `spec→prd`, `prd→arch` or `arch→epics` edge: g3's reconciles had set each PRD, spine and epic ticket to 2026-12-17). Cause: no fault in the contract and none in the code. The citation rewrite's output commit (`edef7ec09d`, steward Story 165.13) changed one comment line in each station's `pyproject.toml` (a Spec's name and a bare id became the plain prefixed id), and the code stage, which `fleet_scan.py` dated by git's last touch alone, took the rewrite's day; the bookkeeping reading of rule 4 reached the four upstream stages but neither the code stage nor an id with its Spec's name dropped. Remedy: the lead's decision of 2026-12-12 applied again, in `scripts/fleet_scan.py` and not in the planning documents: the code stage is dated by content (`_CONTENT_DATED` loses its exception for it), and a commit that rewrites an id with its Spec's name or short tag before it to the plain prefixed id is a citation rewrite (`_CITED_ID`); the plants are in `tests/scripts/test_fleet_scan_content_dating.py`, each red before the fix. A retro written for unchanged code, or a bump of seven stations' `updated:`, would have been a stamp without a reconcile. The one genuine reconcile: herald's PRD and architecture, whose section of this date said Stories 74.2 and 74.5 were unbuilt, restated in place and extended for their closes (the two Stories landed after the first reconcile of the day). Every other station's memlog entries since the first reconcile are surface reconciles that move no capability text, and each PRD and architecture was read against them with nothing found false, so none was stamped. Exit: all eight stations current. Not done, the lead's: steward's PRD (2026-12-11) and architecture (2026-12-10) precede that Spec's decisions of 2026-12-12 (the amendments and retirements of Story 165.1 and the decisions of Stories 165.2 and 165.3), one day apart and inside the two-day grace, so no sweep names them; a reconcile of them is a cascade of its own.
 - **Run 2026-12-17 — the wave branch's full pre-flight; 6 stations red, 5 cleared by reconciles, marshal's `code→retro` open.** Entry: `chain-currency-sweep-check` exit 1 under `-e pyforge-guild`: `chain-audit-checkpoint-staleness` on atlas, doctor, herald, marshal, mason and scribe, each `spec→prd` (the Spec stage 2026-12-16 or 2026-12-17 against the PRD's 2026-11-26 to 2026-12-10); marshal also `code→retro` (code 2026-12-12 against retro 2026-12-06) and `behind-code` on its PRD and architecture. Cause: no fault in the dating. The lead session's decisions of 2026-12-12 to 2026-12-16 are contract entries in the memlogs (the swap of `.claude/skills/` for `.agents/skills/` in atlas's and mason's capabilities, status tags rendered built, amended Epic and capability text), written after each PRD's stamp. Remedy, the per-station cascade, one commit per station: each PRD and architecture read against the memlog entries since its stamp; the live text those entries made false restated in place (paths, status tags, counts, one AD-11 and one AD-13 sentence in doctor's architecture); a `## Currency reconciliation — 2026-12-17` section in each, with `updated:` bumped; and a validation note in one epic ticket the entries touch (the `arch→epics` edge reads that commit's date). Exit: atlas, doctor, herald, mason and scribe current, and marshal with one finding, `code→retro`. Marshal's last retro is 2026-12-06 and the Epic 139 that landed the code has Story 139.20 not started, so `bmad-retrospective -H` on it would give the machine verdict `rejected`; whether to retro the open epic or to wait for its close is the lead session's to rule, and the finding stays until then. Deviations: the four larger cascades (doctor, herald, marshal, scribe) were drafted by delegated sessions and each one's cited lines and counts spot-checked before its commit; one of them applied the amendment texts of marshal:AD-23, marshal:AD-38 and marshal:AD-72 that marshal's plans only propose, and that was reverted, since those texts wait for the lead session's spec-text pass (as do AD-11, AD-12, marshal:AD-29, marshal:AD-36 and marshal:AD-42).
-- **Run 2026-12-12 — first sweep on the v7 ticket tree (doctor Story 83.10); 4 findings, cleared the same day by reading the fold's dating as bookkeeping.** Entry: `chain-currency-sweep-check` exit 1 under `-e pyforge-guild`: `spec→prd` on atlas (the Spec stage 2026-12-12 against the PRD's 2026-12-03), mason (against 2026-11-26) and warden (against 2026-11-29), and `research→brief` on herald (2026-12-12 against 2026-12-07). Derived edge list (ruling (al)), as shown to the operator in chat on 2026-12-16: every station's initiative keeps all six edges (`research→brief`, `brief→prd`, `prd→arch`, `spec→prd`, `arch→epics`, `code→retro`) and none is retired, since each station's brief, PRD and spine are companion folders of their own; the guild's initiative is not a cascade. Cause: the fold of the station Specs into their initiatives (`1030de6cba`, 2026-12-12) appended its lines to each memlog, moving its `updated:`, and re-committed research files that carry no date of their own, so the Spec and research stages read the fold's day with no contract change. Deviation of the first pass, before the fix pass below: not cleared. Clearing means a genuine reconcile of three PRDs and herald's brief in other stations' initiatives, outside the building Story's surface, or reading the fold's memlog lines as bookkeeping in marshal's `scripts/fleet_scan.py`; both were handed to the lead session. Before this run the sweep, by its code, exited 0 on the converted tree: the audit still asked for the v6 folder, every station was unevaluable, and an unevaluable WARN is no currency finding. Fix pass, same day (the lead's decision, under the operator's standing word): marshal's `scripts/fleet_scan.py` now reads the fold's own memlog lines and the entries its commit carried in as bookkeeping, dates a folded Spec by its archived `SPEC.md`, and dates a research file with no date of its own by the last commit that changed what it says, across the conversion's move and the fold's id rewrite (rules 4 and 5 above). The same sweep then exited 0 with no finding and no retired edge, with no reconcile of any PRD or brief: no input had moved, the dates had read the fold's day.
+- **Run 2026-12-12 — first sweep on the v7 ticket tree (doctor Story 83.10); 4 findings, cleared the same day by reading the fold's dating as bookkeeping.** Entry: `chain-currency-sweep-check` exit 1 under `-e pyforge-guild`: `spec→prd` on atlas (the Spec stage 2026-12-12 against the PRD's 2026-12-03), mason (against 2026-11-26) and warden (against 2026-11-29), and `research→brief` on herald (2026-12-12 against 2026-12-07). Derived edge list (ruling (al)), as shown to the operator in chat on 2026-12-16: every station's initiative keeps all six edges (`research→brief`, `brief→prd`, `prd→arch`, `spec→prd`, `arch→epics`, `code→retro`) and none is retired, since each station's brief, PRD and spine are companion folders of their own; the guild's initiative is not a cascade. Cause: the fold of the station Specs into their initiatives (`1030de6cba`, 2026-12-12) appended its lines to each memlog, moving its `updated:`, and re-committed research files that carry no date of their own, so the Spec and research stages read the fold's day with no contract change. Deviation of the first pass, before the fix pass below: not cleared. Clearing means a genuine reconcile of three PRDs and herald's brief in other stations' initiatives, outside the building Story's surface, or reading the fold's memlog lines as bookkeeping in marshal's `scripts/fleet_scan.py`; both were handed to the lead session. Fix pass, same day (the lead's decision, under the operator's standing word): marshal's `scripts/fleet_scan.py` now reads the fold's own memlog lines and the entries its commit carried in as bookkeeping, dates a folded Spec by its archived the initiative ticket, and dates a research file with no date of its own by the last commit that changed what it says, across the conversion's move and the fold's id rewrite (rules 4 and 5 above). The same sweep then exited 0 with no finding and no retired edge, with no reconcile of any PRD or brief: no input had moved, the dates had read the fold's day.
 - **Run 2026-12-10 — gates shelf, all eight stations.** Entry: marshal and steward `gates` dated 2026-09-09 (92 days, life 90); atlas, doctor, herald, mason, scribe and warden were inside the shelf (28–29 days) and were reconciled in the same pass so the stage is current everywhere. Exit: `chain_currency_sweep_check.py` exit 0, all 8 station spines current. Remedy: one implementation-readiness report per station, read from that station's tracked sprint ledger. Blocked v7-move stories stay blocked and keep no story spec until the operator releases the key. No ledger key flipped. Deviation: one agent, serial, on branch `gates-shelf-2026-12-10`, separate from the co-maintainer recipe branch. Not eight parallel station cascades.
 
 - **Run 1 (2026-08-26) — COMPLETE, board cleared.** 26 staleness findings across the 8
-  station flagships (research-wave→brief ×8, spec-re-stamp→prd ×8, code→retro ×6,
-  marshal prd→arch, mason behind-code ×3) + 1 overtaken
-  (`spec-pyforge-unifying-strategy`) → `chain-currency-sweep-check` **exit 0 fleet-wide**.
-  Executed exactly per this runbook: Phase 0 operator session answered the strategy spec's
-  three residual OQs (both-faces-one-boot-script / named-new-pipeline / dual-write); then
-  eight parallel single-story station agents (physical paths, no bmad-switch, no agent
-  commits), each cascade brief→PRD→arch(→epics note)→retro, one commit per station.
-  Wall-clock ≈15 min for all eight in parallel (7–15 min each); every station green on its
-  FIRST detector iteration. Mason ran the behind-code remedy's realized-flip path: as-built
-  truth-up + close-out retro + Dream `specified`→`realized`, hygiene clean.
-  **Deviations/lessons:** (1) the audit reads the working tree — verify on the branch that
-  carries your edits, not main (a false "overtaken still red" cost one diagnosis cycle);
-  (2) genuine reconciliation surfaces real defects beyond the findings — atlas's brief
-  carried four shipped-reality overclaims, steward's arch spine had an unparseable
-  frontmatter (unescaped apostrophe), herald found two `dashboard-check` remnants the
-  30.2 retirement missed, mason's chain counts had drifted 5/38→11/50, marshal registered
-  FR-192..195 with two numbering defects filed; (3) keep the shared files (dreams README)
-  to exactly one writer — the mason agent owned it, the parent did the chain-currency row
-  after. Landed via the sweep/run-1 branch (stacked on PR #877).
+  station flagships (research-wave→brief ×8, spec-re-stamp→prd ×8, code→retro ×6, marshal
+  prd→arch, mason behind-code ×3) + 1 overtaken (`spec-pyforge-unifying-strategy`) →
+  `chain-currency-sweep-check` **exit 0 fleet-wide**. Wall-clock ≈15 min for all eight in
+  parallel (7–15 min each); every station green on its FIRST detector iteration. Mason ran
+  the behind-code remedy's realized-flip path: as-built truth-up + close-out retro + Dream
+  `specified`→`realized`, hygiene clean. **Deviations/lessons:** (1) the audit reads the
+  working tree — verify on the branch that carries your edits, not main (a false "overtaken
+  still red" cost one diagnosis cycle); (2) genuine reconciliation surfaces real defects
+  beyond the findings — atlas's brief carried four shipped-reality overclaims, steward's
+  arch spine had an unparseable frontmatter (unescaped apostrophe), herald found two
+  `dashboard-check` remnants the 30.2 retirement missed, mason's chain counts had drifted
+  5/38→11/50, marshal registered FR-192..195 with two numbering defects filed; (3) keep the
+  shared files (dreams README) to exactly one writer — the mason agent owned it, the parent
+  did the chain-currency row after. Landed via the sweep/run-1 branch (stacked on PR #877).
 
 - **Run 2026-09-14 — 8 of 9 findings cleared; 1 documented residual, not stamped over.**
   Entry state: 8 × `staleness` (all eight stations) + 1 × `coherence` (warden), tracked as
@@ -251,7 +241,7 @@ optional confirmation, not the measure.
   6. **Three findings were recorded as owing a Dream/Spec, not repaired.** mason's
      FR-14/NFR-9 default, scribe's SM-4 trigger wording, and warden's `review_required`
      field are all behaviour or schema changes. Under Dream-first they enter through
-     `docs/dreams/<slug>.md` → `bmad-spec` → a Story; a currency sweep records them and
+     `docs/dreams/<slug>.md` → `bmad-agent-po` → a Story; a currency sweep records them and
      stops.
   <!-- governance-currency:ignore-end -->
 
@@ -273,7 +263,7 @@ optional confirmation, not the measure.
 - **Run 2026-10-04 — 1 finding cleared, single station.** Entry: pyforge-doctor `staleness`, `feeds code→retro`
   (Story 41.4 edited the package `pyproject.toml` on 2026-10-04; the last retro was 2026-09-20). Exit:
   `chain_currency_sweep_check.py --project pyforge-doctor` exit 0. Remedy: a real Epic 41 retrospective
-  (`planning-artifacts/retros/retro-pyforge-doctor-2026-10-04.md`); no other edge fired, because the PRD and spine
+  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/retros/retro-pyforge-doctor-2026-10-04.md`); no other edge fired, because the PRD and spine
   were already dated 2026-10-04. Deviation: the retro found a live defect rather than only clearing the edge
   (Story 41.3's INV-A allowlist drops the fold-provenance window, six station Specs red), minted as Story 41.6 in
   the same PR.
@@ -283,7 +273,7 @@ optional confirmation, not the measure.
   `chain_currency_sweep_check.py --project pyforge-mason` current. Remedy: PRD and spine `## Currency reconciliation —
   2026-10-05` sections folding the six memlog entries (Epic 27 rulings and Story 27.1, the 83.24 guard, Story 19.1); no FR
   or AD change. Epics stayed at 2026-10-03, inside the 2-day window. Deviation: the Spec stage was dated by its memlog's
-  git last-touch, not by `SPEC.md`'s `updated:` (2026-09-29), so a landing that only appends to the memlog moves it.
+  git last-touch, not by the initiative ticket's `updated:` (2026-09-29), so a landing that only appends to the memlog moves it.
 
 - **Run 2026-10-07 — 1 finding cleared, single station.** Entry: pyforge-marshal `staleness`, `feeds spec→prd` (the
   Spec's memlog moved to 2026-10-07 with the Story 22.15-22.17 mint event; the PRD and spine sat at 2026-10-04).
@@ -330,32 +320,23 @@ optional confirmation, not the measure.
 
 - **Run 2026-10-15 (atlas) — 1 finding cleared, single station.** Entry: pyforge-atlas `staleness`, `feeds code→retro`
   (Story 31.1 moved the package `pyproject.toml` to 2026-10-14; the last retro was 2026-09-20). Exit:
-  `chain_currency_sweep_check.py --project pyforge-atlas` exit 0, fleet-wide exit 0. Remedy: a station retro over Epics
-  25–29 and 31 (`planning-artifacts/retros/retro-pyforge-atlas-2026-10-15.md`), seven deferred-work rows, and the six
-  covered `epic-N-retrospective` keys moved to `done` through a worktree-local feed and `sprint-ledger-sync`; no other
-  edge fired. Deviation: written by hand, not `bmad-retrospective -H`, because that skill reviews one epic and writes
-  Tier 3. The truth-up found three gaps the finding did not name, recorded as rows and not repaired: `pyforge-deps-test`
-  runs for no atlas change, `steward-test` misses the station `src/` its guild-env test reads, and the two `mypy` lanes
-  share one cache.
+  `chain_currency_sweep_check.py --project pyforge-atlas` exit 0, fleet-wide exit 0. Deviation: written by hand, not
+  `bmad-retrospective -H`, because that skill reviews one epic and writes Tier 3. The truth-up found three gaps the
+  finding did not name, recorded as rows and not repaired: `pyforge-deps-test` runs for no atlas change,
+  `steward-test` misses the station `src/` its guild-env test reads, and the two `mypy` lanes share one cache.
 
 - **Run 2026-10-25 (marshal) — 1 finding cleared, single station.** Entry: pyforge-marshal `staleness`, `feeds
   code→retro` (Story 103.1 moved the package `pyproject.toml` to 2026-10-25 with `mcp>=2.2.0`; the last retro was
-  2026-10-11). Exit: `chain_currency_sweep_check.py --project pyforge-marshal` exit 0. Remedy: a station retro over
-  Epics 103–105 (`planning-artifacts/retros/retro-pyforge-marshal-2026-10-25.md`), and the `epic-103-retrospective` and
-  `epic-104-retrospective` keys moved to `done` through a worktree-local feed and `sprint-ledger-sync`; landed with
-  Story 105.1's PR (#2314). Deviation: written by hand, not `bmad-retrospective -H`, for the reason the 2026-10-15 atlas
-  run gives. The retro found two defects the finding did not name, recorded as candidate fix stories and not repaired:
-  a `claude`-profile run's verify-fix turn launched `cursor-agent`, and a cached local pixi accepted a lock that every CI
-  runner refused.
+  2026-10-11). Exit: `chain_currency_sweep_check.py --project pyforge-marshal` exit 0. Deviation: written by hand, not
+  `bmad-retrospective -H`, for the reason the 2026-10-15 atlas run gives. The retro found two defects the finding did
+  not name, recorded as candidate fix stories and not repaired: a `claude`-profile run's verify-fix turn launched
+  `cursor-agent`, and a cached local pixi accepted a lock that every CI runner refused.
 
 - **Run 2026-10-25 (atlas) — 1 finding cleared, single station.** Entry: pyforge-atlas `staleness` with three edges:
   `feeds code→retro` (marshal Story 103.1 declared `numpy>=2.5.3` in the package `pyproject.toml` on 2026-10-25; the
   last retro was 2026-10-15) and `behind-code` on the PRD and the spine (both 2026-10-22). Exit:
-  `chain_currency_sweep_check.py --project pyforge-atlas` exit 0. Remedy: a station retro over Epics 30, 32–38 and Story
-  27.6 (`planning-artifacts/retros/retro-pyforge-atlas-2026-10-25.md`); PRD and spine `## Currency reconciliation —
-  2026-10-25` (no FR or AD change); the `epic-N-retrospective` keys for 30, 32–35, 37 and 38 moved to `done` through a
-  worktree-local feed and `sprint-ledger-sync`. Deviation: drafted by a subagent and checked against the code before
-  commit. The truth-up found what the finding did not name, recorded and not repaired: AD-3 counts ten pipelines where
-  twelve are registered, the MCP `list_pipelines` text calls its eight-name trigger set the registry,
+  `chain_currency_sweep_check.py --project pyforge-atlas` exit 0. Deviation: drafted by a subagent and checked against
+  the code before commit. The truth-up found what the finding did not name, recorded and not repaired: AD-3 counts ten
+  pipelines where twelve are registered, the MCP `list_pipelines` text calls its eight-name trigger set the registry,
   `test_dependency_completeness.py` runs on no atlas change (the third recurrence of `DW-atlas-retro-2026-10-15-4`),
   and `brotli` is still undeclared (`DW-atlas-34-5-1`).

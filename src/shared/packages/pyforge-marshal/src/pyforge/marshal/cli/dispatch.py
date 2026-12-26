@@ -10,18 +10,18 @@ cycle, so the CAP-2 zombie refusal, the CAP-5 one-per-station guard, and the
 CAP-5 cross-station overlap advisory are INHERITED, never re-implemented.
 Chaining is structural rather than scripted: a detached campaign supervisor
 re-runs the cycle, and a station whose story finished merge-through-finalize
-(CAP-4: CI-green merge, scoped ``sprint-ledger-sync --project <station>``,
-spec promotion) has an advanced ledger and a free slot, so the next cycle
-dispatches its next story. This supersedes ``.cursor/pyforge-fleet-drain/``'s
-hand-driven coordinator; campaign state lives in-repo under
-``pyforge-marshal``, never in session-local ``.cursor/`` YAML.
+(CAP-4: CI-green merge, then the ticket's plan marked ``done``) has moved its
+backlog on and freed its slot, so the next cycle dispatches its next story.
+This supersedes ``.cursor/pyforge-fleet-drain/``'s hand-driven coordinator;
+campaign state lives in-repo under ``pyforge-marshal``, never in session-local
+``.cursor/`` YAML.
 
 Story 22.11 (FR-193 CAP-10) extends this same surface with two pure
 read-scope/read-order overrides -- never a second campaign implementation:
 ``drain --station <slug>`` restricts one cycle to exactly one station's own
-tracked backlog (``execute_fleet_cycle``'s ``station`` argument), and
+backlog (``execute_fleet_cycle``'s ``station`` argument), and
 ``dispatch <slug> --stories k1,k2,...`` chains a caller-supplied ordered
-sequence on that station instead of its ledger order
+sequence on that station instead of its backlog order
 (``execute_fleet_cycle``'s ``explicit_stories`` argument, backed by
 ``dispatch_fleet.explicit_story_backlog``). ``dispatch --stories`` is a thin
 translation layer over ``run_fleet_drain`` itself -- both surfaces share one
@@ -250,7 +250,7 @@ _FLEET_SUPERVISOR_LOG_FILENAME = "fleet-drain-supervisor.log"
 _BASE_REF = ORIGIN_MAIN  # Story 60.1 (CAP-270): the full refname, never a short name a local ref can shadow
 
 #: How long the detached campaign supervisor waits between cycles -- passed
-#: to it, never slept on here. A cycle is cheap (ledger reads + git/process
+#: to it, never slept on here. A cycle is cheap (ticket reads + git/process
 #: facts) and a story takes minutes to hours, so this matches the per-story
 #: supervisor's own 60 s tick.
 _FLEET_TICK_SECONDS = 60
@@ -395,12 +395,9 @@ def _dispatch_scope_refusal(slug: str) -> Finding | None:
     when the parent shell's own ``BMAD_ACTIVE_PROJECT`` disagrees with the
     dispatch slug.
 
-    Story 64.1 (CAP-273, FR-219) retired the primary-checkout
-    ``verify_scope`` branch this function used to also run here, and marshal
-    Story 139.17 (CAP-278) retired the worktree-side one: after the move to
-    BMAD v7 nothing reads the active-project marker or the two top-level
-    artifact links, so a dispatch neither writes nor checks them in its
-    worktree or the primary checkout.
+    The parent shell's variable is the one thing it reads (Story 64.1,
+    CAP-273; marshal Story 139.17, CAP-278): a dispatch neither writes nor
+    checks a top-level artifact link in its worktree or the primary checkout.
     """
     env_slug = os.environ.get("BMAD_ACTIVE_PROJECT", "").strip()
     if env_slug and env_slug != slug:
@@ -749,7 +746,7 @@ def _surface_session_precondition_findings(
     --json`` right after ``repo_root`` resolves and fold a non-ok
     session-precondition verdict (pixi/pyforge-guild, bmad-method drift, the
     token-economy kit + codegraph index, gh auth/rate-limit, the Tier-3
-    sprint-status feed) into a WARN finding -- non-blocking, mirroring
+    feed) into a WARN finding -- non-blocking, mirroring
     ``_surface_worktree_wip_before_dispatch``'s shape. Never escalated to
     ERROR: a session-precondition gap is worth flagging before a dispatch
     launches, not worth refusing the launch over.
@@ -1702,7 +1699,7 @@ def _last_failed_dispatch_session_log(fs: FsPort, repo_root: Path, slug: str, st
 def _count_prior_failed_dispatch_attempts(fs: FsPort, repo_root: Path, slug: str, story_key: str) -> int:
     """Count failed dispatch runs for this story since the last completion.
 
-    Story 33.6 (CAP-2): mirrors spin's per-run struggle counter — a
+    Story 33.6 (CAP-2): mirrors a loop run's struggle counter — a
     successful completion resets the streak so an old failure history does
     not floor-raise an unrelated later retry.
     """
@@ -2154,7 +2151,7 @@ def _live_dispatch_evidence(
 
 def _load_station_deps_graph(repo_root: Path, slug: str) -> dict[str, tuple]:
     """Each ticket's feed key to its prerequisites, from the ticket tree's ``after`` as the drain's feed reads them
-    (steward Story 165.9; no v6 ``epics.md``). An initiative with no breakdown, or an unreadable tree, has none."""
+    (steward Story 165.9). An initiative with no breakdown, or an unreadable tree, has none."""
     if dispatch_core.ticket_initiative(repo_root, slug) is None:
         return {}
     try:
@@ -2257,12 +2254,12 @@ def station_finalize_pending_story(
     Part A's impure half: walk the MOST RECENT dispatch run, read the four
     facts the journal already carries (``story_key``, ``supervisor_pid``,
     ``completion_verdict``, ``landing_verdict``), and hand them plus the
-    tracked-ledger fact to the pure ``is_finalize_pending``.
+    backlog fact to the pure ``is_finalize_pending``.
 
     This is deliberately NOT a second completion judgment:
     ``resolve_dispatch_session_verdict`` / ``judge_dispatch_completion``
     are untouched, and nothing here reads the session's own self-report.
-    ``spin``'s in-flight probe has treated a live ``supervisor_pid`` as in
+    ``loop``'s in-flight probe has treated a live ``supervisor_pid`` as in
     flight since Story 34.1; the dispatch path simply never learned it.
     """
     # The verdict stays on journal + process facts (Epic 50 HARD boundary);
@@ -2312,8 +2309,8 @@ def station_finalize_pending_story(
     if landing_complete:
         evidence = (
             f"run {run_dir.name!r} journaled dispatch-land "
-            f"{journal.landing_verdict!r} and the tracked ledger still says "
-            "backlog -- finalize (ledger sync + spec promotion) is mid-flight"
+            f"{journal.landing_verdict!r} and the story is still on the "
+            "backlog -- finalize (plan mark) is mid-flight"
         )
     else:
         evidence = (
@@ -2560,10 +2557,10 @@ def station_in_flight_conflict(
     return None
 
 
-def _iter_spin_run_dirs(home: Path, slug: str) -> tuple[Path, ...]:
-    """Marshal spin run directories under a loop home (Story 34.1).
+def _iter_loop_run_dirs(home: Path, slug: str) -> tuple[Path, ...]:
+    """Marshal loop run directories under a loop home (Story 34.1).
 
-    Mirrors ``cli/spin.py::_latest_run_dir``'s own glob location and sort
+    Mirrors ``cli/loop_run.py::_latest_run_dir``'s own glob location and sort
     order, but returns every matching directory so a guard can walk newest-
     first rather than inspecting only the lexicographically latest id.
     """
@@ -2579,7 +2576,7 @@ def _iter_spin_run_dirs(home: Path, slug: str) -> tuple[Path, ...]:
         return ()
 
 
-def spin_loop_home_in_flight_conflict(
+def loop_home_in_flight_conflict(
     *,
     fs: FsPort,
     vcs: VcsPort,
@@ -2591,10 +2588,10 @@ def spin_loop_home_in_flight_conflict(
     effective_policy: policy.EffectivePolicy,
     preflight_advisories: list[Finding] | None = None,
 ) -> DispatchPreflightConflict | None:
-    """Refuse ``factory spin`` when this loop home already has a live run (34.1).
+    """Refuse ``factory loop`` when this loop home already has a live run (34.1).
 
     A narrowed call into ``station_in_flight_conflict`` for live factory-
-    dispatch sessions on the SAME home, then the spin-specific ``runs/``
+    dispatch sessions on the SAME home, then the loop-specific ``runs/``
     journals dispatch's guard does not walk. Reuses ``DispatchPreflightConflict``
     and ``MRS-DISP-021`` -- never a second, independently-drifting guard.
     """
@@ -2614,7 +2611,7 @@ def spin_loop_home_in_flight_conflict(
 
     from .status import _gather_run_journal_facts
 
-    for run_dir in reversed(_iter_spin_run_dirs(home, slug)):
+    for run_dir in reversed(_iter_loop_run_dirs(home, slug)):
         run_id = run_dir.name
         journal_facts = _gather_run_journal_facts(fs, run_dir, run_id)
         launch_pid = journal_facts.launch_pid
@@ -2635,7 +2632,7 @@ def spin_loop_home_in_flight_conflict(
         evidence = ", ".join(evidence_parts)
         return DispatchPreflightConflict(
             code="MRS-DISP-021",
-            message=(f"refusing spin: station {slug!r} already has in-flight spin ({evidence})"),
+            message=(f"refusing loop: station {slug!r} already has an in-flight loop run ({evidence})"),
             in_flight_story_key=run_id,
         )
     return None
@@ -2987,7 +2984,7 @@ def run_dispatch(
         # caller-supplied sequence is just `drain --mode drain_to_zero
         # --station <slug> --stories <raw_stories>` under the hood -- the
         # SAME chaining/preflight/journal machinery Story 22.7 built,
-        # scoped to this one station's explicit list instead of its ledger
+        # scoped to this one station's explicit list instead of its backlog
         # order.
         drain_args = argparse.Namespace(
             mode=dispatch_fleet.FleetCampaignMode.DRAIN_TO_ZERO.value,
@@ -3043,7 +3040,7 @@ def _readiness_challenge_before_launch(
     dispatch-launch intent carries (report path, counts); a red or refused review
     is ``MRS-DISP-067`` (WARN). It runs before the run is minted so a long review
     never leaves a half-launched run that reads as failed, and it never moves a
-    status, writes a ledger or refuses the dispatch."""
+    status or refuses the dispatch."""
     try:
         from .challenge import readiness_for_dispatch, readiness_payload
 
@@ -3159,8 +3156,8 @@ def dispatch_once(
     # Marshal Story 139.2 (MARSHL-CAP-159): on the ticket tree a story is a ticket of its station's
     # initiative. `find` resolves it and the feed lists it as startable before any worktree exists, in place of a
     # tracked story spec; `spec_path` is the plan `find` names (the build writes it) and `spec_text` the file the
-    # ticket declares its surface, difficulty and flag block in. A checkout with no initiative folder keeps the v6
-    # story spec below, unchanged.
+    # ticket declares its surface, difficulty and flag block in. A project with no ticket breakdown takes the
+    # story file below.
     ticket: DispatchTicket | None = None
     if station_initiative(repo_root, slug) is not None:
         ticket, ticket_refusal = resolve_dispatch_ticket(repo_root, slug, story, process=process)
@@ -3260,7 +3257,7 @@ def dispatch_once(
         data["serving_pool"] = dict(tier_resolution.serving_pools)
     # Story 28.1 (SPEC-marshal-token-economy CAP-1): the SAME composition
     # site `adapters/harness_bmadloop.py::render_policy_toml` (bmad-loop
-    # spin) resolves its `[context]` block from -- one function, both
+    # loop) resolves its `[context]` block from -- one function, both
     # engines. Story 28.2 (CAP-2) makes the `wire` entry of this SAME
     # payload load-bearing on this engine: it is handed to
     # `BuildHarnessPort.dispatch` below, which resolves the profile's
@@ -3275,7 +3272,7 @@ def dispatch_once(
     # the launch result and so used to omit the key from precisely the
     # envelope an operator most wants to inspect. `ports/build_harness.py`
     # promises the disposition is "a recorded fact of every dispatch", and
-    # `cli/spin.py` echoes its own unconditionally; a key that is sometimes
+    # `cli/loop_run.py` echoes its own unconditionally; a key that is sometimes
     # absent makes every consumer guard a read that was specified not to
     # need one. Overwritten with the real decision once a launch returns.
     data["wire"] = harness_profile.WireWrap(applied=False).journal_payload()
@@ -3352,7 +3349,7 @@ def dispatch_once(
     # model that belongs to a DIFFERENT provider than whichever profile the
     # walk above actually landed on (harness_preference has no bmad-loop
     # counterpart, a candidate's auth/binary failed, a transient exclusion
-    # kicked in, etc.). render_policy_toml (the bmad-loop `spin` engine)
+    # kicked in, etc.). render_policy_toml (the bmad-loop `loop` engine)
     # already guards this same mismatch at render time; this is the SAME
     # guard for the `dispatch` engine, applied once the REAL harness is
     # known. A mismatch drops the model override entirely (never launches a
@@ -3610,7 +3607,7 @@ def dispatch_once(
 
     # Story 29.2: worktree spec status: done (follow-up not recommended)
     # is session-terminal. CAP-4 only — never another build session
-    # because main's ledger is still backlog.
+    # because main's plan is not yet ``done``.
     spec_status_rewrite: dict[str, str] | None = None
     if ticket is not None:
         # Marshal Story 139.2: the result is the worktree plan's frontmatter, and marshal writes no status into it --
@@ -3619,9 +3616,7 @@ def dispatch_once(
         rewritten_spec_text = live_spec_text
     else:
         live_spec_text = _spec_text_prefer_worktree(spec_path, repo_root, worktree, spec_text)
-        rewritten_spec_text, spec_status_rewrite = dispatch_core.rewrite_worktree_spec_status_for_bmad_build_auto(
-            live_spec_text
-        )
+        rewritten_spec_text, spec_status_rewrite = dispatch_core.rewrite_worktree_spec_status_for_launch(live_spec_text)
     if spec_status_rewrite is not None:
         try:
             fs.write_text_atomic(spec_path, rewritten_spec_text)
@@ -4575,11 +4570,11 @@ def run_dispatch_resume(
 #                 running concurrently. FR-184's in-loop max_parallel clamp
 #                 is not read, written, or referenced anywhere here.
 #   land+chain <- the per-story dispatch supervisor each launch spawns already
-#                 owns verify -> land -> `dispatch_land_finalize` (merge,
-#                 scoped `sprint-ledger-sync --project <station>`, spec
-#                 promotion). The fleet mode adds no landing path at all: it
-#                 re-reads the advanced ledger on the next cycle, finds the
-#                 station's slot free, and dispatches the next story.
+#                 owns verify -> land -> `dispatch_land_finalize` (after the
+#                 merge: the ticket's plan marked `done`, its deferrals carried
+#                 into the deferred-work ledger). The fleet mode adds no landing
+#                 path at all: it re-reads the tickets on the next cycle, finds
+#                 the station's slot free, and dispatches the next story.
 # =============================================================================
 
 
@@ -4625,7 +4620,7 @@ def add_factory_drain_subparser(factory_subparsers: argparse._SubParsersAction) 
         default=None,
         help=(
             "Chain a caller-supplied ordered story-key sequence on "
-            "--station's own backlog instead of its ledger order (Story "
+            "--station, instead of that station's backlog order (Story "
             "22.11, FR-193 CAP-10) -- comma-separated, requires --station. "
             "Normally reached via `marshal factory dispatch <slug> "
             "--stories ...`; --once/--campaign chaining consumes this "
@@ -4743,8 +4738,7 @@ def add_factory_drain_subparser(factory_subparsers: argparse._SubParsersAction) 
 
 def _preflight_explicit_story_specs(repo_root: Path, slug: str, stories: tuple[str, ...]) -> tuple[str, ...]:
     """Stories in ``stories`` with nothing to declare them -- fast-fail before mint. Marshal Story 139.28
-    (DW-steward-165-12): on the ticket tree a ticket's story file or plan (``story_declared_text``), not the v6
-    story-spec glob, which finds nothing for a ticket."""
+    (DW-steward-165-12): what declares a story is ``story_declared_text``'s."""
     missing: list[str] = []
     for story in stories:
         if story_declared_text(repo_root, slug, story) is None:
@@ -4789,8 +4783,7 @@ def gather_fleet_missing_spec_escalations(
     backlog is blocked on a missing spec. Reads the latest fleet-drain
     campaign journal only -- never auto-authors specs. Marshal Story 139.18:
     the station's remaining backlog is its not-started tickets, read from its
-    ticket tree through the status table (the v6 ledger twin before);
-    ``harness`` and ``vcs`` are no longer read.
+    ticket tree through the status table; ``harness`` and ``vcs`` are not read.
     """
     del harness, vcs
     run_id = dispatch_fleet.latest_fleet_campaign_run_id(repo_root)
@@ -4945,8 +4938,8 @@ def _read_fleet_queue_config(
 
     The in-repo analog of the interim runner's ``queues.yaml``
     ``order_overrides``/``skip_policies`` blocks -- minus its ``stations:``
-    block, which was a regenerated copy of state the tracked ledgers already
-    hold. Absent (the default) means "ledger order, no skips"; unreadable or
+    block, which was a regenerated copy of state the ticket trees already
+    hold. Absent (the default) means "backlog order, no skips"; unreadable or
     malformed is reported, never silently treated as absent.
 
     Every ``skip_policies`` entry is an operator's DECLARED skip, honored
@@ -4968,7 +4961,7 @@ def _read_fleet_queue_config(
                 severity=Severity.WARN,
                 message=(
                     f"cannot parse fleet queue overrides at {path}: {exc} "
-                    "-- falling back to tracked-ledger order with no skips"
+                    "-- falling back to backlog order with no skips"
                 ),
                 path=str(path),
             )
@@ -4984,7 +4977,7 @@ def _read_fleet_queue_config(
                 message=(
                     f"fleet queue overrides at {path} must be a mapping, got "
                     f"{type(document).__name__} -- falling back to "
-                    "tracked-ledger order with no skips"
+                    "backlog order with no skips"
                 ),
                 path=str(path),
             )
@@ -5480,7 +5473,7 @@ def plan_followup_reviews(
 class StationCyclePlan:
     """One station's queue computation for one drain cycle (Story 65.1).
 
-    FACTS only -- ledger, backlog, blocked map, queue decision and (parallel
+    FACTS only -- statuses, backlog, blocked map, queue decision and (parallel
     mode) the wave -- never a finding and never a write, so
     ``execute_fleet_cycle`` keeps every emission and every writer in its
     existing order while ``factory drain --plan`` reads the very same facts.
@@ -5498,7 +5491,7 @@ class StationCyclePlan:
 
     ``backlog`` is the implementable backlog followed by ``followup_stories`` (Story 73.2, CAP-281): the
     follow-up reviews of already-landed stories the campaign selected for this station, newest landing first.
-    They are queue entries only -- their ledger rows stay ``done``."""
+    They are queue entries only -- their stories stay ``done``."""
 
     slug: str
     ledger_path: Path
@@ -5555,14 +5548,14 @@ def needs_target_statuses(repo_root: Path, notes: Iterable[Sequence[str]]) -> di
 
 def station_initiative(repo_root: Path, slug: str) -> Path | None:
     """The station's initiative folder in the canonical checkout when the ticket tree holds it, else ``None`` (a
-    checkout from before the move, whose feed is still the tracked v6 ledger). Marshal Story 139.4."""
+    project with no ticket breakdown). Marshal Story 139.4."""
     return dispatch_core.ticket_initiative(repo_root, slug)
 
 
 def station_feed_path(repo_root: Path, slug: str) -> tuple[Path, str | None]:
     """The station's feed in the canonical checkout -- its initiative folder -- and ``None``; or, when the initiative
-    holds no ticket breakdown, the breakdown file the drain looked for and the reason it reads nothing. The drain reads
-    no v6 sprint ledger in its place (marshal Story 139.26, MARSHL-CAP-307)."""
+    holds no ticket breakdown, the breakdown file the drain looked for and the reason it reads nothing (marshal
+    Story 139.26, MARSHL-CAP-307)."""
     initiative = station_initiative(repo_root, slug)
     if initiative is not None:
         return initiative, None
@@ -5574,7 +5567,7 @@ def station_feed_path(repo_root: Path, slug: str) -> tuple[Path, str | None]:
     breakdown = folder / dispatch_core._TICKETS_DIRNAME / dispatch_core._TICKETS_TOML
     return breakdown, (
         f"station {slug!r} holds no ticket breakdown: no {breakdown} and no epic's under it -- the drain reads the "
-        "ticket tree only and opens no v6 sprint ledger"
+        "ticket tree only"
     )
 
 
@@ -5604,8 +5597,7 @@ def _read_ticket_text(path: Path | None) -> str | None:
 
 def ticket_declaring_file(story_file: Path | None, plan: Path | None) -> tuple[Path, str] | None:
     """The file a ticket declares its ``surface``, ``difficulty`` and flag block in, with its text (operator ruling
-    2026-12-07 (ag)): its story file, and its plan only where the story file declares no ``surface`` (a story
-    finished before the move). A surface the story file writes in a form the parser does not read stays the story
+    2026-12-07 (ag)): its story file, and its plan only where the story file declares no ``surface``. A surface the story file writes in a form the parser does not read stays the story
     file's own declaration: it is never widened past to the plan. ``None`` when neither file can be read. Marshal
     Stories 139.4 and 139.2."""
     candidates: list[tuple[Path, str]] = []
@@ -5625,7 +5617,7 @@ def ticket_declaring_file(story_file: Path | None, plan: Path | None) -> tuple[P
 def story_declared_text(repo_root: Path, slug: str, story: str) -> str | None:
     """The text ``story`` declares its ``surface``, ``difficulty`` and flag block in: on the ticket tree the file the
     launch reads (``ticket_declaring_file`` over the ticket's story file and plan, from the row
-    ``dispatch_core.ticket_row`` gives); on a checkout whose initiative holds no breakdown, the tracked v6 story spec.
+    ``dispatch_core.ticket_row`` gives); for a project with no ticket breakdown, its story file.
     ``None`` when there is nothing to read. Starts no process. Marshal Story 139.28 (DW-marshal-139-2-2)."""
     if dispatch_core.ticket_initiative(repo_root, slug) is not None:
         row = dispatch_core.ticket_row(repo_root, slug, story)
@@ -5637,8 +5629,8 @@ def story_declared_text(repo_root: Path, slug: str, story: str) -> str | None:
 
 def _story_spec_in_worktree(repo_root: Path, slug: str, story: str, worktree: Path) -> Path | None:
     """Where a story's run records its status in its dispatch ``worktree``: on the ticket tree the ticket's plan, read
-    in the worktree where the build writes it (``dispatch_core.ticket_plan_path``, as the supervisor reads it); on a
-    checkout whose initiative holds no breakdown, the tracked v6 story spec relocated into the worktree. ``None``
+    in the worktree where the build writes it (``dispatch_core.ticket_plan_path``, as the supervisor reads it); for a
+    project with no ticket breakdown, its story file relocated into the worktree. ``None``
     when there is none. Marshal Story 139.28."""
     if dispatch_core.ticket_initiative(repo_root, slug) is not None:
         row = dispatch_core.ticket_row(repo_root, slug, story)
@@ -5727,7 +5719,7 @@ def resolve_dispatch_ticket(
     """Marshal Story 139.2's launch precondition on the ticket tree, decided before any worktree is provisioned, in
     place of a tracked story spec: ``tickets.py find`` resolves the reference (else ``MRS-DISP-005``) and the
     station's feed (Story 139.4) lists it as startable (else ``MRS-DISP-070``, naming why). A key written before the
-    move resolves through the initiative's ``v6_key``; any other form is read as the reference it normalizes to.
+    move resolves through the initiative's ``ledger_key``; any other form is read as the reference it normalizes to.
     Reads only: the script runs through ``process`` with the canonical checkout as ``--project-root``."""
     root = dispatch_core.canonical_repo_root(repo_root)
     initiative = planning_store.initiative_dir(root, slug)
@@ -5736,11 +5728,11 @@ def resolve_dispatch_ticket(
         return None, Finding(code=code, severity=Severity.ERROR, message=message)
 
     try:
-        v6 = ticket_tree.v6_keys(root, slug)
+        by_ledger_key = ticket_tree.ledger_keys(root, slug)
     except ticket_tree.TicketTreeError as exc:
         return refuse(TICKET_NOT_FOUND_CODE, f"cannot read the ticket tree of {str(initiative)!r}: {exc}")
     try:
-        ref = v6[story] if story in v6 else render_feed_key(normalize(story))
+        ref = by_ledger_key[story] if story in by_ledger_key else render_feed_key(normalize(story))
     except ValueError as exc:
         return refuse("MRS-DISP-002", f"malformed story key {story!r}: {exc}")
     try:
@@ -5791,7 +5783,7 @@ def read_station_ticket_feed(repo_root: Path, slug: str, *, process: ProcessPort
     """One station's story feed from its initiative (marshal Story 139.4, MARSHL-CAP-307).
 
     ``status`` and ``next_tickets`` run the ticket tree's own script through ``process`` with the canonical
-    checkout as ``--project-root``; ``read_statuses`` and ``v6_keys`` read the same initiative without a process;
+    checkout as ``--project-root``; ``read_statuses`` and ``ledger_keys`` read the same initiative without a process;
     each ready ticket's story file gives its declared surface and difficulty. Raises what
     ``pyforge.core.ticket_tree`` raises (``TicketTreeError``, ``TicketStoreRefused``)."""
     root = dispatch_core.canonical_repo_root(repo_root)
@@ -5799,7 +5791,7 @@ def read_station_ticket_feed(repo_root: Path, slug: str, *, process: ProcessPort
     status_payload = ticket_tree.status(root, slug, runner=process)
     next_payload = ticket_tree.next_tickets(root, slug, runner=process)
     reader_refs = tuple(row.ref for row in ticket_tree.read_statuses(root, slug))
-    v6 = ticket_tree.v6_keys(root, slug)
+    by_ledger_key = ticket_tree.ledger_keys(root, slug)
     ready = next_payload.get("ready_to_start")
     ready_rows = [row for row in (ready if isinstance(ready, list) else []) if isinstance(row, Mapping)]
     declarations = {str(row.get("ref")): _ticket_declaration(initiative, row) for row in ready_rows}
@@ -5811,7 +5803,7 @@ def read_station_ticket_feed(repo_root: Path, slug: str, *, process: ProcessPort
         status_payload=status_payload,
         next_payload=next_payload,
         reader_refs=reader_refs,
-        v6_keys=v6,
+        ledger_keys=by_ledger_key,
         declarations=declarations,
         needs=needs,
         station_statuses=needs_target_statuses(root, needs.values()),
@@ -5855,9 +5847,9 @@ def plan_station_cycle(
     given (newest landing first), before ``plan_station_queue`` runs -- so mode accounting, declared skips, the
     blocked map and campaign blocks apply to it as to any story. Never under ``explicit_stories``
     (``--stories`` is unchanged)."""
-    # Marshal Story 139.4: the station's initiative is its feed. The queue file's keys resolve through `v6_key` or
+    # Marshal Story 139.4: the station's initiative is its feed. The queue file's keys resolve through `ledger_key` or
     # take `<station>:<epic>.<entry>`; the order is the script's build order, overrides first. Marshal Story 139.26:
-    # it is the only feed -- a station whose initiative holds no breakdown is reported, and no v6 ledger is opened.
+    # it is the only feed -- a station whose initiative holds no breakdown is reported.
     ledger_path, missing = station_feed_path(repo_root, slug)
     if missing is not None:
         return StationCyclePlan(slug=slug, ledger_path=ledger_path, ledger_error=missing)
@@ -5866,8 +5858,8 @@ def plan_station_cycle(
     except (ticket_tree.TicketTreeError, ticket_tree.TicketStoreRefused, OSError, ValueError) as exc:
         return StationCyclePlan(slug=slug, ledger_path=ledger_path, ledger_error=str(exc))
     statuses = feed.statuses
-    resolved_skips, skip_findings = dispatch_fleet.resolve_station_skips(slug, station_skips, feed.v6_keys)
-    resolved_override, override_findings = dispatch_fleet.resolve_queue_keys(slug, order_override, feed.v6_keys)
+    resolved_skips, skip_findings = dispatch_fleet.resolve_station_skips(slug, station_skips, feed.ledger_keys)
+    resolved_override, override_findings = dispatch_fleet.resolve_queue_keys(slug, order_override, feed.ledger_keys)
     station_skips = resolved_skips
     order_override = resolved_override if order_override is not None else None
     feed_findings = (*feed.findings, *skip_findings, *override_findings)
@@ -5881,8 +5873,8 @@ def plan_station_cycle(
         followup_stories = dispatch_fleet.followup_backlog_entries(followups, statuses, backlog)
         backlog = backlog + followup_stories
     effective_policy = _compose_policy(slug, flags=policy_flags)
-    # Story 50.1 Part A: the ~45 s window between session exit and ledger
-    # promotion. Reported IN_FLIGHT (deliberately absent from
+    # Story 50.1 Part A: the ~45 s window between session exit and finalize's
+    # plan mark. Reported IN_FLIGHT (deliberately absent from
     # TERMINAL_STATION_STATUSES), so this station provisions nothing this
     # cycle and the campaign chains its next ready story on the following
     # one instead of re-dispatching or blocking on the story it just landed.
@@ -6059,10 +6051,10 @@ def execute_fleet_cycle(
     """One fleet-drain cycle: plan every station, dispatch the eligible ones.
 
     Story 22.11 (FR-193 CAP-10): ``station``, when given, restricts this
-    cycle to exactly one station's own tracked backlog -- every other
-    station's ledger is never even read, so it is provably untouched by
+    cycle to exactly one station's own backlog -- every other
+    station's tickets are never even read, so it is provably untouched by
     this invocation. ``explicit_stories``, when given (only meaningful
-    alongside ``station``), replaces that one station's ledger-derived
+    alongside ``station``), replaces that one station's ticket-derived
     backlog with the caller's own ordered sequence (re-filtered to
     not-yet-``done`` every cycle) instead of reordering the full backlog
     the way ``order_override`` does.
@@ -6500,7 +6492,7 @@ def execute_fleet_cycle(
         ],
         # What `complete` does NOT mean: `complete` is "this campaign can do
         # nothing more", and these stations still have work marshal could not
-        # take (unreadable ledger, blocked head story, everything skipped,
+        # take (unreadable ticket feed, blocked head story, everything skipped,
         # `leave_one`'s deliberate tail, a parallel wave that held every candidate).
         "unresolved": [{"station": r.slug, "status": r.status.value, "remaining": r.remaining} for r in unresolved],
     }
@@ -6614,7 +6606,7 @@ def _fold_campaign_journal(fs: FsPort, run_dir: Path) -> FoldResult | None:
     # forever and the campaign could never report itself complete.
     # Deferred import, matching `cli/deploy.py`'s own `.gate` convention: a
     # module-level `from .gate import ...` here would be load-order fragile
-    # (gate -> spin -> dispatch). The helper is reused rather than re-copied.
+    # (gate -> loop -> dispatch). The helper is reused rather than re-copied.
     from .gate import _sidecar_refs_for_fold
 
     sidecars: dict[str, str | None] = {}
@@ -6718,7 +6710,7 @@ def _spawn_campaign_supervisor(
     Story 22.11 (FR-193 CAP-10): ``station``/``stories`` are threaded
     through so every SUPERVISED tick re-runs the SAME scoped/sequenced
     campaign -- omitting them here would silently widen a station-scoped or
-    explicit-sequence campaign back to fleet-wide/ledger-order on its very
+    explicit-sequence campaign back to fleet-wide/backlog-order on its very
     first re-tick.
 
     Story 81.3: ``retry_environment_blocks`` rides the same way, as a trailing
@@ -6841,7 +6833,7 @@ def run_fleet_drain(
     # `execute_fleet_cycle`, which re-checks it every cycle -- cheap and
     # correct on every supervised tick, not just the first). --stories
     # names an explicit ordered sequence on that station instead of its
-    # ledger order; it REQUIRES --station, since a sequence names exactly
+    # backlog order; it REQUIRES --station, since a sequence names exactly
     # one station's backlog.
     raw_station = getattr(args, "station", None)
     station: str | None = None
@@ -6913,9 +6905,9 @@ def run_fleet_drain(
         if not is_resumed:
             assert station is not None  # enforced above: --stories requires --station
             # Check station liveness BEFORE touching the filesystem for its
-            # ledger -- an unknown `--station` must surface as MRS-DRAIN-013
+            # tickets -- an unknown `--station` must surface as MRS-DRAIN-013
             # ("not among the live stations") rather than as a misleading
-            # MRS-DRAIN-015 ledger-read failure (review finding, Story 22.11
+            # MRS-DRAIN-015 ticket-read failure (review finding, Story 22.11
             # patch pass; `execute_fleet_cycle` re-checks this too, cheaply,
             # on every cycle).
             live_slugs = dispatch_fleet.fleet_station_slugs(dispatch_core.list_station_slugs(repo_root))
@@ -6932,8 +6924,7 @@ def run_fleet_drain(
                 )
                 return _emit(args, data, findings, command="factory drain")
             # Marshal Story 139.4: on the ticket tree the station's open tickets are its backlog. Marshal Story
-            # 139.26: the tree is the only feed; a station whose initiative holds no breakdown is refused here, and
-            # no v6 ledger is opened.
+            # 139.26: the tree is the only feed; a station whose initiative holds no breakdown is refused here.
             ledger_path, missing = station_feed_path(repo_root, station)
             try:
                 if missing is not None:
@@ -7130,7 +7121,7 @@ def run_fleet_drain(
             # Story 22.11 patch pass: a station-scoped/sequenced campaign's
             # recovery command must repeat --station/--stories, or following
             # this message literally silently widens the resumed cycle back
-            # to fleet-wide/ledger-order (review finding). Story 81.3: the
+            # to fleet-wide/backlog-order (review finding). Story 81.3: the
             # same holds for --retry-environment-blocks -- a manual resume
             # without it stops on the block the campaign was told to skip.
             recovery_flags = ""

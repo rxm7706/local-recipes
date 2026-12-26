@@ -7,9 +7,9 @@ Matrix, driven entirely through FAKE ``VcsPort``/``FsPort`` implementations
 ``.calls`` so "no I/O attempted" scenarios (malformed slug) can be asserted
 exactly, not just inferred from the outcome. The one exception is Story
 136.8's ``real_tree`` tests: they pass the real ``LocalFs`` (under
-``tmp_path``, still no ``git``), because what they prove -- ``verify_scope``
-agreeing, a real directory surviving a refusal -- is a fact about a real
-filesystem that a fake can only restate.
+``tmp_path``, still no ``git``), because what they prove -- the link
+reaching the canonical store, a real directory surviving a refusal -- is a fact
+about a real filesystem that a fake can only restate.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import jsonschema
 import pytest
+from pyforge.core import ticket_tree
 from pyforge.core.report import BASE_ENVELOPE_SCHEMA, compose
 
 from pyforge import marshal as marshal_package
@@ -34,7 +35,6 @@ from pyforge.marshal.core.egress import Redacted
 from pyforge.marshal.core.verdict import EXIT_OK
 from pyforge.marshal.ports.fs import AdvisoryLock
 from pyforge.marshal.ports.vcs import WorktreeEntry
-from pyforge.marshal.scope import verify_scope
 from pyforge.marshal.seed.verbs.kit import INDEX_TIMEOUT_S
 
 # Story 116.2 (MARSHL-CAP-305): a path literal that names a tracked file is joined from its
@@ -42,39 +42,6 @@ from pyforge.marshal.seed.verbs.kit import INDEX_TIMEOUT_S
 # fixture path or a value the code under test names, never a read of the tracked tree.
 
 _SCHEMA_PATH = Path(marshal_package.__file__).resolve().parent / "schemas" / "envelope.v1.json"
-
-
-def _seed_real_home_scope(
-    home: Path,
-    *,
-    marker: str | None = None,
-    planning_target: str | Path | None = None,
-    implementation_target: str | Path | None = None,
-) -> None:
-    """Write real marker/symlink files so ``verify_scope`` (stdlib Path I/O) sees them.
-
-    FakeFs drives skip/write via FsPort; Story 20.7's MRS-INIT-003 guard reads
-    the real filesystem through ``verify_scope``. Desync / wrong-project tests
-    must seed both.
-    """
-    home.mkdir(parents=True, exist_ok=True)
-    if marker is not None:
-        marker_path = home / "_bmad" / "custom" / ".active-project"
-        marker_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = marker if marker.endswith("\n") else marker + "\n"
-        marker_path.write_text(payload, encoding="utf-8")
-    out = home / "_bmad-output"
-    out.mkdir(parents=True, exist_ok=True)
-    if planning_target is not None:
-        link = out / "planning-artifacts"
-        if link.exists() or link.is_symlink():
-            link.unlink()
-        link.symlink_to(Path(planning_target))
-    if implementation_target is not None:
-        link = out / "implementation-artifacts"
-        if link.exists() or link.is_symlink():
-            link.unlink()
-        link.symlink_to(Path(implementation_target))
 
 
 class FakeVcs:
@@ -193,7 +160,7 @@ class FakeVcs:
         self.worktree_dirs.add(home)
         if self.populate_home_project_dir:
             slug = branch.removeprefix("loop/")
-            self.worktree_dirs.add(home / "_bmad-output" / "projects" / slug / "planning-artifacts")
+            self.worktree_dirs.add(home / "_bmad-output" / "projects" / slug)
 
     def list_worktrees(self, repo_root: Path) -> tuple[WorktreeEntry, ...]:
         self.calls.append("list_worktrees")
@@ -387,7 +354,7 @@ class FakeFs:
 
     def create_dir_exclusive(self, path: Path) -> None:
         """Story 4.2's teardown abandonment-journaling path -- mirrors
-        ``test_spin.py::FakeFs``'s own identical method exactly (the same
+        ``test_loop_run.py::FakeFs``'s own identical method exactly (the same
         run-directory creation primitive, reused here for a teardown-minted
         "run")."""
         self.calls.append("create_dir_exclusive")
@@ -396,7 +363,7 @@ class FakeFs:
         self.dirs.add(path)
 
     def append_line(self, path: Path, line: str, *, fsync: bool) -> None:
-        """Mirrors ``test_spin.py::FakeFs``'s own identical method."""
+        """Mirrors ``test_loop_run.py::FakeFs``'s own identical method."""
         self.calls.append("append_line")
         if self.fail_append_line:
             raise self.fail_append_line
@@ -435,8 +402,8 @@ class FakeHarness:
         # 2026-09-10: Tier-3-vs-ledger drift check. Empty by default on
         # both sides -- `ledger_raw or tier3_raw` is falsy, so the drift
         # block is skipped and existing tests see no new findings/calls.
-        self.ledger_statuses_map: dict[str, tuple[tuple[str, str], ...]] = {}
-        self.fail_ledger_story_statuses: Exception | None = None
+        self.feed_statuses: tuple[tuple[str, str], ...] = ()
+        self.fail_feed_story_statuses: Exception | None = None
         # Story 6.3: `run_preflight`'s own new `gather_conformance_findings`
         # step. Empty by default -- no configured adapter's declared tree
         # differs from canonical -- so existing preflight tests (none of
@@ -481,11 +448,14 @@ class FakeHarness:
         self.calls.append("story_feed_error")
         return self.feed_error
 
-    def ledger_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
-        self.calls.append(f"ledger_story_statuses:{path.name}")
-        if self.fail_ledger_story_statuses:
-            raise self.fail_ledger_story_statuses
-        return self.ledger_statuses_map.get(path.name, ())
+    def story_feed_path(self, project: Path, implementation_artifacts: Path) -> Path:
+        return implementation_artifacts / "feed.yaml"
+
+    def feed_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
+        self.calls.append(f"feed_story_statuses:{path.name}")
+        if self.fail_feed_story_statuses:
+            raise self.fail_feed_story_statuses
+        return self.feed_statuses
 
     def adapter_skill_trees(self, project: Path) -> dict[str, str]:
         """Story 6.3: `run_preflight`'s own new `gather_conformance_findings`
@@ -522,7 +492,7 @@ def _sandbox_state_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
 @pytest.fixture(autouse=True)
 def _loop_homes_unparked(monkeypatch: pytest.MonkeyPatch) -> None:
     """Story 139.7 (MARSHL-CAP-309): the loop homes are parked, and every test here holds the
-    machinery that stays, unreached, for the Story that un-parks (the preflight story-feed and Tier-3 drift checks); each runs it with the switch off.
+    machinery that stays, unreached, for the Story that un-parks (the preflight story-feed and drift checks); each runs it with the switch off.
     ``test_loop_homes_parked.py`` holds the parked behaviour."""
     from pyforge.marshal.core import status as status_core
 
@@ -535,14 +505,14 @@ def repo_root(tmp_path: Path) -> Path:
 
 
 def _provisioned_project(repo_root: Path, slug: str) -> set[Path]:
-    return {repo_root / "_bmad-output" / "projects" / slug / "planning-artifacts"}
+    return {repo_root / "_bmad-output" / "projects" / slug}
 
 
 def _home_with_project(home: Path, slug: str) -> set[Path]:
     """A pre-existing home directory whose checked-out tree contains the
     project -- what the in-home project gate probes after the worktree
     step reports skipped."""
-    return {home, home / "_bmad-output" / "projects" / slug / "planning-artifacts"}
+    return {home, home / "_bmad-output" / "projects" / slug}
 
 
 def _tier3_paths(repo_root: Path, home: Path, slug: str) -> tuple[Path, Path]:
@@ -556,7 +526,7 @@ def _tier3_paths(repo_root: Path, home: Path, slug: str) -> tuple[Path, Path]:
 def _converge_tier3(fs: FakeFs, repo_root: Path, home: Path, slug: str) -> None:
     """Pre-seed `fs` so the `tier3_backlink` step is already converged
     (matching symlink + canonical dir present) -- used by tests that need
-    to isolate the planning-artifacts marker/symlink pair from this new
+    to isolate the top-level link from this
     step's own writes, which otherwise land in the SAME `repoint_calls`
     list (both steps call `repoint_symlink_atomic`)."""
     canonical, local = _tier3_paths(repo_root, home, slug)
@@ -576,7 +546,6 @@ def test_fresh_provision_all_steps_done(repo_root, capsys):
     assert "worktree: done" in out
     assert "tier3_backlink: done" in out
     assert "symlink: done" in out
-    assert "marker: done" in out
     assert vcs.add_worktree_calls == [(repo_root, vcs.worktrees["loop/acme"], "loop/acme", "refs/heads/main")]
 
 
@@ -606,25 +575,6 @@ def test_launch_line_quotes_a_home_path_with_spaces(repo_root, tmp_path, monkeyp
     assert f"cd {shlex.quote(str(home))} && export BMAD_ACTIVE_PROJECT=acme" in out
 
 
-def test_fresh_provision_writes_symlink_before_marker(repo_root):
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    # symlink write recorded strictly before the marker write
-    assert fs.calls.index("repoint_symlink_atomic") < fs.calls.index("write_text_atomic")
-
-
-def test_fresh_provision_marker_and_symlink_agree_with_slug(repo_root):
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    home = vcs.worktrees["loop/acme"]
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
-    assert fs.texts[marker_path].strip() == "acme"
-    assert fs.symlinks[link_path] == Path("projects/acme/planning-artifacts")
-
-
 # --- idempotent re-run -----------------------------------------------------------
 
 
@@ -652,7 +602,6 @@ def test_idempotent_rerun_all_steps_skipped_and_zero_writes(repo_root, capsys):
     assert "worktree: skipped" in out
     assert "tier3_backlink: skipped" in out
     assert "symlink: skipped" in out
-    assert "marker: skipped" in out
     # zero NEW writes on the second call
     assert fs.write_calls == writes_before
     assert fs.repoint_calls == repoints_before
@@ -729,7 +678,7 @@ def test_init_mcp_json_write_failure_reports_finding(repo_root, tmp_path, monkey
     """``fs.fail_write_text`` fails EVERY ``write_text_atomic`` call, so the
     provisioning steps are converged (skipped) on a FIRST run before the
     policy declares any ``mcp_servers`` -- the failure is injected only on
-    the SECOND run, once worktree/tier3_backlink/symlink/marker are all
+    the SECOND run, once worktree/tier3_backlink/symlink are all
     already ``skipped`` and the mcp.json render is the only write left to
     attempt."""
     fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
@@ -779,19 +728,6 @@ def test_unknown_project_reports_finding_and_creates_no_worktree(repo_root, caps
     assert "worktree_path_for_branch" not in vcs.calls
 
 
-def test_project_dir_without_planning_artifacts_reports_mrs_init_002(repo_root, capsys):
-    """Review finding: the project dir existing is not enough -- without
-    this check, a project missing its planning-artifacts subdirectory would
-    pass this gate and the symlink step would create a DANGLING link."""
-    vcs = FakeVcs(repo_root=repo_root)
-    fs = FakeFs(project_dirs={repo_root / "_bmad-output" / "projects" / "acme"})
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-002" in out
-    assert vcs.add_worktree_calls == []
-
-
 # --- worktree op fails: MRS-INIT-004 --------------------------------------------
 
 
@@ -805,7 +741,6 @@ def test_worktree_add_failure_reports_finding_and_stops(repo_root, capsys):
     assert "MRS-INIT-004" in out
     assert "worktree: failed" in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.write_calls == []
     assert fs.repoint_calls == []
 
@@ -837,7 +772,7 @@ def test_stale_worktree_entry_reports_finding_instead_of_skipping(repo_root, tmp
     """Review finding: git can still register a worktree whose directory was
     deleted by hand rather than via `git worktree remove` (this repo's own
     history: a failed removal still de-registers). Trusting the git record
-    alone would silently write marker/symlink into a phantom path."""
+    alone would silently write links into a phantom path."""
     vcs = FakeVcs(repo_root=repo_root)
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
@@ -849,107 +784,6 @@ def test_stale_worktree_entry_reports_finding_instead_of_skipping(repo_root, tmp
     assert "prune" in out
     assert fs.write_calls == []
     assert fs.repoint_calls == []
-
-
-# --- marker/symlink desync: MRS-INIT-003, blocking before any write ------------
-
-
-def test_marker_symlink_desync_blocks_before_any_write(repo_root, tmp_path, capsys):
-    vcs = FakeVcs(repo_root=repo_root)
-    home = tmp_path / "loop-homes" / "acme"
-    vcs.worktrees["loop/acme"] = home
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme") | _home_with_project(home, "acme"))
-    # Pre-converge the (independent) tier3_backlink step so its own write
-    # doesn't land in the same fs.repoint_calls list this test inspects --
-    # this test's own concern is the planning-artifacts marker/symlink pair.
-    _converge_tier3(fs, repo_root, home, "acme")
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "other-project\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = Path("projects/yet-another/planning-artifacts")
-    _seed_real_home_scope(
-        home,
-        marker="other-project",
-        planning_target="projects/yet-another/planning-artifacts",
-    )
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
-    assert "tier3_backlink: skipped" in out
-    assert fs.write_calls == []
-    assert fs.repoint_calls == []
-
-
-def test_home_agreeing_on_wrong_project_is_refused(repo_root, tmp_path, capsys):
-    """DW-1-4-2 blind spot (2) / Story 20.7 CAP-3: marker+planning agree on a
-    different project than requested — refuse, do not silently reconcile."""
-    vcs = FakeVcs(repo_root=repo_root)
-    home = tmp_path / "loop-homes" / "acme"
-    vcs.worktrees["loop/acme"] = home
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme") | _home_with_project(home, "acme"))
-    _converge_tier3(fs, repo_root, home, "acme")
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "other-project\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = Path("projects/other-project/planning-artifacts")
-    _seed_real_home_scope(
-        home,
-        marker="other-project",
-        planning_target="projects/other-project/planning-artifacts",
-    )
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
-    assert "other-project" in out
-    assert fs.write_calls == []
-    assert fs.repoint_calls == []
-
-
-def test_marker_alone_with_no_symlink_is_not_a_desync(repo_root, tmp_path):
-    """Only ONE of marker/symlink present is a partial (not-yet-converged)
-    state, not a desync -- the blocking check requires BOTH to disagree."""
-    vcs = FakeVcs(repo_root=repo_root)
-    home = tmp_path / "loop-homes" / "acme"
-    vcs.worktrees["loop/acme"] = home
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme") | _home_with_project(home, "acme"))
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "some-stale-value\n"
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code == EXIT_OK
-    assert fs.repoint_calls  # symlink still got written
-    assert fs.write_calls  # marker got corrected to acme
-
-
-# --- symlink/marker write failures: MRS-INIT-004 --------------------------------
-
-
-def test_symlink_write_failure_stops_before_marker(repo_root, tmp_path, capsys):
-    home = tmp_path / "loop-homes" / "acme"
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    vcs.worktrees["loop/acme"] = home
-    fs.dirs |= _home_with_project(home, "acme")
-    # Pre-converge tier3_backlink so `fail_repoint` (which fails EVERY
-    # repoint_symlink_atomic call, tier3's included) hits the
-    # planning-artifacts symlink step specifically, not this independent one.
-    _converge_tier3(fs, repo_root, home, "acme")
-    fs.fail_repoint = FsError("disk full")
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-004" in out
-    assert "symlink: failed" in out
-    assert "marker: failed" in out
-    assert fs.write_calls == []  # marker was never attempted
-
-
-def test_marker_write_failure_reports_finding(repo_root, capsys):
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    fs.fail_write_text = FsError("disk full")
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-004" in out
-    assert "symlink: done" in out
-    assert "marker: failed" in out
 
 
 # --- JSON envelope + schema validation -------------------------------------------
@@ -1011,7 +845,7 @@ def test_project_missing_from_home_tree_blocks_before_symlink(repo_root, capsys)
     assert exit_code != EXIT_OK
     out = capsys.readouterr().out
     assert "MRS-INIT-004" in out
-    assert "planning-artifacts" in out
+    assert "no _bmad-output/projects/acme" in out
     assert fs.write_calls == []
     assert fs.repoint_calls == []
 
@@ -1027,34 +861,6 @@ def test_project_missing_from_a_preexisting_home_tree_blocks_too(repo_root, tmp_
     assert exit_code != EXIT_OK
     out = capsys.readouterr().out
     assert "MRS-INIT-004" in out
-    assert fs.write_calls == []
-    assert fs.repoint_calls == []
-
-
-# --- unrecognized symlink target: blocked, never silently repointed -------------
-
-
-def test_unparseable_symlink_target_blocks_as_desync(repo_root, tmp_path, capsys):
-    """Review finding: a symlink whose target does not parse as
-    projects/<slug>/planning-artifacts (hand repair, older tooling) slipped
-    past the both-slugs-parse desync check and was silently repointed --
-    exactly the overwrite MRS-INIT-003 exists to refuse."""
-    vcs = FakeVcs(repo_root=repo_root)
-    home = tmp_path / "loop-homes" / "acme"
-    vcs.worktrees["loop/acme"] = home
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme") | _home_with_project(home, "acme"))
-    # Pre-converge the independent tier3_backlink step -- see the comment in
-    # test_marker_symlink_desync_blocks_before_any_write.
-    _converge_tier3(fs, repo_root, home, "acme")
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = Path("/somewhere/else/planning-artifacts")
-    _seed_real_home_scope(
-        home,
-        planning_target="/somewhere/else/planning-artifacts",
-    )
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
     assert fs.write_calls == []
     assert fs.repoint_calls == []
 
@@ -1271,7 +1077,6 @@ def test_tier3_backlink_repoint_failure_reports_mrs_init_004(repo_root, capsys):
     assert "MRS-INIT-004" in out
     assert "tier3_backlink: failed" in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.write_calls == []
 
 
@@ -1303,9 +1108,9 @@ def _real_tree(repo_root: Path, tmp_path: Path, slug: str) -> tuple[FakeVcs, Pat
     """What the real ``LocalFs`` needs under ``tmp_path``: the main checkout's
     project directory, and an already-registered home whose tree carries the
     project. Git stays faked."""
-    (repo_root / "_bmad-output" / "projects" / slug / "planning-artifacts").mkdir(parents=True)
+    (repo_root / "_bmad-output" / "projects" / slug).mkdir(parents=True)
     home = tmp_path / "loop-homes" / slug
-    (home / "_bmad-output" / "projects" / slug / "planning-artifacts").mkdir(parents=True)
+    (home / "_bmad-output" / "projects" / slug).mkdir(parents=True)
     vcs = FakeVcs(repo_root=repo_root)
     vcs.worktrees[f"loop/{slug}"] = home
     return vcs, home
@@ -1323,7 +1128,7 @@ def test_top_level_implementation_link_is_created_relative_on_fresh_provision(re
     assert not target.is_absolute()
 
 
-def test_top_level_implementation_link_is_written_after_the_nested_backlink_and_before_the_marker(repo_root):
+def test_top_level_implementation_link_is_written_after_the_nested_backlink(repo_root):
     fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
     vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
     assert run_init(_namespace("acme"), vcs=vcs, fs=fs) == EXIT_OK
@@ -1331,28 +1136,20 @@ def test_top_level_implementation_link_is_written_after_the_nested_backlink_and_
     _, local = _tier3_paths(repo_root, home, "acme")
     assert fs.repoint_calls == [
         local,
-        home / "_bmad-output" / "planning-artifacts",
         _top_level_implementation_link(home),
     ]
-    # The marker never advances past a link: every repoint precedes its write.
-    last_repoint = max(index for index, call in enumerate(fs.calls) if call == "repoint_symlink_atomic")
-    assert last_repoint < fs.calls.index("write_text_atomic")
 
 
 def test_top_level_implementation_link_is_added_to_a_home_converged_without_it_then_a_rerun_writes_nothing(
     repo_root, tmp_path, capsys
 ):
-    """The eight loop homes' state on 2026-12-06: worktree, nested backlink,
-    planning link and marker converged, the top-level link absent. One run
-    writes that link and nothing else; the next writes nothing at all."""
+    """A home whose worktree and nested backlink are converged and whose
+    top-level link is absent. One run writes that link and nothing else; the
+    next writes nothing at all."""
     home = tmp_path / "loop-homes" / "acme"
     fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
     vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
     _existing_home(fs, vcs, repo_root, home, "acme")
-    planning_target = Path("projects") / "acme" / "planning-artifacts"
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "acme\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = planning_target
-    _seed_real_home_scope(home, marker="acme", planning_target=planning_target)
     link = _top_level_implementation_link(home)
 
     assert run_init(_namespace("acme"), vcs=vcs, fs=fs) == EXIT_OK
@@ -1363,12 +1160,12 @@ def test_top_level_implementation_link_is_added_to_a_home_converged_without_it_t
     assert fs.ensure_dir_calls == []
     assert fs.remove_empty_dir_calls == []
     assert vcs.add_worktree_calls == []
-    for line in ("worktree: skipped", "tier3_backlink: skipped", "symlink: done", "marker: skipped"):
+    for line in ("worktree: skipped", "tier3_backlink: skipped", "symlink: done"):
         assert line in out
 
     assert run_init(_namespace("acme"), vcs=vcs, fs=fs) == EXIT_OK
     out = capsys.readouterr().out
-    for line in ("worktree: skipped", "tier3_backlink: skipped", "symlink: skipped", "marker: skipped"):
+    for line in ("worktree: skipped", "tier3_backlink: skipped", "symlink: skipped"):
         assert line in out
     assert fs.repoint_calls == [link]  # nothing new
     assert fs.write_calls == []
@@ -1376,14 +1173,11 @@ def test_top_level_implementation_link_is_added_to_a_home_converged_without_it_t
     assert fs.remove_empty_dir_calls == []
 
 
-@pytest.mark.parametrize("marker", [None, "other-project"], ids=["link-alone", "marker-agrees-with-link"])
 def test_top_level_implementation_link_naming_another_project_is_refused_and_never_repointed(
-    repo_root, tmp_path, capsys, marker
+    repo_root, tmp_path, capsys
 ):
-    """``init`` allows a partial home, so the desync guard lets both of these
-    through (no two recognized corners disagree). The link's own check must
-    refuse: writing the planning link and the marker for ``acme`` beside a
-    link that names another project would make the drift, not report it."""
+    """A link that names another project is scope drift: refused, never
+    repointed."""
     home = tmp_path / "loop-homes" / "acme"
     fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
     vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
@@ -1391,9 +1185,6 @@ def test_top_level_implementation_link_naming_another_project_is_refused_and_nev
     link = _top_level_implementation_link(home)
     foreign = _top_level_implementation_target("other-project")
     fs.symlinks[link] = foreign
-    if marker is not None:
-        fs.texts[home / "_bmad" / "custom" / ".active-project"] = marker + "\n"
-    _seed_real_home_scope(home, marker=marker, implementation_target=foreign)
 
     exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -1402,7 +1193,6 @@ def test_top_level_implementation_link_naming_another_project_is_refused_and_nev
     assert str(link) in out
     assert "other-project" in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.symlinks[link] == foreign
     assert fs.repoint_calls == []
     assert fs.write_calls == []
@@ -1418,7 +1208,6 @@ def test_top_level_implementation_link_with_an_unrecognized_target_is_refused_an
     link = _top_level_implementation_link(home)
     unshaped = Path("/somewhere/else/implementation-artifacts")
     fs.symlinks[link] = unshaped
-    _seed_real_home_scope(home, implementation_target=unshaped)
 
     exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -1426,7 +1215,6 @@ def test_top_level_implementation_link_with_an_unrecognized_target_is_refused_an
     assert "MRS-INIT-003" in out
     assert str(link) in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.symlinks[link] == unshaped
     assert fs.repoint_calls == []
     assert fs.write_calls == []
@@ -1456,7 +1244,6 @@ def test_top_level_implementation_real_occupant_is_refused_named_and_never_remov
     assert "MRS-INIT-005" in out
     assert str(link) in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.remove_empty_dir_calls == []
     assert link not in fs.symlinks
     assert link in (fs.files if occupant == "file" else fs.dirs)
@@ -1464,18 +1251,11 @@ def test_top_level_implementation_real_occupant_is_refused_named_and_never_remov
     assert fs.write_calls == []
 
 
-def test_top_level_implementation_link_write_failure_reports_mrs_init_004_and_stops_before_the_marker(
-    repo_root, tmp_path, capsys
-):
+def test_top_level_implementation_link_write_failure_reports_mrs_init_004(repo_root, tmp_path, capsys):
     home = tmp_path / "loop-homes" / "acme"
     fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
     vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
     _existing_home(fs, vcs, repo_root, home, "acme")
-    # The planning link is converged, so the only repoint this run attempts
-    # -- and `fail_repoint` fails -- is the top-level implementation link's.
-    planning_target = Path("projects") / "acme" / "planning-artifacts"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = planning_target
-    _seed_real_home_scope(home, planning_target=planning_target)
     fs.fail_repoint = FsError("disk full")
 
     exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
@@ -1483,9 +1263,8 @@ def test_top_level_implementation_link_write_failure_reports_mrs_init_004_and_st
     out = capsys.readouterr().out
     assert "MRS-INIT-004" in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.repoint_calls == [_top_level_implementation_link(home)]
-    assert fs.write_calls == []  # the marker was never attempted
+    assert fs.write_calls == []
 
 
 class _OneLinkUnreadableFs(FakeFs):
@@ -1516,14 +1295,13 @@ def test_top_level_implementation_link_read_failure_reports_mrs_init_004_before_
     assert exit_code != EXIT_OK
     out = capsys.readouterr().out
     assert "MRS-INIT-004" in out
-    assert "reading marker/symlink state" in out
+    assert "reading top-level link state" in out
     assert "symlink: failed" in out
-    assert "marker: failed" in out
     assert fs.repoint_calls == []
     assert fs.write_calls == []
 
 
-def test_top_level_implementation_link_on_a_real_tree_satisfies_verify_scope_and_a_rerun_changes_nothing(
+def test_top_level_implementation_link_on_a_real_tree_reaches_the_canonical_store_and_a_rerun_changes_nothing(
     repo_root, tmp_path, capsys
 ):
     vcs, home = _real_tree(repo_root, tmp_path, "acme")
@@ -1535,24 +1313,21 @@ def test_top_level_implementation_link_on_a_real_tree_satisfies_verify_scope_and
     assert link.is_symlink()
     assert link.readlink() == _top_level_implementation_target("acme")
     assert link.resolve() == canonical.resolve()
-    assert verify_scope(home, "acme") is None
-    # The path the installed BMAD config names reaches the one canonical store.
-    (link / "sprint-status.yaml").write_text("development_status: {}\n", encoding="utf-8")
-    assert (canonical / "sprint-status.yaml").is_file()
+    # The top-level path reaches the one canonical store.
+    (link / "run.log").write_text("started\n", encoding="utf-8")
+    assert (canonical / "run.log").is_file()
 
     # A repoint replaces the link (a new inode) and touches its directory, so
     # unchanged inodes and mtimes are the zero-write proof on a real tree.
     watched = (
         link,
-        home / "_bmad-output" / "planning-artifacts",
         local,
-        home / "_bmad" / "custom" / ".active-project",
         home / "_bmad-output",
     )
     before = [(os.lstat(path).st_ino, os.lstat(path).st_mtime_ns) for path in watched]
     assert run_init(_namespace("acme"), vcs=vcs, fs=LocalFs()) == EXIT_OK
     out = capsys.readouterr().out
-    for line in ("worktree: skipped", "tier3_backlink: skipped", "symlink: skipped", "marker: skipped"):
+    for line in ("worktree: skipped", "tier3_backlink: skipped", "symlink: skipped"):
         assert line in out
     assert [(os.lstat(path).st_ino, os.lstat(path).st_mtime_ns) for path in watched] == before
 
@@ -1565,7 +1340,7 @@ def test_top_level_implementation_real_occupant_on_a_real_tree_survives_a_refuse
     link = _top_level_implementation_link(home)
     if occupant == "directory":
         link.mkdir()
-        state = link / "sprint-status.yaml"
+        state = link / "run.log"
     else:
         state = link
     state.write_text("status: in-progress\n", encoding="utf-8")
@@ -1577,9 +1352,6 @@ def test_top_level_implementation_real_occupant_on_a_real_tree_survives_a_refuse
     assert str(link) in out
     assert not link.is_symlink()
     assert state.read_text(encoding="utf-8") == "status: in-progress\n"
-    # Refused before the planning link and the marker: neither was written.
-    assert not (home / "_bmad-output" / "planning-artifacts").is_symlink()
-    assert not (home / "_bmad" / "custom" / ".active-project").exists()
 
 
 @pytest.mark.parametrize(
@@ -1601,181 +1373,6 @@ def test_top_level_implementation_dangling_link_on_a_real_tree_is_refused_and_ne
     assert "MRS-INIT-003" in out
     assert str(link) in out
     assert link.readlink() == target
-    assert not (home / "_bmad-output" / "planning-artifacts").is_symlink()
-    assert not (home / "_bmad" / "custom" / ".active-project").exists()
-
-
-def test_implementation_link_desync_against_a_converged_marker_and_planning_link_blocks_as_before(
-    repo_root, tmp_path, capsys
-):
-    """A characterization test, green before and after Story 136.8: a home
-    whose marker and planning link name ``acme`` while the top-level
-    implementation link names another project is the desync ``verify_scope``
-    already reports (``MRS-INIT-003``). Nothing is written and the link is
-    not repointed."""
-    home = tmp_path / "loop-homes" / "acme"
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    _existing_home(fs, vcs, repo_root, home, "acme")
-    link = _top_level_implementation_link(home)
-    planning_target = Path("projects") / "acme" / "planning-artifacts"
-    foreign = _top_level_implementation_target("other-project")
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "acme\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = planning_target
-    fs.symlinks[link] = foreign
-    _seed_real_home_scope(home, marker="acme", planning_target=planning_target, implementation_target=foreign)
-
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
-    assert "implementation-artifacts='other-project'" in out
-    assert fs.symlinks[link] == foreign
-    assert fs.repoint_calls == []
-    assert fs.write_calls == []
-
-
-@pytest.mark.parametrize("state", ["unrecognized-link", "real-directory", "real-file"])
-def test_top_level_implementation_refusals_hold_on_a_converged_home(repo_root, tmp_path, capsys, state):
-    """The review's matrix (2026-12-06): on a home whose marker and planning
-    link already name ``acme``, the ``init`` before Story 136.8 read every
-    step as skipped and exited 0 whatever sat at the top-level implementation
-    path. The refusals do not depend on the marker, so they hold here too."""
-    home = tmp_path / "loop-homes" / "acme"
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    _existing_home(fs, vcs, repo_root, home, "acme")
-    planning_target = Path("projects") / "acme" / "planning-artifacts"
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "acme\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = planning_target
-    link = _top_level_implementation_link(home)
-    unshaped = Path("/somewhere/else/implementation-artifacts")
-    if state == "unrecognized-link":
-        fs.symlinks[link] = unshaped
-        _seed_real_home_scope(home, marker="acme", planning_target=planning_target, implementation_target=unshaped)
-    else:
-        _seed_real_home_scope(home, marker="acme", planning_target=planning_target)
-        if state == "real-directory":
-            fs.dirs.add(link)
-            link.mkdir()
-        else:
-            fs.files.add(link)
-            link.write_text("kept\n", encoding="utf-8")
-
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert ("MRS-INIT-003" if state == "unrecognized-link" else "MRS-INIT-005") in out
-    assert str(link) in out
-    assert "symlink: failed" in out
-    assert "marker: failed" in out
-    assert fs.repoint_calls == []
-    assert fs.write_calls == []
-
-
-# --- both top-level links follow one rule (Story 136.8, operator ruling 2026-12-06) ---
-# The planning-artifacts link is judged as the implementation-artifacts link
-# is: absent is written, one that names the slug is left alone, and one that
-# names another project -- or whose target this command did not shape -- is
-# refused (MRS-INIT-003) and never repointed, whatever the marker says. A real
-# directory or file at its path keeps the file port's own refusal.
-
-
-def _top_level_planning_link(home: Path) -> Path:
-    return home / "_bmad-output" / "planning-artifacts"
-
-
-def test_top_level_planning_link_naming_another_project_is_refused_with_no_marker(repo_root, tmp_path, capsys):
-    """The one state the ruling changes: no marker, so the desync guard has
-    nothing to set against the link and lets it through. ``init`` used to
-    repoint it to the requested slug and exit 0."""
-    home = tmp_path / "loop-homes" / "acme"
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    _existing_home(fs, vcs, repo_root, home, "acme")
-    link = _top_level_planning_link(home)
-    foreign = Path("projects") / "other-project" / "planning-artifacts"
-    fs.symlinks[link] = foreign
-    _seed_real_home_scope(home, planning_target=foreign)
-
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
-    assert str(link) in out
-    assert "other-project" in out
-    assert "symlink: failed" in out
-    assert "marker: failed" in out
-    assert fs.symlinks[link] == foreign
-    assert _top_level_implementation_link(home) not in fs.symlinks  # refused before either link is written
-    assert fs.repoint_calls == []
-    assert fs.write_calls == []
-
-
-def test_top_level_planning_link_with_an_unshaped_target_is_refused_by_the_links_own_rule(repo_root, tmp_path, capsys):
-    """Seeded in the fake port only, on purpose: the desync guard reads the
-    real tree and refuses this shape there already, so the real tree is left
-    empty to show the link's own rule refuses it too."""
-    home = tmp_path / "loop-homes" / "acme"
-    fs = FakeFs(project_dirs=_provisioned_project(repo_root, "acme"))
-    vcs = FakeVcs(repo_root=repo_root, worktree_dirs=fs.dirs)
-    _existing_home(fs, vcs, repo_root, home, "acme")
-    link = _top_level_planning_link(home)
-    unshaped = Path("/somewhere/else/planning-artifacts")
-    fs.symlinks[link] = unshaped
-
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
-    assert str(link) in out
-    assert "symlink: failed" in out
-    assert "marker: failed" in out
-    assert fs.symlinks[link] == unshaped
-    assert fs.repoint_calls == []
-    assert fs.write_calls == []
-
-
-def test_top_level_planning_link_naming_another_project_on_a_real_tree_is_never_repointed(repo_root, tmp_path, capsys):
-    vcs, home = _real_tree(repo_root, tmp_path, "acme")
-    link = _top_level_planning_link(home)
-    foreign = Path("projects") / "other-project" / "planning-artifacts"
-    link.symlink_to(foreign)
-
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=LocalFs())
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-003" in out
-    assert str(link) in out
-    assert link.readlink() == foreign
-    assert not _top_level_implementation_link(home).is_symlink()
-    assert not (home / "_bmad" / "custom" / ".active-project").exists()
-
-
-@pytest.mark.parametrize("occupant", ["directory", "file"])
-def test_planning_link_real_occupant_keeps_the_file_ports_refusal(repo_root, tmp_path, capsys, occupant):
-    """A characterization test, green before and after the ruling, which does
-    not reach this state: a real directory or file where the planning link
-    belongs is not judged by the link's rule. The write is attempted and the
-    file port refuses it (``MRS-INIT-004``); nothing is replaced."""
-    vcs, home = _real_tree(repo_root, tmp_path, "acme")
-    link = _top_level_planning_link(home)
-    if occupant == "directory":
-        link.mkdir()
-        state = link / "kept.txt"
-    else:
-        state = link
-    state.write_text("kept\n", encoding="utf-8")
-
-    exit_code = run_init(_namespace("acme"), vcs=vcs, fs=LocalFs())
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-INIT-004" in out
-    assert "refusing to replace it" in out
-    assert not link.is_symlink()
-    assert state.read_text(encoding="utf-8") == "kept\n"
-    assert not _top_level_implementation_link(home).is_symlink()
-    assert not (home / "_bmad" / "custom" / ".active-project").exists()
 
 
 # --- verdict classification of the five new codes --------------------------------
@@ -1814,11 +1411,9 @@ def _seed_clean_home(fs: FakeFs, vcs: FakeVcs, repo_root: Path, home: Path, slug
     # disk -- without this, run_homes's phantom/prunable-worktree guard
     # (review finding) would treat every one of these fixtures as stale.
     fs.dirs.add(home)
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
+    link_path = _top_level_implementation_link(home)
     canonical, local = _tier3_paths(repo_root, home, slug)
-    fs.texts[marker_path] = f"{slug}\n"
-    fs.symlinks[link_path] = Path(f"projects/{slug}/planning-artifacts")
+    fs.symlinks[link_path] = _top_level_implementation_target(slug)
     fs.symlinks[local] = canonical
     # The canonical store really exists for a clean home -- without this,
     # the dangling-backlink check (review finding) would flag every one of
@@ -1871,39 +1466,16 @@ def test_homes_zero_loop_worktrees_reports_only_main_checkout(repo_root):
     assert payload["data"]["main_checkout"]["path"] == str(repo_root)
 
 
-def test_homes_reports_marker_symlink_desync(repo_root, tmp_path, capsys):
-    fs = FakeFs()
-    vcs = FakeVcs(repo_root=repo_root)
-    home = tmp_path / "loop-homes" / "acme"
-    vcs.worktrees["loop/acme"] = home
-    fs.dirs.add(home)
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
-    canonical, local = _tier3_paths(repo_root, home, "acme")
-    fs.texts[marker_path] = "other-project\n"
-    fs.symlinks[link_path] = Path("projects/yet-another/planning-artifacts")
-    fs.symlinks[local] = canonical
-    fs.dirs.add(canonical)  # healthy Tier-3, so only the slug desync fires
-
-    exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
-    assert exit_code != EXIT_OK
-    out = capsys.readouterr().out
-    assert "MRS-HOMES-001" in out
-
-
-def test_homes_reports_the_branch_agreement_blind_spot(repo_root, tmp_path, capsys):
-    """Marker and symlink agree with EACH OTHER but not with the home's own
-    branch -- exactly the deferred-work blind spot MRS-INIT-003's own
-    two-way check would miss."""
+def test_homes_reports_a_link_that_disagrees_with_the_homes_branch(repo_root, tmp_path, capsys):
+    """The home's own branch names its project; a top-level link that names
+    another is a home repurposed by hand."""
     fs = FakeFs()
     vcs = FakeVcs(repo_root=repo_root)
     home = tmp_path / "loop-homes" / "bar"
     vcs.worktrees["loop/bar"] = home
     fs.dirs.add(home)
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
-    fs.texts[marker_path] = "foo\n"
-    fs.symlinks[link_path] = Path("projects/foo/planning-artifacts")
+    link_path = _top_level_implementation_link(home)
+    fs.symlinks[link_path] = _top_level_implementation_target("foo")
 
     exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -1919,11 +1491,9 @@ def test_homes_reports_tier3_mismatch(repo_root, tmp_path, capsys):
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
     fs.dirs.add(home)
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
+    link_path = _top_level_implementation_link(home)
     _, local = _tier3_paths(repo_root, home, "acme")
-    fs.texts[marker_path] = "acme\n"
-    fs.symlinks[link_path] = Path("projects/acme/planning-artifacts")
+    fs.symlinks[link_path] = _top_level_implementation_target("acme")
     fs.symlinks[local] = tmp_path / "somewhere-else"
 
     exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
@@ -1942,11 +1512,9 @@ def test_homes_reports_a_real_non_symlink_tier3_occupant(repo_root, tmp_path, ca
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
     fs.dirs.add(home)
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
+    link_path = _top_level_implementation_link(home)
     _, local = _tier3_paths(repo_root, home, "acme")
-    fs.texts[marker_path] = "acme\n"
-    fs.symlinks[link_path] = Path("projects/acme/planning-artifacts")
+    fs.symlinks[link_path] = _top_level_implementation_target("acme")
     # `local` is a REAL directory (in `fs.dirs`), deliberately NOT a symlink
     # (absent from `fs.symlinks`) -- exactly the MRS-INIT-005 leftover state.
     fs.dirs.add(local)
@@ -1976,13 +1544,11 @@ def test_homes_reports_a_phantom_prunable_worktree(repo_root, tmp_path, capsys):
     assert any("ghost" in f["message"] for f in payload["findings"])
 
 
-def test_homes_reports_main_checkout_desync(repo_root, capsys):
+def test_homes_reports_an_unshaped_link_in_the_main_checkout(repo_root, capsys):
     fs = FakeFs()
     vcs = FakeVcs(repo_root=repo_root)
-    repo_marker = repo_root / "_bmad" / "custom" / ".active-project"
-    repo_link = repo_root / "_bmad-output" / "planning-artifacts"
-    fs.texts[repo_marker] = "other\n"
-    fs.symlinks[repo_link] = Path("projects/elsewhere/planning-artifacts")
+    repo_link = repo_root / "_bmad-output" / "implementation-artifacts"
+    fs.symlinks[repo_link] = Path("/somewhere/else/implementation-artifacts")
 
     exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -2035,15 +1601,15 @@ def test_homes_resolve_path_failure_reports_mrs_homes_003(repo_root, capsys):
     assert "MRS-HOMES-003" in out
 
 
-def test_homes_read_text_failure_reports_mrs_homes_003(repo_root, tmp_path, capsys):
+def test_homes_read_failure_reports_mrs_homes_003(repo_root, tmp_path, capsys):
     fs = FakeFs()
     vcs = FakeVcs(repo_root=repo_root)
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
     # Home directory exists (else the new phantom-worktree guard would skip
-    # it before ever reaching fs.read_text, testing the wrong code path).
+    # it before ever reaching a read, testing the wrong code path).
     fs.dirs.add(home)
-    fs.fail_read_text = FsError("permission denied")
+    fs.fail_read_symlink = FsError("permission denied")
 
     exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -2124,20 +1690,18 @@ def test_homes_excludes_detached_head_and_non_loop_worktrees(repo_root, tmp_path
     assert payload["findings"] == []
 
 
-def test_homes_reports_a_real_directory_at_planning_artifacts(repo_root, tmp_path, capsys):
+def test_homes_reports_a_real_directory_at_the_top_level_link(repo_root, tmp_path, capsys):
     """A real (non-symlink) directory materialized where a home's
-    planning-artifacts symlink belongs previously read as benign absence
-    (review finding) -- it means writes no longer reach the canonical
-    project tree, exactly the MRS-HOMES-001 violation class."""
+    top-level link belongs means writes there never reach the canonical
+    Tier-3 store, exactly the MRS-HOMES-001 violation class."""
     fs = FakeFs()
     vcs = FakeVcs(repo_root=repo_root)
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
     fs.dirs.add(home)
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "acme\n"
     # The link path is a REAL directory (in fs.dirs), deliberately NOT a
     # symlink entry.
-    fs.dirs.add(home / "_bmad-output" / "planning-artifacts")
+    fs.dirs.add(_top_level_implementation_link(home))
 
     exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -2146,13 +1710,13 @@ def test_homes_reports_a_real_directory_at_planning_artifacts(repo_root, tmp_pat
     assert "occupied" in out
 
 
-def test_homes_reports_a_real_directory_at_main_checkout_planning_artifacts(repo_root, capsys):
+def test_homes_reports_a_real_directory_at_the_main_checkouts_link(repo_root, capsys):
     """Same occupancy blind spot on the main checkout's own link (review
     finding): the two-way rule must name a real-directory occupant, not
     read it as 'symlink absent'."""
     fs = FakeFs()
     vcs = FakeVcs(repo_root=repo_root)
-    fs.dirs.add(repo_root / "_bmad-output" / "planning-artifacts")
+    fs.dirs.add(repo_root / "_bmad-output" / "implementation-artifacts")
 
     exit_code = run_homes(_homes_namespace(), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -2172,8 +1736,7 @@ def test_homes_reports_a_plain_file_occupying_tier3(repo_root, tmp_path, capsys)
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
     fs.dirs.add(home)
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "acme\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = Path("projects/acme/planning-artifacts")
+    fs.symlinks[_top_level_implementation_link(home)] = _top_level_implementation_target("acme")
     _, local = _tier3_paths(repo_root, home, "acme")
     # A plain file (in fs.texts), neither a symlink nor a directory.
     fs.texts[local] = "stray content\n"
@@ -2194,8 +1757,7 @@ def test_homes_reports_a_backlink_dangling_at_the_canonical_path(repo_root, tmp_
     home = tmp_path / "loop-homes" / "acme"
     vcs.worktrees["loop/acme"] = home
     fs.dirs.add(home)
-    fs.texts[home / "_bmad" / "custom" / ".active-project"] = "acme\n"
-    fs.symlinks[home / "_bmad-output" / "planning-artifacts"] = Path("projects/acme/planning-artifacts")
+    fs.symlinks[_top_level_implementation_link(home)] = _top_level_implementation_target("acme")
     canonical, local = _tier3_paths(repo_root, home, "acme")
     fs.symlinks[local] = canonical
     # canonical deliberately NOT in fs.dirs -- the store is gone.
@@ -2360,7 +1922,7 @@ def test_preflight_refuses_a_loop_home_that_is_behind_main(repo_root, tmp_path, 
     assert "MRS-PREFLIGHT-014" in out, out
     assert "BEHIND main" in out
     assert "merge --ff-only refs/remotes/origin/main" in out, "the remedy must be runnable as printed"
-    assert code != EXIT_OK, "spinning a stale home is what this exists to prevent"
+    assert code != EXIT_OK, "a run in a stale home is what this exists to prevent"
 
 
 def test_preflight_passes_a_home_that_matches_main(repo_root, tmp_path, capsys):
@@ -2380,7 +1942,7 @@ def test_preflight_passes_a_home_that_matches_main(repo_root, tmp_path, capsys):
 
 def test_preflight_does_not_refuse_a_home_that_is_merely_ahead(repo_root, tmp_path, capsys):
     """AHEAD is not BEHIND. A home carrying unlanded story merges is the ordinary
-    mid-run state; refusing it would block every spin of a station whose work has
+    mid-run state; refusing it would block every run of a station whose work has
     not landed yet — the opposite of the intent."""
     slug = "acme"
     home = tmp_path / "loop-homes" / slug
@@ -2989,8 +2551,8 @@ def test_preflight_reports_an_unavailable_instrument_and_still_exits_ok(repo_roo
     """AC 3 at this seam, and the property that makes the kit safe to enable:
     a declared layer whose instrument is absent emits MRS-PREFLIGHT-015 AND
     exits EXIT_OK. Mirrors the assertions Story 28.2's two sibling codes
-    already carry (test_dispatch.py's MRS-DISP-033, test_spin.py's
-    MRS-SPIN-017)."""
+    already carry (test_dispatch.py's MRS-DISP-033, test_loop_run.py's
+    MRS-LOOP-017)."""
     slug = "acme"
     home = tmp_path / "loop-homes" / slug
     home.mkdir(parents=True)
@@ -3161,7 +2723,7 @@ def test_preflight_main_checked_out_twice_list_worktrees_failure_reports_finding
 
 
 def test_preflight_main_checked_out_once_resolve_path_failure_reports_finding(repo_root, tmp_path, capsys):
-    """Review finding: this block previously called fs.resolve_path
+    """Review finding: this block must not call fs.resolve_path
     unguarded, unlike run_homes's own identical try/except around the SAME
     call in this same module -- an FsError (e.g. a permission-denied
     ancestor) crashed the whole command instead of yielding
@@ -3182,16 +2744,13 @@ def test_preflight_main_checked_out_once_resolve_path_failure_reports_finding(re
     assert "main_checked_out_once: False" in out
 
 
-# --- story feed missing/unparseable: MRS-PREFLIGHT-005 ----------------------
-
-
 def test_preflight_story_feed_error_reports_the_harnesss_own_error_text(repo_root, tmp_path, capsys):
     slug = "acme"
     home = tmp_path / "loop-homes" / slug
     fs = FakeFs(project_dirs={home})
     vcs = FakeVcs(repo_root=repo_root)
     harness = _converged_harness()
-    harness.feed_error = "sprint status file not found: /nowhere/sprint-status.yaml"
+    harness.feed_error = "sprint status file not found: /nowhere/feed"
     _seed_acknowledged(fs, tmp_path, ["claude"])
 
     exit_code = run_preflight(_preflight_namespace(slug), vcs=vcs, fs=fs, harness=harness)
@@ -3200,6 +2759,63 @@ def test_preflight_story_feed_error_reports_the_harnesss_own_error_text(repo_roo
     assert "MRS-PREFLIGHT-005" in out
     assert "sprint status file not found" in out
     assert "story_feed: resolvable=False" in out
+
+
+def _tree_rows(*rows: tuple[str, str]) -> list[ticket_tree.TicketRow]:
+    return [
+        ticket_tree.TicketRow(ref=ref, title="t", type="story", ledger_key=None, status=status) for ref, status in rows
+    ]
+
+
+def test_preflight_names_the_actionable_stories_the_loops_feed_does_not_hold(repo_root, tmp_path, capsys, monkeypatch):
+    """MRS-PREFLIGHT-016: a stale feed omits stories with no error, so bmad-loop reports nothing to do; the ticket tree
+    says which ones it omits. Stories are matched by identity, never by the text after the number."""
+    slug = "pyforge-marshal"
+    home = tmp_path / "loop-homes" / slug
+    harness = _converged_harness()
+    harness.feed_statuses = (("1-1-first", "done"), ("1-2-second", "backlog"), ("1-3-third", "done"))
+    rows = _tree_rows(
+        ("1.1", "done"), ("1.2", "backlog"), ("1.3", "ready-for-dev"), ("1.4", "backlog"), ("x", "backlog")
+    )
+    monkeypatch.setattr(ticket_tree, "read_statuses", lambda root, station: rows)
+    fs = FakeFs(project_dirs={home})
+    _seed_acknowledged(fs, tmp_path, ["claude"])
+
+    exit_code = run_preflight(
+        _preflight_namespace(slug, fmt="json"), vcs=FakeVcs(repo_root=repo_root), fs=fs, harness=harness
+    )
+
+    payload = json.loads(capsys.readouterr().out)
+    assert exit_code == EXIT_OK, "a stale feed warns and never blocks"
+    assert payload["data"]["story_feed"]["tier3_drift"] == ["1.3", "1.4"]
+    [finding] = [f for f in payload["findings"] if f["code"] == "MRS-PREFLIGHT-016"]
+    assert finding["severity"] == "warn"
+    assert "2 actionable stories are missing (e.g. '1.3')" in finding["message"]
+    assert "marshal factory loop" in finding["message"]
+
+
+@pytest.mark.parametrize("unreadable", ["feed", "tree"])
+def test_preflight_compares_no_feed_it_cannot_read(repo_root, tmp_path, capsys, monkeypatch, unreadable):
+    slug = "pyforge-marshal"
+    home = tmp_path / "loop-homes" / slug
+    harness = _converged_harness()
+    if unreadable == "feed":
+        harness.fail_feed_story_statuses = HarnessError("cannot read story feed")
+
+    def _read(root: Path, station: str) -> list[ticket_tree.TicketRow]:
+        if unreadable == "tree":
+            raise ticket_tree.TicketTreeError("no such folder")
+        return _tree_rows(("1.4", "backlog"))
+
+    monkeypatch.setattr(ticket_tree, "read_statuses", _read)
+    fs = FakeFs(project_dirs={home})
+    _seed_acknowledged(fs, tmp_path, ["claude"])
+
+    run_preflight(_preflight_namespace(slug, fmt="json"), vcs=FakeVcs(repo_root=repo_root), fs=fs, harness=harness)
+
+    payload = json.loads(capsys.readouterr().out)
+    assert "tier3_drift" not in payload["data"]["story_feed"]
+    assert "MRS-PREFLIGHT-016" not in [f["code"] for f in payload["findings"]]
 
 
 # --- verify command unresolvable: MRS-PREFLIGHT-006 -------------------------
@@ -3770,9 +3386,7 @@ def _arrange_preflight_check_scenario(
     harness = _converged_harness()
     if scenario != "adapter-unacknowledged":
         _seed_acknowledged(fs, tmp_path, ["claude"])
-    if scenario == "story-feed-unresolvable":
-        harness.feed_error = "sprint status file not found: /nowhere/sprint-status.yaml"
-    elif scenario == "harness-absent":
+    if scenario == "harness-absent":
         harness.binaries_present.discard("bmad-loop")
     elif scenario == "adapter-binary-absent":
         harness.binaries_present.discard("claude")
@@ -3790,7 +3404,6 @@ def _arrange_preflight_check_scenario(
     "scenario",
     [
         "clean",
-        "story-feed-unresolvable",
         "harness-absent",
         "adapter-binary-absent",
         "adapter-unacknowledged",
@@ -4067,7 +3680,7 @@ def test_preflight_check_identity_keys_a_caller_can_compare(repo_root, tmp_path,
     _seed_acknowledged(fs, tmp_path, ["claude"])
     harness = _converged_harness()
     if case == "failing":
-        harness.feed_error = "sprint status file not found: /nowhere/sprint-status.yaml"
+        harness.binaries_present.discard("bmad-loop")
 
     exit_code = run_preflight(
         _preflight_check_namespace(slug), vcs=FakeVcs(repo_root=repo_root), fs=fs, harness=harness
@@ -4440,7 +4053,7 @@ def test_teardown_remove_worktree_uses_the_git_registered_path_not_the_computed_
 def test_teardown_worktree_directory_missing_skips_dirty_check_and_removes(repo_root, tmp_path, capsys):
     """git still registers the worktree, but its directory was deleted by
     hand (mirrors run_init's/run_homes's own stale/prunable guard). Review
-    finding: this previously called ``has_uncommitted_changes`` against the
+    finding: calling ``has_uncommitted_changes`` against the
     missing path, which raises rather than answering, permanently blocking
     teardown -- even with ``--force`` -- since the raise happens before the
     refusal/force branch is ever reached."""
@@ -4723,9 +4336,6 @@ def test_teardown_unresolvable_home_reports_mrs_teardown_002(repo_root, capsys, 
     out = capsys.readouterr().out
     assert "MRS-TEARDOWN-002" in out
     assert "loop-home root" in out
-
-
-# --- verdict classification of the three new codes ---------------------------
 
 
 # --- Story 82.8 (DW-1-8-5): worktrees registered INSIDE the home ------------

@@ -17,7 +17,7 @@ name: Pages
 # Story 102.2: build on pull_request and push (one filter),
 # deploy on main only when the tree hash differs from live build.json (or, once a day, when
 # the live build is over 24 h old and its commit moved). A workflow_dispatch bypasses only the
-# pause switches: its deploy still needs main and a changed tree (AD-4 as amended 2026-10-14;
+# pause switches: its deploy still needs main and a changed tree (AD-4;
 # the pages.deploy registry row renders `dispatch: pause-only`).
 # Story 102.3: a Guild step writes herald's fleet board input
 # (docs-site/src/content/fleet-status.json, from sprint-ledger-query --format json; herald

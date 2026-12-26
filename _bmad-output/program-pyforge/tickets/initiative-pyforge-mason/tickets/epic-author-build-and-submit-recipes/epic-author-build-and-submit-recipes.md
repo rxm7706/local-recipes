@@ -51,4 +51,3 @@ Goal: The full conda-forge recipe lifecycle through Mason's verbs, with zero rec
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).

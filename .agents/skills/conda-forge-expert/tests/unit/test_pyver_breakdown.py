@@ -54,7 +54,7 @@ def _now() -> int:
 @pytest.fixture
 def seeded_db(tmp_path, atlas_mod):
     """v28 atlas DB with per-Python data + declared python_min."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     now = _now()

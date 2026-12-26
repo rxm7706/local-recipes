@@ -45,7 +45,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-263`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/scribe_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_scribe_cli.py`, the gate tests.
 Ledger key: `46-12-marshal-s-shell-outs-name-the-guild-env`.
-Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this file.
 
 ## Verification
 
@@ -71,7 +70,7 @@ Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this
 **Residual risks:** none from this change.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 46.12)
+## Criteria (Story 46.12)
 
 As a fleet operator running marshal where only `pyforge-guild` exists,
 I want the watch's bmad-loop probes, the gate's verify line and the scribe-CLI fallback to reach their commands through `-e pyforge-guild`,

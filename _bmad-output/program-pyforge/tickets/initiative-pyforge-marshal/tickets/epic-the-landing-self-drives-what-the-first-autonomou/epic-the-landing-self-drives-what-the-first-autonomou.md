@@ -56,4 +56,3 @@ Minted 2026-09-18 from the station Dream's same-day Realization-log entry (`docs
 
 ## Notes
 
-- Converted from v6 `## Epic 50` (ledger key `epic-50`: done).

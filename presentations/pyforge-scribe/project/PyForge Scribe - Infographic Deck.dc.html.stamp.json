@@ -7,12 +7,12 @@
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-500-normal.woff2": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-600-normal.woff2": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
-    "presentations/pyforge-scribe/project/PyForge Scribe Infographic standalone.html": "93048a3e721b199bb83cb8262587911abd8481938aa69bab0b4c71db11e95b9c"
+    "presentations/pyforge-scribe/project/PyForge Scribe Infographic standalone.html": "7ecb3cdcb82258fbb937c15ab52ab864c134d65be94549257c9c771604fefa97"
   },
   "tools": {
-    "deck_trio.py": "e127c90dd8d188e5",
+    "deck_trio.py": "e062079896804ec6",
     "playwright-chromium-headless-shell": "156.0.8078.4",
-    "playwright-python": "1.65.3",
+    "playwright-python": "1.66.1",
     "pyforge.herald.refresh": "debc30fad0a0cba9"
   }
 }

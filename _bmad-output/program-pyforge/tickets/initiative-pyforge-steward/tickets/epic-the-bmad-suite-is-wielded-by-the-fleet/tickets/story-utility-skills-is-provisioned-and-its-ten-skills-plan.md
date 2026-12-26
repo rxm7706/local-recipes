@@ -27,7 +27,7 @@ deferred:
     severity: low
   - summary: >-
       "The CAP-8 pre-flight scan compares conda-module skills against
-      share/bmad-utility-skills/skills" (epics.md) names a specific
+      share/bmad-utility-skills/skills" (tickets.toml) names a specific
       existing subsystem (spec-bmad-method-core-upgrade's CAP-8, the
       local-customization pre-flight in upgrade.py); this story satisfies
       the underlying drift-detection intent via a standalone pytest
@@ -43,19 +43,6 @@ deferred:
     location: >-
       src/shared/packages/pyforge-steward/tests/conformance/test_provision_module_installers.py::test_live_utility_skills_share_tree_matches_the_ten_expected_names
     severity: medium (documented deviation, not a defect)
-  - summary: >-
-      adoption-register.md's column header ("Wired 2026-09-06") and
-      file-level "Measured 2026-09-06" intro note were left unchanged even
-      though row 8's cell was updated based on a 2026-09-07 re-verification.
-    evidence: |-
-      The header's own convention states "a member's wiring changes only
-      by changing its row" -- read as the header/intro documenting the
-      table's original baseline pass, not an auto-updating per-row
-      timestamp. A reader who does not read that sentence carefully could
-      still momentarily believe the whole table is a 2026-09-06 snapshot.
-    location: >-
-      _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/adoption-register.md
-    severity: low
   - summary: >-
       _record_module_manifest's line-based section matcher only replaces
       the first occurrence of a `[modules.<name>]` header if the file
@@ -149,7 +136,7 @@ deferred:
 - `_bmad/custom/config.toml` (repo root) -- the AD-9 target. Read fully before editing: extensive header comments, `[core]`, `[modules.bmm]`, `[modules.skf]` sections with detailed prose. The new `[modules.utility-skills]` section must be appended (or, on re-run, replaced in place) without disturbing any of this.
 - `.claude/skills/bmad-os-{audit-file-refs,changelog,changelog-social,diataxis,editorial-review-translation,findings-triage,gh-triage,review-pr,root-cause-analysis,skill-to-bundle}/` -- already provisioned live this session (confirmed via `steward provision --module utility-skills --json`, 10 dirs landed, currently untracked in git). Nothing further to do to these dirs themselves.
 - `.claude/skills/bmad-agent-{herald,doctor,warden,scribe,marshal,steward}/SKILL.md` -- each needs exactly one new routing pointer line for its assigned `bmad-os-*` skill(s), per the exact station assignment in Boundaries & Constraints.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md` -- § 1 row 8 (`bmad-utility-skills`)'s "Wired 2026-09-06" cell: currently `unwired`, confirmed by live `steward suite pipeline-truth` run to now be `wired` (detail: `.claude/skills matches prefix 'bmad-os-'`). Update this cell (and the date if the register's own convention re-dates on a row change -- check the file's header/convention before assuming). § 2's ten `bmad-os-*` rows already carry the correct station/story-key assignments -- no change needed there, only the live tree and personas need to catch up to what § 2 already declares.
+- Update this cell (and the date if the register's own convention re-dates on a row change -- check the file's header/convention before assuming). § 2's ten `bmad-os-*` rows already carry the correct station/story-key assignments -- no change needed there, only the live tree and personas need to catch up to what § 2 already declares.
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` (Story 46.1) -- both `test_skill_routing_matches_ad2_for_every_currently_provisioned_row` and `test_wired_column_agrees_with_live_pipeline_truth_for_every_row` are CONFIRMED FAILING right now (verified live this session) because utility-skills is provisioned but the register/routing haven't caught up yet. This story's changes must turn both green again -- treat their current failure as this story's own regression-proof, not a pre-existing issue to route around.
 - `src/shared/packages/pyforge-steward/tests/conformance/test_provision_module_installers.py:176-198` -- `test_live_share_skill_names_are_disjoint_across_installer_modules`, the closest existing live-tree pattern (reads `.pixi/envs/local-recipes/share`); model the new DW-FU-15-3-4 test's repo-root-finding and share-path logic on this, but assert exact-set-equality to the 10 expected names rather than cross-module disjointness.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md:1158-1161` -- DW-FU-15-3-4's entry; per `open-items-register.md:67`, its CIS half already closed with Story 46.8 -- this story closes the utility-skills half only.
@@ -161,10 +148,7 @@ deferred:
 - `src/shared/packages/pyforge-steward/tests/unit/` or `tests/conformance/` (existing provision test files -- extend the most relevant one rather than adding a new file, matching this package's existing organization) -- unit tests for the new TOML writer: fresh-write, idempotent re-write, comment preservation, and the `--list-modules` two-location read (cis-in-legacy-only, utility-skills-in-new-only, a module in neither).
 - `src/shared/packages/pyforge-steward/tests/conformance/test_provision_module_installers.py` -- add the DW-FU-15-3-4 live-tree test for utility-skills (skip cleanly if the local-recipes share tree is absent, matching the existing pattern at line 176).
 - `.claude/skills/bmad-agent-herald/SKILL.md`, `bmad-agent-doctor/SKILL.md`, `bmad-agent-warden/SKILL.md`, `bmad-agent-scribe/SKILL.md`, `bmad-agent-marshal/SKILL.md`, `bmad-agent-steward/SKILL.md` -- one routing pointer line each, naming this station's assigned `bmad-os-*` skill(s).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md` -- update row 8's "Wired 2026-09-06" cell from `unwired` to `wired`.
 - `_bmad/config.yaml` -- leave as-is (still carries `cis:`, now also carries `utility-skills:` from this session's live provisioning run; the new writer does not touch this file going forward, and nothing in this story requires removing the stale `utility-skills:` entry from it, since the new config.toml entry is now the authoritative one the read side prefers).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md` -- one dated `(event)` line recording the AD-9 roster-writer migration and the register row update.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` -- flip `46-2-utility-skills-is-provisioned-and-its-ten-skills-have-wielders` to `done` via the project's sprint-ledger-sync mechanism once verified.
 
 **Acceptance Criteria:**
 - Given `bmad-utility-skills` 2.0.0 in the pixi env, when `steward provision --module utility-skills --json` runs, then ten `bmad-os-*` dirs exist under `.claude/skills/`, `--list-modules` reports `utility-skills` installed, and the retired-ID guard and integrity meta-tests stay green.
@@ -184,7 +168,7 @@ deferred:
 - findings:
   - `[medium]` `[patch]` Blind Hunter: `_bmad/config.yaml` gets a hand-added `utility-skills:` block duplicating the new `[modules.utility-skills]` entry in `_bmad/custom/config.toml`, reintroducing a split source of truth the AD-9 migration was meant to remove -- applied: removed the stray `utility-skills:` block from `_bmad/config.yaml` (it was a leftover from a live provisioning run done during planning, before the migration code existed); `--list-modules` still reports it installed via the new location alone.
   - `[false]` `[reject]` Blind Hunter: `bmad-os-findings-triage/SKILL.md` references non-existent `tam-commit`/`tam-push` skills -- refuted as out of scope: this is vendored, verbatim upstream package content the intent (provisioning + routing + config migration) does not extend to auditing or patching; a real finding against the `bmad-utility-skills` upstream package, not this diff's authored work.
-  - `[false]` `[reject]` Blind Hunter: `bmad-os-review-pr/SKILL.md` references a non-existent `bmad-review-edge-case-hunter` skill -- same refutation as above: vendored upstream content, out of scope for this story's intent.
+  - `[false]` `[reject]` Blind Hunter: `bmad-os-review-pr/SKILL.md` references a non-existent `bmad-review` skill -- same refutation as above: vendored upstream content, out of scope for this story's intent.
   - `[false]` `[reject]` Blind Hunter: `bmad-os-audit-file-refs/SKILL.md` hardcodes the upstream package's own `src/bmm src/core src/utility` layout, not this repo's -- same refutation: vendored upstream content, out of scope.
   - `[false]` `[reject]` Blind Hunter: `references/writing-quality.md` is duplicated verbatim across three new skill folders with no shared-file mechanism -- same refutation: vendored upstream package structure, out of scope for this story to restructure.
   - `[medium]` `[patch]` Blind Hunter: `_record_module_manifest`'s section-replacement logic swallowed any comment or blank line sitting between the rewritten section and the next section header, attributing it to (and destroying it with) the section being replaced -- applied: rewrote the matcher to stop at the first blank line, comment line, or next `[...]` header, preserving everything from that boundary onward; proven with a new test rewriting a non-last section and asserting the trailing comment/blank line survive byte-for-byte.
@@ -237,11 +221,10 @@ Status: done
 - `src/shared/packages/pyforge-steward/tests/conformance/test_provision_module_installers.py` -- DW-FU-15-3-4 live-tree test; TOML-writer unit tests (fresh-write, idempotent rewrite, sibling-content preservation, non-last-section trailing-content preservation, malformed-destination refusal); `_manifest_location_label` direct test; state-read-failure integration test. Five pre-existing tests updated for the new config location; one obsolete non-mapping-config test replaced with its TOML equivalent.
 - `src/shared/packages/pyforge-steward/tests/conformance/test_provision_list_modules.py` -- two-location `--list-modules` read tests.
 - `.claude/skills/bmad-agent-{herald,doctor,warden,scribe,marshal,steward}/SKILL.md` -- one routing line each.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md` -- row 8 `unwired` -> `wired`.
 - `_bmad/custom/config.toml` -- new `[modules.utility-skills]` section (addition-only diff, verified).
 - `_bmad/config.yaml` -- the stray hand-provisioned `utility-skills:` block removed this review pass (see findings below); `cis:` entry untouched.
 - `.claude/skills/bmad-os-*/` (10 new dirs) -- vendored upstream skill content, provisioned live during planning; untouched by this story's authored work.
-- Memlog and sprint-status-ledger updates recording the story's landing.
+- Memlog and Story-status updates recording the story's landing.
 
 **Review findings breakdown** (this pass, 29 findings from 4 independent context-free reviewers -- Blind Hunter, Edge Case Hunter, Verification Gap, Intent Alignment):
 - Patched (10 medium-verdict findings, several sharing a fix): removed the orphaned `_bmad/config.yaml` duplicate roster entry; fixed the section-matcher to stop at the first blank/comment/next-header line rather than swallowing trailing content on rewrite (fixes both the "swallows comments" and "collapses blank-line separator on non-last-section rewrite" findings, proven by a new test); restored a malformed-destination-TOML refusal (replacing the deleted legacy "must be a mapping" guard); added direct + integration test coverage for `_manifest_location_label`'s previously-unverified branches; widened `_module_install_state_or_none`'s except tuple to catch `UnicodeDecodeError` (which `tomllib.load` actually raises for invalid UTF-8, not `TOMLDecodeError`), restoring the documented degrade-to-`None` contract the legacy reader had.
@@ -256,7 +239,7 @@ Status: done
 
 **Residual risks:** the six deferred items above, all real-in-principle-but-currently-inert or explicitly-disclosed scope interpretations. The nine vendored-upstream-content findings are real defects in the `bmad-utility-skills` package itself (dangling skill references, this-repo-layout mismatches) that will surface as broken workflows if and when someone actually invokes those specific skills -- worth a note to whoever owns tracking upstream package quality, though not this story's to fix.
 
-## Criteria from v6 epics.md (Story 46.2)
+## Criteria (Story 46.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-46.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-31, STEWRD-CAP-32 • AD-1, AD-2 • PRD suite:FR-2/suite:FR-3
 **Surface:** `steward provision --module utility-skills` (existing backend), `.claude/skills/bmad-os-*`, `_bmad/config.yaml` manifest section, `bmad-agent-steward` (routes `bmad-os-skill-to-bundle`)

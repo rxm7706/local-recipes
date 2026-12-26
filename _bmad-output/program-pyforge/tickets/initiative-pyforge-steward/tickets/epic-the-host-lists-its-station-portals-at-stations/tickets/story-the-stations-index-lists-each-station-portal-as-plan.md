@@ -17,7 +17,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-platform-host-boots-without-herald-and-says-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-a-re-dispatched-send-back-waits-for-its-landing-plan.md
   - docs/reference/story-spec-flag-block.md
@@ -139,7 +138,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
 - **STEWRD-CAP-12** (Access is revocable). Who sees a row comes from the request's IdP roles, as for every portal page.
 - **STEWRD-CAP-13** (Behaviour flips without a redeploy). The flag is read per request from the one tree (canopy:AD-11).
 - **pap:AD-2.** `src/platform/` never imports `pyforge.*`.
-- **No CAP is minted,** and no `SPEC.md` text changes. The story is `type: feature`, a new page, so it carries a flag
+- **No CAP is minted,** and no initiative ticket text changes. The story is `type: feature`, a new page, so it carries a flag
   under `spec-feature-flag-governance` Q1, and none of the `flag-exempt` values fits.
 - **Origin.** The steward Dream's 2026-10-11 (stations index) entry.
 
@@ -235,7 +234,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
   - The PR carries the `maintenance` label.
   - The landing stops at a draft PR (`landing_review: 'required'`, dispatched with `--hold-landing`) until an
     independent review against this spec passes.
-  - On landing, the ledger key becomes `done` through the Tier-3 feed and `sprint-ledger-sync`.
+  - On landing, the ledger key becomes `done` through the Tier-3 feed.
 
 ## Boundaries & Constraints
 
@@ -267,7 +266,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
 - Never change `/stations/<name>/`, any portal's answer, the switcher, or 87.1's record or log.
 - Never add a model, migration, dependency, setting or environment variable.
 - Never turn the flag ON in staging or production.
-- Never hand-edit `SPEC.md`, the PRD, the spine or `sprint-status-ledger.yaml`. Never edit herald's code, specs or
+- Never hand-edit the initiative ticket, the PRD, the spine or a plan's `status`. Never edit herald's code, specs or
   ledger.
 
 ## I/O & Edge-Case Matrix
@@ -290,7 +289,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-unifying-strategy` UNIFY-CAP-3 (the portals), with STEWRD-CAP-10 (the absent reason),
-  STEWRD-CAP-12 (who sees a row) and STEWRD-CAP-13 (the flag). No CAP is minted, and no `SPEC.md` text changes.
+  STEWRD-CAP-12 (who sees a row) and STEWRD-CAP-13 (the flag). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (stations index) entry.
 - Architecture: pap:AD-2 and canopy:AD-11, unchanged.
 - Epic: Epic 91 (new). Epic 87 holds fixes that let the host boot without an optional engine, and this is a feature
@@ -575,7 +574,7 @@ Verification: `platform-ci-local --test` PASS; `pyforge-steward-test` 2321 passe
 
 Residual: Independent landing review required (`landing_review: required`); draft PR only.
 
-## Criteria from v6 epics.md (Story 91.1)
+## Criteria (Story 91.1)
 
 As the operator running the platform host, with or without every station's package installed,
 I want `/stations/` to list each station portal I may reach, mounted with its link or absent with its reason,
@@ -584,7 +583,6 @@ So that one page says what the host is running and why something is missing.
 **Type:** feature • **Effort:** S • **Deps:** — (cross-station gate: herald `37-1-the-herald-portal-loads-without-herald-and-says-why`; minted `blocked`, the operator flips it once 37.1 is `done` on `main`) • **FR/AD:** `spec-pyforge-unifying-strategy` UNIFY-CAP-3 (Eight portals, one session), with `spec-pyforge-unifying-strategy` UNIFY-CAP-10, UNIFY-CAP-12 and UNIFY-CAP-13; pap:AD-2; canopy:AD-11 • Dream 2026-10-11 (stations index) • operator ruling 2026-10-11 "Keep 37.1; mint steward index (Recommended)" • landing held for an independent review (marshal Story 83.18: `landing_review: required` in the spec, dispatched with `--hold-landing`)
 **Flag:** `pyforge.steward.stations_index` (openfeature-file, global; production off, staging off, dev on; fallback: `/stations/` falls through to the Lane 1 catch-all as today; cleanup 90 days after ON everywhere)
 **Surface:** `src/platform/config/stations_index.py` (new), `src/platform/config/urls.py` (one `path` just before the `stations/` include at `:40`), `src/platform/platformapp/templates/stations/index.html` (new), `src/platform/config/flags.json` and `flag-overlays.json`, `src/platform/tests/test_stations_index.py` (new), `src/platform/tests/test_openfeature_file_flags.py` (`_SHIPPED_BOOLEANS`), `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py` (new), `docs/tutorials/local-platform-development.md` (`:59`), `docs/governance/flag-inventory/` (through its tool)
-**Spec:** `planning-artifacts/specs/spec-91-1-the-stations-index-lists-each-station-portal-as-mounted-or-absent-and-why.md`
 **Given** `baf4779b6d`, where `config/urls.py:40` includes `django_pyforge.urls` under `stations/` and that URLconf mounts only one `<station_name>/` include per discovered `PortalConfig` (`django_pyforge/urls.py:14`-`:17`), so `/stations/` falls to Wagtail's catch-all and answers 404. Story 87.1's `config.optional_components.absent_reason` records why herald is missing, but only the station-API 404 reads it, and only a process that imported `config.asgi` holds the record
 **When** a request reaches `/stations/` with `pyforge.steward.stations_index` ON
 **Then** a request with no station role, anonymous included, gets the 403 `require_station_role` gives. Any other request gets 200 and one row per discovered portal that `is_switcher_tile` admits for its roles, by station name. Each row is mounted, with a link to `/stations/<name>/`, or absent, with exactly 87.1's recorded reason and no link. The view loads `config.station_api` by module name on its first ON request, so the record exists whatever the entry point. On a host without herald, once herald 37.1 has landed, the herald row reads absent and the page answers 200

@@ -110,7 +110,7 @@ The reviewer also ran `git checkout -- recipes` in this worktree, against its re
 - 2026-11-05: minted from `DW-mason-25-19-2` at the operator's "Do this task here".
 - 2026-11-05: run, review and retro `v8.105.0` recorded; status `done`.
 
-## Criteria from v6 epics.md (Story 25.21)
+## Criteria (Story 25.21)
 
 As the maintainer of the feedstock refresh campaign,
 I want `refresh-wave` to keep each build's log, to report a recipe that fails to render before it spends a build, and to render a URL expression,
@@ -119,13 +119,14 @@ So that a wave names its causes without a shim, and needs no hand step for what 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-35 (FR-57); a fix, no new CAP; AD-1; CFE Rule 1 + Rule 2 • Closes `DW-mason-25-19-2`
 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1); its spec records `flag-exempt: recipe-build`
 **Surface:** `.claude/skills/conda-forge-expert/scripts/refresh_wave.py`, `.claude/skills/conda-forge-expert/scripts/recipe_editor.py`, their unit tests, and the CFE retro surface
-**Spec:** `planning-artifacts/specs/spec-25-21-refresh-wave-keeps-build-logs-render-checks-first-and-renders-url-expressions.md`
 **Given** Story 25.19 needed a logging shim, a scripted render pass and a scripted URL rewrite
 **When** `refresh-wave` runs with `--build`, or with `--render-check` in a dry run
 **Then** every build leaves a log in the report directory, each recipe that fails `rattler-build --render-only` ends `needs-review` with its error and spends no build, and a `${{ name[0] }}`-style URL renders as rattler-build renders it
 **And** an expression the driver cannot render still reports `url-unrenderable`, no recipe body changes, and the change lands in a `retro(cfe):` commit with its tests and CHANGELOG entry
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3487 (Story 25.21's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

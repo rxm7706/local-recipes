@@ -1,5 +1,5 @@
 """Meta test -- steward's exit codes are the ``steward`` domain of the one exit-code declaration
-(steward Story 142.1, STEWRD-CAP-184 as amended 2026-11-26).
+(steward Story 142.1, STEWRD-CAP-184).
 
 ``pyforge.core.exit_domains`` carries the declaration in process (pyforge-core's own live-tree test
 holds it equal to ``docs/governance/guild-roster.json``), so this test reads no repository file.

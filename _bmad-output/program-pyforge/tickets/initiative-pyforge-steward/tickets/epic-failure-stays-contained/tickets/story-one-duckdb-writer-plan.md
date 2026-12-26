@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 ---
 
@@ -30,7 +29,7 @@ warnings: []
 
 **Block If:** Implementation would add a new pixi package, put `pyforge.*` under `src/platform/`, open a DuckDB file that is not `atlas.duckdb`, or require MinIO/S3.
 
-**Never:** Start 25.3, 25.4. MinIO/S3. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers. A second analytical DuckDB file. Wiring Vizro/FastAPI hosts in this story beyond the opener.
+**Never:** Start 25.3, 25.4. Other stations' ledgers. A second analytical DuckDB file. Wiring Vizro/FastAPI hosts in this story beyond the opener.
 
 ## I/O & Edge-Case Matrix
 
@@ -105,7 +104,7 @@ Verification: `pixi run -e pyforge-atlas pytest …/test_one_duckdb_writer.py -q
 
 Residual: RAG/BSL still default in-memory; callers must inject this opener for the persistent file. Writer lock leaks if `close()` is never called.
 
-## Criteria from v6 epics.md (Story 25.2)
+## Criteria (Story 25.2)
 
 As an atlas consumer,
 I want a single writer on `atlas.duckdb`,
@@ -116,8 +115,8 @@ So that concurrent connects cannot corrupt it.
 **And** readers use `read_only=True`
 **And** the test fails if the boundary is removed
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-10`. Restored on the evidence of `archive-v6/epics.md` line 1895, the archived Story 25.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-10 / canopy:FR-27 • resilience BS-5
+The entry covers `UNIFY-CAP-10`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-27` (FR-27), which its entry covers. The entry's `covers` carries it since the conversion.

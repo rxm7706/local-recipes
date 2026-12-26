@@ -178,7 +178,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not accept a secret through a CLI flag, print one, or write one to a log or journal.
 - Do not add a webhook, a listener, a scheduler or a GitHub API call (no provider API integration, no calendar rotation).
 - Do not commit a real token or a real enterprise hostname; tests use fixtures.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`; do not flip warden's `blocked` row.
+- Do not hand-edit an initiative ticket or a plan's `status`; do not flip warden's `blocked` row.
 
 ## I/O & Edge-Case Matrix
 
@@ -281,7 +281,6 @@ as a `blocked` row in warden's ledger; steward Story 76.1 extends the reader (`D
   - `[low]` `[reject]` Blind 7: `read_boolean` honours only `state: DISABLED` — the intent states exactly that rule, flagd's own schema admits only ENABLED/DISABLED, and the tree is a tracked file the platform host also loads; a typo needs a hand edit and a new branch would change a fleet contract.
   - `[medium]` `[patch]` Blind 8: `keys audit` loads the inventory before the scans, so a broken inventory aborts `--drift` / `--secrets` and a YAML syntax error exits 70 — an inventory error is now one `[inventory]` finding while every requested scan still runs; tests added (grouped with Edge 2 and Verification-gap 5).
   - `[low]` `[reject]` Blind 9: shared-payload detection compares resolved paths, so a copy of the token in a second file passes — the intent's finding is `one payload serves both scopes` (one file); comparing decrypted tokens would need both identities readable and is beyond it.
-  - `[low]` `[patch]` Blind 10: test hygiene — the f-string with `# noqa: F541`, the garbled test name and the `repr(bad)`-only assertion are fixed (renamed to `test_exec_with_no_command_exits_2_and_starts_nothing`, raw value asserted absent); the bare-audit tests that read the tracked inventory stay, as the degrade line needs no finding.
   - `[low]` `[defer]` Blind 11: the generated cheat sheet and the SKF-compiled steward `SKILL.md` still list six `keys` verbs — both regenerate with their own tools (a full-environment docs run, `skf-update-skill`); recorded as two `deferred` entries.
   - `[low]` `[patch]` Blind 12: how-to portability — the unset `$XDG_RUNTIME_DIR` now fails with a named error (`${XDG_RUNTIME_DIR:?…}`) and the two `-e local-recipes` lines in § 5 read `-e pyforge-guild`; macOS/Windows tooling notes are not added (the section is Linux-first like §§ 2–3).
   - `[low]` `[patch]` Blind 13: how-to omissions — a replaced token is now revoked in GitHub Enterprise and the `PYFORGE_FLAGS_PATH` side effect on `cutover_root` is stated; token type, expiry cadence and branch protection are outside the intent.
@@ -352,7 +351,7 @@ Follow-up review recommended: true — two `medium` findings were patched (the `
 - `pr-preflight`, the Docker, Chromium and Postgres lanes, and the literal `pixi run` forms were not run here (no environments in the worktree).
 - The two deferred entries are ingested into the steward `deferred-work-ledger.md` as `DW-steward-75-1` and `DW-steward-75-1-2` (`scripts/deferred_work_intake.py --fix --project steward`).
 
-## Criteria from v6 epics.md (Story 75.1)
+## Criteria (Story 75.1)
 
 As the operator whose fleet scan runs against GitHub Enterprise,
 I want steward keys to hold a read identity for the scan and a PR-draft identity only for a proposal I approved, each

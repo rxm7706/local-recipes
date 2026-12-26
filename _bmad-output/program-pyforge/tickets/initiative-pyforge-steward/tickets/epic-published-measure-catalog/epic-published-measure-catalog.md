@@ -40,4 +40,3 @@ Minted 2026-09-15 from `docs/dreams/build-league-scorecard.md` after the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 62` (ledger key `epic-62`: done).

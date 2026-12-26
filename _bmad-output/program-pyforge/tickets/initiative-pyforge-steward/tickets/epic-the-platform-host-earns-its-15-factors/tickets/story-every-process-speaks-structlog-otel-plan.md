@@ -29,7 +29,7 @@ baseline_revision: 40a7bf666b
 
 ## Boundaries & Constraints
 
-**Never:** AD-4/pap:AD-17 topology or chart 12.1 rewrites (factors as seams only). Never `scripts/bmad-switch`. Never auto-merge. Finalize steward ledger only. Do not touch marshal 20-4. Skip 12-7 forever.
+**Never:** AD-4/pap:AD-17 topology or chart 12.1 rewrites (factors as seams only). Never auto-merge. Finalize steward ledger only. Do not touch marshal 20-4. Skip 12-7 forever.
 
 </intent-contract>
 
@@ -59,7 +59,7 @@ baseline_revision: 40a7bf666b
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 16.3)
+## Criteria (Story 16.3)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-87
 **Given** a request that fans into Celery **Then** structured logs carry request_id/

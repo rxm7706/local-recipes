@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-dossier-shows-which-ci-surfaces-are-not-live/tickets/story-the-dossier-tile-shows-every-ci-surface-that-is-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-shows-the-fleet-and-the-guild-and/tickets/story-the-fleet-board-and-guild-status-pages-render-at-plan.md
@@ -94,12 +93,12 @@ generator is edited only if a pinned line turns out not to render as stated. Ope
 - Tests only, by intent. A generator edit (`[...index].astro`, `dossier-blocks.ts`) lands only if a pinned line does
   not render as AC1-AC3 state, and is recorded in this spec's Change Log.
 - `docs-site/src/content/ci-status.json` is neither refreshed nor edited here: its refresh is the operator's act at
-  each pause and resume (ruling 2026-11-01; SPEC.md's open question on a scheduled refresh stays the Spec's).
+  each pause and resume (ruling 2026-11-01; the initiative ticket's open question on a scheduled refresh stays the Spec's).
 - The tests read F from the committed file; they never pin a date, a row count or a verdict, so a refreshed snapshot
   keeps them green.
 - No flag, no new pixi task, no new dependency; the `site` env gains no pyforge package; no herald module or test
   imports `pyforge.steward` (herald:AD-21, the HERALD-CAP-59 boundary).
-- No `SPEC.md`, PRD, Dream or memlog text is edited by this story: the HERALD-CAP-59 / HERALD-CAP-60 re-derive (HER-K1's cascade)
+- No initiative ticket, PRD, Dream or memlog text is edited by this story: the HERALD-CAP-59 / HERALD-CAP-60 re-derive (HER-K1's cascade)
   is the Spec's.
 
 ## Binding
@@ -160,7 +159,7 @@ is live" sentence, and "Snapshot captured at F" once on the dossier page and onc
 - **The HERALD-CAP-59 / HERALD-CAP-60 re-derive** (HER-K4's Spec half, folded into HER-K1's single herald re-derive): HERALD-CAP-59's intent
   (one renderer, `pages.yml` as the deploy caller, `python -m pyforge.herald.pages_env`, the steward schema path
   `src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json`), the refresh rule that closes
-  SPEC.md's open question, HERALD-CAP-60's conditional Lane 1 link and `/status/ci/` clauses, the `fleet-status.json`
+  the initiative ticket's open question, HERALD-CAP-60's conditional Lane 1 link and `/status/ci/` clauses, the `fleet-status.json`
   envelope, and the PRD cascade to FR-11.1 and FR-12.1. Those are Spec, memlog and PRD edits.
 - **Refreshing `ci-status.json`.** The operator's act at each pause and resume (ruling 2026-11-01).
 - **The Lane 1 URL.** Operator row `DW-herald-42-1-1`.
@@ -290,7 +289,7 @@ owner does it.
     CAP text, so the Boundary's stated purpose holds: the HERALD-CAP-59/HERALD-CAP-60 re-derive stays with the Spec.
   - **Failures:** none.
 
-## Criteria from v6 epics.md (Story 42.4)
+## Criteria (Story 42.4)
 
 As an operator or a reader of the Pages site who cannot see the repository's variables or its Actions tab,
 I want the built guild status page and the dossier's CI surfaces tile pinned by tests to name when their snapshot was
@@ -300,13 +299,12 @@ So that a stale `ci-status.json` snapshot can never render as current while `pag
 **Type:** fix • **Effort:** S • **Deps:** — (no story gate; it may ride the fleet audit's landing PR or follow it) • **FR/AD:** spec-pyforge-herald HERALD-CAP-59 (FR-11.1) and spec-pyforge-herald HERALD-CAP-60 (FR-12.1), on herald:AD-21 (nothing on a Pages page is live); a fix, no new CAP • EGM audit 2026-11-01 (marshal Story 113.7; cluster HER-K4: HER-M-Z4, HER-M-D4, HER-M-C4, HER-M-C5, HER-M-D6) • operator ruling 2026-11-01 (`ci-status.json` stays an operator refresh at each pause and resume; the story asserts only the rendered lines)
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py` (the built-site assertions), `docs-site/src/pages/status/ci/[...index].astro` and `docs-site/src/lib/dossier-blocks.ts` (the lines pinned; edited only if a pinned line does not render as stated)
-**Spec:** `planning-artifacts/specs/spec-42-4-the-status-pages-pin-their-snapshot-lines.md`
 **Given** `main` at `03a7aff5d9`, where `status/ci/index.html` renders "Snapshot captured" with a `<time>` element holding the snapshot's `fetched_at` and the sentence "nothing on this page is live", and the dossier's `ci_surfaces` tile renders "Snapshot captured at <fetched_at>", but no built-site test asserts any of the three lines; and the committed `docs-site/src/content/ci-status.json` (`fetched_at` 2026-10-14) that both read
 **When** `test_one_generator.py`'s `built` fixture builds the tracked tree with `pyforge.herald.status_pages` and `pyforge.herald.ci_surfaces_tile` on (`PYFORGE_STATUS_PAGES=1`, `PYFORGE_CI_SURFACES_TILE=1`)
 **Then** a test asserts that `status/ci/index.html` carries exactly one `<time datetime="F">F</time>` inside its "Snapshot captured" line, where F is `ci-status.json`'s `fetched_at` read from the file, and the sentence "nothing on this page is live"; a test asserts that `herald/dossier/index.html` and the artifact build `herald/artifact/dossier.html` each carry "Snapshot captured at F" exactly once
 **And** each mutation fails its test and is restored afterwards: the `<time>` element or the not-live sentence dropped from `docs-site/src/pages/status/ci/[...index].astro`, the soft-note line dropped from the `ci_surfaces` case of `docs-site/src/lib/dossier-blocks.ts`; the story neither refreshes nor edits `ci-status.json`; under `HERALD_DOCS_SITE_REQUIRED=1` the new tests run, never skip; `pixi run --frozen -e pyforge-herald pyforge-herald-test-built` exits 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-44` (FR-11.1) and `HERALD-REQ-45` (FR-12.1). Restored on the evidence of `archive-v6/epics.md` line 2019, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-59 (FR-11.1) and spec-pyforge-herald CAP-60 (FR-12.1), on herald:AD-21 (nothing on a Pages page is live); a fix, no new CAP • EGM audit 2026-11-01 (marshal Story 113.7; cluster HER-K4: HER-M-Z4, HER-M-D4, ...
+The entry covers `HERALD-REQ-44` (FR-11.1) and `HERALD-REQ-45` (FR-12.1).

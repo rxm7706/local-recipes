@@ -67,7 +67,7 @@ corroboration, `parse_story_direct_commit_subject` refuses to parse.
 **Never:**
 - Do not make the supervisor trust a session's self-report.
 - Do not add a second gate.
-- Do not re-attribute landed history — the Epic 50 HARD boundaries in `epics.md` bind.
+- Do not re-attribute landed history — the Epic 50 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -214,7 +214,7 @@ are single-finding groups.
   no-override project would silently stop classifying under `ledger.py`'s guard. — Group
   A.
 - `[medium]` `[patch]` Blind Hunter #8: the Tier-2 spec's `status: 'ready'` and the
-  `sprint-status-ledger.yaml` entry (`backlog`) were not advanced to reflect this story's
+  the tracked ledger entry (`backlog`) were not advanced to reflect this story's
   completion, unlike sibling stories 50.1–50.3 (already `done`). Verified true. Patched:
   Tier-2 spec `status: 'done'` (+ `updated:`), ledger entry `done`.
 - `[low]` `[patch]` Blind Hunter #1: `pyforge-marshal` and `pyforge-doctor`'s
@@ -224,9 +224,7 @@ are single-finding groups.
   removed, comments updated to mirror herald's.
 - `[low]` `[patch]` Blind Hunter #5: `test_hand_landed_commit_subject_on_main_suppresses_
   the_false_green`'s docstring was rewritten to describe the NEW (opposite) behavior, but
-  the function name still says "suppresses" — stale naming, not a logic bug. Patched:
-  renamed to `test_bare_story_subject_on_main_no_longer_suppresses_the_false_green`
-  (and its one cross-reference).
+  the function name still says "suppresses" — stale naming, not a logic bug.
 - `[low]` `[patch]` Blind Hunter #7: `_branch_belongs_to_project(branch: str, ...)`'s
   annotation doesn't reflect that its only caller with a real default,
   `parse_story_direct_commit_subject`, passes `branch: str | None = None`. Verified: the
@@ -364,8 +362,6 @@ Verification commands could not have caught (neither exercises doctor's code).
   removal already done in the implementation pass).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-landing-self-drives-what-the-first-autonomou/tickets/story-landing-evidence-carries-the-station-in-every-sh-plan.md`
   — Tier-2 spec `status: 'ready'` → `'done'` (+ `updated:`).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` —
-  `50-4-...`: `backlog` → `done`.
 
 **Review findings breakdown (18 findings across 4 layers, verdict counts: high 8, medium 1,
 low 6, false 3, maybe-false 0):**
@@ -407,7 +403,7 @@ Follow-up review recommendation; (2) the deferred branch-corroboration productio
 gap (Blind Hunter #4/#10) remains open by design, tracked via this Review Triage Log
 rather than a new ticket since no BMAD story currently owns it.
 
-## Criteria from v6 epics.md (Story 50.4)
+## Criteria (Story 50.4)
 
 As a station whose story keys collide with every other station's by construction (eight ledgers, one integer
 grammar),
@@ -437,8 +433,8 @@ has real landing evidence still classifies (regression fixture: ledgers × `git 
 `main` are grandfathered through the SHA/recovery allowlist and branch-scoped shapes only; the new default applies
 to landings after this story merges
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-173`. Restored: `MARSHL-CAP-173` from `archive-v6/epics.md` line 6633 (Story 50.4's `**FR/AD:**` line: `spec-marshal-templated-merge-subject-cross-project-collision CAP-1`).
+The entry covers `MARSHL-CAP-173`.
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-REQ-199` (FR-199). Restored: `MARSHL-REQ-199` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-247`, which Story 50.4 covers.

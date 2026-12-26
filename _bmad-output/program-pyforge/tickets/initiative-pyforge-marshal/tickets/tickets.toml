@@ -1,4 +1,3 @@
-# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
 
 [[epic]]
 id = 1
@@ -186,7 +185,7 @@ id = 25
 slug = "epic-aligned-to-the-installed-bmad-era"
 title = "Aligned to the installed BMAD era"
 description = "Goal: decomposes `spec-bmad-611-era-alignment` CAP-1..7 (Spec landed 2026-08-22 from `docs/dreams/bmad-611-era-alignment.md`; `alignment-inventory.md` carries the verified findings each story closes, `horizon-watches.md` the named watch-don't-build triggers)."
-covers = ["MARSHL-CAP-39", "MARSHL-CAP-33", "MARSHL-CAP-34", "MARSHL-CAP-35", "MARSHL-CAP-36", "MARSHL-CAP-38"]
+covers = ["MARSHL-CAP-39", "MARSHL-CAP-33", "MARSHL-CAP-34", "MARSHL-CAP-36", "MARSHL-CAP-38", "MARSHL-CAP-43"]
 
 [[epic]]
 id = 26
@@ -218,13 +217,6 @@ description = "Heading added 2026-09-14, retroactively."
 covers = ["MARSHL-REQ-193"]
 
 [[epic]]
-id = 30
-slug = "epic-aligned-to-bmad-6-12-the-second-era-round"
-title = "Aligned to BMAD 6.12 — the second era round"
-description = "Goal: decomposes `spec-bmad-611-era-alignment` CAP-8..11 — the 6.12 round minted 2026-09-05 from § *The 6.12.0 era shift* of `docs/dreams/bmad-611-era-alignment.md` (`alignment-inventory.md` rows #9–#14 carry the evidence each story closes; `horizon-watches.md` records the re-verdicted watches)."
-covers = ["MARSHL-CAP-40", "MARSHL-CAP-43", "MARSHL-CAP-44"]
-
-[[epic]]
 id = 31
 slug = "epic-tea-replaces-the-generator-and-marshal-s-own-est"
 title = "TEA replaces the generator, and marshal's own estate is cutover-ready"
@@ -235,7 +227,7 @@ covers = ["MARSHL-CAP-45"]
 id = 32
 slug = "epic-the-operating-model-matches-its-own-instruments"
 title = "The operating model matches its own instruments"
-description = "Goal: `spec-fleet-consistency-standard` CAP-1..CAP-6 — the standard that defines the Dream-to-Code model is BMAD 6.12-accurate and derives what it can (CAP-1), the fleet speaks one test-suite vocabulary (CAP-2), no artifact survives that the toolchain no longer produces (CAP-3), dated artifacts are machine-classifiable (CAP-4), every package's declared Python floor is the floor its environment installs (CAP-5), and a detector fails when a governance document references something that no longer exists (CAP-6)."
+description = "the fleet speaks one test-suite vocabulary (CAP-2), no artifact survives that the toolchain no longer produces (CAP-3), dated artifacts are machine-classifiable (CAP-4), every package's declared Python floor is the floor its environment installs (CAP-5), and a detector fails when a governance document references something that no longer exists (CAP-6)."
 covers = ["MARSHL-CAP-107", "MARSHL-CAP-111", "MARSHL-CAP-110", "MARSHL-CAP-109", "MARSHL-CAP-108", "TEST-CAP-4"]
 
 [[epic]]
@@ -249,7 +241,7 @@ covers = ["MARSHL-CAP-79", "MARSHL-CAP-87", "MARSHL-CAP-180", "MARSHL-CAP-182", 
 id = 34
 slug = "epic-launch-environment-integrity-no-silent-success-f"
 title = "Launch-environment integrity — no silent-success failure and no orphaned worktree"
-description = "Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress `spec-sprint-status-promotion-regression-guard` fix) or by [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s own 2026-09-10 addendum (`factory spin`'s missing station-in-flight guard)."
+description = "Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress `spec-sprint-status-promotion-regression-guard` fix) or by [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s own 2026-09-10 addendum (`factory loop`'s missing station-in-flight guard)."
 covers = []
 
 [[epic]]
@@ -376,7 +368,7 @@ covers = ["MARSHL-CAP-261", "MARSHL-CAP-264"]
 id = 54
 slug = "epic-the-hand-ledger-sync-repairs-its-own-feed-drift"
 title = "The hand ledger sync repairs its own feed drift (spec-pyforge-marshal CAP-265)"
-description = "Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because `sprint-ledger-sync`'s regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively)."
+description = "Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because the hand ledger sync's regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively)."
 covers = ["MARSHL-CAP-265", "MARSHL-REQ-211"]
 
 [[epic]]
@@ -448,14 +440,14 @@ covers = ["CORE-CAP-10"]
 id = 64
 slug = "epic-a-dispatch-carries-its-own-scope-never-the-share"
 title = "A dispatch carries its own scope, never the shared marker (spec-pyforge-marshal CAP-273)"
-description = "Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed under the bmad-switch-scope-enforcement fold: `marshal factory dispatch pyforge-marshal 46.9` was refused `MRS-DISP-041` while pyforge-steward held the primary checkout's shared marker and both links, and on 2026-09-27 the marker still names pyforge-steward — only one station is dispatchable at a time."
+description = "Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed: a dispatch reads its scope from the station the command names, so stations are dispatched side by side."
 covers = ["MARSHL-CAP-273", "MARSHL-REQ-219", "MARSHL-REQ-40"]
 
 [[epic]]
 id = 65
 slug = "epic-a-drain-can-be-asked-what-it-would-dispatch-befo"
 title = "A drain can be asked what it would dispatch before it launches anything (spec-pyforge-marshal CAP-274)"
-description = "Minted 2026-09-27 (late night) from the station Dream's entry of the same name: reading steward's drain queue by hand found 44.4–44.6 parked only in prose in `epics.md`, 44.4's Deps `done` and its spec without `## Verification`."
+description = "Minted 2026-09-27 (late night) from the station Dream's entry of the same name: reading steward's drain queue by hand found 44.4–44.6 parked only in prose in `tickets.toml`, 44.4's Deps `done` and its spec without `## Verification`."
 covers = ["MARSHL-CAP-274", "MARSHL-REQ-220"]
 
 [[epic]]
@@ -483,7 +475,7 @@ covers = ["MARSHL-CAP-277", "MARSHL-REQ-223"]
 id = 69
 slug = "epic-the-switch-script-runs-where-it-is-documented-to"
 title = "The switch script runs where it is documented to run (spec-pyforge-marshal CAP-278)"
-description = "Minted 2026-09-28 (evening) from the station Dream's entry of the same name, under the bmad-switch-scope-enforcement fold."
+description = "Minted 2026-09-28 (evening) from the station Dream's entry of the same name"
 covers = ["MARSHL-CAP-278", "MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-REQ-224"]
 
 [[epic]]
@@ -520,15 +512,8 @@ after = [{ epic = 66, needs = "66.1" }, { epic = 72, needs = "72.1" }]
 id = 74
 slug = "epic-every-capability-ships-behind-a-flag-the-fixture"
 title = "Every capability ships behind a flag — the fixture, the dispatch refusal and the mandate (spec-feature-flag-governance CAP-4, CAP-3, CAP-6)"
-description = "Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/feature-flag-governance.md`, `owner: guild`), whose *Who does the work* table gives Marshal three of its seven CAPs: CAP-4, because the testing kit is Marshal's cross-station seam (`spec-pyforge-testing-charter`, `fold-exemption: cross-station-seam`); CAP-3, because dispatch is Marshal's; CAP-6, because `_bmad/custom/` is where Marshal already carries bmad-build-auto's facts (Story 46.7)."
+description = "Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/feature-flag-governance.md`, `owner: guild`), whose *Who does the work* table gives Marshal three of its seven CAPs: CAP-4, because the testing kit is Marshal's cross-station seam (`spec-pyforge-testing-charter`, `fold-exemption: cross-station-seam`); CAP-3, because dispatch is Marshal's; CAP-6, because `_bmad/custom/` is where Marshal already carries bmad-agent-dev's facts (Story 46.7)."
 covers = ["MARSHL-REQ-152"]
-
-[[epic]]
-id = 75
-slug = "epic-the-console-keeps-archived-dreams-and-their-spec"
-title = "The console keeps archived Dreams and their Spec owners when Dreams move to the archive (spec-one-chain-per-station CAP-11)"
-description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`): archived Dreams leave `docs/dreams/` for `archive/docs/dreams/`, and CHAIN-STANDARD §11 requires every reader that lists Dreams to follow them before the first fold PR moves a file."
-covers = []
 
 [[epic]]
 id = 76
@@ -764,32 +749,11 @@ description = "Minted 2026-10-26 from the station Dream's entry of the same date
 covers = ["MARSHL-CAP-12", "MARSHL-CAP-13", "MARSHL-CAP-14", "MARSHL-CAP-15", "MARSHL-CAP-17", "MARSHL-CAP-297", "MARSHL-REQ-123", "MARSHL-REQ-142", "MARSHL-REQ-143", "MARSHL-REQ-147", "MARSHL-REQ-148", "MARSHL-REQ-118", "MARSHL-REQ-119", "MARSHL-REQ-125", "MARSHL-REQ-127", "MARSHL-REQ-128", "MARSHL-REQ-129"]
 
 [[epic]]
-id = 109
-slug = "epic-marshal-s-planning-artifacts-fit-the-one-chain-s"
-title = "Marshal's planning artifacts fit the one-chain shape (spec-one-chain-per-station CAP-11)"
-description = "Minted 2026-10-26 from the station Dream's Realization log entry of the same date (planning artifacts outside the one-chain shape), on the 2026-10-26 re-audit of the one-chain rule (main `97c8211773`)."
-covers = []
-
-[[epic]]
-id = 111
-slug = "epic-the-archived-marshal-dreams-live-in-one-archive"
-title = "The archived marshal Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
-covers = []
-
-[[epic]]
 id = 110
 slug = "epic-every-pre-rule-marshal-runtime-capability-sits-b"
 title = "Every pre-rule marshal runtime capability sits behind a kill switch (37 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)"
 description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8): every capability the flag inventory reads as reachable at runtime and minted before the rule date sits behind one flag that defaults ON in every environment, a kill switch (spec-feature-flag-governance CAP-7; Q6 one flag per CAP; Q3 a flag-off verb stays listed and refuses with the usage code)."
 covers = ["MARSHL-CAP-1", "MARSHL-CAP-2", "MARSHL-CAP-3", "MARSHL-CAP-5", "MARSHL-CAP-7", "MARSHL-CAP-10", "MARSHL-CAP-11", "MARSHL-CAP-12", "MARSHL-CAP-13", "MARSHL-CAP-16", "MARSHL-CAP-17", "MARSHL-CAP-141", "MARSHL-CAP-154", "MARSHL-CAP-160", "MARSHL-CAP-161", "MARSHL-CAP-162", "MARSHL-CAP-163", "MARSHL-CAP-167", "MARSHL-CAP-169", "MARSHL-CAP-174", "MARSHL-CAP-229", "MARSHL-CAP-259", "MARSHL-CAP-263", "MARSHL-CAP-267", "MARSHL-CAP-275", "MARSHL-CAP-277", "MARSHL-CAP-278", "MARSHL-CAP-279", "MARSHL-CAP-281", "MARSHL-CAP-282", "MARSHL-CAP-283", "MARSHL-CAP-285", "MARSHL-CAP-288", "MARSHL-CAP-289", "MARSHL-CAP-290", "MARSHL-CAP-291", "CORE-CAP-11", "MARSHL-REQ-89", "MARSHL-REQ-90", "MARSHL-REQ-92", "MARSHL-REQ-131", "MARSHL-REQ-135", "MARSHL-REQ-235", "MARSHL-REQ-236", "MARSHL-REQ-237", "MARSHL-REQ-238"]
-
-[[epic]]
-id = 112
-slug = "epic-the-absorbed-marshal-spec-folders-live-in-one-ar"
-title = "The absorbed marshal Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
-covers = []
 
 [[epic]]
 id = 113
@@ -982,7 +946,7 @@ id = 139
 slug = "epic-marshal-runs-on-the-ticket-tree"
 title = "Marshal runs on the ticket tree (spec-pyforge-core:CAP-16 and spec-pyforge-core:CAP-17; spec-pyforge-marshal:CAP-307 to spec-pyforge-marshal:CAP-312, and spec-pyforge-marshal:CAP-6, CAP-8, CAP-39, CAP-60, CAP-104, CAP-159, CAP-169, CAP-178, CAP-179, CAP-201, CAP-229, CAP-230, CAP-278, CAP-298 and CAP-303 amended, and spec-pyforge-marshal:CAP-102, CAP-103, CAP-105 and CAP-106 retiring through Story 139.22; spec-pyforge-testing-charter:CAP-8, and spec-pyforge-testing-charter:CAP-2 amended)"
 description = "Minted 2026-12-06 from the station Dream's entry of the same date, \"Marshal runs on the ticket tree\", on the operator's rulings (a) to (k) of that day, which `docs/dreams/pyforge-steward.md` records in full in its entry \"The operator rules the shape of the move to BMAD v7\"."
-covers = ["MARSHL-CAP-1", "MARSHL-CAP-5", "MARSHL-CAP-6", "MARSHL-CAP-7", "MARSHL-CAP-8", "MARSHL-CAP-10", "MARSHL-CAP-13", "MARSHL-CAP-37", "MARSHL-CAP-39", "MARSHL-CAP-41", "MARSHL-CAP-42", "MARSHL-CAP-60", "MARSHL-CAP-80", "MARSHL-CAP-81", "MARSHL-CAP-83", "MARSHL-CAP-84", "MARSHL-CAP-102", "MARSHL-CAP-103", "MARSHL-CAP-104", "MARSHL-CAP-105", "MARSHL-CAP-106", "MARSHL-CAP-112", "MARSHL-CAP-133", "MARSHL-CAP-134", "MARSHL-CAP-144", "MARSHL-CAP-152", "MARSHL-CAP-154", "MARSHL-CAP-155", "MARSHL-CAP-157", "MARSHL-CAP-159", "MARSHL-CAP-160", "MARSHL-CAP-161", "MARSHL-CAP-162", "MARSHL-CAP-163", "MARSHL-CAP-166", "MARSHL-CAP-169", "MARSHL-CAP-174", "MARSHL-CAP-178", "MARSHL-CAP-179", "MARSHL-CAP-187", "MARSHL-CAP-189", "MARSHL-CAP-190", "MARSHL-CAP-192", "MARSHL-CAP-193", "MARSHL-CAP-201", "MARSHL-CAP-202", "MARSHL-CAP-204", "MARSHL-CAP-213", "MARSHL-CAP-229", "MARSHL-CAP-230", "MARSHL-CAP-233", "MARSHL-CAP-234", "MARSHL-CAP-251", "MARSHL-CAP-252", "MARSHL-CAP-254", "MARSHL-CAP-259", "MARSHL-CAP-265", "MARSHL-CAP-269", "MARSHL-CAP-273", "MARSHL-CAP-274", "MARSHL-CAP-277", "MARSHL-CAP-278", "MARSHL-CAP-298", "MARSHL-CAP-299", "MARSHL-CAP-300", "MARSHL-CAP-301", "MARSHL-CAP-302", "MARSHL-CAP-303", "MARSHL-CAP-307", "MARSHL-CAP-308", "MARSHL-CAP-309", "MARSHL-CAP-310", "MARSHL-CAP-311", "MARSHL-CAP-312", "CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-16", "CORE-CAP-17", "CORE-CAP-6", "CORE-CAP-7", "MARSHL-REQ-263", "MARSHL-REQ-264", "MARSHL-REQ-193", "MARSHL-REQ-265", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7", "TEST-CAP-8", "MARSHL-REQ-257", "MARSHL-REQ-258", "MARSHL-REQ-158", "MARSHL-REQ-159", "MARSHL-REQ-259", "MARSHL-REQ-85", "MARSHL-REQ-78", "MARSHL-CAP-177", "MARSHL-CAP-220", "MARSHL-REQ-260", "MARSHL-REQ-261", "MARSHL-REQ-262", "MARSHL-REQ-240", "MARSHL-REQ-245", "TEST-CAP-1", "MARSHL-REQ-151", "TEST-CAP-2", "TEST-CAP-5", "MARSHL-REQ-224", "MARSHL-REQ-70", "MARSHL-REQ-71", "MARSHL-REQ-170", "MARSHL-REQ-171", "MARSHL-REQ-172", "MARSHL-REQ-173", "MARSHL-REQ-174", "MARSHL-REQ-192", "MARSHL-REQ-203", "MARSHL-REQ-204", "MARSHL-REQ-206"]
+covers = ["MARSHL-CAP-1", "MARSHL-CAP-5", "MARSHL-CAP-6", "MARSHL-CAP-7", "MARSHL-CAP-8", "MARSHL-CAP-37", "MARSHL-CAP-39", "MARSHL-CAP-41", "MARSHL-CAP-42", "MARSHL-CAP-60", "MARSHL-CAP-80", "MARSHL-CAP-81", "MARSHL-CAP-83", "MARSHL-CAP-84", "MARSHL-CAP-102", "MARSHL-CAP-103", "MARSHL-CAP-104", "MARSHL-CAP-105", "MARSHL-CAP-106", "MARSHL-CAP-112", "MARSHL-CAP-133", "MARSHL-CAP-134", "MARSHL-CAP-144", "MARSHL-CAP-152", "MARSHL-CAP-154", "MARSHL-CAP-155", "MARSHL-CAP-157", "MARSHL-CAP-159", "MARSHL-CAP-160", "MARSHL-CAP-161", "MARSHL-CAP-162", "MARSHL-CAP-163", "MARSHL-CAP-166", "MARSHL-CAP-169", "MARSHL-CAP-174", "MARSHL-CAP-178", "MARSHL-CAP-179", "MARSHL-CAP-187", "MARSHL-CAP-189", "MARSHL-CAP-190", "MARSHL-CAP-192", "MARSHL-CAP-193", "MARSHL-CAP-201", "MARSHL-CAP-202", "MARSHL-CAP-204", "MARSHL-CAP-213", "MARSHL-CAP-229", "MARSHL-CAP-230", "MARSHL-CAP-233", "MARSHL-CAP-234", "MARSHL-CAP-251", "MARSHL-CAP-252", "MARSHL-CAP-254", "MARSHL-CAP-259", "MARSHL-CAP-265", "MARSHL-CAP-269", "MARSHL-CAP-273", "MARSHL-CAP-274", "MARSHL-CAP-277", "MARSHL-CAP-298", "MARSHL-CAP-299", "MARSHL-CAP-300", "MARSHL-CAP-301", "MARSHL-CAP-302", "MARSHL-CAP-303", "MARSHL-CAP-307", "MARSHL-CAP-308", "MARSHL-CAP-309", "MARSHL-CAP-310", "MARSHL-CAP-311", "MARSHL-CAP-312", "CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-16", "CORE-CAP-17", "CORE-CAP-6", "CORE-CAP-7", "MARSHL-REQ-263", "MARSHL-REQ-264", "MARSHL-REQ-193", "MARSHL-REQ-265", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7", "TEST-CAP-8", "MARSHL-REQ-257", "MARSHL-REQ-258", "MARSHL-REQ-158", "MARSHL-REQ-159", "MARSHL-REQ-259", "MARSHL-REQ-85", "MARSHL-REQ-78", "MARSHL-CAP-177", "MARSHL-CAP-220", "MARSHL-REQ-260", "MARSHL-REQ-261", "MARSHL-REQ-262", "MARSHL-REQ-240", "MARSHL-REQ-245", "TEST-CAP-1", "MARSHL-REQ-151", "TEST-CAP-2", "TEST-CAP-5", "MARSHL-REQ-70", "MARSHL-REQ-71", "MARSHL-REQ-170", "MARSHL-REQ-171", "MARSHL-REQ-172", "MARSHL-REQ-173", "MARSHL-REQ-174", "MARSHL-REQ-192", "MARSHL-REQ-203", "MARSHL-REQ-204", "MARSHL-REQ-206"]
 
 [[epic]]
 id = 140

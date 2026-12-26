@@ -243,7 +243,7 @@ def adapter_models(effective: policy.EffectivePolicy) -> list[str]:
     """The ``[adapter]`` (``dev``) and ``[adapter.review]`` (``review``) baselines of the station's bmad-loop policy
     that a session can still run on by the station's declared tiers (Story 113.9, narrowed by Story 113.16): a
     ``model_tier_map`` tier that leaves a stage unset runs it on its baseline, and a station with no tier map runs on
-    both. What a ``marshal factory spin`` session runs on is ``spin_models``, which the ``drift`` stage reads (Story
+    both. What a ``marshal factory loop`` session runs on is ``loop_models``, which the ``drift`` stage reads (Story
     113.17). ``triage`` inherits ``[adapter]`` too, but a triage session authors no chain artifact. A policy that cannot
     render names no baseline."""
     try:
@@ -266,12 +266,12 @@ def adapter_models(effective: policy.EffectivePolicy) -> list[str]:
     ]
 
 
-def spin_models(effective: policy.EffectivePolicy) -> list[str]:
-    """Every model a ``marshal factory spin`` session can author with (Story 113.17): the ``dev`` and ``review`` models
-    of the policy spin renders for each ``model_tier_map`` tier and for a run with no declared difficulty. Read from
-    that render, never from the tier map: bmad-loop has no Cursor adapter, so spin drops a Cursor tier's model and runs
+def loop_models(effective: policy.EffectivePolicy) -> list[str]:
+    """Every model a ``marshal factory loop`` session can author with (Story 113.17): the ``dev`` and ``review`` models
+    of the policy loop renders for each ``model_tier_map`` tier and for a run with no declared difficulty. Read from
+    that render, never from the tier map: bmad-loop has no Cursor adapter, so loop drops a Cursor tier's model and runs
     on the ``[adapter]`` baselines (Story 33.16). It reads the policy as it stands now, never
-    what a past run launched. A render that fails raises ``ValueError``: spin can still run on the policy file already
+    what a past run launched. A render that fails raises ``ValueError``: loop can still run on the policy file already
     on disk, so the caller must not read a failed render as no model."""
     tier_map = effective.model_tier_map.value
     models: list[str] = []
@@ -334,7 +334,7 @@ def model_refusals(
 ) -> list[str]:
     """``core.render_refusals`` with the challenger's catalog, the station's session models and the
     claude profile's aliases (CAP-299, Story 113.9). ``drift``'s whole target is what dev sessions wrote, so it also
-    refuses a model a ``marshal factory spin`` session can run on, and refuses when spin's policy cannot render
+    refuses a model a ``marshal factory loop`` session can run on, and refuses when loop's policy cannot render
     (CAP-301, Story 113.17)."""
     aliases = challenger_aliases()
     refusals = core.render_refusals(
@@ -345,14 +345,14 @@ def model_refusals(
     )
     if stage == "drift" and config.enabled:
         try:
-            clashes = sorted({m for m in spin_models(effective) if core.same_model(config.model, m, aliases=aliases)})
+            clashes = sorted({m for m in loop_models(effective) if core.same_model(config.model, m, aliases=aliases)})
         except ValueError as exc:
-            refusals.append(f"the drift stage cannot read what marshal factory spin renders for {slug}: {exc}")
+            refusals.append(f"the drift stage cannot read what marshal factory loop renders for {slug}: {exc}")
             return refusals
         if clashes:
             refusals.append(
                 f"[challenge].model {config.model!r} cannot run the drift stage: the epic's code may come from "
-                f"a marshal factory spin session on {', '.join(clashes)}"
+                f"a marshal factory loop session on {', '.join(clashes)}"
             )
     return refusals
 
@@ -890,7 +890,7 @@ def write_dream_entry(root: Path, slug: str, cap_slice: core.CapSlice, out_dir: 
             cap_slice.dream_date,
             cap_slice.dream_title,
             caps=range(cap_slice.first, cap_slice.last + 1),
-            own_spec=f"spec-{slug}",  # the Dream cites its own Spec's capabilities in the v6 forms
+            own_spec=f"spec-{slug}",  # the forms a Dream cites its own Spec's capabilities in
         )
     except core.SelectorError as exc:
         raise ChallengeRefused(f"{dream}: {exc}") from exc
@@ -1325,7 +1325,7 @@ def readiness_for_dispatch(
 ) -> ReadinessResult:
     """Run the readiness stage before a dispatch's harness launches, when the
     switch is on and the station's block names the stage. Report only: never a
-    status move, never a ledger write, never a refusal of the dispatch. The
+    status move, never a refusal of the dispatch. The
     challenger is never ``launch_model``, the run's resolved launch model (Story 113.9).
     The wait is bounded by the block's ``timeout_s.readiness`` (default 600 s, Story 113.14):
     a session past it is killed and reported as an unevaluable result, and the dispatch proceeds.

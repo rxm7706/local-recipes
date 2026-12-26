@@ -151,7 +151,7 @@ Verification:
 
 Residual risks: `branch_merged_by_patch_id` relies on git cherry/commit-tree without a clone-based regression test; non-Linux hosts lack `/proc` for live stale-lock detection.
 
-## Criteria from v6 epics.md (Story 87.14)
+## Criteria (Story 87.14)
 
 As the operator whose agent worktrees stay KEEP forever behind a dead process's lock, and whose empty agent directories are invisible,
 I want the sweeper to report a stale lock and an unregistered directory, and remove only an empty one,
@@ -159,7 +159,6 @@ So that agent worktrees retire like any other working copy.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** DW-HYGIENE-2026-09-05-1 (closed 2026-10-03); AD-81 • **Flag:** none (operator ruling 2026-10-04)
 **Surface:** `scripts/worktree_sweep.py`, `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
-**Spec:** `planning-artifacts/specs/spec-87-14-the-sweeper-reports-stale-locked-agent-worktrees-and-orphan-directories.md`
 **Given** a worktree locked as `claude agent <id> (pid N start T)` whose pid is dead or whose start time differs (pid reuse)
 **When** the sweep runs
 **Then** the verdict is `STALE-LOCK` with the usual merged / unmerged evidence, and a live lock stays KEEP

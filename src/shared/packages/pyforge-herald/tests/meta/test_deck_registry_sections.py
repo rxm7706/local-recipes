@@ -1,10 +1,8 @@
 """No deck README carries a ``## Design project`` section
-(HERALD-CAP-30, as amended 2026-11-28).
+(HERALD-CAP-30).
 
-Every presentation lives in the repository, with no Design twin and no
-registry section that points at a Design project: the Claude Design bridge
-(CAP-4) retired on 2026-11-28, and with it the README section and its parser
-(herald Story 67.3). This test reads the real ``presentations/`` tree and
+Every presentation lives in the repository, with no twin in a design tool and
+no registry section that points at one. This test reads the real ``presentations/`` tree and
 fails by name on any deck README that still carries a ``## Design project``
 heading, whatever its wording after those two words.
 """
@@ -41,7 +39,7 @@ def test_no_deck_readme_carries_a_design_project_section():
     assert readmes, "expected at least one presentations/*/README.md"
 
     failures = [
-        f"{readme.relative_to(root)}:{line}: a `## Design project` section (retired with spec-pyforge-herald CAP-4)"
+        f"{readme.relative_to(root)}:{line}: a `## Design project` section (HERALD-CAP-30 allows none)"
         for readme in readmes
         for line in design_project_headings(readme.read_text(encoding="utf-8"))
     ]

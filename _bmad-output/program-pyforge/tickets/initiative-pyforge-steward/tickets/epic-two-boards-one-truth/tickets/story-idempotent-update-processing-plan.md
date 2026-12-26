@@ -8,8 +8,7 @@ baseline_revision: '5729fe61e19dfb63f69add6e3c5191417d9bb251'  # this run's actu
 final_revision: '5669eaa64ee245c97e7dc9bee92c25e759446947'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-jira-github-projects-sync/SPEC.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -251,7 +250,7 @@ resurface for triage once the contract is amended and code re-derived):
   fixture shape).
 - `[defer]` `[low]` No coverage of a redelivery that passes both identifiers simultaneously.
 - `[reject]` `[low]` "Byte-identical" is dict/string structural equality, not literal
-  byte-for-byte comparison — standard idiom inherited verbatim from STEWRD-CAP-59's own SPEC.md wording,
+  byte-for-byte comparison — standard idiom inherited verbatim from STEWRD-CAP-59's own initiative ticket wording,
   not a real defect.
 - `[reject]` `[low]` Test 1 (same-identifier redelivery) called "thin" relative to existing
   zero-loop coverage — a subjective value judgment; it is in fact the one test the audit's
@@ -394,7 +393,7 @@ consequential deferred item is the AD-4 conflict-path redelivery gap (medium sev
 explicitly out of this story's frozen scope per its own Boundaries) -- a future story should
 pick this up alongside the other AD-4 N-round-trip gap already on the ledger from Story 8.2.
 
-## Criteria from v6 epics.md (Story 8.3)
+## Criteria (Story 8.3)
 
 > **Intent contract re-issued 2026-08-11 (operator decision).** This story's own dev pass
 > built both specified tests (314 passing), and its blind adversarial review then found the
@@ -410,7 +409,7 @@ pick this up alongside the other AD-4 N-round-trip gap already on the ledger fro
 **FR/AD:** FR-29 (spec-pyforge-steward STEWRD-CAP-59) • **Effort:** S • **Deps:** S-8.1
 **Given** an identical payload delivered twice **Then** both systems are byte-identical to
 a single delivery.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated. The "nothing in the
 suite proves AD-9 rule 2" residual noted above is a real, separate test-coverage gap, not a
 decomposition gap.*

@@ -19,7 +19,6 @@ inherits:
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`
 - Seed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`
 - Derived: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`
-- History: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/specs/spec-pyforge-doctor/SPEC.md`
 - Grammar: `pyforge doctor …`, `python -m pyforge.doctor.sources <name>` for one source, and `POST /stations/doctor/mcp`. Do not import `pyforge.doctor` internals.
 - Findings stay advisory or Warden *inputs* — never a competing PR verdict. The exit domain is {0, 2, 130}; `warn` never changes the exit code. `monitor` requires `--fleet`.
 - The kill switch (`doctor flags kill-switch`) is its one actuator.

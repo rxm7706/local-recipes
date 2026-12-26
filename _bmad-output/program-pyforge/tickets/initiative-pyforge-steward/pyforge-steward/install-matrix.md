@@ -23,7 +23,7 @@ review branch; without `--source` it moves the five BMAD-METHOD rows together, a
 pre-flight report and moves nothing (`docs/how-to/upgrade-bmad-core.md`).
 
 **`bmad-method install` is for another project, not for this tree.** It lays whole modules, so here `method` would bring
-back `bmad-build` and `bmad-build-auto`, which the module set leaves out. It adds modules to the ones it is given:
+back the two build skills the module set leaves out. It adds modules to the ones it is given:
 `core-tools` to each install, and `method` to `tea` and to `bmad-loop`. A module left without `#<ref>` comes from its
 default branch. So each form below names each module the installer would lay, with its ref (the plan code of the locked
 package, `src/commands/install-plan.js`, and its `modules.yaml`, read 2026-12-24). `<project>` is the other project's
@@ -41,7 +41,7 @@ The first table holds the six active members of `recipes/bmad-suite/suite-member
 | bmad-eval-quality | conda-forge, in `pyforge-guild` and `pyforge-steward`, for linux, macOS and Windows | this tree: the locked package, `pixi install -e pyforge-guild`. Another machine: `npm install -g eval-quality`, the global form, which puts the command on that machine's `PATH` (`bin` in the package's `package.json`) | never the npm form in an environment of this repository: npm's global folder there is the environment itself (`npm prefix -g`, run 2026-12-24), and a local `npm install` writes a `package.json` into the repository and puts no command on `PATH`; a bare CLI: nothing wires into `_bmad`; needs Node 22.20.0 or newer (its README) |
 | bmad-manticore | no conda package in the lock and no row: its skills live in Herald's studio, outside this repository | the studio is another project: `bmad-method install --directory <studio root> --modules core-tools#<ref> --yes --tools claude-code`, then, in the studio root, the Skills CLI's `add https://github.com/bmad-code-org/bmad-manticore -s '*' -a claude-code -y` (`docs/how-to/manticore-studio.md`) | **an upgrade can cost the studio its `_bmad/` and `_bmad-output/`**: the README's upgrade to 3.0 removes both and reinstalls (recorded 2026-09-06; read again 2026-12-24 at 3.1.0.dev0, commit `c9bcf759`), so copy both out first; the skills come from the `main` branch at no pinned ref; not on npm (read 2026-08-22); its version numbers are not its tags (`adoption-register.md` row 9); the render needs `ffmpeg`, which `pixi.toml` does not declare |
 
-**Left the suite's active set at the move to BMAD v7 (2026-12-11, steward Story 164.6):** the manifest marks these
+**Left the suite's active set (2026-12-11, steward Story 164.6):** the manifest marks these
 seven `deprecated: true`. `bmad-dashboard` and `bmad-module-template` leave by the second 2026-12-06 Dream entry's
 ruling (b); `mybmad-dashboard`, `bmad-builder` and `bmad-creative-intelligence-suite` by operator ruling 2026-12-07
 (aq), with Toolsmith and Creative now inside BMAD-METHOD; the utility and labs packages by operator ruling 2026-12-07

@@ -8,9 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '16276eb21498d47eb88e9061e0686bd0b5af3d9c'
 context:
-  - osv-db-offline-provisioning-decision.md
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-12-3-the-promotion-scans-the-shipped-closure.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md
 warnings: []
 ---
 
@@ -62,7 +60,6 @@ alternative). Do not add `--fail-under-coverage`. Do not relax deploy verificati
 - `scripts/platform-golden-path-promotion.sh` — no change required if env var inherits; warden scan picks up `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` from process env.
 - `src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py:163-208` — `OSV_DB_CACHE_ENV_VAR`, `db_zip_path`, `db_snapshot_at` (read-only; proves mtime = snapshot_at).
 - `src/platform/tests/test_golden_path_promotion_osv_db.py` (NEW) — workflow policy test (cache key, provision step, env wiring) + provision-script idempotency with fixture-built zip (no network).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flip `12-4-the-offline-osv-database-is-provisioned-in-ci` to `done` after verification.
 
 ## Tasks & Acceptance
 
@@ -70,7 +67,6 @@ alternative). Do not add `--fail-under-coverage`. Do not relax deploy verificati
 - `scripts/platform-provision-osv-offline-db.sh` — explicit osv-native download route; idempotent skip when DB already present.
 - `.github/workflows/platform-ci.yml` — cache restore/save keyed by UTC date; provision step; `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` on promotion step.
 - `src/platform/tests/test_golden_path_promotion_osv_db.py` — WARDEN-CAP-20 workflow + script contract tests.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — promote story 12.4 to `done`.
 
 **Acceptance Criteria:**
 - Given the Story 1.4 decision record §1 order, when the promotion job runs, then provisioning uses osv-native `--download-offline-databases` on the connected runner and the DB is cached with `actions/cache` keyed by the UTC snapshot date.
@@ -116,7 +112,6 @@ staleness semantics apply unchanged.
 - `.github/workflows/platform-ci.yml` — cache restore/provision/save + env wiring.
 - `src/platform/tests/test_golden_path_promotion_osv_db.py` (new) — WARDEN-CAP-20 contract tests.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-the-offline-osv-database-is-provisioned-in-ci-plan.md` (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — story 12.4 → `done`.
 
 **Follow-up review recommendation:** `false` — WARDEN-CAP-20 wiring landed with workflow + script tests; live `deps_assessed > 0` proof remains CI integration (Story 12.5 owns honest verdict semantics).
 
@@ -126,7 +121,7 @@ staleness semantics apply unchanged.
 
 **Residual risks:** No local test asserts promotion JSON `deps_assessed > 0` (requires full promotion run + network download); provision script uses namelist non-emptiness guard only — content pre-flight remains Warden's load-time responsibility per Story 1.5.
 
-## Criteria from v6 epics.md (Story 12.4)
+## Criteria (Story 12.4)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-golden-path-conda-blind-spot CAP-3
 **Surface:** the `golden-path-promotion` job in `.github/workflows/platform-ci.yml`; no warden package change is expected
@@ -135,8 +130,8 @@ staleness semantics apply unchanged.
 **And** a DB older than `db-max-age` (7 days, strict) or one without provenance routes the verdict to `indeterminate`, never `clean` — the Story 1.4 staleness semantics are reused, never re-derived
 **And** provisioning stays an explicit, non-default CI step (NFR-S2): the scan itself never egresses silently
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-20`. Restored on the evidence of `archive-v6/epics.md` line 831, the archived Story's `**FR/AD:**` field: spec-golden-path-conda-blind-spot CAP-3. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-20` (`cited_as`).
+The entry covers `WARDEN-CAP-20`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-49` (FR-49). Restored: `WARDEN-REQ-49` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-49 (`prd-pyforge-warden-2026-07-14.md` line 1361) says it shipped by Epic 12; this entry realizes `WARDEN-CAP-20`.

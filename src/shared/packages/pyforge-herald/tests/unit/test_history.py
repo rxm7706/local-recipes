@@ -4,7 +4,7 @@ holds of a deck's outputs is listed, and one is written out byte for byte, behin
 
 Every test plants its own git repository under ``tmp_path`` (a demo deck with a poster changed over
 three commits, a dated Marp source renamed, a binary pptx replaced by a newly dated one, a prototype
-the deck no longer tracks) and reads nothing of this repository. The tests fail by name when the
+the deck's ``HEAD`` does not track) and reads nothing of this repository. The tests fail by name when the
 listing misses a commit that changed a tracked output, when a written version differs from
 ``git show <commit>:<path>``, or when the verb runs with its flag off.
 """

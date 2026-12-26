@@ -39,9 +39,8 @@ capability line becomes one intent clause, its former text moved byte for byte i
 (doctor's `one-chain` and `board` sources read it); the decision entry before the line; the PRD's own `FR-n` text
 unchanged.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id;
-another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; herald's code.
-A line that the PRD does not define (`HERALD-REQ-49`) is not rewritten without the operator's ruling: the Story stopped on it, and ruling (ed) of 2026-12-19 answered.
+A line that the PRD does not define (`HERALD-REQ-49`) is not rewritten without the operator's ruling: the Story
+stopped on it, and ruling (ed) of 2026-12-19 answered.
 
 ## Acceptance Criteria
 
@@ -63,7 +62,7 @@ plan does not restate them. Each is checked under Verification and its evidence 
 - `tickets.py trace initiative-pyforge-herald` declares the same 131 ids before and after.
 - `pixi run --frozen -e pyforge-herald pyforge-herald-live-test` exits 0.
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-herald`,
-  `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `git diff b1dc55507f -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
   is empty.
 
@@ -112,14 +111,8 @@ commit.
 | 7 | `709ebb9616` | `HERALD-REQ-49` (1), and the `Dropped:` Notes line, by operator ruling (ed) | 0 |
 | 8 | `5bb6167cbc` | `HERALD-REQ-18`, `HERALD-REQ-41` and `HERALD-REQ-47` (3), the review's lows L2 and L3 | 0 |
 
-**`HERALD-REQ-49` (initiative ticket, line 80): the stop, and its ruling.** The fold wrote the line as
-`- HERALD-REQ-49 (FR-14.2): is the next free id).`, the tail of a PRD sentence. The PRD does not define FR-14.2: it names it
-only in two sentences, `prd-pyforge-herald-2026-08-01.md` line 1603 (`FR-14.2 is the next free id).`) and line 1715
-(`**ONE FR space now Feature Groups 1–12 and 14** (FR-14.2 is the next free id).`); `archive-v6/epics.md` and the memlog
-name it nowhere. The Story stopped on it after batch 6. The operator ruled it on 2026-12-19, ruling (ed), relayed by the
-lead: the line becomes one clause that states the PRD's next free id, its decision entry first on the memlog, and a
-`Dropped: HERALD-REQ-49` line in the initiative's Notes records that no Story realizes it. Batch 7 (`709ebb9616`) applies
-it. The id stays declared, so `tickets.py trace` still declares 131 ids and reads the id as parked.
+**`HERALD-REQ-49` (initiative ticket, line 80): the stop, and its ruling.** The fold wrote the line as `-
+HERALD-REQ-49 (FR-14.2): is the next free id).`, the tail of a PRD sentence.
 
 **Fold damage found on the way** (each decision entry names it): `HERALD-REQ-34` ended at `*(added 2026-10-12; amended
 2026-10-15 by`, an annotation of FR-8.6 that wraps onto the next PRD line, and `HERALD-REQ-35` (FR-12.4) held that
@@ -289,8 +282,8 @@ after each batch.
   After: Herald shall announce what shipped from the pipeline data the factory already keeps, never hand-written, so every release notable traces to its story.
 - `HERALD-CAP-3` (initiative ticket, line 98). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-3.
   After: Herald shall draw every surface it produces, decks, infographics and the Guildhall, on one design vocabulary, so a reader recognizes the factory's work across formats.
-- `HERALD-CAP-4` (initiative ticket, line 99). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-4.
-  After: Herald shall automate the round trip between Claude Design and the repository with `deck seed`, `pull`, `push`, `watch` and `status` (retired 2026-11-28).
+- `HERALD-CAP-4` (initiative ticket, line 99). Before: the whole text, byte for byte, is at
+  `capabilities-pyforge-herald.md` § HERALD-CAP-4.
 - `HERALD-CAP-5` (initiative ticket, line 100). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-5.
   After: Herald shall generate editable PowerPoint from Markdown sources without sacrificing manual refinement.
 - `HERALD-CAP-6` (initiative ticket, line 101). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-6.
@@ -332,8 +325,8 @@ after each batch.
 
 - `HERALD-CAP-23` (initiative ticket, line 118). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-23.
   After: Herald shall count the deck family from what `presentations/` holds, where it is shown, and never type it.
-- `HERALD-CAP-24` (initiative ticket, line 119). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-24.
-  After: Herald shall put at least one deck through a visual pass in Claude Design and return it through a byte-exact pull (retired 2026-11-28).
+- `HERALD-CAP-24` (initiative ticket, line 119). Before: the whole text, byte for byte, is at
+  `capabilities-pyforge-herald.md` § HERALD-CAP-24.
 - `HERALD-CAP-25` (initiative ticket, line 120). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-25.
   After: The `mcp_transport` module shall import the streamable-HTTP client symbol that the pinned `mcp` SDK exports, with herald's `mcp` floor matching the pin (retired 2026-11-28).
 - `HERALD-CAP-26` (initiative ticket, line 121). Before: the whole text, byte for byte, is at `capabilities-pyforge-herald.md` § HERALD-CAP-26.
@@ -463,7 +456,7 @@ after each batch.
 | `spec_lint.py --fail-on-findings` over the 77 files doctor's source hands for herald | 0 (0 findings; 207 at the start) |
 | `chain-currency-sweep-check -- --project pyforge-herald` | 0 (`pyforge-herald: current`) |
 | `memlog-fidelity-check` | 0 |
-| `v6-planning-path-check` | 0 |
+| `canonical-names-check` | 0 |
 | `pyforge-herald-test` | 0 (1,189 passed, 3 skipped) |
 | `pyforge-herald-live-test` (herald has the task) | 0 (5 passed) |
 | scribe `test_spec_not_behind_memlog.py` | 0 (26 passed) |

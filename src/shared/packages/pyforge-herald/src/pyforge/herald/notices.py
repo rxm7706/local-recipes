@@ -2,9 +2,7 @@
 Notices), scaled down per the effort's own scoping decision: local-storage,
 CLI-triggered, no server, no live database beyond the shared local one
 (Story 13.3). The full-spec live-backend version (HTTP redirects, a
-scheduled draft-review job) is captured as a Dream at
-``archive/docs/dreams/herald-moments-2-4-live-backend.md`` and deliberately not
-built here -- Herald has no running server anywhere (a stateless CLI plus
+scheduled draft-review job) is deliberately not built here -- Herald has no running server anywhere (a stateless CLI plus
 a static web dashboard).
 
 **Storage shape.** Two records per notice, always written together and
@@ -208,12 +206,10 @@ def _reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]
 
 
 def _read_legacy_index_document(index_path: Path) -> dict[str, object]:
-    """The pre-Story-13.3 JSON-file reader, preserved verbatim (this was
-    ``_load_index_document``'s entire body) for the one-time legacy import
-    (``db.py``'s ``_import_legacy_v1``) -- so a legacy
-    ``notices-index.json`` that fails this exact validation still raises
-    the identical ``errors.HeraldError`` at migration time (Boundaries &
-    Constraints). Returns ``{"notices": {...}, "redirects": {...}}``, or a
+    """The ``notices-index.json`` reader of the one-time JSON import
+    (``db.py``'s ``_import_legacy_v1``): a ``notices-index.json`` that
+    fails this validation raises ``errors.HeraldError`` at migration time
+    (Boundaries & Constraints). Returns ``{"notices": {...}, "redirects": {...}}``, or a
     fresh empty shape when the file does not exist."""
     try:
         with index_path.open(encoding="utf-8") as fh:
@@ -261,19 +257,19 @@ def _require_existing_index(index_path: Path, missing: str) -> None:
     other stat failure falls through to the transaction so the
     authoritative in-transaction read produces its own, accurate error.
 
-    An absent database with pre-Story-13.3 legacy JSON beside it is NOT
+    An absent database with a ``notices-index.json`` beside it is NOT
     absent for this purpose: that store's records are real, they are
     simply still in ``.herald/notices-index.json`` waiting for the first
     connection to import them. Refusing here on the bare stat would make
-    the very first command an operator runs after upgrading depend on
-    which command it was -- ``herald notice publish`` reported "no notice
-    found" for a notice plainly in the legacy index, while running any
-    read first (which does open a connection, and so does migrate) made
-    the identical call succeed. ``db._has_legacy_data`` is the same
+    the first command an operator runs on such a tree depend on which
+    command it is -- ``herald notice publish`` would report "no notice
+    found" for a notice plainly in the JSON index, while running any
+    read first (which does open a connection, and so does migrate) would
+    make the identical call succeed. ``db._has_legacy_data`` is the same
     predicate ``db.connection`` uses for exactly this distinction --
-    narrowed here to the NOTICES legacy store, the only one that can carry
-    a notice. Asking the unnarrowed question let an unrelated legacy
-    ``progress.json``/``claims.json`` suppress this fail-fast, which put
+    narrowed here to ``notices-index.json``, the only JSON store that can
+    carry a notice. The unnarrowed question would let an unrelated
+    ``progress.json``/``claims.json`` suppress this fail-fast, which puts
     back the very ``.herald/`` tree it exists to avoid creating on a pure
     error path."""
     if db._has_legacy_data(index_path, "notices-index.json"):

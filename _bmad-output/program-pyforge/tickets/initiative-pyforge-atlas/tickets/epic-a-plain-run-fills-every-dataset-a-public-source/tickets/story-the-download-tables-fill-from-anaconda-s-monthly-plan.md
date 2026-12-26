@@ -17,7 +17,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/s3_downloads.py
@@ -140,7 +139,7 @@ Type / Effort / Deps: feature / M / none.
   fetched 117 months, with no marker. Warm re-run (listing only): 12 s, peak RSS 2.65 GB.
   - **Before:** 0 rows in all five tables.
   - **`core_downloads`:** 35,032 packages, every one `s3-parquet`, none with a null `downloads_30d`.
-  - **Against legacy** (`cf_atlas.db`, read-only; the review re-derived every atlas row with an independent DuckDB
+  - **Against legacy** (`conda_forge_atlas.db`, read-only; the review re-derived every atlas row with an independent DuckDB
     query over legacy's own month cache, and they match exactly):
     - **The Epic's tolerance figure:** legacy holds 31,041 nonzero `s3-parquet` rows refreshed 2026-10-18. 30,907 of
       them equal atlas exactly. The other 134 are legacy's separator merge, where legacy's value is the sum over the
@@ -201,7 +200,7 @@ download sources summed.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data), R2.
-- Epic 34 / Story 34.4 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.4 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 - Flag: `pyforge.atlas.live_public_sources` (`feature-flag-governance:FTFLAG-CAP-1`).
 
 ## Spec Change Log
@@ -239,7 +238,7 @@ download sources summed.
   (49 of 49). 56 of 63 mutants were killed; the 7 survivors are benign. Its two nits were fixed: the
   production-tree test now names the shipped tree, and `live()`'s docstring. Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.4)
+## Criteria (Story 34.4)
 
 As the core pipeline,
 I want `S3DownloadStatsDataset` to read Anaconda's public monthly download parquet,
@@ -254,6 +253,6 @@ So that `core_downloads`, its three breakdowns and `core_version_download_histor
 **And** with the flag off the stores keep last-good, unchanged from today
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2493: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

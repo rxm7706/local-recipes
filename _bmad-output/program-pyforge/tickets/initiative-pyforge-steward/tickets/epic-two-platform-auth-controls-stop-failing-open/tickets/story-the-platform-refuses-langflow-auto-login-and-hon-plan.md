@@ -169,7 +169,7 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Do not mock the function under test (`_access_token_for`, the ASGI dispatch).
 - Do not add a feature flag or setting that turns either control off.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -307,7 +307,7 @@ Flag: none. This is a `fix` (`spec-feature-flag-governance` Q1).
   - VG3 `[medium]` `[patch]` The public-client refresh path (the bundled-profile default) is untested — the stub takes a configurable secret and a new test uses `secret=""`; always sending `client_secret` now fails it.
   - VG4 `[low]` `[defer]` The chart wiring test is helm-gated and skipped in the GitHub `test` job — the same gating covers every chart invariant (pre-existing) → DW-steward-78-1-3.
 
-### 2026-10-09 — Follow-up review pass (bmad-build-auto)
+### 2026-10-09 — Follow-up review pass (bmad-agent-dev)
 - verdicts: 15 findings — high 0, medium 1, low 3, false 1, maybe-false 0, carried/reject 10
 - layers: blind-hunter (BH, 10), intent-alignment (IA, summary), verification-gap (VG, 1), edge-case-hunter (ECH, 5)
 - findings:
@@ -363,7 +363,7 @@ Flag: none. This is a `fix` (`spec-feature-flag-governance` Q1).
 - Live refusal through `config.asgi` (`test_auto_login_hands_out_no_token_through_the_platform`) under `platform-dev` against private Postgres 17 and Redis — passed (403, no token, wrong password 401, right password 200). No lane has both `langflow` and `pytest-django`, so `platform-ci-local` skips that module; the built-image smoke is the CI proof. In that run the pre-existing `test_unknown_non_api_path_falls_through_to_django` failed only because the lane has no pytest-django (Django rejects the `testserver` host); it is untouched by this story.
 - Mutations, by hand, each restored byte-for-byte: Langflow fix removed — the live `config.asgi` test and 6 posture tests fail; `SOCIALACCOUNT_STORE_TOKENS` removed — 8 revocation tests fail; user filter dropped, `client_secret` always sent, `expires_at` not saved — each fails exactly its new test; the control run is green.
 - `python scripts/spec_surface_reconcile.py` — exit 0; `pixi run -e pyforge-guild spec-surface-check` — exit 0; `chain-currency-sweep-check` — exit 0; `deferred-work-check` — exit 0 after the intake.
-- `pixi run -e pyforge-guild pr-preflight` — exit 1, 40 of 41 legs pass (`lint-types`, the detectors, `spec-surface`, `chain-currency-sweep`, `deferred-work` among them). The one failing leg is `ledger-direction`: `pyforge-steward/79-1` landed-but-unpromoted. This run did not cause it: the `79-1` merge (`20fca3d13f4`) is an ancestor of `main` and `origin/main` but not of this branch, which is 12 commits behind `main` and whose `sprint-status-ledger.yaml` (untouched by this run, zero diff against the baseline) has no `79-1` row. It clears when `main` is merged at landing; the ledger is never hand-edited.
+- `pixi run -e pyforge-guild pr-preflight` — exit 1, 40 of 41 legs pass (`lint-types`, the detectors, `spec-surface`, `chain-currency-sweep`, `deferred-work` among them). The one failing leg is `ledger-direction`: `pyforge-steward/79-1` landed-but-unpromoted. This run did not cause it: the `79-1` merge (`20fca3d13f4`) is an ancestor of `main` and `origin/main` but not of this branch, which is 12 commits behind `main` and whose ledger (untouched by this run, zero diff against the baseline) has no `79-1` row. It clears when `main` is merged at landing; the ledger is never hand-edited.
 - Matrix Test Audit: every I/O row has a passing covering test — auto-login probe (live test), missing password (stage-1 and posture tests), revoked role, expired token, refresh fails, no stored token, userinfo down (5xx, timeout, unreachable).
 
 ### Residual risks
@@ -374,7 +374,7 @@ Flag: none. This is a `fix` (`spec-feature-flag-governance` Q1).
 - Operator rollout: every pre-change IdP session is denied its roles until the next sign-in, and a `platform-secrets` Secret without `LANGFLOW_SUPERUSER_PASSWORD` fails pod creation. The Spec's baseline stamp is the operator's landing step.
 - This branch is 12 commits behind `main`; landing needs `main` merged in (which also clears the `ledger-direction` finding above) and the three memlogs unioned.
 
-## Criteria from v6 epics.md (Story 78.1)
+## Criteria (Story 78.1)
 
 As the operator running the platform,
 I want Langflow's mount to stop handing out superuser tokens and an IdP revocation to take effect on the next request,

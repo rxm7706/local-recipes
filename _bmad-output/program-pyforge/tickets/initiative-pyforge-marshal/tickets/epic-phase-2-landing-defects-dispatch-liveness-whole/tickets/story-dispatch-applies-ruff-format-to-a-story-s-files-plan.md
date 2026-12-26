@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - scripts/lint_types.py
@@ -97,7 +96,7 @@ Verification:
 
 Residual risk: non-supervisor verify entrypoints format and commit but do not journal (land-only MARSHL-CAP-4).
 
-## Criteria from v6 epics.md (Story 83.9)
+## Criteria (Story 83.9)
 
 As the operator who hand-formatted every Cursor story before it could land,
 I want dispatch to apply `ruff format` to the story's own files before verification,

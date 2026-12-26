@@ -7,9 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '200eca0d0722b714e30076c5322eb11cee0af184'
-context:
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-2-6-lockfile-extraction-the-locked-closure-vuln-hero-path.md
+context: []
 warnings: []
 ---
 
@@ -56,7 +54,6 @@ the lock spans more than one environment.
 - `src/shared/packages/pyforge-warden/tests/fixtures/projects/pixi_lock_multi_env/pixi.lock` (NEW) — two environments with mutually exclusive conda packages for scoped vs union tests.
 - `src/shared/packages/pyforge-warden/tests/unit/test_lockfiles_extractor.py` — scoped/unscoped/warning/conda_source matrix rows.
 - `src/shared/packages/pyforge-warden/tests/integration/test_pixi_lock_environment_scope.py` (NEW) — repo root `pixi.lock` oracle for `python-agent-platform` / `linux-64`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flip `12-2-environment-scoped-lockfile-extraction` to `done` after merge-ready verification.
 
 ## Tasks & Acceptance
 
@@ -64,7 +61,7 @@ the lock spans more than one environment.
 - `extract/lockfiles.py` — environment-scoped package selection + warnings + `conda_source` parsing.
 - `extract/__init__.py` + `cli.py` — wire flags through `extractor_for` / `_run_scan`.
 - fixtures + unit/integration tests — cover I/O matrix and WARDEN-CAP-18 oracle against root `pixi.lock`.
-- `sprint-status-ledger.yaml` — promote story 12.2 to `done`.
+- the sprint ledger — promote story 12.2 to `done`.
 
 **Acceptance Criteria:**
 - Given a multi-environment `pixi.lock`, when the extractor is constructed with `environment` and `platform` and driven by `--pixi-environment` / `--pixi-platform`, then scanning root `pixi.lock` scoped to `python-agent-platform` / `linux-64` yields the same set as that environment's `packages.linux-64` list (count, names, versions) with no other environment's exclusive packages.
@@ -108,7 +105,6 @@ scoped scans, and `conda_source` row parsing.
 - `src/shared/packages/pyforge-warden/tests/integration/test_pixi_lock_environment_scope.py` (new) — root `pixi.lock` oracle.
 - `src/shared/packages/pyforge-warden/tests/unit/test_discovery_extract_cli.py` — monkeypatch kwargs fix.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-environment-scoped-lockfile-extraction-plan.md` (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — story 12.2 → `done`.
 
 **Verification performed:**
 - Scoped + integration tests: 30 passed (including root `python-agent-platform` / `linux-64` oracle).
@@ -116,7 +112,7 @@ scoped scans, and `conda_source` row parsing.
 
 **Follow-up review recommendation:** `false` — WARDEN-CAP-18 extraction landed with oracle proof; promotion wiring is Story 12.3.
 
-## Criteria from v6 epics.md (Story 12.2)
+## Criteria (Story 12.2)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-golden-path-conda-blind-spot CAP-1
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/extract/lockfiles.py` (`PixiLockExtractor`), `cli.py` flag surface, warden tests
@@ -125,8 +121,8 @@ scoped scans, and `conda_source` row parsing.
 **And** the platform defaults to the host ONLY for interactive use — CI passes both flags explicitly, because a host default would silently produce a different closure on an arm64 runner
 **And** this is not a general multi-environment selector for every future caller (Spec Non-goal): one named environment, one platform
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-18`. Restored on the evidence of `archive-v6/epics.md` line 816, the archived Story's `**FR/AD:**` field: spec-golden-path-conda-blind-spot CAP-1. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-18` (`cited_as`).
+The entry covers `WARDEN-CAP-18`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-48` (FR-48). Restored: `WARDEN-REQ-48` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-48 (`prd-pyforge-warden-2026-07-14.md` line 1354) says it shipped by Epic 12; this entry realizes `WARDEN-CAP-18`, the capability its arrow names.

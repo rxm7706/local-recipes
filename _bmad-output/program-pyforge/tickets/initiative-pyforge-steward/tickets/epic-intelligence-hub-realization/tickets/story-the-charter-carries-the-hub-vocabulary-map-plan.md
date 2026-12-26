@@ -22,12 +22,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-53-1-the-charter-carries-the-hub-vocabulary-map.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 
 ## I/O & Edge-Case Matrix
@@ -35,17 +35,16 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | the Hub map lives only in the Spec companion **When** this story lands **Then** the Charter Lexicon carries the whitepaper→PyForge map and the reverse block, a… | this story lands | the Charter Lexicon carries the whitepaper→PyForge map and the reverse block, and states the rented-model / owned-context tension | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | Frames / Cogs / Ops / Guards / Gates / Tracks / Organizational Memory do not become an eighth Lexicon word | n/a |
+| And-clause from tickets.toml | when the story lands | Frames / Cogs / Ops / Guards / Gates / Tracks / Organizational Memory do not become an eighth Lexicon word | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: `docs/dreams/pyforge-charter.md`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/`
 Ledger key: `53-1-the-charter-carries-the-hub-vocabulary-map`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-53-1-the-charter-carries-the-hub-vocabulary-map.md`.
 
 ## Epic excerpt
 
@@ -77,7 +76,7 @@ do not become an eighth Lexicon word
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 53.1)
+## Criteria (Story 53.1)
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward
 STEWRD-CAP-52; Charter STEWRD-CAP-55 (external terms never join the seven Lexicon words)

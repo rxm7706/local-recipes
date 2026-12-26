@@ -81,7 +81,6 @@ future story's scope.
   persona mention today) and trim the comment block above it (lines 207-223) so it names only the
   two still-unlanded siblings. Do not touch the module docstring's dated Story 46.5 paragraph
   (lines 25-33) -- historical record, not the operative state.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   §2 lines 38 and 45 -- already name marshal + "marshal 31.6" for both skills; confirmed no edit
   needed (read verbatim before writing this spec).
 - `AGENTS.md:41` -- already carries the one pointer line to the register § 2; confirmed no edit
@@ -137,11 +136,11 @@ future story's scope.
 - findings:
   - `[false]` `[reject]` (blind-hunter) module docstring (lines 25-33, untouched) still says `multi-repo-git-ops` is "not-yet-landed... marshal 31.6" — evidence: this is a dated `Story 46.5 update:` historical narrative paragraph, exactly like every `(event)` entry in every `.memlog.md` in this fleet — append-only, never rewritten as later stories change the described reality. The operative comment immediately above `_ROUTING_STORY_NOT_YET_LANDED` (the one that actually governs today's behavior) was correctly updated. A dated historical paragraph reading differently from current state is the intended shape of this convention, not a defect; this story's own spec explicitly named this file as a "Never touch" boundary for exactly this reason.
   - `[false]` `[reject]` (verification-gap, same claim as above) same docstring-staleness claim, framed as "directly contradicts the diff's own updated comment a few lines below it" — evidence: same refutation — two dated narrations of the same fact at different points in time are not a contradiction under this repo's established append-only historical-log convention (confirmed against dozens of precedent entries in `spec-bmad-suite-lifecycle/.memlog.md` and this same test file's own prior `Story 46.1`/`Story 46.5` paragraphs, neither of which was ever rewritten when later stories superseded them).
-  - `[false]` `[reject]` (blind-hunter) `sprint-status-ledger.yaml:173` still reads `blocked` for `31-6-...`, not flipped to `done` — evidence: refuted by two sibling stories in the identical situation — `31-4-...` and `31-5-...` are both `status: 'done'` in their own spec files yet both still read `backlog` in the live ledger today. `spec-marshal-single-story-dispatch`'s own Design Notes confirm MARSHL-CAP-162 "already triggers `sprint-ledger-sync` on every landing" — the ledger flip is a separate, land-time-triggered mechanism, never part of a story's own dev-loop diff.
+  - `[false]` `[reject]` (blind-hunter) the tracked ledger still reads `blocked` for `31-6-...`, not flipped to `done` — evidence: refuted by two sibling stories in the identical situation — `31-4-...` and `31-5-...` are both `status: 'done'` in their own spec files yet both still read `backlog` in the live ledger today. `spec-marshal-single-story-dispatch`'s own Design Notes confirm MARSHL-CAP-162 "already triggers the hand ledger sync on every landing" — the ledger flip is a separate, land-time-triggered mechanism, never part of a story's own dev-loop diff.
   - `[false]` `[reject]` (verification-gap, same claim as above) same sprint-ledger claim, framed as "the diff does not flip the marshal ledger's status... despite its dependency being resolved" — evidence: same refutation as above (separate ledger-sync mechanism, confirmed via sibling stories 31-4/31-5's identical unflipped state).
   - `[medium]` `[patch]` (blind-hunter) no memlog entry anywhere records this story's landing, unlike every sibling sub-story of Epic 46/47 (46.1-46.5, each with a dated `(event)` entry in `spec-bmad-suite-lifecycle/.memlog.md`) and marshal's own Story 31.5 (which relayed to the same file) — evidence: confirmed by reading the memlog before this pass — no line mentioned `31.6` or `marshal`. Action: appended a new `(event)` entry to `spec-bmad-suite-lifecycle/.memlog.md` (the direct governing spec of MARSHL-CAP-161) recording the persona-routing closure, the steward-test carve-out removal, and the DW-HYGIENE answer, via `memlog.py append` so formatting/`touch()` semantics match every prior entry exactly (frontmatter `updated:` auto-bumped).
-  - `[low]` `[reject]` (blind-hunter) the new persona routing line commits marshal to `multi-repo-git-ops` with no caveat that this repo currently has zero `.gitmodules`/submodules, so the routing structurally never fires today — evidence: real but not worth fixing — this story's own spec Boundaries mandate using the epics.md story's literal AC wording verbatim for this line; adding a caveat would deviate from that mandated text, adds complexity (a guard clause) rather than a direct fix, and no harmful outcome occurs (marshal simply won't invoke a skill whose precondition isn't met; the routing line is deliberately general/future-facing exactly like the sibling `bmad-os-gh-triage` clause beside it).
-  - `[low]` `[reject]` (blind-hunter) grammar nitpick: "never for a `marshal land` the harness owns" reads awkwardly ("a `marshal land`" as a countable noun) — evidence: this exact phrase is lifted verbatim from `epics.md:4655`'s own Given/When/Then acceptance text, which this story's spec Boundaries explicitly mandate reproducing literally; changing it would be a deviation from spec-mandated wording for a cosmetic nitpick, not a fix.
+  - `[low]` `[reject]` (blind-hunter) the new persona routing line commits marshal to `multi-repo-git-ops` with no caveat that this repo currently has zero `.gitmodules`/submodules, so the routing structurally never fires today — evidence: real but not worth fixing — this story's own spec Boundaries mandate using the tickets.toml story's literal AC wording verbatim for this line; adding a caveat would deviate from that mandated text, adds complexity (a guard clause) rather than a direct fix, and no harmful outcome occurs (marshal simply won't invoke a skill whose precondition isn't met; the routing line is deliberately general/future-facing exactly like the sibling `bmad-os-gh-triage` clause beside it).
+  - `[low]` `[reject]` (blind-hunter) grammar nitpick: "never for a `marshal land` the harness owns" reads awkwardly ("a `marshal land`" as a countable noun) — evidence: this exact phrase is lifted verbatim from `tickets.toml:4655`'s own Given/When/Then acceptance text, which this story's spec Boundaries explicitly mandate reproducing literally; changing it would be a deviation from spec-mandated wording for a cosmetic nitpick, not a fix.
   - `[low]` `[patch]` (blind-hunter) the test-file comment above `_ROUTING_STORY_NOT_YET_LANDED` lost precision when trimmed — it previously cited exact register row numbers ("rows 43-45") for the three carved-out names but was generalized to a vague "rows" after removing `multi-repo-git-ops`, instead of being updated to the two remaining rows' real numbers — evidence: confirmed against `adoption-register.md` § 2 today (`mcp-builder` = row 43, `slides-generator` = row 44, unchanged). Action: restored "rows 43-44" in the comment.
   - `[low]` `[reject]` (blind-hunter) both edited comment blocks are dense, single run-on sentences bundling several distinct facts, harder to scan than shorter statements — evidence: real stylistic observation but the fix requires restructuring prose (more than a direct correction/deletion), and it is unlikely a developer would be materially harmed reading this in everyday use — matches the existing density of every sibling `## Utility skill routing (AD-2)` line in this same file family (e.g. `bmad-agent-steward`'s two-pipeline routing sentence added by Story 46.4), so this is consistent with, not worse than, established local style.
   - `[low]` `[defer]` (edge-case-hunter) the new `note:` field on `DW-HYGIENE-2026-09-05-1` is not in pyforge-doctor's `chain.py` `_KNOWN_FIELD_KEYS` closed vocabulary, so `classify_tier3_entries` silently folds it into the preceding `evidence:` field — evidence: verified real (`_KNOWN_FIELD_KEYS` at `chain.py:1967-1971` has no `note`), but pre-existing and not introduced by this story — two unrelated entries earlier in the same ledger (`DW-SURFACE-2026-08-08-1`, `-2`) already use a `note:` field the identical way, unrelated to this diff. Recorded in this spec's frontmatter `deferred:` list; fixing the parser's vocabulary is a pyforge-doctor change, out of this XS docs story's scope.
@@ -176,7 +175,6 @@ Given/When/Then asks for -- it does not imply building anything new.
   touches no marshal source, but confirms no regression).
 - `git diff --stat 317228f3a382bc11453440362726c4ae6d84374c -- CLAUDE.md` -- expected: empty output
   (file untouched).
-- `python3 -c "t=open('_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md').read(); assert 'multi-repo-git-ops' in t and 'bmad-os-gh-triage' in t"` -- expected: no assertion error (rows already present, confirming no accidental edit was needed there).
 
 **Manual checks (if no CLI):**
 - Read `.claude/skills/bmad-agent-marshal/SKILL.md`'s `## Utility skill routing (AD-2)` section and
@@ -210,7 +208,6 @@ in the test file's comment.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` — appended a
   `note:` line to `DW-HYGIENE-2026-09-05-1` answering the coverage question (no); `status: open`
   unchanged.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`
   — new `(event)` entry recording this story's landing (review-triggered patch); frontmatter
   `updated:` auto-bumped by `memlog.py append`.
 - This spec file — `deferred:` gained one item (the pre-existing `note:` field-key gap in
@@ -218,8 +215,8 @@ in the test file's comment.
 
 Confirmed unchanged (per the spec's own Code Map claims, verified before and after implementation):
 `adoption-register.md` § 2 rows 38/45, `AGENTS.md:41`, `CLAUDE.md` (byte-for-byte, confirmed via
-empty `git diff --stat`), `sprint-status-ledger.yaml` (deliberately not flipped — a separate,
-land-time `sprint-ledger-sync` mechanism per `spec-marshal-single-story-dispatch` CAP-4, confirmed
+empty `git diff --stat`), the tracked ledger (deliberately not flipped — a separate,
+land-time the hand ledger sync mechanism per `spec-marshal-single-story-dispatch` CAP-4, confirmed
 by two sibling stories 31-4/31-5 in the identical unflipped state despite being `done`).
 
 **Review findings breakdown** (10 findings across blind-hunter, edge-case-hunter, verification-gap,
@@ -236,7 +233,7 @@ intent-alignment [0 findings, descriptive only, confirmed no material divergence
 - **Rejected** (7 entries, all `false` or `low`): two duplicate-root-cause pairs both `false` —
   the module docstring's dated "Story 46.5 update" paragraph reading differently from current state
   (this repo's universal append-only historical-log convention, not a defect) and the sprint ledger
-  not being flipped to `done` (a separate land-time `sprint-ledger-sync` mechanism, confirmed via
+  not being flipped to `done` (a separate land-time the hand ledger sync mechanism, confirmed via
   two sibling stories in the identical state); three `low` — a missing "never fires without
   submodules" caveat on the routing line, a grammar nitpick, and dense run-on sentence style — all
   rejected because fixing them would deviate from the story's own spec-mandated literal AC wording,
@@ -266,7 +263,7 @@ entries, neither of which occurred here.
 pyforge-marshal's scope to fix). The story deliberately leaves `DW-HYGIENE-2026-09-05-1` open and
 builds no `marshal sweep` verb, matching its explicit "Never" boundary.
 
-## Criteria from v6 epics.md (Story 31.6)
+## Criteria (Story 31.6)
 
 **Type:** docs • **Effort:** XS • **Deps:** — (after steward 46.2 and 46.5 — cross-station: ledger `blocked`, AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-3 • AD-2
 **Surface:** `.claude/skills/bmad-agent-marshal/SKILL.md` (routing lines), the register § 2 row (AGENTS.md carries one pointer line to the register, placed once by `bmad-project-context` — never per-skill lines, AD-2/AD-11), `adoption-register.md` § 2 rows

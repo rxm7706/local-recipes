@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/retro-pyforge-atlas-2026-10-25.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
@@ -129,7 +128,7 @@ envelope field.
   `--branch main` (the field reads `null` for a workflow whose last 20 runs are all PR runs, as stated in the doc), and
   a dispatched landing still skips `pr-preflight` (stated in the doc).
 
-## Criteria from v6 epics.md (Story 99.8)
+## Criteria (Story 99.8)
 
 As the operator landing a branch while a workflow that gates no PR is failing on `main`,
 I want `steward ci status` to report each surface's latest `main` run and `pr-preflight` to say which ones are red,
@@ -138,13 +137,12 @@ So that the next landing knows `main` is broken before it merges on top.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-166 (FR-39; "visible in one place") • reopens Epic 99 (doctor Story 41.5) • Dream 2026-10-25 (a red main run reaches no landing) • operator rulings 2026-10-25 ("Red-main banner (Recommended)", "Fix, no flag (Recommended)") • retro-pyforge-atlas-2026-10-25 candidate fix 3
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py` (`_fetch_runs`, `_build_rows`, `run_status`), `src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json` (one additive row property), `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py` and `preflight.py` (the advisory banner), `.gitignore` (`.steward/ci-status.json`), `docs/how-to/pause-ci.md`, unit tests under `src/shared/packages/pyforge-steward/tests/unit/` and the checked-in `tests/fixtures/ci_status_master_on.json`
-**Spec:** `planning-artifacts/specs/spec-99-8-a-red-main-run-on-a-ci-surface-reaches-the-next-preflight.md`
 **Given** `529f06d52b`, where `ci status` reads each workflow's last 20 runs but reports only `last_green_run`, and `pr-preflight` shows pauses but nothing of `main`'s state
 **When** `steward ci status` has run in the last 24 hours and a registered surface's newest completed `main` run did not succeed
 **Then** that row's `latest_main_run` names the conclusion, time and run id, the envelope is saved to `.steward/ci-status.json`, and `pr-preflight` prints one advisory line per red run, naming every surface that shares it
 **And** the envelope still validates against the schema (fixtures included); a missing, stale or unreadable snapshot prints one line and nothing else; the verdict and exit code never change; `pixi run --frozen -e pyforge-steward pyforge-steward-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6590, the archived Story 99.8's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39; "visible in one place") • reopens Epic 99 (doctor Story 41.5) • Dream 2026-10-25 (a red main run reach
+The entry covers `STEWRD-CAP-166`.

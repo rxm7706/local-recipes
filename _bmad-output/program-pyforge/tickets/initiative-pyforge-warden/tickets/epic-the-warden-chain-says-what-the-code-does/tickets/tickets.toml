@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,19 +10,19 @@ covers = ["WARDEN-CAP-27", "WARDEN-REQ-44", "WARDEN-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-the-warden-spec-s-capabilities-constraints-and-companions-say-what-the-code-does"
+ledger_key = "25-1-the-warden-spec-s-capabilities-constraints-and-companions-say-what-the-code-does"
 
 [[entry]]
 id = 2
 type = "story"
 title = "The warden PRD, spine, brief and epics follow the Spec, and the chain closes"
 description = "the PRD, spine, brief and epics to follow the corrected Spec, and the chain to close current"
-verify = "NFR-C1, the spine's two floor lines and the epics *Portability* line read Python 3.14; NFR-S9 and the epics S9 item claim an age only for the LTS registry; the bypass journey's climax names `bypassed`; the Epic 9 history line cites `spec-pyforge-unifying-strategy:CAP-18`; the spine names every shipped module; the Dream's *What is real* states no story count and names `archive/docs/specs/pyforge-wa"
+verify = "NFR-C1, the spine's two floor lines and the epics *Portability* line read Python 3.14; NFR-S9 and the epics S9 item claim an age only for the LTS registry; the bypass journey's climax names `bypassed`; the Epic 9 history line cites `spec-pyforge-unifying-strategy:CAP-18`; the spine names every shipped module"
 covers = ["WARDEN-CAP-28"]
 after = ["25.1", "25.3", "25.4", "26.1", "26.2", "26.3", "27.1"]
 hitl = false
 risk = "low"
-v6_key = "25-2-the-warden-prd-spine-brief-and-epics-follow-the-spec-and-the-chain-closes"
+ledger_key = "25-2-the-warden-prd-spine-brief-and-epics-follow-the-spec-and-the-chain-closes"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["26.1"]
 hitl = false
 risk = "low"
-v6_key = "25-3-the-warden-package-points-at-the-live-spec"
+ledger_key = "25-3-the-warden-package-points-at-the-live-spec"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-4-every-open-warden-deferral-is-re-verified-and-carries-a-severity-and-an-owner"
+ledger_key = "25-4-every-open-warden-deferral-is-re-verified-and-carries-a-severity-and-an-owner"

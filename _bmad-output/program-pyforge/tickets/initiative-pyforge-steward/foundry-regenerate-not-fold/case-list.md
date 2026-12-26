@@ -72,7 +72,7 @@ every launch-slice step that has an A test.
 | k-herald-usage-2 | herald | `…/test_smoke.py::test_bare_invocation_is_a_usage_error` | pass | — | — |
 | k-herald-deck-help | herald | `…/test_smoke.py::test_deck_help_exits_zero` | pass | — | — |
 | k-herald-deck-usage-2 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_a_deck_usage_error_to_2_and_names_it_on_stderr` | pass | — | — |
-| k-herald-no-retired-code | herald | `…/test_cli_dispatch.py::test_dispatch_never_exits_with_a_retired_conflict_or_transport_code` | pass | — | exit codes 3 and 4 retired with the Design bridge |
+| k-herald-no-retired-code | herald | `…/test_cli_dispatch.py::test_dispatch_never_exits_with_a_retired_conflict_or_transport_code` | pass | — | herald exits with neither 3 (conflict) nor 4 (transport) |
 | k-herald-unmapped-1 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_an_unmapped_herald_error_to_1` | pass | — | — |
 | k-herald-stamp-inputs | herald | `…/test_stamps.py::test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag` | pass | — | a derived file's stamp names its inputs' hashes |
 | k-launch-mint | launch | `pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_an_entry_whose_plan_file_is_missing_fails_story_without_ledger_key` | pass (Launch) | — | step: mint the story |
@@ -86,10 +86,9 @@ every launch-slice step that has an A test.
 | k-launch-pr-open | launch | `pyforge-marshal/tests/unit/test_land.py::test_happy_path_opens_pr_polls_checks_and_merges` | pass (Launch) | — | step: PR (`landing_checks`) |
 | k-launch-merge | launch | `pyforge-marshal/tests/unit/test_dispatch_landing.py::test_merge_subject_is_marshal_native_with_policy_template` | pass (Launch) | — | step: merge (`dispatch-land`) |
 | k-launch-land-finalize | launch | `pyforge-marshal/tests/unit/test_dispatch_land_finalize.py::test_finalize_resyncs_the_primary_after_the_mark` | pass (Launch) | — | step: finalize (`dispatch-land-finalize-resync`) |
-| k-launch-ledger-sync | launch | `pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py::test_main_bare_sync_doctor_24_2_fixture` | pass (Launch) | — | step: ledger sync (`sprint-ledger-sync`) |
 | k-launch-story-status | launch | `pyforge-doctor/tests/unit/test_sources_marshal_story_status.py::test_false_green_story_reports_fail` | pass (Launch) | — | step: ledger sync (`story-status-check`) |
 
-**Count:** 60 rows (3 estate + 18 core + 10 steward + 9 marshal + 7 herald + 13 launch).
+**Count:** 59 rows (3 estate + 18 core + 10 steward + 9 marshal + 7 herald + 12 launch).
 
 `diverge` is empty until the same id runs on A and B (54.2–54.4 for
 the kernel rows, B's Launch story for the launch rows).

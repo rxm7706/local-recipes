@@ -853,7 +853,7 @@ capabilities:
   - id: DOCTOR-CAP-52
     spec: pyforge-doctor
     station: pyforge-doctor
-    heading: Inbound links to the five files now under `archive/_bmad-output/` resolve
+    heading: Inbound links to the five planning files that moved resolve
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: retire
   - id: DOCTOR-CAP-53
@@ -1242,15 +1242,14 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
+    note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by the id-map script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
   - id: DOCTOR-CAP-109
     spec: pyforge-doctor
     station: pyforge-doctor
-    heading: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it
+    heading: Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: rebuild
-    state: planned
-    note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
+    mode: retire
+    note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by the id-map script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
   - id: DOCTOR-CAP-110
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1332,8 +1331,7 @@ capabilities:
     station: governance
     heading: Memlog sharding
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: CHNSTN-CAP-5
     spec: one-chain-per-station
     station: governance
@@ -1380,10 +1378,9 @@ capabilities:
   - id: CHNSTN-CAP-11
     spec: one-chain-per-station
     station: governance
-    heading: One archive home, and a fold that is complete
+    heading: A fold that is complete
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: FTFLAG-CAP-1
     spec: feature-flag-governance
     station: governance
@@ -1982,7 +1979,7 @@ capabilities:
   - id: HERALD-CAP-68
     spec: pyforge-herald
     station: pyforge-herald
-    heading: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages
+    heading: A reader shall learn what the `pyforge-pipeline-workbench` product is, and how far it has come, from its deck, poster, summary and docs pages
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
     mode: rebuild
     state: planned
@@ -2349,8 +2346,7 @@ capabilities:
     station: pyforge-marshal
     heading: Memlog-format migration
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-36
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2382,10 +2378,9 @@ capabilities:
   - id: MARSHL-CAP-40
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: 6.12 retired-ID roster
+    heading: The skill-name guard follows the installed era
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-41
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2434,7 +2429,7 @@ capabilities:
     heading: '`.mdc` routing layer'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: retire
-    note: retired 2026-12-23 (marshal Story 141.2); its pilot subjects bmad-build and bmad-build-auto left the estate in steward Story 170.5, so the .cursor .mdc generator-detector is removed
+    note: retired 2026-12-23 (marshal Story 141.2); its two pilot skills left the estate in steward Story 170.5, so the .cursor .mdc generator-detector is removed
   - id: MARSHL-CAP-48
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2571,17 +2566,15 @@ capabilities:
   - id: MARSHL-CAP-67
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: dead test-scaffolding archival
+    heading: no dead test scaffolding in a planning root
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-68
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: hollow `sprint-status.yaml` archival
+    heading: no hollow status file
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-69
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2599,10 +2592,9 @@ capabilities:
   - id: MARSHL-CAP-71
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: orphaned single-file archival
+    heading: no orphaned single file in a planning root
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-72
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2629,15 +2621,13 @@ capabilities:
     station: pyforge-marshal
     heading: one `verify_scope` primitive checks the whole scope triangle
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-76
     spec: pyforge-marshal
     station: pyforge-marshal
     heading: both scope guards consume the one primitive, never two copies
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-77
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2846,7 +2836,7 @@ capabilities:
   - id: MARSHL-CAP-107
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: The operating-model standard is 6.12-accurate, and derives what it can
+    heading: The chain standard names only what resolves, and derives what it can
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -2902,7 +2892,7 @@ capabilities:
   - id: MARSHL-CAP-115
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: One combined epics.md (Epic 1-12), no separate epics-genesis-installer.md
+    heading: One breakdown, tickets.toml, lists every epic
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -3108,7 +3098,7 @@ capabilities:
   - id: MARSHL-CAP-144
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`factory spin` refuses a second launch on a live slug'
+    heading: '`factory loop` refuses a second launch on a live slug'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -3512,7 +3502,7 @@ capabilities:
   - id: MARSHL-CAP-201
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: worktree-aware `bmad-switch`
+    heading: a linked worktree gets its Tier-3 backlink
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -3964,9 +3954,7 @@ capabilities:
     station: pyforge-marshal
     heading: the hand ledger sync repairs unrelated feed drift itself and names every key it repaired
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
-    launch: true
+    mode: retire
   - id: MARSHL-CAP-266
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4019,7 +4007,7 @@ capabilities:
   - id: MARSHL-CAP-273
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: a dispatch carries its own scope, never the shared marker
+    heading: a dispatch carries its own scope
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -4047,17 +4035,16 @@ capabilities:
   - id: MARSHL-CAP-277
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: a landing's ledger promotion reaches origin/main, and a failed one is never silent
+    heading: a landing's `done` mark reaches origin/main, and a failed one is never silent
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
   - id: MARSHL-CAP-278
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: the switch script runs where it is documented to run, or says in one line why it cannot
+    heading: the project switch script runs under the Guild interpreter
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-279
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4261,7 +4248,7 @@ capabilities:
     heading: a story key names its initiative, and the story feed is the ticket tree
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
-    note: built 2026-12-12 by Story 139.4 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; the v6 ledger fallback for a checkout with no initiative folder stays; Story 139.6 (done on the execution branch) named Story 139.5 for it and Story 139.5 (done on the execution branch) left the fallback whole, a low deferral in its plan; Story 139.26 (done on the execution branch) retired it, so the drain reads the ticket tree alone
+    note: built 2026-12-12 by Story 139.4 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; the drain reads the ticket tree alone
   - id: MARSHL-CAP-308
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4272,7 +4259,7 @@ capabilities:
   - id: MARSHL-CAP-309
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`factory spin` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
+    heading: '`factory loop` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: built 2026-12-12 by Story 139.7 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; `marshal adapters smoke` stays unparked, a deferral in the plan of Story 139.7
@@ -4714,7 +4701,7 @@ capabilities:
   - id: SCRIBE-CAP-12
     spec: pyforge-scribe
     station: pyforge-scribe
-    heading: Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/` directories
+    heading: Compile walks exclude `archive`, `implementation-artifacts` and `tests` folders
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: rebuild
     state: planned
@@ -4891,11 +4878,9 @@ capabilities:
   - id: SCRIBE-CAP-37
     spec: pyforge-scribe
     station: pyforge-scribe
-    heading: The Sentinel evidence is repatriated
+    heading: The repository holds the Sentinel evidence
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-11-28"
+    mode: retire
   - id: SCRIBE-CAP-38
     spec: pyforge-scribe
     station: pyforge-scribe
@@ -4995,7 +4980,7 @@ capabilities:
     mode: B-only
     note: never built; scribe Story 55.1 (minted 2026-12-25 on the operator's choice of the four gaps, not done yet) carries it (rule 7)
   - id: KNWPCK-CAP-1
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: WHEN a repository runs the product's first command, the product shall write a config and, for a named tool, a draft pack. (E01)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5003,7 +4988,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-2
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: The product shall hold every pack to one standard and name each rule that a pack breaks. (E02)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5011,7 +4996,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-3
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: WHEN a person names a tool, the product shall lay a draft pack that the standard accepts. (E03)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5019,7 +5004,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-4
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: The product shall read where a repository holds each version, from lock files, manifests and keyed files. (E04)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5027,7 +5012,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-5
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: IF a repository has moved past a pack's recorded version, THEN the product shall fail its check and name the next step. (E05)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5035,7 +5020,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-6
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5043,7 +5028,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-7
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: The product shall ship a skill that teaches an agent to lay, check and refresh packs. (E07)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5051,7 +5036,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-8
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: WHEN a person asks for pages, the product shall write a catalog, a page for each card and a page for each snapshot. (E08)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5059,7 +5044,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-9
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: The product shall list each tool that a repository uses beside the pack that covers it, or none. (E09)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5067,7 +5052,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-10
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: WHEN a person asks, the product shall measure a pack's own questions with the pack and without it. (E10)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5075,7 +5060,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-11
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: WHEN a person asks, the product shall name each upstream release that no pack has read. (E11)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5083,7 +5068,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-12
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: The product shall state for each harness the evidence that a pack was seen or measured there. (E12)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5091,7 +5076,7 @@ capabilities:
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: KNWPCK-CAP-13
-    spec: knowledge-packs
+    spec: pyforge-knowledge-packs
     station: pyforge-scribe
     heading: WHEN a person takes a pack from another repository, the product shall hold it to this repository's versions. (E13)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
@@ -5147,9 +5132,8 @@ capabilities:
     station: pyforge-steward
     heading: CFE on foundry (Phase 2)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    note: CFE from Specs; not 44.6 cell move
+    mode: B-only
+    note: CFE from Specs; not 44.6 cell move; never built, steward Stories 44.6 and 44.11 (blocked) carry it (rule 7)
   - id: CUTOVR-CAP-4
     spec: python-foundry-cutover
     station: pyforge-steward
@@ -5245,326 +5229,326 @@ capabilities:
     mode: A-only
     expiry: "flip"
     note: A's AGENTS.md; B's instruction surface is B's under the writer lock (python-foundry PR 19); scribe Story 21.1
-  - id: DJKDRO-CAP-1
-    spec: django-kedro
+  - id: PPLWKB-CAP-1
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN the trials end, the thin path shall give a pass or fail for each row of the containment trial and reference run. (E22, E01)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-2
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-2
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-3
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-3
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-4
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-4
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-5
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-5
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-6
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-6
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-7
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-7
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-8
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-8
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-9
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-9
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-10
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-10
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-11
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-11
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-12
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-12
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-13
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-13
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-14
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-14
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person picks a pipeline, the console shall offer a form built from that pipeline's own typed parameters. (E03)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-15
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-15
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-16
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-16
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-17
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-17
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-18
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-18
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-19
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-19
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-20
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-20
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-21
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-21
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-22
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-22
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-23
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-23
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-24
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-24
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-25
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-25
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-26
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-26
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-27
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-27
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person opens a project's page, the console shall describe its pipelines, parameters and datasets from stored facts. (E28)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-28
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-28
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-29
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-29
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a project has a dashboard, the service shall open it for a signed-in person with a grant and for nobody else. (E25)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-30
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-30
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a project carries the agent settings, one agent shall write a pipeline, ask for its run and show the result. (E26)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-31
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-31
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-32
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-32
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-33
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-33
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-34
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-34
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-35
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-35
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-36
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-36
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE a team outgrows one machine, one chart shall install the service on a cluster and spread its runs. (E11)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-37
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-37
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHERE an administrator has listed another party's package, the service shall load its part at one extension point. (E32)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-38
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-38
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-39
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-39
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
-  - id: DJKDRO-CAP-40
-    spec: django-kedro
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: PPLWKB-CAP-40
+    spec: pyforge-pipeline-workbench
     station: pyforge-steward
     heading: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
   - id: PLTFRM-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -7036,10 +7020,10 @@ capabilities:
   - id: STEWRD-CAP-197
     spec: pyforge-steward
     station: pyforge-steward
-    heading: nothing tracked names a v6 planning path outside dated records
+    heading: no tracked file holds a term the canonical names rule out
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: built 2026-12-12 by Stories 165.4, 165.5, 165.6, 165.10 and 165.11 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+    note: built 2026-12-26 as `scripts/canonical_names_check.py`, so modes.md rule 10 replaces rule 7
   - id: STEWRD-CAP-198
     spec: pyforge-steward
     station: pyforge-steward
@@ -7064,11 +7048,11 @@ capabilities:
   - id: STEWRD-CAP-201
     spec: pyforge-steward
     station: pyforge-steward
-    heading: A capability minted after the fold shall keep an id that resolves, the fold script appending its id-map row from its initiative's capability line
+    heading: A newly minted capability shall have an id that resolves, `scripts/capability_id_map.py --append-row` writing its id-map row from its initiative's capability line
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by steward Story 167.1 (done), the fold script's --append-row on operator ruling (ej), which wrote this capability's own id-map row; modes.md rule 10
+    note: built 2026-12-19 by steward Story 167.1 (done), the id-map script's --append-row on operator ruling (ej), which wrote this capability's own id-map row; modes.md rule 10
   - id: STEWRD-CAP-202
     spec: pyforge-steward
     station: pyforge-steward
@@ -7143,7 +7127,7 @@ capabilities:
   - id: STEWRD-CAP-211
     spec: pyforge-steward
     station: pyforge-steward
-    heading: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships
+    heading: Steward's estate shall carry one build skill, `bmad-agent-dev`, and none of the deprecated build skills that v7.3.0 still ships
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned

@@ -22,7 +22,7 @@ scratch and no longer exist.
 
 ## Doctor: A→B cutover readiness (read-only audit)
 
-Path prefixes: `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes`; `D` = `R/src/shared/packages/pyforge-doctor/src/pyforge/doctor`; `T` = `R/src/shared/packages/pyforge-doctor/tests`; `S` = `R/_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md`; `X` = `/tmp/claude-1000/-home-rxm7706--claude-spares-spare-nW1L3i/552e28f7-6060-4942-926f-c593d0973dbf/scratchpad/doctor`.
+Path prefixes: `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes`; `D` = `R/src/shared/packages/pyforge-doctor/src/pyforge/doctor`; `T` = `R/src/shared/packages/pyforge-doctor/tests`; `S` = `R/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`; `X` = `/tmp/claude-1000/-home-rxm7706--claude-spares-spare-nW1L3i/552e28f7-6060-4942-926f-c593d0973dbf/scratchpad/doctor`.
 
 **Verdict:** not rebuild-ready. The Spec trails the code and tests, doctor's detectors pass without measuring (or fail) on a B-shaped tree, and the frozen-path guard cannot fire.
 
@@ -72,7 +72,7 @@ Path prefixes: `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-reci
 | Doctor-only probe: 473 FAIL | `X/treeP`; `S:2-16` | VERIFIED | ran |
 | Frozen-path reads `manifest.*` | `D/sources/frozen_path.py:80-83` | VERIFIED | read, probe |
 | Doctor unimportable gives 29 unknown | `R/scripts/detectors.py:360` | VERIFIED | read |
-| Doctor not a Launch engine | `R/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-foundry-cutover/SPEC.md:63` | INFERRED | read |
+| Doctor not a Launch engine | `R/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:63` | INFERRED | read |
 | Marker counts | `S:69-345` | VERIFIED | script |
 | No-actuator rule vs write | `S:358,371`; `D/actuators/flag_kill_switch.py:32`; `D/__main__.py:314-319`; `T/meta/test_read_only_guard.py:46` | VERIFIED | read, `--help` |
 | Stale Open Questions | `S:400,402`; `D/checks/env_hygiene.py:94`; `D/fleet_surface.py:84` | VERIFIED | read |

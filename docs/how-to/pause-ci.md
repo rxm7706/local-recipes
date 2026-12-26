@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - .github/workflows/ci-canary.yml
-verified: 2026-12-20
+verified: 2026-12-26
 ---
 
 # How to pause and resume CI surfaces
@@ -26,8 +26,8 @@ Each row describes a workflow, job, step, or local twin with:
   or `null` when the workflow is dispatch-only or manually parked).
 - `state` — `live`, `paused`, `opt-in-off`, `paused-manually`, or `retired`.
 - `reason`, `review_by`, `paused_since`, `paused_by` — metadata for paused rows.
-- `grandfathered_names` in the registry header — six legacy variable names that predate the
-  `PAUSE_*` convention but remain valid.
+- `grandfathered_names` in the registry header — six variable names outside the `PAUSE_*`
+  convention that are valid.
 
 Workflow jobs that run on `push`, `pull_request`, or `schedule` include a rendered `if:` fragment
 from `scripts/ci_surface_gates.py --render`. `detectors-ci` runs `--check` so drift is caught before
@@ -126,7 +126,7 @@ with no twin a preflight lane runs gives its reason in `local_twin_waived`.
 When `pyforge.steward.ci_pause_control` is on, it also prints one advisory line per red `main` run in
 `.steward/ci-status.json`, naming every surface row that shares the run, for example
 `preflight: main is red on <surface>, <surface>: failure, run 123 (…)`, so a landing knows `main` is broken before it
-merges on top. A run is red unless it concluded `success`, `skipped`, `neutral` or `cancelled` (a superseded push).
+merges on top. A run is red unless it concluded `success`, `skipped`, `neutral` or `cancelled` (a newer push cancelled it).
 A snapshot older than 24 hours, missing, unreadable or dated in the future prints one `main CI state unknown` line
 instead; run `pyforge steward ci status` to refresh it (marshal's landing runs it too). The banner never selects, skips
 or fails a lane, never raises, and makes no GitHub call. A `dispatch/*` branch skips `pr-preflight`, so a dispatched
@@ -147,5 +147,3 @@ on it.
 pixi run -e pyforge-guild ci-surface-gates-check
 python scripts/ci_surface_gates.py --check --live   # operator, after landing
 ```
-
-Intake background (archived): `archive/docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md`.

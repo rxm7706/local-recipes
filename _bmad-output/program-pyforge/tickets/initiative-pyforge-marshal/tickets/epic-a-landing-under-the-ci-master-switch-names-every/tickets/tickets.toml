@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 101.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-292", "MARSHL-REQ-239"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "101-1-the-landing-line-lists-every-surface-the-ci-master-switch-pauses"
+ledger_key = "101-1-the-landing-line-lists-every-surface-the-ci-master-switch-pauses"

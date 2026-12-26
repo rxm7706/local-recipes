@@ -16,7 +16,7 @@ surface:
   - 'scripts/fleet_picture.py'
   - 'tests/scripts/test_fleet_picture_deck_currency.py'
   - 'docs/how-to/monitor-the-fleet.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-75-1-doctor-warns-once-per-drifted-deck.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-warns-once-per-drifted-deck/tickets/story-doctor-warns-once-per-drifted-deck-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
@@ -144,7 +144,7 @@ WARN, `fleet-picture` prints one line per drifted deck, and the station suites a
   `current`), and `fleet-picture` shows no deck-currency line. Not reviewed by an independent reviewer in this lane.
 - 2026-11-29: an independent adversarial review of the follow-up branch read the diff against the Spec after this story was first marked done and found nothing in this story's code; status stays done.
 
-## Criteria from v6 epics.md (Story 75.1)
+## Criteria (Story 75.1)
 
 As the operator who reads `fleet-picture` to see what needs attention,
 I want the `deck-currency` source to raise one warning per drifted deck,
@@ -153,13 +153,12 @@ So that `fleet-picture` names every deck that drifted, not only the first findin
 **Type:** fix • **Effort:** S • **Deps:** 74.1 • **FR/AD:** FR-34 ← DOCTOR-CAP-101 (spec-pyforge-doctor; amended 2026-11-29); AD-2, AD-3, AD-5, AD-12, AD-15 as written; no AD moves • Dream 2026-11-29 (doctor warns once per drifted deck) • operator rulings 2026-11-29
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deck_currency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_deck_currency.py`, `scripts/fleet_picture.py` (the probe's docstring), `tests/scripts/test_fleet_picture_deck_currency.py`, `docs/how-to/monitor-the-fleet.md` (its `verified:` stamp only)
-**Spec:** `planning-artifacts/specs/spec-75-1-doctor-warns-once-per-drifted-deck.md`
 **Given** a `drifted` report is one `deck-currency-drift` WARN for the whole run, whose message names the run's finding count and its first finding, so `fleet-picture` shows one line however many decks drifted
 **When** the source groups the report's findings by their `deck`, in the report's order
 **Then** each drifted deck is one `deck-currency-drift` WARN whose message leads with the deck, its finding count and its first finding by surface and line, and whose evidence carries the script, the root, the deck, its finding count and its findings (the first 20)
 **And** a `current` report is still the one OK row, every could-not-run case is still one `deck-currency-unavailable` WARN, `fleet-picture` prints one line per drifted deck, and `pyforge-doctor-test` and `pyforge-doctor-live-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-101`. Restored `DOCTOR-CAP-101` on `archive-v6/epics.md` line 4578: Story 75.1's `FR/AD` line names `CAP-101`.
+The entry covers `DOCTOR-CAP-101`.

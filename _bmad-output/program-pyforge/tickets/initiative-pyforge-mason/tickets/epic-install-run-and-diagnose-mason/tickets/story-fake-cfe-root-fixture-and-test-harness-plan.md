@@ -214,7 +214,7 @@ legitimately collects zero tests.
     (`--write-baseline --spec pyforge-marshal/spec-pyforge-core --spec
     pyforge-steward/spec-unified-container`). No change to this story's `<intent-contract>` or any
     file its Code Map governs. Blind Hunter, independently verifying against
-    `spec-pyforge-doctor/SPEC.md`'s surface and `pixi.toml`'s task list, found the new
+    `spec-pyforge-doctor`'s surface and `pixi.toml`'s task list, found the new
     `spec-pyforge-core` entry sat next to a pre-existing (already-wrong-when-written) claim that
     `pixi.toml` is "governed by three surfaces at once (also spec-pyforge-doctor and
     spec-unified-container)" -- `spec-pyforge-doctor` has never included `pixi.toml` in its surface
@@ -304,7 +304,6 @@ Files changed (this pass, commit `c51c596938ac4f0f1f59aca20c6d208a8997e17d`):
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` --
   added a `(change)` entry naming `pixi.toml`'s Story 1.9 edit, plus a `(correction)` entry fixing a
   pre-existing wrong "governed by three surfaces" claim found during review.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-unified-container/.memlog.md`
   -- same `(change)` entry, cross-referencing the correction above.
 - `scripts/.spec-surface-baseline.json` -- re-stamped via `spec_surface_check.py --write-baseline
   --spec pyforge-marshal/spec-pyforge-core --spec pyforge-steward/spec-unified-container` (scoped,
@@ -336,7 +335,7 @@ Verification performed:
 Residual risks: none identified for this story's own surface. The deferred `[drift-presumed]` item
 on `spec-pyforge-mason` is informational/non-gating by design and does not block this story.
 
-## Criteria from v6 epics.md (Story 1.9)
+## Criteria (Story 1.9)
 
 As a **developer of Mason**,
 I want **a fixture CFE installation the test suite drives**,

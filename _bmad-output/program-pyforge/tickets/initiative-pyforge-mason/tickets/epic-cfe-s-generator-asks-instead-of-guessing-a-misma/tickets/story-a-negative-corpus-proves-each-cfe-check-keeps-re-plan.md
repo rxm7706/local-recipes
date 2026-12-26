@@ -118,7 +118,7 @@ Type / Effort / Deps: feature / S / S-23.1, S-22.2.
 - Do not put the fixtures under `recipes/`. The repo-wide recipe meta-tests would red on them.
 - Do not edit any `recipes/**` file.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -190,7 +190,7 @@ Verification:
 
 Residual risk: starlette fixture references `${{ python_min }}.*` without defining `python_min` (verbatim port); TEST-002 and licence semantics still fire offline.
 
-## Criteria from v6 epics.md (Story 23.3)
+## Criteria (Story 23.3)
 
 As the maintainer of CFE's checks,
 I want a corpus of recipes that must stay rejected, each tied to the rule that rejects it,
@@ -214,6 +214,8 @@ of the ported two; removing any one check makes its fixture's test fail; the sto
 `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-55` (FR-55). `MASON-REQ-55` is restored from `archive-v6/epics.md` line 2587 (Story 23.3's `FR/AD` line: `spec-pyforge-mason CAP-33 (FR-55)`).
+## Covers
+
+The entry covers `MASON-REQ-55` (FR-55).

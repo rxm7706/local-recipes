@@ -11,7 +11,6 @@ followup_review_recommended: false
 review_loop_iteration: 1
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-one-interpreter-story-plan.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-langflow-base-onnxruntime-pin-admits-python-3-14-plan.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-dbgpt-client-sqlalchemy-cap-admits-python-3-14-plan.md"
@@ -64,11 +63,8 @@ sidecar stays (MCP-SDK isolation, 43.5).
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `43-6-platform-image-moves-to-python-3-14`. Regenerate
-`environment.yaml`. Consume Mason's feedstock builds; never vendor or patch a
-recipe here.
+Ledger key `43-6-platform-image-moves-to-python-3-14`. Regenerate `environment.yaml`.
+Consume Mason's feedstock builds; never vendor or patch a recipe here.
 
 **Block If:** Mason `13-1` or `13-2` is not `done` (the ledger holds this story at `blocked` for that reason — flip to `backlog` only when both are); implementation would pin a
 pre-release, add a channel, or loosen a pin locally to make the solve pass.
@@ -83,7 +79,7 @@ pre-release, add a channel, or loosen a pin locally to make the solve pass.
 - [x] Containerfiles: no change expected; verify builder stage pulls the 3.14 env.
 - [ ] Parity proof: image import test for atlas/doctor; CI green.
 - [x] Dream sizing/Multi-Python references updated to the measured matrix (43.5 generator).
-- [x] Ledger `43-6-platform-image-moves-to-python-3-14` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-6-platform-image-moves-to-python-3-14` → `review` then `done`.
 
 ## Review Triage Log
 
@@ -149,7 +145,7 @@ manifest. Lock resolves `langflow-base-1.11.4-pyh0a28b9b_2` (Mason 13.1) and
 
 `pixi install --frozen -e python-agent-platform` and `-e dbgpt-sidecar`; `.github/workflows/platform-ci.yml` jobs; `pixi run -e local-recipes pixi-version-check`.
 
-## Criteria from v6 epics.md (Story 43.6)
+## Criteria (Story 43.6)
 
 As a platform operator,
 I want `python-agent-platform` and `dbgpt-sidecar` on `python = "3.14.*"` with a re-lock, regenerated `environment.yaml`, and rebuilt images,

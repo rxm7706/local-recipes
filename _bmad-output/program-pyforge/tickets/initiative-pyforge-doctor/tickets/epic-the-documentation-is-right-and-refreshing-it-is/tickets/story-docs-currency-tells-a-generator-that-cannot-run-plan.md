@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-documentation-is-right-and-refreshing-it-is/tickets/story-the-docs-dream-and-planning-warn-backlog-is-clea-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py
@@ -184,12 +183,11 @@ Type / Effort / Deps: fix / S / S-30.4.
   load average ~21 (the lane took 202 s; alone it passes in 53 s, 3478 passed). No file of this story touches atlas;
   the flake is atlas's, recorded as a follow-up. Run 3 exit 0 at `dd702c728c`.
 
-## Criteria from v6 epics.md (Story 30.5)
+## Criteria (Story 30.5)
 
 **Type:** fix • **Effort:** S • **Deps:** S-30.4 • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-doctor DOCTOR-CAP-84 (documentation currency)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py` (`_check_generated_page`, `_is_git_ignored`, `_resolves_as_identifier`), `scripts/governance_currency_check.py` (the mirrored `_is_git_ignored`, `_resolves_as_identifier`), their unit tests (`tests/unit/test_sources_docs_currency.py`, `tests/scripts/test_governance_currency_check.py`), `docs/reference/github-workflows.md` and `docs/explanation/the-detector-framework.md` (the two references Story 30.4 reworded), `cli_bridge.py`'s `run_check_script` docstring and `docs/how-to/run-and-understand-detectors.md` (the could-not-run reading), doctor's deferred-work ledger (`DW-doctor-30-4-1`, `DW-doctor-30-4-2` closed), the memlog of every Spec governing a changed file and the scoped stamps
-**Spec:** `planning-artifacts/specs/spec-30-5-docs-currency-tells-a-generator-that-cannot-run-from-a-stale-page.md`
 **Given** `0fc09c4aa3`, where a generator's `--check` exit 2 reads "stale against its generator", the dead-reference scan strips a path's trailing `/` before `git check-ignore` (so `docs/dashboard/kedro-viz/`, ignored by a directory-only rule, reads as dead), and a backticked `bmad-output-hygiene` (a doctor source with the task `bmad-output-hygiene-check`) reads as a dead skill, in `docs-currency` and in `governance-currency` alike
 **When** either detector scans
 **Then** exit 1 reads stale; any other non-zero exit, and an exit 1 whose output carries a Python traceback (a crash), reads could-not-run; an absent path the page writes with a trailing `/` and matched only by a directory-only ignore rule is not dead (written without the slash it still reads as a file); a `bmad-*`/`skf-*` token whose `<token>-check` is a pixi task is not dead

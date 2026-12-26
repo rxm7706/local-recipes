@@ -498,7 +498,7 @@ def test_handle_on_pr_close_retry_is_idempotent_when_the_first_attempt_actually_
     payload = {"merged": True, "gates_passed": True, "project_name": "Marshal S-1.10"}
     result = webhook.handle_on_pr_close(tmp_path, payload, sleep=sleeps.append)
     assert result.status == 201
-    # `create` was called exactly once: the retry's second attempt found
+    # `create` ran exactly once: the retry's second attempt found
     # the committed row via `claims.read_one` and never re-called `create`.
     assert calls == 1
     assert sleeps == [1.0]
@@ -1250,13 +1250,13 @@ def test_handle_on_pr_close_redelivery_across_utc_midnight_is_idempotent(tmp_pat
 def test_handle_on_ship_rejects_an_unknown_field_instead_of_wiping_the_day(
     tmp_path: Path,
 ):
-    """A misspelled field used to be ignored, which on THIS route is not a
-    harmless no-op: a same-day delivery REPLACES, so `{"token_spends": ...}`
-    answered 201 while resetting the real figure recorded minutes earlier.
+    """Ignoring a misspelled field on THIS route is not a harmless no-op: a
+    same-day delivery REPLACES, so `{"token_spends": ...}` would answer 201
+    while resetting the real figure recorded minutes earlier.
     The producer is a hand-written workflow YAML with no schema and no
     linter, so nothing else would ever catch the typo. `progress
-    ._fields_problem` and `claims._claim_from_dict` both already reject
-    unknown fields; this route is now consistent with them."""
+    ._fields_problem` and `claims._claim_from_dict` both reject
+    unknown fields; this route is consistent with them."""
     good = {"station": "warden", "token_spend": 900_000, "compute_hours": 4.0}
     assert webhook.handle_on_ship(tmp_path, good).status == 201
 
@@ -1415,7 +1415,7 @@ def test_handle_on_pr_close_accepts_evidence_naming_a_real_notice(tmp_path: Path
         notice_type="deprecation",
         component="auth-api-v1",
         what="auth-api-v1 is deprecated",
-        why="superseded by auth-api-v2",
+        why="auth-api-v2 replaces it",
         migration="swap the base URL",
         deadline=None,
         reason_link=None,

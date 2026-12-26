@@ -403,7 +403,7 @@ boundary: hand it to that document's owner. After the edits, check that the file
 | `egm-brainstorm` | An idea that is not yet a design | `concepts_brief.md` in the report folder | Open questions over several turns, a stated hypothesis, a yes from the human, then seven lenses at once with `Mode: BRAINSTORM` (every reviewer but style) |
 | `egm-draft` | A brief or notes to turn into a design | `design_draft.md`, then `docs/designs/<feature>.md` | One stage at a time, each approved. Never picks between defensible architectures: shows up to three and asks. Writes no code. Ends by listing contradictions between brief and draft |
 | `egm-lite` | A small change, refactor, bug fix or spec revision; a diff or pull request to review | `egm_lite_checklist.md`, sometimes `egm_lite_alternatives.md`, and the change itself | Phases started by the human's words: critique, `checklist`, optional `goldfish` or `review`, `exec`, then a diff review by a fresh subagent. Severity is P0 to P3. It edits code |
-| `egm-drift-report` | Documents that may no longer match the code | `<YYYY-MM-DD>_DRIFT_REPORT.md` | Reads documents one after another in the main session; starts no reviewer. Each difference cites the design line and the code evidence, gets a priority and a class (missing, intentional, unexplained) and one proposed action. Edits nothing |
+| `egm-drift-report` | Documents that may not match the code | `<YYYY-MM-DD>_DRIFT_REPORT.md` | Reads documents one after another in the main session; starts no reviewer. Each difference cites the design line and the code evidence, gets a priority and a class (missing, intentional, unexplained) and one proposed action. Edits nothing |
 | `egm-bootstrap` | A source tree without documentation | A `README.md`, or another `target_filename`, in each code directory | More than 15 directories needs approval. At most five workers. Runs no repository code. Never commits. Lists what it could not cover |
 
 Sources: the `SKILL.md` of each skill. In this repository:
@@ -706,7 +706,7 @@ that limit in the report.
 
 On 2026-12-24 a lead session in this repository ran EGM's reviewers over a planning set and did not follow the
 protocol. The result was seven opinions, not an EGM review. That day's record says so itself (`R:` steward
-`django-kedro/reviews/review-egm-lenses-2026-12-24.md`). It holds every fact of the first column but the last, which
+`pyforge-pipeline-workbench/reviews/review-egm-lenses-2026-12-24.md`). It holds every fact of the first column but the last, which
 comes from the lead. The run used the older plugin copy; each point is judged here against the installed text.
 
 | What the lead did | What the installed text requires | Verdict |
@@ -726,7 +726,7 @@ What it cost: no finding can be traced to a stage, a standard or a range, so non
 questions make it impossible to say whether a reviewer found something or agreed with something. With no checkpoint, the
 operator decided nothing between stages. The findings were not worthless: the record's check confirmed 45 of 76 in full
 and 30 in part. They are leads to follow. The staged reviews of the PRD and the spine ran later the same day (`R:` steward
-`django-kedro/reviews/review-egm-staged-2026-12-24.md`).
+`pyforge-pipeline-workbench/reviews/review-egm-staged-2026-12-24.md`).
 
 The guard [reading]: the reviewer types are listed in every session, so starting them looks like using EGM. It is not.
 The protocol is in `SKILL.md`, which the `Skill` tool will not load. If you have not read

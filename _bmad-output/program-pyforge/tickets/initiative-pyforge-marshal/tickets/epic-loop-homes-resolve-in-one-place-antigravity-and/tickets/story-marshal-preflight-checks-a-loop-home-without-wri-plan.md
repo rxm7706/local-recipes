@@ -13,13 +13,12 @@ declared_low_risk: false
 surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py'
   - 'src/shared/packages/pyforge-marshal/tests/**'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-9-marshal-preflight-checks-a-loop-home-without-writing.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-marshal-preflight-checks-a-loop-home-without-wri-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-prove-landed-s-loop-home-gate-asks-marshal-plan.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
@@ -53,8 +52,7 @@ Ledger key: `136-9-marshal-preflight-checks-a-loop-home-without-writing`. Type /
 - Never change what the verb does without `--check`: its writes, its output keys, its finding codes and its exit codes stay.
 - Never treat a seed file that is absent, or a kit item that is missing or stale, as a finding in `--check`: a run without `--check` repairs both, so they are reported in the data and do not fail the check. The kit's other findings pass through as a run reports them.
 - Never start a declared MCP server under `--check`: the server would run in the home and may write there. Its command is resolved as in a run and its handshake is reported as not run, so a server that would not start is not found by a check.
-- Never run `marshal preflight` without `--check`, `marshal init`, `bmad-switch` or `bmad-loop init` against a real loop home under `~/.bmad-loops/` from an agent session. `marshal preflight <slug> --check` may be run against a real home once its tests prove it writes nothing and starts no declared server.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -145,7 +143,7 @@ Ledger key: `136-9-marshal-preflight-checks-a-loop-home-without-writing`. Type /
   - **One real home, read-only.** `pixi run --frozen -e pyforge-guild marshal preflight pyforge-steward --check --format json` from this worktree's root: exit 4, `status` `error`, `verdict` `error`, `data.check` `true`. Two findings: `MRS-PREFLIGHT-005` (sprint status file not found under the home's top-level `implementation-artifacts`, as expected until the operator's `marshal init`) and `MRS-PREFLIGHT-014` (the home is behind `main`, `893ded44f3` against `f932bb775b`). Seeds: `.mcp.json` and `.claude/settings.json` `skipped`, `.claude/settings.local.json` `would-copy`. Kit `[]` with the note. `first_run_acknowledged` `true`. No file under the home, under `~/.local/state/pyforge-marshal` or under the main checkout's worktree admin directory for the home was newer than a stamp taken before the run.
   - **For steward's gate (Story 100.14).** `MRS-PREFLIGHT-014` is an error-class finding, so a home that is behind `main` fails the check after its story feed resolves; `marshal init` does not bring a home up to `main`.
   - **AC5 to AC7:** not run in this session.
-- 2026-12-06: the session's entry on the capability. The citations above said MARSHL-CAP-1 (and, for Story 136.8, MARSHL-CAP-58) are realized with no text change. Scribe's gate read marshal's Spec as behind its memlog, and MARSHL-CAP-1's success line no longer described what `init` provisions or what `preflight` offers. The operator approved the amendment ("Approve amendment", 2026-12-06): MARSHL-CAP-1's success names both top-level links and the two refusals, and says preflight gives its verdict with `--check` and writes nothing. It is recorded on the Spec's memlog and rendered by a script that asserts each anchor once; three lines of `SPEC.md` changed.
+- 2026-12-06: the session's entry on the capability. The citations above said MARSHL-CAP-1 (and, for Story 136.8, MARSHL-CAP-58) are realized with no text change. Scribe's gate read marshal's Spec as behind its memlog, and MARSHL-CAP-1's success line no longer described what `init` provisions or what `preflight` offers. The operator approved the amendment ("Approve amendment", 2026-12-06): MARSHL-CAP-1's success names both top-level links and the two refusals, and says preflight gives its verdict with `--check` and writes nothing. It is recorded on the Spec's memlog and rendered by a script that asserts each anchor once; three lines of the initiative ticket changed.
 - 2026-12-06: after the independent review, which failed this story on one blocker; status stays `in-review`. The implementation entry above describes the tree before commit `bcdf088c84`; at that commit the meta suite exits 0 (4357 passed). This entry's changes are uncommitted in the worktree.
   - **The review's findings and what each became.**
     - Blocker: under `--check` a declared MCP server was still started in the home; the reviewer's probe server wrote a file there and the check read clean. Decided fix: a check starts no declared server. `_probe_mcp_servers` takes `handshake` (`cli/init.py:510`), `run_preflight` passes `handshake=not check` (`:1741-1743`), and a resolved server's entry reads `handshake: "not-run"` in place of `startable` and `tool_count` (`:611-612`). The home's `.mcp.json` and each command's resolvability are checked as in a run, with the same `MRS-PREFLIGHT-012` for a missing or malformed file and for a command that does not resolve. A server that does not start is not found by a check: `data.mcp_servers_note`, the `--check` help and this spec's Then line say so.
@@ -166,11 +164,11 @@ Ledger key: `136-9-marshal-preflight-checks-a-loop-home-without-writing`. Type /
   - **AC5 to AC7:** not run in this session.
 - 2026-12-06: the session's closing entry after the third independent review (pass).
   - The entry above describes the tree before commit `173106cc84`; at that commit AC1 reads 23 passed, the unit suite 10256 passed and 17 skipped, the meta suite 4357 passed, and AC3 and AC4 exit 0 (the reviewer's runs and the session's).
-  - **The Then line's reach.** It said no file is created "or anywhere else". A trace of a real check shows the feature-flag layer making and removing a folder under the system's temporary directory on every invocation of the command, check or not. The line now names what the check answers for: the home, the main checkout and the machine's state directory. The Story block in `epics.md` carried the first form of the When and Then lines and now carries the spec's.
+  - **The Then line's reach.** It said no file is created "or anywhere else". A trace of a real check shows the feature-flag layer making and removing a folder under the system's temporary directory on every invocation of the command, check or not. The line now names what the check answers for: the home, the main checkout and the machine's state directory. The Story block in `tickets.toml` carried the first form of the When and Then lines and now carries the spec's.
   - **Left as a choice:** `--check` with `--acknowledge` is refused by the parser only; a caller that reaches the handler with both records nothing.
 - 2026-12-06: closed. The independent review passed this Story (the third pass, after one failed pass); its findings and what each became are in the entries above. Status `done`; the ledger key reads `done`. The repo-scope detectors and the full local `pr-preflight` are read on the branch's head commit before the push.
 
-## Criteria from v6 epics.md (Story 136.9)
+## Criteria (Story 136.9)
 
 As a station or an agent that needs marshal's verdict on whether a loop home can run,
 I want `marshal preflight` to run every check and write nothing when asked,
@@ -179,7 +177,6 @@ So that the verdict can be read after an upgrade, or from an agent session, with
 **Type:** fix • **Effort:** S • **Deps:** S-136.8 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-1 (loop homes and isolation: "preflight exits non-zero naming every blocking finding"), amended in its success line by the memlog decision of 2026-12-06 (with `--check` it gives that verdict and writes nothing); AD-11 and AD-21 hold; no AD moves • Dream 2026-12-06 (both top-level links are refused alike, and preflight can check without writing)
 **Flag:** none (an additive read-only mode of an existing verb; without `--check` the verb is unchanged)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py` (`marshal preflight`), its unit tests under `src/shared/packages/pyforge-marshal/tests/unit/`, the station contract's `marshal preflight` row and its meta-tests, the memlog of each Spec the baseline names and `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-136-9-marshal-preflight-checks-a-loop-home-without-writing.md`
 **Given** `marshal preflight <slug>` reports whether a loop home can run and, in the same run, copies the adapter's absent seed files into the home, provisions the token-economy kit and can record a first-run acknowledgement; steward's `prove-landed` is to ask marshal for that verdict (steward Story 100.14), and an agent runs that gate so that nothing is written in a loop home
 **When** `marshal preflight <slug> --check` runs every presence and resolvability check of the verb and performs none of its writes
 **Then** with `--check` no file is created, changed or removed in the home, the main checkout or the machine's state directory, where the acknowledgement file lives, and no declared MCP server is started; each seed file a run without `--check` would copy reads as such in the report, each kit item a run would provision or refresh reads as planned and is not applied, and each declared MCP server reads as resolved with its handshake not run; the findings, the verdict and the exit code for every check that needs no write and no server start are the ones a run without `--check` gives; what only a write or a start shows (a seed destination that cannot be written, a kit step that fails when applied, a server that does not start) is not found by a check, and its notes and its help say so; and `--check` together with `--acknowledge` is refused as a usage error

@@ -10,8 +10,8 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context: [
   '{project-root}/_bmad-output/implementation-artifacts/epic-13-context.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/SPEC.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md',
 ]
 warnings: [oversized]
 ---
@@ -136,7 +136,7 @@ decision here requires human input.
 - reject: 7: (low 7)
 - addressed_findings:
   - `high` `patch` A row surviving the `--min-stars` filter with a numeric-looking STRING `stars_total` (e.g. `"1500"`, which genuinely satisfies `>= min_stars` once coerced) kept its original str value post-filter, leaving `stars_total` a mixed str/int object column — `sort_values` on that raised `TypeError: '<' not supported between instances of 'str' and 'int'` (verified live). Fixed by coercing the column ONCE via `df.assign(stars_total=pd.to_numeric(...))` before both the filter and the sort, so both operate on the identical numeric values.
-  - `high` `patch` `to_dict(orient="records")` carried raw `NaN` through for any null optional numeric column (e.g. `stars_today`); `json.dumps` renders `NaN` as a bare, non-RFC-8259-conformant token instead of `null`, breaking ATLAS-CAP-55's own literal success signal ("JSON output validates against a documented schema", SPEC.md) — verified live. Fixed via `capped.where(pd.notna(capped), None)` before the dict conversion.
+  - `high` `patch` `to_dict(orient="records")` carried raw `NaN` through for any null optional numeric column (e.g. `stars_today`); `json.dumps` renders `NaN` as a bare, non-RFC-8259-conformant token instead of `null`, breaking ATLAS-CAP-55's own literal success signal ("JSON output validates against a documented schema", the initiative ticket) — verified live. Fixed via `capped.where(pd.notna(capped), None)` before the dict conversion.
   - `medium` `patch` `logging.disable(logging.INFO)` on the `--json` path was never reset — process-global state a subsequent in-process `main()` call (e.g. under pytest) would silently inherit. Wrapped the whole body in `try/finally`, resetting via `logging.disable(logging.NOTSET)`.
   - `medium` `patch` `_ALREADY_ON_CF_REASON = "already-on-conda-forge"` duplicated `pipelines/upstream_discovery/nodes.py`'s identical inline literal with no shared source of truth — a wording edit there would silently break this filter. Extracted a named `REASON_ALREADY_ON_CF` constant in `nodes.py`, imported into `query.py`.
   - `medium` `patch` `__main__.py` only caught `ValueError`; any other failure (e.g. a Kedro session/credential bootstrap error) would dump a raw traceback instead of a clean stderr message. Broadened to `except Exception`.
@@ -314,12 +314,12 @@ across passes is that each one finds fewer and shallower defects.
 
 - frontmatter `status` `shipped` → `done` (ledger row `12-3-trending-candidates-operator-surface-fr-66: done`).
 
-## Criteria from v6 epics.md (Story 12.3)
+## Criteria (Story 12.3)
 
 **Effort:** S • **Deps:** S-13.2 • **Status:** done
 **Given** a classified set **Then** a CLI/MCP tool answers "what is worth packaging next?"
 with `--json`, read-only and offline-safe like every other atlas read surface.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-66` (FR-66). Restored on the evidence of `archive-v6/epics.md` line 1502: Story 12.3 heading names FR-66.
+The entry covers `ATLAS-REQ-66` (FR-66).

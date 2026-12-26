@@ -1,7 +1,6 @@
 """Story 11.1: end-to-end integration test across all three real Moments
 (Progress/Success/Notice, Epics 8-10), exercised only through what is
-actually built -- no webhook, no live database, no cron (see
-``archive/docs/dreams/herald-moments-2-4-live-backend.md``).
+actually built -- no webhook, no live database, no cron.
 
 The scaled-down honest form of the original AC's "PR merge -> progress
 created -> claim auto-extracted -> claim published -> success visible in
@@ -151,9 +150,9 @@ def test_all_three_moments_end_to_end(tmp_path, capsys):
             "--component",
             "warden-legacy-hook",
             "--what",
-            "the legacy pre-commit hook is deprecated",
+            "the warden pre-commit hook is deprecated",
             "--why",
-            "superseded by the harness policy gate",
+            "the harness policy gate replaces it",
             "--migration",
             "remove the hook from .pre-commit-config.yaml",
             "--deadline",

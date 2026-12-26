@@ -902,7 +902,7 @@ def test_journal_dispatch_preserve_reports_a_journal_failure(
 
 
 def _ledger_path(repo_root: Path) -> Path:
-    path = repo_root / "_bmad-output" / "projects" / _SLUG / "planning-artifacts" / "sprint-status-ledger.yaml"
+    path = repo_root / "_bmad-output" / "projects" / _SLUG / "sprint-status-ledger.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -918,7 +918,7 @@ def _ledger_path(repo_root: Path) -> Path:
 def test_load_known_story_keys_reads_no_sprint_ledger_and_degrades_closed(
     tmp_path: Path, ledger_text: str | None
 ) -> None:
-    """Marshal Story 139.6: a checkout with no ticket tree corroborates nothing, whatever a pre-move ledger holds."""
+    """Marshal Story 139.6: a checkout with no ticket tree corroborates nothing, whatever a project ledger holds."""
     repo_root = _repo(tmp_path)
     if ledger_text is not None:
         _ledger_path(repo_root).write_text(ledger_text, encoding="utf-8")
@@ -928,19 +928,19 @@ def test_load_known_story_keys_reads_no_sprint_ledger_and_degrades_closed(
     assert keys == frozenset()
 
 
-def _known_ticket(repo_root: Path, v6_key: str) -> None:
-    """A kit-built marshal store whose one ticket carries ``v6_key``: the station's tickets corroborate it."""
-    entry = Entry(1, "Known", v6_key=v6_key, plan=Plan("built"))
+def _known_ticket(repo_root: Path, ledger_key: str) -> None:
+    """A kit-built marshal store whose one ticket carries ``ledger_key``: the station's tickets corroborate it."""
+    entry = Entry(1, "Known", ledger_key=ledger_key, plan=Plan("built"))
     build_store(repo_root, [Initiative("marshal", epics=(Epic(1, "Epic", entries=(entry,)),))])
 
 
-def test_load_known_story_keys_reads_the_ticket_refs_and_their_v6_keys(tmp_path: Path) -> None:
-    """Marshal Story 139.6: the station's tickets (each reference, and the v6 key the conversion kept) are the known
-    keys; an entry whose v6 key does not parse is skipped, never fatal."""
+def test_load_known_story_keys_reads_the_ticket_refs_and_their_ledger_keys(tmp_path: Path) -> None:
+    """Marshal Story 139.6: the station's tickets (each reference, and the ``ledger_key`` of each) are the known
+    keys; an entry whose ``ledger_key`` does not parse is skipped, never fatal."""
     repo_root = _repo(tmp_path)
     entries = (
-        Entry(1, "First", v6_key="51-11-a-real-story", plan=Plan("in-progress")),
-        Entry(2, "Second", v6_key="not a story key at all", plan=Plan("built")),
+        Entry(1, "First", ledger_key="51-11-a-real-story", plan=Plan("in-progress")),
+        Entry(2, "Second", ledger_key="not a story key at all", plan=Plan("built")),
     )
     build_store(repo_root, [Initiative("marshal", epics=(Epic(1, "Epic", entries=entries),))])
 

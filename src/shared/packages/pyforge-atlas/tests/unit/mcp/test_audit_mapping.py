@@ -22,8 +22,8 @@ from pyforge.atlas.mcp import audit, tools
 MEMBER_DIR = Path(__file__).resolve().parents[3]
 CATALOG_YML = MEMBER_DIR / "conf" / "base" / "catalog.yml"
 
-# The 23 atlas-relevant legacy tools (reference: cf-atlas-legacy
-# references/mcp-tools.md + the read-only conda_forge_server.py).
+# The 23 atlas-relevant legacy tools (reference: the read-only
+# conda_forge_server.py).
 THE_23 = {
     "staleness_report",
     "platform_breakdown",

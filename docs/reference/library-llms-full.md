@@ -11,38 +11,9 @@ checked_by: llms-full-check
 >
 > Source of truth: `pixi.toml` (workspace "staged-recipes" v0.2.0). This file is a
 > derived catalog — regenerate it whenever `pixi.toml` changes.
-> Generated: 2026-07-12; last full re-sync **2026-08-25**; version-floor re-sync 2026-09-04 (31 floors caught up to `pixi.toml`, prose untouched); version-floor re-sync 2026-09-05 (18 floors caught up to `pixi.toml` after the 2026-09-05 `pixi upgrade` pass -- incl. `pixi` 0.78.0->0.79.0, `bmad-method` 6.11.0->6.12.0, bmad-suite 2026.9.1->2026.9.5, `fastmcp-slim` 4.0.0b5->4.0.3, `conda-forge-metadata` 0.16.1->2026.9.5 -- prose untouched) (restored 18-section catalog after a 64-line stub; `environment.yaml` export; platform-ci-test conda-only; kedro-mcp/kedro-skills/boring-semantic-layer on SelfExplainML conda; psycopg >=3.2 / psycopg2 >=2.9.10; Liquibase + OpenFeature; pyforge-testing-kit env); earlier incremental: incrementally updated 2026-07-18 (pyforge-atlas member env + kedro-viz; pyforge-warden + bmad-ui envs; pin corrections), 2026-07-25 (the pyforge-herald / -doctor / -scribe member envs, then pyforge-mason / -steward / -marshal at Story 1.1 — eight `pyforge` packages, 18 envs), 2026-07-30 (24 version floors re-synced to `pixi.toml`; bmad-manticore, `ocrmypdf` and `office2pdf` documented — the three deps the agent-CLI recipe wave added without a catalog entry), 2026-08-01 (25 version floors re-synced to `pixi.toml`, incl. `mcp` 1.x->2.0.0 and `fastmcp` pinned back to 2.14.3), 2026-08-09 (`kedro-skills` documented — pyforge-atlas-only, floor `>=0.1.1` (conda SelfExplainML, atlas + local-recipes), Story 12-1; then a second 2026-08-09 pass re-syncing 12 version floors to `pixi.toml` — incl. `fastmcp` 2.14.3->3.4.5 and `pixi` 0.75.0->0.76.1 — and documenting the two deps the catalog had never carried: `pyyaml` (pyforge-doctor) and `httpx2` (pyforge-herald)) and 2026-08-14 (Story 10.2, CAP-5: the new `python-agent-platform` env — the FIRST env in this catalog pinned off `python 3.14.x` (env-scoped `python = "3.12.*"`) — documented with `langflow`/`dbgpt-serve`/`fastapi`/`django-health-check`/`redis-py`; `pixitainer` uncommented + bumped to `>=0.8.3`, linux-64 only; plus 33 unrelated version floors re-synced to `pixi.toml` and `pyforge-core`'s env row added — the catalog was already drifted on these before this story, `llms-full-check` now exits 0) and 2026-08-20 (Story 11.1: the new `platform-dev` env — composes onto `python-agent-platform` — documented with `postgresql`/`pgvector`/`redis-server`/`kubernetes-helm`/`kubernetes-client`; `python-agent-platform` itself gains `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg`, four deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`, discovered live wiring the actual Langflow ASGI mount) and 2026-08-23 (Story 12.1: **copier** documented as the pyforge-marshal/Genesis template engine; pyforge-marshal env row updated; quick-index scaffolding line reconciled with Copier adoption) and 2026-08-27 (atlas Story 20.1, CAP-5: **duckdb-server** documented — pyforge-atlas env, linux-64 only, the CAP-19 query plane's optional HTTP/Arrow face behind the one `query-plane-boot` script; import package `pkg`) and 2026-08-29 (32 version floors re-synced to `pixi.toml` after a `pixi update` pass, incl. `pixi` 0.77.0->0.78.0, `fastmcp` 2.14.3->3.4.7, `mcp` re-pointed to the `local-recipes` env's actual floor 1.28.1 (env-scoped ceiling below the other envs' 2.1.1, per steward 21.2's fastmcp<2.0 constraint), `pnpm` 11.24.0->12.0.0, and `duckdb-server` 0.27.0->0.31.0) and 2026-09-12 (version-floor re-sync: 23 floors caught up to `pixi.toml` after a `pixi update` pass, incl. `uv` 0.12.10->0.12.13, `mcp`/`mcp-types` 2.1.1->2.2.0, `kedro` 1.5.0->1.6.0, `python-slugify` 8.0.4->9.0.0, bmad-suite 2026.9.5->2026.9.9, `conda-forge-metadata` 2026.9.5->2026.9.10; plus 6 deps the catalog had never carried documented: `boto3`, `silo`, `garage`, `seaweedfs` (§ 13, `platform-object-storage` S3-compatible backend stack, Story 50.1-50.3) and `apscheduler` (§ 7, `pyforge-scribe` trigger backend, Story 8.1) and `prometheus_client` (§ 13a, `platform-ci-test` + `pyforge-doctor`)) and 2026-09-12
-(`spec-library-catalog-manifest-sync` CAP-1: new § 1a documents `packaging`, `jsonschema`,
-`psutil`, `attrs`, `packageurl-python`, `license-expression` — six deps every affected
-station's own nested `pixi.toml [package.run-dependencies]` already declared, root
-`pixi.toml` never mirrored; `pydantic`'s existing transitive-only note sharpened to also
-name pyforge-atlas's and pyforge-scribe's direct declarations) and 2026-09-19 (§ 1a adds
-`tornado` — pyforge-atlas's nested run-dep behind the Bokeh server, the one `undocumented-dep`
-`llms-full-check` reported on `main`) and 2026-09-20 (§ 10: headroom-ai's `[proxy]` extra
-documented -- `openai`, `orjson`, `magika`, `zstandard`, `onnxruntime`, `watchdog`,
-`sqlite-vec`; `pyforge-guild`-only, added after the extra's absence crashed a `marshal
-factory dispatch` run; same pass also adds `caveman` to `pyforge-guild` -- its
-`caveman-install` presence-probe has no `fallback_bin_dirs` escape hatch, so it needs
-the SAME env dispatch runs in, not just `local-recipes`) and 2026-09-24
-(`caveman` renamed to `caveman-installer` in both `pyforge-guild` and
-`local-recipes` -- conda-forge graduated the package under its correct
-upstream name; both envs stay channel-pinned to the local SelfExplainML
-build rather than conda-forge's own, since the latter's `nodejs >=26.10`
-requirement conflicts with `pyforge-foundry-full`'s libabseil pin as well
-as codegraph's) and 2026-09-26 (version-floor re-sync: 57 floors caught up to
-`pixi.toml` after a `pixi upgrade` pass, prose untouched except the channel moves:
-`bmad-loop`, `caveman-installer`, `codegraph`, Skill Forge (out of the lock since
-steward Story 173.1),
-`fastmcp`/`fastmcp-slim`, `kedro-mcp`, `silo` and `openfeature-flagd-api`
-now resolve from conda-forge and their SelfExplainML
-channel pins are gone) and 2026-10-10 (Story 67.9: conda-recipe-manager + dbt-core catalog entries — crm click cap >=8.2.1,<=8.4.1, feedstock PR #46, feedstock PR #44 closed unmerged 2026-09-01, sbom-crm-click-cap; prose only, `llms-full-check` unchanged) and 2026-11-13 (scribe Story 31.4: § 1a's `tornado` entry removed as a ghost — atlas Story 48.3 deleted `pyforge/atlas/views/` and dropped `bokeh`, `tornado` and `starlette` from atlas's nested manifest and `pyproject.toml`; `bokeh` keeps its § 8 entry for the envs that still list it, and the catalog carries no `starlette` entry to reword). Channels:
-conda-forge + SelfExplainML.
+> Channels: conda-forge + SelfExplainML.
 > Platforms: linux-64, win-64, osx-arm64 (macOS >= 14.5 "Sonoma" floor, required by mlx).
 
-> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-10-13). Prose stays hand-written; undocumenteds and ghosts still require a human.
-> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-04). Prose stays hand-written; undocumenteds and ghosts still require a human.
-> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-06). Prose stays hand-written; undocumenteds and ghosts still require a human.
-> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-21). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-23). Prose stays hand-written; undocumenteds and ghosts still require a human.
 **Staleness detector:** `pixi run -e pyforge-guild llms-full-check` (script:
 `scripts/llms_full_check.py`) exits non-zero when this catalog drifts from `pixi.toml` —
@@ -60,10 +31,10 @@ Everything runs through pixi environments. Nothing here is installed globally.
     pixi install -e local-recipes               # the operator's lab, the widest closure (~10 GB) — optional add-on
 
     pixi shell -e pyforge-guild                 # enter the Guild session env (inside the SBOM)
-    pixi run -e pyforge-guild <task> -- <args>  # detectors, ledger sync, fleet-picture, …
+    pixi run -e pyforge-guild <task> -- <args>  # detectors, surface stamps, fleet-picture, …
     pixi shell -e local-recipes                 # enter the lab env when installed
     pixi run -e local-recipes python script.py  # one-shot with the widest library closure
-    pixi run -e cfe <task> -- <args>            # recipe-build, atlas bootstrap, … (docs/how-to/pixi-tasks.md)
+    pixi run -e cfe <task> -- <args>            # recipe-build, lint, atlas bootstrap, … (docs/how-to/pixi-tasks.md)
     pixi run -e vuln-db vdb-refresh             # tasks scoped to other envs
 
 - **Laptop install: `pyforge-foundry-full`.** Unless an entry names another env,
@@ -84,41 +55,41 @@ Everything runs through pixi environments. Nothing here is installed globally.
 
 | Environment    | Composed of (features)                                | Use it for |
 |----------------|-------------------------------------------------------|------------|
-| `local-recipes`| python + spec-kit + build + grayskull + conda-smithy + local-recipes | **Default.** Everything: recipe tooling, data stack, ML/LLM, docs, web, agents |
+| `pyforge-guild`| python + spec-kit + pyforge-guild + guild-tasks (no-default-feature) | **Session default** (`default` is its alias): station CLIs, detectors, docs and planning tasks |
+| `cfe`          | python + spec-kit + build + grayskull + cfe + cfe-tasks, with the marshal, doctor and mason features | The recipe factory: recipe builds, `lint`, submission, the conda-forge atlas |
+| `local-recipes`| python + spec-kit + build + conda-smithy + shellcheck + local-recipes | The operator's lab, the widest closure: recipe tooling, data stack, ML/LLM, docs, web, agents. Runs no task |
 | `build`        | python + spec-kit + build                             | Minimal conda-build/rattler-build runs |
 | `linux`        | linux + python + spec-kit                             | Docker-driven staged-recipes builds (`build-linux`) |
 | `osx` / `win`  | os feature + python + spec-kit + build                | Native macOS / Windows staged-recipes builds |
 | `grayskull`    | python + spec-kit + grayskull + crm                   | Recipe generation only (`pypi`, `cran` tasks) |
-| `conda-smithy` | python + spec-kit + conda-smithy + shellcheck         | Recipe linting only (`lint` task) |
 | `vuln-db`      | python + spec-kit + vuln-db                           | AppThreat multi-source CVE DB + SBOM work (kept out of local-recipes to stay lean) |
 | `gcloud`       | python + spec-kit + gcloud-sdk                        | One-time `gcloud auth application-default login`; linux/macOS only |
-| `pyforge-warden`| pyforge-warden (no-default-feature)                  | Lean env for the built `pyforge-warden` package (`src/shared/packages/pyforge-warden` path dep -> conda pkg + run-deps + pytest; test-oracles py-rattler / py-rattler-build / conda-build). Multi-axis dependency-compliance gate; CLI `warden` (`warden-scan` task), gate `pyforge-warden-test`. Spec: `archive/docs/specs/pyforge-warden.md` |
+| `pyforge-warden`| pyforge-warden (no-default-feature)                  | Lean env for the built `pyforge-warden` package (`src/shared/packages/pyforge-warden` path dep -> conda pkg + run-deps + pytest; test-oracles py-rattler / py-rattler-build / conda-build). Multi-axis dependency-compliance gate; CLI `warden` (`warden-scan` task), gate `pyforge-warden-test`. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md` |
 | `pyforge-atlas`| pyforge-atlas (no-default-feature)                    | Lean env for the `pyforge.atlas` Kedro pipeline member (`src/shared/packages/pyforge-atlas` path dep -> built conda pkg + kedro/kedro-datasets/kedro-dagster/pyforge-warden run-deps + pytest/hatchling/python-build + **kedro-viz** + duckdb-server on linux-64 — the CAP-19 HTTP/Arrow face, raised only by the `query-plane-boot` task). Loop worktrees materialize THIS env; gates: `kedro-test`, `kedro-catalog-check`, `dagster-dryrun`, `viz` |
-| `pyforge-herald`| pyforge-herald (no-default-feature)                  | Lean env for the built `pyforge-herald` package (`src/shared/packages/pyforge-herald` path dep -> conda pkg + **mcp** run-dep + pytest/hatchling/python-build). Herald is the Design<->Code bridge; `mcp` is its Story-1.2 primary transport. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` |
+| `pyforge-herald`| pyforge-herald (no-default-feature)                  | Lean env for the built `pyforge-herald` package (`src/shared/packages/pyforge-herald` path dep -> conda pkg + **mcp** run-dep + pytest/hatchling/python-build). Herald derives, checks and exports the decks and serves its MCP tools. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` |
 | `pyforge-doctor`| pyforge-doctor (no-default-feature)                  | Lean env for the built `pyforge-doctor` package (`src/shared/packages/pyforge-doctor` path dep -> conda pkg + pytest/hatchling/python-build). Fleet-health station. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md` |
 | `detectors` | detectors (no-default-feature) | The Detectors workflow's locked env (`.github/workflows/detectors.yml`: pixi first, pip fallback) — `pyforge-doctor` path dep + its run-deps, `ruamel.yaml`, `playwright-python`. Runs the repo-scope detector subset; builds and tests nothing. |
-| `pyforge-scribe`| pyforge-scribe (no-default-feature)                  | Lean env for the built `pyforge-scribe` package (`src/shared/packages/pyforge-scribe` path dep -> conda pkg + pytest/hatchling/python-build). Knowledge/narration station; inherits the sentinel knowledge-graph lineage (archived 2026-12-03 at `archive/src/sentinel/`). Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md` |
+| `pyforge-scribe`| pyforge-scribe (no-default-feature)                  | Lean env for the built `pyforge-scribe` package (`src/shared/packages/pyforge-scribe` path dep -> conda pkg + pytest/hatchling/python-build). Knowledge/narration station. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md` |
 | `pyforge-core` | pyforge-core (no-default-feature)                     | Lean env for the built `pyforge-core` package (`src/shared/packages/pyforge-core` path dep -> conda pkg + pytest/hatchling/python-build). Pure-stdlib shared leaf (Story 14.1, `pyforge-scribe` mirror); a real run-dependency of six sibling stations' own envs (atlas, herald, marshal, scribe, steward, warden — see each `[feature.pyforge-<station>.dependencies]`). Spec: the `CORE-CAP-*` lines of the marshal initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`; public contract `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md` |
 | `pyforge-testing-kit` | pyforge-testing-kit (no-default-feature)         | Lean env for the built `pyforge-testing-kit` package (`src/shared/packages/pyforge-testing-kit` path dep -> conda pkg + pytest/hatchling/python-build). Own-leaf shared test mocks (Story 19.2 / FR-130 / Q-26); stdlib-only; test-time path dep of pyforge-marshal + pyforge-doctor feature envs (not a station runtime run-dep). Spec: `TEST-CAP-3` in the marshal initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`; story plan `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-testing-charter-enforced/tickets/story-the-shared-test-support-kit-plan.md` |
 | `pyforge-ci` | python + pyforge-ci (no-default-feature; **not** spec-kit) | Lean CI env for wheel/sdist/.conda publish without the fat `local-recipes` download. **Stdlib-only** (steward Story 103.3; the definition is the comment above `pyforge-ci = …` in `pixi.toml`): no runtime library — PyYAML, jsonschema, ruamel.yaml, mcp, pydantic, httpx, openfeature — is importable there, so it does not compose the `spec-kit` feature |
 | `pyforge-container` | eight station features (no-default-feature) | Whole-Guild image env: marshal+steward+atlas+warden+doctor+mason+herald+scribe in one `pixi install` |
-| `dbgpt-sidecar` | dbgpt-sidecar (no-default-feature) | **`python 3.14.10`, the `interpreter` feature (3.12 until steward Story 43.6).** Container-only sidecar: `dbgpt-app` + siblings; NOT composed onto python-agent-platform (disjoint FastAPI ranges) |
-| `platform-ci-test` | platform-ci-test (no-default-feature) | **`python 3.14.10`, the `interpreter` feature (3.12 until steward Story 43.6).** Slim conda-only env for Platform CI's `test` job (psycopg3 vs image psycopg2). No langflow/dbgpt. Install: `pixi install -e platform-ci-test` |
+| `dbgpt-sidecar` | dbgpt-sidecar (no-default-feature) | **`python 3.14.10`, the `interpreter` feature.** Container-only sidecar: `dbgpt-app` + siblings; NOT composed onto python-agent-platform (disjoint FastAPI ranges) |
+| `platform-ci-test` | platform-ci-test (no-default-feature) | **`python 3.14.10`, the `interpreter` feature.** Slim conda-only env for Platform CI's `test` job (psycopg3 vs image psycopg2). No langflow/dbgpt. Install: `pixi install -e platform-ci-test` |
 | `pyforge-mason`| pyforge-mason (no-default-feature)                    | Lean env for the built `pyforge-mason` package (`src/shared/packages/pyforge-mason` path dep -> conda pkg + pytest/hatchling/python-build). The Artisan Builder's CLI (`mason recipe`/`package`/`environment`); **no CLI-framework dep by contract** (FR-41 forbids click/typer — argparse only). Tasks: `pyforge-mason-build{,-conda,-dist}`, `pyforge-mason-test`. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md` |
 | `pyforge-steward`| pyforge-steward (no-default-feature)                | Lean env for the built `pyforge-steward` package (`src/shared/packages/pyforge-steward` path dep -> conda pkg + pytest/hatchling/python-build). The Provisioner's CLI (`steward keys`/`deploy`/`provision`/`budget`); task names mirror `pyforge-warden`'s verbatim. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` |
 | `pyforge-marshal`| pyforge-marshal (no-default-feature)                | Lean env for the built `pyforge-marshal` package (`src/shared/packages/pyforge-marshal` path dep -> conda pkg + **copier** + **mcp** (`>=2.2`, Story 103.1 `marshal-mcp` MCPServer) + pytest/hatchling/python-build + **import-linter**). Marshal is the harness/orchestration station and ships Genesis (`marshal seed` verbs) via **copier** (NFR-C2, `>=9.17,<10`); `import-linter` enforces AD-3/AD-4 as build-breaking contracts. Tasks: `pyforge-marshal-test`, `pyforge-marshal-build{,-conda,-dist}`. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` |
-| `python-agent-platform`| python-agent-platform (no-default-feature)     | **`python 3.14.10`, the `interpreter` feature (3.12, with `platform-ci-test` and `dbgpt-sidecar`, until steward Story 43.6).** CAP-5 (Story 10.2, "one factory-sourced environment"): the ONE env that runs the three agentic engines (`langflow`, `dbgpt`, `dbgpt-serve`) alongside `django` on a single conda-forge-sourced interpreter, plus the `fastapi`/`django-health-check`/`psycopg2`/`redis-py` host deps and (Story 11.1) `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg` — deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`. `channel-priority = "flexible"` (feature-scoped) lets the solver fall through to a `SelfExplainML`-channel `slowapi` build once conda-forge's own build is ruled out by the `redis-py >=6.0.0` floor. Epic 11's engine-mounting stories and Story 10.3 (container image) both depend on this env existing. Spec: `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/` |
+| `python-agent-platform`| python-agent-platform (no-default-feature)     | **`python 3.14.10`, the `interpreter` feature.** CAP-5 (Story 10.2, "one factory-sourced environment"): the ONE env that runs the three agentic engines (`langflow`, `dbgpt`, `dbgpt-serve`) alongside `django` on a single conda-forge-sourced interpreter, plus the `fastapi`/`django-health-check`/`psycopg2`/`redis-py` host deps and (Story 11.1) `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg` — deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`. `channel-priority = "flexible"` (feature-scoped) lets the solver fall through to a `SelfExplainML`-channel `slowapi` build once conda-forge's own build is ruled out by the `redis-py >=6.0.0` floor. The engine mounts and the container image both use it. Spec: the `PLTFRM-CAP-*` lines of the steward initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` |
 | `platform-dev` | python-agent-platform + platform-dev (no-default-feature) | AD-16, Story 11.1 + 56.1: composes `platform-dev` (`postgresql`/`pgvector`/`redis-server`/`kubernetes-helm`/`kubernetes-client`/`django-debug-toolbar`) ONTO `python-agent-platform` — one env for the full local Tier-1 baseline including `config.settings.local`, zero containers or managed services. |
 
 ### Version pins agents must respect (don't fight the resolver)
 
 - `python = "3.14.10.*"`, declared once in `[feature.interpreter.dependencies]` and composed by every
   environment — check 3.14 compat before suggesting new deps. No environment pins its own Python (steward
-  Story 148.1); `python-agent-platform`, `platform-ci-test` and `dbgpt-sidecar`, once env-scoped to 3.12
-  (CAP-5, Story 10.2), moved to 3.14 with the platform image (steward Story 43.6).
+  Story 148.1).
 - `pandas >=1.5.3,<3` and `pyarrow >=13,<22` + `pyarrow-all >=21` → pandas 2.x, pyarrow 21.x.
-- `structlog >24.2.0,<26` (xorq/BSL pin), `sqlglot >26.32.0,<28.7.0`. tomlkit is no longer capped below
-  1.0 (steward Story 162.1: dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`), so the estate resolves 0.15.x.
+- `structlog >24.2.0,<26` (xorq/BSL pin), `sqlglot >26.32.0,<28.7.0`. tomlkit resolves to 0.15.x
+  (dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`).
 - Line pins: `django 5.2.x` (LTS), `wagtail 8.x` (the newest the django <6 cap allows;
   coderedcms, which capped it below 8, left the estate 2026-12-04), `channels 4.x`,
   `daphne 4.x`, `nodejs 24.22.3` (one version, the `node` feature).
@@ -147,8 +118,8 @@ is in its own `spec-kit` feature, which every one of those environments composes
   conda-smithy 2026.x, and `conda pypi`.
 - **pip** (>=26.3) — standard Python installer (prefer `uv` for speed).
 - **pnpm** (>=12.30.0) — fast, disk-efficient npm alternative (default for JS builds
-  here; in .bat scripts always `call pnpm`). In the `python` feature since Story 67.1
-  (moved from `local-recipes`, one declaration), so it reaches the laptop SBOM.
+  here; in .bat scripts always `call pnpm`). Declared once, in the
+  `python` feature, so it reaches the laptop SBOM.
 - **uv** (>=0.13.9) — Rust-based, very fast pip/pip-tools replacement: `uv pip install`,
   `uv venv`, `uv pip compile` for lock-style resolution.
 - **nodejs** (24.22.3.*) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`, because marp-cli 4.2.3 requires the 24 line.
@@ -235,8 +206,8 @@ Recipe generation & migration:
   8.5.0 — lifting <=8.4.1 is Story 67.4 sbom-crm-click-cap. Run via
   `pixi run -e grayskull crm …`.
 - **feedrattler** (>=0.3.14) — convert an existing conda-forge feedstock from v0
-  `meta.yaml` to v1 `recipe.yaml` end-to-end. **grayskull env only** since
-  2026-08-30 (requires conda-recipe-manager; moved with it). Run via
+  `meta.yaml` to v1 `recipe.yaml` end-to-end. **grayskull env only** (it
+  requires conda-recipe-manager). Run via
   `pixi run -e grayskull feedrattler …`.
 
 Linting & feedstock management:
@@ -288,9 +259,7 @@ All in `local-recipes`. These are CLIs invoked as `pixi-<name>` or `pixi <name>`
 - **pixitainer** (>=0.9.0) — containerize a pixi workspace with a single command.
   **`local-recipes` env, linux-64 only** (`[feature.local-recipes.target.linux-64.dependencies]`):
   its own recipe is `build.skip: "not linux"`, so it cannot live in the cross-platform
-  dependencies table without breaking the win-64/osx-arm64-min solves. Story 10.2
-  uncommented + bumped the formerly-stale `>=0.7.1` pin — Story 10.3's pixitainer
-  container-evaluation AC needs the tool installed and available first.
+  dependencies table without breaking the win-64/osx-arm64-min solves.
 
 ---
 
@@ -376,11 +345,9 @@ SQL engines & tooling:
 - **duckdb** (>=1.5.6) — embedded analytical (OLAP) SQL database; reads/writes
   Parquet/CSV/Arrow natively; the default local analytics engine.
 - **dbt-core** (>=1.12.8) + **dbt-duckdb** (>=1.12.0) + **dbt-postgres** (>=1.11.0) —
-  SQL transformation framework + adapters. Unblocked 2026-08-30: crm 0.10.5's exact
-  click pin walled the trio until crm moved to `[feature.crm.dependencies]`; local-recipes
-  now resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1 (feedstock PR #46
-  caps >=8.2.1,<=8.4.1; feedstock PR #44 closed unmerged 2026-09-01). Latest click
-  is 8.5.0 — Story 67.4 sbom-crm-click-cap holds the open cap-lift ask.
+  SQL transformation framework + adapters. conda-recipe-manager caps click at
+  >=8.2.1,<=8.4.1, so it sits in `[feature.crm.dependencies]`, apart from this trio.
+  Latest click is 8.5.0; Story 67.4 sbom-crm-click-cap holds the open cap-lift ask.
 - **duckdb-server** (>=0.31.0) — Mosaic's DuckDB HTTP/Arrow server (`duckdb-server`
   CLI; the import package is `pkg`, NOT `duckdb_server`). **pyforge-atlas env,
   linux-64 only** (hard-deps `socketify`, which conda-forge lacks on
@@ -457,8 +424,8 @@ All in `local-recipes`.
   `kedro-testing-pipelines`, `kedro-build-demo`, `kedro-explain-project`,
   `kedro-deploy-databricks`); atlas has audited and adopted the catalog skill only, as
   version 0.1.1 wrote it (`catalog-config`, with its Atlas overrides). In the
-  `pyforge-atlas` and `local-recipes` envs (dev/tooling, never a package run-dep) — see the audit at
-  `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-kedro-org-tooling-adoption/kedro-skills-audit-report.md`.
+  `pyforge-atlas` and `local-recipes` envs (dev/tooling, never a package run-dep); the audit is atlas's Story
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-org-tooling-audit-publish-decide/tickets/story-kedro-skills-audit-then-adopt-plan.md`.
 - **great-expectations** (>=1.25.0) — data-quality contracts: expectations suites,
   validation, data docs (used inside Kedro nodes).
 - **pandera** (>=0.32.1) — lightweight statistical dataframe validation via typed
@@ -549,6 +516,8 @@ Office formats:
   (linux-64 / osx-arm64 / win-64), so it is an unconditional `local-recipes` dep.
 - **pptxgenjs** (>=4.0.1) — JavaScript (Node) library for *generating* .pptx decks
   programmatically; used by the deck workflows (`docs/how-to/presentation-deck.md`).
+- **ppt-master** (>=5.1.0) — agent skill that builds PowerPoint presentations from SVG-based templates;
+  `local-recipes` only.
 - **pptxgenjs-plus** (>=4.4.2) — maintained fork of PptxGenJS (`require('pptxgenjs-plus')`).
   SelfExplainML `noarch`; needs `nodejs >=24`. Set `NODE_PATH=$CONDA_PREFIX/lib/node_modules`.
   Does not include the separate `pptxgenjs-plus-jsx` package.
@@ -618,31 +587,27 @@ Knowledge & indexing for agents:
 - **graphifyy** (>=0.9.51) — turn a folder of code/docs/papers/images into a
   queryable knowledge graph for coding assistants.
 - **codegraph** (>=1.6.7) — pre-indexed code knowledge graph for coding agents
-  (fewer tokens, fewer tool calls, 100% local). From conda-forge (all platforms
-  since 2026-09-25); pinned **linux-64 only** here for now; its build pins nodejs 24.
+  (fewer tokens, fewer tool calls, 100% local). From conda-forge (all platforms);
+  pinned **linux-64 only** here for now; its build pins nodejs 24.
 - **headroom-ai** (>=0.37.0) — context-optimization layer (`headroom` CLI + lib,
-  Rust core): prompt/context compression middleware for agent loops. Unblocked
-  2026-08-30 (needed click >=8.3.3; see conda-recipe-manager note in § 3).
-  All platforms. Do NOT re-declare it as a pypi-dependency: tested 2026-08-30,
+  Rust core): prompt/context compression middleware for agent loops.
+  All platforms (it needs click >=8.3.3). Do NOT re-declare it as a pypi-dependency: tested 2026-08-30,
   a pypi entry evicts the pyforge-core/pyforge-doctor conda path-packages.
   **`pyforge-guild` only** (not `local-recipes`): its `[proxy]` extra — the
   actual `headroom wrap claude` wire-compression proxy, not just the CLI —
   needs **openai** (>=2.14.0), **orjson** (>=3.9.14), **magika** (>=0.6.0,
   Google's ML file-type sniffer), **zstandard** (>=0.20.0), **onnxruntime**
   (>=1.24.0), **watchdog** (>=4.0.0), and **sqlite-vec-python** (>=0.1.9, the
-  extra's `sqlite-vec >=0.1.6`: conda-forge's Python binding over **libsqlite-vec**
-  since 2026-12-04, replacing the PyPI wheel; import name `sqlite_vec`) alongside the already-present
-  fastapi/uvicorn/httpx/mcp/websockets. Found missing 2026-09-20: `marshal
+  extra's `sqlite-vec >=0.1.6`: conda-forge's Python binding over **libsqlite-vec**;
+  import name `sqlite_vec`) alongside the already-present
+  fastapi/uvicorn/httpx/mcp/websockets. `marshal
   factory dispatch`'s `claude` harness profile always declares a `[wrapper]`,
   so wire `"auto"` always resolves enabled, and without these the wrapper
-  crashed the whole dispatch in under 2 seconds (`ModuleNotFoundError:
-  openai`) before the harness session ever started.
+  crashes the whole dispatch in under 2 seconds (`ModuleNotFoundError:
+  openai`) before the harness session starts.
 - **caveman-installer** (>=5.1.0) — Claude Code output-token compression skill
-  installer (`caveman-install`; ~65% output-token cut). Renamed 2026-09-24 from
-  `caveman` (a local-only name that never actually existed upstream) to the
-  package's correct name now that conda-forge has graduated it under it — the
-  binary + skill payload are unchanged, so the rename is transparent to every
-  consumer (marshal resolves by binary path, not package name). **linux-64
+  installer (`caveman-install`; ~65% output-token cut). Marshal resolves it by binary
+  path, not package name. **linux-64
   only** in both envs for now, from conda-forge: build 2 (2026-09-25) ships a
   nodejs-24 variant on every platform, which coexists with codegraph's nodejs
   pin and with `pyforge-foundry-full`'s dagster/protobuf chain (libabseil
@@ -650,9 +615,8 @@ Knowledge & indexing for agents:
   factory dispatch`'s own `_seed_dispatch_output_layer` both probe
   `caveman-install` with a bare `shutil.which` (no `fallback_bin_dirs`,
   unlike headroom's harness-binary resolution), so it has to be on the SAME
-  env's PATH the dispatch process itself runs in -- previously absent from
-  `pyforge-guild` on the theory that the `output` layer's graceful skip made
-  it safe to omit, but that left every dispatch running unwrapped by default.
+  env's PATH the dispatch process itself runs in; without it a dispatch runs
+  unwrapped.
 
 ---
 
@@ -679,8 +643,8 @@ Agent frameworks:
   multi-agent teams, memory, knowledge stores, structured outputs, monitoring.
 
 Agentic engines (**`python-agent-platform` env only**, CAP-5, Story 10.2 — the
-"one factory-sourced environment" for running these alongside Django on
-`python 3.12`, distinct from the agent-*building* SDKs above):
+"one factory-sourced environment" for running these alongside Django,
+distinct from the agent-*building* SDKs above):
 - **langflow** (>=1.14.1) — visual agent/RAG flow builder + runtime (langflow-suite
   feedstock, `python_min` 3.11). Pulls in `slowapi` transitively via
   `langflow-base`, which resolves to a `SelfExplainML`-channel 0.1.10 build here
@@ -710,13 +674,11 @@ Agentic engines (**`python-agent-platform` env only**, CAP-5, Story 10.2 — the
 
 Model Context Protocol (MCP):
 - **mcp** (>=2.2.0) — official MCP Python SDK (clients + servers, stdio/SSE).
-  This repo's `conda_forge_server` (`.agents/mcp/`; the Gemini server left under the archive rule) and the
-  local `kedro-mcp` build are all on the SDK's own `mcp.server.mcpserver.MCPServer`
-  (the renamed, current-era successor to `mcp.server.fastmcp.FastMCP`) — not
-  third-party fastmcp (2026-08-29).
+  This repo's `conda_forge_server` (`.agents/mcp/`) and the
+  local `kedro-mcp` build are both on the SDK's own `mcp.server.mcpserver.MCPServer`,
+  not third-party fastmcp.
 - **fastmcp** (>=4.2.10) — decorator-style third-party framework for building
-  MCP servers fast; kedro-mcp's run-dep. From conda-forge since 4.x shipped
-  there on mcp 2.x (2026-09-26); the SelfExplainML channel pin is gone.
+  MCP servers fast; kedro-mcp's run-dep. From conda-forge, on mcp 2.x.
 - **fastmcp-slim** (>=4.2.10) — fastmcp's own exact-pinned core dep.
 - **langchain-mcp-adapters** (>=0.3.1) — expose MCP tools/resources as LangChain
   tools and vice versa.
@@ -735,27 +697,23 @@ Agent2Agent (A2A) & ACP:
 ## 12. BMAD Method suite (agentic SDLC)
 
 All in `local-recipes` unless noted (bmad-method also in the base `python` feature). Every one comes from
-conda-forge: steward Story 173.2 (operator ruling of 2026-12-24) took the bmad packages that only SelfExplainML
-holds out of the lock. The skills of TEA and of Skill Forge, the utility skills and the four labs skills are in the
+conda-forge (operator ruling of 2026-12-24). The skills of TEA and of Skill Forge, the utility skills and the four labs skills are in the
 tree through the module set (`docs/governance/bmad-module-set.toml`), and manticore's are in Herald's studio
-(`docs/how-to/manticore-studio.md`); each set of skills is laid without its conda package. TEA's commands left with
-its package; warden's optional scanner `tea-test-review` runs the skill instead, through a runner the operator names. These power the
+(`docs/how-to/manticore-studio.md`); each set of skills is laid without its conda package. Warden's
+optional scanner `tea-test-review` runs TEA's skill, through a runner the operator names. These power the
 planning/dev workflow documented in `CLAUDE.md` and `_bmad-output/`.
 
-- **bmad-method** (>=7.3.0, <8) — the v7 installer/CLI (`bmad-method install|update|status`).
+- **bmad-method** (>=7.3.0, <8) — the BMAD installer/CLI (`bmad-method install|update|status`).
   The package carries no skill sources: it installs each module's skills (agents, planning
   workflows, dev execution) from git through the Skills CLI it bundles (`skills` 1.9.1 in
   7.3.0). Capped below 8 by the pin policy (steward Story 164.5; floor 7.3.0, Story 170.4).
 - **bmad-loop** (>=0.13.2) — deterministic "ralph-loop" orchestrator with TUI; spawns
   coding-agent sessions in tmux (hence tmux below). From conda-forge: a `__unix`
   noarch variant (tmux) and a `__win` one (uv; no multiplexer — psmux is not on
-  conda-forge) since 0.12.0 build 1.
+  conda-forge).
 - **bmad-eval-quality** (>=10.3.0) — `eval-quality` CLI: compile / seal / preflight /
   score Behavioral Evaluation Contracts (twin-run grading: clean vs planted-defect). Bin is
   `eval-quality`, not `bmad-eval-quality`. conda-forge holds a `__unix` and a `__win` noarch variant.
-  <!-- governance-currency:ignore-start (bmad-method-wds-expansion is quoted because it was retired) -->
-  (`bmad-method-wds-expansion` retired 2026-09-05: upstream deprecated, folded into BMM as `bmad-ux`.)
-  <!-- governance-currency:ignore-end -->
 - **tmux** (>=3.8) — terminal multiplexer; **linux-64 + osx-arm64 only**; required by
   bmad-loop session spawning.
 - **git** (>=2.56.1) — the `git` every station suite, detector and the preflight run inside `pixi run`;
@@ -831,7 +789,7 @@ PROCESSES, not containers or managed services):
 
 Cloud / storage / identity:
 - **google-cloud-bigquery** (>=3.46.1) — `from google.cloud import bigquery`;
-  BigQuery client. Used by cf_atlas Phase P (opt-in `PHASE_P_ENABLED=1`); auth via
+  BigQuery client. Used by the conda-forge atlas's Phase P (opt-in `PHASE_P_ENABLED=1`); auth via
   ADC creds cached by the `gcloud` env.
 - **google-cloud-sdk** (>=596.0.1) — the `gcloud` CLI. **`gcloud` env only,
   linux/macOS only.** Used once for `gcloud auth application-default login`; after
@@ -847,8 +805,7 @@ Cloud / storage / identity:
   Silo/Garage/SeaweedFS backends or real StorageGRID (Story 50.3); not an AWS
   runtime dependency.
 - **silo** (>=2026.9.16.0.0.0) — default local S3-compatible object-storage
-  server; `platform-object-storage` env only. From conda-forge (date-versioned
-  since 2026-09-16); Story 50.1's SelfExplainML build is superseded.
+  server; `platform-object-storage` env only. From conda-forge (date-versioned).
 - **garage** (>=2.5.0) — alternative S3-compatible backend; `platform-object-storage`
   env only, linux-64 only (no win-64 conda-forge build).
 - **seaweedfs** (>=4.58) — alternative S3-compatible / distributed storage backend
@@ -870,8 +827,7 @@ Kubernetes hosting (steward):
   `[feature.pyforge-steward.dependencies]`, from conda-forge, on every platform the feature solves
   (`nebari-infrastructure-core-feedstock` publishes linux-64, linux-aarch64, osx-64, osx-arm64, win-64
   and win-arm64; steward Story 118.1, STEWRD-CAP-176: `pyforge steward deploy nic`
-  wraps it with a keys-backed `.env`; Story 151.1 moved it off the SelfExplainML channel and out of
-  the linux-64 target table). The kind bring-up itself is proven only on Linux (`docs/how-to/host-nebari.md`).
+  wraps it with a keys-backed `.env`). The kind bring-up itself is proven only on Linux (`docs/how-to/host-nebari.md`).
   Latest-up, no hold (operator ruling 2026-11-01). Never import it; drive it through the steward verb.
 
 ---
@@ -922,7 +878,7 @@ Terminal & CLI building:
   syntax highlighting, tracebacks.
 - **typer** (>=0.27.3) — build CLIs from type-hinted functions (click-based).
 
-Node package managers (`pnpm` is in § 1, the `python` feature, since Story 67.1):
+Node package managers (`pnpm` is in § 1, the `python` feature):
 - **yarn** (>=4.19.0) — Yarn Berry.
 
 ---
@@ -933,8 +889,8 @@ A deliberately separate env (`pixi run -e vuln-db ...`) so `local-recipes` stays
 First `vdb-refresh` downloads ~600MB to `.claude/data/conda-forge-expert/vdb/`.
 
 - **appthreat-vulnerability-db** (>=6.7.0) — (see § 4) here it's the primary engine:
-  multi-source CVE DB (OSV + GHSA; NVD/npm via sources) queried by `detail-cf-atlas
-  --vdb`, `scan-project`, and cf_atlas Phase G/G'. CISA KEV is fetched out-of-band
+  multi-source CVE DB (OSV + GHSA; NVD/npm via sources) queried by `detail-conda-forge-atlas
+  --vdb`, `scan-project`, and the conda-forge atlas's Phase G/G'. CISA KEV is fetched out-of-band
   (`fetch-cisa-kev` task) because vdb's aqua source hardcodes KEV exclusion.
 - **apsw** (>=3.54.1.0) — SQLite backend for vdb.
 - **cyclonedx-bom** (>=9.0.2) — `cyclonedx-py` CLI: generate CycloneDX SBOMs from
@@ -947,15 +903,15 @@ First `vdb-refresh` downloads ~600MB to `.claude/data/conda-forge-expert/vdb/`.
   `TRUSTSTORE=1` (OS trust store TLS).
 
 Tasks in this env: `vdb-refresh`, `scan-project` (manifests/locks/SBOMs/Dockerfiles →
-CVEs), `inventory-channel` (conda/PyPI/npm/crates mirrors), `detail-cf-atlas[-vdb]`,
-`build-cf-atlas` / `atlas-phase` (Phase G/G' need vdb importable).
+CVEs), `inventory-channel` (conda/PyPI/npm/crates mirrors), `detail-conda-forge-atlas[-vdb]`,
+`build-conda-forge-atlas` / `atlas-phase` (Phase G/G' need vdb importable).
 
 ---
 
 
 ## 13a. Platform host / CI extras (`python-agent-platform`, `platform-ci-test`, `dbgpt-sidecar`)
 
-Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-test.pypi-dependencies]` removed) and OpenFeature/Liquibase landed on the host. **`factory_boy`** and **`django_coverage_plugin`** are the conda names (not `factory-boy` / `django-coverage-plugin`). **`redis-py`** is the Redis client (never the `redis` conda package). OpenFeature quartet is **SelfExplainML**.
+Conda pins of the platform host and its CI environment; neither takes a PyPI dependency. **`factory_boy`** and **`django_coverage_plugin`** are the conda names (not `factory-boy` / `django-coverage-plugin`). **`redis-py`** is the Redis client (never the `redis` conda package). OpenFeature quartet is **SelfExplainML**.
 - **argon2-cffi** (>=25.1.0) — password hashing (Django/allauth).
 - **cachebox** (>=5.2.3) — fast in-process cache.
 - **crispy-bootstrap5** (>=2026.9) — django-crispy-forms Bootstrap 5 template pack.
@@ -985,7 +941,7 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **httptools** (>=0.9.0) — fast HTTP parser (uvicorn[standard]).
 - **ipdb** (>=0.13.13) — IPython debugger.
 - **liquibase** (>=5.0.4) — DB changelog runner (`python-agent-platform`).
-- **liquibase-postgresql** (>=5.0.4,<42, `channel = "conda-forge"`) — Liquibase's PostgreSQL dialect extension (no driver). `<42` excludes SelfExplainML's retired 42.7.13 build, which was the JDBC driver under this name (Story 27.5).
+- **liquibase-postgresql** (>=5.0.4,<42, `channel = "conda-forge"`) — Liquibase's PostgreSQL dialect extension (no driver). `<42` excludes a SelfExplainML build of the JDBC driver under this name (42.7.13).
 - **pgjdbc** (>=42.7.15) — the PostgreSQL JDBC driver (`postgresql.jar` in `share/liquibase/lib`, SCRAM shaded in), vendored for Liquibase. **SelfExplainML** until conda-forge publishes it (staged-recipes #34956); a lock refresh then takes conda-forge's.
 - **mcp-types** (>=2.4.0) — MCP protocol types (host/CI; no fastmcp).
 - **openfeature-flagd-api** (>=1.0.0) — OpenFeature flagd API types (conda-forge).
@@ -1009,7 +965,7 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **python-ipware** (>=4.1.1) — client IP extraction.
 - **python-multipart** (>=0.0.37) — multipart form parser (Starlette/FastAPI).
 - **python-slugify** (>=9.2.1) — slugify strings.
-- **pytz** (>=2026.6) — IANA tz database for `pytz.timezone(...)`; `dbgpt-sidecar` only — `dbgpt_serve` imports it and pandas 3.x no longer pulls it in.
+- **pytz** (>=2026.6) — IANA tz database for `pytz.timezone(...)`; `dbgpt-sidecar` only — `dbgpt_serve` imports it and pandas 3.x does not pull it in.
 - **qrcode** (>=8.3.1) — QR codes (allauth MFA extra).
 - **rcssmin** (>=1.2.2) — CSS minifier (django-compressor).
 - **rjsmin** (>=1.2.5) — JS minifier (django-compressor).
@@ -1033,8 +989,7 @@ depending on them without adding them first:
 
 - **streamlit, chainlit, pygwalker, django-pygwalker, perspective** — dashboard tools
   excluded (jupyter deps, platform gaps, or staleness).
-- **dlt** — blocked on dlt-pendulum platform coverage / py3.14. (The dbt trio is
-  NO LONGER here — unblocked 2026-08-30, see § 4.)
+- **dlt** — blocked on dlt-pendulum platform coverage / py3.14.
 - **crewai** — agent framework, not resolvable here yet.
 - **litellm** — LLM router/proxy; deliberately not added (breaks on the repo's
   Python 3.14 floor).
@@ -1042,18 +997,10 @@ depending on them without adding them first:
 - **cibuildwheel** — bashlex fails on linux-aarch64.
 - **cdxgen, oras-py, conda-tree, networkx (as direct dep)** — version conflicts.
 - **pixi-devenv, pixi-browse, nebi-desktop** — python>=3.13-only or glibc
-  constraints. (`pixitainer` is NOT parked — it is live, linux-64-only, in
-  `local-recipes`; see § 3.)
+  constraints.
 - **bmalph, bmad-autopilot** — BMAD-adjacent
-  tools parked (unix-only or superseded by bmad-loop).
-  <!-- governance-currency:ignore-start (bmad-story-automator is quoted because it was retired) -->
-  `bmad-story-automator` is
-  gone entirely: retired upstream in favor of bmad-loop, recipe removed
-  2026-08-21.
-  <!-- governance-currency:ignore-end -->
-- **claude-mem, aichat** — parked agent-tooling candidates. (caveman, headroom-ai,
-  codegraph, and ppt-master are NO LONGER parked — all live; caveman/headroom-ai
-  unblocked 2026-08-30, see § 10.)
+  tools parked (unix-only, or bmad-loop does the same).
+- **claude-mem, aichat** — parked agent-tooling candidates.
 - **ffmpeg** — never listed; pydub/audio work beyond WAV needs it added first.
 
 ---
@@ -1067,7 +1014,7 @@ depending on them without adding them first:
 | beautifulsoup4               | `from bs4 import BeautifulSoup`              |
 | pillow                       | `from PIL import Image`                      |
 | pdfminer.six                 | `import pdfminer`                            |
-| pymupdf                      | `import pymupdf` (legacy alias `fitz`)       |
+| pymupdf                      | `import pymupdf` (also `import fitz`)        |
 | python-docx / python-pptx    | `import docx` / `import pptx`                |
 | getdaft                      | `import daft`                                |
 | dask-core                    | `import dask`                                |

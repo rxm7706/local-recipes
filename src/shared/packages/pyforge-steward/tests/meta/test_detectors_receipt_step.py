@@ -1,4 +1,4 @@
-"""steward Story 156.2 (STEWRD-CAP-159, amended 2026-11-29; operator ruling D3): the Detectors job's last
+"""steward Story 156.2 (STEWRD-CAP-159; operator ruling D3): the Detectors job's last
 step waits for the full preflight's receipt on the pull request's head.
 
 ``.github/workflows/detectors.yml`` pins the step's shape: it is the ``detectors`` job's last step, runs only on a pull

@@ -21,16 +21,15 @@ surface:
   - src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py
   - src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py
   - src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/install-class-playbook.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md
   - src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md
   - docs/reference/station-cheat-sheet.md
   - docs/map.yaml
 context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -70,7 +69,7 @@ Ledger key: `122-3-steward-s-help-and-output-cite-today-s-capability-ids`. Type 
 
 ## Acceptance Criteria
 
-- **AC1 — the citation test passes.** Expected: exit 0: every bare `CAP-n` in a non-docstring string constant of steward source is an id SPEC.md defines and is in the citing module's allowed set (the capabilities whose oracle-map.md row names that module); every qualified id names a live Spec or a prefix CHAIN-STANDARD lists; each `_HELP` string cites only capabilities contract.md gives that duty.
+- **AC1 — the citation test passes.** Expected: exit 0: every bare `CAP-n` in a non-docstring string constant of steward source is an id the initiative ticket defines and is in the citing module's allowed set (the capabilities whose oracle-map.md row names that module); every qualified id names a live Spec or a prefix CHAIN-STANDARD lists; each `_HELP` string cites only capabilities contract.md gives that duty.
   ```bash
   pixi run --frozen -e pyforge-steward env PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pytest src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py -q
   ```
@@ -78,7 +77,7 @@ Ledger key: `122-3-steward-s-help-and-output-cite-today-s-capability-ids`. Type 
   ```bash
   pixi run --frozen -e pyforge-steward env PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pytest src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py -q -k fires
   ```
-- **AC3 — every re-key follows the Spec's provenance map.** Expected: exit 0: for every line changed on origin/main...HEAD under the steward package where the cited ids differ, each (old, new) pair is `<- spec-<absorbed> CAP-old` on the heading of CAP-new in SPEC.md, for an absorbed Spec in the module's family list (a branch-diff guard, as the kit's others are; it skips loudly without origin/main).
+- **AC3 — every re-key follows the Spec's provenance map.** Expected: exit 0: for every line changed on origin/main...HEAD under the steward package where the cited ids differ, each (old, new) pair is `<- spec-<absorbed> CAP-old` on the heading of CAP-new in the initiative ticket, for an absorbed Spec in the module's family list (a branch-diff guard, as the kit's others are; it skips loudly without origin/main).
   ```bash
   pixi run --frozen -e pyforge-steward env PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pytest src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py -q -k rekey_pairs
   ```
@@ -139,7 +138,7 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-179 (help and output are public contra
 ## Verification
 
 **Commands:**
-- `pixi run --frozen -e pyforge-steward env PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pytest src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py -q` — expected: exit 0: every bare `CAP-n` in a non-docstring string constant of steward source is an id SPEC.md defines and is in the citing module's allowed set (the capabilities whose oracle-map.md row names that module); every qualified id names a live Spec or a prefix CHAIN-STANDARD lists; each `_HELP` string cites only capabilities contract.md gives that duty.
+- `pixi run --frozen -e pyforge-steward env PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pytest src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py -q` — expected: exit 0: every bare `CAP-n` in a non-docstring string constant of steward source is an id the initiative ticket defines and is in the citing module's allowed set (the capabilities whose oracle-map.md row names that module); every qualified id names a live Spec or a prefix CHAIN-STANDARD lists; each `_HELP` string cites only capabilities contract.md gives that duty.
 - `pixi run --frozen -e pyforge-steward env PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pytest src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py -q -k fires` — expected: exit 0 with at least 4 tests selected (an undefined id, an id outside the module's allowed set, a help string citing a capability its duty's contract rows lack, a re-key pair the provenance map does not hold).
 
 ## Notes
@@ -150,7 +149,7 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-179 (help and output are public contra
 - Until Story 124.2 lands, steward's trigger-map test may red on other units' new reads (a planned red window); this story is judged by its own test modules and by steward's package half without that module.
 - No build story appends a `Surface reconcile` line to another Spec's memlog or runs `spec_surface_check.py --write-baseline`: each Spec's own closer writes its reconcile event from `git diff --name-only origin/main...HEAD` (steward and host: Story 122.5) and doctor Story 58.4 runs every scoped stamp once, after the last edit.
 
-## Criteria from v6 epics.md (Story 122.3)
+## Criteria (Story 122.3)
 
 As an operator reading `steward --help`, a journal or a PR body,
 I want every capability id steward prints to be today's `spec-pyforge-steward` id,
@@ -159,9 +158,8 @@ So that `STEWRD-CAP-4` in steward's output means the budget duty it means in the
 **Type:** fix • **Effort:** M • **Deps:** S-121.2, S-122.2, S-123.1, S-123.2, S-123.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-179 (help and output are public contract) • a fix under CHAIN-STANDARD section 6; no new CAP, no AD moves
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` (the help strings of `_HELP['deploy']`, `_HELP['upgrade']`, `_HELP['suite']`, `_HELP['track']` and `_HELP['guards']`; in `_add_deploy_subparsers`, the `perimeter` subparser's help and `static_help`; in `_add_provision_subparsers`, `--prove-class-path`'s help; in `_add_upgrade_subparsers`, `bmad-core`'s `--apply` and `--no-shims` helps and the `pin-fan-out`, `prove-landed` and `verify` subparsers' helps; in `_add_suite_subparsers`, the `pipeline-truth` and `advance` subparsers' helps; anchored by key, parser and argument, never by line, because Story 121.2 rewrites `_add_cutover_subparsers` first and every later line moves; not `_HELP['cutover']` or `_add_cutover_subparsers`, which are control-plane 121.2's), `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py, deploy.py, suite.py, suite_advance.py, fresh_clone.py, corridor.py and dashboard/audit.py` (string constants only), `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py, test_upgrade_prove_landed.py, test_upgrade_apply.py, test_upgrade_next_rehearsal.py and test_fresh_clone_class_path.py` (the asserted strings only), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md` (the heading `## Fresh-clone class-path (STEWRD-CAP-3) — recorded proof`), `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py` (new), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md` (one row for the new test), `docs/reference/station-cheat-sheet.md` (regenerated), `docs/map.yaml` (the `stamp:` mapping of reference/station-cheat-sheet.md only)
-**Spec:** `planning-artifacts/specs/spec-122-3-steward-s-help-and-output-cite-today-s-capability-ids.md`
 **Given** `steward --help` cites `STEWRD-CAP-1..5`, `STEWRD-CAP-1/2`, `STEWRD-CAP-8` and `hub:CAP-3/4`, and 24 report, journal and PR-body strings cite ids of Specs absorbed on 2026-09-17, which now name other capabilities
-**When** each string constant is re-keyed through the provenance map the SPEC headings carry (`<- spec-<absorbed> CAP-old`), the eight test lines and the companion heading that assert them move with them, and `test_cap_citations.py` holds every non-docstring string constant to ids SPEC.md defines and its module's oracle-map row allows
+**When** each string constant is re-keyed through the provenance map the SPEC headings carry (`<- spec-<absorbed> CAP-old`), the eight test lines and the companion heading that assert them move with them, and `test_cap_citations.py` holds every non-docstring string constant to ids the initiative ticket defines and its module's oracle-map row allows
 **Then** the citation test exits 0 and fires on an undefined id, an id outside the module's set, a help string citing a capability its duty lacks and a re-key pair the map does not hold; no pre-fold phrase is left in a string constant; `steward --help` cites STEWRD-CAP-9..STEWRD-CAP-13, STEWRD-CAP-21, STEWRD-CAP-22, STEWRD-CAP-54, STEWRD-CAP-55 and STEWRD-CAP-116 where it names them; no line is added or removed in an existing source or test file
 **And** the station cheat sheet is regenerated once here, after every story of this PR that changes a station's `--help`; the duty-count tests, the package half, the live-tree half and `lint-types` exit 0
 **Status:** done

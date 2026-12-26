@@ -9,7 +9,6 @@ baseline_revision: 'a0f47b730119c6d44a6f4551d38c2811ead230de'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-host-forwards-herald-s-webhooks-to-the-mcp-h-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-platform-host-boots-without-herald-and-says-plan.md
@@ -110,7 +109,7 @@ Type / Effort / Deps: fix / M / S-87.3.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-68 (the isolated mcp-host env and its task) and STEWRD-CAP-69 (the host
   forwards to the sidecar; sidecar down is loud), both from `spec-mcp-era-isolation`. These are the CAPs Story 87.3
-  bound. This story fixes the realization 87.3 shipped, so it mints no CAP and changes no `SPEC.md`.
+  bound. This story fixes the realization 87.3 shipped, so it mints no CAP and changes no initiative ticket.
 - `spec-pyforge-unifying-strategy` UNIFY-CAP-10 stays met through Story 87.1: with the forward inactive, the host behaves
   exactly as before.
 - pap:AD-2: `src/platform/` never imports `pyforge.*`. The allowlist and the caps are literals, checked against
@@ -219,7 +218,7 @@ the host's packages, except AC (2)'s live run. A fake sidecar records every requ
 - Never change the MCP proxy path, `mcp_dual_era.read_body`, herald's code, the chart, compose or the Containerfile.
 - Never turn the flag ON in staging or production.
 - Never edit 87.3's acceptance criteria, Review Triage Log or status.
-- Never run `pixi add`, `pixi update` or an unfrozen install, and never hand-edit `SPEC.md`, a ledger or a derived
+- Never run `pixi add`, `pixi update` or an unfrozen install, and never hand-edit the initiative ticket, a ledger or a derived
   file.
 
 ## I/O & Edge-Case Matrix
@@ -255,7 +254,7 @@ the host's packages, except AC (2)'s live run. A fake sidecar records every requ
   gated on this story, not on 87.3. 87.3 is `done` on `main`, but its forward is dark and unsafe to turn on until
   this story lands. 19.2's spec still names 87.3 as its gate. That text and the flip of 19.2's key are herald's to
   write, after this story is `done` on `main`. This story flips no key.
-- Spec: the `spec-pyforge-steward` memlog records the ruling and this mint. No `SPEC.md` changes.
+- Spec: the `spec-pyforge-steward` memlog records the ruling and this mint. No initiative ticket changes.
 - Surface: Epic 87's `[epic_surfaces]` entry already holds every path in the Always list.
 
 ## Verification
@@ -320,7 +319,7 @@ Residual risk: AC (2) live `mcp-host-serve` bind not exercised in CI (manual che
   forward stays dark, and this story closes its independent review's findings and then turns dev back ON. A `fix`
   under the CAPs 87.3 bound, in Epic 87, with no flag of its own.
 
-## Criteria from v6 epics.md (Story 87.4)
+## Criteria (Story 87.4)
 
 As the operator who landed Story 87.3 with its independent review's findings unfixed and turned its forward dark,
 I want the host to forward only herald's two webhook paths, read no more than herald would, and prove it through its real entry point,
@@ -329,7 +328,6 @@ So that the forward can come back ON in dev without opening the sidecar's MCP fa
 **Type:** fix • **Effort:** M • **Deps:** S-87.3 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-68 and STEWRD-CAP-69 (both from `spec-mcp-era-isolation`), the CAPs Story 87.3 bound; pap:AD-2 • Dream 2026-10-10 (herald forward review findings) • operator ruling 2026-10-10 "Forward-fix (Recommended)" • gates herald Story 19.2's live proof in place of 87.3 (cross-station; herald holds the gate as its own `blocked` row)
 **Flag:** none of its own (a fix, spec-feature-flag-governance Q1); it turns 87.3's `pyforge.steward.herald_webhook_sidecar` back ON in dev, last, and leaves staging and production OFF
 **Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/sidecar_forward.py` (`is_herald_webhook_path` `:38`-`:39`, `_sidecar_url` `:51`-`:57`, `proxy_herald_webhook` `:79`-`:118`), `src/platform/mcp_host/app.py` (`_dispatch_herald_webhook` `:43`-`:63`), `src/platform/config/asgi.py` (only if the forward branch at `:135` must move), `pixi.toml` (`[feature.mcp-host.tasks]` `mcp-host-serve`, `:401`), `environment.yaml` (through its export only), `src/platform/config/flag-overlays.json`, `src/platform/tests/` (`test_herald_webhook_sidecar.py`, `test_openfeature_file_flags.py`, new tests), `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, 87.3's spec (`flag.default` and its **Flag** bullet only), `docs/explanation/platform-deployment-architecture.md`, `docs/governance/flag-inventory/` (through its tool)
-**Spec:** `planning-artifacts/specs/spec-87-4-the-herald-webhook-forward-closes-its-review-findings.md`
 **Given** `c183207e67`, where 87.3 is `done` on `main` (merge `85e70dedf5`) and its spec's Review Triage Log records "2026-10-10 — Independent review, iteration 1: FAIL (3 high, 3 medium)", and `pyforge.steward.herald_webhook_sidecar` is OFF in every environment since the 2026-10-10 hygiene change. The forwarder matches only the prefix `/stations/herald/api/v1/webhooks/` and appends the client's decoded path and query to the sidecar URL, so `..`, `%2e%2e`, `%3F`, `%23` and `%0d%0a` reach the sidecar's unauthenticated MCP faces or forge a log line. It reads the body with no cap. `mcp-host-serve` exits 1 (`ModuleNotFoundError: django_pyforge`). No test drives `config.asgi.application`, and the sidecar reports any missing module as herald absent
 **When** the host forwards with the flag ON and `MCP_HOST_SIDECAR_BASE_URL` set
 **Then** only herald's `ON_SHIP_PATH` and `ON_PR_CLOSE_PATH` are forwarded, to the matched literal with no query string, and any other path under the prefix gets the host's 404 with nothing sent and no log record carrying the path. A body over herald's caps (1,000,000 bytes, 10,000 messages) gets a 413 before the sidecar is contacted. A test loads herald by module name and asserts the literals and caps equal herald's constants. `mcp-host-serve` binds `127.0.0.1:8090` and answers `/health` 200. The sidecar answers 404 only for a missing `pyforge.herald` module and re-raises any other

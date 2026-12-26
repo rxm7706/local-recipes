@@ -3,7 +3,7 @@ sources:
   - docs/foundry/upstream-todos.yaml
   - scripts/upstream_todos_check.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-upstream-to-dos-are-tracked-in-the-repo-and-only-plan.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Track Upstream To-Dos
@@ -79,7 +79,7 @@ item stays `proposed` or `drafted` and its `evidence` carries its progress.
 
 - **Tracking:** operator sets `state: tracking` with a valid `issue_url`. Agents may refresh `observed` with read-only `gh issue view` / `gh pr view` GETs only.
 - **Resolved:** operator sets `state: resolved` with `local_follow_up` (`done: …` or a story key) after upstream fixed the problem and local follow-up landed.
-- **Retire:** operator sets `state: retired` with a `reason` when the item no longer applies.
+- **Retire:** operator sets `state: retired` with a `reason` when the item does not apply.
 
 ## The nodejs 26 blocker list
 
@@ -97,7 +97,7 @@ Re-check the list at each [estate refresh](refresh-the-estate.md), and when an i
    `requires-pixi` names. Nothing is written.
 3. The solver stops at the first conflict. Match it to an item, remove that package from the scratch `pixi.toml` and
    solve again, until it solves. What you removed is the current list.
-4. Add an item for a new blocker as `state: proposed`. When a listed one no longer blocks, tell the operator, who
+4. Add an item for a new blocker as `state: proposed`. When a listed one does not block the solve, tell the operator, who
    resolves or retires it.
 
 When no item is open, move the `nodejs` line in `pixi.toml` and the exact row in `docs/governance/pin-policy.yaml`

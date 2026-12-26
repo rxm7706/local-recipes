@@ -19,7 +19,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-marshal/tests/conftest.py
@@ -97,7 +96,6 @@ Ledger key: `116-4-a-package-half-test-that-opens-a-repository-file-outside-the-
 
 Parent: `spec-pyforge-marshal:MARSHL-CAP-305` (memlog 2026-11-10; rendered by Story 114.1). FR-247 (written by Story 114.1).
 
-- Epic: Epic 116 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 116.4: A package-half test that opens a repository file outside the package fails, wherever the package half runs`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -134,7 +132,7 @@ in the code under test:
   `src/platform/config/flags.json` and `flag-overlays.json`: every CLI verb behind a kill switch reads them.
 - `cli/config.py`'s `repo_root()` and `checkout_root()`, anchored on that module's `__file__` in the editable
   layout. They led to `_bmad-output/policy-defaults.toml` (424 tests, 15 modules), the stations' tracked
-  `marshal-policy.toml` (322 tests, 13 modules), `scripts/promote_sprint_status.py` and `scripts/fleet_scan.py`
+  `marshal-policy.toml` (322 tests, 13 modules), the ledger promotion script and `scripts/fleet_scan.py`
   (43 and 26 tests), and `_bmad-output/projects` and `docs/governance/guild-roster.json` (26 tests).
 
 Marking all 1658 would have left the package half at about 85% of the suite, below the 90% floor of
@@ -157,15 +155,15 @@ fails, never skips, when what it reads is absent. These are the 36 tests Story 1
 plus one more.
 
 - `unit/test_land.py`: 10 tests moved to the new `unit/test_land_live_tree.py`. Each promotes or rolls the ledger
-  through `scripts/promote_sprint_status.py`, which `cli/land.py` loads from `checkout_root()`.
+  through the ledger promotion script, which `cli/land.py` loads from `checkout_root()`.
 - `unit/test_deploy.py`: 4 `reconcile-completions` tests moved to the new `unit/test_deploy_live_tree.py`. Without
   the script they journal MRS-DEPLOY-028.
 - `unit/test_dispatch_land_finalize.py`: 2 tests moved to the new `unit/test_dispatch_land_finalize_live_tree.py`.
   They need the same script.
 - `unit/test_harness_policy_render.py`: 2 tests moved to the new `unit/test_harness_policy_render_live_tree.py`.
   They check `repo_root()`'s `pixi.toml` and the convention layer's project policy.
-- `unit/test_spin.py`: `test_spin_states_the_wire_layer_disposition_on_every_run` moved to the existing
-  `unit/test_spin_live_tree.py`. It needs the repository default `[context.wire]`.
+- `unit/test_loop_run.py`: `test_loop_states_the_wire_layer_disposition_on_every_run` moved to the existing
+  `unit/test_loop_run_live_tree.py`. It needs the repository default `[context.wire]`.
 - `unit/test_status.py`: `TestRunDetail::test_run_status_with_default_ports_and_run_flag_does_not_crash` moved to
   the new `unit/test_status_live_tree.py`. Its default `GitVcs` reads the repository of the working directory. It
   is the test Story 116.2's list did not have: that copy ran from inside a git repository.
@@ -183,7 +181,7 @@ system (`from pyforge import marshal as marshal_package`; `Path(marshal_package.
 `meta/test_manifest_sync.py`, `meta/test_seed_manifest_scope_invariants.py`, `unit/test_cli.py`,
 `unit/test_conformance_schema.py`, `unit/test_egress.py`, `unit/test_gate_record.py`, `unit/test_harness_profile.py`,
 `unit/test_init.py`, `unit/test_journal.py`, `unit/test_landing_ci_pauses.py`, `unit/test_loop_runner_hook.py`,
-`unit/test_marshal_recall_plugin.py`, `unit/test_spin.py`, `unit/test_status.py`, `unit/test_supervisor.py`,
+`unit/test_marshal_recall_plugin.py`, `unit/test_loop_run.py`, `unit/test_status.py`, `unit/test_supervisor.py`,
 `unit/test_verify_scope.py`, and `unit/test_mcp_story_103.py`. That last one's fastmcp scan passed off the tree only
 because it scanned nothing.
 
@@ -254,7 +252,7 @@ story.
   this story edits it along with the other modules above. The closer's surface reconcile names them.
 - Name-only, still true: `cli/config.py`'s `repo_root()` docstring and `specs/spec-82-1-*.md` name
   `test_conventional_project_policy_path_lands_on_the_repo_root`. `specs/spec-46-4-*.md` names
-  `test_spin_states_the_wire_layer_disposition_on_every_run`. `specs/spec-92-1-*.md` names
+  `test_loop_states_the_wire_layer_disposition_on_every_run`. `specs/spec-92-1-*.md` names
   `test_run_status_with_default_ports_and_run_flag_does_not_crash`. The marshal `deferred-work-ledger.md` names
   the first. Each now sits in a live sibling.
 
@@ -303,9 +301,9 @@ An independent review failed the first build. Its findings, as received:
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
-## Criteria from v6 epics.md (Story 116.4)
+## Criteria (Story 116.4)
 
 As a reader judging a rebuild with marshal's tests,
 I want a package-half test that opens a repository file outside the package to fail where it runs,
@@ -314,13 +312,12 @@ So that a runtime read the static derivation misses cannot hide in the package h
 **Type:** feature • **Effort:** M • **Deps:** S-116.3 • **FR/AD:** realizes spec-pyforge-marshal:MARSHL-CAP-305's guard clause (FR-247, written by Story 114.1); no AD moves
 **Flag:** none — `flag-exempt: detector-or-gate` (roster `flag_exemptions`): a check that judges; nothing a user reaches at runtime
 **Surface:** `src/shared/packages/pyforge-marshal/tests/conftest.py`, `tests/_support/tree_read_guard.py` (new), `tests/meta/test_tree_read_guard.py` (new), `src/shared/packages/pyforge-marshal/tests/**/*.py`
-**Spec:** `planning-artifacts/specs/spec-116-4-a-package-half-test-that-opens-a-repository-file-outside-the-package-fails-wherever-the-package-half-runs.md`
 **Given** steward's derivation is static and misses code under test that falls back to the checkout at runtime
 **When** `tests/_support/tree_read_guard.py` installs one `sys.addaudithook` per process and `tests/conftest.py` arms it around each package-half test's setup, call and teardown
 **Then** a package-half `open`, `os.listdir`, `os.scandir` or `glob.glob` of a repository path outside the package fails the test naming each path; reads under the package, a tmp dir, `.pixi/`, `.steward/coverage/` or the installed pyforge-core and pyforge-testing-kit sources do not; a `live_tree` test is never armed; with no repository around the package the guard is inert
 **And** `pyforge-marshal-test` passes with the guard armed (its header names `tree-read guard: armed`), CI `marshal-test` and the pr-preflight marshal lane run it, and the off-tree copy run is recorded once in the story spec
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-247` (FR-247). Restored: `MARSHL-REQ-247` from `archive-v6/epics.md` line 11716 (Story 116.4's `**FR/AD:**` line: `FR-247`).
+The entry covers `MARSHL-REQ-247` (FR-247).

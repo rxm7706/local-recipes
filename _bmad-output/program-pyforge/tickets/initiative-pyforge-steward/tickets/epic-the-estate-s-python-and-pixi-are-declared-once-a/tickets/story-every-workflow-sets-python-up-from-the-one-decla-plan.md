@@ -85,7 +85,7 @@ Ledger key: `148-3-every-workflow-sets-python-up-from-the-one-declaration`.
 - `test_target_version_check_surfaces.py` seeds the declaration, two environments, a lock and the action, and gains 15 cases: each rule reds its breach, five interpreters (the action, an activated pixi environment, `docker`, a continuation line, `pixi run`) and a container job are clean, a local action that activates pixi provides the interpreter, and dropping the lock check would hide drift. `test_coverage_gates_ci_driver.py`'s gate test asserts the action and no `actions/setup-python`.
 - AC1: exit 0. AC2: 37 passed. AC3: the driver tests pass.
 
-## Criteria from v6 epics.md (Story 148.3)
+## Criteria (Story 148.3)
 
 As a reader of a workflow,
 I want every job that runs Python outside pixi to take the version from `pixi.toml`,
@@ -94,7 +94,6 @@ So that CI runs the estate's Python and a hard-coded version cannot come back.
 **Type:** chore • **Effort:** M • **Deps:** 148.1, 117.27 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/actions/setup-estate-python/action.yml`, `.github/actions/sync-pypi-mappings/action.yml`, `.github/workflows/pyforge-station-tests.yml`, `.github/workflows/detectors.yml`, `.github/workflows/pyforge-pip-install.yml`, `.github/workflows/platform-deploy.yml`, `.github/workflows/platform-ci.yml`, `.github/workflows/test-linux.yml`, `scripts/target_version_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py`, `tests/scripts/test_coverage_gates_ci_driver.py`
-**Spec:** `planning-artifacts/specs/spec-148-3-every-workflow-sets-python-up-from-the-one-declaration.md`
 **Given** ten `actions/setup-python` steps hard-code `'3.14'`, and three jobs run Python on the runner's own 3.12
 **When** one composite action reads the declaration and sets that Python up, every such step uses it, and the three jobs take an interpreter first
 **Then** `target-version-check` reds a second declaration, an environment without the `interpreter` feature, a lock off the declared version, another `actions/setup-python` step, or a step that starts `python` before its job has an interpreter

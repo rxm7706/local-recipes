@@ -25,7 +25,7 @@ from pyforge.atlas.semantic import metrics
 
 MODELS_PY = Path(metrics.__file__).with_name("models.py")
 
-# column -> (the model that exposes it, how it is exposed, the legacy producer the
+# column -> (the model that exposes it, how it is exposed, the conda-forge-expert producer the
 # model's own docstring names as its source).
 COMPOSITE_COLUMNS: dict[str, tuple[str, str, str]] = {
     "similarity_score": ("build_alternative_candidates_model", "Measure", "find_alternative.py"),
@@ -87,7 +87,7 @@ def test_a_composite_score_is_never_a_registered_bsl_metric(column: str) -> None
 def test_a_composite_score_is_declared_as_a_bare_pass_through(column: str) -> None:
     model_fn, kind, _producer = COMPOSITE_COLUMNS[column]
     key = (model_fn, column)
-    assert key in DECLARATIONS, f"{model_fn} no longer declares {column!r}"
+    assert key in DECLARATIONS, f"{model_fn} does not declare {column!r}"
     declared_kind, expr = DECLARATIONS[key]
     assert declared_kind == kind
     assert expr == _PASSTHROUGH[kind].format(column=column), (

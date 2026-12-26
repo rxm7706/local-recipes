@@ -60,4 +60,4 @@ Epic 2's dedicated adversarial-review pass (Blind Hunter + Edge Case Hunter, dis
 
 ## Readiness
 
-Both epics done, PRs #296 and #301 merged, 88/88 tests green at Epic 2's close per the re-verification run. 15/15 FRs covered per `epics.md`'s Final Validation. One real, unresolved review debt remains (Story 1.3, see Action items) — worth closing before treating Scribe's promotion workflow as fully hardened.
+Both epics done, PRs #296 and #301 merged, 88/88 tests green at Epic 2's close per the re-verification run. 15/15 FRs covered per `tickets.toml`'s Final Validation. One real, unresolved review debt remains (Story 1.3, see Action items) — worth closing before treating Scribe's promotion workflow as fully hardened.

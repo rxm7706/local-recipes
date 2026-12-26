@@ -18,7 +18,20 @@ LAST_DIAGNOSE_TOOL = "last_diagnose"
 
 _portal_jobs: dict[tuple[str, str], Callable[..., dict[str, Any]]] = {}
 
-_MARKER = Path("_bmad") / "custom" / ".active-project"
+#: The top-level link `marshal init` lays in each loop home; its target names the home's station.
+_HOME_LINK = Path("_bmad-output") / "implementation-artifacts"
+
+
+def _linked_project(home: Path) -> str | None:
+    """The project a loop home's link names, ``projects/<slug>/implementation-artifacts``, as marshal reads it
+    (``cli/init.py``, ``_slug_from_symlink_target``); None for no link or a target of another shape."""
+    try:
+        parts = (home / _HOME_LINK).readlink().parts
+    except OSError:
+        return None
+    if len(parts) == 3 and parts[0] == "projects" and parts[2] == _HOME_LINK.name:
+        return parts[1]
+    return None
 
 
 def register_portal_job(station: str, tool: str, fn: Callable[..., dict[str, Any]]) -> None:
@@ -135,11 +148,12 @@ class PortalClient:
             private_pem=private_pem,
         )
 
-    def list_loop_homes(self) -> list[dict[str, str | None]]:
+    def list_loop_homes(self) -> list[dict[str, str]]:
         """Return provisioned loop homes under ``BMAD_LOOP_HOME_ROOT``.
 
         In-process filesystem read only. No HTTP. A home is a child directory
-        that carries Marshal's active-project marker (Story 1.4).
+        with the link ``marshal init`` lays (Story 1.4), and ``project`` is the
+        station that link names.
         """
         root = self._loop_home_root()
         if root is None:
@@ -150,24 +164,11 @@ class PortalClient:
             children = list(root.iterdir())
         except OSError:
             return []
-        homes: list[dict[str, str | None]] = []
+        homes: list[dict[str, str]] = []
         for child in sorted(children, key=lambda path: path.name):
-            if not child.is_dir():
-                continue
-            marker = child / _MARKER
-            try:
-                if not marker.is_file():
-                    continue
-                active = marker.read_text(encoding="utf-8").strip() or None
-            except OSError:
-                continue
-            homes.append(
-                {
-                    "slug": child.name,
-                    "path": str(child.resolve()),
-                    "active_project": active,
-                }
-            )
+            project = _linked_project(child)
+            if project is not None:
+                homes.append({"slug": child.name, "path": str(child.resolve()), "project": project})
         return homes
 
     def _loop_home_root(self) -> Path | None:

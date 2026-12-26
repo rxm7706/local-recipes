@@ -148,20 +148,19 @@ Residual risks: Portal routes untested via HTTP; production Celery concurrency o
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `epics.md`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `tickets.toml`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 16.3)
+## Criteria (Story 16.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-16.2, S-14.3 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43), WARDEN-CAP-24 (FR-41)
 **Flag:** `pyforge.warden.fleet_fix_proposals` (OFF: no proposals are queued; the approve action is listed as disabled and refuses)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/` (`models.py` a `FixProposal` row, `views.py` and a template for the approve action, `management/commands/warden_fleet_approve.py`, `tasks.py`), `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py` (a per-call authorization that admits one approved fleet finding past the estate allowlist), a migration and its covering Liquibase changeset, `src/platform/tests/`, `src/platform/config/flags.json`
-**Spec:** `planning-artifacts/specs/spec-16-3-each-fleet-fix-waits-in-a-proposal-queue-for-operator-approval.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** a fleet run whose dry-run actuation planned fixes
 **When** the run completes
 **Then** each planned fix is one queued `FixProposal` (repo, finding id, target, planned diff summary) and no forge call has been made
 **And** an operator approve action — the portal's or the management command's, one code path — opens exactly that proposal through Story 14.3's draft-PR path on its repo, and records the PR URL or the captured failure
 **And** nothing auto-opens on a fleet repo: a test asserts zero forge writes until an approve action, and one per approval
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43) and `WARDEN-REQ-41` (FR-41). Restored on the evidence of `archive-v6/epics.md` line 1025, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43), CAP-24 (FR-41).
+The entry covers `WARDEN-REQ-43` (FR-43) and `WARDEN-REQ-41` (FR-41).

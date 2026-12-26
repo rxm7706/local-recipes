@@ -12,7 +12,6 @@ context:
   - scripts/.ad-citation-baseline.json
   - scripts/pixi_env_matrix.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/stack.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
@@ -35,13 +34,13 @@ declared_low_risk: false
 
 **Always:** Preserve referent — rewrite form only, never renumber. Inside a Spec's own § Capabilities block, bare `CAP-n` stays definitional. `pap:` remains a live prefix (never fold into `canopy:`). Re-stamp CAP baseline only when the known set shrinks.
 
-**Never:** Hand-edit `sprint-status-ledger.yaml`. Do not rename `[feature.python-agent-platform]`. Do not merge Single-Spec text (48.8). Do not fix unrelated bare AD cites unless introduced by this diff.
+**Never:** Change a plan's `status` by hand. Do not rename `[feature.python-agent-platform]`. Do not merge Single-Spec text (48.8). Do not fix unrelated bare AD cites unless introduced by this diff.
 
 ## I/O & Edge-Case Matrix
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| QUALIFIED_OK | `suite:CAP-2` in epics.md Epic 46 | Detector passes | N/A |
+| QUALIFIED_OK | `suite:CAP-2` in tickets.toml Epic 46 | Detector passes | N/A |
 | BARE_FAIL | bare `STEWRD-CAP-2` in Epic 46 FR/AD line | `ad_citation_check` reports NEW issue | Qualify to `suite:CAP-2` |
 | CANOPY_HOME | bare `STEWRD-CAP-11` in Unifying SPEC § Capabilities | Allowed | N/A |
 | SPACE_FORM | `python-agent-platform STEWRD-CAP-5` in Epic 10 | Becomes `pap:PLTFRM-CAP-5` | N/A |
@@ -58,12 +57,12 @@ declared_low_risk: false
 - `.../ARCHITECTURE-SPINE.md:1247-1425` — uc satellite → `uc:CAP-n`
 - `.../ARCHITECTURE-SPINE.md:1426-1653` — suite satellite → `suite:CAP-n`
 - `.../ARCHITECTURE-SPINE.md:1654+` — jira satellite → `jira:CAP-n`
-- `epics.md:768-843` — Epic 9 → `sld:CAP-*`
-- `epics.md:2303-2347` — Epic 39 → `suite:CAP-*`
-- `epics.md:2767-2915` — Epics 45–47 → spec-qualified / `suite:CAP-*`
-- `epics.md:856-997` — Epic 10 space-form → `pap:CAP-*`
+- `tickets.toml:768-843` — Epic 9 → `sld:CAP-*`
+- `tickets.toml:2303-2347` — Epic 39 → `suite:CAP-*`
+- `tickets.toml:2767-2915` — Epics 45–47 → spec-qualified / `suite:CAP-*`
+- `tickets.toml:856-997` — Epic 10 space-form → `pap:CAP-*`
 - `stack.md:16-19,81-98,52-74` — floor pins, historical Absent table, High-Leverage matrix corrections
-- `SPEC.md:32` — remove dangling `recipes/cachebox/**` from `surface:`
+- `the initiative ticket:32` — remove dangling `recipes/cachebox/**` from `surface:`
 - `resilience-invariants.md:25,106` — `Canopy AD-7` → `canopy:AD-7`; CAP column bare → `canopy:CAP-n` where Unifying
 - Six double-prefix files — `Canopy canopy:AD-n` → `canopy:AD-n`
 
@@ -74,9 +73,9 @@ declared_low_risk: false
 - `scripts/.cap-citation-baseline.json` — initial baseline after pass
 - `scripts/pixi_env_matrix.py` — fix embedded regen command
 - `ARCHITECTURE-SPINE.md` — qualify bare CAP cites in non-canopy satellite sections
-- `epics.md` — qualify Epics 9, 39, 45–47; fix Epic 10 space-form
+- `tickets.toml` — qualify Epics 9, 39, 45–47; fix Epic 10 space-form
 - `stack.md` — document-tier residue (Absent historical, matrix, floor)
-- `SPEC.md` — remove cachebox glob; append import-rule carve-out note to Residual
+- the initiative ticket — remove cachebox glob; append import-rule carve-out note to Residual
 - `resilience-invariants.md` — fix L25 AD space-form + CAP column qualification
 - Six spec files + `sprint-change-proposal-2026-09-05-ad-1-reopen.md` — remove `Canopy canopy:` double-prefix
 - `src/platform/config/*.py`, `langflow_integration/*`, `dbgpt_integration/*` — `pap:CAP-*` in comments
@@ -96,7 +95,6 @@ declared_low_risk: false
 - `pixi run -e local-recipes ad-citation-check` — expected: exit 0
 - `python scripts/pixi_env_matrix.py --check docs/dreams/pyforge-unifying-strategy.md` — expected: exit 0 or stale only if lock unchanged
 - `rg 'Canopy canopy:' _bmad-output docs src/platform` — expected: no matches
-- `rg 'python-agent-platform CAP-' _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md` — expected: no matches
 
 ## Spec Change Log
 
@@ -121,7 +119,7 @@ Foundry satellite STEWRD-CAP-1..10 are a different namespace from Unifying STEWR
 - Extended `scripts/ad_citation_check.py` with `_CAP_DEF`, `_CAP_CITE`, `_defined_caps()`, CAP scan loop, and `--write-cap-baseline`; initial baseline at `scripts/.cap-citation-baseline.json` (108 fleet-wide cross-project cites baselined; zero steward satellite bare CAP remaining).
 - Qualified ~139 bare `CAP-n` in ARCHITECTURE-SPINE.md satellites (`fnd:`, `sld:`, `uc:`, `suite:`, `jira:`); foundry `canopy:CAP-13` preserved for unifying flag-tree refs.
 - Epics 9/39/45–47 FR/AD lines qualified (`sld:`, `suite:`, `pap:`); Epic 10 space-form → `pap:CAP-*`.
-- Document tier: `stack.md` Absent → historical (shipped `ed41099205`), floor pins updated, High-Leverage matrix station fixes, cachebox row removed; `SPEC.md` dropped `recipes/cachebox/**`, Residual import carve-out added; `resilience-invariants.md` AD/CAP column fixes.
+- Document tier: `stack.md` Absent → historical (shipped `ed41099205`), floor pins updated, High-Leverage matrix station fixes, cachebox row removed; the initiative ticket dropped `recipes/cachebox/**`, Residual import carve-out added; `resilience-invariants.md` AD/CAP column fixes.
 - Six double-prefix files + `deferred-work-ledger.md` → `canopy:AD-n`; `src/platform/**` comments → `pap:CAP-*`; `pixi_env_matrix.py` regen string fixed.
 
 **Verification (all pass):**
@@ -129,12 +127,12 @@ Foundry satellite STEWRD-CAP-1..10 are a different namespace from Unifying STEWR
 - `pixi run -e local-recipes ad-citation-check` → exit 0
 - `python scripts/pixi_env_matrix.py --check --dream docs/dreams/pyforge-unifying-strategy.md` → stale (lock unchanged; expected)
 - `rg 'Canopy canopy:' _bmad-output docs src/platform` (excl. spec-48-7 doc) → no matches
-- `rg 'python-agent-platform CAP-' epics.md` → no matches
+- `rg 'python-agent-platform CAP-' tickets.toml` → no matches
 - Spine satellites L578+ bare `(?<![\w:-])CAP-[0-9]` → zero matches
 
-## Criteria from v6 epics.md (Story 48.7)
+## Criteria (Story 48.7)
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** Spec Constraints (2026-09-09) • review § 1.3
-**Surface:** `ARCHITECTURE-SPINE.md` satellites (foundry → `fnd:`; bmad-suite → `suite:`; secure-live-dashboards → `sld:`), `epics.md` Epics 9, 39, 45–47, `resilience-invariants.md:25,:106`, the AD-citation check, **`stack.md`** (`scripts/pixi_env_matrix.py::render_markdown` is its generator)
+**Surface:** `ARCHITECTURE-SPINE.md` satellites (foundry → `fnd:`; bmad-suite → `suite:`; secure-live-dashboards → `sld:`), `tickets.toml` Epics 9, 39, 45–47, `resilience-invariants.md:25,:106`, the AD-citation check, **`stack.md`** (`scripts/pixi_env_matrix.py::render_markdown` is its generator)
 **Given** `b8b142db63` normalised ADs and FRs and left ~185 bare `CAP-n` citations in non-canopy satellites **When** the same pass runs on the CAP axis, scoped by satellite range **Then** no non-canopy satellite cites a bare `CAP-n`, the six double-prefix artifacts and two space-form stragglers are cleaned, and `ad_citation_check` gains the CAP form so the regression cannot recur
 **And** the same pass closes the **document-tier residue** the 2026-09-09 currency review left unvesselled (fleet readiness, stB-F2/D6/D7): `stack.md`'s `## Absent — feedstock work, blocking` table is retitled and dated as historical — all six rows shipped in `ed41099205` (2026-08-25), including the `cachebox` row whose premise is wrong (conda-forge ships 5.2.3, pinned at `pixi.toml:240`), and the Unifying SPEC's dangling `surface:` glob `recipes/cachebox/**` goes with it; the **High-Leverage matrix**'s five aspirational rows and three wrong-station bindings are corrected (`stack.md:68` binds `graphviz2drawio` to herald — **false**, zero hits in herald, it is an atlas prototype); the **broken regeneration command hardcoded in `scripts/pixi_env_matrix.py::render_markdown`** is fixed at its source, since it is re-stamped on every regeneration and so self-heals into staleness; the `pyforge.*` **import-rule violation** is recorded with its two named carve-outs (`src/platform/ingest/github_projects/` at 8 sites outside the import-linter's `root_packages`, `src/platform/pyproject.toml:288-289`; `django-atlas`'s portal under the `test_station_portal_shells.py:113` allow-list) rather than left as an absolute live code contradicts; and **"16 of 18 living names bind to nothing"** is either corrected or dated as aspirational — never left reading as fact

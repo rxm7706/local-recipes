@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-the-flag-rule-has-a-closed-exemption-list-a-rule-plan.md` (its status reads `done`).
 - The work that enforces the rule: `docs/governance/guild-roster.json` holds the closed `flag_exemptions` list, `docs/governance/flag-rule-baseline.json` the pre-rule population, and `scripts/flag_rule.py` the one flag-block shape.
 
-## Covers (v7 ids)
+## Covers
 
 - FTFLAG-CAP-1: Every story spec of `type: feature` minted on or after 2026-09-28 shall carry a `flag:` block or a `flag-exempt:` value from the roster's closed list.
 

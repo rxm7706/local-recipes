@@ -12,7 +12,7 @@ sources:
   - src/shared/packages/pyforge-herald/web/package.json
   - src/shared/packages/pyforge-herald/web/src
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
-verified: 2026-12-19
+verified: 2026-12-26
 ---
 
 # How to troubleshoot Herald's progress, claims and notices
@@ -138,7 +138,7 @@ herald: HeraldError: /path/to/.herald/herald.db: legacy data could not be
 imported: UNIQUE constraint failed: progress.station, progress.date
 ```
 
-Only on the one-time import of the older JSON stores, `.herald/{progress,claims,notices-index}.json`: the import hit data the database schema rejects (here, two `progress.json` records sharing a `(station, date)`). The whole migration rolls back, so nothing is half-imported and every later command retries it. Correct the offending legacy file, or move it aside to skip importing it. The database itself is fine.
+Only on the one-time import of the older JSON stores, `.herald/{progress,claims,notices-index}.json`: the import hit data the database schema rejects (here, two `progress.json` records sharing a `(station, date)`). The whole migration rolls back, so nothing is half-imported and every later command retries it. Correct the offending JSON file, or move it aside to skip importing it. The database itself is fine.
 
 `attempt to write a readonly database` means `.herald/` (and `herald.db`, `-wal`, `-shm`) must be writable even for a read. Fix the directory's permissions; restoring a backup does not.
 

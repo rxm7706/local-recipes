@@ -106,7 +106,7 @@ table.t tr.hi td { background:#fbe4de; }
   <header style="border-bottom:3px solid var(--color-text); padding-bottom:28px;">
     <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:12px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:22px;">
       <span style="color:var(--color-accent-700);">PYFORGE GUILD · STATION 03 · ATLAS CHAIN · INITIATIVE-PYFORGE-ATLAS</span>
-      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Spec <span data-fact="spec_status">in-progress</span> · Dream <span data-fact="dream_status">specified</span> · as of <span data-fact="tree_commit_date">2026-12-19</span></span>
+      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Spec <span data-fact="spec_status">in-progress</span> · Dream <span data-fact="dream_status">specified</span> · as of <span data-fact="tree_commit_date">2026-12-26</span></span>
     </div>
     <h1 class="xh" style="font-weight:900; font-size:78px; line-height:0.94; letter-spacing:-0.02em; margin:0;">PyForge Atlas</h1>
     <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-atlas · the intelligence layer an agent workforce can maintain</div>
@@ -124,7 +124,7 @@ table.t tr.hi td { background:#fbe4de; }
   <div style="display:grid; grid-template-columns:repeat(5,1fr); border-bottom:2px solid var(--color-divider);">
     <div style="padding:20px 20px 20px 0; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Stories done</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">177/183</span></div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">190/196</span></div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Epics done</div>
@@ -140,7 +140,7 @@ table.t tr.hi td { background:#fbe4de; }
     </div>
     <div style="padding:20px 0 20px 20px;">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Fleet stories done</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_stories_done_total">2233/2298</span></div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_stories_done_total">2349/2824</span></div>
     </div>
   </div>
 
@@ -176,14 +176,14 @@ table.t tr.hi td { background:#fbe4de; }
     <div style="width:1240px; margin:0 auto; padding:56px 56px 0; box-sizing:border-box">
 <div class="sh"><span class="num">01</span><h2>The problem</h2><span class="cap">chronic, compounding — never acute</span></div>
 <div style="display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; gap:0;">
-      <p style="font-size:17px; line-height:1.5; margin:0; padding-right:32px;">The legacy <span class="code">cf_atlas</span> orchestrator — still in the <span class="code">conda-forge-expert</span> skill until recorded parity retires it — builds a database over the whole conda-forge feedstock population: versions, downloads, maintainers, vulnerabilities, readiness. It ships real signal. But in a procedural monolith <b>every phase re-implements checkpointing, TTL gating and backoff by hand</b>; lineage is implicit; execution is observable only through stdout; ad-hoc questions mean hand-written SQL against a single SQLite file; and a coarse per-run timeout can <b>silently drop a phase and still score the run green</b>. The cost is not performance. With loop-driven agents adding the next signal unattended, a monolith is <b>the single largest risk to the packaging factory's autonomy</b> — the risk Atlas exists to remove.</p>
+      <p style="font-size:17px; line-height:1.5; margin:0; padding-right:32px;">The <span class="code">conda_forge_atlas</span> orchestrator — still in the <span class="code">conda-forge-expert</span> skill until recorded parity retires it — builds a database over the whole conda-forge feedstock population: versions, downloads, maintainers, vulnerabilities, readiness. It ships real signal. But in a procedural monolith <b>every phase re-implements checkpointing, TTL gating and backoff by hand</b>; lineage is implicit; execution is observable only through stdout; ad-hoc questions mean hand-written SQL against a single SQLite file; and a coarse per-run timeout can <b>silently drop a phase and still score the run green</b>. The cost is not performance. With loop-driven agents adding the next signal unattended, a monolith is <b>the single largest risk to the packaging factory's autonomy</b> — the risk Atlas exists to remove.</p>
       <div class="stat">
         <div class="v"><span data-fact="groundtruth_atlas_phases">22</span></div>
-        <div class="c">phases registered in the legacy <span class="code">cf_atlas</span> catalog — each hand-wiring its own resume machinery (<span class="code">bmad-groundtruth</span>)</div>
+        <div class="c">phases registered in the <span class="code">conda_forge_atlas</span> catalog — each hand-wiring its own resume machinery (<span class="code">bmad-groundtruth</span>)</div>
       </div>
       <div class="stat">
-        <div class="v"><span data-fact="groundtruth_schema_version">29</span></div>
-        <div class="c">the legacy store's global <span class="code">SCHEMA_VERSION</span> — a constant the DAG deliberately has no equivalent of: schema evolution is per dataset, additive-first</div>
+        <div class="v"><span data-fact="groundtruth_schema_version">30</span></div>
+        <div class="c">the <span class="code">conda_forge_atlas</span> store's global <span class="code">SCHEMA_VERSION</span> — a constant the DAG deliberately has no equivalent of: schema evolution is per dataset, additive-first</div>
       </div>
       <div class="stat" style="padding-right:0;">
         <div class="v"><span data-fact="recipes_count">8075</span></div>
@@ -273,7 +273,7 @@ table.t tr.hi td { background:#fbe4de; }
   <section data-label="The contract at a glance — ATLAS-CAP-1..ATLAS-CAP-73" style="box-sizing:border-box; width:100%; height:100%; background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden;">
     <div style="width:1240px; margin:0 auto; padding:56px 56px 0; box-sizing:border-box">
 <div class="sh"><span class="num">03</span><h2>The contract at a glance — <span data-fact="spec_capabilities">ATLAS-CAP-1..ATLAS-CAP-73</span></h2><span class="cap">initiative-pyforge-atlas · <span data-fact="spec_status">in-progress</span></span></div>
-<p class="lede">The Spec, the station's initiative ticket, is the unit of contract; the planning chain is its decomposition, and <span class="code">contract.md</span> beside it names every CLI verb, MCP tool, flag, environment variable and exit code the package has. Each capability carries its own marker: <b><span data-fact="caps_shipped">53</span> shipped</b>, <b><span data-fact="caps_ready">2</span> ready</b> (CAP-43, the complete inventory export, is built and waits on its one recorded run; CAP-68, the estate source's producer, is not built), <b><span data-fact="caps_retired">18</span> retired</b> — the Unity Data Stack and Wasm Analytics Stack satellites, never built and never rebuilt, and the four early dashboard-mode capabilities the Vizro page inventory superseded.</p>
+<p class="lede">The Spec, the station's initiative ticket, is the unit of contract; the planning chain is its decomposition, and <span class="code">contract.md</span> beside it names every CLI verb, MCP tool, flag, environment variable and exit code the package has. Each capability carries its own marker: <b><span data-fact="caps_shipped">53</span> shipped</b>, <b><span data-fact="caps_ready">2</span> ready</b> (CAP-43, the complete inventory export, is built and waits on its one recorded run; CAP-68, the estate source's producer, is not built), <b><span data-fact="caps_retired">18</span> retired</b> — the Unity Data Stack and Wasm Analytics Stack satellites, never built and never rebuilt, and the four early dashboard-mode capabilities, whose work the Vizro page inventory does.</p>
     </div>
   </section>
 
@@ -282,7 +282,7 @@ table.t tr.hi td { background:#fbe4de; }
 <table class="t">
       <thead><tr><th style="width:110px;">Capability</th><th style="width:330px;">Intent</th><th>What proves it</th></tr></thead>
       <tbody>
-        <tr><td class="k">CAP-1</td><td>The DAG is the orchestrator</td><td>The legacy phases run as DAG-resolved nodes across the sealed domain pipelines; the combined DAG resolves topologically with no procedural order; no dataset is written by two pipelines.</td></tr>
+        <tr><td class="k">CAP-1</td><td>The DAG is the orchestrator</td><td>The <span class="code">conda_forge_atlas</span> phases run as DAG-resolved nodes across the sealed domain pipelines; the combined DAG resolves topologically with no procedural order; no dataset is written by two pipelines.</td></tr>
         <tr><td class="k">CAP-2</td><td>All IO is catalog-declared, credentials host-scoped</td><td><span class="code">kedro-catalog-check</span>: no inline IO in any node body, every <span class="code">resolve_*_urls</span> override point survives as dataset config, a non-JFrog host never receives the JFrog API header.</td></tr>
         <tr><td class="k">CAP-3</td><td>Incremental state is a dataset concern</td><td>TTL round-trip and stale-mask tests on <span class="code">IncrementalParquetDataset</span>; per-dataset TTLs asserted by the catalog gate.</td></tr>
         <tr><td class="k">CAP-4</td><td>One execution plane, orchestrated and budgeted</td><td><span class="code">dagster-dryrun</span>: jobs resolve, schedules enumerate, every op carries its own timeout, an overrun in one phase cannot abort its siblings, the highest-cost phase exists but is unscheduled.</td></tr>
@@ -302,7 +302,7 @@ table.t tr.hi td { background:#fbe4de; }
         <tr><td class="k">CAP-18..31</td><td>Retired — the Unity and Wasm satellites</td><td>Retired, never built: no story or code carries them, and B does not rebuild them. Their sections in the Spec bind nothing.</td></tr>
         <tr><td class="k">CAP-32..35</td><td>Enterprise download telemetry</td><td>An AQL adapter over an injectable transport joins an Artifactory mirror's own pull counts into the same identity space as the public universe; the <span class="code">artifactory_downloads</span> pipeline carries it.</td></tr>
         <tr><td class="k">CAP-36..43</td><td>The catalog, self-contained and complete</td><td>Public index catalog completeness, the identity join, thin orchestration for the inventory quartet, the operator Vizro pages and the kedro-viz publish. The complete inventory export is <b>ready</b>: its one recorded run is still open.</td></tr>
-        <tr><td class="k">CAP-44..50</td><td>The query plane and its pages</td><td>The early widget-mode capabilities are retired, superseded by the Vizro page inventory; the query plane serves both faces, and the composed semantic stores ground the pages.</td></tr>
+        <tr><td class="k">CAP-44..50</td><td>The query plane and its pages</td><td>The early widget-mode capabilities are retired, and the Vizro page inventory does their work; the query plane serves both faces, and the composed semantic stores ground the pages.</td></tr>
         <tr><td class="k">CAP-51..57</td><td>The intake engine and discovery</td><td>The governed from-scratch inventory run and its execution-ready handoffs; trending ingest, tier classification, the operator surface, the fixed-source audit track and the Mason handoff.</td></tr>
         <tr><td class="k">CAP-58..60</td><td>The La Suite / Wagtail client</td><td>A real <span class="code">httpx</span> opener at the module's one network seam, round-trip and idempotency proven against the mock; the attended live session is still open.</td></tr>
         <tr class="hi"><td class="k">CAP-61..69</td><td>Live sources and the boards</td><td>Per-repo dependency history; the DAG export and the static Vizro boards on Pages; a plain run fills every public-source dataset; VCS and registry fetches cover the universe, credentialed on opt-in; the Basilisk population; the identity sources; boards that read the pipelines' datasets. The estate source's producer is <b>ready</b>, not yet built.</td></tr>
@@ -332,7 +332,7 @@ table.t tr.hi td { background:#fbe4de; }
     <div style="width:1240px; margin:0 auto; padding:56px 56px 0; box-sizing:border-box">
 <div class="grid2">
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">01 · The Proclaimer</span><span class="chips"><span class="chip"><span data-fact="herald_stories_done_total">210/214</span> stories</span><span class="chip"><span data-fact="herald_epics_done_total">73/75</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">01 · The Proclaimer</span><span class="chips"><span class="chip"><span data-fact="herald_stories_done_total">209/214</span> stories</span><span class="chip"><span data-fact="herald_epics_done_total">71/72</span> epics</span></span></div>
         <h3>Herald</h3>
         <div class="role">Visual Media Engine &amp; System Messenger</div>
         <div class="motto">"Capture the dream. Illustrate the telemetry. Proclaim the release."</div>
@@ -340,15 +340,15 @@ table.t tr.hi td { background:#fbe4de; }
         <div class="code verbs">herald deck sync-all · currency · hand-merge · notice · progress · success · scheduler</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">02 · The Commander</span><span class="chips"><span class="chip"><span data-fact="marshal_stories_done_total">614/624</span> stories</span><span class="chip"><span data-fact="marshal_epics_done_total">132/138</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">02 · The Commander</span><span class="chips"><span class="chip"><span data-fact="marshal_stories_done_total">618/628</span> stories</span><span class="chip"><span data-fact="marshal_epics_done_total">129/136</span> epics</span></span></div>
         <h3>Marshal</h3>
         <div class="role">Build Factory Supervisor &amp; BMAD Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
         <p>Turns the Spec into validated code: dispatches and supervises the gated story loops Atlas's work runs through, contains context, lands the change. Sequences on verdicts it never authors — Atlas's signals and Warden's gate included.</p>
-        <div class="code verbs">marshal factory dispatch · factory spin · context retrieve · status · land</div>
+        <div class="code verbs">marshal factory dispatch · factory loop · context retrieve · status · land</div>
       </div>
       <div class="station" style="background:#fbe4de; border-color:var(--color-accent);">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">03 · The Navigator</span><span class="chips"><span class="chip chip-accent"><span data-fact="atlas_stories_done_total">177/183</span> stories</span><span class="chip chip-accent"><span data-fact="atlas_epics_done_total">52/57</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">03 · The Navigator</span><span class="chips"><span class="chip chip-accent"><span data-fact="atlas_stories_done_total">190/196</span> stories</span><span class="chip chip-accent"><span data-fact="atlas_epics_done_total">52/57</span> epics</span></span></div>
         <h3>Atlas</h3>
         <div class="role">Dependency Mapper &amp; Data Pipeline Architect</div>
         <div class="motto">"Chart the dependencies. Map the world. Define the floor."</div>
@@ -356,7 +356,7 @@ table.t tr.hi td { background:#fbe4de; }
         <div class="code verbs">pyforge atlas run --pipelines &lt;name&gt; · ipython · package · --version</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">04 · The Guardian</span><span class="chips"><span class="chip"><span data-fact="warden_stories_done_total">101/103</span> stories</span><span class="chip"><span data-fact="warden_epics_done_total">37/38</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">04 · The Guardian</span><span class="chips"><span class="chip"><span data-fact="warden_stories_done_total">102/102</span> stories</span><span class="chip"><span data-fact="warden_epics_done_total">36/36</span> epics</span></span></div>
         <h3>Warden</h3>
         <div class="role">Multi-Axis Security &amp; Hygiene Auditor</div>
         <div class="motto">"Halt the threat. Clear the axes. Protect the perimeter."</div>
@@ -364,7 +364,7 @@ table.t tr.hi td { background:#fbe4de; }
         <div class="code verbs">warden scan · warden scan --self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">05 · The Artisan Builder</span><span class="chips"><span class="chip"><span data-fact="mason_stories_done_total">149/155</span> stories</span><span class="chip"><span data-fact="mason_epics_done_total">48/52</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">05 · The Artisan Builder</span><span class="chips"><span class="chip"><span data-fact="mason_stories_done_total">149/154</span> stories</span><span class="chip"><span data-fact="mason_epics_done_total">47/51</span> epics</span></span></div>
         <h3>Mason</h3>
         <div class="role">Package &amp; Release Craftsman</div>
         <div class="motto">"We forge the blocks. We bind the environment. We ship the structure."</div>
@@ -372,7 +372,7 @@ table.t tr.hi td { background:#fbe4de; }
         <div class="code verbs">mason recipe new · validate · build · scan · submit · package ship · environment lock · self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">06 · The Physician</span><span class="chips"><span class="chip"><span data-fact="doctor_stories_done_total">244/250</span> stories</span><span class="chip"><span data-fact="doctor_epics_done_total">82/84</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">06 · The Physician</span><span class="chips"><span class="chip"><span data-fact="doctor_stories_done_total">265/267</span> stories</span><span class="chip"><span data-fact="doctor_epics_done_total">85/87</span> epics</span></span></div>
         <h3>Doctor</h3>
         <div class="role">Ecosystem Health &amp; Diagnostics Officer</div>
         <div class="motto">"Check the vitals. Diagnose the fault. Keep the ecosystem alive."</div>
@@ -380,7 +380,7 @@ table.t tr.hi td { background:#fbe4de; }
         <div class="code verbs">doctor check · monitor · diagnose · backlog-intake · flags kill-switch</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">07 · The Chronicler</span><span class="chips"><span class="chip"><span data-fact="scribe_stories_done_total">101/106</span> stories</span><span class="chip"><span data-fact="scribe_epics_done_total">43/45</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">07 · The Chronicler</span><span class="chips"><span class="chip"><span data-fact="scribe_stories_done_total">114/181</span> stories</span><span class="chip"><span data-fact="scribe_epics_done_total">46/68</span> epics</span></span></div>
         <h3>Scribe</h3>
         <div class="role">Knowledge Curator &amp; Team Memory Keeper</div>
         <div class="motto">"Capture the decision. Keep the graph. Answer from memory."</div>
@@ -388,7 +388,7 @@ table.t tr.hi td { background:#fbe4de; }
         <div class="code verbs">scribe capture · graph compile · recall · index build</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">08 · The Provisioner</span><span class="chips"><span class="chip"><span data-fact="steward_stories_done_total">637/663</span> stories</span><span class="chip"><span data-fact="steward_epics_done_total">156/166</span> epics</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">08 · The Provisioner</span><span class="chips"><span class="chip"><span data-fact="steward_stories_done_total">666/1046</span> stories</span><span class="chip"><span data-fact="steward_epics_done_total">163/207</span> epics</span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -410,7 +410,7 @@ table.t tr.hi td { background:#fbe4de; }
           <thead><tr><th>Mode</th><th>What runs this way</th><th>Bound by</th></tr></thead>
           <tbody>
             <tr><td class="k">Attended</td><td>boundary events: the credentialed parity run, service bring-ups, the benchmark, a credentialed fetch</td><td>an operator present; gates never demoted to reach unattended</td></tr>
-            <tr><td class="k">Build-auto (<span class="code">bmad-build-auto</span>)</td><td>judgment-heavy work — a new catalog family, a semantic model, a new board</td><td>a review checkpoint after every story</td></tr>
+            <tr><td class="k">Interactive (<span class="code">bmad-agent-dev</span>)</td><td>judgment-heavy work — a new catalog family, a semantic model, a new board</td><td>a review checkpoint after every story</td></tr>
             <tr><td class="k">Loop · per story</td><td>a new node or rider, each with its fixture and its declared datasets</td><td><span class="code">parity-diff</span> fixture mode and the catalog gate in the loop</td></tr>
             <tr><td class="k">Loop · per epic</td><td>work behind a harness that already holds — a catalog expansion, a board family, an export</td><td>the capability's own gate as its first deliverable</td></tr>
           </tbody>
@@ -437,7 +437,7 @@ table.t tr.hi td { background:#fbe4de; }
       <thead><tr><th style="width:190px;">Persona</th><th>Reaches Atlas through</th><th style="width:300px;">Skill or governance it loads</th><th style="width:260px;">Never</th></tr></thead>
       <tbody>
         <tr><td class="k">Operator</td><td><span class="code">pyforge atlas run --pipelines &lt;name&gt;</span>, the pixi gates, the Vizro boards (<span class="code">dashboard-serve</span>), the kedro-viz build (<span class="code">viz-build</span>), <span class="code">PYFORGE_ATLAS_CREDENTIALED=1</span> per run</td><td>the station's pixi tasks; the Spec and its <span class="code">contract.md</span> as the contract</td><td>a credentialed run unattended</td></tr>
-        <tr><td class="k">Atlas persona (BMAD)</td><td><span class="code">pyforge atlas …</span> grammar and <span class="code">POST /stations/atlas/mcp</span></td><td><span class="code">bmad-agent-atlas</span>, consulting the <span class="code">pyforge-atlas</span> SKF content skill; wields <span class="code">mcp-builder</span> for new tools</td><td>importing <span class="code">pyforge.atlas</span> internals; consulting <span class="code">cf-atlas-legacy</span> for station tasks; a second MCP server or port; setting the credentialed opt-in</td></tr>
+        <tr><td class="k">Atlas persona (BMAD)</td><td><span class="code">pyforge atlas …</span> grammar and <span class="code">POST /stations/atlas/mcp</span></td><td><span class="code">bmad-agent-atlas</span>, consulting the <span class="code">pyforge-atlas</span> SKF content skill; wields <span class="code">mcp-builder</span> for new tools</td><td>importing <span class="code">pyforge.atlas</span> internals; a second MCP server or port; setting the credentialed opt-in</td></tr>
         <tr><td class="k">Authoring agent (Mason)</td><td>the A2A inbox — <span class="code">AtlasInsight</span> and <span class="code">AtlasAlert</span> payloads; the trending-candidates handoff record</td><td><span class="code">conda-forge-expert</span> for every recipe action (repo Rule 1)</td><td>treating a pipeline snapshot as a substitute for the live re-verify</td></tr>
         <tr><td class="k">Loop agent (Marshal)</td><td>MCP <span class="code">run_*_pipeline</span>, <span class="code">start_run_pipeline</span> / <span class="code">get_run</span> and <span class="code">read_atlas_dataset</span> — the same plane, budgets and lineage as a scheduled run</td><td>the story file and its plan; <span class="code">bmad-loop</span> gates</td><td>weakening a gate to raise the autonomy share</td></tr>
         <tr><td class="k">Judging agent (Warden)</td><td>Atlas <i>data</i> — optional-if-present; the four-axis report schema Atlas imports through the <span class="code">[gate]</span> extra</td><td>its own lattice and verdict</td><td>importing Atlas; letting Atlas score a maintenance axis</td></tr>
@@ -709,7 +709,7 @@ table.t tr.hi td { background:#fbe4de; }
         <tr><td class="k">Observability</td><td>OpenLineage · OpenTelemetry</td><td>Start and complete events per node with row-count facets; one trace nested pipeline → node → dataset, resolving to named API calls.</td><td><span class="code">observability.py</span> is the sole module allowed to import either; both no-op by default.</td></tr>
         <tr><td class="k">Compliance edge</td><td><span class="code">pyforge-warden</span> through the <span class="code">[gate]</span> extra</td><td>Warden's report schema consumed by import at the terminal policy-gate node — unmodified, never vendored.</td><td>Atlas's only import of another station (every station imports <span class="code">pyforge-core</span>; Scribe's graph store imports Atlas); absent the extra, the gate node fails with an install hint and every other pipeline runs.</td></tr>
         <tr><td class="k">Factory layer</td><td>agno crews · La Suite / Wagtail client</td><td>Compile, lint and Q&amp;A over the <span class="code">raw/ → compiled/ → outputs/</span> wiki; CMS sync idempotent by content hash against a mock API.</td><td>Consumes atlas data through catalog and semantic layer; never a second writer.</td></tr>
-        <tr><td class="k">Provisioning</td><td>pixi · conda-forge only · the Python 3.14 floor</td><td>Its own lean environment, <span class="code">-e pyforge-atlas</span> — one of the workspace's <span data-fact="groundtruth_pixi_envs">36</span> pixi environments — so loop worktrees never materialize the fat recipe-factory env; no standalone binaries, no JVM, air-gap ready.</td><td>PyPI-sourced components are recorded exceptions with packaging as a candidate task; a dependency change updates the library catalog in the same change.</td></tr>
+        <tr><td class="k">Provisioning</td><td>pixi · conda-forge only · the Python 3.14 floor</td><td>Its own lean environment, <span class="code">-e pyforge-atlas</span> — one of the workspace's <span data-fact="groundtruth_pixi_envs">34</span> pixi environments — so loop worktrees never materialize the fat recipe-factory env; no standalone binaries, no JVM, air-gap ready.</td><td>PyPI-sourced components are recorded exceptions with packaging as a candidate task; a dependency change updates the library catalog in the same change.</td></tr>
       </tbody>
     </table>
     </div>
@@ -739,9 +739,9 @@ table.t tr.hi td { background:#fbe4de; }
       <tbody>
         <tr><td class="k code">kedro-test</td><td><span class="code">pyforge.atlas</span> import smokes, the Kedro namespace seam and the project layout hold; the unit and contract fixture set runs.</td><td>run a credentialed fetch</td></tr>
         <tr><td class="k code">kedro-catalog-check</td><td>The catalog resolves offline with stub credentials; <b>no inline IO</b> in any node body; the import-direction ban holds; naming, layer, TTL and path conventions hold; every override point and per-host credential scope is asserted.</td><td>let a host be detected at runtime — scoping is declarative</td></tr>
-        <tr><td class="k code">parity-diff</td><td>Each node's output frame matches its captured legacy snapshot (fixture mode). The credentialed full run is the attended boundary.</td><td>retire the legacy orchestrator on fixtures alone</td></tr>
+        <tr><td class="k code">parity-diff</td><td>Each node's output frame matches the snapshot captured from the <span class="code">conda_forge_atlas</span> orchestrator (fixture mode). The credentialed full run is the attended boundary.</td><td>retire that orchestrator on fixtures alone</td></tr>
         <tr><td class="k code">dagster-dryrun</td><td>Definitions build; jobs resolve; schedules and sensors enumerate; each op carries its own timeout; Phase P is admin-only; profile precedence holds; an overrun cannot abort siblings.</td><td>tick a schedule or start a daemon</td></tr>
-        <tr><td class="k code">bsl-metric-check</td><td>Each core metric, declared once as Ibis → DuckDB, answers as the legacy CLI does.</td><td>write raw SQL from a read surface</td></tr>
+        <tr><td class="k code">bsl-metric-check</td><td>Each core metric, declared once as Ibis → DuckDB, answers as the conda-forge-expert CLI does.</td><td>write raw SQL from a read surface</td></tr>
         <tr><td class="k code">duckdb-singularity</td><td>No <span class="code">sqlite3</span> read or write path survives in the atlas surface; only the boot module launches <span class="code">duckdb-server</span>.</td><td>tolerate a dual store</td></tr>
         <tr><td class="k code">wasm-smoke · publish-range</td><td>Headless Chromium loads the built artifact and queries client-side with zero non-loopback requests; the emitter serves real partial-content Range reads from a manifest, host-agnostic.</td><td>pass on a blank page or an in-page error</td></tr>
         <tr><td class="k code">dashboard-dryrun · vizro-ai-dryrun</td><td>The Dashboard object builds offline and the real-server Playwright / ARIA suite passes; the NL field resolves its backend from repo config, never a public endpoint.</td><td>fabricate a chart without a backend</td></tr>
@@ -772,7 +772,7 @@ table.t tr.hi td { background:#fbe4de; }
           <div class="k">The deferred-work ledger — attended, not debt</div>
           <p>Each capability's marker says plainly what is built and what is open: an attended boundary event is a row on Atlas's deferred-work ledger, discharged by an operator-present event, never by a story that pretends to.</p>
           <div style="margin-top:12px; font-size:13.5px; line-height:1.55;">
-            <div style="border-top:1px solid var(--color-divider); padding:8px 0;"><b class="code">DW-B4-1 · DW-B4-2 · DW-B4-3</b> — the credentialed parity run, the human sign-off and retirement of the legacy orchestrator, and the recapture of the shape-only seeds from a real legacy run; the retirement gate refuses fixture mode by design.</div>
+            <div style="border-top:1px solid var(--color-divider); padding:8px 0;"><b class="code">DW-B4-1 · DW-B4-2 · DW-B4-3</b> — the credentialed parity run, the human sign-off and retirement of the <span class="code">conda_forge_atlas</span> orchestrator, and the recapture of the shape-only seeds from a real run of it; the retirement gate refuses fixture mode by design.</div>
             <div style="border-top:1px solid var(--color-divider); padding:8px 0;"><b>The one recorded run</b> — materializing the canonical Parquets once, live, so the complete export and the intake handoffs are proven end to end (CAP-43, CAP-52).</div>
             <div style="border-top:1px solid var(--color-divider); padding:8px 0;"><b class="code">DW-F1-1</b> — the cold / warm benchmark; the pass threshold is fixed in the story file <i>before</i> it runs.</div>
             <div style="border-top:1px solid var(--color-divider); padding:8px 0;"><b class="code">DW-C1-1 · DW-G3 · DW-H4</b> — the live Dagster daemon: schedules and sensors ship STOPPED; definitions build and validate offline.</div>
@@ -803,7 +803,7 @@ table.t tr.hi td { background:#fbe4de; }
       <div class="card"><div class="k">The security lead — Warden</div><h3>Signals, not a second verdict</h3><p>Per-version vulnerability truth from the only query-time-correct source, KEV and EPSS overlays that keep None distinct from zero, conda-native advisories matched by package name — offered as data Warden may consume, with the judging left where the Charter puts it.</p></div>
       <div class="card"><div class="k">The platform officer — Steward</div><h3>A plane with one writer</h3><p>Atlas is the fleet query plane's Kedro home and its writer; the platform host serves its MCP face; every flag reads its default per environment from the one flag tree. Everything egress-blockable: extensions from cache, seeds from git, endpoints from override points.</p></div>
       <div class="card"><div class="k">The build supervisor — Marshal</div><h3>Stories a loop can drive</h3><p>Each capability's gate as its first deliverable; fixture-mode parity in the loop; a verb inventory the parity meta-test checks; a public contract the code is held to; a lean station environment so a worktree never materializes the fat repo env. The autonomy share rises because the harness holds — never because a gate is demoted.</p></div>
-      <div class="card"><div class="k">The Guild's memory — Herald and Scribe</div><h3>Facts with a source line</h3><p>This poster's every count, version, status and date is a row in <span class="code">presentations/pyforge-atlas/facts.yaml</span>, re-derived from tracked sources as of <span data-fact="tree_commit_date">2026-12-19</span>. Herald re-derives, never remembers; Scribe keeps the decisions behind Atlas and answers with citations.</p></div>
+      <div class="card"><div class="k">The Guild's memory — Herald and Scribe</div><h3>Facts with a source line</h3><p>This poster's every count, version, status and date is a row in <span class="code">presentations/pyforge-atlas/facts.yaml</span>, re-derived from tracked sources as of <span data-fact="tree_commit_date">2026-12-26</span>. Herald re-derives, never remembers; Scribe keeps the decisions behind Atlas and answers with citations.</p></div>
     </div>
     </div>
   </section>
@@ -813,7 +813,7 @@ table.t tr.hi td { background:#fbe4de; }
 <div class="sh"><span class="num">19</span><h2>Enterprise and air-gap — the consumer profile is fully offline by design</h2><span class="cap">CAP-2 · CAP-13 · CAP-16 · CAP-72</span></div>
 <div class="grid2">
       <div>
-        <p class="lede" style="font-size:16px;">Enterprise routing is runtime-driven and declarative. Every <span class="code">resolve_*_urls</span> override point survives as dataset-level endpoint config through <span class="code">${globals:…}</span>, so an internal mirror substitutes without a code change. Credentials are a catalog fact — an entry either has a <span class="code">credentials:</span> key or it does not — asserted against a fixed allowlist with a real suffix match on the hostname, so <b>a non-JFrog host never receives the JFrog API header</b>: the legacy global-injection defect is closed, not ported.</p>
+        <p class="lede" style="font-size:16px;">Enterprise routing is runtime-driven and declarative. Every <span class="code">resolve_*_urls</span> override point survives as dataset-level endpoint config through <span class="code">${globals:…}</span>, so an internal mirror substitutes without a code change. Credentials are a catalog fact — an entry either has a <span class="code">credentials:</span> key or it does not — asserted against a fixed allowlist with a real suffix match on the hostname, so <b>a non-JFrog host never receives the JFrog API header</b>: the <span class="code">conda_forge_atlas</span> orchestrator's global-injection defect is closed, not ported.</p>
         <div class="grid2" style="gap:10px;">
           <div class="box"><b>Tracked seeds.</b> The Google AOSS free-tier list and the Anaconda Distribution package table live as git-tracked JSON under <span class="code">conf/base/seeds/</span> — the air-gap fetch mode. No pipeline writes them; re-acquire by running the pure parsers over the live docs and hand-commit under review.</div>
           <div class="box"><b>Extensions from cache.</b> <span class="code">vss</span> and <span class="code">postgres</span> are LOADed from the pre-provisioned extension cache; a missing one raises a clear error naming the one-time attended provisioning step — never a silent network INSTALL, never a silent wrong answer.</div>
@@ -857,7 +857,7 @@ table.t tr.hi td { background:#fbe4de; }
       <div class="card"><div class="k">Steward ↔ Atlas · the Foundry Platform</div><p>The MCP face at <span class="code">/stations/atlas/mcp</span> is hosted by the django-atlas portal on the platform host; Atlas writes the query plane, Steward hosts it. <span class="code">src/platform/</span> never imports <span class="code">pyforge.atlas</span>: station code is reached through the station port.</p></div>
       <div class="card"><div class="k">Marshal · Herald · Scribe</div><p>Marshal drives Atlas's stories through gated loops and lands them; Herald derives this poster and the deck family from Atlas's fact ledger; Scribe keeps the decisions behind them. Scribe → Atlas is a code edge: Scribe's graph store on the query plane imports Atlas's DuckDB writer for its writes and refuses without it. None of the three writes an atlas dataset.</p></div>
     </div>
-<div class="box-accent" style="margin-top:14px;"><b>Skill routing at the seams.</b> The atlas persona wields <span class="code">mcp-builder</span> for new MCP tools, under the constraint that generated tools call <span class="code">pyforge atlas …</span> verbs only — never a second server, never a second port, never an import of <span class="code">pyforge.atlas</span> internals. The legacy <span class="code">cf-atlas-legacy</span> skill exists for reading the monolith it retires, never for station tasks.</div>
+<div class="box-accent" style="margin-top:14px;"><b>Skill routing at the seams.</b> The atlas persona wields <span class="code">mcp-builder</span> for new MCP tools, under the constraint that generated tools call <span class="code">pyforge atlas …</span> verbs only — never a second server, never a second port, never an import of <span class="code">pyforge.atlas</span> internals.</div>
     </div>
   </section>
 
@@ -872,12 +872,12 @@ table.t tr.hi td { background:#fbe4de; }
 
   <section data-label="Now · next · later" style="box-sizing:border-box; width:100%; height:100%; background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden;">
     <div style="width:1240px; margin:0 auto; padding:56px 56px 0; box-sizing:border-box">
-<div class="sh"><span class="num">21</span><h2>Now · next · later</h2><span class="cap">the road, honestly scoped · as of <span data-fact="tree_commit_date">2026-12-19</span></span></div>
+<div class="sh"><span class="num">21</span><h2>Now · next · later</h2><span class="cap">the road, honestly scoped · as of <span data-fact="tree_commit_date">2026-12-26</span></span></div>
 <div class="grid3">
       <div class="card" style="background:#fbe4de; border-color:var(--color-accent);">
         <div class="k">Now — built and running</div>
         <h3>The plane, the faces, the boards</h3>
-        <p>Every registered pipeline runs on one plane; the MCP face answers at <span class="code">POST /stations/atlas/mcp</span> with a parity-gated tool inventory and supervised runs; the BSL models answer as the legacy CLIs do; the Vizro boards are live behind <span class="code">dashboard-dryrun</span> and publish as static exports; the DAG export reaches Pages; public sources fill a plain run in dev and staging; the discovery engine proposes and hands off. In progress: every runtime capability built before the flag rule sits behind a kill switch that defaults on, and those switches retire on their cleanup date. Spec <span data-fact="spec_status">in-progress</span>, <span data-fact="caps_shipped">53</span> capabilities shipped, <span data-fact="stories_done_total">177 of 183</span> stories done.</p>
+        <p>Every registered pipeline runs on one plane; the MCP face answers at <span class="code">POST /stations/atlas/mcp</span> with a parity-gated tool inventory and supervised runs; the BSL models answer as the conda-forge-expert CLIs do; the Vizro boards are live behind <span class="code">dashboard-dryrun</span> and publish as static exports; the DAG export reaches Pages; public sources fill a plain run in dev and staging; the discovery engine proposes and hands off. In progress: every runtime capability built before the flag rule sits behind a kill switch that defaults on, and those switches retire on their cleanup date. Spec <span data-fact="spec_status">in-progress</span>, <span data-fact="caps_shipped">53</span> capabilities shipped, <span data-fact="stories_done_total">190 of 196</span> stories done.</p>
       </div>
       <div class="card">
         <div class="k">Next — blocked on the operator</div>
@@ -886,8 +886,8 @@ table.t tr.hi td { background:#fbe4de; }
       </div>
       <div class="card">
         <div class="k">Later — named now, by decision</div>
-        <h3>The legacy retires; B rebuilds; the next ecosystem</h3>
-        <p>The legacy <span class="code">cf_atlas</span> orchestrator retires only on recorded, signed parity. B rebuilds Atlas's capabilities from its foundry seed, with A as their oracle until each is verified in the foundry; A is never archived, and the retired satellites are not rebuilt. "Chart the dependencies" names no ecosystem: a new one arrives as a pipeline plus a module behind the dataset seam — the registry clients, the name-mapping bridge, the PEP 440 comparator — never a rewrite.</p>
+        <h3>The orchestrator retires; B rebuilds; the next ecosystem</h3>
+        <p>The <span class="code">conda_forge_atlas</span> orchestrator retires only on recorded, signed parity. B rebuilds Atlas's capabilities from its foundry seed, with A as their oracle until each is verified in the foundry; A is never archived, and the retired satellites are not rebuilt. "Chart the dependencies" names no ecosystem: a new one arrives as a pipeline plus a module behind the dataset seam — the registry clients, the name-mapping bridge, the PEP 440 comparator — never a rewrite.</p>
       </div>
     </div>
 <div class="box" style="margin-top:14px;"><b>What the chain refuses to build.</b> A second engine, store or scheduler; a performance promise it cannot benchmark; a verdict on a maintenance metric; a node that reaches for the network; a gate weakened to raise autonomy; a recipe authored by Atlas; a wiki that writes back; a schema-version constant; a new external source without a story. <span class="muted">Every refusal above is a Spec constraint or non-goal, not a preference.</span></div>

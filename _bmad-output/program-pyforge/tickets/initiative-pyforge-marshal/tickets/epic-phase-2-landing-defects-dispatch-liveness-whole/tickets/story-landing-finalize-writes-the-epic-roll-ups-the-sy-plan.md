@@ -8,9 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
-  - scripts/promote_sprint_status.py
 deferred: []
 declared_low_risk: false
 ---
@@ -78,7 +76,7 @@ Type / Effort / Deps: fix / S / —.
 
 - 2026-10-04: build complete (hand-built on `land/pyforge-marshal-83-21`), ready for an independent review. No review has run yet.
 
-## Criteria from v6 epics.md (Story 83.21)
+## Criteria (Story 83.21)
 
 As the operator whose landings keep dropping epics to `backlog`,
 I want the landing finalize to write each epic row through the sync's roll-up,
@@ -86,7 +84,6 @@ So that a stale feed epic row never overwrites the true epic status.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** Stories 28.24, 79.1 •
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py`; its unit tests
-**Spec:** `planning-artifacts/specs/spec-83-21-landing-finalize-writes-the-epic-roll-ups-the-sync-writes.md`
 **Given** a feed whose epic rows lag the twin, and a landing that promotes a story
 **When** the landing finalize writes the tracked ledger
 **Then** every epic row equals `apply_epic_rollups` of the published statuses

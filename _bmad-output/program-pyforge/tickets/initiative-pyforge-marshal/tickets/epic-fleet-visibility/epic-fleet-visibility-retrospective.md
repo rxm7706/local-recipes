@@ -3,8 +3,6 @@ epic: epic-fleet-visibility
 date: '2026-08-07'
 ---
 
-<!-- from v6 retros/epic-5-retro-2026-08-07.md -->
-
 # Epic 5 Retrospective: Fleet visibility
 
 **Date:** 2026-08-07
@@ -13,7 +11,7 @@ date: '2026-08-07'
 
 ## Summary
 
-"What is running?" is now one command instead of five: `marshal status` gives one row per loop home, derived entirely from journals/run state, never a hand-maintained file (5.1); drills into one run's own story sequence, gate verdicts, and open intents (5.2); surfaces escalations first with the reason and artifact a decision needs (5.3); reconciles the tracked sprint ledger against git's own durable-merge evidence and names disagreement in either direction, tagged by confidence (5.4); folds in unpushed-work evidence from the repo's own existing detector so a home is never reported clean while carrying real local-only work (5.5); and routes the repo's detector registry through the same front door, with the first real (if deliberately scoped-down) step toward resolving shared context once per dispatch instead of per command (5.6). All 6 stories merged to `main` (PRs #283–#288); all 6 specs are durably promoted to tracked `planning-artifacts/specs/` — 5 via a real `marshal deploy promote` run (zero findings, clean verdict), one (5.1) by hand after `promote`'s own detection missed it — see "What was rough" below, a live and immediately-relevant confirmation of Story 5.4's own central finding.
+"What is running?" is now one command instead of five: `marshal status` gives one row per loop home, derived entirely from journals/run state, never a hand-maintained file (5.1); drills into one run's own story sequence, gate verdicts, and open intents (5.2); surfaces escalations first with the reason and artifact a decision needs (5.3); reconciles the tracked sprint ledger against git's own durable-merge evidence and names disagreement in either direction, tagged by confidence (5.4); folds in unpushed-work evidence from the repo's own existing detector so a home is never reported clean while carrying real local-only work (5.5); and routes the repo's detector registry through the same front door, with the first real (if deliberately scoped-down) step toward resolving shared context once per dispatch instead of per command (5.6). All 6 stories merged to `main` (PRs #283–#288); all 6 specs are durably promoted to tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` — 5 via a real `marshal deploy promote` run (zero findings, clean verdict), one (5.1) by hand after `promote`'s own detection missed it — see "What was rough" below, a live and immediately-relevant confirmation of Story 5.4's own central finding.
 
 ## What went well
 
@@ -32,7 +30,7 @@ date: '2026-08-07'
 1. Keep running Blind Hunter + Edge Case Hunter in parallel on every story — even at a lower clean-convergence rate this epic, every single story had at least one real, patch-worthy finding; the pattern has zero false-negative epics so far (12 of 16 stories across Epic 4+5 needed a real fix).
 2. When a review is prompted with a specific, already-observed anomaly (as 5.4's was, given the engineer's own live smoke-test result) — DIRECT the reviewer to investigate it explicitly rather than leaving it to be rediscovered incidentally. This produced the epic's single most valuable finding.
 3. Land future PRs with `--merge`, never `--squash`, without exception — this epic's own tooling (5.4) now makes a squash-merge slip immediately visible (`unconfirmed`, never silently missing) rather than a silent gap, but avoiding the slip in the first place is still cheaper than detecting and recovering from it.
-4. Story 5.6's own deliberate scope narrowing (context plumbing wired, three existing commands' internals NOT retrofitted) is a real, tracked follow-up, not a closed question — a future epic/story should decide whether `factory spin`/`status`/`land` are worth migrating onto `MarshalContext` for real, per the epic's own still-open Q-15/Q-16.
+4. Story 5.6's own deliberate scope narrowing (context plumbing wired, three existing commands' internals NOT retrofitted) is a real, tracked follow-up, not a closed question — a future epic/story should decide whether `factory loop`/`status`/`land` are worth migrating onto `MarshalContext` for real, per the epic's own still-open Q-15/Q-16.
 
 ## Readiness for Epic 6
 

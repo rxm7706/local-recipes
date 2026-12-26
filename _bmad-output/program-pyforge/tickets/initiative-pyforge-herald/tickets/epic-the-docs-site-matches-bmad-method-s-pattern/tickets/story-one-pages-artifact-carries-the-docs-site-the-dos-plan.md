@@ -12,10 +12,6 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md
-  - .github/workflows/dashboard.yml
-  - .github/workflows/docsite-check.yml
-  - docsite/build.py
-  - docsite/README.md
   - docs/dashboard/README.md
 deferred: []
 declared_low_risk: false
@@ -86,7 +82,7 @@ Architecture: AD-21 (one Pages artifact, one owner per path prefix, one deploy c
 Ledger key: `27-2-one-pages-artifact-carries-the-docs-site-the-dossier-and-the-dashboard`.
 Ledger status at mint: `backlog`.
 Deps: S-27.1 (the Starlight build it mounts beside). Story 27.4 and Story 27.5 depend on this story.
-Minted 2026-09-27 from `epics.md`, and amended the same day for the operator's rulings (D7 Pages URLs, D8 `pr-preflight` cost), so `marshal factory dispatch` can resolve this spec.
+Minted 2026-09-27 from `tickets.toml`, and amended the same day for the operator's rulings (D7 Pages URLs, D8 `pr-preflight` cost), so `marshal factory dispatch` can resolve this spec.
 
 ## Epic excerpt
 
@@ -171,7 +167,7 @@ Verification:
 
 Residual risk: first production deploy on `main` should be watched; `site-verify` remains advisory in CI.
 
-## Criteria from v6 epics.md (Story 27.2)
+## Criteria (Story 27.2)
 
 As an operator publishing the estate's pages,
 I want one Pages artifact with the Starlight site at the root, docsite's whole output under `/herald/` with every old root URL redirected there, and the dashboard tree under `/dashboard/`, deployed by the one workflow that already deploys Pages,
@@ -185,6 +181,6 @@ So that the docs, the dossier and Kedro-Viz share one site, no existing public U
 **And** `dashboard.yml` is the only workflow using `actions/deploy-pages` and it uploads `docs-site/build/site`; `pr-preflight`'s `site-check` leg is unchanged; steward's `tests/meta/test_invariants.py` and `src/platform/tests/test_console_parity_homes.py` pass unedited; `pixi run -e pyforge-guild pixi-version-check` is green; `test_pages_artifact.py` passes in `pyforge-herald-test`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-30` (FR-8.2). Restored on the evidence of `archive-v6/epics.md` line 1036, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-52 (FR-8.2; D2, D7, D8); AD-21; supersedes CAP-44's root and path clauses, keeps CAP-44/CAP-49's single-deployment rule
+The entry covers `HERALD-REQ-30` (FR-8.2).

@@ -82,7 +82,7 @@ Status: done
 - `src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py` — 3 new tests
 - 7 station `marshal-policy.toml` files — layer enabled
 - `spec-28-27-…md` — story contract
-- `sprint-status-ledger.yaml` — 28-27 → done
+- Story status — 28-27 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix and live per-station retrieval checks; no separate review-loop pass for this fix-plus-rollout.
 
@@ -97,19 +97,19 @@ Status: done
 - `pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py -q` — expected: all pass
 - `for p in pyforge-steward pyforge-warden pyforge-atlas pyforge-doctor pyforge-herald pyforge-mason pyforge-scribe; do pixi run -e pyforge-marshal marshal context retrieve --project "$p" --epic 1 --format json; done` — expected: every result `grounded: true` with a citation under that project's own tree
 
-## Criteria from v6 epics.md (Story 28.27)
+## Criteria (Story 28.27)
 
 As a marshal operator,
 I want the `planning-graph` context layer enabled for every station, not just marshal,
-So that every dispatch session's epic-routing gets grounded, token-cheap planning context instead of loading `epics.md`/`PRD.md` wholesale.
+So that every dispatch session's epic-routing gets grounded, token-cheap planning context instead of loading `tickets.toml`/`PRD.md` wholesale.
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-6/MARSHL-CAP-13 (verified live 2026-09-10)
-**Note:** Live-verified before filing, not assumed: `marshal context retrieve --project pyforge-marshal --epic 20 --format json` (the exact command `bmad-build-auto`'s own `step-01-clarify-and-route.md` runs during dispatch) returned `"verdict": "clean"`, `"mode": "graph"`, `"grounded": true`, `"tokens_saved": 109500` — a single real call. Unlike the other four layers, this one requires ZERO new engineering: the skill-file wiring (Story 28.9), the CLI command, and scribe's `recall` grammar are all already built and working end-to-end. The only reason it isn't fleet-wide already is that `[context].planning-graph` was only ever turned on in `pyforge-marshal`'s own `marshal-policy.toml` (Story 33.2, scoped to marshal as a canary).
+**Note:** Live-verified before filing, not assumed: `marshal context retrieve --project pyforge-marshal --epic 20 --format json` (the exact command `bmad-agent-dev`'s own `step-01-clarify-and-route.md` runs during dispatch) returned `"verdict": "clean"`, `"mode": "graph"`, `"grounded": true`, `"tokens_saved": 109500` — a single real call. Unlike the other four layers, this one requires ZERO new engineering: the skill-file wiring (Story 28.9), the CLI command, and scribe's `recall` grammar are all already built and working end-to-end. The only reason it isn't fleet-wide already is that `[context].planning-graph` was only ever turned on in `pyforge-marshal`'s own `marshal-policy.toml` (Story 33.2, scoped to marshal as a canary).
 **Given** the other 7 stations' `marshal-policy.toml` (`pyforge-atlas`, `-steward`, `-warden`, `-doctor`, `-herald`, `-mason`, `-scribe`) **When** each gets a `[context.planning-graph]` `enabled = true` override, mirroring marshal's own **Then** `marshal context retrieve --project <slug> --epic <N> --format json` returns `grounded: true` with a positive `tokens_saved` for at least one real epic per station
 **And** a station whose scribe graph has no coverage for a given epic degrades to `epic-context-fallback` cleanly (already-proven behavior, not a regression risk)
 **And** `wire`/`output`/`structure-graph`/`derived-context` stay exactly as they are for these stations — this story touches only the one proven-working layer
 **Status:** done — a second, deeper bug was found and fixed in the same pass: `scribe recall`'s lexical/semantic scoring had no project-scoping at all, so a query naming any project could be outscored by a DIFFERENT project's more lexically-dense document (verified live: a `pyforge-warden` query returned a `pyforge-marshal` citation before the fix). Closed by adding `scope=`/`--scope` end-to-end (`recall.py::answer`/`_answer_semantic`, `scribe recall --scope`, marshal's `render_scribe_recall_argv`/`ScribeCli.recall`/`run_context_retrieve`) — filters candidates to the requested project's own `_bmad-output/projects/<slug>/` citation tree before scoring. Re-verified after the fix: all 7 stations return `grounded: true` with a citation genuinely under their own project tree.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-186`. Restored: `MARSHL-CAP-186` from `archive-v6/epics.md` line 4834 (Story 28.27's `**FR/AD:**` line: `CAP-13`).
+The entry covers `MARSHL-CAP-186`.

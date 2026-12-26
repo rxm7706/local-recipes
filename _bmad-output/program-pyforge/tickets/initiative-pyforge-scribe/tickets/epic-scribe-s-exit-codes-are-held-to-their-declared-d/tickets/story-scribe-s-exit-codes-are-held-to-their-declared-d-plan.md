@@ -16,7 +16,6 @@ surface:
   - 'src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
 warnings: []
 deferred: []
@@ -72,7 +71,7 @@ Ledger key: `36-1-scribe-s-exit-codes-are-held-to-their-declared-domain`.
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent and not the implementer's reasoning. Fourteen findings; all accepted and applied in the same change. For this story: the scan also reads `SystemExit`, `sys.exit` and a bare imported `Exit`; the three further counts of surfaces in `compile.py` are reworded; the declaration's note no longer says only the catalog check exits 1 (Click exits 1 on an aborted run).
 
-## Criteria from v6 epics.md (Story 36.1)
+## Criteria (Story 36.1)
 
 As a maintainer of scribe's exit contract,
 I want a test that fails when a `typer.Exit` code in the package falls outside the `scribe` domain, and the two stale docstrings corrected,
@@ -81,7 +80,6 @@ So that scribe's numbers are declared beside the fleet's others, and a reader is
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-184 (the declaration; amended 2026-11-26); no capability text of spec-pyforge-scribe moves; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a test holds numbers the code already uses, and stale text is corrected)
 **Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_exit_codes_match_the_exit_declaration.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/__init__.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py`
-**Spec:** `planning-artifacts/specs/spec-36-1-scribe-s-exit-codes-are-held-to-their-declared-domain.md`
 **Given** scribe's exit codes are declared only in scribe, and two docstrings describe an earlier state of the code
 **When** the meta-test is added and the two docstrings are corrected
 **Then** the test fails when the set of codes scribe's `typer.Exit` calls carry differs from the `scribe` domain, or one carries a code that is not a literal

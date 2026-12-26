@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 71.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "71-1-every-preflight-run-journals-each-lane-s-wall-time-and-exit-code"
+ledger_key = "71-1-every-preflight-run-journals-each-lane-s-wall-time-and-exit-code"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-159", "CORE-CAP-8"]
 after = ["71.1"]
 hitl = false
 risk = "low"
-v6_key = "71-2-the-preflight-runs-the-lanes-ci-would-run-for-the-diff-read-from-the-workflow-files"
+ledger_key = "71-2-the-preflight-runs-the-lanes-ci-would-run-for-the-diff-read-from-the-workflow-files"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.2"]
 hitl = false
 risk = "low"
-v6_key = "71-3-selected-lanes-run-concurrently-and-share-no-mutable-state"
+ledger_key = "71-3-selected-lanes-run-concurrently-and-share-no-mutable-state"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.3"]
 hitl = false
 risk = "low"
-v6_key = "71-4-a-station-s-coverage-gate-reuses-its-own-suite-s-run"
+ledger_key = "71-4-a-station-s-coverage-gate-reuses-its-own-suite-s-run"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.1"]
 hitl = false
 risk = "low"
-v6_key = "71-5-the-two-lanes-every-branch-runs-fit-the-budget"
+ledger_key = "71-5-the-two-lanes-every-branch-runs-fit-the-budget"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.4", "71.5"]
 hitl = false
 risk = "low"
-v6_key = "71-6-the-large-suites-run-under-pytest-xdist-locally-and-in-ci-alike"
+ledger_key = "71-6-the-large-suites-run-under-pytest-xdist-locally-and-in-ci-alike"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.2", "71.3", "71.4", "71.5", "71.6"]
 hitl = false
 risk = "low"
-v6_key = "71-7-the-one-minute-budget-is-a-check-that-reads-the-journal"
+ledger_key = "71-7-the-one-minute-budget-is-a-check-that-reads-the-journal"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.7"]
 hitl = false
 risk = "low"
-v6_key = "71-8-a-preflight-lane-s-scratch-lives-outside-the-checkout"
+ledger_key = "71-8-a-preflight-lane-s-scratch-lives-outside-the-checkout"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.8"]
 hitl = false
 risk = "low"
-v6_key = "71-9-a-reduced-suite-lane-never-fails-on-a-segment-that-selects-no-tests"
+ledger_key = "71-9-a-reduced-suite-lane-never-fails-on-a-segment-that-selects-no-tests"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.9"]
 hitl = false
 risk = "low"
-v6_key = "71-10-a-stopped-lane-is-journaled-cancelled-and-the-lane-that-stopped-the-run-red"
+ledger_key = "71-10-a-stopped-lane-is-journaled-cancelled-and-the-lane-that-stopped-the-run-red"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.10"]
 hitl = false
 risk = "low"
-v6_key = "71-11-no-lane-process-outlives-a-stop-and-a-reduced-lane-cut-short-is-never-ok"
+ledger_key = "71-11-no-lane-process-outlives-a-stop-and-a-reduced-lane-cut-short-is-never-ok"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.11"]
 hitl = false
 risk = "low"
-v6_key = "71-12-every-cancelled-lane-names-what-stopped-the-run"
+ledger_key = "71-12-every-cancelled-lane-names-what-stopped-the-run"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["STEWRD-CAP-159"]
 after = ["71.12"]
 hitl = false
 risk = "low"
-v6_key = "71-13-a-second-sigint-never-deadlocks-the-preflight-s-interrupt-handler"
+ledger_key = "71-13-a-second-sigint-never-deadlocks-the-preflight-s-interrupt-handler"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "71-14-every-pr-runs-the-dependency-completeness-test"
+ledger_key = "71-14-every-pr-runs-the-dependency-completeness-test"
 
 [[entry]]
 id = 15

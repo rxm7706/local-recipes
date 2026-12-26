@@ -7,7 +7,7 @@
 # planning session needs. This hook installs pixi (if absent) and materializes
 # the Guild's session environment from the frozen lock: `pyforge-guild` (~860 MB;
 # steward Story 63.1, STEWRD-CAP-5) carries every detector, ledger
-# sync, surface stamp, marshal dispatch/spin and the token-economy kit
+# sync, surface stamp, marshal dispatch/loop and the token-economy kit
 # (headroom, node, gh, uv, tmux). Before 2026-09-16 this installed `pyforge-doctor`
 # alone (measured 2026-09-02: 8.5 s from an empty cache).
 #

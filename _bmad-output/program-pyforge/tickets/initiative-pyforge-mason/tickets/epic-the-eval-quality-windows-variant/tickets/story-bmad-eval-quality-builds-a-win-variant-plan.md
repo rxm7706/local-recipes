@@ -86,7 +86,6 @@ artifact itself has not been built/uploaded yet).
   `noarch` recipe to the native platform only; this is why "builds green
   locally via recipe-build" can only mean the linux-64 leg in this repo,
   never a real win-64 execution. This is the CFE retro's likely finding.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md`
   line 20 -- the `bmad-eval-quality` row's Hazards cell currently has no
   win-64 caveat at all (unlike the `bmad-module-skill-forge` row above it,
   which says "linux-64 only — the one gap, closed"); add an analogous note
@@ -100,7 +99,6 @@ artifact itself has not been built/uploaded yet).
   behavior-changing gotcha discovered beyond documenting the noarch
   short-circuit limitation, which is a refinement/addition, not a
   correction).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml`
   line 40 -- `14-1-bmad-eval-quality-builds-a-__win-variant: backlog` flips to
   `done` once verified complete.
 
@@ -115,7 +113,6 @@ artifact itself has not been built/uploaded yet).
 - `pixi run -e local-recipes recipe-build recipes/bmad-eval-quality` -- run
   and confirm green -- proves the bumped build.number doesn't regress the
   linux-64 leg (the only leg this environment can actually execute).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md`
   -- update the `bmad-eval-quality` row's Hazards cell to note the recipe is
   Windows-build-ready but the win-64 artifact is not yet built/uploaded --
   keeps the cross-project hazard tracking accurate (the story's own named
@@ -123,7 +120,6 @@ artifact itself has not been built/uploaded yet).
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` + `SKILL.md` -- land the
   Rule 2 retro entry (version bump + dated summary) -- CLAUDE.md's always-on
   closeout requirement for any BMAD effort touching conda-forge work.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml`
   -- flip `14-1-...` from `backlog` to `done` -- reflects real completion
   state once the above lands and verifies green.
 
@@ -178,10 +174,7 @@ Boundaries, tracking the Epic 14 spec's own explicit HARD boundaries.
 - `recipes/bmad-eval-quality/recipe.yaml` -- `build.number` 0 -> 1; `cfe-last-checked`/`cfe-local-build-datetime` refreshed.
 - `.claude/skills/conda-forge-expert/{CHANGELOG.md,SKILL.md,MANIFEST.yaml,config/skill-config.yaml}` -- Rule 2 retro, v8.86.4 -> v8.87.0 (MINOR, corrected from an initial mislabeled PATCH), new gotcha G114.
 - `.claude/skills/conda-forge-expert/config/failure-catalog.yaml` -- regenerated for G114 (114 rows).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md` -- `bmad-eval-quality` row's Hazards cell gained a Windows-readiness note.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml` + Tier-3 `implementation-artifacts/sprint-status.yaml` -- `14-1-...` set to `in-progress` (corrected from an initial, wrong `done`).
 - `pixi.toml` -- both `bmad-eval-quality` pin comments (linux-64/osx-arm64 target tables) reworded to reflect win-readiness without overclaiming shipped status.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` + `.memlog.md` -- `brief_mirrored_through` advanced across three retro commits; `pyforge-steward/spec-bmad-eval-quality/.memlog.md` + `spec-bmad-suite-channel-product/.memlog.md` -- dated notes for this story's edits.
 - `scripts/.spec-surface-baseline.json` -- scoped re-stamps for every touched spec bucket (9 buckets in the final reconciliation pass, including 6 unrelated specs that share `pixi.toml` governance and drifted from the comment reword -- matches precedent commit `59713a7cf2`).
 
 **Review findings breakdown** (11 findings across 4 independent layers — Blind Hunter, Edge Case Hunter, Verification Gap, Intent Alignment Auditor):
@@ -259,7 +252,7 @@ cannot build this repo at all (staged-recipes' `build_steps.sh` prunes every rec
 `main` — which here is *all* of them, including the build target — and does a credentialed
 `git fetch` that fails on a private repo). Fixed in the same PR by honoring `TEST_RECIPE`.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-suite-lifecycle CAP-7 • spec-bmad-suite-channel-product (relayed hole #2) • CFE Rule 1 + Rule 2
 **Surface:** `recipes/bmad-eval-quality/recipe.yaml` (+ `bld.bat` / `build.bat` per the `.cmd`-shim rule), `recipes/bmad-suite/suite-members.yaml` (unchanged row), `pixi.toml` (pin moves back to the shared table once solvable on win-64; `environment.yaml` regenerated), `install-matrix.md` hazard cell

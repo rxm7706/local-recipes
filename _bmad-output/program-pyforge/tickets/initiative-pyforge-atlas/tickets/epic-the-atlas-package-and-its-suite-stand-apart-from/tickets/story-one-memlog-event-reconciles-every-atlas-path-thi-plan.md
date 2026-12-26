@@ -11,21 +11,19 @@ difficulty: medium
 story: '48.4'
 spec: pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/SPEC.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/.memlog.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-48-4-one-memlog-event-reconciles-every-atlas-path-this-effort-moved.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-pyforge-atlas-2026-07-25/brief.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/retros/retro-pyforge-atlas-2026-11-*.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/implementation-readiness-report-2026-11-*.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-package-and-its-suite-stand-apart-from/tickets/story-one-memlog-event-reconciles-every-atlas-path-thi-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/brief-pyforge-atlas-2026-07-25/brief-pyforge-atlas-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml
   - docs/dreams/pyforge-atlas.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - scripts/.spec-surface-baseline.json
-  - .claude/memory/feedback/a-scoped-spec-surface-stamp-scripts-spec-surface-check-py-wr.md
+  - .agents/memory/feedback/a-scoped-spec-surface-stamp-scripts-spec-surface-check-py-wr.md
   - docs/dreams/pyforge-atlas.md
   - scripts/fleet_scan.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-public-contract-is-written-and-held-to/tickets/story-atlas-s-public-contract-is-written-beside-the-sp-plan.md
@@ -42,10 +40,10 @@ deferred: []
 **Problem:** Chain mechanics, no Spec or code defect of its own. Six stories (46.1, 47.1, 47.2, 48.1, 48.2, 48.3) of this unit change files in the Spec's `surface:`; `spec-surface` reads a move as reconciled only when the owning Spec's memlog names the path in full. Parallel appends to one memlog tail conflict on every merge and a union merge leaves two `updated:` keys, so one story writes one event after the others are on the branch. And ATLAS-CAP-73, minted `(ready 2026-11-10)` at the mint and built by Stories 47.1 and 47.2 in this PR, must read shipped when the chain closes: ruling 6 of the second addendum flips the markers of capabilities this PR builds at each station's closing Story, and this is atlas's.
 
 **Approach:**
-- **ATLAS-CAP-73 flips first (ruling 6).** Once Stories 47.1 and 47.2 are both `done`, append one memlog `change` entry (`uv run _bmad/scripts/memlog.py append --workspace _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas --type change --text "ATLAS-CAP-73 ... (ready 2026-11-10) becomes (shipped <date>) ..."`) that flips ATLAS-CAP-73's marker from `(ready 2026-11-10)` to `(shipped <date>)`, the date the later of Stories 47.1 and 47.2 reached `done`, read from its story spec's Auto Run Result (never guessed); the provenance notes after the date stay. Render it into `SPEC.md` through the anchored script render the operator approved for this PR (ruling 7 of the second addendum: a python3 script that asserts each anchor occurs exactly once before it replaces it), then run the bmad-spec self-validation twice and log each pass as a memlog event (`Self-validate pass 1/2 after script render …`, `… pass 2/2 …`). The diff of `SPEC.md` holds the ATLAS-CAP-73 heading line and the `updated:` stamp, nothing else.
+- **ATLAS-CAP-73 flips first (ruling 6).** Once Stories 47.1 and 47.2 are both `done`, append one memlog `change` entry (`uv run _bmad/scripts/memlog.py append --workspace _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas --type change --text "ATLAS-CAP-73 ... (ready 2026-11-10) becomes (shipped <date>) ..."`) that flips ATLAS-CAP-73's marker from `(ready 2026-11-10)` to `(shipped <date>)`, the date the later of Stories 47.1 and 47.2 reached `done`, read from its story spec's Auto Run Result (never guessed); the provenance notes after the date stay. The diff of the initiative ticket holds the ATLAS-CAP-73 heading line and the `updated:` stamp, nothing else.
 - **One reconcile event.** `python _bmad/scripts/memlog.py append --workspace _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas --type event --text "Surface reconcile 2026-11-10 (Stories 46.1, 47.1, 47.2, 48.1, 48.2, 48.3): <every path, full and repo-relative, space-separated>"`, the list taken from `git diff --name-only $(git merge-base origin/main HEAD) HEAD -- src/shared/packages/pyforge-atlas _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`. A line that groups files by directory or names basenames reconciles nothing.
 - **Co-governors.** `pyforge-steward/spec-pyforge-unifying-strategy` holds every atlas path (both manifests, AGENTS.md, src and every test, the 14 views files among them) and `pyforge-marshal/spec-pyforge-core` holds the atlas `src` paths (the 7 views modules, `query_plane_boot.py` and `dashboard/identity_gist.py` among them). Each needs the same paths named in its own memlog before its scoped stamp takes; those memlogs are steward's and marshal's, the baseline is doctor's (Story 58.4), and this story hands them the list. The atlas Spec's `surface-drift-exclude:` leaves the member manifests and six marked test modules to the unifying-strategy Spec alone, so the atlas event may name them without harm and the unifying-strategy event must.
-- **Chain close.** After the last memlog append (the reconcile event follows the flip and its two passes), re-stamp `updated:` on the atlas brief, PRD, spine and `epics.md`, each with one dated `Currency reconciliation` line, on its own day; write `retros/retro-pyforge-atlas-<date>.md` through `bmad-retrospective`, dated on or after the last commit that touched `src/shared/packages/pyforge-atlas/pyproject.toml`; write a fresh `implementation-readiness-report-<date>.md` through the bmad readiness check (the newest, 2026-08-10, passed its 90-day shelf life on 2026-11-08); add one closing line `- **<date> (cutover readiness, closed)** — …` at the end of `docs/dreams/pyforge-atlas.md` § Realization log, after the 2026-11-10 (cutover readiness) entry, naming ATLAS-CAP-73 shipped.
+- **Chain close.** After the last memlog append (the reconcile event follows the flip and its two passes), re-stamp `updated:` on the atlas brief, PRD, spine and `tickets.toml`, each with one dated `Currency reconciliation` line, on its own day; write `retros/retro-pyforge-atlas-<date>.md` through `bmad-retrospective`, dated on or after the last commit that touched `src/shared/packages/pyforge-atlas/pyproject.toml`; write a fresh `implementation-readiness-report-<date>.md` through the bmad readiness check (the newest, 2026-08-10, passed its 90-day shelf life on 2026-11-08); add one closing line `- **<date> (cutover readiness, closed)** — …` at the end of `docs/dreams/pyforge-atlas.md` § Realization log, after the 2026-11-10 (cutover readiness) entry, naming ATLAS-CAP-73 shipped.
 - A stamp is valid only until the next edit in the surface: nothing of this unit lands after it.
 
 Ledger key: `48-4-one-memlog-event-reconciles-every-atlas-path-this-effort-moved`.
@@ -123,7 +121,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 **Never:**
 - Never group paths by directory or basename; never write a second `updated:` key.
 - Never stamp a Spec this change did not touch.
-- Never hand-edit `SPEC.md`; never flip ATLAS-CAP-73 before Stories 47.1 and 47.2 are both `done`, and never touch another capability's marker (Stories 46.1 and 46.2 own those).
+- Never hand-edit the initiative ticket; never flip ATLAS-CAP-73 before Stories 47.1 and 47.2 are both `done`, and never touch another capability's marker (Stories 46.1 and 46.2 own those).
 
 </intent-contract>
 
@@ -156,7 +154,7 @@ Build 2026-11-12 (wave BUILD-10; the status moves at the ledger close, not here)
   the provenance notes after the date kept. Neither 47.1's nor 47.2's Auto Run Result carries a done date (each key
   moves at the ledger close), so the date is read from each build commit with `git log -1 --format=%cs`, the rule the
   scribe and mason closers of this PR used: 47.1 `d063699879` and 47.2 `7554595df4`, both 2026-11-11. The success
-  command exits 0 (21 passed) before the flip. Then the anchored script render of `SPEC.md` (two anchors, each
+  command exits 0 (21 passed) before the flip. Then the anchored script render of the initiative ticket (two anchors, each
   asserted once; a check-only run and a dry-run copy first, the file byte-identical to the dry run; a second run
   refuses): the diff is the `updated:` line (now `"2026-11-12"`, its prior comment kept after `Prior "2026-11-10":`)
   and ATLAS-CAP-73's heading, nothing else. Then both self-validate passes, logged as `event` entries (73 headings before
@@ -169,13 +167,6 @@ Build 2026-11-12 (wave BUILD-10; the status moves at the ledger close, not here)
   not the date. The co-governors' lists: `pyforge-steward/spec-pyforge-unifying-strategy` takes all 57 package paths,
   `pyforge-marshal/spec-pyforge-core` the 9 under `src/shared/packages/pyforge-atlas/src/` (`views/` × 7,
   `query_plane_boot.py`, `dashboard/identity_gist.py`); both are handed over in the event text for their closers.
-- **Chain close, after the last memlog append, on 2026-11-12.** The brief, PRD, spine and `epics.md` each move
-  `updated:` to `"2026-11-12"` (prior comment kept) and gain one `## Currency reconciliation — 2026-11-12 (Story 48.4)`
-  section of one paragraph. `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/retro-pyforge-atlas-2026-11-12.md` was written through `bmad-retrospective`
-  (headless; machine verdict `rejected` because the built keys are not `done` in the feed yet; ten findings, five
-  proposed actions). `implementation-readiness-report-2026-11-12.md` was written through `bmad-sprint-planning`'s
-  readiness gate (headless, readiness only: gate PASS). `docs/dreams/pyforge-atlas.md` § Realization log gains the
-  `(cutover readiness, closed)` line after the 2026-11-10 entry.
 - **Commands.** AC1 prints `58 []`, exit 0. AC2 exits 0, but its `pixi run` has no `--frozen`, and on this branch's
   moved path-dependency manifests it rewrote `pixi.lock` (herald, mason and scribe source hashes); the file was put
   back from `HEAD` at once (no git write) and the check re-run with `--frozen`, exit 0; `pixi.lock` is unchanged. AC3
@@ -215,7 +206,7 @@ them.
 
 - 2026-11-10: minted from the station Dream's entry of 2026-11-10 (cutover readiness) under the operator's rulings of 2026-11-10 ("Accept all", "Retire both", "Accept all, run mint"). Acceptance adjusted by the rulings: the retired-runtime check no longer carries the stopped-48.3 branch (ruling 6).
 
-- 2026-11-10 (review of the mint): re-scoped to apply ruling 6 of the second addendum (markers of capabilities this PR builds flip to shipped at the station's closing Story): the story now flips ATLAS-CAP-73 to `(shipped <date>)` by a memlog `change` entry and the anchored script render after Stories 47.1 and 47.2 are done, before the reconcile event and the re-stamp; `SPEC.md` joins `surface:`; AC9 checks the marker. doctor:S-58.4 moves from cross-station deps to `Followed by:` (58.4 lists this story among its own deps). The closing Dream line goes at the end of § Realization log.
+- 2026-11-10 (review of the mint): re-scoped to apply ruling 6 of the second addendum (markers of capabilities this PR builds flip to shipped at the station's closing Story): the story now flips ATLAS-CAP-73 to `(shipped <date>)` by a memlog `change` entry and the anchored script render after Stories 47.1 and 47.2 are done, before the reconcile event and the re-stamp; the initiative ticket joins `surface:`; AC9 checks the marker. doctor:S-58.4 moves from cross-station deps to `Followed by:` (58.4 lists this story among its own deps). The closing Dream line goes at the end of § Realization log.
 
 - 2026-11-10 (second review of the mint): the Problem counts six stories that change files in the Spec's `surface:` (46.1, 47.1, 47.2, 48.1, 48.2, 48.3), the six the reconcile event already names.
 
@@ -225,7 +216,7 @@ them.
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 48.4)
+## Criteria (Story 48.4)
 
 As the spec-surface detector, and the operator who reads atlas's chain at the end of the change,
 I want one memlog event that names, in full, every atlas path this effort moved, and the atlas chain re-stamped after it,
@@ -233,8 +224,7 @@ So that the surface reads reconciled, no two stories conflict on the memlog's ta
 
 **Type:** chore • **Effort:** M • **Deps:** S-41.2, S-46.1, S-47.1, S-47.2, S-48.1, S-48.2, S-48.3 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-73 (its marker only: ready → shipped, ruling 6 of the second addendum); otherwise chain mechanics (CHAIN-STANDARD § 3 step 7; spec-pyforge-atlas `surface:`); no FR
 **Flag:** none (`type: chore`)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` (ATLAS-CAP-73's marker, through the anchored script render); `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md` (ATLAS-CAP-73's `change` entry and its two self-validate events, then one `Surface reconcile` event); the brief, the PRD, the spine and `epics.md` (`updated:` and one dated `Currency reconciliation` line each); `retros/retro-pyforge-atlas-<date>.md` (new, through `bmad-retrospective`); `implementation-readiness-report-<date>.md` (new); `docs/dreams/pyforge-atlas.md` (one closing line at the end of § Realization log)
-**Spec:** `planning-artifacts/specs/spec-48-4-one-memlog-event-reconciles-every-atlas-path-this-effort-moved.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` (ATLAS-CAP-73's marker, through the anchored script render); `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md` (ATLAS-CAP-73's `change` entry and its two self-validate events, then one `Surface reconcile` event); the brief, the PRD, the spine and `tickets.toml` (`updated:` and one dated `Currency reconciliation` line each); `retros/retro-pyforge-atlas-<date>.md` (new, through `bmad-retrospective`); `implementation-readiness-report-<date>.md` (new); `docs/dreams/pyforge-atlas.md` (one closing line at the end of § Realization log)
 **Given** six stories of the unit (46.1, 47.1, 47.2, 48.1, 48.2, 48.3) change files in the Spec's `surface:`, and parallel appends to one memlog tail conflict on every merge
 **When** every other story of the unit is on the branch and the capability ledger is regenerated (steward Story 121.7)
 **Then** ATLAS-CAP-73 reads `(shipped <date>)`, the date the later of Stories 47.1 and 47.2 reached done, through a logged `change` entry and render; one event names every changed path under the package and the deferred-work ledger in full, the memlog keeps one `updated:` key, the Spec and the tree agree that `views/` is gone, the retro and a fresh readiness report exist, and the Dream records the close

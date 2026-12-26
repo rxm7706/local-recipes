@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-32"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-every-session-reads-one-derived-picture-of-the-bmad-estate-sits-behind-a-kill-switch"
+ledger_key = "29-1-every-session-reads-one-derived-picture-of-the-bmad-estate-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["29.1"]
 hitl = false
 risk = "low"
-v6_key = "29-2-the-retrofit-kill-switch-retires-on-its-cleanup-date"
+ledger_key = "29-2-the-retrofit-kill-switch-retires-on-its-cleanup-date"

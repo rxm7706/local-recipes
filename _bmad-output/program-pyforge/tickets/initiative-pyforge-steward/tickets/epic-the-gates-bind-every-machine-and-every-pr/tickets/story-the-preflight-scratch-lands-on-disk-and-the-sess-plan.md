@@ -21,10 +21,9 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/'
   - 'docs/how-to/bootstrap-a-machine-with-steward.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-gates-bind-every-machine-and-every-pr/tickets/story-the-preflight-scratch-lands-on-disk-and-the-sess-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -57,7 +56,7 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
 **Never:**
 - Never kill or clean another run's scratch.
 - Never let a hook failure exit 0 or 1.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -149,9 +148,9 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
   - AC4 `pyforge-steward-test` exit 0. AC5 `pyforge-steward-live-test` exit 1, with three causes that later work in this PR closes:
     - The two chain findings named in Story 155.1's log.
     - `test_skf_steward_skill.py`: the compiled steward skill cites lines of `machine.py` that moved. It is re-anchored once, after the last steward story, as doctor's was in Story 77.2.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 155.2)
+## Criteria (Story 155.2)
 
 As a developer on a second machine,
 I want `steward init` to name a tmpfs temp dir and an interpreter the session hook cannot run on, and the preflight and the hook to fail safe on their own,
@@ -160,13 +159,12 @@ So that one machine setting never turns into 60 skipped pushes or 20 silent deni
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-183, STEWRD-CAP-159 and STEWRD-CAP-165 (each amended 2026-11-29); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `docs/governance/machine-readiness.yaml`, `docs/governance/machine-readiness.schema.json`, `src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `.claude/hooks/pre-shell.py`, `tests/scripts/test_pre_shell_hook.py`, `src/shared/packages/pyforge-steward/tests/unit/test_machine.py`, `src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py`, `src/shared/packages/pyforge-steward/tests/unit/`, `docs/how-to/bootstrap-a-machine-with-steward.md`
-**Spec:** `planning-artifacts/specs/spec-155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter.md`
 **Given** `_mk_scratch_root` (`preflight.py:890`) falls back to the system temp dir, which was tmpfs on 2026-11-29, and `pre-shell.py` imports `tomllib` at `:65`, outside the `try` at `:2438`, so an interpreter older than 3.11 exits 1, which Claude Code treats as non-blocking
 **When** `docs/governance/machine-readiness.yaml` gains the rows `tmpdir-on-disk` and `hook-python` (a `command` probe, or a new probe kind for the tmpfs read), the scratch root defaults to `~/.cache/pyforge-preflight-tmp` when `TMPDIR` is unset or on tmpfs, and the hook exits 2 when an import fails
 **Then** `steward init` on a tmpfs `TMPDIR` reports `tmpdir-on-disk` not ok with an agent remedy, and a unit test shows the hook exiting 2 when `tomllib` cannot be imported
 **And** the scratch-root tests show tmpfs and unset `TMPDIR` choosing the on-disk default and an on-disk `TMPDIR` kept, and steward's suites and the hook's tests pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 11099, the archived Story 155.2's `**FR/AD:**` field: spec-pyforge-steward CAP-183, CAP-159 and CAP-165 (each amended 2026-11-29); no AD moves
+The entry covers `STEWRD-CAP-165`.

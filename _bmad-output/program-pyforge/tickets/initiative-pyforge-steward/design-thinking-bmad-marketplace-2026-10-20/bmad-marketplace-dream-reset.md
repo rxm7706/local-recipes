@@ -6,8 +6,6 @@ someone can *discover, install, and use* a listed skill or agent end to end.
 
 Sources cited below (all repo-relative):
 - Dream: `docs/dreams/self-hosted-bmad-marketplace.md` ("Dream")
-- Spec folder: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-self-hosted-bmad-marketplace/` (`SPEC.md`, `backends-and-sources.md`, `.memlog.md`)
-- Epic 60: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md` §Epic 60
 - Ledger: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
 - Code: `src/shared/packages/pyforge-steward/catalog/`, `src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py`, `recipes/pyforge-estate-catalog/`, `docs/foundry/frames/browse.yaml`
 
@@ -83,25 +81,25 @@ Other recorded decisions worth a yes/no in the session (from `.memlog.md` and Dr
 
 ## (e) Recommended session sequence (real skill names, from `.claude/skills/`)
 
-How to invoke in Claude Code from the repo root: call the skill by name (e.g. `/bmad-cis-design-thinking`) or use
+How to invoke in Claude Code from the repo root: call the skill by name (e.g. `/bmad-creative-agent-director`) or use
 its trigger phrase from its `SKILL.md`. CIS agents are personas whose menus call the workflows:
-`bmad-cis-agent-design-thinking-coach` (Maya, `DT` → `bmad-cis-design-thinking`),
-`bmad-cis-agent-brainstorming-coach` (Carson, `BS` → core `bmad-brainstorming`),
-`bmad-cis-agent-creative-problem-solver` (Dr. Quinn, `PS` → `bmad-cis-problem-solving`),
-`bmad-cis-agent-innovation-strategist` (Victor, `IS` → `bmad-cis-innovation-strategy`),
-`bmad-cis-agent-storyteller` (Sophia → `bmad-cis-storytelling`),
-`bmad-cis-agent-presentation-master` (Caravaggio, slides). Note: CIS 0.3.2 has no brainstorming workflow of its own;
+`bmad-creative-agent-director` (Maya, `DT` → `bmad-creative-agent-director`),
+`bmad-creative-agent-director` (Carson, `BS` → core `bmad-brainstorming`),
+`bmad-creative-agent-director` (Dr. Quinn, `PS` → `bmad-creative-agent-director`),
+`bmad-creative-agent-director` (Victor, `IS` → `bmad-creative-agent-director`),
+`bmad-creative-agent-director` (Sophia → `bmad-creative-agent-director`),
+`bmad-creative-agent-director` (Caravaggio, slides). Note: CIS 0.3.2 has no brainstorming workflow of its own;
 Carson uses core `bmad-brainstorming`.
 
 | Step | Skill | Feed it | Expected output |
 |---|---|---|---|
-| 1. Empathize & define | `bmad-cis-design-thinking` ("lets run design thinking") | §(a), §(b), §(d) Q1–Q3 | **Named first user + job-to-be-done**, POV statement, 3–5 "How might we…" |
+| 1. Empathize & define | `bmad-creative-agent-director` ("lets run design thinking") | §(a), §(b), §(d) Q1–Q3 | **Named first user + job-to-be-done**, POV statement, 3–5 "How might we…" |
 | 2. Diverge | `bmad-brainstorming` (or Carson `BS`) | Step-1 HMWs + §(c) "Alternatives" column | Long list of product shapes, shelf contents, channels, incl. A+B merge |
-| 3. Diagnose v1 | `bmad-cis-problem-solving` ("guide me through structured problem solving") | §(b) evidence table, DW-FU-60-1-4 | Root causes of "empty shelf / 0 installs"; which Q1–Q7 answers caused them |
-| 4. Position | `bmad-cis-innovation-strategy` ("lets create an innovation strategy") | Steps 1–3 + upstream landscape in Dream §What is real | Where we add value vs upstream `bmad-plugins-marketplace` / Claude plugin marketplaces; **kill criteria** |
+| 3. Diagnose v1 | `bmad-creative-agent-director` ("guide me through structured problem solving") | §(b) evidence table, DW-FU-60-1-4 | Root causes of "empty shelf / 0 installs"; which Q1–Q7 answers caused them |
+| 4. Position | `bmad-creative-agent-director` ("lets create an innovation strategy") | Steps 1–3 + upstream landscape in Dream §What is real | Where we add value vs upstream `bmad-plugins-marketplace` / Claude plugin marketplaces; **kill criteria** |
 | 5. Re-decide | `bmad-party-mode` (CIS agents + `bmad-agent-pm` + `bmad-agent-architect`), then `bmad-advanced-elicitation` (pre-mortem / red team) | §(c) decision table | **Re-decided decision table**: each Q1–Q7 + other decisions → keep / change / drop, with new rationale |
-| 6. Converge | `bmad-prfaq` ("work backwards") — or `bmad-cis-storytelling` for the narrative | Steps 1–5 | **Product statement** + press release + FAQ that the first user would believe |
-| 7. Lock scope | `bmad-product-brief` | PRFAQ + decision table | Brief with: first user, JTBD, **v-next scope**, **acceptance criteria**, non-goals, kill criteria |
+| 6. Converge | `bmad-agent-pm` ("work backwards") — or `bmad-creative-agent-director` for the narrative | Steps 1–5 | **Product statement** + press release + FAQ that the first user would believe |
+| 7. Lock scope | `bmad-agent-analyst` | PRFAQ + decision table | Brief with: first user, JTBD, **v-next scope**, **acceptance criteria**, non-goals, kill criteria |
 
 **Build-ready exit criteria for the session** (all seven must exist before handoff):
 re-decided decision table · named first user + JTBD · one-line product statement · v-next scope ·
@@ -115,9 +113,9 @@ Starter acceptance criteria to test/replace in step 7 (candidate, not decided):
 
 Kill criteria to start from: no named user outside the estate after step 1; or upstream already serves the JTBD with a PR-to-their-registry.
 
-**Handoff into planning** (real skills present): `bmad-product-brief` → `bmad-prd` → `bmad-ux` (only if a browse page is in scope) →
-`bmad-architecture` → `bmad-create-epics-and-stories` → `bmad-sprint-planning` → `bmad-build`.
-Estate convention is Dream → `bmad-spec` → steward epic; pick one route at step 7 and record it as a re-decided decision,
+**Handoff into planning** (real skills present): `bmad-agent-analyst` → `bmad-agent-pm` → `bmad-agent-ux-designer` (only if a browse page is in scope) →
+`bmad-agent-architect` → `bmad-agent-po` → `bmad-agent-po` → `bmad-agent-dev`.
+Estate convention is Dream → `bmad-agent-po` → steward epic; pick one route at step 7 and record it as a re-decided decision,
 then update/supersede `docs/dreams/self-hosted-bmad-marketplace.md` and the Epic 60 retro (`bmad-retrospective`, currently `optional`).
 
 ## (f) Reuse vs throw away (v1 inventory)

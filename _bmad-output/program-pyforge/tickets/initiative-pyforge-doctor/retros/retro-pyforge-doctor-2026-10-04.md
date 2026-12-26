@@ -23,7 +23,7 @@ evidence:
 ## Epic summary
 
 **Epic.** Epic 41, *Phases 4 and 5 of the deferral burn-down: doctor's medium and low deferrals*
-(`epics.md` § Epic 41). The operator ruled on 2026-10-03 that every open medium deferral is fixed, each fix
+(`tickets.toml` § Epic 41). The operator ruled on 2026-10-03 that every open medium deferral is fixed, each fix
 also closes the lows in the modules it touches, and no row closes without a landed fix, a `resolution:` and a
 cited `verified:` line. Four package-area stories (41.1-41.4) placed 106 rows. Story 41.5 joined on 2026-10-04
 at the operator's request (a new story reopens its done epic).
@@ -33,7 +33,7 @@ the 41.4 merge. The range also carries other stations' parallel work (369 commit
 is the five first-parent merges above: 22 files under `src/pyforge/doctor/` (+2480/−677) and 30 test files
 (+2895/−157).
 
-**Stories.** All five are `done` in the tracked ledger (`sprint-status-ledger.yaml` rows `41-1-…` to `41-5-…`);
+**Stories.** All five are `done` in the tracked ledger (rows `41-1-…` to `41-5-…`);
 `detect-epic` reported no pending story at retro time.
 
 | Story | Landed | Path to `main` | Review on record |
@@ -48,7 +48,7 @@ Every dispatch ran on Cursor, model `composer-2.5-fast` (each run's `dispatch-la
 2026-10-03 operator ruling in `marshal-policy.toml`.
 
 **Deferred-work rows.** Of the 106 rows the four stories named, 104 are closed. The two left open,
-`DW-FU-23-6-2` and `DW-FU-30-3`, both need a `bmad-spec` render of `initiative-pyforge-doctor.md`; Story 41.2's own
+`DW-FU-23-6-2` and `DW-FU-30-3`, both need a `bmad-agent-po` render of `initiative-pyforge-doctor.md`; Story 41.2's own
 Always clause leaves them for the operator's render. Story 41.1 minted two new rows, `DW-doctor-41-1-1` (medium)
 and `DW-doctor-41-1-2` (low), both open with their reasons recorded.
 
@@ -68,7 +68,7 @@ reason alone.
      `_DECOMP_SECTION_OPEN_RE` (`sources/board.py:242`) opens: `## Epic N`, `## Capabilities` /
      `## Scope (capabilities)`, `### Story N`. Introduced in `26a298ed12` (`wip: 41.3`), landed with
      `bc562fc6b8`. Before it, each file's prose ran from its first `## ` heading.
-   - **What it dropped.** Each station's `epics.md` carries a `## Fold provenance (2026-09-17)` section that
+   - **What it dropped.** Each station's `tickets.toml` carries a `## Fold provenance (2026-09-17)` section that
      cites `spec-pyforge-<station> DOCTOR-CAP-1..N` and calls itself "the INV-A citation window". The one-chain pilot
      made that the sanctioned remedy (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md`, 2026-09-16
      pilot lesson 11: add a `## Fold provenance` window; `DEFERRED_SPECS` is the wrong hatch).
@@ -127,10 +127,10 @@ reason alone.
    - **Prevention.** Close an epic whose stories touch the package `pyproject.toml` with its retro inside the
      2-day grace window.
 
-8. **`sprint-ledger-sync --repair-feed` drops the feed's `action_items`.** Found while recording this retro.
+8. **The ledger sync's `--repair-feed` drops the feed's `action_items`.** Found while recording this retro.
    - **What happened.** The feed still read `epic-41: in-progress` after the 41.4 landing had rolled the twin to
      `done`, so minting 41.6 refused as an un-finish. `--repair-feed` reconciled that stale row, but
-     `repair_feed` (`scripts/promote_sprint_status.py:282-284`) rewrites everything after
+     `repair_feed` (the ledger promote script, lines 282-284) rewrites everything after
      `development_status:`. It deleted the `action_items` block the retro skill had just appended. The block was
      re-added with the skill's own script.
    - **Disposition.** Defer to marshal, which owns the script (`spec-pyforge-marshal`).
@@ -164,8 +164,7 @@ station suite. Each story's own Auto Run Result records its runs.
 
 ## Previous-retro follow-through
 
-The feed (`implementation-artifacts/sprint-status.yaml`) carries no `action_items` key. There is nothing to
-follow through by selector. The 2026-09-20 retro's two carry-forwards were prose:
+There is nothing to follow through by selector. The 2026-09-20 retro's two carry-forwards were prose:
 
 - **Run `lint-types` before pushing.** Landed: every Epic 41 story spec records `lint-types` exit 0.
 - **Drop an unused `# type: ignore` when seen.** Not checked: no evidence gathered.
@@ -181,9 +180,9 @@ Proposed unless marked minted. The human decides what executes.
 | 3 | A landing refuses a story spec whose Review Triage Log records no review | marshal | process (proposed) |
 | 4 | A story that changes a detector predicate adds a live-tree test of that detector's finding | doctor | process; 41.6 applies it |
 | 5 | The `detectors.py` summary row names the finding count, not only the last line | doctor | remediation (proposed) |
-| 6 | Render `initiative-pyforge-doctor.md` with `bmad-spec` to close `DW-FU-23-6-2` and `DW-FU-30-3` | operator | spec reconciliation |
+| 6 | Render `initiative-pyforge-doctor.md` with `bmad-agent-po` to close `DW-FU-23-6-2` and `DW-FU-30-3` | operator | spec reconciliation |
 | 7 | Rule on `DW-doctor-40-1-2` (high, unverified); schedule `DW-doctor-41-1-1` (medium) | operator | decision |
-| 8 | `sprint-ledger-sync --repair-feed` keeps the feed's `action_items` block | marshal | remediation (proposed) |
+| 8 | The ledger sync's `--repair-feed` keeps the feed's `action_items` block | marshal | remediation (proposed) |
 
 ## Acceptance verdict
 
@@ -213,7 +212,7 @@ Proposed unless marked minted. The human decides what executes.
 - **Verdict.** Rendered on the evidence with no human decision.
 - **Action items.** Each is a proposal. Only item 1 is minted, as the task that produced this retro asked.
 - **Sprint status.** The skill's `sprint_status.py update` set `epic-41-retrospective: done` and appended the eight
-  action items to the Tier-3 feed. `sprint-ledger-sync` carried the retro key to the tracked twin; the twin does not
+  action items to the Tier-3 feed. The ledger sync carried the retro key to the tracked twin; the twin does not
   carry `action_items`.
 - **Format.** No team discussion (Phase 3) ran. `bmad-review` was not re-run over the epic diff; the diff-scope
   lenses lean on each story's own recorded review, and on finding 4 where none exists.

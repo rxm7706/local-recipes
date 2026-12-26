@@ -1,7 +1,7 @@
-"""The row-level classifiers in ``semantic.metrics`` agree with the legacy code they port.
+"""The row-level classifiers in ``semantic.metrics`` agree with the conda-forge-expert code they port.
 
 Each expression runs on DuckDB over a Parquet round-trip (the ``parquet_table`` fixture), and
-the expected value comes from an independent Python port of the legacy function, never from
+the expected value comes from an independent Python port of the conda-forge-expert function, never from
 the Ibis layer. Until Story 34.3 these were exercised only by the dashboard integration tests.
 """
 
@@ -107,7 +107,7 @@ def test_python_min_bump_status_matches_legacy_policy_check(parquet_table) -> No
 
 
 def test_python_min_bump_status_calls_a_malformed_version_unknown(parquet_table) -> None:
-    """A deliberate departure: legacy keys ``"garbage"`` as ``(99, 99)`` (aggressive) and reads
+    """A deliberate departure: ``pyver_breakdown.py`` keys ``"garbage"`` as ``(99, 99)`` (aggressive) and reads
     ``"3.9.1"`` as ``(3, 9)`` (aligned); the metric folds both to NULL and says ``unknown``."""
     frame = pd.DataFrame({"i": [0, 1], "declared_python_min": ["garbage", "3.9"], "empirical_floor": ["3.10", "3.9.1"]})
 

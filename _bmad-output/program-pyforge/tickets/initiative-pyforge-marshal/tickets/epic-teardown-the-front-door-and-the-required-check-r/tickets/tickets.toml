@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 121.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-210", "MARSHL-CAP-287", "MARSHL-CAP-304"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "121-1-teardown-compares-tips-a-bad-environment-is-a-usage-error-and-a-required-check-is-read-on-every-page"
+ledger_key = "121-1-teardown-compares-tips-a-bad-environment-is-a-usage-error-and-a-required-check-is-read-on-every-page"

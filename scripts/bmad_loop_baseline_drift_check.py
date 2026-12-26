@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Detector: a story permanently deferred by bmad-loop's stuck-orchestrator
-baseline-drift bug (archive/docs/dreams/bmad-loop-baseline-drift.md,
-spec-bmad-loop-baseline-drift, CAP-1/CAP-2) and not yet recovered.
+baseline-drift bug and not yet recovered.
 
 PLACEMENT (Story 20.1 — closes parent SPEC open question)
 ---------------------------------------------------------
@@ -37,9 +36,9 @@ HOW IT DECIDES
 For every run directory under every `~/.bmad-loops/<slug>/.bmad-loop/runs/`,
 scan `journal.jsonl` for a `story-deferred` entry whose `reason` matches the
 baseline-drift signature. A match is UNRECOVERED unless the story already
-reads `done` in that station's initiative of the TRACKED v7 ticket tree
+reads `done` in that station's initiative of the TRACKED ticket tree
 (``pyforge.core.ticket_tree``; steward Story 165.11), where the entry keeps the
-story's v6 ledger key, the key a run journal names, as its ``v6_key``. So a
+story's ledger key, the key a run journal names, as its ``ledger_key``. So a
 hand-landed recovery (a `land/<slug>-<story>` PR, same shape as PRs
 #482-484/#510) silences the finding the moment its plan reads `done`, without
 this detector having to understand recovery-PR shape or commit-message
@@ -109,7 +108,7 @@ class ObservationState:
 
 
 def tracked_status(slug: str) -> dict[str, str]:
-    """Each story of ``slug``'s initiative, by its v6 ledger key, mapped to its status in the tracked ticket tree.
+    """Each story of ``slug``'s initiative, by its ledger key, mapped to its status in the tracked ticket tree.
 
     A name that is no station, or an initiative that is missing or does not parse, answers nothing (every defer of
     that slug then reads unrecovered)."""
@@ -117,7 +116,7 @@ def tracked_status(slug: str) -> dict[str, str]:
         rows = _ticket_tree.read_statuses(REPO, slug)
     except (_planning_store.PlanningStoreError, _ticket_tree.TicketTreeError):
         return {}
-    return {row.v6_key: row.status for row in rows if row.v6_key}
+    return {row.ledger_key: row.status for row in rows if row.ledger_key}
 
 
 def preserve_refs(run_id: str) -> list[str]:

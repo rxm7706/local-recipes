@@ -21,7 +21,7 @@ what already exists; no new implementation. The Spec's `surface:` is deliberatel
 the detector moved into `pyforge-doctor` (`sources/deps.py`) on 2026-08-09 under Story 6.9
 and is governed by `spec-pyforge-doctor`'s own glob. **Note for future readers:** that
 frontmatter note points at "this spec's memlog for the hand-off" and **no memlog exists** —
-the spec directory holds only `SPEC.md`.
+the spec directory holds only the initiative ticket.
 
 ## Outcome
 
@@ -33,4 +33,3 @@ Retroactive.
 
 ## Notes
 
-- Converted from v6 `## Epic 38` (ledger key `epic-38`: done).

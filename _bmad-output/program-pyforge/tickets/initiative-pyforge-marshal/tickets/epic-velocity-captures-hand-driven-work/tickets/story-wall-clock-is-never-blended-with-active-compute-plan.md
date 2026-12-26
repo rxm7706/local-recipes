@@ -66,7 +66,7 @@ deferred:
 
 ## Code Map
 
-- Parent: `spec-dashboard-velocity-captures-hand-driven-work/SPEC.md` (MARSHL-CAP-85); 23.1 deferred medium finding on blended `total`/`epicMin`.
+- Parent: `spec-dashboard-velocity-captures-hand-driven-work` (MARSHL-CAP-85); 23.1 deferred medium finding on blended `total`/`epicMin`.
 - `pyforge.doctor.sources.fleet_scan` `scan_timing` — emit `perStoryClass`, split `epicMin` / `epicMinWallClock`, dual `totalLabel`, keep wall-clock off `velocity.bars`.
 - `docs/dashboard/index.html` — `.stime`/`.etime` class styles, `timingClassLegend`, chip titles, velocity `data-metric="active-compute"`.
 - Tests: `.claude/skills/conda-forge-expert/tests/meta/test_dashboard_scan_timing_wall_clock.py` (23.1 matrix + MARSHL-CAP-85 rows).
@@ -132,7 +132,7 @@ Verification:
 - retired-console-check — doctor dual totalLabel; no combined marks; curated warden/atlas timing unchanged
 Finalize: ledger key 23-2-wall-clock-is-never-blended-with-active-compute → done (this chore).
 
-## Criteria from v6 epics.md (Story 23.2)
+## Criteria (Story 23.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-23.1 • **FR/AD:** FR-194 (spec-dashboard-velocity-captures-hand-driven-work, MARSHL-CAP-85)
 **Surface:** `pyforge.doctor.sources.fleet_scan`, `docs/dashboard/index.html`
@@ -141,6 +141,6 @@ from the rendered chart/caption alone — no wall-clock number appears as if it 
 agent-compute (the atlas precedent `scan_timing`'s own comments already mandate), and
 warden's/atlas's curated numbers are byte-identical before and after.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-85` and `MARSHL-REQ-194` (FR-194). Restored: `MARSHL-CAP-85` from `archive-v6/epics.md` line 3938 (Story 23.2's `**FR/AD:**` line: `spec-dashboard-velocity-captures-hand-driven-work, CAP-2`); `MARSHL-REQ-194` from `archive-v6/epics.md` line 3938 (Story 23.2's `**FR/AD:**` line: `FR-194`).
+The entry covers `MARSHL-CAP-85` and `MARSHL-REQ-194` (FR-194).

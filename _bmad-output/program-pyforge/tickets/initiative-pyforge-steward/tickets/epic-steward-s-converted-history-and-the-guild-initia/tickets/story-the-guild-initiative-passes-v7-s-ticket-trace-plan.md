@@ -9,7 +9,6 @@ spec: spec-pyforge-steward
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-converted-history-and-the-guild-initia/epic-steward-s-converted-history-and-the-guild-initia.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - docs/dreams/pyforge-steward.md
@@ -38,9 +37,6 @@ decision entry went on the memlog (one `Surface reconcile` event did).
 **Always:** the 30 ids declared the same before and after; a cover only where an archived Story line proves it and an entry
 names the Story that built the work; every `Parked:` and `Dropped:` id named one by one, citing the ruling.
 
-**Never:** a minted, split or renumbered requirement id; a change to a guild requirement line; a station ticket's status or
-cover; another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; any other file
-of steward's initiative (Epic 166's `undeclared_after` on Story 165.9 stays the steward lane's); a `done` written by hand.
 
 ## Acceptance Criteria
 
@@ -131,9 +127,9 @@ no plan missing an id or a context path). `tickets.py status` on the guild: 32 t
   module). `cover_problems` fails an entry that covers a guild id when its text names no `<station> Story N.M`, it has no
   plan, its plan names another Story, its plan cites no plan of that station, a cited plan is missing or not `done`, or a
   cited plan is the plan of another Story than the one named (the cited plan's own entry in its folder's `tickets.toml`
-  must carry a `v6_key` that starts `<N>-<M>-`; the review's finding L3 found an entry naming doctor Story 24.1 whose plan
+  must carry a `ledger_key` that starts `<N>-<M>-`; the review's finding L3 found an entry naming doctor Story 24.1 whose plan
   cited doctor Story 24.2's plan passed). The module holds 10 tests: the live check, a clean planted tree, six planted
-  cases and, from L3, two planted cases (the cited plan's entry is another Story's; it has no `v6_key`).
+  cases and, from L3, two planted cases (the cited plan's entry is another Story's; it has no `ledger_key`).
   **Shown red first:**
   - The first build stubbed both helpers (`cover_problems` finding nothing, `covered_guild_ids` returning an empty set):
     8 failed, the live check, the clean case and the six planted cases. The review stubbed `cover_problems` alone: 6
@@ -143,14 +139,9 @@ no plan missing an id or a context path). `tickets.py status` on the guild: 32 t
   `test_oracle_map.py`, which fails a steward test module that no row names) names the test on the `STEWRD-CAP-194` row,
   the capability this Story's "Test" requirement is labelled with, and on the `STEWRD-CAP-200` row, whose "no test exists
   yet" was no longer true (it now reads `live-tree`, names the test and says the rewrite Stories are in review).
-- Entry 10 of the feature-flag epic (marshal Story 74.3, `FTFLAG-CAP-6`) names the Architect leg too:
-  `_bmad/custom/bmad-agent-po.toml` (line 13) carries the Architect mandate that the retired `bmad-spec.toml` carried;
-  `bmad-build.toml` and `bmad-tea.toml` carry the Builder and TEA mandates.
 - Entries 6 and 7 of the one-chain epic (marshal Stories 105.1 and 106.2, `CHNSTN-CAP-8`) prove the marshal PRD re-derive
   and the FR arrows the fold restored. They do not prove the "sharding live" leg of `CHNSTN-CAP-8`'s line, which is the
   `CHNSTN-CAP-4` mechanism ruled Dropped by (dy); that leg rests on the dropped capability, not on these entries.
-- Entries 3 and 4 of Epic 166 (`tickets.toml`) carry the `verify` clause that archive-v6's `**Then**` line of each Story
-  holds, word for word; the conversion had cut each short.
 - One `(event by claude) Surface reconcile 2026-12-19` entry on the guild's memlog records the epics and the two Notes
   lines; it is bookkeeping and no requirement line moved.
 
@@ -177,13 +168,12 @@ mechanism-building Stories, not every Story whose line names an id).
 
 | id | Intent (the line now) | Proposal | Evidence |
 | --- | --- | --- | --- |
-| `GLDCHR-CAP-1` | The Charter shall keep every constitutional change auditable through a dated Realization-log entry that names what it superseded and why. | Parked | a document-integrity property of the Charter; doctor Story 21.1 recorded that no story can pick it up and ruled "do not mint a Charter epic" (archived Charter Spec, the realization-gap paragraph; `archive-v6/specs/spec-pyforge-charter/SPEC.md:196-209`) |
 | `GLDCHR-CAP-2` | The Charter shall assert enforcement only where a named detector exists and fails when the claim is violated. | Parked | the same ruling: the Charter Spec records "eight capabilities, zero epics and zero ledger keys anywhere in the fleet, by that ruling"; no mechanism enforces "never asserts enforcement that does not exist" beyond review |
-| `GLDCHR-CAP-3` | Every reader of a value the Charter fixes (stations, `guild` Dreams, Dream statuses, types) shall take it from `docs/governance/guild-roster.json`. | cover (new guild epic for the Charter) | doctor Story 21.4 (done) shipped the mechanism: `CONSTITUTIVE` derived from the roster; the Charter Spec names it (`SPEC.md:73`, `:202`); doctor Story 21.4 (`epic-realization-gate-hygiene`, entry 4): `CONSTITUTIVE` is derived from the roster, not hardcoded beside it |
+| `GLDCHR-CAP-3` | Every reader of a value the Charter fixes (stations, `guild` Dreams, Dream statuses, types) shall take it from `docs/governance/guild-roster.json`. | cover (new guild epic for the Charter) | doctor Story 21.4 (done) shipped the mechanism: `CONSTITUTIVE` derived from the roster; the Charter Spec names it (`the initiative ticket:73`, `:202`); doctor Story 21.4 (`epic-realization-gate-hygiene`, entry 4): `CONSTITUTIVE` is derived from the roster, not hardcoded beside it |
 | `GLDCHR-CAP-4` | The Charter's Lexicon shall give every noun one job and every job one noun. | Parked | a document-integrity property (doctor Story 21.1 list: CAP-1/4/5/6/8); no story can pick it up |
 | `GLDCHR-CAP-5` | The Charter shall let a reader name the Smiths and what each one owns without reading code. | Parked | a document-integrity property (doctor Story 21.1 list: CAP-1/4/5/6/8); no story can pick it up |
 | `GLDCHR-CAP-6` | `docs/dreams/README.md` shall state the Dream frontmatter contract (`type`, `owner`, `status`) and the Dream lifecycle. | Parked | a document-integrity property (doctor Story 21.1 list: CAP-1/4/5/6/8); no story can pick it up |
-| `GLDCHR-CAP-7` | Each enforcement claim the Charter makes shall have a working detector or refusal that acts on a violation of the claim. | Parked | `dream-unowned` is live through the roster, but the Guildhall half is UNBACKED and waits on the Section 7 referent, an open question (Charter Spec `SPEC.md:200-203`; doctor Story 21.1: "CAP-7/AUT-3 wait on the Guildhall referent") |
+| `GLDCHR-CAP-7` | Each enforcement claim the Charter makes shall have a working detector or refusal that acts on a violation of the claim. | Parked | `dream-unowned` is live through the roster, but the Guildhall half is UNBACKED and waits on the Section 7 referent, an open question (Charter Spec `the initiative ticket:200-203`; doctor Story 21.1: "CAP-7/AUT-3 wait on the Guildhall referent") |
 | `GLDCHR-CAP-8` | The Charter shall record the operating model as installable elsewhere and leave the installer itself to the Marshal. | Parked | a document-integrity property (doctor Story 21.1 list: CAP-1/4/5/6/8); no story can pick it up |
 | `GATCOV-CAP-1` | `coverage_gate.py` shall live outside every `pyforge.<station>` package, so no station governs the gate that judges it. | cover (new guild epic for coverage-gate independence) | doctor Story 24.1 (`epic-the-coverage-gate-ships-outside-every-station-it`, entry 1): The evaluator and the thresholds move out of marshal's package, together; doctor Story 24.3 (`epic-the-coverage-gate-ships-outside-every-station-it`, entry 3): The surfaces are reconciled so no file is governed twice or not at all; steward Story 71.4 (`epic-the-preflight-answers-in-under-a-minute`, entry 4): A station's coverage gate reuses its own suite's run |
 | `GATCOV-CAP-2` | A station shall not lower the thresholds `coverage_thresholds.toml` sets for it without the judging station's verdict. | cover (new guild epic for coverage-gate independence) | doctor Story 24.1 (`epic-the-coverage-gate-ships-outside-every-station-it`, entry 1): The evaluator and the thresholds move out of marshal's package, together |
@@ -194,12 +184,11 @@ mechanism-building Stories, not every Story whose line names an id).
 | `FTFLAG-CAP-3` | Marshal shall consult the FTFLAG-CAP-2 gate in dispatch preflight and refuse a story the gate would red before any session starts. | cover (new guild epic for the feature-flag rule) | marshal Story 74.2 (`epic-every-capability-ships-behind-a-flag-the-fixture`, entry 2): Dispatch refuses a story the flag gate would red, before any session starts |
 | `FTFLAG-CAP-4` | `pyforge-testing-kit` shall ship a flag fixture and an ON/OFF parametrize helper for unit, integration and Playwright tests. | cover (new guild epic for the feature-flag rule) | doctor Story 34.5 (`epic-every-capability-ships-behind-a-flag-the-rule-th`, entry 5): The flag gate reds a landed flagged story whose test does not run both states; marshal Story 74.1 (`epic-every-capability-ships-behind-a-flag-the-fixture`, entry 1): The testing kit runs a story in both flag states through one fixture |
 | `FTFLAG-CAP-5` | The one flag tree shall hold per-environment overlays and, in flagd `metadata`, each flag's owner, story key and lifecycle dates. | cover (new guild epic for the feature-flag rule) | steward Story 76.1 (`epic-the-one-flag-tree-can-say-what-the-flag-rule-nee`, entry 1): The one flag tree carries per-environment values, so off in production is a value; steward Story 76.2 (`epic-the-one-flag-tree-can-say-what-the-flag-rule-nee`, entry 2): Every flag in the tree carries its owner, story and cleanup clock in flagd metadata; steward Story 76.3 (`epic-the-one-flag-tree-can-say-what-the-flag-rule-nee`, entry 3): The ledger query's flags fold into the one tree and evaluate through OpenFeature; steward Story 76.4 (`epic-the-one-flag-tree-can-say-what-the-flag-rule-nee`, entry 4): The pyforge.three_surfaces demo flag leaves the tree |
-| `FTFLAG-CAP-6` | The `_bmad/custom/` overrides `bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates. | cover (new guild epic for the feature-flag rule) | marshal Story 74.3 (`epic-every-capability-ships-behind-a-flag-the-fixture`, entry 3): bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides; marshal Story 108.1 (`epic-every-marshal-requirement-derives-from-a-capabil`, entry 1): Every marshal requirement cites a capability, the Spec's cut text is restored, and the har |
+| `FTFLAG-CAP-6` | The `_bmad/custom/` overrides `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates. | cover (new guild epic for the feature-flag rule) | marshal Story 74.3 (`epic-every-capability-ships-behind-a-flag-the-fixture`, entry 3): bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides; marshal Story 108.1 (`epic-every-marshal-requirement-derives-from-a-capabil`, entry 1): Every marshal requirement cites a capability, the Spec's cut text is restored, and the har |
 | `FTFLAG-CAP-7` | Doctor shall inventory each station's runtime-reachable capabilities against the flag tree, so each Smith can retrofit one flag per capability. | cover (new guild epic for the feature-flag rule) | doctor Story 34.4 (`epic-every-capability-ships-behind-a-flag-the-rule-th`, entry 4): Each station has a checked-in flag inventory of its runtime capabilities |
 | `CHNSTN-CAP-1` | Each station chain shall take new work as a dated Dream section, memlog append, `CAP-n` and Story, and a new folder only with `fold-exemption:`. | cover (new guild epic for one chain per station) | doctor Story 25.1 (`epic-one-chain-per-station-the-sprawl-gate-the-fr-che`, entry 1): A new Dream or Spec folder without a declared exemption is a finding |
 | `CHNSTN-CAP-2` | A doctor source shall fail, in `detectors-ci`, any new Dream or Spec folder that lacks a valid `fold-exemption:`, judged against a dated baseline. | cover (new guild epic for one chain per station) | doctor Story 25.1 (`epic-one-chain-per-station-the-sprawl-gate-the-fr-che`, entry 1): A new Dream or Spec folder without a declared exemption is a finding |
 | `CHNSTN-CAP-3` | Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps. | cover (new guild epic for one chain per station) | atlas Story 40.1 (`epic-fr-15-fr-61-and-fr-63-name-what-realizes-them`, entry 1): FR-15, FR-61 and FR-63 name what realizes them; doctor Story 25.3 (`epic-one-chain-per-station-the-sprawl-gate-the-fr-che`, entry 3): The ledger-regression verdict reads a re-key map, so a rebase moves done rows as done; steward Story 111.1 (`epic-the-steward-spec-s-capability-text-is-whole-agai`, entry 1): The steward Spec's fold-cut capability text is restored, and the foundry inherits the amen |
-| `CHNSTN-CAP-4` | The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP. | Dropped, or cover (operator to say) | no archived Story names this capability; its mechanism, a per-CAP-range shard set that `memlog.py append` routes, belonged to the v6 `SPEC.md` memlog, and v7's `memlog.py` (`init`, `append`, `set`) has no shard route; CHNSTN-CAP-8 records it "live" for the marshal pilot |
 | `CHNSTN-CAP-5` | Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id. | cover (new guild epic for one chain per station) | 24 archived Story lines name it (atlas 5, doctor 2, herald 2, marshal 5, mason 3, scribe 1, steward 2, warden 4); first: atlas 39.1, atlas 40.1, atlas 41.1, atlas 41.2 |
 | `CHNSTN-CAP-6` | Each of the eight `spec-pyforge-<s>` Specs shall read `ready` and stay there, `shipped` belonging to capabilities and stories. | cover (new guild epic for one chain per station) | atlas Story 41.2 (`epic-every-atlas-requirement-derives-from-a-capabilit`, entry 2): The satellite PRDs' FR ids leave the kernel's id space; marshal Story 114.1 (`epic-the-marshal-spec-says-what-is-built-dated-marker`, entry 1): Every marshal capability carries a marker that matches the ledger, and the Spec records th; marshal Story 114.2 (`epic-the-marshal-spec-says-what-is-built-dated-marker`, entry 2): No marshal capability or Constraint names a file, flag, verb or skill that is gone; marshal Story 117.5 (`epic-the-shared-floor-says-what-it-is-the-leaf-s-surf`, entry 5): The core Spec says what the leaf is, and carries Epic 117's capabilities |
 | `CHNSTN-CAP-7` | The memlog of `spec-foundry-regenerate-not-fold` shall name the eight folded station Specs and this standard as B's starting five-fields and discipline. | cover (new guild epic for one chain per station) | steward Story 111.1 (`epic-the-steward-spec-s-capability-text-is-whole-agai`, entry 1): The steward Spec's fold-cut capability text is restored, and the foundry inherits the amen; steward Story 138.1 (`epic-story-59-2-s-capability-is-re-homed-and-the-last`, entry 1): Story 59.2's capability is re-homed and two Story lines name what they build |
@@ -210,9 +199,7 @@ mechanism-building Stories, not every Story whose line names an id).
 
 ### What the evidence is
 
-Each station's archived `archive-v6/epics.md` names the Spec capability a Story realizes in its `**FR/AD:**` line
-(`spec-one-chain-per-station CAP-5`, `spec-feature-flag-governance CAP-2`, `coverage-gate-independence:CAP-4`, and the
-prefixed forms). The lane read every such line in all eight stations and mapped each Story to its v7 epic and entry id
-through the entry's `v6_key`. Nothing is covered on the strength of a Story that merely mentions a Spec: the table lists a
+The lane read every such line in all eight stations and mapped each Story to its v7 epic and entry id through the
+entry's `ledger_key`. Nothing is covered on the strength of a Story that merely mentions a Spec: the table lists a
 Story against an id only where its `FR/AD:` line names that id.
 

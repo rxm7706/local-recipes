@@ -31,4 +31,3 @@ Retroactive.
 
 ## Notes
 
-- Converted from v6 `## Epic 40` (ledger key `epic-40`: done).

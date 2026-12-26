@@ -8,7 +8,7 @@
 > (whose governance findings this doc re-confirms against shipped mechanics —
 > see § 5) and the undated `domain-research-scaffolder-landscape.md` (which
 > becomes newly relevant to Epics 7–9, § 4). Ground truth: the ledger
-> (`sprint-status-ledger.yaml`, 110 story keys), the shipped package
+> (the tracked ledger, 110 story keys), the shipped package
 > (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/`), and this
 > session's fleet-refresh survey.
 
@@ -21,7 +21,7 @@ around an untrusted worker**, of which loop supervision is one stage:
 
 | Shipped surface | Epic | What it governs |
 |---|---|---|
-| Loop homes: provision, isolate, verify, teardown-that-refuses-to-destroy-work (`marshal init`, `cli/spin.py`, Story 1.8) | 1 | *where* work runs |
+| Loop homes: provision, isolate, verify, teardown-that-refuses-to-destroy-work (`marshal init`, `cli/loop_run.py`, Story 1.8) | 1 | *where* work runs |
 | Gates: standalone verify runner, verdict lattice, frozen-surface scope check, gate-mode ladder (`core/gate.py`, `core/verdict.py`, `core/spec_surface.py`) | 2 | *whether* work counts |
 | Supervisor: external sidecar, budgets, escalation (`supervisor/`) | 3 | *while* work runs |
 | Landing: `marshal land`, spec promotion, journal, merge-subject conformance (`core/landing.py`, `core/promotion.py`, `core/journal.py`) | 4 | *how* work becomes durable |
@@ -96,7 +96,7 @@ cost — the unsolved residue of the original domain:
    exactly what the manual runbook sampled — pane content + log mtime
    (`core/supervise.py::evaluate_idle`, nudge → stop-and-retry → defer at
    the 25-minute threshold) — so a *marshal-spun* run now catches this
-   class. The residual gap: runs launched outside `factory spin` (bare
+   class. The residual gap: runs launched outside `factory loop` (bare
    `bmad-loop run`) still have no witness, and the memory entry should gain
    a "superseded when supervised" note.
 4. **Forward-dependency blindness** (`bmad-loop-forward-dependency-blindness.md`,

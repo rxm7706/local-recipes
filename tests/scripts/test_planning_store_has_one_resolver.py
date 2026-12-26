@@ -8,15 +8,9 @@ prefix ``initiative-pyforge-`` or the script's relative path ``method/scripts/ti
 ``*.py`` file, or a file with no extension whose first line is a ``#!`` naming ``python``. Nothing under a ``tests/``
 directory is scanned.
 
-Two kinds of file may hold a name, each with its reason:
-
-* ``PINS``: a file where the leaf cannot reach (a shell-adjacent script, a seeded script, the session hook). A pin
-  whose file no longer holds a name is stale and reds too, so the pins only shrink (the Story 117.6 pattern). There
-  is none today.
-* ``NAMED_EXEMPTIONS``: the store's conversion script and its verifier, which hold the store's path constants
-  themselves because steward Story 164.3 converts the store before any reader exists (that Story's And names them
-  exemptions of this guard). Their homes are that Story's to name; an exemption does not go stale while its Story
-  has not landed the file.
+One kind of file may hold a name, with its reason: ``PINS``, a file where the leaf cannot reach (a shell-adjacent
+script, a seeded script, the session hook). A pin whose file no longer holds a name is stale and reds too, so the pins
+only shrink (the Story 117.6 pattern). There is none today.
 
 Stdlib only: it runs in ``-e pyforge-ci``, in the Detectors workflow's scripts-suite step, on every pull request.
 """
@@ -37,23 +31,6 @@ SCAN_ROOTS = ("src/shared/packages/", "scripts/", ".agents/hooks/")
 
 #: The files that hold a name where the leaf cannot reach, each with its reason. Pins only shrink.
 PINS: Mapping[str, str] = {}
-
-#: The store conversion of steward Story 164.3 (its script and its verifier, at the homes that Story's spec names) and
-#: the fold of steward Stories 164.4 and 164.10 (its script, its check and its guild step), each with its reason.
-#: Exempt whether or not the file exists yet.
-NAMED_EXEMPTIONS: Mapping[str, str] = {
-    "scripts/bmad_v7_convert.py": (
-        "steward Story 164.3's conversion script holds the store's path constants itself: it writes the store "
-        "before any reader exists, and marshal Story 139.1 depends on that Story, not the other way"
-    ),
-    "scripts/bmad_v7_verify.py": "steward Story 164.3's verifier, for the same reason as its conversion script",
-    "scripts/bmad_v7_fold.py": (
-        "steward Story 164.4's fold rewrites the converted store's layout itself (it moves the Spec folders the "
-        "resolver's homes are derived from) and its repair rewrites paths into the folded homes"
-    ),
-    "scripts/bmad_v7_fold_check.py": "steward Story 164.4's fold check, for the same reason as the fold",
-    "scripts/bmad_v7_fold_guild.py": "steward Story 164.10's guild step of the fold, for the same reason as the fold",
-}
 
 
 def is_python(path: Path) -> bool:
@@ -115,11 +92,9 @@ def scan(root: Path, rels: Iterable[str]) -> dict[str, list[int]]:
 def violations(
     hits: Mapping[str, list[int]],
     pins: Mapping[str, str] = PINS,
-    exemptions: Mapping[str, str] = NAMED_EXEMPTIONS,
 ) -> list[str]:
-    """Each file outside the resolver, the reader, the pins and the named exemptions that holds a name, then each
-    stale pin."""
-    owners = {RESOLVER, READER, *pins, *exemptions}
+    """Each file outside the resolver, the reader and the pins that holds a name, then each stale pin."""
+    owners = {RESOLVER, READER, *pins}
     found = [
         f"{rel}:{','.join(str(n) for n in lines)} holds {' or '.join(repr(n) for n in NAMES)}: find the store "
         f"through pyforge.core.planning_store ({RESOLVER}) and run its script through pyforge.core.ticket_tree "
@@ -149,7 +124,7 @@ def tracked(root: Path) -> list[str]:
 # --- the live tree --------------------------------------------------------------------------------------------------
 
 
-def test_only_the_resolver_the_reader_and_the_named_files_hold_the_store_names():
+def test_only_the_resolver_the_reader_and_the_pins_hold_the_store_names():
     problems = violations(scan(REPO_ROOT, tracked(REPO_ROOT)))
     assert not problems, "\n".join(problems)
 
@@ -168,11 +143,6 @@ def test_the_resolver_holds_each_name():
         )
 
 
-def test_the_named_exemptions_are_scripts_under_scripts():
-    for rel in NAMED_EXEMPTIONS:
-        assert rel.startswith("scripts/") and rel.endswith(".py") and scanned(rel), rel
-
-
 # --- fires ----------------------------------------------------------------------------------------------------------
 
 
@@ -189,7 +159,7 @@ def test_fires_on_the_program_folder_in_a_station_src_file(tmp_path):
         "src/shared/packages/pyforge-x/src/pyforge/x/store.py",
         'from pathlib import Path\nSTORE = Path("_bmad-output") / "program-pyforge"\n',
     )
-    problems = violations(scan(tmp_path, [rel]), pins={}, exemptions={})
+    problems = violations(scan(tmp_path, [rel]), pins={})
     assert len(problems) == 1 and problems[0].startswith(f"{rel}:2 holds ")
 
 
@@ -199,7 +169,7 @@ def test_fires_on_the_initiative_prefix_in_an_f_string_in_a_script(tmp_path):
         "scripts/feed.py",
         'def folder(s):\n    return f"tickets/initiative-pyforge-{s}"\n',
     )
-    problems = violations(scan(tmp_path, [rel]), pins={}, exemptions={})
+    problems = violations(scan(tmp_path, [rel]), pins={})
     assert len(problems) == 1 and problems[0].startswith(f"{rel}:2 holds ")
 
 
@@ -209,7 +179,7 @@ def test_fires_on_the_script_path_in_the_session_hook(tmp_path):
         ".agents/hooks/pre-shell.py",
         'SCRIPT = "_bmad/method/scripts/tickets.py"\n',
     )
-    problems = violations(scan(tmp_path, [rel]), pins={}, exemptions={})
+    problems = violations(scan(tmp_path, [rel]), pins={})
     assert len(problems) == 1 and problems[0].startswith(f"{rel}:1 holds ")
 
 
@@ -232,9 +202,7 @@ def test_fires_on_an_extensionless_python_script(tmp_path):
 
 def test_fires_on_a_stale_pin(tmp_path):
     rel = _write(tmp_path, "scripts/old.py", "print('no store here')\n")
-    problems = violations(
-        scan(tmp_path, [rel]), pins={rel: "once held a name"}, exemptions={}
-    )
+    problems = violations(scan(tmp_path, [rel]), pins={rel: "once held a name"})
     assert problems == [
         f"{rel}: stale pin, the file no longer holds a name; remove it from PINS (pins only shrink)"
     ]
@@ -242,23 +210,14 @@ def test_fires_on_a_stale_pin(tmp_path):
 
 def test_a_pinned_file_that_holds_a_name_passes(tmp_path):
     rel = _write(tmp_path, "scripts/seeded.py", 'STORE = "program-pyforge"\n')
-    assert (
-        violations(scan(tmp_path, [rel]), pins={rel: "a seeded script"}, exemptions={})
-        == []
-    )
-
-
-def test_a_named_exemption_passes_and_never_goes_stale(tmp_path):
-    rel = _write(tmp_path, "scripts/bmad_v7_convert.py", 'STORE = "program-pyforge"\n')
-    assert violations(scan(tmp_path, [rel]), pins={}) == []
-    assert violations({}, pins={}) == []
+    assert violations(scan(tmp_path, [rel]), pins={rel: "a seeded script"}) == []
 
 
 def test_the_resolver_and_the_reader_are_owners(tmp_path):
     rels = [
         _write(tmp_path, rel, 'X = "program-pyforge"\n') for rel in (RESOLVER, READER)
     ]
-    assert violations(scan(tmp_path, rels), pins={}, exemptions={}) == []
+    assert violations(scan(tmp_path, rels), pins={}) == []
 
 
 # --- scope ----------------------------------------------------------------------------------------------------------

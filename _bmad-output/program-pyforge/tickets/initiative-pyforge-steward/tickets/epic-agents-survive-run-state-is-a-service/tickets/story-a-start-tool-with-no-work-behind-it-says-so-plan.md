@@ -15,7 +15,7 @@ context:
 deferred:
   - id: start-tools-wire-to-the-cli
     summary: "Second half of the operator's ruling on N1: wire the seven start tools to the CLI grammar. It needs a capability, an allowlist of verbs per face, and a check of what the host image can run. A worker subprocess sits outside the session hook, so an unlisted verb on start_duty or start_build would reach what an agent is refused at the shell. Scribe's face closes DW-scribe-5-2 when wired."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-21-6-a-start-tool-with-no-work-behind-it-says-so.md:14
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-agents-survive-run-state-is-a-service/tickets/story-a-start-tool-with-no-work-behind-it-says-so-plan.md:14
     severity: medium
   - id: portal-invoke-projects-a-made-up-answer
     summary: "PortalClient.invoke with no runner returns _argv_projection, a made-up not-linked answer for a station it never asked. Same family as N1, on the path portals use for argv; nothing here changes it."
@@ -114,7 +114,7 @@ one high, two medium and four low items, each checked against the code before it
 - 2026-11-05: minted on the operator's ruling, "honest runner first then wire to cli".
 - 2026-11-05: review loop 1. AC1, AC2 and AC3 take the start tool's name and the worker's recorded refusal.
 
-## Criteria from v6 epics.md (Story 21.6)
+## Criteria (Story 21.6)
 
 As an autonomous agent,
 I want a `start_*` tool with no work behind it to end in a failed run that says nothing ran,
@@ -123,7 +123,6 @@ So that I never read `completed: True` for work that did not happen.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-4 / canopy:FR-11, canopy:FR-12 • canopy:AD-5, canopy:AD-6, canopy:AD-12; a fix, no new CAP • EGM audit 2026-11-05: finding N1, operator ruling on `DW-steward-egm-2026-11-05-1`
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/supervisor.py`, `src/shared/packages/django-pyforge/src/django_pyforge/tasks.py`, the seven `mcp_asgi.py` runners under `src/shared/packages/django-{doctor,herald,marshal,mason,scribe,steward,warden}/`, `src/platform/tests/test_unwired_start_tools.py`, `src/platform/tests/test_warden_portal_audit_start_get.py`
-**Spec:** `planning-artifacts/specs/spec-21-6-a-start-tool-with-no-work-behind-it-says-so.md`
 **Given** seven station runners that do no work and return `{"target": target, "completed": True}`, and a worker that records anything a runner returns as `SUCCEEDED`
 **When** a caller starts one of those runs
 **Then** the run ends `FAILED`, and `get_*` and warden's portal show an error that names the station and the start tool and says nothing ran
@@ -132,8 +131,8 @@ So that I never read `completed: True` for work that did not happen.
 **And** no `mcp_asgi.py` under `src/shared/packages/django-*/` keeps `"completed": True`, STEWRD-CAP-4's `verified:` note says which face does work, `DW-steward-egm-2026-11-05-1` closes, and the Platform CI test job's local twin exits 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 1805, the archived Story 21.6's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-4 / canopy:FR-11, canopy:FR-12 • canopy:AD-5, canopy:AD-6, canopy:AD-12; a fix, no new CAP • EGM audit 2
+The entry covers `UNIFY-CAP-4`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-11` (FR-11) and `STEWRD-REQ-12` (FR-12), which its entry covers. The entry's `covers` carries it since the conversion.

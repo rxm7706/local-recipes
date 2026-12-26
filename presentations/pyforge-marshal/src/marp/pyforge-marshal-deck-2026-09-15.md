@@ -102,7 +102,7 @@ Who decides: the **Human** governs intent and answers escalations · **Marshal**
 
 ## The armory
 
-**The method:** core + BMM (planning · build · review · research) · BMB (builder) · TEA (test architect) · CIS (creative intelligence) · SKF (Skill Forge, each station's skill).
+**The method:** core tools + the method module (planning · build · review · research) · toolsmith (skills and their evaluation) · TEA (test architect) · creative (Clio, the creative director) · SKF (Skill Forge, each station's skill).
 
 **The wider bmad-suite:** **bmad-loop, wrapped** · utility and labs skills · eval-quality · module-template · Herald's studio module · the dashboards. Versions and wielders: `docs/reference/bmad-estate-llms-full.md`, generated. **One install yields the whole stack.**
 
@@ -120,7 +120,7 @@ From one story's journey to the whole relay — every step gated, every failure 
 
 **spec** → **dispatch** (fresh worktree, journal first) → **gate** (run PAUSES) → **build** (declared tier, team memory injected) → **review** (adversarial · edge-case · verification-gap) → **verify** (against the merged tree) → **land** (checks, merge, plan marked done).
 
-**Flow A** one story — `marshal factory dispatch` · **Flow B** an epic, loop-gated — `marshal factory spin` · **Flow C** the fleet — `marshal factory drain`. **Autonomy changes who approves, never what is checked.**
+**Flow A** one story — `marshal factory dispatch` · **Flow B** an epic, loop-gated — `marshal factory loop`, parked · **Flow C** the fleet — `marshal factory drain`. **Autonomy changes who approves, never what is checked.**
 
 ---
 
@@ -156,7 +156,7 @@ What it is, the law it obeys, and how to hold it.
 
 ## The marshal CLI
 
-`marshal init <slug>` · `preflight <slug>` · `homes` · `config` · `gate evaluate` · `factory dispatch` · `factory spin` · `factory drain` · `factory challenge` · `land` · `status` · `watch` · `check` · `adapters conform` · `context advisory` · `seed check`
+`marshal init <slug>` · `preflight <slug>` · `homes` · `config` · `gate evaluate` · `factory dispatch` · `factory loop` · `factory drain` · `factory challenge` · `land` · `status` · `watch` · `check` · `adapters conform` · `context advisory` · `seed check`
 
 Coded `MRS-*` envelopes · frozen exit domain `{0,1,2,3,4,130}` · **one harness seam**, import-linter-enforced · teardown refuses unmerged work · every verb path, flag and exit code in `contract.md` · **wrap, never absorb**.
 
@@ -166,7 +166,7 @@ Coded `MRS-*` envelopes · frozen exit domain `{0,1,2,3,4,130}` · **one harness
 
 **Skills execute · the harness governs (not a skill) · verdicts stay independent** — and Marshal **sequences on verdicts it never authors**.
 
-Station line → `init` · pre-launch → `preflight` · isolation audit → `homes` · one story → `factory dispatch` · an epic → `factory spin` · the fleet → `factory drain` · a cold read → `factory challenge` · CI gate → `gate evaluate` · the last mile → `land` · retire → `teardown`.
+Station line → `init` · pre-launch → `preflight` · isolation audit → `homes` · one story → `factory dispatch` · a station's stories in order → `factory dispatch --stories` · an epic → `factory loop` *(parked)* · the fleet → `factory drain` · a cold read → `factory challenge` · CI gate → `gate evaluate` · the last mile → `land` · retire → `teardown`.
 
 ---
 
@@ -209,4 +209,4 @@ Enterprise: layered policy composed once with per-key provenance · internal too
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

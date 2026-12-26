@@ -38,7 +38,7 @@ pyforge-mason/21-1 into main"), is an ancestor of `origin/main` (`git merge-base
 exits 0 at `2d90c634f3`), and mason's ledger row `21-1-git-pkgs-builds-green-from-source-as-a-local-recipe` reads `done`.
 `recipes/git-pkgs/recipe.yaml` is on main at version `0.21.0`. The operator ruled the same day (verbatim): "yes flip the
 six cleared stories and dispatch them". The ledger key moved `blocked -> backlog` through a worktree-local Tier-3 feed
-and `sprint-ledger-sync --project atlas --allow-regression`; this spec is `ready-for-dev`.
+and a hand sync with regression allowed; this spec is `ready-for-dev`.
 
 **Resolved later on 2026-10-10: the package now resolves** (Spec Change Log, iteration 2). When the gate cleared, the
 second half of the condition above did not hold: `git-pkgs` was in no channel the workspace solves from
@@ -134,7 +134,7 @@ Type / Effort / Deps: feature / L / — (cross-station: mason Story 21.1).
 Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-61 (FR-69).
 Dream: `docs/dreams/pyforge-atlas.md` § Realization log → *2026-09-28 (night) — Proposed: Atlas keeps each scanned repo's dependency history, so a fix knows when a dependency arrived and which other repos carry it*.
 Ledger key: `25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser`.
-Ledger status at mint: `blocked` — until mason Story 21.1 (the git-pkgs conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.1 `done`), through the Tier-3 feed and `sprint-ledger-sync --project atlas --allow-regression`.
+Ledger status at mint: `blocked` — until mason Story 21.1 (the git-pkgs conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.1 `done`), through the Tier-3 feed and a hand sync with regression allowed.
 Deps: — (cross-station: mason Story 21.1).
 
 ## Verification
@@ -215,7 +215,7 @@ Deps: — (cross-station: mason Story 21.1).
 - **Follow-up, not in this story (review `[note]`).** Story 25.2's fleet sensor re-runs this job over
   `params:dependency_history.repos` only, so its link to Warden's inventory (`spec-pyforge-warden:WARDEN-CAP-26`) is nominal:
   the moved repos it detects never reach the job, and a repo Warden inventories but the params do not list is never
-  scanned. Recorded as `DW-atlas-25-1-1` (open, low) in `planning-artifacts/deferred-work-ledger.md`.
+  scanned. Recorded as `DW-atlas-25-1-1` (open, low) in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`.
 
 ### 2026-10-10 — Implementer response to review iteration 3
 
@@ -272,7 +272,7 @@ Deps: — (cross-station: mason Story 21.1).
   to `origin/HEAD`.
 - **Deferred (review `[low] [defer]`).** A `git pkgs` call that times out kills only the top-level `git`;
   `git-pkgs` survives as an orphan. The fix is a process-group kill in pyforge-core's `PosixProcess.run`, not a
-  station change; recorded as `DW-atlas-25-1-2` (open, low) in `planning-artifacts/deferred-work-ledger.md`. The
+  station change; recorded as `DW-atlas-25-1-2` (open, low) in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`. The
   dataset keeps calling `git pkgs` (the spec's command): calling the `git-pkgs` binary directly would remove only
   the `git` layer, not any process git-pkgs starts itself.
 
@@ -476,7 +476,7 @@ reverted on its own reddens the named test). `dh.py` = `src/shared/packages/pyfo
   superseded with a dated line (Spec Change Log, iteration 2); `test_pixi_manifest_reads_the_estate_manifest` no longer
   pins the root `git-pkgs` range, it asserts table shapes only (`test_dh.py:497-505`).
 - `[low]` `[note]` the 25.2 sensor's ATLAS-CAP-26 link is nominal — **recorded**: Spec Change Log (iteration 2) and
-  `DW-atlas-25-1-1` (open, low) in `planning-artifacts/deferred-work-ledger.md` (the ledger's sub-row count prose moved
+  `DW-atlas-25-1-1` (open, low) in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` (the ledger's sub-row count prose moved
   178 -> 180, it was already one behind). `pyforge-station-tests` run below.
 - **Found by `pyforge-station-tests` (not in the review), fixed.** Its first run exited 1 on three `pyforge-core` tests
   this story had redded: `test_no_unreparented_exception_root[…dependency_history.py]` (the module's exception roots
@@ -609,7 +609,7 @@ fix reverted reddens the named test). `dh.py` = `src/shared/packages/pyforge-atl
   `dh.py:772-785`, used by `_follow_upstream`): after `remote set-head origin --auto`, the clone resets to
   `origin/HEAD` when it names another branch than its upstream. Test: `test_a_default_branch_switch_is_followed`.
 - `[low]` `[defer]` a timed-out `git pkgs` orphans `git-pkgs` — **deferred** as `DW-atlas-25-1-2` (open, low) in
-  `planning-artifacts/deferred-work-ledger.md`, naming the process-group kill in pyforge-core's `PosixProcess.run` as
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`, naming the process-group kill in pyforge-core's `PosixProcess.run` as
   the fix; recorded in the Spec Change Log. pyforge-core is unchanged; the dataset keeps calling `git pkgs`.
 
 Verification on the working tree (each verdict from its exit code): `env -u PYTEST_ADDOPTS pixi run --frozen -e
@@ -640,7 +640,7 @@ Memlog reconciles (no `--write-baseline`):
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 **Type:** feature • **Effort:** L • **Deps:** — (cross-station: mason Story 21.1 ships the git-pkgs conda package; ledger `blocked` until the operator flips it) • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-61 (FR-69) • AD-2, AD-3, AD-4, AD-5, AD-13
 **Flag:** `pyforge.atlas.dependency_history` (OFF: the dataset is not built and the pipeline node skips as `not-applicable`)
@@ -651,6 +651,6 @@ followup_review_recommended: false
 **And** the fixture repo's file listing and `.git/hooks` are unchanged afterwards and no `pkgs.sqlite3` remains anywhere; `test_duckdb_sole_engine.py` and `test_no_inline_io.py` stay green
 **And** a repo whose head has not moved is not re-walked (AD-5), and an unreachable repo keeps its last-good partition marked `stale` (AD-13)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-69` (FR-69). Restored on the evidence of `archive-v6/epics.md` line 2093: spec-pyforge-atlas CAP-61 (FR-69).
+The entry covers `ATLAS-REQ-69` (FR-69).

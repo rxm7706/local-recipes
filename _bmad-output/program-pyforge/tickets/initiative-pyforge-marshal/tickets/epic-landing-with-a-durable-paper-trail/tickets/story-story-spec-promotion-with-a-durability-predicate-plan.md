@@ -15,23 +15,22 @@ baseline_revision: '51d51597b0b71794cedda5d071dbde0645eef0d4'
 
 ## Intent
 
-**Problem:** promotion (copying a merged story's spec from gitignored Tier-3 scratch into the tracked `planning-artifacts/specs/` archive) is today a manual step a human has to remember — the exact failure that destroyed 13 of 31 story specs outright and reduced 8 more to zero-byte husks (AD-13's own motivating incident). This session reproduced the gap live: none of Epic 3's 8 story specs, nor Story 2.3's, had been promoted despite being merged and `done`; all were recovered by hand.
+**Problem:** promotion (copying a merged story's spec from gitignored Tier-3 scratch into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` archive) is today a manual step a human has to remember — the exact failure that destroyed 13 of 31 story specs outright and reduced 8 more to zero-byte husks (AD-13's own motivating incident). This session reproduced the gap live: none of Epic 3's 8 story specs, nor Story 2.3's, had been promoted despite being merged and `done`; all were recovered by hand.
 
-**Approach:** `marshal deploy promote` (new `cli/deploy.py`) scans Tier-3 `implementation-artifacts/spec-*.md` files for promotion candidates, determines each candidate's durability git-truthfully (AD-33: git is sole authority for repository facts — never sprint-status.yaml, a process artifact) by parsing `main`'s commit-subject history through the already-shipped `render_merge_subject`/`parse_merge_subject` (AD-24, Story 1.2), and for every durable, not-yet-promoted, non-empty spec: copies it to the tracked archive path and commits it in one dedicated commit containing only promotion paths (AD-29).
+**Approach:** `marshal deploy promote` (new `cli/deploy.py`) scans Tier-3 `implementation-artifacts/spec-*.md` files for promotion candidates, determines each candidate's durability git-truthfully (AD-33: git is sole authority for repository facts — never tickets.toml, a process artifact) by parsing `main`'s commit-subject history through the already-shipped `render_merge_subject`/`parse_merge_subject` (AD-24, Story 1.2), and for every durable, not-yet-promoted, non-empty spec: copies it to the tracked archive path and commits it in one dedicated commit containing only promotion paths (AD-29).
 
 ## Boundaries & Constraints
 
 **Always:**
-- **Candidate discovery is Tier-3-native, promotion decision is git-native.** `cli/deploy.py` lists every `implementation_artifacts/spec-<key>.md` file (the "run scratch" AD-12 names) as a candidate; whether each is `promoted` is answered ONLY from git — never from `sprint-status.yaml`'s `development_status` (a process fact, AD-33's own partition: "no derived artifact sources a repository fact from the journal [or a process file]").
+- **Candidate discovery is Tier-3-native, promotion decision is git-native.** `cli/deploy.py` lists every `implementation_artifacts/spec-<key>.md` file (the "run scratch" AD-12 names) as a candidate; whether each is `promoted` is answered ONLY from git — never from `tickets.toml`'s `development_status` (a process fact, AD-33's own partition: "no derived artifact sources a repository fact from the journal [or a process file]").
 - **Reachability check recognizes TWO merge shapes, not one.** Verified live against this repo's own history (`git log --merges --oneline`): every real merge commit here is a GitHub PR merge, `"Merge pull request #N from <owner>/<branch>"` — never `render_merge_subject`'s templated form (`"Merge {key} into main"`), which no landing path in this repo actually writes. `merged_story_keys(subjects: tuple[str, ...], template: str) -> frozenset[StoryKey]` (placement: `core/promotion.py`, pure, AD-4) now tries BOTH patterns per subject, in order: (1) `core.identity.parse_merge_subject(subject, template)` — the AD-24 templated form, for a future `marshal land`-driven landing path; (2) a new pure `core/promotion.py::extract_story_key_from_github_merge_subject(subject: str) -> StoryKey | None` — matches `r"^Merge pull request #\d+ from \S+/(?P<branch>\S+)$"`, then attempts to parse a story-key slug out of the branch's final path segment (this repo's own observed convention: `marshal/<epic>-<seq>-<description>`, e.g. `marshal/2-3-frozen-surface-scope-check` — extract the leading `<epic>-<seq>` via `core.identity`'s existing key-normalization, never a second ad hoc key parser). A subject matching neither pattern is skipped (not every commit is a story merge), never a hard failure for the whole scan. `adapters/vcs_git.py` supplies the raw subjects via `VcsPort.commit_subjects(repo_root: Path, ref: str) -> tuple[str, ...]` (`git log <ref> --format=%s`, read-only) — unchanged from the original design, only the classification of each subject gained a second pattern.
 - **AD-29's two implementable reachability routes, not all three.** "Pushed to the remote" is checked via `commit_subjects(repo_root, "origin/main")` when a remote named `origin` exists (fall back to local `main` if not — most loop-home clones in this project's own practice push immediately after merge, per this session's own recent pattern); "merged to the integration branch" is `commit_subjects(repo_root, "main")`. The third route — "reachable from the declared durable local ref" — has no implementation anywhere in this codebase yet (grepped: absent); it is explicitly OUT of scope here and logged to `deferred-work.md`, not silently dropped.
 - **Promotion writes are scoped exactly, never `git add -A`.** A new `VcsPort.commit_paths(repo_root: Path, paths: tuple[Path, ...], message: str) -> str` (returns the new commit sha) stages exactly `paths` via individual `git add <path>` calls and commits ONLY those paths (`git commit -- <path> <path> ...`, never a bare `git commit` that would sweep in a pre-existing index) — the literal AD-29 requirement: "a dedicated commit containing only promotion paths — it never commits a pre-existing index." One commit per `deploy promote` invocation covering every newly-promoted spec in that run (not one commit per file — a single "promote N specs" run is one paper-trail event).
-- **Validation before promotion, per AD-13.** A candidate spec that is zero-byte or fails a minimal parse (no frontmatter block, or frontmatter missing a `status:` key) is reported as a paper-trail gap (a registered `Finding`) and is **never promoted over an existing good copy** in the tracked archive — if `planning-artifacts/specs/spec-<key>.md` already exists and is valid, a broken Tier-3 copy changes nothing.
 - **A durable story with no promotable spec is reported, never silently skipped.** If `merged_story_keys` contains a key with no corresponding `implementation_artifacts/spec-<key>.md` file at all, emit a registered `Finding` naming the gap (mirrors this session's own live discovery of exactly this condition for 9 stories).
 - **Promotion happens logically "before" teardown**, per AD-13's ordering — this story does not itself touch `cli/init.py`'s teardown path (that is Story 4.2's own Surface, `cli/init.py` + `cli/deploy.py` + `adapters/vcs_git.py`), but `deploy promote` must be safely callable standalone, synchronously, with no dependency on teardown having run first or after.
 
 **Never:**
-- No new promotion-state flag/field in `sprint-status.yaml` or the journal — "promoted" is answered fresh from git every time `deploy promote` runs (AD-29: "the refusal predicate is reachability computed at teardown time, never a journal flag" — the sibling principle for promotion is the same computed-not-cached shape).
+- No new promotion-state flag/field in `tickets.toml` or the journal — "promoted" is answered fresh from git every time `deploy promote` runs (AD-29: "the refusal predicate is reachability computed at teardown time, never a journal flag" — the sibling principle for promotion is the same computed-not-cached shape).
 - No `git add -A`/`git commit` (bare, no pathspec) anywhere in this story's code.
 - Do not implement the "declared durable local ref" route — log it, don't build it.
 - Do not touch `cli/init.py`'s teardown refusal logic — that is Story 4.2.
@@ -40,7 +39,6 @@ baseline_revision: '51d51597b0b71794cedda5d071dbde0645eef0d4'
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Merged story, spec exists, not yet promoted | `implementation_artifacts/spec-<key>.md` present, key in `merged_story_keys`, no tracked copy | Copied to `planning-artifacts/specs/spec-<key>.md`, included in the dedicated promotion commit | No error |
 | Merged story, already promoted | Tracked copy already exists and is valid | Skipped — no-op, not re-copied, not re-committed | No error |
 | Merged story, spec missing entirely | No `spec-<key>.md` for a key in `merged_story_keys` | Registered `Finding` naming the gap; promotion continues for other candidates | Reported, not fatal to the run |
 | Merged story, spec is zero-byte/truncated | File exists, fails minimal parse | Registered `Finding`; not promoted (existing good tracked copy, if any, is untouched) | Reported, not fatal |
@@ -77,8 +75,8 @@ baseline_revision: '51d51597b0b71794cedda5d071dbde0645eef0d4'
 - [x] `deferred-work.md` — log the "declared durable local ref" route as explicitly unimplemented (not silently dropped).
 
 **Acceptance Criteria:**
-*(Story 4.1's ACs from `epics.md`, preserved as the contract of record.)*
-- [x] Given a merged story with a spec in run scratch, when promotion runs, then the spec is copied to the tracked `planning-artifacts/specs/` archive path and committed by Marshal itself, in a dedicated commit containing only promotion paths — it never commits a pre-existing index (AD-29)
+*(Story 4.1's ACs from `tickets.toml`, preserved as the contract of record.)*
+- [x] Given a merged story with a spec in run scratch, when promotion runs, then the spec is copied to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` archive path and committed by Marshal itself, in a dedicated commit containing only promotion paths — it never commits a pre-existing index (AD-29)
 - [x] And the story is marked `promoted` only when its bytes are reachable from a ref that survives the loop home (pushed to the remote, or merged to the integration branch) — a staged file, or a commit only on `loop/<slug>`, is not promoted (AD-29)
 - [x] And promotion happens before any code path may remove that story's worktree (AD-13) — `cli/deploy.py` does not touch `cli/init.py`'s teardown logic at all (Story 4.2's own surface); `deploy promote` is safely callable standalone with no ordering dependency.
 - [x] And a merged story with no promotable spec is reported as a paper-trail gap, never passed over silently (`MRS-DEPLOY-001`)
@@ -192,18 +190,18 @@ baseline_revision: '51d51597b0b71794cedda5d071dbde0645eef0d4'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `88f2e3bf33` (2026-08-06, "Merge pull request #270 from rxm7706/marshal/4-1-story-spec-promotion"). Ledger row `4-1-story-spec-promotion-with-a-durability-predicate: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promotion.py` (+1 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `88f2e3bf33` (2026-08-06, "Merge pull
+request #270 from rxm7706/marshal/4-1-story-spec-promotion"). Ledger row
+`4-1-story-spec-promotion-with-a-durability-predicate: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 As the operator,
 I want every merged story's spec promoted into tracked artifacts automatically and durably,
@@ -216,13 +214,13 @@ So that "promoted" means "will still exist next week", not "a file was written".
 
 **Given** a merged story with a spec in run scratch
 **When** promotion runs
-**Then** the spec is copied to the tracked `planning-artifacts/specs/` archive path **and committed by Marshal itself**, in a dedicated commit containing **only** promotion paths — it never commits a pre-existing index (AD-29)
+**Then** the spec is copied to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` archive path **and committed by Marshal itself**, in a dedicated commit containing **only** promotion paths — it never commits a pre-existing index (AD-29)
 **And** the story is marked `promoted` **only** when its bytes are reachable from a ref that survives the loop home (pushed to the remote, or merged to the integration branch) — a staged file, or a commit only on `loop/<slug>`, is **not** promoted (AD-29)
 **And** promotion happens **before** any code path may remove that story's worktree (AD-13)
 **And** a merged story with no promotable spec is reported as a paper-trail gap, never passed over silently
 **And** zero-byte or truncated specs are detected and reported rather than promoted over a good copy
 **And** the canonical archive is authoritative; run scratch is derived and never treated as the source (AD-12)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-54` (FR-30). Restored: `MARSHL-REQ-54` from `archive-v6/epics.md` line 1023 (Story 4.1's `**FR/AD:**` line: `FR-30`).
+The entry covers `MARSHL-REQ-54` (FR-30).

@@ -537,7 +537,7 @@ def test_incomplete_listing_entries_are_named_in_the_export(
     assert not FleetRepo.objects.filter(full_name=f"{_EXAMPLE_ORG}/no-branch").exists()
 
 
-# --- Story 35.2 (EGM S54): a repo a complete listing no longer names goes inactive ---
+# --- Story 35.2 (EGM S54): a repo a complete listing leaves out goes inactive ---
 
 
 def _sync(

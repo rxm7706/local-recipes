@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -37,11 +36,11 @@ Type / Effort / Deps: docs / S / S-46.7.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -55,7 +54,7 @@ Type / Effort / Deps: docs / S / S-46.7.
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Code Map
 
@@ -79,17 +78,14 @@ Contract recovered from `epics.md` Story 46.3 (Intent + ACs) so `marshal factory
   carve-out -- one-line pointer added; this region is the sanctioned hand-edit surface that survives
   SKF regeneration. Ungoverned by any spec surface. Satisfies the Surface's "station skill notes"
   clause for this story's own station; does NOT itself name the execution front door -- that
-  referent is `_bmad/custom/bmad-build-auto.toml` (see below), per Story 46.7's own landing history.
+  referent is `_bmad/custom/bmad-agent-dev.toml` (see below), per Story 46.7's own landing history.
 - `.claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/SKILL.md` `<!-- [MANUAL:additional-notes] -->`
   carve-out -- one-line pointer added, a pure pointer with no restatement (matches every other
   pointer file's shape). Ungoverned by any spec surface.
-- `_bmad/custom/bmad-build-auto.toml` `[workflow] persistent_facts` -- a second fact appended naming
-  the session-close ritual, mirroring the existing dispatch/spin fact's own style. This is the
-  file the Approach's "the same docs that name the front door" actually refers to: Story 46.7's
-  front-door fact was moved here from the installer-owned `.claude/skills/bmad-build-auto/SKILL.md`
-  (landing commit `f72b82e7d5d`, fallout commit `fb2c96f6acd`) because `bmad-method install
-  --action update` overwrites that installer-owned file. Ungoverned by any spec surface (confirmed
-  via `python scripts/spec_surface_reconcile.py`, which allowlists it with no drift).
+- `_bmad/custom/bmad-agent-dev.toml` `[workflow] persistent_facts` -- a second fact appended naming
+  the session-close ritual, mirroring the existing dispatch/loop fact's own style. Ungoverned by
+  any spec surface (confirmed via `python scripts/spec_surface_reconcile.py`, which allowlists it
+  with no drift).
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` -- the MARSHL-CAP-27
   gate that pins `AGENTS.md` as the single substantive location and every other file as a thin
   pointer (`POINTER_MAX_LINES = 60`, the H2-duplication guard); also edited, adding
@@ -97,8 +93,8 @@ Contract recovered from `epics.md` Story 46.3 (Intent + ACs) so `marshal factory
   `test_harness_profile_points_at_the_session_close_ritual` (the latter's parametrize matrix
   covering every pointer file and station skill note this story touches) for Matrix Test Audit
   coverage of this story's own I/O row (no change to the guard's existing logic). Not covered:
-  `_bmad/custom/bmad-build-auto.toml`'s `persistent_facts` content has no automated test anywhere
-  in the tree (same as the pre-existing dispatch/spin fact it now sits beside) -- a residual risk,
+  `_bmad/custom/bmad-agent-dev.toml`'s `persistent_facts` content has no automated test anywhere
+  in the tree (same as the pre-existing dispatch/loop fact it now sits beside) -- a residual risk,
   not this story's to close.
 - `scripts/spec_surface_reconcile.py` / `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md` (`surface:` list, read-only) -- `AGENTS.md`, `GEMINI.md`,
   `.github/copilot-instructions.md` are governed by `spec-pyforge-scribe`, the sole co-governor
@@ -106,7 +102,7 @@ Contract recovered from `epics.md` Story 46.3 (Intent + ACs) so `marshal factory
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md`
   (never `--write-baseline` from this dispatch, per this story's own constraint -- that stamp is a
   separate pass).
-- Prior art: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-spin-the-exec-plan.md`
+- Prior art: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-loop-the-exec-plan.md`
   -- sibling story that named the execution front door in the same docs; this story is its
   session-close counterpart and follows the same Code Map / checkpoint-in-place shape.
 
@@ -123,8 +119,8 @@ Contract recovered from `epics.md` Story 46.3 (Intent + ACs) so `marshal factory
   `[MANUAL:additional-notes]` -- add a one-line pointer, satisfying the Surface's "station skill
   notes" clause for the story's own station (marshal) and the station that owns the `scribe capture`
   command itself (scribe).
-- `_bmad/custom/bmad-build-auto.toml` `persistent_facts` -- add a second entry naming the
-  session-close ritual, mirroring the existing dispatch/spin entry's style; this is "the same docs
+- `_bmad/custom/bmad-agent-dev.toml` `persistent_facts` -- add a second entry naming the
+  session-close ritual, mirroring the existing dispatch/loop entry's style; this is "the same docs
   that name the front door" per Story 46.7's own landing (the front-door fact lives here, not in an
   installer-owned `SKILL.md`, because `bmad-method install --action update` overwrites the latter).
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` -- extend
@@ -165,7 +161,7 @@ stays 0 — no `intent_gap` or `bad_spec` route fired.
 | 4 | BH3, IA-e — the new `AGENTS.md` paragraph duplicated the pixi command and "never left... auto-memory" phrasing already present in the "Add to it" / "Before a session ends" bullets immediately below it | low | patch | Trimmed the paragraph to the ritual statement + hygiene clause, referencing "Add to it" below instead of restating its command. |
 | 5 | BH4 — `declared_low_risk: true` has zero live effect once `classify_review_tier` sees >3 changed files (`_LOW_RISK_MAX_CHANGED_FILES = 3`; this diff touches 11) | low | patch | Removed the inert `declared_low_risk: true` frontmatter field. |
 | 6 | VG1 — the diff edits `test_instruction_surface_parity.py`, but `## Tasks & Acceptance` never declared that file as part of Execution scope | low | patch | Added an Execution bullet naming the test-file edit; extended the related AC bullet to say the parametrize matrix now covers every touched file. |
-| 7 | IA-a — neither edited `SKILL.md` literally satisfies the Approach's "the same docs that name the front door" (per Story 46.7, that referent is `_bmad/custom/bmad-build-auto.toml`'s `persistent_facts`, not an SKF station `SKILL.md`) | medium | patch | Added a second `persistent_facts` entry to `_bmad/custom/bmad-build-auto.toml` naming the session-close ritual; corrected the Code Map's rationale for the two `SKILL.md` edits and added a Code Map bullet for the `.toml` edit. |
+| 7 | IA-a — neither edited `SKILL.md` literally satisfies the Approach's "the same docs that name the front door" (per Story 46.7, that referent is `_bmad/custom/bmad-agent-dev.toml`'s `persistent_facts`, not an SKF station `SKILL.md`) | medium | patch | Added a second `persistent_facts` entry to `_bmad/custom/bmad-agent-dev.toml` naming the session-close ritual; corrected the Code Map's rationale for the two `SKILL.md` edits and added a Code Map bullet for the `.toml` edit. |
 | 8 | IA-f — governance-completeness caveat: worried the surface-drift scan might not be exhaustive across all projects | false | reject | Disproven: `spec_surface_reconcile.py` already scans every project's `surface:` list, not one spec, and returned exit 0 on the current tree both before and after this pass's edits. |
 
 ## Verification
@@ -181,14 +177,14 @@ stays 0 — no `intent_gap` or `bad_spec` route fired.
 **Summary:** `scribe capture` is now named once, in `AGENTS.md`, as the harness-neutral
 session-close ritual with capture hygiene stated alongside it; every harness profile and the two
 relevant station skill notes (marshal, scribe) carry a one-line pointer, and the execution-front-door
-fact file (`_bmad/custom/bmad-build-auto.toml`) carries a matching second `persistent_facts` entry.
+fact file (`_bmad/custom/bmad-agent-dev.toml`) carries a matching second `persistent_facts` entry.
 
 **Files changed (11):**
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`,
   `.cursor/rules/trunk-worktree-pr.mdc` — the ritual statement + pointers.
 - `.claude/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md`,
   `.claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/SKILL.md` — station skill note pointers.
-- `_bmad/custom/bmad-build-auto.toml` — second `persistent_facts` entry.
+- `_bmad/custom/bmad-agent-dev.toml` — second `persistent_facts` entry.
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` — two new
   tests, one with an extended parametrize matrix.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md` —
@@ -201,10 +197,10 @@ fired; `review_loop_iteration` stays 0. Full per-finding table: `## Review Triag
 
 **Follow-up review recommended:** `true` — two medium-severity groups were patched this pass
 (rule: any `high`, or 2+ `medium`, patched entries force a recommendation). **Specific unverified
-risk:** `_bmad/custom/bmad-build-auto.toml`'s `persistent_facts` list has no automated test
+risk:** `_bmad/custom/bmad-agent-dev.toml`'s `persistent_facts` list has no automated test
 anywhere in the tree covering its content (confirmed via a repo-wide grep for
-`bmad-build-auto.toml` / `persistent_facts` under every package's `tests/`) — the same gap the
-pre-existing dispatch/spin fact already had. A future edit to either entry's wording would go
+`bmad-agent-dev.toml` / `persistent_facts` under every package's `tests/`) — the same gap the
+pre-existing dispatch/loop fact already had. A future edit to either entry's wording would go
 undetected by any test.
 
 **Verification performed:** all four `## Verification` commands re-run against the fully patched
@@ -213,10 +209,10 @@ passed, 3 skipped), `test_instruction_surface_parity.py` (32 passed — includes
 and the extended matrix), `spec_surface_reconcile.py` (exit 0, no drift).
 
 **Residual risks:** the unverified `persistent_facts` content noted above; and this story does not
-itself add coverage for that gap (out of scope — a future story or a `bmad-build-auto.toml`-owning
+itself add coverage for that gap (out of scope — a future story or a `bmad-agent-dev.toml`-owning
 spec would need to mint that test, per the Code Map's own note).
 
-## Criteria from v6 epics.md (Story 46.3)
+## Criteria (Story 46.3)
 
 As an operator who wants memory write-back from every harness,
 I want `scribe capture` named in the front-door docs as the harness-neutral

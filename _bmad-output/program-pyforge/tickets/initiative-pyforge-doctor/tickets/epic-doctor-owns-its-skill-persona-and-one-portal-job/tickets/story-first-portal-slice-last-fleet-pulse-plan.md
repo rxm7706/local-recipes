@@ -9,7 +9,6 @@ baseline_revision: c3f75232a15bb3c28730c546e8f955cda59054df
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -37,7 +36,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` literally. `BMAD_ACTIVE_PROJECT=pyforge-doctor` only — never `scripts/bmad-switch`. Ledger key `18-2-first-portal-slice-fleet-pulse`. Authenticated doctor-role GET `/stations/doctor/` renders the last `monitor --fleet` summary after `PortalClient.emit`. Findings stay advisory.
+Ledger key `18-2-first-portal-slice-fleet-pulse`. Authenticated doctor-role GET `/stations/doctor/` renders the last `monitor --fleet` summary after `PortalClient.emit`. Findings stay advisory.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -80,11 +79,11 @@ deferred:
 
 ## Design Notes
 
-Bind to epics.md Story 18.2 and the 2026-08-25 station-skill-portal SCP. PortalClient signs only; django-doctor must not open HTTP or import `pyforge.doctor`. Last pulse is a stored `fleet_surface` document (or empty). Do not run `doctor monitor` on GET.
+Bind to tickets.toml Story 18.2 and the 2026-08-25 station-skill-portal SCP. PortalClient signs only; django-doctor must not open HTTP or import `pyforge.doctor`. Last pulse is a stored `fleet_surface` document (or empty). Do not run `doctor monitor` on GET.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 - 2026-08-26: planned — Code Map and I/O matrix for PortalClient-gated last pulse
 
 ## Review Triage Log
@@ -111,7 +110,7 @@ Files:
 - `src/shared/packages/django-doctor/src/django_doctor_portal/views.py` — chrome_home passes pulse
 - `src/shared/packages/django-doctor/src/django_doctor_portal/templates/doctor_portal/home.html` — `#doctor-fleet-pulse`
 - `src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py` — station AC tests
-- `planning-artifacts/specs/spec-18-2-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md….md` — tracked story spec
 
 Review: 2 patches applied (1 medium, 1 low; follow-up score 4 → false). 1 deferred (check-speed flake). 8 rejected.
 
@@ -124,7 +123,7 @@ Residual: last pulse is a stored surface/cache document (`DOCTOR_FLEET_SURFACE_P
 **Commands:**
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 18.2)
+## Criteria (Story 18.2)
 
 As a doctor operator,
 I want `/stations/doctor/` to show the last `doctor monitor --fleet` summary,

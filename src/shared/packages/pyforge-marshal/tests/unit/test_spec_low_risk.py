@@ -38,8 +38,8 @@ def test_absent_key_is_none() -> None:
     assert parse_plan_risk(_frontmatter(_HEADER)) is None
 
 
-def test_the_v6_declaration_is_not_read() -> None:
-    """v7's plan has no ``declared_low_risk``; a plan that still carries the v6 key is read by its ``risk`` alone."""
+def test_a_declared_low_risk_key_is_not_read() -> None:
+    """a plan that carries ``declared_low_risk`` is read by its ``risk`` alone."""
     text = _frontmatter(_HEADER + "declared_low_risk: true\n")
     assert parse_plan_risk(text) is None
     assert parse_plan_risk(_frontmatter(_HEADER + "declared_low_risk: true\nrisk: high\n")) == "high"

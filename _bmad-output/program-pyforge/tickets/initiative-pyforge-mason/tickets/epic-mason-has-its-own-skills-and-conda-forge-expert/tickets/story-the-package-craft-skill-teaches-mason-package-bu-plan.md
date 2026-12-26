@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-has-its-own-skills-and-conda-forge-expert/tickets/story-mason-s-station-skill-is-skf-compiled-exported-a-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md
 deferred: []
 declared_low_risk: false
 ---
@@ -28,7 +27,7 @@ built — lives only in the PRD and the CLI's help. The operator ruled on 2026-0
 (`spec-pyforge-mason` MASON-CAP-29, question 2b).
 
 **Approach:** author `.claude/skills/mason-package/SKILL.md` (and `references/` only if the body needs it) with
-bmad-builder's `bmad-workflow-builder` — bmad-builder is wielded by mason for skill authoring (adoption register row 7).
+bmad-builder's `bmad-toolsmith` — bmad-builder is wielded by mason for skill authoring (adoption register row 7).
 It is a hand-authored operating-procedure skill (canopy:AD-17's exception kind), not SKF output. The skill walks:
 `pyforge mason package build` (artifacts from one manifest, paths reported, nothing uploaded), then
 `pyforge mason package ship --to <targets>` over the four targets `pypi-test`, `pypi`, `channel:<name>` and `conda-forge`
@@ -72,7 +71,7 @@ Type / Effort / Deps: feature / S / S-19.1.
 - Do not change Mason's code (`src/shared/packages/pyforge-mason/src/**`) or the CFE surface (AD-15).
 - Do not SKF-compile this skill or nest it under `.claude/skills/pyforge-mason/` (the SKF package is Story 19.1's).
 - Do not run a real `ship` (no upload, no PR) to write the skill.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -128,7 +127,7 @@ Follow-up review recommended: false
   - `[low]` `[reject]` Meta-test `gate_phrases` only requires substring presence, not strict ordering prose — acceptable for Story 19.2; skill body documents gate explicitly; not worth extra assertion complexity.
   - `[false]` `[reject]` Claim that skill omits `channel:<name>` example — disproved: SKILL.md table lists `channel:<name>` and body includes `channel:` token.
 
-## Criteria from v6 epics.md (Story 19.2)
+## Criteria (Story 19.2)
 
 As a maintainer shipping a library,
 I want a Mason skill that walks `mason package build` and `mason package ship` end to end,
@@ -136,7 +135,7 @@ So that one pass to PyPI, a conda channel and conda-forge is a skill I follow, n
 
 **Type:** feature • **Effort:** S • **Deps:** S-19.1 • **FR/AD:** spec-pyforge-mason MASON-CAP-29 (FR-51); canopy:AD-17 (an
 operating-procedure skill, hand-authored)
-**Surface:** `.claude/skills/mason-package/**` (new, authored with bmad-builder's `bmad-workflow-builder`, which mason
+**Surface:** `.claude/skills/mason-package/**` (new, authored with bmad-builder's `bmad-toolsmith`, which mason
 wields per the adoption register); `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` (new);
 `docs/reference/skills-catalog.md` (regenerated); `docs/reference/agent-instruction-notes.md` § *Skill Reference* (one row).
 **Given** Mason's native `package` verbs (MASON-CAP-3)
@@ -150,6 +149,8 @@ and carries no CFE gotcha heading (`### G<n>.`), with a planted heading proving 
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-51` (FR-51). `MASON-REQ-51` is restored from `archive-v6/epics.md` line 2101 (Story 19.2's `FR/AD` line: `spec-pyforge-mason CAP-29 (FR-51)`).
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

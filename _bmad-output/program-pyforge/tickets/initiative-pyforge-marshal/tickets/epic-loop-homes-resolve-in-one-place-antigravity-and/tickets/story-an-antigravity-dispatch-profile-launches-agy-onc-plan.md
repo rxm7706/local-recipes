@@ -26,12 +26,11 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py'
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py'
   - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-an-antigravity-dispatch-profile-launches-agy-onc-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-an-unattended-dispatch-waits-for-a-live-verified/tickets/story-an-unattended-dispatch-runs-only-on-a-harness-wh-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-the-advisory-lock-holds-against-every-contender-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -96,9 +95,9 @@ CLI, `agy`. Facts read on 2026-11-30:
   checkout, a loop-home root or a prefix. When the profile declares `[workspace_trust]` and that path is not in the
   list after the write, the dispatch fails closed with `MRS-DISP-003`, the reason named. The same rule holds for Codex
   when Story 136.3 unblocks.
-- **The skill.** The dispatch prompt names `bmad-build-auto` (`adapters/harness_bmadbuild.py:434-442`), and agy reads
+- **The skill.** The dispatch prompt names `bmad-agent-dev` (`adapters/harness_bmadbuild.py:434-442`), and agy reads
   skills from `.agents/skills` (bmad-loop's `antigravity` profile, `skill_tree`). A dispatch worktree is a fresh
-  checkout, so it holds only the tracked links. Ruling D33 adds `bmad-build-auto` to the curated set scribe Story 43.3
+  checkout, so it holds only the tracked links. Ruling D33 adds `bmad-agent-dev` to the curated set scribe Story 43.3
   tracks there, so a live Antigravity dispatch relies on 43.3 for the skill. This Story's code and tests do not, and
   steward Story 158.2's live probe is not a dispatch, so 43.3 need only land before the first live Antigravity
   dispatch (the re-review of `ee376d331d`, finding R1).
@@ -122,7 +121,7 @@ CLI, `agy`. Facts read on 2026-11-30:
 for three reasons:
 
 - a hook record proves one hook surface, and the two CLIs read different files;
-- `gemini` maps to bmad-loop's `gemini` adapter, so a repoint would make dispatch launch `agy` and spin launch
+- `gemini` maps to bmad-loop's `gemini` adapter, so a repoint would make dispatch launch `agy` and loop launch
   `gemini` under one name;
 - bmad-loop already names this harness `antigravity`.
 
@@ -258,7 +257,7 @@ Ledger key: `136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is
 feature / M / Story 136.1 (the trust step refuses the loop-home root through `loop_home_root()`); Story 136.7 (the
 trust write holds the advisory lock, which admits one holder at a time only once 136.7 lands, ruling D50); scribe
 Story 43.3 before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set
-carries `bmad-build-auto`, the skill the dispatch prompt names; the re-review of `ee376d331d`, finding R1); steward
+carries `bmad-agent-dev`, the skill the dispatch prompt names; the re-review of `ee376d331d`, finding R1); steward
 Story 158.2 then writes the record into this profile from a live denial; same PR, hand order doctor 78.3 with its
 independent review and its follow-ups (ruling D66), 136.1, 136.7 with its independent review and its follow-ups
 (D66), 136.4, 136.2, then 158.2. Flag:
@@ -332,7 +331,7 @@ independent review and its follow-ups (ruling D66), 136.1, 136.7 with its indepe
 - Never guess a model map or an authcheck pattern.
 - Never run a governed action in the smoke.
 - Never gate an interactive session.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -597,7 +596,7 @@ recorded as observed, and marshal's suites pass
   this profile's flags (`-p`, `--dangerously-skip-permissions`) in a fresh worktree whose exact path is trusted. Until
   158.2's record exists, dispatch refuses this profile before it provisions a worktree, so marshal's trust write never
   runs for that observation; its trust is the operator's own answer to agy's dialog, as in AC6.
-- Cross-station: scribe Story 43.3 tracks the curated `.agents/skills` set, which carries `bmad-build-auto` by ruling
+- Cross-station: scribe Story 43.3 tracks the curated `.agents/skills` set, which carries `bmad-agent-dev` by ruling
   D33, so a dispatch worktree holds the skill the prompt names. Hand order: 43.3 lands before any live Antigravity
   dispatch, which is not a dependency of this Story or of steward Story 158.2's probe (R1). It keeps the `AGENTS.md`
   order 157.3, 157.4, 158.1, 158.2, 158.6, then 43.3, 43.2, 43.1, 43.4.
@@ -747,7 +746,7 @@ recorded as observed, and marshal's suites pass
     hook listing is added (Approach, Boundaries, the Given/When/Then, AC10), and AC3's ordering and overlay tests
     move with it. The surface gains `adapters/harness_bmadbuild.py`, `ports/build_harness.py` and
     `tests/unit/test_hook_listing.py`. MARSHL-CAP-306's text moves by a marshal memlog event of 2026-12-02 for the lead's
-    render (no `SPEC.md` render in the lane, D71); AD-11 target (e)'s trust-dialog wording carries the same 1.1.19
+    render (no initiative ticket render in the lane, D71); AD-11 target (e)'s trust-dialog wording carries the same 1.1.19
     premise and is named in that event for the render.
   - Red first, against the code before D79 (the lane HEAD `1395071acc`'s `src/` exported ahead on `PYTHONPATH`),
     exit 1, 20 failed and 1 passed: `test_hook_listing.py`'s 14 nodes on `AttributeError: module
@@ -792,16 +791,15 @@ recorded as observed, and marshal's suites pass
     names the worktree as `.worktrees/dispatch-pyforge-steward-158-2-hook-live-probe` under the primary checkout, the
     same path with no slug. Green: AC1 11 passed.
 
-## Criteria from v6 epics.md (Story 136.2)
+## Criteria (Story 136.2)
 
 As an operator who dispatches stories unattended,
 I want a dispatch profile that launches the Antigravity CLI and stays refused until its deny hook is live-verified,
 So that Antigravity becomes dispatchable the day steward records its hook, and never before.
 
-**Type:** feature • **Effort:** M • **Deps:** S-136.1 (the trust step reads the loop-home root through `loop_home_root()`); S-136.7 (the trust write holds the advisory lock, which admits one holder at a time only once 136.7 lands, ruling D50); scribe Story 43.3 before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`, the skill the dispatch prompt names; re-review R1); steward Story 158.2 then writes the record into this profile from a live denial; the Phase 3 PR, hand order doctor 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its follow-ups (D66), 136.4, 136.2, then 158.2 • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-306 (amended 2026-11-30, for D38 and for R4's lock; its clauses this Story builds tagged `(unbuilt; Story 136.2)`, D46); FR-255 (amended with it); MARSHL-CAP-165 (its `antigravity` entry tagged the same way) and MARSHL-CAP-246 (realized); spec-pyforge-core:CORE-CAP-15 (realized); AD-11 (amended 2026-11-30: write target (e), D34 restated by D38, with its lock and residual risk, its no-loss sentence conditional on Story 136.7, D50); AD-42 (as Story 136.7 amends it); AD-19 and AD-27 as written
+**Type:** feature • **Effort:** M • **Deps:** S-136.1 (the trust step reads the loop-home root through `loop_home_root()`); S-136.7 (the trust write holds the advisory lock, which admits one holder at a time only once 136.7 lands, ruling D50); scribe Story 43.3 before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set carries `bmad-agent-dev`, the skill the dispatch prompt names; re-review R1); steward Story 158.2 then writes the record into this profile from a live denial; the Phase 3 PR, hand order doctor 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its follow-ups (D66), 136.4, 136.2, then 158.2 • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-306 (amended 2026-11-30, for D38 and for R4's lock; its clauses this Story builds tagged `(unbuilt; Story 136.2)`, D46); FR-255 (amended with it); MARSHL-CAP-165 (its `antigravity` entry tagged the same way) and MARSHL-CAP-246 (realized); spec-pyforge-core:CORE-CAP-15 (realized); AD-11 (amended 2026-11-30: write target (e), D34 restated by D38, with its lock and residual risk, its no-loss sentence conditional on Story 136.7, D50); AD-42 (as Story 136.7 amends it); AD-19 and AD-27 as written
 **Flag:** `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py`, `.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md` (the tracked version directory `active` names)
-**Spec:** `planning-artifacts/specs/spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md`
 **Note:** this Story's overlay rule covers `[workspace_trust]` only. Marshal Story 137.1 (on `main`, in its own PR, ruling D60) and steward Story 158.7 handle the tracked Cursor overlay `_bmad-output/harness-profiles/cursor.toml` and its hook record. 137.1 leaves the overlay check `_overlay_hook_record_error` in `core/harness_profile.py` unchanged: since Story 135.1 it accepts a record identical to the packaged one and refuses any other (MARSHL-CAP-306 as ruling D60 restates it). This Story also edits `core/harness_profile.py`, and never that overlay or that check's hook-record rule.
 **Given** marshal's `gemini` profile launches the Gemini CLI (`gemini.toml:17-25`), which reads a different hook file
 and maps to bmad-loop's `gemini` adapter. `agy` 1.1.19 is on the operator's `PATH`, and it loads hooks only in a
@@ -833,6 +831,6 @@ the word, or the trust prompt as seen). `verified` follows it. The marshal skill
 Marshal's suites and `lint-types` exit 0.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-15` and `MARSHL-REQ-255` (FR-255). Restored: `CORE-CAP-15` from `archive-v6/epics.md` line 12619 (Story 136.2's `**FR/AD:**` line: `spec-pyforge-core:CAP-15`); `MARSHL-REQ-255` from `archive-v6/epics.md` line 12619 (Story 136.2's `**FR/AD:**` line: `FR-255`).
+The entry covers `CORE-CAP-15` and `MARSHL-REQ-255` (FR-255).

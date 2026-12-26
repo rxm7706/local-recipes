@@ -117,12 +117,12 @@ the live pyforge-scribe case, unparseable) and a dedicated unit test suite.
 ### Verification
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — 1514 passed, 1 skipped
 
-## Criteria from v6 epics.md (Story 21.12)
+## Criteria (Story 21.12)
 
-**Type:** feature • **Effort:** M • **Deps:** — (precondition: `spec-status-body-consistency`'s SPEC.md is derived by `bmad-spec` from its `.memlog.md` (the memlog is seeded; the SPEC.md is not written yet)) • **FR/AD:** spec-status-body-consistency CAP-1 • batch § 2.4 D1 • guild-E5 • scribe-E3
+**Type:** feature • **Effort:** M • **Deps:** — (precondition: `spec-status-body-consistency`'s the initiative ticket is derived by `bmad-agent-po` from its `.memlog.md` (the memlog is seeded; the initiative ticket is not written yet)) • **FR/AD:** spec-status-body-consistency CAP-1 • batch § 2.4 D1 • guild-E5 • scribe-E3
 **Surface:** a new source module under `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/`, `tests/unit/`, `tests/fixtures/`
 **Given** `bmad-drift-check` polices frontmatter vocabulary and counts and `dreams-hygiene` polices presence, so nothing polices whether a document's prose still agrees with its own `status:` — six documents failed that test in one 2026-09-09 pass **When** a bounded pattern reads "N of M stories/capabilities" (and the `N/M` form) with N < M under `status: realized|shipped|done` **Then** it fires on `docs/dreams/pyforge-scribe.md:69` (*"3 of 9 stories complete overall"* under `status: realized`) and on `spec-pyforge-scribe`, which repeats the same stale figure under `shipped`; the finding **names the line it read** and never renders a verdict on the document; it stays silent across the rest of the live tier, with that count recorded; and it is warn-only, read-only and fail-open — an unparseable document is a named finding, never silence
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-72`. Restored `DOCTOR-CAP-72` on `archive-v6/epics.md` line 1726: Story 21.12's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-72`).
+The entry covers `DOCTOR-CAP-72`.

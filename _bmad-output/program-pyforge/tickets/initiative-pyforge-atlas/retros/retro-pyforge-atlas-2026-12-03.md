@@ -12,8 +12,7 @@ scope: 'Everything atlas landed since retro-pyforge-atlas-2026-11-12: Epics 49 t
 evidence:
   - 'range f3b1c2f384..a73034dc8c (the commit that added the 2026-11-12 retro, through this branch HEAD): 22 commits on origin/main and 1 on the branch touch src/shared/packages/pyforge-atlas; package churn 114 files, +2942 -414 (src/ 45 files, +898 -262)'
   - 'landings: 5e3456f76e (49.1), 8e98fc3f8f (50.1), 9e582f10d7 (51.1), 080f89c4df (52.1, PR #2385), 17b0947509 (53.1 to 53.3), ce2ca7f9cb (54.1), c41c199d2b (55.1), 3bc0160e1d (56.1 and 56.2, PR #2460)'
-  - 'planning-artifacts/sprint-status-ledger.yaml lines 169, 173-182 and 280-297; epics.md lines 3475-3571 and 3814-3956; the story specs spec-49-1 to spec-56-2'
-  - 'planning-artifacts/deferred-work-ledger.md at f3b1c2f384 and in the working tree, counted by a scratch parser over each DW heading''s status line'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md at f3b1c2f384 and in the working tree, counted by a scratch parser over each DW heading''s status line'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md (frontmatter, line 422) and .memlog.md lines 1180-1204'
   - 'docs/dreams/pyforge-steward.md, the three Operator rulings sections of 2026-12-03 (lines 9199-9344)'
   - 'docs/foundry/capability-ledger.yaml (the 73 atlas rows, compared with f3b1c2f384); src/platform/config/flags.json line 9'
@@ -32,8 +31,8 @@ evidence:
   review's atlas defects are reproduced, then fixed*, ATLAS-CAP-13, ATLAS-CAP-55, ATLAS-CAP-65, ATLAS-CAP-66, ATLAS-CAP-73), 53 (*Atlas's rows a
   lapsed blocker held close*, ATLAS-CAP-43, ATLAS-CAP-54, ATLAS-CAP-55, ATLAS-CAP-73), 54 (exit codes held to the declared domain;
   `spec-pyforge-steward:STEWRD-CAP-184`, STEWRD-CAP-69), 55 (EGM sample finding S60), 56 (*The deferral burn-down closes what is done
-  and fixes what is small*). Source: `epics.md` lines 3475-3571 and 3814-3956.
-- **Stories:** eleven, all `done` in the tracked ledger (`sprint-status-ledger.yaml` lines 169 and 173-182); the eight
+  and fixes what is small*). Source: `tickets.toml` lines 3475-3571 and 3814-3956.
+- **Stories:** eleven, all `done` in the tracked ledger (lines 169 and 173-182); the eight
   epic keys are `done` (lines 280-297).
 
 | Epic | Stories, landing | Verdict |
@@ -72,11 +71,11 @@ prevents the next one.
 
 ### Spec-to-implementation reconciliation
 
-1. **One capability text moved; the rest of the window realized shipped capabilities.** Source: `SPEC.md:422`
+1. **One capability text moved; the rest of the window realized shipped capabilities.** Source: `the initiative ticket:422`
    (ATLAS-CAP-63 amended and shipped 2026-11-22, Story 49.1); the frontmatter `updated: "2026-11-25"` (Story 53.1 moved two
    live companions into the Spec folder and re-pointed ATLAS-CAP-43, ATLAS-CAP-54 and ATLAS-CAP-55 through the memlog and a render,
    memlog lines 1188-1189). Stories 50.1, 51.1, 52.1 and 54.1 say "realized, no text change" in their memlog lines
-   (1180-1186, 1191); Epic 56 states "No capability text moves" (`epics.md:3918`); the Epic 159 line (1204) says the
+   (1180-1186, 1191); Epic 56 states "No capability text moves" (`tickets.toml:3918`); the Epic 159 line (1204) says the
    same. *Instance:* accept. *Prevention:* none.
 2. **The run budget held on the hosted runner, and GitLab named its limit.** Source: `kedro-viz-publish.yml` runs.
    The six runs from 2026-11-02 to 2026-11-22 09:16 were cancelled (`41365016840` to `45006729181`); each of the
@@ -220,7 +219,7 @@ two readers the change broke (Finding 4). Action 1 clears it on the branch.
 
 - Written by hand, as the 2026-10-25 retro was; the `bmad-retrospective` skill was not run, and no Tier-3 file or
   ledger key was written. The `epic-49-retrospective` to `epic-56-retrospective` keys stay `optional`; they move only
-  through the Tier-3 feed and `sprint-ledger-sync`.
+  through the Tier-3 feed and a hand sync.
 - Row counts come from a scratch parser over each `##` and `###` DW heading's `status:` line, at `f3b1c2f384` and in
   the working tree.
 - The worktree is shared with a concurrent session; at the time of reading it held uncommitted changes to `pixi.toml`,

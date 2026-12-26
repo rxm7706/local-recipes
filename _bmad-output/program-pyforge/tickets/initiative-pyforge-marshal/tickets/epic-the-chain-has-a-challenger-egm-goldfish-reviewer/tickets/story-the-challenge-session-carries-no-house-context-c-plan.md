@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
@@ -29,7 +28,7 @@ context:
   `instructionFiles` plugin config, `CLAUDE.md` and `AGENTS.md` (EGM audit MAR-M-D2, MAR-E3).
 - The session's `--settings` denies `Bash`, `Edit` and `Write` (except one run-folder `Write` rule) but carries no `Read`
   deny for `AGENTS.md`, `CLAUDE.md`, a memlog or `.claude/memory/`, so the goldfish rule holds only as a prompt
-  instruction. `SPEC.md:1204` already settles that context isolation is not filesystem isolation; this story closes the
+  instruction. `the initiative ticket:1204` already settles that context isolation is not filesystem isolation; this story closes the
   context half at runtime.
 - The orchestrator session that writes `report.json` loads `CLAUDE.md` (memlog, 2026-11-01), and MARSHL-CAP-299's "receives
   exactly" overstates what a reviewer gets. The synthesizer half of MAR-M-D2 is Story 113.12's.
@@ -46,7 +45,7 @@ context:
   `plugin_refusal` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py:172`) checks the same
   scope the session uses.
 - **The contract follows the code.** The memlog events for MAR-M-D2 and MAR-E3 are already on `spec-pyforge-marshal`
-  (commit `7dde4a0202`). Re-derive MARSHL-CAP-299 with `bmad-spec`: "receives exactly" means the adapter frontmatter plus the
+  (commit `7dde4a0202`). Re-derive MARSHL-CAP-299 with `bmad-agent-po`: "receives exactly" means the adapter frontmatter plus the
   session's own settings; name what still reaches a reviewer (managed policies) and whether the orchestrator loads
   `CLAUDE.md` after this story. Then the cascade re-stamp and the scoped stamp.
 - **`type: fix`, no flag** (`spec-feature-flag-governance` Q1); the session launches only while
@@ -73,7 +72,7 @@ Type / Effort / Deps: fix / M / —.
 - **AC3 — The guards stay.** `Bash`, `Edit` and `Write` are denied except the run-folder `Write` rule, with hooks off.
 - **AC4 — The plugin scope.** The session's cwd is outside the repo, its `--settings` carries `enabledPlugins`
   `{"egm@egm": true}`, and `plugin_refusal` refuses when that scope does not enable the plugin.
-- **AC5 — The contract.** MARSHL-CAP-299 is re-derived by `bmad-spec` (both self-validate passes logged);
+- **AC5 — The contract.** MARSHL-CAP-299 is re-derived by `bmad-agent-po` (both self-validate passes logged);
   `spec-surface-check`, `chain-currency-sweep-check` and `chain-completeness-check` exit 0.
 - **AC6 — Mutation.** Removing `disableAllHooks` (or the setting-sources limit) fails AC1's test; removing the
   `AGENTS.md` deny fails AC2's. Restore each.
@@ -89,7 +88,7 @@ Type / Effort / Deps: fix / M / —.
   setting-sources) to use.
 
 **Never:**
-- Never widen a reviewer's tools beyond `Read`, `Grep` and `Glob`; never hand-edit `SPEC.md`.
+- Never widen a reviewer's tools beyond `Read`, `Grep` and `Glob`; never hand-edit the initiative ticket.
 - A story that fails its independent review twice drops to `backlog` and the landing PR proceeds without it (operator
   ruling 2026-11-01).
 
@@ -111,7 +110,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-299 (a fix; no CAP minted)
 - Deps: —.
 - Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`,
-  `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py` and the re-derived `SPEC.md`; within
+  `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py` and the re-derived the initiative ticket; within
   `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 by the EGM fleet audit (marshal Story 113.7); implemented in the Story 113.7 landing PR.
 
@@ -196,7 +195,7 @@ Commands and exit codes, all from the worktree root:
   - removing the root `"AGENTS.md"` glob fails `test_the_session_denies_reading_the_house_context` (exit 1).
 
 Open for the session owner:
-- AC5: the `bmad-spec` re-derive of MARSHL-CAP-299 (two self-validate passes), then the cascade re-stamp and the scoped stamp.
+- AC5: the `bmad-agent-po` re-derive of MARSHL-CAP-299 (two self-validate passes), then the cascade re-stamp and the scoped stamp.
   The behaviour event on the memlog states the new "receives exactly" text.
 - The Ask-first boundary did not fire. No managed settings exist on this host (`/etc/claude-code` is absent), and a
   non-managed `disableAllHooks` does not disable managed-policy hooks. Managed settings and their hooks remain the
@@ -208,11 +207,11 @@ Open for the session owner:
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC5 is closed except for the `SPEC.md` render. Earlier this session the auto-mode classifier
+Status: blocked. AC5 is closed except for the initiative ticket render. Earlier this session the auto-mode classifier
 refused the same render route for Story 113.8's fix (`[Auto-Mode Bypass]`). This round did not retry it: the route
 needs the operator's go-ahead. No code changed in this round.
 
-- **AC5, the re-derive (`bmad-spec`, headless).**
+- **AC5, the re-derive (`bmad-agent-po`, headless).**
   - The memlog decision is on `../../../.memlog.md`: `(decision) Re-derive 2026-11-01 (marshal Story
     113.10; EGM audit MAR-M-D2, MAR-E3)`. It re-derives MARSHL-CAP-299 success from the Story 113.10 behaviour event.
     "Receives exactly" now covers the session as well as the paths: the adapter's frontmatter and the challenge
@@ -223,16 +222,16 @@ needs the operator's go-ahead. No code changed in this round.
     any accessible file the session's `Read` denies leave open.
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_10.py`.
-    It takes the `SPEC.md` path as its argument, and `--dry-run` checks without writing.
+    It takes the initiative ticket path as its argument, and `--dry-run` checks without writing.
   - The script changes 4 lines: the frontmatter `updated:` note (5), the MARSHL-CAP-299 provenance (1125), the MARSHL-CAP-299
     success (1127) and the Constraint (1204). It asserts every needle once, undo-to-original byte for byte, an
     unchanged CAP definition count (303) and an unchanged line count (1388).
   - It does not overlap `render_113_8.py`, but it must run **after** that script: it prefixes the `updated:` note that
     `render_113_8.py` anchors on.
-  - Dry runs on scratch copies of the live `SPEC.md` exit 0 both alone and after `render_113_8.py`. Run before
-    `render_113_8.py`, the 113.8 script exits 1 on its frontmatter needle, as expected. The live `SPEC.md` is
+  - Dry runs on scratch copies of the live the initiative ticket exit 0 both alone and after `render_113_8.py`. Run before
+    `render_113_8.py`, the 113.8 script exits 1 on its frontmatter needle, as expected. The live the initiative ticket is
     untouched.
-  - **Not done:** writing `SPEC.md` and logging the two self-validate passes.
+  - **Not done:** writing the initiative ticket and logging the two self-validate passes.
 - **AC5, the cascade.**
   - PRD: the FR-241 body follows the re-derive, § 49 is added, and the `updated:` note is prefixed. No FR is added or
     renumbered, and no arrow moves.
@@ -317,7 +316,7 @@ needs the operator's go-ahead. No code changed in this round.
     `claude --version`. The only hits were the pre-existing `test_harness_bmadloop_probe.py` cases, which stub
     `subprocess.run`.
   - Failures:
-    1. AC5 is not met. MARSHL-CAP-299 is not re-derived: `SPEC.md` has no diff, no self-validate pass is logged for this
+    1. AC5 is not met. MARSHL-CAP-299 is not re-derived: the initiative ticket has no diff, no self-validate pass is logged for this
        story, and `chain-currency-sweep-check` exits 1. The behaviour event the re-derive reads is on the memlog. No
        code change is needed. A re-derive with both passes logged, then marshal's cascade re-stamp, closes it; return
        the story to `in-review` after that.
@@ -334,7 +333,7 @@ needs the operator's go-ahead. No code changed in this round.
       live `claude` session; the implementer disclosed this.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code
-  (`origin/main..HEAD`) and the rendered `SPEC.md` against this spec, not against the Auto Run Result or the fix
+  (`origin/main..HEAD`) and the rendered the initiative ticket against this spec, not against the Auto Run Result or the fix
   rounds. **Verdict: pass**; status set to `done`.
   - AC1 holds. `widen_settings` forces `disableAllHooks: true`, and `test_the_session_runs_with_every_hook_off`
     passes.
@@ -408,7 +407,7 @@ needs the operator's go-ahead. No code changed in this round.
       `test_challenge_harness.py`) exits 0 (158 passed). Each mutant was restored, and `git status` shows the live
       package untouched.
 
-## Criteria from v6 epics.md (Story 113.10)
+## Criteria (Story 113.10)
 
 As the operator relying on a goldfish read,
 I want the challenge session's own settings to turn hooks off, drop the `AGENTS.md` instruction-file mode, deny reads of the house's instruction and memory files, and launch outside the repo,
@@ -416,14 +415,13 @@ So that reviewer isolation holds at runtime and not only in the plugin adapters'
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-299 (FR-241); a fix, no new CAP; AD-1, AD-19 • EGM audit 2026-11-01 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, cluster MAR-CL7: MAR-M-D2, MAR-E3) • operator ruling 2026-11-01: implemented in the Story 113.7 landing PR
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the session launches only while Story 113.1's `pyforge.marshal.egm_challenge` is on)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py` (`widen_settings`, the launch cwd), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`plugin_refusal`'s `enabledPlugins` scope), `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-spec`, never by hand)
-**Spec:** `planning-artifacts/specs/spec-113-10-the-challenge-session-carries-no-house-context-checked-at-runtime.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py` (`widen_settings`, the launch cwd), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`plugin_refusal`'s `enabledPlugins` scope), `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-agent-po`, never by hand)
 **Given** `03a7aff5d9`, where `widen_settings` (`adapters/challenge_harness.py:50-67`) reuses `claude.toml`'s settings, so user-scope hooks (`SubagentStart` among them), the `claude-md-and-agents-md` `instructionFiles` plugin config, `CLAUDE.md` and `AGENTS.md` reach the challenge session, and no `Read` deny covers `AGENTS.md`, `CLAUDE.md`, a memlog or `.claude/memory/`
 **When** the story lands
 **Then** the challenge `--settings` sets `disableAllHooks: true` (or limits `--setting-sources`), strips the `instructionFiles` plugin config, carries `enabledPlugins` `{"egm@egm": true}`, and adds `Read` deny rules for `AGENTS.md`, `CLAUDE.md`, `**/.memlog.md` and `.claude/memory/**` with the target excepted; the session launches from a cwd outside the repo; `plugin_refusal` checks the same `enabledPlugins` scope the session uses
 **And** `test_challenge_harness.py` pins hooks off, the `Read` deny list, the target exception and the `enabledPlugins` scope; `Bash`, `Edit` and `Write` stay denied except the run-folder `Write` rule, so turning hooks off removes no guard; MARSHL-CAP-299 is re-derived ("receives exactly" means the adapter frontmatter plus the session's own settings; it names what still reaches a reviewer, managed policies, and whether the orchestrator loads `CLAUDE.md` after this story) with the cascade re-stamp and the scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-241` (FR-241). Restored: `MARSHL-REQ-241` from `archive-v6/epics.md` line 11351 (Story 113.10's `**FR/AD:**` line: `FR-241`).
+The entry covers `MARSHL-REQ-241` (FR-241).

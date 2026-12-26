@@ -80,7 +80,7 @@ Hand-built in an interactive session on the operator's ruling of 2026-10-01 (fix
   — exit 0: 62 passed, 2 skipped.
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — run by `pr-preflight` on push.
 
-## Criteria from v6 epics.md (Story 82.1)
+## Criteria (Story 82.1)
 
 As the operator following a session check's printed remedy,
 I want the `token-kit` and `codegraph-index` remedy to be the command that provisions the kit,

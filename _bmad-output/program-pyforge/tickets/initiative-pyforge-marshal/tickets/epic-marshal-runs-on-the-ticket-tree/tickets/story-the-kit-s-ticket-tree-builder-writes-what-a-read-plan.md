@@ -14,13 +14,6 @@ surface: ["src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticke
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-testing-kit-builds-a-ticket-tree-a-test-can.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - scripts/bmad_v7_convert.py
   - _bmad/method/scripts/tickets.py
 warnings: []
 deferred:
@@ -103,13 +96,7 @@ deferred:
 **Problem:** the builder of Story 139.3 (`pyforge.testing_kit.ticket_store`) writes an initiative ticket that holds
 `type`, `title` and one heading, `[[epic]]` and `[[entry]]` tables with no `covers`, plans with frontmatter and no
 body, and no file beside them, and it refuses a frontmatter value that is a list of mappings (a plan's `deferred:`
-list) with a `ValueError`. Doctor's Story 83.1 stopped on 2026-12-12 because its fixture needs the initiative
-ticket's requirement lines and its frontmatter mappings by Spec slug, and the other reader Stories (doctor's Epic 83,
-scribe's Story 44.1, herald's Epic 74, steward's Epic 165) need more, read from their When and Then: `covers` on an
-epic and on an entry, an epic file's frontmatter and body, a plan no entry names, a plan's body and `deferred:` list,
-`verified:` lines under a requirement line, the initiative's `.memlog.md` and `deferred-work-ledger.md`, an entry's
-`description` and `verify` text (scribe 44.1), an epic's retrospective, a plan's `.patch`, companion and run folders,
-`archive-v6/` and the program's `migration-v6-v7/`.
+list) with a `ValueError`.
 
 **Approach:** few general fields, each keyword-usable, placed after Story 139.3's, each with a default that writes
 what Story 139.3 writes: a frontmatter mapping and a body on the initiative ticket and the epic file, `covers` on an
@@ -132,8 +119,6 @@ start commit's module.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And (`archive-v6/epics.md` once the lead mints it; read from the lead's mint file
-on 2026-12-12):
 
 - **AC1:** package-half unit tests hold each new part by shape and import nothing but the kit and `pyforge-core`
   (`tests/meta/test_ticket_store_imports.py` covers each new test module).
@@ -179,10 +164,6 @@ trigger map 4 failed, 63 passed, the same four ids as the start commit; `lint-ty
 - AC5: `contract.md` rows rewritten (`f933a01791`, `1b7d56666e`); `test_public_contract.py` 17 passed.
 - AC6: the installed script refused no part a reader needs.
 
-Added on the lead's ask the same day: `Entry.description` and `Entry.verify` (`eb62d1179b`), the key names the
-converted store's `tickets.toml` uses, and scribe's run folder, `archive-v6/` memlog and retro and epic memlog in
-the live store (`da95f0983b`). `015868fbf6` takes tracked repository paths out of the tests' fixtures, which the
-trigger map counted as reads outside the kit's package.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -207,7 +188,6 @@ keep final gate (Recommended)' (they are not the operator's words):
   Story 139.3 changes.
 - The fields `Entry.description` and `Entry.verify` were added to the Story's When on the lead's ask the same day,
   for scribe's fixtures.
-- The plan's own deferral (the station-tests workflow still named the v6 contract path of the testing charter, line
   686) is closed: the fix lane of Stories 139.1 and 139.3 (`d53339917a` on the wave's branch) points the
   workflow at the converted contract, and the kit's `test_public_contract.py` reads the converted path (`ef00a7dd44`
   and `4ca57b55d4`).
@@ -228,9 +208,7 @@ review names the kit as owner and names no Story. There is no operator-run proof
   before the Story's entry is in this tree's `tickets.toml`. Status `draft`.
 - 2026-12-12: `tickets.py status` on marshal's initiative exits 0 with one problem, this plan's own line: "ticket 23
   names no entry or leaf file in epic-marshal-runs-on-the-ticket-tree/tickets; skipped" (the entry is minted on the
-  wave branch, not on this tree). Measured on the start commit: `pyforge-testing-kit-test` exit 1 (package half 137
-  passed; live half 48 passed, 2 errors in `test_public_contract.py`, whose `CONTRACT` names the v6 path the
-  conversion moved); store guard 15 passed; steward's trigger map 4 failed, 63 passed. Status `ready-for-dev`.
+  wave branch, not on this tree). Status `ready-for-dev`.
 - 2026-12-12: built in commits `238c0d6ce3` (first set), `aa0ae145f2` (second set), `d8780b358f` (byte proof),
   `d32fe00769` (the contract test's path), `4af337f14c` (README) and `f933a01791` (`contract.md`); `53583bcfa7`
   closes findings D5 and D6 of the review of Story 139.3 and is not this Story's. Status `in-progress`.
@@ -239,6 +217,6 @@ review names the kit as owner and names no Story. There is no operator-run proof
   workflow's live-half path list. Status `in-review`.
 - 2026-12-12: the separate review passed the Story (one review round, no send-back); the deferral of the workflow's live-half path list is closed, since the fix lane of Stories 139.1 and 139.3 points the workflow at the converted contract; seven deferrals added from the review; the lead session's run on the landed tip `f12de1779b` found `tickets.py status` exit 0 with no problem, this plan joined to its entry (running note 78); closed `done` by the lead session's bookkeeping.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-17`, `MARSHL-REQ-265` (FR-265) and `TEST-CAP-8`. Restored: `CORE-CAP-17` from `archive-v6/epics.md` line 13140 (Story 139.23's `**FR/AD:**` line: `spec-pyforge-core:CAP-17`); `MARSHL-REQ-265` from `archive-v6/epics.md` line 13140 (Story 139.23's `**FR/AD:**` line: `FR-265`); `TEST-CAP-8` from `archive-v6/epics.md` line 13140 (Story 139.23's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-8`).
+The entry covers `CORE-CAP-17`, `MARSHL-REQ-265` (FR-265) and `TEST-CAP-8`.

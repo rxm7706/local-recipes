@@ -34,7 +34,7 @@ deferred:
 
 **Block If:** Intent requires inventing multi-repo set behavior (13.3–13.4).
 
-**Never:** Implement multi-repo set (13.3–13.4). Never `scripts/bmad-switch`. Do not silently invent `workspace update` without the logged decision. Do not join Tier-3 rsync into `start` in this story.
+**Never:** Implement multi-repo set (13.3–13.4). Do not silently invent `workspace update` without the logged decision. Do not join Tier-3 rsync into `start` in this story.
 
 ## I/O & Edge-Case Matrix
 
@@ -56,7 +56,6 @@ deferred:
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py` — extend: `status_workspaces`, formatters; add `"status"` to `_WORKSPACE_VERBS`; reuse `_branch_merged_into`, `_git`/`_git_ok`, `load_bookkeeping` (do not scan `git worktree list` for discovery)
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `_add_workspace_subparsers`: add `status` optional slug + `--json`; metavar `{start,ls,clean,status}`
 - `src/shared/packages/pyforge-steward/tests/unit/test_workspace.py` — matrix coverage + foreign invisibility for status
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-scratch-worktree-lifecycle/SPEC.md` — close Open Questions via dated Spec Change Log here (and optionally a one-line pointer there); **do not implement** mirror/`update` verbs
 
 ## Tasks & Acceptance
 
@@ -116,13 +115,13 @@ Ahead/behind: `git rev-list --left-right --count <source>...<branch>` from the w
   - `cli.py` — `status` subparser with optional slug + `--json`
   - `test_workspace.py` — STEWRD-CAP-106 matrix + foreign invisibility + missing-path soft-fail
   - `spec-13-2-…` — Spec Change Log decisions + triage/result
-  - `spec-scratch-worktree-lifecycle/SPEC.md` — open questions closed; pointer to 13.2 log
+  - `spec-scratch-worktree-lifecycle` — open questions closed; pointer to 13.2 log
 - **Review findings:** 1 medium patch applied; 1 low deferred (no-fetch); ~6 rejected (out of scope / intentional decisions / cosmetic).
 - **Follow-up review recommendation:** false (patched: medium 1, low 0 → score 3 < 5; no high)
 - **Verification:** `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests -q` → **754 passed** (workspace unit 22 passed after patch).
 - **Residual risks:** stale remote refs without fetch; concurrent bookkeeping writers (13.1 deferred).
 
-## Criteria from v6 epics.md (Story 13.2)
+## Criteria (Story 13.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-13.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-106 (+ its two open questions)
 **Surface:** steward workspace duty

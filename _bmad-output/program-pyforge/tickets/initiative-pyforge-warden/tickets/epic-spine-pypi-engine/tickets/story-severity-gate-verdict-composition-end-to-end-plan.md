@@ -9,8 +9,7 @@ final_revision: 'b2a032c7dc53063aa8351617d4b60697babb4a25'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
@@ -62,7 +61,7 @@ warnings: [oversized]
 - [x] `tests/fixtures/projects/vuln_critical/` + `tests/fixtures/projects/warn_and_indeterminate/` -- new fixtures for the two end-to-end conformance tests.
 - [x] `tests/conformance/test_scan_harness.py` -- the two new end-to-end tests (AC1, AC2).
 
-**Acceptance Criteria** *(from `epics.md`, story 1.6):*
+**Acceptance Criteria** *(from `tickets.toml`, story 1.6):*
 - Given the `Policy` interface with a hardcoded-sane default, when a critical CVE is present, then the vuln axis emits `policy-violation` and the verdict projects exit 1. (DEP001 blocking on high-confidence mapping is already satisfied by 1.3's shipped `DEFAULT_HYGIENE_POLICY` + documented as 2.1-gated — no change needed here.)
 - Given a synthetic/real `indeterminate`-composing scan, when the verdict composes alongside a live `warn` rung, then `indeterminate` outranks `warn`/`clean` and projects non-zero. Given clean hygiene + no vulns, then status is `clean`, exit 0 (already proven by the existing `clean` fixture; re-confirmed unchanged by this story's test run). No module outside `verdict.py` computes the projection.
 
@@ -119,7 +118,7 @@ warnings: [oversized]
 
 **Residual risks:** The two deferred items in `deferred-work.md` (hygiene's golden test missing the same structural clean-guard; both default-policy tables being unprotected mutable module dicts) are both pre-existing-pattern, low-probability-of-exploitation observations, not regressions from this story. `DEFAULT_VULN_SEVERITY_POLICY` (like `DEFAULT_HYGIENE_POLICY`) remains hardcoded/non-overridable by design — Story 3.1's `ConfigLoader` is the intended lift point.
 
-## Criteria from v6 epics.md (Story 1.6)
+## Criteria (Story 1.6)
 
 As a **PyPI-world developer**,
 I want the gate to fail my build on real problems and pass when clean, via one composed exit code,
@@ -131,8 +130,8 @@ So that CI has one trustworthy signal.
 
 **Given** a **synthetic `indeterminate` fixture component**, **When** the verdict composes, **Then** the `indeterminate` composition path (the highest-risk never-false-green path) is proven **in E1** — `indeterminate` outranks `warn`/`clean` and projects non-zero — even though the first real producer is 2.4 (ref corrected 2026-07-16 post-renumber). **And** clean hygiene + no vulns → status `clean`, exit **0**; no story outside `verdict.py` computes the projection.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-18` (FR-18) and `WARDEN-REQ-20` (FR-20). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-18` (FR-18) and `WARDEN-REQ-20` (FR-20).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-1`. Restored: `WARDEN-CAP-1` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-20`, whose line's arrow names `WARDEN-CAP-1`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 1.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-1`.

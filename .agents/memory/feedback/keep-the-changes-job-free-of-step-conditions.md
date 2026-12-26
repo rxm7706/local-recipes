@@ -11,4 +11,3 @@ A matrix read from the changes job (`fromJSON(needs.changes.outputs.<x>_groups)`
 
 **How to apply:** After editing the changes job, run the preflight's selection and confirm the matrix expands.
 
-**Source:** archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (3)

@@ -108,7 +108,8 @@ REQUIRED_SETTINGS: Final[tuple[RequiredSetting, ...]] = (
             "password (the chart wires it from the existingSecret key of the same "
             "name; compose from the LANGFLOW_SUPERUSER_PASSWORD env file). Langflow "
             "auto-login is forced off, so this is the only way in, and Langflow "
-            "refuses an empty or its legacy default password."
+            "refuses an empty password and the value of its own "
+            "LEGACY_DEFAULT_SUPERUSER_PASSWORD."
         ),
     ),
 )

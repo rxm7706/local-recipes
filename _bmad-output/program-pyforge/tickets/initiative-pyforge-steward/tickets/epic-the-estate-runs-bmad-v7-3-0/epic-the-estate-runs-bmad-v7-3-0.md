@@ -28,8 +28,8 @@ The module set, the lock and the installed skills name v7.3.0, and the skill tha
 - STEWRD-CAP-210: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`.
 - STEWRD-REQ-76 (FR-77): Steward's BMAD upgrade shall remove a retired skill's folder, harness links and lock row before its lock check. ← STEWRD-CAP-209
 - STEWRD-REQ-77 (FR-78): The module set, the lock and the installed skills shall name v7.3.0, with the team's build settings in `bmad-agent-dev.toml`. ← STEWRD-CAP-210
-- STEWRD-CAP-211: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships.
-- STEWRD-REQ-78 (FR-79): The module set, the lock and each harness shall list neither `bmad-build` nor `bmad-build-auto`. ← STEWRD-CAP-211
+- STEWRD-CAP-211: Steward's estate shall carry one build skill, `bmad-agent-dev`, and none of the deprecated build skills that v7.3.0 still ships.
+- STEWRD-REQ-78 (FR-79): The module set, the lock and each harness shall list `bmad-agent-dev` as the one build skill. ← STEWRD-CAP-211
 
 ## Done when
 

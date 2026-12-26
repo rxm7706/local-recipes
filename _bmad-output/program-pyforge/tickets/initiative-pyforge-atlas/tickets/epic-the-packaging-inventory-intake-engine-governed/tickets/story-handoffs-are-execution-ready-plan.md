@@ -165,7 +165,7 @@ _None. No `bad_spec` finding triggered a repair loopback in this run._
   - `[medium]` `[patch]` A `gh project item-add` failure after a successful `gh issue create` was silently unrecoverable on a later run (the row's `OT_Issue_URL` is already set, so the board join treats it as fully tracked forever) -- only merge the URL into `board`/the row after both calls succeed (blind-hunter + edge-case-hunter)
   - `[medium]` `[patch]` `write_dashboard_markdown`'s two new canvas-writer calls were unguarded, so a canvas-write failure (e.g. an unwritable default path) now blocks the previously-independent, already-working gist-markdown publish in both call sites -- wrapped in try/except that logs a warning and continues (blind-hunter + verification-gap)
   - `[medium]` `[patch]` `docs/reference/conda-forge-packaging-inventory-operations_replay.md` documented only the AOSS-Free queue addition, omitting the `--create-issues` live-mutation flag and the two new canvas-path flags -- added runbook entries for both (blind-hunter)
-  - `[low]` `[patch]` `SPEC.md`'s frontmatter status comment still read "ATLAS-CAP-52 (17.2) still backlog" after ATLAS-CAP-52 code landed -- updated to reflect the current state (intent-alignment auditor)
+  - `[low]` `[patch]` the initiative ticket's frontmatter status comment still read "ATLAS-CAP-52 (17.2) still backlog" after ATLAS-CAP-52 code landed -- updated to reflect the current state (intent-alignment auditor)
   - `[medium]` `defer` No rate-limiting/backoff for bulk `gh` calls under live `--create-issues` -- gated behind an opt-in flag requiring deliberate attended execution; recorded in frontmatter `deferred:` for the first real live run (blind-hunter)
   - `[low]` `defer` (x6) -- hardcoded `CANVAS_DIR` (pre-existing convention, not introduced here); `write_ops_canvas`'s "?"-sentinel/`RECIPE_TYPE_ORDER` filtering and `write_workbook_canvas`'s dict-collision/dedup-undercounting (both mirror pre-existing patterns in this file's own `render()`, cosmetic dashboard-only, no live-rendering verification exists for any of the three canvases yet); `write_workbook_canvas`'s `need_pr` bucket excluding no-identity-match names; the missing `try/finally` around the second `load_workbook` call; `_CANVAS_PREFIX` duplicated as a literal instead of imported (blind-hunter + edge-case-hunter)
   - `[low]` `reject` (x5) -- `ISSUE_CREATE_REPO`/`PROJECT_OWNER`/`PROJECT_NUMBER` hardcoded (fixed shared-infrastructure constants, not per-user secrets like the gist id); the `Reason` CSV column being a constant string (functions as intended); no opt-out flag for the AOSS-Free queue write (a local file write with no shared-state side effect, unlike `--skip-gist`); `write_workbook_canvas` opening the xlsx workbook twice (minor local I/O redundancy, no correctness impact); the generated TSX templates' "unused" `cursor/canvas` imports (refuted by direct evidence -- the identical import block is already used, unmodified, by the pre-existing live `identity-2026-08-20.canvas.tsx`, so the runtime does not hard-fail on this) (blind-hunter x4, edge-case-hunter x1)
@@ -186,18 +186,18 @@ _None. No `bad_spec` finding triggered a repair loopback in this run._
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `f58e91bfff` (2026-09-11, "pyforge-mason: promote sprint-status ledger for Story 16.2 -> done"); also `caf8b96f9f` (2026-08-20, "rescue: atlas 16.2 revised work, uncommitted in a stale run worktree"). Ledger row `16-2-handoffs-are-execution-ready: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `f58e91bfff` (2026-09-11, "pyforge-mason:
+promote sprint-status ledger for Story 16.2 -> done"); also `caf8b96f9f` (2026-08-20, "rescue: atlas 16.2 revised
+work, uncommitted in a stale run worktree"). Ledger row `16-2-handoffs-are-execution-ready: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 16.2)
+## Criteria (Story 16.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-17.1 • **FR/AD:** spec-conda-forge-packaging-inventory-operations CAP-2 • **Status:** done
 **Given** a completed run **Then** the OT universe emits one `[Conda-Forge

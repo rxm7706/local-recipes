@@ -8,9 +8,9 @@ until this story. This module proves the routing note exists, states the
 CAP-6 boundary concretely (draft only; never a deck head; the Claude-Design
 -> Vite pipeline stays the deck source of record -- not a bare "wields"
 mention), that CLAUDE.md still never mentions the skill (AD-2), and that
-steward's own `_ROUTING_STORY_NOT_YET_LANDED` carve-out no longer lists this
-row now that the mention exists (the carve-out dict's own comment requires
-its removal the same day).
+steward's own `_ROUTING_STORY_NOT_YET_LANDED` carve-out does not list this
+row (the carve-out dict's own comment requires its removal the day the
+mention lands).
 
 Self-contained (Design Notes): Story 18.2 lives on a sibling branch
 (`herald-r2a`) not present in this worktree's history, so this module does

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-one-opt-in-switch-and-github-authenticates"
+ledger_key = "35-1-one-opt-in-switch-and-github-authenticates"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
 after = ["34.3", "34.7", "35.1"]
 hitl = false
 risk = "low"
-v6_key = "35-2-the-vcs-batches-come-from-the-whole-universe"
+ledger_key = "35-2-the-vcs-batches-come-from-the-whole-universe"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
 after = ["35.1", "35.2"]
 hitl = false
 risk = "low"
-v6_key = "35-3-upstream-versions-and-feedstock-health-come-from-github"
+ledger_key = "35-3-upstream-versions-and-feedstock-health-come-from-github"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
 after = ["35.2"]
 hitl = false
 risk = "low"
-v6_key = "35-4-gitlab-codeberg-and-the-eight-registries-fill"
+ledger_key = "35-4-gitlab-codeberg-and-the-eight-registries-fill"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-5-the-legacy-vcs-branch-honours-the-credentialed-switch"
+ledger_key = "35-5-the-legacy-vcs-branch-honours-the-credentialed-switch"
 
 [[entry]]
 id = 6

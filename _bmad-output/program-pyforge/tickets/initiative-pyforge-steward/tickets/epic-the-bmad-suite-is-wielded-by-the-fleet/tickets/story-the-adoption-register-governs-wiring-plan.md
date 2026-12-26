@@ -119,7 +119,7 @@ deferred:
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md` -- the register itself (§ 1 lines ~9-28, § 2 lines ~30-49). Do not edit its content; read-only source of truth for the new test.
+- Do not edit its content; read-only source of truth for the new test.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py:754` (`build_pipeline_truth_report`), `:964` (`format_pipeline_truth`) -- the live command backing `steward suite pipeline-truth`. Confirmed live 2026-09-07: 13/13 packages, `wired.value` per package matches the register's base category for every row (see this story's own verification run).
 - `.claude/skills/bmad-agent-<station>/SKILL.md` and `customize.toml` for each station (`herald`, `doctor`, `warden`, `scribe`, `marshal`, `steward`, `atlas`, `mason`) -- the persona skills the meta-test greps for a skill-name mention.
 - `CLAUDE.md` (repo root) -- must never mention any § 2 skill name; confirmed today it does not mention `bmad-cis` or `skf-` literally (grepped).
@@ -131,8 +131,6 @@ deferred:
 
 **Execution:**
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` -- new file -- parses `adoption-register.md`'s § 1 and § 2 markdown tables (a small local parser is fine; no new dependency), and implements: (1) a status-cell hygiene test over every § 1 "Status / story" cell; (2) a skill-routing test over every § 2 row, applying the single-station / multi-station / all-stations / not-yet-provisioned branching described in Boundaries & Constraints.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md` -- append a dated `(event)` line recording the live 2026-09-07 `pipeline-truth` re-verification (13/13 base-category agreement) and the CIS routing-text gap finding (named, not silently fixed).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` -- flip `46-1-the-adoption-register-governs-wiring` to `done` via the project's normal sprint-ledger-sync mechanism once verified.
 
 **Acceptance Criteria:**
 - Given a live `steward suite pipeline-truth --json` run, when its 13 packages' `wired.value` are compared against the register's `Wired 2026-09-06` column, then every one agrees at the base-category level (recorded in the memlog), and any disagreement is written up as a named finding rather than silently papered over.
@@ -196,15 +194,13 @@ Status: done
 **Files changed:**
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` (new, then patched this pass) -- 6 tests: § 1 status-cell hygiene (2), § 2 AD-2 routing including the "exactly one" negative check (1), multi/all-station exemption (1), a live pipeline-truth-vs-register agreement test using stubbed network hooks (1), and the single-station branch fixture (1).
 - `AGENTS.md` -- one new pointer line under "Where things are" naming `adoption-register.md` § 2 as the durable home for bmad-suite skill wiring (AD-2).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md` -- two dated entries: the live 2026-09-07 pipeline-truth re-verification, and the named CIS routing-text gap.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` -- `46-1` flipped to `done` (via the project's sprint-ledger-sync mechanism, re-run to also reconcile a transient drift observed mid-session between the Tier-3 feed and the tracked ledger -- see Residual risks).
 
 **Review findings breakdown** (this pass, 27 findings from 4 independent context-free reviewers -- Blind Hunter, Edge Case Hunter, Verification Gap, Intent Alignment):
 - Patched (10 medium-verdict findings, several sharing one fix; distinct code changes: extended `FORBIDDEN_STATUS_WORDS`, added `header[2]` shape assertion, widened the separator-row regex, guarded `next()`/empty-`rows` indexing with clear diagnostics, fixed `_station_shape` to treat `,`/`/`/`;` as multi-station after stripping parentheticals, added the AD-2 "exactly one" negative check, added the live pipeline-truth-vs-register agreement test, added the AGENTS.md pointer line).
 - Deferred (6, recorded in frontmatter `deferred:`): the fixture test's failure-path coverage, `_persona_mentions`'s file-scope limit, no drift guard for newly-provisioned skip-path prefixes, escaped-pipe parsing, `fnmatch`-vs-`endswith` glob matching, substring-vs-word-boundary matching -- all real in principle, all currently inert (verified against the live register/skill tree), none worth speculative complexity today.
 - Rejected (4 false): the CIS routing-text gap being memlog-only (explicitly authorized by this story's own Never clause); pytest-discovery doubt (directly refuted -- suite pass count moved 1104 to 1110); the other two named memlog surfaces looking untouched (pre-satisfied by prior commits, verified); the register itself not being edited (correct "verify, not decide" behavior when zero disagreements were found).
 
-**Process note:** mid-session, `git diff`/`git status` and direct file reads (`cat`/`grep`/`python3`) of `sprint-status-ledger.yaml` disagreed with each other transiently (git reported a pending single-line change that repeated `cat`/`grep`/`python3` reads did not show, and vice versa for an unrelated key). No external process or leftover subagent was found to explain it (`ps aux` showed only this session's own `claude` process; the one previously-launched investigation-only subagent that had gone out of scope was independently confirmed already stopped via `TaskStop`, returning "no task found"). Re-running `sprint-ledger-sync` from the (independently confirmed correct) Tier-3 source and re-checking via `git diff`/`git show` resolved it to a single, clean, correct 1-line diff, which is what's committed. Flagging as environment-level flakiness worth a second look, not a data-integrity defect in this story's own artifacts.
+**Process note:** mid-session, `git diff`/`git status` and direct file reads (`cat`/`grep`/`python3`) of the station's ledger file disagreed with each other transiently (git reported a pending single-line change that repeated `cat`/`grep`/`python3` reads did not show, and vice versa for an unrelated key). No external process or leftover subagent was found to explain it (`ps aux` showed only this session's own `claude` process; the one previously-launched investigation-only subagent that had gone out of scope was independently confirmed already stopped via `TaskStop`, returning "no task found"). Re-running the status sync from the (independently confirmed correct) Tier-3 source and re-checking via `git diff`/`git show` resolved it to a single, clean, correct 1-line diff, which is what's committed. Flagging as environment-level flakiness worth a second look, not a data-integrity defect in this story's own artifacts.
 
 **Follow-up review recommendation: true.** Ten medium-verdict findings were patched this pass, several touching the same parsing helpers (`_station_shape`, `_table_rows`) in quick succession. Specific unverified risk to re-check: confirm the `_station_shape` rewrite (parentheses-stripped-then-separator-check) doesn't misclassify any § 2 row shape not currently present in the register (only the existing rows -- CIS multi, skf all-stations, TEA semicolon-multi, eval-quality slash-multi -- were exercised); and confirm the new live pipeline-truth test stays fast/offline-safe as `SUITE_PACKAGES` grows in future stories (each new package's `wired` probe must stay local-only for the stubbed-hooks approach to remain valid).
 
@@ -212,7 +208,7 @@ Status: done
 
 **Residual risks:** the transient git/file-read disagreement noted above (process note) resolved cleanly but its root cause in this environment is unconfirmed. The two remaining named "Reading C" gaps from the Intent Alignment audit that this pass did NOT address: the other two named memlog surfaces (verified pre-satisfied, no action needed) and the register itself (verified correctly untouched) -- both closed as false findings, not residual risk. The six deferred items above are real-in-principle, currently-inert fragility in the new test's parsing helpers.
 
-## Criteria from v6 epics.md (Story 46.1)
+## Criteria (Story 46.1)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-30 • AD-6 • PRD suite:FR-1
 **Surface:** `specs/spec-bmad-suite-lifecycle/adoption-register.md`, memlogs of `spec-bmad-suite-channel-product` / `spec-bmad-611-era-alignment`, `bmad-agent-steward` skill (routing-note home decision)

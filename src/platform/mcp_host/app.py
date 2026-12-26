@@ -12,8 +12,8 @@ that doesn't need it).
 Every station call is authorized here as the host authorizes it (steward
 Story 133.4): ``authorize_station_scope`` verifies the assertion the host
 forwards -- its signature, its expiry and its ``mcp:<station>`` audience --
-before the request reaches a station's app. The network policy still limits
-who can open the port; it is no longer the only check.
+before the request reaches a station's app. The network policy limits
+who can open the port; it is not the only check.
 """
 
 from __future__ import annotations

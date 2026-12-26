@@ -9,7 +9,6 @@ baseline_commit: "58ee07a0"
 baseline_revision: "a4316334fec7b7ad0aaee536c4c89b811e4eb15c"
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -238,9 +237,8 @@ policy: every changeset carries `rollback:` or a documented
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `41-3-scribe-ddl-moves-into-the-changelog`. Host never imports `pyforge.*`. Contrib and engine tables stay as STEWRD-CAP-9 shipped them. Liquibase from the conda feedstock on the platform image.
+Ledger key `41-3-scribe-ddl-moves-into-the-changelog`. Host never imports `pyforge.*`. Contrib and engine tables stay
+as STEWRD-CAP-9 shipped them. Liquibase from the conda feedstock on the platform image.
 
 **Block If:** Implementation would grant `CREATE` to `platform_app`, run DDL from an initContainer, or fold the map back into one sequence.
 
@@ -254,7 +252,7 @@ Ledger key `41-3-scribe-ddl-moves-into-the-changelog`. Host never imports `pyfor
 - [x] Driver assert-only path + tests
 - [x] Rollback policy doc
 - [x] CI `sqlmigrate` gate still green
-- [x] Ledger `41-3-scribe-ddl-moves-into-the-changelog` → `review`; **`done` is the landing step's** (the Tier-3 feed `sprint-ledger-sync` promotes from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
+- [x] Ledger `41-3-scribe-ddl-moves-into-the-changelog` → `review`; **`done` is the landing step's** (the Tier-3 feed a status is promoted from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
 
 ## Dev Notes
 
@@ -458,7 +456,6 @@ added `pyforge-scribe:4` and hardened three governance gates.
 - `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_pg.py` — `_ensure_schema` → `_assert_provisioned`; new `GraphSchemaMissing`.
 - `src/shared/packages/pyforge-scribe/tests/unit/conftest.py` — provisions the test DB from the changesets, in seq order.
 - `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_pg.py` — no-DDL, named-error, DDL-revoked-role, legacy-table and privilege-gap tests.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — story row → `review`.
 
 **Review findings breakdown.** 6 patches applied (1 high, 4 medium, 1 low);
 8 items deferred (2 high, 5 medium, 1 low) — recorded in frontmatter `deferred`;
@@ -583,10 +580,10 @@ with a memlog naming each accepted path, and the `maintenance` label on the PR.
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 41.3). Sprint change proposal:
+`tickets.toml` Story 41.3). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 41.3)
+## Criteria (Story 41.3)
 
 As a platform operator,
 I want Scribe's `CREATE EXTENSION` / schema / table DDL moved into a scribe-owned Liquibase changeset,

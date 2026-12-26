@@ -11,4 +11,3 @@ A compiled station skill cites source by line; rewording a comment or docstring 
 
 **How to apply:** Diff `wc -l` of a cited file before and after a comment-only change.
 
-**Source:** archive/.claude/memory/feedback/traps-met-renaming-and-then-removing-a-cli-spelling-2026-11.md item (3)

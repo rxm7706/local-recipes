@@ -1,4 +1,4 @@
-"""steward Story 156.2 (STEWRD-CAP-159, amended 2026-11-29; ruling D3): a full green preflight posts its
+"""steward Story 156.2 (STEWRD-CAP-159; ruling D3): a full green preflight posts its
 receipt, the commit status ``pyforge/preflight-full`` on the exact HEAD it ran.
 
 ``gh`` is a fake that records every call and answers by the API path; the clock is fake, so the waiter's polling runs

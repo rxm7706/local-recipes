@@ -90,7 +90,7 @@ curl -sk -o /dev/null -w '%{http_code}' https://platform.apps-crc.testing/ht/
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 12.1)
+## Criteria (Story 12.1)
 
 **Type:** infra • **Effort:** L • **Deps:** S-10.3 • **FR/AD:** pap:PLTFRM-CAP-1, pap:PLTFRM-CAP-6
 **Surface:** `src/platform/deploy/`
@@ -113,7 +113,7 @@ no root); and nothing in the core chart is OCP-specific.
 
 ## Boundaries & Constraints
 
-**Always:** Nothing OCP-specific in the core chart — no `route.openshift.io`/OpenShift kinds or apiVersions anywhere in it (pap:AD-11); Route lives only in the overlay. Platform-image pods (web, worker, migrate) carry the `restricted-v2` contract hardcoded in templates: `runAsNonRoot: true`, NO `runAsUser` anywhere in those pod specs (OCP assigns an arbitrary UID; the image's own `USER 1001:0` covers vanilla K8s), `seccompProfile: RuntimeDefault`, `allowPrivilegeEscalation: false`, `capabilities.drop: [ALL]`. Namespace inventory is exactly PostgreSQL + Redis + the platform image (AD-1; story AC) — the epics.md 12.1 text, unchanged by the 2026-08-21 sprint-change proposal, is the binding contract. Credentials only by reference to a pre-created K8s Secret (pap:AD-12): the chart never renders a Secret and values carry no credential defaults. Image references fully parameterized (registry-relocatable, STEWRD-CAP-6). helm/kubectl come from the `platform-dev` pixi env (pap:AD-16), and Helm 4.x CLI compat is verified live, not assumed. Migrate runs as a `post-install,pre-upgrade` hook Job, never in the image CMD (Containerfile contract: concurrent replicas must not race migrations).
+**Always:** Nothing OCP-specific in the core chart — no `route.openshift.io`/OpenShift kinds or apiVersions anywhere in it (pap:AD-11); Route lives only in the overlay. Platform-image pods (web, worker, migrate) carry the `restricted-v2` contract hardcoded in templates: `runAsNonRoot: true`, NO `runAsUser` anywhere in those pod specs (OCP assigns an arbitrary UID; the image's own `USER 1001:0` covers vanilla K8s), `seccompProfile: RuntimeDefault`, `allowPrivilegeEscalation: false`, `capabilities.drop: [ALL]`. Namespace inventory is exactly PostgreSQL + Redis + the platform image (AD-1; story AC) — the tickets.toml 12.1 text, unchanged by the 2026-08-21 sprint-change proposal, is the binding contract. Credentials only by reference to a pre-created K8s Secret (pap:AD-12): the chart never renders a Secret and values carry no credential defaults. Image references fully parameterized (registry-relocatable, STEWRD-CAP-6). helm/kubectl come from the `platform-dev` pixi env (pap:AD-16), and Helm 4.x CLI compat is verified live, not assumed. Migrate runs as a `post-install,pre-upgrade` hook Job, never in the image CMD (Containerfile contract: concurrent replicas must not race migrations).
 
 **Block If:** the AC's restricted-v2 fields cannot be expressed without an OCP-specific resource in the core chart; or the invariant tests cannot be made to fail (vacuous assertions — a spec-level defect).
 
@@ -241,6 +241,6 @@ The DB-GPT sidecar (AD-6 bounded exception, PVC + singleton) is deliberately abs
 
 **Residual risks:** no live-cluster verification of any kind (pap:AD-16 Tier 3 is attended-only): OCP Route admission, SCC enforcement, PVC binding, and the official postgres/redis images' behavior under an SCC-assigned arbitrary UID are unverified — the deploy README documents the likely need for UID-agnostic data-service image overrides on hardened OCP; the fresh-install migration window (Ready-and-500s until the post-install migrate Job completes) is inherent to the hook design and documented, not eliminated; redis ships unauthenticated inside the namespace (NetworkPolicy/AUTH descoped by this story, named follow-up); the full live pytest run over all of src/platform was not executed (needs Tier-1 databases, proven in Story 11.4 — collection-only here).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-1` and `PLTFRM-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 997, the archived Story 12.1's `**FR/AD:**` field: pap:CAP-1, pap:CAP-6
+The entry covers `PLTFRM-CAP-1` and `PLTFRM-CAP-6`.

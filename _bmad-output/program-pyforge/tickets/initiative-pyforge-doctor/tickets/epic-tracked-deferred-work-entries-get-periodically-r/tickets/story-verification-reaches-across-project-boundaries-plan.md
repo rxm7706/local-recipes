@@ -269,7 +269,7 @@ package.
 pre-existing repo-wide properties, already covered by other tests, or intentional per this
 story's own spec.
 
-## Criteria from v6 epics.md (Story 11.5)
+## Criteria (Story 11.5)
 
 **Given** an entry in project A whose defect was actually fixed by a commit in project B (the
 precedent's real `atlas DW-I5-1` case) **When** Story 11.4's verification runs **Then** it can

@@ -1,9 +1,9 @@
-"""A v6 ledger's rows written as plans, for the ledger and status detectors' tests (doctor Story 83.5).
+"""Story keys and their statuses written as plans, for the ledger and status detectors' tests (doctor Story 83.5).
 
-Before the move to BMAD v7 these tests wrote a project's ``sprint-status-ledger.yaml``; a story's status is now its
-plan's frontmatter. ``write(root, project, rows)`` writes ``rows`` (a ledger's ``key: status`` pairs) as the
+A story's status is its plan's frontmatter. ``write(root, project, rows)`` writes ``rows`` (``key: status`` pairs, a
+key being ``<epic>-<seq>-<slug>``) as the
 project's initiative through the testing kit (marshal Story 139.3): one entry per story key, whose plan reads the
-row's status and carries the key as its ``story`` (the v6 key the conversion keeps) and its ``v6_key``; an ``epic-<n>``
+row's status and carries the key as its ``story`` and its ``ledger_key``; an ``epic-<n>``
 row is that epic ticket's ``status``. Every call rebuilds the whole store from the rows and files each project of
 ``root`` was given, so a later call replaces only its own project's, and ``delete`` takes a project out.
 
@@ -21,7 +21,7 @@ from types import ModuleType
 from pyforge.core import planning_store
 from pyforge.testing_kit import ticket_store as kit
 
-#: Project names the v6 tests gave that are no station: each stands for a station of its own.
+#: Project names the tests give that are no station: each stands for a station of its own.
 _ALIASES = {"alpha": "atlas", "beta": "herald", "proj": "mason"}
 _STORY = re.compile(r"^(\d+)-(\d+)-")
 _EPIC = re.compile(r"^epic-(\d+)$")
@@ -53,8 +53,7 @@ def write(root: Path, project: str, rows: dict[str, str]) -> Path:
 
 
 def merge(root: Path, project: str, rows: dict[str, str], *, keep: bool = False) -> Path:
-    """Add ``rows`` to ``project``'s plans; a key already written keeps its status when ``keep`` is set. A test that
-    wrote a Tier-3 feed and a ledger for one project wrote two files; both are now the one initiative's plans."""
+    """Add ``rows`` to ``project``'s plans; a key already written keeps its status when ``keep`` is set."""
     entry = _state(root).setdefault(initiative(project), {"rows": {}, "files": {}})
     entry["rows"] = {**entry["rows"], **rows} if not keep else {**rows, **entry["rows"]}
     _rebuild(Path(root))
@@ -71,7 +70,7 @@ def write_file(root: Path, project: str, name: str, text: str) -> Path:
 
 def write_ticket(root: Path, project: str, text: str, memlog: str | None = None) -> Path:
     """Make ``text`` ``project``'s initiative ticket (where the fold carries its Spec) and ``memlog`` the
-    ``.memlog.md`` beside it (none when ``None``); a v6 test copied a ``SPEC.md`` and its memlog."""
+    ``.memlog.md`` beside it (none when ``None``)."""
     entry = _state(root).setdefault(initiative(project), {"rows": {}, "files": {}})
     entry["ticket"] = (text, memlog)
     _rebuild(Path(root))
@@ -112,7 +111,7 @@ def _epics(rows: dict[str, str]) -> tuple[kit.Epic, ...]:
             kit.Entry(
                 id=number[1],
                 title=key,
-                v6_key=key,
+                ledger_key=key,
                 plan=kit.Plan(status=status, frontmatter={"story": key}),
             )
         )

@@ -10,7 +10,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-runs-each-task-once-after-its-depe/tickets/story-the-preflight-runs-each-task-once-after-its-depe-plan.md
@@ -171,7 +170,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159: the preflight runs the lanes a PR gates on, each after its own
   dependencies (Story 88.1), selected from CI's rules (Story 71.2), with CI pauses (Story 99.5) and a touched scope
   (Story 103.6). This story refuses the one run shape in which a lane could never start. It mints no CAP and changes
-  no `SPEC.md`.
+  no initiative ticket.
 - **Governance.** `preflight.py` and the two new tests are on `spec-pyforge-steward`'s surface, `preflight.py` also on
   `spec-pyforge-core`'s (every station's `src/`); `pixi.toml` has the co-governors `spec-surface-check` names; herald's
   four meta tests are on `spec-pyforge-herald`'s.
@@ -286,7 +285,7 @@ install and lane runner raise if reached. AC7 reads the live `pixi.toml`. No tes
 ## Binding
 
 - Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159 (the preflight's run contract). No CAP is minted,
-  and no `SPEC.md` text changes.
+  and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-16 (a selected lane strands its dependency)
   entry.
 - Epic: Epic 107 (new), Story 107.1; `epic-107` and `epic-107-retrospective` are minted with it. A new epic because
@@ -304,7 +303,7 @@ install and lane runner raise if reached. AC7 reads the live `pixi.toml`. No tes
 
 ## Epic excerpt
 
-Story 107.1 in `epics.md` § Epic 107: a stranded preflight lane is refused, and pr-preflight-lanes resolves under pixi.
+Story 107.1 in `tickets.toml` § Epic 107: a stranded preflight lane is refused, and pr-preflight-lanes resolves under pixi.
 
 ## Verification
 
@@ -473,7 +472,7 @@ never through a pipe.
   `lanes_dump.py`): byte-identical to the base revision's dump (`cmp` exit 0), 36 rows.
 - `pixi project export conda-environment -e build` compared with `environment.yaml`: byte-identical (`cmp` exit 0);
   `pixi.lock` unchanged. `python scripts/docs_pixi_tasks.py --check`: exit 0.
-- `sprint-ledger-sync -- --project steward --allow-regression` from the worktree-local feed with the old key removed:
+- the status sync for steward, with the regression allowed, from the worktree-local feed with the old key removed:
   exit 0, `droping 1 key(s): 107-1-a-preflight-lane-runs-with-its-dependencies-in-the-runner-and-under-pixi-run`,
   `# stories: 601`; `story-status-check` and `ledger-regression-check` exit 0 after it.
 - `bmad_tea_playwright.py --project pyforge-steward`: exit 0, 387 stories, 140 test files.
@@ -496,7 +495,7 @@ The first cut's run, kept as the record: the steward suite exit 0 (2882 passed, 
 `llms-full-check` and `detectors-ci` (49 detectors pass) each exit 0; `spec-surface-check` exit 0 after nine scoped
 stamps.
 
-## Criteria from v6 epics.md (Story 107.1)
+## Criteria (Story 107.1)
 
 As a contributor whose push runs `pr-preflight`,
 I want a run that would strand a lane on a dependency it leaves out to stop at once and tell me why, and the serial
@@ -506,8 +505,7 @@ So that the preflight never spins on a dependency nobody runs, never runs locall
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fix under spec-pyforge-steward STEWRD-CAP-159 (FR-32; Stories 71.1, 71.2, 88.1, 99.5, 103.6); AD-1, AD-5, AD-8 • Dream 2026-10-16 (a selected lane strands its dependency) • closes `DW-steward-103-6-1`, `DW-steward-103-6-2`, `DW-steward-45-1-1` • orchestrating session's brief and review ruling, 2026-10-16
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1); the story spec records `flag-exempt: detector-or-gate`
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`stranded_dependencies`, `stranded_lane_message`, `run_preflight`); `pixi.toml` (the `depends-on` entries of the five `[feature.site.tasks.*]` tasks that have one; the comment on `pyforge-herald-coverage-gate`); `src/shared/packages/pyforge-steward/tests/unit/test_preflight_stranded_lane.py` (new); `src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py` (new); `src/shared/packages/pyforge-herald/tests/meta/test_docs_site.py`, `test_docs_site_validators.py`, `test_one_generator.py` (the `site` tasks' `depends-on` restated), `test_built_site_tests_install_first.py` (one docstring); `planning-artifacts/deferred-work-ledger.md` (the three rows closed); `planning-artifacts/test-architecture.md` (regenerated by `bmad_tea_playwright.py`)
-**Spec:** `planning-artifacts/specs/spec-107-1-a-stranded-preflight-lane-is-refused-and-pr-preflight-lanes-resolves-under-pixi.md`
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`stranded_dependencies`, `stranded_lane_message`, `run_preflight`); `pixi.toml` (the `depends-on` entries of the five `[feature.site.tasks.*]` tasks that have one; the comment on `pyforge-herald-coverage-gate`); `src/shared/packages/pyforge-steward/tests/unit/test_preflight_stranded_lane.py` (new); `src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py` (new); `src/shared/packages/pyforge-herald/tests/meta/test_docs_site.py`, `test_docs_site_validators.py`, `test_one_generator.py` (the `site` tasks' `depends-on` restated), `test_built_site_tests_install_first.py` (one docstring); `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` (the three rows closed); `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md` (regenerated by `bmad_tea_playwright.py`)
 **Given** `2ca62dbca0`, where `run_preflight` runs the selected lanes (less the paused ones, and in a touched run the cut and the fast core), and a lane whose dependency is not in the run is never ready and never blocked, so the scheduler loops with nothing in flight; and where `pixi run --as-is --dry-run -e pyforge-guild pr-preflight-lanes` exits 1 with "could not find the task 'pages-build'"
 **When** the selection or a CI pause leaves out a dependency of a lane the run keeps, or a touched run's fast core depends on a deferred lane, or `--ignore-ci-pauses` re-adds a paused lane but not the dependency the same pause holds back, or pixi resolves `pr-preflight-lanes` from `pyforge-guild`
 **Then** the run exits 2 before any install or lane, journaling nothing, and names on stderr each stranded lane, why it runs (its selection verdict's reason, the fast-core reason, or the pause of a lane `--ignore-ci-pauses` re-added), each missing dependency, that nothing in CI runs the lane with it, and the fixes (make the CI step run `pixi run <task>`, or add one where no step runs the lane, or drop the `depends-on`; for a fast-core detector, drop the `depends-on` or take the task out of the fast core; under `--ignore-ci-pauses`, name the dependency as its surface's local twin in `docs/governance/ci-surfaces.yaml`, or run without the flag, whose re-adds do not change); and pixi resolves all 36 tasks, because every `site` task's `depends-on` entry names `environment = "site"`

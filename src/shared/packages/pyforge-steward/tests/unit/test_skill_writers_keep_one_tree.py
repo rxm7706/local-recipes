@@ -5,9 +5,9 @@ Since Story 164.9 every skill is a real folder under ``.agents/skills/``, and ``
 hold only relative links to it. Each test here builds a fixture repository laid the way Story 164.9 leaves this one: a
 locked skill, the estate's own entries (two skills and two folders that are no skill), a link to each in
 ``.claude/skills/`` and a link to each skill in ``.devin/skills/``, a lock, a module set and an estate list, all
-committed, and this repository's own layout check (``scripts/skill_lock_check.py``) copied in. It runs steward's writer
-of a skill folder, module provisioning by a row, whole or one named skill of it (the upgrade duty's lay step from a
-conda package, the other writer, is retired by Story 173.1), and holds the tree to that check, run as its command: it
+committed, and this repository's own layout check (``scripts/skill_lock_check.py``) copied in. It runs steward's one writer
+of a skill folder, module provisioning by a row, whole or one named skill of it (the upgrade duty lays no skill
+folder; Story 173.1), and holds the tree to that check, run as its command: it
 exits 0 once the run's output is staged, as the operator's commit would stage it, and a second run changes nothing. A
 planted writer that puts a real folder in a harness folder fails the same assertion on the check's own ``[layout]``
 line. The writer refuses to write through a link and refuses a name a locked module owns, by the check's own estate
@@ -355,14 +355,13 @@ def test_provisioning_writes_the_real_tree_and_makes_both_links(
 def test_provisioning_a_module_by_its_row_writes_the_real_tree_and_makes_both_links(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Story 165.3: `--module utility-skills`, the 6.x name of the utility row, installs that row through the Skills
-    CLI; the layout check exits 0 after it."""
+    """Story 165.3: `--module utility` installs that row through the Skills CLI; the layout check exits 0 after it."""
     root = _one_tree(tmp_path / "repo", rows=("utility",))
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
     monkeypatch.setattr(provision, "repo_root", lambda: root)
 
-    result = provision.ProvisionDuty().run(argparse.Namespace(module="utility-skills"))
+    result = provision.ProvisionDuty().run(argparse.Namespace(module="utility"))
 
     assert result.ok, result.summary
 
@@ -379,7 +378,7 @@ def test_provisioning_tea_by_its_row_holds_the_store_answer_and_leaves_one_tree(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Story 165.3: `--module tea` installs the tea row through the Skills CLI and holds TEA's `test_artifacts` answer
-    at the program folder, as Story 164.3's conversion pinned it; the layout check exits 0 after it."""
+    at the program folder; the layout check exits 0 after it."""
     import tomllib
 
     root = _one_tree(tmp_path / "repo", rows=("tea",))

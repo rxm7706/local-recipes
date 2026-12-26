@@ -117,7 +117,7 @@ Two more operator rulings of 2026-10-09 answer Story 25.15's open questions (rec
 
 So Story 25.15 now retires six directories, `recipes/dbt-core` into `recipes/dbt` among them. It also restores the
 feedstock patch file that `recipes/dbt` lists and lacks, so the survivor builds. Its title changes. Its ledger key keeps
-the mint slug, because `sprint-ledger-sync` restores a key the feed drops and only a fold's re-key map moves one.
+the mint slug, because only a fold's re-key map moves one.
 
 **Story 25.16** is the new fix. A live read of the three adapters' own feedstocks found `dbt-bigquery` v1 at 1.12.1
 (since 2026-09-19), `dbt-postgres` v0 at 1.11.0 and `dbt-redshift` v0 at 1.11.1. Each local `recipe.yaml` holds
@@ -156,4 +156,3 @@ Minted 2026-09-29 (evening) from the station Dream's entry of the same name and 
 
 ## Notes
 
-- Converted from v6 `## Epic 25` (ledger key `epic-25`: done).

@@ -9,9 +9,7 @@ final_revision: '518e3747d226c9b2920f50f070338ff875e31e5f'
 review_loop_iteration: 0  # reset — contract re-issued 2026-08-10, this is a fresh build
 followup_review_recommended: false
 context:
-  - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-jira-github-projects-sync/SPEC.md'
-  - '{project-root}/docs/intake/jira-github-projects-sync/jira-github-projects-sync-prd-and-architecture.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized', 'contract-reissued-2026-08-10']
 ---
 
@@ -105,7 +103,7 @@ operator-executed manual verification step, not a mid-build decision to halt on.
   password); GitHub auth through its existing `GITHUB_TOKEN`/`GH_TOKEN` branch. No new branch
   added there, and this story does not read or modify anything else under
   `.claude/skills/conda-forge-expert/`.
-- Never write to this repo's own `sprint-status-ledger.yaml`, dashboard feed, or any build-line
+- Never write to this repo's own Story statuses, dashboard feed, or any build-line
   artifact (Q1/Non-goals) — the target board/project is external and named only in
   `SyncConfig`.
 - Never implement Mode B (`dlt`/PostgreSQL) — opt-in, out of scope for this story (AD-7).
@@ -643,7 +641,7 @@ at the post-Pass-3 commit) was independently reviewed by Blind Hunter + Edge Cas
     surface/memlog machinery is file-hash drift only, not behavioral/architectural compliance,
     for a capability whose intent is authored by a sibling spec but whose code lives under this
     spec's surface. A structural, repo-wide observation, not specific to this story.
-  - `[low]` `[defer]` (Blind Hunter) `spec-jira-github-projects-sync/SPEC.md` still asserts "no
+  - `[low]` `[defer]` (Blind Hunter) `spec-jira-github-projects-sync` still asserts "no
     sync code ... exists anywhere in this repo yet (verified by grep 2026-08-08)" — stale since
     this story shipped `sync.py`. `surface: []` staying empty is correct (files are governed
     elsewhere); only the prose claim is stale.
@@ -665,7 +663,7 @@ at the post-Pass-3 commit) was independently reviewed by Blind Hunter + Edge Cas
 ### 2026-08-10 — Review pass 5
 
 Cold-context review of the full story diff (baseline `c8503d9def...` — this run's harness
-re-invoked `bmad-dev-auto` for this already-`done` story from a fresh worktree unaware of the
+re-invoked `bmad-agent-dev` for this already-`done` story from a fresh worktree unaware of the
 prior run's unlanded branch; see the Auto Run Result session note above for how the already-
 reviewed commits were recovered and re-verified onto this branch before this pass ran).
 
@@ -1022,7 +1020,7 @@ intent_gap, 0 bad_spec, 4 patch (applied: narrowed the glob per corroborated fee
 contract" clause), 4 defer (appended to `deferred-work.md`: `sync.py` bypasses `_http.py`'s
 existing `resolve_github_api_urls()` for GitHub calls; no semantic architecture-compliance
 detector exists for a sibling-spec-owned capability living under this spec's surface; the sibling
-`spec-jira-github-projects-sync/SPEC.md` has a stale "no sync code exists" claim; the "Config file
+`spec-jira-github-projects-sync` has a stale "no sync code exists" claim; the "Config file
 location" constraint doesn't yet document its own `.gitignore` exception), 3 reject (a
 misapplied-AD claim about `jira_base_url` twice, and a companions-list suggestion inconsistent
 with this repo's own sibling-spec precedent). Full detail: `## Review Triage Log` Pass 4 above.
@@ -1046,8 +1044,8 @@ credentials to exercise in this environment either way.
 
 ### 2026-08-10 — Session note: work recovered from an abandoned sibling run
 
-This story's harness re-invoked `bmad-dev-auto 8-1-bidirectional-propagation` as a fresh attempt
-(`bmad-loop` run `20260810-011324-3763`, baseline `c8503d9def...`, `sprint-status-ledger.yaml`
+This story's harness re-invoked `bmad-agent-dev 8-1-bidirectional-propagation` as a fresh attempt
+(`bmad-loop` run `20260810-011324-3763`, baseline `c8503d9def...`, the station's ledger
 still read `backlog`) even though this exact spec already existed with `status: done`. Investigation
 found the completed, twice-reviewed implementation above was real but orphaned: it lived only on
 run `20260809-231015-941e`'s branch (`bmad-loop/20260809-231015-941e/8-1-bidirectional-propagation`,
@@ -1115,14 +1113,14 @@ pre-implementation baseline; every design/review artifact above (Design Notes, S
 Review Triage Log passes 1–6) is preserved as the record for whoever resolves this next.
 
 **Unblock path:** a genuine architecture decision on the reconcile loop-guard's change-detection
-mechanism — via `bmad-architecture` (or an equivalent operator/architect decision) against
-`spec-jira-github-projects-sync/SPEC.md` and this story's own Design Notes — choosing among (or
-proposing an alternative to) the three options above, then re-invoke `bmad-dev-auto` with
+mechanism — via `bmad-agent-architect` (or an equivalent operator/architect decision) against
+`spec-jira-github-projects-sync` and this story's own Design Notes — choosing among (or
+proposing an alternative to) the three options above, then re-invoke `bmad-agent-dev` with
 `8-1-bidirectional-propagation`; cherry-pick `f070b75daf`+`4527fc02f0` back in as the starting
 point (still fully valid — only the reconcile loop-guard mechanism itself is in question, not the
 config/client/CLI/test scaffolding around it) rather than re-deriving from scratch again.
 
-**Residual note for the harness:** this run's `sprint-status-ledger.yaml`/`sprint-status.yaml`
+**Residual note for the harness:** this run's ledger and `tickets.toml`
 still correctly read `backlog` for this story — no correction needed there. A future run
 re-invoking this exact story slug should read this file's `status: draft` frontmatter (and this
 section) before attempting another fresh implementation from scratch.
@@ -1138,7 +1136,7 @@ turned out to be specific to *that* session's own three commits, not the story o
 already landed the original, pre-fix `b1048105be` + governance-repair `4953d42742` snapshot into
 `main`** — verified by `git merge-base --is-ancestor`, not assumed. PR #389 then correctly
 identified that landed snapshot as defective (the same structural bug this file's history
-already diagnoses) and downgraded `sprint-status-ledger.yaml` from `done` back to `backlog`
+already diagnoses) and downgraded the Story's ledger status from `done` back to `backlog`
 without reverting the code — leaving `main`, and hence this run's actual starting `HEAD`
 (`c41ed99363...`), already carrying the broken `sync.py` as committed, dormant, unused code. This
 run's `baseline_revision` was corrected from the stale `c8503d9def...` to reflect that reality.
@@ -1212,7 +1210,7 @@ required undoing as much as reusing. This session instead started from the code 
 `main` (via PR #383) and rewrote its loop-guard mechanism directly against the re-issued
 contract, which proved simpler than reconciling three divergent historical branches.
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 **FR/AD:** spec-pyforge-steward STEWRD-CAP-57 / FR-27 • **Effort:** L • **Deps:** the three open questions
 **Given** a status/assignee/link change on either board **Then** it reaches the other with

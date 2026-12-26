@@ -71,7 +71,7 @@ Short names used in citations:
 
 ### 0.4 Marks
 - **[run]**: also observed on 2026-12-24 with the versions of section 0.1, in process or through Flask's test client. No server
-  was started, no browser was opened and no model provider was called. The Python and YAML examples in this file were run the same
+  ran, no browser opened and no model provider took a call. The Python and YAML examples in this file were run the same
   way.
 - **unverified**: could not be checked here. **not stated**: the sources are silent.
 - A statement with no mark is a reading of the source cited beside it.
@@ -575,7 +575,7 @@ A filter is dynamic when at least one target uses a loader function, the selecto
 type is numerical, categorical, date, datetime or hierarchical, and the selector is not a `TimePicker` (`Filter.pre_build`). Then:
 - its options or bounds are worked out again on every page load, and when a `data_frame` parameter changes (a `DateTimePicker`
   refreshes its dates, not its times);
-- the user's choice is kept, and is added to the options if it is no longer in the data;
+- the user's choice is kept, and is added to the options if it is not in the data;
 - the column must keep its type while the dashboard runs, or "has changed type" is raised (date and datetime may change places);
 - the selector is built invisible and shown once the callback answers. This repository met that as an empty control in browser
   tests, and pins a frame to avoid it (`atlas/src/pyforge/atlas/dashboard/app.py:_data_page`).
@@ -1398,7 +1398,7 @@ Pydantic wraps these in a `ValidationError`.
 | `KeyError: 'table'` when a module is imported **[run]** | `@capture("table")` | `@capture("ag_grid")` |
 | `Invalid CapturedCallable. Supply a function imported from vizro.actions or defined with decorator @capture('action').` **[run]** | a built-in action inside `vm.Action` | pass it to `actions=` directly |
 | `… must have data_frame argument to use capture('…').` **[run]** | the parameter has another name | rename it to `data_frame` |
-| `… must supply a value to data_frame argument.` **[run]** | the function was called without data | pass a frame or a name |
+| `… must supply a value to data_frame argument.` **[run]** | the function ran without data | pass a frame or a name |
 | `Invalid parameter args. CapturedCallable does not accept functions with positional-only or variadic positional parameters` **[run]** | `*args` in the function | remove it |
 | `Failed to import function '…' from any of the attempted paths` **[run]** | wrong `_target_` | use a built-in name or a full import path |
 | `CapturedCallable object must contain the key '_target_'` **[run]** | missing key, or the dictionary was validated before | add it; validate a copy |

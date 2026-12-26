@@ -48,16 +48,11 @@ def _repo_root() -> Path:
 def test_live_fleet_proves_capability_effect_no_caller_finding() -> None:
     """Live fleet proof — Story 21.3 caution: not a single synthetic join value.
 
-    Restated by the review fix of doctor Story 83.12 (2026-12-17). The test required at least one live
-    ``capability-effect-no-caller`` finding: the original target (2026-09-09) was ``spec-risk-tiered-review-depth``
-    symbols ``classify_review_tier`` / ``resolve_review_cycles`` with zero callers outside ``core/gate.py`` and
-    ``tests/unit/test_gate.py`` (a capability of the marshal initiative since the move to v7: ``MARSHL-CAP-220`` to
-    ``MARSHL-CAP-223``). Marshal Story 33.5 wired ``cli/gate.py`` callers at ``cli/gate.py:701`` and ``:705``, and on
-    the v7 tree the run yields hundreds of findings of the other three checks and none of that one, so a no-caller
-    finding is no longer something the tree holds. The test now holds what the tree yields: the live run yields
-    findings; each is one of the four checks, names its capability by the prefixed id its initiative ticket holds
-    (the ticket of the project the finding names), and names the project by its slug; a no-caller finding, where the
-    tree holds one again, stays a WARN, and one on the risk-tier symbols says it is a whole-word textual scan.
+    The test holds what the tree yields (doctor Story 83.12): the live run yields findings; each is one of the four
+    checks, names its capability by the prefixed id its initiative ticket holds (the ticket of the project the
+    finding names), and names the project by its slug; a no-caller finding, where the tree holds one, is a WARN, and
+    one on marshal's risk-tier symbols (``classify_review_tier`` / ``resolve_review_cycles``) says it is a whole-word
+    textual scan.
     """
     root = _repo_root()
     findings = capability_effect.gather_caller_reach(root)

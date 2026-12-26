@@ -7,11 +7,9 @@ moved the backing store from a JSON file to the shared SQLite database in
 JSON array stored as a ``TEXT`` column -- no cross-record query needs it
 normalized (Simplicity First), the same reasoning ``claims.py``'s
 ``evidence``/``edit_history`` and ``notices.py``'s ``revisions`` columns
-follow. See ``archive/docs/dreams/herald-moments-2-4-live-backend.md`` for the
-full live-database shape this module's data-access seam originally
-existed to swap behind without a CLI/web-tab contract change -- this story
-is that swap, for progress/claims/notices' local storage (not a live
-server).
+follow. The module's data-access seam lets the storage change without a
+CLI/web-tab contract change: progress/claims/notices keep local storage, not
+a live server.
 
 **Uniqueness key.** ``(station, date)`` -- the epics doc's own Story 8.2 AC
 ("Creates new Progress record for today (if not exists)") implies at most
@@ -159,12 +157,10 @@ def _reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]
 
 
 def _read_legacy_json(progress_path: Path) -> list[Progress]:
-    """The pre-Story-13.3 JSON-file reader, preserved verbatim for the
-    one-time legacy import (``db.py``'s ``_import_legacy_v1``) -- so a
-    legacy ``progress.json`` that fails this exact validation still raises
-    the identical ``errors.HeraldError`` at migration time (Boundaries &
-    Constraints). No longer ``read_all``'s own body; that now reads
-    through ``db.py``."""
+    """The ``progress.json`` reader of the one-time JSON import (``db.py``'s
+    ``_import_legacy_v1``): a ``progress.json`` that fails this validation
+    raises ``errors.HeraldError`` at migration time (Boundaries &
+    Constraints). ``read_all`` reads through ``db.py``."""
     try:
         with progress_path.open(encoding="utf-8") as fh:
             document = json.load(fh, object_pairs_hook=_reject_duplicate_keys)
@@ -265,10 +261,9 @@ def write_all(progress_path: Path, records: list[Progress]) -> None:
 
 def _write_all_unlocked(progress_path: Path, records: list[Progress]) -> None:
     """``write_all``'s body -- see the module docstring's Concurrency
-    section for why this no longer needs to avoid a separate lock
-    acquisition the way it did under ``locking.locked``: ``db.transaction``
-    is reentrant, so calling this from inside ``upsert``'s own open
-    transaction (or ``write_all``'s) simply joins it."""
+    section: ``db.transaction`` is reentrant, so calling this from inside
+    ``upsert``'s own open transaction (or ``write_all``'s) simply joins
+    it."""
     ordered = sorted(records, key=lambda r: (r.station, r.date))
     try:
         with db.transaction(progress_path) as conn:

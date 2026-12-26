@@ -29,8 +29,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-verb-says-whether-this-machine-is-ready-for/tickets/story-steward-init-reads-its-checks-from-a-tracked-fil-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-verb-says-whether-this-machine-is-ready-for/tickets/story-the-container-pod-ocp-and-nkp-profiles-say-what-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - .claude/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
+  - .agents/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -149,7 +148,7 @@ Ledger key: `135-3-one-onboarding-tutorial-takes-a-bare-machine-to-a-ready-verdi
 - 2026-11-25: review finding closed: the tutorial now starts from a bare machine with a Step 0 (each the operator's step): install pixi with the installer from pixi's installation page (`curl -fsSL https://pixi.sh/install.sh | sh`; the PowerShell line for Windows), `pixi global install git gh` or the OS package manager, `git clone https://github.com/rxm7706/local-recipes.git`, `gh auth login`; then `pixi install --frozen -e pyforge-guild` (an agent may run it). Every profile re-run on this laptop; changed output refreshed: the gh API budget (4988), the `--class software` verdict line (`desktop READY (software checks only)`) in the how-to, and the `classes` field in the pasted container JSON entry. The how-to's `--class` sentence now says a narrowed run is not the profile's verdict, and its prerequisites point at Step 0. `verified:` stays 2026-11-25. `docs-map-hygiene-check` 0; `docs-currency-check` 2 for the same reason as above (two named sources untracked until committed). The skill regeneration (AC6, AC7) is still not done here.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied and re-reviewed; the full local `pr-preflight` gates the PR that lands it (branch `open-rows-and-onboarding-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 135.3)
+## Criteria (Story 135.3)
 
 As a new developer, or the operator setting up a new machine,
 I want one page that takes me from a bare machine to a ready verdict for the kind of work I will do,
@@ -158,7 +157,6 @@ So that I do not assemble the path from six pages, and the page I follow shows o
 **Type:** feature • **Effort:** M • **Deps:** S-135.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-183 (minted 2026-11-25), FR-57 ← STEWRD-CAP-183; reads `spec-pyforge-doctor:DOCTOR-CAP-84` (documentation currency) and spec-pyforge-unifying-strategy UNIFY-CAP-15 (the station skill; no text change); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a readiness check is a detector, and this story is its documentation and its compiled skill: nothing in it runs behind a flag (roster list))
 **Surface:** `docs/tutorials/onboard-a-machine.md`, `docs/tutorials/README.md`, `docs/tutorials/getting-started.md`, `docs/tutorials/local-platform-development.md`, `docs/how-to/bootstrap-a-machine-with-steward.md`, `docs/how-to/run-and-read-pr-preflight.md`, `docs/map.yaml`, `docs/MAP.md`, `.claude/skills/pyforge-steward/**`, `.claude/skills/.export-manifest.json`, `.claude/skills/export-skill-result-*.json`, `AGENTS.md`, `docs/reference/skills-catalog.md`
-**Spec:** `planning-artifacts/specs/spec-135-3-one-onboarding-tutorial-takes-a-bare-machine-to-a-ready-verdict-per-profile.md`
 **Given** Stories 135.1 and 135.2 shipped the profiles, and the path from a bare machine to a working one is spread over `bootstrap-a-machine-with-steward.md`, `getting-started.md`, `local-platform-development.md`, `ocp-cluster-bringup.md`, `host-nebari.md` and `run-and-read-pr-preflight.md`, the first of which shows the podman failure as expected output
 **When** `docs/tutorials/onboard-a-machine.md` is written in the tutorial structure of the documentation style guide, one step per profile, each step running `steward init --profile <name>`, reading the remedies and re-running to a verdict, with every command run on this machine and its real output pasted; the page is registered in `docs/map.yaml` and `docs/MAP.md` is regenerated; the bootstrap how-to is rewritten for profiles and the other pages point to the tutorial; and the steward station skill is regenerated with `skf-update-skill`
 **Then** the tutorial's `sources:` name the files it describes and its `verified:` is the date its commands were run, a profile this laptop cannot reach shows its real NOT READY report and says so, and the bootstrap how-to no longer shows a podman failure as normal
@@ -166,6 +164,6 @@ So that I do not assemble the path from six pages, and the page I follow shows o
 **And** `docs-map-hygiene-check`, `docs-currency-check`, `governance-currency` and `general-docs-consistency-check` pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-56` (FR-57). Restored on the evidence of `archive-v6/epics.md` line 10255, the archived Story 135.3's `**FR/AD:**` field: spec-pyforge-steward CAP-183 (minted 2026-11-25), FR-57 ← CAP-183; reads `spec-pyforge-doctor:CAP-84` (documentation currency) and spec-pyf
+The entry covers `STEWRD-REQ-56` (FR-57).

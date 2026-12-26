@@ -39,7 +39,7 @@ exits 0 at `2d90c634f3`), and mason's ledger row
 `21-4-opengrep-is-repackaged-from-its-release-binaries-as-a-local-only-recipe` reads `done`. `recipes/opengrep/recipe.yaml`
 is on main at version `1.30.2`, built on linux-64; its binary is `opengrep`, and its test checks `opengrep --version`. The
 operator ruled the same day (verbatim): "yes flip the six cleared stories and dispatch them". The ledger key moved
-`blocked -> backlog` through a worktree-local Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`;
+`blocked -> backlog`;
 this spec is `ready-for-dev`.
 
 **Not yet true on 2026-10-10: the package does not resolve.** The second half of the condition above does not hold.
@@ -125,7 +125,7 @@ Type / Effort / Deps: feature / M / — (cross-station: mason Story 21.4).
 Parent Spec capability: `spec-pyforge-warden` WARDEN-CAP-25 (FR-42).
 Dream: `docs/dreams/pyforge-warden.md` § Realization log → *2026-09-28 (night) — Proposed: the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the enterprise fleet*.
 Ledger key: `15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict`.
-Ledger status at mint: `blocked` — until mason Story 21.4 (the opengrep conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.4 `done`), through the Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`.
+Ledger status at mint: `blocked` — until mason Story 21.4 (the opengrep conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.4 `done`).
 Deps: — (cross-station: mason Story 21.4).
 
 ## Verification
@@ -170,20 +170,19 @@ Residual: opengrep conda package is linux-64-only on SelfExplainML; other platfo
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 15.1 Surface line now names the package `pixi.toml` (:58) for the run-dependency range instead of its `pyproject.toml`, adds `cli.py` (the flag-OFF filter) and the two test files, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). The Deps line is left as minted; § Currency reconciliation — 2026-10-10 records the flip. No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 15.1 Surface line now names the package `pixi.toml` (:58) for the run-dependency range instead of its `pyproject.toml`, adds `cli.py` (the flag-OFF filter) and the two test files, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). The Deps line is left as minted; § Currency reconciliation — 2026-10-10 records the flip. No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — (cross-station: mason Story 21.4 ships the opengrep conda package; ledger `blocked` until the operator flips it) • **FR/AD:** spec-pyforge-warden WARDEN-CAP-25 (FR-42) • suite:AD-4
 **Flag:** `pyforge.warden.sast_opengrep` (OFF: `opengrep` is not a selectable optional scanner, as today)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/scanner_plugins.py` (`opengrep` beside `ghas`), a new `src/shared/packages/pyforge-warden/src/pyforge/warden/sast.py` (argv, result-to-note mapping), `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (opengrep through `_engine_env()` with a tested version range), `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py` (the flag-OFF filter), a new `src/shared/packages/pyforge-warden/src/pyforge/warden/data/sast-rules/` (the estate's rules), `src/shared/packages/pyforge-warden/pixi.toml` (the run-dependency range, :58), `pixi.toml` / `pixi.lock` / `environment.yaml` (the warden feature), `src/shared/packages/pyforge-warden/tests/unit/test_sast_opengrep.py`, `src/shared/packages/pyforge-warden/tests/meta/test_engine_version_range_sync.py`, `src/platform/config/flags.json` (amended 2026-11-01 in place: the run-dependency range sits in the package's `pixi.toml` at :58 and not in its `pyproject.toml`, which the line named; the CLI's flag filter and the two test files are named; every path written in full, EGM audit WAR-D-C3)
-**Spec:** `planning-artifacts/specs/spec-15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** `WARDEN_OPTIONAL_SCANNERS=opengrep` and a fixture repo that trips an estate rule
 **When** `warden scan` runs
 **Then** the report's `advisory` carries a note naming the tool, rule id, path, line and severity, and the status and exit code equal the same run with the scanner disabled
 **And** the invocation names only the local rules path (no registry config, no metrics), so the socket-guard stays green
 **And** an absent binary leaves a default run green (Story 9.3's test), and CodeQL appears nowhere
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-42` (FR-42). Restored on the evidence of `archive-v6/epics.md` line 955, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-25 (FR-42).
+The entry covers `WARDEN-REQ-42` (FR-42).

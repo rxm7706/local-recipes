@@ -253,7 +253,7 @@ def load_estate_cache(parquet: str | os.PathLike[str] | None = None) -> pd.DataF
 
 
 def load_detail(parquet: str | os.PathLike[str] | None = None, *, now: int) -> pd.DataFrame:
-    """`detail-cf-atlas` — the full per-package metric row (build_packages_model)."""
+    """`detail-conda-forge-atlas` — the full per-package metric row (build_packages_model)."""
     return _bsl_query_or_empty(
         parquet,
         models.build_packages_model,
@@ -316,7 +316,7 @@ def load_find_alternative(parquet: str | os.PathLike[str] | None = None, *, now:
 def load_adoption_stage(parquet: str | os.PathLike[str] | None = None, *, now: int) -> pd.DataFrame:
     """`adoption-stage` — the dedicated portfolio-wide lifecycle VIEW; re-uses
     build_packages_model (no new model — the dimension already exists, AC-2 style
-    reuse), over the SAME composed semantic_packages store `detail-cf-atlas` binds to."""
+    reuse), over the SAME composed semantic_packages store `detail-conda-forge-atlas` binds to."""
     return _bsl_query_or_empty(
         parquet,
         models.build_packages_model,

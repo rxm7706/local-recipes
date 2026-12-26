@@ -40,7 +40,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 _STOPWORDS = {
@@ -76,7 +76,7 @@ def find_alternatives(
     exits 1 on a missing DB."""
     if conn is None:
         if not DB_PATH.exists():
-            print(f"cf_atlas.db not found at {DB_PATH}.", file=sys.stderr)
+            print(f"conda_forge_atlas.db not found at {DB_PATH}.", file=sys.stderr)
             sys.exit(1)
         conn = sqlite3.connect(DB_PATH)
     # row_factory is required by this function's dict-style row access; set it

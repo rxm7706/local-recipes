@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-25", "WARDEN-REQ-42"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict"
+ledger_key = "15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["WARDEN-CAP-25", "WARDEN-REQ-42"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-2-opengrep-runs-estate-authored-rules-and-its-offline-flags-are-pinned-by-test"
+ledger_key = "15-2-opengrep-runs-estate-authored-rules-and-its-offline-flags-are-pinned-by-test"

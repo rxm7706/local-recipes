@@ -137,21 +137,22 @@ pyforge-herald-test` -- 599 passed, 2 skipped.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `a8577c09f4` (2026-08-21, "doctor: split HERALD-CAP-8 out of Epic 11; fix stale Story 10.2 text"); also `f1a3c28ba8` (2026-08-15, "doctor: correct 4 false-done ledger entries; resolve Story 10.2's HERALD-CAP-2 data source"); also `3fbf29750a` (2026-08-08, "herald: Story 10.2/10.4 — notice authoring workflow & CLI"). Ledger row `10-2-notice-authoring-workflow-cli: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-deferred-work-resolution-sweep/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `a8577c09f4` (2026-08-21, "doctor: split
+HERALD-CAP-8 out of Epic 11; fix stale Story 10.2 text"); also `f1a3c28ba8` (2026-08-15, "doctor: correct 4 false-done
+ledger entries; resolve Story 10.2's HERALD-CAP-2 data source"); also `3fbf29750a` (2026-08-08, "herald: Story
+10.2/10.4 — notice authoring workflow & CLI"). Ledger row `10-2-notice-authoring-workflow-cli: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 10.2)
+## Criteria (Story 10.2)
 
 **Status:** done  ·  **Ledger key:** `10-2-notice-authoring-workflow-cli`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-17` (FR-5.2). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 130 maps FR-5.1 to FR-5.6 to Epic 10, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

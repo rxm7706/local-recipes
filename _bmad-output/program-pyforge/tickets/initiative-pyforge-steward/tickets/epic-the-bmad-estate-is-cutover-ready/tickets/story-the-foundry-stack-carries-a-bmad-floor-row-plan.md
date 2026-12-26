@@ -5,7 +5,6 @@ ticket: 4
 created: 2026-09-07
 baseline_revision: 3fa06f200a
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
@@ -23,7 +22,7 @@ the spine's own memlog: `"the foundry Stack table gains a bmad-* floor row
 ... relayed from spec-bmad-suite-lifecycle CAP-9; rendered into the spine
 by Story 47.4, not by hand now"`) into the actual `ARCHITECTURE-SPINE.md`
 § Stack table — a single new row, content already fully specified by both
-the memlog decision and this story's own epics.md text, with zero new
+the memlog decision and this story's own tickets.toml text, with zero new
 judgment calls to make. Verified live: § Stack (line 249) currently has
 exactly 8 rows (pixi, pixi-build backends, Python, rattler-build,
 py-rattler-build, conda-smithy, conda-build, GitHub Actions) and none of
@@ -31,7 +30,7 @@ them names any `bmad-*` package.
 
 ## Boundaries & Constraints
 
-- **The row's content is fixed, not derived here** — both the epics.md
+- **The row's content is fixed, not derived here** — both the tickets.toml
   story text and the spine's own memlog decision independently specify the
   identical package list and floor versions:
   `bmad-method >=6.12.0`, `bmad-loop >=0.11.1`,
@@ -65,7 +64,7 @@ them names any `bmad-*` package.
 | `cutover-readiness.md` G9 | State cell: dated, records the row addition |
 | `.memlog.md` (spec-bmad-suite-lifecycle) | One new event |
 | `.memlog.md` (this architecture's own, `architecture-python-foundry-cutover-2026-09-04/.memlog.md`) | Optionally, a follow-on `(event)` line noting the 2026-09-06 decision was rendered (not required by the Surface line, but keeps that memlog's own decision-to-render trail closed — a judgment call, documented if applied) |
-| `sprint-status-ledger.yaml` | `47-4-...: backlog` → `done` |
+| Story status | `47-4-...: backlog` → `done` |
 
 </intent-contract>
 
@@ -80,16 +79,15 @@ them names any `bmad-*` package.
     match the existing table's own naming convention, e.g. "pixi (both
     workspaces)" uses a parenthetical scope note, so "bmad-* suite floor"
     or similar is consistent style).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/cutover-readiness.md`
   - G9 row: state cell dated, records the addition.
 - `.memlog.md` for `spec-bmad-suite-lifecycle`: one event.
-- `sprint-status-ledger.yaml`: `47-4-...: backlog` → `done`.
+- Story status: `47-4-...: backlog` → `done`.
 
 ## Tasks & Acceptance
 
 1. **Add the `bmad-*` floor row to § Stack.**
    - AC: the table has 9 rows after the edit; the new row's content
-     matches the epics.md text verbatim for the package/version list and
+     matches the tickets.toml text verbatim for the package/version list and
      the win-64 exclusion note; no existing row's content changed.
 2. **Update `cutover-readiness.md` G9; no other row.**
    - AC: `git diff` on this file shows only G9 changed.
@@ -114,12 +112,12 @@ findings requiring a patch; 1 INFO-level, non-blocking note about this
 spec's own Boundaries wording, not about the delivered content.
 
 - **Reviewer note (INFO, not patched):** this spec's Boundaries section
-  claimed the epics.md story text and the architecture's own memlog
+  claimed the tickets.toml story text and the architecture's own memlog
   decision "independently specify the identical package list" — the
   reviewer found the memlog actually uses abbreviated shorthand (`skf`,
   `CIS`, `TEA`, `BMB`, etc.) and never literally states the win-64
-  exclusion clause, while epics.md has the full package names and that
-  clause spelled out. The DELIVERED table row matches epics.md (the
+  exclusion clause, while tickets.toml has the full package names and that
+  clause spelled out. The DELIVERED table row matches tickets.toml (the
   operative acceptance-criteria source) exactly, verbatim — the two
   sources are semantically consistent (the memlog's abbreviations are
   established shorthand for the same conda packages, confirmed
@@ -138,9 +136,9 @@ Post-review verification: `pixi run -e pyforge-steward pyforge-steward-test`
 
 ## Design Notes
 
-- **Why this story doesn't invoke the full `bmad-architecture` persona/
+- **Why this story doesn't invoke the full `bmad-agent-architect` persona/
   update workflow as a nested skill call:** the Surface line names
-  "`bmad-architecture` update" as the CANONICAL mechanism this repo
+  "`bmad-agent-architect` update" as the CANONICAL mechanism this repo
   generally uses for spine changes, but the actual content here is
   already fully decided (by the cited 2026-09-06 memlog decision) with
   zero open judgment calls beyond table placement — a full persona-driven
@@ -155,7 +153,7 @@ Post-review verification: `pixi run -e pyforge-steward pyforge-steward-test`
   beyond the one already documented (Boundaries & Constraints: appending
   after "GitHub Actions"). `ARCHITECTURE-SPINE.md` § Stack gained the 9th
   row verbatim per the Code Map's literal text (also cross-checked against
-  the architecture's own `.memlog.md` line 81 decision and `epics.md`
+  the architecture's own `.memlog.md` line 81 decision and `tickets.toml`
   Story 47.4's acceptance clause — all three sources agree). No AD id
   touched; no other row, the mermaid diagram, or the Structural Seed block
   changed (`git diff` on `ARCHITECTURE-SPINE.md` shows a single added
@@ -168,7 +166,7 @@ Post-review verification: `pixi run -e pyforge-steward pyforge-steward-test`
   I/O Matrix's optional item, one follow-on `(event)` line in the
   architecture's own `.memlog.md` closing the 2026-09-06 decision's
   render trail.
-- `sprint-status-ledger.yaml` key `47-4-the-foundry-stack-carries-a-bmad-floor-row`
+- Ledger key `47-4-the-foundry-stack-carries-a-bmad-floor-row`
   flipped `backlog` → `done`.
 - `pyforge-steward-test` re-run clean afterward — no source code touched
   this story, so the suite's pass count is unchanged from before this
@@ -180,7 +178,7 @@ Status: done
 Blocking condition: none
 
 Smallest, lowest-risk story in this batch: one new row added to
-`ARCHITECTURE-SPINE.md`'s § Stack table, content matching epics.md's own
+`ARCHITECTURE-SPINE.md`'s § Stack table, content matching tickets.toml's own
 acceptance text verbatim, rendering the already-made 2026-09-06 memlog
 decision. `cutover-readiness.md` G9 resolved; no other row touched. A
 single-reviewer pass (documented reduction given the trivial scope) found
@@ -188,8 +186,5 @@ zero findings requiring a patch — one INFO-level nit about this spec's own
 prose (not the delivered content) left unpatched as not worth the churn.
 Final suite: 1180 passed (unchanged, zero source-code changes).
 
-## Criteria from v6 epics.md (Story 47.4)
+## Criteria (Story 47.4)
 
-**Type:** docs • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-38 (G9) • AD-8
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md` § Stack (via `bmad-architecture` update from its memlog — the `(decision)` landed 2026-09-06), `cutover-readiness.md` G9
-**Given** the spine memlog decision of 2026-09-06 **When** `bmad-architecture` update re-distills the cutover spine **Then** § Stack gains one row: `bmad-method >=6.12.0, bmad-loop >=0.11.1, bmad-module-skill-forge >=2.1.0 (linux-64 only), bmad-creative-intelligence-suite, bmad-method-test-architecture-enterprise, bmad-eval-quality, bmad-utility-skills, bmad-builder` with the note that win-64 (44.11) excludes skf and eval-quality; AD ids unchanged

@@ -465,7 +465,7 @@ def test_a_failed_refresh_denies_and_never_serves_the_login_time_claims(
     client = Client()
     _login_through_the_idp(client, idp)
     del idp.claims_by_access_token["access-1"]
-    idp.refresh_grants.clear()  # the IdP no longer honours the refresh token
+    idp.refresh_grants.clear()  # the IdP refuses the refresh token
     # The session still carries the login-time claims granting the role.
     assert client.session[IDP_TOKEN_CLAIMS_SESSION_KEY]["groups"] == _LOGIN_TIME_GROUPS
 

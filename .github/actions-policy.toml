@@ -1,28 +1,43 @@
-# Global GitHub Actions master switch for this private repo.
+# GitHub Actions switch for this repository.
 #
 # GitHub does not read this file. Apply it with:
 #   python scripts/apply_actions_policy.py --fix
 # Default (no --fix) is a read-only check that the live repo matches this file.
 #
-# enabled = false  → PUT actions/permissions enabled=false. No billed minutes.
-# enabled = true   → turn Actions back on, then enable ONLY allow_when_enabled
-#                    (every other workflow stays disabled_manually).
+# enabled = false  -> PUT actions/permissions enabled=false: no workflow runs.
+# enabled = true   -> Actions on, and ONLY the workflows in allow_when_enabled
+#                    are enabled (every other workflow is disabled_manually).
 #
-# Already applied live 2026-08-24 (spending limit / failed payment). Flip this
-# file and re-run --fix when billing is restored — do not toggle the GitHub
-# UI by hand or the file and the live switch will drift.
+# The repository is public: standard GitHub-hosted runners are free and
+# unlimited there (Linux and Windows 4 vCPU / 16 GB, macOS arm64 3 vCPU / 7 GB,
+# macOS Intel 4 vCPU / 14 GB). Every workflow names a standard label; a larger
+# runner (a `-large` or `-xlarge` label) is billed and is not used.
+#
+# Change the switch here and re-run --fix; a toggle in the GitHub UI by hand
+# makes the file and the live switch drift.
 #
 # GitHub-owned "Dependabot Updates" / "Dependency Graph" cannot be disabled
-# (API 422). They do not start billed jobs while the master switch is false.
+# (API 422).
 
-enabled = false
+enabled = true
 
-# First workflows to turn back on. Both are ubuntu, minutes-cheap, and the
-# ones this repo actually relies on for recipe PRs / spec drift.
-# Leave disabled until then: Test macOS (macos-15-large), Test Windows,
-# Test Linux / Test All, Platform CI, Coverage gates, Dashboard (daily cron),
-# Kedro-Viz publish, Sync PyPI mappings.
 allow_when_enabled = [
-    "staged-recipes-linter.yml",
+    "cfe-regression-net.yml",
+    "ci-canary.yml",
+    "copilot-setup-steps.yml",
     "detectors.yml",
+    "kedro-viz-publish.yml",
+    "lint-types.yml",
+    "marshal-local-recipes-seed-oracle.yml",
+    "pages.yml",
+    "platform-ci.yml",
+    "platform-deploy.yml",
+    "pyforge-pip-install.yml",
+    "pyforge-station-tests.yml",
+    "substrate-nightly.yml",
+    "sync-pypi-mappings.yml",
+    "test-all.yml",
+    "test-linux.yml",
+    "test-macos.yml",
+    "test-windows.yml",
 ]

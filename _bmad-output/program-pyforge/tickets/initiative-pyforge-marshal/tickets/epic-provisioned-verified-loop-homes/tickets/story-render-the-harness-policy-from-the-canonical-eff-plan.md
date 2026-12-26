@@ -10,7 +10,6 @@ baseline_revision: '99ba90ea4e1546f43ceef512253ed4d8eaa3be96'
 final_revision: 'c45e135bbd7b9b11e963e90e7af166aae14c89c0'
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md'
 warnings: ['oversized']
 ---
 
@@ -37,7 +36,7 @@ warnings: ['oversized']
 - The vendored `_POLICY_TEMPLATE` covers every OTHER harness key (the ~20 keys `EffectivePolicy` does not model) at bmad-loop's own stock defaults, with these named, evidence-based exceptions hardcoded as this story's "tracked canonical source" for repo-wide policy (AD-35's closing point 4 -- changing one of these means editing this constant, never the rendered file): `review.trigger = "always"` (AD-35's own named example -- the 2026-07-25/26 standing independent-review decision), `scm.isolation = "worktree"` and `scm.merge_strategy = "squash"` (the per-story-branch workflow every current loop home depends on operationally -- silently reverting to bmad-loop's stock `none`/`merge` would break the multi-home worktree model this factory runs on), `scm.rollback_on_failure = true`, `limits.session_timeout_min = 180`, baseline `[adapter].model = "sonnet"` / `[adapter.review].model = "fable"` (today's uniform cross-home convention, confirmed by inspecting all 9 live loop homes' `.bmad-loop/policy.toml`).
 - `write_policy_toml(effective, loop_home: Path, *, difficulty: str | None = None) -> Path` is the I/O boundary: calls `render_policy_toml`, then writes `<loop_home>/.bmad-loop/policy.toml` WHOLE via write-to-temp-then-`os.replace` (same atomic pattern as `cli/config.py::materialize`) -- it never reads an existing file at that path first; every call fully replaces prior content, matching "written whole -- never patched, never merged" (AD-12).
 - `.gitignore` gains a `.bmad-loop/policy.toml` entry near the existing `.bmad-loop/` rules.
-- The LAST implementation step (after `render_policy_toml`/`write_policy_toml` are implemented and their tests pass) is `git rm --cached .bmad-loop/policy.toml` at the repo root -- untracking must not precede rendering (epics.md's own hard sequencing note), and `git rm --cached` leaves the working-tree file in place so no loop home's live config disappears.
+- The LAST implementation step (after `render_policy_toml`/`write_policy_toml` are implemented and their tests pass) is `git rm --cached .bmad-loop/policy.toml` at the repo root -- untracking must not precede rendering (tickets.toml's own hard sequencing note), and `git rm --cached` leaves the working-tree file in place so no loop home's live config disappears.
 - A meta-test asserts `git ls-files` no longer lists `.bmad-loop/policy.toml` and that `.gitignore` covers it.
 
 **Block If:** None identified.
@@ -104,7 +103,7 @@ warnings: ['oversized']
   - `[low]` `[patch]` `pyproject.toml`'s dependency-list comment still read "adapters/harness_bmadloop.py stays a docstring-only seam this story (no code resolves or invokes it yet)" -- now false, since this diff adds ~150 lines of real, tested rendering logic to that exact module. Updated to describe the actual state (vendored-template rendering, still no runtime `bmad_loop` dependency, Story 1.9 still owns declaring one).
   - `defer` (medium): no project-policy source anywhere in the repo currently supplies `pyforge-marshal`'s own tuned `gate_mode="none"`/`max_followup_reviews=2` -- the first real caller of `write_policy_toml` will render Marshal's bare `DEFAULT_POLICY` values instead, silently reintroducing a previously-incident-causing default (DW-AD23-3). Not this story's problem (Story 1.10 renders a given `EffectivePolicy`; supplying the project layer is Story 1.4/1.7's job), but recorded so that story doesn't ship the regression by omission.
   - `defer` (medium): `_POLICY_TEMPLATE` is a hand-vendored, unpinned-version snapshot of the installed `bmad_loop` 0.9.0 schema with no drift detector, and root `pixi.toml`'s `bmad-loop = ">=0.9.0"` has no upper bound -- a future harness upgrade with a renamed/changed-default key would go unnoticed. Deliberately out of this story's scope (vendoring was chosen specifically to avoid an `import bmad_loop` dependency and its pixi.lock blast radius); a lightweight version-aware drift check is a reasonable follow-up.
-  - `defer` (low): `write_policy_toml`'s unconditional whole-file overwrite will discard harness-native state living in the same file outside Marshal's control (`bmad-loop mux set`'s `[mux].backend`, TUI-resized `[tui]` pane geometry) the moment this path runs against a live loop home more than once. This is a direct consequence of AD-12/AD-35's own "written whole -- never patched, never merged" invariant (epics.md's own Story 1.10 AC text, not a choice introduced by this spec) -- any fix needs an architecture-level carve-out, a product decision outside this story's authority.
+  - `defer` (low): `write_policy_toml`'s unconditional whole-file overwrite will discard harness-native state living in the same file outside Marshal's control (`bmad-loop mux set`'s `[mux].backend`, TUI-resized `[tui]` pane geometry) the moment this path runs against a live loop home more than once. This is a direct consequence of AD-12/AD-35's own "written whole -- never patched, never merged" invariant (tickets.toml's own Story 1.10 AC text, not a choice introduced by this spec) -- any fix needs an architecture-level carve-out, a product decision outside this story's authority.
   - `defer` (low): untracking only stops the F-1 bleed going forward; a loop-home branch that diverged before this fix landed (the motivating `loop-pyforge-herald` example, 17+/27− of herald-specific policy on the shared tracked file) still needs a manual rebase/re-merge per affected home. Operational rollout concern, not a code defect in this story's surface.
   - `reject` (low): `write_policy_toml`'s `mkdir(parents=True, exist_ok=True)` will create a typo'd/stale `loop_home`'s full directory tree with no complaint -- this exactly mirrors `cli/config.py::materialize()`'s own already-accepted convention (Story 1.3); a caller-side path bug is the caller's concern, not this function's.
   - `reject` (low): suggested pinning the 6 hardcoded template override values against this exact repo's own live `.bmad-loop/policy.toml` in a test -- that file is precisely what this story untracks/gitignores, so a test depending on its continued presence/content would be fragile in CI and a fresh clone, contradicting the story's own artifact-hygiene goal.
@@ -165,7 +164,7 @@ warnings: ['oversized']
 
 **Residual risks:** the three deferred items (transition-window stock-defaults exposure until a caller is wired; where the repo-wide `max_followup_reviews=2` value gets a durable home; relocation of the deleted file's operational commentary) are real but owned by the orchestrator's ledger and later stories (1.4/1.7), per this spec's own scope boundaries. The already-ledgered mux/TUI whole-file-overwrite carve-out remains an architecture-level product decision.
 
-## Criteria from v6 epics.md (Story 1.10)
+## Criteria (Story 1.10)
 
 As the operator,
 I want Marshal to **render** `.bmad-loop/policy.toml` from the composed policy rather than anyone hand-editing it,
@@ -198,6 +197,6 @@ So that per-project and per-tier settings reach the harness without a shared tra
 
 > **SEQUENCING (hard).** Untracking must not precede rendering. Until this story lands, `.bmad-loop/policy.toml` stays tracked, because a fresh loop home cloned without it would leave `bmad-loop` with no policy at all. `git rm --cached` is the **last** step of this story, not a preparatory one.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-78` (FR-49), `MARSHL-REQ-79` (FR-50) and `MARSHL-REQ-80` (FR-51). Restored: `MARSHL-REQ-78` from `archive-v6/epics.md` line 256 (Story 1.10's `**FR/AD:**` line: `FR-49`); `MARSHL-REQ-79` from `archive-v6/epics.md` line 256 (Story 1.10's `**FR/AD:**` line: `FR-50`); `MARSHL-REQ-80` from `archive-v6/epics.md` line 256 (Story 1.10's `**FR/AD:**` line: `FR-51`).
+The entry covers `MARSHL-REQ-78` (FR-49), `MARSHL-REQ-79` (FR-50) and `MARSHL-REQ-80` (FR-51).

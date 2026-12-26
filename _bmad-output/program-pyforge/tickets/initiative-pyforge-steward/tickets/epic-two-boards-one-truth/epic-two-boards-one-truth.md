@@ -35,16 +35,16 @@ comparison on the correctness path** — `updated_at` may only select candidates
 `trigger=schedule`, never decide.
 
 **Audit note (Phase 1 backlog-truth, 2026-08-10 —
-`planning-artifacts/implementation-readiness-report-2026-08-10.md`).** 8.1 landed (PR #397);
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/implementation-readiness-report-2026-08-10/implementation-readiness-report-2026-08-10.md`).** 8.1 landed (PR #397);
 verdicts on the rest (post-blind-review): **8.2 and 8.3 STILL-VALID, narrowed** — both
 mechanisms landed with 8.1; each story's deliverable is its demonstration test, exactly as the
 frozen 8-1 spec sequenced (`spec-8-1-bidirectional-propagation.md:116-120`); 8.2's test must
 also cover the non-atomic baseline-refresh failure path (`sync.py:869-880`). A stale Tier-3
 `blocked` record for 8.2 predates the AD-5 amendment — clear it at loop-home preflight before
-re-spin.
+the restart.
 
-**RESPEC resolved (`bmad-correct-course`, 2026-08-13 —
-`planning-artifacts/sprint-change-proposal-2026-08-13.md`).** The original 8.4/8.5
+**RESPEC resolved (`bmad-agent-po`, 2026-08-13 —
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-13/sprint-change-proposal-2026-08-13.md`).** The original 8.4/8.5
 `NEEDS-RESPEC` verdict split into one genuine gap and one false positive. **8.4's batch
 premise genuinely had no producer story** — `trigger=schedule`'s candidate enumeration (AD-2/
 AD-5, already decided) was never assigned to any story, so a new Story 8.4 below builds it;
@@ -75,4 +75,3 @@ Value delivered.
 
 ## Notes
 
-- Converted from v6 `## Epic 8` (ledger key `epic-8`: done).

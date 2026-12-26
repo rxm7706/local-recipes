@@ -7,10 +7,7 @@ status: done
 review_loop_iteration: 1
 followup_review_recommended: false
 final_revision: 'd421b19cf592418703746528f8aadb0099c3120'
-context:
-  - spec-bmad-loop-baseline-drift/SPEC.md
-  - spec-bmad-loop-intent-gap-work-preservation/SPEC.md
-  - spec-marshal-token-economy/SPEC.md
+context: []
 warnings: []
 deferred: []
 baseline_revision: '9109bb0f8e381c9db6de3f051d4c02fbe51e604c'
@@ -91,7 +88,7 @@ Status: done
 - `tests/scripts/test_missing_preserve_check.py` — EMPTY_PLANES + dispatch missing/present tests
 - `tests/scripts/test_fleet_picture_baseline_drift_attention.py` — tuple unpack fix
 - `spec-33-7-…md` — story contract
-- `sprint-status-ledger.yaml` — 33-7 → done
+- Story status — 33-7 → done
 
 **Review:** 0 patches applied; 3 findings rejected as false/low.
 
@@ -104,13 +101,13 @@ Status: done
 **Commands:**
 - `pixi run -e local-recipes python -m pytest tests/scripts/test_bmad_loop_baseline_drift_check.py tests/scripts/test_missing_preserve_check.py -q` — expected: all pass
 
-## Criteria from v6 epics.md (Story 33.7)
+## Criteria (Story 33.7)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-loop-baseline-drift CAP-1..3 • spec-bmad-loop-intent-gap-work-preservation CAP-1..2 • batch row **C6**
 **Surface:** `scripts/bmad_loop_baseline_drift_check.py` (`:72`, `:142`), `scripts/missing_preserve_check.py` (`:61`), `pixi.toml` (`baseline-drift-check` at `:932`, `missing-preserve-check` at `:940-942`), `scripts/detectors.py`
 **Given** both detectors scan `~/.bmad-loops/<slug>/.bmad-loop/runs/` only, the newest run in **any** of the eight loop homes is 2026-08-22 (six stopped on or before 2026-08-20; warden on 2026-07-24), and the live engine writes to `_bmad-output/projects/<slug>/implementation-artifacts/dispatch-runs/` — so both exit **0 "OK"** over an empty observation plane, a false green by `pixi.toml:1033`'s own rule that *a detector that cannot run reports unknown, NEVER green* **When** each detector reads both planes and classifies its own observability **Then** a run on either plane is examined, and a detector with **nothing to observe exits 2** (`could-not-observe`, scope=runtime) with the reason named — never 0
 **And** the exit-2 branch is proven by a test that points the detector at an empty tree, because the failure this story fixes is precisely a green that nobody questioned
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-50`, `MARSHL-CAP-51`, `MARSHL-CAP-52`, `MARSHL-CAP-61` and `MARSHL-CAP-62`. Restored: `MARSHL-CAP-50` from `archive-v6/epics.md` line 5272 (Story 33.7's `**FR/AD:**` line: `CAP-1..2`); `MARSHL-CAP-51` from `archive-v6/epics.md` line 5272 (Story 33.7's `**FR/AD:**` line: `CAP-1..2`); `MARSHL-CAP-52` from `archive-v6/epics.md` line 5272 (Story 33.7's `**FR/AD:**` line: `CAP-1..3`); `MARSHL-CAP-61` from `archive-v6/epics.md` line 5272 (Story 33.7's `**FR/AD:**` line: `CAP-1..2`); `MARSHL-CAP-62` from `archive-v6/epics.md` line 5272 (Story 33.7's `**FR/AD:**` line: `CAP-1..2`).
+The entry covers `MARSHL-CAP-50`, `MARSHL-CAP-51`, `MARSHL-CAP-52`, `MARSHL-CAP-61` and `MARSHL-CAP-62`.

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-276", "MARSHL-REQ-222"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-1-a-landed-dispatch-reads-completed-when-the-primary-checkout-cannot-be-fast-forwarded"
+ledger_key = "67-1-a-landed-dispatch-reads-completed-when-the-primary-checkout-cannot-be-fast-forwarded"

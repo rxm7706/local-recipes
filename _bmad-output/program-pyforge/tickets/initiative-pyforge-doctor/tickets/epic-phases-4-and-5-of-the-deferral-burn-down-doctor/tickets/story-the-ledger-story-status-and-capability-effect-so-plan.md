@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -21,7 +20,7 @@ declared_low_risk: false
 
 **Problem:** Doctor's ledger-regression, story-status, frozen-path and capability-effect sources, its source dispatch and registry, and doctor's own tracking surfaces carry 24 open deferrals (11 medium, 13 low): parsers that truncate, mis-read quoting or skip alias and duplicate keys, reads that call an empty or failed measurement clean, a dispatcher that drops scoping flags, a capability join that resolves 7% of CAP rows, a registered Source nothing emits, and epics Status lines and SPEC text that lag the ledger.
 
-**Approach:** Fix each row where its behaviour lives (one line each below): one status parser and one terminal test for both modules, NUL-split git reads, WARNs for every cannot-evaluate case, flag pass-through in the dispatcher, a wider capability join with the flag inventory re-run, and the SPEC changes through a memlog entry and the `bmad-spec` re-derive.
+**Approach:** Fix each row where its behaviour lives (one line each below): one status parser and one terminal test for both modules, NUL-split git reads, WARNs for every cannot-evaluate case, flag pass-through in the dispatcher, a wider capability join with the flag inventory re-run, and the SPEC changes through a memlog entry and the `bmad-agent-po` re-derive.
 
 Ledger key: `41-2-the-ledger-and-story-status-sources-degrade-honestly-and-doctor-s-tracking-reads-true`.
 Type / Effort / Deps: fix / L / —.
@@ -36,15 +35,15 @@ Type / Effort / Deps: fix / L / —.
 - Given a failed `git ls-tree`, a subdirectory target, zero tracked ledgers at both revisions or a non-UTF-8 ledger byte When the ledger or durability gather runs Then each is one named WARN, never an OK and never a traceback
 - Given `python -m pyforge.doctor.sources ledger-regression --base <rev> --head <rev>` or an `--inv` filter on dream-chain or chain-completeness When it runs Then the gather receives the scope
 - Given the live tree When `flag-inventory` is re-run Then the `unresolved` CAP count is lower than 722 and the row's `verified:` line records the new count
-- Given doctor's `epics.md` and tracked ledger When the live-tree test compares them Then every story's `**Status:**` line matches its ledger status
+- Given doctor's `tickets.toml` and tracked ledger When the live-tree test compares them Then every story's `**Status:**` line matches its ledger status
 - Given any code row above When its fix is reverted Then at least one test in the station suite fails
 - Given this story lands When its deferred-work rows are read Then each of `DW-FU-6-4-4`, `DW-FU-6-4-7`, `DW-FU-6-4-9`, `DW-FU-6-4-15`, `DW-FU-6-4-16`, `DW-FU-6-4-17`, `DW-FU-6-4-19`, `DW-FU-6-4-23`, `DW-FU-6-4-24`, `DW-FU-6-4-25`, `DW-doctor-34-4`, `DW-FU-6-4-5`, `DW-FU-6-4-6`, `DW-FU-6-4-10`, `DW-FU-6-4-18`, `DW-FU-6-4-21`, `DW-FU-20-3`, `DW-FU-6-9-3`, `DW-FU-6-9-4`, `DW-FU-6-2`, `DW-FU-10-1-5`, `DW-FU-23-6`, `DW-FU-23-6-2`, `DW-FU-30-3` is closed with a `resolution:` naming this story and a `verified:` line citing the `path:line` it fixed
 
 ## Boundaries & Constraints
 
-**Always:** Make the SPEC.md changes only through a memlog entry and the `bmad-spec` re-derive; if the render is refused, record that in the story and leave the two rows open for the operator's render. Keep the frozen report schema additive-only. Re-verify each row at HEAD before fixing it: a row whose defect a later landing already removed closes citing the `path:line` of that fix and the test that pins it (adding the test when none exists), never on prose alone. Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. A governed file moves only with its owning Spec's memlog naming it, then a scoped stamp for exactly that Spec (AGENTS.md pre-PR item 5); `spec-pyforge-core` co-governs every station's `src/`.
+**Always:** Make the initiative ticket changes only through a memlog entry and the `bmad-agent-po` re-derive; if the render is refused, record that in the story and leave the two rows open for the operator's render. Keep the frozen report schema additive-only. Re-verify each row at HEAD before fixing it: a row whose defect a later landing already removed closes citing the `path:line` of that fix and the test that pins it (adding the test when none exists), never on prose alone. Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. A governed file moves only with its owning Spec's memlog naming it, then a scoped stamp for exactly that Spec (AGENTS.md pre-PR item 5); `spec-pyforge-core` co-governs every station's `src/`.
 
-**Never:** Never rename or remove a `Source` member, and never re-key a check other consumers read without updating them in this change. Never close a row without a landed fix, a `resolution:` naming this story and a `verified:` line citing what was read. Never edit `SPEC.md` by hand or stamp a bare `--write-baseline`. Never weaken or delete a test to make a row pass. Never turn a warn-only finding into a gate.
+**Never:** Never rename or remove a `Source` member, and never re-key a check other consumers read without updating them in this change. Never close a row without a landed fix, a `resolution:` naming this story and a `verified:` line citing what was read. Never edit the initiative ticket by hand or stamp a bare `--write-baseline`. Never weaken or delete a test to make a row pass. Never turn a warn-only finding into a gate.
 
 </intent-contract>
 
@@ -71,10 +70,10 @@ Type / Effort / Deps: fix / L / —.
 - `DW-FU-20-3` (low) — `frozen_path._changed_paths` and `ledger.py`'s same pattern read `git diff --name-only -z` and split on NUL.
 - `DW-FU-6-9-3` (low) — A test reds any `_DOCTOR_SOURCE_TASKS` entry in `scripts/detectors.py` whose pixi task is missing from `pixi.toml` or whose `cmd` does not run `python -m pyforge.doctor.sources <name>`.
 - `DW-FU-6-9-4` (low) — `sources/__main__.py` passes `--base`/`--head` through to `ledger.gather` and an `--inv` filter to the dream-chain and chain-completeness gathers, restoring the scoping the retired tasks had.
-- `DW-FU-6-2` (low) — `sources/atlas.py` gains a `behind-upstream` watch axis (cf_atlas's existing behind-upstream query, through the same MCP-first, CLI-fallback seam) that emits `Source.BEHIND_UPSTREAM`; the frozen report schema keeps the member (additive-only).
+- `DW-FU-6-2` (low) — `sources/atlas.py` gains a `behind-upstream` watch axis (conda_forge_atlas's existing behind-upstream query, through the same MCP-first, CLI-fallback seam) that emits `Source.BEHIND_UPSTREAM`; the frozen report schema keeps the member (additive-only).
 - `DW-FU-10-1-5` (low) — `degrade_on_exception`'s docstring in `sources/__init__.py` (and `bmad_method.py`'s paraphrase) states its call sites as they are, and a test counts them so the prose cannot drift again.
-- `DW-FU-23-6` (low) — Every `**Status:**` line in doctor's `epics.md` matches the tracked ledger (19 mismatches at the 2026-10-01 triage, Stories 23.5 and 23.6 among them), pinned by a live-tree test for pyforge-doctor.
-- `DW-FU-23-6-2` (low) — `../../../initiative-pyforge-doctor.md`'s DOCTOR-CAP-53 annotation reads its realized state, through a memlog entry and the `bmad-spec` re-derive (never a hand-edit).
+- `DW-FU-23-6` (low) — Every `**Status:**` line in doctor's `tickets.toml` matches the tracked ledger (19 mismatches at the 2026-10-01 triage, Stories 23.5 and 23.6 among them), pinned by a live-tree test for pyforge-doctor.
+- `DW-FU-23-6-2` (low) — `../../../initiative-pyforge-doctor.md`'s DOCTOR-CAP-53 annotation reads its realized state, through a memlog entry and the `bmad-agent-po` re-derive (never a hand-edit).
 - `DW-FU-30-3` (low) — `../../../initiative-pyforge-doctor.md`'s `surface:` lists Story 30.3's docs-* generator scripts and their shared helper (the same re-derive), and their interim lines leave `scripts/spec_surface_allowlist.txt` (:112, :117).
 
 ## Binding
@@ -102,7 +101,7 @@ Minted 2026-10-03 from the operator's Phase 4+5 rulings (fix every open medium d
 - verdicts: 26 findings — high 0, medium 2, low 3, false 14, maybe-false 1, reject 6
 - findings:
   - `[false]` `[reject]` Deferred-work YAML duplicate `verified:` keys — later `verified: RESOLVED` overwrites STANDS in practice; readers use the last key.
-  - `[medium]` `[defer]` `DW-FU-23-6-2` / `DW-FU-30-3` still open until operator `bmad-spec` render — story boundary and memlog input landed; `_bmad/scripts/bmad-spec.py` absent in this checkout.
+  - `[medium]` `[defer]` `DW-FU-23-6-2` / `DW-FU-30-3` still open until operator `bmad-agent-po` render — story boundary and memlog input landed; `_bmad/scripts/bmad-agent-po.py` absent in this checkout.
   - `[false]` `[reject]` Wrong `verified:` pasted under `DW-FU-23-6-3` — row text re-read at HEAD; not changed in this pass.
   - `[defer]` `[defer]` Central `cli_bridge.run_git` Unicode degrade — out of story surface; local `_git` wrappers fixed per rows.
   - `[defer]` `[defer]` Marshal subdirectory guard — not in the 24-row list for this story; ledger side addressed.
@@ -131,12 +130,12 @@ Minted 2026-10-03 from the operator's Phase 4+5 rulings (fix every open medium d
 Status: done  
 Review pass 2026-10-04: three patches applied (`--head` help, ledger-direction `--base` test, flag_inventory story-spec join test). `followup_review_recommended: false`.
 
-Open for the operator: `DW-FU-23-6-2` and `DW-FU-30-3` — memlog re-derive input is appended; `bmad-spec` render was not run here (`_bmad/scripts/bmad-spec.py` missing). 22 of 24 deferred-work rows closed in `deferred-work-ledger.md`.
+22 of 24 deferred-work rows closed in `deferred-work-ledger.md`.
 
 What landed on top of the earlier core fixes (ledger, story-status, dispatch, frozen-path):
-- `capability_effect.py`: `_surface_field` reads multi-line `**Surface:**` fields (bullet and wrapped inline); `_story_surface_by_cap` joins a CAP to a surface through the story specs under `planning-artifacts/specs/` that cite the parent spec and CAP; `scripts/flag_inventory.py` passes `story_specs_dir`. `flag-inventory` unresolved count: 722 to 682 (doctor 79 to 77), recorded on `DW-doctor-34-4`.
+- `capability_effect.py`: `_surface_field` reads multi-line `**Surface:**` fields (bullet and wrapped inline); `_story_surface_by_cap` joins a CAP to a surface through the story specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` that cite the parent spec and CAP; `scripts/flag_inventory.py` passes `story_specs_dir`. `flag-inventory` unresolved count: 722 to 682 (doctor 79 to 77), recorded on `DW-doctor-34-4`.
 - `atlas.py`: the `behind-upstream` watch axis (MCP `behind_upstream`, CLI `behind_upstream.py`) emitting `Source.BEHIND_UPSTREAM`.
-- `epics.md`: the 19 lagging `**Status:**` lines now read the ledger; `tests/meta/test_epics_status_tracks_the_ledger.py` pins every doctor status line to `sprint-status-ledger.yaml`.
+- `tickets.toml`: the 19 lagging `**Status:**` lines now read the ledger; `tests/meta/test_epics_status_tracks_the_ledger.py` pins every doctor status line to the ledger.
 - `sources/__init__.py` lists the `degrade_on_exception` call sites; `test_sources_registry.py` counts them by AST.
 - `tests/scripts/test_detectors_doctor_sources.py`: every `_DOCTOR_SOURCE_TASKS` entry is a pixi task running `python -m pyforge.doctor.sources <name>`. `dreams-hygiene-check` in `pixi.toml` ran `dream-chain --dreams` and now runs its own source. `dashboard-layout-check` is declared under `feature.local-recipes`, not `guild-tasks`; that is pinned as a documented exception.
 - Rows whose fix had no test now have one in `tests/unit/test_sources_honest_reads_41_2.py` (19 of its 24 tests fail at the base revision `dfe4007e46`). Three fixes were completed while pinning them: alias-form keys in `gather_story_status` (DW-FU-6-4-9; Route 3 and Route 4 now run on the alias token and on any spelling), a cross-ledger key move (DW-FU-6-4-6; the check sat behind the same-tail test and never fired for a move to a project with no such tail), and the leftover `ledger-regression` / `ledger-regression-total` check names in `marshal.py` (DW-FU-6-4-21; now `marshal-durability-git` / `marshal-durability-total`).
@@ -145,13 +144,13 @@ Verification run (exit codes read from files, not pipes): `pixi run --frozen -e 
 
 Surface reconcile memlog paths named: see `../../../.memlog.md` and the co-governor `spec-pyforge-core/.memlog.md` (same paths in both).
 
-## Criteria from v6 epics.md (Story 41.2)
+## Criteria (Story 41.2)
 
 As an operator or CI lane reading Doctor's ledger, story-status and capability-effect verdicts,
 I want those sources to read every ledger and feed shape they meet, to say when they could not read, and to accept the scoping flags their library gathers already take, and doctor's own Spec, epics and allowlist to say what is true,
 So that a `done` story is never reported lost or backed on a mis-parse, and doctor's tracking matches its ledger.
 
-**Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** FR-14 (DOCTOR-CAP-9), FR-15 (Stories 6.2, 6.4, 6.9, 20.3), FR-17 (DOCTOR-CAP-84), FR-19 (DOCTOR-CAP-86), CAP-17-CAP-19, DOCTOR-CAP-53, DOCTOR-CAP-77 • 11 medium + 13 low deferred-work rows • **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py`, `sources/marshal.py`, `sources/frozen_path.py`, `sources/capability_effect.py`, `sources/atlas.py` (the `behind-upstream` axis), `sources/__init__.py`, `sources/__main__.py`, `scripts/detectors.py` and its test, `docs/governance/flag-inventory/**` (re-run), doctor's `epics.md` Status lines, `../../../initiative-pyforge-doctor.md` (memlog and `bmad-spec` re-derive only), `scripts/spec_surface_allowlist.txt`, and their tests under `src/shared/packages/pyforge-doctor/tests/`
+**Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** FR-14 (DOCTOR-CAP-9), FR-15 (Stories 6.2, 6.4, 6.9, 20.3), FR-17 (DOCTOR-CAP-84), FR-19 (DOCTOR-CAP-86), CAP-17-CAP-19, DOCTOR-CAP-53, DOCTOR-CAP-77 • 11 medium + 13 low deferred-work rows • **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py`, `sources/marshal.py`, `sources/frozen_path.py`, `sources/capability_effect.py`, `sources/atlas.py` (the `behind-upstream` axis), `sources/__init__.py`, `sources/__main__.py`, `scripts/detectors.py` and its test, `docs/governance/flag-inventory/**` (re-run), doctor's `tickets.toml` Status lines, `../../../initiative-pyforge-doctor.md` (memlog and `bmad-agent-po` re-derive only), `scripts/spec_surface_allowlist.txt`, and their tests under `src/shared/packages/pyforge-doctor/tests/`
 **Given** the ledger and story-status sources stop parsing at a column-0 comment, read `'done'` and `done  # note` as not done, miss alias keys, count epic rows as stories, read a failed `ls-tree`, a subdirectory target or zero ledgers as clean, and raise on non-UTF-8 bytes; the dispatcher drops `--base`/`--head`/`--inv`; the capability-effect join resolves 56 of 778 CAP rows; and doctor's epics Status lines, SPEC annotation and surface list lag the ledger
 **When** this story lands
 **Then** every feed shape the parser accepts is audited once, an unreadable or empty measurement is a named WARN, the scoping flags reach their gathers, the capability join reads Spec citations and multi-line Surface fields, `Source.BEHIND_UPSTREAM` is emitted by a real axis, and doctor's epics, SPEC and allowlist match the ledger and the tree

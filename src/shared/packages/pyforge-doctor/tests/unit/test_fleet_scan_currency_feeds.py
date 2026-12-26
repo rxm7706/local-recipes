@@ -1,13 +1,9 @@
-"""``scripts/fleet_scan.py::_currency`` feeds edges — the retired ``epics→sprint`` pair.
+"""``scripts/fleet_scan.py::_currency`` feeds edges -- ``epics→sprint`` is not one.
 
-Retired 2026-09-04 (PR #1043). The tracked sprint ledger is a GENERATED twin of the
-gitignored Tier-3 feed: no frontmatter, so ``_artifact_dates`` falls through to git
-last-touch, and ``sprint-ledger-sync`` writes nothing when no status changed. On an
-idle station the ledger therefore cannot move, and a currency-only ``epics.md``
-re-stamp produced a permanent "epics newer than sprint" finding that no honest act
-could clear (scribe, 2026-09-04). "Did the ledger follow the epics?" is answered by
-content by chain-completeness INV-B (epics story ids == ledger keys), so the
-date-based edge is redundant where it is right and wrong where it is not.
+Both stages are the ticket tree's own breakdowns (``_merged_stages``), so a date-based
+edge between them would compare a file with itself and could fire on a currency-only
+epics re-stamp, a finding no honest act could clear. Whether the breakdowns agree is
+answered by content by chain-completeness (entries against plans), not by dates.
 
 Loads the real ``scripts/fleet_scan.py`` the same way ``sources/board.py`` does.
 """
@@ -52,7 +48,7 @@ def test_epics_to_sprint_is_not_a_feeds_edge(fleet_scan) -> None:
 
 
 def test_idle_ledger_behind_a_currency_only_epics_restamp_is_not_stale(fleet_scan) -> None:
-    # scribe on 2026-09-04: epics re-stamped today, twin last touched 2026-09-01 (> grace)
+    # scribe on 2026-09-04: epics stamped again today, twin last touched 2026-09-01 (> grace)
     updated_at = {"arch": "2026-09-04", "epics": "2026-09-04", "sprint": "2026-09-01"}
     out = fleet_scan._currency("pyforge-scribe", {}, updated_at, set(), _TODAY, realized=True)
     assert [f for f in out if f["kind"] == "feeds"] == []
@@ -163,6 +159,8 @@ def test_memlog_contract_date_uses_blame_when_trailing_bookkeeping(
         check=True,
         capture_output=True,
     )
+    # A line a root commit wrote has no date, so the contract entry comes with a later commit.
+    subprocess.run(["git", "commit", "--allow-empty", "-m", "root"], cwd=repo, check=True, capture_output=True)
     mem = repo / "spec" / ".memlog.md"
     mem.parent.mkdir(parents=True)
     mem.write_text(

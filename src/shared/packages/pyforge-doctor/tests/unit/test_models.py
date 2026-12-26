@@ -126,21 +126,14 @@ def test_source_taxonomy_is_exactly_this_closed_set():
     # Doctor's verdict on the Marshal's own row (Charter §6 -- "the one station that
     # would otherwise grade itself"), after a sync destroyed 96 `done` markers across
     # four stations and every guard written in response lived in Marshal's own surface.
-    # Story 6.4 (FR-15) added LEDGER_REGRESSION and STORY_STATUS, porting
-    # scripts/ledger_regression_check.py and scripts/story_status_check.py's own
-    # judgements into Doctor's package. Story 6.5 (FR-15) added
-    # CHAIN_COMPLETENESS, DASHBOARD_DRIFT and CHECK_LAYOUT, porting
-    # scripts/chain_completeness_check.py, scripts/dashboard_drift_check.py and
-    # docs/dashboard/check_layout.py's own judgements on the fleet-status board.
-    # Story 6.6 (FR-15) added DREAM_CHAIN, SPEC_SURFACE and DEFERRED_WORK, porting
-    # scripts/dream_chain_check.py, scripts/spec_surface_check.py and
-    # scripts/deferred_work_check.py's own judgements on the Dream-to-Code chain.
-    # Story 6.7 (FR-15) added FORWARD_DEPENDENCY, porting
-    # scripts/forward_dependency_check.py's judgement on the one defect the
-    # harness's own picker is blind to. Unlike its siblings that port was not a
-    # pure relocation: the script imported bmad_loop.sprintstatus, which
-    # sources/deps.py restates instead (AD-13), so the verdict no longer
-    # requires the machinery it judges.
+    # Story 6.4 (FR-15) added LEDGER_REGRESSION and STORY_STATUS, the verdicts on the
+    # plans' statuses. Story 6.5 (FR-15) added CHAIN_COMPLETENESS, DASHBOARD_DRIFT and
+    # CHECK_LAYOUT, the verdicts on chain completeness and the Guildhall console.
+    # Story 6.6 (FR-15) added DREAM_CHAIN, SPEC_SURFACE and DEFERRED_WORK, the verdicts
+    # on the Dream-to-Code chain. Story 6.7 (FR-15) added FORWARD_DEPENDENCY, the
+    # verdict on the one defect the harness's own picker is blind to: sources/deps.py
+    # restates bmad_loop.sprintstatus's enum (AD-13), so the verdict does not require
+    # the machinery it judges.
     # Story 6.8 (FR-15) added BMAD_DRIFT, porting scripts/bmad_drift_check.py's
     # judgement on the pyforge-marshal project docs' own currency -- the tenth
     # and last of Epic 6's Charter §6 sweep.
@@ -216,8 +209,6 @@ def test_source_taxonomy_is_exactly_this_closed_set():
         # mechanism): 25.1 sprawl gate, 25.2 FR<-CAP check.
         "chain-sprawl",
         "fr-without-cap",
-        # Story 36.1 (CAP-11): a fold is complete before its file moves.
-        "fold-complete",
         # Story 30.1 (DOCTOR-CAP-83): docs/MAP.md vs the four
         # Diátaxis quadrants -- missing link FAIL, unmapped page FAIL
         # (promoted from WARN by Story 30.2).

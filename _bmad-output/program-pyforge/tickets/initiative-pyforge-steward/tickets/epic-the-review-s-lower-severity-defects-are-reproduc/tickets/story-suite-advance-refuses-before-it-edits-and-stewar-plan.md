@@ -17,10 +17,9 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_guards.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_cli.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -79,7 +78,7 @@ Ledger key: `133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-code
 - **AC3 — Defect 3: a missing `--spec` is a failed duty, not a crash.** Expected: exit 1, the path named on the output, no traceback.
 
   ```bash
-  pixi run --frozen -e pyforge-steward pyforge steward guards lacking --spec /nonexistent/SPEC.md
+  pixi run --frozen -e pyforge-steward pyforge steward guards lacking --spec /nonexistent/ticket.md
   ```
 
 - **AC4 — Defect 3, held by a test.** Expected: exit 0.
@@ -134,10 +133,10 @@ Ledger key: `133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-code
 - 2026-11-25: defect 2: not a defect - `keys exec` passing its child's exit code through is the documented contract: `../../../pyforge-steward/contract.md` § Exit codes, the steward `SKILL.md` § exit codes, and `tests/unit/test_keys_ghe_credentials.py::test_exec_returns_the_childs_exit_code` (a child exiting 3 returns 3) all state it. Lead's ruling of 2026-11-25; `keys.py` unchanged, no test file added, AC2 rewritten to hold the pass-through, and the surface no longer lists `keys.py` or `tests/unit/test_keys_exec_exit_code.py`.
 - 2026-11-25: defect 3: reproduced and fixed - `tests/unit/test_guards.py::test_lacking_with_a_missing_spec_exits_1_not_70` failed on the unchanged tree (`FileNotFoundError` escaped the duty and `main()` returned 70), with `test_lacking_with_a_missing_spec_is_a_failed_duty_naming_the_path`, `test_lacking_with_a_spec_that_is_not_utf8_is_a_failed_duty` and `test_source_ground_with_a_missing_text_file_is_a_failed_duty_naming_the_path`. `GuardsDuty.run` catches `OSError` and `ValueError` on both reads (`lacking --spec`, `source-ground --text`) and returns a failed duty naming the path.
 - 2026-11-25: defect 4: reproduced and fixed - `tests/unit/test_cli.py::test_a_system_exit_raised_inside_a_duty_never_returns_its_own_code` failed on the unchanged tree for 99, 4, 255 and -1 (`main()` returned the raised integer). `main()` now returns 70 and names the raised code on stderr when a `SystemExit` integer is outside the six documented codes; no exit code is added. Narrowed by the lead's ruling: the claim covers a raised `SystemExit` only, not a code a duty requests in `details["exit_code"]`.
-- 2026-11-25: the story is implemented and in review. Owed outside this spec, reported to the lead: the row `DW-steward-review-2026-11-24-1` closes naming these four outcomes, and Story 133.1's sentences in `epics.md` and the Dream take the narrowed wording.
+- 2026-11-25: the story is implemented and in review. Owed outside this spec, reported to the lead: the row `DW-steward-review-2026-11-24-1` closes naming these four outcomes, and Story 133.1's sentences in `tickets.toml` and the Dream take the narrowed wording.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 133.1)
+## Criteria (Story 133.1)
 
 As the operator who runs steward's duties from a shell or a script,
 I want `suite advance` to refuse before it rewrites a recipe when it has no way to publish, and every steward exit code to mean what the contract says,
@@ -146,7 +145,6 @@ So that a failed advance leaves my checkout as it was, and a duty that exits on 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-22, STEWRD-CAP-1 and STEWRD-CAP-55 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: an advance that cannot publish changes nothing, and a `SystemExit` raised inside a duty returns only a documented exit code)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/suite_advance.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/guards.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py`, `src/shared/packages/pyforge-steward/tests/unit/test_guards.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cli.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-codes-stay-in-its-domain.md`
 **Given** `DW-steward-review-2026-11-24-1` reports that `suite advance` without `--dry-run` rewrites the recipe and builds before a publish step that always returns not ok, that `keys exec` relays its child's raw exit code, that `guards lacking --spec <missing file>` exits 70, and that `main()` returns any integer a duty raises as `SystemExit`
 **When** defects 1, 3 and 4 are each first reproduced by a test that fails on the unchanged tree, defect 2 is found to be the documented contract, and then the advance refuses before its autotick when no publish path is configured, a `SystemExit` integer raised inside a duty outside the documented domain is projected into it, and the guards duty reports an unreadable `--spec` as a failed duty
 **Then** a refused advance leaves the recipe byte-identical and says what is missing, `guards lacking --spec` on a missing file exits 1 naming the path, and a `SystemExit` raised inside a duty never returns a code outside the documented domain

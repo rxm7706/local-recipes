@@ -14,20 +14,18 @@ flag-exempt: detector-or-gate   # a test module, a Spec re-derive and planning r
 surface:
   - 'src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_live_cutover_ledger.py'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/test-architecture.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/prds/prd-pyforge-doctor-2026-07-25/prd.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/epics.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml'
   - 'docs/dreams/pyforge-doctor.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/briefs/brief-pyforge-doctor-2026-07-25/brief.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/implementation-readiness-report-2026-11-*.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/brief-pyforge-doctor-2026-07-25/brief-pyforge-doctor-2026-07-25.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -67,7 +65,7 @@ Type / Effort / Deps: chore / M / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
 
 **Never:**
 - Never stamp here (Story 58.4 runs every scoped stamp once, last); never hand-edit the ledger.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -131,7 +129,7 @@ Type / Effort / Deps: chore / M / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
   grep -c '^### DW-doctor-cutover-2026-11-10-' _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   ```
 
-- **AC11 — The doctor story statuses agree with the ledger.** Expected: exit 0; every `**Status:**` line of doctor's `epics.md` matches its key in `sprint-status-ledger.yaml` (the meta-test's live-tree case; `story-status-check` is a different, repo-wide question, did a `done` feed key land, and stays in the push checks below).
+- **AC11 — The doctor story statuses agree with the ledger.** Expected: exit 0; every `**Status:**` line of doctor's `tickets.toml` matches its key in the sprint ledger (the meta-test's live-tree case; `story-status-check` is a different, repo-wide question, did a `done` feed key land, and stays in the push checks below).
 
   ```bash
   pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py -q -m live_tree -p no:cacheprovider
@@ -204,7 +202,6 @@ The final list for steward-station's one re-key edit (steward Story 124.2, with 
 |---|---|---|
 | `test_live_cutover_ledger.py` | 4 | root hand-off to `frozen_path.gather`, `capability_ledger.gather` and `writer_lock.gather`; explicit reads of `docs/foundry/capability-ledger.yaml` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` |
 
-Inputs the three hand-offs read, for `ROOT_HANDOFF_INPUTS` (`doctor_live`): `docs/foundry/capability-ledger.yaml` (all three read it or its rows: frozen-path-changed and capability-ledger directly); `docs/governance/guild-roster.json` (writer-lock's `roots.this` and the `chain-write-off-the-writer` globs); `src/platform/config/flags.json` and `src/platform/config/flag-overlays.json` (writer-lock reads both at the merge base through `git show`; capability-ledger reads the root of record through `pyforge.core.cutover_root` for `flip` expiries); the planning Spec globs `_bmad-output/projects/*/planning-artifacts/specs/spec-*/SPEC.md` and `docs/governance/spec-*/SPEC.md` (capability-ledger's live extract); `_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml` (capability-ledger's Story-expiry clock); `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md` (capability-ledger's case ids); `spec-foundry-capability-ledger/extract.md` (this module's heading-forms read). Every planning path sits under `_bmad-output/projects/*/planning-artifacts/**`; both gathers that diff against `refs/remotes/origin/main` (frozen-path-changed, writer-lock) read git history too.
 
 ## Build notes (written at build)
 
@@ -214,7 +211,7 @@ Inputs the three hand-offs read, for `ROOT_HANDOFF_INPUTS` (`doctor_live`): `doc
 - **The tree marker's name is read, not written.** AC2 forbids the marker's name anywhere in the oracle module, so the module reads it from the package's `pyproject.toml` (the one declared marker whose description says it reads the repository outside its own package).
 - **AC4's heading column.** extract.md's § Heading forms table (steward Story 120.2's file) has a Form and an Example column and no heading column. The live test reads each row's Example code span, computes the expected heading from it by that section's normalisation rule (a regex of its own, independent of `extract_caps`), and requires `extract_caps` to return exactly that heading; the one example written with the placeholder `CAP-n` (`- **CAP-n** — title`) is read with a number. An explicit expected-heading column in extract.md would make the fixture literal; that is steward's file to change.
 - **AC2 and git grep.** `git grep` searches tracked files only, so AC2 run verbatim exits 1 on the untracked module whatever it holds until the wave gate commits it. The build also ran `git grep --untracked -n live_tree -- <the module>`, which reads the untracked file: exit 1, no match.
-- **Chain currency.** `chain-currency-sweep-check --project pyforge-doctor` asked only for the brief (research newer than brief) and a fresh gate (the 2026-08-10 report past its 90-day shelf). The PRD, the spine and epics.md are not re-stamped: the Spec and brief lead the PRD by two days, inside the sweep's grace, and the check exits 0.
+- **Chain currency.** `chain-currency-sweep-check --project pyforge-doctor` asked only for the brief (research newer than brief) and a fresh gate (the 2026-08-10 report past its 90-day shelf). The PRD, the spine and tickets.toml are not re-stamped: the Spec and brief lead the PRD by two days, inside the sweep's grace, and the check exits 0.
 - **The station closer's rows.** Besides the nine `DW-doctor-cutover-2026-11-10-*` rows (AC10), the ledger gains the rows the planned deferrals of Stories 56.4, 56.5 and 58.1 asked the station closer to write: `DW-doctor-56-4-1`, `DW-doctor-56-5-1` and `DW-doctor-58-1-1`, all open.
 
 ## CI fix after the PR opened (integrator, 2026-11-13)
@@ -228,21 +225,12 @@ Evidence: a scratch checkout shaped like CI (`git fetch --depth=2 origin +refs/p
 ## Spec Change Log
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
-- 2026-11-10: status `blocked` (the branch's one forward-dependency policy: Deps name S-58.1 and S-58.2 of Epic 58); AC11 keeps its title and runs the check that compares doctor's `epics.md` Status lines with the ledger (`tests/meta/test_epics_status_tracks_the_ledger.py -m live_tree`; `story-status-check` judges feed `done` keys against landing evidence, repo-wide, and stays a push check), chain currency staying with AC16.
+- 2026-11-10: status `blocked` (the branch's one forward-dependency policy: Deps name S-58.1 and S-58.2 of Epic 58); AC11 keeps its title and runs the check that compares doctor's `tickets.toml` Status lines with the ledger (`tests/meta/test_epics_status_tracks_the_ledger.py -m live_tree`; `story-status-check` judges feed `done` keys against landing evidence, repo-wide, and stays a push check), chain currency staying with AC16.
 - 2026-11-13: CI fix after the PR opened: the doctor-live-test job names the base tip as `refs/remotes/origin/main` on pull requests (section above).
 
-## Criteria from v6 epics.md (Story 57.3)
+## Criteria (Story 57.3)
 
 As the station that closes its own chain,
 I want the oracle meta-test, the live ledger proof, the shipped markers of DOCTOR-CAP-94..DOCTOR-CAP-100, the Spec's new companion and surface, the deferred rows and the test-architecture page,
 So that doctor's chain of this change is closed before Story 58.4 stamps and judges the branch.
 
-**Type:** chore • **Effort:** M • **Deps:** S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1, S-57.2, S-58.1, S-58.2 • **Cross-station deps:** herald:S-51.2, marshal:S-117.2, steward:S-121.4, steward:S-121.7, steward:S-122.3, steward:S-124.1, steward:S-124.5 (in the story spec) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-94, DOCTOR-CAP-95, DOCTOR-CAP-96, DOCTOR-CAP-97, DOCTOR-CAP-98, DOCTOR-CAP-99, DOCTOR-CAP-100 (markers to shipped); Spec frontmatter (companions, surface); FR-28 ← DOCTOR-CAP-97; AD-1, AD-15
-**Flag:** `flag-exempt: detector-or-gate` (a test module, a Spec re-derive and planning records, no runtime path (spec-55-4's form; roster list))
-**Surface:** `src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_cutover_ledger.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `docs/dreams/pyforge-doctor.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/brief-pyforge-doctor-2026-07-25/brief-pyforge-doctor-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/implementation-readiness-report-2026-11-*.md`
-**Spec:** `planning-artifacts/specs/spec-57-3-doctor-s-chain-closes-the-oracle-meta-test-the-live-ledger-proof-the-new-capabilities-shipped.md`
-**Given** Stories 56.1 to 58.2 are done and the cross-station stories this one names have landed on the integration branch
-**When** the package-local half's coverage is proved by `test_package_half_is_the_oracle.py`, the live proof reads the regenerated ledger and roster, and one memlog entry re-derives the Spec
-**Then** every source module and DISPATCH gather is exercised and every check code named by an unmarked module (or the shrink-only gap list); no CAP of this change reads ready; `contract.md` and `scripts/detectors.py` are on the Spec; the nine DW-doctor-cutover-2026-11-10 rows are written and open
-**And** `frozen-path-changed` reports `0 frozen of N rows` with N the ledger's row count, `capability-ledger` reports no FAIL, `writer-lock` reports this checkout is the writer; the test-architecture page names every story; doctor's chain is current; a fresh readiness report exists
-**Status:** done

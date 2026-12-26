@@ -17,7 +17,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-unifying-strategy.md
   - src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py
@@ -114,7 +113,6 @@ Ledger key: `117-2-one-function-answers-the-root-of-record-and-the-forge-slug`. 
 
 Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-13; memlog 2026-11-10, rendered by Story 117.5); FR-251 <- spec-pyforge-core:CORE-CAP-13, written by Story 114.1 after Story 117.5's render; AD-66; fnd:AD-11, fnd:AD-17. Kinship: fnd:CUTOVR-CAP-8 (the flag's own capability).
 
-- Epic: Epic 117 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 117.2: One function answers the root of record and the forge slug`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
@@ -127,9 +125,9 @@ Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-13; memlog 2026-11-10, r
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-117.5, later in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; `SPEC.md` is rendered by Story 117.5.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-117.5, later in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; the initiative ticket is rendered by Story 117.5.
 
-## Criteria from v6 epics.md (Story 117.2)
+## Criteria (Story 117.2)
 
 As a station that addresses the root of record's forge,
 I want one function in the leaf to answer the root of record, its forge slug and where the answer came from,
@@ -138,13 +136,12 @@ So that no station holds a repository slug and the operator's hand flip of `pyfo
 **Type:** feature • **Effort:** S • **Deps:** S-117.5 • **FR/AD:** realizes spec-pyforge-core:CORE-CAP-13 (FR-251, written by Story 114.1); operator ruling 2 of 2026-11-10; AD-66; fnd:AD-11, fnd:AD-17 • fnd:CUTOVR-CAP-8 (Kinship: the flag's own capability)
 **Flag:** none — `flag-exempt: flag-infrastructure` (roster `flag_exemptions`): the module holds the flag tree's one resolver and the reader of `pyforge.cutover_root`; this story adds no consumer, and the shipped default keeps today's slug
 **Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py`, `src/shared/packages/pyforge-core/tests/unit/test_cutover_root.py` (additions only; the four case-list tests are not edited)
-**Spec:** `planning-artifacts/specs/spec-117-2-one-function-answers-the-root-of-record-and-the-forge-slug.md`
 **Given** at `82a2b18828` nothing but its own reader reads `pyforge.cutover_root`, and the repository slug is a literal in marshal (four sites), herald, steward and atlas
 **When** `cutover_root.py` gains `FORGE_SLUGS` (a read-only constant mapping), the frozen `RootOfRecord(root, forge_slug, source)`, the pure `forge_slug_for(root)` and `root_of_record(path=None)`
 **Then** the checked-in tree answers `('local-recipes', 'rxm7706/local-recipes', 'flag-tree')`, `forge_slug_for('foundry')` answers the foundry slug, an explicit path that is not a file, a malformed tree and an unknown variant each raise `CutoverRootError`, and with no tree in reach the function answers the default root with `source='default'` (ruling 5 of the second addendum)
 **And** at least eight `root_of_record` / `forge_slug` tests pass, the four case-list tests are unchanged, `git grep` finds the slug in `cutover_root.py` alone within the leaf, and the leaf constraint, `pyforge-core-test` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-13` and `MARSHL-REQ-251` (FR-251). Restored: `CORE-CAP-13` from `archive-v6/epics.md` line 11784 (Story 117.2's `**FR/AD:**` line: `spec-pyforge-core:CAP-13`); `MARSHL-REQ-251` from `archive-v6/epics.md` line 11784 (Story 117.2's `**FR/AD:**` line: `FR-251`).
+The entry covers `CORE-CAP-13` and `MARSHL-REQ-251` (FR-251).

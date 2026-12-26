@@ -64,7 +64,7 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
 | `spec-surface-check` runs after this change | `scripts/loop_push_watch.py` deleted, allowlist entry removed, both memlogs moved naming `pixi.toml` | exits 0 — no `[stale-allowlist]`, `[drift]`, or `[ungoverned]` finding | none |
-| Any remaining reference to `loop_push_watch.py`/`loop-push-watch` in a live (non-archived) file | repo-wide grep post-change | zero hits outside `docs/dreams/**` (archived), PRD FR-177 prose, and `epics.md`'s own Story 4.15 text (all historical/requirement records, not live operational claims) | none |
+| Any remaining reference to `loop_push_watch.py`/`loop-push-watch` in a live (non-archived) file | repo-wide grep post-change | zero hits outside `docs/dreams/**` (archived), PRD FR-177 prose, and `tickets.toml`'s own Story 4.15 text (all historical/requirement records, not live operational claims) | none |
 | `unpushed-work-check` invoked standalone | fleet with a `loop/*` branch whose remote tip is behind | reported as unpushed work (S-3.10 behavior, unchanged by this story) | none |
 
 </intent-contract>
@@ -93,24 +93,18 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
   `loop-push-watch` task removed, one sentence added to `unpushed-work-check`'s description),
   that it is task-only with no dependency change, and that it has no effect on this Spec's own
   (unbuilt) contract.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-unified-container/.memlog.md`
   -- append the matching entry (pixi.toml is governed by exactly two surfaces at once per this
   file's own 2026-08-09 correction note -- this Spec and `spec-pyforge-core`, not
   `spec-pyforge-doctor`): task-only edit, no dependency change, so the container image this Spec
   contracts (CAP-1) is unaffected.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-durable-runs/SPEC.md` --
-  in `## What carries forward`, the line "The two shipped scripts (`unpushed_work_check.py`,
-  `loop_push_watch.py`) remain live, unmodified by this retirement." is now false for the second
-  script. Append a short, dated correction (do not rewrite the frozen historical prose above it):
-  note `loop_push_watch.py`'s retirement via this story/FR-177, and that its role is now the
-  supervisor's own FR-61 push; `unpushed_work_check.py` remains live and unmodified.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-loop-home-fleet-refresh/SPEC.md`
-  -- Q3 ("overlap with FR-61 stage-boundary push and loop-push-watch: does this Spec's push step
-  subsume the existing watcher for the refresh path, or only complement it?") is answered by this
-  story: there is no watcher left to overlap with. Prefix the open-question entry (both in
-  frontmatter `open_questions:` and the `## Open Questions` body list) with
-  `RESOLVED (Story 4.15, 2026-08-10):` and the one-line answer; do not delete the question text,
-  matching this repo's append/annotate convention for resolving recorded questions.
+- Append a short, dated correction (do not rewrite the frozen historical prose above it): note
+  `loop_push_watch.py`'s retirement via this story/FR-177, and that its role is now the supervisor's own FR-61
+  push; `unpushed_work_check.py` remains live and unmodified. -- Q3 ("overlap with FR-61 stage-boundary push and
+  loop-push-watch: does this Spec's push step subsume the existing watcher for the refresh path, or only
+  complement it?") is answered by this story: there is no watcher left to overlap with. Prefix the open-question
+  entry (both in frontmatter `open_questions:` and the `## Open Questions` body list) with `RESOLVED (Story 4.15,
+  2026-08-10):` and the one-line answer; do not delete the question text, matching this repo's append/annotate
+  convention for resolving recorded questions.
 
 ## Tasks & Acceptance
 
@@ -125,9 +119,9 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
   a `[drift]` finding on this spec's governed surface
 - [x] `spec-unified-container/.memlog.md` -- append the matching `pixi.toml` reconciliation
   entry -- prevents a `[drift]` finding on the second co-governing spec
-- [x] `spec-durable-runs/SPEC.md` -- append the dated correction to "What carries forward" --
+- [x] `spec-durable-runs` -- append the dated correction to "What carries forward" --
   keeps the retirement record accurate about the script it names
-- [x] `spec-loop-home-fleet-refresh/SPEC.md` -- resolve Q3 in frontmatter and body -- closes the
+- [x] `spec-loop-home-fleet-refresh` -- resolve Q3 in frontmatter and body -- closes the
   open question this story's own decision answers
 
 **Acceptance Criteria:**
@@ -151,7 +145,7 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
 - defer: 2 (low 2)
 - reject: 6
 - addressed_findings:
-  - `[medium]` `[patch]` (both reviewers) `spec-loop-home-fleet-refresh/SPEC.md`'s Non-goals
+  - `[medium]` `[patch]` (both reviewers) `spec-loop-home-fleet-refresh`'s Non-goals
     section still cited `loop_push_watch.py`'s docstring as authority for "the durable fix is
     out of this repo's hands" — now a dangling reference to a deleted file, directly
     contradicting the Q3 resolution added three lines above it in the same diff. Fixed: the
@@ -159,8 +153,8 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
     notes the retirement, keeping the file internally consistent.
   - `[medium]` `[patch]` (Edge Case Hunter) `spec-durable-runs/.memlog.md`'s 2026-08-09 entry
     asserted "both files exist and run" — now false for `loop_push_watch.py`. Fixed: appended a
-    dated correction entry, matching the SPEC.md correction's own pattern.
-  - `[low]` `[patch]` (both reviewers) `spec-durable-runs/SPEC.md`'s "What carries forward"
+    dated correction entry, matching the initiative ticket correction's own pattern.
+  - `[low]` `[patch]` (both reviewers) `spec-durable-runs`'s "What carries forward"
     line stated both scripts "remain live, unmodified" directly above the new Correction
     paragraph stating the opposite for one of them — a stark, avoidable contradiction. Fixed:
     reworded to past tense with a forward pointer to the correction, without rewriting the
@@ -185,8 +179,8 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
     regression from this story. Out of scope for the same reason. Logged to deferred-work.md.
   - `[reject]` (Blind Hunter) `prd.md`'s FR-177 is not annotated as resolved: confirmed against
     this repo's own landing precedent (Story 4.13's and 4.14's landing commits touched neither
-    `prd.md` nor `epics.md`) — PRD/epics annotation is landing-owned, not a dev-pass concern.
-  - `[reject]` (Blind Hunter) `sprint-status-ledger.yaml` still shows `backlog` for this story:
+    `prd.md` nor `tickets.toml`) — PRD/epics annotation is landing-owned, not a dev-pass concern.
+  - `[reject]` (Blind Hunter) the tracked ledger still shows `backlog` for this story:
     same landing-owned mechanism as above, verified by the same precedent.
   - `[reject]` (Blind Hunter) The "confirmed never auto-started anywhere" claim in the spec
     lacks an inline evidence citation: the claim itself is correct (independently re-verified
@@ -248,9 +242,9 @@ reconciled every live description that still claimed stage-boundary push was unb
 - `scripts/spec_surface_allowlist.txt` — removed the now-dead `loop_push_watch.py` entry.
 - `../../../.memlog.md`, `spec-unified-container/.memlog.md` — appended `pixi.toml`
   reconciliation entries (both co-govern the file).
-- `spec-durable-runs/SPEC.md`, `spec-durable-runs/.memlog.md` — corrected now-false claims
+- `spec-durable-runs`, `spec-durable-runs/.memlog.md` — corrected now-false claims
   that the retired script "remains live, unmodified."
-- `spec-loop-home-fleet-refresh/SPEC.md` — resolved Q3 (frontmatter + body) and fixed a stale
+- `spec-loop-home-fleet-refresh` — resolved Q3 (frontmatter + body) and fixed a stale
   Non-goals citation of the deleted script's docstring.
 - `docs/dreams/README.md` — corrected the `loop-home-fleet-refresh.md` index row, which implied
   the push mechanism still existed and merely needed starting.
@@ -259,7 +253,7 @@ reconciled every live description that still claimed stage-boundary push was unb
 low), 2 defer (logged to `deferred-work.md`: the supervisor sidecar is a single point of
 failure during a live run; its interval fallback covers only the station branch, not per-story
 branches — both pre-existing since Story 3.8, neither caused by this story), 6 reject (PRD/
-sprint-status-ledger annotation is landing-owned per verified precedent; the rest were citation
+tracked-ledger annotation is landing-owned per verified precedent; the rest were citation
 nitpicks on already-correct claims).
 
 **Verification performed:** `git ls-files scripts/loop_push_watch.py` empty; repo-wide grep for
@@ -272,7 +266,7 @@ TOML after edit; `pixi run -e local-recipes spec-surface-check` exits 0 clean (n
 of the supervisor's own durability mechanism (Story 3.8, unchanged here) are logged to
 `deferred-work.md` for a future story's judgment, not this one's to fix.
 
-## Criteria from v6 epics.md (Story 4.15)
+## Criteria (Story 4.15)
 
 As the operator,
 I want `loop_push_watch.py`'s role reconciled with the supervisor that now subsumes it,
@@ -296,6 +290,6 @@ cannot cover** — a home with no live run — and its pixi description says whi
 **And** if retired, `unpushed-work-check` (S-3.10's tip comparison) is confirmed as the standing
 signal for between-runs staleness, so retiring the watcher removes a duplicate rather than a net
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-27` (FR-177). Restored: `MARSHL-REQ-27` from `archive-v6/epics.md` line 1331 (Story 4.15's `**FR/AD:**` line: `FR-177`).
+The entry covers `MARSHL-REQ-27` (FR-177).

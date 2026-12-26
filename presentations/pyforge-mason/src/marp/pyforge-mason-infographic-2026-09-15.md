@@ -27,7 +27,7 @@ MASON · The Artisan Builder · `spec-pyforge-mason`
 
 # Forge the blocks. Bind the environment. Ship the structure.
 
-The installable face of the packaging craft, plus the half nobody else has: `mason recipe` wraps `conda-forge-expert` through one port and never forks it; `mason package` ships to PyPI **and** conda-forge in one motion; `mason environment` binds conflicting worlds into one lockfile. As of <span data-fact="tree_commit_date">2026-12-19</span>.
+The installable face of the packaging craft, plus the half nobody else has: `mason recipe` wraps `conda-forge-expert` through one port and never forks it; `mason package` ships to PyPI **and** conda-forge in one motion; `mason environment` binds conflicting worlds into one lockfile. As of <span data-fact="tree_commit_date">2026-12-26</span>.
 
 ---
 
@@ -50,7 +50,7 @@ The craft is deep and proven — a recipe lifecycle, gotchas numbered to G<span 
 | **The floor and the skills** (CAP-28, 29, 30, 32, 33, 34) | one diff ref, pixi uncapped, Mason's own skill tier, the craft's validation made honest |
 | **Reach** (CAP-36, CAP-37) | a factory-island build, and three sockets: the build-engine hook, the air-gap contract, the boot re-index |
 
-<span data-fact="caps_shipped">24</span> shipped · <span data-fact="caps_ready">1</span> ready · Spec <span data-fact="spec_status">in-progress</span>
+<span data-fact="caps_shipped">24</span> shipped · <span data-fact="caps_ready">2</span> ready · Spec <span data-fact="spec_status">in-progress</span>
 
 ---
 
@@ -108,4 +108,4 @@ Mason's skill tier: `pyforge-mason` (the station skill), `mason-package`, `mason
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

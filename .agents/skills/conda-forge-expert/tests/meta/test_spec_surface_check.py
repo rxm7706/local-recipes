@@ -44,9 +44,8 @@ run as a child process that finds the reader it imports (`pyforge.doctor`)
 through `PYTHONPATH`. The stamp's own v7 behaviour (the line a scoped stamp
 appends, `--prune`, `--reason`) is held by doctor's
 `tests/unit/test_live_sources_chain_spec_surface.py` and
-`tests/scripts/test_spec_surface_prune.py`. One v6 case is retired, not
-restated, because doctor's test holds it in full: an unknown spec key exits 2
-and names the known ones (`test_a_v6_key_is_unknown_to_a_scoped_stamp`).
+`tests/scripts/test_spec_surface_prune.py`. The first of the two also holds that
+an unknown spec key exits 2 and names the known ones.
 """
 from __future__ import annotations
 
@@ -126,7 +125,7 @@ def test_spec_surface_check_green():
     assert not gating, (
         "spec-surface reports findings — a tracked file is ungoverned "
         "or governed code drifted without its spec moving. Reconcile per "
-        "the finding (update the spec / bmad-spec re-derive, then "
+        "the finding (update the initiative's ticket through bmad-agent-po, then "
         "--write-baseline; or add a reason-tagged allowlist entry):\n"
         + "\n".join(f"[{f.check}] {f.message}" for f in gating)
     )
@@ -506,8 +505,8 @@ def test_a_corrupt_baseline_is_a_diagnostic_refusal_not_an_empty_dict(tmp_path: 
 
 
 def test_a_full_stamp_that_discovers_nothing_refuses(tmp_path: Path):
-    """A full `--write-baseline` with zero discovered Specs used to write
-    `{}` over a non-empty committed baseline -- every spec's drift
+    """A full `--write-baseline` with zero discovered Specs must not write
+    `{}` over a non-empty committed baseline: that is every spec's drift
     protection erased in one command, and nothing to say it happened. Zero
     discovered Specs against a non-empty baseline is a sign of standing in
     the wrong tree, not of a repo that governs nothing. On the ticket tree the

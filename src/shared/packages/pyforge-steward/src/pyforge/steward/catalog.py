@@ -425,8 +425,8 @@ def load_config(path: str | Path) -> CatalogConfig:
         raise CatalogConfigError(f"{document_path}: 'catalog.edit_store.kind' = {kind!r}; git is the edit store")
     if "dedicated_repo" in store:
         raise CatalogConfigError(
-            f"{document_path}: 'catalog.edit_store.dedicated_repo' was replaced by "
-            "'mirrors' (a list of {host, repo}). This monorepo hosts the marketplace; "
+            f"{document_path}: 'catalog.edit_store.dedicated_repo' is not a key of the edit store: name each "
+            "mirror under 'mirrors' (a list of {host, repo}). This monorepo hosts the marketplace; "
             "there is no dedicated catalog repository."
         )
     edit_store = EditStore(
@@ -723,7 +723,7 @@ class WieldedSuiteSource(CatalogSourcePlugin):
                 continue
             about = _read_recipe_about(ctx.repo_root, pkg.name)
             repository = f"https://github.com/{pkg.github_repo}" if pkg.github_repo else None
-            code = pkg.module_code or (pkg.wire_bmad_config_keys[0] if pkg.wire_bmad_config_keys else None)
+            code = pkg.module_code
             # Story 165.3's review (D10): a module is its row in the module set, so the hint is the command that
             # installs that row, or none; `pixi add` is no route on a tree with a module set either.
             if code:
@@ -1013,7 +1013,7 @@ def _snapshot_readme(repo: Path) -> str:
 
 
 def _installer_note(catalog_dir: Path, repo: Path) -> str:
-    """Story 165.3: the hint names the Skills CLI the locked bmad-method carries, never the 6.x installer."""
+    """Story 165.3: the hint names the Skills CLI the locked bmad-method carries."""
     snapshot_manifest = catalog_dir / SNAPSHOT_RELATIVE / CLAUDE_MANIFEST_RELATIVE
     if snapshot_manifest.is_file():
         snap = (catalog_dir / SNAPSHOT_RELATIVE).resolve()

@@ -24,8 +24,8 @@ Correct-course in place. Do not mint a sibling spec. Re-derive living contract f
 - Spine canopy:AD-22 + stack table: lasuite not a Canopy dep.
 - `stack.md` already retracted lasuite (prior pass).
 - Readiness: `implementation-readiness-report-2026-08-26.md` — **CONCERNS — proceed**.
-- Ledger: generate + `sprint-ledger-sync` for `34.1`–`34.5`.
+- Ledger: generate and sync for `34.1`–`34.5`.
 
 ## Handoff
 
-Next session: `bmad-build` on `spec-34-1-read-only-live-attach.md` only. Do not re-dispatch 18–32.
+Next session: `bmad-agent-dev` on `spec-34-1-read-only-live-attach.md` only. Do not re-dispatch 18–32.

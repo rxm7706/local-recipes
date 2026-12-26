@@ -9,13 +9,12 @@ difficulty: heavy
 story: 123.1
 spec: pyforge-steward
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md
   - src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py
 context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -107,7 +106,7 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-181
 - Until Story 124.2 lands, steward's trigger-map test may red on other units' new reads (a planned red window); this story is judged by its own test modules and by steward's package half without that module.
 - No build story appends a `Surface reconcile` line to another Spec's memlog or runs `spec_surface_check.py --write-baseline`: each Spec's own closer writes its reconcile event from `git diff --name-only origin/main...HEAD` (steward and host: Story 122.5) and doctor Story 58.4 runs every scoped stamp once, after the last edit.
 
-## Criteria from v6 epics.md (Story 123.1)
+## Criteria (Story 123.1)
 
 As someone rebuilding a steward capability on a second root,
 I want one companion, `oracle-map.md`, that maps each capability to the modules that realize it, where its proof runs and the tests that prove it, held by a meta-test,
@@ -116,13 +115,12 @@ So that I can tell which tests judge a rebuilt capability and which capabilities
 **Type:** feature • **Effort:** L • **Deps:** S-120.5, S-121.1, S-121.2, S-121.3, S-121.6, S-121.7, S-122.2, S-123.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-181 / FR-55 • no AD moves
 **Flag:** none (`type: feature`, `flag-exempt: detector-or-gate`: STEWRD-CAP-181 is itself a gate)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md` (new), `src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py` (new)
-**Spec:** `planning-artifacts/specs/spec-123-1-every-steward-capability-names-the-modules-that-realize-it-and-the-tests-that-prove-it.md`
 **Given** 144 of 178 capabilities are cited by no test and nothing maps a capability to its code or its proof
 **When** `oracle-map.md` gives one row per capability or contiguous range (source modules, proof value, test files or globs), the `cutover` duty's capabilities sit under a *Capabilities of other Specs this package realizes* heading, and `test_oracle_map.py` (`live_tree`) checks the map is total and true to the tree
 **Then** the map test exits 0 and fires on a capability with no row, a glob matching nothing, a proof value against the marker and an unnamed test module; every capability has a proof value; control-plane's four test modules are on the cutover rows
 **And** the package half (without the trigger-map module until Story 124.2), the live-tree half and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-54` (FR-55). Restored on the evidence of `archive-v6/epics.md` line 9576, the archived Story 123.1's `**FR/AD:**` field: spec-pyforge-steward CAP-181 / FR-55 • no AD moves
+The entry covers `STEWRD-REQ-54` (FR-55).

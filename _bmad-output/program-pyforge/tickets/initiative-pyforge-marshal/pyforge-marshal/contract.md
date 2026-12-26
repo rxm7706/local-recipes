@@ -1,16 +1,16 @@
 # Public contract — pyforge-marshal
 
-Companion to `SPEC.md` (spec-pyforge-marshal:MARSHL-CAP-304; decision D1 of the 2026-11-10 cutover readiness design pass). It
+Companion to the initiative ticket (spec-pyforge-marshal:MARSHL-CAP-304; decision D1 of the 2026-11-10 cutover readiness design pass). It
 names every way marshal is addressed and every signal it emits: each CLI verb path and flag, each MCP tool, each
 feature-flag key and environment variable it reads, each diagnostic code and each exit code. A reader holding only the
 Spec folder can rebuild that surface from it; the behaviour behind each name is the capability that governs it in
-`SPEC.md`. The persona grammar is `pyforge marshal …` (FR-13); the console script `marshal` takes the same verb paths.
+the initiative ticket. The persona grammar is `pyforge marshal …` (FR-13); the console script `marshal` takes the same verb paths.
 
 The guard is `src/shared/packages/pyforge-marshal/tests/meta/test_public_contract.py`, a `live_tree` module of
 marshal's suite (this file sits outside the package). It never types an inventory: `tests/_support/contract_inventory.py`
 derives each family from the code that defines it, and the test compares the result with this file's tables both
 ways. An item the code has and this file lacks fails as missing from the contract; a row this file keeps and the code
-no longer has fails as stale in the contract; a checked cell that disagrees with the code fails as differing. Each
+does not have fails as stale in the contract; a checked cell that disagrees with the code fails as differing. Each
 message names the item. A change that adds, removes or renames a verb path, a flag, a tool, a flag key, an
 environment variable, a diagnostic code or an exit code changes this file in the same change. No script writes it.
 
@@ -67,8 +67,8 @@ verbs are the rows under it. A verb whose kill switch is off stays listed and re
 | `marshal factory dispatch-attach` | — |
 | `marshal factory dispatch-resume` | `--format`, `--json` |
 | `marshal factory drain` | `--mode`, `--station`, `--stories`, `--leave-remaining`, `--once`, `--max-cycles`, `--tick-seconds`, `--campaign`, `--format`, `--harness`, `--max-in-flight`, `--retry-environment-blocks`, `--plan`, `--all-stories`, `--check-env`, `--json` |
+| `marshal factory loop` | `--epic`, `--story`, `--max-count`, `--foreground`, `--format`, `--json` |
 | `marshal factory resume` | `--format`, `--json` |
-| `marshal factory spin` | `--epic`, `--story`, `--max-count`, `--foreground`, `--format`, `--json` |
 | `marshal gate` | — |
 | `marshal gate evaluate` | `--project`, `--run`, `--scope-check`, `--story`, `--format`, `--json` |
 | `marshal homes` | `--format`, `--json` |
@@ -104,7 +104,7 @@ Marshal has two MCP surfaces. Persona tool names are taken from this section (st
 ### `marshal-mcp` (stdio)
 
 `pyforge.marshal.mcp.server.build_server()` registers exactly the tools `pyforge.marshal.mcp.tools.TOOL_SPECS` lists
-(spec-pyforge-marshal:MARSHL-CAP-23 amended 2026-11-10, Story 115.3); the guard reads both, so a registration with no spec is
+(spec-pyforge-marshal:MARSHL-CAP-23); the guard reads both, so a registration with no spec is
 listed too. Each tool but `list_marshal_tools` runs the `marshal` CLI in-process with the argv its spec names (a
 `{name}` token is a required argument; a tool's optional arguments add their flags), and returns the CLI's JSON
 report. Marshal policy registers the server as `[mcp_servers.marshal]` with the PATH-relative command `marshal-mcp`.
@@ -237,7 +237,7 @@ conformance vocabulary of `marshal seed check` and the other seed verbs.
 
 `pyforge.marshal.core.findings.REGISTERED_CODES` (format `MRS-<AREA>-<NNN>`, never reused or renumbered; marshal's AD-15), each
 with the lattice member `pyforge.marshal.core.verdict.classify` gives it (marshal's AD-31). `classify` is total: every
-registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, `MRS-PREFLIGHT-016` and `MRS-REFRESH-008`).
+registered code has a member (Story 126.1).
 
 | Code | Verdict |
 |---|---|
@@ -466,6 +466,25 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-LAND-010` | `warn` |
 | `MRS-LAND-012` | `warn` |
 | `MRS-LAND-013` | `warn` |
+| `MRS-LOOP-001` | `unevaluable` |
+| `MRS-LOOP-002` | `error` |
+| `MRS-LOOP-003` | `error` |
+| `MRS-LOOP-004` | `warn` |
+| `MRS-LOOP-005` | `error` |
+| `MRS-LOOP-006` | `warn` |
+| `MRS-LOOP-007` | `warn` |
+| `MRS-LOOP-008` | `warn` |
+| `MRS-LOOP-009` | `warn` |
+| `MRS-LOOP-010` | `error` |
+| `MRS-LOOP-011` | `error` |
+| `MRS-LOOP-012` | `warn` |
+| `MRS-LOOP-013` | `warn` |
+| `MRS-LOOP-014` | `unevaluable` |
+| `MRS-LOOP-015` | `warn` |
+| `MRS-LOOP-016` | `warn` |
+| `MRS-LOOP-017` | `warn` |
+| `MRS-LOOP-018` | `warn` |
+| `MRS-LOOP-019` | `warn` |
 | `MRS-MATRIX-001` | `warn` |
 | `MRS-MATRIX-002` | `error` |
 | `MRS-MDL-001` | `warn` |
@@ -510,7 +529,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-REFRESH-005` | `warn` |
 | `MRS-REFRESH-006` | `warn` |
 | `MRS-REFRESH-007` | `warn` |
-| `MRS-REFRESH-008` | `warn` |
 | `MRS-RETIRE-001` | `unevaluable` |
 | `MRS-RETIRE-002` | `warn` |
 | `MRS-RETIRE-003` | `warn` |
@@ -522,25 +540,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-SMOKE-005` | `unevaluable` |
 | `MRS-SMOKE-006` | `error` |
 | `MRS-SMOKE-007` | `warn` |
-| `MRS-SPIN-001` | `unevaluable` |
-| `MRS-SPIN-002` | `error` |
-| `MRS-SPIN-003` | `error` |
-| `MRS-SPIN-004` | `warn` |
-| `MRS-SPIN-005` | `error` |
-| `MRS-SPIN-006` | `warn` |
-| `MRS-SPIN-007` | `warn` |
-| `MRS-SPIN-008` | `warn` |
-| `MRS-SPIN-009` | `warn` |
-| `MRS-SPIN-010` | `error` |
-| `MRS-SPIN-011` | `error` |
-| `MRS-SPIN-012` | `warn` |
-| `MRS-SPIN-013` | `warn` |
-| `MRS-SPIN-014` | `unevaluable` |
-| `MRS-SPIN-015` | `warn` |
-| `MRS-SPIN-016` | `warn` |
-| `MRS-SPIN-017` | `warn` |
-| `MRS-SPIN-018` | `warn` |
-| `MRS-SPIN-019` | `warn` |
 | `MRS-STATUS-001` | `warn` |
 | `MRS-STATUS-002` | `warn` |
 | `MRS-STATUS-003` | `unevaluable` |
@@ -589,7 +588,7 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-WATCH-003` | `warn` |
 | `MRS-WATCH-004` | `warn` |
 
-What a landing leaves on `origin/main` (marshal Story 139.6, 2026-12-12). A landing leaves two facts on `origin/main` for a reader that compares what landed with what is done: the merge commit, whose subject is in the grammar `pyforge.core.landing_evidence` parses, and after it one commit by marshal, subject `marshal: mark ticket <ref> of <station> done after its landing`, that changes only that ticket's plan under the station's initiative folder to `status: done`. Marshal writes no sprint ledger and no feed. Doctor's `ledger-direction` source (`pyforge.doctor.sources.ledger.gather_direction`) takes the landed key from the first fact; until `doctor:S-83.5` it takes the status from a tracked sprint ledger that marshal no longer writes and reports the check unevaluable when none exists. The status it must read is the second fact. A landed key whose plan does not read `done` is a mark that failed (`MRS-DISP-071`) or has not yet run (an open plan-mark intent, `MRS-DEPLOY-021`), never a ledger left to sync.
+What a landing leaves on `origin/main` (marshal Story 139.6, 2026-12-12). A landing leaves two facts on `origin/main` for a reader that compares what landed with what is done: the merge commit, whose subject is in the grammar `pyforge.core.landing_evidence` parses, and after it one commit by marshal, subject `marshal: mark ticket <ref> of <station> done after its landing`, that changes only that ticket's plan under the station's initiative folder to `status: done`. Marshal writes no sprint ledger and no feed. Doctor's `ledger-direction` source (`pyforge.doctor.sources.ledger.gather_direction`) takes the landed key from the first fact; until `doctor:S-83.5` it takes the status from a tracked sprint ledger that marshal does not write and reports the check unevaluable when none exists. The status it must read is the second fact. A landed key whose plan does not read `done` is a mark that failed (`MRS-DISP-071`) or has not yet run (an open plan-mark intent, `MRS-DEPLOY-021`), never a ledger left to sync.
 
 ### Seed finding types
 
@@ -619,7 +618,7 @@ severity a type carries is decided where it is emitted; each type's remedy is `R
 
 ## Exit codes
 
-Two domains (spec-pyforge-marshal:MARSHL-CAP-13 amended 2026-11-10, Story 115.3). `marshal` returns a code from the first for
+Two domains (spec-pyforge-marshal:MARSHL-CAP-13). `marshal` returns a code from the first for
 every verb, and a `seed` verb may also return a code from the second; any other value a handler returns is clamped to
 the usage code.
 

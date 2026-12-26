@@ -9,8 +9,6 @@ followup_review_recommended: true
 difficulty: medium
 baseline_revision: '1cc4a049063832c4c0368fedc63b1fdac3fdebb3'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-single-story-dispatch/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-fleet-wide-drain-is-a-marshal-orchestrated-mode-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-branch-merged-requires-real-divergence-not-just-plan.md
 warnings: []
@@ -111,11 +109,9 @@ owns.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `22-11-station-scoped-drain-and-an-explicit-story-sequence`. `--station` and
-`--stories` change only which stories/order the campaign reads — never a lighter-weight
-preflight or landing path (MARSHL-CAP-160/MARSHL-CAP-162/MARSHL-CAP-167 stay exactly as shipped).
+Ledger key `22-11-station-scoped-drain-and-an-explicit-story-sequence`. `--station` and `--stories`
+change only which stories/order the campaign reads — never a lighter-weight preflight or landing
+path (MARSHL-CAP-160/MARSHL-CAP-162/MARSHL-CAP-167 stay exactly as shipped).
 
 **Block If:** A change would build a second preflight, landing, or campaign-journal
 implementation instead of reusing MARSHL-CAP-166's own (`dispatch_fleet.station_backlog`,
@@ -160,13 +156,13 @@ second branch-name or preflight derivation site.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are
 violated (station-scope isolation, sequence ordering, pre-launch key validation, no
-second preflight/landing path). Land this spec in `planning-artifacts/specs/`.
+second preflight/landing path). Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 22.11 and `spec-marshal-single-story-dispatch` CAP-10. Both new
+Bind to tickets.toml Story 22.11 and `spec-marshal-single-story-dispatch` CAP-10. Both new
 flags are pure read-scope/read-order changes over the same `station_backlog` reader MARSHL-CAP-166
 already calls — no new campaign-journal shape, no new preflight function, no new landing
 path. `--stories` validates every key against the station's *tracked* backlog (the same
@@ -245,7 +241,7 @@ in this diff touches those functions' own bodies.
 Criteria. Landing (git commit beyond this session's working tree, ledger key
 `22-11-station-scoped-drain-and-an-explicit-story-sequence` flip, and this file's own `status`
 flip to `done`) is the dispatcher's, per the documented convention (Story 22.10's own review
-finding: never let this file, `epics.md`, and the tracked ledger disagree on completion state
+finding: never let this file, `tickets.toml`, and the tracked ledger disagree on completion state
 in the same uncommitted change) — `status` stays `in-review` here rather than jumping to
 `done`.
 
@@ -392,7 +388,7 @@ effective scope beyond what the now-patched `MRS-DRAIN-007` message covers; and
 `results`, a pre-existing pattern this story did not introduce. Neither blocks this story's
 own Acceptance Criteria.
 
-## Criteria from v6 epics.md (Story 22.11)
+## Criteria (Story 22.11)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.7 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-168; decomposed 2026-08-31 — motivated by a live incident the same day)
 **Surface:** `cli/dispatch.py` (`drain`'s argparse + `run_fleet_drain`'s per-station backlog
@@ -419,6 +415,6 @@ either new flag **When** a dispatch launches **Then** it reuses S-22.2's preflig
 S-22.4's landing, and S-22.10's divergence guard unchanged — no second preflight or landing
 path is introduced.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-168` and `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-CAP-168` from `archive-v6/epics.md` line 3707 (Story 22.11's `**FR/AD:**` line: `spec-marshal-single-story-dispatch, CAP-10`); `MARSHL-REQ-193` from `archive-v6/epics.md` line 3707 (Story 22.11's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-CAP-168` and `MARSHL-REQ-193` (FR-193).

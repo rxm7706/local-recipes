@@ -25,9 +25,7 @@ the real key; every other concurrent caller polls until either the value
 appears or the lock is released without one (the fetcher raised), in which
 case it races again to become the new fetcher rather than waiting forever.
 
-That is a bound, not an absolute (stated plainly in review pass 3 — the
-opening claim here used to read "exactly one" unconditionally, which the
-`lock_timeout` paragraph further down then contradicted). A `fetch()` that
+That is a bound, not an absolute (review pass 3). A `fetch()` that
 runs longer than `lock_timeout` loses its exclusive claim partway through, so
 concurrent callers issue roughly `fetch_duration / lock_timeout` fetches
 rather than one: measured at 3 fetches for a 3s fetch under `lock_timeout=1`.
@@ -64,11 +62,8 @@ disproved the original claim by execution):
 Choosing a backend that can actually carry the property — and refusing one
 that cannot when the deployment runs more than one worker, which is sld:AD-5's
 other half — is the deployment perimeter's job (Story 9.5), not this
-module's; see the deferred-work ledger (drafted run-local and promoted into
-``_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md``
-when this story lands — see this package's `__init__` docstring; review pass
-3 repointed this away from the gitignored run-local path, and pass 4
-corrected it from asserting the tracked ledger already carries the entries).
+module's; see the deferred-work ledger (this package's `__init__` docstring
+says where it is).
 
 Each acquisition writes a random, per-call token as the lock's value and
 only deletes the lock if it still holds that same token (review pass 1):
@@ -152,7 +147,7 @@ def get_master_dataset(
     only thing ever written to `cache` under `key`. ``lock_timeout`` must
     exceed how long ``fetch`` can realistically take: a fetch slower than
     ``lock_timeout`` still runs to completion and still caches correctly,
-    but no longer holds an exclusive claim to do so for its full duration.
+    but loses its exclusive claim to do so partway through.
     It must be a positive integer: Django reads ``0`` as "expire immediately"
     (so `add()` stores nothing and every caller wins the lock, silently
     voiding single-flight) and ``None`` as "cache forever" (so a hard-killed

@@ -2,7 +2,7 @@
 
 Authoritative guide for authoring all 21 pitch decks (9 pyforge stations + 12 legacy/extended) using a consistent narrative and visual structure.
 
-> **Standing:** live and re-checked 2026-11-12 for its act structure, which spec-pyforge-herald:HERALD-CAP-8 names as the canonical structure of every pitch deck. Its counts (21 decks, about 28 slides each) are 2026-08-02 figures; `herald deck status` lists the live deck set (Story 50.2). Amended 2026-11-28 (HERALD-CAP-8 and HERALD-CAP-14 as amended that day): a deck's length is judged by the standard's content floors, not by the "90KB+ class" below, and Act VI carries now / next / later and the creed with the call to action, never a seed, programs-shipped or receipts section.
+> **Standing:** live and re-checked 2026-11-12 for its act structure, which spec-pyforge-herald:HERALD-CAP-8 names as the canonical structure of every pitch deck. Its counts (21 decks, about 28 slides each) are 2026-08-02 figures; `herald deck status` lists the live deck set (Story 50.2). A deck's length is judged by the standard's content floors (HERALD-CAP-8, HERALD-CAP-14), not by the "90KB+ class" below, and Act VI carries now / next / later and the creed with the call to action, never a seed, programs-shipped or receipts section.
 
 ---
 
@@ -191,7 +191,7 @@ All Herald pitch decks follow a **six-act narrative arc** plus appendix. The fra
 **Example CTAs**:
 - **Marshal**: "github.com/pyforge-guild/marshal • #marshal on Slack • marshal.readthedocs.io"
 - **Warden**: "github.com/pyforge-guild/warden • Join the compliance guild • Report issues: issues.new"
-- **Atlas**: "cf-atlas.readthedocs.io • GitHub: gh-api • Try: `pip install cf-atlas`"
+- **Atlas**: "conda-forge-atlas.readthedocs.io • GitHub: gh-api • Try: `pip install conda-forge-atlas`"
 
 ---
 
@@ -339,6 +339,5 @@ All Herald pitch decks follow a **six-act narrative arc** plus appendix. The fra
 
 ## Companion Resources
 
-- **Modernist Design System** (Claude Design project) — Live component pages, typography scales, color swatches, grid rules
 - **Design Tokens** (`tokens.json`) — Machine-readable Archivo scale, palette, grid spec; imports into Figma, PPTX, web
 - **Deck Engine** (Vite + Marp) — Live preview server, hot-reload on edit, browser inspect tools

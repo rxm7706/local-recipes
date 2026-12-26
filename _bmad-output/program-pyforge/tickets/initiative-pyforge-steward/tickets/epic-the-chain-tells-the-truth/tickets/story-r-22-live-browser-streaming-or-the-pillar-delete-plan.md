@@ -15,7 +15,6 @@ context:
   - src/shared/packages/django-pyforge/src/django_pyforge/events/
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/
   - src/shared/packages/pyforge-steward/pyproject.toml
-  - docs/dreams/archive/pyforge-unifying-strategy-2026-08-23-topology.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
 warnings: []
 deferred: []
@@ -36,7 +35,7 @@ declared_low_risk: false
 
 **Always:** Tail-read the main stream only — never join station XREADGROUP consumer groups or ACK entries on behalf of browsers. Per-sub filter compares verified JWT `sub` to `event["data"]["subject"]`; events without `data.subject` are dropped silently. Assertion verification reuses `django_pyforge.assertion.verify.verify_assertion_claims` with audience `mcp:events` (new constant beside existing `mcp:` audiences). Consumer code lives under `pyforge.steward.dashboard` (the `[dashboard]` extra). Platform `asgi.py` lazy-imports the consumer and closes with code 4403 when the extra is absent. Update `docs/dreams/pyforge-unifying-strategy.md` § Capability checklist to record the ruling and the live `/ws/events/` surface.
 
-**Never:** Do not delete the archive topology pillar text (historical). Do not add HTMX badge UI in this story — transport only. Do not change NetworkPolicy (48.3), observability contract (48.5), or event publish/consume semantics (42.x). Do not hand-edit `sprint-status-ledger.yaml`.
+**Never:** Do not delete the archive topology pillar text (historical). Do not add HTMX badge UI in this story — transport only. Do not change NetworkPolicy (48.3), observability contract (48.5), or event publish/consume semantics (42.x). Do not change a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -143,7 +142,7 @@ Status: done
 
 **Residual risks:** Relay tails from `$` only (no backlog on connect). Empty/missing broker URL accepts then sends nothing. HTMX query-string token exposure remains a documented trade-off.
 
-## Criteria from v6 epics.md (Story 48.6)
+## Criteria (Story 48.6)
 
 **Type:** decision+feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-6` • red-team T-8 • spec-pyforge-unifying-strategy UNIFY-CAP-8
 **Surface:** `django_pyforge/events/`, a Channels consumer, or the Dream's pillar text

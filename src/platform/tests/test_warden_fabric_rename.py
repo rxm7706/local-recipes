@@ -15,8 +15,6 @@ from django.db.migrations.recorder import MigrationRecorder
 from django.urls import resolve
 from django_warden_fabric.models import ComplianceJob
 
-from platformapp.front_door.runtime_catalog import initiative_dir
-
 PLATFORM_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = PLATFORM_ROOT.parents[1]
 SRC_ROOT = REPO_ROOT / "src"
@@ -135,26 +133,3 @@ def test_distribution_name_is_django_warden() -> None:
         REPO_ROOT / "src" / "shared" / "packages" / "django-warden" / "pyproject.toml"
     ).read_text(encoding="utf-8")
     assert 'name = "django-warden"' in text
-
-
-def _warden_plan(slug: str) -> Path:
-    """The plan of one of warden's Story tickets, from any epic of its initiative."""
-    found = sorted(
-        initiative_dir(REPO_ROOT, "warden").glob(f"tickets/epic-*/tickets/{slug}")
-    )
-    assert len(found) == 1, (slug, found)
-    return found[0]
-
-
-def test_warden_planning_records_still_resolve() -> None:
-    """Story 165.11: Stories 8.1 and 8.2 and the specs README, in the v7 store."""
-    readme = initiative_dir(REPO_ROOT, "warden") / "specs" / "README.md"
-    eight_one = _warden_plan("story-upload-runs-the-real-engines-async-plan.md")
-    eight_two = _warden_plan("story-results-render-with-derived-progress-plan.md")
-    body = readme.read_text(encoding="utf-8")
-    assert "django-warden" in body
-    assert "django_warden_fabric" in body
-    assert "warden_fabric" in body
-    assert _LEGACY_TOKEN in body
-    assert _LEGACY_TOKEN in eight_one.read_text(encoding="utf-8")
-    assert _LEGACY_TOKEN in eight_two.read_text(encoding="utf-8")

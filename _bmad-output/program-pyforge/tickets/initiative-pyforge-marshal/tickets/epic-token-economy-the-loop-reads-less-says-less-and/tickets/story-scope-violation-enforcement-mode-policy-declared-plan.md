@@ -8,52 +8,23 @@ review_loop_iteration: 0
 followup_review_recommended: true
 difficulty: medium
 baseline_revision: '7a13ea55d5ca052cab79edc498afa56fc8716453'
-surface: ["scripts/fleet_picture.py", "tests/scripts/test_fleet_picture_baseline_drift_attention.py", "src/shared/packages/pyforge-marshal/**", "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/**", "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**", ".gitignore", "pixi.toml", "pixi.lock", "environment.yaml", "scripts/.spec-surface-baseline.json"]
-context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - docs/dreams/marshal-dependency-aware-dispatch.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
+surface: ["scripts/fleet_picture.py", "tests/scripts/test_fleet_picture_baseline_drift_attention.py", "src/shared/packages/pyforge-marshal/**", "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**", ".gitignore", "pixi.toml", "pixi.lock", "environment.yaml", "scripts/.spec-surface-baseline.json"]
+context: []
 warnings:
   - The 2026-08-31 stopgap widened epic 28's surface to a station-wide glob. No policy
     toml set `scope_violation_mode` to `off`. This story ships the real `hard`/`warn`/`off`
     mechanism; the widened surface is not the long-term design.
 deferred:
   - summary: >-
-      The spec's own title and filename say "default unchanged" but the Approach/AC1
-      text and epics.md both say the default flips from hard to warn.
-    evidence: |-
-      Title: 'Scope-violation enforcement mode, policy-declared, default unchanged
-      (Story 28.15, Epic 28)'; Approach text: "Default is `warn`, not `hard`." A future
-      grep for "default unchanged" lands on a spec that changed the default.
-    location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-28-15-scope-violation-enforcement-mode-policy-declared-default-unchanged.md
-      (title, frontmatter)
-    severity: low
-  - summary: >-
-      The spec's own `warnings:` block and SPEC-marshal-token-economy/SPEC.md both
-      claim pyforge-marshal's own policy was already set to `scope_violation_mode = off`
-      as an immediate 2026-08-31 stopgap, but no `marshal-policy.toml` in the repo
-      (past or present) ever declares that key -- the claimed stopgap action was never
-      actually applied.
-    evidence: |-
-      `grep -rn "scope_violation_mode" --include="*.toml" .` matches nothing outside
-      this story's own diff/spec. Functionally moot now that this story's default
-      (`warn`) matches the intended steady state, but the warning text is inaccurate
-      about what was actually done.
-    location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-28-15-scope-violation-enforcement-mode-policy-declared-default-unchanged.md
-      (frontmatter `warnings:`)
-    severity: low
-  - summary: >-
-      epics.md's Story 28.15 operational note attributes the real 2026-08-31 stopgap
+      tickets.toml's Story 28.15 operational note attributes the real 2026-08-31 stopgap
       to widening `[epic_surfaces]."28"` to a station-wide wildcard (Story 28.14
-      territory), directly conflicting with the spec/SPEC.md's claim that the stopgap
+      territory), directly conflicting with the Spec's claim that the stopgap
       was `scope_violation_mode = off` (this story's own CAP-17 territory).
     evidence: |-
       Two tracked planning documents disagree about which mechanism was actually used
       for the same named 2026-08-31 operator stopgap.
     location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md (Story 28.15
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml (Story 28.15
       operational note) vs. this spec's `warnings:` block
     severity: low
 ---
@@ -88,9 +59,7 @@ Default is `warn`, not `hard`. One station's declared mode never changes another
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-15-scope-violation-enforcement-mode-policy-declared-default-unchanged`.
+Ledger key `28-15-scope-violation-enforcement-mode-policy-declared-default-unchanged`.
 
 **Block If:** A change would make `warn` silently equivalent to `off`, or apply one
 station's mode fleet-wide.
@@ -111,13 +80,13 @@ scope-gate mechanism outside Epic 2's gate objects.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (default warn, hard reproduces refuse, off skips, status visibility, per-station isolation).
-Land this spec in `planning-artifacts/specs/`.
+Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.15 and spec-marshal-token-economy CAP-17. Deps: —. Pairs with
+Bind to tickets.toml Story 28.15 and spec-marshal-token-economy CAP-17. Deps: —. Pairs with
 Story 28.14 (MARSHL-CAP-189 auto-derive reduces how often violations fire; MARSHL-CAP-190 ensures the
 remainder never deadlocks an autonomous drain). Operator decision 2026-08-31: visible but
 non-blocking is the steady state once auto-derivation is trusted.
@@ -192,9 +161,9 @@ never journal-only.
 **Residual risks:**
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`'s `[epic_surfaces]."28"` station-wide wildcard stopgap (Story 28.14) was not narrowed — out of this story's Code Map, and largely moot now that the fleet-wide default is `warn`.
 - `cli/deploy.py::run_land_story` (`marshal deploy land-story`, the separate manual FR-27 landing command, `MRS-DEPLOY-010`) still treats any WARN-tier finding — including a new `MRS-GATE-012`/`013` advisory — as a refusal; intentional and out of MARSHL-CAP-190's scope (which governs the automated dispatch/drain landing path), but worth knowing if `land-story` is ever used directly against a `warn`-mode advisory.
-- Three low-severity, pre-existing documentation inconsistencies deferred (see frontmatter `deferred:`): the spec's own title/filename ("default unchanged") contradicts its Approach text ("default warn"); the spec's `warnings:` block claims an `off` stopgap was already applied to pyforge-marshal's own policy, but no `marshal-policy.toml` anywhere in the repo ever declared that key; and epics.md's operational note attributes the real 2026-08-31 stopgap to a different mechanism (`epic_surfaces` widening) than the spec claims.
+- Three low-severity, pre-existing documentation inconsistencies deferred (see frontmatter `deferred:`): the spec's own title/filename ("default unchanged") contradicts its Approach text ("default warn"); the spec's `warnings:` block claims an `off` stopgap was already applied to pyforge-marshal's own policy, but no `marshal-policy.toml` anywhere in the repo ever declared that key; and tickets.toml's operational note attributes the real 2026-08-31 stopgap to a different mechanism (`epic_surfaces` widening) than the spec claims.
 
-## Criteria from v6 epics.md (Story 28.15)
+## Criteria (Story 28.15)
 
 As a marshal operator,
 I want a per-station `hard`/`warn`/`off` policy flag for `MRS-GATE-007`/`008`, defaulting to `warn`,

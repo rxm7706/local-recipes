@@ -730,58 +730,23 @@ def test_specified_spec_not_ready_via_covers_dreams(tmp_path: Path) -> None:
     assert hit[0].evidence["subject"] == "satellite-dream"
 
 
-def test_kinship_wikilink_resolves_archived_dream(tmp_path: Path) -> None:
-    """Story 51.1 / CHNSTN-CAP-11 (CHAIN-STANDARD section 11,
-    readers follow the move): a wikilink naming a Dream that moved to
-    ``archive/docs/dreams/`` resolves; one naming a slug in neither home is
-    still dead."""
+def test_a_kinship_wikilink_that_names_no_dream_of_the_live_tree_is_dead(tmp_path: Path) -> None:
+    """A wikilink resolves under ``docs/dreams/`` alone: a Dream file held anywhere else is no target."""
     _write_roster(tmp_path)
-    archived = tmp_path / "archive" / "docs" / "dreams" / "moved-target.md"
-    archived.parent.mkdir(parents=True, exist_ok=True)
-    archived.write_text(
-        "---\nowner: herald\nstatus: archived\ntype: dream\ntitle: Moved\n---\n\nbody\n",
-        encoding="utf-8",
-    )
+    elsewhere = tmp_path / "docs" / "elsewhere" / "other-target.md"
+    elsewhere.parent.mkdir(parents=True, exist_ok=True)
+    elsewhere.write_text("---\nowner: herald\nstatus: dreamt\n---\n\nbody\n", encoding="utf-8")
     path = tmp_path / "docs" / "dreams" / "linker.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        "\n".join(
-            [
-                "---",
-                "owner: herald",
-                "status: dreamt",
-                "type: dream",
-                "title: Linker",
-                "---",
-                "",
-                "See [[moved-target]] (archived) and [[never-anywhere]].",
-            ]
-        )
-        + "\n",
+        "---\nowner: herald\nstatus: dreamt\ntype: dream\ntitle: Linker\n---\n\n"
+        "See [[other-target]] and [[never-anywhere]].\n",
         encoding="utf-8",
     )
     _write_readme(tmp_path, [("linker.md", "dreamt")])
     findings = chain.gather_dreams_hygiene(tmp_path)
     dead = [f for f in findings if f.check == "kinship-wikilink-dead"]
-    assert [f.evidence["link_target"] for f in dead] == ["never-anywhere"]
-    # a join: a bare literal naming a tracked directory would read as a live read (steward's scan_strings)
-    assert "/".join(("archive", "docs", "dreams", "")) in dead[0].message
-
-
-def test_kinship_wikilink_archive_only_file_does_not_count_as_live(tmp_path: Path) -> None:
-    """The archive resolves wikilinks only: a Dream under ``archive/docs/dreams/``
-    is not walked for hygiene, so it needs no README row and its own
-    frontmatter is not judged (CHAIN-STANDARD section 11: a Dream is live in
-    ``docs/dreams/`` or archived under ``archive/``, never both)."""
-    _write_roster(tmp_path)
-    archived = tmp_path / "archive" / "docs" / "dreams" / "moved-target.md"
-    archived.parent.mkdir(parents=True, exist_ok=True)
-    archived.write_text("---\nowner: herald\nstatus: archived\n---\n\nbody\n", encoding="utf-8")
-    _write_dream(tmp_path, "live", status="dreamt", title="Live", realization_log=False)
-    _write_readme(tmp_path, [("live.md", "dreamt")])
-    findings = chain.gather_dreams_hygiene(tmp_path)
-    assert not any(f.evidence.get("subject") == "moved-target" for f in findings)
-    assert not any(f.check == "dream-readme-missing" for f in findings)
+    assert [f.evidence["link_target"] for f in dead] == ["other-target", "never-anywhere"]
 
 
 def test_kinship_wikilink_resolves_existing_dream(tmp_path: Path) -> None:

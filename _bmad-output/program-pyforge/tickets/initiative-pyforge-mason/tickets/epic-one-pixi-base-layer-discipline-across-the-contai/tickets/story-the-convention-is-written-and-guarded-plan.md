@@ -14,8 +14,6 @@ context:
   - '{project-root}/tests/packaging/test_containerfile_checkout_path.py'
   - '{project-root}/scripts/pixi_version_registry.py'
   - '{project-root}/docs/reference/README.md'
-  - '{project-root}/docs/dreams/pixi-container-image.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-pixi-container-image/SPEC.md'
 warnings: []
 deferred: []
 ---
@@ -70,7 +68,6 @@ deferred: []
 - `tests/packaging/` -- directory; `pixi.toml`'s `[feature.pyforge-ci.tasks.pyforge-deps-test]` runs `python -m pytest tests/packaging -q`; a new `test_*.py` file here is auto-discovered, no task/CI change required.
 - `docs/reference/README.md` -- curated bullet-list index of `docs/reference/*.md`; add one bullet for the new file, same style as existing entries.
 - `docs/dreams/pixi-container-image.md` -- owning Dream. "## What is real" (currently: "Nothing. No Dockerfile exists anywhere in this repo's own tracked source...") and "## Constraints" (currently: "Not to be built until a real containerized artifact exists") are stale; "## Realization log" is the append-only section to extend with a dated correction entry, matching its existing entries' style (bold date, em-dash, prose).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-pixi-container-image/SPEC.md` -- the owning spec (MASON-CAP-27, Constraints, Non-goals, Success signal) this story implements; read-only reference, do not edit.
 
 ## Tasks & Acceptance
 
@@ -178,7 +175,7 @@ matches the AC's literal "reds on a planted ENV-credential" wording. The sprint-
 the SPEC's own status field are intentionally not touched here, per this dispatch's explicit
 instructions (a separate coordinating-session step).
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pixi-container-image CAP-1
 **Given** the three Containerfiles (root, src/platform, compose/dbgpt) **Then** one

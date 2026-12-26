@@ -31,13 +31,9 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Every automatic landing on 2026-09-30 (doctor 34.5, steward 76.2, scribe 25.1, marshal 74.2 and 78.1) promoted the
-tracked `sprint-status-ledger.yaml` row to `done` but left the story's Tier-3 feed row
-(`_bmad-output/projects/<slug>/implementation-artifacts/sprint-status.yaml`) at `backlog`, so the next plain
-`sprint-ledger-sync -- --project <station>` refused ("feed would un-finish") until the feed was aligned by hand
-(DW-OPS-2026-10-01-1). Separately, a session that commits its tracked story spec itself and leaves no Tier-3 twin gets no
-spec promotion: finalize's scan finds no Tier-3 spec, so scribe 25.1's spec stayed at `backlog` on `main` with an empty
-Review Triage Log until a hand promotion (DW-FU-53-2-4, named by DW-FU-53-3-10 and never given a row until 2026-10-01).
+Separately, a session that commits its tracked story spec itself and leaves no Tier-3 twin gets no spec promotion:
+finalize's scan finds no Tier-3 spec, so scribe 25.1's spec stayed at `backlog` on `main` with an empty Review Triage
+Log until a hand promotion (DW-FU-53-2-4, named by DW-FU-53-3-10 and never given a row until 2026-10-01).
 
 **Approach:**
 
@@ -86,7 +82,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not write the operator checkout's tracked files (MARSHL-CAP-233).
 - Do not create a feed file or a feed row that was not there.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -103,11 +99,10 @@ Type / Effort / Deps: fix / S / —.
 ## Code Map
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` -- `finalize_dispatch_land`: the only caller; after `_landed_key_not_done_finding` it gains the feed and tracked-spec steps. Reuses `_parse_sprint_ledger_statuses` (cli/land.py) and `render_ledger_advancements` (core/status.py, a byte-preserving line rewrite over the same `development_status:` shape).
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py` -- `_promote_sprint_ledger` reads the feed at `root/_bmad-output/projects/<slug>/implementation-artifacts/sprint-status.yaml`, syncs it INTO the twin, advances the twin, and never writes the feed back; that is the defect. Read-only here.
+- Read-only here.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py` -- `corroborated_merged_story_keys` (the gate: a `dispatch/<slug>/<key>` merge is trusted; a station-branch merge needs the spec at `done` on `origin/main`), `read_spec_status`, `SPEC_STATUS_DONE`. Gains the pre-done set and a pure `set_spec_status`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` -- `spec_text_at_ref` resolves the tracked spec path then reads it at a ref; the path half is extracted as `story_spec_rel_path` for the publish.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py` -- `_scan_promotions` / `_execute_promotion_plan`: the Tier-3 scan; it finds no spec when the session committed the tracked one itself. Read-only here.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py` -- `commit_paths_onto_remote_tip`: publishes onto `origin/main` without touching the operator checkout (MARSHL-CAP-233); accepts only `planning-artifacts/` paths under a `preflight_skip_reason`.
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize.py` -- `_StubVcs`, `_stub_finalize`, `_read_finalize_resync_entry`: the harness the new tests extend.
 
 ## Tasks & Acceptance
@@ -121,7 +116,6 @@ Type / Effort / Deps: fix / S / —.
   - `_promote_tier3_feed_row`: judge a row by its status TOKEN (text before any `#` comment), so `blocked  # note` is left exactly as it is; every other behavior as in attempt 1. Its docstring must not claim byte preservation for CRLF input (text reads normalise to LF).
   - `_promote_tracked_spec`: a local spec that resolves but reads `None` at `origin/main`, or whose status `read_spec_status` cannot parse (for example `status: 'backlog' # note`), is an `MRS-DISP-047` WARN naming the path and moves nothing; only a terminal status (`done`, `blocked`, `superseded`) and "no local spec resolves" stay silent. One separate `commit_paths_onto_remote_tip`, as in attempt 1.
   - The resync observation payload gains additive fields `landing_corroborated`, `feed_row_promoted` and `tracked_spec_promoted` (booleans) so a skipped promotion is distinguishable on the journal from a done one; no new finding code.
-- `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize.py` -- keep attempt 1's tests and helpers; add: (a) the gate driven through the REAL `_scan_promotions` and `corroborated_merged_story_keys` with a fake `VcsPort` whose `commit_subjects(ORIGIN_MAIN)` returns the merge subject only after `fetch` was called (before it: `('base',)`), asserting the feed row and spec move; (b) the same fake never fetched or returning no merge subject: nothing moves; (c) the unmatched-row WARN (`  <key> : backlog` and a tab-indented row); (d) the tracked-spec read raising `VcsCommandError`, and a spec reading `None` at `origin/main`, and an unreadable commented status: each a WARN naming the path, exit 0, no publish; (e) the feed row parametrized over `in-progress`, `review`, `ready-for-dev` -> `done`, and `blocked  # note` / `done  # note` left byte for byte; (f) AC 1's second clause through the sync's own entry point (`cli/land.py::_load_promote_sprint_status_module`) over the tmp feed and a twin in the state a landed twin has, asserting its `unchanged` verdict, not only `regressions(...) == []`; (g) the three new payload fields
 - `src/shared/packages/pyforge-marshal/tests/unit/test_promotion.py` -- keep attempt 1's tests; assert all seven `PRE_DONE_SPEC_STATUSES` members by name
 - Run the mutations by hand on the FINAL tree and restore after each (`cmp` against a saved copy): remove the feed write; drop the corroboration gate; remove the spec publish; feed the gate from `scan.combined_subjects` alone. Each must turn new tests red; record the counts under Auto Run Result -- AC 6
 
@@ -226,7 +220,6 @@ Minted 2026-10-01 by operator ruling: the deferral burn-down's "stop the inflow"
   - `[low]` `[reject]` No INTENT/OUTCOME pair around the spec publish -- the publish is idempotent (a re-run reads `done` and does nothing), the commit is itself the durable record, and the module's other post-merge publish (`_run_deferred_work_intake`) writes no pair either
   - `[low]` `[reject]` carried: concurrent writers can lose a feed update -- carried from loop 1: one small file between read and `os.replace`, a writer outside marshal would not honour an advisory lock, and the feed is re-derivable
   - `[low]` `[patch]` Reproduced defects rejected as pre-existing -- the wrong-line feed write is this change's own defect (the new call site applies `render_ledger_advancements` to the feed; reproduced in loop 1), so that rejection is reversed: re-parse the rewritten text and require the row to read `done` before writing, else a WARN; the stale-named local spec stays rejected because, since loop 1, a miss at `origin/main` is a WARN naming the path -- fix applied: `_promote_tier3_feed_row` re-parses the rewritten text and writes nothing unless every matched row reads `done` (a WARN otherwise); a test with the key under `notes:`; the mutation that drops the check turns 1 test red.
-  - `[medium]` `[patch]` Test gaps -- the central stale-scan defect is pinned only by a hand-written model of git, and the adapter's planning-artifacts-only proof never runs against the path `story_spec_rel_path` yields; one real-git test is added (a bare origin, the real `GitVcs` and `commit_paths_onto_remote_tip`); the vacuous `other.is_file()` assertion goes; the `blocked  # note` guard and the fail-closed status read join the mutation list; the other nits (a literal ref in an assertion, `tuple = ()` on a test stub, the sync test reading the script's output) follow the file's existing style -- fix applied: a real-git test in `test_dispatch_land_finalize.py` (bare origin, real `GitVcs`, real `commit_paths_onto_remote_tip`; `origin/main`'s spec blob reads `done`, the primary untouched); the vacuous `other.is_file()` assertion is removed (it sat in `test_dispatch_land_finalize.py`); the two added mutations turn 3 and 1 tests red.
   - `[low]` `[patch]` carried: dead code and bookkeeping owed -- carried from loop 1: the memlog entries naming the governed paths on `spec-pyforge-marshal` and `spec-pyforge-core` are written at Finalize and the guard re-run (it passes now because older entries already contain the path strings, so it proves nothing about this change); the `story_spec_rel_path` ValueError branch is `spec_text_at_ref`'s own logic moved verbatim and stays untested; the journal fields are not CLI grammar, so SKILL.md is untouched -- fix applied: memlog entries naming every changed path are appended to `spec-pyforge-marshal` and `spec-pyforge-core` through `memlog.py`; no baseline was stamped; `spec_surface_reconcile.py` and the doctor `spec-surface` source both exit 0.
   - Edge Case Hunter
   - `[low]` `[reject]` A station-branch merge whose PR added the spec is never corroborated from the primary's local tree -- `spec_status_for` is called only for the station-branch shape, and finalize runs only after `dispatch_land` merges the `dispatch/<slug>/<key>` branch, a shape trusted without a spec read; the Tier-3 gate has the same limit
@@ -291,27 +284,17 @@ Status: done
 - CRLF input comes back LF-normalised on the feed and the spec (a documented limit; none exists today).
 - Owed to the landing and the operator, not this diff: the `DW-OPS-2026-10-01-1` and `DW-FU-53-2-4` status flips and the Dream Realization-log entry. No baseline was stamped.
 
-## Criteria from v6 epics.md (Story 79.1)
+## Criteria (Story 79.1)
 
 As the operator after an automatic landing,
 I want the story's Tier-3 feed row and tracked spec at `done` beside the ledger twin,
 So that the next plain `sprint-ledger-sync` reports `unchanged` instead of refusing, and no spec stays at `backlog` on `main`.
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** MARSHL-CAP-229, MARSHL-CAP-277 (the landing's promotion); MARSHL-CAP-261 (b) (Story 53.2);
-MARSHL-CAP-233 • DW-OPS-2026-10-01-1, DW-FU-53-2-4
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` and the promotion
-helpers it calls; marshal tests.
-**Given** an automatic landing promotes the tracked `sprint-status-ledger.yaml` row to `done` but leaves the story's
-Tier-3 feed row (`implementation-artifacts/sprint-status.yaml`) at `backlog`, and promotes no tracked story spec the
-session committed itself
-**When** this story lands
-**Then** finalize also writes the feed row `done` (an atomic replace of the resolved feed file; a row already `done` or
-`blocked` is left as it is; a missing feed or row is a WARN finding, never a crash), and a corroborated landing whose
-tracked story spec is still at a pre-done status promotes that spec to `done`
-**And** a plain `sprint-ledger-sync -- --project <station>` right after a landing reports `unchanged`; tests with a real
-feed file cover backlog→done, already done, blocked untouched, missing feed, missing row and the tracked-spec-only
-session; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** MARSHL-CAP-229, MARSHL-CAP-277 (the landing's promotion);
+MARSHL-CAP-261 (b) (Story 53.2); MARSHL-CAP-233 • DW-OPS-2026-10-01-1, DW-FU-53-2-4 **Surface:**
+`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py` and the promotion helpers
+it calls; marshal tests.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-229`, `MARSHL-CAP-277` and `MARSHL-CAP-261`. Restored: `MARSHL-CAP-229` from `archive-v6/epics.md` line 8291 (Story 79.1's `**FR/AD:**` line: `CAP-229 (a bare CAP-229 in an Epic whose Requirements declare MARSHL-CAP-229)`); `MARSHL-CAP-277` from `archive-v6/epics.md` line 8291 (Story 79.1's `**FR/AD:**` line: `CAP-277 (a bare CAP-277 in an Epic whose Requirements declare MARSHL-CAP-277)`); `MARSHL-CAP-261` from `archive-v6/epics.md` line 8291 (Story 79.1's `**FR/AD:**` line: `CAP-261 (a bare CAP-261 in an Epic whose Requirements declare MARSHL-CAP-261)`).
+The entry covers `MARSHL-CAP-229`, `MARSHL-CAP-277` and `MARSHL-CAP-261`.

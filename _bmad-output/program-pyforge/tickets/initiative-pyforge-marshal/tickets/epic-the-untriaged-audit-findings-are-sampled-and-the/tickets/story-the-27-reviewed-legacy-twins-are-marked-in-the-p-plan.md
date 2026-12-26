@@ -8,12 +8,11 @@ difficulty: 'small'
 story: 129-2-the-27-reviewed-legacy-twins-are-marked-in-the-promote-manifest
 spec: spec-pyforge-marshal
 surface:
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/preserve-manifests/legacy-preserve-promote-2026-10-22.json
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-129-2-the-27-reviewed-legacy-twins-are-marked-in-the-promote-manifest.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/legacy-preserve-promote-2026-10-22.json
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-untriaged-audit-findings-are-sampled-and-the/tickets/story-the-27-reviewed-legacy-twins-are-marked-in-the-p-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - scripts/legacy_preserve_promote.py
   - docs/how-to/purge-preserved-refs.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/README.md
 warnings: []
@@ -25,10 +24,10 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** 29 `preserve/` and `archive/` tags exist in the primary clone and not on `origin`. The operator inbox's item
-(12) asks to push them through the content gate after a row-by-row review
-(`scripts/legacy_preserve_promote.py --push-reviewed`, which refuses a row that is not `reviewed`). All 27 `promote`
-rows of `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/legacy-preserve-promote-2026-10-22.json` read `reviewed: false`.
+**Problem:** 29 `preserve/` and `archive/` tags exist in the primary clone and not on `origin`. All 27 `promote` rows
+of
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/legacy-preserve-promote-2026-10-22.json`
+read `reviewed: false`.
 
 **Approach:** For each of the 29 tags, list the commits it would publish (`git rev-list <tag> --not --remotes=origin`)
 and scan every added line of them with steward's secret-shape table (`pyforge.steward.keys._SECRET_PATTERNS`). Match the
@@ -74,7 +73,7 @@ none.
 - AC1 and AC2 held; an independent scan of the 307 commits the tags would publish found no secret shape and no blob over 5 MiB.
 - **Minor, the operator's run.** One `--push-reviewed` run pushes at most 20 tags and rewrites the manifest's `written_at`; the operator inbox now says to run it twice.
 
-## Criteria from v6 epics.md (Story 129.2)
+## Criteria (Story 129.2)
 
 As the operator pushing the legacy preserve and archive twins,
 I want each twin's row reviewed and marked before my `--push-reviewed` run,
@@ -83,7 +82,6 @@ So that the content gate pushes only rows someone has checked.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/legacy-preserve-promote-2026-10-22.json`
-**Spec:** `planning-artifacts/specs/spec-129-2-the-27-reviewed-legacy-twins-are-marked-in-the-promote-manifest.md`
 **Given** 29 `preserve/` and `archive/` tags that exist locally and not on `origin`, 27 of them `promote` rows of the 2026-10-22 manifest with `reviewed: false`
 **When** each tag's unpublished commits are scanned with steward's secret-shape table and the rows are checked against the local tags
 **Then** the 27 rows read `reviewed: true` and nothing else in the manifest moves

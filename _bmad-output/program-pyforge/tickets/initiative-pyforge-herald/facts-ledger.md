@@ -1,11 +1,11 @@
 # The fact ledger — `presentations/<slug>/facts.yaml`
 
-Companion to `SPEC.md` (HERALD-CAP-15, HERALD-CAP-18). One file per deck, tracked in git, re-derived on demand.
+Companion to the initiative ticket (HERALD-CAP-15, HERALD-CAP-18). One file per deck, tracked in git, re-derived on demand.
 The poster is authored *from* this file; the advisory check reads the poster *against* it.
 
-> **Standing:** amended 2026-11-28 (spec-pyforge-herald HERALD-CAP-15 as amended and HERALD-CAP-66 as minted that day; Epic 67).
-> Each ledger gains the structural rows HERALD-CAP-66's currency check judges, the `dream_log_<date>` rows are dropped, and
-> a date row is shown only marked, under the poster's "as of" stamp, and never moves a verdict.
+> **Standing:** each ledger carries the structural rows HERALD-CAP-66's currency check judges and no `dream_log_<date>` row, and
+> a date row is shown only marked, under the poster's "as of" stamp, and never moves a verdict (spec-pyforge-herald
+> HERALD-CAP-15, HERALD-CAP-66).
 
 ## Shape
 
@@ -16,14 +16,14 @@ derived_at: "2026-09-13T01:50:22-05:00"   # HEAD commit date (not wall-clock), s
 tree: "ac3761abc550fdf25374618235a07793e6a719b3"   # HEAD sha; suffixed "-dirty" when tracked files were uncommitted at derive time
 facts:
   - id: stories_done_total
-    value: "248/249"
-    source: _bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml
-    method: count story keys by status via the real parser (parse_sprint_status), retros excluded
-    shown_as: ["248/249", "248 of 249"]   # the literal tokens the poster may use for this row
+    value: "611/621"
+    source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal"
+    method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
+    shown_as: ["611/621", "611 of 621"]   # the literal tokens the poster may use for this row
   - id: bmad_core_version
-    value: "6.12.0"
-    source: _bmad/_config/manifest.yaml
-    method: top-level version
+    value: "7.3.0"
+    source: "pixi.lock"
+    method: "version segment of the locked bmad-method conda package filename (the install keeps no manifest)"
 ```
 
 Rules: `id` is stable snake_case; `value` is a string exactly as shown; `source` is a tracked
@@ -36,26 +36,23 @@ not guessed.
 
 | Fact class | Source | Method |
 |---|---|---|
-| Fleet totals — stories, epics, and one pair of per-station rows on every deck | the tracked `sprint-status-ledger.yaml` of every guild-roster station (never `fleet-picture`, a report over Tier-3 feeds that can differ) | parse with `parse_sprint_status`; stories = non-`epic-` keys, epics = `epic-N` keys minus `-retrospective`, `done` is the literal (fleet-picture infers epics-done from stories, so the two may differ by design) |
-| Station story / epic counts | `_bmad-output/projects/pyforge-<station>/planning-artifacts/sprint-status-ledger.yaml` | same parser, per project |
+| Fleet totals — stories, epics, and one pair of per-station rows on every deck | the ticket tree of every initiative the program holds (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`; the guild's counts in the fleet totals only) | `pyforge.core.ticket_tree.read_statuses`: each Story at its plan's `status`, a `built` Story in the total and never done, a `dropped` one in neither; an epic is done where its own file reads `done` |
 | Station package version | `src/shared/packages/pyforge-<station>/pyproject.toml` | `version =` |
-| BMAD core / bmad-loop versions | `_bmad/_config/manifest.yaml`; `pixi.lock` | manifest `installation.version`; the single locked `bmad-loop` conda package version (omitted when the lock holds more than one) |
 | conda-forge-expert skill version | `.claude/skills/conda-forge-expert/SKILL.md` frontmatter | `version:` |
 | MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e pyforge-guild bmad-groundtruth` | JSON keys |
-| Capability counts and status | `_bmad-output/projects/<slug>/planning-artifacts/specs/spec-<x>/SPEC.md` | capability *definition* lines in the spec's own id scheme (`- **CAP-N**` or `- **HER-N**`), never prose mentions; frontmatter `status` |
 | Dream status | `docs/dreams/<slug>.md` frontmatter | `status:` |
 | Test counts | `pixi run -e pyforge-<station> pytest --collect-only -q` in the station's own env | last line `N tests collected` |
 | Dates | the poster's own `git log -1` and HEAD's commit date | `poster_last_commit_date`, `tree_commit_date`; shown only as a marked fact under the "as of" stamp, never a verdict (no `dream_log_<date>` row: a deck tells no dated history, HERALD-CAP-65) |
 | Guild roster (structural) | `docs/governance/guild-roster.json` `stations` | `guild_stations`, the station names in roster order, on every deck (its count a `shown_as` literal) |
 | Station verbs or duties (structural) | the station's own `--help` (`pixi run --frozen -e pyforge-<station> <console entry> --help`), run at the refresh (never on the check's clone) | the verb (or duty) names its top-level `--help` lists, in order, as `<station>_verbs` on the station's deck (argparse choices, click `Commands:`, typer's Commands box); never a static `add_parser` scan, which miscounts verbs registered dynamically |
-| Capability counts by marker (structural) | the deck's own Spec's `SPEC.md` | distinct capability ids by the first `(shipped`, `(ready` or `(retired <date>` marker on their definition line: `caps_shipped`, `caps_ready`, `caps_retired` (a range heading and an unmarked line count under none) |
+| Capability counts by marker (structural) | the deck's own Spec's initiative ticket | distinct capability ids by the first `(shipped`, `(ready` or `(retired <date>` marker on their definition line: `caps_shipped`, `caps_ready`, `caps_retired` (a range heading and an unmarked line count under none) |
 | Feedstock / recipe counts (Mason) | `recipes/` directory and the atlas `my_feedstocks` surface | count; name the surface used |
 
 ## Structural and volatile rows
 
 A **structural** row names something a reader acts on: the roster, a station's verbs or duties, the capabilities by
 marker, a command, flag or path. HERALD-CAP-66's currency check (`scripts/deck_currency.py`, the `deck-currency` task) moves its
-verdict only when a structural row, or a citation it backs, no longer matches the tree. A **volatile** row is a count
+verdict only when a structural row, or a citation it backs, differs from the tree. A **volatile** row is a count
 that moves with every merge (stories, epics, tests, lines): it is re-derived and reported, and never changes the
 verdict.
 
@@ -66,9 +63,9 @@ verdict.
 one pixi task, no CFE three-place rule since it is not a conda-forge-expert script).
 
 **Surface walk (`spec-deck-family-lockstep` CAP-2, Story 21.3 — not this spec's own HERALD-CAP-2).**
-`--check` and `--refresh` no longer read the poster alone —
-both walk every **marked surface** of the deck: the poster (always, whether marked or not, exactly
-as before), plus `project/<Persona> - Infographic.dc.html` (the head, which retires with herald Story 67.7, HERALD-CAP-20 as amended 2026-11-28), `project/<Persona> -
+`--check` and `--refresh`
+both walk every **marked surface** of the deck: the poster (always, whether marked or not),
+plus `project/<Persona> -
 Infographic Deck.dc.html`, `project/<Persona> - Executive Summary.dc.html`, and the three
 Standard-export-set marp sources (`src/marp/<slug>-{deck,executive-summary,infographic}-<date>.md`
 — the newest dated file per kind, never a `-narration-` sibling). A surface enters the walk only
@@ -86,7 +83,7 @@ reported, never counted as drift, since a date never moves a verdict) and `unsou
 not derive) are ledger-wide, not surface-scoped, and print once. `unshown` (a row neither marked
 nor shown anywhere) is deck-wide: it asks whether the value appears on ANY walked surface, not the
 poster alone. Bare integers and status words are not swept — mark them. Exit code is always 0
-(advisory — SPEC.md constraint). The final `summary <slug>: N unmarked, M mismatch, D drifted, U
+(advisory — the initiative ticket constraint). The final `summary <slug>: N unmarked, M mismatch, D drifted, U
 unsourced, S unshown; facts R/T` line sums every count across every walked surface, so it is
 byte-identical to the pre-21.3 poster-only line whenever nothing but the poster is marked. The
 README ledger's "facts n/n" cell is that line's resolved-over-shown count on the day of the

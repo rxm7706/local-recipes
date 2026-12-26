@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-the-phase-c-mapping-fills-from-the-conda-forge-b-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py
@@ -152,7 +151,7 @@ Type / Effort / Deps: feature / M / Story 34.2 (the Phase C candidates), Story 3
     - **First warm run:** 82 eligible (the 80 misses plus 2 moved serials), 24.6 s. All 80 404s were recorded.
     - **Second warm run:** 0 eligible, 10.6 s, clean.
     - `pypi_current_versions` holds 10,875 rows, and no row's current serial is below its stamp.
-  - **Against legacy `cf_atlas.db`** (`v_actionable_packages`, PEP 503 keys):
+  - **Against legacy `conda_forge_atlas.db`** (`v_actionable_packages`, PEP 503 keys):
     - (a) 10,875 of 10,955 candidates are fetched: 99.3%.
     - (b) Of the 10,873 shared names, 10,827 have equal versions: 99.58%. The rest released since legacy's fetch.
     - (c) Legacy's parselmouth-mapped set is 10,953 distinct names (10,965 rows). One is not among atlas's
@@ -198,7 +197,7 @@ fetch of a PyPI-only project (the candidates are the mapping's, never `pypi_univ
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 34 / Story 34.10 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.10 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 - Flag: `pyforge.atlas.live_public_sources` (`feature-flag-governance:FTFLAG-CAP-1`), registered by Story 34.4.
 
 ## Spec Change Log
@@ -238,7 +237,7 @@ fetch of a PyPI-only project (the candidates are the mapping's, never `pypi_univ
     citations.
   Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.10)
+## Criteria (Story 34.10)
 
 As the PyPI-intelligence pipeline,
 I want the PyPI-JSON fan-out to fetch every mapped project that was never fetched, whose PyPI serial moved, or whose copy is 30 days old,
@@ -253,6 +252,6 @@ So that `pypi_current_versions` and everything after it cover the mapped univers
 **And** a warm run with no serial movement fetches only the 30-day re-checks; with the flag off the fan-out keeps today's bounded behaviour
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2581: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

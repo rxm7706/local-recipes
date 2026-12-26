@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 43.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MASON-CAP-5", "STEWRD-CAP-184"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "43-1-mason-s-exit-codes-are-held-to-their-declared-domain"
+ledger_key = "43-1-mason-s-exit-codes-are-held-to-their-declared-domain"

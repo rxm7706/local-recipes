@@ -1,5 +1,5 @@
 """``herald deck sync-all [--slug SLUG] [--dry-run]`` CLI wiring (Story
-23.6; HERALD-CAP-36 as amended 2026-11-28): argument parsing,
+23.6; HERALD-CAP-36): argument parsing,
 calling ``sync_all.sync_all``, and routing the result through ``dispatch``
 (AD-6).
 
@@ -8,8 +8,7 @@ calling ``sync_all.sync_all``, and routing the result through ``dispatch``
 which arguments it forwards (``--slug``/``--repo-root``/``--dry-run``), what
 it prints per deck (one line per deck's ``labels()``, plus an ``error:`` line
 when a deck failed), and that a raised ``HeraldError`` reaches ``dispatch``
-unchanged. The ``--proof-dir`` flag and its ``HERALD_LIVE_SYNC_PROOF`` gate
-retired with HERALD-CAP-50 (herald Story 67.3).
+unchanged.
 """
 
 from __future__ import annotations

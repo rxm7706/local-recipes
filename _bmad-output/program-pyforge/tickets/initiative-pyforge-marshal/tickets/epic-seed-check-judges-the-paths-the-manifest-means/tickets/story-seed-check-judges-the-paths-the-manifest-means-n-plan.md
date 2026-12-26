@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/context.py
@@ -20,12 +19,11 @@ deferred: []
 
 ## Intent
 
-**Problem:** `pixi run --frozen -e pyforge-guild marshal seed check --json` exits 1 on this repository with `result.failing: true`. Its HARD `artifact-missing` findings include five literal placeholders — `docs/dreams/{{ slug }}.md` (`starter-dream`), `_bmad-output/projects/{{ slug }}/.bmad-config.toml` (`project-config`), `_bmad-output/projects/{{ slug }}/planning-artifacts/specs/README.md` (`specs-readme`), `presentations/{{ slug }}/` (`deck-scaffolding`), `_bmad-output/projects/{{ slug }}/` (`project-subtree`) — and the literal glob `.claude/skills/**` (`claude-skills`, class `unclassified-deferred`). All eight projects here carry every rendered path. The cause:
+**Problem:** `pixi run --frozen -e pyforge-guild marshal seed check --json` exits 1 on this repository with `result.failing: true`. All eight projects here carry every rendered path. The cause:
 - `seed/verbs/check.py::run_check` hands the packaged manifest to `detect.inventory.classify` and `plan.build.build_plan` unrendered, and its `ARTIFACT_MISSING` branch reports every `ABSENT` entry with a pending action.
 - Only `seed/verbs/init.py::_manifest_for_init` substitutes `{{ slug }}` (`entry.path.replace("{{ slug }}", slug)`, `:387`); `init.py`'s own docstring records that `check` cannot verify a templated entry and leaves it for a later story (Story 10.7). AD-55 declares a manifest path templated on the slug.
-- `cli/seed.py` already resolves a project for `check` (`_resolve_project_slug`: `--project`, then `BMAD_ACTIVE_PROJECT`, then the target's `_bmad/custom/.active-project` marker) and uses it only for the `[context]` read.
 - An `unclassified-deferred` entry has no class contract (`model/artifact.py` excludes it from `CLASS_BEHAVIOR`); Story 12.2's oracle already excludes it explicitly.
-- *(Amended 2026-09-28, operator ruling.)* `.bmad-loop/policy.toml` (`bmad-loop-policy`, generated-derived, `templates/manifest.yaml:236-245`) is HARD `artifact-missing` on the primary checkout, yet every writer renders it into a loop home only — `adapters/harness_bmadloop.py::write_policy_toml(effective, <loop_home>)` (`:797`), from `cli/config.py:732` (`--write-harness-policy`), `cli/refresh.py:135`, `cli/adapters.py:1490` and `cli/spin.py:744`, on the homes `marshal init` provisions (`~/.bmad-loops/<slug>`, branch `loop/<slug>`). The manifest has no word for where an entry is required: `_ENTRY_KEYS` (`model/manifest.py`) has no scope key and `AppliesTo` names seed verbs only. The operator ruled that the file is required in loop homes only — this repository is the seed's home, not a loop home — and that the model entry carries that scope.
+- *(Amended 2026-09-28, operator ruling.)* `.bmad-loop/policy.toml` (`bmad-loop-policy`, generated-derived, `templates/manifest.yaml:236-245`) is HARD `artifact-missing` on the primary checkout, yet every writer renders it into a loop home only — `adapters/harness_bmadloop.py::write_policy_toml(effective, <loop_home>)` (`:797`), from `cli/config.py:732` (`--write-harness-policy`), `cli/refresh.py:135`, `cli/adapters.py:1490` and `cli/loop_run.py:744`, on the homes `marshal init` provisions (`~/.bmad-loops/<slug>`, branch `loop/<slug>`). The manifest has no word for where an entry is required: `_ENTRY_KEYS` (`model/manifest.py`) has no scope key and `AppliesTo` names seed verbs only. The operator ruled that the file is required in loop homes only — this repository is the seed's home, not a loop home — and that the model entry carries that scope.
 
 **Approach:**
 - Move the substitution into `seed/model/manifest.py` as the one renderer (for example `render_slug_paths(manifest, slug) -> Manifest`, `dataclasses.replace` per entry, a no-op where the placeholder is absent). `_manifest_for_init` calls it; `init`'s behaviour is byte-identical.
@@ -51,7 +49,6 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a fixture repository carrying `docs/dreams/demo.md`, `_bmad-output/projects/demo/.bmad-config.toml`, `_bmad-output/projects/demo/planning-artifacts/specs/README.md`, `presentations/demo/` and `_bmad-output/projects/demo/` When `marshal seed check --project demo --json` runs Then no finding's path contains `{{` and none of the five templated entries is `artifact-missing`
 - Given the same fixture without `docs/dreams/demo.md` When the check runs with `--project demo` Then a HARD `artifact-missing` finding names `docs/dreams/demo.md` and `failing` is true
 - Given no `--project`, no `BMAD_ACTIVE_PROJECT` and no marker When the check runs Then the five templated entries yield five INFO `slug-unresolved` findings naming `--project`, none is classified at a literal placeholder path, and `failing` is unaffected by them
 - Given `BMAD_ACTIVE_PROJECT=demo`, or the target's marker reading `demo`, When the check runs without `--project` Then the entries are judged at the `demo` paths
@@ -67,7 +64,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 70.1. One renderer, in `seed/model/manifest.py`, called by `init` and `check` (P-03: no module re-derives a sibling's rule). The slug comes from the command's existing resolution, never from state. `check` stays read-only (no `seed.fs` import, no writes). A truly absent rendered path stays HARD. The loop-home scope lives on the manifest entry (`required_in`) and is resolved at the CLI boundary from the target's own branch; it is never a test of a path or a repository name.
+**Always:** Implement only the Surface named in `tickets.toml` Story 70.1. One renderer, in `seed/model/manifest.py`, called by `init` and `check` (P-03: no module re-derives a sibling's rule). The slug comes from the command's existing resolution, never from state. `check` stays read-only (no `seed.fs` import, no writes). A truly absent rendered path stays HARD. The loop-home scope lives on the manifest entry (`required_in`) and is resolved at the CLI boundary from the target's own branch; it is never a test of a path or a repository name.
 
 **Never:**
 - Do not add a `slug` key (or any key) to the seed state schema.
@@ -75,7 +72,6 @@ Type / Effort / Deps: fix / S / —.
 - Do not change `init`'s or `adopt`'s plans or `build_plan`. The packaged `manifest.yaml` changes only by `bmad-loop-policy`'s `required_in` and its rationale: no entry, class, path or `model_version` moves (amended 2026-09-28; the prior rule left the manifest untouched).
 - Do not let the scope pass a loop home, or a target whose branch cannot be read: there `.bmad-loop/policy.toml` stays HARD when absent (amended 2026-09-28; the prior rule left this finding to Story 12.2's K-02).
 - Do not touch steward's session check (`src/shared/packages/pyforge-steward/src/pyforge/steward/session.py`); its parse of this JSON is `spec-pyforge-steward:STEWRD-CAP-162`.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 Co-governing Specs: `spec-pyforge-marshal` (owner of `src/shared/packages/pyforge-marshal/**`) and `spec-pyforge-core` (co-governs every station's `src/`) — reconcile each one the spec-surface detector names.
 
@@ -140,7 +136,7 @@ Policy: no `[epic_surfaces]` entry; the Surface, including `seed/templates/manif
   init` against the full packaged manifest cannot write state -- the record half of what `DW-marshal-86-1` tracks for
   the commit dispatchers.
 
-## Criteria from v6 epics.md (Story 70.1)
+## Criteria (Story 70.1)
 
 As an operator (or steward's session check) reading `marshal seed check --json`,
 I want the check to judge the manifest's templated paths at the project the command already resolves, and to say so when it cannot,
@@ -175,7 +171,7 @@ So that `failing` names real gaps instead of files that could never exist under 
   init slug).
 
 **Given** a fixture repository carrying `docs/dreams/demo.md`, `_bmad-output/projects/demo/.bmad-config.toml`, its
-`planning-artifacts/specs/README.md`, `presentations/demo/` and `_bmad-output/projects/demo/`
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/specs/README.md`, `presentations/demo/` and `_bmad-output/projects/demo/`
 **When** `marshal seed check --project demo --json` runs
 **Then** no finding's path contains `{{` and none of the five templated entries is `artifact-missing`; removing
 `docs/dreams/demo.md` yields HARD `artifact-missing` naming `docs/dreams/demo.md`
@@ -190,6 +186,6 @@ primary checkout no `{{` path, no `.claude/skills/**` finding and no `.bmad-loop
 **Amended 2026-09-28 (operator ruling):** the loop-home scope for `.bmad-loop/policy.toml` joins the story (key, status and
 Deps kept); the prior text left that finding to Story 12.2's K-02 and the packaged manifest untouched.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-225` (FR-225). Restored: `MARSHL-REQ-225` from `archive-v6/epics.md` line 7745 (Story 70.1's `**FR/AD:**` line: `FR-225`).
+The entry covers `MARSHL-REQ-225` (FR-225).

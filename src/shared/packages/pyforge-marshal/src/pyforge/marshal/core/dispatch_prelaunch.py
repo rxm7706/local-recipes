@@ -2,7 +2,7 @@
 
 Everything in this module is a question a drain can answer about a queued
 story WITHOUT launching it: does its tracked spec bind, is it parked only in
-prose, does an ``order_overrides`` list do anything, are its declared Deps
+prose, does an ``order_overrides`` list do anything, are its prerequisites
 ``done``. No I/O (AD-4) -- ``cli/drain_plan.py`` does the reads and hands the
 text in; ``marshal factory drain --plan`` reports the answers, and Story 65.2
 reuses ``spec_binding_findings`` to refuse the same story inside
@@ -11,8 +11,7 @@ reuses ``spec_binding_findings`` to refuse the same story inside
 The predicates never decide anything the launch path does not already decide:
 ``spec_binding_findings`` holds the commands ``spec_binding.read_story_file`` reads
 to the policy (the post-session gate also holds a proof to its table),
-``unmet_deps`` reads the same ``**Deps:**`` graph ``spec_deps`` builds for the
-parallel wave. Only the prose-park detector and the inert-override check are
+``unmet_deps`` reads the same dependency graph as the parallel wave. Only the prose-park detector and the inert-override check are
 new -- and both only REPORT: the declared skip (``skip_policies``) stays the one
 park mechanism, and a prose park is never honoured by the drain.
 """
@@ -27,7 +26,6 @@ from . import gate, spec_binding
 from .dispatch_fleet import DONE_STATUS, WaveBatch
 from .identity import MalformedStoryKeyError, StoryKey, normalize, render_feed_key
 from .model import Finding, Severity
-from .spec_deps import STORY_HEADING_RE
 
 # Story 65.2: pre-launch refusal in ``dispatch_once`` (distinct from drain --plan's
 # raw ``MRS-GATE-010``/``011`` findings and from the post-session gate).
@@ -107,43 +105,12 @@ _INTENT_CONTRACT_RE = re.compile(
 )
 
 
-# The `N` of `### Story E.N:` -- digits plus an optional lowercase suffix.
-_STORY_NUMBER_RE = re.compile(r"(\d+)([a-z]?)")
-
-# An epic-level heading closes the last story of the epic above it; without it
-# an epic's preamble would be read as part of that story's block.
-_EPIC_HEADING_RE = re.compile(r"^## ", re.MULTILINE)
-
-
 @dataclass(frozen=True)
 class ProsePark:
     """One prose park marker: where it was read and the line that carries it."""
 
     source: str
     excerpt: str
-
-
-def story_epics_blocks(epics_text: str) -> dict[StoryKey, str]:
-    """``{story: its block of an epics-family document}`` (pure).
-
-    A block runs from the story's ``### Story N.M:`` heading line to the next
-    story heading or the next ``## `` (epic) heading. It is the same
-    ``### Story`` splitter ``dispatch_fleet.parse_epics_dependencies`` reads
-    ``**Deps:**`` from, extended to stop at an epic boundary."""
-    headings = list(STORY_HEADING_RE.finditer(epics_text))
-    blocks: dict[StoryKey, str] = {}
-    for index, match in enumerate(headings):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(epics_text)
-        epic_break = _EPIC_HEADING_RE.search(epics_text, match.end())
-        if epic_break is not None and epic_break.start() < end:
-            end = epic_break.start()
-        number = _STORY_NUMBER_RE.fullmatch(match.group("pn"))
-        if number is None:
-            continue
-        key = StoryKey(epic=int(match.group("pe")), seq=int(number.group(1)), suffix=number.group(2))
-        block = epics_text[match.start() : end]
-        blocks[key] = f"{blocks[key]}\n{block}" if key in blocks else block
-    return blocks
 
 
 def _park_line(text: str) -> str | None:
@@ -171,9 +138,8 @@ def find_ticket_prose_park(
     story_file_text: str | None,
     entry_text: str | None,
 ) -> ProsePark | None:
-    """The prose park of a ticket on the ticket tree (marshal Story 139.4; steward Story 165.9 removed its v6 twin,
-    which no drain called): the ticket's story file, its ``<intent-contract>`` block skipped, then its entry's text (the ``description`` and
-    ``notes`` ``tickets.py find`` gives, where the conversion carried the story's block of ``epics.md``). ``None``
+    """The prose park of a ticket on the ticket tree (marshal Story 139.4): the ticket's story file, its ``<intent-contract>`` block skipped, then its entry's text (the ``description`` and
+    ``notes`` ``tickets.py find`` gives). ``None``
     when neither carries a marker or ``station_skips`` names the ticket by its reference. Pure."""
     if story in station_skips:
         return None
@@ -193,8 +159,7 @@ def inert_override_keys(
     A non-empty list whose every key is ``done`` in the station's feed, or
     absent from it, moves no story: ``dispatch_fleet.ticket_backlog`` leads
     with the listed keys that are startable, and a done or absent key never is
-    (marshal Story 139.26: the ticket tree is the drain's only feed, and the
-    v6 ``Deps:`` sort such a list switched off went with its fallback).
+    (marshal Story 139.26: the ticket tree is the drain's only feed).
     Returns those keys (de-duplicated, in list order) when the WHOLE list is
     inert, and ``()`` for an empty list or one with any live key."""
     if not override:
@@ -218,11 +183,11 @@ def unmet_deps(
     statuses: Iterable[tuple[str, str]],
     graph: Mapping[str, tuple[StoryKey, ...]],
 ) -> tuple[StoryKey, ...]:
-    """The declared ``**Deps:**`` of ``story`` that are not ``done`` (pure).
+    """The declared prerequisites of ``story`` that are not ``done`` (pure).
 
     ``graph`` is feed story key -> declared dependency keys, the shape
-    ``spec_deps.story_deps_from_epics`` produces and the parallel wave gates on
-    (``spec_deps.ready_backlog``). A malformed ``story`` has no readable Deps."""
+    the parallel wave gates on
+    (``spec_deps.ready_backlog``). A malformed ``story`` has none."""
     try:
         feed = render_feed_key(normalize(story))
     except MalformedStoryKeyError:

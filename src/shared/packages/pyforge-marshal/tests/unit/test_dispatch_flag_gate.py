@@ -22,7 +22,7 @@ from pyforge.marshal.core.model import Severity
 # segments, so steward's trigger-map derivation does not read it as a file this suite opens -- each is a
 # fixture path or a value the code under test names, never a read of the tracked tree.
 
-SPEC = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-74-2-x.md"
+SPEC = "_bmad-output/projects/pyforge-marshal/specs/spec-74-2-x.md"
 
 
 def _gate_json(verdict: str, findings: list[dict[str, str]] | None = None, **extra: object) -> str:

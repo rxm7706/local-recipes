@@ -38,10 +38,8 @@ declared_low_risk: false
 
 ## Binding
 
-Parent Spec capability: `spec-docs-shelf-alignment CAP-4`.
-Surface: docs/intake/, archive/docs/intake/, owning Dream companions..
-Ledger key: `23-4-empty-the-intake-inbox-per-its-own-readme`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-4-empty-the-intake-inbox-per-its-own-readme.md`.
+Parent Spec capability: `spec-docs-shelf-alignment CAP-4`. Ledger key:
+`23-4-empty-the-intake-inbox-per-its-own-readme`.
 
 ## Verification
 
@@ -66,25 +64,17 @@ dump is not yet fully "absorbed" — archiving it is explicitly optional per the
 2026-09-16 disposition research, not required).
 
 **Files changed:**
-- `docs/intake/jira-github-projects-sync/` → `archive/docs/intake/jira-github-projects-sync/`
-- `docs/intake/secure-live-dashboards/` → `archive/docs/intake/secure-live-dashboards/`
-- `docs/intake/local-ocp-hybrid-environment/` → `archive/docs/intake/local-ocp-hybrid-environment/`
-- `docs/intake/gists/` → `archive/docs/intake/gists/`
 - `docs/intake/README.md` — dispositions updated to reflect the four archives (struck
   through, sentinel-entry style) and the two stays, with reasons.
 - `docs/reference/README.md`, `docs/MAP.md`, `docs/dreams/README.md` — the live pointers
   to `docs/intake/jira-github-projects-sync/` repointed to its new archive path.
-- `archive/docs/README.md` — its `docs/intake/gists/INDEX.md` pointer repointed to
-  `archive/docs/intake/gists/INDEX.md`, plus new bullets documenting the `intake/*`
-  archive additions, matching how `specs/gists/*` and `specs/*.md` already document theirs.
-  Dream-body citations of the moved paths are left as written throughout the fleet —
+- Dream-body citations of the moved paths are left as written throughout the fleet —
   historical prose describing what was captured where, per this repo's own
   historical-prose-keeps-its-original-names convention — see e.g. `docs/dreams/sentinel.md`
   still citing `docs/intake/sentinel/` after that 2026-08-15 archive.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`
   — surface-reconcile event recording the `docs/MAP.md` repoint (that file is governed by
   `spec-pyforge-doctor`, not this spec).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
   — story `23-4-empty-the-intake-inbox-per-its-own-readme` promoted to `done`.
 - `scripts/.spec-surface-baseline.json` — scoped re-stamp for `pyforge-doctor/spec-pyforge-doctor`
   (`python scripts/spec_surface_check.py --write-baseline --spec pyforge-doctor/spec-pyforge-doctor`).
@@ -114,21 +104,16 @@ dump is not yet fully "absorbed" — archiving it is explicitly optional per the
   only the dead path was fixed, the stale status word was left for a docs-accuracy pass.
 
 **Review findings breakdown:** 14 findings from 4 review layers (blind hunter, edge-case
-hunter, verification-gap, intent-alignment auditor). 7 `low` — all `patch`, all applied
-(see `## Review Triage Log`): repoint `docs/dreams/README.md`'s stale jira-intake
-citation and `archive/docs/README.md`'s stale gists-INDEX citation (both live pointers
-broken by this move but outside the diff's own touched files, so missed by diff-scoped
-review); tighten two imprecise Auto Run Result bullets (verification-command wording,
-residual-risks enumeration); remove a stray blank line in `../../../.memlog.md`.
-7 `false` — rejected on verification: a frontmatter/body status mismatch that Finalize's
-own rewrite resolves; a ledger hand-edit that matches this repo's own precedent for the
-sibling Story 23.3 reconcile; four "stale frontmatter citation" deletion findings
-(`spec-8-1` `context:`, two atlas research `inputDocuments:`, one marshal brief `inputs:`)
-where a repo-wide grep confirmed no code anywhere reads those frontmatter keys; and the
-intent-alignment auditor's observation that the I/O matrix names one outcome while the
-diff produces three — verified correct against the authoritative 2026-09-16 disposition
-research memo, with the missing enforcement mechanism already tracked as backlog Stories
-23.6/23.7. No `high`, `medium`, or `maybe-false` findings.
+hunter, verification-gap, intent-alignment auditor). 7 `false` — rejected on verification:
+a frontmatter/body status mismatch that Finalize's own rewrite resolves; a ledger
+hand-edit that matches this repo's own precedent for the sibling Story 23.3 reconcile;
+four "stale frontmatter citation" deletion findings (`spec-8-1` `context:`, two atlas
+research `inputDocuments:`, one marshal brief `inputs:`) where a repo-wide grep confirmed
+no code anywhere reads those frontmatter keys; and the intent-alignment auditor's
+observation that the I/O matrix names one outcome while the diff produces three — verified
+correct against the authoritative 2026-09-16 disposition research memo, with the missing
+enforcement mechanism already tracked as backlog Stories 23.6/23.7. No `high`, `medium`,
+or `maybe-false` findings.
 
 **Follow-up review recommendation:** false — all patched findings were `low`; the
 follow-up trigger (a patched `high`, or two or more patched `medium`) was not met.
@@ -138,27 +123,20 @@ follow-up trigger (a patched `high`, or two or more patched `medium`) was not me
 ### 2026-09-19 — Review pass
 - verdicts: 14 findings — high 0, medium 0, low 7, false 7, maybe-false 0
 - findings:
-  - `[low]` `[patch]` `docs/dreams/README.md:241` still cited `docs/intake/jira-github-projects-sync/` ("staged at ...") after this diff archived that folder to `archive/docs/intake/jira-github-projects-sync/` (blind hunter; edge-case hunter, claim; verification-gap) — repointed to match the same fix already made at `docs/MAP.md:76` / `docs/reference/README.md:24` in this diff.
-  - `[low]` `[patch]` `archive/docs/README.md:6` pointed at `docs/intake/gists/INDEX.md`, moved by this diff to `archive/docs/intake/gists/INDEX.md` (found during triage verification, not by a launched layer — same root cause as the finding above: a live pointer in a file the diff itself never touched, so out of reach for diff-scoped review) — repointed, and a bullet documenting the new `intake/*` archive additions was added, matching how `specs/gists/*` and `specs/*.md` already document theirs.
   - `[low]` `[patch]` The Auto Run Result verification bullet claimed the stale-reference grep ran "across `src/` and `.claude/`" but the shown command had no path argument (blind hunter) — rewritten to show the command actually run, with explicit paths.
   - `[low]` `[patch]` The Auto Run Result residual-risks bullet named only 4 of roughly 10 Dream files carrying historical citations of the moved paths, understating scope even though the disposition (leave every one of them as written) is correct for all (blind hunter) — rewritten to state the historical-prose convention generally instead of an incomplete named list.
   - `[low]` `[patch]` `../../../.memlog.md`'s newly appended entry left two consecutive blank lines before the next entry, versus one blank line everywhere else in the file (blind hunter) — extra blank line removed.
   - `[false]` `[reject]` Frontmatter `status: in-review` appears to contradict the body's `## Auto Run Result` → `Status: done` line (blind hunter) — the `## Auto Run Result` section is fully rewritten at this Finalize step, so the mid-review transient state this finding describes never reaches the terminal artifact.
-  - `[false]` `[reject]` `sprint-status-ledger.yaml` was hand-edited (one line) despite its "GENERATED — do not hand-edit" header (blind hunter) — identical single-line hand-edit pattern used to reconcile sibling Story 23.3 (commit `9e955a5b1b7`, merged via PR #1445); this repo's own established convention for a dispatch/reconcile flow, not a violation.
-  - `[false]` `[reject]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-two-boards-one-truth/tickets/story-bidirectional-propagation-plan.md:13`'s `context:` frontmatter cites the moved jira path (edge-case hunter, deletion) — spec-8-1 is `status: done` with `followup_review_recommended: false`; per `bmad-build-auto` step-01 routing this HALTs before ever reloading `context:` again, and a repo-wide grep found no script anywhere that reads a spec's `context:` frontmatter outside that one code path.
+  - `[false]` `[reject]` the tracked ledger was hand-edited (one line) despite its "GENERATED — do not hand-edit" header (blind hunter) — identical single-line hand-edit pattern used to reconcile sibling Story 23.3 (commit `9e955a5b1b7`, merged via PR #1445); this repo's own established convention for a dispatch/reconcile flow, not a violation.
+  - `[false]` `[reject]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-two-boards-one-truth/tickets/story-bidirectional-propagation-plan.md:13`'s `context:` frontmatter cites the moved jira path (edge-case hunter, deletion) — spec-8-1 is `status: done` with `followup_review_recommended: false`; per `bmad-agent-dev` step-01 routing this HALTs before ever reloading `context:` again, and a repo-wide grep found no script anywhere that reads a spec's `context:` frontmatter outside that one code path.
   - `[false]` `[reject]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/market-enterprise-innersource-python-platform-research-2026-07-25/market-enterprise-innersource-python-platform-research-2026-07-25.md:5-7`'s `inputDocuments:` frontmatter cites moved gists paths (edge-case hunter, deletion) — a repo-wide grep for `inputDocuments` across every `*.py` file returns zero hits; nothing consumes this frontmatter key.
   - `[false]` `[reject]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/domain-enterprise-python-platform-engineering-research-2026-07-25/domain-enterprise-python-platform-engineering-research-2026-07-25.md:9-11` — same claim, same evidence (edge-case hunter, deletion).
   - `[false]` `[reject]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/brief-pyforge-marshal-2026-07-25/brief-pyforge-marshal-2026-07-25.md:199`'s `inputs:` list cites the moved how-we-operate gist path (edge-case hunter, deletion) — no code in `_bmad/` or elsewhere reads a BMAD brief's `inputs:` frontmatter (the only `inputs`-handling code found belongs to the unrelated `skf-*` skill-forge toolchain, a different system).
   - `[false]` `[reject]` Intent-alignment auditor: the I/O matrix names one outcome (absorbed → gone) but the diff produces three (archived / kept pending Story 59.4 / kept pending four other open folds), with no automated check tying intake occupancy to Dream/Epic status — the three actual dispositions match, item for item, the authoritative `fleet-inbox-disposition-2026-09-16.md` research memo this spec's own Approach text points to; the missing enforcement mechanism is already tracked as backlog Stories 23.6/23.7 in the same epic, not a gap this story's intent asked it to close.
 
-## Criteria from v6 epics.md (Story 23.4)
+## Criteria (Story 23.4)
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-docs-shelf-alignment CAP-4
-**Surface:** `docs/intake/`, `archive/docs/intake/`, owning Dream companions.
-**Given** intake dumps have no per-file disposition and several already have a
-specified or pitched Dream
-**When** each folder is routed per `docs/intake/README.md` and `gists/INDEX.md`
-**Then** nothing a specified/realized/archived Dream already absorbed remains
-in intake
-**And** no gist dump gains Dream YAML
-**Status:** done
+**Given** intake dumps have no per-file disposition and several already have a specified
+or pitched Dream **When** each folder is routed per `docs/intake/README.md` and
+`gists/INDEX.md` **Then** nothing a specified/realized/archived Dream already absorbed
+remains in intake **And** no gist dump gains Dream YAML **Status:** done

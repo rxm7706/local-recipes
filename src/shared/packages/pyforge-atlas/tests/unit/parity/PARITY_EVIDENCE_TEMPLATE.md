@@ -2,7 +2,7 @@
 
 This is the shape the **attended credentialed parity run** records (Story B4,
 AC-3; AD-19/FR-4). It is filled in ONLY at the attended wave-boundary event
-against a **real operator `cf_atlas.db`** — never in the loop. The machine gate
+against a **real operator `conda_forge_atlas.db`** — never in the loop. The machine gate
 `pyforge.atlas.parity.may_retire_legacy` consumes the corresponding
 `ParityEvidenceRecord`s and permits legacy retirement (FR-4 `phase_state`
 removal) **only** when every legacy-surface view here is credentialed +
@@ -13,7 +13,7 @@ zero-material-drift + human-signed.
 | field | value |
 |---|---|
 | run mode | `credentialed` |
-| legacy `cf_atlas.db` ref | `<path / snapshot id>` |
+| legacy `conda_forge_atlas.db` ref | `<path / snapshot id>` |
 | kedro Parquet store ref | `<path / commit>` |
 | captured at (UTC) | `<ISO-8601>` |
 | operator | `<handle>` |
@@ -41,7 +41,7 @@ zero-material-drift + human-signed.
 
 **Sign-off:** `<name>` — `<date>` — signature: `______________________`
 
-Only after this sign-off is recorded may the legacy orchestrator + `phase_state` +
+Only after this sign-off is recorded may conda-forge-expert's orchestrator + `phase_state` +
 `bootstrap-data` be marked for retirement (AD-19). `may_retire_legacy` returns
 `allowed=True` only when a signed, zero-drift, credentialed record exists for
 **every** view above.

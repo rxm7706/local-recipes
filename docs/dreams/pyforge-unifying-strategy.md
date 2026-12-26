@@ -39,8 +39,8 @@ Containerfile). Do not mint a Django-root rename story.
 **extends** `spec-python-agent-platform`; it does not replace it. Cite host work as
 **`pap:CAP-1`..`pap:CAP-6`** and **`pap:AD-1`..`pap:AD-17`**. Bare **`CAP-1`..`CAP-19`**
 on Unifying Strategy are a different set (`django-pyforge` is Unifying `CAP-1`, not
-the cookiecutter host). Table + `extends:` live in
-`spec-pyforge-unifying-strategy/SPEC.md` and `convergence.md`.
+the cookiecutter host). The table lives in `convergence.md`, and the host
+capabilities in steward's initiative ticket (`PLTFRM-CAP-1`..`PLTFRM-CAP-6`).
 
 | Qualified id | Host CAP | What it is |
 |---|---|---|
@@ -63,10 +63,10 @@ plus eight peer process-hook stories) shipped most of it. Architecture mermaid s
 describes a greenfield `services/` FastAPI farm; **Grounding + the architecture spine win.**
 
 **Operator ruling 2026-09-09 — the line count is not a constraint on this file.** The ≤400-line
-target from Story 43.1 (`SPEC.md:488`) is retired for the living Dream: a detailed evergreen
+target from Story 43.1 is retired for the living Dream: a detailed evergreen
 strategy that drives the project is worth more than a short one. The archive stays the home for
 *historical* topology only, never for live strategy; `43.1`'s `historical-section-too-long`
-finding keeps that meaning and is not a length cap. `bmad-correct-course` amends the Spec.
+finding keeps that meaning and is not a length cap. `bmad-agent-po` amends the Spec.
 
 **Still open after the drain (do not re-mint shipped CAPs):**
 
@@ -76,10 +76,9 @@ finding keeps that meaning and is not a length cap. `bmad-correct-course` amends
   `sprint-change-proposal-2026-08-26-canopy-closeout.md`.
 - RFC-5 — contrib + `liquibase` schema + `:17`/`:18`/`:19` are in the changelog and
   **EXECUTED** on CRC. Isolated **`mfa` sqlmigrate** is the only remaining fake.
-- **Q5 measure set** — **published 2026-09-15** on sibling
-  `docs/dreams/build-league-scorecard.md` + `spec-build-league-scorecard`
-  (`ready`, steward Epic 62). Catalog:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-build-league-scorecard/measure-catalog.md`.
+- **Q5 measure set** — **published 2026-09-15** on sibling `docs/dreams/build-league-scorecard.md` +
+  `spec-build-league-scorecard` (`ready`, steward Epic 62). Catalog:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/measure-catalog.md`.
   Do not invent metrics; cite `on` rows only. Not a Foundry SPEC OQ.
 - **Single-Spec merge** — **parked** (Grounding table above). Keep `extends:` until a
   steward story copies `pap:CAP-*` into Unifying SPEC, retargets Epic 10–12, and
@@ -98,7 +97,7 @@ finding keeps that meaning and is not a length cap. `bmad-correct-course` amends
   while new canopy contracts are in flight. Operator 2026-08-26: the SPEC may
   return to `in-progress`; rebuild of shipped stores is in scope.
 - **Red-team CRITICALs are Epic 40 (2026-09-02).** The adversarial review
-  (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md`)
+  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md`)
   found two shipped CRITICALs: `/assertion/mint/` trusts an **unverified** IdP
   bearer (X-1), and `redis-broker` is `noeviction` with **no `maxmemory`** on
   `emptyDir` carrying queue + Streams + PEL + DLQ + applied keys (S-1). Bound as
@@ -123,7 +122,7 @@ finding keeps that meaning and is not a length cap. `bmad-correct-course` amends
   `spec-python-foundry-cutover` (`fnd:CAP-1`..`10`, extends this chain). Steward **Epic 44**.
   Phase 0 is outward and operator-confirmed; R-18..R-22 carry, never block. **Since 2026-09-08:**
   Epic 47 (`spec-bmad-suite-lifecycle` CAP-9) hard-gates 44.3 — *not flipped while any P1–P18
-  readiness line is red* (`epics.md:2884`; today P2 = this Spec's own never-re-derive exception,
+  readiness line is red* (today P2 = this Spec's own never-re-derive exception,
   "exception live"; P7 "violated"; P16 "undefined") — and 47.5 added `S-14.9` to 44.5's deps.
 ## How to read this Dream (2026-08-26)
 
@@ -131,11 +130,6 @@ Evergreen Foundry Dream. **Grounding** + **The Dream** (query plane) +
 **High-Leverage matrix** + **Constraints** + **Cutover to `python-foundry`** +
 **Where next** (the unification strategy, 2026-09-09) + `spec-pyforge-unifying-strategy` are
 authoritative. Build-target mermaid only in the living file.
-
-Historical 10-layer / `services/` / `:800x` illustration, sizing, station
-reviews, extended Grounding (2026-08-30), fleet evidence, and realization
-entries through 2026-08-24:
-[`archive/docs/dreams/pyforge-unifying-strategy-2026-08-23-topology.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pyforge-unifying-strategy-2026-08-23-topology.md>).
 
 ## The Dream
 
@@ -339,11 +333,11 @@ graph LR
 this matrix is *opportunity*, not status. **Implemented:** cocoindex + graphifyy (scribe, opt-in
 extras), the kedro family and vizro (atlas), playwright (herald), `age` (steward — `sops` was never
 built), `filelock` (atlas only). **Implemented in a different station than named:**
-`openlineage-python` (atlas, dormant; zero hits in marshal or steward), `pandera` (atlas,
-dataframes; zero in warden), `graphviz2drawio` (an atlas prototype script; zero in herald). **Not
-built anywhere:** `taplo` + `sqlfluff` (zero hits in any `.py`; doctor's 2026-08-26 retro records
-"no story exists"), `markitdown`, `vizro-mcp` / `vizro-e2e-flow`, and `kedro-mcp` (architecturally
-banned as load-bearing). Two BSL metric names formerly listed under item 3 exist nowhere in the repo.
+`openlineage-python` (atlas, dormant; zero hits in marshal or steward), `pandera` (atlas, dataframes;
+zero in warden), `graphviz2drawio` (an atlas prototype script; zero in herald). **Not built
+anywhere:** `taplo` + `sqlfluff` (zero hits in any `.py`; doctor's 2026-08-26 retro records "no story
+exists"), `markitdown`, `vizro-mcp` / `vizro-e2e-flow`, and `kedro-mcp` (architecturally banned as
+load-bearing).
 
 **Measured 2026-09-12 (manifest-sync gap — a `library-llms-full.md` audit, but the inverse
 finding: not "should bind," but "already bound, invisible to the chain").** Every `pyforge-*`
@@ -509,14 +503,11 @@ Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate wit
 <!-- pixi-env-matrix:end -->
 ## Fleet conventions (one vocabulary)
 
-Contract is Grounding (2026-08-30). Ten-row evidence table:
-[archive § Fleet conventions](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pyforge-unifying-strategy-2026-08-23-topology.md>).
+Contract is Grounding (2026-08-30).
 
 ## Living names (`python-<role>-<class>`)
 
-Formula: `python-<role>-<class>`. Full map:
-[archive § Living names](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pyforge-unifying-strategy-2026-08-23-topology.md>).
-Destination: **`python-foundry`**; mount **`src/platform/`**; eight stations.
+Formula: `python-<role>-<class>`. Destination: **`python-foundry`**; mount **`src/platform/`**; eight stations.
 
 ## Cutover to `python-foundry` (build target, 2026-09-04)
 
@@ -526,14 +517,12 @@ Destination: **`python-foundry`**; mount **`src/platform/`**; eight stations.
 > the execution plan that follows from it are in § *Where next* → *Consolidation — 2026-09-25*;
 > the live contract is `spec-python-foundry-cutover`.
 
-**Ruling.** The gate on this cutover (Epics 40 → 41 → 42 → 43, Mason 13.1 / 13.2) closed
-2026-09-03 — "Then cutover Phase 1 may start." Until this section nothing sat downstream of
-it: the phase table was filed in the archive under "do not build", with no Spec capability,
-epic, or story. **The first step is the contract, not the repo:** this section →
-`bmad-spec` derives **`spec-python-foundry-cutover`** (`extends:
-spec-pyforge-unifying-strategy`; CAP space **`fnd:CAP-1`..`fnd:CAP-10`** (one per phase, plus 8–10 from iterations 2–4) — a
-third space beside `pap:` and bare Unifying `CAP-*`, never collapsed) →
-`bmad-correct-course` mints steward **Epic 44**. Creating the GitHub repo is the first
+**Ruling.** The gate on this cutover (Epics 40 → 41 → 42 → 43, Mason 13.1 / 13.2) closed 2026-09-03 — "Then cutover
+Phase 1 may start." Until this section nothing sat downstream of it: the phase table was filed in the archive under
+"do not build", with no Spec capability, epic, or story. **The first step is the contract, not the repo:** this
+section → `bmad-agent-po` derives **`spec-python-foundry-cutover`** (`extends: spec-pyforge-unifying-strategy`; CAP
+space **`fnd:CAP-1`..`fnd:CAP-10`** (one per phase, plus 8–10 from iterations 2–4) — a third space beside `pap:`
+and bare Unifying `CAP-*`, never collapsed) and mints steward **Epic 44**. Creating the GitHub repo is the first
 *dispatch*, operator-confirmed at that moment, never auto-drained.
 
 **Decisions (operator, 2026-09-04).** Foundry is a **fresh empty repo**: history stays in
@@ -543,12 +532,12 @@ secret-leak rewrite is left behind by construction. Red-team MEDIUM band: **R-17
 by steward ("Epic **48** candidate" — 45–47 went to eval-quality and the bmad-suite lifecycle; the
 five `DW-RT-2026-09-02-2..6` entries still say 45 and are owner-less until re-pointed) and never
 block Phase 1. The evergreen Spec is not
-re-derived: its SPEC.md is hand-edited past its memlog and `bmad-spec` is its single writer.
+re-derived: its initiative ticket is hand-edited past its memlog and `bmad-agent-po` is its single writer.
 
 | Phase | Story | Do | Done when | Gate |
 |---|---|---|---|---|
 | — | **44.1** move-list manifest | derive every tracked path → target-tree destination, `stays`, or `dies`, from the spec-surface map; never a hand list | 100 % of tracked files resolve to one destination; source SHA recorded | — |
-| — | **44.2** document fixes | R-23 `readOnlyRootFilesystem` + Windows / free-threading claims aligned to the Containerfile and `pixi.toml` platforms; R-24 Keycloak `26.4.0` pinned once; R-25 "no station-domain models on `django-<station>`"; `stack.md` / `convergence.md` **and `SPEC.md:73`, `:315`** floor `3.12.*` → `3.14.*` | edits land; `DW-RT-2026-09-02-7/-8/-9` resolved | — |
+| — | **44.2** document fixes | R-23 `readOnlyRootFilesystem` + Windows / free-threading claims aligned to the Containerfile and `pixi.toml` platforms; R-24 Keycloak `26.4.0` pinned once; R-25 "no station-domain models on `django-<station>`"; `stack.md` / `convergence.md` **and the initiative ticket** floor `3.12.*` → `3.14.*` | edits land; `DW-RT-2026-09-02-7/-8/-9` resolved | — |
 | 0 — Open foundry (`fnd:CAP-1`) | **44.3** | create `rxm7706/python-foundry`, workspace `pyforge`, empty of recipes, lean `pixi.toml`, estate-only CI; `environment.yaml` export automated or not carried, never by hand (R-17a) | clone exists; CI green on the empty estate | **outward** — ledger `blocked` until the operator flips |
 | 1a — Fold the packages (`fnd:CAP-2`) | **44.4** | `src/shared/packages/` → `src/packages/`; a `pixi.toml` per `django-*`; drop `sys.path` inserts and Containerfile `COPY` of django src; `five_tier.py` `_packages_root` retargeted; package fold **only** | station envs solve; the host boots in foundry | deps 44.1, 44.3 |
 | 1b — Move the estate (`fnd:CAP-2`) | **44.5** | skills → `skills/` (`stations/`, `personas/`, `domain/`), `.claude/skills/` + `.cursor/skills/` as symlink adapters; BMAD, decks, dreams | adapters are symlinks; the BMAD chain resolves in foundry | deps 44.4; never blended with 44.4 |
@@ -561,13 +550,7 @@ re-derived: its SPEC.md is hand-edited past its memlog and `bmad-spec` is its si
 **Order.** 44.13 → 44.1 ∥ 44.2 ∥ 44.15 → **Epic 47 P1–P18 all green** → operator flips 44.3 → 44.11 ∥ 44.12 → 44.14 → capability
 realization in dependency order (moves replay, rebuilds drill) → **flag flip** when its dependencies
 are verified → 44.6 ∥ 44.7 → 44.8 → operator flips 44.9 → operator flips 44.10. Marshal's `Deps:` parser is station-local, so the Mason
-gate on 44.6 / 44.9 is ledger state, as 43.6 was behind Mason 13. Before any ledger write:
-**do not run `sprint-ledger-sync --repair-feed` until `scripts/promote_sprint_status.py` guards
-`blocked`** — as of 2026-09-09 it guards only `done`, the Tier-3 feed holds all 15 Epic 44 rows at
-`backlog`, and `--repair-feed` therefore writes those over the 14 `blocked` rows in the tracked twin
-(`research/currency-review-pyforge-unifying-strategy-2026-09-09.md` § 0; it happened once already,
-`be0a29b320`, open two days). A *bare* sync refuses today only because 47.5 reads `done` / `blocked`
-across the pair. The feed reaches Epic 47, not 38. Then `story-status-check`.
+gate on 44.6 / 44.9 is ledger state, as 43.6 was behind Mason 13.
 
 **Regenerative, not a move (operator 2026-09-04, iteration 3).** Dreams and memlogs are the only
 unconditional move; every rendered Spec, spine and epic is re-derived in foundry. Every capability
@@ -614,8 +597,8 @@ Across the Foundry, capabilities ship as passing mechanism and never take effect
 
 | Where | Ledger says | Reality |
 |---|---|---|
-| Marshal token economy (Epic 28) | 24/24 `done` | Every context layer off; the pinned benchmark never run; three of five layers cannot apply on `factory spin` |
-| Adaptive model tiering (FR-51) | Dream `realized` | Fed on 2 of 8 stations since 2026-08-13 (marshal and atlas carry a `model_tier_map`; 57 story specs declare a `difficulty:`; live dispatch journals resolve a model). Six stations still resolve `model: null`, and the Story 3.12 retry floor-raise runs only on `factory spin`/`resume`, never on `factory dispatch`, the live engine since 2026-08-22. *(Row corrected 2026-09-09; the first draft repeated a stale README claim.)* |
+| Marshal token economy (Epic 28) | 24/24 `done` | Every context layer off; the pinned benchmark never run; three of five layers cannot apply on `marshal factory loop` |
+| Adaptive model tiering (FR-51) | Dream `realized` | Fed on 2 of 8 stations since 2026-08-13 (marshal and atlas carry a `model_tier_map`; 57 story specs declare a `difficulty:`; live dispatch journals resolve a model). Six stations still resolve `model: null`, and the Story 3.12 retry floor-raise runs only on `marshal factory loop`/`resume`, never on `marshal factory dispatch`, the live engine since 2026-08-22. *(Row corrected 2026-09-09; the first draft repeated a stale README claim.)* |
 | Unifying CAP-17 (run state as a service) | `done` | Supervisor built; marshal has zero imports of `django_pyforge` and still reads `~/.bmad-loops` |
 | CAP-7 (analytics behind the front door) | `done` | Isolation test excellent — against a 5-row in-process fixture; the real Vizro board is *asserted absent* from the host |
 | CAP-10 (failure is contained) | `done` | BS-4 circuit breaker and BS-8 reconcile have zero production consumers |
@@ -661,10 +644,10 @@ alignment stops being a vocabulary exercise and becomes the estate's missing dis
 | BMAD suite cutover-ready | steward Epics 46–47, `suite:` | 47 is 5/5 `done`; P2 / P7 / P16 red | P-lines | local-recipes, pre-flip |
 | Hub alignment | `spec-intelligence-hub`, `hub:` (candidate) | `draft`; seven shapes, none chosen; recipes for shape 5 landed 2026-09-07 | operator's reading of "align" | Dream + memlog now; runtime foundry-side |
 | Token-economy enablement | marshal Epic 33 (to mint) | built 24/24, every layer off | the off-leg benchmark | local-recipes — marshal-local, needs nothing from foundry |
-| Red-team residue + realization gate | steward Epic 48 (to mint) | R-18..R-22 `open` and owner-less; six CAPs unexercised | `bmad-correct-course` | local-recipes |
+| Red-team residue + realization gate | steward Epic 48 (to mint) | R-18..R-22 `open` and owner-less; six CAPs unexercised | `bmad-agent-po` | local-recipes |
 
 **Order.** The syncer fix first — it is a live hazard on irreversible operations and independent
-of everything else. Then `bmad-correct-course` mints Epics 33 and 48 and amends the Spec (the
+of everything else. Then `bmad-agent-po` mints Epics 33 and 48 and amends the Spec (the
 line-count constraint, a dated Residual block, the CAP-axis namespace pass, the verified column).
 Then the marshal-local and steward-local work drains in `local-recipes`, because none of it waits
 on foundry. Then Epic 47's P-lines go green and the operator flips 44.3. Foundry's first fleet
@@ -714,7 +697,7 @@ eight-station roster, or the no-`CAP-20` rule. It changes what *done* means.
 
 Eight read-only agents graded **all 96 live Dreams** against live code at `main` `fe4025ea90` under
 this section's own realization gate; the operator approved the resulting decision batch in full.
-Record: `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+Record: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 Headline: **the fleet is built; it is not switched on.** Across six of the eight stations the pass
 found **eighteen** capabilities of the `marshal-token-economy` shape — a `done` epic whose named
@@ -739,9 +722,10 @@ dossier as the A→B cutover control plane, with its own Dream file), and *Archi
 Specification and Execution Paradigms of the BMad Method*. They are folded here in **one PR**,
 which supersedes all three; the PRs close when it lands. This section is that PR's Dream step.
 The same PR carries the chain to *ready for execution* — `spec-python-foundry-cutover` gains
-`fnd:CAP-12..15` and retires `fnd:CAP-7` through `bmad-spec`; steward Epic 67 decomposes them;
-herald and scribe each take the story on the surface they own — and stops there. Nothing is
-implemented. A full second review on a different model precedes any merge or dispatch.
+`fnd:CAP-12..15` and retires `fnd:CAP-7` through `bmad-agent-po`; steward Epic 67 decomposes
+them; herald and scribe each take the story on the surface they own — and stops there. Nothing
+is implemented. A full second review on a different model precedes any merge or
+dispatch.
 
 **Why here and not in two new Dream files.** #1564 and #1576 each carried a complete steward-owned
 Dream (`pyforge-foundry-full-sbom.md`, `pyforge-estate-whitepaper.md`). Under the one-chain lock
@@ -869,12 +853,13 @@ the writer lock; nothing here edits B.
 
 Kept whole and checked in the research file: 8 of 18 claims hold as stated; it is wrong on
 review-lens naming, persona codes and customization layers. What bears on the strategy: its three
-execution modes are already the estate's (`bmad-build` = the session path, `bmad-build-auto` =
-`marshal factory dispatch`, `bmad-loop` = spin and the drains); "deterministic infrastructure over
-model persuasion" is this estate's direction, and the 2026-09-25 drain stop showed where it is
-still missing — `MRS-DISP-041`, and `MRS-GATE-001` reporting two good stories as failed; its
-Frames / Cogs / Ops close corroborates § *What the Foundry becomes* above. It adds no capability,
-and its suite table is this repo's own register echoed back.
+execution modes are already the estate's (`bmad-agent-dev` by hand = the session path,
+`bmad-agent-dev` detached = `marshal factory dispatch`, `bmad-loop` = `marshal factory loop` and
+the drains); "deterministic infrastructure over model persuasion" is this estate's direction, and
+the 2026-09-25 drain stop showed where it is still missing — `MRS-DISP-041`, and `MRS-GATE-001`
+reporting two good stories as failed; its Frames / Cogs / Ops close corroborates § *What the
+Foundry becomes* above. It adds no capability, and its suite table is this repo's own register
+echoed back.
 
 #### Operator rulings (2026-09-25)
 
@@ -911,7 +896,7 @@ No Spec question stays open.
 | 5 | Point the estate at the SBOM (every page that teaches an install, `AGENTS.md`, Mason and CFE docs) | 1 | steward 67.5 | after 67.2 is green; `detectors-ci` exit 0 |
 | 6 | The dossier states the control plane | 2 | herald 26.1 (steward index 67.6) | `pixi run -e site site-check` exit 0; the structural test 26.1 adds asserts every *Verified* item cites a source |
 | 7 | The instruction surface names the estate first | 3 | scribe 21.1 (steward index 67.7) | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` (parity meta-test); `detectors-ci` (`governance-currency`); the removed → target map in the run result |
-| — | The cutover spine drops the archive (`fnd:AD-1`, `fnd:AD-21`, the roles table) | ruling 4 | steward 67.8 | `bmad-architecture` re-render from a memlog entry; scoped stamps; `spec-surface-check` exit 0 |
+| — | The cutover spine drops the archive (`fnd:AD-1`, `fnd:AD-21`, the roles table) | ruling 4 | steward 67.8 | `bmad-agent-architect` re-render from a memlog entry; scoped stamps; `spec-surface-check` exit 0 |
 | — | Close the conda-forge gaps (campaign phase 5) | 1 | Mason stories minted from 67.3's list | Rule 1 / Rule 2 (policy — undecomposed until 67.3 names the gaps) |
 
 **Order.** 67.1 → (67.2 ∥ 67.3) → 67.5; 26.1 ∥ 21.1 ∥ 67.8 at any time; 67.4 when the operator flips it. Phase 5
@@ -921,13 +906,11 @@ list is their decomposition input. None of this waits on B, and none of it flips
 
 ## Kinships
 
-[[factory-console]] (Guildhall — Lane 1, realized/absorbed into marshal narrative) · [[secure-live-dashboards]] (Lane 3 security kit — steward; binds Mode A isolation) · [[atlas-query-dashboards]] (Panel/Bokeh over `cf_atlas.db` at `pyforge/atlas/views/` — **retired 2026-09-09 (fleet readiness C1)**: no caller outside its own tests, and it read a private SQLite store through a dynamic-import bridge against CAP-19's "no private DuckDB" ruling; superseded by the Vizro/BSL board, which is the live Lane-3 runtime) · [[htap-query-plane]] (absorbed here — the query-plane section; not a sibling chain) · [[kedro-org-tooling-adoption]] (kedro-skills / kedro-mcp — authoring, not a second home) · [[pyforge-atlas]] (Kedro home, BSL, vss, plane writer) · [[marshal-token-economy]] (own Spec, CAP-1..CAP-17; five-layer compression + retrieval — built 24/24 and **every layer off** as of 2026-09-09; three of five layers apply only on `factory dispatch`) · [[pyforge-scribe]] (three CAP-18 ports; ingest writes through GraphStore; 34.5 plane driver) · [[compliance-factory-web-face]] (Lane 2 prototype — warden) · [[pyforge-herald]] (stage / proclamation / deck engine; vizro-mcp authoring is shared) · [[pyforge-steward]] (deploy & secure hosting; go-sops/age; Vault profile) · [[pyforge-charter]] (estate governance) · [[pyforge-core]] (unified CLI spine — Dream archived into [[pyforge-marshal]] 2026-08-08; Spec stays live) · [`docs/how-to/presentation-deck.md`](../how-to/presentation-deck.md) (deck standards — a legacy Tier-1 spec, not a Dream) · [[django-accelerator-framework]] (Lane 2 portal scaffolding — **absorbed 2026-09-09 (C3)** into this Spec as `daf:CAP-1`, Dream now `archived`/`absorbed`: CAP-2's counting trigger was falsified by `PortalConfig` — the estate reached nine Django faces by factoring a declarative registration in `django-pyforge`, not by repeating a hand-copy, so no templating engine is wanted) · [[wagtail-corporate-brain]] (CMS & doc synchronization) · [[enterprise-data-models-and-apis]] (normalized data & DRF JSON:API layer — not the query plane) · [[platform-fifteen-factors]] (15-factor enterprise baseline) · [[local-ocp-hybrid-environment]] (hybrid deployment profile) · [[langflow-django-plugin]] (AI workflow engine — no private Chroma for estate RAG) · [[db-gpt-django-plugin]] (DB knowledge base — SQL on the plane, not OLTP DSN) · *pyforge-operation* (estate-wide operating model — promotion 01/02/03 + Golden Path; a sibling-repo file never minted here, see the archive § Living names; FT tool names are steward-profile adapters, not this Dream's core stack) · [[build-league-scorecard]] (sibling — Build League + Balanced Product Scorecard *board*; *rules* are authored in this Dream's Grounding) · [[python-agent-platform]] (**the parent** — `pap:CAP-1..6` / `pap:AD-1..17`; this Spec `extends` it) · [[intelligence-hub]] (the OT whitepaper seed; proposes a `hub:` prefix extending this Spec, a `nebariapp.yaml` chart template and a NIC profile — candidates, none chosen) · [[bmad-suite-lifecycle]] (Epics 46–47; **Epic 47's P1–P18 readiness gate precedes 44.3**) · [[bmad-eval-quality]] (Epic 45 — the slot the R-18..R-22 band once expected) · [[chain-currency-sweep]] (CAP-4 names this pack as a mandatory grounding source) · [[ocp-as-a-portability-profile]] (the OCP overlay a NIC profile would sit beside) · [[mcp-era-isolation]] (slice 1 sidecar shipped; slice 3 parked) · [[platform-image-one-pixi-env]] (pip-layer fold, shipped) · [[pixi-candidate-currency]] (binds the OpenFeature packaging ruling to Grounding 2026-08-24) · Kedro [architecture overview](https://docs.kedro.org/en/stable/getting-started/architecture_overview/) (hook specs + plugins; not eight Kedro projects) · [[foundry-regenerate-not-fold]] (the 2026-09-13 contract that superseded this Dream's fold / move wording; Epic 54) · [[foundry-capability-ledger]] (the strangler routing table; Epic 55) · [[pyforge-herald]]'s docsite (`spec-pyforge-herald` owns `docsite/**`; the `pyforge-pages` Dream was absorbed into it 2026-09-17 — the dossier `fnd:CAP-14` makes the cutover's control plane; herald Story 26.1)
+factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative) · secure-live-dashboards (Lane 3 security kit — steward; binds Mode A isolation) · atlas-query-dashboards (Panel/Bokeh over `conda_forge_atlas.db` at `pyforge/atlas/views/` — **retired 2026-09-09 (fleet readiness C1)**: no caller outside its own tests, and it read a private SQLite store through a dynamic-import bridge against CAP-19's "no private DuckDB" ruling; superseded by the Vizro/BSL board, which is the live Lane-3 runtime) · htap-query-plane (absorbed here — the query-plane section; not a sibling chain) · kedro-org-tooling-adoption (kedro-skills / kedro-mcp — authoring, not a second home) · [[pyforge-atlas]] (Kedro home, BSL, vss, plane writer) · marshal-token-economy (own Spec, CAP-1..CAP-17; five-layer compression + retrieval — built 24/24 and **every layer off** as of 2026-09-09; three of five layers apply only on `factory dispatch`) · [[pyforge-scribe]] (three CAP-18 ports; ingest writes through GraphStore; 34.5 plane driver) · compliance-factory-web-face (Lane 2 prototype — warden) · [[pyforge-herald]] (stage / proclamation / deck engine; vizro-mcp authoring is shared) · [[pyforge-steward]] (deploy & secure hosting; go-sops/age; Vault profile) · [[pyforge-charter]] (estate governance) · pyforge-core (unified CLI spine — Dream archived into [[pyforge-marshal]] 2026-08-08; Spec stays live) · [`docs/how-to/presentation-deck.md`](../how-to/presentation-deck.md) (deck standards — a legacy Tier-1 spec, not a Dream) · django-accelerator-framework (Lane 2 portal scaffolding — **absorbed 2026-09-09 (C3)** into this Spec as `daf:CAP-1`, Dream now `archived`/`absorbed`: CAP-2's counting trigger was falsified by `PortalConfig` — the estate reached nine Django faces by factoring a declarative registration in `django-pyforge`, not by repeating a hand-copy, so no templating engine is wanted) · wagtail-corporate-brain (CMS & doc synchronization) · enterprise-data-models-and-apis (normalized data & DRF JSON:API layer — not the query plane) · platform-fifteen-factors (15-factor enterprise baseline) · local-ocp-hybrid-environment (hybrid deployment profile) · langflow-django-plugin (AI workflow engine — no private Chroma for estate RAG) · db-gpt-django-plugin (DB knowledge base — SQL on the plane, not OLTP DSN) · *pyforge-operation* (estate-wide operating model — promotion 01/02/03 + Golden Path; a sibling-repo file never minted here, see the archive § Living names; FT tool names are steward-profile adapters, not this Dream's core stack) · build-league-scorecard (sibling — Build League + Balanced Product Scorecard *board*; *rules* are authored in this Dream's Grounding) · python-agent-platform (**the parent** — `pap:CAP-1..6` / `pap:AD-1..17`; this Spec `extends` it) · intelligence-hub (the OT whitepaper seed; proposes a `hub:` prefix extending this Spec, a `nebariapp.yaml` chart template and a NIC profile — candidates, none chosen) · bmad-suite-lifecycle (Epics 46–47; **Epic 47's P1–P18 readiness gate precedes 44.3**) · bmad-eval-quality (Epic 45 — the slot the R-18..R-22 band once expected) · chain-currency-sweep (CAP-4 names this pack as a mandatory grounding source) · ocp-as-a-portability-profile (the OCP overlay a NIC profile would sit beside) · mcp-era-isolation (slice 1 sidecar shipped; slice 3 parked) · platform-image-one-pixi-env (pip-layer fold, shipped) · pixi-candidate-currency (binds the OpenFeature packaging ruling to Grounding 2026-08-24) · Kedro [architecture overview](https://docs.kedro.org/en/stable/getting-started/architecture_overview/) (hook specs + plugins; not eight Kedro projects) · [[foundry-regenerate-not-fold]] (the 2026-09-13 contract that superseded this Dream's fold / move wording; Epic 54) · [[foundry-capability-ledger]] (the strangler routing table; Epic 55) · [[pyforge-herald]]'s docsite (`spec-pyforge-herald` owns `docsite/**`; the `pyforge-pages` Dream was absorbed into it 2026-09-17 — the dossier `fnd:CAP-14` makes the cutover's control plane; herald Story 26.1)
 
 ---
 
 ## Realization log
-
-Entries through 2026-08-31: [archive § Realization log (historical)](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pyforge-unifying-strategy-2026-08-23-topology.md>).
 
 - **2026-09-01** — Folded `pyforge-target-monorepo` (tree + phases 0–6) and
   `pyforge-foundry-unifying-architecture` (`python-<role>-<class>`) into this
@@ -945,13 +928,13 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   six lenses graded against the living topology and the shipped code. Verdict:
   strategy viable, document not; two CRITICALs in shipped code (X-1 unverified
   mint root; S-1 volatile unbounded broker), no DR, and a HIGH set of fourteen.
-  Operator chose option 1. `bmad-correct-course` minted **Epic 40** (Stories
+  Operator chose option 1. `bmad-agent-po` minted **Epic 40** (Stories
   40.1 / 40.2, `ready-for-dev`, deps none), appended CAP-6 / CAP-11
   correct-course notes, RFC-2 / RFC-3 notes, superseded sibling `spec-local-ocp-hybrid-environment` CAP-3 for the
   broker role, and stamped `implementation-readiness-report-2026-09-02-red-team-critical.md`
   **READY — proceed**. HIGH set routes through a second correct-course after
   Epic 40 lands.
-- **2026-09-02 (later)** — Second `bmad-correct-course` for the review's HIGH set:
+- **2026-09-02 (later)** — Second `bmad-agent-po` for the review's HIGH set:
   **Epic 41** data safety (41.1 DR + backup, 41.2 plane process boundary, 41.3 Scribe
   DDL in the changelog, 41.4 verified broker TLS), **Epic 42** agent and bus containment
   (42.1 MCP transport auth + streaming proxy, 42.2 rate limits + run bounds, 42.3 bus
@@ -993,7 +976,7 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
 - **2026-09-04 (Phase 4 opens)** — First flip: `44-13-memlog-fidelity` `blocked` → `backlog`
   (pre-flight clean; PR #1043). The other fourteen Epic 44 stories stay `blocked` until flipped
   one by one; 44.3 / 44.9 / 44.10 still need explicit confirmation at dispatch.
-- **2026-09-05** — `bmad-correct-course` on parent `pap:AD-1` / canopy `AD-13`, triggered by
+- **2026-09-05** — `bmad-agent-po` on parent `pap:AD-1` / canopy `AD-13`, triggered by
   the seed Dream `foundry-baas-capability-gaps.md` § *Reopening AD-1*. Both of the seed's legs
   corrected against primary sources: AD-1 never rested on air-gap (that is parent AD-13), and
   RWX media bound on CRC 2026-08-25 while five Deployments mount the volume, so RWO is not an
@@ -1024,10 +1007,10 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   would silently re-open the 14-row gate); pixi matrix re-measured (`224e8484adcb9ac9`); Kinships
   repaired (three dangling links, three descriptions, nine missing edges incl. the parent
   `python-agent-platform` and `intelligence-hub`). **Not done here — owed to
-  `bmad-correct-course`:** the ≤400-line constraint (this file now exceeds it further; `SPEC.md:488`
-  and the cutover Spec disagree about it), `open_questions: []` (five `DW-RT` directives open and
-  owner-less; Single-Spec merge unminted), the CAP-axis namespace pass (~185 bare `CAP-n` sites),
-  six CAPs whose named success criterion is unexercised, and the Spec-tier `3.12.*` /
+  `bmad-agent-po`:** the ≤400-line constraint (this file now exceeds it further; the initiative
+  ticket and the cutover Spec disagree about it), `open_questions: []` (five `DW-RT` directives open
+  and owner-less; Single-Spec merge unminted), the CAP-axis namespace pass (~185 bare `CAP-n`
+  sites), six CAPs whose named success criterion is unexercised, and the Spec-tier `3.12.*` /
   obsolete-feedstock / three-false-statement corrections.
 - **2026-09-09 (strategy)** — Operator: the ≤400-line target is retired for this file ("not
   helpful for a detailed evergreen strategy that drives the future of pyforge"); recorded as a
@@ -1037,9 +1020,9 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   `hub:CAP-*` so the intelligence-hub alignment and the estate's missing discipline are one
   thread; the five-thread convergence map with its order (syncer → correct-course mints Epics 33
   and 48 → local-recipes drains → Epic 47 green → 44.3 → foundry first run); the Foundry restated
-  in Hub terms; five operator decisions listed. `bmad-correct-course` runs next on
+  in Hub terms; five operator decisions listed. `bmad-agent-po` runs next on
   `spec-pyforge-unifying-strategy` with the review and this section as its trigger.
-- **2026-09-09 (correct-course)** — `bmad-correct-course` ran on the review + § *Where next*;
+- **2026-09-09 (correct-course)** — `bmad-agent-po` ran on the review + § *Where next*;
   operator approved `sprint-change-proposal-2026-09-09-currency-review.md` ("Approve; Unifying
   now, re-home later; merge now before any 44.x flip"). Minted steward **Epic 48** *The chain
   tells the truth* (48.1 syncer two guards · 48.2–48.6 R-18..R-22 · 48.7 CAP-axis pass · 48.8
@@ -1051,7 +1034,7 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
 - **2026-09-10** — Story **48.1** landed: `promote_sprint_status.py` now guards story `blocked`
   and twin-only missing keys on the bare sync path (mirroring `sprint_plan.py:77`); epic rollups
   refresh on promotion; `AGENTS.md` no longer mandates `--repair-feed` before every ledger write.
-- **2026-09-09** — **Fleet readiness pass** (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`, operator-approved in full). Three changes here: the Kinships line's `[[atlas-query-dashboards]]` clause is corrected — it asserted "a second, shipped Lane-3 runtime", which is false under this Dream's own gate; atlas Epic 14's `pyforge/atlas/views/` package is **retired** (no caller outside its own tests; a private SQLite read through a dynamic-import bridge whose docstring declares the evasion of CAP-19). § *Where next* gains a dated subsection recording the pass: 18 built-not-in-effect capabilities fleet-wide, Epic 49 widened to the station satellites via owning-station effect stories plus steward index rows, and the batch file as the record. And the Spec side gains the batch as a companion, five previously-unvesselled currency-review findings in § Residual, and the note that `realization-gate-home`'s precondition (the Intelligence Hub Spec at `ready`) is met this pass with the re-home pending that Spec's re-derive.
+- **2026-09-09** — **Fleet readiness pass** (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, operator-approved in full). Three changes here: the Kinships line's `atlas-query-dashboards` clause is corrected — it asserted "a second, shipped Lane-3 runtime", which is false under this Dream's own gate; atlas Epic 14's `pyforge/atlas/views/` package is **retired** (no caller outside its own tests; a private SQLite read through a dynamic-import bridge whose docstring declares the evasion of CAP-19). § *Where next* gains a dated subsection recording the pass: 18 built-not-in-effect capabilities fleet-wide, Epic 49 widened to the station satellites via owning-station effect stories plus steward index rows, and the batch file as the record. And the Spec side gains the batch as a companion, five previously-unvesselled currency-review findings in § Residual, and the note that `realization-gate-home`'s precondition (the Intelligence Hub Spec at `ready`) is met this pass with the re-home pending that Spec's re-derive.
 - **2026-09-09** — **C3 absorb (fleet readiness).** `spec-django-accelerator-framework` (mason, `draft`) is absorbed into `spec-pyforge-unifying-strategy` and its Dream archived (`archived-reason: absorbed`). The Unifying Spec now carries a `## Absorbed (daf:CAP-*)` section: `daf:CAP-1` — the accelerator contract (cookiecutter-django + FastAPI ASGI seam, `env()`-split settings, `/ht/` health checks, render-time mirror endpoints, vendored zero-CDN assets, internal OIDC) — arrives in full with its air-gap and living-exemplar constraints, and its stale citation corrected on arrival (`config/urls.py:26 include("health_check.urls")` → `src/platform/config/urls.py:98` via `HealthCheckView`, import at `:11`; `:50-55` records the `include(...)` form as deprecated and 4.x as having no `health_check.urls` module at all). `daf:CAP-2` — the templating engine — is **not** absorbed: its "a third/fourth Django surface repeats the copy by hand" trigger was falsified, and its open question (repo-wide vs estate-wide counting) dies with it. Ids are qualified `daf:` on arrival so no bare `CAP-n` collides with CAP-1..19, the rule Story 48.7 enforces.
 - **2026-09-12** — **Manifest-sync gap found** (operator-directed audit of
   `library-llms-full.md` scope): each `pyforge-*` station's own nested
@@ -1066,7 +1049,7 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   pyforge-marshal — hand-wired one station's pixi dep and flagged pre-existing catalog
   drift as a follow-up), the fix is generalized into a standing detector fix rather than
   another one-off hand-wiring pass, and is carried as its own satellite Dream —
-  [[library-catalog-manifest-sync]] (owner marshal) — so the mega-spec doesn't absorb an
+  library-catalog-manifest-sync (owner marshal) — so the mega-spec doesn't absorb an
   unrelated tooling CAP. Closed same day: `spec-library-catalog-manifest-sync` CAP-1/CAP-2
   shipped as `pyforge-marshal` Epic 36 (Stories 36.1, 36.2) — see that Dream's own
   Realization log for the full narrative, including a mid-turn process correction (a Story
@@ -1096,7 +1079,7 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   on demand from their source `.dc.html` prototypes per `docs/how-to/presentation-deck.md`,
   or relocated to Git LFS / a satellite decks repo) — so foundry starts minimal by construction
   rather than inheriting the accumulated deck-duplication local-recipes was never pruned of.
-  No CAP minted, no story touched; a future `bmad-correct-course` pass on
+  No CAP minted, no story touched; a future `bmad-agent-po` pass on
   `spec-python-foundry-cutover` resolves this into a concrete 44.5 sub-decision or a new story.
   **Specced on herald, 2026-09-28** (operator ruling, independent of the cutover): the "latest
   deck per topic" half is now `spec-pyforge-herald:CAP-53`, herald Epic 28 / Stories 28.1–28.2.
@@ -1177,7 +1160,7 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   one integration branch (`cutover-readiness-2026-11-10`). Two questions stay with the operator:
   whether the never-built capabilities (atlas's Unity and Wasm satellites, Mason's Presenton set)
   are `B-only` or `retire`, and what event triggers the flip. This entry mints no capability.
-  `bmad-spec` re-derives `spec-python-foundry-cutover`, `spec-foundry-regenerate-not-fold` and
+  `bmad-agent-po` re-derives `spec-python-foundry-cutover`, `spec-foundry-regenerate-not-fold` and
   `spec-foundry-capability-ledger` from it, and each station whose code changes (steward, marshal,
   doctor, mason) takes its own dated Dream entry first.
 - **2026-11-10 (addendum)** — Operator ruling on the first of the two open questions: "Retire both".
@@ -1229,13 +1212,11 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
      deletes `pyforge/atlas/views/` again (its 2026-09-18 return was a mistake). Warden CAP-26 splits
      into a kernel capability (`rebuild`) and a portal capability (`A-only`); its schema stays
      1.1.0, and the map-snapshot Constraint and the SBOM text are narrowed to what the code does.
-  7. **Seed, memory and chores.** The seed includes `archive/**/.memlog.md`, with no backfill. `scribe
-     capture --supersedes` stays library-only. The 45 superseded team-memory records move with `git
-     mv` to `archive/.claude/memory/`. Story 120.3 also re-derives `spec-coverage-gate-independence`.
-     Two per-PR approvals are given: SPEC.md renders run through the anchored script render with both
-     self-validate passes logged, and scribe Story 32.1 refreshes the `bmad:context` block of
-     `AGENTS.md` from these rulings with the whole block shown in the PR. The session refreshes
-     `docs-site/src/content/ci-status.json` at the end of the branch; `DW-21-7-1` stays open.
+  7. **Seed and chores.** `scribe capture --supersedes` stays library-only. Story 120.3 also re-derives `spec-coverage-gate-independence`. Two per-PR approvals are given: the initiative
+     ticket renders run through the anchored script render with both self-validate passes logged, and scribe Story
+     32.1 refreshes the `bmad:context` block of `AGENTS.md` from these rulings with the whole block shown in the
+     PR. The session refreshes `docs-site/src/content/ci-status.json` at the end of the branch; `DW-21-7-1` stays
+     open.
 
   This entry mints no capability. The mint that follows writes each station's Dream entry, Spec
   amendments, Stories, ledger keys and story specs.
@@ -1256,13 +1237,13 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   capability is `B-only` when a live `blocked` or `backlog` Story carries it and `retire` when none
   does, and A-only expiries are judged (`spec-foundry-capability-ledger:CAP-1` and
   `spec-foundry-capability-ledger:CAP-2` amended). A writes Dreams, Frames, Specs and the ledger until
-  the flip; the seed is Dream plus memlog, `archive/**/.memlog.md` included, and a Frame is a pointer to
-  it (`spec-foundry-regenerate-not-fold:CAP-5`, `spec-pyforge-steward:CAP-53`). Story 121.5 is minted
+  the flip; the seed is Dream plus memlog, and a Frame is a pointer to it
+  (`spec-foundry-regenerate-not-fold:CAP-5`, `spec-pyforge-steward:CAP-53`). Story 121.5 is minted
   `blocked` as the expiry anchor `"steward:121.5"` of the host, platform and portal rows;
   conda-forge-expert's anchor is mason Story 39.2. Story 44.1 retires like 44.4 to 44.6: its move-list
-  half is gone, and its ledger half lands in Stories 121.1 to 121.7. This entry mints no capability: the
-  three Specs take memlog entries and one re-derive each, and no requirement (the Epic 44, 54 and 67
-  precedent).
+  half is gone, and its ledger half lands in Stories 121.1 to 121.7. This entry mints no capability:
+  the three Specs take memlog entries and one re-derive each, and no requirement (the Epic 44, 54 and
+  67 precedent).
 - **2026-11-10 (mint: steward's Spec, suite and shared surfaces)** — The same mint makes steward's own
   chain tell the truth and lands, on the shared surfaces steward owns, what every station's
   cutover-readiness work needs, as steward Epics 122 to 124. On this Spec: a station persona names the

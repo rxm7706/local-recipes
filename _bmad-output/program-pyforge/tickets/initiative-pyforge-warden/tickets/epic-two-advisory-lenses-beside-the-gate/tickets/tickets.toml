@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-1-bmad-os-review-pr-and-findings-triage-are-warden-wielded-advisory-lenses"
+ledger_key = "11-1-bmad-os-review-pr-and-findings-triage-are-warden-wielded-advisory-lenses"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-2-tea-test-review-is-a-warden-advisory-finding"
+ledger_key = "11-2-tea-test-review-is-a-warden-advisory-finding"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["WARDEN-CAP-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-3-the-tea-advisory-spawns-through-engines-py-like-every-other-subprocess"
+ledger_key = "11-3-the-tea-advisory-spawns-through-engines-py-like-every-other-subprocess"

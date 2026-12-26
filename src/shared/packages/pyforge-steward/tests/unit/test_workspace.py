@@ -338,7 +338,7 @@ def test_clean_via_cli_exits_failed_when_a_record_errored(repo: Path, tmp_path: 
 
 
 def test_fleet_clean_reports_and_keeps_a_record_whose_branch_is_gone(repo: Path, tmp_path: Path):
-    """Story 68.1 (CAP-155): a record the sweep cannot decide no longer stops
+    """Story 68.1 (CAP-155): a record the sweep cannot decide does not stop
     it -- the live 2026-09-27 case raised on `git merge-base --is-ancestor` for
     a deleted branch -- and is kept in bookkeeping, not dropped by the save."""
     bookkeeping = repo / ".steward" / "workspaces.yaml"
@@ -507,7 +507,7 @@ def test_start_after_clean_reuses_slug(repo: Path, tmp_path: Path):
     assert len(result["archived"]) == 1
     assert load_bookkeeping(bookkeeping) == ()
 
-    # Same slug must succeed again — branch was deleted during archive.
+    # Same slug must succeed again — the archive deleted the branch.
     record = start_workspace("reuse", root=repo, bookkeeping=bookkeeping, path=dest2, from_ref="origin/main")
     assert record.slug == "reuse"
     assert dest2.is_dir()
@@ -648,7 +648,7 @@ def test_status_missing_path_per_row_error_keeps_siblings(repo: Path, tmp_path: 
         path=good,
         from_ref="origin/main",
     )
-    # Inject a stale bookkeeping row whose path was deleted (never discovered via git).
+    # Inject a stale bookkeeping row whose path is gone (never discovered via git).
     gone = tmp_path / "status-gone"
     existing = load_bookkeeping(bookkeeping)
     save_bookkeeping(

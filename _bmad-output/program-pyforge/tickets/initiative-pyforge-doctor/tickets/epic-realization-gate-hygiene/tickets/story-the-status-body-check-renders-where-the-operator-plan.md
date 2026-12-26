@@ -111,12 +111,12 @@ Status: done
   - `[reject]` `[defer]` Verification section omits standalone task — intent-contract read-only; command oracle is pyforge-doctor-test
   - `[reject]` `[defer]` Review artifacts empty at review start — filled by this finalize pass
 
-## Criteria from v6 epics.md (Story 21.16)
+## Criteria (Story 21.16)
 
 **Type:** feature • **Effort:** S • **Deps:** S-21.12, S-21.13, S-21.15 • **FR/AD:** spec-status-body-consistency CAP-5 • batch § 2.4 D1
 **Surface:** the new source module's registration in `sources/__init__.py`, doctor's `report-schema.json`, `pixi.toml` (`detectors` membership + task), `tests/unit/`, `tests/meta/`
 **Given** the document tier drifts faster than any detector polices it, and a finding nobody sees is a finding nobody acts on **When** the source is registered and joins the `detectors` set **Then** its findings appear in the doctor report and the fleet-picture ATTENTION block beside `dream-vocab` and Story 21.2's `spec-status-missing`; each signal that joins carries its measured precision over the live tier; a signal rejected under Story 21.14 does **not** join; and the meta-tests still pass — verdict sole ownership, source independence, and read-only
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-76`. Restored `DOCTOR-CAP-76` on `archive-v6/epics.md` line 1746: Story 21.16's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-76`).
+The entry covers `DOCTOR-CAP-76`.

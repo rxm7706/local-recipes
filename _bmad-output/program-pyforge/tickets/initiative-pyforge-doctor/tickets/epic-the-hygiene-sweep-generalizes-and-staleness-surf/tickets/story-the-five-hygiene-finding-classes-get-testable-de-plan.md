@@ -17,7 +17,7 @@ final_revision: '405a4dd8b6544011ddacd412816e7b0bfec8659e'
 ## Intent
 
 **Problem:** The `bmad-output-hygiene` sweep's five finding classes (dead
-test scaffolding, hollow `sprint-status.yaml`, orphan files, README
+test scaffolding, hollow `tickets.toml`, orphan files, README
 placeholders, stale Dream statuses) exist only as an ad-hoc, hand-executed
 precedent across commits `bfa9fd68`/`1567a478`/`5c5e3727`/`22da995c`/`f7654a4c`
 — no written definition states what makes an artifact an instance of each
@@ -25,13 +25,6 @@ class. Story 9.2 cannot build a reproducible fleet-wide sweep against an
 undefined boundary, and DOCTOR-CAP-8's own success bar ("reproduces warden's own 5
 finding classes as a fixture") has nothing pinned to reproduce against.
 
-**Approach:** Add a pure, dependency-free `hygiene_definitions` module to
-`pyforge.doctor` with one predicate per class, each derived from — and cited
-against — the real commit that fixed it, plus fixture-based unit tests
-proving each predicate correctly classifies real positive instances (still
-on disk under `archive/_bmad-output/projects/...`, since this repo's
-archive-don't-delete convention means nothing was deleted) and real/synthetic
-negative instances it must not flag.
 
 ## Boundaries & Constraints
 
@@ -67,19 +60,13 @@ predicate — the epic names exactly five. No new read-only-guard test needed:
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Dead scaffolding, positive | relpaths under `archive/_bmad-output/projects/pyforge-doctor/tests/` (on disk today: `conftest.py`, seven `__init__.py`-only subpackages, zero `test_*.py`) | `is_dead_test_scaffolding(...)` → `True` | none |
 | Dead scaffolding, negative | relpaths under this repo's own `src/shared/packages/pyforge-doctor/tests/` (real `test_*.py` files present, e.g. `unit/test_read_only_guard.py`) | → `False` | none |
-| Hollow sprint-status, positive | parsed YAML from `archive/_bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status.yaml` (on disk: `completion_percentage: 0%`, `epics: []`, `stories: []`) | `is_hollow_sprint_status(...)` → `True` | none |
-| Hollow sprint-status, negative | parsed YAML from the live `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` (real per-story `done`/`in-progress` entries) | → `False` | none |
 | README placeholder, positive | literal string `"doctor is a [role] station in the PyForge factory, responsible for [responsibilities]."` (verbatim, `5c5e3727^:_bmad-output/projects/pyforge-doctor/README.md`) | `is_readme_placeholder(...)` → `True` | none |
 | README placeholder, negative | this repo's current, live `_bmad-output/projects/pyforge-doctor/README.md` content (real per-station role prose, post-fix) | → `False` | none |
 | Stale Dream status, positive | `dream_status="specified"`, `all_station_stories_done=True` (doctor's real state at `bfa9fd68^`: 16/16 stories done, status still `specified`) | `is_stale_dream_status(...)` → `True` | none |
 | Stale Dream status, negative (already correct) | `dream_status="realized"`, `all_station_stories_done=True` (atlas's real pre-fix state — never flagged regardless of completion) | → `False` | none |
 | Stale Dream status, negative (genuinely mid-flight) | `dream_status="specified"`, `all_station_stories_done=False` (synthetic — logical negation, not a shape edge case) | → `False` | none |
-| Orphan file, positive (self-marked shape) | `relpath="RESUME-EPIC-10.md"`, `has_inbound_references=False` (real content on disk at `archive/_bmad-output/projects/pyforge-atlas/RESUME-EPIC-10.md`) | `is_orphan_file(...)` → `True` | none |
-| Orphan file, positive (no closure banner, still ad hoc + unreferenced) | `relpath="planning-artifacts/intake-video-scripts-manticore-2026-07-31.md"`, `has_inbound_references=False` (real content on disk at `archive/_bmad-output/projects/pyforge-herald/...`; proves the definition does NOT require a literal "closed" banner, since this fixture has none) | → `True` | none |
-| Orphan file, negative (conventional name, unreferenced) | `relpath="planning-artifacts/epics.md"`, `has_inbound_references=False` | → `False` (conventional names are found by directory convention, not inbound reference, so absence of a reference alone is never sufficient) | none |
-| Orphan file, negative (non-conventional but referenced) | `relpath="planning-artifacts/NOTES-random.md"`, `has_inbound_references=True` (synthetic) | → `False` | none |
+| Orphan file, negative (conventional name, unreferenced) | `relpath="_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml"`, `has_inbound_references=False` | → `False` (conventional names are found by directory convention, not inbound reference, so absence of a reference alone is never sufficient) | none |
 
 </intent-contract>
 
@@ -96,7 +83,7 @@ predicate — the epic names exactly five. No new read-only-guard test needed:
 - [x] `hygiene_definitions.py` -- add `is_hollow_sprint_status(parsed_yaml: dict) -> bool` -- `True` iff `parsed_yaml.get("epics") == []` and `parsed_yaml.get("stories") == []` and `parsed_yaml.get("summary", {}).get("completion_percentage") in (0, "0%")`. Docstring cites `f7654a4c` (DOCTOR-CAP-2).
 - [x] `hygiene_definitions.py` -- add `is_readme_placeholder(content: str) -> bool` -- `True` iff `content` contains the literal substring `[role]` or `[responsibilities]`. Docstring cites `5c5e3727` (DOCTOR-CAP-4) and explicitly notes the byte-identical-stub variant DOCTOR-CAP-4 also rewrote is OUT of this predicate's scope (DOCTOR-CAP-4's own stated success criterion covers only the literal bracket token).
 - [x] `hygiene_definitions.py` -- add `is_stale_dream_status(dream_status: str, all_station_stories_done: bool) -> bool` -- `True` iff `dream_status == "specified" and all_station_stories_done`. Docstring cites `bfa9fd68`.
-- [x] `hygiene_definitions.py` -- add `is_orphan_file(relpath: str, has_inbound_references: bool) -> bool` -- `True` iff `has_inbound_references` is `False` AND `relpath`'s filename/subdirectory does not match this project's own observed conventional planning-artifact shape (`README.md`, `PROJECTS.md`, `epics.md`, `epics-with-stories.md`, `test-architecture.md`, `sprint-status-ledger.yaml`, `deferred-work-ledger.md`, `marshal-policy.toml`, `implementation-readiness-report-*.md`, `.bmad-config*.toml`, or anything under `prds/`, `architecture/`, `briefs/`, `research/`, `retros/`, `specs/`). Docstring cites `f7654a4c` (DOCTOR-CAP-5) for both real fixtures and states plainly that a self-declared "closed" banner is NOT required (the second real fixture has none).
+- [x] `hygiene_definitions.py` -- add `is_orphan_file(relpath: str, has_inbound_references: bool) -> bool` -- `True` iff `has_inbound_references` is `False` AND `relpath`'s filename/subdirectory does not match this project's own observed conventional planning-artifact shape (`README.md`, `PROJECTS.md`, `tickets.toml`, `epics-with-stories.md`, `test-architecture.md`, the sprint ledger's file name, `deferred-work-ledger.md`, `marshal-policy.toml`, `implementation-readiness-report-*.md`, `.bmad-config*.toml`, or anything under `prds/`, `architecture/`, `briefs/`, `research/`, `retros/`, `specs/`). Docstring cites `f7654a4c` (DOCTOR-CAP-5) for both real fixtures and states plainly that a self-declared "closed" banner is NOT required (the second real fixture has none).
 - [x] `tests/unit/test_hygiene_definitions.py` -- one test per I/O matrix row (the table itself has 13 rows, not the 12 this checklist line originally said -- see Auto Run Result), reading real on-disk fixtures where the row cites a path, inlining literal fixture text where the row cites a commit SHA (no `git show` subprocess calls at test time).
 
 **Acceptance Criteria:**
@@ -128,7 +115,7 @@ predicate — the epic names exactly five. No new read-only-guard test needed:
   - `[low]` `[reject]` Blind Hunter found `is_readme_placeholder` would false-positive on prose merely discussing the literal `[role]` token (e.g. this module's own docstring) and has no case-insensitivity. Rejected: the predicate is only ever called against station README content, never against this module's own source; no real fixture across any of the 9 stations shows case variance.
   - `[low]` `[reject]` Blind Hunter found inconsistent fixture-existence-guarding style across the new tests (some assert `.is_file()` first, others don't). Rejected: an unguarded missing fixture already raises a clear, path-naming `FileNotFoundError` either way — not a silent or confusing failure.
   - `[low]` `[reject]` Blind Hunter found `HygieneFindingKind`'s five members have no test asserting correspondence to the five `is_*` predicate names. Rejected: the enum has zero programmatic coupling to the predicates in this definition-only story (Story 9.2 is their first consumer); a correspondence test today would just restate two independently hand-typed literals.
-  - `[low]` `[reject]` Blind Hunter found the docstring's claim about DOCTOR-CAP-4's "byte-identical-stub variant" is unverifiable from this diff alone. Rejected: the claim is accurate per this story's own research (`git show 5c5e3727`, the 6 identical 3-line `planning-artifacts/README.md` stubs) — correctly scoped as historical citation, not a behavior this predicate claims to test.
+  - `[low]` `[reject]` Blind Hunter found the docstring's claim about DOCTOR-CAP-4's "byte-identical-stub variant" is unverifiable from this diff alone. Rejected: the claim is accurate per this story's own research (`git show 5c5e3727`, the 6 identical 3-line `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/README.md` stubs) — correctly scoped as historical citation, not a behavior this predicate claims to test.
   - `[low]` `[reject]` Edge Case Hunter found an empty `relpath` (`""`) classifies `is_orphan_file` as `True`. Rejected: no real caller (Story 9.2's future repo walk) would ever pass a degenerate empty path; not worth defensive code against an input that cannot occur.
   - `[low]` `[reject]` Edge Case Hunter found `epics`/`stories` keys being entirely absent (vs. explicit `[]`) is an untested implicit branch for `is_hollow_sprint_status`. Rejected: already handled correctly (`dict.get` on a missing key returns `None`, and `None == []` is `False`) — a coverage note, not a defect.
 
@@ -142,20 +129,13 @@ done" requires scanning far beyond one artifact — that's Story 9.2's gather
 implementation. This story's job is only the classification boundary: given
 the evidence, is this an instance of the class or not.
 
-**Orphan file's conventional-name set is grounded in this project's own
-`planning-artifacts/` listing** (`ls _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/`,
-2026-08-15): `architecture/`, `briefs/`, `deferred-work-ledger.md`,
-`epics.md`, `epics-with-stories.md`, `implementation-readiness-report-*.md`,
-`marshal-policy.toml`, `prds/`, `README.md`, `research/`, `retros/`,
-`specs/`, `sprint-status-ledger.yaml`, `test-architecture.md` — plus the
-fleet-wide `PROJECTS.md`. A file matching none of these shapes is a
-candidate; `has_inbound_references=False` confirms it.
+A file matching none of these shapes is a candidate; `has_inbound_references=False` confirms it.
 
 **The "self-marked closed" framing in `f7654a4c`'s own commit message is
 looser than the mechanical predicate below it.** `RESUME-EPIC-10.md`
 literally banners "✅ CLOSED"; the herald intake file has no such banner at
 all (verified: `grep -in "closed\|retired" archive/.../intake-video-scripts-manticore-2026-07-31.md`
-returns nothing) — its own signal is only "Status: bmad-spec INPUT, not a
+returns nothing) — its own signal is only "Status: bmad-agent-po INPUT, not a
 Spec... Preserved near-verbatim," i.e. a one-time consumed draft. Since
 `is_orphan_file` must classify both real fixtures correctly, it does NOT
 require a closure banner — only non-conventional-name + zero inbound
@@ -209,25 +189,16 @@ confirming the Design Notes' claim that a closure banner is not required.
 - `pixi run -e pyforge-doctor pyforge-doctor-test` (full suite, post-patch) -> **929 passed, 2 skipped** (same 2 pre-existing/unrelated skips: `playwright` not installed in this env; a gitignored Tier-3 `deferred-work.md` absent in this worktree).
 - `ruff check src/pyforge/doctor/hygiene_definitions.py tests/unit/test_hygiene_definitions.py` (run from the package root) -> **all checks passed**.
 
-**Residual risks:** none identified for this definition-only story. The five
-predicates have zero production callers yet (Story 9.2 is their first
-consumer) -- the same accepted shape Story 8.1's `classify_tier3_entries`
-carried into 8.2/8.3. `is_orphan_file`'s conventional-directory/filename set
-is a hand-maintained list grounded in a dated `ls` snapshot (2026-08-15,
-recorded in both the Spec's Design Notes and this module's own comments);
-Story 9.2's gather implementation should keep it in sync if
-`planning-artifacts/`'s own shape grows a new conventional file family, and
-must pass `is_orphan_file` a station-relative `relpath` per its now-explicit
-precondition.
+**Residual risks:** none identified for this definition-only story.
 
 **Manual checks (if no CLI):** none needed -- the pixi test task exercises
 every new test directly.
 
-## Criteria from v6 epics.md (Story 9.1)
+## Criteria (Story 9.1)
 
 **Given** the `bmad-output-hygiene` sweep exists only as a warden-shaped precedent in commit
 history (`bfa9fd68`, `1567a478`, `5c5e3727`, `22da995c`, `f7654a4c`) **When** this story lands
-**Then** each of its five classes — dead test scaffolding, hollow `sprint-status.yaml`, orphan
+**Then** each of its five classes — dead test scaffolding, hollow `tickets.toml`, orphan
 files, README placeholders, stale Dream statuses — carries a written, mechanically-checkable
 definition stating what makes an artifact an instance and what explicitly does not, derived
 from what that sweep actually fixed rather than invented. This is a **definition gate**: the

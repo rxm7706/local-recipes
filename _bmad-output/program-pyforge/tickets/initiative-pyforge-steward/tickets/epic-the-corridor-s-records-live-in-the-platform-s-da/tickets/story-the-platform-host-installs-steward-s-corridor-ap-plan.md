@@ -18,7 +18,6 @@ surface:
   - 'src/platform/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -46,7 +45,7 @@ Ledger key: `127-1-the-platform-host-installs-steward-s-corridor-app`.
 - Reach station code from the platform only through a portal package or `pyforge.core.station_port`.
 
 **Never:**
-- Never import `pyforge.*` from `src/platform/`, move a PostgreSQL or driver pin, or hand-edit a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never import `pyforge.*` from `src/platform/`, move a PostgreSQL or driver pin, or hand-edit an initiative ticket, a generated page or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -80,7 +79,7 @@ Ledger key: `127-1-the-platform-host-installs-steward-s-corridor-app`.
 - 2026-11-21: minted from the station Dream's 2026-11-21 entry and the operator ruling of 2026-11-21 on `DW-steward-126-3-1`: "Platform host".
 - 2026-11-21 (later): done on branch `corridor-platform-host-2026-11-21`; checked against PostgreSQL 17.11 on macOS (migrate, a real Liquibase update, every corridor duty in `-e platform-dev`).
 
-## Criteria from v6 epics.md (Story 127.1)
+## Criteria (Story 127.1)
 
 As the operator who loads a vendor's extract,
 I want the `django-steward` portal package declares the station apps the host installs, and the platform's settings add every portal's declared apps by name,
@@ -89,7 +88,6 @@ So that the corridor's records land in the platform's database, where the Dream 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-139, STEWRD-CAP-141 and STEWRD-CAP-143 (realized, no text change); no FR (the PRD absorbed STEWRD-CAP-141..145 with no requirement of its own); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `src/shared/packages/django-steward/**`, `src/platform/config/settings/base.py`, `src/platform/db/**`, `src/platform/tests/**`
-**Spec:** `planning-artifacts/specs/spec-127-1-the-platform-host-installs-steward-s-corridor-app.md`
 **Given** no Django project installs `pyforge.steward.dashboard`, so the corridor's tables exist in no shared database; `src/platform/config/settings/base.py` installs `django_steward_portal`, not the app that owns the corridor models
 **When** the `django-steward` portal package declares the station apps the host installs, and the platform's settings add every portal's declared apps by name
 **Then** `pyforge.steward.dashboard` is in the platform's `INSTALLED_APPS` and its eight migrations are in the platform's migration plan; `src/platform/` still imports no `pyforge.*`; a portal that declares nothing changes nothing

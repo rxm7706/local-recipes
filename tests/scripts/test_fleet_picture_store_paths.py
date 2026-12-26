@@ -1,8 +1,8 @@
 """Meta-test: fleet_picture.py reaches marshal's drain queue and the Tier-3 folder through the store's resolver (doctor
 Story 83.12, DOCTOR-CAP-104).
 
-The v7 move put marshal's ``fleet-drain-queue.yaml`` in its initiative folder; read at its v6 path the queue was
-absent, so the picture ran with no order overrides and said nothing. The quarantine hint names the Tier-3 folder by
+Marshal's ``fleet-drain-queue.yaml`` is in its initiative folder; read anywhere else the queue is absent, and the
+picture runs with no order overrides and says nothing. The quarantine hint names the Tier-3 folder by
 the name ``pyforge.core.planning_store.execution_dir`` gives it, never a spelling of its own.
 """
 

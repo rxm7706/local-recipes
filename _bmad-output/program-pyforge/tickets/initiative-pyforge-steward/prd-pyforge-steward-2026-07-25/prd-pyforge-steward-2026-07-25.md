@@ -2,25 +2,8 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
-# 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
-# 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
-# 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
-# 2026-12-03  # AMENDED 2026-12-03 (spec-pyforge-steward gained CAP-187 to CAP-190 from the station Dream's entry of that day, "Nothing runs in `local-recipes`, and the estate's environments solve as one", and the operator's rulings 1 to 13): FR-61 to FR-64 registered, one per capability; no FR renumbered or removed, no AD moves. Prior "2026-12-02"
-# 2026-12-02  # AMENDED 2026-12-02 (the Phase 3b close, operator ruling D83): FR-32, FR-57 and FR-60 say which Story built each 2026-11-30 clause, and FR-38 follows CAP-165's two clauses from the review of Stories 158.2 and 158.6; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, eighth look (the eighth look at 2629c7dd22, spec->PRD after CAP-186 was amended again that day, operator ruling D68): FR-60's 2026-11-30 clause follows it; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, seventh look (the seventh look at a68f8a10f1, spec->PRD after CAP-186 was amended again that day, operator rulings D66 and D67): FR-60's 2026-11-30 clause follows it; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, sixth look (the sixth look at 8c4eb8103d, spec->PRD after CAP-186 was amended again that day, operator rulings D63 to D65): FR-60's 2026-11-30 clause follows it; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, fifth look (the fifth look at 5719903647, spec->PRD after CAP-165 and CAP-186 were amended again that day, operator rulings D60 to D62): FR-38's and FR-60's 2026-11-30 clauses follow them; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, fourth look (the fourth look at af667ccc03, spec->PRD after CAP-165 and CAP-186 were amended again that day, operator rulings D57 to D59): FR-38's and FR-60's 2026-11-30 clauses follow them; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, third look (the third look at 61b3b08a40, spec->PRD after CAP-186 was amended again that day, operator rulings D49 and D53): FR-60's 2026-11-30 clause follows it; CAP-165's text does not move, so FR-38 does not; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, later again (the re-review of ee376d331d, spec->PRD after CAP-159, CAP-165, CAP-183 and CAP-186 were amended again that day, operator rulings D45 to D47): FR-32's, FR-38's, FR-57's and FR-60's 2026-11-30 clauses follow them; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, later (the Fable planning review's fixes, spec->PRD after CAP-165 and CAP-186 were amended again that day, operator rulings D37 to D42): FR-38's and FR-60's 2026-11-30 clauses follow them; FR-32 does not move; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30 (steward Epics 157 and 158, spec->PRD after CAP-159, CAP-165, CAP-183 and CAP-186 were amended that day, the operator rulings D30, D31 and D35 of 2026-11-30 on Phase 3 of harness parity): FR-32, FR-38, FR-57 and FR-60 gain dated clauses; no FR registered, renumbered or removed, no arrow moves; FR-61 stays the next free id; see the section of that date. Earlier: AMENDED 2026-11-29, later (steward Epics 155 and 156, spec->PRD after CAP-154, CAP-159, CAP-165 and CAP-183 were amended and CAP-186 minted that day, the operator rulings of 2026-11-29 on harness parity and the burn-down gates): FR-32, FR-38 and FR-57 gain dated clauses; FR-60 registered, citing CAP-186; FR-61 is the next free id; no FR renumbered or removed; see the section of that date. Earlier: AMENDED 2026-11-29 (steward Epic 153, spec->PRD after CAP-153 and CAP-159 were amended that day, the operator rulings "how to fix this so it doesnt happen again" and "Own PR, after #2458"): FR-32 gains the registered-twin clause; no FR added or renumbered, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-28, later still (steward Story 152.1, spec->PRD after CAP-135's amendment of the same day, the operator rulings "Repo-first" and "Everything in one PR"): no FR, arrow or AD moves, because none cited the clause that left; see the section below. Earlier the same day: AMENDED 2026-11-28, later (steward Story 151.1 review round 1, spec->PRD after CAP-176's second amendment of the day, the operator ruling "Widen to all platforms"): FR-50's nic clause adds "on every platform the feature solves"; no FR added or renumbered, no arrow moves. Earlier the same day: AMENDED 2026-11-28 (steward Story 151.1, spec->PRD after CAP-176's amendment of the same day): FR-50 names conda-forge and the floor >=0.18.0 for nic; no FR added or renumbered, no arrow moves. Prior "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
-# 2026-11-13  # RE-STAMPED 2026-11-13 (steward Story 122.5, the chain close): chain-currency cascade (spec -> PRD) for the re-derive of spec-pyforge-steward that flips the markers of CAP-153, CAP-166, CAP-179, CAP-181 and CAP-182 to shipped; no FR registered, renumbered, removed or amended. See § Currency reconciliation — 2026-11-13 (Story 122.5). Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (steward Story 122.1): chain-currency cascade (spec -> PRD) for this PR's one re-derive of spec-pyforge-steward and the 2026-11-11 re-derives of spec-python-foundry-cutover, spec-foundry-regenerate-not-fold and spec-foundry-capability-ledger; FR delta FR-53..FR-56 (registered at mint); pointers on the UJ-2, FR-8..FR-11, In Scope, SM-2, D6 and 2026-08-26 lines; FR-49's driver line corrected; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-11 (Story 122.1). Prior "2026-11-11"   # AMENDED 2026-11-11 (fix pass of the cutover-readiness mint): FR-54's Consequence follows CAP-180's corrected success (exit 1, never 70, the host command's own error; no message names --python); no FR registered, renumbered or removed. Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover-readiness mint, steward-station unit): FR-53 <- CAP-179, FR-54 <- CAP-180, FR-55 <- CAP-181 and FR-56 <- CAP-182 registered, each traced from its capability; no FR renumbered or removed. See § Currency reconciliation — 2026-11-10 (CAP-179..CAP-182). Story 122.1 writes the rest of the cascade (pointers, the driver line). Prior "2026-11-06"   # RE-STAMPED 2026-11-06 (CAP-20, Epic 119): chain-currency cascade (spec -> PRD); canopy:FR-51 registered, no other FR moves.
-# 2026-11-05  # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-04"   # RE-STAMPED 2026-11-04: chain-currency cascade (spec -> PRD) (the Surface reconcile of Stories 118.7 and 118.8 on spec-pyforge-steward and spec-pyforge-unifying-strategy); no CAP, FR, AD, epic or story moved. See § Currency reconciliation — 2026-11-04.
-# 2026-11-01  # RE-STAMPED 2026-11-01 (steward Stories 118.7 and 118.8): chain-currency cascade (spec -> PRD) for spec-pyforge-steward's amendments of CAP-176, CAP-177 and CAP-178; FR-50, FR-51 and FR-52 amended in place; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-01 (Stories 118.7 and 118.8). Prior "2026-11-01"
-# 2026-11-01  # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): chain-currency cascade (brief -> PRD, spec -> PRD) for _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/egm-audit-2026-11-01.md (25 of 30 findings accepted) and spec-pyforge-steward's re-derive of CAP-176 and CAP-177; FR-50 and FR-51 amended in place, FR-52 unchanged (CAP-178 rides Story 118.8); no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-31"
-# 2026-10-31  # RE-STAMPED 2026-10-31 (CAP-176..CAP-178): chain-currency cascade (spec -> PRD) for the Dream's 2026-10-31 section (Nebari hosted: NKP on kind, then Hetzner, with the data-science pack); FR-50, FR-51 and FR-52 registered, each derived from its CAP; no FR renumbered or removed. See § Currency reconciliation — 2026-10-31 (CAP-176..CAP-178). Prior "2026-10-30"   # RE-STAMPED 2026-10-30: chain-currency (spec -> PRD) for Stories 109.6, 109.1 and 109.7 (fixes and a closing review under CAP-169..CAP-171; no CAP, FR or AD moved). See § Currency reconciliation — 2026-10-30.
-# 2026-10-27  # RE-STAMPED 2026-10-27 (CAP-175): chain-currency cascade (spec -> PRD) for CAP-175 (the preflight and a PR's CI answer within a measured budget, and a station suite runs once, as its package-local and live-tree halves); FR-49 registered, derived from the CAP. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 114): the station memlog gained the retrofit decision; no requirement changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-174): chain-currency cascade (spec -> PRD) for CAP-174 (the Platform CI test job's budget and its browser install); FR-48 registered (FR-42..FR-47 are claimed by draft PR #2274). See § Currency reconciliation — 2026-10-26 (CAP-174). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 111.1): chain-currency cascade (spec -> PRD) after the Spec's capability text was restored from the pre-fold source (titles, intents, successes; no CAP added or moved); no FR, NFR or arrow changes. See § Currency reconciliation — 2026-10-26 (Story 111.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 110.1): FR-1..FR-31, which the 2026-09-17 fold left without arrows, now name the capabilities that realize them (CAP-1..CAP-4, CAP-18..CAP-20, CAP-127..CAP-131, CAP-57..CAP-61; FR-8..FR-11 also CAP-168); no FR text, number or NFR moves. See § Currency reconciliation — 2026-10-25 (Story 110.1). Prior "2026-10-23"   # RE-STAMPED 2026-10-23: chain-currency (spec -> PRD) for Story 71.12's decision and mint (a fix under CAP-159: every cancelled preflight lane names what stopped the run), then Stories 71.13 (CAP-159) and 13.6 (CAP-157 amended in place: the trunk joins a workspace's source as a landing ref); no CAP or FR added, no FR or AD amended; FR-32 holds as written. See § Currency reconciliation — 2026-10-23. Prior: RE-STAMPED 2026-10-21: chain-currency (spec -> PRD) for CAP-169..CAP-173 (BMAD marketplace reset; Epic 109). FR-42..FR-46 registered. See § Currency reconciliation — 2026-10-21. Prior: RE-STAMPED 2026-10-17: chain-currency (spec -> PRD) for Story 108.1's mint (fixes under CAP-167 and CAP-166) and the memlog entries since 2026-10-14; no CAP, FR or AD added or amended; FR-40's consequence (the env matrix and the BMAD-estate catalog) is met as written; FR-32 and Story 103.6's touched scope recorded, not re-derived. See § Currency reconciliation — 2026-10-17. Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD) for CAP-168 (the Pages duct; operator rulings 2026-10-13); FR-41 registered; FR-8 and FR-11 move onto `steward pages build|status`, FR-9 and FR-10 retire with `deploy dashboard` (superseded in part, nothing renumbered); D6's no-new-workflow clause retired; SM-2 recorded as history. See § Currency reconciliation — 2026-10-14 (the Pages duct). Prior: RE-STAMPED 2026-10-13: chain-currency cascade (spec -> PRD) for CAP-167 (estate refresh; the plan's recommended answers Q1-Q9 adopted as assumptions); FR-40 registered. See § Currency reconciliation — 2026-10-13 (estate refresh). Prior: RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD) for CAP-166 (the CI pause control plane, operator rulings Q1-Q8); FR-39 registered. See § Currency reconciliation — 2026-10-12. Prior: RE-STAMPED 2026-10-10: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-10 entries (Story 67.4 re-scoped repo-only under fnd:CAP-13; Stories 85.5 and 72.2 unblocked and index row 49.13 done; Story 86.1 minted, a fix under CAP-114); no CAP minted, no FR registered. See § Currency reconciliation — 2026-10-10.. Prior: RE-STAMPED 2026-10-07 (later): chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-04..07 entries (Stories 85.1-85.4 landed under FR-38; Story 74.2, the chart, under FR-36, and the flag on in dev and staging); no FR registered. See § Currency reconciliation — 2026-10-07 (later: Stories 85.1–85.4 and 74.2).. Prior: RE-STAMPED 2026-10-07: chain-currency cascade (spec memlog -> PRD) for the independent review of the free-threading Dream entry (_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/free-threading-readiness-dream-review-2026-10-07.md; four operator rulings); no CAP minted, no FR registered. See § Currency reconciliation — 2026-10-07. Earlier: RE-STAMPED 2026-10-04: chain-currency cascade (spec -> PRD) for CAP-165 (Epic 85, preserved-work refs; CAP-156 and CAP-157 amended); FR-38 registered. Earlier: RE-STAMPED 2026-10-03: chain-currency cascade (spec -> PRD) for the Phase 3 rulings (CAP-60 amended, Epic 84); no FR registered. Earlier: RE-STAMPED 2026-10-01: chain-currency cascade (spec memlog -> PRD) for Epic 78 (security hotfix; defects of CAP-99, CAP-86 and unifying CAP-12; no FR registered). Earlier: RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD) for CAP-163 (Epic 74) and CAP-164 (Epic 75); FR-36 and FR-37 registered; the Guild's spec-feature-flag-governance CAP-5 routed to Epic 76 with no FR. See § Currency reconciliation — 2026-09-28 (night). Prior 2026-09-28
-# 2026-10-25  # RE-STAMPED 2026-10-25: chain-currency (spec -> PRD) for Stories 71.14 and 99.8 (fixes under CAP-159 and CAP-166) and Story 13.7 (a fix under CAP-107 and CAP-157: clean --delete moves a landed workspace's Tier-3 files to the main checkout and names every refusal); no CAP or FR added, no FR or AD amended. See § Currency reconciliation — 2026-10-25 (Stories 71.14, 99.8 and 13.7).
-# 2026-09-28  # AMENDED 2026-09-28 (operator rulings): FR-34 amended in place -- CAP-5's size bound restated 1 GB -> 2 GB, the Guild's pixi does not move (spec-pyforge-mason:CAP-30); virtualenv 21 -> 20 accepted. See § Currency reconciliation — 2026-09-28 (operator rulings). Earlier: RE-STAMPED 2026-09-28 (later): chain-currency cascade (spec -> PRD) for CAP-162 (Epic 73); FR-35 registered; FR-34 gains a dated note (atlas stays out of the Guild; the Guild's cold install measured 1.5 GB). See § Currency reconciliation — 2026-09-28 (later). Prior 2026-09-28
-# 2026-09-28  # RE-STAMPED 2026-09-28: chain-currency cascade (spec -> PRD) for CAP-160 / CAP-161 (Epic 72); FR-33 and FR-34 registered; § 4.13's 2026-08-26 mason clause marked superseded. See § Currency reconciliation — 2026-09-28. Prior 2026-09-27
-# 2026-09-27  # RE-STAMPED 2026-09-27: chain-currency cascade (spec -> PRD) for CAP-159 (Epic 71); FR-32 registered, the first kernel FR minted under FR <- CAP. See § Currency reconciliation — 2026-09-27. Prior 2026-09-25
-# 2026-09-25  # RE-STAMPED 2026-09-25: chain-currency (brief->prd, spec->prd) — the 2026-09-25 consolidation (PRs #1563 / #1564 / #1576 + the BMAD-method whitepaper folded into docs/dreams/pyforge-unifying-strategy.md); § Currency reconciliation — 2026-09-25 appended; no FR added. Prior 2026-09-24
+updated: "2026-12-26"
 status: final
-currency_review: "Reviewed 2026-09-24 — chain-currency (spec→prd) — spec-pyforge-steward's .memlog.md moved to 2026-09-24T20:08 (Story 63.4, `steward session check`, plus a merge reconcile of a co-governor spec-pyforge-core memlog entry from concurrent marshal Story 46.2 landing) while this PRD sat at 2026-09-20 — four days, past the runbook's 2-day grace. Story 63.4 decomposes Epic 63 (`environment pyforge-guild`, spec-pyforge-steward CAP-5), consolidating seven pre-existing session-precondition findings into one `pyforge steward session check` duty wired into four entry points; CAP-5 already covers the pyforge-guild environment-default capability this duty verifies. No FR added or changed. Reconciled in § Currency reconciliation — 2026-09-24. FR delta: none. Prior — Reviewed 2026-09-20 — chain-currency (spec→prd) — spec-pyforge-steward's .memlog.md moved to 2026-09-20T02:28 with the landing entries for Stories 61.1–61.3 (corridor transports, work passport + core schema, as-of glass and mailed query — CAP-141..143 realized, Epic 61 in progress) plus the DW-FU-61-2 closure and two co-governor reconciles, while this PRD sat at 2026-09-17. All three stories decompose Spec capabilities already folded 2026-09-17; no FR added or changed. Reconciled in § Currency reconciliation — 2026-09-20. FR delta: none. Prior — Reviewed 2026-09-17 — chain-currency (spec→prd) — one-chain steward fold reminted spec-pyforge-steward CAP-1..145 (31 absorbed Specs, 35 covers-dreams) while this PRD sat at 2026-09-14 with fr-derivation-from already 2026-09-17. Kernel FR-1..18 unchanged; absorbed CAPs were already decomposed as Epics 9–64 on their own Specs — remint is provenance, not a new FR set. Reconciled in § Currency reconciliation — 2026-09-17. FR delta: none. Prior — Reviewed 2026-09-14 — chain-currency (spec→prd) — spec-pyforge-steward's own SPEC.md moved to 2026-09-12 (a 4-path surface-drift-exclude block; dated verified: lines on CAP-1..CAP-4 from the 2026-09-11 sweep, all holding, one scoped honestly as not-re-exercised-live) and its memlog to 2026-09-13T23:59 (a bulk post-outage surface reconcile of five already-landed stories, plus Story 53.6's frames.py re-key from `name` onto `identifier` per Frame Spec v0.3 §4.2.1) while this PRD sat at 2026-09-08. Reconciled in § Currency reconciliation — 2026-09-14. FR delta: none. Prior — Reviewed 2026-09-09 — chain-currency (spec→prd) — spec-pyforge-unifying-strategy's `SPEC.md` re-stamped 2026-09-09 by `bmad-correct-course` (operator-approved `sprint-change-proposal-2026-09-09-currency-review.md`): `:488` line-count constraint retired by operator ruling, `:73`/`:315` Python floor corrected to `3.14.*`, a dated Constraints block, § Residual (2026-09-09) replacing \"none\", two `open_questions`. Checked against FR-1..31 — no FR added or changed; the realization gate is a definition-of-done discipline over existing requirements, and Epics 48–49 decompose the Spec's Residual and Constraints, not a requirement here. § 14 gained a dated paragraph; deltas in § Currency reconciliation — 2026-09-09. Reviewed 2026-09-08 — chain-currency (spec→prd) — spec-pyforge-steward's `.memlog.md` moved 2026-09-08 for the deferred-work sweep follow-ups; the one substantive motion is `_persona_mentions` in tests/meta/test_adoption_register.py gaining word-boundary matching and a widened scan (README.md + reference/*.md). Checked against FR-1..31 — this PRD states no requirement about the adoption register or persona-routing text (searched for `adoption register` and `persona mention`, zero hits), so this is a test-helper precision fix inside an already-decomposed story surface and adds no FR; one new story was authored on the epics side (43.7, re-homing mason DW-13-2-2's sidecar 3.14 runtime validation), which decomposes existing pap:CAP-5/CAP-6 rather than minting a requirement here. Deltas in § Currency reconciliation — 2026-09-08. Reviewed 2026-09-05 — chain-currency (spec→prd) — spec-pyforge-steward's .memlog.md moved twice on 2026-09-05 (the post-merge follow-up-review landing, PR #1056, and the bmad-suite 2026.9.5 roster change) and spec-bmad-eval-quality was created the same day (CAP-1 suite membership, CAP-2 pilot contract → Epic 45); neither adds an FR here — suite membership is governed by spec-bmad-suite-channel-product / -metapackage and eval-quality decomposes from its own owned Spec; deltas in § Currency reconciliation — 2026-09-05. Reviewed 2026-09-02 — chain-currency: spec-pyforge-steward's 2026-09-01 git touch (de24e396, the 23-1 merge) is the Spec landing at its sharded path `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`; CAP-1..4, AD-1..9, non-goals and success signal are unchanged against this PRD, so no FR changes. Same day the red-team correct-courses minted Epics 40–43 on the unifying chain; those bind spec-pyforge-unifying-strategy, not this PRD. Reviewed 2026-08-29 — reconciled against spec-pyforge-steward's spec-surface drift catch-up and the retroactive Epic 38 decomposition; FR-1..31 unchanged, zero new capability; deltas recorded in § Currency reconciliation — 2026-08-29 (previously 2026-08-26)."
 type: prd
 ---
 
@@ -29,7 +12,7 @@ type: prd
 
 ## 0. Document Purpose
 
-This PRD is for whoever runs `bmad-architecture` and `bmad-create-epics-and-stories` next, and for the future session (human or bmad-loop) that implements Steward's stories. It builds directly on `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-pyforge-steward-2026-07-25/brief-pyforge-steward-2026-07-25.md` (product framing, non-goals, success criteria) and the two 2026-07-25 research reports under `planning-artifacts/research/` (comparable-tool landscape, packaging precedent) — it does not re-derive that grounding, only cites it. Vocabulary is Glossary-anchored (§3); functional requirements are grouped by feature/duty and numbered globally (FR-1 through FR-18) so downstream epics/stories can reference stable IDs. Every open question the brief carried forward has been given an explicit decision in this PRD (§8 records confidence level per decision) rather than re-deferred.
+This PRD is for whoever runs `bmad-agent-architect` and `bmad-agent-po` next, and for the future session (human or bmad-loop) that implements Steward's stories. It builds directly on `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-pyforge-steward-2026-07-25/brief-pyforge-steward-2026-07-25.md` (product framing, non-goals, success criteria) and the two 2026-07-25 research reports under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/` (comparable-tool landscape, packaging precedent) — it does not re-derive that grounding, only cites it. Vocabulary is Glossary-anchored (§3); functional requirements are grouped by feature/duty and numbered globally (FR-1 through FR-18) so downstream epics/stories can reference stable IDs. Every open question the brief carried forward has been given an explicit decision in this PRD (§8 records confidence level per decision) rather than re-deferred.
 
 ## 1. Vision
 
@@ -53,7 +36,7 @@ There is no external customer and no second human operator. Steward is not desig
 *Downscaled per the template's guidance for internal tooling with a single operator role — each duty gets a one-sentence journey rather than a full multi-beat narrative.*
 
 - **UJ-1.** The operator, having just read a Doctor-class finding about a credential leak, runs `steward keys audit --drift` and gets a report naming the exact code path that needs host-scoping, then fixes it and reruns to confirm clean. Realizes FR-4, FR-7.
-- **UJ-2.** The operator, having edited `pyforge.doctor.sources.fleet_scan`, runs `steward deploy dashboard` once and trusts that nothing happens if there's no real diff, and a clean reconciled commit+push happens if there is. Realizes FR-8–FR-11. *(Superseded in part 2026-10-14; Story 102.3 removed the verb: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
+- **UJ-2.** The operator, having edited `pyforge.doctor.sources.fleet_scan`, runs `steward deploy dashboard` once and trusts that nothing happens if there's no real diff, and a clean reconciled commit+push happens if there is. Realizes FR-8–FR-11. *(Story 102.3 removed the verb, and `steward pages` carries the behaviour: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
 - **UJ-3.** A bmad-loop session, needing the `pyforge-atlas` environment for a new worktree, runs `steward provision --env pyforge-atlas` instead of recalling the raw `pixi install -e` invocation. Realizes FR-12, FR-13.
 - **UJ-4.** The operator, six months from now, runs `steward budget show` to remember what ceiling was declared and when, instead of grepping Dream files. Realizes FR-16, FR-17.
 
@@ -94,7 +77,7 @@ There is no external customer and no second human operator. Steward is not desig
 
 #### FR-3: Key rotation ← STEWRD-CAP-1
 
-`steward keys rotate --scope <name>` generates a new `age` identity, re-encrypts every secret currently encrypted to the old identity's recipient, and marks the old identity retired in the inventory (FR-5).
+`steward keys rotate --scope <name>` generates a new `age` identity, re-encrypts every secret currently encrypted to the old identity's recipient, and marks the old identity `retired` in the inventory (FR-5).
 
 **Consequences (testable):**
 - After rotation, every previously-encrypted secret decrypts correctly under the new identity and fails to decrypt under the old one.
@@ -117,7 +100,7 @@ There is no external customer and no second human operator. Steward is not desig
 
 #### FR-6: Revocation record ← STEWRD-CAP-1
 
-`steward keys revoke --scope <name>` marks an identity retired in the inventory and prints the manual remediation steps (e.g., "rotate the upstream JFrog token; this tool cannot call JFrog's revocation API").
+`steward keys revoke --scope <name>` marks an identity `retired` in the inventory and prints the manual remediation steps (e.g., "rotate the upstream JFrog token; this tool cannot call JFrog's revocation API").
 
 **Out of Scope:** calling third-party provider revocation APIs (JFrog, GitHub, Anthropic) directly — v1 is a record-and-guide tool, not an API integration; this is a deliberate v1 boundary (§5), not an oversight.
 
@@ -141,11 +124,11 @@ The `JFROG_API_KEY` cross-host leak pattern is closed as a named, automated regr
 
 #### FR-8: Dashboard build ← STEWRD-CAP-2, STEWRD-CAP-168
 
-`steward deploy dashboard --build` runs the existing `dashboard-gen` pixi task (no new build logic — wraps it). *(Superseded in part 2026-10-14; Story 102.3 removed the verb: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
+`steward deploy dashboard --build` runs the existing `dashboard-gen` pixi task (no new build logic — wraps it). *(Story 102.3 removed the verb, and `steward pages` carries the behaviour: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
 
 #### FR-9: Reconciled push ← STEWRD-CAP-2, STEWRD-CAP-168
 
-`steward deploy dashboard` builds (FR-8), diffs the freshly generated `docs/dashboard/` output against the currently committed tree, and only commits + pushes when a real difference exists. *(Superseded in part 2026-10-14; Story 102.3 removed the verb: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
+`steward deploy dashboard` builds (FR-8), diffs the freshly generated `docs/dashboard/` output against the currently committed tree, and only commits + pushes when a real difference exists. *(Story 102.3 removed the verb, and `steward pages` carries the behaviour: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
 
 **Consequences (testable):**
 - Running twice in a row with no source changes between runs results in zero commits on the second run.
@@ -153,11 +136,11 @@ The `JFROG_API_KEY` cross-host leak pattern is closed as a named, automated regr
 
 #### FR-10: Dry-run ← STEWRD-CAP-2, STEWRD-CAP-168
 
-`steward deploy dashboard --dry-run` performs the build and diff (FR-8, FR-9) and prints the diff without committing or pushing. *(Superseded in part 2026-10-14; Story 102.3 removed the verb: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
+`steward deploy dashboard --dry-run` performs the build and diff (FR-8, FR-9) and prints the diff without committing or pushing. *(Story 102.3 removed the verb, and `steward pages` carries the behaviour: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
 
 #### FR-11: Deploy status ← STEWRD-CAP-2, STEWRD-CAP-168
 
-`steward deploy status` reports the last successful dashboard deploy (commit SHA, timestamp), read from Git history — no separate state store. *(Superseded in part 2026-10-14; Story 102.3 removed the verb: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
+`steward deploy status` reports the last successful dashboard deploy (commit SHA, timestamp), read from Git history — no separate state store. *(Story 102.3 removed the verb, and `steward pages` carries the behaviour: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
 
 **Feature-specific NFRs:**
 - No standing GitOps control plane (no ArgoCD/Flux) — deploy is a CLI-invoked reconciliation step, run manually or from an existing workflow, not a continuously-running controller (Decision D6, §8).
@@ -233,7 +216,7 @@ The `JFROG_API_KEY` cross-host leak pattern is closed as a named, automated regr
 ### 6.1 In Scope
 
 - `steward keys`: host-scoped credential resolution, `age`-based at-rest encryption, on-demand rotation, drift audit, inventory, revocation records, and the `JFROG_API_KEY` regression test (FR-1–FR-7).
-- `steward deploy dashboard`: build, reconciled push, dry-run, status (FR-8–FR-11). *(Superseded in part 2026-10-14; Story 102.3 removed the verb: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
+- `steward deploy dashboard`: build, reconciled push, dry-run, status (FR-8–FR-11). *(Story 102.3 removed the verb, and `steward pages` carries the behaviour: § Currency reconciliation — 2026-10-14 (the Pages duct).)*
 - `steward provision`: environment materialization, runner provisioning wrapper, inventory, sync-gate check (FR-12–FR-15).
 - `steward budget`: ceiling declaration, display, honest manual-check stub (FR-16–FR-18).
 - Packaging as a `pyforge-warden`-pattern pixi workspace member: `src/shared/packages/pyforge-steward/`, `hatchling` build backend, `argparse` CLI (Decision D5, §8), lean dependency posture, `unit`/`conformance`/`meta` test-tier split, dogfooding test (Steward provisioning its own dev environment / auditing this repo's own credential surface).
@@ -274,7 +257,7 @@ Every open question the brief carried forward now has an explicit PRD decision. 
 
 1. Should `steward keys`' credential inventory (FR-5) include non-Steward-issued credentials this repo already depends on (e.g. `GITHUB_USERNAME`/token, `sk-ant` key) for audit visibility, or only credentials Steward itself issues going forward? Leans toward "include for audit visibility" but not decided here — architecture should confirm scope against FR-4's drift-audit needs.
 2. What does "host allowlist" configuration look like concretely for FR-1 — a config file Steward owns, or does it read `_http.py`'s existing `*_BASE_URL` env-var table directly? Architecture-level design question, not resolved in this PRD.
-3. Does `steward budget`'s config file (FR-16) live under `_bmad-output/projects/pyforge-steward/` or under a repo-root Steward config location usable independent of any active BMAD project? Affects whether the ceiling doctrine survives a `bmad-switch` to a different active project.
+3. Does `steward budget`'s config file (FR-16) live under `_bmad-output/projects/pyforge-steward/` or under a repo-root Steward config location usable independent of any active BMAD project?
 
 ## 10. Assumptions Index
 
@@ -303,7 +286,7 @@ Sequenced per the domain-research report's recommendation (proven urgency first,
 
 Until today this PRD decomposed Steward's **shipped** surface (`FR-1..FR-18`: keys,
 deploy, provision, budget) and nothing else, while three `status: draft` Specs sat in
-`planning-artifacts/specs/` with no FR, no epic and no story. Steward therefore rendered
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` with no FR, no epic and no story. Steward therefore rendered
 **18/18 · 100%** while owning three undecomposed Dreams.
 
 This is the same rule Marshal's PRD adopted the same day, applied here: **a capability
@@ -395,8 +378,6 @@ an unmapped value is a hard logged failure, never a pass-through that invents a 
 > as the spines: the mechanical attributors top out at 47-80% accuracy.
 >
 > Original frontmatter — status: in-progress, updated: 2026-08-31.
-
-
 
 
 ### 0. Document Purpose
@@ -658,8 +639,8 @@ After parity, the console's generation pipeline is deleted — not merely delist
 - The co-published Kedro-Viz tree **survives** — it has its own workflow and no inbound link from
   the console, so it is not part of this obligation and must not be deleted with it.
 - Downstream parsers of the committed data blob are identified and migrated first.
-- `spec-factory-console` is marked superseded in the same chain — a superseded spec still claiming
-  ownership is a worse outcome than two consoles.
+- `spec-factory-console` gives up the console in the same chain — a spec that still claims
+  ownership of a console another capability holds is a worse outcome than two consoles.
 
 **Notes:** `[NOTE FOR PM]` the inventory found **over 100 inbound references** to the console path
 across dreams, specs, presentations, pixi tasks, workflows, tests and scripts — including the
@@ -766,9 +747,7 @@ under two conventions** — station CLI/library packages (`pyforge-warden` → `
 point `warden = "pyforge.warden.cli:main"`) and Django reusable apps (`django-*` → `django_*`).
 `django-pyforge` is correct as it stands; it is a reusable app, not a CLI package.
 
-One editorial change followed: CAP-8's backbone was called the "event fabric" in four places, which
-would have read confusingly beside `warden_fabric` in the same architecture diagram. It is now
-uniformly the **event backbone**, which was already the dominant term.
+It is now uniformly the **event backbone**, which was already the dominant term.
 
 ##### canopy:FR-10: A portal holds no station logic
 
@@ -889,16 +868,6 @@ forge. This is the seam that decides whether the estate's internal traffic is au
 lands before the portals that will use it.
 
 **Functional Requirements:**
-
-##### canopy:FR-14: A service can verify on whose behalf it was called
-
-A station service independently verifies the end-user identity behind a portal call. **CAP-6.**
-
-**Consequences (testable):**
-- A service rejects a call whose assertion fails signature or audience validation.
-- A service rejects an assertion minted for a different audience.
-- An expired assertion is refused.
-- No portal-to-service path exists that does not carry one.
 
 ##### canopy:FR-15: The trusted-header path does not exist
 
@@ -1114,7 +1083,7 @@ exact count.
 
 A single-writer boundary is enforced for the columnar analytical store. **CAP-10.**
 STEWRD-CAP-19 names that store as the **query plane** (canopy:FR-27 *intent* survives if the
-file is no longer literally `atlas.duckdb`).
+file is not literally `atlas.duckdb`).
 
 **Consequences (testable):**
 - A second concurrent writer is refused or serialized; no corruption occurs.
@@ -1236,10 +1205,10 @@ persona — as the **03 shape of each of the eight stations**. That gap was the 
 motive: one domain skill of eight and zero station personas. **2026-08-26 (Epic 37.1):**
 the check reports **40/40**; mason's skill cell is `conda-forge-expert` (no
 `pyforge-mason/` skill). 01/02 work does not owe this matrix. Fewer-than-five on an
-**03 capability** remains a contract violation — the check now fails CI on a missing cell.
-*(Superseded 2026-09-28 by FR-33, operator ruling: Mason's skill cell is `pyforge-mason` **and**
-`conda-forge-expert`, both required — Story 72.2, after mason Story 19.1 compiles the station skill. The
-2026-08-26 sentence above is history.)*
+**03 capability** remains a contract violation — the check fails CI on a missing cell.
+*(FR-33, operator ruling 2026-09-28: Mason's skill cell is `pyforge-mason` **and**
+`conda-forge-expert`, both required — Story 72.2, after mason Story 19.1 compiles the station skill. FR-33
+holds where the sentence above names one skill.)*
 
 **Functional Requirements:**
 
@@ -1350,7 +1319,7 @@ specifications. Station packages consume it; they do not ship a second plugin lo
 - A conformance check **fails** if a station package introduces a parallel registration
   mechanism for the same class of extension.
 - A conformance check **fails** if a name registered on the shared group does not start with the
-  registering package's token, or is registered twice (STEWRD-CAP-18, amended 2026-11-26).
+  registering package's token, or is registered twice (STEWRD-CAP-18).
 - Named hook points are before / after / around (or an equivalent documented set). A plugin
   must not publish a second verdict for a process another owner specified.
 
@@ -1608,7 +1577,7 @@ epic pass must honour rather than rediscover them.
 6. **The inventory (canopy:FR-6) precedes the parity build, which precedes the removal (canopy:FR-7).** Three
    stories, in that order. The inventory is done; the removal carries the 100+ reference sweep and
    the spec correction, and must not start until the parity build proves the reproducible surfaces.
-7. **Phase 5 is eight `bmad-correct-course` runs, not one** — one per station, recording each
+7. **Phase 5 is eight `bmad-agent-po` runs, not one** — one per station, recording each
    station's Canopy obligations, with Marshal's additionally retiring `spec-factory-console`. That
    skill, not the epic pass, also decides the ledger shape for reopening the two `done` stories
    canopy:FR-22 contradicts: a new superseding epic, or a reopened Epic 11.
@@ -1770,7 +1739,7 @@ review's residue and the realization gate — 48 promotes R-18 … R-22 out of t
 ledger syncer's `blocked` blindness, runs the CAP-axis namespace pass and lands the Single-Spec
 merge; 49 adds a `verified:` line per capability, a doctor effect check, and six effect stories
 for CAP-4/-7/-11/-12/-14/-17. No FR added — effect is a definition-of-done discipline over
-existing requirements. The ≤400-line living-Dream constraint is retired by operator ruling.
+existing requirements. The living Dream carries no ≤400-line constraint (operator ruling).
 48.1 precedes any ledger write; 47's P-lines precede 44.3. Record:
 `sprint-change-proposal-2026-09-09-currency-review.md`.
 
@@ -1797,17 +1766,15 @@ into 44.2; R-18..R-22 carry as steward-owned ledger entries (Epic 45 candidate).
 > Original frontmatter — status: final, updated: 2026-09-06.
 
 
-
-
 ### 0. Document Purpose
 
 This PRD decomposes `spec-bmad-suite-lifecycle` into functional requirements an epic pass can
-group and a `bmad-build` session can implement. **The SPEC is the contract; this document is its
+group and a `bmad-agent-dev` session can implement. **The SPEC is the contract; this document is its
 decomposition.** suite:FR-1..suite:FR-10 map 1:1 to CAP-1..CAP-10. Features are grouped by delivery seam —
 the same seams the epics use. Mechanisms (provisioning backends, the equivalence-check method,
 the `--no-shims` apply, the studio layout, the rehearsal recipe) live in `addendum.md`, so the
 architecture pass confirms them rather than reopening them. Station relays are named inside each
-FR's acceptance; they are stories in the relayed station's `epics.md`, never extra FRs here.
+FR's acceptance; they are stories in the relayed station's `tickets.toml`, never extra FRs here.
 
 ### 1. Vision
 
@@ -1843,7 +1810,7 @@ mybmad-dashboard end users (it stays an opt-in local view).
 `bmad-os-changelog` for the notes and the manticore studio for the video; the studio sits outside
 the repo, renders from the deck's speaker notes, and the `.mp4` never enters git.
 
-**UJ-2 — The operator processes bmad-method 6.13.0.** Doctor's drift check warns; the operator
+**UJ-2 — The operator processes a new `bmad-method` release.** Doctor's drift check warns; the operator
 opens `release-cadence.md`, runs the steward pre-flight, applies, proves landed, hands Marshal the
 era round, hands Mason the recipe refresh, flips statuses — nothing improvised, every step owned.
 
@@ -1874,7 +1841,7 @@ unblocked on the BMAD side.
 The register holds thirteen rows (verdict, wielder, provisioning path, hazards, status) and is the
 only place wiring changes. Acceptance: pipeline-truth's `wired` column agrees with the register
 13/13; the channel-product "never wire-everything" constraint and the one-front-door row-6 triage
-are superseded/closed by memlog; the register's posture section names both.
+are replaced or closed by memlog; the register's posture section names both.
 
 ##### suite:FR-2: The module wave lands by install class *(CAP-2)*
 utility-skills, TEA and bmad-builder are provisioned through `steward provision --module`, and CIS
@@ -1890,7 +1857,7 @@ doctor 20.4, warden 11.1, scribe 7.1, marshal 31.6, atlas 24.1, steward 46.2/46.
 #### 4.2 TEA — the test-architecture module replaces the generator
 
 ##### suite:FR-4: TEA is fully adopted *(CAP-4)*
-TEA's `bmad-testarch-*` workflows produce every station's `planning-artifacts/test-architecture.md`;
+TEA's `bmad-testarch-*` workflows produce every station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md`;
 `tea-test-review` runs as a Marshal review lens and a Warden advisory finding; the repo generator
 `_bmad/scripts/bmad_tea_playwright.py`, its two marshal meta-tests and its two pixi tasks retire.
 Acceptance: 8/8 documents regenerated by TEA with an equivalence check recorded against the
@@ -1942,11 +1909,10 @@ floor row; Epic 44 depends on 14.9 / 30.x; loop-home readiness is defined; the r
 20.2–20.3, and marshal 30.2 (rulebooks).
 
 ##### suite:FR-10: The shims are retired *(CAP-10)*
-The harness policy names `bmad-build-auto`; the eight loop homes re-render and validate clean;
+The harness policy names `bmad-agent-dev`; the eight loop homes re-render and validate clean;
 callers are glossed; the retired-ID guard is widened to the harness file; one `--no-shims` apply
-lands `installShims: false` with 21 fewer skill dirs. Acceptance: `bmad-loop validate` 8/8;
-`_bmad/_config/manifest.yaml` reads `installShims: false`; the guard stays green. Relays: marshal
-30.5 (era-alignment STEWRD-CAP-12), steward 14.9 (core-upgrade CAP-9).
+lands `installShims: false` with 21 fewer skill dirs. Relays: marshal 30.5 (era-alignment
+STEWRD-CAP-12), steward 14.9 (core-upgrade CAP-9).
 
 ### 4a. Non-Functional Requirements
 
@@ -1955,13 +1921,13 @@ lands `installShims: false` with 21 fewer skill dirs. Acceptance: `bmad-loop val
 - **Advisory stays advisory.** TEA and eval-quality outputs never change Warden's gate verdict.
 - **Isolation of the studio.** Manticore's upgrade ritual never touches this repo's `_bmad/`.
 - **Governed customizations.** Every in-place edit of an installer-owned file is under a spec
-  `surface:`; otherwise it lives in `_bmad/custom/**`. *(Amended 2026-12-25: until then the line ended "or is re-applied
-  by core-upgrade CAP-8", which is STEWRD-CAP-16, retired; the lock's `computedHash` names an edited skill folder,
+  `surface:`; otherwise it lives in `_bmad/custom/**`. *(The lock's `computedHash` names an edited skill folder,
   STEWRD-CAP-191.)*
 - **History is glossed, not rewritten.** Decks, `docs/specs/`, `pixi.toml` comments keep old names
   with a gloss; live docs and code lead with live names.
-- **Ledgers and paths.** Physical-path writes with `BMAD_ACTIVE_PROJECT`; ledgers change only via
-  `sprint_plan.py generate` + a scoped `sprint-ledger-sync`.
+- **Statuses and paths.** Physical-path writes with `BMAD_ACTIVE_PROJECT`; a Story's status is the `status` of
+  its plan (of its result file where it has no plan): a build moves it as far as `built`, marshal's landing marks it
+  `done`, and a ticket's mark goes through `_bmad/method/scripts/tickets.py`.
 - **Outward acts need a go.** Upstream PRs, new repos, budget-spending trials.
 
 ### 5. Non-Goals (Explicit)
@@ -1989,7 +1955,6 @@ suite:FR-9 readiness stories.
 - One station `.mp4` rendered from Herald's studio; this repo's `_bmad/` unchanged.
 - The next bmad-method release processed against the runbook with zero improvised steps.
 - `cutover-readiness.md` green on every P line; Story 44.3 unblocked on the BMAD side.
-- `_bmad/_config/manifest.yaml` reads `installShims: false`; `bmad-loop validate` 8/8.
 - Counter-metric: Warden's PR verdict distribution unchanged by the new advisory lenses.
 
 ### 8. Open Questions
@@ -2013,11 +1978,7 @@ suite:FR-9 readiness stories.
 
 ## Currency reconciliation — 2026-08-26
 
-Fired by the `spec→prd` staleness edge: the story-spec estate under
-`planning-artifacts/specs/` last moved 2026-08-22 (the fleet-wide spec-folder pass making
-every spec folder accept a 6.11 `bmad-spec` update, plus the Epic 12/15 extension specs of
-the same day), while this PRD's stamp sat at 2026-08-01. Reconciled against the refreshed
-brief (same date), the spec estate, and as-built code. Concrete deltas:
+Reconciled against the refreshed brief (same date), the spec estate, and as-built code. Concrete deltas:
 
 **Every FR this PRD carries is shipped.** FR-1..18 as Epics 1–4 (18/18 stories, PRs #157,
 #291, #297, #302, #305; whole-build retro `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/retros/retro-steward-2026-08-08.md`). The
@@ -2027,16 +1988,12 @@ extended to 8.1–8.7). `initiative-pyforge-steward.md` was stamped `status: shi
 2026-08-15 fleet-wide decomposition audit; nothing in the 08-22 spec-folder motion
 contradicts an FR here.
 
-**§9's three open questions are closed** — resolved at the architecture step exactly as
-this PRD asked: the credential inventory carries a `provenance: issued|observed` field
-(OQ1), the host allowlist reads `_http.py`'s existing `resolve_*_urls`/`*_BASE_URL` table
-directly (OQ2), and Steward config lives in the repo-root tracked `.steward/` dotdir,
-surviving `bmad-switch` (OQ3). See the architecture spine's Consistency Conventions table.
+See the architecture spine's Consistency Conventions table.
 
-**D6's deploy target was later retired on purpose.** The manual `dashboard-gen` + push
-loop this PRD formalized (FR-8..11) was replaced end-to-end and then the generator itself
-was deleted: CAP-2 of `spec-pyforge-unifying-strategy` superseded the static Guildhall
-console with the CMS-managed Lane 1 front door, and Story 30.2 (2026-08-25) removed
+**D6's deploy target is gone, on purpose.** Nothing runs the manual `dashboard-gen` + push
+loop this PRD formalized (FR-8..11), and the generator itself
+is deleted: CAP-2 of `spec-pyforge-unifying-strategy` put the CMS-managed Lane 1 front door in place of the static Guildhall
+console, and Story 30.2 (2026-08-25) removed
 `dashboard-gen` and its inbound references after the console-parity inventory proved
 coverage. `steward deploy dashboard` (removed later by Story 102.3, 2026-10-15) remains as a reconciled diff+commit over
 `docs/dashboard/` (Kedro-Viz staging + stub; the build step is a no-op) — FR-9/FR-10/FR-11
@@ -2106,12 +2063,8 @@ verification, MCP transport auth, rate limits / run bounds, station API contract
 deferred-work / spec-surface reconcile commit. Code-level hardening of already-decomposed,
 already-`done` stories — zero new capability against FR-1..31.
 
-**bmad-suite 2026.9.5 refresh (Story 45.1).** `suite.py`'s roster swapped
-`bmad-method-wds-expansion` (upstream `deprecated: true`, folded into BMM as `bmad-ux`) for
-`bmad-eval-quality`, seated under a new install class `cli` (a bare CLI with nothing to wire
-into `_bmad`; PATH-presence predicate). The install-class taxonomy is
-`spec-bmad-suite-install-class-wiring`'s contract and the metapackage roster is
-`spec-bmad-suite-metapackage`'s; this PRD's FR list is untouched.
+The install-class taxonomy is `spec-bmad-suite-install-class-wiring`'s contract and the
+metapackage roster is `spec-bmad-suite-metapackage`'s; this PRD's FR list is untouched.
 
 **Epic 45 — a new Spec decomposed the day it was written.** `spec-bmad-eval-quality`
 (Dream `docs/dreams/bmad-eval-quality.md`, `owner: steward`; CAP-1 suite membership, CAP-2
@@ -2131,14 +2084,12 @@ epics edit that landed with it, checked against FR-1..31 — neither adds nor ch
 **`_persona_mentions` precision + scan breadth (`tests/meta/test_adoption_register.py`).** One
 shared test helper was indicted independently by two projects' deferred-work ledgers that never
 referenced each other — `steward/DW-FU-46-1-2` (scans only `SKILL.md` and `customize.toml`) and
-`atlas/DW-FU-24-1` (bare substring match, never the routing line's constraint text). The helper
-now anchors both ends of the match on a non-word boundary, so `bmad-spec` no longer matches
-inside `bmad-spec-foo`, and reads `README.md` plus every `reference/*.md` the persona skill
-carries. This tightens how an existing, already-decomposed obligation is *verified*; it states no
-new obligation. `atlas/DW-FU-24-1` deliberately stays open, since its own claim — that the check
+`atlas/DW-FU-24-1` (bare substring match, never the routing line's constraint text). This
+tightens how an existing, already-decomposed obligation is *verified*; it states no new
+obligation. `atlas/DW-FU-24-1` deliberately stays open, since its own claim — that the check
 never asserts the routing line's stated grammar-constraint text — remains true.
 
-**Story 43.7 (`epics.md`).** `mason/DW-13-2-2` deferred the dbgpt-sidecar Celery REST round-trip
+**Story 43.7 (`tickets.toml`).** `mason/DW-13-2-2` deferred the dbgpt-sidecar Celery REST round-trip
 and SQLite metadata-store validation on Python 3.14 to Story 43.6, which then closed `done`
 without doing it — 43.6's acceptance criteria are the pin flip, the re-lock, the regenerated
 `environment.yaml` and an import smoke, none of which exercise Celery or the metadata store. The
@@ -2164,7 +2115,7 @@ stories) decompose the Residual and the new Constraints; § 14 carries the dated
 ## Currency reconciliation — 2026-09-14
 
 `spec→prd` edge, this time for **this station's own kernel Spec** rather than the Unifying
-Strategy: `spec-pyforge-steward`'s SPEC.md moved to 2026-09-12 and its memlog to
+Strategy: `spec-pyforge-steward`'s the initiative ticket moved to 2026-09-12 and its memlog to
 2026-09-13T23:59 while this PRD sat at 2026-09-08.
 
 **What moved, and why the FR delta is none.**
@@ -2216,7 +2167,7 @@ regex): **244 story keys — 231 `done`, 10 `blocked`, 3 `backlog` — across 58
 `currency_review:` value was **invalid YAML at HEAD** — an unquoted scalar containing
 `: ` sequences, so `yaml.safe_load` failed on the whole block. It parsed only because
 `fleet_scan._frontmatter_scalars` is a deliberately naive line reader. The value is now a
-properly quoted scalar with its inner quotes escaped. No text was removed. Recorded because
+properly quoted scalar with its inner quotes escaped, and no text left it. Recorded because
 the failure mode is silent in exactly the tooling that reads it most.
 
 **No FR text altered.**
@@ -2265,12 +2216,12 @@ to record that the check ran.
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
+*Operator ruling 2026-09-20: every station's PRD, spine and epics are stamped in the same pass,
 grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 
@@ -2296,7 +2247,7 @@ requirement. `updated:` bumped to record that the check ran.
 
 ## Currency reconciliation — 2026-09-25
 
-`brief→prd` edge (brief re-stamped 2026-09-25 for the whitepaper research) and `spec→prd` edge
+`brief→prd` edge (brief stamped 2026-09-25 for the whitepaper research) and `spec→prd` edge
 (`spec-python-foundry-cutover` re-derived 2026-09-25) — both from the 2026-09-25 consolidation (PRs #1563 / #1564 / #1576 + the BMAD-method whitepaper folded into docs/dreams/pyforge-unifying-strategy.md).
 
 **What moved, and why the FR delta is none.** The cutover Spec gained `fnd:CUTOVR-CAP-12..15` (laptop
@@ -2335,11 +2286,11 @@ journaled. **Consequences:** on a single-station branch the verdict arrives in u
 clock on the 16-core reference laptop, and a budget check reading the journal reds a run that does
 not; a shared-surface branch still runs every lane, bounded by its slowest; verdicts stay each
 lane's exit code; `PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out; the not-covered list
-does not grow. Stories 71.1–71.7. (Amended 2026-11-29 from STEWRD-CAP-159, Stories 155.2 and 156.2: the scratch lands on
+does not grow. Stories 71.1–71.7. (From STEWRD-CAP-159, Stories 155.2 and 156.2: the scratch lands on
 disk, `~/.cache/pyforge-preflight-tmp` when `TMPDIR` is unset or on tmpfs; a full run that exits 0 on a clean tree
 posts the commit status `pyforge/preflight-full` on the `HEAD` it ran, and a touched run, a red run, a dirty tree or a
 skip posts none; a blocking CI step reds a pull request that changes a path outside `recipes/` when its head carries
-no such status.) (Amended 2026-11-30 from STEWRD-CAP-159, Stories 157.2 and 157.3: a full run carries the lane
+no such status.) (From STEWRD-CAP-159, Stories 157.2 and 157.3: a full run carries the lane
 `preflight-prove-rows`, and a green run whose journal does not show that lane green posts no receipt; the lane blocks,
 so a fixed row whose fix has a hunk no test pins reds the full preflight and so the receipt (ruling D35); the receipt's
 description names the journal run that earned it, the head SHA, the lane count, the proved-row count and the count of
@@ -2380,14 +2331,14 @@ consequences, changes). Story 72.2, minted `blocked` behind mason Story 19.1.
 `pyforge-guild`, the session default (CAP-5), installs `pyforge-mason`, so `pyforge mason …` resolves and `mason` is on
 `PATH` there. **Consequences:** `pixi run -e pyforge-guild pyforge mason --help` and `… pyforge mason doctor --format json`
 exit 0; a meta-test reds the feature without `pyforge-mason`; the Guild still installs under CAP-5's bound from cold
-*(amended in place 2026-09-28, operator ruling: the bound is restated at 2 GB, was 1 GB; see § Currency reconciliation —
-2026-09-28 (operator rulings))*; the Guild's resolved pixi does not move when Mason joins *(amended 2026-09-28;
+*(operator ruling 2026-09-28: the bound is 2 GB; see § Currency reconciliation —
+2026-09-28 (operator rulings))*; the Guild's resolved pixi does not move when Mason joins *(operator ruling 2026-09-28;
 `spec-pyforge-mason:MASON-CAP-30`)*; the front door (`pyforge-core`) is unchanged; warden stays out of the Guild. Story 72.1.
 
 **ONE kernel FR space now FR-1..FR-34** (FR-35 = next free id; the `canopy:`, `suite:` and other prefixed satellite FR
 spaces are unchanged).
 
-**Content changed:** this section added (FR-33, FR-34 registered); § 4.13 gains a dated superseded note. No FR renumbered
+**Content changed:** this section added (FR-33, FR-34 registered); § 4.13 gains a dated note that names FR-33. No FR renumbered
 or removed. `updated:` bumped.
 
 ## Currency reconciliation — 2026-09-28 (later)
@@ -2410,7 +2361,7 @@ ok whether the seed check exited 0 or 1; an `ok: false` envelope names the seed 
 "unparseable output"; a JSON document with no `result.kit` reads "no kit report". Steward shells marshal's CLI and never
 imports it. Story 73.1.
 
-**Amended 2026-10-01 (Story 81.1, STEWRD-CAP-162):** a kit item at `layer-off` is silent, as marshal's kit contract makes it:
+**Story 81.1 (STEWRD-CAP-162):** a kit item at `layer-off` is silent, as marshal's kit contract makes it:
 it is named in the `token-kit` detail and fails neither finding. Every other non-`ok` status, including an unknown one,
 still fails both.
 
@@ -2570,7 +2521,7 @@ the server rulesets — enforces that one list, while a reachability guard cover
   which shows only the first ref, it needs the pushing tool's proof (STEWRD-CAP-156 as amended).
 - `workspace clean` parks an unlanded worktree's commits as a `preserve/` tag before removing it; a local tag is enough,
   and an undelivered push is reported as debt; behind `pyforge.steward.workspace_preserve_tag` (STEWRD-CAP-157 as amended).
-- (Amended 2026-11-29 from STEWRD-CAP-165, Stories 155.2, 155.5, 156.5 and 156.6.) A second ruleset document,
+- (From STEWRD-CAP-165, Stories 155.2, 155.5, 156.5 and 156.6.) A second ruleset document,
   `docs/governance/rulesets/required-checks.json`, requires the Detectors and lint-types checks on `refs/heads/main` with
   a bypass for the operator role, so the blocking CI steps bind; the operator applies it; the rulesets check validates
   its shape and that each required check names a job of a tracked workflow. The session hook fails closed: an
@@ -2578,7 +2529,7 @@ the server rulesets — enforces that one list, while a reachability guard cover
   naming the hook; `gh pr merge --admin` is a denial; Cursor's `preToolUse` events carry the hook before an edit or an
   MCP call lands; a harness's denials count as live-verified only from a live denial, recorded in marshal's dispatch
   profile for it; a tracked MCP config omits the submission tools until that harness's MCP denial is verified.
-- (Amended 2026-11-30 from STEWRD-CAP-165, Stories 157.3 and 157.4.) The session hook also denies a hand-posted commit status on
+- (From STEWRD-CAP-165, Stories 157.3 and 157.4.) The session hook also denies a hand-posted commit status on
   this repository, a push that skips the pre-push hook (`PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out; a
   `core.hooksPath` set on git's command line, its key in any case, or in its environment is a skip, and so is a push
   with `GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set), a REST merge of a pull request, and a push or API write that
@@ -2588,7 +2539,7 @@ the server rulesets — enforces that one list, while a reachability guard cover
   and the ruleset's admin bypass still lands it. The routes no command matcher sees (a persisted `core.hooksPath`,
   `pre-commit uninstall`, a `remote.<name>.push` config, GraphQL writes, a `curl` or script, a journal line and receipt
   record written by hand) are named instruction-only.
-- (Amended 2026-11-30 from STEWRD-CAP-165, Stories 158.1 to 158.6.) The hook's MCP rule denies a `conda_forge_server`
+- (From STEWRD-CAP-165, Stories 158.1 to 158.6.) The hook's MCP rule denies a `conda_forge_server`
   submission in every harness's spelling, in every harness's envelope, and under any server-name prefix ending in
   `conda_forge_server`, whatever its case; Claude's settings matcher sends every server's tool of the three names to the
   hook, which decides. A live denial counts only from a session run as marshal's profile launches it, so only the hook
@@ -2606,7 +2557,7 @@ the server rulesets — enforces that one list, while a reachability guard cover
   also names Antigravity's model-facing `sed_file`, `notebook_edit`, `send_command_input` and `notebook_execution`:
   a call that reaches the hook under one of those names is read by the path or command line it carries, or denied
   as not yet verified; their hook-facing names are unverified, since `agy` renames tools before the hook sees them,
-  so a call under another name passes unexamined until a capture shows it; amended 2026-12-02 from STEWRD-CAP-165, the
+  so a call under another name passes unexamined until a capture shows it; from STEWRD-CAP-165, the
   review of Story 158.2 and the Phase 3b final review);
   each counts as live-verified only from a live denial recorded in marshal's dispatch profile for it, and Copilot's
   record needs a denial in both the cloud agent and the Copilot CLI its profile launches (Codex, Copilot and Devin are
@@ -2618,7 +2569,7 @@ the server rulesets — enforces that one list, while a reachability guard cover
   never `marshal`. The hook's loop-home deletion guard covers both
   roots `pyforge-core`'s resolver names, `BMAD_LOOP_HOME_ROOT` and the default `~/.bmad-loops`, and reads a
   target as the session's shell reads it, against the payload's `cwd`, an operand it cannot expand counting as a
-  loop home when it names a root's directory (amended 2026-12-02 from STEWRD-CAP-165, the review of Stories 158.2 and
+  loop home when it names a root's directory (from STEWRD-CAP-165, the review of Stories 158.2 and
   158.6 and the Phase 3b final review).
 
 Decomposes into **Epic 85** (Stories 85.2–85.5, beside the already-chained fix Story 85.1, amended to the roster key's
@@ -2634,7 +2585,7 @@ new shape). Story 85.5 is minted `blocked` on marshal's Story 87.3, which ships 
 recording the independent review of the free-threading readiness Dream entry (2026-10-06; review at
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/free-threading-readiness-dream-review-2026-10-07.md`). No CAP was minted and no capability was amended:
 the four operator rulings (an on-demand decision read; Level 1 computed, never tracked; Level 2 operator-run and
-PR-landed; `python-gil` pinned estate-wide as a fix story) shape the CAPs `bmad-spec` will mint when the operator
+PR-landed; `python-gil` pinned estate-wide as a fix story) shape the CAPs `bmad-agent-po` will mint when the operator
 says so. Same-day reconcile.*
 
 **Content changed:** this section only. `updated:` bumped. No FR registered, added or amended; the FR space is
@@ -2643,7 +2594,7 @@ unchanged until the readiness read's CAP exists and derives its FR.
 ## Currency reconciliation — 2026-10-07 (later: Stories 85.1–85.4 and 74.2)
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward`'s memlog gained thirteen entries after this PRD's
-2026-10-04 re-stamp; the last two are dated 2026-10-07 (Story 74.2). `SPEC.md` gained only two surface paths, Story
+2026-10-04 re-stamp; the last two are dated 2026-10-07 (Story 74.2). the initiative ticket gained only two surface paths, Story
 85.2's ruleset scripts. No CAP is added or amended.*
 
 ### What the Spec's memlog carries
@@ -2699,7 +2650,7 @@ naming `OBJECT_STORAGE_BUCKET`, the named failure FR-36 asks for. No code calls 
 ## Currency reconciliation — 2026-10-10
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward`'s memlog gained seven entries on 2026-10-10, three
-days after this PRD's 2026-10-07 re-stamp. `SPEC.md` is unchanged. No CAP is added or amended, and no FR moves.*
+days after this PRD's 2026-10-07 re-stamp. the initiative ticket is unchanged. No CAP is added or amended, and no FR moves.*
 
 ### What the Spec's memlog carries
 
@@ -2759,7 +2710,7 @@ the state, and one detector keeps the workflows honest to the registry.
 
 Flag classes: the detector and the gate sweep are `detector-or-gate` exempt, the how-to `docs-only`; the duties, the
 snapshot and the preflight parity sit behind one proposed flag, `pyforge.steward.ci_pause_control`. A required-checks
-ruleset stays a separate decision (Q6). Decomposes into **Epic 99**, minted next by `bmad-create-epics-and-stories`;
+ruleset stays a separate decision (Q6). Decomposes into **Epic 99**, minted next by `bmad-agent-po`;
 the Doctor, Herald and Marshal consumers decompose on their own station chains.
 
 **ONE kernel FR space now FR-1..FR-39** (FR-40 = next free id).
@@ -2826,7 +2777,7 @@ environment and lane, hands a moved BMAD floor to the existing core apply and su
 Flag classes: the policy registry, its schema and the check are `detector-or-gate` exempt; the how-to `docs-only`;
 the first refresh and the docs retirement are chores; the duty, the restore wiring, the reconcile, the verify and
 the BMAD hand-off sit behind one proposed flag, `pyforge.steward.estate_refresh`. Doctor keeps its currency ledgers
-and drift warnings on its own chain. Decomposes into **Epic 100**, minted next by `bmad-create-epics-and-stories`.
+and drift warnings on its own chain. Decomposes into **Epic 100**, minted next by `bmad-agent-po`.
 
 **ONE kernel FR space now FR-1..FR-40** (FR-41 = next free id).
 
@@ -2888,15 +2839,15 @@ build, mounts nothing and uploads no asset, and the duty refuses naming the flag
 (`docsite/**`, `docs-site/**`, `pages-build`, `pages-check`), atlas the export (Story 30.1), doctor `map.yaml`.
 Decomposes into **Epic 102** (Stories 102.1–102.5), minted in the same chain commit.
 
-### FR-8..FR-11 superseded in part, D6 retired (2026-10-14)
+### FR-8..FR-11 and D6 under `steward pages` (2026-10-14)
 
 FR-8 (dashboard build) and FR-11 (deploy status) move onto `steward pages build` and `steward pages status`; FR-9
 (reconciled push) and FR-10 (its dry run) retire with `deploy dashboard` under Story 102.3. The reconciliation they
 described — diff before mutate, zero commits on no diff — survives as the deploy job's hash compare (AD-4 as amended
 2026-10-14), with the mutation now one `deploy-pages` run instead of a git push. D6's "zero new GitHub Actions
-workflow in v1" is retired by the 2026-10-13 ruling: the workflow already existed and moves onto this station's
+workflow in v1" does not hold after the 2026-10-13 ruling: the workflow already existed and moves onto this station's
 surface. SM-2 (`steward deploy dashboard` replaces 100% of manual `dashboard-gen` + push) is history: the generator
-retired on 2026-08-25 (AD-4's 2026-08-26 amendment) and the verb retires with Story 102.3; the measure that replaces
+left on 2026-08-25 (AD-4's 2026-08-26 amendment) and the verb leaves with Story 102.3; the measure that replaces
 it is STEWRD-CAP-168's success (deploys per 30 days under 150; zero `github-actions[bot]` commits on `main` for Pages). The
 FR text above is left as written; this section is the record.
 
@@ -2928,7 +2879,7 @@ here; none mints a CAP or registers an FR.*
   master, by reading retirement from the registry's `state`. No FR text names that rule.
 - **Recorded, not re-derived:** Story 103.6's touched scope runs fewer lanes than FR-32's first sentence names and
   leaves the rest to CI. FR-32 was not amended at 103.6's mint, which fell inside the grace window. An FR amendment is
-  a `bmad-prd` update, outside a fix story's chain, so this section only records the gap.
+  a `bmad-agent-pm` update, outside a fix story's chain, so this section only records the gap.
 
 No FR is added, amended, renumbered or removed. **ONE kernel FR space stays FR-1..FR-41** (FR-42 = next free id).
 
@@ -3320,8 +3271,8 @@ entries); the three cutover Specs this project hosts were re-derived the same da
 
 **What moved in the Spec, read against this PRD:** CAP-2 now reads `(retired 2026-10-15; superseded by STEWRD-CAP-168)`; the
 lines here that name the two removed `steward deploy` verbs (UJ-2, FR-8..FR-11, the In Scope list, SM-2, D6 and the
-2026-08-26 section) each carry a pointer to § Currency reconciliation — 2026-10-14, whose record stands: FR-8..FR-11
-superseded in part and D6's workflow clause retired, their text left as written. FR-49's driver line names
+2026-08-26 section) each carry a pointer to § Currency reconciliation — 2026-10-14, whose record stands: `steward pages` carries FR-8..FR-11
+in part and D6's workflow clause does not hold, their text left as written. FR-49's driver line names
 `scripts/coverage_gates_ci.py` (with `scripts/run_station_coverage_gate.py` for the full-package named-module gate):
 the script it named at 2026-10-27 was never written. The Spec's markers now date every met capability: STEWRD-CAP-150,
 STEWRD-CAP-152, STEWRD-CAP-154..STEWRD-CAP-164, STEWRD-CAP-167, STEWRD-CAP-168, STEWRD-CAP-174 and STEWRD-CAP-169..STEWRD-CAP-171 read `shipped`, STEWRD-CAP-153 and STEWRD-CAP-166 stay
@@ -3343,7 +3294,7 @@ deferred row DW-steward-123-2-2, not a requirement.
 
 ## Currency reconciliation — 2026-11-22 (the changes input and the marketplace's theme)
 
-*AMENDED: chain-currency cascade (spec → PRD) for STEWRD-CAP-168 and STEWRD-CAP-171 (amended 2026-11-22), Epic 130.* The operator ruled
+*AMENDED: chain-currency cascade (spec → PRD) for STEWRD-CAP-168 and STEWRD-CAP-171, Epic 130.* The operator ruled
 on 2026-11-22, on the UX review of the live Pages site (the station Dream's Realization log entry of that date): wire the
 changes input, dark by default, one PR. **FR-8 ← STEWRD-CAP-2, STEWRD-CAP-168 is amended in place** by this section: before the build,
 `pages.yml` writes herald's `changes.json` input from the first-parent merges to `main` in the 30 days before the built
@@ -3361,7 +3312,7 @@ and `updated:`.
 
 #### FR-57: One read-only verb says whether this machine can do desktop, container or pod work, from a tracked list of checks ← STEWRD-CAP-183
 
-A developer or an agent on a machine that has never built this repository can run `steward init [--profile NAME ...]` and read, for the desktop, container, pod, ocp and nkp profiles, whether the machine is ready for that kind of work, from the rows of `docs/governance/machine-readiness.yaml` (required software, required configuration, environments, usable); each row that is not ok names its remedy as an exact command and says whether an agent may run it or it is the operator's, and the verb installs nothing and writes nothing. Consequence: `test_machine.py` and `test_machine_readiness_data.py` exit 0 and fail when a row names an environment, register package or session finding that does not exist, a remedy without `who`, or a floor that differs from its declared file; `steward init --profile container` exits 1 with an operator remedy when no container engine is on PATH while `steward init` and `steward validate-fast` exit 0 on that machine; `--profile nkp` reports `unsupported` off linux-64; a missing or schema-invalid data file exits 3 and an unknown profile 2. (Amended 2026-11-29 from STEWRD-CAP-183, Stories 155.2 and 156.2: the desktop rows also report `tmpdir-on-disk`, `hook-python` and `gh-status-write`, so a temp dir on tmpfs, a host Python the session hook cannot run on, and an account that cannot post the preflight receipt are each a named row with its remedy.) (Amended 2026-11-30 from STEWRD-CAP-183, Story 158.6: six advisory desktop rows also report `claude-instruction-mode`, `mcp-conda-forge-server`, `cfe-data`, `gh-token`, `loop-homes` and `tmux`, so Claude's instruction-file mode, the MCP server's environment, the CFE data set, a GitHub token, the loop-home root and the multiplexer are each a named row with its remedy, and none moves a verdict; a command probe
+A developer or an agent on a machine that has never built this repository can run `steward init [--profile NAME ...]` and read, for the desktop, container, pod, ocp and nkp profiles, whether the machine is ready for that kind of work, from the rows of `docs/governance/machine-readiness.yaml` (required software, required configuration, environments, usable); each row that is not ok names its remedy as an exact command and says whether an agent may run it or it is the operator's, and the verb installs nothing and writes nothing. Consequence: `test_machine.py` and `test_machine_readiness_data.py` exit 0 and fail when a row names an environment, register package or session finding that does not exist, a remedy without `who`, or a floor that differs from its declared file; `steward init --profile container` exits 1 with an operator remedy when no container engine is on PATH while `steward init` and `steward validate-fast` exit 0 on that machine; `--profile nkp` reports `unsupported` off linux-64; a missing or schema-invalid data file exits 3 and an unknown profile 2. (From STEWRD-CAP-183, Stories 155.2 and 156.2: the desktop rows also report `tmpdir-on-disk`, `hook-python` and `gh-status-write`, so a temp dir on tmpfs, a host Python the session hook cannot run on, and an account that cannot post the preflight receipt are each a named row with its remedy.) (From STEWRD-CAP-183, Story 158.6: six advisory desktop rows also report `claude-instruction-mode`, `mcp-conda-forge-server`, `cfe-data`, `gh-token`, `loop-homes` and `tmux`, so Claude's instruction-file mode, the MCP server's environment, the CFE data set, a GitHub token, the loop-home root and the multiplexer are each a named row with its remedy, and none moves a verdict; a command probe
 killed by a signal names the signal, never its output. Story 158.6 built it in the Phase 3b PR, and STEWRD-CAP-183's tag dropped (rulings D46 and D83).)
 
 **Content changed:** this section added; FR-57 registered, derived from its CAP; no FR renumbered or removed. `updated:` bumped.
@@ -3390,7 +3341,7 @@ from that capability's intent and success. No other FR moves. It states as a cap
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` amended STEWRD-CAP-184 on 2026-11-26 from the station Dream's entry of that date (the declaration names five more exit-code domains) and the operator's ruling of the same day. Same-day reconcile; the requirement is traced from the capability's intent and success as amended.*
 
-#### FR-58 amended ← STEWRD-CAP-184 *(amended 2026-11-26: Story 142.1)*
+#### FR-58 amended ← STEWRD-CAP-184 *(Story 142.1)*
 
 The declaration also names the exit codes of the mason, herald, steward, scribe and atlas command lines, by member name and number, so a reader can look up what `3` or `70` means on any of the ten surfaces in one place. Those five have no verdict module and spell their own numbers; a meta-test in each station's own suite fails when that station's exit constants, error map or `typer.Exit` codes differ from its declared domain. The glossary page shows a row for each of the ten, and no exit number changes on any surface.
 
@@ -3414,7 +3365,7 @@ worktree, runs the node in the row's station environment, restores them and runs
 `origin/main`. **Consequences (testable):** exit 0 only when the node fails with the fix reverted, passes with it
 restored and does not pass on `origin/main`; exit 1 naming the row and the half that failed; exit 2 for a row it cannot
 judge; no run leaves a worktree, a branch or a changed file behind, and the verb writes no row; it is a verb of the
-existing `preflight` duty, so the duty count does not move. (Amended 2026-11-30 from STEWRD-CAP-186, Stories 157.1 and 157.2:
+existing `preflight` duty, so the duty count does not move. (From STEWRD-CAP-186, Stories 157.1 and 157.2:
 a node its `origin/main` file does not define is `absent` and counts as not passing; a node under the repository's
 `tests/` runs from the worktree root in `pyforge-guild`; `--per-hunk` shows each judged hunk of the fix pinned by a
 named test node, exit 1 naming one that is not; `steward preflight prove-rows` judges every fixed row a branch
@@ -3475,10 +3426,7 @@ renumbered or removed.
 
 ## Currency reconciliation — 2026-11-28 (STEWRD-CAP-135 amended)
 
-*`spec→prd` edge: STEWRD-CAP-135 was amended on 2026-11-28 (Epic 152, Story 152.1) when the Design tier left the estate
-(standalone Claude Design closes on 2026-12-14): it keeps its vocabulary clauses, loses the Design-tier drift clause and
-the `deck-drift` duty that clause shipped, and is retitled "practice vocabulary is teaching-only". The cutover Spec's
-`deck-carriage` answer was amended the same day.*
+The cutover Spec's `deck-carriage` answer was amended the same day.*
 
 **FR delta.** None. No FR arrow names STEWRD-CAP-135, and no FR names the `deck-drift` duty, `deck_integrity`,
 `.herald/bridge-state.json` or the Design tier (checked by grep of this file on 2026-11-28), so no requirement cites the
@@ -3695,10 +3643,10 @@ bound; 240 MiB of that is litellm, which headroom-ai pulls in from 0.40.0 on. CA
 text does not move; its 2026-09-28 note keeps the 2 GB it recorded then. `cfe`'s 2.5 GiB bound (STEWRD-CAP-188) does not
 move. No requirement is added, renumbered or removed. **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-06 (the move to BMAD v7)
+## Currency reconciliation — 2026-12-06 (BMAD v7)
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` gained nine capabilities on 2026-12-06 from the
-station Dream's entry of that date ("Steward's part of the move to BMAD v7 is decomposed"), which decomposes
+station Dream's entry of that date on steward's part of BMAD v7, which decomposes
 steward's share of the operator's rulings (a) to (k) of the same day. Same-day reconcile; each FR is traced from its
 capability's intent and success. No AD moves: the installs, setup, the fold and the status reads are upstream's
 tools, called and never reimplemented, and the checks the capabilities add are tests and detectors, not duties.
@@ -3734,16 +3682,16 @@ A maintainer can run v7 setup again at any time and get the same `_bmad/`: its f
 from one tracked file (the design system at `presentations/_design-systems/modernist`, the creative record folder
 `docs/foundry/creative/`, the founder record folder `docs/foundry/founder/` (operator ruling 2026-12-07 (ad): 'Confirm
 both names (Recommended)'), an empty voice guide, `monorepo`). The Story's own agent runs setup and the cleanup in its
-worktree (operator ruling 2026-12-07 (w): 'Story's agent, in its worktree (Recommended)'). The v6 leftovers are gone.
-Every override under `_bmad/custom/` renders under v7's renderer, which halts on an undeclared key, or is removed with
-each of its rules given a named home. Each of the ten edited installer-owned skill files is re-expressed as an
-override or dropped by name in one tracked table, and the three local scripts setup deletes or overwrites live where
-setup does not reach; the memlog script among them is kept only while a Spec memlog exists, and is retired with its
-callers named once the four governance Specs are folded. **Consequences (testable):** setup with the tracked answers
-exits 0 and a second run leaves `git status --porcelain` empty; the status report names no question without an answer,
-no unused override and no retired skill; the cleanup's list-only run reports nothing; a render check exits 0 for every
-skill with an override and exits 1, naming file and key, on a planted undeclared key; a test fails on a disposition
-row with neither an override path nor a reason.
+worktree (operator ruling 2026-12-07 (w): 'Story's agent, in its worktree (Recommended)'). Every override under
+`_bmad/custom/` renders under v7's renderer, which halts on an undeclared key, or is removed with each of its rules
+given a named home. Each of the ten edited installer-owned skill files is re-expressed as an override or dropped by
+name in one tracked table, and the three local scripts setup deletes or overwrites live where setup does not reach;
+the memlog script among them is kept only while a Spec memlog exists, and is removed with its callers named once the
+four governance Specs are folded. **Consequences (testable):** setup with the tracked answers exits 0 and a second run
+leaves `git status --porcelain` empty; the status report names no question without an answer, no unused override and
+no retired skill; the cleanup's list-only run reports nothing; a render check exits 0 for every skill with an override
+and exits 1, naming file and key, on a planted undeclared key; a test fails on a disposition row with neither an
+override path nor a reason.
 
 #### FR-67: Skill Forge runs beside v7, and a station skill still validates ← STEWRD-CAP-193
 
@@ -3763,8 +3711,8 @@ initiatives: one for each station, and `initiative-pyforge-guild` for the four g
 2026-12-07 (ah): 'Move into the store now' and (ai): 'A ninth initiative (Recommended)'). The operator can run the
 conversion that made it again and get the same bytes. The script applies upstream's guide and its judgments are listed
 once in a companion. Everything is converted, and each story keeps its own status. A verifier judges each station
-against its archived `epics.md` and ledger. A story's status is its plan's frontmatter, so no gitignored status feed
-and no generated twin remains. Two of the listed judgments are ruled: a Story whose only story spec reads `superseded`
+against its `tickets.toml` and ledger. A story's status is its plan's frontmatter, so no gitignored status feed and no
+generated twin remains. Two of the listed judgments are ruled: a Story whose only story spec reads `superseded`
 becomes `dropped` ((af): 'To `dropped` (Recommended)'), while a key whose superseded story spec names a successor is
 one ticket that takes the successor's status and the successor's plan (operator ruling 2026-12-10 (bm): 'Successor's
 status (Recommended)', which narrows (af) to a superseded story spec with no successor; that it is one ticket with the
@@ -3776,15 +3724,7 @@ another station's story is kept as one `needs:` note on its entry, and a story t
 as it was. The four governance Specs are folded into the guild initiative one at a time, nothing the fold drops is
 lost, and their folders leave `docs/governance/`. Tier 3 stays each station's untracked `implementation-artifacts/`
 folder ((ae): 'Stays, add fresh-machine Story (Recommended)'), and a fresh clone with an empty Tier 3 passes the gates
-and can dispatch, land and mark a ticket (the text (bf) confirmed). **Consequences (testable):** `tickets.py status`
-on the program exits 0 and reports no problem, with nine initiatives; the verifier exits 0 for a station whose epic
-and story counts are equal, whose every ledger key appears once as a `v6_key`, whose every state equals its ledger
-status under the guide's map and whose every v6 file has a home, and exits 1, naming station and key, on a planted
-missing entry, duplicate key and changed status; two runs differ in no byte; the verifier fails above the path length
-the companion states, and on a planted story file or plan that has lost its `surface`; the guild initiative's ticket
-holds one requirement line for each of the 30 capabilities the four Specs held, and no folder `docs/governance/spec-*`
-remains; in a disposable clone with no Tier-3 folder the gates report no finding that names a missing Tier-3 path, and
-a fixture ticket is dispatched, landed and marked `done` there.
+and can dispatch, land and mark a ticket (the text (bf) confirmed).
 
 #### FR-69: Every capability keeps an id that resolves, through the fold ← STEWRD-CAP-195
 
@@ -3807,7 +3747,7 @@ standard library and PyYAML read, so a script in the `site` environment can reso
 capability of another initiative, the repair writes the one form `tickets.py trace` takes without a finding: the
 Epic's own file restates the capability under its foreign prefixed id, its entries cover that line, and neither of its
 two cover places lists it (these are this plan's choices of 2026-12-10). Outside the store every live citation takes
-its prefixed id by one script and one check, and a dated record stays as written. Each `SPEC.md` is archived before
+its prefixed id by one script and one check, and a dated record stays as written. Each initiative ticket is archived before
 the fold deletes its folder, and the four frontmatter keys the fold drops are kept in the initiative ticket, by Spec.
 What the fold drops from a capability is kept too: its handle and dated marker in the map, and its `verified:` line
 and other sub-entries under its requirement line. **Consequences (testable):** the fold refuses nothing; the map has
@@ -3824,7 +3764,7 @@ share a path, and each sits where its row of the prefix table says (beside the i
 in a folder named for its Spec where several do); the map loads with `yaml.safe_load` in the `site` environment; a
 fixture Epic that realizes another initiative's capability in that form reads clean under `trace`, and the same id
 planted in its `[[epic]]` row is reported dangling; a check exits 1 on a planted rewritten citation of another Spec,
-and another exits 1 on a live file that cites a capability in an earlier form and 0 on the same text in a dated
+and another exits 1 on a live file that cites a capability in a form other than its prefixed id and 0 on the same text in a dated
 record; the eighteen archive copies equal their sources byte for byte; a planted dropped frontmatter key fails, and
 `tickets.py status` still exits 0; every `verified:` line the Specs held stands under its requirement line word for
 word.
@@ -3836,7 +3776,7 @@ judged before and after it lands. The pin, its policy row, the lock, `environmen
 release line. The upgrade duty's pre-flight and apply read a v7 target, and the apply installs, restores from the lock
 or updates by the forms the session hook allows (operator ruling 2026-12-07 (ab): 'Allow both'); its verification gate
 judges a v7 tree and counts a parked loop home as parked (the homes stay parked until bmad-loop releases a ticket mode
-and one Story proves `factory spin` in one home: operator ruling 2026-12-07 (ay): 'Un-park, after a proof
+and one Story proves `factory loop` in one home: operator ruling 2026-12-07 (ay): 'Un-park, after a proof
 (Recommended)', provisional); `steward estate realize` takes its target from the lock and the module set; and module
 provisioning, the suite's pipeline-truth and the session check read the v7 install record. **Consequences
 (testable):** a test fails when the major version of the conda pin and of the module set's BMAD-METHOD ref differ;
@@ -3845,22 +3785,6 @@ provisioning, the suite's pipeline-truth and the session check read the v7 insta
 undeclared override key and question without an answer, and the apply refuses a ref that is a branch name; after an
 update the lock check fails when a lock entry's ref is not the one the module set names; `steward upgrade
 prove-landed` exits 0 on the v7 tree with each loop home parked and non-zero on a planted lock mismatch.
-
-#### FR-71: Nothing tracked names a v6 planning path outside dated records ← STEWRD-CAP-197
-
-A maintainer can trust that no workflow, task, script, config, test, skill or persona file still reads the v6 store,
-or reads, writes, walks or filters on a harness folder as the real skill tree (operator ruling 2026-12-07 (bd): 'One
-real tree for everything'). Code reaches the store through the one resolver and reader in `pyforge-core`; a
-repository-scope guard with a baseline that only shrinks names every remaining reference; steward's own duties read
-the ticket tree, and the ledger query counts `built` apart from done and never as done ((aw): 'Its own count, never
-done (Recommended)'); and steward's Stories re-point the tests, skills and persona files of atlas, mason and warden,
-each change recorded as a `Surface reconcile` line on that station's initiative memlog ((ak): 'Line on the initiative
-memlog (Recommended)'). **Consequences (testable):** the guard exits 1, naming file and line, on a planted literal
-path, f-string, glob, `epics.md` read and `.claude/skills/` path in a filter, a writer or a walk, and exits 0 on the
-same text under `archive/` and in a Dream; a baseline entry that no longer matches fails; the baseline is empty before
-the merge except entries that carry a written reason, each reviewed at Story 165.9; `steward ledger-query` answers
-from the ticket tree with the verifier's counts and counts a `built` ticket apart from done; the atlas, mason and
-warden suites pass, both halves.
 
 #### FR-72: The Frames, the foundry seed and the capability ledger name what the v7 store holds ← STEWRD-CAP-198
 
@@ -3886,20 +3810,16 @@ the copy of each gitignored Tier-3 folder, the checks, the merge and what each w
 next. The way back, a revert of the merge with the Tier-3 copy restored, is run on a scratch branch first. Before the
 merge, one how-to page states how the move's Stories are built, reviewed, released and judged on the branch (operator
 rulings (m) to (p) of 2026-12-06), and a check holds planning frozen on `main`. The freeze notice lands with the
-planning pull request that answers the open items, so that merge starts the freeze (this plan's reading of (t)) and is where the branch
-`bmad-v7-execution-<date it opens>` is cut ((s): 'One PR on main first (Recommended)' and (t): 'Ride the same PR
-(Recommended)'; the name confirmed by (bf): 'Confirm all seven (Recommended)'). Herald's refresh is its own run after
-the merge ((av): 'Own run after the merge (Recommended)'), and the rewrite of converted history follows on `main`
-(FR-74). **Consequences (testable):** a script copies the Tier-3 folders outside the repository and exits 1 on a
-planted difference in count or digest; the trial revert leaves `git diff --stat` against the tag empty, and its record
-names the tag and both commits; a full-scope `pr-preflight` and `detectors-ci` exit 0 on the branch's head before the
-merge; the page's test fails on a page that leaves out one of the four rulings, and the planning-freeze check exits 1
-on a merge of `main` that brings a change under `_bmad-output/projects/*/planning-artifacts/`.
+planning pull request that answers the open items, so that merge starts the freeze (this plan's reading of (t)) and is
+where the branch `bmad-v7-execution-<date it opens>` is cut ((s): 'One PR on main first (Recommended)' and (t): 'Ride
+the same PR (Recommended)'; the name confirmed by (bf): 'Confirm all seven (Recommended)'). Herald's refresh is its
+own run after the merge ((av): 'Own run after the merge (Recommended)'), and the rewrite of converted history follows
+on `main` (FR-74).
 
 **Content changed:** this section added; FR-65 to FR-73 registered, derived from their capabilities; no FR
 renumbered or removed and no arrow moves. `updated:` bumped; FR-74 is the next free id.
 
-## Currency reconciliation — 2026-12-07 (the review of the move to BMAD v7)
+## Currency reconciliation — 2026-12-07 (the review of BMAD v7)
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` took six memlog entries on 2026-12-07 that
 record the operator's rulings (l) to (p) of 2026-12-06 and the review of the planning change: STEWRD-CAP-195 and STEWRD-CAP-199
@@ -3917,8 +3837,8 @@ section added; `updated:` bumped; no FR registered, renumbered or removed; FR-74
 ## Currency reconciliation — 2026-12-07 (the operator's answers (s) to (bf))
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` took nineteen memlog entries on 2026-12-07 that
-record the operator's rulings (s) to (bf) of that day (the station Dream's entries "The operator answers what the plan
-of the move to BMAD v7 left open" and "Steward's part of the operator's answers (s) to (bf) is distilled") and four
+record the operator's rulings (s) to (bf) of that day (the station Dream's two entries of that day on the operator's answers
+and on steward's part of them) and four
 rehearsals on fresh clones: STEWRD-CAP-191 to STEWRD-CAP-199 amended, STEWRD-CAP-195 rewritten for prefixed verbatim ids, and STEWRD-CAP-200
 minted for the rewrite of converted history. No AD moves: the rewrite calls upstream's `spec_lint.py`, `tickets.py`
 and `bmad-agent-po` and reimplements none of them. Epic 166 carries the new capability, minted the same day with every
@@ -3940,11 +3860,7 @@ id, and edits no dated Dream entry and no archive copy. No rewrite Story mints, 
 is too long is rewritten in place under its own id. No rewrite Story writes, changes or infers a plan's
 `baseline_revision`: a plan keeps one only when its record holds a trustworthy one, and the plans that have none are
 listed (v7's migration rule, the plan's reading of (an)). Until an initiative's count is zero the two checks report
-its findings as advisory, counted. **Consequences (testable):** for each of the nine initiatives `spec_lint.py` and
-`tickets.py trace` report zero findings; the ids `trace` declares are the same before and after each rewrite Story,
-and the id map's rows do not move; every rewritten requirement line has a decision line before it in its ticket's
-memlog; no plan's status changes in a rewrite Story; no file under `archive/` or under an initiative's `archive-v6/`
-and no Dream changes in one; no plan's `baseline_revision` differs before and after a rewrite Story.
+its findings as advisory, counted.
 
 FR-65 follows STEWRD-CAP-191 (seven harnesses, one real skill tree under `.agents/skills/`, links in the harness folders);
 FR-66 names the two record folders and who runs setup; FR-67 keeps Skill Forge outside the lock and in the real tree;
@@ -4102,7 +4018,7 @@ The module set's five BMAD-METHOD rows, the lock and the installed skills name v
 
 ## Currency reconciliation — 2026-12-25 (STEWRD-CAP-16 retired)
 
-*Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` took a decision entry on 2026-12-25: STEWRD-CAP-16, the three-way re-apply of customized installer-owned files, is retired by the operator's word ("Close on these terms"; the station Dream's entry of that day, "The operator closes Epic 164 on a list of what stays open"). Its code left with the 6.x installer at Story 165.1, and STEWRD-CAP-196 replaces it.*
+*Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` took a decision entry on 2026-12-25: STEWRD-CAP-16, the three-way re-apply of customized installer-owned files, is retired, on the operator's word ("Close on these terms"; the station Dream's entry of that day, "The operator closes Epic 164 on a list of what stays open"). Its code left with the 6.x installer at Story 165.1, and STEWRD-CAP-196 replaces it.*
 
 **The FR space: no FR registered, renumbered, removed or amended.** No FR derives from STEWRD-CAP-16. One line of § 4a, "Governed customizations", named it under its older id, core-upgrade CAP-8, as a way an edited installer-owned file is kept; the line now ends at the overlay folder, with a dated note. No AD moves.
 
@@ -4118,9 +4034,9 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 
 **Content changed:** FR-90 added; this section; `updated:`.
 
-## Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)
+## Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `knowledge-packs` joins this initiative, from the Dream `docs/dreams/knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository, independent and reusable, installed and used by another repository, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, would hold its requirements, as the `django-kedro` unit's does; which planning documents it gets is the Dream's open question 11.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `pyforge-knowledge-packs` joins this initiative, from the Dream `docs/dreams/pyforge-knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository, independent and reusable, installed and used by another repository, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, would hold its requirements, as the `pyforge-pipeline-workbench` unit's does; which planning documents it gets is the Dream's open question 11.
 
 **FR space:** unchanged. FR-91 is the next free id.
 
@@ -4128,15 +4044,15 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 
 ## Currency reconciliation — 2026-12-25 (the pattern for products)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records one pattern for products, from the station Dream's entry of that date, "A product is built here, stands alone and moves as it is", and the ticket gains five Constraints lines beside "No package fold and no tree copy": a product's folder is the named exception to it; where a product's code sits and how it is released; where its plan lives; the tag of its release; and where its public source stands until the cutover. They bind the units `django-kedro` and `knowledge-packs`. No capability is minted, so this PRD registers no FR.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records one pattern for products, from the station Dream's entry of that date, "A product is built here, stands alone and moves as it is", and the ticket gains five Constraints lines beside "No package fold and no tree copy": a product's folder is the named exception to it; where a product's code sits and how it is released; where its plan lives; the tag of its release; and where its public source stands until the cutover. They bind the units `pyforge-pipeline-workbench` and `pyforge-knowledge-packs`. No capability is minted, so this PRD registers no FR.
 
 **FR space:** unchanged. FR-91 is the next free id.
 
 **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-25 (the knowledge-packs unit moves to scribe)
+## Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that the Spec unit `knowledge-packs` leaves this initiative for scribe's, on the operator's word "Scribe", and the ticket loses the unit's Constraints line. The five lines of the pattern for products stay. The unit held no capability, so no FR moves.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that the Spec unit `pyforge-knowledge-packs` leaves this initiative for scribe's, on the operator's word "Scribe", and the ticket loses the unit's Constraints line. The five lines of the pattern for products stay. The unit held no capability, so no FR moves.
 
 **FR space:** unchanged. FR-91 is the next free id.
 

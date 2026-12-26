@@ -3,8 +3,6 @@ epic: epic-multi-axis-expansion-license-currency-kev-epss-a
 date: '2026-07-25'
 ---
 
-<!-- from v6 retros/epic-5-and-6-retro-2026-07-25.md -->
-
 # pyforge-warden — Epic 5 & 6 Retrospective (effort closeout)
 
 **Date:** 2026-07-25 · **Facilitator:** Amelia (Developer, adapted) · **Project Lead:** rxm7706
@@ -59,8 +57,6 @@ Eight stories driven to done this session via bmad-loop under `per-story-spec-ap
 ## 7. Next
 
 No next epic — Warden's 6 epics are done. The forward work is the **v1 publish** (release-gate, separate from story flow) and A1–A3 above. The single highest-leverage follow-up is **A1 (bmad-loop idle-strand detection)** — it cost the most this session and benefits every future loop effort.
-
-<!-- from v6 retros/epic-6-retro-2026-07-25.md -->
 
 # pyforge-warden — Epic 6 Retrospective
 

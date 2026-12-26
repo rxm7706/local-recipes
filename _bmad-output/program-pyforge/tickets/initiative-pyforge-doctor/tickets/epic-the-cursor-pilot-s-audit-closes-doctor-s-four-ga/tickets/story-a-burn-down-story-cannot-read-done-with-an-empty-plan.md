@@ -35,12 +35,11 @@ surface:
   - 'docs/how-to/run-and-understand-detectors.md'
   - 'docs/how-to/pause-ci.md'
   - 'docs/map.yaml'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-cursor-pilot-s-audit-closes-doctor-s-four-ga/tickets/story-a-burn-down-story-cannot-read-done-with-an-empty-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-cursor-pilot-burns-down-four-small-warden-rows/tickets/story-the-cursor-pilot-s-four-warden-fixes-plan.md
   - docs/dreams/pyforge-doctor.md
   - AGENTS.md
@@ -99,10 +98,7 @@ list):
 
 The rule:
 
-- **Subject.** Every tracked story spec: `git ls-files` matching
-  `_bmad-output/projects/*/planning-artifacts/specs/spec-*.md`, read as `frontmatter-duplicate-keys` reads them
-  (`sources/frontmatter_duplicate_keys.py:35` and `:176-180`), with the same path pattern (import it or move it to
-  `chain`; never a copy that drifts). Frontmatter is parsed with `chain._frontmatter_parse_text` (`chain.py:204`).
+- Frontmatter is parsed with `chain._frontmatter_parse_text` (`chain.py:204`).
 - **A burn-down story** is a spec whose frontmatter `context:` lists `docs/how-to/run-a-deferral-burn-down.md`: it
   follows that page. A spec that names the page only in `surface:` (it edits the page) or only in its body is not one.
   Today that keeps steward Stories 155.4, 156.1 and 156.2 out, which build the page.
@@ -370,7 +366,7 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
 - Never write to a story spec, and never import a station package.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:`. That would make it a burn-down story
   under its own check.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 </intent-contract>
 
@@ -687,7 +683,7 @@ suites exit 0
 - 2026-12-02: AC9 re-run on `harness-parity-phase3` at `809b1f8c6b`, exit 0. Status `done`: lands in PR #2469
   (operator rulings D75 and D76).
 
-## Criteria from v6 epics.md (Story 78.3)
+## Criteria (Story 78.3)
 
 As an operator reviewing a burn-down,
 I want a burn-down story to fail when it reads `done` before its independent audit is written into it,
@@ -696,13 +692,12 @@ So that same-session review is held by a check, not only by a rule.
 **Type:** feature • **Effort:** M • **Deps:** 78.2 (same PR; cross-station, same PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-103 (minted 2026-11-30; FR-36); DOCTOR-CAP-93 (realized); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json`, `src/shared/packages/pyforge-doctor/tests/unit/`, `src/shared/packages/pyforge-doctor/tests/meta/`, `.claude/skills/pyforge-doctor/`, `.claude/skills/.export-manifest.json`, `AGENTS.md`, `scripts/detectors.py`, `tests/scripts/test_detectors_doctor_sources.py`, `tests/scripts/test_detectors_blocking_steps.py`, `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py`, `.github/workflows/detectors.yml`, `pixi.toml`, `environment.yaml`, `docs/reference/detectors.md`, `docs/how-to/pixi-tasks.md`, `docs/how-to/run-a-deferral-burn-down.md`, `docs/how-to/run-and-understand-detectors.md`, `docs/how-to/pause-ci.md`, `docs/map.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
 **Given** a burn-down story can reach `done` with an empty `## Audit` section, `story-status` reads only gitignored Tier-3 feeds (so it judges nothing in CI), and no source reads a story spec's Audit
 **When** a new Doctor source `burn-down-audit` reads every tracked story spec, treats a spec whose `context:` lists `docs/how-to/run-a-deferral-burn-down.md` as a burn-down story, and fails one that reads `done` without an Audit table holding a complete row, and a blocking Detectors step in ruling D1's shape re-runs it
 **Then** the fixture cases each reach their verdict, the step's own command exits 2 on a fixture tree holding such a spec, and today's tree passes (warden Story 38.1, the one burn-down story, has 13 complete rows)
 **And** the source is registered, dispatched, in the report schema, in `detectors-ci` as `burn-down-audit-check` and in the contract, the how-to says what the check holds, the row is proved hunk by hunk (no hunk `unpinned`; the preparatory commit's hunk `prepared`, a pure add that the fix commit's `pinned` hunks use; every `name-error` hunk, the `Source` member, the import and `gather`, covered by the `pinned` `DISPATCH` hunk), and the doctor and steward suites exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-36` (FR-36). Restored `DOCTOR-REQ-36` on `archive-v6/epics.md` line 4801: Story 78.3's `FR/AD` line names `FR-36`.
+The entry covers `DOCTOR-REQ-36` (FR-36).

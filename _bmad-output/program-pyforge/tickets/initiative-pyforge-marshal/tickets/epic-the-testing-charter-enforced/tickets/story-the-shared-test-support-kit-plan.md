@@ -47,7 +47,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Rewrite mocks from scratch when seeding is possible. Never implement 19.3/19.4. Never `scripts/bmad-switch`. Finalize marshal ledger only.
+**Never:** Rewrite mocks from scratch when seeding is possible. Never implement 19.3/19.4. Finalize marshal ledger only.
 
 </intent-contract>
 
@@ -125,13 +125,13 @@ Verification:
 
 Residual risks: Marshal's pre-existing tests do not yet migrate onto the shim (AC only requires kit + one importer); seeded edge-case gaps preserved intentionally.
 
-## Criteria from v6 epics.md (Story 19.2)
+## Criteria (Story 19.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-14.1 (Q-26: own leaf vs pyforge-core module — decided here) • **FR/AD:** FR-130
 **Surface:** `pyforge-testing-kit` (or `pyforge.core.testing`), seeded from Marshal's four real mocks
 **Given** Marshal's CLI-runner/page-object/DB-factory/auth-HTTP-time mocks **Then** they ship
 as a shared kit (seeded, not rewritten) and at least one other station imports from it.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-152` (FR-130). Restored: `MARSHL-REQ-152` from `archive-v6/epics.md` line 3283 (Story 19.2's `**FR/AD:**` line: `FR-130`).
+The entry covers `MARSHL-REQ-152` (FR-130).

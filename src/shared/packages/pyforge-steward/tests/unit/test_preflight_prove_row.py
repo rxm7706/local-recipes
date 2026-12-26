@@ -266,7 +266,7 @@ def test_prove_row_takes_the_station_when_a_row_id_repeats_across_ledgers(tmp_pa
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Story 157.1, commit A (STEWRD-CAP-186, amended 2026-11-30; row DW-steward-cursor-pilot-2026-11-30-1):
+# Story 157.1, commit A (STEWRD-CAP-186; row DW-steward-cursor-pilot-2026-11-30-1):
 # a new test in a test file origin/main already has is proved, its origin-main half `absent` (rule 1), and a node under
 # the repository's own `tests/` runs from the worktree root in pyforge-guild (rule 2). Each case reaches the change
 # through `main([...])`, with the production runner and readiness, and asserts first that main did not crash (D49).
@@ -765,7 +765,7 @@ def test_a_node_head_no_longer_has_cannot_be_judged(tmp_path: Path) -> None:
 
     report = fix.prove("DW-h-11", per_hunk=False)
 
-    assert report.exit_code == prove_row.EXIT_UNJUDGED and "HEAD no longer has" in report.message
+    assert report.exit_code == prove_row.EXIT_UNJUDGED and "HEAD does not have" in report.message
 
 
 @pytest.mark.parametrize(
@@ -2059,14 +2059,14 @@ def test_a_location_directory_names_a_file_under_it(tmp_path: Path) -> None:
 
 
 def test_a_commit_that_touched_a_renamed_file_under_its_earlier_name_is_judged(tmp_path: Path) -> None:
-    """Rule 6 (the fifth look's Medium on `location:`: "renames followed (`--find-renames`, so a commit that touched
-    a file under its earlier name counts)"): the row's `location:` names `new.py`; a window commit that touched it as
-    `old.py`, before a later commit renamed it, is judged."""
+    """Rule 6 (the fifth look's Medium on `location:`): renames are followed (`--find-renames`), so a commit that
+    touched a file under the path it had before the rename counts: the row's `location:` names `new.py`; a window
+    commit that touched it as `old.py`, before a later commit renamed it, is judged."""
     old, new = f"{_ALPHA}/old.py", f"{_ALPHA}/new.py"
     files = {_CORE_PY: _CORE_BASE, old: "REGISTRY = {}\n", _TESTS_PY: _TEST_ANSWER}
     fix = _Fix(tmp_path, files, ("DW-l-2",), location="new.py")
     fix.put({old: "REGISTRY = {}\nREGISTRY['answer'] = 2\n"})
-    touched = fix.commit("a registry row, under the file's earlier name")
+    touched = fix.commit("a registry row, under the file's old path")
     fix.put({old: None, new: "REGISTRY = {}\nREGISTRY['answer'] = 2\n"})
     fix.commit("rename old.py to new.py")
     fix.put({_CORE_PY: _blocks("def answer():\n    return 2", _OTHER, "UNUSED = 1")})
@@ -2296,26 +2296,25 @@ def test_the_lane_proves_a_row_whose_fix_hunk_only_adds_an_import_its_pinned_hun
     assert ("core.py", "not-judged", "name-error") in _row_verdicts(rows["DW-n-5"])
 
 
-# --- The ledger move (steward Story 164.3's conversion) is not a fix ---
+# --- A ledger's move is not a fix ---
 #
-# The wave's full preflight (2026-12-17) read 372 rows as fixed in the range: the conversion moved every station's
-# ledger into the program store, so the range's base held no ledger at the store's path and every fixed row read as
-# new. A row is fixed in the range only when no ledger of its station at the base held that ``fixed`` value already.
+# A range that moves a station's ledger into the program store has a base that holds no ledger at the store's path, so
+# every fixed row would read as new. A row is fixed in the range only when no ledger of its station at the base held
+# that ``fixed`` value already.
 
-#: A station's ledger before the program store: its v6 project's planning folder, the path the conversion moved.
-_V6_LEDGER = "/".join(("_bmad-output", "projects", "pyforge-alpha", "planning-artifacts", "deferred-work-ledger.md"))
+#: A place of a station's ledger outside the program store, from which a planted branch moves it in.
+_OUTER_LEDGER = "/".join(("_bmad-output", "projects", "pyforge-alpha", "deferred-work-ledger.md"))
 _CORE_FIXED = _blocks("def answer():\n    return 2", _OTHER, "UNUSED = 1")
 _OTHER_FIXED = _blocks("def answer():\n    return 2", "def other():\n    return 'p'", "UNUSED = 1")
 _TEST_OTHER = _TEST_ANSWER + "\n\ndef test_other():\n    assert core.other() == 'p'\n"
 
 
 class _Moved(_Fix):
-    """A ``_Fix`` whose ``origin/main`` holds the ledger at its v6 path with ``fixed_at_base`` rows fixed there, and
-    whose branch ``move``s it into the program store as the conversion did, a file outside the planning files changed
-    beside it (the real move changed the custom BMAD config)."""
+    """A ``_Fix`` whose ``origin/main`` holds the ledger at ``_OUTER_LEDGER`` with ``fixed_at_base`` rows fixed there, and
+    whose branch ``move``s it into the program store, a file outside the planning files changed beside it."""
 
     def __init__(self, tmp_path: Path, rows: tuple[str, ...], fixed_at_base: tuple[str, ...]) -> None:
-        self.ledger_path = _V6_LEDGER
+        self.ledger_path = _OUTER_LEDGER
         super().__init__(tmp_path, {_CORE_PY: _CORE_FIXED, _TESTS_PY: _TEST_ANSWER}, rows)
         for ident in fixed_at_base:
             self.close(ident, "test_answer")
@@ -2331,11 +2330,11 @@ class _Moved(_Fix):
         _git(self.path, "mv", self.ledger_path, _LEDGER)
         self.ledger_path = _LEDGER
         _write(self.path, "settings/program.toml", "[core]\nmoved = true\n")
-        return self.commit("convert the planning projects into the program store")
+        return self.commit("move the ledger into the program store")
 
 
 def test_prove_rows_never_judges_a_row_its_ledger_held_fixed_at_the_base_before_the_move(tmp_path: Path) -> None:
-    """A planted move of already-fixed rows: the base's v6 ledger holds them fixed, so the range fixes none and the
+    """A planted move of already-fixed rows: the base's ledger holds them fixed, so the range fixes none and the
     lane judges no row (and the preflight installs no environment for one)."""
     fix = _Moved(tmp_path, ("DW-v-held", "DW-v-open"), fixed_at_base=("DW-v-held",))
     fix.move()
@@ -2347,7 +2346,7 @@ def test_prove_rows_never_judges_a_row_its_ledger_held_fixed_at_the_base_before_
 
 
 def test_prove_rows_judges_a_row_the_range_fixes_after_its_ledger_moved(tmp_path: Path) -> None:
-    """A row the base's v6 ledger held open and the range fixes in the store's ledger is still judged, and proved at
+    """A row the base's ledger held open and the range fixes in the store's ledger is still judged, and proved at
     its own fix commit; the moved row the base held fixed beside it is not."""
     fix = _Moved(tmp_path, ("DW-v-held", "DW-v-new"), fixed_at_base=("DW-v-held",))
     fix.move()
@@ -2363,7 +2362,7 @@ def test_prove_rows_judges_a_row_the_range_fixes_after_its_ledger_moved(tmp_path
 
 
 def test_prove_rows_judges_a_moved_row_whose_fixed_line_the_range_rewrites_by_its_new_line(tmp_path: Path) -> None:
-    """A row the base's v6 ledger held fixed, moved, then re-fixed in the range with its ``fixed`` line rewritten to
+    """A row the base's ledger held fixed, moved, then re-fixed in the range with its ``fixed`` line rewritten to
     name a new node, is judged by the new line: its node, and its own fix commit alone (the move, which changed a
     file outside the planning files and carried the old line, is no fix-writing commit of the row)."""
     fix = _Moved(tmp_path, ("DW-v-held", "DW-v-refixed"), fixed_at_base=("DW-v-held", "DW-v-refixed"))

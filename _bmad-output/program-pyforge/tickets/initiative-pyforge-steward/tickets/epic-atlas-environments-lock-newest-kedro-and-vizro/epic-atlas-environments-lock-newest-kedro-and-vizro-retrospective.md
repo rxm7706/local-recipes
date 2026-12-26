@@ -43,7 +43,7 @@ What stays open past the close:
 
 - `dagster` is at 1.13.28, not conda-forge's 1.13.35, until its command-line packages accept the estate's `typer` (item `dagster-dg-typer-cap`).
 - `kedro-mcp` 0.1.2 does not import beside `fastmcp` 4 and stays declared in the lab feature (item `kedro-mcp-fastmcp-4-import`); removing it is the operator's call.
-- Closed before the epic did, and listed here because the epic handed it over: the four knowledge bases' lines on atlas's versions. The django-kedro planning change corrected them, by agreement recorded in the 180.2 result file, and merged as `f41c55f5`; the lines read right against the lock.
+- Closed before the epic did, and listed here because the epic handed it over: the four knowledge bases' lines on atlas's versions. The pyforge-pipeline-workbench planning change corrected them, by agreement recorded in the 180.2 result file, and merged as `f41c55f5`; the lines read right against the lock.
 - Nine libraries atlas floors are below conda-forge's newest in `pyforge-atlas` on linux-64; the Dream entry names them for the operator to rule on.
 
 ## Assumptions

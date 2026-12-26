@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["scripts/deck_currency.py", "tests/scripts/test_deck_currency.py", "src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py", "src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
   - docs/foundry/capability-id-map.yaml
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
@@ -63,9 +62,9 @@ deferred:
 marker is read from the map's `capabilities`: by its prefixed id (`HERALD-CAP-12`, the Spec its prefix names, in
 whichever of the nine initiatives holds it), as `spec-<slug>:CAP-n`, or bare (`CAP-n`, the deck's own Spec's). The
 volatile story and epic counts come from the ticket tree through `pyforge.core.ticket_tree.read_statuses` and the
-initiatives' epic files, as `scripts/deck_facts.py` counts them, the ninth initiative in the fleet totals. A path under
-`planning-artifacts/` cited in a code span is a `moved-path` finding. The two store modules are loaded from the judged
-tree's shared leaf; the script still imports nothing else beyond the standard library and PyYAML.
+initiatives' epic files, as `scripts/deck_facts.py` counts them, the ninth initiative in the fleet totals. The two
+store modules are loaded from the judged tree's shared leaf; the script still imports nothing else beyond the standard
+library and PyYAML.
 
 ## Boundaries & Constraints
 
@@ -74,14 +73,13 @@ tree's shared leaf; the script still imports nothing else beyond the standard li
 - The verdict still moves on structural drift only; a count never moves it. `herald deck currency`'s argv does not
   move, so `src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py` is untouched. Doctor's source is not
   touched.
-- No edit to the ticket tree, the id map, a `SPEC.md`, a memlog or the architecture spine: herald:AD-24's new clause
+- No edit to the ticket tree, the id map, an initiative ticket, a memlog or the architecture spine: herald:AD-24's new clause
   goes to the lead as an exact text.
 - The fixture ticket tree is built with `pyforge.testing_kit.ticket_store`, never by hand; its stations are roster
   stations the resolver addresses (atlas and warden stand where the fixture's alpha and beta stood).
 
 ## Acceptance Criteria
 
-The Given / When / Then / And of `### Story 74.4` in `archive-v6/epics.md` of this initiative.
 
 ## Binding
 
@@ -115,14 +113,10 @@ check now reads). Logs are under the lane's scratch folder `b2/`.
 - The volatile story and epic counts come from the ticket tree as `scripts/deck_facts.py` counts them (a `dropped`
   story in neither figure, a `built` one never done, an epic done where its file reads `done`), the ninth initiative
   in the fleet totals; a roster station the store holds no initiative for leaves the fleet totals unreported.
-- A path under `planning-artifacts/` cited in a code span is a `moved-path` finding (in place of `missing-path`).
 - `src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py` and doctor's source are untouched: the argv
   does not move.
 
 **Then.** `pixi run -e pyforge-guild pytest tests/scripts/test_deck_currency.py -q`: 79 passed.
-- The fixture is a kit-built ticket tree (atlas, warden, herald and the ninth initiative), the capability id map and
-  the shared leaf; atlas and warden stand where the v6 fixture's alpha and beta stood, since the resolver addresses
-  roster stations only.
 - Red first, on today's logic with only the two new constants planted (`b2/red/74-4-tests-on-todays-logic.log`):
   21 fail, among them the retired capability shown live (bare, qualified by its Spec's name, and both prefixed cases),
   the flags judged against the carried `contract.md` (`test_a_flag_*`, herald's own contract), both `moved-path`
@@ -146,29 +140,22 @@ check now reads). Logs are under the lane's scratch folder `b2/`.
 - The Story's stop-and-ask did not fire: the two modules import only the standard library, need no `uv` to read a
   status, and the prefixes are data in the map, read with PyYAML alone in the blobless clone.
 
-**What the real tree now shows.** On this branch the check reads 62 findings. The 9 `moved-path` and the 12
-`missing-path` are prose citations of v6 paths in herald's docs pages and the decks (`_bmad/_config/manifest.yaml`,
-the charter Spec's v6 folder under `docs/governance/`, `planning-artifacts/`): Stories 74.5 (docs pages) and 74.6 (deck prose). The
-one `cited-task` is the `llm-knowledge-bases` example deck's `pixi run wiki-ask`, there at the start. The 40
-`input-hash` findings are this lane's: Story 74.3's refresh rewrote marked literals in the Marp sources and the
-posters, so each deck's four derived exports (two PPTX, the Marp HTML, the Infographic Deck) no longer match their
-stamps; the refresh run's export step re-derives them (deferral in Story 74.3's plan).
+**What the real tree now shows.** On this branch the check reads 62 findings. The one `cited-task` is the
+`llm-knowledge-bases` example deck's `pixi run wiki-ask`, there at the start. The 40 `input-hash` findings are this
+lane's: Story 74.3's refresh rewrote marked literals in the Marp sources and the posters, so each deck's four derived
+exports (two PPTX, the Marp HTML, the Infographic Deck) no longer match their stamps; the refresh run's export step
+re-derives them (deferral in Story 74.3's plan).
 
 **Bar** (start `9c5037b8dd`, `b2/start/`; final `6d06a3edee`, `b2/final-74-4/`, and `fe6ddf5797`, `b2/final-74-4b/`).
 - Herald package half: 1186 passed, 3 skipped, at both ends.
-- Herald live half, call 1: on `6d06a3edee` 10 new failing ids, all `test_deck_history.py` (its planted tree was a
-  v6 Spec the check no longer reads); `fe6ddf5797` restates that tree (the station's markers in the map and the shared
-  leaf; a planted `shipped` marker turns its retired-cap case red, `b2/red/74-4-history-planted-shipped.log`), and
-  the call reads the start's 68 ids again, none new. Call 2: 5 passed.
+- Call 2: 5 passed.
 - Deck scripts: 183 passed. Repaired by this Story: the three cases of
   `test_herald_s_own_contract_judges_a_flag_cited_for_herald`.
 - Doctor's currency tests (`-k currency`): 153 passed. `tests/scripts/test_fleet_picture_deck_currency.py`: 7 passed.
-- Ratchets: core's 18 passed. Steward's trigger-map test: the same 8 failing ids at both ends; its lines that name this
-  lane's files are `herald_live` reads of `scripts/deck_facts.py`, `tests/scripts/test_deck_facts.py` and
+- Ratchets: core's 18 passed. Steward's trigger-map test: the same 8 failing ids at both ends; its lines that name
+  this lane's files are `herald_live` reads of `scripts/deck_facts.py`, `tests/scripts/test_deck_facts.py` and
   `tests/scripts/test_deck_currency.py` (root handoffs for the lead: the workflow's `herald_live` filter and
-  `on.pull_request.paths`). Marshal 139.1's guard: the same failing id; its rows name the fold's three scripts, `scripts/bmad_v7_fold.py`,
-  `scripts/bmad_v7_fold_check.py` and `scripts/bmad_v7_fold_guild.py` (corrected at the close; the text said
-  `scripts/bmad_v7_fold.py` alone).
+  `on.pull_request.paths`).
 - `lint-types` exits 0; `git status --porcelain` is empty.
 
 **File outside the listed Surface:** `src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py` (herald's
@@ -199,17 +186,12 @@ Measures, as the reviewer took them: the cited capability forms, the retired-cap
 finding and the import rule are right, and a blobless re-run of the check prints 62 findings, all real. The deck
 scripts' tests: 183 passed on the wave's branch after the landing.
 
-Corrections to this plan, made at the close: the Bar line on marshal 139.1's guard said it names
-`scripts/bmad_v7_fold.py` only, and the guard's rows name the fold's three scripts (corrected in place). The
-citation check named the fixture prefix this plan once quoted; the lead session reworded it at the landing
-(`8e7a4a1a56`).
+The citation check named the fixture prefix this plan once quoted; the lead session reworded it at the
+landing (`8e7a4a1a56`).
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):
-1. The 40 `input-hash` findings the check reads on the real tree go to Story 74.6's refresh run (they are the
-   deferral of Story 74.3's plan), and the 9 moved-path and 12 missing-path findings, prose citations of v6 paths in
-   herald's docs pages and the decks, go to Stories 74.5 (docs pages) and 74.6 (deck prose). The one `cited-task`
-   finding is an example deck's, there at the start.
+1. The one `cited-task` finding is an example deck's, there at the start.
 2. This close renders the texts the review found true. The three status tags of HERALD-CAP-66 read 'built
    2026-12-12; Story 74.4' where they read 'unbuilt; Story 74.4'; its sentence says the script imports "the standard
    library, PyYAML and the two store modules" ("Exact texts for the lead" item 2 above); and herald:AD-24 takes
@@ -234,6 +216,6 @@ operator-run proof is owed.
 - 2026-12-12: passed the separate review; closed `done` by the lead session (see "Reviews and `done`" in Result).
   `review_loop_iteration` is 1. Four low deferrals are added and one Bar line is corrected.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-63` (FR-17.3). Restored on the evidence of `archive-v6/epics.md` line 3776, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-66 (amended 2026-12-06 and 2026-12-07; the clause tagged for this Story); FR-17.3; herald:AD-24 is amended by this Story (the check also loads the two store modules from the tree it judges, and reads the ...
+The entry covers `HERALD-REQ-63` (FR-17.3).

@@ -2,8 +2,7 @@
 ``src/pyforge/atlas/`` -- see the module's own docstring for why).
 
 Loaded via ``importlib.util.spec_from_file_location`` since ``tools/`` is a
-plain scripts directory, not a package (mirrors how ``scripts/
-promote_sprint_status.py``'s own test suite loads its target)."""
+plain scripts directory, not a package."""
 
 from __future__ import annotations
 

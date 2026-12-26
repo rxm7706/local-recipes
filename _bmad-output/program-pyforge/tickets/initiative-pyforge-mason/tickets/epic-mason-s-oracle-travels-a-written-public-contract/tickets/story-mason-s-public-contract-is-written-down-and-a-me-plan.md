@@ -18,7 +18,7 @@ context:
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-05.md
 surface:
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
   - src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py
 deferred: []
 ---
@@ -123,7 +123,7 @@ Expect: 0.
 - Parent: `spec-pyforge-mason`; amends MASON-CAP-5.
 - Requirements: FR-60 ← MASON-CAP-5.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 38, `### Story 38.1: Mason's public contract is written down, and a meta-test holds the code to it` in `planning-artifacts/epics.md`.
+- Epic 38, `### Story 38.1: Mason's public contract is written down, and a meta-test holds the code to it` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-1 (cutover readiness plan).
 - Findings closed: MUST 6; SHOULD: mason src portability.
 
@@ -131,7 +131,7 @@ Expect: 0.
 
 - Cross-station: steward's trigger map must carry the test's outside reads for the mason live job (`contract.md`, `mcp_asgi.py`, `django_pyforge/assertion/client.py`): steward:S-124.2.
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As a builder on B rebuilding Mason from its Spec,
 I want every verb path and option, environment variable, exit code, error identifier and MCP name written in one companion and checked against the code,
@@ -139,14 +139,15 @@ So that the contract a second repository rebuilds is the one the code has, and t
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-5 (FR-60); AD-9, AD-13; decision D1; EGM findings MAS-R-F3, MAS-R-F5, MAS-R-F6
 **Flag:** none (`flag-exempt: detector-or-gate`: a companion document and a check that judges)
-**Surface:** `planning-artifacts/specs/spec-pyforge-mason/contract.md` (new), `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py` (new)
-**Spec:** `planning-artifacts/specs/spec-38-1-mason-s-public-contract-is-written-down-and-a-meta-test-holds-the-code-to-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md` (new), `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py` (new)
 **Given** the Spec names eight verbs and six knobs in prose, and nothing lists the 17 parser nodes, the twelve environment variables, the five exit codes, the 22 error identifiers or the four MCP and portal names
 **When** `contract.md` lists each family as a table and `test_public_contract.py` extracts the same families from the code by AST
 **Then** the meta-test passes on the tree, and a planted item on either side of each of the seven families fails it (14 planted cases)
 **And** `contract.md` states the JSON envelope, the four ship states with `exit 0 does not mean shipped` and the exit-code numbers as prose, Mason reads no feature flag, and the module carries `pytestmark = pytest.mark.live_tree`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-60` (FR-60). `MASON-REQ-60` is restored from `archive-v6/epics.md` line 4096 (Story 38.1's `FR/AD` line: `spec-pyforge-mason CAP-5 (FR-60)`).
+## Covers
+
+The entry covers `MASON-REQ-60` (FR-60).

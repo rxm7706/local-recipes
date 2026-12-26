@@ -25,11 +25,11 @@ surface:
   - docs/how-to/troubleshooting-recipe-builds.md
   - docs/reference/agent-instruction-notes.md
   - docs/tutorials/getting-started.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/glossary.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/glossary.md
   - recipes/nebari-infrastructure-core/recipe.yaml
   - recipes/nebari-infrastructure-core/conda-forge.yml
   - .claude/skills/conda-forge-expert/**
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-151-1-nic-comes-from-conda-forge.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nic-comes-from-conda-forge/tickets/story-nic-comes-from-conda-forge-plan.md
 review_loop_iteration: 2
 followup_review_recommended: false
 context:
@@ -52,7 +52,7 @@ Ledger key: `151-1-nic-comes-from-conda-forge`. Type / Effort / Deps: chore / S 
 
 ### Living CAP citations
 
-- `spec-pyforge-steward` STEWRD-CAP-176 (realized; its intent names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row, so a memlog decision records the new source and the next `bmad-spec` render carries it).
+- `spec-pyforge-steward` STEWRD-CAP-176 (realized; its intent names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row, so a memlog decision records the new source and the next `bmad-agent-po` render carries it).
 
 ## Boundaries & Constraints
 
@@ -90,7 +90,7 @@ Ledger key: `151-1-nic-comes-from-conda-forge`. Type / Effort / Deps: chore / S 
 - 2026-11-28: minted on the operator's "nic is available on conda-forge now" and "Do this task here".
 - 2026-11-28 (review round 1): the operator ruled "Widen to all platforms" once the feedstock's PR #1 published linux-aarch64, osx-arm64 and win-arm64 builds. `nic` moves into the feature's own dependencies; the Never that forbade widening now forbids narrowing back; the local recipe is re-mirrored to the feedstock and built on linux-64 instead of being deferred; the residual-risk section names the unattended 0.18.0 bring-up.
 
-## Criteria from v6 epics.md (Story 151.1)
+## Criteria (Story 151.1)
 
 As the operator of the estate,
 I want `nic` to resolve from conda-forge, where its feedstock now publishes it,
@@ -99,7 +99,6 @@ So that the estate takes it from the channel every other conda-forge package com
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-176 (realized; its nic-source text moves through a memlog decision); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml` (regenerated), `docs/governance/pin-policy.yaml` (the `nebari-infrastructure-core` channel row retires), `docs/reference/library-llms-full.md`, `docs/how-to/host-nebari.md`, `docs/tutorials/onboard-a-machine.md` and `docs/governance/machine-readiness.yaml` (the nkp profile's stated reason), `docs/dreams/pyforge-unifying-strategy.md` (the measured environment matrix), `recipes/nebari-infrastructure-core/recipe.yaml` and `conda-forge.yml` (re-mirrored to the feedstock), `.claude/skills/conda-forge-expert/**` (the closing retro)
-**Spec:** `planning-artifacts/specs/spec-151-1-nic-comes-from-conda-forge.md`
 **Given** `pixi.toml` takes `nebari-infrastructure-core` from the SelfExplainML channel at `>=0.14.0`, and the lock holds SelfExplainML 0.14.0 in four environments
 **When** the pin drops the channel, raises the floor to `>=0.18.0` and moves into the feature's own dependencies, and the lock is re-solved with the pinned pixi
 **Then** the four environments lock conda-forge's 0.18.0 on linux-64, the environments that also solve osx-arm64 and win-64 lock it there, and no other record moves

@@ -42,10 +42,8 @@ baseline_revision: '1a0857aa9be731c5868e3f1f76bcb2b46d621a43'
 
 ## Binding
 
-Parent Spec capability: `spec-work-passports-dated-extracts CAP-1`.
-Surface: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-work-passports-dated-extracts/transports-and-vendors.md; the existing Postgres app / a steward load duty..
-Ledger key: `61-1-corridor-transports-upload-default`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-1-corridor-transports-upload-default.md`.
+Parent Spec capability: `spec-work-passports-dated-extracts CAP-1`. Ledger key:
+`61-1-corridor-transports-upload-default`.
 
 ## Code Map
 
@@ -194,7 +192,7 @@ transports:
   - `[medium]` `[patch]` (Blind Hunter) Same finding as above (`--json` payload shape inconsistency: `{"ok": False, "message": ...}` only on the config-error path). Grouped with the entry two rows up.
   - `[false]` (Blind Hunter) `import importlib` is deferred into `load_extract`'s function body even though `importlib` is not one of the AST guard's banned modules. Refuted: no named harm beyond "adds noise" (the reviewer's own words) — a vague style preference with no demonstrated bad outcome is not a defect (per this pass's own classify rule).
   - `[medium]` `[patch]` (Blind Hunter) `load_extract` validates transport existence/state BEFORE checking idempotency, so a repeat drop of an already-loaded `(direction, batch_sha, waybill)` incorrectly raises `CorridorLoadError` when the caller passes an unknown or currently-`off` transport on the repeat call — verified by reading `load_extract`'s body: the `decl.state != STATE_ON` raise happens before any ORM lookup. This contradicts the Always rule "Load is idempotent on batch sha + waybill" (no transport qualifier). Action: check for an existing record first; only validate the transport on the path that would create a new record.
-  - `[false]` (Blind Hunter) Spec frontmatter `status` flipped `ready`→`in-progress` with no corresponding `sprint-status-ledger.yaml` update in the diff. Refuted: per this repo's own convention (AGENTS.md), the spec's internal dev-loop `status` and the ledger's story status are two intentionally decoupled tracks — ledger promotion happens via a separate `sprint-ledger-sync` step, never automatically during dev.
+  - `[false]` (Blind Hunter) Spec frontmatter `status` flipped `ready`→`in-progress` with no corresponding ledger update in the diff. Refuted: per this repo's own convention (AGENTS.md), the spec's internal dev-loop `status` and the ledger's story status are two intentionally decoupled tracks — ledger promotion happens in a separate step, never automatically during dev.
   - `[false]` (Blind Hunter) `CorridorLoadAdmin.list_display` shows the full 64-char `batch_sha` while `__str__` truncates to 8 chars. Refuted: matches the existing `WorkPassportAdmin` precedent in the same file, which also shows the full `passport_id` in `list_display` while truncating only in `__str__` — not an inconsistency this diff introduced.
   - `[false]` (Blind Hunter) `db_index=True` on `CorridorLoad.direction` is redundant given the composite `UniqueConstraint`. Refuted: `CorridorLoadAdmin.list_filter = ("direction", "transport")` filters by `direction` alone in the Django admin changelist, a query path the composite constraint does not serve — the standalone index has a real, independent use.
   - `[medium]` `[patch]` (Edge Case Hunter) `--json` set + `--file` path missing returns plain text, not JSON. Same root cause as the Blind Hunter `--json` finding above; grouped there.
@@ -266,17 +264,11 @@ Blocking condition: none
 
 **Residual risks.**
 - The follow-up-review risk named above (the four medium patches, particularly the reordered `load_extract` flow, unseen by a fresh review layer).
-- No ledger/PR mechanics were run: `sprint-status-ledger.yaml` still reads `backlog` for `61-1-corridor-transports-upload-default` (ledger promotion via `sprint-ledger-sync` and any PR/label mechanics are a separate step, per AGENTS.md, from this single-story `bmad-build-auto` dispatch); no `pr-preflight`/shared-surface station suite was run since this branch touches only `pyforge-steward`'s own tree and no `pixi.toml`/`pyforge-core` shared surface.
 - `corridor.yaml`'s `shared-folder`/`email` rows remain inert declarations with zero runtime behavior, exactly as scoped — a later story enabling either would need to add real ingestion behavior, not just flip `state: on`.
 - `_MAX_WAYBILL_LENGTH` is enforced only in `LoadDuty.run` (the CLI boundary), not inside `load_extract` itself — a future direct caller of `load_extract` bypassing the CLI would not get this guard; acceptable for now since the CLI is the only caller today.
 
-## Criteria from v6 epics.md (Story 61.1)
+## Criteria (Story 61.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-139
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-work-passports-dated-extracts/transports-and-vendors.md`;
-the existing Postgres app / a steward load duty.
-**Given** vendor and estate lists have no idempotent drop path
-**When** this story lands
-**Then** inbound and outbound files load by batch sha + waybill
-**And** default transport is app upload; email and share-folder are plugins
+**Given** vendor and estate lists have no idempotent drop path **When** this story lands **Then** inbound and outbound
+files load by batch sha + waybill **And** default transport is app upload; email and share-folder are plugins
 **Status:** done

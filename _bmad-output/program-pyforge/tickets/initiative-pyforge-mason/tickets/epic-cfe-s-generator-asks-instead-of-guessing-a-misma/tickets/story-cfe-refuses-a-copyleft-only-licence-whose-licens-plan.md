@@ -101,7 +101,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not edit any `recipes/**` file.
 - Do not change the verdict for any non-GPL-family licence.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -172,7 +172,7 @@ Status: done
 
 **Follow-up review recommended:** false
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 As a recipe author declaring a GPL-family licence,
 I want CFE to catch an `-only` identifier whose LICENSE text grants "any later version",
@@ -195,6 +195,8 @@ makes the mismatch fixture's test fail; the story's `retro(cfe):` commit lands a
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-55` (FR-55). `MASON-REQ-55` is restored from `archive-v6/epics.md` line 2537 (Story 23.1's `FR/AD` line: `spec-pyforge-mason CAP-33 (FR-55)`).
+## Covers
+
+The entry covers `MASON-REQ-55` (FR-55).

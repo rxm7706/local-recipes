@@ -20,7 +20,7 @@ declared_low_risk: false
 **Problem:** `fleet_picture.py`'s live 2026-09-10 fix (`fix/fleet-picture-stale-dispatch-verdict`)
 closed a real bug at TWO call sites: `station_state()`'s STUCK cell and `main()`'s ATTENTION-block
 `needs.append` line. Both checked a `refused` dispatch verdict without confirming it belonged to
-the currently-live engine, so a station running a healthy `factory spin` session got mislabeled
+the currently-live engine, so a station running a healthy `factory loop` session got mislabeled
 off a 10-day-stale `factory dispatch` verdict. Only the first call site got direct unit coverage
 (`test_not_stuck_when_refused_verdict_is_stale_and_a_different_engine_is_running`); the second is
 an inline branch inside `main()` verified only by hand against the live fleet at fix time.
@@ -42,7 +42,7 @@ change; this story is test-coverage-only.
 **Never:**
 - Never changes `fleet_picture.py`'s actual behavior — the fix already landed; this story adds
   coverage only.
-- Never requires a real tracked `sprint-status-ledger.yaml` fixture on disk if the existing test
+- Never requires a real tracked ledger fixture on disk if the existing test
   harness's `_load_fleet_picture()` + mocked subprocess approach is sufficient (matches the
   established pattern in the same test file).
 
@@ -99,11 +99,11 @@ change; this story is test-coverage-only.
   - `[low]` `[reject]` Genuine-refusal test only uses `dispatch_phase="building"`, not other non-None phases — production gate is `is not None`; extra phases would be redundant for this chore
   - `[false]` `[reject]` `_stub_fleet_main_ambient` duplicates baseline_drift helper — acceptable local duplication in meta-test files per repo convention
 
-## Criteria from v6 epics.md (Story 34.4)
+## Criteria (Story 34.4)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** `docs/dreams/marshal-launch-environment-integrity.md` § finding 5, `fix/fleet-picture-stale-dispatch-verdict`
 **Surface:** `scripts/fleet_picture.py` (`main()`'s ATTENTION-block `needs.append` branch, the `station_state()`-adjacent but separately-inlined check), `.claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_dispatch_phase.py` or a new sibling test file
 **Given** `fleet_picture.py`'s live 2026-09-10 fix (`fix/fleet-picture-stale-dispatch-verdict`) closed the stale-verdict mislabeling at BOTH call sites — `station_state()`'s STUCK cell and `main()`'s ATTENTION-block `needs.append` line — but only the first got direct unit coverage (`test_not_stuck_when_refused_verdict_is_stale_and_a_different_engine_is_running`); the second is an inline ~10-line branch inside `main()` with no dedicated test, verified only by hand against the live fleet at fix time
 **When** a test exercises `main()`'s ATTENTION-block branch directly, mocking `subprocess.run` for the `marshal status --format json` call the way `test_fleet_picture_verification_staleness.py` already mocks a DIFFERENT ATTENTION probe's subprocess call in the same file — not by driving the real fleet's own ledger state
-**Then** a fixture pins: (1) a station with a live run, a `dispatch_phase` set, and a `refused` verdict produces the `dispatch verify REFUSED` ATTENTION line; (2) the SAME refused verdict with `dispatch_phase=None` (a different engine live, e.g. spin) produces NO such line — the exact regression this story guards against recurring
+**Then** a fixture pins: (1) a station with a live run, a `dispatch_phase` set, and a `refused` verdict produces the `dispatch verify REFUSED` ATTENTION line; (2) the SAME refused verdict with `dispatch_phase=None` (a different engine live, e.g. loop) produces NO such line — the exact regression this story guards against recurring
 **And** no behavior changes — this story is test-coverage-only, closing the one gap the 2026-09-10 fix's own landing PR named explicitly

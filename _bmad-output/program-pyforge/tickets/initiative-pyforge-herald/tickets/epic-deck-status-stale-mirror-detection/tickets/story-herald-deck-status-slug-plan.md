@@ -239,6 +239,6 @@ deferred live-MCP smoke test of `list_files`/`status` against a real seeded deck
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 **Status:** done  ·  **Ledger key:** `3-1-herald-deck-status-slug`

@@ -37,7 +37,7 @@ def _load_module():
 
 
 class _FakeRun:
-    """Records every command it was called with; returns a scripted exit
+    """Records every command it is given; returns a scripted exit
     code per call (default 0)."""
 
     def __init__(self, returncodes: dict[str, int] | None = None, default: int = 0):

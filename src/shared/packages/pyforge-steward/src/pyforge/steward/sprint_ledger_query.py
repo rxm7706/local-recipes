@@ -19,7 +19,7 @@ Supports:
   `pyforge.steward.ledger_query_dossier_export`, read through `pyforge.core.flags.read_boolean`
   (OpenFeature FILE provider when installed). Resolution:
   (1) a caller's `flag_overrides` dict -- the CLI's repeatable `--flag name=value` (short
-  legacy names map to tree keys); (2) the tree via `read_boolean`; (3) the caller's
+  names map to tree keys); (2) the tree via `read_boolean`; (3) the caller's
   `default_value` when the tree cannot be read. Every optional integration sits behind one
   tree key (`FORMATTER_FLAGS`, `FLAG_POSTGRES_SYNC`); a flag left off produces no write.
 - Work Passports: a deterministic UUIDv5 identity per story (`passport_id`) that
@@ -181,8 +181,8 @@ def eval_flag(
 
 # Every status with its own `StationProgress` bucket; anything else (`draft`) lands in
 # `other` so the buckets always sum to `total_stories`. `built` and `dropped` (Story
-# 165.5) are their own buckets, never done. `optional`, `review` and `ready` are the v6
-# ledgers' words, kept so a payload keeps its shape; the ticket tree gives none of them.
+# 165.5) are their own buckets, never done. The ticket tree gives no `optional`, `review` or
+# `ready`: their buckets are part of the payload's shape.
 _STATUS_FIELDS: Dict[str, str] = {
     "done": "done",
     "in-progress": "in_progress",
@@ -1021,7 +1021,7 @@ _BREAKDOWN = "tickets.toml"
 
 
 def station_label(initiative: str) -> str:
-    """A station's label in every output shape: its ``pyforge-`` form (the v6 project name), or ``guild``."""
+    """A station's label in every output shape: its ``pyforge-`` form, or ``guild``."""
     return initiative if initiative == "guild" else f"pyforge-{initiative}"
 
 
@@ -1059,7 +1059,7 @@ def _story_from(row: ticket_tree.TicketRow, station: str, epic_id: str) -> WorkP
     m_jira = _JIRA_ALIAS_RE.search(text)
     m_gh = _GH_ALIAS_RE.search(text)
     return WorkPassportItem(
-        # Deterministic UUID v5 for Work Passport identity (idempotent per key); a ref is the v6 story number.
+        # Deterministic UUID v5 for Work Passport identity (idempotent per key).
         passport_id=str(uuid.uuid5(uuid.NAMESPACE_DNS, f"pyforge:{station}:{row.ref}")),
         story_id=row.ref,
         station=station,

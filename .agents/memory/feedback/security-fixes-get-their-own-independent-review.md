@@ -11,4 +11,3 @@ A fix to security code needs its own independent review: the first review of the
 
 **How to apply:** Request a second review after the review fixes land, not only before.
 
-**Source:** archive/.claude/memory/feedback/traps-met-guarding-the-gitops-branch-before-any-cloud-run-20.md item (1)

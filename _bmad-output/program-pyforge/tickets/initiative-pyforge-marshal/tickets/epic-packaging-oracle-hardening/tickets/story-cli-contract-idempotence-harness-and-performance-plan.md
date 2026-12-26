@@ -57,7 +57,7 @@ baseline_revision: 7e8631433f
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.5)
+## Criteria (Story 12.5)
 
 As a machine and as a human,
 I want consistent flags, stable JSON, correct exit codes, and bounded runtimes,
@@ -82,6 +82,6 @@ detect+plan, assert zero actions — covering `init`, `adopt` (SC-03), and `upda
 **And** performance gates: `check` < 5 s (NFR-P1) and `adopt --dry-run` < 10 s (NFR-P2) on a
 `local-recipes`-sized fixture; `init` end-to-end < 5 min (NFR-P3, SC-09)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-145` (FR-123), `MARSHL-REQ-146` (FR-124) and `MARSHL-REQ-148` (FR-126). Restored: `MARSHL-REQ-145` from `archive-v6/epics.md` line 2856 (Story 12.5's `**FR/AD:**` line: `FR-123`); `MARSHL-REQ-146` from `archive-v6/epics.md` line 2856 (Story 12.5's `**FR/AD:**` line: `FR-124`); `MARSHL-REQ-148` from `archive-v6/epics.md` line 2856 (Story 12.5's `**FR/AD:**` line: `FR-126`).
+The entry covers `MARSHL-REQ-145` (FR-123), `MARSHL-REQ-146` (FR-124) and `MARSHL-REQ-148` (FR-126).

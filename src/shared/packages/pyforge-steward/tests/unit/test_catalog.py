@@ -278,7 +278,7 @@ def test_load_config_requires_git_as_the_edit_store(tmp_path: Path) -> None:
 def test_load_config_rejects_dedicated_repo(tmp_path: Path) -> None:
     header = _HEADER.replace("mirrors: []", "dedicated_repo: tester/catalog")
     catalog_dir = _write_catalog(tmp_path, "", header=header)
-    with pytest.raises(CatalogConfigError, match="dedicated_repo' was replaced by 'mirrors'"):
+    with pytest.raises(CatalogConfigError, match="dedicated_repo' is not a key of the edit store"):
         load_config(catalog_dir / "catalog.yaml")
 
 
@@ -330,7 +330,7 @@ def test_load_config_mirrors_must_be_host_and_owner_repo(tmp_path: Path, value: 
         ("catalog:\n  name: x\n  owner: o\n", "'catalog.edit_store' section missing"),
         (
             "catalog:\n  name: x\n  owner: o\n  edit_store: {kind: git, repo: r, path: p, dedicated_repo: 7}\n",
-            "dedicated_repo' was replaced by 'mirrors'",
+            "dedicated_repo' is not a key of the edit store",
         ),
         (_HEADER + "sources: [a]\n", "'sources' section must be a mapping"),
         (_HEADER + "sources:\n  s: plugin\n", "'sources.s' must be a mapping"),
@@ -833,7 +833,7 @@ def test_the_catalog_lists_only_the_members_the_suite_still_wields(tmp_path: Pat
 
 def test_wielded_rows_on_a_v7_tree_print_a_row_of_the_module_set_or_no_command(tmp_path: Path) -> None:
     """The review of Story 165.3 (D10): on a tree with a module set, `steward provision --module` installs a row, so a
-    wielded module's hint names its row (a 6.x name by the row it became), and a module with no row prints none."""
+    wielded module's hint names its row, and a module with no row prints none."""
     root = tmp_path / "repo"
     (root / "docs/governance").mkdir(parents=True)
     (root / "docs/governance/bmad-module-set.toml").write_text(
@@ -861,7 +861,7 @@ def test_a_wielded_module_with_no_code_prints_pixi_add_only_on_a_tree_with_no_mo
     from pyforge.steward import catalog
 
     tea = next(pkg for pkg in ACTIVE_SUITE_PACKAGES if pkg.install_class == INSTALL_CLASS_MODULE)
-    no_code = dataclasses.replace(tea, module_code=None, wire_bmad_config_keys=())
+    no_code = dataclasses.replace(tea, module_code=None)
     monkeypatch.setattr(catalog, "ACTIVE_SUITE_PACKAGES", (no_code,))
     root = tmp_path / "repo"
     (root / "docs/governance").mkdir(parents=True)
@@ -1193,7 +1193,7 @@ def test_pointers_name_every_consumer_form_and_edit_nothing(tmp_path: Path, caps
     rc = main(["catalog", "--catalog", str(catalog_dir), "pointers"])
     assert rc == EXIT_OK
     out = capsys.readouterr().out
-    # Story 165.3: the hint is the Skills CLI the locked bmad-method carries, never the 6.x installer's flag
+    # Story 165.3: the hint is the Skills CLI the locked bmad-method carries
     assert (
         f".pixi/envs/pyforge-guild/lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs add {catalog_dir.resolve()}"
         in out

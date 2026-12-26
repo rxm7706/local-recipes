@@ -150,14 +150,12 @@ _BLOCK_KEY = re.compile(r"\benvironments?\s*:\s*(?:[>|][-+]?)?\s*$")
 #: The environment's name as one word of such a block (`local-recipes`, `- local-recipes`).
 _BLOCK_ENV = re.compile(r"^\s*(?:-\s*)?[\"']?local-recipes[\"']?\s*$")
 _SCANNED_SUFFIXES = frozenset({".py", ".sh", ".bash", ".yml", ".yaml", ".toml", ".json", ".cfg", ".ini"})
-#: Not executable or configuration text the estate runs: archives, Tier-2 planning artifacts, harness-owned operator
-#: records, frozen skill snapshots, decks, and generated locks.
+#: Not executable or configuration text the estate runs: the planning store, harness-owned operator records, decks and
+#: generated locks.
 _NOT_SCANNED_PREFIXES = (
-    "archive/",
     "_bmad-output/",
     ".bmad-loop/",
     "presentations/",
-    ".agents/skills/cf-atlas-legacy/",
 )
 _NOT_SCANNED_FILES = frozenset({"pixi.lock", "environment.yaml"})
 #: Files that name the environment on purpose, each with its reason. Nothing else may.
@@ -299,9 +297,9 @@ def test_every_exemption_names_a_tracked_file_that_still_names_the_env() -> None
     tracked = set(_tracked_files())
     stale = [rel for rel in _EXEMPT if rel not in tracked]
     assert not stale, f"exemptions for files that are gone: {stale}"
-    # An exemption outlives its reason once the file no longer cites the environment (the review of steward Epic 159).
+    # An exemption outlives its reason once the file stops citing the environment (the review of steward Epic 159).
     idle = [rel for rel in _EXEMPT if not _active_refs(ROOT / rel, rel)]
-    assert not idle, f"exemptions for files that no longer name the environment: {idle}"
+    assert not idle, f"exemptions for files that do not name the environment: {idle}"
 
 
 def test_repo_guard_reads_code_and_config_but_not_prose(tmp_path: Path) -> None:

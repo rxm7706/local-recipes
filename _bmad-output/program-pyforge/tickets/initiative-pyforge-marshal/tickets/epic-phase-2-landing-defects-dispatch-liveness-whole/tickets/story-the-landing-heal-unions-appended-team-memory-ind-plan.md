@@ -9,10 +9,9 @@ baseline_revision: '15ecacb04f7491e8bb88d50d1609ea14f0594604'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
-  - .claude/memory/README.md
+  - .agents/memory/README.md
 deferred: []
 declared_low_risk: false
 ---
@@ -90,7 +89,7 @@ Minted 2026-10-03 at the operator's request (the twelfth defect found landing Ep
   - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py`
 - **Residual risk:** Union normalizes trailing blank lines per section the way `scribe capture` rebuilds bodies; non-append edits still escalate.
 
-## Criteria from v6 epics.md (Story 83.11)
+## Criteria (Story 83.11)
 
 As the operator who merged a landing by hand because two sessions each added a team-memory line,
 I want the landing heal to merge appended `.claude/memory/MEMORY.md` lines the way it merges memlog entries,

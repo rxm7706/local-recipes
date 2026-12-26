@@ -28,7 +28,7 @@ This is a **new requirement / strategic bind**, not a failed implementation. Sco
 
 Evidence: Dream Grounding bullets Q1–Q8; SPEC notes on STEWRD-CAP-1/3/8/15/16; companions
 updated in this pass (`convergence.md` residual 20, `architecture-diagrams.md`,
-`stack.md`). PRD §3 glossary + §4.13 canopy:FR-37/38/39 + SM-5; `epics.md` Epic 29 title and
+`stack.md`). PRD §3 glossary + §4.13 canopy:FR-37/38/39 + SM-5; `tickets.toml` Epic 29 title and
 Story 29.3.
 
 ## 2. Impact analysis
@@ -122,7 +122,7 @@ SM-C3 unchanged (do not optimize for shallow skill count).
 **Glossary** — add `work_class` 01/02/03; Tachyon = production LLM provider adapter;
 Path B = Agent Canopy + persona.
 
-### Epics (`epics.md`)
+### Epics (`tickets.toml`)
 
 **Epic 29 title** OLD: “Every station is five tiers”
 NEW: “Every 03 station is five tiers”
@@ -156,7 +156,7 @@ None.
 | Who | Does |
 |---|---|
 | Operator | Approve or revise this proposal (correct-course step 5). |
-| Steward / PO-DEV | Apply §4 edits to PRD + `epics.md` + spine note; append realization log. |
+| Steward / PO-DEV | Apply §4 edits to PRD + `tickets.toml` + spine note; append realization log. |
 | Developer | Do not implement Story 29.3 until canopy:FR-39 text is applied. |
 | Eight station correct-courses | Record OM Nevers + canopy:AD-21 (hooks/plugins as replaceable layers) on every spoke. Warden owns PR-gate hook *specs*; plugins implement them. Not a Kedro re-template of any station. |
 | Scorecard sibling | Later; human + agent + team; no unpublished metrics. |
@@ -190,10 +190,10 @@ gate.
 
 Landed the same day: each station
 `change-history-sprint-change-proposal-2026-08-24-operating-model.md`,
-`epics.md` § Operating-model obligations, `DW-OM-2026-08-24`. No new station epics.
+`tickets.toml` § Operating-model obligations, `DW-OM-2026-08-24`. No new station epics.
 
 ## 7. Approval
 
-Status: **approved** (operator, 2026-08-24). PRD, `epics.md`, and architecture
+Status: **approved** (operator, 2026-08-24). PRD, `tickets.toml`, and architecture
 spine edits from §4 applied the same day. Companions were already applied.
 §6 revisited the same day: **all eight stations**, not Warden-only.

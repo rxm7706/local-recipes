@@ -9,10 +9,9 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred:
-  - summary: 'Nothing yet documents running `marshal context advisory` as part of session close, so the AC''s "session ends" trigger and epics.md''s "session-close output" Surface are realized only as an on-demand capability, not as a close-time ritual (the repo''s one precedent, `scribe capture`, ties in by documented convention, not a hook).'
+  - summary: 'Nothing yet documents running `marshal context advisory` as part of session close, so the AC''s "session ends" trigger and tickets.toml''s "session-close output" Surface are realized only as an on-demand capability, not as a close-time ritual (the repo''s one precedent, `scribe capture`, ties in by documented convention, not a hook).'
     evidence: 'Review Triage Log 2026-09-25, finding #14. `run_context_advisory` produces correct output when invoked, but no doc names it as part of the session-close ritual the way AGENTS.md names `scribe capture`.'
     location: 'AGENTS.md'
     severity: 'medium'
@@ -42,11 +41,11 @@ Type / Effort / Deps: feature / S / S-46.4.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -105,7 +104,7 @@ Verdicts: high=1, medium=5, low=6, false=2. Routes: patch=5 (groups), defer=1, r
 | 11 | `scribe.resolve_binary(root)` called once per enabled layer (up to twice) with no caching (Blind Hunter) | low | reject | Negligible real-world cost (≤2 PATH lookups); unlikely to be met as a practical problem. |
 | 12 | Diagnostic message for the derived-context/planning-graph branch omits `fallback_bin_dirs` detail that kit-derived findings get via `check.detail` (Blind Hunter) | low | reject | Minor UX nicety, not everyday-use pain; not required by any AC. |
 | 13 | Test helper `_declare()` string-concatenates TOML and would emit a duplicate `[context.<layer>]` table if called twice for the same layer in one test (Edge Case Hunter) | low | reject | Confirmed real if triggered, but `grep` shows no current test calls `_declare` twice for the same layer — a latent, currently-unreached test-helper issue, easily avoided by test authors. |
-| 14 | Diff implements only the on-demand "layers lapse" disjunct of the AC's "session ends or the layers lapse" trigger; no automatic session-end firing and no doc ties this command to session close, so the epics.md Surface's "session-close output" half is not realized as a ritual, only as a capability (Intent Alignment Auditor) | medium | defer | Verified: no automatic hook mechanism exists in this repo for plain interactive sessions (session-end hooks are bmad-loop-specific); the repo's one precedent for a "session-close ritual" (`scribe capture`, per `AGENTS.md`) is itself doc-convention-driven, not hook-driven, so on-demand-CLI is the consistent pattern here — but nothing yet documents running `marshal context advisory` as part of that ritual. Fix is a doc-only addition to `AGENTS.md`'s close-ritual text, which per this workflow's own routing rule for agent-context files routes to `defer`; also naturally overlaps Story 46.8 ("the interactive Claude session path is one documented invocation"), a sibling story in this same epic not yet started. |
+| 14 | Diff implements only the on-demand "layers lapse" disjunct of the AC's "session ends or the layers lapse" trigger; no automatic session-end firing and no doc ties this command to session close, so the tickets.toml Surface's "session-close output" half is not realized as a ritual, only as a capability (Intent Alignment Auditor) | medium | defer | Verified: no automatic hook mechanism exists in this repo for plain interactive sessions (session-end hooks are bmad-loop-specific); the repo's one precedent for a "session-close ritual" (`scribe capture`, per `AGENTS.md`) is itself doc-convention-driven, not hook-driven, so on-demand-CLI is the consistent pattern here — but nothing yet documents running `marshal context advisory` as part of that ritual. Fix is a doc-only addition to `AGENTS.md`'s close-ritual text, which per this workflow's own routing rule for agent-context files routes to `defer`; also naturally overlaps Story 46.8 ("the interactive Claude session path is one documented invocation"), a sibling story in this same epic not yet started. |
 | 15 | Sidecar `write_text_atomic` argument order / path construction at context.py:948 (Edge Case Hunter, folded into #3 above) | — | merged | Same location and same underlying guard gap as #3; addressed by the same fix. |
 
 ## Design Notes
@@ -155,7 +154,7 @@ A dedicated `session-advisories/` Tier-3 dirname (not `dispatch-runs/`) was chos
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.6 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.6 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Verification
 
@@ -163,7 +162,7 @@ Contract recovered from `epics.md` Story 46.6 (Intent + ACs) so `marshal factory
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (the station's `verify_commands`; MRS-GATE-010 binding added 2026-09-19).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station's `verify_commands`; MRS-GATE-010 binding added 2026-09-19).
 
-## Criteria from v6 epics.md (Story 46.6)
+## Criteria (Story 46.6)
 
 As an operator on the interactive path,
 I want a persistence advisory when a session's declared layers would lapse,

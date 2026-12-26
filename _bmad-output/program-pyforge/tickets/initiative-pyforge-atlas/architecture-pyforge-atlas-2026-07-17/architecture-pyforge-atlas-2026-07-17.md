@@ -1,42 +1,30 @@
 ---
-name: 'cf_atlas Kedro/Dagster/DuckDB Migration'
+name: 'conda_forge_atlas Kedro/Dagster/DuckDB Migration'
 type: architecture-spine
 purpose: build-substrate
 altitude: feature
 paradigm: 'declarative dataflow (pipes-and-filters over a declared Data Catalog)'
-scope: 'Migration of the cf_atlas orchestrator to Kedro pipelines + Dagster orchestration + DuckDB compute, with BSL/Vizro read surface and MCP/A2A agent interfaces (FR-1..FR-22, Waves 0 + A–H)'
+scope: 'Migration of the conda_forge_atlas orchestrator to Kedro pipelines + Dagster orchestration + DuckDB compute, with BSL/Vizro read surface and MCP/A2A agent interfaces (FR-1..FR-22, Waves 0 + A–H)'
 status: final
 created: '2026-07-17'
-updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (atlas on Vizro 1.0.1 and Kedro 1.9.0, atlas Epic 59): chain-currency cascade (PRD -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-24. Prior "2026-12-19"   # RE-STAMPED 2026-12-19 (atlas's requirement lines in EARS form, atlas Story 58.1): chain-currency cascade (PRD -> arch); no AD added, renumbered, amended or removed; see § Currency reconciliation — 2026-12-19. Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-17). Prior 2026-12-03: RE-STAMPED 2026-12-03 (steward Epic 159: chain-currency truth-up, code -> arch; no AD moves). Prior 2026-11-25: RE-STAMPED 2026-11-25 (the rows a lapsed blocker held close): chain-currency cascade (PRD -> arch); no FR moved, so no AD moves. Prior 2026-11-22: RE-STAMPED 2026-11-22 (the static export wears the site's theme): chain-currency cascade (PRD -> arch) for FR-71's amendment; no AD moves. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, atlas Story 48.4, the chain close (CHAIN-STANDARD § 3 step 7): spec-pyforge-atlas:CAP-73 reads shipped; no AD is added, removed or amended and no AD id or Binds: line moves.) Prior "2026-11-10": AMENDED 2026-11-10 (cutover readiness, atlas Story 46.2): spec -> PRD -> arch cascade; AD-3's heading and the first sentence of its Rule say seven sealed domain pipelines and five governed additions, twelve registered (the id, its Binds: line and its amendment do not move); the naming-convention row and the structural seed list the five governed additions; no AD added or removed. See § Currency reconciliation — 2026-11-10 (Story 46.2). Prior "2026-11-10": RE-STAMPED 2026-11-10 (cutover readiness, atlas Story 46.1): chain-currency cascade (PRD -> arch); the Unity and Wasm satellites are retired, never built, and their AD and Python text binds nothing; no AD added, removed or amended. See § Currency reconciliation — 2026-11-10 (Story 46.1). Prior "2026-11-05": RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit), CAP-64..CAP-69 re-derived and fix Stories 34.14, 34.15 and 35.5 done; AD-3's as-built parenthetical amended in place (nine pipelines make up __default__; query_plane_cache and universal_sbom run by name only; its CAP-19 cite qualified); AD-13, AD-11 and AD-2 read as written, the code now meeting them for the three core sources and the flag-off VCS branch; no AD added or removed, no AD rule changed. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 42): prd->arch cascade; no decision changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 41.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 41.1); AD-16 amended in place to name the Spec Constraint it implements and CAP-72 (CHAIN-STANDARD § 12); no AD added or removed. See § Currency reconciliation — 2026-10-26 (Story 41.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 40.1): spec->prd->arch cascade for CAP-70 and CAP-71 (FR-61 and FR-63 cite the restored capabilities; FR-15 cites its constraint); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 40.1). Earlier 2026-10-25: RE-STAMPED 2026-10-25 (Stories 33.2 and 34.13): AD-3 amended in place (its as-built list names all five packages and the rule holds across the twelve registered pipelines), closing the enumeration divergence recorded in § Currency reconciliation — 2026-10-25; the MCP face's registry wording fixed in code; no AD added or removed. See § Currency reconciliation — 2026-10-25 (Stories 33.2 and 34.13). Earlier 2026-10-25: RE-STAMPED 2026-10-25 (Story 39.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-25 (Story 39.1) (23 FR heading arrows re-mapped to the capabilities that realize them); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 39.1). Earlier 2026-10-25: RE-STAMPED 2026-10-25 (chain-currency behind-code: the package pyproject.toml moved with marshal Story 103.1's numpy>=2.5.3 declaration, #2307; prd→arch for the PRD's re-stamp of the same date): no AD added, removed or amended; AD-3's pipeline enumeration (ten listed, twelve registered) and the MCP face's registry wording recorded as divergences, not repaired. See § Currency reconciliation — 2026-10-25. Prior: RE-STAMPED 2026-10-22: prd→arch for FR-71 amended in place (CAP-63, operator ruling 2026-10-21: on Pages the identity boards show what public inputs give them); no AD added, removed or amended. See § Currency reconciliation — 2026-10-22. Prior: RE-STAMPED 2026-10-19: prd→arch for FR-77 (CAP-69, the Vizro boards read the datasets the pipelines write) and FR-71 amended (CAP-63, the producer builds public data first); no AD added, removed or amended. See § Currency reconciliation — 2026-10-19. Prior: RE-STAMPED 2026-10-18 (later): AD-6 amended for CAP-64..CAP-68 (public sources own their refreshers in-package; credentialed refreshers on the PYFORGE_ATLAS_CREDENTIALED=1 opt-in). Earlier the same day: chain-currency cascade (PRD -> arch) for atlas Story 33.1 (fix under spec-pyforge-atlas CAP-9): AD-23 checked and now holds for the CLI entry point; no AD added, removed or amended. See § Currency reconciliation — 2026-10-18. Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD -> arch) for FR-70 / CAP-62 and FR-71 / CAP-63 (Epic 30: the DAG export reaches Pages as a workflow artifact; Vizro boards publish as static exports). AD-21 amended (every static surface atlas publishes reaches Pages as a workflow artifact); no AD added or removed. See § Currency reconciliation — 2026-10-14. Prior: RE-STAMPED 2026-10-13: chain-currency cascade (spec -> PRD -> arch) for Stories 28.1 and 29.1, two test-only fixes (CAP-6, CAP-16); no AD added, amended or removed. See § Currency reconciliation — 2026-10-13. Prior: RE-STAMPED 2026-10-10: chain-currency cascade (spec -> PRD -> arch) for Story 25.1's gate clearing (key blocked -> backlog by operator ruling); no AD amended. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-03: chain-currency cascade (spec -> PRD -> arch) for marshal Story 66.2's deferred-work backfill; no AD amended. Prior 2026-09-28   # RE-STAMPED 2026-09-28: chain-currency cascade (spec -> PRD -> arch) for FR-69 / CAP-61 (Epic 25); lands on AD-1, AD-2, AD-3, AD-4, AD-5, AD-6 and AD-13 as written, no AD amended. Prior 2026-09-20 (fleet consistency pass).
+updated: '2026-12-26'
 currency_review: "Reviewed 2026-08-02 — the FR-9 Capability Map row still stated the pre-correction '28-CLI port' claim after the PRD's 2026-08-01 CAP-8 fix (AUD-ATLAS-041). Row corrected to match: 8 dashboard pages + factory-status ship in v1, full 28-CLI inventory deferred (DW-D2-1). No other capability-map row referenced the overclaim. Reviewed again 2026-08-26 — AD-3 amended for the three governed pipeline additions; post-08-02 as-built deltas (CAP-19 query plane, host MCP face, CAP-18 hooks, vizro-ai deprecation, canopy AD-numbering disambiguation) reconciled in the appended section 'Currency reconciliation — 2026-08-26'. Reviewed again 2026-09-18 (fleet chain-currency sweep) — the 2026-09-17 PRD fold/rekey and 2026-09-10 code motion (Story 24.4 live Artifactory transport) reconciled in the appended section 'Currency reconciliation — 2026-09-18'; AD-3's Epic 13/15 citations corrected to post-rekey Epic 12/14. Reviewed again 2026-11-10 (atlas Story 46.1) — the cutover readiness audit and the operator's rulings of 2026-11-10 reconciled in the appended section 'Currency reconciliation — 2026-11-10 (Story 46.1)': the Unity and Wasm satellites are retired, never built, and their AD and Python text binds nothing; the intake spec source carries its archive/ prefix. Reviewed again 2026-11-10 (atlas Story 46.2) — the Spec's capabilities re-rendered to the code that runs, reconciled in the appended section 'Currency reconciliation — 2026-11-10 (Story 46.2)': AD-3's heading and Rule sentence, the naming-convention row and the structural seed now name the five governed additions beside the seven sealed domain pipelines."
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22]
 sources:
-  - 'archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.6 — the binding contract; §-references below point here)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md (+ addendum.md)'
-  - '_bmad-output/projects/local-recipes/planning-artifacts/research/technical-agentic-sdlc-kedro-migration-execution-research-2026-07-16.md'
-  - '_bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md (brownfield, read-only)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/intake-groundtruth-2026-07-17.md'
 companions: []
-title: "Architecture Spine — cf_atlas Kedro/Dagster/DuckDB Migration"
+title: "Architecture Spine — conda_forge_atlas Kedro/Dagster/DuckDB Migration"
 ---
 
-# Architecture Spine — cf_atlas Kedro/Dagster/DuckDB Migration
+# Architecture Spine — conda_forge_atlas Kedro/Dagster/DuckDB Migration
 
-> **Consolidated 2026-08-02** — see
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-unity-data-stack-2026-07-25/ARCHITECTURE-SPINE.md`
-> and
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-wasm-analytics-stack-2026-07-25/ARCHITECTURE-SPINE.md`
-> for the original standalone documents (moved there intact, not deleted).
-> This spine now also carries the
-> Unity Data Stack and Wasm Analytics Stack architecture spines, folded in
-> as `## Satellite:` sections at the end of this file with their `AD-n`
-> invariants renumbered to continue this document's sequence (`AD-24`..`AD-46`
-> for Unity, `AD-47`..`AD-56` for Wasm) — see each satellite section's own
-> fold-in note for the exact renumbering. This document's frontmatter
-> (`name`, `paradigm`, `scope`, `binds`, `sources`) continues to describe
-> the primary Atlas spine only; each satellite carries its own paradigm,
-> stack, and structural seed in its own section (per explicit user override
-> of the dream-level-only consolidation convention — see
+> This spine now also carries the Unity Data Stack and Wasm Analytics Stack architecture spines, folded in as `##
+> Satellite:` sections at the end of this file with their `AD-n` invariants renumbered to continue this document's
+> sequence (`AD-24`..`AD-46` for Unity, `AD-47`..`AD-56` for Wasm) — see each satellite section's own fold-in note for
+> the exact renumbering. This document's frontmatter (`name`, `paradigm`, `scope`, `binds`, `sources`) continues to
+> describe the primary Atlas spine only; each satellite carries its own paradigm, stack, and structural seed in its
+> own section (per explicit user override of the dream-level-only consolidation convention — see
 > `docs/dreams/pyforge-atlas.md` § *The estate Atlas hosts*).
 
 ## Design Paradigm
@@ -92,7 +80,7 @@ graph TD
 
 - **Binds:** FR-2, FR-13, FR-16..21, all node ports
 - **Prevents:** two pipelines writing one dataset; hidden cross-pipeline coupling (the legacy "dependencies in the developer's head")
-- **Rule:** the sealed migration set is exactly spec § 5.2 (Core · PyPI Intelligence · Vulnerability · VCS & Health · Universal SBOM · Seed-Gaps · Read-Surface/Derived-Artifacts); twelve pipelines are registered (see the amendment below). Each dataset has exactly one producing pipeline; consumers reference it by catalog name (e.g. Phase H: PyPI Intelligence produces, VCS & Health consumes). Phase I becomes an explicit node. New signals join their assigned pipeline, never a new ad-hoc one. *(Amended 2026-08-26: "fixed" binds the migration surface — the closed seven stay sealed and no migration signal leaves its pipeline. Five additional pipeline packages exist as-built, each added through a governed chain, never ad-hoc: `upstream_discovery` (spec-upstream-discovery / Epic 12), `artifactory_downloads` (spec-artifactory-download-intelligence / Epic 14), `query_plane_cache` (spec-pyforge-unifying-strategy:UNIFY-CAP-19, story 34.2 — the operator-answered "named new pipeline" sitting strictly downstream of the seven, reading their outputs without modifying them), `semantic_packages` (ATLAS-CAP-49, Story 19.3 — the composed semantic store the dashboard pages read, downstream of `core`, `vcs_health` and, since Story 38.1, `derived_artifacts`), and `catalog_index` (ATLAS-CAP-69, Story 37.10 — the catalog index's freshness report, which reads what the others wrote). The producer-owns-dataset invariant is unchanged and holds across all twelve registered pipelines: nine make up `__default__`, `catalog_index` runs after a build (`AFTER_RUN_PIPELINES`), and `query_plane_cache` and the entry-scoped `universal_sbom` run by name only (`NAMED_RUN_ONLY_PIPELINES`; amended 2026-11-01 by Story 34.14, where it read "eleven make up `__default__`"). The last two were written in on 2026-10-25 (Story 33.2). Epic numbers here are post-rekey (`rekey-2026-09-17.md`: old Epic 13 → 12, old Epic 15 → 14) — see the 2026-09-18 reconciliation below.)*
+- **Rule:** the sealed migration set is exactly spec § 5.2 (Core · PyPI Intelligence · Vulnerability · VCS & Health · Universal SBOM · Seed-Gaps · Read-Surface/Derived-Artifacts); twelve pipelines are registered (see the amendment below). Each dataset has exactly one producing pipeline; consumers reference it by catalog name (e.g. Phase H: PyPI Intelligence produces, VCS & Health consumes). Phase I becomes an explicit node. New signals join their assigned pipeline, never a new ad-hoc one. "Fixed" binds the migration surface — the closed seven stay sealed and no migration signal leaves its pipeline. Five additional pipeline packages exist as-built, each added through a governed chain, never ad-hoc: `upstream_discovery` (spec-upstream-discovery / Epic 12), `artifactory_downloads` (spec-artifactory-download-intelligence / Epic 14), `query_plane_cache` (spec-pyforge-unifying-strategy:UNIFY-CAP-19, story 34.2 — the operator-answered "named new pipeline" sitting strictly downstream of the seven, reading their outputs without modifying them), `semantic_packages` (ATLAS-CAP-49, Story 19.3 — the composed semantic store the dashboard pages read, downstream of `core`, `vcs_health` and, since Story 38.1, `derived_artifacts`), and `catalog_index` (ATLAS-CAP-69, Story 37.10 — the catalog index's freshness report, which reads what the others wrote). The producer-owns-dataset invariant is unchanged and holds across all twelve registered pipelines: nine make up `__default__`, `catalog_index` runs after a build (`AFTER_RUN_PIPELINES`), and `query_plane_cache` and the entry-scoped `universal_sbom` run by name only (`NAMED_RUN_ONLY_PIPELINES`). Epic numbers here follow `rekey-2026-09-17.md`.
 
 ### AD-4 — Parquet + DuckDB singularity (FR-5)
 
@@ -110,7 +98,7 @@ graph TD
 
 - **Binds:** orchestration, schedules, profiles, external-refresh assets
 - **Prevents:** the 1800 s coarse-cap class of silent phase drops; profile drift; Phase P cost exposure
-- **Rule:** the Kedro DAG compiles to one Dagster repository. Every node carries its own timeout/retry budget. The three bootstrap profiles (`maintainer`/`admin`/`consumer`) are named job configurations over the same DAG; explicit run-config/env always beats profile defaults. Phase P is `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule. Schedules encode the `guides/atlas-operations.md` cadence table. The three § 3.4 external-refresh assets (vdb, OSV store, mapping cache) run as scheduled Dagster assets; the schedule is their cadence. *(Amended 2026-10-18, ATLAS-CAP-64: a dataset whose source is public and unauthenticated owns its refresher in-package and fetches in a plain `kedro run` as well — through `APIDataset` composition or `pyforge.core.process`, e.g. the vdb build in the vuln-db env — instead of waiting for the Dagster resource injection DW-B5-2 named; a refresher that sends a credential runs only under the operator's per-run opt-in `PYFORGE_ATLAS_CREDENTIALED=1`, AD-11.)* Gate: `dagster-dryrun`.
+- **Rule:** the Kedro DAG compiles to one Dagster repository. Every node carries its own timeout/retry budget. The three bootstrap profiles (`maintainer`/`admin`/`consumer`) are named job configurations over the same DAG; explicit run-config/env always beats profile defaults. Phase P is `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule. Schedules encode the `guides/atlas-operations.md` cadence table. The three § 3.4 external-refresh assets (vdb, OSV store, mapping cache) run as scheduled Dagster assets; the schedule is their cadence. A dataset whose source is public and unauthenticated owns its refresher in-package and fetches in a plain `kedro run` as well (ATLAS-CAP-64) — through `APIDataset` composition or `pyforge.core.process`, e.g. the vdb build in the vuln-db env; a refresher that sends a credential runs only under the operator's per-run opt-in `PYFORGE_ATLAS_CREDENTIALED=1`, AD-11. Gate: `dagster-dryrun`.
 
 ### AD-7 — MCP surface authored over Kedro APIs; `kedro-mcp` never load-bearing (FR-7)
 
@@ -184,7 +172,7 @@ graph TD
 
 - **Binds:** all loop-driven stories; all BMAD artifact writes
 - **Prevents:** the worktree × gitignored-symlink seam silently stranding spec/status artifacts; marker/symlink desync writing to the wrong project
-- **Rule:** loop stories run in worktrees only after the symlink bootstrap recreates `_bmad-output/{planning,implementation}-artifacts` links inside the worktree; Story A3 is the designated first loop story and worktree smoke. All BMAD writes resolve through the symlinks; switching is only via `scripts/bmad-switch pyforge-atlas` (supersedes the spec's pre-intake `local-recipes` literal). Wave-0 preconditions additionally include the one-time hooks approval and the live `bmad-groundtruth` re-check (intake verified git-surface-only). Keystone stories (B1/B2/F1) get pre-flight budget raises. REVIEW sessions are constrained to correctness-affecting findings (the verified over-engineering failure mode of long unattended runs). Delivery seam: the loop ends at local squash-merge — PR-per-wave wraps it, with operator-invoked `bmad-loop-sweep` triage at wave boundaries; the effort closes with the CFE Rule-2 retro (attended, non-deferrable).
+- **Rule:** loop stories run in worktrees only after the symlink bootstrap recreates `_bmad-output/{planning,implementation}-artifacts` links inside the worktree; Story A3 is the designated first loop story and worktree smoke. Wave-0 preconditions additionally include the one-time hooks approval and the live `bmad-groundtruth` re-check (intake verified git-surface-only). Keystone stories (B1/B2/F1) get pre-flight budget raises. REVIEW sessions are constrained to correctness-affecting findings (the verified over-engineering failure mode of long unattended runs). Delivery seam: the loop ends at local squash-merge — PR-per-wave wraps it, with operator-invoked `bmad-loop-sweep` triage at wave boundaries; the effort closes with the CFE Rule-2 retro (attended, non-deferrable).
 
 ### AD-19 — Migration boundary and legacy retirement gate (Q1, § 3.4)
 
@@ -196,21 +184,21 @@ graph TD
 
 - **Binds:** every node, run, DuckDB query; both agents
 - **Prevents:** untraceable failures; ad-hoc agent-to-agent side channels
-- **Rule:** every node emits OpenLineage events (rows, latency, cache hits) and participates in an end-to-end OTel trace resolving down to named API calls (fixture-verified: emitted-event/span fixtures are E2's gate assets). The A2A surface is the sole structured inter-agent channel between the cf_atlas analytical agent and the `conda-forge-expert` authoring agent; payload schemas live in the `a2a/` module — the single schema source for alerts and insights; contract violations (FR-10) and policy breaches (FR-18) raise A2A alerts on it.
+- **Rule:** every node emits OpenLineage events (rows, latency, cache hits) and participates in an end-to-end OTel trace resolving down to named API calls (fixture-verified: emitted-event/span fixtures are E2's gate assets). The A2A surface is the sole structured inter-agent channel between the conda_forge_atlas analytical agent and the `conda-forge-expert` authoring agent; payload schemas live in the `a2a/` module — the single schema source for alerts and insights; contract violations (FR-10) and policy breaches (FR-18) raise A2A alerts on it.
 
 ### AD-21 — WASM read surface: static Parquet + HTTP Range, zero backend (FR-14)
 
 - **Binds:** Wave G, the published artifact layout
 - **Prevents:** a backend dependency sneaking into the portable surface; host lock-in
 - **Rule:** the Vizro-AI dashboard + BSL layer run in-browser via duckdb-wasm/Pyodide against Parquet chunks pulled over HTTP Range from a static host; the emitter is host-agnostic (Q4 default: GitHub Pages; enterprise mirror substitutable). Gate: `wasm-smoke` (Playwright headless load-and-query).
-- **Amended 2026-10-14 (ATLAS-CAP-62, ATLAS-CAP-63; FR-70, FR-71): every static surface atlas publishes reaches Pages as a
-  workflow artifact.** The published artifact layout this AD binds covers three static exports with zero backend —
+- **Every static surface atlas publishes reaches Pages as a
+  workflow artifact (ATLAS-CAP-62, ATLAS-CAP-63; FR-70, FR-71).** The published artifact layout this AD binds covers three static exports with zero backend —
   the Parquet read surface, the Kedro-Viz DAG export (`kedro-viz-export`) and the Vizro boards
   (`vizro-static-export`) — and each reaches the Pages build as a workflow artifact produced by atlas's own
   workflow, never as bytes committed to `main` and never through a `deploy-pages` call of atlas's own (herald
   AD-21 rule 2: one deploy caller, steward's). Each export carries its provenance as data for the consumer to
   render (`manifest.json`: the export commit and date; per-board AD-17 stamps); none loads a third-party origin
-  (herald AD-21 as amended 2026-09-28: plotly.js is vendored once into the artifact, never `'cdn'`); a board that
+  (herald AD-21: plotly.js is vendored once into the artifact, never `'cdn'`); a board that
   declares an access column is never exported statically (`sld:AD-10`: refused before any write). The emitter stays
   host-agnostic — the consumer, not atlas, chooses the mount, and `/dashboard/kedro-viz/` keeps its URL. Gates: the
   workflow-shape, manifest and refusal tests Stories 30.1 and 30.2 add, beside `wasm-smoke`.
@@ -243,7 +231,6 @@ graph TD
 | State & errors | Nodes are pure — no retries, backoff, or checkpointing inside node bodies (dataset/orchestrator concerns per AD-5/AD-6). Failures raise native exceptions; per-row soft errors land in `last_error`-style columns, per legacy convention. Exit codes per AD-12 everywhere a CLI/gate exits. |
 | Config & profiles | Kedro `conf/base` (tracked) vs `conf/local` (gitignored, credentials); profile values are defaults, explicit env/run-config always wins (`os.environ.setdefault` semantics). |
 | Tests & fixtures | Fixtures in the tracked test tree; contract fixtures named for the invariant they guard (e.g. `test_no_thirty_gb_lie` carries over); sampled-data fixtures are generated attended, once, from operator runtime data — gates never read `.claude/data/`. |
-| BMAD artifacts | Tier-2 tracked under `projects/pyforge-atlas/planning-artifacts/`; Tier-3 gitignored; writes only through the `_bmad-output` symlinks (AD-18). |
 
 ## Stack
 
@@ -363,15 +350,14 @@ No human elicitation occurred; nothing was invented. Resolutions, per the headle
 
 1. **Open questions adopted at spec § 11 defaults** (same resolutions as PRD § 8): Q1 exact parity on actionable views; Q2 on-demand Dagster, acquisition re-verify at Wave C; Q3 repo model-backend routing, no hardcoded endpoint; Q4 GitHub Pages, host-agnostic emitter; Q6 consolidate mapping on migrated Phase C; Q7 Basilisk built once as Kedro nodes. Each remains a scheduled re-check at its gating wave (Deferred).
 2. **Paradigm, stack, and boundaries are `[ADOPTED]`**, not invented — the spec/PRD settled them; this spine ratifies and fixes the divergence points.
-3. **Altitude = feature**: the spine keeps the waves (epics) coherent; per-story detail belongs to `bmad-create-epics-and-stories` + TEA `atdd`. `[ASSUMPTION]`
+3. **Altitude = feature**: the spine keeps the waves (epics) coherent; per-story detail belongs to `bmad-agent-po` + TEA `atdd`. `[ASSUMPTION]`
 4. **Stack verification** was performed against the live `pixi.toml` (2026-07-17) rather than the web — the FR-15 doctrine is explicit that the conda-forge in-env build, not upstream declarations, is ground truth (the GX lesson); spec live-verifications date 2026-07-16.
-5. **Volatile counts** (phases, CLIs, tools, schema version) are cited via spec § 3.3 + `intake-groundtruth-2026-07-17.md`, not free-standing literals. Brownfield `architecture-cf-atlas.md` carries older literals (v28/22-phase era body text); § 3.3 is authoritative — recorded as a sync note, not a conflict.
-6. **`bmad-switch pyforge-atlas`** supersedes the spec's pre-intake `local-recipes` literal (deviation carried from PRD § 9.11 into AD-18).
+5. **Volatile counts** (phases, CLIs, tools, schema version) are cited via spec § 3.3 + `intake-groundtruth-2026-07-17.md`, not free-standing literals. Brownfield `architecture-conda-forge-atlas.md` carries older literals (v28/22-phase era body text); § 3.3 is authoritative — recorded as a sync note, not a conflict.
 7. **Sensor tension recorded**: § 5.9 sensors vs Q2's no-daemon default — resolved as Deferred with a Wave-G revisit condition, not decided here.
 8. **Conditional Phase T** (trendshift Track A) joins the surface only if shipped before Wave B completes; re-check with live groundtruth at execution start. Not modeled as an AD.
 9. **Reviewer-gate deltas (2026-07-17)**: the gate (rubric walker + version lens + adversarial two-units lens + input reconciliation, artifacts in `reviews/`) added AD-23, six convention rows (join keys, Parquet layout, schema evolution, degradation vocabulary, external-source governance, timestamp normalization), the AD-13 last-good/staleness mechanism, the AD-12 single-producer scope split, and the AD-16 PyPI-exception record. Two reality tensions surfaced and recorded rather than resolved: `boring-semantic-layer`/`kedro-mcp` are PyPI-sourced today (vs FR-15's conda-forge-only doctrine), and MinIO exists in-env only as the Python SDK, not a server (Wave-H precondition).
 
-10. **Correct-course 2026-07-17 (owner-approved, attended)**: the deferred physical-scaffold-naming slot filled with the pyforge-warden-aligned packaging convention (new Packaging & namespace row; AD-12 schema-by-import; A1/F4 AC deltas in epics.md). Dependency inventory fixed: one optional code edge atlas→warden (`[gate]` extra), zero warden→atlas code edges, warden's consumption of atlas datasets (KEV/EPSS/velocity/mapping) is data-level and optional-if-present — both tools remain independently installable and runnable. Proposal: `sprint-change-proposal-2026-07-17.md`.
+10. **Correct-course 2026-07-17 (owner-approved, attended)**: the deferred physical-scaffold-naming slot filled with the pyforge-warden-aligned packaging convention (new Packaging & namespace row; AD-12 schema-by-import; A1/F4 AC deltas in tickets.toml). Dependency inventory fixed: one optional code edge atlas→warden (`[gate]` extra), zero warden→atlas code edges, warden's consumption of atlas datasets (KEV/EPSS/velocity/mapping) is data-level and optional-if-present — both tools remain independently installable and runnable. Proposal: `sprint-change-proposal-2026-07-17.md`.
 
 ## Deferred
 
@@ -393,7 +379,7 @@ Intentionally undecided, each with its owner/revisit condition:
 - **Parity-diff comparison granularity beyond the Q1 views** → B4 evidence record.
 - **BOD-26-04-style risk-tiered threshold mode** for FR-18 → recorded future option, promotion needs evidence.
 - **Phase B.6 full yanked detection** (prefix.dev GraphQL `variants.yankedReason` hook) → optional follow-on after B1, not this migration.
-- **kedro-viz prototype refresh** (`prototypes/cf-atlas-kedro-viz`) → follow-up effort, predates the seven-pipeline decomposition.
+- **kedro-viz prototype refresh** (`prototypes/conda-forge-atlas-kedro-viz`) → follow-up effort, predates the seven-pipeline decomposition.
 - **Wiki persona prompt content + crew design detail** → H1/H2 story specs (H2 is dev-auto for exactly this judgment).
 
 ## Currency reconciliation — 2026-08-26
@@ -501,20 +487,11 @@ Specs, rekey 2026-09-17`, `rekey-2026-09-17.md`) and code motion through
 
 ## Satellite: Unity Data Stack
 
-> **Folded in verbatim 2026-08-02** from
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-unity-data-stack-2026-07-25/ARCHITECTURE-SPINE.md`
-> (status at fold-in: `final`). Its `AD-1`..`AD-23` are renumbered here to
-> `AD-24`..`AD-46` to continue this document's sequence — every
-> cross-reference below (Invariants & Rules, Consistency Conventions, Stack,
-> Structural Seed, Capability → Architecture Map, Deferred, Open Questions,
-> and Assumptions) has been updated to match. `AQ-`/`AA-` question and
-> assumption IDs are left as originally numbered (local to this satellite
-> section, not part of the primary spine's numbering). See that archived
-> path for the original, independently-numbered document (`AD-1`..`AD-23`
-> there). This satellite's own `binds:`/`sources:`
-> frontmatter (PRD §5.1–§5.9, FR-1…FR-60) is local to
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-unity-data-stack-2026-07-25/prd.md`'s own numbering, independent
-> of the primary spine's `binds:` above.
+> Its `AD-1`..`AD-23` are renumbered here to `AD-24`..`AD-46` to continue this document's sequence — every
+> cross-reference below (Invariants & Rules, Consistency Conventions, Stack, Structural Seed, Capability →
+> Architecture Map, Deferred, Open Questions, and Assumptions) has been updated to match. `AQ-`/`AA-` question and
+> assumption IDs are left as originally numbered (local to this satellite section, not part of the primary spine's
+> numbering). See that archived path for the original, independently-numbered document (`AD-1`..`AD-23` there).
 
 ### Architecture Spine — Unity Data Stack
 
@@ -1086,16 +1063,9 @@ Not invented, not silently resolved. Each blocks something specific.
 
 ## Satellite: Wasm Analytics Stack
 
-> **Folded in verbatim 2026-08-02** from
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-wasm-analytics-stack-2026-07-25/ARCHITECTURE-SPINE.md`
-> (status at fold-in: `final`). Its `AD-1`..`AD-10` are renumbered here to
-> `AD-47`..`AD-56` to continue this document's sequence (after Unity Data
-> Stack's `AD-24`..`AD-46` above) — every cross-reference below has been
-> updated to match. See that archived path for the original,
-> independently-numbered document (`AD-1`..`AD-10` there). This satellite's
-> own `binds:`/`sources:` frontmatter (FR-1…FR-17) is local to
-> `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-wasm-analytics-stack-2026-07-25/prd.md`'s own numbering,
-> independent of the primary spine's `binds:` above.
+> Its `AD-1`..`AD-10` are renumbered here to `AD-47`..`AD-56` to continue this document's sequence (after Unity Data
+> Stack's `AD-24`..`AD-46` above) — every cross-reference below has been updated to match. See that archived path for
+> the original, independently-numbered document (`AD-1`..`AD-10` there).
 
 ### Architecture Spine — Wasm Analytics Stack
 
@@ -1619,12 +1589,10 @@ amended. Two divergences are recorded here and left unrepaired.
 
 - **AD-16 (pixi-first, conda-forge-only; binds every dependency).** Reads as written. numpy comes from conda-forge, is
   declared at the floor the env resolves (`pyproject.toml:37`, `pixi.toml:57`), and is already in the library catalog.
-  The gap is in the gate that found the missing declaration. `tests/packaging/test_dependency_completeness.py` runs
-  only among marshal's verify commands (`pyforge-marshal/planning-artifacts/marshal-policy.toml:96`). It does not run
-  in:
+  It does not run in:
   - `pr-preflight-lanes` (`pixi.toml:1680`);
   - `pyforge-atlas-test`, which runs another file from that directory (`pixi.toml:2842`);
-  - atlas's `verify_commands` (`planning-artifacts/marshal-policy.toml:51`–`:54`);
+  - atlas's `verify_commands` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml:51`–`:54`);
   - any workflow.
 
   AD-11's verify set never named it, and `DW-atlas-retro-2026-10-15-4` holds the fix. `brotli` is still undeclared
@@ -1641,7 +1609,7 @@ amended. Two divergences are recorded here and left unrepaired.
     others wrote.
 
   So the producer-owns-dataset rule holds, and only the enumeration is stale. Amending it is the Spec owner's call,
-  through `bmad-architecture`.
+  through `bmad-agent-architect`.
 - **AD-7 (MCP surface). Recorded divergence, in wording only.** The trigger set has eight names, and the other four
   registered pipelines are left out on purpose (`NO_MCP_TRIGGER_PIPELINES`, `tests/unit/mcp/test_audit_mapping.py:73`).
   But `list_pipelines()` says it returns "The registered pipeline names" (`mcp/tools.py:246`). The comment above
@@ -1771,8 +1739,6 @@ and its two addenda).*
 - **The kernel decisions hold.** The Spec's markers now say what is built, open or retired (ATLAS-CAP-44..ATLAS-CAP-47 retired
   since 2026-09-09; ATLAS-CAP-7, ATLAS-CAP-43, ATLAS-CAP-52 and ATLAS-CAP-58..ATLAS-CAP-60 name their open attended halves; ATLAS-CAP-61..ATLAS-CAP-67 and
   ATLAS-CAP-69 shipped). None of that changes a *how*: AD-1..AD-23 read as written.
-- **Frontmatter.** The intake spec source carries its `archive/` prefix (it moved under `archive/docs/specs/`), and
-  `currency_review` names this pass.
 
 No AD is added, removed or amended.
 

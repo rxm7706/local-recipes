@@ -1,90 +1,44 @@
 # pyforge-atlas — planning artifacts
 
-BMAD Tier-2 output for this project, and the repo's **reference layout** for what a complete
-planning-artifacts tree looks like under bmad-method ≥ 6.10 with bmad-loop.
+**Atlas** — the data pipelines and read surfaces for conda-forge package intelligence (Kedro, Dagster, DuckDB).
+Distribution and CLI `pyforge-atlas`, module `pyforge.atlas`.
 
-Status: **shipped** — 46 of 46 stories (32 kedro-migration via PRs #69-#102, plus Epics 11-13 since; re-verified 2026-08-10)
-(2026-07-17/18). These artifacts describe what Atlas *is*, in the present tense, not a plan for
-building it.
+This folder is Atlas's initiative. Its Spec is
+[`initiative-pyforge-atlas.md`](initiative-pyforge-atlas.md). What each kind of file is for, who writes it and which check
+holds it is in [`_bmad-output/EXEMPLAR-STANDARD.md`](../../../EXEMPLAR-STANDARD.md)
+§ *The initiative folder in detail*. Names, statuses and ids are in
+[the chain standard](../initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md). Execution output is not here:
+it is Tier 3, in the gitignored `implementation-artifacts/` of `_bmad-output/projects/pyforge-atlas/`.
 
-## Layout
+## What is here
 
-```
-planning-artifacts/
-├── specs/
-│   ├── ./          # the Spec kernel + its peer companions
-│   │   ├── SPEC.md                  #   the contract: Why / Capabilities / Constraints / Non-goals
-│   │   ├── signals.md               #   companion: 23 ported phases → nodes, the 3 additive riders
-│   │   ├── catalog-contract.md      #   companion: 7 pipelines × 86 datasets, TTLs, identity
-│   │   ├── degradation-contract.md  #   companion: the 3 markers, the exit projection
-│   │   └── gate-contract.md         #   companion: the 7 gates
-│   └── spec-<story>.md × 47         # per-story specs (tracked, durable — never Tier-3)
-├── prd-pyforge-atlas-2026-07-17/
-│   ├── prd.md, addendum.md, .memlog.md, review-*.md, validation-report.{md,html}
-├── architecture-pyforge-atlas-2026-07-17/
-│   ├── ARCHITECTURE-SPINE.md, .memlog.md, reviews/
-├── brief-pyforge-atlas-2026-07-25/brief-pyforge-atlas-2026-07-25.md
-├── research/                        # domain + technical currency research
-├── retros/                          # 10 per-epic retros + SYNTHESIS.md
-├── epics.md                         # 12 epics / 46 stories, each with its delivery record
-├── deferred-work-ledger.md          # all 52 deferrals, tracked (Tier-3 copy was truncated)
-└── *-2026-07-17.md                  # readiness, groundtruth, closeout, sprint-change proposal
-```
+| Path | What it holds |
+|---|---|
+| `initiative-pyforge-atlas.md` | the Spec |
+| `.memlog.md` | the decisions behind it, oldest first |
+| `capabilities-pyforge-atlas/` | each capability's intent and success |
+| `prd-pyforge-atlas-2026-07-17/` | the PRD |
+| `architecture-pyforge-atlas-2026-07-17/` | the architecture decisions |
+| `brief-pyforge-atlas-2026-07-25/` | the brief |
+| `domain-*/`, `market-*/`, `technical-*/`, `research/` | research |
+| `implementation-readiness-report-*/` | dated readiness gates |
+| `sprint-change-proposal-*/` | dated course corrections |
+| `test-architecture.md`, `test-design-architecture.md`, `test-design-qa.md`, `test-design-progress-system.md`, `test-design/` | test architecture and test design |
+| `tickets/` | the ticket tree: epics, Stories, plans and results |
+| `retros/` | station retrospectives; an epic's own sits beside its epic file |
+| `deferred-work-ledger.md` | deferrals and their resolutions |
+| `marshal-policy.toml` | the station's dispatch settings |
+| `rekey-*.md` | the old and new id of renumbered work |
+| `specs/` | no story record: see [`specs/README.md`](specs/README.md) |
+| `contract.md`, `glossary.md` | the public surface of the package, and its terms |
 
-## The kernel/companion split
+## Specific to this station
 
-The **kernel** (`SPEC.md`) states each contract once, compressed. A **companion** holds the
-table that contract compresses. The rule for deciding where something goes:
-
-> If a normative claim in the kernel cannot be reviewed or refuted without an enumeration,
-> that enumeration is a companion — a contract, not documentation.
-
-Concretely: "TTLs are declared per dataset, never a global constant" is unverifiable without the
-TTL table, so the table is `catalog-contract.md`. "Gates are never weakened" is unenforceable
-against an unenumerated set, so the set is `gate-contract.md`.
-
-Kernel Constraints cross-reference their companion inline (*"Full projection:
-`degradation-contract.md`."*). Frontmatter keeps the two roles distinct:
-
-- `companions:` — **peer contracts** in this directory. Normative. Part of the contract.
-- `sources:` — dreams, the legacy intake spec, the planning chain (PRD / spine / epics),
-  briefs, research. Traceability; consult for narrative rationale the contract omits.
-
-This split is grafted from `pyforge-warden`, which established the pattern
-(`verdict-contract.md` / `axes.md` / `extraction-contract.md`).
-
-## Story specs are durable
-
-Per-story specs live here, **tracked**, not in gitignored `implementation-artifacts/`. In a
-spec-driven build the spec *is* the contract, so it must survive worktree teardown and exist in
-every clone. See `specs/README.md` for this project's per-story provenance — 12 are full
-original dev specs; 20 were rebuilt, because waves B9–H4 ran through an in-session agent loop
-that never emitted story files.
-
-Each rebuilt spec carries a `## Delivery Record` derived exactly from its merged PR (`gh`), and
-says plainly that no original existed. Nothing in them is invented.
-
-**All carry uniform `status: shipped` (46 shipped + 1 superseded as of 2026-08-10; 3 spec-10-x files still lack frontmatter — re-plan item) YAML frontmatter** (operator decision 2026-07-27,
-`AUD-ATLAS-045`; applied 2026-07-28).
-
-This reverses an earlier convention recorded here, and the trade is worth stating rather than
-quietly overwriting. The 12 recovered originals never had frontmatter — the `bmad-create-story`
-outputs they are didn't emit any — so this section previously argued that normalizing them
-"costs more in provenance than it buys in uniformity." The operator chose uniformity: one
-status field, queryable across the whole set, is worth more than byte-faithfulness to the
-recovered bytes.
-
-**What that costs, precisely.** The 12 are no longer byte-identical to what was recovered.
-Their **bodies still are**: the added block sits above the `<!-- RECOVERED … -->` banner,
-nothing below it was touched, and each added block says so in a `frontmatter_note`. So the
-provenance claim survives — narrowed from "this file is the recovered original" to "this file's
-body is the recovered original."
-
-**Verify by class, not uniformly.** Frontmatter must parse on all; the `<!-- RECOVERED -->`
-banner must survive on the 12. Both are checked — 32/32 and 12/12 as of 2026-07-28 (46-spec set re-swept 2026-08-10: 46 shipped + 1 superseded, 3 spec-10-x lack frontmatter).
-
-## Regenerating
-
-Read `../../../../CLAUDE.md` § *Keeping BMAD artifacts in sync* first. Address this project by
-**physical path** (`_bmad-output/projects/pyforge-atlas/…`) or `BMAD_ACTIVE_PROJECT=pyforge-atlas`
-— never let a parallel agent touch `scripts/bmad-switch`, which is per-working-tree global state.
+- **Companions.** Each of these holds the table that a line of the Spec compresses ([the kernel/companion rule](../../../EXEMPLAR-STANDARD.md#the-kernelcompanion-rule)):
+  `signals.md`, `catalog-contract.md`, `catalog-sources.md`, `live-sources.md`, `degradation-contract.md`,
+  `gate-contract.md`, `complete-export-contract.md`, `tier-taxonomy.md` and `constitution-provenance.md`.
+- **A user interface of its own.** `DESIGN.md` and `EXPERIENCE.md` are the visual and behavioural spines of the read
+  surfaces; `design-thinking-atlas-19-pages-2026-08-28.md` is the design session for the page set.
+- **Records of the planning phase**, each of its date: `agents-and-skills.md`, `intake-groundtruth-2026-07-17.md` and
+  `planning-phase-closeout-2026-07-17.md`.
+- **Retrospectives of the first epics** are in [`retros/`](retros/README.md), not beside their epics.

@@ -8,7 +8,7 @@ status: "shipped"
 
 # Convergence — what is already covered, and by what
 
-Companion to `SPEC.md` (spec-pyforge-unifying-strategy). Computed against `main` @ `73291bd299`,
+Companion to the initiative ticket (spec-pyforge-unifying-strategy). Computed against `main` @ `73291bd299`,
 2026-08-24, per the repo's standing check-convergence-before-new-FR rule. Downstream reads this
 to know which capabilities NOT to re-mint, which of the Dream's factual premises are wrong, and
 which adjacent items this Spec deliberately does not absorb.
@@ -47,7 +47,7 @@ Recorded here because acceptance criteria must not be written against a false pr
 1. **Lane 1 / the Guildhall is Marshal's, not Herald's.** Herald's own Spec makes this an explicit
    non-goal: *"Owning the console. The Guildhall is Marshal's ([[factory-console]]); Herald
    supplies its conviction and its look, not its machinery"*
-   (`specs/spec-pyforge-herald/SPEC.md:137`). The live Guildhall is Marshal's static
+   (`spec-pyforge-herald`, Non-goals). The live Guildhall is Marshal's static
    `docs/dashboard/` (`spec-factory-console`, `shipped`). Herald's own web surface is a shipped
    **React + Vite** app at `src/shared/packages/pyforge-herald/web/` (Epic 7 `done`) — not a CMS.
    Any Wagtail Lane 1 work therefore lands against **Marshal's** console ownership.
@@ -93,10 +93,7 @@ Two **shipped, `done`** stories do exactly what it prohibits:
 RFC-5 was accepted **as written** on 2026-08-24 and then **revised the same day**, once Phase-2
 research established the literal directive is not implementable: `post_migrate` is the only
 supported mechanism populating `django_content_type`, `auth_permission` and `django_site`, and
-`create_test_db` builds every test database by running `migrate`. Either reopens both stories
-regardless. `bmad-correct-course` decides the ledger shape (new superseding epic vs. reopening
-Epic 11). `resilience-invariants.md` carries the binding form; the two questions below are settled
-there rather than left to inherit:
+`create_test_db` builds every test database by running `migrate`.
 
 - **Django's own built-in apps** (`auth`, `sessions`, `contenttypes`, `admin`, `allauth`) generate
   DDL through `django_migrations`. The revision resolves this by moving enforcement off the
@@ -141,8 +138,8 @@ there rather than left to inherit:
 - **`bmad-drift-check` `pin-missing`** and 41 warnings are the pre-2026-08-24 baseline.
 - **Marshal's `spec-factory-console` is absorbed as a correction, not as scope.** UNIFY-CAP-2 supersedes
   the console it specifies, so that spec must be retired — but the *console's own* remaining
-  backlog, if any, is Marshal's and is not pulled into this chain. The correction says "superseded
-  by UNIFY-CAP-2"; it does not adopt Marshal's open work.
+  backlog, if any, is Marshal's and is not pulled into this chain. The correction names UNIFY-CAP-2
+  as what stands in the console's place; it does not adopt Marshal's open work.
 
 ## The residual this Spec binds (for cross-check)
 
@@ -176,5 +173,4 @@ RFC-5 leftover. Recorded on the 12.7 verification addendum and
 ## Drain bind (2026-08-25)
 
 Peer stations drained on **one UNIFY-CAP-18 process-hook story** each after steward 32-1. They do not
-clone Epics 18–30. Campaign engine was worktree `bmad-build-auto` under a singleton coordinator;
-marshal Epic 22 verbs exist as product. Host never imports `pyforge.*`.
+clone Epics 18–30. Host never imports `pyforge.*`.

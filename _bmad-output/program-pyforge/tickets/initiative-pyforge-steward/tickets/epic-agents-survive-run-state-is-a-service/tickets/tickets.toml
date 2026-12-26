@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-12", "STEWRD-REQ-40", "UNIFY-CAP-17", "UNIFY-CAP-4"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "21-1-supervisor-tables-in-public"
+ledger_key = "21-1-supervisor-tables-in-public"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-11", "UNIFY-CAP-4"]
 after = ["18.1", "18.3"]
 hitl = false
 risk = "low"
-v6_key = "21-2-atlas-mcp-on-the-host-dual-era"
+ledger_key = "21-2-atlas-mcp-on-the-host-dual-era"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-12", "UNIFY-CAP-4"]
 after = ["21.1", "21.2"]
 hitl = false
 risk = "low"
-v6_key = "21-3-start-get-survives-disconnect"
+ledger_key = "21-3-start-get-survives-disconnect"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-REQ-11", "UNIFY-CAP-4"]
 after = ["21.3"]
 hitl = false
 risk = "low"
-v6_key = "21-4-the-other-seven-mcp-faces"
+ledger_key = "21-4-the-other-seven-mcp-faces"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-REQ-40", "STEWRD-REQ-41", "STEWRD-REQ-42", "UNIFY-CAP-10", "UN
 after = ["21.1"]
 hitl = false
 risk = "low"
-v6_key = "21-5-front-door-queries-the-supervisor"
+ledger_key = "21-5-front-door-queries-the-supervisor"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["STEWRD-REQ-11", "STEWRD-REQ-12", "UNIFY-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-6-a-start-tool-with-no-work-behind-it-says-so"
+ledger_key = "21-6-a-start-tool-with-no-work-behind-it-says-so"

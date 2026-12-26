@@ -213,13 +213,7 @@ def _resolve_project_slug_with_source(repo_root: Path, explicit: str | None) -> 
     Returns ``("", None)`` when nothing resolves. The source string names
     ``explicit --project`` or ``BMAD_ACTIVE_PROJECT`` for INFO
     ``slug-unresolved`` findings when the slug refuses to render.
-
-    The active-project marker a loop home carries is not read (marshal Story
-    139.17): it retired with the move to BMAD v7, where an interactive
-    session selects its initiative the upstream way and automation names it
-    with ``BMAD_ACTIVE_PROJECT``. A parked home keeps the marker ``marshal
-    init`` wrote; nothing reads it. ``repo_root`` stays in the signature so
-    every caller keeps its shape."""
+    ``repo_root`` stays in the signature so every caller keeps its shape."""
     if explicit is not None:
         return explicit, "explicit --project"
     from_env = os.environ.get("BMAD_ACTIVE_PROJECT", "")
@@ -232,10 +226,9 @@ def _resolve_project_slug(repo_root: Path, explicit: str | None) -> str:
     """The project whose policy layer applies to ``repo_root``.
 
     Precedence mirrors `cli/config.py`'s own (`--project` beats
-    `BMAD_ACTIVE_PROJECT`). Since marshal Story 139.17 there is no third
-    source: the loop home's active-project marker retired with the move to
-    BMAD v7, and a parallel agent passes `BMAD_ACTIVE_PROJECT` per
-    invocation. `is not None`, never `or`: an explicit `--project ""` wins
+    `BMAD_ACTIVE_PROJECT`). There is no third
+    source (marshal Story 139.17): a parallel agent passes
+    `BMAD_ACTIVE_PROJECT` per invocation. `is not None`, never `or`: an explicit `--project ""` wins
     over the env var, the same trap `run_config` documents."""
     slug, _source = _resolve_project_slug_with_source(repo_root, explicit)
     return slug
@@ -418,8 +411,7 @@ def _add_json_quiet_flags(parser: argparse.ArgumentParser) -> None:
 def _add_project_flag(parser: argparse.ArgumentParser) -> None:
     """Story 28.3: which project's policy layer supplies the ``[context]``
     declaration. Omitted resolves through ``BMAD_ACTIVE_PROJECT`` (see
-    ``_resolve_project_slug``; the loop home's active-project marker is not
-    read since marshal Story 139.17)."""
+    ``_resolve_project_slug``)."""
     parser.add_argument(
         "--project",
         dest="project",

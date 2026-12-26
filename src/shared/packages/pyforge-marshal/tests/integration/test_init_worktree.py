@@ -1,7 +1,7 @@
 """Integration tests for ``marshal init``/``homes``/``preflight``/``teardown``.
 
 Most cases are ``@pytest.mark.slow`` (real ``git``/filesystem I/O in a throwaway
-repo with tracked ``_bmad-output/projects/<slug>/planning-artifacts/`` on
+repo with a tracked ``_bmad-output/projects/<slug>/`` on
 ``main``). Story 104.1 adds fast cases (no ``slow`` marker) for root
 ``.mcp.json`` gitignore behavior after ``marshal init``.
 
@@ -19,11 +19,11 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.marshal.adapters.harness_bmadloop import BmadLoopHarness
 from pyforge.marshal.adapters.vcs_git import GitVcs
 from pyforge.marshal.cli import config as marshal_config
 from pyforge.marshal.cli.main import main
 from pyforge.marshal.core import status as status_core
-from pyforge.marshal.scope import verify_scope
 from pyforge.marshal.seed.state import store as seed_state_store
 
 
@@ -39,7 +39,7 @@ def _build_repo(tmp_path: Path, slug: str) -> Path:
     _git(repo, "init", "-b", "main")
     _git(repo, "config", "user.email", "test@example.com")
     _git(repo, "config", "user.name", "Test")
-    project_dir = repo / "_bmad-output" / "projects" / slug / "planning-artifacts"
+    project_dir = repo / "_bmad-output" / "projects" / slug
     project_dir.mkdir(parents=True)
     (project_dir / ".gitkeep").write_text("", encoding="utf-8")
     _git(repo, "add", "-A")
@@ -55,22 +55,11 @@ def test_init_end_to_end_provision_then_idempotent_rerun(tmp_path, monkeypatch, 
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(loop_home_root))
     monkeypatch.chdir(repo)
 
-    # Story 1.5 AC: "the main checkout's own marker and symlinks are
-    # unchanged" -- seed state resembling a real pre-move (switch-launcher-established)
-    # main checkout (a DIFFERENT active project, BOTH top-level artifact
-    # links) so this is a genuine regression check, not a trivially-true
-    # "still absent" one. The implementation-artifacts link matters most:
-    # it is the surface this story's canonical-Tier-3 writes come closest
-    # to.
-    repo_marker = repo / "_bmad" / "custom" / ".active-project"
-    repo_marker.parent.mkdir(parents=True)
-    repo_marker.write_text("some-other-project\n", encoding="utf-8")
-    repo_planning_link = repo / "_bmad-output" / "planning-artifacts"
-    repo_planning_link.symlink_to(Path("projects/some-other-project/planning-artifacts"))
+    # Story 1.5 AC: the main checkout's own top-level link is unchanged --
+    # seeded naming a DIFFERENT project, so this is a genuine regression
+    # check, not a trivially-true "still absent" one.
     repo_impl_link = repo / "_bmad-output" / "implementation-artifacts"
     repo_impl_link.symlink_to(Path("projects/some-other-project/implementation-artifacts"))
-    repo_marker_before = repo_marker.read_text(encoding="utf-8")
-    repo_planning_link_target_before = repo_planning_link.readlink()
     repo_impl_link_target_before = repo_impl_link.readlink()
 
     first_exit = main(["init", slug])
@@ -79,16 +68,10 @@ def test_init_end_to_end_provision_then_idempotent_rerun(tmp_path, monkeypatch, 
     assert "worktree: done" in first_out
     assert "tier3_backlink: done" in first_out
     assert "symlink: done" in first_out
-    assert "marker: done" in first_out
     assert f"export BMAD_ACTIVE_PROJECT={slug}" in first_out
 
     home = loop_home_root / slug
     assert home.is_dir()
-    marker = home / "_bmad" / "custom" / ".active-project"
-    link = home / "_bmad-output" / "planning-artifacts"
-    assert marker.read_text(encoding="utf-8").strip() == slug
-    assert link.is_symlink()
-    assert link.resolve() == (home / "_bmad-output" / "projects" / slug / "planning-artifacts").resolve()
 
     # Story 1.5: the home's Tier-3 store resolves to the SAME real
     # directory as the repo's own canonical copy -- one canonical store,
@@ -99,13 +82,11 @@ def test_init_end_to_end_provision_then_idempotent_rerun(tmp_path, monkeypatch, 
     assert canonical_tier3.is_dir()
     assert home_tier3.resolve() == canonical_tier3.resolve()
 
-    # Story 136.8: the top-level link the installed BMAD config resolves
-    # `implementation_artifacts` through -- relative, reaching that same
-    # canonical store, and completing the triangle `verify_scope` reads.
+    # Story 136.8: the top-level link -- relative, reaching that same
+    # canonical store.
     home_impl_link = home / "_bmad-output" / "implementation-artifacts"
     assert home_impl_link.readlink() == Path("projects") / slug / "implementation-artifacts"
     assert home_impl_link.resolve() == canonical_tier3.resolve()
-    assert verify_scope(home, slug) is None
 
     # the new branch was created FROM main; main itself was never checked
     # out a second time (the main checkout stays on main throughout).
@@ -114,8 +95,6 @@ def test_init_end_to_end_provision_then_idempotent_rerun(tmp_path, monkeypatch, 
     main_branch = _git(repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     assert main_branch == "main"
 
-    marker_mtime_before = marker.stat().st_mtime_ns
-    link_target_before = link.readlink()
     tier3_link_target_before = home_tier3.readlink()
     impl_link_inode_before = home_impl_link.lstat().st_ino
 
@@ -125,19 +104,14 @@ def test_init_end_to_end_provision_then_idempotent_rerun(tmp_path, monkeypatch, 
     assert "worktree: skipped" in second_out
     assert "tier3_backlink: skipped" in second_out
     assert "symlink: skipped" in second_out
-    assert "marker: skipped" in second_out
 
-    # true zero-write no-op: neither artifact was touched by the second run
-    assert marker.stat().st_mtime_ns == marker_mtime_before
-    assert link.readlink() == link_target_before
+    # true zero-write no-op: neither link was touched by the second run
     assert home_tier3.readlink() == tier3_link_target_before
     assert home_impl_link.lstat().st_ino == impl_link_inode_before  # a repoint would replace the link
 
-    # the main checkout's own marker/symlinks, seeded above, are untouched
+    # the main checkout's own link, seeded above, is untouched
     # by either run -- `marshal init` never writes to `repo_root` itself
     # beyond creating the canonical Tier-3 directory.
-    assert repo_marker.read_text(encoding="utf-8") == repo_marker_before
-    assert repo_planning_link.readlink() == repo_planning_link_target_before
     assert repo_impl_link.readlink() == repo_impl_link_target_before
 
 
@@ -162,7 +136,7 @@ def test_init_refuses_a_real_nonempty_local_tier3_directory(tmp_path, monkeypatc
     # non-empty directory before/instead of the backlink.
     home_tier3.unlink()
     home_tier3.mkdir()
-    stray_file = home_tier3 / "sprint-status.yaml"
+    stray_file = home_tier3 / "run.yaml"
     stray_file.write_text("status: in-progress\n", encoding="utf-8")
 
     second_exit = main(["init", slug])
@@ -181,13 +155,13 @@ def test_init_refuses_a_real_nonempty_local_tier3_directory(tmp_path, monkeypatc
 @pytest.mark.slow
 def test_homes_end_to_end_two_clean_worktrees_then_a_real_desync(tmp_path, monkeypatch, capsys):
     """Story 1.6: real ``git worktree list`` auto-discovery against two
-    real ``marshal init``-provisioned worktrees, then a hand-edited marker
+    real ``marshal init``-provisioned worktrees, then a hand-moved link
     (exactly the kind of external tampering ``marshal homes`` exists to
     catch) really trips ``MRS-HOMES-001`` on a second real invocation."""
     slug_one = "acme"
     repo = _build_repo(tmp_path, slug_one)
     slug_two = "beta"
-    beta_dir = repo / "_bmad-output" / "projects" / slug_two / "planning-artifacts"
+    beta_dir = repo / "_bmad-output" / "projects" / slug_two
     beta_dir.mkdir(parents=True)
     (beta_dir / ".gitkeep").write_text("", encoding="utf-8")
     _git(repo, "add", "-A")
@@ -214,10 +188,11 @@ def test_homes_end_to_end_two_clean_worktrees_then_a_real_desync(tmp_path, monke
     assert payload["data"]["main_checkout"]["desynced"] is False
     assert payload["findings"] == []
 
-    # Real external tampering: hand-edit acme's own marker to name a
-    # different project while its symlink/branch stay put.
-    acme_marker = loop_home_root / slug_one / "_bmad" / "custom" / ".active-project"
-    acme_marker.write_text(f"{slug_two}\n", encoding="utf-8")
+    # Real external tampering: point acme's own top-level link at a
+    # different project while its branch stays put.
+    acme_link = loop_home_root / slug_one / "_bmad-output" / "implementation-artifacts"
+    acme_link.unlink()
+    acme_link.symlink_to(Path("projects") / slug_two / "implementation-artifacts")
 
     second_exit = main(["homes", "--format", "json"])
     assert second_exit != 0
@@ -230,34 +205,31 @@ def test_homes_end_to_end_two_clean_worktrees_then_a_real_desync(tmp_path, monke
     assert beta_row["desynced"] is False  # unaffected by acme's own tampering
 
 
-def _seed_bmad_config_and_sprint_status(project: Path) -> None:
-    """A real ``_bmad/bmm/config.yaml`` + a real, valid ``sprint-status.yaml``
-    at the path it resolves to: the TOP-LEVEL
-    ``_bmad-output/implementation-artifacts``. Since Story 136.8
-    ``marshal init`` makes that path a link to the project's Tier-3 store,
-    so in a provisioned home the ``mkdir`` below is a no-op and the feed
-    lands in that store, where ``bmad_loop.bmadconfig.load_paths``/
-    ``sprintstatus.load`` find it through the link."""
+def _seed_bmad_config_and_story_feed(project: Path) -> None:
+    """A real BMAD config and a real, valid, empty story feed at the path the installed ``bmad_loop`` resolves from
+    it: the TOP-LEVEL ``_bmad-output/implementation-artifacts``, which ``marshal init`` makes a link to the project's
+    Tier-3 store, so the feed lands in that store."""
     bmad_dir = project / "_bmad" / "bmm"
     bmad_dir.mkdir(parents=True, exist_ok=True)
     (bmad_dir / "config.yaml").write_text(
         "implementation_artifacts: '{project-root}/_bmad-output/implementation-artifacts'\n"
-        "planning_artifacts: '{project-root}/_bmad-output/planning-artifacts'\n",
+        "planning_artifacts: '{project-root}/_bmad-output/planning'\n",
         encoding="utf-8",
     )
     feed_dir = project / "_bmad-output" / "implementation-artifacts"
     feed_dir.mkdir(parents=True, exist_ok=True)
-    (feed_dir / "sprint-status.yaml").write_text("development_status: {}\n", encoding="utf-8")
+    feed = BmadLoopHarness().story_feed_path(project, feed_dir)
+    feed.write_text("development_status: {}\n", encoding="utf-8")
 
 
 def _findings_besides_the_parked_homes(out: str) -> list[str]:
-    """The finding lines of a preflight's text other than ``MRS-SPIN-019``, which every preflight reports while the
+    """The finding lines of a preflight's text other than ``MRS-LOOP-019``, which every preflight reports while the
     loop homes are parked (Story 139.7; DW-marshal-139-21-2)."""
     lines = out.splitlines()
     if "findings:" not in lines:
         return []
     found = [line.strip() for line in lines[lines.index("findings:") + 1 :] if line.startswith("  ")]
-    parked = "MRS-SPIN-019 [warn] the loop homes are parked"
+    parked = "MRS-LOOP-019 [warn] the loop homes are parked"
     return [line for line in found if not (status_core.LOOP_HOMES_PARKED and line.startswith(parked))]
 
 
@@ -289,7 +261,7 @@ def test_preflight_end_to_end_converges_seeds_and_acknowledges(tmp_path, monkeyp
     capsys.readouterr()
 
     home = loop_home_root / slug
-    _seed_bmad_config_and_sprint_status(home)
+    _seed_bmad_config_and_story_feed(home)
     # Story 6.3's own MRS-ADP-003 (projection conformance, now an
     # unconditional `run_preflight` step) expects the canonical skill tree
     # to exist in the home -- a real git-worktree-provisioned loop home
@@ -375,7 +347,7 @@ def _seed_model_ignores_gitignore(repo: Path, *, include_root_mcp_json_rule: boo
 
 
 def _seed_mcp_servers_policy(repo: Path, slug: str) -> None:
-    policy_dir = repo / "_bmad-output" / "projects" / slug / "planning-artifacts"
+    policy_dir = repo / "_bmad-output" / "projects" / slug
     (policy_dir / "marshal-policy.toml").write_text(
         '[mcp_servers.test]\ncommand = "true"\nargs = []\n',
         encoding="utf-8",
@@ -386,16 +358,13 @@ def _seed_mcp_servers_policy(repo: Path, slug: str) -> None:
 
 def _seed_real_gitignore(repo: Path) -> None:
     """Commits the SAME ``.gitignore`` patterns this repo's own root
-    ``.gitignore`` carries for a loop home's ``_bmad/custom/.active-project``
-    marker and its ``_bmad-output/planning-artifacts`` and (Story 136.8)
-    ``_bmad-output/implementation-artifacts`` symlinks -- without this, a
+    ``.gitignore`` carries for a loop home's top-level
+    ``_bmad-output/implementation-artifacts`` symlink -- without this, a
     freshly ``marshal init``-provisioned worktree in a throwaway test repo
     (which starts with no ``.gitignore`` at all) would report those
     ``run_init``-written paths as untracked, making ``has_uncommitted_changes``
     report every fresh home dirty regardless of any REAL uncommitted work."""
     (repo / ".gitignore").write_text(
-        "_bmad/custom/.active-project\n"
-        "_bmad-output/planning-artifacts\n"
         "_bmad-output/implementation-artifacts\n"
         "_bmad-output/projects/*/implementation-artifacts/\n"
         "_bmad-output/projects/*/implementation-artifacts\n",
@@ -718,13 +687,11 @@ def _seed_pre_move_skills(repo: Path) -> None:
     (links / "a").symlink_to(Path("../../.claude/skills/a"))
     (links / "pyforge-x").symlink_to(Path("../../.claude/skills/pyforge-x/active/pyforge-x"))
     # The repository's own ignore lines for what `marshal init` writes (as `_seed_real_gitignore`), and for the
-    # projected tree and the projection manifest, as they stood before the move.
-    (repo / ".gitignore").write_text(_IGNORE_BEFORE_THE_MOVE, encoding="utf-8")
+    # projected tree and the projection manifest.
+    (repo / ".gitignore").write_text(_IGNORE_WITH_A_PROJECTED_TREE, encoding="utf-8")
 
 
-_IGNORE_BEFORE_THE_MOVE = (
-    "_bmad/custom/.active-project\n"
-    "_bmad-output/planning-artifacts\n"
+_IGNORE_WITH_A_PROJECTED_TREE = (
     "_bmad-output/implementation-artifacts\n"
     "_bmad-output/projects/*/implementation-artifacts/\n"
     "_bmad-output/projects/*/implementation-artifacts\n"
@@ -744,7 +711,7 @@ def _commit_the_move(repo: Path) -> None:
         _git(repo, "mv", f".claude/skills/{name}", f".agents/skills/{name}")
         (repo / ".claude" / "skills" / name).symlink_to(Path(f"../../.agents/skills/{name}"))
     (repo / ".gitignore").write_text(
-        _IGNORE_BEFORE_THE_MOVE.replace("/.agents/\n", "/.agents/*\n!/.agents/skills/\n"), encoding="utf-8"
+        _IGNORE_WITH_A_PROJECTED_TREE.replace("/.agents/\n", "/.agents/*\n!/.agents/skills/\n"), encoding="utf-8"
     )
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "move every skill under .agents/skills and link the harness folder")
@@ -766,9 +733,9 @@ def _skill_tree_state(home: Path) -> dict[str, str]:
 
 
 @pytest.mark.slow
-def test_a_home_parked_before_the_move_fast_forwards_and_sync_writes_nothing(tmp_path, monkeypatch, capsys):
-    """Story 139.21 (MARSHL-CAP-6 amended 2026-12-07), on real git: a home parked before the move holds the derived
-    link ``.agents/skills/b`` that sync made and the record of it. It fast-forwards past the move's commit (git
+def test_a_home_holding_a_derived_link_fast_forwards_and_sync_writes_nothing(tmp_path, monkeypatch, capsys):
+    """Story 139.21 (MARSHL-CAP-6 amended 2026-12-07), on real git: a parked home holds the derived
+    link ``.agents/skills/b`` that sync made and the record of it. It fast-forwards past the commit that tracks the folder (git
     replaces the ignored derived link with the tracked folder), its ``git status --porcelain`` is empty, and the next
     ``adapters sync`` reports both trees tracked, changes no entry of either, removes no tracked link and leaves the
     home clean; conform finds no drift; a second sync writes not even the manifest."""
@@ -777,14 +744,14 @@ def test_a_home_parked_before_the_move_fast_forwards_and_sync_writes_nothing(tmp
     _seed_pre_move_skills(repo)
     _git(repo, "add", "-A")
     _git(repo, "add", "-f", ".agents/skills/a", ".agents/skills/pyforge-x")
-    _git(repo, "commit", "-q", "-m", "skills before the move")
+    _git(repo, "commit", "-q", "-m", "skills with a derived link")
     loop_home_root = tmp_path / "loop-homes"
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(loop_home_root))
     monkeypatch.chdir(repo)
 
     assert main(["init", slug]) == 0
     home = loop_home_root / slug
-    # Parked before the move: sync had completed the per-skill tree with `b` and recorded it.
+    # Parked: sync had completed the per-skill tree with `b` and recorded it.
     (home / ".agents" / "skills" / "b").symlink_to(Path("../../.claude/skills/b"))
     manifest = home / ".bmad-loop" / "skill-projection.json"
     manifest.parent.mkdir(parents=True, exist_ok=True)

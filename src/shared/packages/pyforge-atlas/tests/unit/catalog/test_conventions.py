@@ -51,7 +51,7 @@ def test_no_literal_data_filepath_without_data_root(catalog_raw_text):
 def test_output_filepaths_follow_data_layer_name_convention(catalog_config):
     """Persisted outputs live under data/<layer>/<dataset_name>/ — nodes
     never choose physical layout (spine Parquet-layout row). External raw
-    inputs (legacy stores / seeds / API feeds) are exempt unless they
+    inputs (stores / seeds / API feeds) are exempt unless they
     already point under data/ (then the same rule applies). Story 21.1
     (CAP-1): the three § 3.4 external-refresh stores now live under
     `${paths.data_root}/stores/…` (relocated off `.claude/data/…`, so they

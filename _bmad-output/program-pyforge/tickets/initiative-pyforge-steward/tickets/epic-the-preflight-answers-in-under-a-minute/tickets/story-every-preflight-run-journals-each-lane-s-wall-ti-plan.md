@@ -54,7 +54,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not add, drop, reorder or skip a lane — selection is Story 71.2, concurrency Story 71.3.
 - Do not change the `pre-push` hook's command line, its skips or its skip journal (`.steward/preflight-skips.log`, STEWRD-CAP-156); `PYFORGE_PREFLIGHT_SKIP=1` stays the hook's.
 - Do not register a `steward` duty for this.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -111,7 +111,7 @@ Verification:
 
 Residual risk: full `pr-preflight` against live pixi legs remains operator-expensive; journal shape is append-only JSONL with no rotation (future story scope).
 
-## Criteria from v6 epics.md (Story 71.1)
+## Criteria (Story 71.1)
 
 As the operator whose every push waits on `pr-preflight`,
 I want each run to record how long every lane took and how it exited,

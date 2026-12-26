@@ -52,7 +52,7 @@ three `dream_log_*` dates), discarded everything after, and authored real conten
 six acts, 37 numbered sections (floor 18), 4 inline SVG diagrams (floor 3), 20 tables (floor 3),
 92,582 bytes total (floor 90,000). Every count/version/status/date on the page is a `data-fact`
 span backed by a `presentations/presenton-pixi-image/facts.yaml` row. Content is drawn from the
-Dream, the Satellite Spec folded into `pyforge-mason`'s own `SPEC.md`, the frozen epics/PRD/
+Dream, the Satellite Spec folded into `pyforge-mason`'s own initiative ticket, the frozen epics/PRD/
 architecture-spine documents, and the domain + technical research reports — not invented; a
 handful of structural facts with no `facts.yaml` row (the epic/story/FR/NFR/CAP counts, recipe
 count, MVP/Growth-gate numbers) are presented as attributed prose/tables instead of `data-fact`
@@ -77,18 +77,19 @@ trio file). `finalize_plan` against the live Design project (base etag
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `6852f29fbb` (2026-09-17, "Merge pull request #1416 from rxm7706/herald/21-9-presenton-pixi-image-corruption-fix"); also `371757e264` (2026-09-17, "Merge pull request #1405 from rxm7706/herald/21-9-presenton-pixi-image-blocked-corrupt-pos"). Ledger row `21-9-presenton-pixi-image-rebuilt-to-the-standard: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-presenton-pixi-image-rebuilt-to-the-standard-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml`, `presentations/presenton-pixi-image/README.md`, `presentations/presenton-pixi-image/project/Presenton Conda-Native Infographic standalone.html`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `6852f29fbb` (2026-09-17, "Merge pull
+request #1416 from rxm7706/herald/21-9-presenton-pixi-image-corruption-fix"); also `371757e264` (2026-09-17, "Merge
+pull request #1405 from rxm7706/herald/21-9-presenton-pixi-image-blocked-corrupt-pos"). Ledger row
+`21-9-presenton-pixi-image-rebuilt-to-the-standard: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.9)
+## Criteria (Story 21.9)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.3 • **FR/AD:** HERALD-CAP-4 • Wave C
 **Surface:** `presentations/presenton-pixi-image/{project/Presenton Conda-Native Infographic standalone.html,facts.yaml,README.md}` • Design project `c824a332-8e43-4b17-bf84-f38307085289`

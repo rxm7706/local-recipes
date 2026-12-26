@@ -38,4 +38,3 @@ Deliver `diagnose --target … --prescribe` end-to-end: partition, then rank, th
 
 ## Notes
 
-- Converted from v6 `## Epic 3` (ledger key `epic-3`: done).

@@ -11,4 +11,3 @@ Claude Code's built-in safety check refuses `rm -rf $A/$B` on unquoted variables
 
 **How to apply:** Spell the path out before any recursive delete.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cleaning-up-landed-worktrees-and-branches-2026-11.md item (3), archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (8)

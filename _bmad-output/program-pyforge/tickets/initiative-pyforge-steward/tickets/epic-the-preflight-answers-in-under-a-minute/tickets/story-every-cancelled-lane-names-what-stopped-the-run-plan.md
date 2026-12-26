@@ -10,7 +10,6 @@ review_loop_iteration: 3
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-stopped-lane-is-journaled-cancelled-and-the-la-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-no-lane-process-outlives-a-stop-and-a-reduced-la-plan.md
@@ -75,7 +74,7 @@ finding 4), so a pool thread that sees a stop flag always finds its cause.
   - Story 88.1: a dependent of a red lane is journaled `cancelled` with `cancelled_by` the red lane;
   - Story 103.5: `cancelled_by_environment`, the red lane's environment; an interrupt names none.
 
-  This fix mints no CAP and changes no `SPEC.md` text.
+  This fix mints no CAP and changes no initiative ticket text.
 - **Replaces Story 71.10 AC (4), and Story 105.1's matching clause.** A never-started lane now names the stop's
   cause. AC (4) held only for a lane the scheduler never submitted: the pool already named the cause for a lane it
   turned away. So one lane's journal differed by scheduling. Story 105.1 restated it for a deferred docs-site lane
@@ -141,7 +140,7 @@ finding 4), so a pool thread that sees a stop flag always finds its cause.
   blocked dependent change: `cancelled_by` and `cancelled_by_environment` appear on lanes that lacked them, and a
   dependent of a lane turned away on an interrupt names `interrupt` with no environment (AC (6)).
 - Never restructure the scheduler loop or `_mark_dependency_blocked`.
-- Never hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and the preflight
 tests in `spec-pyforge-steward`'s. Append the reconcile to each Spec `spec-surface-check` names, then one scoped stamp
@@ -171,7 +170,7 @@ each (AGENTS.md § Pre-PR item 5).
 - Ledger key: `71-12-every-cancelled-lane-names-what-stopped-the-run`.
 - Ledger status at mint: `backlog`.
 - Deps: S-71.11 (`done`).
-- Spec: `../../../.memlog.md` records the decision; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the decision; the initiative ticket untouched.
 - Surface: `preflight.py` and its unit tests. Epic 71 declares no `[epic_surfaces]` entry in steward's
   `marshal-policy.toml`, so marshal's derived default (`src/shared/packages/pyforge-steward/**` among it) applies.
 
@@ -208,7 +207,7 @@ each (AGENTS.md § Pre-PR item 5).
    the matrix and the Never clause, and pinned by
    `test_a_dependent_of_a_lane_turned_away_on_an_interrupt_names_interrupt` (both `--keep-going` states, ordered by
    events), red on `9fc4cb1c2b`.
-3. **should-fix, fixed.** The mint memlog entry said "No SPEC.md, PRD or spine change" and listed neither the PRD
+3. **should-fix, fixed.** The mint memlog entry said "No initiative ticket, PRD or spine change" and listed neither the PRD
    and spine re-stamps nor the TEA matrix; a later memlog entry corrects it (the memlog is append-only).
 4. **nit, fixed.** `_on_sigint` set `cancel` before it recorded the cause; it now records the cause first, as the red
    path does.
@@ -246,7 +245,7 @@ burners and three concurrent preflight suites on 16 cores), slowest AC (6) call 
    `proc_lock` re-enters the handler and waits on a lock its own thread holds. It exists at `9fc4cb1c2b`, 71.12 does
    not widen it, and it lies outside this story's ACs; it is proposed as its own fix story.
 
-## Criteria from v6 epics.md (Story 71.12)
+## Criteria (Story 71.12)
 
 As the operator reading why a push was refused, or why a test of the preflight went red only under load,
 I want every lane the preflight journals `cancelled` to name what stopped the run,
@@ -257,7 +256,6 @@ So that the journal says the same thing however the scheduler happened to interl
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`_run_lane_in_pool`'s interrupt checks `:999`,
 `:1022`; `run_preflight`'s result assembly after an interrupt `:1427` and after a red stop `:1456`), its unit tests under
 `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-71-12-every-cancelled-lane-names-what-stopped-the-run.md`
 **Given** `9fc4cb1c2b`, where a lane with no result after a stop is journaled `cancelled`, exit 0, 0 s, with no `cancelled_by` (`:1427`,
 `:1456`), as are the lanes `_run_lane_in_pool` turns away on an interrupt (`:999`, `:1022`), while a lane it turns away on a red stop names
 the stop's cause (`:1001`, `:1024`); so `test_red_dependency_cancels_dependents`' lane `a` lost its cause whenever lane `d` went red before

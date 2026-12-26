@@ -45,7 +45,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not change `dispatch_land_heal.py`'s orchestration or `core/dispatch_landing.py`'s classifiers.
 - Do not let a conflicted merge land.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -89,7 +89,7 @@ Verified clean: the `-z --name-only --no-messages` format lists each conflicted 
 - `[nit]` `[patch]` add/add was claimed, not tested — added to `_conflicting_branch`.
 - `[nit]` `[→ follow-up story]` Another project's sprint ledger is classed as mechanical (`is_mechanical_conflict_path` matches the basename), so its conflict is neither healed nor escalated. A directory/file conflict is reported under git's renamed-away name (`dir~branch`) — an escalation still names it; noted.
 
-## Criteria from v6 epics.md (Story 58.1)
+## Criteria (Story 58.1)
 
 As the operator whose dispatch landings hit a merge conflict,
 I want the landing heal to see each conflicted path,
@@ -105,6 +105,6 @@ So that a ledger-only conflict is unioned and retried, and any other conflict is
 **Then** it returns all three paths; a clean merge returns none; an unknown branch, or a conflict that names no file, raises `VcsCommandError`
 **And** the heal over a real conflict outside the ledger returns it in `escalated_paths`; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-214` (FR-214). Restored: `MARSHL-REQ-214` from `archive-v6/epics.md` line 7297 (Story 58.1's `**FR/AD:**` line: `FR-214`).
+The entry covers `MARSHL-REQ-214` (FR-214).

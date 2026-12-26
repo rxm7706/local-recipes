@@ -13,10 +13,9 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # not gated: an added spelling of an existing option; a flag would make one spelling work on some machines only
 surface:
   - 'src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -72,7 +71,7 @@ Ledger key: `57-1-herald-s-verbs-take-both-spellings-for-json`.
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent only. From the review, not fixed here: an invalid value for an option (`herald notice --format yaml`, and already `--type` and `--status`) is reported as an unknown command with its valid subcommands. The wording predates this story and tests pin it for the existing options.
 
-## Criteria from v6 epics.md (Story 57.1)
+## Criteria (Story 57.1)
 
 As a caller scripting more than one station,
 I want herald's verbs to take `--format {text,json}` as well as `--json`,
@@ -81,7 +80,6 @@ So that the same spelling works on every station.
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-185 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: an added spelling of an option each verb already has)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md`
-**Spec:** `planning-artifacts/specs/spec-57-1-herald-s-verbs-take-both-spellings-for-json.md`
 **Given** herald's verbs take `--json` and not `--format {text,json}`
 **When** its parser builder calls `pyforge.core.cli_output.align_json_options`
 **Then** each such verb also takes `--format {text,json}` with the same result, and `contract.md` lists it

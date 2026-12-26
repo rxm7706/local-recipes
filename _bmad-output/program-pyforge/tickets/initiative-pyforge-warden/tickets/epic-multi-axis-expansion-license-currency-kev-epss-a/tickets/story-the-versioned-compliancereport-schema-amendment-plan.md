@@ -12,7 +12,7 @@ context:
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript e35cde46-7b89-45b5-b4c0-0a317a766344.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript e35cde46-7b89-45b5-b4c0-0a317a766344.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -116,7 +116,7 @@ The 1068-line decision record (`finding-id-verdict-encoding-decision.md`, in `co
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
 **Summary:** landed on `main` as `ca254233ed` (2026-08-14, "Merge branch 'bmad-loop/20260813-094917-9bba/6-11-the-classifier-recognizes-a-spike-report' into land/doctor-6"). Ledger row `6-1-the-versioned-compliancereport-schema-amendment: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/SPEC.md`, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
+**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, the `spec-bmad-drift-new-artifact-shape` Spec, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
 **Residual risks:** none recorded — no run record survived to carry them.
 **Follow-up review recommendation:** false
 
@@ -125,7 +125,7 @@ The 1068-line decision record (`finding-id-verdict-encoding-decision.md`, in `co
 - frontmatter `status` `draft` → `done` (ledger row `6-1-the-versioned-compliancereport-schema-amendment: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.1)
+## Criteria (Story 6.1)
 
 As the **owner of the frozen report contract**,
 I want the one deliberate, versioned amendment that admits the new axes,
@@ -133,12 +133,12 @@ So that axes 3+4 and full KEV land without ad-hoc schema drift (FR38).
 
 **Acceptance Criteria:**
 
-**Given** the frozen v1 contract (story 1.1), **When** the amendment lands, **Then** `schema_version` bumps additively (staying `1.x` — `models.py`'s `_SCHEMA_VERSION_RE` pattern is honored, not widened), adding: a per-axis `gating` bool (computed by `config.py`, the single writer); `license` + `currency` report sections each carrying per-section coverage + provenance (FR15's widened per-axis form) (`{source, snapshot_at, max_age_ok}` — the bundled-data age fields, NFR-S9); **the license/currency finding-ID families + typed verdict encoding** (schema-validated fields — policy tables, waivers, and baselines key ONLY on these, never on free-text `indeterminate:` reason tokens); **the post-verdict `actuation` section** (FR40's slot); **the suppression rung-discriminator** (waiver-vs-baseline echo); `kev_date` on findings; `epss` widened to `{score, percentile}`; and per-feed KEV/EPSS provenance. **And** `report.py`'s assembly fails loud on a coverage claim for an unregistered axis (never a silent drop). **And** this story is a **HARD sprint dependency: no 6.x producer story may start before 6.1 is DONE**, and **6.1 itself is HARD-gated on story 6.10's decision record being DONE** — both gates encoded mechanically in `sprint-status.yaml` at regeneration (not a recommendation; numeric key order does NOT express this). **And** the coordinated update set is exactly: `report-schema.json` · `models.py` (+ `to_json_dict` render + sort keys) · `report.py` runtime self-validation + `_REPORT_AXES` · the exact-13 `Component` test (widened deliberately, with Gap-B merge/fold semantics defined for every new `Component` field) · fixtures. **And** no other story widens the schema — the producer re-closes behind this amendment (asserted by the conformance suite).
+**Given** the frozen v1 contract (story 1.1), **When** the amendment lands, **Then** `schema_version` bumps additively (staying `1.x` — `models.py`'s `_SCHEMA_VERSION_RE` pattern is honored, not widened), adding: a per-axis `gating` bool (computed by `config.py`, the single writer); `license` + `currency` report sections each carrying per-section coverage + provenance (FR15's widened per-axis form) (`{source, snapshot_at, max_age_ok}` — the bundled-data age fields, NFR-S9); **the license/currency finding-ID families + typed verdict encoding** (schema-validated fields — policy tables, waivers, and baselines key ONLY on these, never on free-text `indeterminate:` reason tokens); **the post-verdict `actuation` section** (FR40's slot); **the suppression rung-discriminator** (waiver-vs-baseline echo); `kev_date` on findings; `epss` widened to `{score, percentile}`; and per-feed KEV/EPSS provenance. **And** `report.py`'s assembly fails loud on a coverage claim for an unregistered axis (never a silent drop). **And** this story is a **HARD sprint dependency: no 6.x producer story may start before 6.1 is DONE**, and **6.1 itself is HARD-gated on story 6.10's decision record being DONE** — both gates encoded mechanically in `tickets.toml` at regeneration (not a recommendation; numeric key order does NOT express this). **And** the coordinated update set is exactly: `report-schema.json` · `models.py` (+ `to_json_dict` render + sort keys) · `report.py` runtime self-validation + `_REPORT_AXES` · the exact-13 `Component` test (widened deliberately, with Gap-B merge/fold semantics defined for every new `Component` field) · fixtures. **And** no other story widens the schema — the producer re-closes behind this amendment (asserted by the conformance suite).
 
 **Given** a pre-amendment consumer reading a post-amendment report, **When** it validates, **Then** additive-only compatibility holds (the existing `test_additive_extra_fields_still_validate` property is preserved) and byte-identical determinism (`--deterministic`) still holds across the widened field set (NFR-R3.2).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-38` (FR-38) and `WARDEN-REQ-40` (FR-40). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-38` (FR-38) and `WARDEN-REQ-40` (FR-40).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-7`. Restored: `WARDEN-CAP-7` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-38`, whose line's arrow names `WARDEN-CAP-7`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-7`.

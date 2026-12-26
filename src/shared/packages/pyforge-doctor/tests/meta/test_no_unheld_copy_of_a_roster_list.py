@@ -7,7 +7,7 @@ keys of a dict, or one string whose words are the names (``"a b c"``, ``"a,b,c"`
 roster's own top-level lists of two or more strings, so a list added there is scanned for with no edit here.
 
 ``KEPT`` names the copies that stay, by file and list. The two are compared both ways, which is what holds a kept copy
-to the roster: a copy that gains, loses or renames a name no longer holds the list's names, so its row fails, and so do
+to the roster: a copy that gains, loses or renames a name does not hold the list's names, so its row fails, and so do
 the rows of a list whose names the roster changes.
 
 A string's words are its runs of letters, digits, ``_`` and ``-``. A pattern is therefore read when the names are all
@@ -34,7 +34,7 @@ It leaves out the files in ``LEFT_OUT``, lock files, documents and Python by the
 does not read:
 
 - a file outside ``TEXT_FOLDERS``: the root of the repository, ``recipes/``, the harness folders such as
-  ``.claude/``, ``_bmad-output/`` and ``archive/`` (records), and ``presentations/`` (live deck sources and builds);
+  ``.claude/``, ``_bmad-output/`` (records), and ``presentations/`` (live deck sources and builds);
 - a run that another word breaks: a key per item (``- name: ...``), a value beside each key, a comment between two
   items, the folders of a path, an option before each name (``--cli ...``);
 - a run with a name missing, or a name in another case;
@@ -79,10 +79,6 @@ KEPT: dict[str, dict[str, int]] = {
         "guild_dreams": 1,
         "spec_statuses_ready_or_beyond": 1,
     },
-    # The tools that moved the planning store from BMAD v6 to v7, and the check of that move.
-    "scripts/bmad_v7_convert.py": {"stations": 1},
-    "scripts/bmad_v7_fold.py": {"stations": 2},
-    "scripts/bmad_v7_verify.py": {"stations": 1},
     # Tests: an expected value the test states for itself, or a roster written into a made-up tree.
     "src/platform/tests/test_station_portal_shells.py": {"stations": 1},
     f"{_PKG}/pyforge-core/tests/unit/test_dispatch.py": {"stations": 1},
@@ -127,7 +123,6 @@ KEPT: dict[str, dict[str, int]] = {
     f"{_PKG}/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py": {"stations": 1},
     f"{_PKG}/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": {"stations": 1},
     f"{_PKG}/pyforge-steward/tests/meta/test_steward_persona.py": {"stations": 1},
-    f"{_PKG}/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py": {"guild_dreams": 1},
     f"{_PKG}/pyforge-steward/tests/unit/test_preflight_selection.py": {"stations": 1},
     "tests/packaging/test_containerfile_gates_present.py": {"stations": 1},
     "tests/packaging/test_dependency_completeness.py": {"stations": 1},
@@ -135,7 +130,6 @@ KEPT: dict[str, dict[str, int]] = {
     "tests/scripts/test_flag_inventory.py": {"spec_statuses_ended_acts": 1},
     "tests/scripts/test_flag_rule.py": {"flag_exemptions": 1},
     "tests/scripts/test_spec_ladder_is_declared.py": {"spec_statuses": 1, "spec_statuses_ended_acts": 1},
-    "tests/scripts/test_v6_planning_path_check.py": {"stations": 1},
 }
 
 #: Where the second scan reads. Steward's trigger map declares the same folders for this module
@@ -193,6 +187,8 @@ TEXT_KEPT: dict[str, dict[tuple[str, str], int]] = {
     # The `changes` step's shell loop. That job checks out `.github/` alone, so the step does not read the roster;
     # a wider checkout would give it the file, which nobody has tried (DW-doctor-89-5-1).
     ".github/workflows/pyforge-station-tests.yml": {("in", "do"): 1},
+    # The names of the estate's stations, beside its products'. TOML is data and reads no other file.
+    "docs/governance/canonical-names.toml": {("names", "package_prefix"): 1},
     # The estate's declared list of station skill folders. TOML is data and reads no other file.
     "docs/governance/estate-skills.toml": {("stations", "The"): 1},
     # The general worker's `-Q` queues. A mount could give the compose command the roster; the command is not

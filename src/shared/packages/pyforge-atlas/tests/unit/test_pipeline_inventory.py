@@ -32,7 +32,7 @@ _STATUS = re.compile(r"\*\*Status:\*\*\s+(\d+)\s+Kedro pipelines live\s+\(([^)]*
 
 def _readme_inventory() -> tuple[int, set[str]]:
     match = _STATUS.search(README.read_text(encoding="utf-8"))
-    assert match is not None, "README.md no longer carries a '**Status:** N Kedro pipelines live (...)' line"
+    assert match is not None, "README.md carries no '**Status:** N Kedro pipelines live (...)' line"
     return int(match.group(1)), set(re.findall(r"`([a-z_]+)`", match.group(2)))
 
 
@@ -91,5 +91,5 @@ def test_a_plain_run_leaves_out_what_the_bootstrap_task_leaves_out(monkeypatch: 
     default_nodes = {node.name for node in registered["__default__"].nodes}
     for name in NAMED_RUN_ONLY_PIPELINES:
         nodes = {node.name for node in registered[name].nodes}
-        assert nodes, f"{name} is no longer registered with nodes"
+        assert nodes, f"{name} is not registered with nodes"
         assert sorted(nodes & default_nodes) == [], f"{name} is inside __default__"

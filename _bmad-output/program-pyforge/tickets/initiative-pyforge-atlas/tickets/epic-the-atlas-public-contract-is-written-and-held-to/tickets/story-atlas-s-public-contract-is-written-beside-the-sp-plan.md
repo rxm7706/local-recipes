@@ -12,9 +12,9 @@ difficulty: heavy
 story: '47.1'
 spec: pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md
   - src/shared/packages/pyforge-atlas/tests/meta/test_public_contract.py
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-47-1-atlas-s-public-contract-is-written-beside-the-spec-and-a-meta-test-holds-the-code-to-it.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-public-contract-is-written-and-held-to/tickets/story-atlas-s-public-contract-is-written-beside-the-sp-plan.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
@@ -46,7 +46,7 @@ deferred: []
 - **Prose the test does not judge.** `contract.md` also records the HTTP face `POST /stations/atlas/mcp` (hosted by django-atlas); the five `pyforge.core.hooks` entry points and that `cap18.py` is named for spec-pyforge-unifying-strategy:UNIFY-CAP-18; the one cross-station import (`pyforge.warden` through the `gate` extra); the four data-root resolvers and their blank handling; the planning-tree read in `dashboard/factory_status.py`; `tools/normalize_viz_build.py`'s Pages staging path; the two places the recipes repository slug lives; and `observability.PRODUCER` exactly as the code has it (`…/tree/main/pyforge-atlas`, a path that does not exist; deferred row DW-atlas-46-1-7).
 - **After 48.2 and 48.3.** The contract describes the code this change leaves: no views runtime (ruling 6 of the second addendum: Story 48.3 deletes it), the plane default resolved from the member. `contract.md` names neither `PYFORGE_ATLAS_CFE_SCRIPTS_DIR` nor `PYFORGE_ATLAS_LIVE_BOKEH_URL`.
 - The test reads the Spec folder, so it carries `pytestmark = pytest.mark.live_tree` (registered by Story 48.1).
-- The mint wrote ATLAS-CAP-73 (memlog `capability` entry and render), the `companions:` line and FR-78; this story owns no `SPEC.md` text and appends nothing to the memlog. Story 48.4, the unit's closer, writes the one surface-reconcile event and flips ATLAS-CAP-73's marker to `(shipped <date>)` once this story and Story 47.2 are done (ruling 6 of the second addendum: markers of capabilities this PR builds flip to shipped at the station's closing Story). `capability-ledger-check`'s classification of ATLAS-CAP-73 is judged at steward Story 121.7, not here; until then the new id reads `unclassified` by design. Story 121.7 is not a precondition of this story.
+- The mint wrote ATLAS-CAP-73 (memlog `capability` entry and render), the `companions:` line and FR-78; this story owns no initiative ticket text and appends nothing to the memlog. Story 48.4, the unit's closer, writes the one surface-reconcile event and flips ATLAS-CAP-73's marker to `(shipped <date>)` once this story and Story 47.2 are done (ruling 6 of the second addendum: markers of capabilities this PR builds flip to shipped at the station's closing Story). `capability-ledger-check`'s classification of ATLAS-CAP-73 is judged at steward Story 121.7, not here; until then the new id reads `unclassified` by design. Story 121.7 is not a precondition of this story.
 
 Ledger key: `47-1-atlas-s-public-contract-is-written-beside-the-spec-and-a-meta-test-holds-the-code-to-it`.
 Type / Effort / Deps: feature / L / S-48.1, S-48.2, S-48.3.
@@ -80,7 +80,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 - **AC4 — contract.md names the verbs, the outside reads and the exit codes as code tokens, and nothing of the retired views runtime.** Expected: exit 0, prints [].
 
   ```bash
-  python3 -c 'import re,sys;c=open('"'"'_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md'"'"').read();q=chr(96);need=['"'"'pyforge atlas run'"'"','"'"'pyforge atlas ipython'"'"','"'"'pyforge atlas package'"'"','"'"'PYFORGE_ATLAS_SEED_ROOT'"'"','"'"'PYFORGE_ATLAS_LOCAL_RECIPES_DIR'"'"','"'"'PYFORGE_ATLAS_LOCAL_RECIPES_REPO_SLUG'"'"','"'"'PYFORGE_ATLAS_DATA_ROOT'"'"','"'"'PYFORGE_ATLAS_LOCK_ROOT'"'"','"'"'PYFORGE_ATLAS_CREDENTIALED'"'"','"'"'cf_atlas.db'"'"','"'"'vuln-db'"'"','"'"'tools/lasuite_bringup.py'"'"','"'"'pyforge.core.hooks'"'"','"'"'pyforge.warden'"'"','"'"'POST /stations/atlas/mcp'"'"'];bad=[n for n in need if q+n+q not in c];m=re.search(r'"'"'(?ms)^## Exit codes\n(.*?)(?=^## |\Z)'"'"',c);sec=m.group(1) if m else '"'"''"'"';bad+=['"'"'exit code '"'"'+x for x in ['"'"'0'"'"','"'"'1'"'"','"'"'2'"'"','"'"'130'"'"','"'"'3'"'"','"'"'4'"'"'] if q+x+q not in sec];bad+=[x for x in ['"'"'PYFORGE_ATLAS_CFE_SCRIPTS_DIR'"'"','"'"'PYFORGE_ATLAS_LIVE_BOKEH_URL'"'"'] if x in c];print(bad);sys.exit(1 if bad else 0)'
+  python3 -c 'import re,sys;c=open('"'"'_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md'"'"').read();q=chr(96);need=['"'"'pyforge atlas run'"'"','"'"'pyforge atlas ipython'"'"','"'"'pyforge atlas package'"'"','"'"'PYFORGE_ATLAS_SEED_ROOT'"'"','"'"'PYFORGE_ATLAS_LOCAL_RECIPES_DIR'"'"','"'"'PYFORGE_ATLAS_LOCAL_RECIPES_REPO_SLUG'"'"','"'"'PYFORGE_ATLAS_DATA_ROOT'"'"','"'"'PYFORGE_ATLAS_LOCK_ROOT'"'"','"'"'PYFORGE_ATLAS_CREDENTIALED'"'"','"'"'conda_forge_atlas.db'"'"','"'"'vuln-db'"'"','"'"'tools/lasuite_bringup.py'"'"','"'"'pyforge.core.hooks'"'"','"'"'pyforge.warden'"'"','"'"'POST /stations/atlas/mcp'"'"'];bad=[n for n in need if q+n+q not in c];m=re.search(r'"'"'(?ms)^## Exit codes\n(.*?)(?=^## |\Z)'"'"',c);sec=m.group(1) if m else '"'"''"'"';bad+=['"'"'exit code '"'"'+x for x in ['"'"'0'"'"','"'"'1'"'"','"'"'2'"'"','"'"'130'"'"','"'"'3'"'"','"'"'4'"'"'] if q+x+q not in sec];bad+=[x for x in ['"'"'PYFORGE_ATLAS_CFE_SCRIPTS_DIR'"'"','"'"'PYFORGE_ATLAS_LIVE_BOKEH_URL'"'"'] if x in c];print(bad);sys.exit(1 if bad else 0)'
   ```
 
 - **AC5 — The test is not vacuous: one negative case per family.** Expected: exit 0 with at least 6 tests selected and passed (verbs, options, tools, flag keys, environment variables, exit codes).
@@ -103,7 +103,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 
 **Never:**
 - Never hand-type a list the test trusts; never skip or `xfail` a family.
-- Never edit `SPEC.md` or the memlog; never add a runtime path or a flag.
+- Never edit the initiative ticket or the memlog; never add a runtime path or a flag.
 
 </intent-contract>
 
@@ -161,7 +161,7 @@ to `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 47.1)
+## Criteria (Story 47.1)
 
 As a second root that rebuilds atlas from its Spec folder,
 I want `contract.md` to name every CLI verb and option, MCP tool, flag key, environment variable and exit code the package has, and what it reads outside itself,
@@ -170,13 +170,12 @@ So that the rebuild knows what the station exposes, and the record cannot fall b
 **Type:** feature • **Effort:** L • **Deps:** S-48.1, S-48.2, S-48.3 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-73 (minted 2026-11-10); FR-78 ← ATLAS-CAP-73; AD-7 (the MCP face), AD-12 (the exit codes)
 **Flag:** `flag-exempt: detector-or-gate` (a companion file and a gate that judges; no runtime path)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md` (new); `src/shared/packages/pyforge-atlas/tests/meta/test_public_contract.py` (new)
-**Spec:** `planning-artifacts/specs/spec-47-1-atlas-s-public-contract-is-written-beside-the-spec-and-a-meta-test-holds-the-code-to-it.md`
 **Given** no atlas Spec file names the station's MCP tools, verbs, flag keys, environment variables or exit codes (audit MUST 7)
 **When** `contract.md` is written from the code this change leaves (after Stories 48.2 and 48.3) and `test_public_contract.py` derives each family from the code and compares
 **Then** `contract.md` names the 13 MCP tools, the 11 `pyforge.atlas.*` flag keys, the verbs `pyforge atlas run`, `ipython` and `package`, the environment variables, the exit codes `0`, `1`, `2`, `130` and the bring-up tool's `3` and `4` under `## Exit codes`, the outside reads, and nothing of the retired views runtime
 **And** the meta-test exits 0 and has one negative case per family (verbs, options, tools, flag keys, environment variables, exit codes); `contract.md` stays listed in the Spec's `companions:`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-78` (FR-78). Restored on the evidence of `archive-v6/epics.md` line 3365: spec-pyforge-atlas CAP-73 (FR-78).
+The entry covers `ATLAS-REQ-78` (FR-78).

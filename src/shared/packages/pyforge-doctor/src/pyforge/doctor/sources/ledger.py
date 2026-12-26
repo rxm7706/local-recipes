@@ -1,5 +1,5 @@
-"""The ledger-regression gather filter -- Doctor's verdict on the tracked
-sprint ledger's own regression-freedom (Story 6.4, FR-15).
+"""The ledger-regression gather filter -- Doctor's verdict that no commit
+un-finishes a story in its plan's status (Story 6.4, FR-15).
 
 **Why this module exists, and why it is HERE rather than in ``pyforge.marshal``.**
 
@@ -23,16 +23,35 @@ whole revision range, including regressions that already landed on a branch. Nei
 supersedes the other; a regression could in principle be caught by only one
 depending on when it is measured.
 
-The pair does NOT currently agree on the "I cannot see any ledger at all" case:
+The pair does NOT currently agree on the "I cannot see any plan at all" case:
 the sibling reports WARN (``check="ledger-inventory"``), this module reports OK.
 That divergence is recorded in ``deferred-work.md`` rather than resolved here —
 named in this paragraph because this paragraph exists precisely so a maintainer
 comparing the two guards is not surprised by them.
 
+**A ``done`` key that is absent at ``head`` is moved, retired, or regressed.**
+
+* *Moved*: the Story lives on under another key. A fold's re-key map (``rekey-<date>.md`` beside the initiative's
+  ticket, ``rekey.py``) names the old key and the new one. Without a map, a key whose id prefix alone changed and a
+  key that reads ``done`` in another initiative's plans at ``head`` are read as the same Story. A plan that is
+  judged under its path, and that git records under another path at ``head`` (its rename detection, over plans and
+  result files only), is the same plan: it passes where that path reads ``done``, as ``ledger-key-moved``, and is a
+  regression where it does not.
+* *Retired*: the Story is removed because what it delivered is gone from the tree, and the range lists its key in a
+  retirement map (``retired-<YYYY-MM-DD>.md`` beside the initiative's ticket, ``retirement.py``). Only a map that is
+  new in the range counts: tracked at ``head`` and not at ``base``. Each key retired is named, with its map, in a
+  ``done-key-retired`` warning, so a retirement passes and is never silent. A line that retires nothing fails as
+  ``retire-map-dangling``: its key did not read ``done`` at ``base``, or is still at ``head``, or names a plan whose
+  file is still tracked at ``head``, or lives on under another key, or is named by a re-key line of the same range
+  (a Story cannot be both moved and gone). So does a map that lists no key. A map with a line that is not one key
+  fails as ``retire-map-malformed``; one git cannot read retires nothing and warns as ``retire-map-unreadable``.
+* *Regressed*: everything else. It fails, as ``done-key-regressed`` or ``ledger-deleted``. There is no other way
+  past this check: retire by rule, re-key what lives.
+
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS — tracked ledgers at two revisions,
-    via ``git show``/``git ls-tree`` — and never imports ``pyforge.marshal`` (or
+    This module reads the DURABLE ARTIFACTS — tracked plans at two revisions,
+    through git — and never imports ``pyforge.marshal`` (or
     any other station package).
 
 Mirrors ``sources/marshal.py``'s own independence rationale exactly: a regression
@@ -53,7 +72,7 @@ from __future__ import annotations
 
 import re
 import tomllib
-from collections.abc import Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -65,8 +84,9 @@ from ..cli_bridge import CliBridgeError, run_git
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..refs import MAIN, ORIGIN_MAIN, display_ref
 from ..rekey import RekeyMap, parse_rekey
+from ..retirement import parse_retirement
 from . import store
-from .feed_status import TERMINAL, is_epic_aggregate_key
+from .story_status import TERMINAL, is_epic_aggregate_key
 
 __all__ = ("gather", "gather_direction")
 
@@ -74,7 +94,8 @@ __all__ = ("gather", "gather_direction")
 #: plan's frontmatter, so both checks here read the plans of the nine initiatives through the store adapter
 #: (``sources/store.py``): ``gather`` reads each tracked plan's ``status`` at two revisions (one ``git grep`` each),
 #: ``gather_direction`` reads each entry's status in the working tree and the plans at ``base_ref``. A station's
-#: ``marshal-policy.toml`` and a fold's ``rekey-<date>.md`` maps sit beside the initiative's ticket, and the adapter
+#: ``marshal-policy.toml``, a fold's ``rekey-<date>.md`` maps and the retirement maps (``retired-<date>.md``) sit
+#: beside the initiative's ticket, and the adapter
 #: hands their paths; this module builds no store path. ``built`` is not ``done`` (operator ruling 2026-12-07 (aw));
 #: ``dropped`` is terminal and asks no landing evidence (ruling (af)).
 #: Repo-default template (Story 50.4) -- carries a ``{slug}`` token, so
@@ -84,16 +105,16 @@ __all__ = ("gather", "gather_direction")
 #: honoured" row). Kept identical to ``sources/marshal.py``'s own constant.
 _MERGE_SUBJECT_TEMPLATE = "Merge {slug}/{key} into main"
 #: A fold PR's re-key map (doctor Story 25.3 /
-#: CHNSTN-CAP-3(g)), beside the initiative's ticket since the move (Story 83.5). Considered
+#: CHNSTN-CAP-3(g)), beside the initiative's ticket (Story 83.5). Considered
 #: ONLY when present at ``head`` and absent at ``base`` -- i.e. shipped by the range
 #: under judgement. Once merged it is in both revisions and becomes inert
-#: provenance, so a dangling old key (which by then no longer exists anywhere) can
+#: provenance, so a dangling old key (which by then exists nowhere) can
 #: never fire forever.
 #: ``dropped`` is terminal (operator ruling 2026-12-07 (af)): a plan that reads it asks no landing evidence.
 _DROPPED = "dropped"
 
 # A story key is `<id>-<kebab-title>`, where `<id>` is either the canonical
-# `<epic>-<num>[suffix]` or a legacy alias (`a1`, `b10`). The TAIL is what
+# `<epic>-<num>[suffix]` or an alias (`a1`, `b10`). The TAIL is what
 # survives a convention migration, so it is what identifies a story across one.
 _ID_PREFIX_RE = re.compile(r"^(?:\d+-\d+[a-z]?|[a-z]+\d+)-")
 
@@ -157,11 +178,16 @@ def _project_merge_subject_template(target: Path, project_slug: str) -> str:
     return _MERGE_SUBJECT_TEMPLATE
 
 
-def _rekey_paths(target: Path, rev: str) -> list[tuple[str, str]]:
-    """``(project, path)`` for each re-key map tracked at ``rev`` beside an initiative's ticket, by path. NUL-split
-    with quotePath off (Story 41.2 / DW-FU-20-3)."""
+def _tracked(target: Path, rev: str) -> list[str]:
+    """Every path tracked at ``rev``. NUL-split with quotePath off (Story 41.2 / DW-FU-20-3)."""
     listing = _git(target, "-c", "core.quotePath=false", "ls-tree", "-r", "-z", "--name-only", rev) or ""
-    found = store.tracked_rekey_maps(target, listing.split("\0"))
+    return listing.split("\0")
+
+
+def _rekey_paths(target: Path, rev: str, tracked: Sequence[str] | None = None) -> list[tuple[str, str]]:
+    """``(project, path)`` for each re-key map tracked at ``rev`` beside an initiative's ticket, by path. ``tracked``
+    hands in the paths of ``rev`` when the caller has listed them (``_tracked``)."""
+    found = store.tracked_rekey_maps(target, _tracked(target, rev) if tracked is None else tracked)
     return sorted((store.project_slug(name), path) for name, paths in found.items() for path in paths)
 
 
@@ -190,8 +216,8 @@ def epic_ids(target: Path) -> dict[str, dict[str, str]]:
 
 
 def plan_key(plan: store.PlanAtRevision, ids: dict[str, str]) -> str:
-    """The key a plan is judged under (doctor Story 83.5): its ``story`` (the v6 ledger key the conversion carried),
-    else ``<epic id>-<ticket>``, else its path. The v6 key is what merge subjects, harness records and re-key maps
+    """The key a plan is judged under (doctor Story 83.5): its ``story`` (the Story's ``<epic>-<seq>-<slug>`` key),
+    else ``<epic id>-<ticket>``, else its path. That key is what merge subjects, harness records and re-key maps
     name, and what Story 41.2's rename continuity reads."""
     if plan.story:
         return plan.story
@@ -221,14 +247,18 @@ def plan_statuses_at(
     return out
 
 
-def _new_rekey_maps(target: Path, base: str, head: str) -> tuple[dict[str, dict[str, str]], list[dict]]:
+def _new_rekey_maps(
+    target: Path, base: str, head: str, tracked: Mapping[str, Sequence[str]] | None = None
+) -> tuple[dict[str, dict[str, str]], list[dict]]:
     """``{project: forward_mapping}`` from maps shipped in ``base..head``,
     plus a finding dict for every map that is not clean (malformed line,
-    duplicate old key, two old keys colliding on one new key)."""
-    base_maps = {path for _project, path in _rekey_paths(target, base)}
+    duplicate old key, two old keys colliding on one new key). ``tracked``
+    hands in each revision's paths when the caller has listed them."""
+    listed = tracked or {}
+    base_maps = {path for _project, path in _rekey_paths(target, base, listed.get(base))}
     maps: dict[str, dict[str, str]] = {}
     problems: list[dict] = []
-    for project, path in _rekey_paths(target, head):
+    for project, path in _rekey_paths(target, head, listed.get(head)):
         if path in base_maps:
             continue
         text = _git(target, "show", f"{head}:{path}")
@@ -262,6 +292,113 @@ def _new_rekey_maps(target: Path, base: str, head: str) -> tuple[dict[str, dict[
     return maps, problems
 
 
+def _new_retirement_maps(
+    target: Path, base: str, head: str, tracked: Mapping[str, Sequence[str]]
+) -> tuple[dict[str, dict[str, tuple[str, ...]]], list[dict]]:
+    """``{initiative: {map path: the keys it lists}}`` from the retirement maps shipped in ``base..head``: tracked at
+    ``head`` and not at ``base``, as ``_new_rekey_maps`` reads a re-key map, so a merged map is inert. Plus a finding
+    dict for every map that is not clean (a line that is not one key; a key listed twice, in one map or in two of one
+    initiative) and for one git cannot read. A map's clean lines still count: its finding fails the range either way."""
+    base_maps = {path for paths in store.tracked_retirement_maps(target, tracked[base]).values() for path in paths}
+    maps: dict[str, dict[str, tuple[str, ...]]] = {}
+    problems: list[dict] = []
+    for initiative, paths in sorted(store.tracked_retirement_maps(target, tracked[head]).items()):
+        project = store.project_slug(initiative)
+        listed: dict[str, str] = {}
+        for path in paths:
+            if path in base_maps:
+                continue
+            text = _git(target, "show", f"{head}:{path}")
+            if text is None:
+                problems.append(
+                    {
+                        "kind": "retire-map-unreadable",
+                        "warn": True,
+                        "project": project,
+                        "path": path,
+                        "detail": f"retirement map {path} is tracked at {head} but unreadable",
+                    }
+                )
+                continue
+            parsed = parse_retirement(text)
+            bad = [f"line {no}: {txt.strip()!r}" for no, txt in parsed.malformed]
+            bad += [f"line {no}: duplicate key {key!r}" for no, key in parsed.duplicates]
+            bad += [f"duplicate key {key!r}, also in {listed[key]}" for key in parsed.keys if key in listed]
+            if bad:
+                problems.append(
+                    {
+                        "kind": "retire-map-malformed",
+                        "project": project,
+                        "path": path,
+                        "count": len(bad),
+                        "keys": bad,
+                        "detail": f"retirement map has {len(bad)} unusable line(s): {'; '.join(bad[:5])}",
+                    }
+                )
+            for key in parsed.keys:
+                listed.setdefault(key, path)
+            maps.setdefault(initiative, {})[path] = parsed.keys
+    return maps, problems
+
+
+def _retire(
+    project: str, path: str, maps: Mapping[str, tuple[str, ...]], gone: Sequence[str], why: Callable[[str], str]
+) -> tuple[set[str], list[dict]]:
+    """Judge an initiative's new retirement maps against ``gone``: the keys that read ``done`` at the base, that the
+    head holds no more, and that nothing else accounts for. A key of ``gone`` that a map lists is retired; the keys
+    retired are returned with one ``done-key-retired`` warning that names each of them and its map, so a retirement is
+    never silent. Every other line retires nothing: it is dangling, for the reason ``why`` gives, and so is a map that
+    lists no key. A dangling line fails the range (``retire-map-dangling``)."""
+    lines: dict[str, str] = {}
+    for map_path, keys in maps.items():
+        for key in keys:
+            lines.setdefault(key, map_path)
+    retired = [key for key in gone if key in lines]
+    dangling = [
+        {"line": key, "why": why(key), "map": map_path} for key, map_path in lines.items() if key not in retired
+    ]
+    dangling += [
+        {"line": "", "why": "the map lists no key", "map": map_path} for map_path, keys in maps.items() if not keys
+    ]
+    findings: list[dict] = []
+    if retired:
+        by = sorted({lines[key] for key in retired})
+        findings.append(
+            {
+                "kind": "done-key-retired",
+                "warn": True,
+                "project": project,
+                "path": path,
+                "count": len(retired),
+                "keys": retired,
+                "maps": by,
+                "detail": f"{len(retired)} `done` plan(s) that {', '.join(by)} lists as retired: {', '.join(retired)}",
+            }
+        )
+    if dangling:
+        findings.append(
+            {
+                "kind": "retire-map-dangling",
+                "project": project,
+                "path": path,
+                "count": len(dangling),
+                "keys": [line["line"] for line in dangling if line["line"]],
+                "transitions": dangling,
+                "detail": (
+                    f"{len(dangling)} retirement line(s) retire nothing: "
+                    + "; ".join(f"{line['map']}: {line['why']}" for line in dangling[:5])
+                ),
+            }
+        )
+    return set(retired), findings
+
+
+def _renamed_plans(target: Path, base: str, head: str) -> Mapping[str, str]:
+    """``{path at base: path at head}`` for each plan ``head`` holds under another path than ``base`` does, as git
+    pairs them (``store.plan_rename_argv``); none when git cannot say, so the plan is then judged as absent."""
+    return store.renamed_plans(_git(target, *store.plan_rename_argv(target, base, head)) or "")
+
+
 def _repo_top(target: Path) -> Path | None:
     top = _git(target, "rev-parse", "--show-toplevel")
     if top is None:
@@ -291,6 +428,16 @@ def _check(
     moves to ``dropped`` is no finding. An initiative whose plans were all deleted while one read ``done`` is
     ``ledger-deleted``.
 
+    A ``done`` key that is absent at ``head`` is a retirement, not a regression, when a retirement map of its
+    initiative that is new in the range lists it (``_new_retirement_maps``, ``_retire``): it is reported as a
+    ``done-key-retired`` warning. A retirement never applies to a key a re-key map of the same range names on either
+    side, nor to a plan whose file is still tracked at ``head``; a line that retires nothing is
+    ``retire-map-dangling``.
+
+    A ``done`` plan keyed by its path (``plan_key``'s last form) that git records under another path at ``head`` is
+    the same plan (``_renamed_plans``): ``ledger-key-moved`` where that path reads ``done``, a regression to the
+    status it reads where it does not, and never a retirement.
+
     Returns the findings AND how many initiatives were actually COMPARED (both revisions hold plans of it): "clean"
     and "found nothing to look at" are the same empty finding list, and the count keeps the second visible.
     ``read`` hands in the two revisions' plans when the caller has already read them (``gather`` does)."""
@@ -315,18 +462,60 @@ def _check(
         )
         return findings, 0
     folders = _initiative_paths(target)
-    rekey_maps, rekey_problems = _new_rekey_maps(target, base, head)
+    tracked = {rev: _tracked(target, rev) for rev in (base, head)}
+    head_tracked = set(tracked[head])
+    head_statuses = {plan: status for rows in head_by.values() for status, plan in rows.values()}
+    renamed: Mapping[str, str] | None = None  # read once, and only when a plan keyed by its path is absent
+    rekey_maps, rekey_problems = _new_rekey_maps(target, base, head, tracked)
     findings.extend(rekey_problems)
+    retirements, retirement_problems = _new_retirement_maps(target, base, head, tracked)
+    findings.extend(retirement_problems)
     compared = 0
-    for initiative in sorted(set(base_by) | set(head_by)):
+    for initiative in sorted(set(base_by) | set(head_by) | set(retirements)):
         project = store.project_slug(initiative)
         path = folders.get(initiative, initiative)
+        before = {key: status for key, (status, _plan) in base_by.get(initiative, {}).items()}
+        plans = {key: plan for key, (_status, plan) in base_by.get(initiative, {}).items()}
+        after = {key: status for key, (status, _plan) in head_by.get(initiative, {}).items()}
+        # Doctor Story 83.5: a plan carries a story's status and no epic's, so a map line that moves an
+        # `epic-N` key moves no plan; it is left out, never read as dangling.
+        mapping = {
+            old: new
+            for old, new in (rekey_maps.get(project) or {}).items()
+            if not (is_epic_aggregate_key(old) or is_epic_aggregate_key(new))
+        }
+        # A Story cannot be both moved and gone: no key a re-key line of this range names is retired.
+        rekeyed = set(mapping) | set(mapping.values())
+        retirement_maps = retirements.get(initiative, {})
+        moved: dict[str, str] = {}  # a plan keyed by its path, to the path git records it under at head
+
+        def why_not_retired(key: str) -> str:
+            """Why a retirement line retires nothing. It reads ``before`` and ``plans`` as they stand when
+            ``_retire`` calls it: under their new keys once a re-key map is applied below."""
+            if key in rekeyed:
+                return f"a re-key map of this range moves {key}"
+            if key not in before:
+                return f"{key} not in {display_ref(base)}"
+            if before[key] not in TERMINAL:
+                return f"{key} reads `{before[key]}` in {display_ref(base)}, not `done`"
+            if key in after:
+                return f"{key} still in {head}"
+            if plans[key] in head_tracked:
+                return f"plan {plans[key]} still in {head}"
+            if key in moved:
+                return f"plan {key} is {moved[key]} in {head}"
+            return f"{key} is still `done` in {head} under another key or path"
+
         if initiative not in base_by:
-            continue  # absent at base, i.e. a new initiative — nothing to regress
-        before = {key: status for key, (status, _plan) in base_by[initiative].items()}
-        plans = {key: plan for key, (_status, plan) in base_by[initiative].items()}
+            # absent at base, i.e. a new initiative — nothing to regress, and nothing a map could retire
+            findings.extend(_retire(project, path, retirement_maps, (), why_not_retired)[1])
+            continue
         if initiative not in head_by:
             done = sorted(k for k, v in before.items() if v in TERMINAL)
+            gone = [k for k in done if k not in rekeyed and plans[k] not in head_tracked]
+            retired, retirement_findings = _retire(project, path, retirement_maps, gone, why_not_retired)
+            findings.extend(retirement_findings)
+            done = [k for k in done if k not in retired]
             if done:
                 findings.append(
                     {
@@ -342,7 +531,6 @@ def _check(
             continue
 
         compared += 1
-        after = {key: status for key, (status, _plan) in head_by[initiative].items()}
 
         # Story 25.3: a fold PR renumbers every key and ships the map. Apply it
         # to the BASE side before comparing, so a `done` row whose key moved
@@ -351,13 +539,6 @@ def _check(
         # line pointing at a key that exists on neither side, or whose old key
         # survives at head, is dangling: it claims a move that did not happen,
         # and is a FAIL in its own right.
-        # Doctor Story 83.5: a plan carries a story's status and no epic's, so a map line that moves an
-        # `epic-N` key moves no plan; it is left out, never read as dangling.
-        mapping = {
-            old: new
-            for old, new in (rekey_maps.get(project) or {}).items()
-            if not (is_epic_aggregate_key(old) or is_epic_aggregate_key(new))
-        }
         if mapping:
             dangling = []
             for old, new in sorted(mapping.items()):
@@ -389,6 +570,7 @@ def _check(
 
         surviving_tails = {_tail(k) for k, v in after.items() if v in TERMINAL}
         lost = []
+        absent: list[str] = []  # the `done` keys the head holds no more and no continuity rule accounts for
         for key, old in sorted(before.items()):
             if old not in TERMINAL:
                 continue
@@ -422,9 +604,37 @@ def _check(
                     # rename case (exactly one done key on each side, same tail).
                     if any(s in before for s in survivors) or (len(survivors) == 1 and base_same_tail == {key}):
                         continue  # renamed, still done — continuity, not regression
+                if plans[key] == key:
+                    # A plan judged under its path: where git records the file under another path at
+                    # head, it is the same plan, and its status is the one that path holds.
+                    if renamed is None:
+                        renamed = _renamed_plans(target, base, head)
+                    at = renamed.get(key)
+                    if at is not None:
+                        moved[key] = at
+                    if at is not None and head_statuses.get(at) in TERMINAL:
+                        findings.append(
+                            {
+                                "kind": "ledger-key-moved",
+                                "project": project,
+                                "path": path,
+                                "detail": f"plan {key!r} is {at!r} in {head}, still `done` — not a regression",
+                                "keys": [key],
+                            }
+                        )
+                        continue
+                    if at is not None:
+                        lost.append((key, old, head_statuses.get(at, "<absent>")))
+                        continue
+                absent.append(key)
                 lost.append((key, old, "<absent>"))
             elif new not in TERMINAL:
                 lost.append((key, old, new))
+        # A key a new retirement map lists is retired, not lost: a warning, never a failure.
+        gone = [k for k in absent if k not in rekeyed and plans[k] not in head_tracked]
+        retired, retirement_findings = _retire(project, path, retirement_maps, gone, why_not_retired)
+        findings.extend(retirement_findings)
+        lost = [row for row in lost if row[0] not in retired]
         if lost:
             findings.append(
                 {
@@ -663,7 +873,8 @@ def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tupl
         # A ledger whose blob would not decode is a cannot-evaluate, not a
         # verdict: WARN, and NO `remedy` — the FAIL branch's remedy is a
         # `git checkout <base> -- <path>`, which would discard the head ledger
-        # over what may be a purely cosmetic edit.
+        # over what may be a purely cosmetic edit. A retirement (`done-key-retired`)
+        # is a WARN too, and has no remedy either: the plans it names left by rule.
         if item.get("warn"):
             findings.append(
                 Finding(
@@ -674,6 +885,8 @@ def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tupl
                     evidence={
                         "project": item["project"],
                         "path": item["path"],
+                        # A retirement names every key it retired and each map that lists one, in full.
+                        **{name: item[name] for name in ("count", "keys", "maps") if name in item},
                         **range_evidence,
                     },
                 )
@@ -726,8 +939,8 @@ def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tupl
 
 # --- gather_direction (Story 15.2 / marshal FR-137, FR-138) ---------------
 #
-# Standalone check: tracked ledger vs. git merge history, WITH DIRECTION.
-# Never reads the Tier-3 sprint-status.yaml feed (FR-138). Independence:
+# Standalone check: the plans' statuses vs. git merge history, WITH DIRECTION.
+# Never reads a Tier-3 file (FR-138). Independence:
 # never imports ``pyforge.marshal`` — merge-subject patterns are restated
 # here so Doctor keeps judging Marshal without Marshal's own code. Story
 # 27.1 adds the templated-merge-subject shape, station-scoped via each
@@ -792,7 +1005,7 @@ def _merged_ids_for_project(
     is gone — see MARSHL-CAP-247.
 
     Story 27.5 (CAP-80 amended): once the scoped template, GitHub PR-merge,
-    and bmad-loop shapes above all miss, the bare legacy form
+    and bmad-loop shapes above all miss, the bare form
     (``Merge {key} into main``, no station token -- which can never match a
     ``{slug}`` template) is tried once more — attributed to ``project_slug``
     only when ``sha``'s first-parent diff touches this station's own paths
@@ -856,7 +1069,7 @@ def _base_done_ids(base_plans: dict[str, tuple[str, str]] | None) -> set[str] | 
     ``base_ref`` stood).
 
     This is the authoritative answer to "did this key's promotion land?",
-    and it is why ``done-but-unmerged`` is no longer decided by merge-subject
+    and it is why ``done-but-unmerged`` is not decided by merge-subject
     naming alone. A merge subject only names a story when the branch happened
     to be shaped ``<station>/<epic>-<seq>-…``; the fleet also lands work in
     batched ``chore/``, ``docs/``, ``dispatch/`` and ``maintenance/`` PRs
@@ -916,7 +1129,7 @@ def _rekey_sid_maps(target: Path, rev: str) -> tuple[dict[str, list[_DatedSidMap
 
     Story 27.6: a map renames only the merges that predate it, one hop per map.
     Applying every map to every merge read atlas's new Story 25.2 (landed
-    2026-10-05) as the old 25-2 its 2026-09-17 fold renamed to 24-2, and walking
+    2026-10-05) as the old 25-2 its 2026-09-17 fold re-keyed to 24-2, and walking
     entries to a fixed point carried a shift map's ``13-1 -> 12-1`` on through
     ``12-1 -> 11-1``.
 
@@ -1012,7 +1225,7 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
     Per initiative that holds entries (each entry's status is its plan's, read through the store adapter):
 
     * ``landed-but-unpromoted`` — a story id appears in ``main``'s merge
-      subjects for this station, under its ``v6_key`` or its ticket ref, but its plan does not read ``done``
+      subjects for this station, under its ``ledger_key`` or its ticket ref, but its plan does not read ``done``
       (FAIL): the landing's plan mark failed (MRS-DISP-071) or has not run yet (an open plan-mark intent,
       MRS-DEPLOY-021). A plan that reads ``built`` is not ``done`` (ruling (aw)); one that reads ``dropped`` asks no
       landing evidence (ruling (af)).
@@ -1114,7 +1327,7 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
         if not working:
             working.update(plan_statuses_at(target, None, ids) or {})
         held = working.get(initiative, {})
-        for key in (entry.v6_key, f"{entry.epic.id}-{entry.id}"):
+        for key in (entry.ledger_key, f"{entry.epic.id}-{entry.id}"):
             if key and key in held:
                 return held[key][1]
         return None
@@ -1141,18 +1354,18 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
         settled_ids: set[str] = set()
         raw_by_id: dict[str, str] = {}
         entry_by_id: dict[str, store.EntryTicket] = {}
-        # A done entry is landed when a merge or the plans at base_ref name it under any of its ids: its v6 key's,
-        # which a merge from before the move names, or its ticket's (doctor Story 83.5).
+        # A done entry is landed when a merge or the plans at base_ref name it under any of its ids: its Story key's
+        # or its ticket's (doctor Story 83.5).
         done_entries: list[tuple[str, frozenset[str]]] = []
         for entry in listed:
-            sids = frozenset(sid for sid in (_story_id(t) for t in (entry.v6_key, entry.ref) if t) if sid)
+            sids = frozenset(sid for sid in (_story_id(t) for t in (entry.ledger_key, entry.ref) if t) if sid)
             if entry.status in TERMINAL and sids:
-                done_entries.append((min(sids, key=lambda sid: (sid != _story_id(entry.v6_key or ""), sid)), sids))
-            for token in (entry.v6_key, entry.ref):
+                done_entries.append((min(sids, key=lambda sid: (sid != _story_id(entry.ledger_key or ""), sid)), sids))
+            for token in (entry.ledger_key, entry.ref):
                 sid = _story_id(token) if token else None
                 if sid is None:
                     continue
-                raw_by_id.setdefault(sid, entry.v6_key or entry.ref)
+                raw_by_id.setdefault(sid, entry.ledger_key or entry.ref)
                 entry_by_id.setdefault(sid, entry)
                 if entry.status in TERMINAL or entry.status == _DROPPED:
                     settled_ids.add(sid)

@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-the-first-fleet-audit-runs-and-lands-its-residue-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 deferred: []
@@ -57,7 +56,7 @@ Ledger key: `113-18-the-first-automated-audit-lands-its-residue`. Type / Effort 
 - RUL-A-F3 is accepted and not applied. Its line sits in the `bmad:context` block, which only a refresh may change, and a refresh re-verifies the whole block.
 
 **Never:**
-- Never hand-edit a `SPEC.md`; never write a ledger directly; never accept a finding without the operator's word; never recompile a skill here; never move Story 118.3's status; never write a `cfe-local-build-*` field by hand.
+- Never hand-edit an initiative ticket; never write a ledger directly; never accept a finding without the operator's word; never recompile a skill here; never move Story 118.3's status; never write a `cfe-local-build-*` field by hand.
 
 </intent-contract>
 
@@ -78,22 +77,13 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-302
 - 2026-11-05: minted and landed in one PR on the operator's rulings of 2026-11-05.
 - 2026-11-05: an independent review on the diff found 1 high, 9 medium and 12 low. All are fixed here. The high: MARSHL-CAP-26's first re-derive licensed what the leak guard forbids. RUL-A-F3's first form was a hand edit of the `bmad:context` block, so it is undone and parked. The review also widened Story 25.19 to both tracks and added `--rebuild`, moved STW-R-F2 and STW-R-F3 from Story 29.5 to Story 118.3, and narrowed the atlas and scribe re-derives to what the code does.
 
-## Criteria from v6 epics.md (Story 113.18)
+## Criteria (Story 113.18)
 
 As the operator who asked where the fleet stands,
 I want the first `marshal factory challenge --audit` recorded on the chain, each high finding with a decision and a reason,
 So that the audit leaves a list on the Specs that own the fixes, not a report on one machine.
 
-**Type:** docs • **Effort:** M • **Deps:** Story 113.17 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-302 (FR-244) and MARSHL-CAP-303 (FR-245); no new CAP • the operator's rulings of 2026-11-05 ("Yes, set it up", "Accept all 53")
-**Flag:** none (`spec-feature-flag-governance` Q1: documents and contract text, no behaviour)
-**Surface:** `_bmad-output/projects/pyforge-<station>/planning-artifacts/research/egm-audit-2026-11-05.md` (eight), each station Spec's `.memlog.md` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md`, `SPEC.md` of spec-pyforge-atlas, spec-pyforge-doctor, spec-pyforge-mason, spec-pyforge-scribe and spec-pyforge-warden (with warden's `glossary.md`), `AGENTS.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`, `docs/dreams/one-chain-per-station.md`, every station Dream's Realization log, dated notes on marshal Stories 113.1, 113.2, 113.4, 113.5 and 113.6, mason Stories 25.1, 25.2, 25.17 and 25.18, warden Stories 16.2 and 16.4, the text of steward Story 118.3 and `[epic_surfaces]."118"` in steward's `marshal-policy.toml`, comment text in `.claude/hooks/pre-shell.py` and `docs/governance/guild-roster.json`, `docs/reference/agent-instruction-notes.md`, deferred-work rows, the chain-currency cascade on each touched station
-**Spec:** `planning-artifacts/specs/spec-113-18-the-first-automated-audit-lands-its-residue.md`
-**Given** the first automated sweep ran on 2026-11-05 on `claude-sonnet-5-5` (26 runs, 1,057 findings: 139 high, 680 medium, 238 low), its reports sit in gitignored Tier 3, 12 of its 24 Dream-bearing runs read an unrelated Dream entry, and two verification passes put 53 of the 139 highs forward to accept, 68 to reject and 18 to defer
-**When** the operator accepts the 53 and the residue lands in one PR
-**Then** eight `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` files carry every high finding's decision and reason and count the 918 findings not triaged, one memlog event per accepted finding sits on its owning Spec, MARSHL-CAP-70, MARSHL-CAP-71 and MARSHL-CAP-72 (atlas), MARSHL-CAP-93 (doctor), MARSHL-CAP-35 (mason), MARSHL-CAP-32 (scribe) and MARSHL-CAP-26 (warden) are re-derived, and the rules, notes and Story 118.3 text changes land
-**And** the work this PR does not do is parked with an owner: Stories 113.19, 25.19 and 29.5 at `backlog`, the deferred findings on deferred-work rows or a named story, the MCP-runner decision on an operator-owned row; Story 118.3's status does not move; `pr-preflight` at full scope exits 0
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-244` (FR-244) and `MARSHL-REQ-245` (FR-245). Restored: `MARSHL-REQ-244` from `archive-v6/epics.md` line 11479 (Story 113.18's `**FR/AD:**` line: `FR-244`); `MARSHL-REQ-245` from `archive-v6/epics.md` line 11479 (Story 113.18's `**FR/AD:**` line: `FR-245`).
+The entry covers `MARSHL-REQ-244` (FR-244) and `MARSHL-REQ-245` (FR-245).

@@ -1,13 +1,7 @@
 # Technical research — Marshal orchestration, 2026-08-08 refresh
 
-> **Refreshes** `technical-bmad-ecosystem-verification-research-2026-07-31.md`
-> (whose upstream-verification verdicts are carried, not re-litigated — § 5)
-> and grounds a fresh debt/opportunity survey in the shipped package:
-> `src/shared/packages/pyforge-marshal/` — **34,173 src LOC / 46 modules,
-> 44,616 test LOC / 65 files (1.3× source)**, 14 top-level `marshal`
-> subcommands, all 50 Epic 1–6 stories `done` in
-> `planning-artifacts/sprint-status-ledger.yaml`. Companion docs of the same
-> date: `domain-marshal-orchestration-2026-08-08.md`,
+> Companion docs of the same date:
+> `domain-marshal-orchestration-2026-08-08.md`,
 > `market-marshal-orchestration-refresh-2026-08-08.md`,
 > `technical-pyforge-unification-2026-08-08.md`.
 
@@ -41,7 +35,7 @@ table be derived instead of hand-counted — this doc's own § 1 is the use case
 Worth stating before the debt, because it is unusual and load-bearing:
 
 - **Zero TODO/FIXME/XXX markers in src.** Debt is tracked out-of-band in
-  `planning-artifacts/deferred-work-ledger.md` (493 lines, 35 entries
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (493 lines, 35 entries
   `status: open`, 11 done) — the ledger, not the code, is the debt registry.
 - **17 meta-tests enforce the architecture by AST/import-lint** (AD-3
   bmad_loop containment, AD-4 core purity — `core/**` may not import
@@ -82,7 +76,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    (item 1) is also the mitigation here — render the template, run
    `bmad-loop validate` against it.
 3. **The resolve-context-once refactor is knowingly half-done.**
-   `cli/main.py` documents that `run_spin`/`run_status`/`run_land` accept
+   `cli/main.py` documents that `run_loop`/`run_status`/`run_land` accept
    `context=` but still re-derive policy and home paths internally; the
    slug-validate → policy-path → OSError-probe sequence is copy-pasted in
    `cli/status.py`, `cli/land.py`, `cli/retire.py`, `cli/gate.py`, and
@@ -90,7 +84,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    copy). Story 5.6 named `MarshalContext` a "deliberately scoped-down first
    step"; the second step has no story.
 4. **CLI-layer megafiles.** `cli/deploy.py` 3,278 lines (five handlers),
-   `cli/init.py` 2,404 (four commands), `cli/spin.py` 2,319,
+   `cli/init.py` 2,404 (four commands), `cli/loop_run.py` 2,319,
    `supervisor/__main__.py` 2,499 with `run_supervisor` a ~1,700-line
    function, `cli/adapters.py` 1,988. The core stayed clean because AD-4
    polices it; the CLI layer has no equivalent size discipline. Splitting
@@ -105,7 +99,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    (`vcs_git.py`, `forge_gh.py` — whose docstring admits it "mirrors
    `vcs_git.py`'s own `_run()` almost exactly" — `harness_bmadloop.py`,
    `observer_mux.py`, `notify_file_desktop.py`), and `SystemClock`
-   duplicating `cli/spin.py::_now_utc`. Fleet-wide this same wrapper exists
+   duplicating `cli/loop_run.py::_now_utc`. Fleet-wide this same wrapper exists
    in 7+ variants across stations — the unification doc § 7 ranks it.
 7. **Small hygiene**: `__version__ = "0.1.0"` in `cli/main.py` hand-synced
    with pyproject; `tomlkit>=0.13,<0.13.3` upper bound copied from the root
@@ -137,7 +131,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    `supervisor/durability.py::classify_push_triggers` already detects the
    `done`-phase boundary edge per story; the same edge is precisely the
    trigger `sprint-status-auto-promote` needs (run
-   `promote_sprint_status.py` + dashboard regen) and half of
+   the ledger promotion script + dashboard regen) and half of
    `loop-home-fleet-refresh` (push side). Both dreams could be one small
    supervisor duty + one `marshal` verb rather than new products.
 3. **Turn `marshal status --reconcile-ledger` into the standing detector.**

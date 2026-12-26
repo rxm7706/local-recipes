@@ -6,9 +6,7 @@ created: '2026-08-23'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-local-ocp-hybrid-environment/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-local-ocp-hybrid-environment/cluster-bringup-facts.md'
+context: []
 warnings: []
 ---
 
@@ -35,7 +33,7 @@ warnings: []
 - No chart template changes (Stories 12.5–12.7).
 - No live-cluster verification claims (Story 12.7).
 - No secrets committed; no `steward keys encrypt` automation in this story.
-- No sprint-status-ledger edits.
+- No Story-status edits.
 
 ## I/O & Edge-Case Matrix
 
@@ -56,7 +54,6 @@ warnings: []
 - `src/platform/deploy/README.md` — link OpenShift section to bring-up doc
 - `src/platform/deploy/overlays/ocp/README.md` — link prerequisites to bring-up doc
 - `src/shared/packages/pyforge-steward/tests/conformance/test_keys_list.py` — assert repo inventory loads
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-local-ocp-hybrid-environment/cluster-bringup-facts.md` — read-only ground truth
 
 ## Tasks & Acceptance
 
@@ -77,7 +74,7 @@ warnings: []
 
 ## Design Notes
 
-- Mints the OpenShift/registry-posture AD the steward spine anticipates (`epics.md` Story 12.4 FR/AD).
+- Mints the OpenShift/registry-posture AD the steward spine anticipates (`tickets.toml` Story 12.4 FR/AD).
 - Story 12.9's optional CI job will consume the registry commands from `cluster-bringup-facts.md`; this story lands the human runbook those commands belong to.
 
 ## Verification
@@ -98,7 +95,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.4)
+## Criteria (Story 12.4)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-62 (mints the OpenShift/registry-posture AD the steward spine anticipates)
 **Surface:** `src/platform/deploy/` docs, steward keys inventory, new bring-up doc

@@ -47,4 +47,3 @@ Minted 2026-10-11 from the station Dream's entry of the same date (a passing rev
 
 ## Notes
 
-- Converted from v6 `## Epic 94` (ledger key `epic-94`: done).

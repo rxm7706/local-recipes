@@ -32,7 +32,7 @@ declared_low_risk: false
 
 **Problem:** Story 20.13 registered the ten PyForge decks and left the four chain decks unlinked; registry.read cannot parse deckcraft's 24-line body.
 
-**Approach:** Re-register each through registry.register with history under ### Provenance and re-run the bootstrap. herald deck status --repo-root . reports all fourteen decks linked. A fresh clone reproduces it from READMEs. agentic-sdlc is left to Story 23.2. Dispatch this only after the four Claude Design pushes (21.6–21.9).
+**Approach:** Re-register each through registry.register with history under ### Provenance and re-run the bootstrap. herald deck status --repo-root . reports all fourteen decks linked. A fresh clone reproduces it from READMEs. agentic-sdlc is left to Story 23.2.
 
 ## Boundaries & Constraints
 
@@ -57,7 +57,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-deck-family-lockstep CAP-4` (folded 2026-09-17 into `spec-pyforge-herald` **HERALD-CAP-23** — same intent, new home; `spec-deck-family-lockstep/.memlog.md` stays the CAP-4 historical record per its own fold note, so this story's landing entry goes there, not the new file).
 Surface: presentations/{unity-data-stack,wasm-analytics-stack,deckcraft,presenton-pixi-image}/README.md; .herald/bridge-state.json bootstrap..
 Ledger key: `21-10-the-registry-sees-all-fourteen-decks`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-21-10-the-registry-sees-all-fourteen-decks.md`.
 
 ## Code Map
 
@@ -108,7 +107,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[low]` `[reject]` Acceptance Criteria wording ("all fourteen `presentations/*` decks except `agentic-sdlc`") reads ambiguously as fourteen-total-including-`agentic-sdlc` rather than fifteen-total/fourteen-linked — fix is to reword this build's own spec text.
   - `[low]` `[reject]` Pre-existing stray double period in the spec's own Binding "Surface:" line ("bootstrap..") — fix is to edit this build's spec; the typo predates this diff (this run never touched that line).
   - `[low]` `[defer]` `presentations/presenton-pixi-image/README.md:71` carries a garbled, truncated sentence fragment under Provenance — verified pre-existing (byte-unchanged by this diff) and explicitly out of this story's registry-linking scope per the Code Map's own note; logged to frontmatter `deferred:`.
-  - `[false]` `[reject]` Claimed gap: no sprint/status ledger update reflects the `in-review` transition — refuted: ledger sync (`sprint-status.yaml` / `sprint-status-ledger.yaml`) is the orchestrator's/sprint-planning's own bookkeeping, not a per-story bmad-build-auto responsibility, and this run's own invocation explicitly forbids writing `sprint-status.yaml`.
+  - `[false]` `[reject]` Claimed gap: no sprint/status ledger update reflects the `in-review` transition — refuted: ledger sync (`tickets.toml` and the Story's ledger row) is the orchestrator's/sprint-planning's own bookkeeping, not a per-story bmad-agent-dev responsibility, and this run's own invocation explicitly forbids writing `tickets.toml`.
   - `[false]` `[reject]` Claimed gap: `context:` frontmatter omits the touched memlog/HERALD-CAP-23 host spec — refuted: per `spec-template.md`'s own doc-comment, `context:` lists pre-implementation reading material for the implementer, not an exhaustive touched-file manifest; the memlog edit is already fully specified in `## Tasks & Acceptance`.
   - `[low]` `[patch]` `docs/how-to/presentation-deck.md`'s bootstrap snippet called `sorted()` on only the `pyforge-*` glob, then appended the four chain-deck paths unsorted, producing a non-deterministic-looking final order despite the `sorted()` call — fixed by sorting the combined list once, at iteration time.
   - `[low]` `[reject]` Claimed gap: Code Map doesn't explain `_known_slugs`'s enumeration, leaving it "unverifiable" whether `agentic-sdlc` appears explicitly as `linked: false` — fix is to expand this build's spec's Code Map prose; also empirically moot (verified live: `agentic-sdlc` does appear explicitly at `linked: false`).
@@ -146,7 +145,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** See the follow-up review recommendation above. Additionally, the deferred garbled-prose fragment in `presenton-pixi-image/README.md` remains unfixed (tracked, low severity, does not affect registry parsing).
 
-## Criteria from v6 epics.md (Story 21.10)
+## Criteria (Story 21.10)
 
 **Type:** fix • **Effort:** S • **Deps:** S-21.6, S-21.7, S-21.8, S-21.9 • **FR/AD:** CAP-4
 **Surface:** `presentations/{unity-data-stack,wasm-analytics-stack,deckcraft,presenton-pixi-image}/README.md`, the `.herald/bridge-state.json` bootstrap documented in `docs/how-to/presentation-deck.md`

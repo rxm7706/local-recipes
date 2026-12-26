@@ -22,12 +22,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-57-2-containerfile-drops-the-pip-installer-entirely.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 
 ## I/O & Edge-Case Matrix
@@ -35,18 +35,17 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | the Containerfile ran `python3 -m pip install --no-deps` for host extras | this story lands **Then** `rg 'pip install --no-deps' src/platform/Containerfile` is empty and `platform_image_pip_laye… | `rg 'pip install --no-deps' src/platform/Containerfile` is empty and `platform_image_pip_layer.py` exits 2 with "retired" in its stderr if invoked | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the 16.1 emitter is unused by the Containerfile | n/a |
-| And-clause from epics.md | when the story lands | `tests/packaging/test_platform_image_one_pixi_env.py` covers both claims | n/a |
+| And-clause from tickets.toml | when the story lands | the 16.1 emitter is unused by the Containerfile | n/a |
+| And-clause from tickets.toml | when the story lands | `tests/packaging/test_platform_image_one_pixi_env.py` covers both claims | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
-Surface: named on the story in epics.md
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: named on the story in tickets.toml
 Ledger key: `57-2-containerfile-drops-the-pip-installer-entirely`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-57-2-containerfile-drops-the-pip-installer-entirely.md`.
 
 ## Epic excerpt
 
@@ -78,7 +77,7 @@ src/platform/Containerfile` is empty and `platform_image_pip_layer.py` exits
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 57.2)
+## Criteria (Story 57.2)
 
 As a platform operator,
 I want `[feature.platform-image-pip]` and `scripts/platform_image_pip_layer.py`

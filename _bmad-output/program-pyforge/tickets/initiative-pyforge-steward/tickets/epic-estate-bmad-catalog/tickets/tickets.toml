@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 60.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-117"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "60-1-the-catalog-config-names-backends-and-sources"
+ledger_key = "60-1-the-catalog-config-names-backends-and-sources"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-118"]
 after = ["60.1"]
 hitl = false
 risk = "low"
-v6_key = "60-2-publish-uses-tools-we-wield-steward-records-the-review"
+ledger_key = "60-2-publish-uses-tools-we-wield-steward-records-the-review"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-119"]
 after = ["60.1"]
 hitl = false
 risk = "low"
-v6_key = "60-3-ship-backends-conda-channel-default"
+ledger_key = "60-3-ship-backends-conda-channel-default"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-CAP-120", "STEWRD-CAP-123"]
 after = ["60.1"]
 hitl = false
 risk = "low"
-v6_key = "60-4-frame-index-and-a-thin-browse-list"
+ledger_key = "60-4-frame-index-and-a-thin-browse-list"

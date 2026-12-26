@@ -43,7 +43,6 @@ baseline_revision: '4106bc0aaeda58384ad9068329ad6f0b87f33bff'
 Parent Spec capability: `spec-self-hosted-bmad-marketplace CAP-3`.
 Surface: a noarch catalog-index recipe under recipes/; the existing SelfExplainML / Artifactory channel path..
 Ledger key: `60-3-ship-backends-conda-channel-default`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-60-3-ship-backends-conda-channel-default.md`.
 
 ## Code Map
 
@@ -86,7 +85,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 Status: done
 Verification: `pyforge-steward-test` green; `spec_surface_reconcile.py` OK after `spec-pyforge-steward` memlog entry listing every governed path touched by this story.
 
-## Criteria from v6 epics.md (Story 60.3)
+## Criteria (Story 60.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-60.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-119
 **Surface:** a noarch catalog-index recipe under `recipes/`; the existing

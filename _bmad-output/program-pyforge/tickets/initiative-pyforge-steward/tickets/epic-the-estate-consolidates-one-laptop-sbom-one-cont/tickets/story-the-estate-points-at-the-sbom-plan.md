@@ -33,7 +33,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 - Do not edit `rxm7706/python-foundry`.
 - Do not change the managed block by hand.
 
@@ -51,7 +51,6 @@ Parent Spec capability: `spec-python-foundry-cutover fnd:CUTOVR-CAP-12`.
 Dream: `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*.
 Ledger key: `67-5-the-estate-points-at-the-sbom`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-67-5-the-estate-points-at-the-sbom.md`.
 
 ## Epic excerpt
 
@@ -97,7 +96,7 @@ Verification:
 
 Follow-up review recommended: false
 
-## Criteria from v6 epics.md (Story 67.5)
+## Criteria (Story 67.5)
 
 As a new contributor on day one,
 I want every install instruction to name `pixi install -e pyforge-foundry-full`,
@@ -110,6 +109,6 @@ So that I never learn to install the 10 GB `local-recipes` environment for work 
 **Then** each surface names `pyforge-foundry-full` as the laptop install and `local-recipes` only for recipe-factory work at scale; `governance-currency` and scribe's parity meta-test stay green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-12`. Restored on the evidence of `archive-v6/epics.md` line 4672, the archived Story 67.5's `**FR/AD:**` field: fnd:CAP-12 • Dream 2026-09-25 (campaign phase 4)
+The entry covers `CUTOVR-CAP-12`.

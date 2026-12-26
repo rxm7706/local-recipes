@@ -22,7 +22,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/migrations/0001_initial.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -83,7 +82,7 @@ Left bare because the read did not settle them: `deploy.py` line 9 (the fifth de
 
 Independent review by a fresh reviewer running `bmad-review`. Its first finding was that the first sweep was partial: about ninety bare tags in steward's source still meant another spine and were invisible to the detector. The sweep was finished for the ones it named and the wording here, in the Dream and in the chain standard was narrowed to what the detector can hold.
 
-## Criteria from v6 epics.md (Story 143.1)
+## Criteria (Story 143.1)
 
 As a reader of steward's source,
 I want a decision of another spine cited with that spine's prefix,
@@ -92,7 +91,6 @@ So that a bare `AD-n` here always means steward's own spine.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station:CHNSTN-CAP-9 (the chain standard is one page, and that page holds the id grammar; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: citations in comments and messages are corrected)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/apps.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/models.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/audit.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/migrations/0001_initial.py`
-**Spec:** `planning-artifacts/specs/spec-143-1-steward-s-source-cites-other-spines-decisions-qualified.md`
 **Given** nine steward modules cite decisions of the jira, platform-library, canopy and marshal spines bare, two of them numbers steward's own spine also defines
 **When** each is written with the prefix of the spine it means (`jira:`, `sld:`, `canopy:` and `pyforge-marshal:`)
 **Then** `ad-citation-check` reports no bare tag in steward's source that steward's spine does not define

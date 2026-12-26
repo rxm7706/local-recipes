@@ -10,7 +10,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
   - docs/dreams/pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
@@ -23,8 +22,8 @@ difficulty: easy
 story: '41.2'
 spec: pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-41-2-the-satellite-prds-fr-ids-leave-the-kernel-s-id-space.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-every-atlas-requirement-derives-from-a-capabilit/tickets/story-the-satellite-prds-fr-ids-leave-the-kernel-s-id-plan.md
   - docs/governance/fr-baseline.json
 warnings: []
 deferred: []
@@ -112,7 +111,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 - Write `docs/governance/fr-baseline.json` only through `python scripts/fr_baseline.py --prune`, plus the one hand edit its own `$comment` allows: the hand-maintained `owners.pyforge-atlas` rows, replaced after the prune by the one DW-atlas-46-1-9 row.
 
 **Never:**
-- Never renumber an FR or NFR id, add an arrow, or promote a satellite requirement into the live space; never hand-edit `SPEC.md`.
+- Never renumber an FR or NFR id, add an arrow, or promote a satellite requirement into the live space; never hand-edit the initiative ticket.
 - Never hand-edit the `projects`, `findings` or `forced` maps of `docs/governance/fr-baseline.json`, never touch another station's `owners` row, and never run `fr_baseline.py` with `--force`, `--project` or a `--snapshot` verb; never prune a key another story left stale (stop and name it instead).
 
 ## I/O & Edge-Case Matrix
@@ -215,7 +214,7 @@ still unflipped when the closer runs, otherwise resolved with a pointer to docto
 
 ## History: the 2026-10-26 contract (superseded 2026-11-10)
 
-The story was minted to renumber the satellite series from FR-78 (Unity FR-1..FR-60 → FR-78..FR-137; Wasm FR-1..FR-17 → FR-138..FR-154), trace each heading's arrow to ATLAS-CAP-18..ATLAS-CAP-31 by subsection, commit `planning-artifacts/rekey-<date>.md` and re-point every reference, with `scripts/fr_baseline.py --prune` removing the 39 atlas `fr-duplicate-id` entries then baselined. The 2026-11-10 rulings withdrew that: the satellites are retired, never built, and their text stays as history.
+The 2026-11-10 rulings withdrew that: the satellites are retired, never built, and their text stays as history.
 
 ## Review findings (build, round 1, 2026-11-11)
 
@@ -254,7 +253,7 @@ An independent reviewer failed the first build. Each finding, and what this roun
   name the flip in doctor:S-56.4's story spec and plan notes, and list this red in the gate's planned windows from
   BUILD-3 until BUILD-4 lands.
 
-## Criteria from v6 epics.md (Story 41.2)
+## Criteria (Story 41.2)
 
 > **Re-scoped 2026-11-10 (cutover readiness).** The operator retired the Unity and Wasm satellites on 2026-11-10
 > ("Retire both") and kept their planning text on A as history, and withdrew the FR-block renumber. The story no
@@ -269,13 +268,12 @@ So that a bare `FR-10` names one live requirement, the 22 atlas `fr-duplicate-id
 
 **Type:** chore • **Effort:** S • **Deps:** S-41.1, S-46.2 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-18..ATLAS-CAP-31 (retired 2026-11-10, never built: the capabilities the satellite requirements described); spec-one-chain-per-station:CHNSTN-CAP-5 (amended) and spec-one-chain-per-station:CHNSTN-CAP-6; CHAIN-STANDARD § 6 (`FR-n` per PRD, defined once)
 **Flag:** none (`type: chore`)
-**Surface:** `planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md` (the headings `## Satellite: Unity Data Stack` and `## Satellite: Wasm Analytics Stack` become `## Fold provenance — Satellite: Unity Data Stack (retired 2026-11-10, never built; history)` and `## Fold provenance — Satellite: Wasm Analytics Stack (retired 2026-11-10, never built; history)`; one `## Currency reconciliation — <build date> (Story 41.2)` section); `docs/governance/fr-baseline.json` (the first of its two writers on the branch, then doctor Story 58.4: `scripts/fr_baseline.py --prune` removes the 22 atlas `findings` keys the retitle makes stale, and the hand-maintained `owners.pyforge-atlas` rows become the one DW-atlas-46-1-9 row); the story spec.
-**Spec:** `planning-artifacts/specs/spec-41-2-the-satellite-prds-fr-ids-leave-the-kernel-s-id-space.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (the headings `## Satellite: Unity Data Stack` and `## Satellite: Wasm Analytics Stack` become `## Fold provenance — Satellite: Unity Data Stack (retired 2026-11-10, never built; history)` and `## Fold provenance — Satellite: Wasm Analytics Stack (retired 2026-11-10, never built; history)`; one `## Currency reconciliation — <build date> (Story 41.2)` section); `docs/governance/fr-baseline.json` (the first of its two writers on the branch, then doctor Story 58.4: `scripts/fr_baseline.py --prune` removes the 22 atlas `findings` keys the retitle makes stale, and the hand-maintained `owners.pyforge-atlas` rows become the one DW-atlas-46-1-9 row); the story spec.
 **Given** the two satellite sections reuse FR-1..FR-60 and FR-1..FR-17, so 22 ids read as defined twice and 38 Unity ids and ten Unity NFRs carry no arrow
 **When** the two `##` headings take the `Fold provenance` prefix doctor's parser reads as a record section (`sources/one_chain.py` `_RECORD_PREFIX_RE`), no line inside them changes, and the story prunes the baseline keys its retitle makes stale (the story that makes a baseline key stale prunes it)
 **Then** no `## Satellite: ` heading remains, both sections read as record sections, no FR or NFR id is renumbered and no arrow is added, the Spec's note that the satellite numbering stays independent stays true, and `fr-baseline.json` loses exactly the 22 atlas `findings` keys `fr-duplicate-id:FR-1`..`FR-22` while `owners.pyforge-atlas` becomes the one DW-atlas-46-1-9 row
 **And** `fr-without-cap-check` exits 0 with no atlas `fr-duplicate-id`, no atlas `fr-counted-run` and no `fr-baseline-stale`, and doctor's live test `test_live_tree_fr_without_cap_has_no_fail_at_ruling_snapshot` passes; FR-23..FR-60 and NFR-1..NFR-10 stay baselined `projects` ids (a record section suppresses duplicates only, so their first definitions still count; DW-atlas-46-1-9); the PRD says why in a dated section
-**Note 2026-11-05 (EGM audit ATL-D-F5):** when this story is made ready-for-dev, add the map format `<Unity|Wasm> FR-n → FR-m` and list the surfaces to sweep (`epics.md`, the spine, story specs, the Spec and PRD cross-references). *(Moot since the 2026-11-10 re-scope: nothing is renumbered, so no map is written.)*
+**Note 2026-11-05 (EGM audit ATL-D-F5):** when this story is made ready-for-dev, add the map format `<Unity|Wasm> FR-n → FR-m` and list the surfaces to sweep (`tickets.toml`, the spine, story specs, the Spec and PRD cross-references). *(Moot since the 2026-11-10 re-scope: nothing is renumbered, so no map is written.)*
 **Status:** done
 
 *History (the 2026-10-26 text, superseded 2026-11-10):* the story was to renumber the satellite series into FR-78..FR-154 (Unity FR-1..FR-60 → FR-78..FR-137, Wasm FR-1..FR-17 → FR-138..FR-154), arrow each heading to ATLAS-CAP-18..ATLAS-CAP-31, commit a re-key map and re-point every reference (ruling (d) of 2026-10-26: minted `backlog`).

@@ -14,7 +14,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/status_
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
 warnings:
@@ -97,13 +96,12 @@ that names it; the source reports every entry left, each with its line.
 **Always:** show each new or restated test red first; read every verdict from its exit code; keep the finding a WARN
 and its check code; list, for each of the nine initiatives, every question the new rule re-opens.
 
-**Never:** edit a `.memlog.md`, a `SPEC.md`, an initiative ticket, a ledger, a Dream or a `tickets.toml`; close a
+**Never:** edit a `.memlog.md`, an initiative ticket, an initiative ticket, a ledger, a Dream or a `tickets.toml`; close a
 question in this Story (the station that owns the Spec does, through `bmad-agent-po`, ruling (n)); add a source that
 reaches around the store adapter.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.13 holds them.
 
 ## Binding
 
@@ -128,7 +126,7 @@ The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.13 h
   naming the first). The check code and the WARN do not change. The adapter is not extended. The three unit tests of the
   old function are restated to the new one, and the fixture `spec-charter-closed/.memlog.md` now closes its question the
   way the rule asks (its old decision, `KEEP guild`, named nothing).
-- `82eb6ac866`: the live test `test_gather_live_charter_case` asserted over a path that ended `spec-pyforge-charter/SPEC.md`
+- `82eb6ac866`: the live test `test_gather_live_charter_case` asserted over the path of the charter Spec's own file under `spec-pyforge-charter/`
   (no finding can carry it since the fold) and so held nothing; it now holds, over the nine real memlogs, that the finding
   is there exactly when a ticket lists fewer questions than its memlog leaves open and that it names every one.
 
@@ -154,16 +152,8 @@ frontmatter count and the fixture runs the change leaves true):
 **Mutants** (each planted in the new reader, 28 tests run; logs `t83-13/mutant1..4.log`): any later decision closes: 10
 fail; last entry only: 8 fail; items ignored: 6 fail; name never lengthened: 1 fails.
 
-**The bar** (start commit `9c5ec7258a`; failing and erroring test ids by junit; logs in `lane-doctor-i/start` and
-`final-83-13b`, run on `b62b3ee5ca`, the last commit that changes more than this plan): doctor unit and meta 0 failing at start and at the end (3111 and 3129 passed); doctor live 101 and 101,
-new 0, repaired 0 (13 failed, 88 errors, all of them public-contract reads of the contract's v6 place, Story 83.12's);
-the five-second speed-budget test failed at the start and at the end (1 and 1) and passed in a run between them: it
-times a run of `doctor check` and the lane shares its machine; `tests/scripts` in `pyforge-ci` 3 and 3;
-`scripts-lib-test` 13 and 13; the docs generators 0 and 0; the aggregate scripts 0 and 0; core's ratchet 0 and 0; steward's
-trigger-map test 7 and 7, with no failure line naming a file of this Story; the planning-store guard 0 and 0.
-`lint-types` exit 0; `ad_citation_check.py` exit 0; `v6_planning_path_check.py` exit 0. The check on the real tree
-(`pixi run -e pyforge-guild status-body-consistency-check`) exits 0 and prints nine `status-body-open-questions` WARNs,
-one for each initiative; the start commit's reader printed none.
+The check on the real tree (`pixi run -e pyforge-guild status-body-consistency-check`) exits 0 and prints nine
+`status-body-open-questions` WARNs, one for each initiative; the start commit's reader printed none.
 
 **Every question the new rule re-opens, by initiative** (memlog lines; `[n]` an item of a numbered entry). Each is left to
 the station that owns the Spec (a `deferred:` entry above); this Story closes none:

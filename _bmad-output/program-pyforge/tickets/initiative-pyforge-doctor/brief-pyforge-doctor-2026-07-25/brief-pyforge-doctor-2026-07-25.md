@@ -2,7 +2,7 @@
 title: 'Product Brief: Doctor (pyforge-doctor)'
 status: complete
 created: 2026-07-25
-updated: '2026-12-07'   # RE-STAMPED 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7): chain-currency cascade; vision, problem, scope and success criteria unchanged. See § Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7). Prior '2026-12-06'   # RE-STAMPED 2026-12-06 (doctor's detectors read the v7 ticket tree): chain-currency cascade; vision, problem, scope and success criteria unchanged. See § Currency reconciliation — 2026-12-06 (doctor's detectors read the v7 ticket tree). Prior '2026-11-26'   # RE-STAMPED 2026-11-26 (the tag rule reaches station source): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; doctor Story 57.3): chain-currency cascade (research -> brief) for _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/cutover-readiness-audit-2026-11-10.md; the product scope does not change. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior '2026-11-05'   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior '2026-11-01'
+updated: '2026-12-07'
 inputs:
   - 'docs/dreams/pyforge-doctor.md'
   - 'docs/dreams/ecosystem-crew.md § 6 Doctor'
@@ -41,7 +41,7 @@ not new instrumentation.
 ## The Problem
 
 The factory already produces excellent health signal — pyforge-warden's engine
-self-check, cf_atlas's staleness/behind-upstream/CVE/cadence CLIs — but that signal is
+self-check, conda_forge_atlas's staleness/behind-upstream/CVE/cadence CLIs — but that signal is
 scattered across tools an operator (or an agent like Marshal orchestrating a bmad-loop
 run) has to know about, invoke individually, and manually reconcile. Three concrete
 pains follow directly from the Dream and the domain research:
@@ -60,7 +60,7 @@ pains follow directly from the Dream and the domain research:
   abandonment-signal query separately, in three different output shapes, with no
   single "here's what changed" view. (Domain research: this is exactly the gap
   Renovate's Dependency Dashboard exists to close for its own ecosystem, and exactly
-  the gap cf_atlas is architecturally positioned to close natively — no third-party
+  the gap conda_forge_atlas is architecturally positioned to close natively — no third-party
   aggregator needed, unlike Renovate's own users.)
 - **No prescription.** Findings across warden (KEV/EPSS-gated CVEs) and atlas
   (staleness lag, abandonment, CWE category) exist but nothing ranks them into "do
@@ -84,7 +84,7 @@ ranking and normalization work, not new scanning:
   matching the domain convention every surveyed pre-flight tool converged on
   independently.
 - **`doctor monitor --fleet --watch staleness,cve,abandonment`** — continuous pulse.
-  Queries cf_atlas's existing `feedstock-health`/`staleness-report`/`behind-upstream`/
+  Queries conda_forge_atlas's existing `feedstock-health`/`staleness-report`/`behind-upstream`/
   `cve-watcher`/`release-cadence`/`adoption-stage` surfaces (CLI or MCP tool, decided at
   architecture stage) and normalizes their output into one envelope tagged by which
   instrument produced each finding — SARIF's aggregation discipline (multi-run,
@@ -109,7 +109,7 @@ architecture stage to confirm or refine.
 
 ## What Makes This Different
 
-Doctor's only real "moat" is that it doesn't need one: cf_atlas already has the
+Doctor's only real "moat" is that it doesn't need one: conda_forge_atlas already has the
 fleet-scale data model that comparable open-source tools (Renovate) have to hand-roll
 a workaround for (a custom JSON aggregator or a third-party operator layer), and
 pyforge-warden already has the exact typed subprocess-safety and exit-code discipline
@@ -139,7 +139,7 @@ keep; the bar is genuinely higher-quality triage, not just fewer keystrokes.
 ## Success Criteria
 
 - `doctor check --env --engines` becomes the pre-flight step Marshal/bmad-loop runs
-  before every factory spin-up, and a missing engine or bad credential-scope config is
+  before every factory loop-up, and a missing engine or bad credential-scope config is
   caught there — not surfaced later as a confusing mid-build failure.
   **[ASSUMPTION — measurable target for PRD]**: zero mid-build failures attributable to
   an environment/engine condition `doctor check` could have caught, measured over the
@@ -161,7 +161,7 @@ keep; the bar is genuinely higher-quality triage, not just fewer keystrokes.
 - `doctor check --env --engines`: wraps warden's `--doctor` self-check (library call,
   not a second subprocess reimplementation) + a new credential/env-hygiene check
   category (JFROG_API_KEY-shaped findings as the worked example).
-- `doctor monitor --fleet --watch staleness,cve,abandonment`: normalizes cf_atlas's
+- `doctor monitor --fleet --watch staleness,cve,abandonment`: normalizes conda_forge_atlas's
   existing health/watch CLI or MCP-tool output into one tagged, schema-validated
   envelope.
 - `doctor diagnose --target … --prescribe`: partition (actionable/blocked/
@@ -205,7 +205,7 @@ prove the consolidation-and-ranking thesis on warden + atlas before widening sco
 - Does `doctor check --engines` call warden's self-check as a library import or as a
   subprocess? (Technical research flags this as needing an explicit ADR given
   warden's "sole subprocess site" ownership rule.)
-- Does `monitor --fleet` go through cf_atlas's MCP tool surface or its CLI layer?
+- Does `monitor --fleet` go through conda_forge_atlas's MCP tool surface or its CLI layer?
 - Is a persistent fleet-health surface (vs. CLI-output-only) needed for v1, or is that
   legitimately v1.x?
 - Exact scope of the credential/env-hygiene check category beyond the JFROG_API_KEY
@@ -240,7 +240,7 @@ and the 2026-08-08 domain refresh verified that every load-bearing convention th
 imported from the domain survey **held under implementation pressure**: read-only enforced
 by an AST meta-test (not discipline), tri-state `DoctorStatus` load-bearing in real
 normalizer semantics, the "operability, not policy" exit-code split adopted wholesale from
-warden, and the brief's strongest prediction — that cf_atlas already *is* the fleet-scale
+warden, and the brief's strongest prediction — that conda_forge_atlas already *is* the fleet-scale
 data model Renovate users hand-roll — confirmed: `monitor --fleet` shipped four axes with
 zero new data pipeline.
 
@@ -265,7 +265,7 @@ refresh §1):
 **Success criteria, as measured at the refresh:** the consolidation half is structurally
 delivered (one CLI, one schema-versioned `DoctorReport`, `--json` everywhere, the 5-second
 budget guarded by a benchmark that also asserts a minimum findings count). The *adoption*
-half — Marshal running `doctor check` unprompted before every factory spin-up — was the
+half — Marshal running `doctor check` unprompted before every factory loop-up — was the
 open item as of 2026-08-08; its wiring lives outside Doctor's own stories.
 
 **Scope statement is now historical.** This brief bounded v1 to consolidation over
@@ -275,7 +275,7 @@ is now the home for every detector judging another station's artifact), deferred
 visibility and re-verification, the fleet hygiene sweep, BMAD core/suite drift watch,
 the chain-layers currency audit, gather/prescribe hook plugins, and the Canopy tiers
 (portal slice at `/stations/doctor/`, MCP face `POST /stations/doctor/mcp`, SKF skill +
-persona) — see `epics.md` Epics 5–18 and the successor Specs under `specs/`. Per the
+persona) — see `tickets.toml` Epics 5–18 and the successor Specs under `specs/`. Per the
 Unifying Strategy (`spec-pyforge-unifying-strategy`), Doctor's estate role is fleet
 vitals and prescriptions whose findings stay **advisory or Warden inputs — never a
 second PR gate** — a constraint this brief's "operability, not policy" framing
@@ -321,7 +321,7 @@ brief. It is the station's record of the one-time Elephant-Goldfish (EGM) fleet 
 
 **What the research settled.** 30 findings: 18 at the mint stage (all 18 accepted) and 12 at the decompose stage
 (6 accepted, 6 rejected because the tracked story specs already carried the clauses the reviewers missed in
-`epics.md`); 24 accepted, 6 rejected, 0 deferred, every one re-checked against `main` at `03a7aff5d9` and accepted by
+`tickets.toml`); 24 accepted, 6 rejected, 0 deferred, every one re-checked against `main` at `03a7aff5d9` and accepted by
 the operator on 2026-11-01. Of the 24, 14 were fixed by re-deriving the Spec (DOCTOR-CAP-89..DOCTOR-CAP-93 amended in place, ids
 unchanged; a pointer-only `glossary.md` companion added), 7 by three fix stories (45.4, 48.3 and 50.2, all `done`),
 and 3 by append-only notes on Stories 48.1 and 50.1.
@@ -365,14 +365,14 @@ advisory and adds no second PR gate. **Content changed:** this section and `upda
 
 *Chain-currency cascade.* 2026-12-06: the operator ruled the shape of the estate's move to BMAD v7 (recorded on
 `docs/dreams/pyforge-steward.md`), and the station Dream gained its entry for doctor's part the same day. The move
-changes where Doctor reads the other stations' planning artifacts: the v7 ticket tree replaces `epics.md`, the sprint
-ledger, `SPEC.md` and the story spec files. It changes nothing this brief states: Doctor still consolidates the
+changes where Doctor reads the other stations' planning artifacts: the v7 ticket tree replaces `tickets.toml`, the sprint
+ledger, the initiative ticket and the story spec files. It changes nothing this brief states: Doctor still consolidates the
 factory's health signal, judges artifacts it does not own, ranks what it finds and stays advisory, with no second PR
 gate. Two upstream tools, a coverage trace and a specification linter, join as advisory sources, which is the brief's
 own posture (wrap an instrument that exists; add no engine). The work is planned and held: every Story waits for the
 operator's release. **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-07 (the operator's answers on BMAD v7 reach doctor's part)
 
 *Chain-currency cascade.* 2026-12-07: the operator answered what the plan of the estate's move to BMAD v7 had left
 open (recorded on `docs/dreams/pyforge-steward.md`), and the station Dream gained its entry for doctor's part the same

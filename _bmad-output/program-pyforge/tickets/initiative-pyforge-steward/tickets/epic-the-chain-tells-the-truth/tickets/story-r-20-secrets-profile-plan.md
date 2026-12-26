@@ -8,8 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - docs/reference/enterprise-deployment.md
-  - src/platform/deploy/README.md
   - src/platform/deploy/charts/platform/values.yaml
   - src/platform/deploy/charts/platform/templates/_helpers.tpl
   - src/platform/config/settings/base.py
@@ -34,7 +32,7 @@ declared_low_risk: false
 
 **Always:** Chart AD-12 invariant holds — the core chart never renders `kind: Secret` or embeds credential values; overlays are examples only. ExternalSecret example must target the same key names the chart expects (`DJANGO_SECRET_KEY`, `DATABASE_URL`, `MIGRATION_DATABASE_URL`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, plus optional assertion PEM keys documented for future chart wiring). Age custody must name who holds the key, where it lives, and how rotation is triggered (`steward keys rotate`). Assertion rotation runbook must describe dual-key verify: verifiers accept the previous public PEM until in-flight five-minute assertions expire, then cut over the minter private key.
 
-**Never:** Do not add Vault HTTP clients to the platform image (canopy:AD-19). Do not commit real secret values, age private keys, or PEM material. Do not change network policies (Story 48.3). Do not wire Keycloak/OIDC (Story 48.9). Do not hand-edit `sprint-status-ledger.yaml` without sync.
+**Never:** Do not add Vault HTTP clients to the platform image (canopy:AD-19). Do not commit real secret values, age private keys, or PEM material. Do not change network policies (Story 48.3). Do not wire Keycloak/OIDC (Story 48.9). Do not change a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -109,7 +107,7 @@ Files changed:
 - `src/platform/deploy/README.md` — secrets profile pointer
 - `src/platform/tests/test_chart_invariants.py` — Story 48.4 invariant test
 - `spec-48-4-r-20-secrets-profile.md` — story spec
-- `sprint-status-ledger.yaml` — 48-4 promoted to `done`
+- Story status — 48-4 promoted to `done`
 
 Verification: `pytest -c /dev/null src/platform/tests/test_chart_invariants.py -q -k story_48_4` — 1 passed
 
@@ -119,7 +117,7 @@ Follow-up review recommended: false
 
 The enterprise profile stays outside the platform image: ESO syncs Vault → Kubernetes Secret; the chart consumes `secretKeyRef` only (canopy:AD-19). Assertion keys are documented in the ESO example for operators who inject them via env (chart wiring is a follow-on); dual-key rotation leverages the five-minute assertion TTL rather than code changes to multi-key JWKS.
 
-## Criteria from v6 epics.md (Story 48.4)
+## Criteria (Story 48.4)
 
 **Type:** docs+feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-4` • red-team X-7 • `canopy:AD-19`
 **Surface:** `docs/reference/enterprise-deployment.md`, `src/platform/deploy/overlays/` (an `ExternalSecret` example), `pyforge-steward` keys runbook

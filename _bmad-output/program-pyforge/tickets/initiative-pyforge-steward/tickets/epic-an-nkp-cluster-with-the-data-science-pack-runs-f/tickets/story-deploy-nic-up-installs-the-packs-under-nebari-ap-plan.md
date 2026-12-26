@@ -17,7 +17,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4); the owning station files the removal story"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-nebi-pack-and-the-data-science-pack-reach-health-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py
   - src/platform/deploy/nic/my-nebari-local.yaml
@@ -55,7 +54,7 @@ Type / Effort / Deps: fix / M / S-118.2.
 - Render the Applications from the config; the attended run's only hand touches on the cluster were two `status.operationState.phase=Terminating` patches on a sync stuck waiting for the hub Deployment, and a diagnostic NFS mount from the kind node.
 
 **Never:**
-- Never read `.status.sync.status == Synced` as the pack being up (nebi-pack's postgres StatefulSet stays `OutOfSync` on server-side-apply drift while `Healthy`); never hand-edit `SPEC.md`; never add a pack beyond the two.
+- Never read `.status.sync.status == Synced` as the pack being up (nebi-pack's postgres StatefulSet stays `OutOfSync` on server-side-apply drift while `Healthy`); never hand-edit the initiative ticket; never add a pack beyond the two.
 
 </intent-contract>
 
@@ -98,7 +97,6 @@ Files changed:
 - `docs/how-to/host-nebari.md` — § *What the attended pack run looked like*; the Keycloak-on-kind answer
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-nebi-pack-and-the-data-science-pack-reach-health-plan.md` — attended-run result
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` — DW-steward-118-2, DW-steward-118-2-2 closed
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `sprint-status-ledger.yaml`, `test-architecture.md` — Story 118.5
 
 Review: hand-landed; the adversarial read is the attended run itself (every defect surfaced on the real cluster, and each fix was re-run through `deploy nic up` before the next). Rejected: none.
 
@@ -113,7 +111,7 @@ Residual risks: the wait reads `Healthy` the moment the Deployment's status catc
 
 - 2026-10-31: minted from Story 118.2's attended run (DW-steward-118-2, DW-steward-118-2-2) and hand-landed with its record.
 
-## Criteria from v6 epics.md (Story 118.5)
+## Criteria (Story 118.5)
 
 As the operator who wants a Nebari platform the estate runs itself,
 I want `steward deploy nic up` to install nebi-pack and the data-science pack under NIC's `nebari-apps` Argo CD project and to return only when the sync of the Applications it rendered is `Succeeded` and `Healthy`,
@@ -121,14 +119,13 @@ So that the one verb Story 118.2 promised installs the packs on a real cluster i
 
 **Type:** fix • **Effort:** M • **Deps:** S-118.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-177 / FR-51 (the install half of the verb) and STEWRD-CAP-178 (the GitOps source it commits to); lands on AD-1 (wrap, never reimplement) and AD-8 (`DutyResult` only); no AD moves.
 **Flag:** `pyforge.steward.nkp_packs` (unchanged: Story 118.2's kill switch still gates the pack step)
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py` (the project, the root refresh, the existence poll, the source-matched health poll, `helm.values`), `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py`, `src/platform/deploy/nic/my-nebari-local.yaml` (the kind-profile values the attended run proved), `docs/how-to/host-nebari.md` (the attended pack run; the Keycloak-on-kind answer), `planning-artifacts/deferred-work-ledger.md` (DW-steward-118-2 and DW-steward-118-2-2 close on the attended run's evidence)
-**Spec:** `planning-artifacts/specs/spec-118-5-deploy-nic-up-installs-the-packs-under-nebari-apps-and-waits-for-the-sync-it-rendered.md`
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py` (the project, the root refresh, the existence poll, the source-matched health poll, `helm.values`), `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py`, `src/platform/deploy/nic/my-nebari-local.yaml` (the kind-profile values the attended run proved), `docs/how-to/host-nebari.md` (the attended pack run; the Keycloak-on-kind answer), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` (DW-steward-118-2 and DW-steward-118-2-2 close on the attended run's evidence)
 **Given** Story 118.2's attended run of 2026-10-31 on this host found the merged `up` refused by Argo CD (`application repo oci://quay.io/nebari/charts/nebari-nebi-pack is not permitted in project 'foundational'`), failing at once on `applications.argoproj.io "nebi-pack" not found`, exiting 0 on a transient `Healthy` and on the previous sync's `Succeeded`, and unable to delete a chart default through `valuesObject` (`.spec.landingPage.iconDark: field not declared in schema` on the NIC 0.14.0 operator's NebariApp CRD)
 **When** the Applications name project `nebari-apps`, `up` refreshes `nebari-root` after the commit, polls until each Application exists and until a `Succeeded` operation whose `syncResult.source` equals the rendered source reads `Healthy`, values travel as a `helm.values` string, and the kind profile carries the hostname, split-horizon OIDC, icon-null, iptables and shared-storage values the run needed
 **Then** `deploy nic up` on the tracked config exits 0 with both packs `Healthy` only after their sync, `https://hub.nebari.local` signs in through Keycloak and spawns a `small-instance` server, the landing page shows the JupyterHub and Nebi cards, the pack's Keycloak bootstrap job completes, the Keycloak-on-kind decision is one memlog entry and a how-to section, and DW-steward-118-2 / DW-steward-118-2-2 close with the run's evidence
 **And** `pyforge-steward-test` exits 0; the flag's two states stay tested by Story 118.2's suite
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-50` (FR-51). Restored on the evidence of `archive-v6/epics.md` line 9070, the archived Story 118.5's `**FR/AD:**` field: spec-pyforge-steward CAP-177 / FR-51 (the install half of the verb) and CAP-178 (the GitOps source it commits to); lands on AD-1 (wrap, nev
+The entry covers `STEWRD-REQ-50` (FR-51).

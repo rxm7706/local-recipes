@@ -8,7 +8,6 @@ baseline_revision: 'f0c695758cbc926ce013a4229b0192935981f5f8'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-bmad-611-era-alignment/SPEC.md'
 warnings: [oversized]
 deferred: []
 ---
@@ -46,7 +45,7 @@ deferred: []
 |----------|--------------|---------------------------|----------------|
 | Parked-only run | tasks: 1 done + 1 awaiting-operator, not finished, supervisor alive | `derive_home_state` → `"awaiting-operator"`; `current_story` = parked key; text/fleet-picture show `awaiting-operator (run bmad-loop confirm)` | No error |
 | Parked + active | tasks: 1 awaiting-operator + 1 dev-running | `"running"`, current = the active story (parked never shown as current) | No error |
-| Parked + finished | finished=True, 1 awaiting-operator task | `"awaiting-operator"` (outranks `stopped` — the confirm is the next action, not a re-spin) | No error |
+| Parked + finished | finished=True, 1 awaiting-operator task | `"awaiting-operator"` (outranks `stopped` — the confirm is the next action, not a restart) | No error |
 | Parked + dead supervisor | supervisor_alive=False, engine not alive, parked-only | `"awaiting-operator"` (never `"unsupervised"`/dead) | No error |
 | Parked + escalation pause | paused_stage="escalation", parked-only, not finished | `"paused-on-escalation"` (escalation outranks) | No error |
 | Stall-check parked | live quiet run, all tasks terminal, ≥1 awaiting-operator | reported distinctly as `awaiting-operator (run bmad-loop confirm)` with parked keys; NOT counted stalled; exit 0 | No error |
@@ -109,19 +108,19 @@ State precedence: escalation-pause > parked > finished/unsupervised — a park "
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `88125c8c03` (2026-08-22, "Merge pull request #612 from rxm7706/marshal/25-5-status-vocabulary"). Ledger row `25-5-marshal-speaks-the-0-11-status-vocabulary: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_awaiting_operator.py`, `.claude/skills/conda-forge-expert/tests/meta/test_loop_stall_check_awaiting_operator.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-adaptive-model-tiering/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-bmad-loop-intent-gap-work-preservation/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-horizontal-run-concurrency/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`, `pixi.toml`, `scripts/.spec-surface-baseline.json`, `scripts/fleet_picture.py`, `scripts/loop_stall_check.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` (+7 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `88125c8c03` (2026-08-22, "Merge pull
+request #612 from rxm7706/marshal/25-5-status-vocabulary"). Ledger row
+`25-5-marshal-speaks-the-0-11-status-vocabulary: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `in-review` → `done` (ledger row `25-5-marshal-speaks-the-0-11-status-vocabulary: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 25.5)
+## Criteria (Story 25.5)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-bmad-611-era-alignment CAP-5 (absorbs DW-BL011-1)
 **Surface:** `cli/status.py`, `core/status.py`, `scripts/fleet_picture.py`, `scripts/loop_stall_check.py`

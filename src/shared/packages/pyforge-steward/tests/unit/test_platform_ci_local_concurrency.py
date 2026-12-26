@@ -1231,9 +1231,9 @@ def _lock_path(tmp_path: Path, environ: dict[str, str]) -> str:
 
 
 def test_the_lock_is_one_path_on_the_machine_whatever_tmpdir_a_caller_has(tmp_path: Path) -> None:
-    """Steward Story 153.2: ``pr-preflight`` gives each lane its own ``TMPDIR``, so a lock under ``TMPDIR`` was one per
-    run, and a second run (another preflight, or a run by hand) false-redded at the port check. The default lock path
-    no longer reads ``TMPDIR``; ``PLATFORM_CI_LOCAL_LOCK`` still overrides it."""
+    """Steward Story 153.2: ``pr-preflight`` gives each lane its own ``TMPDIR``, so a lock under ``TMPDIR`` is one per
+    run, and a second run (another preflight, or a run by hand) false-reds at the port check. The default lock path
+    does not read ``TMPDIR``; ``PLATFORM_CI_LOCAL_LOCK`` overrides it."""
     first = _lock_path(tmp_path, {"TMPDIR": str(tmp_path / "lane-a@pyforge-guild")})
     second = _lock_path(tmp_path, {"TMPDIR": str(tmp_path / "lane-b")})
     unset = _lock_path(tmp_path, {})

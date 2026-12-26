@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M3),
-via `bmad-spec` (HERALD-CAP-61, FR-12.4..FR-12.5; AD-23 added). The target is the holistic site the operator described on
+via `bmad-agent-po` (HERALD-CAP-61, FR-12.4..FR-12.5; AD-23 added). The target is the holistic site the operator described on
 2026-10-13 (Docs, Overview, Dossier, Infographics, Decks, Pipelines, Dashboards, fleet and guild status, Changes), built
 by Astro alone from tracked files, Guild-step inputs and downloaded artifacts, with `docsite/` gone at the end. The
 operator approved a design preview of the home and the fleet board on 2026-10-14. **HARD boundaries:**
@@ -29,7 +29,7 @@ operator approved a design preview of the home and the fleet board on 2026-10-14
 
 ## Outcome
 
-Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M3), via `bmad-spec` (HERALD-CAP-61, FR-12.4..FR-12.5; AD-23 added).
+Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M3), via `bmad-agent-po` (HERALD-CAP-61, FR-12.4..FR-12.5; AD-23 added).
 
 ## Requirements
 
@@ -47,4 +47,3 @@ Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (
 
 ## Notes
 
-- Converted from v6 `## Epic 43` (ledger key `epic-43`: done).

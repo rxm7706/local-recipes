@@ -17,7 +17,7 @@ Page set (the full 34-page inventory, Story 20.5 / CAP-7 closing DW-D2-1):
   * GROUNDED data pages — feedstock-health, my-feedstocks, estate-cache
     (BSL over a migrated dataset or the CAP-19 estate Parquet).
   * BSL-WIRED pages over the composed ``semantic_packages`` store — staleness-report,
-    query-atlas, detail-cf-atlas, adoption-stage. The store is materialized by the
+    query-atlas, detail-conda-forge-atlas, adoption-stage. The store is materialized by the
     ``semantic_packages`` pipeline (Story 20.3); a checkout that has not run it yet gets
     the honest-empty result ``_bsl_query_or_empty`` returns, never a fabricated row.
   * NO-BSL-MODEL SHELL pages — behind-upstream, whodepends (no D1 BSL model exists yet; a
@@ -84,7 +84,7 @@ LIVE_CONSUMER_CLIS = (
     "whodepends",
     "feedstock-health",
     "my-feedstocks",
-    "detail-cf-atlas",
+    "detail-conda-forge-atlas",
     "staleness-report",
 )
 
@@ -108,7 +108,7 @@ class PageDef:
 
     id: str
     title: str
-    cli: str  # the legacy read CLI this page ports (or "factory-status")
+    cli: str  # the read CLI this page ports (or "factory-status")
     # "grounded-data" | "bsl-shell" | "no-bsl-shell" | "factory" | "report-artifact"
     # | "live-scan-artifact" — the latter two added by Story 20.5 (DESIGN.md § 1):
     # report-artifact reads the LATEST cached run of a write-path/per-invocation CLI
@@ -150,9 +150,9 @@ PAGE_INVENTORY: tuple[PageDef, ...] = (
         "over the composed semantic_packages store (`pixi run -e pyforge-atlas pyforge-atlas-bootstrap`, which builds it with every pipeline it reads).",
     ),
     PageDef(
-        "detail-cf-atlas",
+        "detail-conda-forge-atlas",
         "Package Detail",
-        "detail-cf-atlas",
+        "detail-conda-forge-atlas",
         "bsl-shell",
         note="Wired to build_packages_model (full per-package metric row) over the "
         "composed semantic_packages store (`pixi run -e pyforge-atlas pyforge-atlas-bootstrap`, which builds it with every pipeline it reads).",
@@ -226,7 +226,7 @@ PAGE_INVENTORY: tuple[PageDef, ...] = (
         "adoption-stage",
         "bsl-shell",
         note="The portfolio-wide lifecycle VIEW; re-uses build_packages_model.adoption_stage "
-        "(no new model) over the same composed semantic_packages store as detail-cf-atlas.",
+        "(no new model) over the same composed semantic_packages store as detail-conda-forge-atlas.",
         chart=ChartDef("bar", x="adoption_stage", y="package_count"),
     ),
     PageDef(
@@ -590,8 +590,8 @@ def page_inventory(*, projected: bool | None = None) -> tuple[PageDef, ...]:
     )
 
 
-DASHBOARD_ID = "cf-atlas"
-DASHBOARD_TITLE = "cf_atlas Factory"
+DASHBOARD_ID = "conda-forge-atlas"
+DASHBOARD_TITLE = "conda_forge_atlas Factory"
 
 
 def _provenance_line(provenance: ProvenanceInfo) -> str:
@@ -1140,7 +1140,7 @@ def build_dashboard(
             provenance=packages_provenance,
         ),
         _data_page(
-            by_id["detail-cf-atlas"],
+            by_id["detail-conda-forge-atlas"],
             lambda: _data.load_detail(root / _data.PACKAGES_PARQUET, now=now),
             grounded=False,
             provenance=packages_provenance,

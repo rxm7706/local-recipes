@@ -26,4 +26,3 @@ Minted 2026-11-10 with Epic 120 from the same Dream entries.
 
 ## Notes
 
-- Converted from v6 `## Epic 121` (ledger key `epic-121`: in-progress).

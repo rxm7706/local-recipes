@@ -74,7 +74,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not raise any PostgreSQL pin to 18.
 - Do not guard or remove `pyforge-scribe:1`, and do not move `CREATE EXTENSION` out of the changelog.
 - Do not delete or loosen any chart test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 
@@ -131,7 +131,7 @@ Minted 2026-10-02 by operator ruling: start Phase 2 of the deferral burn-down af
 - verdicts: 23 findings — high 0, medium 5, low 15, false 3, maybe-false 0
 - findings:
   - Blind Hunter
-    - `[medium]` `[patch]` The DW row is not closed (epics.md AC and Binding say "Closes: DW-FU-41-3-9"; ledger row still `open`) — `deferred-work-ledger.md` row closed with `resolution:` and `verified:` in the Story 83.1 format, citing the live changeset run.
+    - `[medium]` `[patch]` The DW row is not closed (tickets.toml AC and Binding say "Closes: DW-FU-41-3-9"; ledger row still `open`) — `deferred-work-ledger.md` row closed with `resolution:` and `verified:` in the Story 83.1 format, citing the live changeset run.
     - `[low]` `[patch]` The "swap the image" guidance omits pgvector — one sentence added to the swap bullet in `docs/explanation/platform-deployment-architecture.md`. The `values.yaml` comments that say "OFFICIAL postgres image" (`dataMountPath`, `runAsUser`) stay: checked live, `pgvector/pgvector:pg17` has the same `PGDATA` (`/var/lib/postgresql/data`) and uid 999 as stock `postgres:17`, so they remain accurate.
     - `[low]` `[patch]` The bring-your-own PostgreSQL path has the same failure and is undocumented — pre-existing gap, fixed now under the fix-now default: prerequisite sentence added to `src/platform/deploy/overlays/external-postgres/README.md`.
     - `[low]` `[reject]` No test or CI step shows the bundled database accepts `CREATE EXTENSION vector` — the live run was done 2026-10-02 (changeset exit 0 on `pgvector/pgvector:pg17`, `vector 0.8.7`; exit 3 with the `vector.control` error on stock `postgres:17`); scribe's own CI suites already run this image (`pyforge-station-tests.yml:284`); a docker-backed chart test is new infrastructure, more than a direct correction, and a regression to the stock image is already caught by the two new tests.
@@ -188,7 +188,7 @@ Status: done
 
 **Residual risks.** `pr-preflight` was not run. The air-gap CI edit can be proven only in GitHub Actions (needs docker and kind). The `helm upgrade --no-hooks` procedure is documented, not executed.
 
-## Criteria from v6 epics.md (Story 83.3)
+## Criteria (Story 83.3)
 
 As the operator installing or upgrading the platform chart,
 I want the bundled PostgreSQL image to carry the `vector` extension,

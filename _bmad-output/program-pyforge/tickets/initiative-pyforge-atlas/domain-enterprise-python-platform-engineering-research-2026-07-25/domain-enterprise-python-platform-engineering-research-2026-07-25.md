@@ -64,7 +64,7 @@ capability that already exists in this repository, so Unity should consume rathe
 - **`WebSearch` budget exhausted** before this run began; all findings come from directly-fetched
   named sources. See the market report § Limitations (**OQ-M1**) — same constraint, same caveat
   about completeness.
-- **`cf_atlas` unavailable** in this worktree, so conda-forge coverage of the mandated stack is
+- **`conda_forge_atlas` unavailable** in this worktree, so conda-forge coverage of the mandated stack is
   spot-checked only (**OQ-M2**).
 - **OpenShift version facts could not be obtained** — `docs.redhat.com` returned HTTP 403.
   The Constitution mandates OCP as the sole production platform, so its current version,
@@ -512,7 +512,7 @@ spec's ambitions. Building any of it again would be waste:
 | Security + compliance gate | **pyforge-warden** — deptry, osv-scanner, CISA-KEV, EPSS, license, currency, `ComplianceReport`, CI gate | **Realized** (31/31, PR #110, 2026-07-25) |
 | Conda-native package supply | **packaging-factory** / `conda-forge-expert` — 769 feedstocks, 30+ MCP tools | **Realized** (perpetual) |
 | Air-gap routing doctrine | **enterprise-airgap** — `_http.py` truststore + JFrog chain, `docs/reference/enterprise-deployment.md` | **Realized** (one known defect, § 4.3) |
-| Dependency intelligence | **pyforge-atlas** — cf_atlas, 15 phases, 17 CLIs | **Realized** (SHIPPED 2026-07-18) |
+| Dependency intelligence | **pyforge-atlas** — conda_forge_atlas, 15 phases, 17 CLIs | **Realized** (SHIPPED 2026-07-18) |
 | Bootstrap the operating model | **pyforge-genesis** — `genesis init` / `genesis adopt` | **Frontier** — Unity is a prime consumer |
 | Reporting / comms surface | **pyforge-herald** | Partly realized (deck bridge) |
 
@@ -576,14 +576,8 @@ the three intake gists under `docs/intake/gists/`; `{project-root}/pixi.toml`; r
 
 ## Refreshed 2026-08-08 — status change of the subject, clock update, findings stand
 
-- **The subject's planning status changed on 2026-08-02:** the Unity Data Stack satellite this
-  report grounds was folded — by explicit user override of the dream-level-only convention — into
-  Atlas's own single brief/PRD/Architecture/Spec chain as `## Satellite:` sections (capabilities
-  renumbered `ATLAS-CAP-18`..`ATLAS-CAP-31`, invariants `AD-24`..`AD-56`); its standalone planning folders
-  moved intact to `archive/` under this project's `planning-artifacts/`, and
-  `docs/dreams/unity-data-stack.md` is `status: archived / absorbed`. **Still zero epics/stories
-  and zero code** (confirmed by the 2026-08-02 Dream-coverage audit's greps) — this report's
-  findings therefore remain *pre-build* inputs, none exercised or falsified in the interval.
+- **Still zero epics/stories and zero code** (confirmed by the 2026-08-02 Dream-coverage audit's greps) —
+  this report's findings therefore remain *pre-build* inputs, none exercised or falsified in the interval.
 - **The regulatory clock advanced:** CRA exploited-vulnerability reporting (Part 1's #1 force,
   dated 2026-09-11) is now **~5 weeks out**, not seven. Unchanged as a design forcing-function;
   sharper as a scheduling fact for anyone activating the satellite.

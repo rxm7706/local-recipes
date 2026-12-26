@@ -35,4 +35,3 @@ Minted 2026-12-05 from the station Dream's entry of the same date, "herald's tes
 
 ## Notes
 
-- Converted from v6 `## Epic 73` (ledger key `epic-73`: done).

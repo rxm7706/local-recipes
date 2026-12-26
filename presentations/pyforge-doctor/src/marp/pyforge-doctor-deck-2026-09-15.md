@@ -28,7 +28,7 @@ DOCTOR · The Physician · PyForge Guild · Dream: `docs/dreams/pyforge-doctor.m
 
 # check the vitals.<br>keep the ecosystem alive.
 
-Doctor is the **health and diagnostics authority** of the factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across cf_atlas and Warden; **Doctor is the consolidation.**
+Doctor is the **health and diagnostics authority** of the factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across conda_forge_atlas and Warden; **Doctor is the consolidation.**
 
 | Role | Motto | Before | After |
 | --- | --- | --- | --- |
@@ -98,8 +98,8 @@ Doctor is the **consolidation of instruments the factory already runs** — not 
 
 ## Existing instruments
 
-**The cf_atlas health surface** — `feedstock-health` · `staleness-report` · `behind-upstream`.
-**The cf_atlas advisory and lifecycle watch** — `cve-watcher` · `release-cadence` · adoption.
+**The conda_forge_atlas health surface** — `feedstock-health` · `staleness-report` · `behind-upstream`.
+**The conda_forge_atlas advisory and lifecycle watch** — `cve-watcher` · `release-cadence` · adoption.
 **Warden's engine self-check** — called as a library, never re-implemented.
 
 One bedside manner over all of them.
@@ -156,4 +156,4 @@ Doctor · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

@@ -574,7 +574,7 @@ class LocalFs:
         path -- the file there belongs to whoever opened it next, so this
         leaves it alone and only unlocks and closes. A clean release leaves
         no sidecar behind (code review, 2026-08-06: without the unlink,
-        ``specs.lock`` accumulated inside the TRACKED ``planning-artifacts/``
+        a lock file accumulated inside a TRACKED
         directory, one `git add -A` away from being committed). Never raises
         -- a release is always called on a lock this SAME process just
         acquired, so there is nothing for a caller to meaningfully react to

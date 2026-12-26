@@ -16,9 +16,7 @@ wrote it on the branch.
 (``sources/store.py``; doctor Story 83.7). A row is judged when a commit in the range adds a ``resolution:`` line to
 it and its ``status:`` at ``head`` is ``resolved``, ``closed`` or ``done``. A row whose lines were all written before
 the range is never judged; a row reopened (any other status at ``head``) is not judged. A commit that moved a ledger
-(a git rename, as the conversion to the ticket tree moved each of them; or, when it rewrote more than half of the file
-as it moved it and git reads no rename, the one ledger the initiative's project folder held in ``_bmad-output/projects/``
-at the parent) is read against the rows at the ledger's old path, so a line the move carried unchanged is not written
+(a git rename) is read against the rows at the ledger's old path, so a line the move carried unchanged is not written
 again: it was judged once, when it was written.
 
 **Which commit.** A row's fix commits: each commit in the range that wrote a ``fixed`` resolution line for it
@@ -28,8 +26,8 @@ judged: a later resolution line naming a later commit, or written with a later f
 fixed``, ``obsolete`` or ``duplicate of`` line claims no hunk of its own, so a row closed that way, like a row
 whose lines were written by planning-only commits, is a planning-only closure and is never failed for having no
 hunk. The planning files are any ``deferred-work-ledger.md``, everything under the planning store (each initiative's
-folder; doctor Story 83.7), everything tracked under ``_bmad-output/projects/`` (a station's project folder before the
-move, whose tracked part was its planning; its Tier-3 folder is never tracked) and ``docs/dreams/``, and the
+folder; doctor Story 83.7), everything tracked under ``_bmad-output/projects/`` (a station's project folder: its README
+and its configuration; its Tier-3 folder is never tracked) and ``docs/dreams/``, and the
 spec-surface stamp file ``scripts/.spec-surface-baseline.json``.
 
 **Which files a row owns.** The burn-down's commits each fix many rows, so a commit is split among the rows it wrote
@@ -64,12 +62,13 @@ any repository makes ``git apply`` ignore the patch's paths and pass.
 ``test_*.py`` file. Its judged commit may change test paths and planning files only: a test-only row resolved in a
 commit that also changes production code fails, batch or not, since nothing tells its change from the others'.
 
-**Citations (doctor Story 78.1, CAP-29 and CAP-102 amended 2026-11-30).** Each ``resolution:`` line the range writes
+**Citations (doctor Story 78.1, CAP-29 and CAP-102).** Each ``resolution:`` line the range writes
 that still stands on a row resolved at ``head`` (operator ruling D69: a line the branch corrected is judged as
 corrected, written by the first commit in the range that wrote that exact text; the survival pass above keeps reading
 every line the range wrote) is judged once, at ``head``, when its own date or the committer date (``%cs``) of the
 commit that wrote it is on or after ``chain.RESOLUTION_EVIDENCE_CUTOFF``; every other line is counted as
-grandfathered, so a later move of a cited file never reds a line already on ``main``. ``chain.resolution_line_citations``
+grandfathered, so a later move of a cited file never reds a line already on ``main``. A line the row held word for word
+at the merge base is such a line, also when the branch took it out and put it back. ``chain.resolution_line_citations``
 reads its citations (77.1's patterns; a URL, a host-prefixed token, an all-digit run id and a dotted module name are
 not judged). A path resolves when ``head``'s tree holds it, or a path that ends in its file name and holds its
 directories in order; ``:n`` (``:n-m``) needs a file of at least ``n`` (``m``) lines, ``::symbol`` one that names the
@@ -128,7 +127,7 @@ _CHECK_SCOPE = f"{_CHECK}-scope"
 #: ``spec-pyforge-doctor:AD-15``'s ``<source>-unevaluable`` check for a cannot-evaluate WARN.
 _CHECK_UNEVALUABLE = f"{_CHECK}-unevaluable"
 
-#: Before the move to the ticket tree a station's planning lived in its project folder here (doctor Story 83.7).
+#: The stations' project folders (doctor Story 83.7).
 _PROJECTS_PREFIX = "_bmad-output/projects"
 #: The statuses that read as resolved: ``resolved``, ``closed`` and ``done``.
 _RESOLVED = frozenset({"resolved", "closed", "done"})
@@ -171,8 +170,8 @@ def _ledgers() -> dict[str, str]:
 
 
 def _is_planning(path: str) -> bool:
-    """Any ``deferred-work-ledger.md``, anything under the planning store or ``_bmad-output/projects/`` (a station's
-    planning before the move; doctor Story 83.7) or ``docs/dreams/`` (Tier 0), and the stamp file."""
+    """Any ``deferred-work-ledger.md``, anything under the planning store, ``_bmad-output/projects/`` (a station's
+    project folder; doctor Story 83.7) or ``docs/dreams/`` (Tier 0), and the stamp file."""
     parts = PurePosixPath(path).parts
     if path in _PLANNING_FILES or (parts and parts[-1] == "deferred-work-ledger.md"):
         return True
@@ -431,24 +430,12 @@ class _Repo:
 
     def before(self, commit: str, path: str) -> str:
         """``path`` as it stood before ``commit``: at ``commit^``, or, when ``commit`` moved it there, at the path it
-        moved it from (doctor Story 83.7); empty when it was not there. A ledger git does not read as renamed (the
-        commit rewrote more than half of it as it moved it) is read at its v6 home at ``commit^``."""
+        moved it from (doctor Story 83.7); empty when it was not there."""
         text = self.show(f"{commit}^", path)
         if text is None:
-            old = self.renamed_from(commit, path) or self.v6_ledger(commit, path)
+            old = self.renamed_from(commit, path)
             text = self.show(f"{commit}^", old) if old is not None else None
         return text or ""
-
-    def v6_ledger(self, commit: str, path: str) -> str | None:
-        """Where the initiative ledger ``path`` was at ``commit^`` before the conversion moved it: the one
-        ``deferred-work-ledger.md`` under its project's folder in ``_bmad-output/projects/`` (doctor Story 83.7's
-        review); ``None`` for a path that is no initiative's ledger, or when that folder held none or several."""
-        project = _ledgers().get(path)
-        if project is None:
-            return None
-        listing = self.git("ls-tree", "-r", "--name-only", f"{commit}^", "--", f"{_PROJECTS_PREFIX}/{project}")
-        homes = [p for p in (listing or "").split("\n") if PurePosixPath(p).name == PurePosixPath(path).name]
-        return homes[0] if len(homes) == 1 else None
 
     def touched(self, commit: str) -> list[tuple[str, str]]:
         """``[(status letter, path)]`` the commit changed against its parent, renames split."""
@@ -607,6 +594,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
     writes: dict[tuple[str, str], list[tuple[str, list[str]]]] = {}
     fixers: dict[str, dict[tuple[str, str], list[str]]] = {}
     heads: dict[str, dict[str, _Row]] = {}
+    bases: dict[str, dict[str, _Row]] = {}
     for ledger in sorted(path for path in listing.split("\n") if path in ledgers):
         touching = repo.git(
             "rev-list", "--reverse", "--topo-order", "--no-merges", "--full-history",
@@ -627,6 +615,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
                     fixers.setdefault(commit, {})[(ledger, ident)] = _location_paths(row.locations)
         if any(key[0] == ledger for key in writes):
             heads[ledger] = _rows(repo.show(rng.head_sha, ledger) or "")
+            bases[ledger] = _rows(repo.show(rng.merge_base, ledger) or "")
 
     # Pass 2: each row resolved at `head` is judged by its latest fix commit.
     judged: list[_Judged] = []
@@ -653,8 +642,10 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
                 if owned:
                     candidates[fix] = owned
         # Ruling D69: the citation pass judges the lines that stand on the row at head, each written by the first
-        # commit in the range that wrote that exact text, so a line this branch corrected is judged as corrected.
-        seen: set[str] = set()
+        # commit in the range that wrote that exact text, so a line this branch corrected is judged as corrected. A line
+        # the row held word for word at the merge base is `base`'s, whatever took it out and put it back on the way.
+        at_base = bases[ledger].get(ident)
+        seen: set[str] = set(at_base.resolutions) if at_base is not None else set()
         standing: list[tuple[str, list[str]]] = []
         for commit, values in written:
             kept: list[str] = []
@@ -672,7 +663,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
     return judged, reopened
 
 
-# --- Story 78.1: a resolution line the range writes cites only what exists (CAP-29 and CAP-102, amended 2026-11-30) ---
+# --- Story 78.1: a resolution line the range writes cites only what exists (CAP-29 and CAP-102) ---
 
 #: One FAIL per line the range writes whose citation does not resolve in head's tree.
 _CHECK_CITATION = f"{_CHECK}-citation"
@@ -890,7 +881,7 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                 check=_CHECK,
                 status=DoctorStatus.FAIL,
                 message=(
-                    f"{row.project}/{row.ident}: its fix {commit[:_SHORT]} no longer stands at {rng.head_sha[:_SHORT]} "
+                    f"{row.project}/{row.ident}: its fix {commit[:_SHORT]} does not stand at {rng.head_sha[:_SHORT]} "
                     f"in {', '.join(lost)} -- re-cite the row with a resolution line naming the commit that fixes it "
                     f"now, or reopen it"
                 ),

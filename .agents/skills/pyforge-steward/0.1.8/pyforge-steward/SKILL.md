@@ -35,8 +35,8 @@ Story 150.1, EGM sample S59), from the source at `1064901bfe`: 21 exports moved 
 `cli.py`, `machine.py` and `preflight_verify.py`, none added or removed, and every
 citation into those files follows them.
 Updated to 0.1.4 on 2026-11-28 by skf-update-skill at the same tier (steward
-Story 152.1), from the source at `fc2c3a45a6`: the Design-deck duty retired with
-the Claude Design bridge, so the parser registers 30 duties; six exports moved in
+Story 152.1), from the source at `fc2c3a45a6`: the Design-deck duty and its
+bridge are out of the code, so the parser registers 30 duties; six exports moved in
 `cli.py`, none added or removed, and every citation into that file follows them.
 86 exports documented from 9 modules (`build_parser`, `resolve_duty` and `main`
 among them); each is listed in Full API Reference.
@@ -82,7 +82,7 @@ Updated to 0.1.8 on 2026-12-16 by skf-update-skill at the same tier, after stewa
 the brief and the contract to the v7 program store, from the source at `83b378d5d8` and the tree as it stands:
 four helpers of the `tmpdir-on-disk` row join the extract in `machine.py` (`read_mounts`, `temporary_directory`,
 `mount_of` and `on_memory_filesystem`, which tell a temporary directory held in memory, tmpfs or ramfs, from one
-on disk), no export moved or was removed, and the contract now cites the v7 ticket tree.
+on disk), no export moved, none removed, and the contract cites the v7 ticket tree.
 Re-anchored in place at 0.1.8 on 2026-12-24 after the BMAD v7.3.0 Stories of that date, from the source at
 `2eb1b04391` and the tree as it stands: 6 exports moved in `cli.py` (3 of them 11 lines down, 3 one line up),
 none added or removed, and the citations into `cli.py`, `machine.py` and `preflight_verify.py` follow the source.
@@ -168,11 +168,11 @@ it is off, or when gh cannot read [SRC:src/pyforge/steward/ci.py:L22]
 [SRC:src/pyforge/steward/ci.py:L31-L32].
 
 **Pages** (`steward pages build|deploy|status`) [SRC:src/pyforge/steward/cli.py:L1418]
-[SRC:src/pyforge/steward/pages_duty.py:L1-L5]: the one Pages workflow — `build`
+[SRC:src/pyforge/steward/pages_duty.py:L1-L3]: the one Pages workflow — `build`
 writes the fleet board's input and runs `pages-check`, `deploy` runs `pages.yml`,
 `status` reads the live root and the last run. Behind the flag
 `pyforge.steward.pages_duty`: exit 3 while it is off, refused before any subprocess
-[SRC:src/pyforge/steward/pages_duty.py:L42-L43].
+[SRC:src/pyforge/steward/pages_duty.py:L41-L42].
 
 **Preflight** (`steward preflight verify-deferred [--since YYYY-MM-DD]`)
 [SRC:src/pyforge/steward/cli.py:L1464] [SRC:src/pyforge/steward/preflight_verify.py:L1-L13]:
@@ -288,7 +288,7 @@ remedy and who may run it (`agent` or `operator`).
 [AST:src/pyforge/steward/preflight_verify.py:L249].
 
 **Pages:** `pyforge steward pages status` → `PagesDuty`
-[AST:src/pyforge/steward/pages_duty.py:L526].
+[AST:src/pyforge/steward/pages_duty.py:L525].
 
 **Capability ledger:** `pyforge steward cutover plan --check` → `CutoverDuty`
 [AST:src/pyforge/steward/cutover.py:L265].

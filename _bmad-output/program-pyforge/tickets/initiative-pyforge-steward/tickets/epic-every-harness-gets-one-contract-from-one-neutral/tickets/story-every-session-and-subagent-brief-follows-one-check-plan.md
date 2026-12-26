@@ -13,8 +13,8 @@ context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md
   - AGENTS.md
-  - .claude/memory/MEMORY.md
-  - .claude/memory/feedback/parallel-mint-agents-brief.md
+  - .agents/memory/MEMORY.md
+  - .agents/memory/feedback/parallel-mint-agents-brief.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
 warnings: []
 ---
@@ -57,7 +57,7 @@ Ledger key: `168-3-every-session-and-subagent-brief-follows-one-checked-in`. Typ
 4. The page has the docs frontmatter (`sources:`, `verified:`) and its `docs/map.yaml` row; `docs-currency-check` and `governance-currency` exit 0.
 5. Steward's live suite exits 0.
 6. STEWRD-CAP-204's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-7. STEWRD-CAP-204's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-204.
+7. STEWRD-CAP-204's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-204.
 
 </intent-contract>
 
@@ -117,7 +117,7 @@ logs kept in the build's scratch folder. The status is `in-review`; the reviewer
 5. Steward's two suites, exit 0 (below).
 6. The CAP-204 row names `meta/test_agent_brief_template.py` as `live-tree`. Red first: `test_oracle_map.py` with the old `none` row, 1 failed, exit 1 (`meta/test_agent_brief_template.py is named by no row
    of oracle-map.md`); green with the new row, 15 passed, exit 0.
-7. Left for the lead, as the brief says: the capability-ledger row by `pyforge steward cutover plan --append` and the id-map row by the fold script's `--append-row`. `test_capability_ledger_live.py`
+7. Left for the lead, as the brief says: the capability-ledger row by `pyforge steward cutover plan --append` and the id-map row by the id-map script's `--append-row`. `test_capability_ledger_live.py`
    passes on this branch, which already carries the fourteen rows.
 
 **The gates (final tree).**

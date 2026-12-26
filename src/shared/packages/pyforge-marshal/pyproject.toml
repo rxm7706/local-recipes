@@ -15,9 +15,9 @@ authors = [{ name = "rxm7706" }]
 # PyYAML/tomlkit/psutil also happen to resolve in-environment via
 # bmad-loop's own flattened noarch recipe. jsonschema is entirely new
 # surface (envelope + journal schema validation). Story 1.7 makes bmad-loop
-# itself a declared runtime dependency: adapters/harness_bmadloop.py now
+# itself a declared runtime dependency: adapters/harness_bmadloop.py
 # lazily imports bmad_loop.adapters.multiplexer/profile,
-# bmad_loop.bmadconfig, and bmad_loop.sprintstatus (inside the relevant
+# bmad_loop.bmadconfig and bmad_loop.sprintstatus (inside the relevant
 # HarnessPort methods, never at module top level) to back `marshal
 # preflight`'s harness/adapter/story-feed checks (AD-19). The range matches
 # AD-3/Story 1.9's planned conda pin -- pre-1.0, so the upper bound excludes
@@ -131,7 +131,6 @@ source_modules = [
     "pyforge.marshal.dispatch_fleet_supervisor",  # Story 22.7 / FR-193 CAP-7 campaign supervisor
     "pyforge.marshal.mcp",
     "pyforge.marshal.ports",
-    "pyforge.marshal.scope",  # Story 20.6 / FR-190 CAP-1 verify_scope primitive
     "pyforge.marshal.seed",
     "pyforge.marshal.supervisor",
 ]
@@ -279,7 +278,7 @@ module = "pyforge.marshal.cli.retire"
 disable_error_code = ["arg-type", "attr-defined"]
 
 [[tool.mypy.overrides]]
-module = "pyforge.marshal.cli.spin"
+module = "pyforge.marshal.cli.loop_run"
 disable_error_code = ["arg-type", "assignment", "attr-defined", "call-overload", "index"]
 
 [[tool.mypy.overrides]]

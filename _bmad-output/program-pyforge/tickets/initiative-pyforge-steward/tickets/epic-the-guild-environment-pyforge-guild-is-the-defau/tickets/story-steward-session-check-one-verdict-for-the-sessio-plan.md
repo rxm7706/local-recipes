@@ -24,13 +24,13 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point.md` (CHAIN-STANDARD §5).
 - This file is the tracked dispatch target for `marshal factory dispatch` / `resolve_story_spec_path`.
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 
 ## I/O & Edge-Case Matrix
@@ -38,7 +38,7 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | a session begins on any harness, local or cloud | `pyforge steward session check` runs | it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token… | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the four entry points call this one command and nothing else for preconditions (vocabulary-one-name-one-job: one mechanism, many surfaces); a cloud clone with no feed can land a ledger flip by follow… | n/a |
+| And-clause from tickets.toml | when the story lands | the four entry points call this one command and nothing else for preconditions (vocabulary-one-name-one-job: one mechanism, many surfaces); a cloud clone with no feed can land a ledger flip by follow… | n/a |
 
 </intent-contract>
 
@@ -51,7 +51,6 @@ declared_low_risk: false
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:3567-3603` (`_import_drift_factory` / `_run_bmad_drift_task`) — the exact try-import-else-subprocess-fallback shape to copy: direct `pyforge.doctor` import when available, else shell `pixi run -e pyforge-guild bmad-drift-check`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/check.py` — `CheckReport.kit` (`tuple[KitCheck, ...]`, always 3 entries in `KIT_ITEMS` order — `output`/`wire`/`structure-graph`) and `CheckReport.to_json_dict()`'s `"kit"` array. `run_check()` needs marshal's bundled `Manifest` + `resolve_context_layers` (loaded only by `cli/seed.py`, no one-call helper) — reuse instead via subprocess `pyforge marshal seed check --json`, parsed for the `kit` entries, covering both the token-kit finding (headroom/caveman/context-layers) and the codegraph-index finding (`structure-graph`'s `KitCheck`) from one call.
 - No existing helper — new code: `gh auth status` / `gh api rate_limit` probes (JSON, non-zero/rate-limited is a finding, never silently ok — drift probes fail open per `feedback_unauthenticated_github_probes_fail_open`).
-- No unifying helper — new code: Tier-3 feed path `_bmad-output/projects/<slug>/implementation-artifacts/sprint-status.yaml` vs. tracked twin `_bmad-output/projects/<slug>/planning-artifacts/sprint-status-ledger.yaml` (shape confirmed at `scripts/fleet_scan.py:1412`); `<slug>` from `BMAD_ACTIVE_PROJECT` env var or an optional `--project` flag. Missing feed's remedy is the exact command from this spec's own `Then`: `cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml`.
 - No existing helper — new code: scribe reachability, report-only, never fails the run on its own (`shutil.which("scribe")` or equivalent probe; `pyforge-scribe/src/pyforge/scribe/cli.py:313` `recall_cmd` is the surface being probed, not called).
 - Entry points (exact insertion points):
   - `.claude/hooks/session-start.sh` — after the per-env `pixi install --frozen -e "$env"` loop (line 46), before the `CLAUDE_ENV_FILE` persistence block (line 48).
@@ -78,7 +77,6 @@ declared_low_risk: false
 - Given `pyforge.doctor` is NOT importable, when the command runs, then it falls back to `pixi run -e pyforge-guild bmad-drift-check` exactly as `upgrade.py::run_bmad_drift_integrity` does, rather than raising.
 - Given `marshal seed check --json`'s `kit` array reports any of the three context layers as `layer-off`/missing/stale, when the command runs, then the corresponding kit entry surfaces as a non-ok finding, and the same call's `structure-graph` entry also drives the codegraph-index finding.
 - Given `gh auth status` or `gh api rate_limit` reports an unauthenticated or exhausted session, when the command runs, then that surfaces as a non-ok finding (never defaults to ok on a probe failure).
-- Given the Tier-3 feed is absent for the project in hand, when the command runs, then it reports a non-ok finding whose remedy is exactly `cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml`.
 - Given scribe recall is unreachable (the `pyforge-guild` default), when the command runs, then that finding is reported but never flips an otherwise-clean run's exit code.
 - Given an uncaught exception during gathering, when the command runs, then `main()`'s existing handler exits `70`; `SessionDuty.run` itself never calls `sys.exit` (AD-8).
 - Given all seven findings are ok, when the command runs, then it exits `0`; given any is non-ok, it exits `1`.
@@ -89,11 +87,10 @@ declared_low_risk: false
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: `src/shared/packages/pyforge-steward/src/pyforge/steward/` (new `session` duty, `pyforge steward session check`, exit domain `0` ok / `1` findings / `70` crash), `.claude/hooks/session-start.sh`, `.cursor/environment.json` (`start`), `.github/workflows/copilot-setup-steps.yml`, the Marshal dispatch preamble (`pyforge-marshal` calls the steward CLI, never imports it), station tests.
 Ledger key: `63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point`.
 Ledger status at mint (unchanged): `backlog`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point.md`.
 
 ## Verification
 
@@ -102,13 +99,12 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 ## Epic excerpt
 
-**Type:** feature • **Effort:** M • **Deps:** S-63.1, S-63.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5; AD-8 (`DutyResult` is frozen evidence; duties never `sys.exit`)
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/` (new `session` duty, `pyforge steward session check`, exit domain `0` ok / `1` findings / `70` crash), `.claude/hooks/session-start.sh`, `.cursor/environment.json` (`start`), `.github/workflows/copilot-setup-steps.yml`, the Marshal dispatch preamble (`pyforge-marshal` calls the steward CLI, never imports it), station tests.
-**Given** a session begins on any harness, local or cloud
-**When** `pyforge steward session check` runs
-**Then** it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated session is a finding, because drift probes fail open); the codegraph index present (absent in every fresh clone); **the Tier-3 feed present for the project in hand — and when absent, the one sanctioned remedy: seed it by copying the tracked twin (`cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml`; verified 2026-09-16 in a fresh clone: `sprint-ledger-sync` then reports `unchanged`, tree clean)**; scribe recall reachability (absent by design in `pyforge-guild` — reported, not failed)
-**And** the four entry points call this one command and nothing else for preconditions (vocabulary-one-name-one-job: one mechanism, many surfaces); a cloud clone with no feed can land a ledger flip by following the printed remedy
-**Status:** backlog
+**Type:** feature • **Effort:** M • **Deps:** S-63.1, S-63.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5; AD-8
+(`DutyResult` is frozen evidence; duties never `sys.exit`) **Surface:**
+`src/shared/packages/pyforge-steward/src/pyforge/steward/` (new `session` duty, `pyforge steward session check`, exit
+domain `0` ok / `1` findings / `70` crash), `.claude/hooks/session-start.sh`, `.cursor/environment.json` (`start`),
+`.github/workflows/copilot-setup-steps.yml`, the Marshal dispatch preamble (`pyforge-marshal` calls the steward CLI,
+never imports it), station tests.
 
 ## Review Triage Log
 
@@ -126,7 +122,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[low]` `[reject]` Blind Hunter (+ Intent Alignment divergence (d), grouped — same defect): `_pixi_guild_finding` only checks `env_dir.is_dir()`, with no validation that the materialized env actually matches the current frozen lock (a stale env from an older lock would still read `ok`) — claimed to fall short of the Intent's own "materialised at the frozen lock" wording. Real but rejected: this spec's own Acceptance Criteria (AC1/AC2, same document) both operationalize "materialised at the frozen lock" as pure directory presence/absence, settling the ambiguity the Approach line alone would raise; no existing lock-hash-comparison helper is named anywhere in the Code Map for reuse, and lock drift while the directory still exists is an uncommon edge case in practice (`pixi install --frozen` normally keeps env and lock consistent or fails outright).
   - `[low]` `[reject]` Blind Hunter: `test_session_check_entry_points.py`'s exact `text.count(...)` assertions are brittle — a harmless comment edit could spuriously break them. Rejected: the test's own docstring documents this exactness as a deliberate tripwire against a second ad hoc precondition check creeping in beside the sanctioned one, directly matching the epic's own "one mechanism, many surfaces" requirement; an AST-based rewrite would be a disproportionate, unscoped change for marginal robustness gain.
   - `[medium]` `[patch]` Edge Case Hunter: `_seed_kit_findings`'s `except json.JSONDecodeError, KeyError, TypeError:` at line 152 only wraps the JSON-parsing call; a non-dict item in the `kit` array would raise an uncaught `AttributeError` at `item.get("status")` (line 159 onward), propagating past `gather_session_findings` instead of degrading to a `SessionFinding(ok=False, ...)` as the Design Notes require. Verified real: `dispatch.py`'s structurally identical sibling guard in the same diff does catch `AttributeError` at the analogous point, confirming this is an inconsistency rather than a deliberate narrower design. Fix applied: adding `AttributeError` to the JSON-parsing except tuple was a no-op (that block doesn't wrap the item-processing code); wrapped the actual `kit`-item-processing block in its own `try: ... except AttributeError:`, returning the same `ok=False` finding pair as the function's other error branches.
-  - `[low]` `[patch]` Edge Case Hunter: `_active_project_slug`'s `except OSError:` around `marker.read_text(encoding="utf-8")` does not catch `UnicodeDecodeError` (a `ValueError` subclass, not an `OSError`) — a non-UTF-8 marker file would raise uncaught rather than resolving to "no active project." Low probability (the marker is machine-written by `scripts/bmad-switch`), but the fix is a trivial, safe broadening. Fix applied: `except (OSError, UnicodeDecodeError):`.
+  - Fix applied: `except (OSError, UnicodeDecodeError):`.
   - `[false]` `[reject]` Edge Case Hunter: the spec's own Code Map names `MRS-DISP-040` as the suggested new finding code for the dispatch wiring, but the implementation registers `MRS-DISP-049` instead — refuted as a defect: `pyforge-marshal/core/findings.py` shows `MRS-DISP-040` is already registered to a distinct, pre-existing STEWRD-CAP-4 done-status-refusal finding, so the spec's suggested code was infeasible at implementation time; `MRS-DISP-049` is correctly, newly registered — a necessary substitution, not an error. (Also independently out of scope for a patch: any "fix" here would mean editing this spec's own Code Map text.)
   - `[medium]` `[patch]` Verification Gap: `dispatch_once`'s new `MRS-DISP-049` wiring (`_surface_session_precondition_findings`) is never exercised end-to-end — only the isolated helper function is unit-tested with a direct call; no test drives `dispatch_once`/`run_dispatch` with a non-ok session check and asserts the finding lands in `attempt.findings`. Filed pre-verified by the Verification Gap layer. Fix applied: added an integration-style test asserting `MRS-DISP-049` appears in `attempt.findings` via `dispatch_once` when the session check reports non-ok.
   - `[medium]` `[patch]` Verification Gap: `session-start.sh`'s "never fatal" contract (the `if ! pixi run ... steward session check; then echo ...; fi` guard under `set -euo pipefail`) is never actually executed under test — the meta-test only checks the file's text content. Filed pre-verified by the Verification Gap layer, with a concrete demonstrated regression (rewriting the guard as a bare statement plus a separate `if [ $? -ne 0 ]` check) that would pass the existing test while genuinely breaking the never-fatal contract under `set -e`. Fix applied: added an executing test that stubs a failing `pixi`/`steward` on `PATH` and asserts the hook still exits `0`.
@@ -195,12 +191,11 @@ an easy-to-satisfy non-zero exit.
 - `pr-preflight`'s full lane set (`detectors-ci`, `test-ci`, `pyforge-station-tests`, `pyforge-station-coverage-gates`) has not been run this pass — only the two directly-touched station suites plus `lint-types`.
 - `spec_surface_reconcile.py` has not yet been run for this change.
 
-## Criteria from v6 epics.md (Story 63.4)
+## Criteria (Story 63.4)
 
-**Type:** feature • **Effort:** M • **Deps:** S-63.1, S-63.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5; AD-8 (`DutyResult` is frozen evidence; duties never `sys.exit`)
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/` (new `session` duty, `pyforge steward session check`, exit domain `0` ok / `1` findings / `70` crash), `.claude/hooks/session-start.sh`, `.cursor/environment.json` (`start`), `.github/workflows/copilot-setup-steps.yml`, the Marshal dispatch preamble (`pyforge-marshal` calls the steward CLI, never imports it), station tests.
-**Given** a session begins on any harness, local or cloud
-**When** `pyforge steward session check` runs
-**Then** it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated session is a finding, because drift probes fail open); the codegraph index present (absent in every fresh clone); **the Tier-3 feed present for the project in hand — and when absent, the one sanctioned remedy: seed it by copying the tracked twin (`cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml`; verified 2026-09-16 in a fresh clone: `sprint-ledger-sync` then reports `unchanged`, tree clean)**; scribe recall reachability (absent by design in `pyforge-guild` — reported, not failed)
-**And** the four entry points call this one command and nothing else for preconditions (vocabulary-one-name-one-job: one mechanism, many surfaces); a cloud clone with no feed can land a ledger flip by following the printed remedy
-**Status:** done
+**Type:** feature • **Effort:** M • **Deps:** S-63.1, S-63.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5; AD-8
+(`DutyResult` is frozen evidence; duties never `sys.exit`) **Surface:**
+`src/shared/packages/pyforge-steward/src/pyforge/steward/` (new `session` duty, `pyforge steward session check`, exit
+domain `0` ok / `1` findings / `70` crash), `.claude/hooks/session-start.sh`, `.cursor/environment.json` (`start`),
+`.github/workflows/copilot-setup-steps.yml`, the Marshal dispatch preamble (`pyforge-marshal` calls the steward CLI,
+never imports it), station tests.

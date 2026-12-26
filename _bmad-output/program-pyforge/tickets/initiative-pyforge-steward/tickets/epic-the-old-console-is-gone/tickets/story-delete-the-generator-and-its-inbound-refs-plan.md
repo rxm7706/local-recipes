@@ -32,7 +32,7 @@ deferred: []
 - Lane 1 homes from 30.1 under `src/platform/` stay. No `pyforge.*` imports under `src/platform/`.
 - `spec-factory-console` stays `superseded` and records 30.2 deletion (Marshal Phase 5 already superseded the spec).
 - Tests fail if `generate.py`, `data.js`, or any of the four pixi task tables return.
-- Write under `_bmad-output/projects/pyforge-steward/` (physical path). `BMAD_ACTIVE_PROJECT=pyforge-steward`. Do not run `scripts/bmad-switch`.
+- Write under `_bmad-output/projects/pyforge-steward/` (physical path). `BMAD_ACTIVE_PROJECT=pyforge-steward`.
 
 **Block If:** A change would delete Kedro-Viz or its workflow, or would start Story 31.1.
 
@@ -46,7 +46,7 @@ deferred: []
 | Four tasks gone | `pixi.toml` | No `dashboard-gen/watch/check/dashboard-drift-check` task tables | Test fails if a table returns |
 | Schedule gone | `dashboard.yml` | No `schedule:` cron; Pages still uploads `docs/dashboard` (Kedro-Viz) | No error |
 | Kedro-Viz kept | Same tree | `docs/dashboard/kedro-viz/` and `kedro-viz-publish.yml` present | Test fails if either vanished |
-| Parser migrate | `sprint-ledger-sync` / chain-layers | No import of `docs/dashboard/generate.py` | Fail if the retired path is loaded |
+| Parser migrate | the status sync / chain-layers | No import of `docs/dashboard/generate.py` | Fail if the retired path is loaded |
 | Reintroduce | File or pixi task comes back | Doctor `dashboard-drift` FAIL | Finding, not crash |
 | Host boundary | `src/platform/` | No `import pyforge` | Existing meta test stays green |
 
@@ -60,11 +60,10 @@ deferred: []
 - `pixi.toml` — drop four tasks; rewrite descriptions that name them
 - `scripts/fleet_scan.py` — parsers extracted from generate.py (chain/fleet/sprint)
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` — chain-layers uses fleet_scan; dashboard-drift/check-layout become reintroduction gates
-- `scripts/promote_sprint_status.py` — stop loading generate.py
+- the status syncer script — stop loading generate.py
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy.py` — repo marker + no-op build (Kedro-Viz staged by atlas)
 - `src/shared/packages/pyforge-atlas/tools/normalize_viz_build.py` — same marker change
 - `src/platform/tests/test_console_parity_homes.py` — invert generator-kept; add reintroduction gate
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-factory-console/SPEC.md` — 30.2 completed
 - Inbound refs: AGENTS/CLAUDE/Charter/presentations/specs/workflows/scripts/tests — rewrite, no 404s
 
 ## Tasks & Acceptance
@@ -89,7 +88,7 @@ deferred: []
 
 ## Spec Change Log
 
-- 2026-08-25 — drafted from epics.md Story 30.2; implementation on `steward/30-2-delete-the-generator-and-its-inbound-refs`.
+- 2026-08-25 — drafted from tickets.toml Story 30.2; implementation on `steward/30-2-delete-the-generator-and-its-inbound-refs`.
 
 ## Review Triage Log
 
@@ -102,19 +101,20 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `a3784c33ed` (2026-08-25, "Merge pull request #804 from rxm7706/steward/30-2-ledger-finalize"); also `c3ac2f3ec2` (2026-08-25, "Merge pull request #803 from rxm7706/steward/30-2-delete-the-generator-and-its-inbound-ref"). Ledger row `30-2-delete-the-generator-and-its-inbound-refs: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.cursor/pyforge-fleet-drain/queues.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `a3784c33ed` (2026-08-25, "Merge pull
+request #804 from rxm7706/steward/30-2-ledger-finalize"); also `c3ac2f3ec2` (2026-08-25, "Merge pull request #803 from
+rxm7706/steward/30-2-delete-the-generator-and-its-inbound-ref"). Ledger row
+`30-2-delete-the-generator-and-its-inbound-refs: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready` → `done` (ledger row `30-2-delete-the-generator-and-its-inbound-refs: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 30.2)
+## Criteria (Story 30.2)
 
 As a platform operator,
 I want the old build path gone, not unlinked,
@@ -127,8 +127,8 @@ So that two consoles cannot become permanent.
 **And** `spec-factory-console` is marked superseded (Marshal Phase 5 records the same retirement)
 **And** downstream parsers of the data blob are migrated first
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 2158, the archived Story 30.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-2 / canopy:FR-7
+The entry covers `UNIFY-CAP-2`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-7` (FR-7), which its entry covers. The entry's `covers` carries it since the conversion.

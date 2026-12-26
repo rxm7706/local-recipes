@@ -20,7 +20,7 @@ _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -197,118 +197,37 @@ def test_gather_degrades_on_exception(monkeypatch: pytest.MonkeyPatch, tmp_path:
     assert "status-body-consistency" in findings[0].message
 
 
-# Fold exemption (2026-12-19 ruling in docs/dreams/pyforge-doctor.md): a progress phrase inside a dated
-# "(folded from X)" section is history when X's archive copy carries that paragraph verbatim, the same
-# boundary fold-complete checks. Own text in the same Dream still fires.
+# Every paragraph of a Dream is judged, a dated section that holds another Dream's text included.
 
-_FOLD_OWN_LINE = "Overall **3 of 9 stories complete** across epics, in the Dream's own words."
-_FOLD_PARAGRAPH = "The archived prose reads 3 of 9 stories complete and is long enough to be a paragraph."
+_OWN_LINE = "Overall **3 of 9 stories complete** across epics, in the Dream's own words."
+_FOLDED_LINE = "The folded prose reads 3 of 9 stories complete and is long enough to be a paragraph."
+_PROMISSORY_LINE = "The folded prose says its follow-up is active now and is long enough to be a paragraph."
 
 
-def _fold_repo(tmp_path: Path, dream_body: str, archive_body: str | None) -> Path:
+def _folded_dream(tmp_path: Path, folded: str) -> Path:
     _write_roster(tmp_path)
     dreams = tmp_path / "docs" / "dreams"
     dreams.mkdir(parents=True)
     (dreams / "pyforge-scribe.md").write_text(
-        "---\ntitle: Fixture\ntype: dream\nowner: scribe\nstatus: realized\n---\n\n" + dream_body,
+        "---\ntitle: Fixture\ntype: dream\nowner: scribe\nstatus: realized\n---\n\n# Fixture\n\n## The Dream\n\n"
+        + _OWN_LINE
+        + "\n\n## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
+        + folded
+        + "\n",
         encoding="utf-8",
     )
-    if archive_body is not None:
-        archive = tmp_path / "archive" / "docs" / "dreams"
-        archive.mkdir(parents=True)
-        (archive / "fixture-fold.md").write_text(
-            "---\ntitle: Fixture fold\ntype: dream\nowner: scribe\nstatus: realized\n---\n\n" + archive_body,
-            encoding="utf-8",
-        )
     return tmp_path
 
 
-def _progress_line_texts(findings) -> list[str]:
-    return [f.evidence["line_text"].strip() for f in findings if f.check == sbc._CHECK_PROGRESS]
+def _line_texts(findings, check: str) -> list[str]:
+    return [f.evidence["line_text"].strip() for f in findings if f.check == check and f.evidence.get("line_text")]
 
 
-def test_gather_silent_on_progress_phrase_in_verbatim_fold_but_not_own_text(tmp_path: Path):
-    body = (
-        "# Fixture\n\n## The Dream\n\n" + _FOLD_OWN_LINE + "\n\n"
-        "## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
-        "*Folded 2026-10-26. The body below is verbatim.*\n\n"
-        "## A folded section\n\n" + _FOLD_PARAGRAPH + "\n"
-    )
-    archive = "# Fixture fold\n\n## A folded section\n\n" + _FOLD_PARAGRAPH + "\n"
-    findings = sbc.gather_progress_phrase(_fold_repo(tmp_path, body, archive))
-    assert _progress_line_texts(findings) == [_FOLD_OWN_LINE]
+def test_a_progress_phrase_fires_in_a_dated_section_as_in_the_dreams_own_text(tmp_path: Path):
+    findings = sbc.gather_progress_phrase(_folded_dream(tmp_path, _FOLDED_LINE))
+    assert _line_texts(findings, sbc._CHECK_PROGRESS) == [_OWN_LINE, _FOLDED_LINE]
 
 
-def test_gather_fires_on_fold_paragraph_that_is_not_verbatim_in_archive(tmp_path: Path):
-    body = (
-        "# Fixture\n\n## The Dream\n\n" + _FOLD_OWN_LINE + "\n\n"
-        "## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
-        "## A folded section\n\n" + _FOLD_PARAGRAPH + "\n"
-    )
-    archive = (
-        "# Fixture fold\n\n## A folded section\n\n"
-        "The archived prose was reworded later and reads four of nine stories, long enough to count.\n"
-    )
-    findings = sbc.gather_progress_phrase(_fold_repo(tmp_path, body, archive))
-    assert _progress_line_texts(findings) == [_FOLD_OWN_LINE, _FOLD_PARAGRAPH]
-
-
-def test_gather_fires_on_phrase_in_dated_own_entry_after_a_fold(tmp_path: Path):
-    later = "Later own text reads 3 of 9 stories and is not a fold, so it still fires."
-    body = (
-        "# Fixture\n\n## The Dream\n\n"
-        "## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
-        "## A folded section\n\n" + _FOLD_PARAGRAPH + "\n\n"
-        "## 2026-12-19 — A dated entry of the Dream's own\n\n" + later + "\n"
-    )
-    archive = "# Fixture fold\n\n## A folded section\n\n" + _FOLD_PARAGRAPH + "\n"
-    findings = sbc.gather_progress_phrase(_fold_repo(tmp_path, body, archive))
-    assert _progress_line_texts(findings) == [later]
-
-
-def test_gather_fires_on_fold_paragraph_when_archive_file_is_missing(tmp_path: Path):
-    body = (
-        "# Fixture\n\n## The Dream\n\n"
-        "## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
-        "## A folded section\n\n" + _FOLD_PARAGRAPH + "\n"
-    )
-    findings = sbc.gather_progress_phrase(_fold_repo(tmp_path, body, None))
-    assert _progress_line_texts(findings) == [_FOLD_PARAGRAPH]
-
-
-# The promissory gather takes the same exemption as the progress gather (doctor Story 21.18, DOCTOR-CAP-109): a
-# forward-looking phrase inside a verbatim fold is history, the same phrase in the Dream's own text still fires.
-
-_FOLD_PROMISSORY_OWN_LINE = "The Dream's own text says its follow-up is active now, so it still fires."
-_FOLD_PROMISSORY_PARAGRAPH = "The archived prose says the fold work is active now and is long enough to be a paragraph."
-
-
-def _promissory_line_texts(findings) -> list[str]:
-    return [
-        f.evidence["line_text"].strip()
-        for f in findings
-        if f.check == sbc._CHECK_PROMISSORY and f.evidence.get("line_text")
-    ]
-
-
-def test_gather_promissory_silent_on_phrase_in_verbatim_fold_but_not_own_text(tmp_path: Path):
-    body = (
-        "# Fixture\n\n## The Dream\n\n" + _FOLD_PROMISSORY_OWN_LINE + "\n\n"
-        "## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
-        "*Folded 2026-10-26. The body below is verbatim.*\n\n"
-        "## A folded section\n\n" + _FOLD_PROMISSORY_PARAGRAPH + "\n"
-    )
-    archive = "# Fixture fold\n\n## A folded section\n\n" + _FOLD_PROMISSORY_PARAGRAPH + "\n"
-    findings = sbc.gather_promissory_language(_fold_repo(tmp_path, body, archive))
-    assert _promissory_line_texts(findings) == [_FOLD_PROMISSORY_OWN_LINE]
-
-
-def test_gather_promissory_fires_on_fold_paragraph_that_is_not_verbatim_in_archive(tmp_path: Path):
-    body = (
-        "# Fixture\n\n## The Dream\n\n" + _FOLD_PROMISSORY_OWN_LINE + "\n\n"
-        "## 2026-10-26 — A folded section (folded from fixture-fold)\n\n"
-        "## A folded section\n\n" + _FOLD_PROMISSORY_PARAGRAPH + "\n"
-    )
-    archive = "# Fixture fold\n\n## A folded section\n\nThe archived prose was reworded later and reads differently.\n"
-    findings = sbc.gather_promissory_language(_fold_repo(tmp_path, body, archive))
-    assert _promissory_line_texts(findings) == [_FOLD_PROMISSORY_OWN_LINE, _FOLD_PROMISSORY_PARAGRAPH]
+def test_promissory_language_fires_in_a_dated_section(tmp_path: Path):
+    findings = sbc.gather_promissory_language(_folded_dream(tmp_path, _PROMISSORY_LINE))
+    assert _line_texts(findings, sbc._CHECK_PROMISSORY) == [_PROMISSORY_LINE]

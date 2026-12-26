@@ -26,7 +26,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the Cursor p
 - Hand order inside the PR: 78.1, 78.2, 78.3 (each edits `hunk_survival.py`, the how-to or the Detectors workflow after the one before). Marshal Story 136.1 edits `sources/marshal.py`, inside row -4's `location:`, so 78.3's independent review and its follow-ups land before 136.1's first commit (D66); 136.1 closes no row, so D66's re-cite fallback cannot serve, and the order holds. Row -3's `location:` also names `.github/workflows/detectors.yml`, which steward Story 157.3 edits: a 157.3 commit that touches it is one of 157.3's fix-writing commits, left out of row -3's window, or lands after row -3's last fix commit. The pair is ordered (ruling D68, M2): 78.2 edits the hunk-survival step (`:314-320`) two lines above 157.3's receipt step (`:322`), and `prove-row` reverts a row's `.yml` hunks with their context lines, so whichever of 157.3 and 78.2 lands its first `detectors.yml` commit first, its independent review and its follow-ups land before the other's first `detectors.yml` commit; 78.3's new step, between the same lines, keeps the same order with 157.3. Any `AGENTS.md` SKF-line edit of the doctor skill's re-export (78.3, and 78.2 if an anchor moves) lands with its own Story, before that Story's independent review closes, so 78.3's re-anchor commit lands before 136.1 and before steward Story 158.6's `AGENTS.md` edit (ruling D68, M4: it touches no `.py` file, so rule 6 does not judge it, and D66's order holds for it as for every commit of 78.3); each lands before scribe Story 43.3, the first of scribe's 43.x `AGENTS.md` edits, and so before 43.1's cut (the PR's one order: 157.3, 157.4, 158.1, 158.2 and 158.6, with doctor's SKF-line edits inside their own Stories, before 136.1 and so before 158.6's, then 43.3, 43.2, 43.1 and 43.4).
 - Two holes stay deferred rows, not widened here: `burn-down-audit`'s step fails open on an empty or unreadable file list or a gather that raises (`DW-doctor-78-3`, 78.3's `deferred:`), and an unbacked `fixed:` line may name any code commit (`DW-doctor-78-1`, 78.1's `deferred:`); closing either would amend DOCTOR-CAP-103 or DOCTOR-CAP-102.
 - `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green).
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no `pixi add`, no `pixi update`.
+- No hand edit of the initiative ticket; no `pixi add`, no `pixi update`.
 
 ## Outcome
 
@@ -49,4 +49,3 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the Cursor p
 
 ## Notes
 
-- Converted from v6 `## Epic 78` (ledger key `epic-78`: done).

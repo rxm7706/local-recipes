@@ -9,11 +9,6 @@ followup_review_recommended: false
 baseline_revision: '26d94cf8aa7754981d709f579c072fa0b21ba971'
 implementation_commit: '911f35817416fcc11cd622eb07e0a156acaf646d'
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/stories.yaml'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-3-priority-rules-in-kedro.md'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: []
 deferred: []
@@ -231,7 +226,7 @@ own build-order diagram (`VER` fed by `T0`/`T1`/`T2`/`T3`, joined with `PRI` dow
 (the `--live-catalog` contract and Tier-0-hardened verification BOOLs) has not landed —
 confirmed via `grep` for `live.catalog`/`live_catalog` across `scripts/` and `src/`, zero hits
 — and Story 23.3 (this story's `Priority_Bucket` source) is itself blocked on 21.6/23.2 per its
-own Design Notes. Do not dispatch `bmad-build`/`bmad-loop` against this spec until both 21.3 and
+own Design Notes. Do not dispatch `bmad-agent-dev`/`bmad-loop` against this spec until both 21.3 and
 23.3 are `status: done`. As with `spec-21-8` and `spec-23-3-priority-rules-in-kedro.md`, the
 spec itself is complete and actionable now; what's missing is upstream code, not clarity —
 whoever picks this up must re-check `21.3`/`23.3`'s live status before dispatch.
@@ -345,7 +340,7 @@ Verification performed:
 Residual risks:
 - TENK_TABS row-drop filter from `metrics.py::main()` is intentionally omitted (Story 23.8 universe does not include 10kOpen/10kClosed); accepted delta per spec-23-8 Design Notes.
 
-## Criteria from v6 epics.md (Story 22.4)
+## Criteria (Story 22.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.3, S-23.3, S-23.8 • **Status:** done
 **Given** verification + priority Parquet **And** `inventory_universe` (S-23.8) as the row

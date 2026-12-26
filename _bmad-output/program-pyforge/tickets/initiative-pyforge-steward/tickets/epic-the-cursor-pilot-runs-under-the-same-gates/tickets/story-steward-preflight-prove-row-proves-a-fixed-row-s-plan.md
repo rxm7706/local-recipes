@@ -17,12 +17,11 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/'
   - 'src/shared/packages/pyforge-steward/tests/meta/'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md'
   - 'docs/how-to/run-a-deferral-burn-down.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cursor-pilot-runs-under-the-same-gates/tickets/story-steward-preflight-prove-row-proves-a-fixed-row-s-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -54,7 +53,7 @@ Ledger key: `156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-w
 **Never:**
 - Never write a ledger row.
 - Never run a test outside its station's environment.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -128,11 +127,11 @@ Ledger key: `156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-w
   - **origin/main.** The node runs there only when its file exists on `origin/main` and the fix commit is not already on `origin/main`; after a merge, `main` carries the fix and would read as a false exit 1.
   - **Repeated ids.** Row ids repeat across stations' ledgers (`DW-1-4-2` is herald's and mason's), so `--station` names the ledger; without it, the one row with a `fixed` line is taken, and more than one is exit 2.
   - AC5 `pyforge-steward-live-test` exit 1, on two causes this PR closes later: the ledger keys not yet `done`, and the steward skill's moved citations. The contract finding Story 155.1 named is gone.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 - 2026-11-30: the first full `pr-preflight` (`PYFORGE_PREFLIGHT_SCOPE=full --keep-going`) found the node's pytest exit 4 under a lane: it inherited the lane's `PYTEST_ADDOPTS` (a `--basetemp` it would share and wipe). The production runner, and the tests' runner, now drop `PYTEST_ADDOPTS` for the node; `_Unjudged` roots at `PyforgeError` (core's `test_station_exclusions_only_shrink`). `contract.md`'s `PYTEST_ADDOPTS` row names `prove_row.py`. The prove-row and receipt tests pass under an outer `PYTEST_ADDOPTS=--basetemp=...` (25 passed).
 - 2026-11-30: the second full `pr-preflight` found `test_prove_row_follows_a_line_that_names_the_fix_commit` read the with-fix half as failing under the lane: a revert and its restore in the same second at the same size let the first run's `.pyc` stand for the restored source. The node's run (production and tests) sets `PYTHONDONTWRITEBYTECODE=1`; `contract.md`'s row names it. Five xdist runs under an outer `PYTEST_ADDOPTS`: 0 failures.
 
-## Criteria from v6 epics.md (Story 156.1)
+## Criteria (Story 156.1)
 
 As a reviewer of a burn-down,
 I want one command that shows a fixed row's test fails with its fix reverted and passes with it,
@@ -141,7 +140,6 @@ So that a test that passes without its fix cannot close a row.
 **Type:** feature • **Effort:** L • **Deps:** doctor 77.2 (the hunk primitive; same PR) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-186 (minted 2026-11-29); FR registered with it; no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/tests/unit/`, `src/shared/packages/pyforge-steward/tests/meta/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `docs/how-to/run-a-deferral-burn-down.md`
-**Spec:** `planning-artifacts/specs/spec-156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix.md`
 **Given** about 40 tests of the burn-down of PR #2460 pass with their fix reverted, and its 708 shell calls hold no fail-first run
 **When** `steward preflight prove-row <DW-id>` finds the commit that wrote the row's resolution line, reverts its hunks outside tests and planning files in a scratch worktree, runs the row's test node in its station environment, restores, and runs again, and also runs the node on `origin/main` when it exists there
 **Then** it exits 0 only for fail-without and pass-with; 1, naming the row and the half that failed, for a test that passes without its fix or passes on `origin/main`; 2 for a row it cannot judge

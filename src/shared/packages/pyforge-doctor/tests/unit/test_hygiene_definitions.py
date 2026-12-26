@@ -1,16 +1,7 @@
-"""Unit tests for ``pyforge.doctor.hygiene_definitions`` (Story 9.1) — one
-test per row of the story spec's I/O & Edge-Case Matrix (13 rows; the
-story's own Tasks checklist undercounts this as "12" — the table itself is
-authoritative, see the story spec's Auto Run Result).
-
-The rows whose fixtures are the actual archived/live artifacts each predicate
-was written to classify, read straight off disk rather than re-typed by
-hand (this repo's archive-don't-delete convention keeps them there), run in
-``test_live_hygiene_definitions.py`` (Doctor Story 58.1). The two
-commit-SHA-cited fixtures (the pre-fix README placeholder stub, the stale-
-Dream status values) are inlined verbatim per the story spec's own
-instruction — no ``git show`` subprocess call at test time; the literal text
-was verified once, while writing this file, against the cited commit.
+"""Unit tests for ``pyforge.doctor.hygiene_definitions`` (Story 9.1): each
+predicate's positive and negative cases. The one row that reads a live
+artifact, this repository's own station README, runs in
+``test_live_hygiene_definitions.py`` (Doctor Story 58.1).
 """
 
 from __future__ import annotations
@@ -35,6 +26,12 @@ def test_hygiene_finding_kind_has_exactly_five_members():
 # --- is_dead_test_scaffolding ------------------------------------------------
 
 
+def test_is_dead_test_scaffolding_true_for_scaffold_with_no_test_file():
+    """Positive: a ``conftest.py`` and ``__init__.py``-only subpackages with
+    zero ``test_*.py`` files."""
+    assert hd.is_dead_test_scaffolding(["conftest.py", "__init__.py", "unit/__init__.py", "e2e/__init__.py"]) is True
+
+
 def test_is_dead_test_scaffolding_false_for_this_packages_real_tests():
     """Negative: this repo's own ``src/shared/packages/pyforge-doctor/
     tests/`` tree holds real ``test_*.py`` files."""
@@ -42,43 +39,11 @@ def test_is_dead_test_scaffolding_false_for_this_packages_real_tests():
     assert hd.is_dead_test_scaffolding(relpaths) is False
 
 
-# --- is_hollow_sprint_status --------------------------------------------------
-
-
-def test_is_hollow_sprint_status_false_for_a_partial_match():
-    """Negative (mutation-testing guard): only 2 of the 3 required
-    conditions hold -- a mutation from `and` to `or` must not pass here."""
-    partial = {"epics": [], "stories": [], "summary": {"completion_percentage": "50%"}}
-    assert hd.is_hollow_sprint_status(partial) is False
-
-
-def test_is_hollow_sprint_status_true_for_numeric_zero_completion():
-    """Positive: `completion_percentage: 0` (numeric YAML) is the same
-    hollow state as the string `"0%"` form the real fixture uses."""
-    numeric = {"epics": [], "stories": [], "summary": {"completion_percentage": 0}}
-    assert hd.is_hollow_sprint_status(numeric) is True
-
-
-def test_is_hollow_sprint_status_false_for_none():
-    """Negative: `yaml.safe_load` on an empty/whitespace-only file returns
-    `None` -- must not raise."""
-    assert hd.is_hollow_sprint_status(None) is False
-
-
-def test_is_hollow_sprint_status_false_for_a_null_summary():
-    """Negative: `summary:` present with an explicit `None` value must not
-    raise (`dict.get`'s default only covers an absent key)."""
-    null_summary = {"epics": [], "stories": [], "summary": None}
-    assert hd.is_hollow_sprint_status(null_summary) is False
-
-
 # --- is_readme_placeholder ----------------------------------------------------
 
 
 def test_is_readme_placeholder_true_for_the_pre_fix_literal_stub():
-    """Positive: verbatim from ``5c5e3727^:_bmad-output/projects/
-    pyforge-doctor/README.md`` (CAP-4) — inlined per the story spec, no
-    ``git show`` at test time."""
+    """Positive: the station README template's literal stub (CAP-4)."""
     content = "doctor is a [role] station in the PyForge factory, responsible for [responsibilities]."
     assert hd.is_readme_placeholder(content) is True
 
@@ -87,14 +52,13 @@ def test_is_readme_placeholder_true_for_the_pre_fix_literal_stub():
 
 
 def test_is_stale_dream_status_true_when_specified_and_all_done():
-    """Positive: doctor's real state at ``bfa9fd68^`` — 16/16 stories done,
-    status still ``specified`` (``bfa9fd68``)."""
+    """Positive: every story done, status still ``specified``."""
     assert hd.is_stale_dream_status("specified", True) is True
 
 
 def test_is_stale_dream_status_false_when_already_realized():
-    """Negative: atlas's real pre-fix state — already ``realized``, never
-    flagged regardless of completion."""
+    """Negative: already ``realized``, never flagged regardless of
+    completion."""
     assert hd.is_stale_dream_status("realized", True) is False
 
 
@@ -109,9 +73,7 @@ def test_is_stale_dream_status_false_when_genuinely_mid_flight():
 
 def test_is_orphan_file_false_for_a_conventional_name_even_unreferenced():
     """Negative: ``deferred-work-ledger.md`` is found by convention, not
-    inbound reference — absence of a reference alone is never sufficient
-    (doctor Story 83.8: the v6 epics file this row named left the convention
-    with the conversion)."""
+    inbound reference — absence of a reference alone is never sufficient."""
     assert hd.is_orphan_file("deferred-work-ledger.md", has_inbound_references=False) is False
 
 
@@ -129,7 +91,7 @@ def test_is_orphan_file_false_for_a_conventional_directory():
 
 
 def test_is_orphan_file_false_for_tea_test_design_artifacts():
-    """Negative (Story 31.1, 2026-09-07): TEA's `bmad-testarch-test-design`
+    """Negative (Story 31.1, 2026-09-07): TEA's `bmad-tea-test-design`
     output -- the fixed filenames, the `test-design/` handoff subdirectory,
     and the `reviews/` report directory -- are all conventional regardless
     of inbound reference, same shape as `test-architecture.md` above."""
@@ -182,8 +144,8 @@ def test_is_hollow_plan_status_false_for_a_plan_with_a_status():
 def test_is_orphan_file_false_for_the_ticket_tree_s_own_names():
     """Negative: the ticket tree's names are found by convention: an
     initiative ticket, a breakdown, a story file or plan under ``tickets/``,
-    the initiative memlog, the archived v6 records and a companion run
-    folder's document named for its folder."""
+    the initiative memlog and a companion run folder's document named for
+    its folder."""
     for relpath in (
         "initiative-pyforge-mason.md",
         "tickets/tickets.toml",
@@ -191,15 +153,14 @@ def test_is_orphan_file_false_for_the_ticket_tree_s_own_names():
         ".memlog.md",
         "deferred-work.md",
         "rekey-2026-09-16.md",
-        "archive-v6/notes.md",
+        "retired-2026-12-26.md",
         "prd-mason-2026-07-25/prd-mason-2026-07-25.md",
     ):
         assert hd.is_orphan_file(relpath, has_inbound_references=False) is False, relpath
 
 
-def test_is_orphan_file_true_for_a_retired_v6_name_and_a_loose_file():
-    """Positive: the v6 epics file and sprint ledger left the convention with
-    the conversion (each initiative's ``archive-v6/`` keeps them), so one
-    beside a ticket is a candidate, as is a file of no convention."""
-    for relpath in ("epics" + ".md", "sprint-status" + "-ledger.yaml", "loose-notes.md", "prd-x/addendum.md"):
+def test_is_orphan_file_true_for_a_file_of_no_convention():
+    """Positive: a file of no convention beside a ticket is a candidate,
+    with no closure banner asked of it."""
+    for relpath in ("loose-notes.md", "RESUME-EPIC-10.md", "intake-video-scripts-2026-07-31.md", "prd-x/addendum.md"):
         assert hd.is_orphan_file(relpath, has_inbound_references=False) is True, relpath

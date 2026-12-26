@@ -99,7 +99,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not open a staged-recipes, feedstock or upstream PR.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
 - Do not ship a build whose `forge version` reads `forge dev`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -174,7 +174,7 @@ Verification:
 
 Residual risks: Windows `go-licenses save` not exercised locally (G79); upstream v0.10.1 available if operator rebases version later.
 
-## Criteria from v6 epics.md (Story 21.2)
+## Criteria (Story 21.2)
 
 As the Warden station, which will adopt `forge`,
 I want a local conda recipe that builds the `forge` CLI from source,
@@ -194,6 +194,8 @@ recipe passes `validate_recipe`, `optimize_recipe` and the CI-parity lint; the s
 `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-53` (FR-53). `MASON-REQ-53` is restored from `archive-v6/epics.md` line 2294 (Story 21.2's `FR/AD` line: `spec-pyforge-mason CAP-31 (FR-53)`).
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

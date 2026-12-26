@@ -4,7 +4,7 @@ Looks up ONE repo in the already-classified ``trending_candidates_classified`` d
 (Story 13.2, CAP-2), requires a caller-supplied PASSING health-screen verdict
 (abandonment signal + license clarity), and on a tier-1/2 candidate returns ONE
 structured, schema-documented record — never a recipe, never a staged-recipes PR
-(SPEC.md's CAP-5 success signal). Any ineligible or under-specified input raises
+(ATLAS-CAP-57's success signal). Any ineligible or under-specified input raises
 ``ValueError`` naming the specific reason; nothing is ever silently passed
 (Boundaries & Constraints).
 
@@ -19,7 +19,7 @@ from the AD-7 AST-gated ``mcp/tools.py`` files, free to use pandas.
 
 Why the health-screen verdict is a caller-supplied INPUT, not computed here: this
 story builds the structural gate ("the gate exists"), not pyforge-doctor's actual
-abandonment/license screen logic — that is explicitly out of scope (SPEC.md's CAP-5
+abandonment/license screen logic — that is explicitly out of scope (ATLAS-CAP-57's
 non-goal; see the story spec's Design Notes for the full reasoning). Only the
 PRESENCE of both evidence fields is validated, never their truth (Never list) — the
 operator/agent is trusted for accuracy, mirroring the org-audit list's

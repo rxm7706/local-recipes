@@ -7,7 +7,7 @@ status: done
 baseline_revision: 'fd5c16c16aee5550fd9b18e06a64d6f127a279f1'
 review_loop_iteration: 0
 followup_review_recommended: true
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/ARCHITECTURE-SPINE.md']
+context: []
 warnings: ['oversized']
 deferred:
   - summary: >-
@@ -48,7 +48,7 @@ deferred:
 
 **Never:**
 - Never add a second chart or a checked-in `gke-overrides.yaml` mirroring the OCP overlay's shape -- pap:AD-11 is explicit that GKE is a profile (inline `--set` at install time), not a parallel implementation.
-- Never touch `overlays/ocp/` or `test_chart_invariants.py`'s existing assertions -- this story's surface is CI only (epics.md: "Surface: platform CI").
+- Never touch `overlays/ocp/` or `test_chart_invariants.py`'s existing assertions -- this story's surface is CI only (tickets.toml: "Surface: platform CI").
 - Never add TLS/cert-manager wiring -- deliberately bare-HTTP (`django.secureSslRedirect=False` via `--set`, the same override the README documents for TLS-less installs and the `container` job's own `DJANGO_SECURE_SSL_REDIRECT=False` convention).
 
 ## I/O & Edge-Case Matrix
@@ -161,13 +161,13 @@ A third gotcha surfaced only by an actual live deploy (not discoverable from `he
 - Blind Hunter's finding about the "395-package" comment (deferred, low severity, pre-existing) is left for a future pass.
 - No live-cluster verification of the OCP overlay exists yet (unchanged from Story 12.1 — Story 12.7 is the eventual live-cluster acceptance story for those items; out of this story's scope).
 
-## Criteria from v6 epics.md (Story 12.2)
+## Criteria (Story 12.2)
 
 **Type:** infra • **Effort:** S • **Deps:** S-12.1 • **FR/AD:** pap:PLTFRM-CAP-6 (portability clause)
 **Surface:** platform CI
 **Given** the same chart **Then** a CI smoke profile deploys it against a GKE-shaped target
 (kind or equivalent) with the Ingress path — a profile, never a second implementation.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 1005, the archived Story 12.2's `**FR/AD:**` field: pap:CAP-6 (portability clause)
+The entry covers `PLTFRM-CAP-6`.

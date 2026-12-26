@@ -168,7 +168,7 @@ _PAGE_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} - cf_atlas boards</title>
+<title>{title} - conda_forge_atlas boards</title>
 <style>{css}</style>
 </head>
 <body>
@@ -588,7 +588,7 @@ def _render_index(boards: Sequence[_RenderedBoard], *, exported_text: str, expor
     body = (
         f'<p class="export-note">{len(boards)} boards, exported {_day(exported_text)} from commit '
         f'<code title="{_esc(export_commit)}">{_esc(export_commit[:12])}</code>. Each board is a static page of '
-        "the cf_atlas Vizro dashboard. The date beside a board is the day its own data was built; "
+        "the conda_forge_atlas Vizro dashboard. The date beside a board is the day its own data was built; "
         f"&quot;{_esc(NO_DATA_TEXT)}&quot; marks a board whose data has not been built.</p>\n"
         f'<div class="table-wrap"><table id="boards">\n<caption>{len(boards)} boards</caption>\n'
         '<thead><tr><th scope="col">Board</th>'
@@ -597,7 +597,7 @@ def _render_index(boards: Sequence[_RenderedBoard], *, exported_text: str, expor
         f"<tbody>\n{rows}\n</tbody>\n</table></div>"
     )
     return _PAGE_TEMPLATE.format(
-        title="cf_atlas boards",
+        title="conda_forge_atlas boards",
         css=_CSS,
         nav_href="../../",
         nav_text="Site home",
@@ -640,7 +640,7 @@ def _write_tree(
             out_dir.rename(previous)
         staging.rename(out_dir)
     except BaseException:
-        # Either rename failed: the previous tree goes back where it was (if it was moved aside), and
+        # Either rename failed: the previous tree goes back to its place (if the first rename moved it), and
         # the finished staging directory never outlives the call (30.2's re-review).
         if previous is not None and previous.exists() and not out_dir.exists():
             previous.rename(out_dir)

@@ -1,7 +1,7 @@
 """The store adapter: every Doctor source reaches the BMAD v7 planning store through this module
 (``DOCTOR-CAP-104``, doctor Story 83.1).
 
-After the estate's move to BMAD v7 the planning store is one program of nine initiatives: one for each of the eight
+The planning store is one program of nine initiatives: one for each of the eight
 stations and the guild's, which holds the four governance Specs and no station. Where the store is, and where each
 initiative and each station's Tier-3 folder sit, is answered by ``pyforge.core.planning_store`` alone, and what a
 ticket's status is by ``pyforge.core.ticket_tree.read_statuses`` (marshal Story 139.1). This module wraps the two
@@ -41,14 +41,17 @@ What it hands a source, for one initiative:
   companions sit (doctor Story 83.3);
 * ``capability_companion`` and ``capability_sections``: a capability's former text, ``<intent>. Success:
   <success>``, and the lines after it (its ``verified:`` records), from the initiative's capabilities companion,
-  ``capabilities-<slug>/capabilities-<slug>.md`` beside its ticket, where the rewrite of converted history moves them
-  (doctor Story 84.6, operator ruling 2026-12-18 (dm); STEWRD-CAP-200).
+  ``capabilities-<slug>/capabilities-<slug>.md`` beside its ticket (doctor Story 84.6, operator ruling 2026-12-18
+  (dm); STEWRD-CAP-200).
 
 A requirement line is read as v7's ``tickets.py`` declares one (doctor Story 83.3): a top-level list item, a numbered
 item or a table row of a requirement section whose first token is an upper-case id, followed by ``:``, ``(``, a dash
 or ``--``; a line inside an HTML comment or fenced code is none.
 
-A source that reads git trees rather than the working tree matches paths: ``initiative_names`` lists the nine
+A source that reads git trees rather than the working tree matches paths: ``tracked_rekey_maps`` and
+``tracked_retirement_maps`` pick an initiative's re-key maps and retirement maps out of a tree listing;
+``plan_rename_argv`` and ``renamed_plans`` read the plans a revision holds under another path than an earlier one
+does; ``initiative_names`` lists the nine
 initiatives whether or not a checkout holds them, and ``store_rel``, ``initiative_rel`` and ``deferred_work_ledger_rel``
 name the store, an initiative's folder and its ledger relative to a checkout root (doctor Story 83.7,
 ``hunk-survival``); ``initiative_prefixes`` maps each ``initiative_rel`` back to its initiative (doctor Story 83.17:
@@ -63,13 +66,11 @@ lives in, found through the resolver, and ``packaged_spec_lint_script``, the lin
 (doctor Story 87.1, DOCTOR-CAP-114). The judged tree supplies data, never code (Charter §5), so a source runs these
 and never the judged tree's copies.
 
-A store that cannot be read raises ``StoreUnavailable``: no program ``tickets/`` folder (a tree that is not
-converted), an initiative folder that is not there (one the program's ``tickets.toml`` lists among them), a
+A store that cannot be read raises ``StoreUnavailable``: no program ``tickets/`` folder, an initiative folder that is not there (one the program's ``tickets.toml`` lists among them), a
 ``tickets.toml`` that does not parse, a ticket file that cannot be read or whose frontmatter cannot be, or an entry
 core's reader gives no row. A source turns it into one ``<source>-unevaluable`` WARN with ``unevaluable``
 (``spec-pyforge-doctor:AD-15``), never a pass and never a crash. The module reads files only: it spawns nothing
-(``spec-pyforge-doctor:AD-5``) and imports no station package (``spec-pyforge-doctor:AD-11``). No source reads the
-archived v6 copy kept beside an initiative.
+(``spec-pyforge-doctor:AD-5``) and imports no station package (``spec-pyforge-doctor:AD-11``).
 """
 
 from __future__ import annotations
@@ -92,11 +93,13 @@ _TICKETS = "tickets"
 _BREAKDOWN = "tickets.toml"
 #: The initiative's tracked deferred-work ledger, beside its ticket.
 _LEDGER = "deferred-work-ledger.md"
-#: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, and the re-key maps a
-#: fold shipped (``rekey-<date>.md``), which the conversion carried from a project's planning folder.
+#: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, the re-key maps a
+#: fold shipped (``rekey-<date>.md``) and the retirement maps (``retired-<YYYY-MM-DD>.md``), each of which lists the
+#: ``done`` Stories a pull request removed.
 _MEMLOG = ".memlog.md"
 _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
+_RETIRED = re.compile(r"^retired-\d{4}-\d{2}-\d{2}\.md$")
 #: A result file's name (``tickets.py`` names it ``<leaf stem>-result.md``): the file a build of BMAD v7.3.0 writes in a
 #: plan's place, with the same ``status`` and ``ticket`` keys (doctor Story 88.1).
 RESULT_SUFFIX = "-result.md"
@@ -238,9 +241,9 @@ class EntryTicket:
     description: str = ""
 
     @property
-    def v6_key(self) -> str | None:
-        """The entry's ``v6_key``, the story's ledger key before the move, or ``None``."""
-        value = self.table.get("v6_key")
+    def ledger_key(self) -> str | None:
+        """The entry's ``ledger_key``, the Story's ``<epic>-<seq>-<slug>`` key, or ``None``."""
+        value = self.table.get("ledger_key")
         return str(value) if value not in (None, "") else None
 
 
@@ -624,7 +627,7 @@ def lint_tickets(
     """The ticket files of ``initiative`` a linter is handed (doctor Story 83.11): the initiative ticket, each epic's
     ticket (the listed epics in order, then each epic folder no ``[[epic]]`` table lists), then every story, spike and
     bug file ``pyforge.core.ticket_tree`` reads as a ticket (core's one join), sorted, whatever its status. No plan,
-    no result file, and nothing else beside the ticket: no ``archive-v6/`` copy, deferred-work ledger, memlog, research
+    no result file, and nothing else beside the ticket: no deferred-work ledger, memlog, research
     or companion folder. A ticket file that is not there is left out. ``rows``, core's rows from ``ticket_rows``, saves a
     second read of the tree (doctor Story 88.2). Raises ``StoreUnavailable`` as ``entries`` does."""
     root = Path(repo_root)
@@ -689,8 +692,8 @@ def initiative_memlog(repo_root: Path, initiative: str) -> Path:
 
 
 def tier3_folder(repo_root: Path, station: str) -> Path:
-    """A station's gitignored Tier-3 folder, as ``pyforge.core.planning_store.execution_dir`` gives it. It stays where
-    it was before the move (operator ruling 2026-12-07 (ae)) and may be absent, as on a fresh clone: a source raises
+    """A station's gitignored Tier-3 folder, as ``pyforge.core.planning_store.execution_dir`` gives it (operator ruling
+    2026-12-07 (ae)). It may be absent, as on a fresh clone: a source raises
     no finding for that. ``guild`` has no Tier-3 folder (``PlanningStoreError``)."""
     return planning_store.execution_dir(Path(repo_root), station)
 
@@ -704,7 +707,7 @@ def tier3_folder_name() -> str:
 def project_slug(initiative: str) -> str:
     """The project a finding names ``initiative`` by, the one project-name helper (doctor Stories 83.3, 83.5, 83.7 and
     83.17): for a station's initiative, in its short or its ``pyforge-`` form, its Tier-3 project, the folder
-    ``tier3_folder`` sits in (``pyforge-<station>``, the names the v6 findings gave the eight projects and the key
+    ``tier3_folder`` sits in (``pyforge-<station>``, the key
     ``scripts/.deferred-work-baseline.json`` is stamped by); for the guild's, which has no Tier 3, ``guild``. A name
     that is no initiative (``pyforge-guild`` among them) raises ``PlanningStoreError``."""
     planning_store.initiative_dir(Path(), initiative)
@@ -739,16 +742,31 @@ def _plan_epic(rest: str) -> str | None:
     return None
 
 
-def tracked_rekey_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
-    """From repository-relative paths (a ``git ls-tree`` listing), the re-key maps beside each initiative's ticket
-    (``<initiative>/rekey-<date>.md``), sorted, by initiative (doctor Story 83.5)."""
+def _tracked_beside_tickets(
+    repo_root: Path, paths: Iterable[str], name: re.Pattern[str]
+) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths, those of the files beside an initiative's ticket that ``name`` matches,
+    sorted, by initiative."""
     prefixes = initiative_prefixes(repo_root)
     out: dict[str, list[str]] = {}
     for rel in paths:
         hit = _initiative_of(prefixes, rel)
-        if hit is not None and _REKEY.match(hit[1]):
+        if hit is not None and name.match(hit[1]):
             out.setdefault(hit[0], []).append(rel)
-    return MappingProxyType({name: tuple(sorted(found)) for name, found in out.items()})
+    return MappingProxyType({initiative: tuple(sorted(found)) for initiative, found in out.items()})
+
+
+def tracked_rekey_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths (a ``git ls-tree`` listing), the re-key maps beside each initiative's ticket
+    (``<initiative>/rekey-<date>.md``), sorted, by initiative (doctor Story 83.5)."""
+    return _tracked_beside_tickets(repo_root, paths, _REKEY)
+
+
+def tracked_retirement_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths (a ``git ls-tree`` listing), the retirement maps beside each initiative's ticket
+    (``<initiative>/retired-<YYYY-MM-DD>.md``), sorted, by initiative. A file of that folder named otherwise is no
+    retirement map, and ``ledger-regression`` retires nothing by it."""
+    return _tracked_beside_tickets(repo_root, paths, _RETIRED)
 
 
 def rekey_maps(repo_root: Path) -> Mapping[str, tuple[Path, ...]]:
@@ -827,8 +845,8 @@ def epic_statuses(
 @dataclass(frozen=True)
 class PlanAtRevision:
     """One plan, or one result file (doctor Story 88.1), as a revision holds it (doctor Story 83.5): its initiative,
-    its repository-relative path, the folder name of its epic, and its frontmatter ``status``, ``story`` (the v6 ledger
-    key the conversion carried) and ``ticket``, each ``None`` when the frontmatter holds no such key."""
+    its repository-relative path, the folder name of its epic, and its frontmatter ``status``, ``story`` (the Story's
+    ``<epic>-<seq>-<slug>`` key) and ``ticket``, each ``None`` when the frontmatter holds no such key."""
 
     initiative: str
     path: str
@@ -850,12 +868,45 @@ def plan_grep_argv(repo_root: Path, rev: str | None) -> list[str]:
     several it tries every line against each. The lines matched are the same; on the folded tree (2,263 plans, 39 MB)
     each read fell from about 1.2 s of CPU to about 0.4 s on an idle host. The fence and the keys hold no ERE
     metacharacter."""
+    pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
+    where = [rev] if rev is not None else ["--untracked"]
+    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *_plan_pathspecs(repo_root)]
+
+
+def _plan_pathspecs(repo_root: Path) -> list[str]:
+    """One pathspec for each of ``PLAN_SUFFIXES``: every plan and every result file of the store, and no other file."""
     root = Path(repo_root)
     store = planning_store.initiative_dir(root, "guild").parent.relative_to(root).as_posix()
-    pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
-    pathspecs = [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
-    where = [rev] if rev is not None else ["--untracked"]
-    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *pathspecs]
+    return [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
+
+
+def plan_rename_argv(repo_root: Path, base: str, head: str) -> list[str]:
+    """The arguments, after ``git``, of the one ``git diff`` that lists each plan and result file ``head`` holds under
+    another path than ``base`` does, as git's rename detection pairs them. The detection is on (``-M``) and its
+    exhaustive part unlimited (``-l0``) whatever ``diff.renames`` and ``diff.renameLimit`` say, so every machine gets
+    the same pairs; the plans' pathspecs keep a plan from being paired with a file that is no plan. The source runs it
+    through ``cli_bridge.run_git`` and hands the output to ``renamed_plans``."""
+    return [
+        "diff",
+        "-M",
+        "-l0",
+        "-z",
+        "--name-status",
+        "--diff-filter=R",
+        base,
+        head,
+        "--",
+        *_plan_pathspecs(repo_root),
+    ]
+
+
+def renamed_plans(output: str) -> Mapping[str, str]:
+    """``{path at base: path at head}`` from the output of ``plan_rename_argv``: NUL-ended fields, three to a pair
+    (``R<score>``, the path at ``base``, the path at ``head``)."""
+    fields = output.split("\0")
+    return MappingProxyType(
+        {fields[at + 1]: fields[at + 2] for at in range(0, len(fields) - 2, 3) if fields[at].startswith("R")}
+    )
 
 
 def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[str, tuple[PlanAtRevision, ...]]:

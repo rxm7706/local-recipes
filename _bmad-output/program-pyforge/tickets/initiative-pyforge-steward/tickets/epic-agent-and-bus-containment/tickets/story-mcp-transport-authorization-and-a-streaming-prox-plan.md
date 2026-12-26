@@ -10,7 +10,6 @@ baseline_commit: "58ee07a0"
 baseline_revision: "f098b49823b297fc62d12f52e8bcc9901a667613"
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -193,9 +192,8 @@ limit; add a NetworkPolicy so only `web` may reach `mcp-host:8090`.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `42-1-mcp-transport-authorization`. Host never imports `pyforge.*`. Official `mcp` SDK dual-era stays. `start`/`get` in the supervisor keeps its own check (defence in depth).
+Ledger key `42-1-mcp-transport-authorization`. Host never imports `pyforge.*`. Official `mcp` SDK dual-era stays.
+`start`/`get` in the supervisor keeps its own check (defence in depth).
 
 **Block If:** Implementation would branch on client name, add `mcpHost.enabled`, or reintroduce `/mcp/sse`.
 
@@ -209,7 +207,7 @@ Ledger key `42-1-mcp-transport-authorization`. Host never imports `pyforge.*`. O
 - [x] Streaming proxy + timeouts
 - [x] NetworkPolicy template + invariant
 - [x] Tests on both paths
-- [ ] Ledger `42-1-mcp-transport-authorization` → `review` then `done` via `sprint-ledger-sync`.
+- [ ] Ledger `42-1-mcp-transport-authorization` → `review` then `done`.
 
 ## Verification
 
@@ -234,7 +232,7 @@ Ledger key `42-1-mcp-transport-authorization`. Host never imports `pyforge.*`. O
   into JSON), and a read budget floored at the Celery hard limit (300s;
   `MCP_PROXY_TIMEOUT_SECONDS` may raise it, nothing may lower it). Forwarded
   request headers are an ALLOWLIST, so no unnamed credential can ride along.
-- **Ledger not advanced.** `sprint-ledger-sync` promotes the Tier-3 feed to the
+- **Ledger not advanced.** A Story's status is promoted from the Tier-3 feed to the
   tracked twin, and neither worktree can produce the row: this dispatch
   worktree has no `implementation-artifacts/`, and the main worktree's feed
   predates Epic 42 (no `42-1` key) and is ~30 `done` keys behind the twin, so a
@@ -477,10 +475,10 @@ tool call is still bounded by the ingress idle timeout rather than the 300s budg
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 42.1). Sprint change proposal:
+`tickets.toml` Story 42.1). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 42.1)
+## Criteria (Story 42.1)
 
 As a platform operator,
 I want the assertion verified on every MCP JSON-RPC method before routing, a streaming proxy, and `mcp-host` reachable only from web pods,

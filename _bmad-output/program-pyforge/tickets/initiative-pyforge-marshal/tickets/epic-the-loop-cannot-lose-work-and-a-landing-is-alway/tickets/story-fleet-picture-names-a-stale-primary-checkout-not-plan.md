@@ -19,7 +19,7 @@ declared_low_risk: true
 
 **Problem:** Marshal's unattended MARSHL-CAP-4 land path (`gate_mode: none`) can commit, push, open a PR, verify, and merge a story entirely on its own when nothing needs operator judgment. The operator's own primary checkout has no signal this happened and silently drifts behind `origin/main` — discovered live 2026-09-10 only because the operator happened to run an explicit `git fetch` + `rev-list --count`. `fleet_picture.py` already detects this exact class of staleness for loop homes (`loop_home_staleness()`), just not for the one checkout that matters most: the operator's own.
 
-**Approach:** Add a small, symmetric `primary_checkout_staleness()` function using the same live-fetch-then-`rev-list --count` idiom as `loop_home_staleness()`, and surface it as its own ATTENTION line. Use a much lower threshold than loop homes' `STALE_BEHIND_THRESHOLD = 20` — any drift on the primary checkout is worth surfacing (it's where the next push/merge/worktree-creation happens), unlike a loop home which only matters right before its next spin.
+**Approach:** Add a small, symmetric `primary_checkout_staleness()` function using the same live-fetch-then-`rev-list --count` idiom as `loop_home_staleness()`, and surface it as its own ATTENTION line. Use a much lower threshold than loop homes' `STALE_BEHIND_THRESHOLD = 20` — any drift on the primary checkout is worth surfacing (it's where the next push/merge/worktree-creation happens), unlike a loop home which only matters right before its next loop run.
 
 ## Boundaries & Constraints
 
@@ -69,7 +69,7 @@ Status: done
 - `scripts/fleet_picture.py` — new function + ATTENTION-block wiring
 - `tests/scripts/test_fleet_picture_baseline_drift_attention.py` — 4 new tests (behind-count, current-silent, detached-HEAD-silent, missing-repo-silent) using real throwaway git repos
 - `spec-20-12-…md` — story contract
-- `sprint-status-ledger.yaml` — 20-12 → done
+- Story status — 20-12 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix; no separate review-loop pass for this single-file addition.
 
@@ -83,7 +83,7 @@ Status: done
 - `pixi run -e local-recipes fleet-picture` — live check: run once with the checkout intentionally left a few commits behind (or mock in a unit test) to confirm the new line appears
 - `pixi run -e local-recipes python -m pytest tests/scripts/ -k fleet_picture -q` — new/existing tests pass
 
-## Criteria from v6 epics.md (Story 20.12)
+## Criteria (Story 20.12)
 
 **Type:** feature • **Effort:** S • **Deps:** none • **FR/AD:** FR-188 lineage (extends 20.1's staleness-detection family) — incident 2026-09-10
 **Note:** found live 2026-09-10 running concurrent multi-station dispatch campaigns: Marshal's
@@ -101,13 +101,13 @@ happens.
 behind origin/main — run `git pull`"), on its own line separate from the per-loop-home staleness
 lines, using a lower threshold than loop homes' 20 (any drift on the operator's own working
 checkout is worth surfacing immediately, unlike a loop home which only matters right before its
-next spin)
+next loop run)
 **And** a checkout already current with `origin/main` produces no such line
 **And** the check live-fetches before measuring and degrades silently on any fetch/rev-list
 failure (network error, no `origin` remote, detached HEAD) — the same fault-tolerant idiom
 `loop_home_staleness()` already uses, never a hard failure of the read-only, never-gating report
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-38` (FR-188). Restored: `MARSHL-REQ-38` from `archive-v6/epics.md` line 3436 (Story 20.12's `**FR/AD:**` line: `FR-188`).
+The entry covers `MARSHL-REQ-38` (FR-188).

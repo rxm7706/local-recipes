@@ -24,13 +24,13 @@ style: |
 
 <!-- _class: lead -->
 
-PYFORGE · STEWARD'S CHAIN · FOUNDRY PLATFORM · Spec <span data-fact="spec_status">in-progress</span> · as of <span data-fact="tree_commit_date">2026-12-19</span>
+PYFORGE · STEWARD'S CHAIN · FOUNDRY PLATFORM · Spec <span data-fact="spec_status">in-progress</span> · as of <span data-fact="tree_commit_date">2026-12-26</span>
 
 # Foundry Platform
 
 `pyforge-unifying-strategy` — the host at `src/platform/` mounts every PyForge station: one sign-in, one grammar, one event backbone, one query plane — auditable, controlled, contained, honest and recoverable.
 
-<span data-fact="guild_stations">8</span> stations on one host · <span data-fact="spec_capabilities">21</span> capabilities plus the host contract · Dream <span data-fact="dream_status">specified</span> · steward stories <span data-fact="steward_stories_done_total">637/663</span> done · fleet stories <span data-fact="fleet_stories_done_total">2233/2298</span> done
+<span data-fact="guild_stations">8</span> stations on one host · <span data-fact="spec_capabilities">21</span> capabilities plus the host contract · Dream <span data-fact="dream_status">specified</span> · steward stories <span data-fact="steward_stories_done_total">666/1046</span> done · fleet stories <span data-fact="fleet_stories_done_total">2349/2824</span> done
 
 ---
 
@@ -80,14 +80,14 @@ Every station, every form
 
 | Station | Craft | Stories done | Epics done |
 | --- | --- | --- | --- |
-| Herald | decks, posters, notices; the fact ledgers behind them | <span data-fact="herald_stories_done_total">210/214</span> | <span data-fact="herald_epics_done_total">73/75</span> |
-| Marshal | gated story loops; published run state | <span data-fact="marshal_stories_done_total">614/624</span> | <span data-fact="marshal_epics_done_total">132/138</span> |
-| Atlas | dependency maps, pipelines, the query-plane engine | <span data-fact="atlas_stories_done_total">177/183</span> | <span data-fact="atlas_epics_done_total">52/57</span> |
-| Warden | hygiene, security, licence, currency — one merge verdict | <span data-fact="warden_stories_done_total">101/103</span> | <span data-fact="warden_epics_done_total">37/38</span> |
-| Mason | recipes, environments, releases | <span data-fact="mason_stories_done_total">149/155</span> | <span data-fact="mason_epics_done_total">48/52</span> |
-| Doctor | diagnostics; findings are advisory, another station remedies | <span data-fact="doctor_stories_done_total">244/250</span> | <span data-fact="doctor_epics_done_total">82/84</span> |
-| Scribe | team memory, answered with citations | <span data-fact="scribe_stories_done_total">101/106</span> | <span data-fact="scribe_epics_done_total">43/45</span> |
-| Steward | platform, deployment, operations — owns this chain | <span data-fact="steward_stories_done_total">637/663</span> | <span data-fact="steward_epics_done_total">156/166</span> |
+| Herald | decks, posters, notices; the fact ledgers behind them | <span data-fact="herald_stories_done_total">209/214</span> | <span data-fact="herald_epics_done_total">71/72</span> |
+| Marshal | gated story loops; published run state | <span data-fact="marshal_stories_done_total">618/628</span> | <span data-fact="marshal_epics_done_total">129/136</span> |
+| Atlas | dependency maps, pipelines, the query-plane engine | <span data-fact="atlas_stories_done_total">190/196</span> | <span data-fact="atlas_epics_done_total">52/57</span> |
+| Warden | hygiene, security, licence, currency — one merge verdict | <span data-fact="warden_stories_done_total">102/102</span> | <span data-fact="warden_epics_done_total">36/36</span> |
+| Mason | recipes, environments, releases | <span data-fact="mason_stories_done_total">149/154</span> | <span data-fact="mason_epics_done_total">47/51</span> |
+| Doctor | diagnostics; findings are advisory, another station remedies | <span data-fact="doctor_stories_done_total">265/267</span> | <span data-fact="doctor_epics_done_total">85/87</span> |
+| Scribe | team memory, answered with citations | <span data-fact="scribe_stories_done_total">114/181</span> | <span data-fact="scribe_epics_done_total">46/68</span> |
+| Steward | platform, deployment, operations — owns this chain | <span data-fact="steward_stories_done_total">666/1046</span> | <span data-fact="steward_epics_done_total">163/207</span> |
 
 ---
 
@@ -215,4 +215,4 @@ PyForge · Foundry Platform · `src/platform/`
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

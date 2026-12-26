@@ -93,7 +93,7 @@ def test_build_verify_fix_prompt_uses_tail_only():
         ),
     )
     prompt = build_verify_fix_prompt(failed, output_tail_bytes=20)
-    assert "bmad-agent-dev" not in prompt and "bmad-build-auto" not in prompt  # a fix turn is no build session
+    assert "bmad-agent-dev" not in prompt  # a fix turn is no build session
     assert "pixi run -e pyforge-guild lint-types" in prompt
     assert "AAAA" not in prompt or len(prompt) < 300
 

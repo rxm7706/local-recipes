@@ -10,7 +10,7 @@ Technical-how, options-considered, and depth that belongs to the architecture ph
 
 ## Write-boundary detail (FR-7)
 
-The legacy `claude-team-memory` spec's FR-7 forbade the promotion skill from writing anywhere outside `.claude/memory/`, team memory's folder until 2026-12-20. Scribe is now a real package, so the boundary needs one more line to stay precise:
+FR-7 forbids the capture and promotion path from writing outside team memory's folder, `.agents/memory/`. Scribe is a package, so the boundary needs one more line to stay precise:
 
 **Scribe MAY write to:**
 - `.agents/memory/**` (team memory — the whole point of Wave 1).
@@ -24,8 +24,8 @@ The legacy `claude-team-memory` spec's FR-7 forbade the promotion skill from wri
 
 Three shapes were weighed for how Wave 1 (Capture & Promotion) actually ships, given the D-1 supersession decision (Scribe is a real package, but Wave 1's *logic* doesn't need to be over-engineered):
 
-1. **Pure skill, no CLI yet** (closest to the legacy spec as literally written) — fastest to ship, but creates a discontinuity when Wave 2 introduces the `scribe` CLI (users would have two different invocation styles across waves).
-2. **Thin CLI wrapper around skill-shaped logic** (recommended direction, not mandated by this PRD) — `scribe capture` exists as a real CLI entry point from day one, but its Wave 1 implementation internally reuses the proposal-then-confirm / team-voice-rewrite logic almost verbatim from the legacy spec's skill design. This keeps FR-14's "CLI is the public contract" true from the start without requiring Wave 2's full graph-compile engine to exist yet.
+1. **Pure skill, no CLI yet** — fastest to ship, but creates a discontinuity when Wave 2 introduces the `scribe` CLI (users would have two different invocation styles across waves).
+2. **Thin CLI wrapper around skill-shaped logic** (recommended direction, not mandated by this PRD) — `scribe capture` exists as a real CLI entry point from day one, but its Wave 1 implementation internally reuses the proposal-then-confirm / team-voice-rewrite logic of the promotion skill's design. This keeps FR-14's "CLI is the public contract" true from the start without requiring Wave 2's full graph-compile engine to exist yet.
 3. **Full package from day one, including a premature storage-engine commitment** — rejected; front-loads Wave 2's harder open question (graph storage engine) onto Wave 1 unnecessarily.
 
 Option 2 is the addendum's recommendation to the architecture phase, not a PRD-level commitment (PRD FR-14 fixes the contract, not the internal implementation sequencing).

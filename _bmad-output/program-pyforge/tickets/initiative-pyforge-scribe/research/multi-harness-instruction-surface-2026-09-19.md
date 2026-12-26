@@ -27,7 +27,7 @@ at `71c7fe93a2`.
 | Harness | Native instruction discovery | Memory / notes | Skills | Repo state today |
 |---|---|---|---|---|
 | **Claude Code** | `CLAUDE.md` (+ `.claude/CLAUDE.md`, `CLAUDE.local.md`) load at launch; **`AGENTS.md` loads only when NO `CLAUDE.md` exists in cwd or above** (v2.1.277+; default `claude-md-or-agents-md`). With a `CLAUDE.md` present, `AGENTS.md` is read only through an explicit `@AGENTS.md` import. Target **under 200 lines** per file; `.claude/rules/` path-scoped rules; imports max 5 hops. | Auto memory (per-user, `~/.claude/projects/<encoded>/memory/`, first 200 lines / 25 KB loaded); team memory only via an import. | `.claude/skills/` (Agent Skills standard) | `CLAUDE.md` = 357 lines, `AGENTS.md` = 402 lines; **`CLAUDE.md` does not import `AGENTS.md`** → the `bmad:context` verified block (no-attribution rule, never hand-edit the ledger, scoped stamps…) is **never loaded in a Claude Code session here**. `@.claude/memory/MEMORY.md` is imported. |
-| **Cursor** | `AGENTS.md` at root and **nested** (layered, more specific wins) natively; `.cursor/rules/*.mdc` (always / glob / agent-requested / manual; keep < 500 lines, split). | Cursor "Memories" (per-user, cloud-side; not repo-visible). | project skill dirs (Agent Skills) | 5 `.mdc` rules (`specs`, `trunk-worktree-pr`, `scribe-recall`, `bmad-build`, `bmad-build-auto`); `.cursor/environment.json` installs `pyforge-guild`. |
+| **Cursor** | `AGENTS.md` at root and **nested** (layered, more specific wins) natively; `.cursor/rules/*.mdc` (always / glob / agent-requested / manual; keep < 500 lines, split). | Cursor "Memories" (per-user, cloud-side; not repo-visible). | project skill dirs (Agent Skills) | 5 `.mdc` rules (`specs`, `trunk-worktree-pr`, `scribe-recall`, `bmad-agent-dev`); `.cursor/environment.json` installs `pyforge-guild`. |
 | **Gemini CLI / Antigravity** | `GEMINI.md` by default, hierarchical + `@file` imports; **reads `AGENTS.md` only if `context.fileName` is set** (`.gemini/settings.json` project-level or `~/.gemini/settings.json`), e.g. `["AGENTS.md","GEMINI.md"]`. | none repo-side | `gemini skills` / `/skills` (Agent Skills) | `GEMINI.md` = 14-line pointer; **no `.gemini/settings.json` in the repo**; operator's `~/.gemini/settings.json` has no `context.fileName` → Gemini never loads `AGENTS.md`. |
 | **GitHub Copilot — cloud/coding agent** | Reads **all of**: `AGENTS.md` (root + nested, nearest wins), `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` (`applyTo` globs), **`CLAUDE.md` and `GEMINI.md`**. Ephemeral GitHub Actions env; `.github/workflows/copilot-setup-steps.yml` (job must be named `copilot-setup-steps`; 59-min hard cap on a session; firewall allowlist); custom agents `.github/agents/*.agent.md` (≤ 30 000 chars, `tools:` allowlist); hooks; skills. | none repo-side | `.github/skills` / `~/.copilot/skills` (Agent Skills; `gh skill` installs) | `copilot-instructions.md` = 18-line pointer; `copilot-setup-steps.yml` installs `pyforge-guild` (steward 63.2). No `.github/agents/`, no `.github/instructions/`. |
 | **Copilot CLI / VS Code chat** | `copilot-instructions.md` default-on; `AGENTS.md` needs `chat.useAgentsMdFile: true` in VS Code (experimental, off by default); CLI discovers instruction files up the path and `/instructions` lists them. | — | as above | no `.vscode/settings.json` pin. |
@@ -39,7 +39,7 @@ at `71c7fe93a2`.
 
 1. **The repo's most important rules are invisible to its most-used harness.** `CLAUDE.md` exists, so Claude
    Code never reads `AGENTS.md`, and `CLAUDE.md` does not import it. The verified block's "no
-   `Co-Authored-By`, no AI attribution", "never hand-edit `sprint-status-ledger.yaml`", "never flip a
+   `Co-Authored-By`, no AI attribution", no hand edit of the sprint ledger, "never flip a
    `blocked` key" rules therefore bind every harness *except* Claude Code. Evidence: four PRs today
    (#1507, #1511, #1512, #1514) carry `Co-Authored-By` trailers written by a Claude Code session that
    was following the harness's own default. **Fix: one line — `@AGENTS.md` in `CLAUDE.md`** (BMAD's own
@@ -129,13 +129,8 @@ at `71c7fe93a2`.
 **What this means for Devin specifically.** Devin is served by this PR in exactly one way: it reads
 `AGENTS.md` natively and its Knowledge ingests `AGENTS.md`, `CLAUDE.md`, the `.mdc` rules and the
 `.claude/skills/**/SKILL.md` tree — which is *why* the no-duplication rule matters more for Devin than
-for anyone (duplicated sections become duplicated, possibly conflicting Knowledge entries). Everything
-else Devin needs is **app-side and not in this repo**: a Repo Setup snapshot that runs
-`pixi install -e pyforge-guild` (the same lean env `copilot-setup-steps.yml` and Cursor's
-`environment.json` install), Knowledge pinned to this repo, and a Playbook per repeatable task (the
-natural one: "land one story" — the marshal dispatch prompt's Procedure / Specifications / Forbidden
-Actions, e.g. never `bmad-switch`, never commit on the shared checkout, `--merge` only). None of that
-was done or claimed here; it is Dream item (10) and needs an operator with a Devin seat.
+for anyone (duplicated sections become duplicated, possibly conflicting Knowledge entries). None of
+that was done or claimed here; it is Dream item (10) and needs an operator with a Devin seat.
 
 ## 6. Sources (live, 2026-09-19)
 

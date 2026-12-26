@@ -2,16 +2,14 @@
 
 **One day, ten parallel planning chains.** Every pyforge persona and component taken through
 **research → Analyst brief → PRD → architecture → epics+stories** (epics omitted for the two
-far-horizon platforms by design), each persona defined as a REAL installable package
-(warden pattern: dist `pyforge-X` / module `pyforge.X` / CLI `X`). All chains ran **headless
-and parallel** in isolated bmad-loop worktrees (one `loop/<slug>` branch each, per-worktree
-`bmad-switch` state), merged to `main` as each landed. Model tiering: sonnet for
+far-horizon platforms by design), each persona defined as a REAL installable package (warden
+pattern: dist `pyforge-X` / module `pyforge.X` / CLI `X`). Model tiering: sonnet for
 well-inventoried chains, opus for the four judgment-heavy ones (marshal, mason, unity,
 genesis); no Fable in the fleet. Live progress published throughout on the program console's
 **Campaign board** (`docs/dashboard/`, added at launch).
 
 Every research report is **tracked and durable** under each project's
-`planning-artifacts/research/` — the same durability principle as story specs.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/` — the same durability principle as story specs.
 
 ## Results (10/10 landed)
 
@@ -44,9 +42,6 @@ wasm-analytics-stack, unity-data-stack, upstream-discovery. (marshal/mason Dream
 
 ## Cross-chain contracts to hold
 
-- **Genesis ↔ Marshal:** Marshal owns the *source* of `bmad-switch`/`bmad-loop-worktree`;
-  Genesis owns *delivery* and never forks (genesis PRD assumption 8; marshal's Option A is
-  consistent).
 - **Doctor ↔ Warden:** doctor depends on warden via an optional extra; exit-code subset
   discipline.
 - **Mason ↔ CFE:** the skill stays canonical for recipe semantics (CLAUDE.md Rules 1&2);
@@ -94,4 +89,4 @@ wasm-analytics-stack, unity-data-stack, upstream-discovery. (marshal/mason Dream
 presenton (30 — after its Phase-0 gates). **Not loop-ready by design:** wasm + unity
 (PRD+architecture; stories decompose when scheduled). Implementation runs per project via
 bmad-loop with the durable story-spec convention (specs promote to
-`planning-artifacts/specs/` post-merge).
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` post-merge).

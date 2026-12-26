@@ -5,7 +5,7 @@ A test describes the store it needs with ``Initiative``, ``Epic``, ``Entry`` and
 directory it gives with ``build_store``: the program file and its ``tickets.toml``, one initiative for each name
 given (a station's, in its short or its ``pyforge-`` form, or the guild's), each initiative's file and its
 ``tickets.toml`` of ``[[epic]]`` tables, each epic's file and its ``tickets.toml`` of ``[[entry]]`` tables (an entry
-with a chosen ``after``, ``risk``, ``notes`` and ``v6_key``), a story file for each entry that asks for one, with a
+with a chosen ``after``, ``risk``, ``notes`` and ``ledger_key``), a story file for each entry that asks for one, with a
 chosen frontmatter (``surface``, ``difficulty`` and a flag block among its keys), and a plan with a chosen ``status``
 and frontmatter. Every path comes from ``pyforge.core.planning_store``, so a change of the layout is one change of
 that resolver and of this module, never of a station's tests.
@@ -19,8 +19,8 @@ lines), ``covers`` on an epic (in its table and its file) and on an entry, other
 body, frontmatter values that are lists of mappings (written as block lists), and the text of the initiative's
 ``.memlog.md`` and ``deferred-work-ledger.md``; an epic file's frontmatter and body, an entry written with no
 ``[[entry]]`` table (a plan no entry names), and other files by a path relative to the program's folder, an initiative
-or an epic's folder, each with its text (a retrospective, a plan's patch, companion and run folders, ``archive-v6/``,
-``migration-v6-v7/``). Each is a field with a default that writes what Story 139.3 writes.
+or an epic's folder, each with its text (a retrospective, a plan's patch, companion and run folders). Each is a field
+with a default that writes what Story 139.3 writes.
 
 The module imports nothing but the standard library and ``pyforge.core``.
 """
@@ -64,7 +64,7 @@ class Entry:
     ``story`` is ``None`` for an entry with no story file yet (the script reads it as ``planned``), else the extra
     frontmatter keys of its story file, written after the keys ``pull`` writes (``id``, ``type``, ``title``,
     ``parent``, ``after``, ``hitl``); a key that is also one of those replaces it. ``body`` follows the story file's
-    title heading. ``v6_key`` is written to the entry table, where the conversion keeps a story's old ledger key.
+    title heading. ``ledger_key`` is written to the entry table: the Story's ``<epic>-<seq>-<slug>`` key.
 
     Story 139.23: ``covers`` is written to the entry table when given; ``table`` holds other keys of the entry table
     (``hitl``, ``references`` and the rest), written after the builder's, and a key that is also one of
@@ -80,7 +80,7 @@ class Entry:
     after: Sequence[int | str] = ()
     risk: str | None = None
     notes: Sequence[str] = ()
-    v6_key: str | None = None
+    ledger_key: str | None = None
     story: Mapping[str, object] | None = None
     body: str = ""
     plan: Plan | None = None
@@ -121,7 +121,7 @@ class Initiative:
     heading (the requirement lines, ``- <PREFIX>-CAP-<n>: <text>``, under ``## Requirements``, as the test writes
     them). ``memlog`` and ``deferred_work`` are the text of ``.memlog.md`` and ``deferred-work-ledger.md`` beside the
     ticket; ``None`` writes no file. ``files`` maps a path relative to the initiative's folder to its text
-    (``archive-v6/epics.md``, a Spec's companion, a run folder's main file), written after them."""
+    (a Spec's companion, a run folder's main file), written after them."""
 
     name: str
     epics: Sequence[Epic] = ()
@@ -317,7 +317,7 @@ def _write_epic(epic: Epic, folder: Path, name: str, story_files: dict[str, Path
             "after": list(entry.after) if entry.after else None,
             "risk": entry.risk,
             "notes": list(entry.notes) if entry.notes else None,
-            "v6_key": entry.v6_key,
+            "ledger_key": entry.ledger_key,
             "covers": list(entry.covers) if entry.covers else None,
             **_plain_keys(entry.table, f"{where} entry {entry.id} table"),
         }
@@ -370,7 +370,7 @@ def build_store(
     a mapping. The program's ``tickets.toml`` lists the initiatives in the order given.
 
     ``files`` (Story 139.23) maps a path relative to the program's folder (``store``) to its text, such as
-    ``migration-v6-v7/migration-v6-v7.md``, written last. A path of any level's ``files`` that leaves its folder, or
+    ``roadmap/roadmap.md``, written last. A path of any level's ``files`` that leaves its folder, or
     names it, raises ``ValueError`` naming the path; a file's text that is not a string raises it too."""
     root = Path(root)
     given = list(initiatives)

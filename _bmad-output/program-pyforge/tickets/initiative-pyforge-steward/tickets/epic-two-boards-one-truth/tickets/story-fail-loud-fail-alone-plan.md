@@ -8,8 +8,7 @@ baseline_revision: 'd34ce6193c597cb9861d48a2cdae8e8b3a1ca558'
 final_revision: '38596f204849193b0f55103e0aff118872d08bb2'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-jira-github-projects-sync/SPEC.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -122,7 +121,7 @@ mechanism verbatim; no new failure mode, exception class, or architecture decisi
 
 ### 2026-08-13 — Review pass
 
-Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`)
+Blind Hunter (`bmad-review`) and Edge Case Hunter (`bmad-review`)
 ran independently, no shared context, against the diff since `baseline_revision`. Every finding
 below was verified by hand against the actual worktree source before triage, not taken at face
 value from either reviewer's report.
@@ -139,11 +138,11 @@ value from either reviewer's report.
   - `[low]` `[patch]` (Blind Hunter + Edge Case Hunter, corroborated) `_LIST_PROJECT_ITEMS_QUERY`
     still requested `fieldValues(first: 50)` per node even though the rewritten loop no longer
     reads any field value -- removed the now-dead `fieldValues` block from the query string.
-  - `[medium]` `[defer]` (Blind Hunter) this worktree's local `epics.md`/tracked
-    `sprint-status-ledger.yaml` are 60 commits stale against `main`'s 2026-08-13 correct-course
+  - `[medium]` `[defer]` (Blind Hunter) this worktree's local `tickets.toml` and tracked
+    ledger are 60 commits stale against `main`'s 2026-08-13 correct-course
     renumbering, and misled Blind Hunter itself into rating this story's own correct labeling as
     its highest-severity finding ("mislabeled as 8.5, should be 8.4"). Verified false against the
-    correct-course proposal document, the Tier-3 `sprint-status.yaml` backlink, and the git
+    correct-course proposal document, the Tier-3 `tickets.toml` backlink, and the git
     history of the already-landed 8.4 story -- this story's numbering is correct. Logged as
     `DW-FU-8-5` for whoever next syncs this loop-home branch against `main`.
   - `[low]` `[defer]` (Blind Hunter) no opt-out exists for a board item deliberately never meant
@@ -228,7 +227,7 @@ enumerated board item now flows through `reconcile()`'s existing unlinked-detect
 
 **Review findings breakdown:** intent_gap 0, bad_spec 0, patch 2 (both low, auto-fixed: a stale
 docstring and an unused GraphQL query field), defer 2 (`DW-FU-8-5` medium -- this loop-home
-worktree's local `epics.md`/tracked ledger are 60 commits stale against `main`'s correct-course
+worktree's local `tickets.toml`/tracked ledger are 60 commits stale against `main`'s correct-course
 renumbering, which misled the Blind Hunter reviewer itself; `DW-FU-8-5-2` low -- no opt-out exists
 for a board item deliberately never meant to link to Jira), reject 5 (all low/noise: an
 intentional precedented over-fetch tradeoff, a subjective function-naming nit, a verified-false
@@ -250,10 +249,10 @@ unchanged from baseline via `git stash`/re-check (none introduced by this diff).
 architecture-level concerns explicitly out of this story's scope per its frozen "Never" boundary.
 </content>
 
-## Criteria from v6 epics.md (Story 8.5)
+## Criteria (Story 8.5)
 
 **FR/AD:** FR-30 (spec-pyforge-steward STEWRD-CAP-60) • **Effort:** XS • **Deps:** S-8.1, S-8.4
 **Given** a batch containing one unlinked item **Then** every other item completes and the
 unlinked one emits a named, greppable error.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated.*

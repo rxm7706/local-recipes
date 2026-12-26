@@ -14,7 +14,6 @@ context:
   - src/platform/deploy/charts/platform/templates/redis-networkpolicy.yaml
   - src/platform/deploy/charts/platform/templates/mcp-host-networkpolicy.yaml
   - src/platform/tests/test_chart_invariants.py
-  - src/platform/deploy/README.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
 warnings: []
 deferred: []
@@ -35,7 +34,7 @@ declared_low_risk: false
 
 **Always:** Default-deny must use `podSelector: {}` with both `Ingress` and `Egress` policy types. Per-workload allows must be release-scoped (`platform.selectorLabels` on peers). Keep existing redis and mcp-host ingress policies unchanged in semantics. DNS egress to kube-system CoreDNS must be allowed for every pod that needs cluster service discovery. Web egress follows R-19: postgres, both redis roles, mcp-host:8090, dbgpt:5670. Worker egress: postgres, both redis roles, dbgpt:5670 (chart env wires dbgpt on all platform pods). Data services (postgres, redis) get ingress-only peer policies plus minimal DNS egress. Document operator knobs for Route/Ingress source namespaces and worker-builds external egress.
 
-**Never:** Do not change sizing/HPA/PDB (Story 48.2). Do not add Secrets or credential values to templates. Do not hand-edit `sprint-status-ledger.yaml`. Do not require mTLS or mesh policies (deferred to deploy profile). Do not break `helm template` default render.
+**Never:** Do not change sizing/HPA/PDB (Story 48.2). Do not add Secrets or credential values to templates. Do not change a plan's `status` by hand. Do not require mTLS or mesh policies (deferred to deploy profile). Do not break `helm template` default render.
 
 ## I/O & Edge-Case Matrix
 
@@ -106,7 +105,7 @@ Files changed:
 - `test_chart_invariants.py` — Story 48.3 tests + ingress-filter fixes for redis/mcp-host
 - `deploy/README.md` — network baseline + CRC bring-up note
 - `spec-48-3-r-19-network-baseline.md` — story spec
-- `sprint-status-ledger.yaml` — 48-3 promoted to `done`
+- Story status — 48-3 promoted to `done`
 
 Verification: `pytest -c /dev/null src/platform/tests/test_chart_invariants.py -q` — 91 passed
 
@@ -128,7 +127,7 @@ Follow-up review recommended: false
 
 Default-deny uses an empty `podSelector` matching every pod in the release namespace; per-component policies additive-union the allows. Web ingress namespace selectors default to `openshift-ingress` (CRC/OCP Route) and `ingress-nginx` (vanilla Ingress) so operators can trim via values. Worker-builds optional `ipBlock: 0.0.0.0/0` egress is values-gated because Mason build tasks need external registry access; general worker does not get blanket external egress per R-19.
 
-## Criteria from v6 epics.md (Story 48.3)
+## Criteria (Story 48.3)
 
 **Type:** feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-3` • red-team X-4, X-6
 **Surface:** chart `templates/networkpolicy-*.yaml`, `serviceaccount.yaml`

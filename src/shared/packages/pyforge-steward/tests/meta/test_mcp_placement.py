@@ -1,4 +1,4 @@
-"""Where a station's MCP code lives (steward Story 143.2, canopy:AD-5 as amended 2026-11-26).
+"""Where a station's MCP code lives (steward Story 143.2, canopy:AD-5).
 
 The mounted face is the portal's ``mcp_asgi.py``, in every station. A base package holds MCP server code
 only in the two declared cases: atlas (``pyforge.atlas.mcp``, the tool logic the portal's face builds its

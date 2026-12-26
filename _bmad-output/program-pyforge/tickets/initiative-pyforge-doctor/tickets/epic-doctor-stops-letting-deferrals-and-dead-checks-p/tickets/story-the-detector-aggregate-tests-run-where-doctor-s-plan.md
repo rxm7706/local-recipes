@@ -101,7 +101,7 @@ Hand-built in an interactive session after `main`'s Detectors `scripts-suite` we
 scripts-suite` check was failing, because that check is not required on `main`; and `pr-preflight` has no twin for the
 `scripts-suite` lane. Both are reported to the operator (a branch-protection setting and a preflight leg).
 
-## Criteria from v6 epics.md (Story 38.5)
+## Criteria (Story 38.5)
 
 As the operator reading Detectors on `main`,
 I want Story 38.3's aggregate tests to skip in the stdlib-only scripts lane and run where Doctor's run-deps exist,
@@ -118,6 +118,6 @@ Detectors workflow's `scripts-suite` job runs `tests/scripts/test_detectors_doct
 **And** `pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test` exits 0; the file passes with no skip under
 `pyforge-doctor`; `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-42`. Restored `DOCTOR-CAP-42` on `archive-v6/epics.md` line 3012: Story 38.5's `FR/AD` line names `CAP-42`.
+The entry covers `DOCTOR-CAP-42`.

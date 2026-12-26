@@ -20,7 +20,7 @@ class TestValidateRecipe:
             "validate_recipe.py", str(recipes_dir / "v0-noarch")
         )
         assert "Recipe validation passed" in out, f"out={out}\nerr={err}"
-        assert "meta.yaml (legacy format) detected" in out
+        assert "meta.yaml (v0 format) detected" in out
         assert rc == 0
 
     def test_v1_compiled_passes_with_stdlib(self, script_runner, recipes_dir):

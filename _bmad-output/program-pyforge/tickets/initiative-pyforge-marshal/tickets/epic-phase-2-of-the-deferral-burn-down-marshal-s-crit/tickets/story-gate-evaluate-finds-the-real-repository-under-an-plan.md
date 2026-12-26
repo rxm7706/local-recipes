@@ -9,12 +9,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 warnings: [oversized]
 deferred:
   - summary: >-
-      Three sibling loaders still resolve `scripts/promote_sprint_status.py` through `Path(__file__).resolve().parents[8]`, so they break under an installed package the way `repo_root()` did.
+      Three sibling loaders still resolve the ledger promotion script through `Path(__file__).resolve().parents[8]`, so they break under an installed package the way `repo_root()` did.
     evidence: |-
       `cli/chain.py:96` (`_load_promote`, raises RuntimeError when the file is missing), `cli/land.py:1278` (returns None, so land skips the feed sync) and `cli/deploy.py:3490` (asserts). None is a `repo_root()` consumer, the story's intent keeps every other consumer's call unchanged, and `cli/deploy.py` deliberately avoids `repo_root()` so `tests/unit/test_deploy.py` can redirect it. The script is a repo file the artifact does not ship, so the fix needs an anchor decision, not a one-line swap.
     location: >-
@@ -88,7 +87,7 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M` = `src/pyforge/marsh
 - `M/core/findings.py:1403` (`REGISTERED_CODES`, last gate code `MRS-GATE-015` at `:1946`) and `M/core/verdict.py:1247` -- `MRS-GATE-016` is free; UNEVALUABLE tier is `MRS-GATE-002/003/005/009`.
 - `M/cli/main.py:385-408` -- `main()` relays only `SystemExit`/`KeyboardInterrupt`; any other consumer's typed error would traceback.
 - `tests/unit/test_cli.py:1004` -- `_conventional_policy` patches BOTH `repo_root` bindings with `lambda: tmp_path` (keep it working); `tests/unit/test_harness_policy_render.py:556` -- the editable-only guard; `tests/unit/test_findings.py:418`, `tests/unit/test_verdict.py` -- registry tests.
-- Read-only: `M/cli/seed.py` (own target-repo resolution); the `Path(__file__).resolve().parents[8]` script loaders in `M/cli/chain.py:96`, `M/cli/land.py:1278`, `M/cli/deploy.py:3490` load `scripts/promote_sprint_status.py` and are not `repo_root()` consumers.
+- Read-only: `M/cli/seed.py` (own target-repo resolution); the `Path(__file__).resolve().parents[8]` script loaders in `M/cli/chain.py:96`, `M/cli/land.py:1278`, `M/cli/deploy.py:3490` load the ledger promotion script and are not `repo_root()` consumers.
 
 ## Tasks & Acceptance
 
@@ -180,7 +179,7 @@ Status: done
 
 **Residual risks.** The installed-layout answer depends on the invocation directory by design; a cwd inside a git repository that lacks the project's policy still reports `MRS-GATE-004` (the genuine unconfigured case, `data["root"]` names where it looked). `dispatch_land_finalize` and the three sibling loaders are not relayed or fixed here (see the deferred item).
 
-## Criteria from v6 epics.md (Story 82.1)
+## Criteria (Story 82.1)
 
 As the operator or CI running `marshal gate evaluate` from an installed `pyforge-marshal`,
 I want the gate to find the repository it is gating, or say that it cannot,
@@ -205,6 +204,6 @@ them
 `parents[8]` fails the new installed-layout test (mutation); the story closes DW-FU-2-1-7 in `deferred-work-ledger.md`
 (status `closed`, a `resolved:` line naming this story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-42` (FR-19), `MARSHL-REQ-43` (FR-20) and `MARSHL-REQ-44` (FR-21). Restored: `MARSHL-REQ-42` from `archive-v6/epics.md` line 8430 (Story 82.1's `**FR/AD:**` line: `FR-19`); `MARSHL-REQ-43` from `archive-v6/epics.md` line 8430 (Story 82.1's `**FR/AD:**` line: `FR-20`); `MARSHL-REQ-44` from `archive-v6/epics.md` line 8430 (Story 82.1's `**FR/AD:**` line: `FR-21`).
+The entry covers `MARSHL-REQ-42` (FR-19), `MARSHL-REQ-43` (FR-20) and `MARSHL-REQ-44` (FR-21).

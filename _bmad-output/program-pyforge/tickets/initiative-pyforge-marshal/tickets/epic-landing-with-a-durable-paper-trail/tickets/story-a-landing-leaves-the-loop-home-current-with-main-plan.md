@@ -199,7 +199,7 @@ names ("8 PRs behind on **origin**").
 resurface after the intent-gap repair and re-implementation):**
 
 - `[low]` `[patch]` Every new docstring/comment cites **FR-64**; Story 4.12 is actually **FR-173**
-  per `epics.md:990` (FR-64 belongs to Story 2.7). Pervasive across `vcs.py`, `vcs_git.py`,
+  per `tickets.toml:990` (FR-64 belongs to Story 2.7). Pervasive across `vcs.py`, `vcs_git.py`,
   `land.py`, `findings.py`, `verdict.py`, and both test files.
 - `[medium]` `[patch]` `_FakeVcs.fetch_raises` (test_land.py) is a configurable flag with no test
   ever setting it `True` -- `_resync_home_branch`'s own fetch-failure branch is unexercised
@@ -384,7 +384,7 @@ ledger already carry (the pre-existing `DW`-tracked lock-contention/coordination
 follow-up review recommended -- this pass's fixes are localized, low-consequence, and fully
 covered by the new tests above.
 
-## Criteria from v6 epics.md (Story 4.12)
+## Criteria (Story 4.12)
 
 As the operator,
 I want landing to return the station branch to `main`,
@@ -409,8 +409,8 @@ unobserved
 **And** a test covers the fast-forwardable case, the non-fast-forwardable case, and the
 live-run case (which must interact correctly with S-4.11's refusal)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-23` (FR-173). Restored: `MARSHL-REQ-23` from `archive-v6/epics.md` line 1260 (Story 4.12's `**FR/AD:**` line: `FR-173`).
+The entry covers `MARSHL-REQ-23` (FR-173).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-209`. Restored: `MARSHL-CAP-209` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-23`, which Story 4.12 covers.

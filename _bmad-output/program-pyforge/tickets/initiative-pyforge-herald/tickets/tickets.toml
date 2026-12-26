@@ -1,4 +1,3 @@
-# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
 
 [[epic]]
 id = 1
@@ -202,7 +201,7 @@ covers = ["HERALD-CAP-53", "HERALD-REQ-36", "HERALD-REQ-37"]
 id = 29
 slug = "epic-each-current-export-is-also-kept-in-object-stora"
 title = "Each current export is also kept in object storage (spec-pyforge-herald CAP-54)"
-description = "Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the airgapped-decks intake (`archive/docs/intake/airgapped_pptx_architecture_specification.md`)."
+description = "Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the airgapped-decks intake."
 covers = ["HERALD-CAP-54", "HERALD-REQ-38", "HERALD-REQ-39"]
 after = [{ epic = 28, needs = "28.1" }]
 
@@ -231,13 +230,6 @@ covers = ["HERALD-CAP-57", "HERALD-REQ-43", "HERALD-CAP-7"]
 after = [{ epic = 28, needs = "28.2" }]
 
 [[epic]]
-id = 33
-slug = "epic-the-genesis-deck-counts-archived-dreams-where-th"
-title = "The genesis deck counts archived Dreams where they now live (spec-one-chain-per-station CAP-11)"
-description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`): archived Dreams leave `docs/dreams/` for `archive/docs/dreams/`, and CHAIN-STANDARD §11 requires every reader that lists Dreams to follow them before the first fold PR moves a file."
-covers = []
-
-[[epic]]
 id = 34
 slug = "epic-herald-cites-the-deck-how-to-not-the-retiring-in"
 title = "Herald cites the deck how-to, not the retiring intake stub (spec-one-chain-per-station CAP-11)"
@@ -250,14 +242,6 @@ slug = "epic-phase-4-5-of-the-deferral-burn-down-herald-s-ope"
 title = "Phase 4+5 of the deferral burn-down: herald's open medium and low deferrals"
 description = "Minted 2026-10-03 from the station Dream's Realization log entry of the same date: the operator's Phase 4+5 rulings on the deferral burn-down (open medium and low rows close together through fix stories; then, the same day, exactly one story per station)."
 covers = []
-
-[[epic]]
-id = 36
-slug = "epic-the-ci-live-demo-retires-to-the-archive-once-a-s"
-title = "The CI live demo retires to the archive once a ship records itself locally"
-description = "Minted 2026-10-10 from the station Dream's Realization log entry of the same date (live demo archive): the operator's ruling \"Archive after 19.2\"."
-covers = []
-after = [{ epic = 19, needs = "19.2" }]
 
 [[epic]]
 id = 37
@@ -278,35 +262,35 @@ covers = []
 id = 39
 slug = "epic-the-dossier-shows-which-ci-surfaces-are-not-live"
 title = "The dossier shows which CI surfaces are not live (spec-pyforge-herald CAP-59)"
-description = "Minted 2026-10-14 from the station Dream's Realization log entries of 2026-10-12 (ci surfaces on the dossier, the seed) and 2026-10-14 (the same, specced), via `bmad-spec` (CAP-59, FR-11.1; no AD added)."
+description = "Minted 2026-10-14 from the station Dream's Realization log entries of 2026-10-12 (ci surfaces on the dossier, the seed) and 2026-10-14 (the same, specced), via `bmad-agent-po` (CAP-59, FR-11.1; no AD added)."
 covers = ["HERALD-CAP-59", "HERALD-REQ-44"]
 
 [[epic]]
 id = 40
 slug = "epic-the-docs-site-and-the-herald-pages-share-one-men"
 title = "The docs site and the herald pages share one menu (spec-pyforge-herald CAP-58)"
-description = "Minted 2026-10-12 from the station Dream's Realization log entry of the same date (the docs home leads to the herald pages), via `bmad-spec` (CAP-58, FR-8.6, AD-21 amended)."
+description = "Minted 2026-10-12 from the station Dream's Realization log entry of the same date (the docs home leads to the herald pages), via `bmad-agent-po` (CAP-58, FR-8.6, AD-21 amended)."
 covers = ["HERALD-CAP-58", "HERALD-REQ-34"]
 
 [[epic]]
 id = 41
 slug = "epic-pages-hygiene-before-the-rework"
 title = "Pages hygiene before the rework (fix under spec-pyforge-herald CAP-52 and CAP-44; no CAP)"
-description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M1), via `bmad-spec`."
+description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M1), via `bmad-agent-po`."
 covers = ["HERALD-CAP-44", "HERALD-CAP-52"]
 
 [[epic]]
 id = 42
 slug = "epic-the-pages-site-shows-the-fleet-and-the-guild-and"
 title = "The Pages site shows the fleet and the guild, and builds for any host without a flag (spec-pyforge-herald CAP-60)"
-description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M2), via `bmad-spec` (CAP-60, FR-12.1..FR-12.3; AD-21 amended)."
+description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M2), via `bmad-agent-po` (CAP-60, FR-12.1..FR-12.3; AD-21 amended)."
 covers = ["HERALD-CAP-59", "HERALD-CAP-60", "HERALD-REQ-44", "HERALD-REQ-45", "HERALD-REQ-46", "HERALD-REQ-47"]
 
 [[epic]]
 id = 43
 slug = "epic-one-generator-renders-the-whole-pages-site"
 title = "One generator renders the whole Pages site (spec-pyforge-herald CAP-61)"
-description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M3), via `bmad-spec` (CAP-61, FR-12.4..FR-12.5; AD-23 added)."
+description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (the Pages deployment, redesigned; M3), via `bmad-agent-po` (CAP-61, FR-12.4..FR-12.5; AD-23 added)."
 covers = ["HERALD-CAP-61", "HERALD-REQ-35", "HERALD-REQ-48"]
 after = [{ epic = 41, needs = "41.1" }, { epic = 42, needs = "42.2, 42.1" }]
 
@@ -337,20 +321,6 @@ slug = "epic-the-herald-spec-s-capability-text-is-whole-again"
 title = "The herald Spec's capability text is whole again (spec-one-chain-per-station CAP-5 amended, CAP-3)"
 description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit."
 covers = ["HERALD-CAP-1"]
-
-[[epic]]
-id = 48
-slug = "epic-the-archived-herald-dreams-live-in-one-archive-h"
-title = "The archived herald Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
-covers = []
-
-[[epic]]
-id = 49
-slug = "epic-the-absorbed-herald-spec-folders-live-in-one-arc"
-title = "The absorbed herald Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
-covers = []
 
 [[epic]]
 id = 52
@@ -484,7 +454,7 @@ id = 67
 slug = "epic-herald-s-outputs-state-the-present-and-stay-curr"
 title = "Herald's outputs state the present and stay current (spec-pyforge-herald CAP-65, CAP-66; CAP-1, CAP-8, CAP-9, CAP-14, CAP-15, CAP-20..CAP-23, CAP-30, CAP-32, CAP-33, CAP-35, CAP-36, CAP-51, CAP-55 amended; CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48, CAP-50 retired)"
 description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator rulings of 2026-11-28: \"we want to update all the inforgraphics and powerpoint decks to match the latest code - you can remove historical referances make it current state\"; \"all of heralds work needs refresh = and this should became a repeatable task\"; \"include the herald docs pages too\"; the repository is the source (\"Repo-first\"); \"retire the four never-built decks\" and, of deckcraft, \"Retire it too\"; \"a raoadmap is needed to show progression and plan\", from \"repo data only\"; \"laptop plus cloud routine for check\"; artifacts viewed, commented on and edited, \"merge by hand - most flexibility\"; and \"Everything in one PR\"."
-covers = ["HERALD-CAP-1", "HERALD-CAP-4", "HERALD-CAP-15", "HERALD-CAP-17", "HERALD-CAP-23", "HERALD-CAP-24", "HERALD-CAP-25", "HERALD-CAP-29", "HERALD-CAP-30", "HERALD-CAP-31", "HERALD-CAP-34", "HERALD-CAP-48", "HERALD-CAP-50", "HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-CAP-14", "HERALD-REQ-55", "HERALD-REQ-56", "HERALD-REQ-57", "HERALD-CAP-9", "HERALD-CAP-21", "HERALD-CAP-22", "HERALD-CAP-32", "HERALD-CAP-33", "HERALD-CAP-36", "HERALD-REQ-58", "HERALD-REQ-59"]
+covers = ["HERALD-CAP-1", "HERALD-CAP-4", "HERALD-CAP-15", "HERALD-CAP-17", "HERALD-CAP-24", "HERALD-CAP-25", "HERALD-CAP-29", "HERALD-CAP-30", "HERALD-CAP-31", "HERALD-CAP-34", "HERALD-CAP-48", "HERALD-CAP-50", "HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-CAP-14", "HERALD-REQ-55", "HERALD-REQ-56", "HERALD-REQ-57", "HERALD-CAP-9", "HERALD-CAP-21", "HERALD-CAP-22", "HERALD-CAP-32", "HERALD-CAP-33", "HERALD-CAP-36", "HERALD-REQ-58", "HERALD-REQ-59"]
 
 [[epic]]
 id = 68
@@ -546,7 +516,7 @@ covers = []
 
 [[epic]]
 id = 76
-slug = "epic-the-django-kedro-product-gets-a-public-face"
-title = "The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
-description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The django-kedro product gets a public face: a deck, a poster and docs pages\"."
+slug = "epic-the-pyforge-pipeline-workbench-product-gets-a-public-face"
+title = "The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages\"."
 covers = ["HERALD-CAP-68", "HERALD-REQ-65", "HERALD-REQ-66", "HERALD-REQ-67", "HERALD-REQ-68", "HERALD-REQ-69"]

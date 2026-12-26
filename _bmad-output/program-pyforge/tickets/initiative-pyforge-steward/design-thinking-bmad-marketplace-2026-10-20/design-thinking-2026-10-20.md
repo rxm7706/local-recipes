@@ -272,7 +272,7 @@ Pending pilot. Decision rules are pre-registered in P4 exit criteria (what to au
 3. Recruit 2-3 pilot teammates matching T1-T3; send one launch message.
 4. Run Round 1; fill grids; count operator interventions.
 5. Apply P4 exit criteria to decide what to automate.
-6. Hand off to BMAD planning: `bmad-product-brief` -> `bmad-prd` -> `bmad-architecture` -> `bmad-create-epics-and-stories` -> `bmad-sprint-planning` (or the usual `bmad-spec` route), with v1 Epic 60 code reused per the reset brief.
+6. Hand off to BMAD planning: `bmad-agent-analyst` -> `bmad-agent-pm` -> `bmad-agent-architect` -> `bmad-agent-po` -> `bmad-agent-po` (or the usual `bmad-agent-po` route), with v1 Epic 60 code reused per the reset brief.
 
 ### success_metrics
 - Primary: a teammate installs and uses a skill that a different teammate (not rxm7706) contributed.

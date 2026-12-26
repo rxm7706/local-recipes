@@ -1,8 +1,8 @@
 """Unit tests for ``pyforge.marshal.adapters.harness_bmadloop.BmadLoopHarness``'s
 Story 3.5 additions (``stop``/``resume``, AD-9/AD-20) -- the idle ladder's
 ``stop-and-retry`` primitive. Monkeypatches ``subprocess.run``/``Popen``
-directly, mirroring ``test_harness_bmadloop_spin.py``'s own convention for
-``spin``/``attach``/``run_foreground`` -- a real launch would try to drive a
+directly, mirroring ``test_harness_bmadloop_launch.py``'s own convention for
+``attach`` -- a real launch would try to drive a
 full ``bmad-loop`` process this suite does not provision.
 """
 
@@ -94,7 +94,7 @@ def test_stop_passes_the_bounded_timeout(harness, tmp_path, monkeypatch):
     assert seen["timeout"] == module._STOP_TIMEOUT_S
 
 
-# --- resume: detached, mirrors spin's own recipe --------------------------------
+# --- resume: detached -----------------------------------------------------------
 
 
 def test_resume_builds_the_expected_argv_and_returns_the_new_pid(harness, tmp_path, monkeypatch):
@@ -121,7 +121,7 @@ def test_resume_builds_the_expected_argv_and_returns_the_new_pid(harness, tmp_pa
 
 def test_resume_appends_to_the_log_and_never_truncates_it(harness, tmp_path, monkeypatch):
     """Review finding: ``resume`` opened its ``log_path`` with mode ``"wb"``,
-    copied from ``spin``'s own detach recipe. But the file ``spin`` opens is
+    copied from ``launch_loop``'s own detach recipe. But the file ``launch_loop`` opens is
     brand new, while the one ``resume`` is handed is the WEDGED run's
     existing ``harness.log`` -- everything the original engine attempt wrote
     for however long it ran. Truncating it destroyed the only record of what
@@ -140,7 +140,7 @@ def test_resume_appends_to_the_log_and_never_truncates_it(harness, tmp_path, mon
     # byte-concatenated onto it and the operator cannot tell where the record
     # they came for ends. The marker is written BEFORE the child is spawned,
     # so it always separates the two streams. Caller-neutral wording
-    # (follow-up review finding): `cli/spin.py`'s own `marshal factory
+    # (follow-up review finding): `cli/loop_run.py`'s own `marshal factory
     # resume` is this method's second caller and is NOT a stop-and-retry, so
     # the seam must not attribute an operator-driven resume to the
     # supervisor's automatic idle recovery.
@@ -163,7 +163,7 @@ def test_resume_forces_pythonunbuffered_on_the_child_env(harness, tmp_path, monk
 
 
 def test_resume_never_waits_on_the_child(harness, tmp_path, monkeypatch):
-    """Mirrors ``spin``'s own detached-launch contract: a resumed engine run
+    """Mirrors ``launch_loop``'s own detached-launch contract: a resumed engine run
     is synchronous and unbounded IN THE CHILD (confirmed live against the
     installed 0.9.0 ``_resume_paused_run``), so this method must never call
     ``.wait()``/``.communicate()`` on the ``Popen`` handle."""

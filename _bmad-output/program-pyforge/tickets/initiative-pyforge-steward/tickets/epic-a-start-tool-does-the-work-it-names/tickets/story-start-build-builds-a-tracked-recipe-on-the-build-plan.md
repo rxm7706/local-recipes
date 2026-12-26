@@ -73,7 +73,7 @@ Parent: `spec-pyforge-unifying-strategy` UNIFY-CAP-20
 
 Built, reviewed and proved with Story 119.1; see its run record.
 
-## Criteria from v6 epics.md (Story 119.3)
+## Criteria (Story 119.3)
 
 As an autonomous agent,
 I want `start_build` to run `mason recipe build` on a tracked recipe in the builds pool,
@@ -82,13 +82,12 @@ So that a build can finish and cannot reach submission.
 **Type:** feature • **Effort:** S • **Deps:** 119.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-20 / canopy:FR-51 • canopy:AD-24
 **Flag:** `pyforge.steward.start_tool_cli` (Story 119.1's kill switch)
 **Surface:** `src/shared/packages/django-mason/src/django_mason_portal/mcp_asgi.py`, `src/shared/packages/django-pyforge/src/django_pyforge/queues.py`, `station_cli.py`, `src/platform/tests/`
-**Spec:** `planning-artifacts/specs/spec-119-3-start-build-builds-a-tracked-recipe-on-the-builds-pool.md`
 **Given** `queues.TOOL_ROUTES` names mason's `build` and `rebuild` while the face runs `run_build`, so a wired build would land on the 300-second pool
 **When** the table gains `mason recipe build` for a flat slug tracked under `recipes/`, and the router names `run_build`
 **Then** a build runs on the `builds` queue under the builds time limit and its result reaches `get_build`
 **And** no row reaches `submit`, `ship` or `update`, and a slug that is not tracked ends with nothing run
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-20`. Restored on the evidence of `archive-v6/epics.md` line 9251, the archived Story 119.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-20 / canopy:FR-51 • canopy:AD-24
+The entry covers `UNIFY-CAP-20`.

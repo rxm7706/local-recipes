@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-64", "ATLAS-CAP-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-1-trending-ingest-fr-64"
+ledger_key = "12-1-trending-ingest-fr-64"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-65"]
 after = ["13.1"]
 hitl = false
 risk = "low"
-v6_key = "12-2-tier-classification-fr-65"
+ledger_key = "12-2-tier-classification-fr-65"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-REQ-66"]
 after = ["13.2"]
 hitl = false
 risk = "low"
-v6_key = "12-3-trending-candidates-operator-surface-fr-66"
+ledger_key = "12-3-trending-candidates-operator-surface-fr-66"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["ATLAS-REQ-67"]
 after = ["13.2"]
 hitl = false
 risk = "low"
-v6_key = "12-4-fixed-source-audit-track-fr-67"
+ledger_key = "12-4-fixed-source-audit-track-fr-67"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["ATLAS-REQ-68", "ATLAS-CAP-57"]
 after = ["13.3"]
 hitl = false
 risk = "low"
-v6_key = "12-5-downstream-handoff-to-mason-fr-68"
+ledger_key = "12-5-downstream-handoff-to-mason-fr-68"

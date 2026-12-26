@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
 deferred: []
@@ -87,7 +86,7 @@ Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-03 (Phas
 Ledger key: `27-2-the-data-plane-honours-its-data-root-and-fetches-what-it-claims`.
 Ledger status at mint: `backlog`.
 Deps: —.
-Surface: `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/` (`vcs_sources.py`, `request_datasets.py`, `refresh.py`, `core_sources.py`, `identity_sources.py`, `basilisk.py`, `upstream_discovery.py`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/` (`vcs_health/`, `upstream_discovery/`, `pypi_intelligence/`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py`, `src/shared/packages/pyforge-atlas/conf/base/` (`catalog.yml`, `globals.yml`, `parameters.yml`), `src/shared/packages/pyforge-atlas/tests/` (`pipelines/`, `parity/`, `catalog/`), `src/shared/packages/pyforge-atlas/README.md`, the `pyforge-atlas-bootstrap` task description (member or root `pixi.toml`, with `environment.yaml` regenerated if the root changes), `.github/workflows/pyforge-station-tests.yml` (the atlas job), `planning-artifacts/specs/spec-20-6-upstream_discovery-identity-join-and-export-parquet.md` (a Spec Change Log line only), the atlas deferred-work ledger.
+Surface: `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/` (`vcs_sources.py`, `request_datasets.py`, `refresh.py`, `core_sources.py`, `identity_sources.py`, `basilisk.py`, `upstream_discovery.py`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/` (`vcs_health/`, `upstream_discovery/`, `pypi_intelligence/`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py`, `src/shared/packages/pyforge-atlas/conf/base/` (`catalog.yml`, `globals.yml`, `parameters.yml`), `src/shared/packages/pyforge-atlas/tests/` (`pipelines/`, `parity/`, `catalog/`), `src/shared/packages/pyforge-atlas/README.md`, the `pyforge-atlas-bootstrap` task description (member or root `pixi.toml`, with `environment.yaml` regenerated if the root changes), `.github/workflows/pyforge-station-tests.yml` (the atlas job), `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-upstream-discovery-identity-join-and-export-parq-plan.md` (a Spec Change Log line only), the atlas deferred-work ledger.
 Minted 2026-10-03 from the operator's Phase 4+5 ruling (open medium and low deferrals fixed together, split by package area, at most about 30 rows per story).
 
 ## Verification
@@ -131,11 +130,10 @@ Verification: `kedro-test` exit 0 (1928 passed); `kedro-catalog-check` exit 0 (6
 
 Residual risks: CondaChanneldata last-good vs empty degrade; optional stronger fixture for non-empty VCS batches; NODE_TIMEOUTS completeness meta-test.
 
-## Criteria from v6 epics.md (Story 27.2)
+## Criteria (Story 27.2)
 
 **Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • AD-2, AD-3, AD-5, AD-6, AD-13
-**Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/` (`vcs_sources.py`, `request_datasets.py`, `refresh.py`, `core_sources.py`, `identity_sources.py`, `basilisk.py`, `upstream_discovery.py`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/` (`vcs_health/`, `upstream_discovery/`, `pypi_intelligence/`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py`, `src/shared/packages/pyforge-atlas/conf/base/` (`catalog.yml`, `globals.yml`, `parameters.yml`), `src/shared/packages/pyforge-atlas/tests/` (`pipelines/`, `parity/`, `catalog/`), `src/shared/packages/pyforge-atlas/README.md`, the `pyforge-atlas-bootstrap` task description (member or root `pixi.toml`, with `environment.yaml` regenerated if the root changes), `.github/workflows/pyforge-station-tests.yml` (the atlas job), `planning-artifacts/specs/spec-20-6-upstream_discovery-identity-join-and-export-parquet.md` (a Spec Change Log line only), the atlas deferred-work ledger
-**Spec:** `planning-artifacts/specs/spec-27-2-the-data-plane-honours-its-data-root-and-fetches-what-it-claims.md`
+**Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/` (`vcs_sources.py`, `request_datasets.py`, `refresh.py`, `core_sources.py`, `identity_sources.py`, `basilisk.py`, `upstream_discovery.py`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/` (`vcs_health/`, `upstream_discovery/`, `pypi_intelligence/`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py`, `src/shared/packages/pyforge-atlas/conf/base/` (`catalog.yml`, `globals.yml`, `parameters.yml`), `src/shared/packages/pyforge-atlas/tests/` (`pipelines/`, `parity/`, `catalog/`), `src/shared/packages/pyforge-atlas/README.md`, the `pyforge-atlas-bootstrap` task description (member or root `pixi.toml`, with `environment.yaml` regenerated if the root changes), `.github/workflows/pyforge-station-tests.yml` (the atlas job), `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-upstream-discovery-identity-join-and-export-parq-plan.md` (a Spec Change Log line only), the atlas deferred-work ledger
 **Given** the 26 open rows against Atlas's datasets, catalog, pipelines, orchestration and CI lane
 **When** the story lands
 **Then** every output lands under `PYFORGE_ATLAS_DATA_ROOT`, a partial refresh batch keeps the rows outside it, the vcs triggers fetch real identifiers, offline and fresh-root runs exit 0 with stale markers, and CI runs both atlas gates

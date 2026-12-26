@@ -23,7 +23,7 @@ context:
 deferred:
   - id: first-real-dispatch-through-start-loop
     summary: "start_loop has only reached a stand-in CLI: Story 119.4 forbids a real dispatch, because it spends. Before relying on it, the operator turns pyforge.steward.start_loop_dispatch on and runs one real dispatch. Dispatch's own steps can outlast the 270-second verb bound (readiness and git checkout each allow 600 s), and a timeout then ends the run with a worktree provisioned and no harness launched."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-start-loop-dispatches-only-for-an-admin-with-the-plan.md:22
     severity: medium
 ---
 
@@ -55,7 +55,7 @@ Ledger key: `119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on`. Ty
 - Turning the flag on is the operator's act. No story here turns it on, and no real dispatch runs from this chain.
 
 **Never:**
-- Never add `spin`, `drain` or `challenge` to the table.
+- Never add `loop`, `drain` or `challenge` to the table.
 - Never check the role only in the worker: by then a run row exists.
 
 </intent-contract>
@@ -77,7 +77,7 @@ Parent: `spec-pyforge-unifying-strategy` UNIFY-CAP-20
 
 Built, reviewed and proved with Story 119.1; see its run record.
 
-## Criteria from v6 epics.md (Story 119.4)
+## Criteria (Story 119.4)
 
 As the operator,
 I want `start_loop` to run `marshal factory dispatch` only for a `pyforge:admin` caller with a flag I flip,
@@ -86,13 +86,12 @@ So that no MCP caller can spend money or open a PR without my switch.
 **Type:** feature • **Effort:** M • **Deps:** 119.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-20 / canopy:FR-51 • canopy:AD-24
 **Flag:** `pyforge.steward.start_loop_dispatch` (default OFF in dev, staging and production: the operator flips it)
 **Surface:** `src/shared/packages/django-marshal/src/django_marshal_portal/mcp_asgi.py`, `src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py`, `supervisor.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/platform/tests/`
-**Spec:** `planning-artifacts/specs/spec-119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on.md`
 **Given** MCP start tools check a signed assertion and no role, and `marshal factory dispatch` launches an unattended agent
 **When** the table gains that verb with a required role and a flag
 **Then** a caller without `pyforge:admin` is refused before a run row exists, and with the flag off the run ends with nothing started
 **And** with the role and the flag on, a run dispatches `<slug> <story>` and `get_loop` carries the CLI's report; a test proves both flag states with no real dispatch
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-20`. Restored on the evidence of `archive-v6/epics.md` line 9267, the archived Story 119.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-20 / canopy:FR-51 • canopy:AD-24
+The entry covers `UNIFY-CAP-20`.

@@ -40,7 +40,7 @@ def _data_dir() -> Path:
 
 
 def default_tarball_path() -> Path:
-    """The cache Phase E populates: the split archive, else the legacy combined one.
+    """The cache Phase E populates: the split archive, else the combined one.
 
     Returns the split path when neither exists, so "missing" names the file
     Phase E would write.

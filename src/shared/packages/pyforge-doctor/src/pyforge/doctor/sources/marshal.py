@@ -6,17 +6,13 @@ Charter §6, ratified 2026-07-28: *"the Doctor holds the verdict on the Marshal'
 conformance — the one station that would otherwise grade itself,"* and *"the Marshal
 may not weaken, re-threshold or disable a check that judges the Marshal."*
 
-On 2026-08-08 that clause stopped being abstract. A single ``sprint-ledger-sync`` run
-destroyed **96 ``done`` markers across four stations** (herald 55, steward 19, doctor
-14, scribe 8) by letting each station's stale, gitignored Tier-3 feed overwrite its
-durable tracked twin. It printed success. Three guards were then built — a pre-write
-refusal, ``--project`` blast-radius scoping, and a CI regression detector — and **all
-three live in Marshal's own surface**. Marshal grading Marshal is precisely what §6
-forbids.
+The clause is concrete: a write through Marshal's own path can un-finish a station's
+``done`` stories while printing success, and a guard that lives in Marshal's own surface
+is Marshal grading Marshal, which is precisely what §6 forbids.
 
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS — tracked ledgers and git history —
+    This module reads the DURABLE ARTIFACTS — tracked plans and git history —
     and never imports ``pyforge.marshal``.
 
 Contrast ``sources/warden.py``, which deliberately DOES import warden and wraps
@@ -33,15 +29,8 @@ cannot re-threshold it. ``tests/unit/test_sources_marshal_independence.py`` pins
 mirroring ``test_no_warden_import.py`` in the opposite direction.
 
 **Degrades, never crashes** — the house rule for every Doctor source. A repo with no
-ledgers, no git, or an unreadable tree yields a WARN Finding, never a traceback:
+plans, no git, or an unreadable tree yields a WARN Finding, never a traceback:
 Doctor's whole purpose is to survive and report on a broken environment.
-
-One known exception, recorded rather than quietly implied: ``gather``'s
-WORKING-TREE read (``ledger.read_text``) catches ``OSError`` only, so a ledger
-holding a non-UTF-8 byte on disk still raises ``UnicodeDecodeError``. Every git-side
-read in this module is guarded (see ``_git``); this one line pre-dates Story 6.4 and
-sits inside the shipped ``MARSHAL_DURABILITY`` check that 6.4's spec puts off-limits,
-so the fix is recorded in ``deferred-work.md`` rather than taken here.
 """
 
 from __future__ import annotations
@@ -70,12 +59,12 @@ from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..refs import MAIN
 from ..rekey import load_rekey_maps, reverse_map
 from . import store
-from .feed_status import TERMINAL
 from .ledger import epic_ids, plan_statuses_at
+from .story_status import TERMINAL
 
 __all__ = ("gather", "gather_story_status")
 
-#: Doctor Story 83.5 (DOCTOR-CAP-9 and DOCTOR-CAP-79): v7 has no sprint ledger and no Tier-3 feed of statuses.
+#: Doctor Story 83.5 (DOCTOR-CAP-9 and DOCTOR-CAP-79): a Story's status is its plan's.
 #: ``gather`` compares each plan's status in the working tree with ``HEAD``'s, and ``gather_story_status`` audits
 #: every entry whose plan reads ``done``. Both reach the plans through the store adapter (``sources/store.py``).
 #: ``built`` is its own count, never a completion (operator ruling 2026-12-07 (aw)); ``dropped`` is terminal and
@@ -84,13 +73,11 @@ _BUILT = "built"
 
 # --- gather_story_status (Story 6.4, FR-15) -------------------------------
 #
-# Ported from scripts/story_status_check.py -- see that script's own module
-# docstring for the full false-green defect and the three-route evidence
-# rationale ("git is the sole authority for repository facts; the journal
-# owns process facts"). Independence: `_harness_tasks` reads ONLY host
-# filesystem state under `loop_root` (plain pathlib/json, never Marshal's
-# code) and the two git calls below route through this module's own `_git`
-# wrapper -- no second subprocess pathway.
+# Three evidence routes against a false green ("git is the sole authority for
+# repository facts; the journal owns process facts"). Independence:
+# `_harness_tasks` reads ONLY host filesystem state under `loop_root` (plain
+# pathlib/json, never Marshal's code) and the two git calls below route through
+# this module's own `_git` wrapper -- no second subprocess pathway.
 
 NOT_LANDED = frozenset({"deferred", "escalated", "abandoned"})
 # Same story-id prefix rule as ``sources/ledger.py`` (Story 41.2 / DW-FU-6-4-9).
@@ -163,7 +150,7 @@ _ALIAS_ID_RE = re.compile(r"^([a-z]+\d+)-")
 
 
 def _alias_story_id(key: str) -> str | None:
-    """The ``a1`` of a legacy alias-form key (``a1-scaffold-the-kedro``), else ``None``.
+    """The ``a1`` of an alias-form key (``a1-scaffold-the-kedro``), else ``None``.
 
     Same prefix rule as ``sources/ledger.py``'s ``_ID_PREFIX_RE`` (Story 41.2 /
     DW-FU-6-4-9): a key the numeric ``StoryKeyRef`` grammar cannot spell is still a
@@ -181,7 +168,7 @@ def _loose_alias_match(
     """Does any subject name this station AND the alias id as their own tokens?
 
     The alias twin of ``_loose_subject_key_match``: the same last-resort,
-    advisory-only co-occurrence test, with the legacy id (``a1``) standing where
+    advisory-only co-occurrence test, with the alias id (``a1``) standing where
     the numeric ``<epic>.<seq>`` pair would."""
     station_re = re.compile(rf"\b{re.escape(station)}\b", re.IGNORECASE)
     alias_re = re.compile(rf"(?<![0-9A-Za-z]){re.escape(alias_id)}(?![0-9A-Za-z])", re.IGNORECASE)
@@ -189,10 +176,10 @@ def _loose_alias_match(
 
 
 def _entry_key(entry: store.EntryTicket) -> str:
-    """The key a ``done`` entry is audited under (doctor Story 83.5): its ``v6_key``, the key its harness record, its
-    merge subject and a fold's re-key map name, else ``<epic>-<id>-<title slug>``, the v6 key's shape."""
-    if entry.v6_key:
-        return entry.v6_key
+    """The key a ``done`` entry is audited under (doctor Story 83.5): its ``ledger_key``, the key its harness record, its
+    merge subject and a fold's re-key map name, else ``<epic>-<id>-<title slug>``, the same shape."""
+    if entry.ledger_key:
+        return entry.ledger_key
     slug = _TITLE_SLUG_RE.sub("-", str(entry.table.get("title", "")).lower()).strip("-") or "story"
     return f"{entry.epic.id}-{entry.id}-{slug}"
 
@@ -267,10 +254,10 @@ def _keys_from_merge_subjects(
     rendered from the textually identical default template still refuses.
 
     Story 27.5 (CAP-80 amended): once every scoped shape above misses, the
-    pyforge-marshal:AD-24 bare legacy form (``Merge {key} into main``) is tried once more --
+    pyforge-marshal:AD-24 bare form (``Merge {key} into main``) is tried once more --
     attributed to ``project_slug`` only when ``sha``'s first-parent diff
-    touches this station's own paths AND this station's own tracked ledger
-    already knows the extracted key (``bare_merge.attribute_bare_merge``,
+    touches this station's own paths AND this station's own tickets
+    already carry the extracted key (``bare_merge.attribute_bare_merge``,
     shared verbatim with ``sources/ledger.py::_merged_ids_for_project``).
     Replaces Story 27.3's reverted ledger-membership-alone gate, which
     reopened the cross-station collision whenever two stations share a
@@ -343,9 +330,9 @@ def _keys_from_main_commits(
         )
         # Every shape `classify_commit` recognizes is trusted unconditionally:
         # the templated shape is self-scoped by `{slug}` (Story 50.4), so a
-        # project with no override of its own can no longer match a sibling's
-        # subject through the repo default it was handed (the pre-50.4 guard
-        # that lived here -- see `_keys_from_merge_subjects`'s own docstring).
+        # project with no override of its own cannot match a sibling's
+        # subject through the repo default it was handed (see
+        # `_keys_from_merge_subjects`'s own docstring).
         if match is not None:
             keys.add(match.key)
             continue
@@ -383,8 +370,7 @@ def _git(target: Path, *args: str, timeout: float | None = None) -> str | None:
     ``timeout=None`` means "whatever ``run_git``'s own default is" -- the kwarg is
     genuinely not forwarded in that case, rather than restating the default as a
     literal here (which would silently pin the old value if ``run_git``'s default
-    ever moved). ``gather_story_status``'s ``git log`` calls pass ``timeout=60.0``
-    to match ``scripts/story_status_check.py``'s own ``sh()`` helper exactly;
+    ever moved). ``gather_story_status``'s ``git log`` calls pass ``timeout=60.0``;
     every other call site in this module is unaffected.
 
     Never raises: a missing binary, a non-repo target and a failed command are all
@@ -422,7 +408,7 @@ def _parse_sha_subject_lines(raw: str) -> list[tuple[str, str]]:
 def gather(target: Path) -> tuple[Finding, ...]:
     """Judge the Marshal's durability guarantees from the durable record alone.
 
-    Two questions, both answered without asking Marshal (doctor Story 83.5: over the plans, not a sprint ledger):
+    Two questions, both answered without asking Marshal (doctor Story 83.5: over the plans):
 
     1. **Does the tracked record still hold every completion it once held?**
        Compares each plan's committed status (``HEAD``) with its working-tree status, one ``git grep`` each. A
@@ -605,11 +591,10 @@ def _harness_tasks(
     (see ``gather_story_status``) and yields no records rather than raising.
 
     'Most advanced' = prefer a record carrying a ``commit_sha``, since a
-    later run can re-drive a story an earlier run deferred. Port of
-    ``scripts/story_status_check.py``'s own ``harness_tasks`` -- reads ONLY
+    later run can re-drive a story an earlier run deferred. Reads ONLY
     host filesystem state (``pathlib``/``json``, no git, no subprocess), and
     a missing or corrupt ``state.json`` is silently skipped rather than
-    raising, mirroring the script's own broad try/except-and-continue.
+    raising.
     """
     published = _published_story_tasks(slug)
     if published is not None:
@@ -660,9 +645,7 @@ def _harness_tasks(
 
 
 def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple[Finding, ...]:
-    """Judge whether every story whose plan reads ``done`` is backed by real landing evidence -- the library form of
-    ``scripts/story_status_check.py``'s own ``main()``, minus the print/exit
-    CLI surface.
+    """Judge whether every story whose plan reads ``done`` is backed by real landing evidence.
 
     A ``done`` story is confirmed landed if any of three routes holds: the
     harness recorded a ``commit_sha`` for it; a merge commit on any ref matches
@@ -681,7 +664,7 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     (the ordinary rootless-container shape), which would escape this gather
     before any Finding could be built, so it degrades to "no harness records
     visible" instead. Doctor Story 83.5: the stories audited are the entries
-    whose plan reads ``done`` (the Tier-3 feeds before it); a tree with no
+    whose plan reads ``done``; a tree with no
     planning store returns one cannot-evaluate WARN
     (``story-status-unevaluable``, evidence ``{"audited": 0, "unevaluable":
     True}``) rather than crashing -- never an OK over nothing
@@ -694,12 +677,9 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     would read as "no evidence found" and convict a genuinely-landed story.
     That case returns a single WARN instead — cannot-evaluate is never a FAIL.
 
-    Premise note (2026-08-22, text-only — marshal Story 25.5): BMAD 6.11's
-    build-auto finalize writes ``done`` only at TRUE finalize (post-review),
-    no longer at dev completion, so the dev-marks-done window this detector
-    was built to contain has shrunk on 6.11-era runs. It has not closed —
-    pre-6.11 feeds, interrupted runs, and any non-finalize writer keep the
-    premise live — so detector behavior and containment are unchanged.
+    Premise note (marshal Story 25.5): a build writes ``done`` at finalize
+    (post-review), never at dev completion; an interrupted run and any
+    non-finalize writer keep the window this detector contains open.
     """
     if loop_root is None:
         try:
@@ -742,7 +722,7 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
             ),
         )
     # Story 25.3 (CHNSTN-CAP-3(g)): a station fold
-    # renumbers every story key and ships planning-artifacts/rekey-<date>.md.
+    # renumbers every story key and ships rekey-<date>.md beside its ticket.
     # Landing evidence (harness record, merge subject, main commit) was
     # written under the OLD spelling, so a renumbered `done` story is
     # confirmed by evidence under any earlier spelling the maps record.
@@ -1016,9 +996,9 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     # story that owns the contract.
     # Every clause names a population the audit did NOT verify, and each is
     # counted exactly once against `audited` (or, for the two input-level
-    # clauses, reported as inputs rather than as stories) -- an earlier form
-    # could print "1 audited, 3 run record(s) unreadable" by charging records
-    # for keys no feed ever listed.
+    # clauses, reported as inputs rather than as stories) -- charging records
+    # for keys no feed ever listed would print "1 audited, 3 run record(s)
+    # unreadable".
     detail = f"{audited} audited"
     if no_record:
         detail += f", {no_record} with no run record (unchecked)"

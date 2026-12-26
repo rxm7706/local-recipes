@@ -22,12 +22,11 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/meta/'
   - 'tests/scripts/'
   - 'AGENTS.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md'
   - 'docs/how-to/run-a-deferral-burn-down.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cursor-pilot-runs-under-the-same-gates/tickets/story-a-full-green-preflight-posts-its-receipt-and-ci-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -59,7 +58,7 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
 **Never:**
 - Never post a receipt from a touched-scope run, a skip or a dirty tree.
 - Never post to a repository other than `rxm7706/local-recipes`.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -137,11 +136,11 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
   - **The waiter.** `python -m pyforge.steward preflight receipt post --sha <sha> --wait 1800`, started in its own session with no inherited stdio (its output appends to `~/.cache/pyforge-preflight-tmp/receipts/waiter.log`), polls `repos/rxm7706/local-recipes/commits/<sha>` every 10 s. A smoke run with an unrecorded SHA exits 2.
   - **The CI step.** The Detectors job's last step runs only on `pull_request`, with `GH_TOKEN` and `PREFLIGHT_RECEIPT_WAIT=600`; the job gains `permissions: {contents: read, statuses: read}` and a 25-minute timeout (12 minutes of detectors plus the wait). The changed paths come from `git diff --name-only base...head` (the job checks out with `fetch-depth: 0`); a diff it cannot read is not recipes-only, so the receipt is required.
   - AC5 `pyforge-steward-live-test` exit 1, on the two causes this PR closes later: the ledger keys not yet `done` (`test_capability_ledger_live`), and the steward skill's moved citations (`test_skf_steward_skill`).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 - 2026-11-30: the first full `pr-preflight` found core's `test_station_exclusions_only_shrink` red on `preflight_receipt.py`'s direct `subprocess` calls: the git reads now go through `PosixProcess().run` and the detached waiter through `PosixProcess().spawn_detached`, both `pyforge.core.process`; `pyforge-core-live-test` exit 0.
 - 2026-11-30: the third full `pr-preflight` found steward's touched-module coverage floor red on `preflight_receipt.py` (77.5% < 80%): tests now drive `after_run` against a real temporary repository and journal (a green full run on HEAD posts; a red, touched, tree-moved or other-head record, a dirty tree or no journal posts nothing; an exploding `gh` is a warning), and the default `gh` and spawn adapters through a fake `pyforge.core.process`. Module coverage 98% (22 passed).
 
-## Criteria from v6 epics.md (Story 156.2)
+## Criteria (Story 156.2)
 
 As an operator reviewing a non-recipe PR,
 I want proof on the PR that a full preflight passed on its head,
@@ -150,7 +149,6 @@ So that a branch pushed with every preflight skipped cannot merge.
 **Type:** feature • **Effort:** M • **Deps:** 155.1, 155.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-183 (each amended 2026-11-29); FR-32 (amended with STEWRD-CAP-159); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a CI job, a test task or a preflight report)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py`, `scripts/preflight_receipt_check.py`, `.github/workflows/detectors.yml`, `docs/governance/machine-readiness.yaml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py`, `src/shared/packages/pyforge-steward/tests/unit/`, `src/shared/packages/pyforge-steward/tests/meta/`, `tests/scripts/`, `AGENTS.md`, `docs/how-to/run-a-deferral-burn-down.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`
-**Spec:** `planning-artifacts/specs/spec-156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it.md`
 **Given** the skip journal `.steward/preflight-skips.log` is gitignored and per checkout, so nothing on a PR says whether a full preflight passed, and PR #2460 merged with 60 skipped pushes
 **When** a full `pr-preflight` that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` (state `success`) on the `HEAD` it ran through `gh api`, at once when that commit is on `origin` and through a detached waiter that posts once the push lands when it is not (the `pre-push` case), a blocking step in `.github/workflows/detectors.yml` waits a bounded time for that status on the PR's head and reds a PR that changes a path outside `recipes/` when none arrives, and `steward init` gains the `gh-status-write` row
 **Then** a faked `gh` shows a green full run on a clean tree posting once on the exact `HEAD`, a run whose `HEAD` is not yet on `origin` (the faked `gh` answering 422) posting once after the faked push lands, `receipt post` refusing a SHA no green full run recorded, and a touched run, a red run, a dirty tree and `PYFORGE_PREFLIGHT_SKIP=1` posting nothing; with a fake clock the step's script exits 0 when the status appears inside the bound, non-zero when none appears by it, and 0 at once on a recipes-only diff

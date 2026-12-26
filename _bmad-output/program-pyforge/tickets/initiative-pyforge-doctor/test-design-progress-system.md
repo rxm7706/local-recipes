@@ -16,29 +16,23 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml
   - src/shared/packages/pyforge-doctor/pyproject.toml
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ (directory listing)
   - src/shared/packages/pyforge-doctor/tests/{unit,meta}/ (directory listing, 61 files)
-  - .claude/skills/bmad-testarch-test-design/resources/knowledge/{risk-governance,probability-impact,nfr-criteria,test-levels-framework,adr-quality-readiness-checklist,test-priorities-matrix,test-quality}.md
+  - .claude/skills/bmad-tea-test-design/resources/knowledge/{risk-governance,probability-impact,nfr-criteria,test-levels-framework,adr-quality-readiness-checklist,test-priorities-matrix,test-quality}.md
 ---
 
 # Test Design Progress — pyforge-doctor (system-level)
 
 ## Step 1: Detect Mode & Prerequisites
 
-**Mode:** System-Level (Phase 3). Decision rule applied — workflow.yaml step-01,
-§1 Mode Detection, priority (A) User Intent: "Both PRD/ADR + Epic/Stories → Prefer
-System-Level Mode first." pyforge-doctor has all three: a completed PRD
+**Mode:** System-Level (Phase 3). Decision rule applied — workflow.yaml step-01, §1 Mode
+Detection, priority (A) User Intent: "Both PRD/ADR + Epic/Stories → Prefer System-Level Mode
+first." pyforge-doctor has all three: a completed PRD
 (`prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md`, FR-1..16, status `final`), a
-completed architecture spine (`architecture-pyforge-doctor-2026-07-25/
-ARCHITECTURE-SPINE.md`, AD-1..AD-13, status `final`), and `epics.md` (20 epics, 113
-stories). File-based detection (priority B) was not reached — priority A resolved
-first. Confirmed: `{implementation_artifacts}/sprint-status.yaml` does not exist for
-this project either way (only the tracked `planning-artifacts/sprint-status-ledger.yaml`
-twin exists), which would itself have pointed at Epic-Level had priority A been
-ambiguous — it was not.
+completed architecture spine (`architecture-pyforge-doctor-2026-07-25/ ARCHITECTURE-SPINE.md`,
+AD-1..AD-13, status `final`), and `tickets.toml` (20 epics, 113 stories). File-based detection
+(priority B) was not reached — priority A resolved first.
 
 **Prerequisite check (System-Level):** PRD ✓, architecture/ADR ✓, tech-spec ✓ (the
 spine doubles as both). All present — no HALT.
@@ -84,12 +78,12 @@ skipped per each fragment's own relevance gate, not silently ignored.
 Open Questions, both Currency reconciliations), Architecture Spine (Design Paradigm,
 AD-1..AD-13, Consistency Conventions, Structural Seed, Capability→Architecture Map,
 Deferred, both Currency reconciliations — including the "Carried debts" list), and
-`epics.md` (Requirements Inventory, FR Coverage Map, Epic 1 detail, Epics 7–20
+`tickets.toml` (Requirements Inventory, FR Coverage Map, Epic 1 detail, Epics 7–20
 headers/story Given-When-Then, Canopy + Operating-model obligations, Currency
 validation notes). Cross-checked against the as-built package:
 `src/shared/packages/pyforge-doctor/` (pyproject.toml, `sources/` module listing —
 15 modules incl. `bmad_method.py`; 61 test files across `tests/unit/` and
-`tests/meta/`) and `sprint-status-ledger.yaml` (113 stories; Epics 1–19 done,
+`tests/meta/`) and the sprint ledger (113 stories; Epics 1–19 done,
 **Epic 20 — Stories 20.1–20.3/20.5 `backlog`, 20.4 `blocked`** — the one
 undelivered surface).
 

@@ -6,7 +6,7 @@ created: '2026-08-09'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/planning-artifacts/specs/spec-kedro-org-tooling-adoption/SPEC.md']
+context: []
 warnings: []
 baseline_revision: '9850f743cc63bc60ea40e3db698a6f3069e8eaf5'
 final_revision: 'dae8b4ca6a'
@@ -22,7 +22,6 @@ final_revision: 'dae8b4ca6a'
 
 ## Boundaries & Constraints
 
-**Always:** The decision is dated, states its reason, and is committed at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-kedro-org-tooling-adoption/vscode-kedro-decision.md` — alongside the epic's `SPEC.md` and the sibling `kedro-skills-audit-report.md`, where the epic's own "next reader" already looks. "Defer" is a valid, final verdict; it requires no installed extension, only the recorded decision plus the optional recommendation file.
 
 **Block If:** A live re-check of `kedro-org/vscode-kedro` (stars/license/archived/pushed) shows a materially different tool than the 2026-08-08 research assumed (e.g. archived, license change, stated deprecation). Already re-verified live today (2026-08-09 via `gh api`): still Apache-2.0, unarchived, 21★, pushed today. No block triggers.
 
@@ -32,13 +31,12 @@ final_revision: 'dae8b4ca6a'
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-kedro-org-tooling-adoption/vscode-kedro-decision.md` -- NEW: dated decision record fulfilling epic SPEC Capability 3
 - `.vscode/extensions.json` -- NEW: one-line `{"recommendations": ["kedro.Kedro"]}` — extension ID confirmed via `kedro-org/vscode-kedro`'s `package.json` (`publisher: kedro`, `name: Kedro`)
 
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-kedro-org-tooling-adoption/vscode-kedro-decision.md` -- write dated defer verdict with the two evidenced reasons plus the live re-check facts -- closes FR-63. Verified: `test -f .../vscode-kedro-decision.md` → exit 0; `grep -qi "defer" .../vscode-kedro-decision.md` → exit 0 (verdict stated, with the live `gh api` re-check plus both evidenced reasons).
+- Verified: `test -f .../vscode-kedro-decision.md` → exit 0; `grep -qi "defer" .../vscode-kedro-decision.md` → exit 0 (verdict stated, with the live `gh api` re-check plus both evidenced reasons).
 - [x] `.vscode/extensions.json` -- add `{"recommendations": ["kedro.Kedro"]}` -- the epic's named zero-cost middle ground for a deferral. Verified: `python3 -c "import json; d=json.load(open('.vscode/extensions.json')); assert d=={'recommendations': ['kedro.Kedro']}"` → no error; `git status --porcelain .vscode/settings.json` → no output (untouched).
 
 **Acceptance Criteria:**
@@ -63,10 +61,10 @@ final_revision: 'dae8b4ca6a'
   - `[low]` `[patch]` (Blind Hunter) `.vscode/extensions.json` had no in-repo provenance pointing a future reader at the decision doc explaining why it exists. Fixed: added a JSONC comment (this repo's own `.vscode/settings.json` already uses comments, confirmed live before applying) pointing to `vscode-kedro-decision.md`.
   - `[low]` `[patch]` (Edge Case Hunter, both findings deduped as one fix) The `kedro.Kedro` extension ID was only derived from the source repo's `package.json`, never cross-checked against either live registry it must actually resolve against — material because Cursor resolves `.vscode/extensions.json` via Open VSX, not the VS Code Marketplace, per vscode-kedro's own README. Verified live: Marketplace gallery API and `open-vsx.org/api/kedro/Kedro` both confirm `kedro.Kedro` v0.8.0. Fixed: added this cross-registry confirmation to the decision doc's "Live re-check" section.
 - Findings rejected as noise (contradicted by verified facts or by direct precedent from sibling stories 12-1/12-2 in this same epic):
-  - sprint-status-ledger.yaml / epics.md / sprint-status.yaml still showing `12-3: backlog` (raised independently by both reviewers) — all three carry "GENERATED — do not hand-edit" headers and are synced by `pixi run -e local-recipes sprint-ledger-sync` from a separate Tier-3 source; confirmed via git history that neither sibling story 12-1 nor 12-2 ever touched these files themselves (12-1's own review explicitly ruled an adjacent finding on the same file "outside this story's Code Map").
+  - The tracked ledger and the two generated planning files still showing `12-3: backlog` (raised independently by both reviewers) — all three carry "GENERATED — do not hand-edit" headers and are synced by a script from a separate Tier-3 source; confirmed via git history that neither sibling story 12-1 nor 12-2 ever touched these files themselves (12-1's own review explicitly ruled an adjacent finding on the same file "outside this story's Code Map").
   - `.vscode/extensions.json` should also exist inside `src/shared/packages/pyforge-atlas/` for a human opening that subfolder as an isolated workspace — speculative; contradicted by this repo's established single-root-workspace convention (the existing `.vscode/settings.json` already lives only at repo root) and the epic's own explicit "the whole deliverable" (singular file) framing.
-  - Decision doc's closing-FR-63 preamble reads as "pre-empting scrutiny" — subjective; the language nearly quotes the epic `SPEC.md`/`epics.md` verbatim ("the decision closes this, not an installation"), it is accurate restatement, not defensive framing.
-  - No backlink from `docs/dreams/kedro-org-tooling-adoption.md`, whose `status: dreamt` was not updated — contradicted by direct precedent: neither 12-1 nor 12-2 touched the Dream file or the epic `SPEC.md`'s overall `status` field despite each closing a capability; git history confirms 12-1 only patched a factual figure inside `SPEC.md`, never its status/open_questions.
+  - Decision doc's closing-FR-63 preamble reads as "pre-empting scrutiny" — subjective; the language nearly quotes the epic the initiative ticket/`tickets.toml` verbatim ("the decision closes this, not an installation"), it is accurate restatement, not defensive framing.
+  - No backlink from `docs/dreams/kedro-org-tooling-adoption.md`, whose `status: dreamt` was not updated — contradicted by direct precedent: neither 12-1 nor 12-2 touched the Dream file or the epic the initiative ticket's overall `status` field despite each closing a capability; git history confirms 12-1 only patched a factual figure inside the initiative ticket, never its status/open_questions.
   - The "38/38" Epic-migration-stories figure is the whole-project stat misapplied to a narrower claim — refuted: `test-architecture.md` itself scopes exactly "38 stories" to "Wave 0, A–H, Epic 10 I0–I5" (the Kedro pipeline build-out), precisely matching the doc's "Epic-migration story" phrasing and citation of `cfe-atlas-datapipeline-kedro-migration.md`; Epic 12 was never included in that count and the doc never claims it was.
   - The cited "47 passing checks" is a moving target (already moved 38→47 once per story 12-1's audit), undermining the redundancy argument — the argument rests on the gate's existence and enforcement, not the specific count; citing the current live number is the correct practice per 12-1's own explicit instruction to do exactly that.
   - No drift guard on the hardcoded extension ID if upstream renames — disproportionate scope for a non-load-bearing recommendation file in an XS deferral story; no established convention in this repo requires drift-checking optional editor recommendations.
@@ -95,7 +93,6 @@ extension's flagship catalog-validation feature duplicates the already-enforced
 recommendation the epic named as the deferral's entire extra deliverable.
 
 **Files changed with one-line descriptions:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-kedro-org-tooling-adoption/vscode-kedro-decision.md` — NEW: dated defer decision record, closing FR-63.
 - `.vscode/extensions.json` — NEW: `{"recommendations": ["kedro.Kedro"]}` with a provenance comment pointing to the decision doc.
 
 **Review findings breakdown:** 4 patches applied (all low severity — corrected a
@@ -129,7 +126,7 @@ states how to re-open the decision if circumstances change.
 
 - frontmatter `status` `shipped` → `done` (ledger row `11-3-record-the-vscode-kedro-verdict-fr-63: done`).
 
-## Criteria from v6 epics.md (Story 11.3)
+## Criteria (Story 11.3)
 
 **Effort:** XS • **Status:** done
 **Given** the evaluation **Then** a dated adopt/defer decision exists; if deferred, an
@@ -138,6 +135,6 @@ optional `.vscode/extensions.json` recommendation is the whole deliverable. The
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-63` (FR-63). Restored on the evidence of `archive-v6/epics.md` line 1479: Story 11.3 heading names FR-63.
+The entry covers `ATLAS-REQ-63` (FR-63).

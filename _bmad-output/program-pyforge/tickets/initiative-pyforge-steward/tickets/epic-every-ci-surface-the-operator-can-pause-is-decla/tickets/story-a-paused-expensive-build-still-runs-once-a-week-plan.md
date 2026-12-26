@@ -18,10 +18,8 @@ deferred:
     severity: medium
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-every-ci-job-carries-its-pause-switch-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
   - .github/workflows/pyforge-station-tests.yml
   - .github/workflows/platform-ci.yml
@@ -136,7 +134,7 @@ Status: done
 
 **Residual risk:** `ci status` canary freshness uses `gh api` per successful canary run to list jobs (extra API calls on status). Platform container canary builds the image only, not full runtime smokes from `platform-ci` `container` job.
 
-## Criteria from v6 epics.md (Story 99.6)
+## Criteria (Story 99.6)
 
 As the operator whose paused Containerfiles rot unseen until the day the pause lifts,
 I want each paused expensive build to run once a week on its own schedule,
@@ -151,6 +149,6 @@ So that a pause saves runner time without hiding a broken image.
 **And** `--check` reds a `cost: high` row without `canary`; `ci status` reads each paused row's last green canary run and reports `stuck` after 14 days without one; one green dispatch is recorded in the story spec.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6560, the archived Story 99.6's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

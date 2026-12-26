@@ -4,16 +4,13 @@ coverage/drift/blindness against REAL tmp git repositories (this module's
 own ``git ls-files`` call needs a real repo, mirroring
 ``test_sources_ledger.py``'s own real-fixture discipline).
 
-Doctor Story 83.4 (DOCTOR-CAP-88, DOCTOR-CAP-59) restates every fixture on the
-v7 ticket tree: a Spec's surface is its slug's value in its initiative ticket's
+Every fixture is a ticket tree (doctor Story 83.4, DOCTOR-CAP-88,
+DOCTOR-CAP-59): a Spec's surface is its slug's value in its initiative ticket's
 ``surface`` mapping, written by the testing kit's builder
 (``pyforge.testing_kit.ticket_store``), never by hand; a Spec is keyed
 ``<initiative>/<spec slug>``; and drift is reconciled by a ``Surface reconcile``
 line on the initiative's ``.memlog.md`` that names the Spec slug and the
-file's full path. Each fixture initiative stands for the project a v6 test
-named (``doctor`` for ``pyforge-x``, ``marshal`` for ``pyforge-y``, ``warden``
-for ``pyforge-dark``, ``atlas`` for ``pyforge-good``, ``herald`` for
-``pyforge-bad``), each slug for its ``spec-<slug>``.
+file's full path.
 
 Every kind below was independently verified, during development, to actually
 FIRE its own dedicated test: temporarily removing that finding's
@@ -52,7 +49,7 @@ _LEAKY_GIT_VARS = (
 )
 
 #: Each fixture repository's Specs: initiative -> slug -> (surface, exclude, drift). ``_write_spec`` adds one and
-#: rebuilds the store from all of them, so a test declares its Specs one call at a time, as it did on v6.
+#: rebuilds the store from all of them, so a test declares its Specs one call at a time.
 _SPECS: dict[Path, dict[str, dict[str, tuple[list[str], list[str] | None, str | None]]]] = {}
 
 
@@ -523,7 +520,7 @@ def test_tracked_files_is_fetched_once_and_reused(tmp_path: Path, monkeypatch) -
     # `-c core.quotePath=false ls-files -z`; match on the subcommand, not the
     # whole argv, so this stays a once-only assertion and not an arg-shape one.
     ls_files_calls = [c for c in calls if "ls-files" in c]
-    assert len(ls_files_calls) == 1, f"git ls-files was called {len(ls_files_calls)} times, expected 1: {calls}"
+    assert len(ls_files_calls) == 1, f"git ls-files ran {len(ls_files_calls)} times, expected 1: {calls}"
 
 
 # --- Clean chain: one OK Finding -------------------------------------------------
@@ -590,9 +587,9 @@ def test_a_tree_with_no_planning_store_is_unevaluable_and_still_fails_its_missin
     assert by_check["no-baseline"].status is DoctorStatus.FAIL
 
 
-def test_the_guilds_four_specs_are_read_for_the_first_time(tmp_path: Path) -> None:
-    """Doctor Story 83.4's And: no v6 reader took the four governance Specs'
-    surfaces. On the ticket tree the guild's initiative holds them like any
+def test_the_guilds_four_specs_are_read(tmp_path: Path) -> None:
+    """Doctor Story 83.4's And: the guild's initiative holds the four
+    governance Specs like any
     other, keyed ``guild/<slug>``: a file one of them names is governed, and an
     explicitly empty one governs nothing and raises nothing."""
     repo = tmp_path / "repo"
@@ -618,16 +615,14 @@ def test_the_guilds_four_specs_are_read_for_the_first_time(tmp_path: Path) -> No
 # --- Unreadable inputs must not silently un-govern ------------------------------
 
 
-def test_unreadable_spec_md_warns_instead_of_reporting_its_files_ungoverned(
+def test_an_unreadable_ticket_warns_instead_of_reporting_its_files_ungoverned(
     tmp_path: Path,
 ) -> None:
     """An unreadable initiative ticket degrading to an EMPTY surface is
     indistinguishable from "this spec governs nothing", so every file it
     really owns would be reported FAIL ``ungoverned`` ("no spec surface and no
     allowlist entry") -- confidently wrong rather than honestly unevaluable,
-    and the exact silent-governance-loss defect the original script's own
-    docstring records having fixed (it was an unreadable SPEC.md on v6; doctor
-    Story 83.4 moves it to the ticket that keeps the surface). Coverage is a
+    and a silent governance loss (doctor Story 83.4). Coverage is a
     GLOBAL computation over every surface, so one unknown surface suppresses
     the coverage half while the WARN names which initiative went dark."""
     repo = tmp_path / "repo"
@@ -884,10 +879,9 @@ def test_unlistable_specs_dir_is_unevaluable_not_silently_ungoverned(
     tmp_path: Path,
 ) -> None:
     """``Path.is_file`` answers ``False`` under an unreadable folder, so an
-    unreadable initiative folder used to read as "this initiative governs
+    unreadable initiative folder would read as "this initiative governs
     nothing" -- un-governing every file it really owns. It must name the
-    initiative in a WARN instead (doctor Story 83.4: the initiative folder
-    is where v6's ``planning-artifacts/specs/`` was)."""
+    initiative in a WARN instead (doctor Story 83.4)."""
     repo = tmp_path / "repo"
     _init_repo(repo)
     dark = _write_spec(repo, "warden", "dark", surface=["owned.py"])
@@ -1064,11 +1058,10 @@ def test_baseline_entry_with_wrong_shaped_memlog_falls_back_to_no_baseline(
 def test_a_comment_or_blank_line_inside_a_surface_block_does_not_end_it(
     tmp_path: Path,
 ) -> None:
-    """The single most load-bearing rule of the v6 hand-rolled reader, kept on
-    the ticket: a comment or blank line between two block items of a Spec's
-    surface used to terminate the list, silently un-governing everything below
-    it and reporting those files as *removed*. The ticket's frontmatter is
-    YAML, read by the store adapter, and the source must see both items."""
+    """A comment or blank line between two block items of a Spec's surface does
+    not end the list, which would silently un-govern everything below it and
+    report those files as *removed*. The ticket's frontmatter is YAML, read by
+    the store adapter, and the source must see both items."""
     repo = tmp_path / "repo"
     _init_repo(repo)
     _write_raw_ticket(
@@ -1114,17 +1107,17 @@ def test_a_non_spec_prefixed_directory_is_not_treated_as_a_surface(
     tmp_path: Path,
 ) -> None:
     """Only an initiative ticket's ``surface`` mapping is a Spec's surface
-    (doctor Story 83.4). A ``SPEC.md`` left at a v6 Spec's place governs
-    nothing, and neither does a ticket's own ``surface`` in its story file's
+    (doctor Story 83.4). A file elsewhere whose frontmatter holds a
+    ``surface`` governs nothing, and neither does a ticket's own ``surface`` in its story file's
     frontmatter: that is a build's declaration (ruling (ag)), not this
     source's subject."""
     repo = tmp_path / "repo"
     _init_repo(repo)
     entry = kit.Entry(id=1, title="A story", story={"surface": ["governed.py"]})
     kit.build_store(repo, [kit.Initiative(name="doctor", epics=(kit.Epic(id=1, title="An epic", entries=(entry,)),))])
-    leftover = repo / "_bmad-output" / "projects" / "pyforge-doctor" / "planning-artifacts" / "specs" / "spec-old"
+    leftover = repo / "_bmad-output" / "projects" / "pyforge-doctor" / "specs" / "spec-old"
     leftover.mkdir(parents=True)
-    (leftover / "SPEC.md").write_text("---\nsurface:\n  - governed.py\n---\n", encoding="utf-8")
+    (leftover / "notes.md").write_text("---\nsurface:\n  - governed.py\n---\n", encoding="utf-8")
     (repo / "governed.py").write_text("a\n", encoding="utf-8")
     _write_allowlist(repo, [("_bmad-output/**", "planning"), ("scripts/**", "tooling")])
     _add_commit(repo)
@@ -1251,7 +1244,7 @@ def test_a_tracked_symlink_to_a_directory_is_skipped_not_fatal(
     port's ``exists()`` follows the symlink, so it hashed to ``None``, probed
     ``True``, and permanently took the whole spec dark -- every drift FAIL it
     owned replaced by one WARN, on every run, forever. This repo tracks
-    exactly such a path today (``.claude/skills/cf-atlas-legacy/active``)."""
+    exactly such a path today (``.agents/skills/pyforge-doctor/active``)."""
     repo = tmp_path / "repo"
     _init_repo(repo)
     sd = _write_spec(repo, "doctor", "foo", surface=["g/**"])
@@ -1662,7 +1655,7 @@ def test_parse_surface_reads_every_shape_a_human_writes(tmp_path: Path, frontmat
 def test_a_declared_but_valueless_surface_is_unevaluable_not_empty(tmp_path: Path) -> None:
     """DW-FU-6-6-9: a Spec slug under ``surface`` with no readable value at all
     is a surface nobody can know, and an unknown surface is not an EMPTY one.
-    It used to read as empty, which made every tracked file in the repo
+    Read as empty, it makes every tracked file in the repo
     `ungoverned` on that Spec's behalf -- a confident FAIL derived from a
     parse failure. One WARN naming the Spec is the honest answer; a value of
     another shape (a mapping, a number) is the same unknown."""

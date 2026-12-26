@@ -42,7 +42,7 @@ declared_low_risk: false
 - the fails-safe guard (`provider_declaring_model` mismatch drops the override) is exercised by a test where the flag names claude and the tier map names only a Cursor model
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -57,7 +57,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-246`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the Story 28.11 walk-order block: tier-map harness leads unless an explicit `--harness` flag names a different profile), `.../core/tier_routing.py` (`resolve_tier_launch` takes the flag as an exclusion/override), `.../core/dispatch.py::resolve_tier_harness`, tests with herald's pre-#1458 `marshal-policy.toml` as a fixture.
 Ledger key: `50-3-harness-outranks-a-dead-tier-map-harness`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-50-3-harness-outranks-a-dead-tier-map-harness.md`.
 
 ## Verification
 
@@ -76,7 +75,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[high]` `[patch]` (Blind Hunter) the MRS-DISP-043 branch resets `model` to `None` but leaves `escalated`/`from_model`/`to_model` at their stale values, and `intent_entry`'s payload (built ~20 lines later) reads those same locals directly (`if escalated: {"escalated": True, "from_model": from_model, "to_model": to_model}`) — verified by tracing `dispatch.py` lines 1794-1807, 1901-1928, and 2144-2172: a run that escalated before the mismatch fired would persist a self-contradictory journal entry (`model: null` alongside `escalated: true`). Fixed by resetting `escalated = False`, `from_model = None`, `to_model = None` alongside the existing `model = None` (dispatch.py ~1926-1929); re-ran both Story 50.3 tests plus the full `pyforge-marshal-test` suite, all pass.
   - `[low]` `[patch]` (Blind Hunter) the new test only asserts `attempt.data.get("model")` and `build_harness.calls[-1]["model"]`, never the entry actually written to the journal — verified the underlying value was already correct (same `model` local read at both sites with no intervening reassignment), but strengthened `test_dispatch_explicit_harness_flag_outranks_tier_map_harness` with an assertion against `fs.appended`'s journaled payload (the `launch_lines` / `json.loads(...)["payload"]` idiom already used elsewhere in this file), confirming `model: null` and no `escalated`/`from_model`/`to_model` keys on disk.
   - `[low]` `[reject]` (Blind Hunter) the Always-bullet "`model: sonnet`" isn't asserted by any automated test — verified the spec's own Verification section places this under "Manual checks", not "Commands"; `FakeBuildHarness.dispatch` echoes back the `model` kwarg verbatim and cannot simulate a real per-harness default without a non-trivial fake enhancement. Performed the manual check directly instead: `harness_profile.py::_render_model_args` (~line 691) returns `(None, None)` when `model is None`, so `claude.toml`'s `--model` flag is omitted entirely from the launch command and the CLI's own stock default applies — documented elsewhere in this package (`adapters/harness_bmadloop.py:354`, "stock default: `\"\"` = CLI default model") as sonnet. Not worth a code or test change beyond this trace.
-  - `[high]` `[patch]` (Blind Hunter) `sprint-status-ledger.yaml` still read `50-3-harness-outranks-a-dead-tier-map-harness: backlog` — verified against sibling completed stories `50-1-...` and `50-2-...`, both `done` in the same ledger. Flipped the 50-3 entry to `done`.
+  - `[high]` `[patch]` (Blind Hunter) the tracked ledger still read `50-3-harness-outranks-a-dead-tier-map-harness: backlog` — verified against sibling completed stories `50-1-...` and `50-2-...`, both `done` in the same ledger. Flipped the 50-3 entry to `done`.
   - `[low]` `[reject]` (Blind Hunter) no test exercises a multi-profile `--harness` flag list (e.g. `cursor,claude`) — verified the intent-contract's I/O matrix has exactly one row (the single-profile 2026-09-18 fixture), which the two new tests fully cover; the intent does not ask for multi-profile coverage, so this is out of scope of the intent itself.
   - `[high]` `[patch]` (Edge Case Hunter) same root cause as the escalation-triple finding above — independently confirmed via the same trace; folded into the same fix.
   - `[low]` `[reject]` (Edge Case Hunter) same root cause as the "model: sonnet" finding above — same disposition and evidence.
@@ -91,7 +90,6 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 **Files changed:**
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` — walk-order gate skips the tier-map harness lead when an explicit `--harness` flag is present (~1839-1851); MRS-DISP-043 branch now resets `model`, `escalated`, `from_model`, `to_model` locals together, not just the `data` envelope (~1918-1934).
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` — two new tests (explicit flag outranks the tier map; tier map still leads with no flag), the first extended with a journaled-entry assertion during review.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — `50-3-harness-outranks-a-dead-tier-map-harness` flipped `backlog` → `done`.
 - This spec file — status transitions, baseline revision, review triage log, deferred entry, this result.
 
 **Review findings breakdown:** 10 findings from 4 layers (Blind Hunter 5, Edge Case Hunter 2, Verification Gap Reviewer 1, Intent Alignment Auditor 2). Patched: 3 entries (2 `high` — the escalation-triple journal bug and the stale ledger; 1 `low` — the missing journaled-entry assertion). Deferred: 1 (`medium` — the pre-existing catalog-completeness limitation of the MRS-DISP-043 guard). Rejected: 5 `low` findings — the untested "model: sonnet" claim (×3, one per layer, same root cause; resolved via a direct manual-check code trace instead of a code change), the missing multi-profile `--harness` test (out of the intent-contract's single-row matrix), and the spec's own stale Binding-section file pointers (fix would edit the spec, excluded by rule).
@@ -106,7 +104,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** the deferred MRS-DISP-043 catalog-completeness gap (see `deferred` frontmatter); the named follow-up-review risk above (no downstream-caller sweep for the escalation-triple fix).
 
-## Criteria from v6 epics.md (Story 50.3)
+## Criteria (Story 50.3)
 
 As a fleet operator passing `--harness claude` because Cursor is out of usage this week,
 I want the explicit invocation flag to lead the harness walk over the tier map's inline-table harness for that
@@ -131,8 +129,8 @@ the resolution is byte-identical to today's (tier map leads)
 **And** the fails-safe guard (`provider_declaring_model` mismatch drops the override) is exercised by a test where
 the flag names claude and the tier map names only a Cursor model
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-78`. Restored: `MARSHL-CAP-78` from `archive-v6/epics.md` line 6607 (Story 50.3's `**FR/AD:**` line: `spec-cursor-native-tier-map CAP-1`).
+The entry covers `MARSHL-CAP-78`.
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-REQ-198` (FR-198). Restored: `MARSHL-REQ-198` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-246`, which Story 50.3 covers.

@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-10-14 from the station Dream's Realization log entries of 2026-10-12 (ci surfaces on the dossier, the seed)
-and 2026-10-14 (the same, specced), via `bmad-spec` (HERALD-CAP-59, FR-11.1; no AD added). Steward's CI pause control plane
+and 2026-10-14 (the same, specced), via `bmad-agent-po` (HERALD-CAP-59, FR-11.1; no AD added). Steward's CI pause control plane
 (`pyforge-steward:STEWRD-CAP-166`, steward Epic 99) gave every CI surface one registry and one status command whose frozen
 JSON names three readers; steward Story 99.3 landed that command on 2026-10-13, and the operator's order of that day
 minted the readers, one chain each (`docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md` § 5 and § 6; rulings Q1–Q8
@@ -30,7 +30,7 @@ of 2026-10-12). This epic number was reserved for the tile on 2026-10-12. **HARD
 
 ## Outcome
 
-Minted 2026-10-14 from the station Dream's Realization log entries of 2026-10-12 (ci surfaces on the dossier, the seed) and 2026-10-14 (the same, specced), via `bmad-spec` (HERALD-CAP-59, FR-11.1; no AD added).
+Minted 2026-10-14 from the station Dream's Realization log entries of 2026-10-12 (ci surfaces on the dossier, the seed) and 2026-10-14 (the same, specced), via `bmad-agent-po` (HERALD-CAP-59, FR-11.1; no AD added).
 
 ## Requirements
 
@@ -47,4 +47,3 @@ Minted 2026-10-14 from the station Dream's Realization log entries of 2026-10-12
 
 ## Notes
 
-- Converted from v6 `## Epic 39` (ledger key `epic-39`: done).

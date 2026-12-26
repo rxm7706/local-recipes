@@ -285,7 +285,7 @@ def test_is_alive_true_for_this_process_itself(process):
 
 
 def test_is_alive_false_for_a_reaped_process(process, tmp_path):
-    """A child that has exited AND been reaped (``wait()``) no longer has a
+    """A child that has exited AND been reaped (``wait()``) has no
     process-table entry -- the clearest "gone" case ``os.kill(pid, 0)`` can
     report."""
     child = subprocess.Popen([sys.executable, "-c", "pass"], cwd=tmp_path)

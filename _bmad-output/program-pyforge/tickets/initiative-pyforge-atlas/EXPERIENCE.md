@@ -1,9 +1,9 @@
 # pyforge-atlas — EXPERIENCE.md (behavioral spine)
 
 **Produced by:** the CIS Carson/Maya planning pass (Story 20.4, ATLAS-CAP-7), closing `DW-D2-1`. Carson
-(`bmad-cis-agent-brainstorming-coach`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
+(`bmad-creative-agent-director`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
 `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/`); Maya
-(`bmad-cis-agent-design-thinking-coach`) then ran the full `bmad-cis-design-thinking` workflow —
+(`bmad-creative-agent-director`) then ran the full `bmad-creative-agent-director` workflow —
 EMPATHIZE through TEST — recorded verbatim at
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/design-thinking-atlas-19-pages-2026-08-28.md`,
 this document's authoring source.
@@ -18,7 +18,7 @@ Infrastructure**.
 
 Carson ran the divergent EMPATHIZE + IDEATE steps: for each of the 21 remaining CLI questions
 (`DESIGN.md` § 0), who asks it, when, and what wild/broad framing of "a page that answers
-this" comes to mind first — no filtering yet. Maya then ran the full `bmad-cis-design-thinking`
+this" comes to mind first — no filtering yet. Maya then ran the full `bmad-creative-agent-director`
 workflow (EMPATHIZE through TEST) end to end — DEFINE turned each divergent idea into a
 "[Persona] needs [capability] because [insight]" POV statement; PROTOTYPE picked the
 interaction pattern that serves that need with the fewest surprises (a filter + table for a
@@ -43,7 +43,7 @@ ends with the success metric Story 20.5's implementation should be judged agains
   re-invoke a write-path CLI from a terminal.
 - **Cross-page navigation follows the maintainer's real workflow**, not the CLI list's
   alphabetical order: triage (staleness/CVE/adoption) links to detail
-  (`detail-cf-atlas`/`version-downloads`/`release-cadence`) links to remediation
+  (`detail-conda-forge-atlas`/`version-downloads`/`release-cadence`) links to remediation
   (`find-alternative`/`add-handoff`). A second, distinct chain also exists: `cve-watcher` links
   directly to `library-futures` (§ 1.1, § 2.6) — a security lead deciding whether a CVE-flagged
   package is even worth keeping is a different decision from the detail/remediation chain above.
@@ -69,7 +69,7 @@ ends with the success metric Story 20.5's implementation should be judged agains
   because triaging security response by memory doesn't scale past a handful of feedstocks."
 - **Journey:** land on the page → the maintainer/severity/since-days filters default to "me,
   all severities, 7 days" → scan the delta table sorted by `delta` descending → click a row to
-  jump to `detail-cf-atlas` for the full health card → decide fix-now vs. watch.
+  jump to `detail-conda-forge-atlas` for the full health card → decide fix-now vs. watch.
 - **Interaction:** filter row always visible (not hidden behind an "advanced" toggle — this
   IS the primary interaction); delta column color-coded (red increase, gray flat, green
   decrease).
@@ -89,7 +89,7 @@ ends with the success metric Story 20.5's implementation should be judged agains
 - **POV:** "As a maintainer, I need to see whether users have moved to my latest release,
   because a stalled adoption curve tells me something (a breaking change, a bad release) that
   a bare download total hides."
-- **Journey:** arrive from `detail-cf-atlas`'s "view version history" link → see the adoption
+- **Journey:** arrive from `detail-conda-forge-atlas`'s "view version history" link → see the adoption
   curve chart first (visual, immediate) → drop to the per-version table for exact numbers →
   toggle `--by-downloads` sort to find the actual most-used version (not always latest).
 - **Interaction:** chart and table share one dataset; toggling the sort re-sorts the table
@@ -128,7 +128,7 @@ ends with the success metric Story 20.5's implementation should be judged agains
   unreliable."
 - **Journey:** arrive with an archived package name already in mind (from `feedstock-health`'s
   `bad`/archived filter, or from their own build breaking) → type/select the name → scan the
-  ranked candidate list → click through to that candidate's `detail-cf-atlas` before
+  ranked candidate list → click through to that candidate's `detail-conda-forge-atlas` before
   committing to a migration.
 - **Interaction:** the similarity score renders as a visual bar (not a bare float) so ranking
   is scannable without reading numbers.

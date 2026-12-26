@@ -1,9 +1,9 @@
 """``IncrementalParquetDataset`` — the ONE reusable TTL/checkpoint primitive.
 
-Story A3 (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 9; FR-3 per-dataset TTLs; FR-4 the dataset is
+Story A3 (FR-3 per-dataset TTLs; FR-4 the dataset is
 the resumability primitive; AD-5 incremental state is a dataset concern). This class encapsulates
-the legacy ``*_fetched_at`` row-level TTL gate (cf-atlas-legacy
-``atlas_phase._TTL_GATED`` — ``F→downloads_fetched_at``, ``H→pypi_version_fetched_at``,
+the ``*_fetched_at`` row-level TTL gate (conda-forge-expert's
+``scripts/atlas_phase.py``, ``_TTL_GATED`` — ``F→downloads_fetched_at``, ``H→pypi_version_fetched_at``,
 ``K→github_version_fetched_at``, …; reset = timestamps NULLed, nothing deleted)
 into a single Kedro dataset so that **no node ever re-implements checkpoint / TTL /
 backoff** and resumability is Kedro-native (runner + persisted Parquet — there is
@@ -64,8 +64,8 @@ class IncrementalParquetDataset(AbstractVersionedDataset[pd.DataFrame, pd.DataFr
         Name of the epoch-seconds fetch-timestamp column (default ``fetched_at``,
         the Spine timestamp convention). The generic ``fetched_at`` stamp is
         standardized across ALL flipped datasets (review-pass P2): the persisted
-        Parquet is FRESH (B1+ writes it — there is no legacy SQLite Parquet to
-        migrate), so a cold first run re-fetching everything is EXPECTED
+        Parquet is FRESH (B1+ writes it — nothing of ``conda_forge_atlas.db`` is
+        carried over), so a cold first run re-fetching everything is EXPECTED
         (FR-4/AD-5 cold-start). Legacy per-phase gate columns
         (``downloads_fetched_at`` / ``pypi_version_fetched_at`` /
         ``github_version_fetched_at``) are historical SQLite provenance ONLY — they
@@ -87,7 +87,7 @@ class IncrementalParquetDataset(AbstractVersionedDataset[pd.DataFrame, pd.DataFr
     # DW-A3-P10 (B1 owns the `fetched_at` unit): timestamps are normalized to epoch
     # SECONDS at the dataset boundary ("convert once, at the dataset boundary"). Phase
     # F/I are the first real ms-source writers (repodata per-build timestamps are ms),
-    # so this order-of-magnitude guard is no longer dead code. 1e12 cleanly separates
+    # so this order-of-magnitude guard is live code. 1e12 cleanly separates
     # epoch-seconds (~1.7e9 today) from epoch-milliseconds (~1.7e12 today).
     _MS_EPOCH_THRESHOLD = 1_000_000_000_000
 
@@ -319,9 +319,9 @@ class IncrementalParquetDataset(AbstractVersionedDataset[pd.DataFrame, pd.DataFr
         ``None`` (no runtime ttl injected) every row is treated as FRESH — an
         all-``False`` mask — so an un-wired dataset never forces a re-fetch.
         Rows whose ``fetched_at`` is missing/NaN are treated as STALE (they have
-        no proof of freshness), matching the legacy NULL-gate-column semantics.
+        no proof of freshness), matching ``conda_forge_atlas.py``'s NULL-gate-column semantics.
 
-        DW-A3-TTL-parity (deliberate boundary call, VERIFIED against the legacy
+        DW-A3-TTL-parity (deliberate boundary call, VERIFIED against the ``conda_forge_atlas.py``
         CODE — not the disposition's prose): the phases B1 ports gate eligibility with
         ``WHERE COALESCE(<col>_fetched_at, 0) < cutoff`` where ``cutoff = now - ttl``
         (Phase F ``conda_forge_atlas.py:2803``, Phase K ``:5167``, G/H/R likewise @
@@ -329,7 +329,7 @@ class IncrementalParquetDataset(AbstractVersionedDataset[pd.DataFrame, pd.DataFr
         whose ``fetched_at`` equals ``now - ttl`` is FRESH. The DW-A3 disposition's
         prose ("``age >= ttl``") is contradicted by the code; per the
         engineering-contracts D1/D2 rule ("follow the CODE, not spec prose") this mask
-        keeps the STRICT ``<`` — exact parity with the legacy eligibility SQL.
+        keeps the STRICT ``<`` — exact parity with that eligibility SQL.
         """
         if now is None:
             now = int(time.time())

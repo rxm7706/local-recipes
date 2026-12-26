@@ -189,7 +189,7 @@ T=$(mktemp -d) && git archive HEAD src/shared/packages/pyforge-herald src/shared
 ## Planned deferral (written at build)
 
 The rows below are not in the deferred-work ledger yet. Story 50.2 writes each to
-`planning-artifacts/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
 because `deferred-work-check` refuses a frontmatter deferral with no tracked twin. Station deferred-work rows are
 written at build, never at mint.
 
@@ -278,7 +278,7 @@ unchanged: 42 test modules and `pyproject.toml`, 43 files in all.
    **This round:** no change, and the reviewer agrees. AC6 is steward:S-124.2's post-condition. Re-run this round:
    still 4 failed and 47 passed, all marshal.
 
-## Criteria from v6 epics.md (Story 52.1)
+## Criteria (Story 52.1)
 
 As a second root that runs herald's suite with only herald, core and the testing kit in its tree,
 I want every herald test module that reads A's live tree marked `live_tree`,
@@ -287,7 +287,6 @@ So that the package half runs without A's tree and the live half is selected on 
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** no herald CAP or FR; relay of spec-pyforge-steward:STEWRD-CAP-175 (operator ruling D4 of 2026-10-27; the `live_tree` convention of steward Story 117.4), as doctor Story 55.4 • Dream 2026-11-10 (cutover readiness)
 **Flag:** `flag-exempt: detector-or-gate` (test markers and a marker registration, as doctor Story 55.4 and steward Story 117.4)
 **Surface:** `src/shared/packages/pyforge-herald/pyproject.toml` (`[tool.pytest.ini_options] markers` gains `live_tree`); 39 test modules under `src/shared/packages/pyforge-herald/tests/` (`pytestmark = pytest.mark.live_tree`; the five that already assign `pytestmark` become a list): the 34 that steward's static scanner names and five it misses (the story spec lists every path); never `tests/unit/test_local_ship.py`, which stays a package-half module
-**Spec:** `planning-artifacts/specs/spec-52-1-herald-s-live-tree-readers-carry-the-live-tree-marker.md`
 **Given** on 2026-11-10 steward's scanner names 34 herald test modules that read outside the package and none carries `live_tree`, and herald registers no such marker
 **When** each reader is marked and the marker is registered
 **Then** the scanner finds no unmarked reader, the live and package halves together collect exactly what the task collected, and the unmarked modules pass on a tree that holds only `pyforge-herald`, `pyforge-core` and `pyforge-testing-kit`

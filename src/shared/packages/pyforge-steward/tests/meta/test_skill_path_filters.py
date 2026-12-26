@@ -15,7 +15,7 @@ Steward Story 173.4: the two harness folders are twins. A filter that fires on a
 workflow's ``on.<event>`` list is read by GitHub's filter rules and a live-path array by git's pathspec rules, since
 the ``changes`` step hands the array to ``git diff``.
 
-The program store's lines wait on the Stories that own them (``WAITING``); an entry whose file no longer names such a
+The program store's lines wait on the Stories that own them (``WAITING``); an entry whose file names no such
 path fails, so the list only shrinks.
 """
 
@@ -173,7 +173,7 @@ def test_a_workflow_that_fires_on_a_harness_link_fires_on_the_real_folder() -> N
     [
         (".claude/skills/conda-forge-expert/**", True),
         (".claude/skills/pyforge-*/**", True),
-        (".devin/skills/bmad-build/SKILL.md", True),
+        (".devin/skills/bmad-review/SKILL.md", True),
         ('  ".claude/skills/conda-forge-expert/SKILL.md",', True),
         ("  # its retro is under .claude/skills/conda-forge-expert/** above", True),
         (".claude/skills/conda-forge-expert", False),

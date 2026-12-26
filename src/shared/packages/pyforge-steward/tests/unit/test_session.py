@@ -663,30 +663,10 @@ def test_gh_auth_finding_ok(monkeypatch: pytest.MonkeyPatch) -> None:
 # --------------------------------------------------------------------------
 
 
-def test_active_project_slug_prefers_flag_over_env_and_marker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_active_project_slug_prefers_flag_over_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("BMAD_ACTIVE_PROJECT", "env-slug")
-    marker = tmp_path / "_bmad" / "custom" / ".active-project"
-    marker.parent.mkdir(parents=True)
-    marker.write_text("marker-slug\n", encoding="utf-8")
     assert _active_project_slug(project="flag-slug", root=tmp_path) == "flag-slug"
-
-
-def test_active_project_slug_env_beats_marker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("BMAD_ACTIVE_PROJECT", "env-slug")
-    marker = tmp_path / "_bmad" / "custom" / ".active-project"
-    marker.parent.mkdir(parents=True)
-    marker.write_text("marker-slug\n", encoding="utf-8")
     assert _active_project_slug(project=None, root=tmp_path) == "env-slug"
-
-
-def test_active_project_slug_reads_no_marker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Story 165.8: marshal's Story 139.17 retired the active-project marker, so a marker left in a parked checkout
-    resolves no project; the flag and ``BMAD_ACTIVE_PROJECT`` are the only two sources."""
-    monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
-    marker = tmp_path / "_bmad" / "custom" / ".active-project"
-    marker.parent.mkdir(parents=True)
-    marker.write_text("marker-slug\n", encoding="utf-8")
-    assert _active_project_slug(project=None, root=tmp_path) is None
 
 
 def test_active_project_slug_none_when_nothing_resolves(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -764,8 +744,8 @@ def test_ticket_store_finding_missing_initiative_names_what_to_check_not_a_comma
         "initiative for active project 'pyforge-steward'"
     )
     assert finding.remedy == (
-        "check that this checkout holds the converted planning store (_bmad-output/program-pyforge, which the BMAD v7 "
-        "conversion writes) and that 'pyforge-steward' is the station you mean"
+        "check that this checkout holds the planning store (_bmad-output/program-pyforge) "
+        "and that 'pyforge-steward' is the station you mean"
     )
     assert "status" not in finding.remedy
 
@@ -855,11 +835,10 @@ def test_ticket_store_finding_a_project_that_names_no_initiative(
     assert finding.remedy == "set BMAD_ACTIVE_PROJECT to pyforge-<station>, or pass --project pyforge-<station>"
 
 
-def test_session_check_exits_as_today_on_a_tree_with_no_6x_manifest(
+def test_session_check_passes_on_a_tree_whose_store_reads(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Then (Story 165.3): `steward session check` exits as it does today on a v7 tree, which holds no 6.x manifest
-    and no Tier-3 feed: every finding but the ticket store is stubbed passing, and the store reads."""
+    """Story 165.3: every finding but the ticket store is stubbed passing, and the store reads."""
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
     _steward_store(tmp_path)
     ok = SessionFinding(name="stub", ok=True, detail="stubbed")
@@ -873,7 +852,6 @@ def test_session_check_exits_as_today_on_a_tree_with_no_6x_manifest(
     assert rc == EXIT_OK
     store = next(f for f in json.loads(capsys.readouterr().out)["findings"] if f["name"] == "ticket-store")
     assert store["ok"] is True
-    assert not any(p.name == "manifest.yaml" for p in tmp_path.rglob("*"))
 
 
 # --------------------------------------------------------------------------
@@ -935,7 +913,7 @@ def test_gather_session_findings_returns_all_eight_in_order_with_git_hooks_last(
 
 
 # --------------------------------------------------------------------------
-# Story 155.3 (STEWRD-CAP-154, amended 2026-11-29): the session check reports the git hooks. A cloud
+# Story 155.3 (STEWRD-CAP-154): the session check reports the git hooks. A cloud
 # session's fresh clone had none, so it never ran the commit-msg attribution refusal or the pre-push preflight, and
 # nothing said so. The finding is machine._probe_git_hooks, the same probe as `steward init`'s row `git-hooks`.
 # --------------------------------------------------------------------------

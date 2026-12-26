@@ -56,7 +56,7 @@ Ledger key: `86-3-each-agents-md-policy-line-names-its-enforcer`. Type / Effort 
 3. Each of the seven bullets the audit found unenforced has an enforcer or a `prose_only` reason, each traced in the Result by path:line.
 4. `python scripts/detectors.py --list` shows the source at repo scope and `detectors-ci` runs it.
 5. Doctor's two suites and `pyforge-doctor-aggregate-scripts-test` exit 0.
-6. DOCTOR-CAP-112's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-112.
+6. DOCTOR-CAP-112's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-112.
 
 </intent-contract>
 
@@ -152,6 +152,4 @@ An independent review of the first-pass build found two rows that overclaimed th
 - An AGENTS.md that holds no `- ` bullet under `## Policy` is one FAIL `policy-section-missing` (it was the cannot-evaluate WARN); only an
   AGENTS.md that cannot be read stays that WARN.
 - A test node is a module-level function, or a method written directly in a module-level class (it matched any nested function before).
-- The capability-crossing row is `prose_only` (the capability-ledger source judges a row's mode, never a crossing); the commit-message row also names
-  `tests/scripts/test_commit_msg_hook.py` for the git `commit-msg` hook; the `blocked` row's `gap` says the sync guard reads archived v6 twins.
 - The citation above now reads `factory.py:1623`. The live test counts the Policy bullets afresh instead of a typed floor of 16.

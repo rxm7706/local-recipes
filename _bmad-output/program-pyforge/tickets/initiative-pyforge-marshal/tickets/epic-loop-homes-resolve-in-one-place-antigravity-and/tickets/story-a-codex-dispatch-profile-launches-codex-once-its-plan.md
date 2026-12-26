@@ -19,12 +19,11 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py'
   - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-a-codex-dispatch-profile-launches-codex-once-its-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-an-unattended-dispatch-waits-for-a-live-verified/tickets/story-an-unattended-dispatch-runs-only-on-a-harness-wh-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-an-antigravity-dispatch-profile-launches-agy-onc-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -79,8 +78,8 @@ notes = "..."
   - the `exec` flags, from `codex exec --help`;
   - one attended live smoke in a fresh worktree;
   - whether trust or hook review blocks `exec` there;
-  - whether the dispatch prompt's plain "Run bmad-build-auto" attaches the skill
-    (`adapters/harness_bmadbuild.py:434-442`), or Codex needs `$bmad-build-auto`.
+  - whether the dispatch prompt's plain "Run bmad-agent-dev" attaches the skill
+    (`adapters/harness_bmadbuild.py:434-442`), or Codex needs `$bmad-agent-dev`.
 
   A prompt that needs a per-profile prefix is a MARSHL-CAP-306 text change. Stop for the operator rather than add a profile
   field here.
@@ -108,7 +107,7 @@ D37).
 
 Ledger key: `136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified`, `blocked` (D31). Type /
 Effort / Deps: feature / M / S-136.2 (the `[workspace_trust]` table and the trust write, D34 restated by D38); scribe
-Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`); the operator's unblock act above;
+Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-agent-dev`); the operator's unblock act above;
 steward Story 158.3, blocked on the same act, then writes the record into this profile from a live denial; one PR,
 hand order 136.3 then 158.3. Flag: `flag-exempt: detector-or-gate`.
 
@@ -150,7 +149,7 @@ hand order 136.3 then 158.3. Flag: `flag-exempt: detector-or-gate`.
 - Never change the `[workspace_trust]` schema or the trust adapter for Codex's store without the operator's ruling.
 - Never pass `--dangerously-bypass-hook-trust` without the operator's ruling.
 - Never guess a model map or an authcheck pattern.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -247,8 +246,8 @@ observed, and marshal's suites pass
 - Cross-station: steward Story 158.3 (`.codex/hooks.json` and `.codex/config.toml`, blocked on the same install)
   writes this profile's record from a live denial. It observes that denial under this profile's flags, in a fresh
   worktree like the one a dispatch creates, and adds `codex` to the recorded set of
-  `tests/meta/test_harness_profiles_live_verified.py`. The dispatch prompt names `bmad-build-auto`. Codex finds skills
-  under `.agents/skills`, and ruling D33 adds `bmad-build-auto` to the curated set scribe Story 43.3 tracks there, so
+  `tests/meta/test_harness_profiles_live_verified.py`. The dispatch prompt names `bmad-agent-dev`. Codex finds skills
+  under `.agents/skills`, and ruling D33 adds `bmad-agent-dev` to the curated set scribe Story 43.3 tracks there, so
   this Story relies on 43.3 for the skill.
 - Within marshal: Story 136.2 adds the `[workspace_trust]` table and the trust write this Story reuses for Codex
   (D34 restated by D38). Hand order: 136.2, then this Story.
@@ -285,16 +284,15 @@ the one attended step.
   not move. The surface names the tracked skill version directory, not the `active` link, which marshal's surface
   gate (`MRS-GATE-007`) cannot match, and every command carries `--frozen`. Nothing is implemented.
 
-## Criteria from v6 epics.md (Story 136.3)
+## Criteria (Story 136.3)
 
 As an operator who dispatches stories unattended,
 I want a dispatch profile for the Codex CLI that stays refused until its deny hook is live-verified,
 So that Codex, a first-class harness, becomes dispatchable the day steward records its hook.
 
-**Type:** feature • **Effort:** M • **Deps:** S-136.2 (the `[workspace_trust]` table and the trust write, D34 restated by D38, with its lock and re-check); scribe Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`); the operator's unblock act (below) unblocks it; steward Story 158.3, blocked on the same act, then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.3 then 158.3 • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-306 (amended 2026-11-30, and for D38; its Codex clauses tagged `(unbuilt; Story 136.3, blocked)`, D46); FR-255 (amended with it); MARSHL-CAP-165 (its `codex` entry tagged the same way) and MARSHL-CAP-246 (realized); AD-11's write target (e) (amended 2026-11-30, restated for D38, with its lock); no other AD moves
+**Type:** feature • **Effort:** M • **Deps:** S-136.2 (the `[workspace_trust]` table and the trust write, D34 restated by D38, with its lock and re-check); scribe Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-agent-dev`); the operator's unblock act (below) unblocks it; steward Story 158.3, blocked on the same act, then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.3 then 158.3 • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-306 (amended 2026-11-30, and for D38; its Codex clauses tagged `(unbuilt; Story 136.3, blocked)`, D46); FR-255 (amended with it); MARSHL-CAP-165 (its `codex` entry tagged the same way) and MARSHL-CAP-246 (realized); AD-11's write target (e) (amended 2026-11-30, restated for D38, with its lock); no other AD moves
 **Flag:** `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/codex.toml` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_codex.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py`, `.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md` (the tracked version directory `active` names)
-**Spec:** `planning-artifacts/specs/spec-136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified.md`
 **Given** Codex is first-class (D17, D21) and marshal has no Codex profile. No `codex` binary is on this machine (D31).
 **When** the operator installs the `codex` CLI (0.139 or later), signs it in and trusts this repository as a Codex
 project. A packaged `codex` profile then launches `codex exec` with the flags its installed help confirms, with no
@@ -309,6 +307,6 @@ is seven.
 suites and `lint-types` exit 0.
 **Status:** blocked (D31: no `codex` CLI on this machine; unblocks when the operator installs it, 0.139 or later, so `codex --version` exits 0 from the host `PATH`, signs it in, and trusts this repository as a Codex project, the act steward 158.3 names; lands later in its own PR, D37)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-255` (FR-255). Restored: `MARSHL-REQ-255` from `archive-v6/epics.md` line 12660 (Story 136.3's `**FR/AD:**` line: `FR-255`).
+The entry covers `MARSHL-REQ-255` (FR-255).

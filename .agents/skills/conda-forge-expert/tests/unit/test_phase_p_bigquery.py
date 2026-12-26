@@ -36,7 +36,7 @@ def atlas_mod():
 
 @pytest.fixture
 def db(tmp_path, atlas_mod):
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     yield conn
@@ -128,7 +128,7 @@ class TestPhaseP_CostGuardrails:
         )
         # The v8.1.0 SQL form had `TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL ... DAY)`.
         # Reject only the specific SQL fragment so docstrings can mention the
-        # legacy form as historical context.
+        # v8.1.0 form as historical context.
         assert "TIMESTAMP_SUB(CURRENT_TIMESTAMP()" not in src, (
             "v8.1.0's TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL ...) SQL must not survive"
         )

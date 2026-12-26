@@ -11,4 +11,3 @@ The journal `.steward/preflight-runs.jsonl` records each lane's `cpu_seconds`, `
 
 **How to apply:** Sum cpu_seconds per run from the journal before and after a change.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-the-preflight-and-ci-time-2026-11-26-branc.md item (1), archive/.claude/memory/feedback/traps-met-benchmarking-the-preflight-s-core-planning-and-ref.md item (1), archive/.claude/memory/feedback/traps-met-in-the-second-pass-on-the-preflight-and-ci-time-20.md item (4), archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (11)

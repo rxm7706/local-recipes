@@ -11,4 +11,3 @@ To move the workspace's pixi: `pixi exec --spec pixi=<new> --spec python=3.14 --
 
 **How to apply:** Run the full preflight under the new pixi before pushing.
 
-**Source:** archive/.claude/memory/feedback/traps-met-declaring-the-estate-s-python-once-and-moving-pixi.md item (4), item (5), item (10)

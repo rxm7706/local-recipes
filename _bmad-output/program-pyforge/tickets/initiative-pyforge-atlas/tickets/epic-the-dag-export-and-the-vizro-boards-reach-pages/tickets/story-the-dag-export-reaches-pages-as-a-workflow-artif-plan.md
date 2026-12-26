@@ -16,7 +16,6 @@ flag:
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
@@ -159,7 +158,7 @@ Type / Effort / Deps: feature / M / — (cross-station, prose: steward 102.2 and
 - Do not patch kedro-viz's `index.html` or the `build/` output beyond the existing normalizer and the manifest.
 - Do not import Dagster, `kedro-mcp`, `pyforge.steward` or `subprocess` under `src/pyforge/atlas` (the `git` calls live
   in `tools/`, outside the package the no-inline-IO gate scans, or go through `pyforge.core.process`).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 **The consumers the removal breaks (landed with herald 42.2 in one PR, operator 2026-10-15):**
 AC1's removal of the tracked export breaks every reader that required `docs/dashboard/kedro-viz/` on a
@@ -340,7 +339,7 @@ Residual risks: Operator must re-enable `kedro-viz-publish.yml` on GitHub and fl
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 30.1)
+## Criteria (Story 30.1)
 
 As a reader of `/dashboard/kedro-viz/` who wants the pipeline graph to be the one on `main`,
 I want atlas's producer workflow to build the Kedro-Viz export on every DAG change and hand it to the Pages build as a
@@ -350,13 +349,12 @@ So that the published graph stops lagging its DAG by months and no bot commit ca
 **Type:** feature • **Effort:** M • **Deps:** — (cross-station, prose, never a blocked row: steward Story 102.2, the renamed `pages.yml`, exists to consume it; steward Story 102.4 is the consumer step) • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-62 (FR-70), amending ATLAS-CAP-41 • AD-21 (amended 2026-10-14), AD-17, AD-1, AD-11; reads `pyforge-steward:STEWRD-CAP-166` • Dream 2026-10-13 (the DAG export reaches Pages as an artifact) • operator ruling 2026-10-13
 **Flag:** `pyforge.atlas.viz_export_artifact` (new; minted by this story; tree default off, dev on through the overlay. OFF: `viz-publish-stage` stages as today, writes no manifest, and the upload step is skipped)
 **Surface:** `.github/workflows/kedro-viz-publish.yml` (the upload step, the CI-pause fragment, `permissions`, the retired commit steps), `src/shared/packages/pyforge-atlas/tools/normalize_viz_build.py` or a sibling `tools/viz_manifest.py` (the manifest), `pixi.toml` (`viz-publish-stage`), `docs/dashboard/kedro-viz/**` (leaves git), `.gitignore` (the staging path), `docs/dashboard/README.md`, a flag reader under `src/shared/packages/pyforge-atlas/src/pyforge/atlas/`, tests under `src/shared/packages/pyforge-atlas/tests/` (the workflow shape, the manifest, the flag in both states), `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-atlas.md`, `docs/governance/ci-surfaces.yaml` (the row's `switch`; steward's co-governed edit)
-**Spec:** `planning-artifacts/specs/spec-30-1-the-dag-export-reaches-pages-as-a-workflow-artifact.md`
 **Given** `kedro-viz-publish.yml` as it stands (path filter, stub credentials, `viz-publish-stage`, then `steward deploy dashboard` committing `docs/dashboard/kedro-viz/` with `contents: write`), disabled by hand since 2026-08-24, and a committed export last written 2026-08-15
 **When** the story's tree is built with the flag on
 **Then** `git ls-files docs/dashboard/kedro-viz` lists nothing and the path is gitignored; `viz-publish-stage` leaves `manifest.json` beside `index.html` with `export_commit` (40-hex, equal to `git rev-parse HEAD`), `export_date` (ISO 8601 UTC) and `kedro_viz_version` (equal to `deploy-viz-metadata`'s `version`); the workflow has one `actions/upload-artifact` step (`name: kedro-viz-export`, `retention-days: 90`, the staged path), no `steward deploy dashboard`, `git checkout -B main` or `git config user.name` step, `permissions.contents: read`, the path filter, `workflow_dispatch` and the stub-credentials step unchanged, and its job `if:` carries `PAUSE_KEDRO_VIZ_PUBLISH`
 **And** the registry row `kedro-viz-publish` names `switch: PAUSE_KEDRO_VIZ_PUBLISH` (its `paused-manually → live` move is the operator's, through steward's `ci` duty, after the workflow is re-enabled on GitHub); `docs/dashboard/README.md` names the artifact and no longer names `steward deploy dashboard`; with the flag off no manifest is written and the staged tree is byte-identical to today's; `kedro-test` and `kedro-catalog-check` green; the flag test runs the key in both states with `pyforge.testing_kit.flags.flag_states`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-70` (FR-70). Restored on the evidence of `archive-v6/epics.md` line 2278: FR/AD names FR-70.
+The entry covers `ATLAS-REQ-70` (FR-70).

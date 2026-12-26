@@ -124,7 +124,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not wire `gitgres` into the platform, `pixi.toml`, `pixi.lock` or any station; it stays a design reference.
 - Do not touch `src/shared/packages/pyforge-mason/`.
 - Do not open a staged-recipes, feedstock or upstream PR.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -204,7 +204,7 @@ Verification:
 
 Residual risks: GitHub commit archive sha256 may drift (G61); upstream tagging would require G109 source/version flip; global PG 18 pin may require recipe-local CBC on other platforms if render ever leaks 18.
 
-## Criteria from v6 epics.md (Story 21.3)
+## Criteria (Story 21.3)
 
 As the maintainer keeping `gitgres` as a design reference,
 I want a local conda recipe that builds its PostgreSQL extension and libgit2 backend against PostgreSQL 17,
@@ -229,6 +229,8 @@ sees `gitgres-backend` print its usage
 `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-53` (FR-53). `MASON-REQ-53` is restored from `archive-v6/epics.md` line 2314 (Story 21.3's `FR/AD` line: `spec-pyforge-mason CAP-31 (FR-53)`).
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

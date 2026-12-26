@@ -38,4 +38,3 @@ Minted 2026-10-24 from the Dream entry of that date, closing DW-atlas-37-6-2 and
 
 ## Notes
 
-- Converted from v6 `## Epic 38` (ledger key `epic-38`: done).

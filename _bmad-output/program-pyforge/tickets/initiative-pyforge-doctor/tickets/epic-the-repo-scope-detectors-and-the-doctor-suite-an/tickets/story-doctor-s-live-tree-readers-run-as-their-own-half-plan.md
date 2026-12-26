@@ -10,7 +10,6 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a CI job and a test task (spec-feature-flag-governance Q1; roster list)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
@@ -50,7 +49,7 @@ Type / Effort / Deps: feature / M / steward Story 117.4 (the two-halves conventi
 - Keep `run_git` the one subprocess site for `git grep`; keep the exit-code space `{0, 2, 130}`.
 
 **Never:**
-- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit `SPEC.md`; never reimplement a Doctor source as a subprocess.
+- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit the initiative ticket; never reimplement a Doctor source as a subprocess.
 
 </intent-contract>
 
@@ -92,7 +91,7 @@ Summary: built in the Wave 2 PR (2026-10-27) beside steward Story 117.4, under i
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 55.4)
+## Criteria (Story 55.4)
 
 As the operator whose pre-push preflight and PR CI wait on Doctor's lanes,
 I want doctor's live-tree readers run as their own half,
@@ -101,7 +100,6 @@ So that Doctor's verdicts arrive in seconds with nothing judged less.
 **Type:** feature • **Effort:** M • **Deps:** — (cross-station: steward:S-117.4, the two-halves convention, the trigger map keyed by job, the workflow shape) • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (relay: each station suite runs as its package-local and live-tree halves; operator ruling D4 of 2026-10-27) — no doctor CAP; AD-1 (library, not subprocess), AD-2 (closed exit-code space), AD-5 (one narrow, typed subprocess site)
 **Flag:** none (`flag-exempt: detector-or-gate`: a CI job and a test task; `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (`pyforge-doctor-test` collects the package-local tests; `pyforge-doctor-live-test` the live-tree readers, under the convention Story 117.4 fixes), the doctor files `test_station_tests_trigger_map.py` lists under `ROOT_HANDOFF_INPUTS["doctor"]` plus `tests/meta/**` and `unit/test_checks_env_hygiene.py` (the `src/**` reader), `.github/workflows/pyforge-station-tests.yml` (`doctor-live-test` job, gated on today's `doctor_paths`; `doctor-test` on the package and the shared surface)
-**Spec:** `planning-artifacts/specs/spec-55-4-doctor-s-live-tree-readers-run-as-their-own-half.md`
 **Given** doctor's unit suite (3881 tests, 390 s in CI) runs on every planning, `docs/dreams/`, `docs/governance/`, `archive/`, `recipes/*/recipe.yaml`, `.claude/skills` and `src/**` edit because 19 gatherer tests, the env-hygiene test and the persona/skf/portal meta tests read those trees (Story 98.1 derives `doctor_paths` from them)
 **When** the readers move into doctor's live-tree half under the convention Story 117.4 fixes, `pyforge-doctor-live-test` fires on `doctor_paths` and `pyforge-doctor-test` on the package and the shared surface, and the trigger map derives the package half's outside reads as empty
 **Then** a planning-only PR runs `doctor-live-test` and not `doctor-test`; a doctor `src/` edit runs both; the two halves together collect exactly what the old task collected

@@ -60,7 +60,7 @@ the fix uses (``prepared``), or one another row's fix uses whose last fix commit
 
 **Exits.** ``0`` the row is proved (and, with ``--per-hunk``, no hunk is unpinned); ``1`` it is not, naming the half
 that failed (``without-fix``, ``with-fix``, ``origin-main`` or ``hunk``); ``2`` the row cannot be judged (no such row,
-no ``fixed`` line, no test node, no fix commit, hunks that do not revert, a node ``HEAD`` no longer has, a node pytest
+no ``fixed`` line, no test node, no fix commit, hunks that do not revert, a node ``HEAD`` does not have, a node pytest
 cannot collect, an unjudged without-fix run, or an environment that cannot run). It writes no ledger row and no file
 outside its scratch (``prove-rows`` also writes its report under ``.steward/preflight/prove-rows/`` in a preflight
 run), creates no branch, and removes every scratch worktree and its admin entry on every exit. ``docs/map.yaml`` and
@@ -95,12 +95,11 @@ _STORE = planning_store.store_root(Path()).as_posix()
 _INITIATIVE_PREFIX = planning_store.initiative_dir(Path(), "steward").as_posix().removesuffix("steward")
 #: A station's deferred-work ledger: ``deferred-work-ledger.md`` in its initiative; group 1 is the station's short name.
 _LEDGER_RE = re.compile("^" + re.escape(_INITIATIVE_PREFIX) + r"([a-z][a-z0-9-]*)/deferred-work-ledger\.md$")
-#: The planning output folder the store sits in. A ledger before the store sat in it too: the conversion (Story 164.3)
-#: moved each station's v6 project ledger whole into the station's initiative.
+#: The planning output folder the store sits in. A range that moves a ledger moves it within this folder, so every
+#: ledger under it is read, wherever it sits.
 _OUTPUT = PurePosixPath(_STORE).parent.as_posix()
 _LEDGER_NAME = "deferred-work-ledger.md"
-#: The station of a ledger under ``_OUTPUT`` in either layout: group 1 of its first ``pyforge-<station>`` folder (a
-#: v6 project's, or an initiative's, whose prefix ends in ``pyforge-``).
+#: The station of a ledger under ``_OUTPUT``: group 1 of its first folder whose name ends in ``pyforge-<station>``.
 _STATION_DIR_RE = re.compile(r"(?:^|[/-])pyforge-([a-z][a-z0-9-]*)/")
 _ENTRY_RE = re.compile(r"^#{2,4}\s+(DW-[A-Za-z0-9][A-Za-z0-9-]*)", re.M)
 _RESOLUTION_RE = re.compile(r"^[ \t]*(?:-[ \t]+)?resolution:[ \t]*(.*)$")
@@ -453,15 +452,15 @@ def _adds_fixed(git: _Git, commit: str, ledger: str, ident: str) -> bool:
 
 
 def _ledger_station(ledger: str) -> str:
-    """The station package of a ledger under ``_OUTPUT``, in the store or in the layout before it."""
+    """The station package of a ledger under ``_OUTPUT``."""
     match = _STATION_DIR_RE.search(ledger)
     return f"pyforge-{match.group(1)}" if match else ""
 
 
 def _held_fixed(git: _Git, rev: str) -> dict[tuple[str, str], set[str]]:
     """``{(row, station package): its fixed values}`` over every deferred-work ledger tracked under ``_OUTPUT`` at
-    ``rev``, in the store or in the layout before it, read once a ``rev``. The conversion (Story 164.3) moved each
-    station's ledger whole, so a ``fixed`` value a ledger of the row's station held at ``rev`` is no fix after it."""
+    ``rev``, read once a ``rev``. A ledger may move whole within the folder, so a ``fixed`` value that any ledger of the
+    row's station held at ``rev`` is no fix after it."""
     if rev not in git.held:
         held: dict[tuple[str, str], set[str]] = {}
         listing = git.run("ls-tree", "-r", "--name-only", rev, "--", _OUTPUT, check=False)
@@ -1501,8 +1500,8 @@ def _commit_hunks(git: _Git, commit: str) -> list[_Hunk]:
 
 
 def _renames(git: _Git, base: str, last: str) -> dict[str, str]:
-    """``{earlier name: later name}`` for every rename in ``base..last`` (rule 6: a commit that touched a file under its
-    earlier name counts; the 157.2 review's M2, bug C)."""
+    """``{old path: new path}`` for every rename in ``base..last`` (rule 6: a commit that touched a file under the
+    path it had before the rename counts; the 157.2 review's M2, bug C)."""
     renamed: dict[str, str] = {}
     out = git.run("log", "--format=", "--name-status", "-M", "--diff-filter=R", f"{base}..{last}")
     for line in out.split("\n"):
@@ -1816,7 +1815,7 @@ def prove_row(
         for each in nodes:
             each_file, environments[each] = _node_file(git, station, each, last)
             if not _defines_node(git.show("HEAD", each_file) or "", each):
-                raise _Unjudged(f"{ident}: HEAD no longer has the node {each}, so its proof stands for nothing")
+                raise _Unjudged(f"{ident}: HEAD does not have the node {each}, so its proof stands for nothing")
         for needed in dict.fromkeys(environments.values()):
             if not env_ready(needed):
                 raise _Unjudged(

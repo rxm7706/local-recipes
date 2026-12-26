@@ -1,7 +1,7 @@
 ---
 sources:
   - .agents/skills/conda-forge-expert/scripts/_http.py
-  - .agents/skills/conda-forge-expert/scripts/detail_cf_atlas.py
+  - .agents/skills/conda-forge-expert/scripts/detail_conda_forge_atlas.py
   - .pixi/config.toml
   - docs/reference/pixi-config-jfrog.example.toml
   - .github/workflows/pages.yml
@@ -12,7 +12,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - .agents/skills/conda-forge-expert/scripts/vulnerability_scanner.py
   - .agents/skills/conda-forge-expert/scripts/cve_manager.py
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # Enterprise Deployment & Air-Gapped Environments
@@ -36,9 +36,6 @@ means something different for each surface:
 | The **platform** Helm chart (`src/platform/deploy/charts/platform/`) | **Yes, but human-triggered** | Deploys the Django platform (web/worker/beat/consumers, Postgres, Redis, optional Keycloak) via manual `helm install` or the `workflow_dispatch`-only `.github/workflows/platform-deploy.yml` against a Warden-verified digest — never automatic on push. See [`platform-deployment-architecture.md`](platform-deployment-architecture.md) and §§ 7-8 below |
 | Other containers (root `Containerfile`, the two `src/platform/compose/*/Containerfile` sidecars) | **No — built and gate-checked in CI only** | The root Guild `Containerfile` and the sidecar Containerfiles are built by `.github/workflows/pyforge-station-tests.yml` / `platform-ci.yml` and run through `scripts/container-gates` (secrets-scan, volumes), but nothing pushes or runs them as a deployed service — CI build-time verification, not deployment |
 | `helm/lasuite-docs/values.yaml` | **No** | A values override with no chart and no apply step — a design/intent artifact, unreferenced by any in-repo code path |
-
-The `sentinel` wiki agent and its `conf/base/knowledge.yml` were archived on 2026-12-03 (`archive/src/sentinel/`,
-`archive/conf/base/knowledge.yml`); no deploy path ever read them.
 
 Treat `helm/lasuite-docs/` as a design/intent artifact, not a deployable unit — nothing
 in this repo applies it automatically.
@@ -177,9 +174,9 @@ jobs:
 
 ### Cross-host credential leak (security warning)
 
-The skill's HTTP helper at `.agents/skills/conda-forge-expert/scripts/_http.py` used to attach the `X-JFrog-Art-Api` header to **every** outbound request whenever `JFROG_API_KEY` was set, whatever the destination host. It no longer does. `auth_headers_for` now gates JFrog credentials (the API key, or `JFROG_USERNAME` + `JFROG_PASSWORD`) to hosts the operator configured as a mirror: a host named by a set `*_BASE_URL` env var or by the pixi config's `mirrors`, `default-channels` or `pypi-config` index URLs. The helper's own public fallback hosts never qualify, and `github.com` / `api.github.com` are always excluded.
+The skill's HTTP helper at `.agents/skills/conda-forge-expert/scripts/_http.py` sends the `X-JFrog-Art-Api` header only to a configured mirror. `auth_headers_for` gates JFrog credentials (the API key, or `JFROG_USERNAME` + `JFROG_PASSWORD`) to hosts the operator configured as a mirror: a host named by a set `*_BASE_URL` env var or by the pixi config's `mirrors`, `default-channels` or `pypi-config` index URLs. The helper's own public fallback hosts never qualify, and `github.com` / `api.github.com` are always excluded.
 
-Three exposures remain:
+Three exposures stand:
 
 - **A `default` entry in `~/.netrc`.** With the gate in place, a request to an unconfigured host falls through to the `.netrc` lookup, so a `default` entry sends its Basic credentials to public hosts. Name the machine explicitly instead.
 - **Self-hosted forges.** A GHES or GitLab host named by `GITHUB_API_BASE_URL` / `GITLAB_API_BASE_URL` counts as configured and receives the JFrog credential, not `GITHUB_TOKEN`.
@@ -212,7 +209,7 @@ Three exposures remain:
 - `atlas-phase F` or `bootstrap-data` in `auto` mode without `S3_PARQUET_BASE_URL` override — AWS S3
 - `atlas-phase H` in `cf-graph` mode — `github.com` tarball
 
-This document is the canonical source for the leak and its mitigations; the retired per-station `project-context.md` rulebooks (Story 30.2, 2026-09-06) used to mirror an older, less complete copy of it.
+This document is the canonical source for the leak and its mitigations.
 
 ## 3. PyPI Source URLs in Recipes
 
@@ -248,7 +245,7 @@ Older recipes carry it; rewrite to the predictable form on touch.
 
 Every form ends on `files.pythonhosted.org`. On 2026-12-23 `https://pypi.org/packages/source/r/requests/requests-2.31.0.tar.gz` answered 301 to the same path on `files.pythonhosted.org`, and that path answered 302 to the hashed object. So a recipe's source fetch needs a route to `files.pythonhosted.org`: the second remote that § 4 sets up for `pixi install`.
 
-An earlier version of this section required `pypi.org/packages/...`, on the ground that one `pypi.org` remote proxies it and a `files.pythonhosted.org` URL bypasses that remote. Neither that claim nor the layout of a `files.pythonhosted.org` remote behind Artifactory was run for this page. Check your own proxy with the commands below before a build queue depends on it.
+Whether one `pypi.org` remote proxies `pypi.org/packages/...` while a `files.pythonhosted.org` URL bypasses that remote was not run for this page, and neither was the layout of a `files.pythonhosted.org` remote behind Artifactory. Check your own proxy with the commands below before a build queue depends on it.
 
 ### Verification
 
@@ -336,13 +333,13 @@ Probed against the pixi 0.87.0 binary on 2026-12-23 (`pixi config list` over a s
 | `pypi-config.extra-index-urls` | list of URL | Fallback indexes; uv tries each in order. |
 | `pypi-config.keyring-provider` | enum | Only `"disabled"` or `"subprocess"` are accepted. It did not reach a mirrored request (see Auth below). |
 | `pypi-config.allow-insecure-host` | list of host | Skip TLS verification for specific hosts (foot-gun — prefer `tls-root-certs`). |
-| `tls-root-certs` | enum | `"webpki"` (Mozilla bundle) or `"system"` (OS trust store). `"native"` still parses but warns that it is deprecated and renamed to `"system"`; `"all"` also parses with a warning. Most enterprise users want `"system"` to pick up corporate CA roots. |
+| `tls-root-certs` | enum | `"webpki"` (Mozilla bundle) or `"system"` (OS trust store). `"native"` and `"all"` parse with a deprecation warning; write `"system"`. Most enterprise users want `"system"` to pick up corporate CA roots. |
 | `tls-no-verify` | bool | Global TLS bypass — never set this in prod. |
 | `run-post-link-scripts` | enum | `"insecure"` or `"false"`. The tracked project config already sets `"insecure"`. Set to `"insecure"` when packages fail because post-link / activation scripts didn't run — common with Intel MKL, CUDA, and internal tooling wheels. Pixi disables them by default for safety; opting in is reasonable on a curated internal JFrog feed. |
 | `proxy-config.{http,https,non-proxy-hosts}` | strings / list | Only if you're behind an HTTP CONNECT forward proxy. |
 | `default-channels` | list of URL/spec | Channels for commands that take none from a workspace (`pixi exec`, `init`, `global install`). A workspace install ignores it; route installs with `mirrors`. Set to your JFrog Conda Virtual Repository (e.g., `https://<jfrog-host>/artifactory/api/conda/conda-forge-external-virtual`). |
 | `repodata-config.disable-sharded` | bool | Set to `true` so pixi requests classic `repodata.json` instead of sharded repodata. Most JFrog Conda Remote Repository deployments don't proxy the sharded protocol correctly (404s during solve). |
-| `repodata-config.disable-{zstd,bzip2}` | bool | Companion toggles for compressed repodata formats; flip to `true` if your JFrog returns 404s on `.json.zst` or `.json.bz2` requests. `disable-jlap` is no longer a key: pixi 0.87.0 ignores it with a warning. |
+| `repodata-config.disable-{zstd,bzip2}` | bool | Companion toggles for compressed repodata formats; flip to `true` if your JFrog returns 404s on `.json.zst` or `.json.bz2` requests. `disable-jlap` is not a key: pixi 0.87.0 ignores it with a warning. |
 | `mirrors` | table | URL mirrors, what routes `pixi install` through JFrog: `{ "https://conda.anaconda.org/conda-forge" = ["https://<jfrog>/artifactory/api/conda/conda-forge-external-virtual"] }`, one entry per channel the workspace uses, plus the two PyPI hosts above. |
 | `authentication-override-file` | path | JSON file mapping hosts to tokens. |
 
@@ -377,20 +374,20 @@ Common signatures:
 
 Add a **second** Remote Repository targeting `https://files.pythonhosted.org/`, and use it as the target of the second `[mirrors]` entry above. A lock file that records `files.pythonhosted.org` URLs needs that entry. This is the same repository §3 refers to for recipe source URLs.
 
-## 5. `detail-cf-atlas` build-matrix fallback (v6.1.0+)
+## 5. `detail-conda-forge-atlas` build-matrix fallback
 
-The `detail-cf-atlas` script now has a two-stage chain for the build-matrix section. This matters for air-gapped users because **the two stages hit completely different APIs and your IT may have proxied one but not the other**.
+The `detail-conda-forge-atlas` script has a two-stage chain for the build-matrix section. This matters for air-gapped users because **the two stages hit completely different APIs and your IT may have proxied one but not the other**.
 
 ### Stage 1: anaconda.org files API (preferred)
 
-`detail_cf_atlas.py:fetch_anaconda_files` hits `https://api.anaconda.org/package/conda-forge/<name>/files`. Override the base via:
+`detail_conda_forge_atlas.py:fetch_anaconda_files` hits `https://api.anaconda.org/package/conda-forge/<name>/files`. Override the base via:
 
 ```bash
 export ANACONDA_API_BASE=https://artifactory.corp/artifactory/anaconda-org-remote
 export ANACONDA_API_BASE_URL=$ANACONDA_API_BASE
 ```
 
-> **Var name:** the two scripts read different names, so set both. `detail_cf_atlas.py`
+> **Var name:** the two scripts read different names, so set both. `detail_conda_forge_atlas.py`
 > reads only `ANACONDA_API_BASE` (no `_URL`). `conda_forge_atlas.py` resolves
 > `ANACONDA_API_BASE_URL` (the `*_BASE_URL` family in § 6) first, then falls back to
 > `ANACONDA_API_BASE`.
@@ -434,14 +431,14 @@ Build matrix (7 subdirs, latest per subdir from anaconda.org)
 ### What you lose on the fallback
 
 - **`upload_time`** — `current_repodata.json` carries `timestamp` (build time, in millis), not upload time. The renderer prints the date column as empty when this happens. The data is still there; it's just a slightly different timestamp.
-- **Stale-only builds** — `current_repodata.json` is a subset of `repodata.json`: only the latest version per Python tag per subdir. If a package had a build that's been superseded for the same Python version, it won't appear. In practice this is what you want anyway.
+- **Stale-only builds** — `current_repodata.json` is a subset of `repodata.json`: only the latest version per Python tag per subdir. An older build of a package for the same Python version won't appear. In practice this is what you want anyway.
 - **Deprecated subdirs** — `win-32` (deprecated 2018) is excluded from the standard subdir set. If the atlas record happens to track a historical win-32 build, it won't show on the fallback path. You'll see `linux-64`, `linux-aarch64`, `linux-ppc64le`, `noarch`, `osx-64`, `osx-arm64`, `win-64`.
 
 ### Verifying the fallback
 
 ```bash
 # Force the files API to fail and confirm the channel mirror picks up the slack:
-ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-cf-atlas django
+ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-conda-forge-atlas django
 
 # Check the source-summary footer — you should see anaconda failing AND
 # conda-forge channel (repodata) succeeding, with the resolved base URL.
@@ -455,7 +452,7 @@ ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-cf-atlas django
 ANACONDA_API_BASE=https://nope.invalid \
 CONDA_FORGE_BASE_URL=https://artifactory.corp/artifactory/conda-forge-remote \
 JFROG_API_KEY=$MY_TOKEN \
-  pixi run -e cfe detail-cf-atlas django
+  pixi run -e cfe detail-conda-forge-atlas django
 ```
 
 ## 6. Runtime enterprise routing — the `*_BASE_URL` override family
@@ -476,7 +473,7 @@ Each `resolve_*_urls()` helper in `_http.py` reads one env var. Three are read o
 | `PYPI_BASE_URL` | `pypi.org/simple` | the scripts' index lookups; a recipe build does not read it and takes its source through `[mirrors]` (§ 3) |
 | `PYPI_JSON_BASE_URL` | `pypi.org/pypi/<pkg>/json` | `generate_recipe_from_pypi`, version checks |
 | `CONDA_FORGE_BASE_URL` | `conda.anaconda.org/conda-forge` repodata | atlas build-matrix, feedstock reuse |
-| `ANACONDA_API_BASE_URL` | `api.anaconda.org` files/metadata API | atlas build; `detail-cf-atlas` reads `ANACONDA_API_BASE` (§5) |
+| `ANACONDA_API_BASE_URL` | `api.anaconda.org` files/metadata API | atlas build; `detail-conda-forge-atlas` reads `ANACONDA_API_BASE` (§5) |
 | `GITHUB_API_BASE_URL` | `api.github.com` | version/release checks |
 | `GITHUB_BASE_URL` | `github.com` (tarballs, git) | GitHub-source recipes, cf-graph |
 | `GITHUB_RAW_BASE_URL` | `raw.githubusercontent.com` | raw file fetch |

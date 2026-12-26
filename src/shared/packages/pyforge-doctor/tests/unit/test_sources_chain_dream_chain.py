@@ -19,6 +19,7 @@ here -- see the story spec's own Tasks & Acceptance for the requirement.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -431,9 +432,8 @@ def _remedies_of_the_three_inv3_fails(tmp_path: Path) -> dict[str, str]:
 
 
 def test_the_inv3_remedies_name_the_v7_route(tmp_path: Path) -> None:
-    """BMAD v7 removed the ``bmad-prd``, ``bmad-architecture`` and ``bmad-create-epics-and-stories`` skills (steward Story
-    164.1; the estate's skills are listed in ``docs/governance/bmad-module-set.toml``), so the remedies, which named
-    them, now name the v7 route: John (``bmad-agent-pm``) writes the PRD and Winston (``bmad-agent-architect``) the
+    """The remedies name the installed skills (``docs/governance/bmad-module-set.toml`` lists them): John
+    (``bmad-agent-pm``) writes the PRD and Winston (``bmad-agent-architect``) the
     architecture into their ``prd-*`` and ``architecture-*`` folders beside the initiative ticket, and Sofia
     (``bmad-agent-po``) slices the initiative into epics in its ``tickets/tickets.toml``."""
     remedies = _remedies_of_the_three_inv3_fails(tmp_path)
@@ -447,9 +447,8 @@ def test_the_inv3_remedies_name_the_v7_route(tmp_path: Path) -> None:
     assert "architecture-<slug>/" in remedies["architecture-not-sharded"]
     assert "beside the initiative ticket" in remedies["architecture-not-sharded"]
     assert "bmad-agent-po" in remedies["epics-missing"] and "tickets/tickets.toml" in remedies["epics-missing"]
-    for remedy in remedies.values():
-        for removed in ("bmad-prd", "bmad-architecture", "bmad-create-epics-and-stories"):
-            assert removed not in remedy
+    named = {skill for remedy in remedies.values() for skill in re.findall(r"bmad-[a-z-]+", remedy)}
+    assert named == {"bmad-agent-pm", "bmad-agent-architect", "bmad-agent-po"}
 
 
 def test_the_inv3_remedy_is_in_the_message_a_person_reads(tmp_path: Path) -> None:
@@ -664,7 +663,7 @@ def test_one_malformed_spec_does_not_hide_another_specs_real_fail(
 # --- Unreadable input directories ------------------------------------------------
 #
 # `Path.glob` swallows `OSError` mid-traversal and yields nothing, so an
-# unreadable input directory used to be indistinguishable from an empty one --
+# unreadable input directory looks to it like an empty one --
 # and "empty" reads as a clean chain. These pin the honest degradation.
 
 

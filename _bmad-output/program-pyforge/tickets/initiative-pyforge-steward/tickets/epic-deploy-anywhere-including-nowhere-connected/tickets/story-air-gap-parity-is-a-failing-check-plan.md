@@ -7,7 +7,7 @@ status: done
 baseline_revision: '585d1799199bb7e29c9a3134bc373f13ce5632db'
 review_loop_iteration: 0
 followup_review_recommended: true
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/ARCHITECTURE-SPINE.md']
+context: []
 warnings: ['oversized']
 deferred:
   - summary: >-
@@ -121,7 +121,7 @@ story proves exactly that, decisively, with a real network block and a cache-evi
 against a false-green warm-cache pass; the pip layer is a stated, deliberate non-goal here, not a
 silent gap. Do not stand up a real JFrog/Artifactory instance -- the mirror is a plain local
 directory. Do not re-prove the Ingress path (12.2 already does) or add OCP-specific checks
-(12.7's job, needs a live cluster, not available here). Do not touch `sprint-status-ledger.yaml`
+(12.7's job, needs a live cluster, not available here). Do not move this Story's status
 or promote this spec -- that is the coordinating session's job after PR review.
 
 ## I/O & Edge-Case Matrix
@@ -146,7 +146,6 @@ or promote this spec -- that is the coordinating session's job after PR review.
 - `docs/reference/pixi-config-jfrog.example.toml` -- the authoritative `[mirrors]` table schema/format reference (`{"<original-channel-url>" = ["<mirror-url>", ...]}`).
 - `.dockerignore` -- confirmed no catch-all pattern would exclude a new top-level mirror directory (only named entries like `.env`/`.secrets`/`.pixi/*` are excluded); no change needed if the mirror dir is created at CI-runtime only (not committed) with a non-colliding name, e.g. `ci-airgap-mirror/`.
 - `src/platform/platformapp/static/{css,js}/vendor/` -- already-vendored assets (Story 10.1 established zero-CDN-by-construction; the Containerfile's own comment documents stripping CDN `sourceMappingURL` references). This story adds the CI proof; it does not change these assets.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-12-1-the-vanilla-chart-with-an-ocp-overlay.md` and `spec-12-2-gke-as-a-portability-profile.md` -- prior-story Dev Notes; both explicitly flagged air-gap as out of scope for themselves ("no air-gap check (12.3)").
 
 ## Tasks & Acceptance
 
@@ -298,7 +297,7 @@ trusted from the implementation subagent's self-report):**
   runner network stack; a runner image change could in principle alter this, though the job's
   own precondition step would fail loudly (not silently) if `ip6tables` were ever unavailable.
 
-## Criteria from v6 epics.md (Story 12.3)
+## Criteria (Story 12.3)
 
 **Type:** test • **Effort:** L • **Deps:** S-10.3, S-12.1 • **FR/AD:** pap:PLTFRM-CAP-6
 **Surface:** platform CI, mirror-only channel config
@@ -307,6 +306,6 @@ end-to-end — image from an internal/local registry, lockfile resolved from mir
 channels, zero CDN references in served assets, credentials via secret mounts only — and any
 external reference is a FAILING check, not a warning. **Closeout consult (2026-08-22):** re-evaluate mason's parked `spec-miniforge-installer` — unpark if the air-gap run surfaces an offline-Python-distributable need beyond pixi+mirrored channels; else recommend archive-as-never-needed.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 1011, the archived Story 12.3's `**FR/AD:**` field: pap:CAP-6
+The entry covers `PLTFRM-CAP-6`.

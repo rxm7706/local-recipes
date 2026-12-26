@@ -1,6 +1,6 @@
 # Public contract — pyforge-testing-kit
 
-Companion to `SPEC.md` (TEST-CAP-6; FR-253). It records the public surface of `pyforge.testing_kit`, the shared
+Companion to the initiative ticket (TEST-CAP-6; FR-253). It records the public surface of `pyforge.testing_kit`, the shared
 test-support kit that eight stations' tests import: every module and its public names, the pytest fixtures and
 markers, the run-dependencies, the members bound to this estate and the Python floor. The kit is routed `rebuild`
 (ruling 3 of 2026-11-10): a second root that rebuilds it from this Spec rebuilds this surface.
@@ -182,10 +182,10 @@ wrote.
   stem>-plan.md`, written with `title`, `ticket` and `status` and then the chosen keys; a chosen key that is one of
   those replaces it. A frontmatter value that is a list holding a mapping (a `deferred:` list) is written as a block
   list; `body` follows the frontmatter after one blank line.
-- `Entry` — frozen dataclass `(id, title, type="story", after=(), risk=None, notes=(), v6_key=None, story=None,
+- `Entry` — frozen dataclass `(id, title, type="story", after=(), risk=None, notes=(), ledger_key=None, story=None,
   body="", plan=None, covers=(), table={}, listed=True, description=None, verify=None)`: one `[[entry]]` of an
   epic's `tickets.toml` (`description` and `verify` written as strings right after `title` when not `None`;
-  `after`, `risk`, `notes`, `v6_key` and `covers` written when given; then the keys of `table`, such as `hitl`, a
+  `after`, `risk`, `notes`, `ledger_key` and `covers` written when given; then the keys of `table`, such as `hitl`, a
   key of `table` that is one of those replacing it). `story=None` writes no story file (the script reads
   the ticket as `planned`); a mapping writes `<type>-<slug of the title>.md` with the keys the script's `pull` writes
   (`id`, `type`, `title`, `parent`, `after`, `hitl`) and then the mapping's own (`surface`, `difficulty` and a flag
@@ -203,14 +203,14 @@ wrote.
   holds `frontmatter` after `type` and `title` (a mapping by Spec slug, such as `surface`, as a block) and `body`
   after its heading (the requirement lines and the `verified:` lines under them, as the test writes them); `memlog`
   and `deferred_work` are the text of `.memlog.md` and `deferred-work-ledger.md` beside the ticket; `files` maps a
-  path relative to the initiative's folder to its text (`archive-v6/`, a Spec's companion folder, a run folder).
+  path relative to the initiative's folder to its text (a Spec's companion folder, a run folder).
 - `BuiltStore` — frozen dataclass `(root, store, initiatives, story_files, plans, epics={})`: what `build_store`
   wrote; `initiatives` maps each short name to its folder, `story_files` and `plans` map `<name>:<epic id>.<entry
   id>` to the file written, `epics` maps `<name>:<epic id>` to the epic's folder.
 - `build_store` — `(root, initiatives, *, title="PyForge (kit)", files=None) -> BuiltStore`: writes the program file
   and its `tickets.toml` (the initiatives in the order given), each initiative's file and `tickets.toml`, each epic's
   file and `tickets.toml`, the story files and plans asked for, and, last, the files of each level's `files`
-  (`files` here is relative to the program's folder, such as `migration-v6-v7/`); a file path that names a file the
+  (`files` here is relative to the program's folder); a file path that names a file the
   builder wrote replaces it. A name that is no initiative raises `pyforge.core.planning_store.PlanningStoreError`;
   two initiatives, epic ids, epic slugs, entry ids or story file names that are one, a frontmatter or table key that
   is not a plain name, a value that is not a string, an integer, a boolean, a list or a mapping, a file path that
@@ -247,7 +247,7 @@ imports the kit.
 ## Run-dependencies
 
 Declared in `pyproject.toml` (`[project] dependencies`) and `pixi.toml` (`[package.run-dependencies]`). The
-stdlib-leaf premise of Q-26 was retired on 2026-09-30 (marshal Story 74.1).
+kit is not a stdlib leaf (Q-26).
 
 - `pyforge-core` — `branch_diff_guard` runs every `git` call through `pyforge.core.process.PosixProcess`;
   `ticket_store` finds every path of the store it writes through `pyforge.core.planning_store`.

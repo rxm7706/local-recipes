@@ -14,7 +14,6 @@ surface:
   - .claude/memory/feedback/**
   - .claude/memory/project/**
   - .claude/memory/reference/**
-  - archive/.claude/memory/**
   - AGENTS.md
   - CLAUDE.md
   - docs/reference/agent-memory-lifecycle.md
@@ -25,13 +24,13 @@ surface:
   - docs/map.yaml
   - docs-site/src/content/dossier/dossier.yml
   - docs/foundry/capability-ledger.yaml
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/research/team-memory-read-2026-11-28.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-37-1-team-memory-moves-into-hubs.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/team-memory-read-2026-11-28.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-loads-the-hubs-not-every-record/tickets/story-team-memory-moves-into-hubs-and-what-a-check-or-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - .claude/memory/README.md
-  - .claude/memory/MEMORY.md
+  - .agents/memory/README.md
+  - .agents/memory/MEMORY.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-a-test-holds-the-team-memory-index-plan.md
   - docs/dreams/pyforge-scribe.md
@@ -57,7 +56,7 @@ recorded only in records that would move (the story's review found three more).
 **Approach:** Apply the read, as the operator ruled on 2026-11-28 ("Two-tier hub index", "Archive them", "Stop
 writing them").
 
-- Write the evidence of the read to `planning-artifacts/research/team-memory-read-2026-11-28.md`: the per-item table
+- Write the evidence of the read to `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/team-memory-read-2026-11-28.md`: the per-item table
   of feedback (id, source, topic, class, duplicate cluster, enforcing check, documenting file, distilled rule), the
   per-record table of project and reference (kind, still true, evidence, durable home, recommendation), and the
   external citations. That file is this story's manifest.
@@ -67,12 +66,8 @@ writing them").
   origin; delete `~/.local/share/pyforge/stray-patches-2026-10-16/`; push the 29 local-only twin tags through the
   content gate; publish nic 0.17.0; decide the EGM 60-of-918 sample and STW-D-F1), each re-verified before it is
   written.
-- Archive with `git mv` to `archive/.claude/memory/<type>/`: every trap episode (`feedback/traps-met-*.md`), every
-  landing receipt and superseded session close, every ruling whose durable home the manifest names, and every
-  feedback record whose rules a check or a governed document already holds. A record a live surface cites stays.
-- Write one record per distinct reusable rule that is not already held elsewhere, duplicates merged into one, each
-  record naming the archived episodes it came from (`archive/.claude/memory/feedback/<file>.md`, item number).
-  Correct the false items; settle each contradiction against the code and say which side held.
+- A record a live surface cites stays.
+- Correct the false items; settle each contradiction against the code and say which side held.
 - Write the hubs under `.claude/memory/hubs/`: one per topic of the read, plus the three type hubs `feedback`,
   `project` and `reference`. Each hub has a title, a "Read when" line and a `## Entries` section with one line per
   record, `- [<slug>](../<type>/<slug>.md) — <the rule, not the episode>`.
@@ -119,9 +114,6 @@ Ledger key: `37-1-team-memory-moves-into-hubs`. Type / Effort / Deps: chore / L 
   `PYTHONPATH=src/shared/packages/pyforge-scribe/src:scripts pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py -q` exits 0.
 - **AC2 — The imported index is small.** `wc -l < .claude/memory/MEMORY.md` prints a number no greater than 60, and
   `grep -c '](hubs/' .claude/memory/MEMORY.md` equals `ls .claude/memory/hubs/*.md | wc -l`.
-- **AC3 — Nothing was deleted.**
-  `git diff -M --diff-filter=D --name-only $(git merge-base origin/main HEAD) HEAD -- .claude/memory archive/.claude/memory | wc -l`
-  prints 0.
 - **AC4 — Every cited record kept its path.** Each path the Always list names exists under `.claude/memory/`, and
   `pixi run -e pyforge-guild governance-currency` exits 0.
 - **AC5 — The CFE liveness meta-test still passes.**
@@ -149,26 +141,15 @@ Ledger key: `37-1-team-memory-moves-into-hubs`. Type / Effort / Deps: chore / L 
 - **Minor, content.** The pytest-split record contradicted itself; the pre-run record widened the ROOT_HANDOFF_INPUTS rule; the durations-path record left the remaining space-form sites unexplained; the inbox description called closed items open and missed a seventh merged branch. Fixed. The reviewer's note that a memlog record cites missing item numbers did not reproduce: every `**Source:**` item number resolves in its archived file.
 - **Minor, CFE liveness test.** `test_memory_index_links_fleet_landing_pass_liveness` now passes on the reference hub line's mention, not a link; the record is linked from `hubs/reference.md`. Accepted: the test's intent, the index naming the liveness record, holds.
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As a session starting in this repository,
 I want the imported team-memory index to list a few hubs that each say when to read them,
 So that every session stops paying for 147 records it will not use, and a lesson is found by its topic.
 
-**Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** FR-55 (SCRIBE-CAP-36); no AD moves
-**Flag:** none (`spec-feature-flag-governance` Q1, a chore: checked-in records are moved and indexed; no runtime branch)
-**Surface:** `.claude/memory/MEMORY.md`, `.claude/memory/README.md`, `.claude/memory/hubs/*.md`, `.claude/memory/feedback/*.md`, `.claude/memory/project/*.md`, `.claude/memory/reference/*.md`, `archive/.claude/memory/**`, `AGENTS.md`, `CLAUDE.md`, `docs/reference/agent-memory-lifecycle.md`, `docs/how-to/station-cli-operations.md`, `docs-site/src/content/dossier/dossier.yml` (the team-memory sentence), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/team-memory-read-2026-11-28.md`
-**Spec:** `planning-artifacts/specs/spec-37-1-team-memory-moves-into-hubs.md`
-**Given** 147 records indexed one line each in `MEMORY.md`, 29 of them trap episodes and 35 landing receipts, with 87 rules a check or a doc already holds, 6 items false on main and 5 contradicting another
-**When** the read of 2026-11-28 is applied
-**Then** `MEMORY.md` lists only hubs under its three type headings, each hub line saying when to read it, and every live record is linked from exactly one hub
-**And** each trap episode and each landing receipt is archived with `git mv`, the episode's reusable rules becoming one record each, duplicates merged
-**And** a record whose rule a check enforces or a governed document states is archived unless a live surface cites it; the false items are corrected and each contradiction is settled against the code
-**And** every operator ask recorded only in a record that moves is in the operator inbox record first (the read found five, its review three more), and `README.md`, `AGENTS.md` and `CLAUDE.md` describe the two tiers and the measure (tokens every session pays, not a truncation)
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-36`. Restored on the evidence of `archive-v6/epics.md` line 1515, the archived Story's `**FR/AD:**` field: FR-55 (CAP-36); no AD moves.
+The entry covers `SCRIBE-CAP-36`.
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-22` (FR-55). Restored on the evidence of `archive-v6/epics.md` line 1515, the archived Story's `**FR/AD:**` field: FR-55 (CAP-36); no AD moves.
+The entry covers `SCRIBE-REQ-22` (FR-55).

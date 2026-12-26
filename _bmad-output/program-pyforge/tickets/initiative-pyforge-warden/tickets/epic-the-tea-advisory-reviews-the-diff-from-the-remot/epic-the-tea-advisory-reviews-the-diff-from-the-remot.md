@@ -37,4 +37,3 @@ Minted 2026-09-27 (night) from the station Dream's entry of the same name, closi
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).

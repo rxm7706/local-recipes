@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/tests/integration/publish/test_emit_range.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
@@ -125,12 +124,11 @@ Type / Effort / Deps: fix / S / none.
 - Reproduction before the fix: delayed-write harness, log `[]` right after the query, `[206]` a second later.
 - After the fix: `test_emit_range.py` 13 passed; the mutation (206 appends after the write) → `1 failed`.
 
-## Criteria from v6 epics.md (Story 29.1)
+## Criteria (Story 29.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-16 (Story 8.2 shipped the Range proof) • AD-2, AD-11
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/tests/integration/publish/test_emit_range.py` (`_RangeServer`'s handler and one new test, only), the `spec-pyforge-atlas` memlog (the surface reconcile), `scripts/.spec-surface-baseline.json` (the scoped stamp)
-**Spec:** `planning-artifacts/specs/spec-29-1-the-range-test-server-records-each-response-before-the-client-can-read-it.md`
 **Given** `0d5702f516`, where the handler appends to `codes`, `ranges`, `range_spans` and `bytes_served` after `self.wfile.write(data)`, and a handler delayed 0.5 s after each body write: the log reads `[]` right after a `count(*)` query and `[206]` a second later
 **When** a client reads from `_RangeServer`
 **Then** every branch (206, 200, 416) records the response before writing any of it, so the log is complete when the client can read the response; a new regression test delays each body write and asserts the request is in the log as soon as the query returns

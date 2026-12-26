@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 117.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-1-the-steward-suite-runs-under-pytest-xdist-and-its-serial-remainder-alone"
+ledger_key = "117-1-the-steward-suite-runs-under-pytest-xdist-and-its-serial-remainder-alone"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-2-a-station-s-coverage-floor-is-judged-from-its-own-suite-s-run-and-coverage-gates-yml-retires"
+ledger_key = "117-2-a-station-s-coverage-floor-is-judged-from-its-own-suite-s-run-and-coverage-gates-yml-retires"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-3-the-preflight-admits-lanes-longest-first-by-the-cores-they-will-use"
+ledger_key = "117-3-the-preflight-admits-lanes-longest-first-by-the-cores-they-will-use"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-4-each-station-suite-runs-as-its-package-local-and-live-tree-halves"
+ledger_key = "117-4-each-station-suite-runs-as-its-package-local-and-live-tree-halves"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget"
+ledger_key = "117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary"
+ledger_key = "117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors"
+ledger_key = "117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite"
+ledger_key = "117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.1"]
 hitl = false
 risk = "low"
-v6_key = "117-9-the-steward-suite-s-slowest-tests-shed-their-subprocesses-repos-and-sleeps"
+ledger_key = "117-9-the-steward-suite-s-slowest-tests-shed-their-subprocesses-repos-and-sleeps"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = ["117.4", "117.6", "117.8"]
 hitl = false
 risk = "low"
-v6_key = "117-10-each-station-suite-runs-as-sharded-jobs-whose-coverage-the-gate-merges"
+ledger_key = "117-10-each-station-suite-runs-as-sharded-jobs-whose-coverage-the-gate-merges"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "S
 after = ["117.2"]
 hitl = false
 risk = "low"
-v6_key = "117-11-the-changes-gate-and-the-gate-diffs-run-on-shallow-fetches-of-the-pr-base"
+ledger_key = "117-11-the-changes-gate-and-the-gate-diffs-run-on-shallow-fetches-of-the-pr-base"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-174", "STEWRD-CAP-175"
 after = ["117.6"]
 hitl = false
 risk = "low"
-v6_key = "117-12-the-platform-suite-runs-under-xdist-with-its-checks-in-a-parallel-job"
+ledger_key = "117-12-the-platform-suite-runs-under-xdist-with-its-checks-in-a-parallel-job"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-13-the-herald-job-builds-on-the-checkout-s-filesystem"
+ledger_key = "117-13-the-herald-job-builds-on-the-checkout-s-filesystem"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.4"]
 hitl = false
 risk = "low"
-v6_key = "117-14-the-trigger-map-is-derived-once-and-the-lockfile-is-read-by-the-c-loader"
+ledger_key = "117-14-the-trigger-map-is-derived-once-and-the-lockfile-is-read-by-the-c-loader"
 
 [[entry]]
 id = 15
@@ -178,7 +178,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.3", "117.5"]
 hitl = false
 risk = "low"
-v6_key = "117-15-a-fresh-worktree-admits-lanes-longest-first-and-an-xdist-lane-s-workers-follow-its-expected-work"
+ledger_key = "117-15-a-fresh-worktree-admits-lanes-longest-first-and-an-xdist-lane-s-workers-follow-its-expected-work"
 
 [[entry]]
 id = 16
@@ -190,7 +190,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["103.3"]
 hitl = false
 risk = "low"
-v6_key = "117-16-the-scripts-lib-lane-runs-under-xdist-and-builds-its-flag-reports-once"
+ledger_key = "117-16-the-scripts-lib-lane-runs-under-xdist-and-builds-its-flag-reports-once"
 
 [[entry]]
 id = 17
@@ -202,7 +202,7 @@ covers = ["STEWRD-CAP-154", "STEWRD-REQ-48"]
 after = ["66.2", "71.3"]
 hitl = false
 risk = "low"
-v6_key = "117-17-a-push-reuses-the-green-verdict-its-tree-already-has"
+ledger_key = "117-17-a-push-reuses-the-green-verdict-its-tree-already-has"
 
 [[entry]]
 id = 18
@@ -214,7 +214,7 @@ covers = ["STEWRD-CAP-166", "STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.10", "117.11"]
 hitl = false
 risk = "low"
-v6_key = "117-18-the-pr-workflows-write-caches-from-main-only-and-the-changes-job-fetches-no-file-contents"
+ledger_key = "117-18-the-pr-workflows-write-caches-from-main-only-and-the-changes-job-fetches-no-file-contents"
 
 [[entry]]
 id = 19
@@ -226,7 +226,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.15"]
 hitl = false
 risk = "low"
-v6_key = "117-19-every-preflight-lane-writes-bytecode-whatever-its-caller-says"
+ledger_key = "117-19-every-preflight-lane-writes-bytecode-whatever-its-caller-says"
 
 [[entry]]
 id = 20
@@ -238,7 +238,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["63.7", "101.1"]
 hitl = false
 risk = "low"
-v6_key = "117-20-the-platform-ci-local-concurrency-tests-start-the-second-run-when-the-first-holds-the-lock"
+ledger_key = "117-20-the-platform-ci-local-concurrency-tests-start-the-second-run-when-the-first-holds-the-lock"
 
 [[entry]]
 id = 21
@@ -250,7 +250,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.10", "117.18", "117.20"]
 hitl = false
 risk = "low"
-v6_key = "117-21-the-longest-pr-jobs-run-as-parallel-shards-and-jobs"
+ledger_key = "117-21-the-longest-pr-jobs-run-as-parallel-shards-and-jobs"
 notes = ["needs: herald:59.1"]
 
 [[entry]]
@@ -263,7 +263,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.15"]
 hitl = false
 risk = "low"
-v6_key = "117-22-the-docs-site-slot-holds-the-cores-its-widest-lane-will-take-and-that-lane-goes-first"
+ledger_key = "117-22-the-docs-site-slot-holds-the-cores-its-widest-lane-will-take-and-that-lane-goes-first"
 notes = ["needs: herald:59.1"]
 
 [[entry]]
@@ -276,7 +276,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.10", "117.12", "117.21"]
 hitl = false
 risk = "low"
-v6_key = "117-23-platform-ci-s-test-job-runs-as-three-shards"
+ledger_key = "117-23-platform-ci-s-test-job-runs-as-three-shards"
 
 [[entry]]
 id = 24
@@ -288,7 +288,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["13.1", "117.3"]
 hitl = false
 risk = "low"
-v6_key = "117-24-a-new-workspace-starts-with-the-mypy-caches-of-the-last-one"
+ledger_key = "117-24-a-new-workspace-starts-with-the-mypy-caches-of-the-last-one"
 
 [[entry]]
 id = 25
@@ -300,7 +300,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.10", "117.14", "117.21"]
 hitl = false
 risk = "low"
-v6_key = "117-25-the-live-halves-shard-durations-hold-the-ids-ci-looks-up"
+ledger_key = "117-25-the-live-halves-shard-durations-hold-the-ids-ci-looks-up"
 
 [[entry]]
 id = 26
@@ -312,7 +312,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.14", "124.2"]
 hitl = false
 risk = "low"
-v6_key = "117-26-the-workers-of-one-run-share-the-trigger-map-derivation"
+ledger_key = "117-26-the-workers-of-one-run-share-the-trigger-map-derivation"
 
 [[entry]]
 id = 27
@@ -324,7 +324,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.10", "124.2"]
 hitl = false
 risk = "low"
-v6_key = "117-27-each-station-s-coverage-gate-runs-on-the-runner-s-python"
+ledger_key = "117-27-each-station-s-coverage-gate-runs-on-the-runner-s-python"
 
 [[entry]]
 id = 28
@@ -336,7 +336,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.10", "117.25"]
 hitl = false
 risk = "low"
-v6_key = "117-28-atlas-s-live-half-runs-as-two-shards"
+ledger_key = "117-28-atlas-s-live-half-runs-as-two-shards"
 
 [[entry]]
 id = 29
@@ -348,7 +348,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.24"]
 hitl = false
 risk = "low"
-v6_key = "117-29-lint-and-types-restores-mypy-caches-from-an-older-lock"
+ledger_key = "117-29-lint-and-types-restores-mypy-caches-from-an-older-lock"
 
 [[entry]]
 id = 30
@@ -360,7 +360,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.3"]
 hitl = false
 risk = "low"
-v6_key = "117-30-the-preflight-runs-doctor-s-cpu-speed-budget-test-with-no-other-lane"
+ledger_key = "117-30-the-preflight-runs-doctor-s-cpu-speed-budget-test-with-no-other-lane"
 
 [[entry]]
 id = 31
@@ -372,7 +372,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.23"]
 hitl = false
 risk = "low"
-v6_key = "117-31-platform-ci-s-services-read-healthy-within-seconds-of-starting"
+ledger_key = "117-31-platform-ci-s-services-read-healthy-within-seconds-of-starting"
 
 [[entry]]
 id = 32
@@ -384,7 +384,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["131.1"]
 hitl = false
 risk = "low"
-v6_key = "117-32-ci-environments-carry-the-headless-chromium-they-launch-not-the-full-one"
+ledger_key = "117-32-ci-environments-carry-the-headless-chromium-they-launch-not-the-full-one"
 
 [[entry]]
 id = 33
@@ -396,7 +396,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.21"]
 hitl = false
 risk = "low"
-v6_key = "117-33-herald-s-live-half-runs-as-four-shards"
+ledger_key = "117-33-herald-s-live-half-runs-as-four-shards"
 notes = ["needs: herald:63.1"]
 
 [[entry]]
@@ -409,7 +409,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["136.7"]
 hitl = false
 risk = "low"
-v6_key = "117-34-marshal-s-suite-splits-by-the-durations-its-tests-take-now"
+ledger_key = "117-34-marshal-s-suite-splits-by-the-durations-its-tests-take-now"
 
 [[entry]]
 id = 35
@@ -421,7 +421,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.34"]
 hitl = false
 risk = "low"
-v6_key = "117-35-the-sharded-suites-split-by-the-runner-s-own-times"
+ledger_key = "117-35-the-sharded-suites-split-by-the-runner-s-own-times"
 
 [[entry]]
 id = 36
@@ -433,7 +433,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.35"]
 hitl = false
 risk = "low"
-v6_key = "117-36-the-ci-surface-check-parses-each-workflow-once-and-the-flag-inventory-s-tests-share-one-live-run"
+ledger_key = "117-36-the-ci-surface-check-parses-each-workflow-once-and-the-flag-inventory-s-tests-share-one-live-run"
 
 [[entry]]
 id = 37
@@ -445,7 +445,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.36"]
 hitl = false
 risk = "low"
-v6_key = "117-37-the-session-hook-s-tests-run-it-in-process"
+ledger_key = "117-37-the-session-hook-s-tests-run-it-in-process"
 
 [[entry]]
 id = 38
@@ -457,7 +457,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.35"]
 hitl = false
 risk = "low"
-v6_key = "117-38-warden-s-package-half-runs-as-two-shards"
+ledger_key = "117-38-warden-s-package-half-runs-as-two-shards"
 
 [[entry]]
 id = 39
@@ -469,7 +469,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-39-the-image-builds-delete-the-runner-s-toolchains-only-when-the-disk-is-short"
+ledger_key = "117-39-the-image-builds-delete-the-runner-s-toolchains-only-when-the-disk-is-short"
 
 [[entry]]
 id = 40
@@ -481,7 +481,7 @@ covers = ["STEWRD-CAP-166", "STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.39"]
 hitl = false
 risk = "low"
-v6_key = "117-40-platform-ci-s-opt-in-jobs-run-on-a-dispatch-only-when-its-inputs-ask"
+ledger_key = "117-40-platform-ci-s-opt-in-jobs-run-on-a-dispatch-only-when-its-inputs-ask"
 
 [[entry]]
 id = 41
@@ -493,7 +493,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.35"]
 hitl = false
 risk = "low"
-v6_key = "117-41-a-crowded-station-tests-run-gives-eight-suites-one-shard-fewer"
+ledger_key = "117-41-a-crowded-station-tests-run-gives-eight-suites-one-shard-fewer"
 
 [[entry]]
 id = 42
@@ -505,7 +505,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.41"]
 hitl = false
 risk = "low"
-v6_key = "117-42-the-kedro-catalog-check-runs-once-on-atlas-s-shorter-live-shard"
+ledger_key = "117-42-the-kedro-catalog-check-runs-once-on-atlas-s-shorter-live-shard"
 
 [[entry]]
 id = 43
@@ -517,7 +517,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-43-platform-ci-s-test-job-restores-the-warden-environment-from-the-pixi-cache"
+ledger_key = "117-43-platform-ci-s-test-job-restores-the-warden-environment-from-the-pixi-cache"
 
 [[entry]]
 id = 44
@@ -529,7 +529,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.39"]
 hitl = false
 risk = "low"
-v6_key = "117-44-the-docker-builds-whose-images-are-never-pushed-keep-their-layers-uncompressed"
+ledger_key = "117-44-the-docker-builds-whose-images-are-never-pushed-keep-their-layers-uncompressed"
 
 [[entry]]
 id = 45
@@ -541,7 +541,7 @@ covers = ["STEWRD-CAP-175", "SCRIBE-CAP-36", "STEWRD-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-45-scribe-s-live-half-runs-on-every-team-memory-edit"
+ledger_key = "117-45-scribe-s-live-half-runs-on-every-team-memory-edit"
 
 [[entry]]
 id = 46
@@ -553,7 +553,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.44"]
 hitl = false
 risk = "low"
-v6_key = "117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass"
+ledger_key = "117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass"
 
 [[entry]]
 id = 47
@@ -565,7 +565,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.46"]
 hitl = false
 risk = "low"
-v6_key = "117-47-the-golden-path-promotion-builds-its-three-images-at-once"
+ledger_key = "117-47-the-golden-path-promotion-builds-its-three-images-at-once"
 
 [[entry]]
 id = 48
@@ -577,7 +577,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main"
+ledger_key = "117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main"
 
 [[entry]]
 id = 49
@@ -589,7 +589,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-REQ-48"]
 after = ["117.17", "157.3"]
 hitl = false
 risk = "low"
-v6_key = "117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from"
+ledger_key = "117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from"
 
 [[entry]]
 id = 50
@@ -601,7 +601,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse"
+ledger_key = "117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse"
 
 [[entry]]
 id = 51
@@ -613,7 +613,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.49", "117.50"]
 hitl = false
 risk = "low"
-v6_key = "117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach"
+ledger_key = "117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach"
 
 [[entry]]
 id = 52
@@ -625,7 +625,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["98.1", "157.1", "157.2"]
 hitl = false
 risk = "low"
-v6_key = "117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run"
+ledger_key = "117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run"
 
 [[entry]]
 id = 53
@@ -637,7 +637,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait"
+ledger_key = "117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait"
 
 [[entry]]
 id = 54
@@ -649,7 +649,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.15", "117.48", "153.2", "157.2"]
 hitl = false
 risk = "low"
-v6_key = "117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs"
+ledger_key = "117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs"
 
 [[entry]]
 id = 55
@@ -661,7 +661,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.50"]
 hitl = false
 risk = "low"
-v6_key = "117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled"
+ledger_key = "117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled"
 
 [[entry]]
 id = 56
@@ -673,7 +673,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.37", "117.55", "157.3"]
 hitl = false
 risk = "low"
-v6_key = "117-56-the-hook-s-receipt-push-and-tool-tests-run-the-hook-in-process"
+ledger_key = "117-56-the-hook-s-receipt-push-and-tool-tests-run-the-hook-in-process"
 
 [[entry]]
 id = 57
@@ -685,7 +685,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
 after = ["117.3"]
 hitl = false
 risk = "low"
-v6_key = "117-57-the-preflight-s-tests-fix-the-core-count-they-run-on"
+ledger_key = "117-57-the-preflight-s-tests-fix-the-core-count-they-run-on"
 
 [[entry]]
 id = 58

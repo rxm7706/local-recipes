@@ -116,7 +116,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`: packaging is not
   adopting. Warden and Atlas wire it on their own chains.
 - Do not repackage the release tarballs; the source build is feasible.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -204,7 +204,7 @@ Verification:
 
 Residual risks: Windows and macOS builds unverified locally; `git-pkgs` not on conda-forge yet (expected). Operator reviews before landing as `Merge pyforge-mason/21-1-git-pkgs-builds-green-from-source-as-a-local-recipe into main`.
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 As the Warden and Atlas stations, which will adopt `git-pkgs`,
 I want a local conda recipe that builds the `git-pkgs` CLI from source,
@@ -225,6 +225,8 @@ build; the story's `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry;
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-53` (FR-53). `MASON-REQ-53` is restored from `archive-v6/epics.md` line 2273 (Story 21.1's `FR/AD` line: `spec-pyforge-mason CAP-31 (FR-53)`).
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-pages-deploy-workflow-is-steward-s-duct/tickets/story-one-pages-workflow-in-upstream-shape-builds-on-e-plan.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
@@ -26,8 +25,6 @@ context:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py
   - src/shared/packages/pyforge-steward/tests/unit/test_cli.py
   - src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py
-  - src/shared/packages/pyforge-steward/tests/unit/test_deploy_status.py
-  - src/shared/packages/pyforge-steward/tests/unit/test_deploy_reconcile.py
   - src/shared/packages/pyforge-steward/tests/unit/test_deploy_static.py
   - .github/workflows/pages.yml
   - .github/workflows/kedro-viz-publish.yml
@@ -154,7 +151,7 @@ Type / Effort / Deps: feature / M / S-102.2.
 - Do not add a `git commit` or `git push` to any `pages` verb; no verb writes to `main`.
 - Do not import `pyforge.herald`, `pyforge.atlas` or docsite code.
 - Do not call a live `gh`, `curl` or `pixi` from a test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -336,8 +333,8 @@ atlas's producer calls the retired verbs
     dossier (`docsite/content/dossier.yml`, the steward paragraph and the two passages about the deleted ledger
     guard) is corrected; the steward deck family is herald's deferred-work row `DW-herald-102-3-1` (a deck refresh
     through the claude-design bridge plus `deck-export`, operator-owned). The generated
-    `docs/reference/station-cheat-sheet.md`, `planning-artifacts/test-architecture.md` and
-    `planning-artifacts/test-design-qa.md` still name the retired verbs and the five deleted test modules; the
+    `docs/reference/station-cheat-sheet.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md` and
+    `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-design-qa.md` still name the retired verbs and the five deleted test modules; the
     coordinating session regenerates them after the chain's lanes merge.
   - **S4.** `marshal-policy.toml`'s Epic 102 surface now lists `scripts/pages_fleet_status.py` (this story),
     `scripts/pages_artifact_download.py` (102.4), the gate renderer and the registry schema, herald's dossier, docsite
@@ -402,7 +399,7 @@ atlas's producer calls the retired verbs
   production code is unchanged (local and CI both read their own git, and herald's board prints the stamp as given);
   the test now compares instants (`datetime.fromisoformat`) and checks `generated_at` equals the stamp git gave.
 
-## Criteria from v6 epics.md (Story 102.3)
+## Criteria (Story 102.3)
 
 As the operator whose `steward deploy dashboard` still describes a branch push the generator's retirement left behind,
 I want a `pages` duty that builds the artifact by the build task, triggers the one workflow and reads the live site,
@@ -412,13 +409,12 @@ So that the duct is driven and read through one CLI and nothing steward runs com
 **Type:** feature • **Effort:** M • **Deps:** S-102.2 (ordering noted, not a gate: atlas Story 30.1 stops `kedro-viz-publish.yml` calling the retired verb) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-168 (FR-41), extending spec-pyforge-steward STEWRD-CAP-2 and STEWRD-CAP-166; AD-1, AD-4 (amended 2026-10-14), AD-5 (the 2026-08-09 rule: delete, not deprecate), AD-7, AD-8 • Dream 2026-10-13 (the Pages duct)
 **Flag:** `pyforge.steward.pages_duty` (Story 102.2's; off, every verb refuses naming the flag with `EXIT_PAGES_REFUSAL`)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py` (`PagesDuty`, three verbs), `cli.py` (`DUTIES` gains `pages` after `ci`; the `pages` subparsers; `EXIT_PAGES_REFUSAL`; the `deploy dashboard` and `deploy status` subparsers go), `deploy.py` (`_DEPLOY_VERBS` → `perimeter`, `static`; `_run_dashboard`, `_run_status`, `build_dashboard`, `dashboard_diff`, `commit_and_push_dashboard`, `_push_pending_commit_if_ahead`, `last_deploy_commit`, `DeployRecord` deleted; `deploy static`'s docstring says the file lands through a PR), `tests/unit/test_cli.py` and `test_restore_duty.py` (count 30), `test_deploy_build.py`, `test_deploy_dry_run.py`, `test_deploy_reconcile.py`, `test_deploy_status.py`, `test_deploy_ledger_refusal.py` (deleted), `test_pages_duty.py` and `test_pages_duty_flag_states.py` (new), the tracked docs and comments that name the verbs as current (`docs/reference/github-workflows.md`, `docs/dashboard/README.md`, `scripts/fleet_scan.py`, `pyforge-atlas/tools/normalize_viz_build.py`, `fresh_clone.py` — co-governor reconciles), `deferred-work-ledger.md` (`DW-steward-102-3-1` if atlas 30.1 has not landed)
-**Spec:** `planning-artifacts/specs/spec-102-3-steward-pages-build-deploy-status-replaces-deploy-dashboard-and-deploy-status.md`
 **Given** `deploy.py` with `dashboard` and `status` verbs over `docs/dashboard/`, `DUTIES` at 29 with `restore` at index 13, and `kedro-viz-publish.yml` (paused-manually since 2026-08-24) as the verbs' last caller
 **When** `steward pages build` runs `pixi run --frozen -e site pages-check` by subprocess and reports its exit and the tree hash, `pages deploy` runs `gh workflow run pages.yml --ref main` then `gh run list` and names the run (`--dry-run` prints the argv and runs nothing; `--wait` watches), and `pages status` prints the live root's `last-modified` and `build.json`, the last `pages.yml` run and the `pages` row's verdict from `ci.py`'s reader (unavailable, not red, without an authenticated `gh`), each verb refusing first when the flag is off
 **Then** fake-subprocess fixtures assert each verb's argv and that a refusal makes no call; `steward deploy dashboard` and `deploy status` are argparse usage errors; `grep` finds none of the deleted functions under `src/`; `len(DUTIES) == 30` in both assertions and `restore` stays index 13; `steward pages` with no verb names the three verbs; `deploy static` and `deploy perimeter` tests pass
 **And** `test_pages_duty_flag_states.py` runs `build --dry-run` in both states with `flag_states`; no test calls a live `gh`, `curl` or `pixi`; `git grep` for the retired verbs hits only dated logs and atlas's producer (a `DW-steward-102-3-1` row if that call remains); `pyforge-steward-test`, `flag-gate-check` and `lint-types` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6999, the archived Story 102.3's `**FR/AD:**` field: spec-pyforge-steward CAP-168 (FR-41), extending spec-pyforge-steward CAP-2 and CAP-166; AD-1, AD-4 (amended 2026-10-14), AD-5 (the 2026-08-
+The entry covers `STEWRD-CAP-166`.

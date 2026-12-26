@@ -163,6 +163,6 @@ pyforge-herald-test` -- 496 passed, 2 skipped.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.2)
+## Criteria (Story 4.2)
 
 **Status:** done  ·  **Ledger key:** `4-2-idle-backoff`

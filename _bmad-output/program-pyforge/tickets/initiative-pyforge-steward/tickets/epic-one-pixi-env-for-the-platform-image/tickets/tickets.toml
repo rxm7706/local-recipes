@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 57.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-91"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "57-1-one-frozen-env-replaces-the-pip-no-deps-layer"
+ledger_key = "57-1-one-frozen-env-replaces-the-pip-no-deps-layer"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-92"]
 after = ["57.1"]
 hitl = false
 risk = "low"
-v6_key = "57-2-containerfile-drops-the-pip-installer-entirely"
+ledger_key = "57-2-containerfile-drops-the-pip-installer-entirely"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-93"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "57-3-pixitainer-docker-re-evaluated-hand-rolled-containerfile-kept"
+ledger_key = "57-3-pixitainer-docker-re-evaluated-hand-rolled-containerfile-kept"

@@ -5,13 +5,13 @@ ticket: 1
 created: "2026-09-07"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md"
+recovery_source: "tickets.toml"
 recovery_date: "2026-09-18"
 ---
 
-<!-- RECOVERED 2026-09-18 Tier 3 (epics.md-derived Intent + ACs). No session
+<!-- RECOVERED 2026-09-18 Tier 3 (tickets.toml-derived Intent + ACs). No session
      transcript or bmad-loop worktree snapshot survived as a tracked story spec
-     — regenerated from epics.md per CLAUDE.md's recovery priority order. -->
+     — regenerated from tickets.toml per CLAUDE.md's recovery priority order. -->
 
 ## Intent
 
@@ -54,7 +54,7 @@ this story verified them and landed the remaining execution proof. Capture:
 ## Auto Run Result
 
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9af5410402` (2026-09-18, "Recover tracked story spec for scribe 7.1"); also `9f13e032de` (2026-09-07, "scribe: sprint-ledger-sync -- Story 7.1 + epic-7 flip to done"); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 -- audit-file-refs pass over docs/reference/, capture landed"). Ledger row `7-1-three-docs-skills-are-scribe-wielded: done`.
+**Summary:** landed on `main` as `9af5410402` (2026-09-18, "Recover tracked story spec for scribe 7.1"); also `9f13e032de` (2026-09-07, a scribe ledger commit: Story 7.1 + epic-7 flip to done); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 -- audit-file-refs pass over docs/reference/, capture landed"). Ledger row `7-1-three-docs-skills-are-scribe-wielded: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-keeps-the-docs-with-three-utility-skills/tickets/story-three-docs-skills-are-scribe-wielded-plan.md`
 **Residual risks:** none recorded — no run record survived to carry them.
@@ -64,7 +64,7 @@ this story verified them and landed the remaining execution proof. Capture:
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
 **Type:** docs • **Effort:** XS • **Deps:** — (after steward 46.2 — cross-station: ledger `blocked`, suite:AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-3 • AD-2
 **Surface:** `.claude/skills/bmad-agent-scribe/SKILL.md` (routing lines), the register § 2 row (AGENTS.md carries one pointer line to the register, placed once by `bmad-project-context` — never per-skill lines, AD-2/suite:AD-11), `adoption-register.md` § 2 rows

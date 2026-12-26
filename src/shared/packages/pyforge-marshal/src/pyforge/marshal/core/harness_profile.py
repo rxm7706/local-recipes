@@ -287,7 +287,7 @@ BMADLOOP_ADAPTER_BY_PROFILE: Mapping[str, str] = MappingProxyType(
 
 #: The inverse of ``BMADLOOP_ADAPTER_BY_PROFILE`` -- bmad-loop adapter name
 #: back to the marshal harness profile stem that owns its ``[wrapper]``
-#: declaration (Story 33.3 spin wire overlay).
+#: declaration (Story 33.3 loop wire overlay).
 PROFILE_BY_BMADLOOP_ADAPTER: Mapping[str, str] = MappingProxyType(
     {adapter: profile for profile, adapter in BMADLOOP_ADAPTER_BY_PROFILE.items()}
 )

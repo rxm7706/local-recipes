@@ -48,7 +48,6 @@ baseline_revision: 'dfddf7be04329995ca1b53819b49638f3d8b7ef6'
 Parent Spec capability: `spec-work-passports-dated-extracts CAP-3`.
 Surface: existing app views standup and shipped; optional CSV/markdown export..
 Ledger key: `61-3-as-of-glass-and-mailed-query`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-3-as-of-glass-and-mailed-query.md`.
 
 ## Code Map
 
@@ -328,7 +327,7 @@ states plainly "Testers pull a **shipped** shelf from the last **inbound** extra
 hunt in a private repo," and `spec-pyforge-steward STEWRD-CAP-141`'s own success text reads
 "testers see shipped-from-last-inbound." Both source "shipped" from the INBOUND corridor. The
 word "outbound" in this Epic belongs exclusively to **Story 61.4** ("Signed outbound slice",
-`spec-work-passports-dated-extracts CAP-4`, `epics.md` Story 61.4) — a distinct, gated,
+`spec-work-passports-dated-extracts CAP-4`, `tickets.toml` Story 61.4) — a distinct, gated,
 named-signer mechanism this story must not preempt or collide with by reusing the same
 `CorridorLoad.direction` value for an unrelated purpose.
 
@@ -365,18 +364,18 @@ inbound reading"). Re-derive `standup_htmx_view`/`shipped_htmx_view` and their t
 
 - verdicts: 17 findings — high 2, medium 1, low 11, false 3, maybe-false 0
 - findings:
-  - `[false]` (Blind Hunter) `sprint-status-ledger.yaml`/`epics.md` still read `backlog` for
+  - `[false]` (Blind Hunter) the ledger and `tickets.toml` still read `backlog` for
     `61-3-as-of-glass-and-mailed-query` despite this diff landing the implementation. Refuted:
     per this repo's own convention (AGENTS.md) and 61.1/61.2's own identical, already-litigated
     findings, the spec's internal dev-loop `status` and the ledger's story status are two
-    intentionally decoupled tracks — ledger promotion happens via a separate `sprint-ledger-sync`
+    intentionally decoupled tracks — ledger promotion happens in a separate
     step at landing time, never automatically during dev.
   - `[high]` `[bad_spec]` (Blind Hunter, grouped with Intent Alignment Auditor below — same
     defect) `shipped_htmx_view`/the Code Map assign "shipped" to `direction="outbound"`
     ("what WE have sent"), contradicting the Dream's explicit "Testers pull a shipped shelf from
     the last **inbound** extract" and STEWRD-CAP-141's own "testers see shipped-from-last-inbound"; also
     collides with Story 61.4's own, distinct "outbound" territory. Verified directly against
-    `docs/dreams/work-passports-dated-extracts.md:45` and `epics.md` Story 61.4. Action: see
+    `docs/dreams/work-passports-dated-extracts.md:45` and `tickets.toml` Story 61.4. Action: see
     Spec Change Log amendment above; code reverted and re-derived.
   - `[low]` `[reject]` (Blind Hunter, grouped with Edge Case Hunter below — same defect)
     `render_glass_table(readings, fmt)` indexes `readings["standup"]`/`["shipped"]` directly,
@@ -585,7 +584,7 @@ inbound reading"). Re-derive `standup_htmx_view`/`shipped_htmx_view` and their t
   surface — and noted the two-entity structure enters via material outside that narrow contract
   (the Dream, STEWRD-CAP-141's success text). Resolved by this orchestrator, not the auditor (whose brief
   is strictly descriptive): the story's own `## Binding` → `Surface:` line ("existing app views
-  standup and shipped"), sourced directly from `epics.md`'s Story 61.3 definition, authorizes the
+  standup and shipped"), sourced directly from `tickets.toml`'s Story 61.3 definition, authorizes the
   two-view surface independently of the `<intent-contract>` tag — that Binding section is, by this
   project's own spec-template convention, deliberately kept outside `<intent-contract>` while
   still being load-bearing scope. Not an intent gap: the auditor was given only the narrower
@@ -631,7 +630,7 @@ inbound reading"). Re-derive `standup_htmx_view`/`shipped_htmx_view` and their t
   this table.
 - **Export flag reuses the estate's one flag engine (`sprint_ledger_query.eval_flag`), not a new
   mechanism.** `FLAG_GLASS_EXPORT` is a new flag name, but resolution (override → env → `flags.json`
-  → default) is the same four-tier engine `ledger-query`'s formatters already use — SPEC.md's own
+  → default) is the same four-tier engine `ledger-query`'s formatters already use — the initiative ticket's own
   words ("every optional integration sits behind a flag") point at this exact engine, not a bespoke
   corridor-style on/off YAML declaration (that shape fits a fixed enumerable set like transports;
   a single boolean plugin toggle is what the flag engine is already for).
@@ -716,17 +715,15 @@ in label/framing for two audiences.
   finding (missing "shipped" Acceptance Criteria). Code was reverted to baseline and re-derived
   from the corrected spec — see `## Spec Change Log`. The remaining pass-1 findings (5 `low`
   `patch`-routed, 1 `medium` `patch`-routed from the Verification Gap Reviewer) were folded
-  directly into the corrected spec's Code Map/Tests plan rather than patched separately (rule:
-  once `bad_spec` exists, lower entries are moot for that pass) — all five landed in the
-  re-derivation: a `GLASS_STATES` self-check test, a `render_glass_table`-with-`refused` test,
-  markdown `|`/newline escaping, a naive-`now` validation reorder, and a `GlassDuty`-level refusal
-  test. 3 `false` (ledger/epics.md decoupling — already-litigated per AGENTS.md; a Code-Map-vs-code
-  pseudocode "divergence" that misunderstood the Code Map's own documented role; an
-  unreachable-without-bypassing-the-CLI direction-validation claim). 5 `low` `reject` (an unguarded
-  `render_glass_table` dict access unlikely to be hit by its sole, correct caller; an unreachable
-  CLI-verb `else` branch matching 61.1/61.2's own already-litigated precedent; a hypothetical
-  `USE_TZ=False` naive-datetime risk against a package-wide `USE_TZ=True` convention; an ORM
-  exception set matching `corridor_load.py`'s own already-shipped, already-reviewed set).
+  directly into the corrected spec's Code Map/Tests plan rather than patched separately (rule: once
+  `bad_spec` exists, lower entries are moot for that pass) — all five landed in the re-derivation:
+  a `GLASS_STATES` self-check test, a `render_glass_table`-with-`refused` test, markdown
+  `|`/newline escaping, a naive-`now` validation reorder, and a `GlassDuty`-level refusal test. 5
+  `low` `reject` (an unguarded `render_glass_table` dict access unlikely to be hit by its sole,
+  correct caller; an unreachable CLI-verb `else` branch matching 61.1/61.2's own already-litigated
+  precedent; a hypothetical `USE_TZ=False` naive-datetime risk against a package-wide `USE_TZ=True`
+  convention; an ORM exception set matching `corridor_load.py`'s own already-shipped,
+  already-reviewed set).
 - **Pass 2** (16 findings: medium 2 grouped as 1, low 12, false 2), run fresh against the
   re-derived diff: the TOCTOU gap the re-derivation introduced (two independent
   `compute_glass_reading` calls where one shared reading was intended) was independently caught by
@@ -748,7 +745,7 @@ in label/framing for two audiences.
   broader report independently corroborated the direction bug (logged as part of the grouped
   `bad_spec` entry). Pass 2's broader report raised whether the intent-contract text alone
   supports a two-view "standup + shipped" surface at all — resolved by this orchestrator: the
-  story's own `## Binding` → `Surface:` line (from `epics.md`'s Story 61.3 definition) authorizes
+  story's own `## Binding` → `Surface:` line (from `tickets.toml`'s Story 61.3 definition) authorizes
   it independently of the narrower `<intent-contract>` tag the auditor is deliberately scoped to.
 
 **Follow-up review recommendation: `false`.** This is a first pass by the frontmatter's own
@@ -782,9 +779,9 @@ re-running the full suite, but not by a third independent review pass.
   step-03/04's "judge against the diff" instruction.
 
 **Residual risks.**
-- No ledger/PR mechanics were run: `sprint-status-ledger.yaml`/`epics.md` still read `backlog` for
-  `61-3-as-of-glass-and-mailed-query` (ledger promotion via `sprint-ledger-sync`, and any PR/label
-  mechanics, are a separate step per AGENTS.md from this single-story `bmad-build-auto` dispatch);
+- No ledger/PR mechanics were run: the ledger and `tickets.toml` still read `backlog` for
+  `61-3-as-of-glass-and-mailed-query` (ledger promotion, and any PR/label
+  mechanics, are a separate step per AGENTS.md from this single-story `bmad-agent-dev` dispatch);
   this PR (once opened) touches only non-`recipes/` paths and needs the `maintenance` label; no
   `pixi.toml` change was made, so `pr-preflight`/the shared-surface station-test rule does not
   apply.
@@ -795,7 +792,7 @@ re-running the full suite, but not by a third independent review pass.
   pass-2's reviewers found, but has not itself been re-reviewed by a fresh pass (see the follow-up
   recommendation note above) — judged low-risk given its small, direct, easily-verified shape.
 
-## Criteria from v6 epics.md (Story 61.3)
+## Criteria (Story 61.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-61.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-141
 **Surface:** existing app views `standup` and `shipped`; optional CSV/markdown export.

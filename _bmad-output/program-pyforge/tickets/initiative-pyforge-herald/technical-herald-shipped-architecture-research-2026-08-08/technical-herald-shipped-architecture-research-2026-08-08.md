@@ -6,7 +6,6 @@ inputDocuments:
   - 'src/shared/packages/pyforge-herald/scripts/export_web_snapshot.py, export_notices_snapshot.py'
   - '{planning_artifacts}/retros/retro-herald-2026-08-08.md'
   - '{planning_artifacts}/deferred-work-ledger.md'
-  - '{planning_artifacts}/epics.md / epics-with-stories.md (pre-pivot; see §1.3)'
   - '{project-root}/docs/dreams/herald-moments-2-4-live-backend.md'
 workflowType: 'research'
 lastStep: 5
@@ -69,9 +68,7 @@ Python across 17 modules plus the `web/` Vite app), cross-checked against the
 `cli.py`'s single `_route` dispatcher, `TOP_LEVEL_COMMANDS = ("deck", "progress",
 "success", "notice")`) contains two architecturally distinct products:
 
-1. **The deck bridge (Epics 1–5, "Moment 1")** — a *network-facing* CLI:
-   `herald deck seed/pull/status/watch/push` against Claude Design's MCP surface.
-   Core: `deck_pipeline.py` (1,388 lines), `bridge.py` + a transport abstraction
+1. Core: `deck_pipeline.py` (1,388 lines), `bridge.py` + a transport abstraction
    (`transport/base.py` port, `mcp_transport.py` primary, `agent_sdk_transport.py`
    fallback), etag-based conflict discipline, `state.py`
    (`.herald/bridge-state.json`) + `registry.py` for local link records.
@@ -121,7 +118,7 @@ Flask/FastAPI webhook endpoint with HMAC + retry/backoff, and APScheduler/Celery
 cron. None of it was built; the 2026-08-08 scope decision (recorded in every
 implementing spec and in `docs/dreams/herald-moments-2-4-live-backend.md`) replaced
 triggers with operator commands while keeping the epics' data schemas intact.
-Critically, **`epics.md`/`epics-with-stories.md` were never annotated** (retro A1):
+Critically, **`tickets.toml`/`epics-with-stories.md` were never annotated** (retro A1):
 the planning tier still describes webhooks and cron for stories that shipped as
 CLI verbs. Every module docstring (`progress.py`, `claims.py`, `notices.py`,
 `cli.py`) is honest about the divergence — the code documents itself better than
@@ -219,7 +216,7 @@ path-length panic (DW-1-2-2) that cost Story 1.2 a full recovery cycle.
    a future webhook or CI hook — i.e., *the live-backend Dream itself trips this
    first*). Any v2 trigger work must start by adding file locking or moving to
    SQLite, before wiring any automation.
-5. **Planning-tier misinformation** — `epics.md` still describes the pre-pivot
+5. **Planning-tier misinformation** — `tickets.toml` still describes the pre-pivot
    architecture (retro A1, open). Risk is to future contributors and agents, not
    to the running code.
 6. **Hardcoded station roster in two places** — `progress.STATIONS` and
@@ -248,7 +245,7 @@ Herald×Steward question), plus the locking prerequisite (§3 item 4).
 1. **`herald snapshot`** — one command exporting all three tabs' JSON with
    `generated_at` stamps. Closes risk #1 with zero new infrastructure.
 2. **Telemetry-derived defaults for `herald progress`** — read
-   `sprint-status-ledger.yaml` / loop journals to pre-fill `--shipped` and cost
+   Story statuses / loop journals to pre-fill `--shipped` and cost
    flags; operator confirms instead of types. Reconnects the shipped attested
    model to the 2026-07-25 market research's telemetry-native differentiator,
    still with a human in the loop.

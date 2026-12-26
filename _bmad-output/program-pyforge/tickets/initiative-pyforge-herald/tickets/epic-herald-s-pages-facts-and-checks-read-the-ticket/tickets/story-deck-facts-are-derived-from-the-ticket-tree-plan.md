@@ -13,19 +13,12 @@ declared_low_risk: false
 surface: ["scripts/deck_facts.py", "tests/scripts/test_deck_facts.py", "presentations/pyforge-*/project/*.html", "presentations/pyforge-*/src/marp/*.md", "presentations/pyforge-atlas/facts.yaml", "presentations/pyforge-doctor/facts.yaml", "presentations/pyforge-genesis/facts.yaml", "presentations/pyforge-herald/facts.yaml", "presentations/pyforge-marshal/facts.yaml", "presentations/pyforge-mason/facts.yaml", "presentations/pyforge-scribe/facts.yaml", "presentations/pyforge-steward/facts.yaml", "presentations/pyforge-unifying-strategy/facts.yaml", "presentations/pyforge-warden/facts.yaml", "src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/foundry/capability-id-map.yaml
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
 warnings: []
 deferred:
-  - summary: "The deck-facts task's description in pixi.toml still names the v6 sources the deriver no longer reads"
-    evidence: "`pixi.toml` line 1548 (1544 when this was written, before the file moved), the `deck-facts` description, names `sprint-status-ledger.yaml` via
-      `fleet_scan.parse_sprint_status`, `spec-<slug>/SPEC.md` and `_bmad/_config/manifest.yaml`; `scripts/deck_facts.py`
-      reads the ticket tree, the capability id map and `pixi.lock`"
-    location: "pixi.toml:1548"
-    severity: low
   - summary: "The refresh rewrote marked literals in each deck's Marp sources and poster, so each deck's four derived exports no longer match their stamps (40 input-hash findings of the currency check); the refresh run's export step re-derives them"
     evidence: "`scripts/deck_currency.py --root . --json` on this branch reports 4 `input-hash` findings per deck, for example
       `presentations/pyforge-herald/src/pptx/pyforge-herald-deck-2026-11-28.pptx.stamp.json` (its input
@@ -68,13 +61,12 @@ conversion carried it. `fleet_scan` is no longer imported. Every path comes from
 - Standard library, PyYAML and the two store modules only, loaded from the checkout the script sits in; no store path
   literal in the script (marshal 139.1's guard).
 - No deck's prose is rewritten; a poster line that shows a capability range in today's form is listed for Story 74.6.
-- No edit to the ticket tree, the id map, a `SPEC.md`, a memlog, `scripts/fleet_scan.py` or `docs/map.yaml`.
+- No edit to the ticket tree, the id map, an initiative ticket, a memlog, `scripts/fleet_scan.py` or `docs/map.yaml`.
 - The fixture store is built with `pyforge.testing_kit.ticket_store`, never by hand; its stations are roster stations
   the resolver addresses.
 
 ## Acceptance Criteria
 
-The Given / When / Then / And of `### Story 74.3` in `archive-v6/epics.md` of this initiative.
 
 ## Binding
 
@@ -108,13 +100,8 @@ was cleared, and the review proves red again.
   each capability's marker from the map.
 - The skill version is read from `.agents/skills/conda-forge-expert/SKILL.md`. The header names the companion
   `facts-ledger.md` only where it exists.
-- `bmad_core_version` is the version of the bmad-method package `pixi.lock` locks where the install keeps no
-  `_bmad/_config/manifest.yaml` (the v7 install keeps none): 7.2.1. `bmad_loop_version` is the version the lock holds
-  for the `pyforge-guild` environment where environments differ (the `local-recipes` environment alone locks
-  0.13.2): 0.12.0. Both rows were unsourced on every deck, and `--check` read 92 `mismatch` lines on them.
+- Both rows were unsourced on every deck, and `--check` read 92 `mismatch` lines on them.
 
-**Then.** `pixi run -e pyforge-guild pytest tests/scripts/test_deck_facts.py -q` passes 104 of 104, with
-`test_no_deck_ledger_sources_a_v6_file` green on the re-derived ledgers.
 - On the old deriver, 28 fail. One planted fault per new case of `51390aba89` fails by name (a `REQ` line or an `R<n>`
   line counted, a second Spec's lines counted, `built` counted as done, `dropped` counted, the ninth initiative left
   out, an epic count off the fixture, a third `pyforge` import); those logs were lost and are not re-run here.
@@ -130,37 +117,24 @@ after the commit, one more moved only each ledger's `poster_last_commit_date` an
 the refresh's own), committed as `c42276683f`; the refresh after that leaves `git status --porcelain` empty
 (`b2/refresh/r5-porcelain`).
 
-**Counts against v6.** The comparison derives by deck, on the v6 store at `0ecb71b28e` (the conversion's parent) and
-on this tree (`b2/cmp-deckfacts-final.log`).
-- Every epic count, every `spec_capabilities` and every `caps_*` row equals v6 on all ten decks (the fold's marker
-  fix restored the three `caps_*` that differed).
-- Every story total equals v6 but steward's, 661 on v6 and 660 here: steward 87.2 is `dropped`. Atlas 10.5 and mason
-  5.4 move nothing.
+- Atlas 10.5 and mason 5.4 move nothing.
 - Done counts are higher by the stories landed since the conversion: doctor +3, marshal +11, scribe +3, steward +4
   (fleet +21).
-- `spec_status` reads `in-progress` (the initiative ticket's status) where v6 read `ready` (D6).
 - The three unmarked range mentions in `data-label` attributes (the herald Infographic Deck at line 218, the atlas
   Infographic Deck at lines 273 and 280) are Story 74.6's, as D2 rules.
 
-**Files outside this Surface** (the lead's ruling D1, a fix-now into steward Story 164.4's closed fold):
-`scripts/bmad_v7_fold.py` (the marker rule and the repair's marker step), its tests
-`src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py`, `docs/governance/bmad-v7-conversion-judgments.toml`
-(the fold judgments' line numbers, which the fold's own test pins) and `docs/foundry/capability-id-map.yaml` (the 22
-markers, as the repair writes them). Without them a capability's marker cannot be read after the fold, and this
-Story's `caps_*` stop.
+Without them a capability's marker cannot be read after the fold, and this Story's `caps_*` stop.
 
 **Bar** (start `9c5037b8dd`, `b2/start/`; final `c42276683f`, `b2/final-74-3/`).
 - Herald package half: 1186 passed, 3 skipped, at the start and at the end.
 - Herald live half, call 1: the same 68 failing or erroring ids at the start and at the end (11 failed, 57 errors;
   the site-build tests stop on `verify_claims`' "no sprint ledger", Story 74.2's reader). Call 2: 5 passed.
 - Deck scripts (`tests/scripts/test_deck_facts.py`, `tests/scripts/test_deck_currency.py`): 4 failing at the start,
-  3 at the end, none new. Repaired: `test_no_deck_ledger_sources_a_v6_file`. Left: the three cases of
-  `test_herald_s_own_contract_judges_a_flag_cited_for_herald`, which read herald's contract at its v6 path (Story
-  74.4's).
+  3 at the end, none new.
 - Ratchets: core's 18 passed at both ends. Steward's trigger-map test: the same 8 failing ids at both ends; its lines
-  that name this Story's files are `herald_live` reads of `scripts/deck_facts.py` and `tests/scripts/test_deck_facts.py`
-  (root handoffs for the lead: the workflow's `herald_live` filter and `on.pull_request.paths`). Marshal 139.1's guard:
-  the same failing id at both ends, naming `scripts/bmad_v7_fold.py`'s own store constants, no file of this Story.
+  that name this Story's files are `herald_live` reads of `scripts/deck_facts.py` and
+  `tests/scripts/test_deck_facts.py` (root handoffs for the lead: the workflow's `herald_live` filter and
+  `on.pull_request.paths`).
 - `lint-types` exits 0; `git status --porcelain` is empty.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
@@ -170,7 +144,7 @@ One review round, so `review_loop_iteration` is 1. The separate review (reviewer
 fix) sent this Story back on one line. No re-review followed: the review allowed the lead session to apply the one
 mechanical fix at the landing.
 
-The finding was one new failing id, `tests/scripts/test_fleet_scan_consumers.py::test_every_name_doctor_and_promote_sprint_status_reach_still_exists`.
+The finding was one new failing test in `tests/scripts/test_fleet_scan_consumers.py`, the test that every name `fleet_scan`'s importers reach still exists.
 Its line 128 asserted that `deck_facts.py` uses `parse_sprint_status`, and it raised `KeyError` once this Story had
 removed the script's `fleet_scan` import, as the Story's Given requires; the smallest fix is to delete that line. The
 lead session applied it at the landing (`e849aae05a`: the file read 1 failed and 4 passed before, and passes after),
@@ -216,6 +190,6 @@ owed.
   `done` by the lead session (see "Reviews and `done`" in Result). `review_loop_iteration` is 1. The first
   deferral's line is 1548 (it was 1544), the second names its owner, and two low deferrals are added.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-63` (FR-17.3). Restored on the evidence of `archive-v6/epics.md` line 3761, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-15 (amended 2026-12-06 and 2026-12-07; the clause tagged for this Story); CAP-18, CAP-19 and CAP-21 hold with no text change; FR-17.3; no AD moves
+The entry covers `HERALD-REQ-63` (FR-17.3).

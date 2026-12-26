@@ -736,7 +736,7 @@ def test_build_reports_unstamped_when_a_record_key_is_duplicated(rw, env):
     env.add_feedstock("widget", "v1", fs_v1_raw())
     text = path.read_text()
     line = "  cfe-local-build-datetime: none\n"
-    # A second copy under another mapping still parses, but the key is no longer unique.
+    # A second copy under another mapping still parses, but the key is not unique.
     text = text.replace("about:\n", "about:\n" + line, 1)
     path.write_text(text)
     before = path.read_bytes()

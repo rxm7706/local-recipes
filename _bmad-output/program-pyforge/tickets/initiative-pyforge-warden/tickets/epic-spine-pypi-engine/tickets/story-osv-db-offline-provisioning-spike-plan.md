@@ -9,13 +9,11 @@ final_revision: '5660b20901fd7ccf338626d71aeea791fda666a0'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/planning-artifacts/architecture.md'
-  - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/planning-artifacts/epics.md'
   - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-4-osv-db-offline-provisioning-spike.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-4-osv-db-offline-provisioning-spike.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -30,7 +28,7 @@ warnings: [oversized]
 **Always:**
 - **Spike, not delivery — touch ZERO production `src/python_deptry_osv_scanner/` modules.** Deliverables are a tracked decision record + test-only fixtures/harness + one proof test. `cli.py`, `engines.py` (incl. `_engine_env`), `models.py`, `verdict.py`, `inventory.py`, `interfaces.py`, `report.py`, `hygiene.py`, `data/*` are **untouched**.
 - **Fully hermetic + offline.** The fixture DB is built from in-repo readable OSV JSON with **no network**; the proof test passes `--offline` to osv-scanner (an assertion, not a hope — NFR-S2) and must pass on an air-gapped machine. The Story-1.2 in-process socket-deny harness (`tests/conftest.py`) stays green; the osv **subprocess**'s no-egress guarantee comes from `--offline` + the fixture DB being the only advisory source (the subprocess is outside in-process socket patching — this is the architecture's "network confined to named engine subprocesses" model).
-- **Decision record is tracked + downstream-consumable.** It lands in `planning-artifacts/` (git-tracked). `implementation-artifacts/` is **gitignored** and would not survive the loop squash-merge into 1.5/2.4's fresh worktrees. It explicitly records that it **gates 1.5 + 2.4, and NOT 1.3**.
+- It explicitly records that it **gates 1.5 + 2.4, and NOT 1.3**.
 - **Grounded, not invented.** Every decision cites evidence. The vuln provenance fields `VulnData{source, snapshot_at, max_age_ok}` **already exist frozen in the 1.1 schema** (`models.py`, `data/report-schema.json`) — the record documents how 1.5/2.4 **populate** them; it does not redefine them.
 - **Deterministic fixture build.** The builder writes `all.zip` with a **fixed mtime** (no `datetime.now()`), so the substrate is reproducible; the proof test asserts on advisory-id / package / severity content, never on osv-scanner's volatile output bytes.
 - **Valid OSV records.** New records validate against the OSV schema and carry a **CVSS v3.1 CRITICAL** severity vector (a positive fixture for 1.5/1.6). The fixture package name is **synthetic** (`pdos-vuln-fixture`) with an **explicit affected `versions` list** so matching is version-exact and never depends on real-world PyPI state.
@@ -63,7 +61,7 @@ warnings: [oversized]
 
 ## Code Map
 
-- `_bmad-output/projects/python-deptry-osv-scanner/planning-artifacts/osv-db-offline-provisioning-decision.md` -- NEW (git-**tracked**): the decision record; AC1+AC2+AC3 resolutions (§ Design Notes lists all 12 sections). Consumed by Story 1.5 + Story 2.4.
+- Consumed by Story 1.5 + Story 2.4.
 - `src/shared/packages/python-deptry-osv-scanner/tests/fixtures/osv-db/pypi/PDOS-FIXTURE-0001.json` -- NEW: readable, OSV-schema-valid advisory; CVSS v3.1 CRITICAL; affects `pdos-vuln-fixture` explicit `versions: ["1.0.0"]`.
 - `src/.../tests/fixtures/osv_db_builder.py` -- NEW: deterministic `build_offline_db(records_dir, cache_root) -> cache_root` writing `<cache_root>/osv-scanner/PyPI/all.zip` (fixed mtime, entries named `<id>.json`); importable helper reusable by Story 1.5.
 - `src/.../tests/fixtures/lockfiles/osv-vulnerable/requirements.txt` (`pdos-vuln-fixture==1.0.0`) + `src/.../tests/fixtures/lockfiles/osv-clean/requirements.txt` (`pdos-vuln-fixture==2.0.0`) -- NEW: the pinned inputs.
@@ -78,11 +76,11 @@ warnings: [oversized]
 - [x] `tests/fixtures/lockfiles/osv-vulnerable/requirements.txt` + `tests/fixtures/lockfiles/osv-clean/requirements.txt` -- the vulnerable (`==1.0.0`) and clean (`==2.0.0`) pins.
 - [x] `tests/fixtures/osv_db_builder.py` -- deterministic `all.zip` builder (fixed mtime; `<cache>/osv-scanner/PyPI/all.zip` layout; zip entries `<id>.json`); importable, side-effect-free helper.
 - [x] `tests/conformance/test_osv_offline_db_spike.py` -- implement the I/O matrix: build DB → run osv-scanner `--offline` via the spike-local helper → assert vulnerable-detect / clean / temp-name-override / DB-absent-signal / builder-determinism. Empirically determine + record the exact `-L` parser id and the DB-absent exit/output. Hard-fail if osv-scanner absent.
-- [x] `planning-artifacts/osv-db-offline-provisioning-decision.md` -- the decision record; all 12 sections in § Design Notes, each with a grounded **recommendation + evidence + downstream owner** (1.5 / 2.4 / 3.1 / 5.1) for anything not built in 1.4. State the 1.5+2.4 gating and the not-1.3 exclusion explicitly.
+- [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md` -- the decision record; all 12 sections in § Design Notes, each with a grounded **recommendation + evidence + downstream owner** (1.5 / 2.4 / 3.1 / 5.1) for anything not built in 1.4. State the 1.5+2.4 gating and the not-1.3 exclusion explicitly.
 
 **Acceptance Criteria:**
 
-*(Story 1.4 ACs from `epics.md`, preserved verbatim — the contract of record.)*
+*(Story 1.4 ACs from `tickets.toml`, preserved verbatim — the contract of record.)*
 
 **Given** the offline-first constraint (NFR-S2/S8), **When** the spike concludes, **Then** a **decision record** documents the chosen mechanism (bundled-conda-DB vs `--offline` + a provisioned local DB), how "stale" is defined (feeds FR12), and the trust-anchor/authenticity check (NFR-S8). **And** a **hermetic fixture DB** the conformance harness can consume offline is produced.
 
@@ -119,7 +117,7 @@ warnings: [oversized]
 - `pixi run --frozen -e pyforge-warden pyforge-warden-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
 **Manual checks:**
-- `planning-artifacts/osv-db-offline-provisioning-decision.md` exists, is git-**tracked** (`git status` shows it as a new tracked file, not under the gitignored `implementation-artifacts/`), covers all 12 § Design-Notes sections with a grounded recommendation + evidence + downstream owner each, and states the "gates 1.5 + 2.4, not 1.3" disposition.
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md` exists, is git-**tracked** (`git status` shows it as a new tracked file, not under the gitignored `implementation-artifacts/`), covers all 12 § Design-Notes sections with a grounded recommendation + evidence + downstream owner each, and states the "gates 1.5 + 2.4, not 1.3" disposition.
 - The proof test's recorded findings (exact `-L` parser id; DB-absent exit/output) are written into the decision record, not left only in test comments.
 
 ## Review Triage Log
@@ -134,7 +132,7 @@ Both reviewers confirmed the fixtures/builder/proof-test are sound and the empir
 - addressed_findings:
   - `[high]` `[patch]` Decision-record "single hand-off = only `extra_env`" was wrong and would false-green the DB-absent cold start: `_engine_env` routes child stdout/stderr to `DEVNULL` and discards the return code, so a verbatim reuse reads the clean-looking DB-absent output as `clean`. Rewrote § "The Story-1.5 seam hand-off" to **three** changes (extra_env + deterministic DB pre-flight + surface exit code/stdout); corrected the spec Design-Notes framing too.
   - `[high]` `[patch]` § 4 mitigation branched security control-flow on osv's fragile stderr string (which the seam DEVNULLs anyway). Rewrote § 4 to make a deterministic `os.path.exists(<cache>/…/all.zip)` **pre-flight** the primary DB-absent detector; exit 127 corroborates, stderr advisory-only.
-  - `[medium]` `[patch]` Decision record silently overrode the architecture's `127→error/exit 2` and the `requirements.txt` temp-name mandate without reconciling. Added an **"Architecture reconciliation required"** section flagging both for a `bmad-correct-course` on `architecture.md`.
+  - `[medium]` `[patch]` Decision record silently overrode the architecture's `127→error/exit 2` and the `requirements.txt` temp-name mandate without reconciling. Added an **"Architecture reconciliation required"** section flagging both for a `bmad-agent-po` on `architecture.md`.
   - `[medium]` `[patch]` Exit **128** (no-packages) was claimed-settled but unmeasured; measured it (128, **no output file written**), added the table row + a `test_no_packages_manifest_exits_128_with_no_output` test.
   - `[medium]` `[patch]` `test_builder_entry…` asserted exact one-element `namelist()` equality — breaks when Story 2.5 adds an advisory (the record's own documented growth path). Changed to membership + `<id>.json` pattern.
   - `[medium]` `[patch]` Builder used `ZIP_DEFLATED` level 9 → not byte-portable across zlib builds while the record sells cross-machine byte-identity. Switched to `ZIP_STORED`; scoped the determinism claims.
@@ -174,10 +172,10 @@ The follow-up caught a **CRITICAL empirically-confirmed false-green the cycle-1 
 
 Status: done
 
-**Change:** Ran the Story 1.4 spike (OSV-DB offline provisioning) and, across two review cycles, produced (a) a git-**tracked decision record** (`planning-artifacts/osv-db-offline-provisioning-decision.md`) that **gates Story 1.5 + 2.4** (not 1.3) and resolves all AC1/AC3 questions — mechanism (`--offline` + `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` → `<eco>/all.zip`), staleness (`--db-max-age` 7d → `max_age_ok`, with the not-consulted-vs-provenance-less disambiguation), trust anchor (channel integrity + checksum), cold-start UX + nudge, online-opt-in disposition (offline-only v1), engine version ranges (`osv-scanner >=2.4.0,<3` / `deptry >=0.25.1,<1`), provisioning reuse (pattern from `cve_manager.py`, no bespoke downloader), mirror env (`OSV_VULNS_BUCKET_URL`), the `-L <parser>:<path>` override (removes the `requirements.txt` temp-name constraint), and distribution channels — all grounded in the live `osv-scanner 2.4.0 --help` + the proof test; and (b) a **hermetic fixture OSV DB** (readable OSV JSON + a deterministic `ZIP_STORED` builder + vulnerable/clean lockfiles + an offline proof test) the conformance suite consumes with zero network. **Zero production `src/` code** — the osv engine is Story 1.5; the record hands 1.5 a corrected **three-part `_engine_env` seam** contract (extra_env + a deterministic DB **content** pre-flight + surface exit code/stdout).
+**Change:** Ran the Story 1.4 spike (OSV-DB offline provisioning) and, across two review cycles, produced (a) a git-**tracked decision record** (`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md`) that **gates Story 1.5 + 2.4** (not 1.3) and resolves all AC1/AC3 questions — mechanism (`--offline` + `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` → `<eco>/all.zip`), staleness (`--db-max-age` 7d → `max_age_ok`, with the not-consulted-vs-provenance-less disambiguation), trust anchor (channel integrity + checksum), cold-start UX + nudge, online-opt-in disposition (offline-only v1), engine version ranges (`osv-scanner >=2.4.0,<3` / `deptry >=0.25.1,<1`), provisioning reuse (pattern from `cve_manager.py`, no bespoke downloader), mirror env (`OSV_VULNS_BUCKET_URL`), the `-L <parser>:<path>` override (removes the `requirements.txt` temp-name constraint), and distribution channels — all grounded in the live `osv-scanner 2.4.0 --help` + the proof test; and (b) a **hermetic fixture OSV DB** (readable OSV JSON + a deterministic `ZIP_STORED` builder + vulnerable/clean lockfiles + an offline proof test) the conformance suite consumes with zero network. **Zero production `src/` code** — the osv engine is Story 1.5; the record hands 1.5 a corrected **three-part `_engine_env` seam** contract (extra_env + a deterministic DB **content** pre-flight + surface exit code/stdout).
 
 **Files changed (all new/tracked, test-only + the planning artifact):**
-- `planning-artifacts/osv-db-offline-provisioning-decision.md` — the decision record (12 sections + empirical table + architecture-reconciliation + residual-risks).
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md` — the decision record (12 sections + empirical table + architecture-reconciliation + residual-risks).
 - `tests/fixtures/osv-db/pypi/PDOS-FIXTURE-0001.json` — synthetic OSV-schema-valid CRITICAL advisory (`pdos-vuln-fixture==1.0.0`).
 - `tests/fixtures/osv_db_builder.py` — deterministic, fail-loud `build_offline_db` (ZIP_STORED, fixed mtime, `<id>.json` entries; guards: non-dir/empty records-dir, case-variant + nested `.json`, malformed/unsafe/unmatchable records, non-concrete version spec).
 - `tests/fixtures/lockfiles/osv-{vulnerable,clean}/requirements.txt` — the pinned inputs.
@@ -195,7 +193,7 @@ Status: done
 
 - frontmatter `status` `in-review` → `done` (ledger row `1-4-osv-db-offline-provisioning-spike: done`).
 
-## Criteria from v6 epics.md (Story 1.4)
+## Criteria (Story 1.4)
 
 As a **tool maintainer**,
 I want the osv offline-DB provisioning mechanism decided and a hermetic fixture DB produced,

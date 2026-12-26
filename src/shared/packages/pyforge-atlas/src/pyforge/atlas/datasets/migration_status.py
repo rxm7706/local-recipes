@@ -22,7 +22,7 @@ own the fetch IO (THE A2 CRUX — the pure classification node never touches a c
 
 **DELIBERATELY EXCLUDED — ``version_status.v2.json``** (the bot's version-update queue): the
 atlas measures version currency itself (Phases H/K, ``behind-upstream``) and does not mirror
-the bot's view of the same signal (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § FR-21).
+the bot's view of the same signal (FR-21).
 :data:`EXCLUDED_STATUS_FILES` is the guard a fetch never routes through;
 ``tests/unit/datasets/test_migration_status.py`` asserts the exclusion.
 
@@ -58,7 +58,7 @@ from .refresh import _BY_A_READ, StalenessMarker, _clear_read_marker, _marked_by
 logger = logging.getLogger(__name__)
 
 # The status-page per-feedstock buckets a per-migration detail JSON renders
-# (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § FR-21).
+# (FR-21).
 # `done` is the migrated set; the remaining five are the pending/blocker buckets.
 MIGRATION_BUCKETS = (
     "done",
@@ -80,7 +80,7 @@ BLOCKER_BUCKETS = (
     "bot-error",
 )
 
-# The category-list files (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § FR-21). `regular` + `longterm`
+# The category-list files (FR-21). `regular` + `longterm`
 # are the ACTIVE (open) migrations; `closed`/`paused` are inactive; `total` is the summary.
 CATEGORY_FILES = {
     "regular": "regular_status.json",
@@ -96,8 +96,7 @@ ACTIVE_CATEGORIES = ("regular", "longterm")
 # A migration name a partition file may carry: a bot migrator slug, never a path.
 _MIGRATION_NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*")
 
-# The bot's version-update queue — DELIBERATELY EXCLUDED (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §
-# FR-21): the atlas measures version currency itself (Phases H/K). A fetch never routes through it.
+# The bot's version-update queue — DELIBERATELY EXCLUDED (FR-21): the atlas measures version currency itself (Phases H/K). A fetch never routes through it.
 EXCLUDED_STATUS_FILES = frozenset({"version_status.v2.json"})
 
 # The status subtree under the conda-forge-bot-data repo (raw-content path prefix).
@@ -474,7 +473,7 @@ class MigrationDetailDataset(_StaleAwareStatusSource):
         Never raises (AD-13).
 
         No names is never a clean sweep: last-good stays, under the marker. After a clean
-        sweep, a partition the names no longer list (a migration that left every list) is
+        sweep, a partition the names do not list (a migration that left every list) is
         removed, so the readiness node classifies only the migrations the bot still lists."""
         fetcher = self._effective_fetcher()
         names = _partition_names(data)

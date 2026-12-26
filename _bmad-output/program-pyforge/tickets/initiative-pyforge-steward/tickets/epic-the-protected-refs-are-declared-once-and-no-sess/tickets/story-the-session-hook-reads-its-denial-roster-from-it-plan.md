@@ -9,10 +9,9 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-guild-environment-pyforge-guild-is-the-defau/tickets/story-one-deny-list-one-hook-the-guild-session-guardra-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-an-agent-session-never-writes-outside-this-repos-plan.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - .claude/settings.json
   - .cursor/hooks.json
   - docs/governance/guild-roster.json
@@ -102,7 +101,7 @@ Type / Effort / Deps: fix / S / —.
   silent gap" (AGENTS.md § Session guardrails). The parity check is meant to catch a script and a roster that disagree
   within one revision. Comparing the script of one revision with the roster of another turns a correct hook into a
   blocked session. This fix keeps the check and gives it one revision to judge. It mints no CAP and changes no
-  `SPEC.md` text.
+  the initiative ticket text.
 - **Also read.** STEWRD-CAP-165 (FR-38): Stories 85.1 and 85.4 read the roster's `protected_refs` through
   `load_protected_deletion_prefixes`; its code floor and its union rule do not change.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag. A session guardrail behind a flag would
@@ -174,7 +173,7 @@ Type / Effort / Deps: fix / S / —.
   `scripts/commit_msg_hook.py` from the hook's tree.
 - Never add a rule, a count or a sentence to AGENTS.md § Session guardrails; the guardrail list stays sixteen.
 - Never change `.claude/settings.json` or `.cursor/hooks.json`.
-- Never edit `SPEC.md` or `sprint-status-ledger.yaml` by hand.
+- Never edit the initiative ticket or a plan's `status` by hand.
 
 **At landing:** on `20b7e853c3` no Spec's surface in `scripts/.spec-surface-baseline.json` names
 `.claude/hooks/pre-shell.py` or `tests/scripts/test_pre_shell_hook.py`; both are allowlisted (`.claude/**` and
@@ -207,7 +206,7 @@ reconcile to it and stamp it scoped (AGENTS.md § Pre-PR item 5); otherwise no s
 - Ledger key: `85-9-the-session-hook-reads-its-denial-roster-from-its-own-tree`.
 - Ledger status at mint: `backlog`.
 - Deps: — (Story 85.8, whose roster exposed the drift, is `done`).
-- Spec: `../../../.memlog.md` records the mint; `SPEC.md` untouched; no CAP minted.
+- Spec: `../../../.memlog.md` records the mint; the initiative ticket untouched; no CAP minted.
 - Governance: the roster, `MATCHERS` and every reason are unchanged; no `session_denials` entry is added or removed.
 - Surface: `.claude/hooks/pre-shell.py` and `tests/scripts/test_pre_shell_hook.py`, both already in Epic 85's
   `[epic_surfaces]` entry (`.claude/hooks/pre-shell.py`, `tests/scripts/**`).
@@ -259,7 +258,7 @@ Status: done
 
 **Residual risks:** None identified; parity check still exits 2 when the hook’s own tree roster drifts from `MATCHERS`.
 
-## Criteria from v6 epics.md (Story 85.9)
+## Criteria (Story 85.9)
 
 As the operator whose session in a worktree 153 commits behind `main` could not run one Bash, Edit or Write call because the hook found its `session_denials` drifted,
 I want the session hook to read `docs/governance/guild-roster.json` from the tree the hook script lives in, not from the tree of the tool call's cwd,
@@ -268,7 +267,6 @@ So that the hook's matchers and its roster always come from one revision, and a 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (Story 63.3's closed `session_denials` list and its fail-loud parity check; Stories 85.1 and 85.4 read the roster's `protected_refs` through the same root) • Dream 2026-10-09 (hook roster)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `.claude/hooks/pre-shell.py` (the two roster reads: `load_denial_rules` from `main()`, about :1652, and `load_protected_deletion_prefixes` from the deletion matchers, about :954 and :1003), `tests/scripts/test_pre_shell_hook.py`
-**Spec:** `planning-artifacts/specs/spec-85-9-the-session-hook-reads-its-denial-roster-from-its-own-tree.md`
 **Given** `20b7e853c3`, where Claude Code runs the hook from `$CLAUDE_PROJECT_DIR` (`.claude/settings.json:51`) and `main()` reads the roster through `ctx.repo_root`, which is
 `find_repo_root(cwd)` (`pre-shell.py:130`, `:271`), so with the cwd in `.worktrees/dispatch-pyforge-mason-25.2` (the roster from before Story 85.8) every call exits 2 with
 "implemented-but-undeclared=['outward-git-push', …]", and with the cwd in another git repository every call exits 2 with `FileNotFoundError`

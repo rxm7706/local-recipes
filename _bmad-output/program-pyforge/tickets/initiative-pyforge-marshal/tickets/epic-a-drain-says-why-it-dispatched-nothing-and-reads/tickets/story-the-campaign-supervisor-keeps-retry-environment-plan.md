@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred: []
 declared_low_risk: true
 ---
@@ -124,7 +123,6 @@ Blocking condition: none
 - `src/pyforge/marshal/cli/dispatch.py` -- `_spawn_campaign_supervisor` takes `retry_environment_blocks`; `run_fleet_drain` computes it once and passes it to the cycle, the spawn and the MRS-DRAIN-007 hint, which now also repeats `--harness` and `--max-in-flight`.
 - `src/pyforge/marshal/dispatch_fleet_supervisor/__main__.py` -- `main` parses the flag; `run_fleet_campaign_supervisor` and `build_cycle_argv` thread it onto every tick.
 - `tests/unit/test_dispatch_fleet.py` -- spawn-argv round trip through the supervisor `main` and the real `marshal` parser, `main` parse, `build_cycle_argv`, a cycle-2 test (skip with MRS-DRAIN-004 versus stop with MRS-DRAIN-005), and the recovery-hint test.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/{spec-pyforge-marshal,spec-pyforge-core,spec-marshal-drain-self-resolution,spec-marshal-verify-fail-terminalization}/.memlog.md` -- surface-reconcile entries naming the three governed paths above; no baseline stamped.
 
 **Review findings.** 16 findings (high 0, medium 4, low 6, false 6, maybe-false 0). 7 rows routed to patch, grouped into 4 entries: the recovery-hint omissions (`low`), the spawn-to-`main` round-trip test (`medium`), the duplicated flag expression (`low`) and the memlog surface reconcile (`medium`). 0 deferred. 9 rows rejected: 3 `low` (parity meta-test, running-campaign resume note, persisted launch flags -- each needs more than a direct correction and is unlikely in everyday use) and 6 `false`, each on the refutation recorded in the triage log. The Verification Gap Reviewer reported nothing.
 
@@ -139,7 +137,7 @@ Blocking condition: none
 
 **Residual risks.** A running campaign keeps its old supervisor argv until it is respawned (resume with `drain --campaign <id> --retry-environment-blocks`). Launch flags are not persisted in the campaign journal, so a second manual drain without the flag beside a live supervisor still runs flagless -- the same limitation `--station`/`--stories` already have.
 
-## Criteria from v6 epics.md (Story 81.3)
+## Criteria (Story 81.3)
 
 As the operator who launched a campaign with `--retry-environment-blocks`,
 I want every later cycle the detached supervisor runs to keep skipping environment-classified blocks,
@@ -156,6 +154,6 @@ next eligible story
 **And** a campaign launched without the flag is unchanged; dropping the flag from the spawn argv again fails the new test
 (mutation); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 8404 (Story 81.3's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

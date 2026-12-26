@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-steward-ci-status-reports-the-master-switch-and-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-landing-says-which-ci-gates-were-paused-when-i/tickets/story-a-landing-records-which-ci-surfaces-were-paused-plan.md
@@ -22,7 +21,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/steward_cli.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing_ci_pauses.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py
-  - docsite/tools/ci_surfaces_tile.py
   - docs/governance/ci-surfaces.yaml
   - docs/how-to/pause-ci.md
 declared_low_risk: false
@@ -107,7 +105,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.3's `steward ci status`, the frozen envelope
   "the one shape the Doctor, Herald and Marshal consumers read"; Story 99.7 retired the rows; Story 103.1 added the
-  master row). This story mints no CAP and changes no `SPEC.md`.
+  master row). This story mints no CAP and changes no initiative ticket.
 - **Governance.** `ci.py`, `cli.py` and `data/ci-status-schema.json` are on `spec-pyforge-steward`'s and
   `spec-pyforge-core`'s surfaces; marshal's adapter and core module on `spec-pyforge-marshal`'s and
   `spec-pyforge-core`'s; doctor's source on `spec-pyforge-doctor`'s and `spec-pyforge-core`'s;
@@ -202,7 +200,7 @@ pattern in `test_ci_status.py`). None calls GitHub, except AC9's live run.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.3's `steward ci status`). No CAP is minted, and no
-  `SPEC.md` text changes.
+  the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   2026-10-15 addition (ci status retired rows).
 - Epic: Epic 103 (in progress), which holds the 2026-10-14 `ci status` fixes; Epic 99, which shipped STEWRD-CAP-166, is
@@ -278,7 +276,7 @@ operator's to refresh.
   `stuck` rows to the retired rows' run-list fetches. `type: fix`, no flag, no CAP. Bound to `spec-pyforge-steward`
   STEWRD-CAP-166 through Story 99.3.
 
-## Criteria from v6 epics.md (Story 103.7)
+## Criteria (Story 103.7)
 
 As the operator reading a landing's `CI paused at merge:` line, doctor's CI pause findings or the dossier tile,
 I want `steward ci status --json` to exit 0 with its envelope on stdout when every surface it judges was read, and to keep its envelope on stdout when a read is partial,
@@ -287,13 +285,12 @@ So that every landing records which CI surfaces were paused, instead of `unknown
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-166 (Stories 99.3, 99.7, 103.1); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups; the ci status retired rows addition, 2026-10-15) • operator ruling 2026-10-15 "fix this now"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py` (`_collect_snapshot` about :229, `_build_rows` about :691, `_status_payload` about :863, `run_status` about :876), `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` (`main` about :1757), `src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json` (two optional top-level properties), `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py`; marshal's `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/steward_cli.py` (`ci_status` about :107) and `core/landing_ci_pauses.py` (`record_from_envelope` about :63) with `tests/unit/test_landing_ci_pauses.py`; doctor's `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py` (`_gather` about :60) with `tests/unit/test_sources_ci_pause_drift.py`; `docs/how-to/pause-ci.md` (the read path)
-**Spec:** `planning-artifacts/specs/spec-103-7-steward-ci-status-reads-no-runs-for-a-retired-row-so-a-landing-records-the-ci-pauses.md`
 **Given** `f3cab009ec`. `pyforge steward ci status --json` exits 1 with stdout empty and its envelope on stderr. `_collect_snapshot` runs `gh run list` for every registry row's workflow, retired rows included; the retired `reusable-staged-recipes-linter` (`workflow_call`) and `reusable-staged-recipes-linter-selftest` (`workflow_dispatch` only), deleted by Story 99.7, never ran as workflows of their own, so GitHub has no record of them and both fetches 404. A failed fetch makes the read partial, `run_status` returns `ok=False`, and `main` prints a failed duty's summary on stderr. Marshal's adapter records `unknown` on any exit 1, as the doctor 48.1, herald 43.1 and atlas 30.1 landing journals of 2026-10-15 show; doctor parses stderr on exit 1; herald's tile reads a committed copy of stdout. The three `stuck` rows do not affect the exit code
 **When** `ci status` runs against a registry whose retired rows name deleted workflow files, and against one whose live row's run list cannot be read
 **Then** no run list is read for a retired row, which reads `last_green_run` null and can be neither partial nor `stuck`, so the first read exits 0 with the envelope on stdout; the second still exits 1, and with `--json` prints its envelope on stdout carrying `partial: true` and `run_list_errors`, the failed row's `last_green_run` `unknown`, while the table form keeps stderr; the schema gains only the two optional top-level properties, and a complete envelope, the master-on fixture included, is unchanged
 **And** marshal's adapter records a read on exit 0 and on exit 1 with a valid envelope on stdout (adding `partial: true` to the record), and `unknown` on exit 1 without one; doctor reads a partial envelope from stdout and falls back to stderr, keeping its `ci-pause-partial` WARN; herald's tile validates a partial envelope unchanged; re-fetching retired rows and dropping the stdout request each fail a named test (mutations); the live command exits 0 with JSON on stdout after the fix; `pyforge-steward-test`, the steward coverage gate, `pyforge-marshal-test`, `pyforge-doctor-test`, `lint-types` and `flag-gate-check` are green, and each governing Spec's memlog reconciles the changed paths before its scoped stamp
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 7183, the archived Story 103.7's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (Stories 99.3, 99.7, 103.1); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups; the ci status retired ro
+The entry covers `STEWRD-CAP-166`.

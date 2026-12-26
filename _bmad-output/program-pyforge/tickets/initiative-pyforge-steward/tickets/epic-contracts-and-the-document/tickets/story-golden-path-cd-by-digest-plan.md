@@ -11,7 +11,6 @@ baseline_commit: "58ee07a0"
 baseline_revision: "a323a9cbcd0ed7c8f35a44e9825de10a1eb94662"
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -56,9 +55,8 @@ Actions minutes exist.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `43-4-golden-path-cd-by-digest`. Host never imports `pyforge.*`. Warden is the only PR gate (Q8). Registry stays relocatable (STEWRD-CAP-6).
+Ledger key `43-4-golden-path-cd-by-digest`. Host never imports `pyforge.*`. Warden is the only PR gate (Q8). Registry
+stays relocatable (STEWRD-CAP-6).
 
 **Block If:** Implementation would add a second quality verdict, or a deploy that pulls `latest`.
 
@@ -72,7 +70,7 @@ Ledger key `43-4-golden-path-cd-by-digest`. Host never imports `pyforge.*`. Ward
 - [x] Chart `required` + refusal test
 - [x] Deploy workflow
 - [x] 12.9 gating
-- [x] Ledger `43-4-golden-path-cd-by-digest` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-4-golden-path-cd-by-digest` → `review` then `done`.
 
 ## Review Triage Log
 
@@ -100,7 +98,6 @@ Files changed:
 - `scripts/platform-golden-path-promotion.sh` — record digests + Warden verdict (new)
 - `scripts/platform-deploy-verify-promotion.py` — refuse digests without verdict (new)
 - `src/platform/deploy/README.md` — digest requirement documented
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — `43-4` → `done`
 
 Review findings: 1 patch applied; 1 deferred (golden-path-promotion rebuilds images after `container` — CI cost); 2 rejected (noise).
 
@@ -109,7 +106,7 @@ Follow-up review recommendation: false (1 low patch; score 1 < 5).
 Verification:
 - `82 passed` — `src/platform/tests/test_chart_invariants.py` (platform-dev helm on PATH)
 - `actionlint` clean on `platform-deploy.yml`; `platform-ci.yml` only pre-existing shellcheck infos
-- `pixi run -e local-recipes sprint-ledger-sync --project steward` — wrote steward (239)
+- the status sync for steward — wrote steward (239)
 
 Residual risks: `golden-path-promotion` adds a third docker build pass on every platform-ci run; live registry push path not exercised without `PLATFORM_CI_PUSH_REGISTRY` + `PLATFORM_CI_REGISTRY`; GitOps/Argo profile still deferred.
 
@@ -118,10 +115,10 @@ Residual risks: `golden-path-promotion` adds a third docker build pass on every 
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 43.4). Sprint change proposal:
+`tickets.toml` Story 43.4). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 43.4)
+## Criteria (Story 43.4)
 
 As a platform operator,
 I want images pushed by digest, a chart that refuses `latest`, and a deploy workflow that promotes only a Warden-verdicted digest,

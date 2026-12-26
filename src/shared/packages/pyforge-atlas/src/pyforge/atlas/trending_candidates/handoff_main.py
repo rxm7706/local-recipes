@@ -4,7 +4,7 @@
 Read-side, offline-safe CLI over the already-classified ``trending_candidates_classified``
 dataset (Story 13.2, CAP-2): looks up ONE candidate, requires a caller-supplied
 PASSING health-screen verdict, and on a tier-1/2 candidate prints ONE structured JSON
-record to stdout — never a recipe, never a staged-recipes PR (SPEC.md's CAP-5 success
+record to stdout — never a recipe, never a staged-recipes PR (ATLAS-CAP-57's success
 signal). Unlike ``trending-candidates`` (Story 13.3) there is no table mode: output is
 unconditionally JSON, and NFR-6 governs the exit code — 0 pass, 1 policy-fail
 (``hand_off_candidate``'s own documented ``ValueError`` contract: an ineligible

@@ -11,4 +11,3 @@ Check a test can fail before trusting it: the platform-ci-local stub compared a 
 
 **How to apply:** Run the new test once against a deliberately broken line.
 
-**Source:** archive/.claude/memory/feedback/traps-met-in-the-second-pass-on-the-preflight-and-ci-time-20.md item (8), archive/.claude/memory/feedback/traps-met-running-doctor-s-speed-budget-test-alone-in-the-pr.md item (3)

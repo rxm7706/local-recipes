@@ -51,7 +51,7 @@ Type / Effort / Deps: feature / M / S-71.1.
 - Do not change `detectors.yml` or which detectors are blocking on the runner.
 - Do not skip, deselect or `xfail` a test to make it xdist-safe.
 - Do not add runtime libraries to `pyforge-ci`.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -111,7 +111,7 @@ Status: done
 
 **Residual risks:** Budget AC (under 30 s per lane on the 16-core reference laptop) was not re-measured in this session; local `detectors-ci` wall time included unrelated ledger findings. Operator should confirm `pr-preflight` journal timings on the reference machine before merge.
 
-## Criteria from v6 epics.md (Story 71.5)
+## Criteria (Story 71.5)
 
 As the operator whose every push runs the detector sweep and the scripts suite, whatever the diff,
 I want `detectors-ci` to run its detectors concurrently and `pyforge-doctor-scripts-test` to run under pytest-xdist,

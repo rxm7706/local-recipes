@@ -1,39 +1,29 @@
-"""Story 6.9: one thin, target-less CLI dispatcher for Doctor's ported
-sources -- ``python -m pyforge.doctor.sources <name> [--json] [--groundtruth]``.
-The ten Story 6.9 originally dispatched, plus every genuinely NEW
-(non-ported) member a later story has added since (``due-for-verification``,
-``bmad-method-version-drift``, ...) -- see ``DISPATCH`` below for the
-current, exhaustive roster; the member COUNT is deliberately not written
-down in prose here, mirroring ``sources/__init__.py``'s own REGISTRY
-docstring rationale (a number here would only ever be a second source of
-truth that goes stale the next time a story appends an entry -- it already
-did once).
+"""Story 6.9: one thin, target-less CLI dispatcher for Doctor's sources --
+``python -m pyforge.doctor.sources <name> [--json] [--groundtruth]``. See
+``DISPATCH`` below for the current, exhaustive roster; the member COUNT is
+deliberately not written down in prose here, mirroring ``sources/__init__.py``'s
+own REGISTRY docstring rationale (a number here would only ever be a second
+source of truth that goes stale the next time a story appends an entry).
 
-WHY THIS EXISTS. Stories 6.4-6.8 ported ten ``scripts/*_check.py`` (plus
-``docs/dashboard/check_layout.py``) verdicts into library ``gather(target)``
-filters, but none of them ever gained a CLI entrypoint, and none is wired
-into ``__main__.py``'s ``check``/``monitor``/``diagnose`` verb dispatch
-(deliberately -- see ``sources/__init__.py``'s own docstring; that axis
-system serves Doctor's OWN self-check, a closed category set unrelated to
-these Marshal-artifact verdicts). Story 6.9 retires the eleven pixi
-tasks that used to invoke the origin scripts directly; this module is what
-those tasks invoke instead, one source at a time.
+WHY THIS EXISTS. The sources are library ``gather(target)`` filters, and none is
+wired into ``__main__.py``'s ``check``/``monitor``/``diagnose`` verb dispatch
+(deliberately -- see ``sources/__init__.py``'s own docstring; that axis system
+serves Doctor's OWN self-check, a closed category set unrelated to these
+Marshal-artifact verdicts). This module is their CLI entrypoint: the detector
+pixi tasks invoke it, one source at a time.
 
-NO --target/--path ARGUMENT, ON PURPOSE. Every origin script judged the repo
-it physically lived inside, resolved via its own ``Path(__file__)`` (e.g.
-``scripts/*_check.py``'s ``ROOT = Path(__file__).resolve().parent.parent``).
-This module cannot mirror that literally: once ``pyforge-doctor`` is built
-and installed as a conda package (which is how every pixi task that will
-invoke this module gets it), ``__file__`` resolves somewhere under
-``.pixi/envs/<env>/lib/python3.14/site-packages/...`` -- a path with no
-fixed, portable relationship to whichever checkout is running it. The
-equivalent that actually holds is the CURRENT WORKING DIRECTORY: pixi runs
-every task from the workspace root unless the task sets its own ``cwd``
-(none of the eleven re-pointed here do), and ``doctor check``'s own ``path``
-positional already defaults the identical way (``nargs="?", default="."``).
-So ``target = Path(".")`` below -- always the repo this was invoked from,
-achieved by CWD rather than by ``__file__``, which is what "always judges
-the repo it runs in" means for a module that ships as a built package.
+NO --target/--path ARGUMENT, ON PURPOSE. Each source judges the repo it is
+invoked from, and ``__file__`` cannot name that repo: ``pyforge-doctor`` is
+built and installed as a conda package (which is how every pixi task that
+invokes this module gets it), so ``__file__`` resolves somewhere under
+``.pixi/envs/<env>/lib/python3.14/site-packages/...`` -- a path with no fixed,
+portable relationship to whichever checkout is running it. What holds is the
+CURRENT WORKING DIRECTORY: pixi runs every task from the workspace root unless
+the task sets its own ``cwd``, and ``doctor check``'s own ``path`` positional
+defaults the identical way (``nargs="?", default="."``). So ``target =
+Path(".")`` below -- always the repo this was invoked from, achieved by CWD
+rather than by ``__file__``, which is what "always judges the repo it runs in"
+means for a module that ships as a built package.
 """
 
 from __future__ import annotations
@@ -88,14 +78,11 @@ from . import (
 
 __all__ = ("main", "DISPATCH")
 
-# One entry per retiring `scripts/*_check.py` (+ `docs/dashboard/check_layout.py`)
-# origin -- the ten Sources these eleven pixi tasks address (bmad-drift is
-# reached by two tasks: plain, and `--groundtruth`). Deliberately NOT every
-# `sources.REGISTRY` member: most of those (warden-doctor, staleness-report,
-# env-hygiene, ...) never had a `scripts/*_check.py` twin and are out of this
-# story's surface. PUBLIC (no leading underscore) and imported directly by
-# `scripts/detectors.py`'s own real-run-path threading, so that file's
-# "which 10 sources does this cover" never becomes a second, driftable list.
+# The sources this CLI dispatches, one entry per name (bmad-drift is reached by
+# two pixi tasks: plain, and `--groundtruth`). Deliberately NOT every
+# `sources.REGISTRY` member. PUBLIC (no leading underscore) and imported directly
+# by `scripts/detectors.py`'s own real-run-path threading, so that file's "which
+# sources does this cover" never becomes a second, driftable list.
 DISPATCH: dict[str, Callable[[Path], tuple[Finding, ...]]] = {
     Source.LEDGER_REGRESSION.value: ledger.gather,
     Source.LEDGER_DIRECTION.value: ledger.gather_direction,
@@ -162,9 +149,6 @@ DISPATCH: dict[str, Callable[[Path], tuple[Finding, ...]]] = {
     # repo-scope, offline, deterministic -- in detectors-ci from day one.
     Source.CHAIN_SPRAWL.value: one_chain.gather_chain_sprawl,
     Source.FR_WITHOUT_CAP.value: one_chain.gather_fr_without_cap,
-    # Story 36.1 (CHNSTN-CAP-11): a fold is complete
-    # before its file moves -- same shape, repo-scope, offline.
-    Source.FOLD_COMPLETE.value: one_chain.gather_fold_complete,
     # Story 30.1 (DOCTOR-CAP-83): docs/MAP.md vs the four
     # Diátaxis quadrants -- missing link FAIL, unmapped page FAIL (promoted
     # by Story 30.2).
@@ -455,9 +439,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    # check-layout drives a real browser and can hang; the retired
-    # docs/dashboard/check_layout.py had this same suppress-and-130
-    # handling directly in its own __main__ block.
+    # An interrupted run exits with the SIGINT code, with no traceback.
     with contextlib.suppress(KeyboardInterrupt):
         sys.exit(main())
     sys.exit(EXIT_SIGINT)

@@ -11,7 +11,7 @@ import below — keep this line bare (SCRIBE-CAP-27).
 ## Interactive session path
 
 `marshal factory dispatch` is the **measured** path (policy-rendered, journaled, benchmarked);
-`marshal factory spin` is parked (`MRS-SPIN-019`). An interactive Claude Code session on the shared
+`marshal factory loop` is parked (`MRS-LOOP-019`). An interactive Claude Code session on the shared
 checkout is the **documented convenience path** — the same instruments, wired by hand, from repo root:
 
 ```bash
@@ -25,23 +25,6 @@ replaces wholesale loads of an initiative's ticket tree or PRD — see AGENTS.md
 (session path)* and `marshal context retrieve`.
 
 **Behavioural guidelines** — the eight principles every harness follows (Think before coding · Simplicity first · Surgical changes, healed tissue · Goal-driven execution · Dream to code, always · State over action · Harness-owned ledgers are read-only · Implementation and review stay separate) live in `AGENTS.md` § *Behavioural guidelines (every harness)*, imported above; the `conda-forge-expert` skill specialises them for recipe work and the BMAD skills for planning/dev. Not restated here (SCRIBE-CAP-27, point-don't-copy; SCRIBE-CAP-29 collapsed the duplicate).
-
-## Where moved sections went
-
-This file carried more sections until 2026-09-26 (scribe Story 21.1). A link that names one
-lands here: where each went, and its full former text, are in
-`docs/reference/agent-instruction-notes.md` § *Moved from CLAUDE.md*.
-
-### Spec-driven, framework-neutral layout
-
-Now `AGENTS.md` § *The tiers* and § *Dream-first workflow*; the full tier rules, the durable plan rule among
-them, are in `docs/reference/agents-md-on-trigger.md` § *The tiers*.
-
-### Multi-Project Pattern
-
-The rules, including PARALLEL AGENTS: `AGENTS.md` § *Policy* and § *Dream-first workflow* item 6.
-Config layers: `_bmad-output/PROJECTS.md`; the v6 marker-and-symlink mechanism the move retired: the notes
-file § *Multi-Project Pattern*.
 
 ## Team Memory
 

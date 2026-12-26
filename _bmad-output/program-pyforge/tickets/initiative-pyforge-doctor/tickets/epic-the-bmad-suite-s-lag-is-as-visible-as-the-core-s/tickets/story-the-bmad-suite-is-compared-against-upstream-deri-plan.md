@@ -109,7 +109,7 @@ Story 10.3's existing surfaces (`doctor check --bmad-core`, fleet-picture ATTENT
   with its files (Story 10.2's own Auto Run Result documents the red that omission causes).
 
 **Block If:** (none — DOCTOR-CAP-16's data-source and fail-open decisions were made by the operator in
-`spec-bmad-method-version-drift/SPEC.md` on 2026-08-21; registry placement is resolved by the
+the `spec-bmad-method-version-drift` Spec on 2026-08-21; registry placement is resolved by the
 epic's own "extend the existing Source" framing and the parent dispatch.)
 
 **Never:**
@@ -311,7 +311,7 @@ low patches are comment/test-hardening tier.)
   (`urlopen` timeouts are per-socket-operation idle timeouts) — documented in-code; the
   fleet-picture 15s subprocess bound retains positive margin.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Given** the `bmad-*` pins present in `pixi.toml` (the watched set is DERIVED from those
 pins — a hardcoded list omits exactly the newest tool) and the versions actually installed

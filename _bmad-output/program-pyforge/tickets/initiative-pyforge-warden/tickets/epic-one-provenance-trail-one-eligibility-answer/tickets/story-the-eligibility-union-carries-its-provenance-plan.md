@@ -10,7 +10,7 @@ context: []
 warnings: ['oversized']
 deferred:
   - summary: >-
-      "Reproducible from provenance alone" (SPEC.md CAP-2 / epics.md AC) does
+      "Reproducible from provenance alone" (the initiative ticket CAP-2 / tickets.toml AC) does
       not universally hold: the required_authority_sources policy that
       actually determines status is never recorded on EligibilityResult or
       ProvenanceEntry.
@@ -173,7 +173,7 @@ ProvenanceEntry("manifest","/proj",now))`.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 7.2)
+## Criteria (Story 7.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-7.1 • **FR/AD:** spec-package-inventory-eligibility CAP-2
 **Given** required-authority sources (config-driven; default decided here) **Then** the
@@ -181,8 +181,8 @@ union computes `eligible-union`/`observed-in-use`/`flagged-for-review` — disti
 per-project Status rungs — with every result carrying ProvenanceEntry trails reproducible
 from provenance alone.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-14`. Restored on the evidence of `archive-v6/epics.md` line 600, the archived Story's `**FR/AD:**` field: spec-package-inventory-eligibility CAP-2. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-14` (`cited_as`).
+The entry covers `WARDEN-CAP-14`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-46` (FR-46). Restored: `WARDEN-REQ-46` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-46 (`prd-pyforge-warden-2026-07-14.md` line 1340) says it shipped by Epic 7 (Stories 7.1–7.3).

@@ -57,7 +57,7 @@ contract to violate.
 - No MUI/Ant/other heavyweight UI framework -- plain CSS + hand-rolled components only.
 - No real Progress/Success/Operations data-fetching -- placeholder panels only ("Not yet
   implemented -- Epic N" plus the active filter echo).
-- No `sprint-status-ledger.yaml` edits (a supervising session syncs the ledger after review).
+- No edit of the Story's ledger row (a supervising session moves it after review).
 - No PR opened from this pass -- a supervising session does a visual review with Playwright
   screenshots first.
 
@@ -194,21 +194,23 @@ tab-persistence/sidebar-collapse checks, still hold.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9f13e032de` (2026-09-07, "scribe: sprint-ledger-sync -- Story 7.1 + epic-7 flip to done"); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 -- audit-file-refs pass over docs/reference/, capture landed"); also `30589a72e9` (2026-08-07, "herald: Story 7.1 + 7.2 — web dashboard layout, tabs, sidebar, tooltips & inline help"). Ledger row `7-1-design-implement-web-layout-header-tabs-sidebar-responsive: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9f13e032de` (2026-09-07, a scribe commit that
+marked Story 7.1 and epic-7 done); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 --
+audit-file-refs pass over docs/reference/, capture landed"); also `30589a72e9` (2026-08-07, "herald: Story 7.1 + 7.2 —
+web dashboard layout, tabs, sidebar, tooltips & inline help"). Ledger row
+`7-1-design-implement-web-layout-header-tabs-sidebar-responsive: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
 **Status:** done  ·  **Ledger key:** `7-1-design-implement-web-layout-header-tabs-sidebar-responsive`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-4` (FR-2.1), `HERALD-REQ-5` (FR-2.2) and `HERALD-REQ-6` (FR-2.3). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 118 maps FR-2.1 to FR-2.3 to Epic 7, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

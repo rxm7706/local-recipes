@@ -7,12 +7,7 @@ status: done
 baseline_revision: 27c4cc64b118f300b4fe0d7bea71cef780d3d693
 updated: '2026-08-26'
 baseline_commit: 27c4cc64b118f300b4fe0d7bea71cef780d3d693
-context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-mcp-era-isolation/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-mcp-era-isolation/cluster-required.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-mcp-era-isolation/retire-skip.md
-  - docs/dreams/mcp-era-isolation.md
+context: []
 warnings: []
 deferred:
   - slice 3 ImportError skip (retire-skip.md)
@@ -51,8 +46,6 @@ required. Laptop and `platform-ci-test` keep URL-unset behavior.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
 Ledger key `35-1-cluster-requires-mcp-host`. Host never imports `pyforge.*`.
 
 **Block If:** Implementation would lift `python-agent-platform` to mcp 2.x, fold
@@ -70,8 +63,7 @@ station. Remint unifying-strategy architecture.
 - [x] Test: no `mcpHost.enabled`; existing mcp-host chart ACs still green.
 - [x] Django system check for production/cluster only.
 - [x] `cluster-bringup.md` (and overlay comment) names mcp-host as required.
-- [x] Ledger `35-1-cluster-requires-mcp-host` → `review` then `done` via
-      `sprint-ledger-sync`.
+- [x] Ledger `35-1-cluster-requires-mcp-host` → `review` then `done`.
 
 ## Design notes
 
@@ -103,18 +95,17 @@ station. Remint unifying-strategy architecture.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9d3ad9105b` (2026-08-26, "Merge pull request #867 from rxm7706/steward/35-1-cluster-requires-mcp-host"). Ledger row `35-1-cluster-requires-mcp-host: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-cluster-requires-mcp-host/tickets/story-cluster-requires-mcp-host-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/platform/config/startup/stage_one.py`, `src/platform/deploy/charts/platform/templates/mcp-host-deployment.yaml`, `src/platform/deploy/charts/platform/values.yaml`, `src/platform/deploy/overlays/ocp/cluster-bringup.md`, `src/platform/deploy/overlays/ocp/core-overrides.yaml`, `src/platform/tests/test_chart_invariants.py`, `src/platform/tests/test_startup_required_settings.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9d3ad9105b` (2026-08-26, "Merge pull
+request #867 from rxm7706/steward/35-1-cluster-requires-mcp-host"). Ledger row `35-1-cluster-requires-mcp-host: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 35.1)
+## Criteria (Story 35.1)
 
 As a platform operator,
 I want the Helm chart and production check to refuse a cluster without mcp-host,

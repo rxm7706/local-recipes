@@ -42,8 +42,8 @@ name: Substrate nightly
 # Digests prove integrity against the manifest, not authenticity: manifest
 # and archive come from the same release (the story's named trust limit).
 #
-# Inert while `.github/actions-policy.toml` keeps Actions disabled -- turning
-# it on is the operator's billing decision, not this workflow's.
+# It runs while `.github/actions-policy.toml` lists it; that file is the
+# operator's switch, not this workflow's.
 
 on:
   schedule:

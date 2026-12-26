@@ -144,7 +144,7 @@ def test_without_a_reason_the_changed_paths_are_not_judged(published):
     "stray",
     [
         "extra.txt",
-        "_bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml",
+        "_bmad-output/projects/pyforge-marshal/sprint-status-ledger.yaml",
         f"{planning_store.initiative_dir(Path('.'), 'guild').as_posix()}/note.md",
     ],
 )

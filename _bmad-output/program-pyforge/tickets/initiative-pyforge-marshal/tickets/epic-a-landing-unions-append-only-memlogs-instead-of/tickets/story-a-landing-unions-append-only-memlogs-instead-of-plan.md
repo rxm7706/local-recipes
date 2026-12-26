@@ -15,7 +15,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py
-  - _bmad/scripts/memlog.py
 deferred:
   - summary: >-
       The heal reads refs/remotes/origin/main by name for its texts and conflict paths, then merge_ref_resolving resolves it again, so a concurrent fetch between the two makes a resolution stale.
@@ -110,7 +109,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not add any other file class to the mechanical set: not `scripts/.spec-surface-baseline.json`, not another
   project's ledger.
 - Do not add a `VcsPort` method or change `merge_ref_resolving`'s contract.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -231,7 +230,7 @@ Status: done
 - `scripts/.spec-surface-baseline.json` is unstamped: the operator's or parent's scoped `--write-baseline --spec pyforge-marshal/spec-pyforge-marshal` and `--spec pyforge-marshal/spec-pyforge-core`, after `git add`, from a clean tree, closes it.
 - `ledger_union_heal` reads true for a memlog-only heal; `memlog_union_heal` names the paths.
 
-## Criteria from v6 epics.md (Story 78.1)
+## Criteria (Story 78.1)
 
 As the operator draining a fleet,
 I want a landing whose only conflicts are appended memlog entries to heal itself,
@@ -257,6 +256,6 @@ truncated escalates by name with nothing committed or pushed; a frontmatter fiel
 differently on both sides escalates; any other conflicted file escalates as today; the landing journal names the healed
 memlogs; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-230` (FR-230). Restored: `MARSHL-REQ-230` from `archive-v6/epics.md` line 8256 (Story 78.1's `**FR/AD:**` line: `FR-230`).
+The entry covers `MARSHL-REQ-230` (FR-230).

@@ -25,7 +25,7 @@ declared_low_risk: false
 > `verified-in-foundry` and `cut` (`fnd:CUTOVR-CAP-9` as amended at the 2026-11-10 mint); there is no `moving` state.
 > `rebuilding` is the one freezing state, and a change under its frozen paths is named by doctor's
 > `frozen-path-changed` source (`spec-pyforge-doctor:DOCTOR-CAP-94`), not by `steward cutover plan --append`. The matrix
-> and the epic excerpt below follow the amended story body in `epics.md`. The ledger key stays `blocked`.
+> and the epic excerpt below follow the amended story body in `tickets.toml`. The ledger key stays `blocked`.
 
 <intent-contract>
 
@@ -38,12 +38,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-44-14-rebuild-harness-and-oracle-gate.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 - Do not flip ledger key `44-14-rebuild-harness-and-oracle-gate` off `blocked` (operator confirmation required).
 - Do not dispatch outward Foundry/archive/conda-forge work without operator confirmation.
@@ -53,19 +53,18 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | one pilot capability marked `rebuild` (Scribe, per the first pass) | the harness runs in foundry | its Spec, spine and epics are re-derived from Dream plus memlog read from A at the pinned SHA, Marshal drains its stories under the metered `steward budget` ceiling (44.15), and the archived Scribe suite passes against the rebuilt code before the row reads `verified-in-foundry` | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the moment the row entered `rebuilding` its source paths froze in `local-recipes`, and doctor's `frozen-path-changed` source (`spec-pyforge-doctor:DOCTOR-CAP-94`) reports any change against them as a finding | n/a |
+| And-clause from tickets.toml | when the story lands | the moment the row entered `rebuilding` its source paths froze in `local-recipes`, and doctor's `frozen-path-changed` source (`spec-pyforge-doctor:DOCTOR-CAP-94`) reports any change against them as a finding | n/a |
 | States (amended 2026-11-10) | any ledger row the harness reads or writes | its state is one of `planned`, `rebuilding`, `verified-in-foundry`, `cut`; there is no `moving` state | n/a |
-| And-clause from epics.md | when the story lands | the harness is reusable for every later `rebuild` row without operator scripting | n/a |
+| And-clause from tickets.toml | when the story lands | the harness is reusable for every later `rebuild` row without operator scripting | n/a |
 
 </intent-contract>
 
 ## Binding
 
 Parent Spec capability: `fnd:CUTOVR-CAP-9`.
-Surface: named on the story in epics.md
+Surface: named on the story in tickets.toml
 Ledger key: `44-14-rebuild-harness-and-oracle-gate`.
 Ledger status at mint (unchanged): `blocked`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-44-14-rebuild-harness-and-oracle-gate.md`.
 
 ## Epic excerpt
 
@@ -78,7 +77,7 @@ So that a rebuilt capability is a regeneration drill, never a rewrite by another
 **And** the moment the row entered `rebuilding` its source paths froze in `local-recipes`, and doctor's `frozen-path-changed` source (`spec-pyforge-doctor:DOCTOR-CAP-94`) reports any change against them as a finding
 **And** the harness is reusable for every later `rebuild` row without operator scripting
 
-## Criteria from v6 epics.md (Story 44.14)
+## Criteria (Story 44.14)
 
 > **Amended 2026-11-10 — re-derived from the memlog B reads at the pin; no `moving` state.** Operator
 > rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log, ruling 1 and the mint
@@ -99,6 +98,6 @@ So that a rebuilt capability is a regeneration drill, never a rewrite by another
 **And** the moment the row entered `rebuilding` its source paths froze in `local-recipes`, and doctor's `frozen-path-changed` source (`spec-pyforge-doctor:DOCTOR-CAP-94`) reports any change against them as a finding
 **And** the harness is reusable for every later `rebuild` row without operator scripting
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 2970, the archived Story 44.14's `**FR/AD:**` field: fnd:CAP-9 • fnd:AD-18, fnd:AD-21, fnd:AD-22, fnd:AD-23 • regenerable-factory Dream (the drill)
+The entry covers `CUTOVR-CAP-9`.

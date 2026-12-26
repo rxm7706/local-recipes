@@ -199,7 +199,7 @@ def test_list_forbidden_with_portal_session_wrong_role(
 
 
 def _role_revoked_at_the_idp(request: object) -> dict[str, object]:
-    """A wired userinfo hook: the identity provider no longer gives any role."""
+    """A wired userinfo hook: the identity provider gives no role."""
     return {"sub": "herald-operator", "groups": []}
 
 

@@ -3,8 +3,8 @@
 # Shape + source catalog: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md
 deck: pyforge-mason
 persona: "PyForge Mason"
-derived_at: "2026-12-19T07:25:02-06:00"
-tree: "3e1efc65ff4600478021675a3ccc89089eb73f5d"
+derived_at: "2026-12-26T14:12:45-06:00"
+tree: "827cd7e9a71192898a3bb811d9fc2a682f70c21e-dirty"
 facts:
   - id: atlas_epics_done_total
     value: "52/57"
@@ -12,25 +12,25 @@ facts:
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
     shown_as: ["52/57", "52 of 57"]
   - id: atlas_stories_done_total
-    value: "177/183"
+    value: "190/196"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["177/183", "177 of 183"]
+    shown_as: ["190/196", "190 of 196"]
   - id: bmad_core_version
-    value: "7.2.1"
+    value: "7.3.0"
     source: "pixi.lock"
     method: "version segment of the locked bmad-method conda package filename (the install keeps no manifest)"
-    shown_as: ["7.2.1"]
+    shown_as: ["7.3.0"]
   - id: bmad_loop_version
-    value: "0.12.0"
+    value: "0.13.2"
     source: "pixi.lock"
     method: "version segment of the bmad-loop conda package filename the lock holds for the pyforge-guild environment (every environment's where it names none)"
-    shown_as: ["0.12.0"]
+    shown_as: ["0.13.2"]
   - id: caps_ready
-    value: "1"
+    value: "2"
     source: "docs/foundry/capability-id-map.yaml"
     method: "distinct MASON-CAP-N capability lines whose dated marker in the map first reads `(ready <date>` (structural)"
-    shown_as: ["1"]
+    shown_as: ["2"]
   - id: caps_retired
     value: "12"
     source: "docs/foundry/capability-id-map.yaml"
@@ -52,35 +52,35 @@ facts:
     method: "first [project.scripts] key (sorted)"
     shown_as: ["mason"]
   - id: doctor_epics_done_total
-    value: "82/84"
+    value: "85/87"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["82/84", "82 of 84"]
+    shown_as: ["85/87", "85 of 87"]
   - id: doctor_stories_done_total
-    value: "244/250"
+    value: "265/267"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["244/250", "244 of 250"]
+    shown_as: ["265/267", "265 of 267"]
   - id: dream_status
     value: "specified"
     source: "docs/dreams/pyforge-mason.md"
     method: "frontmatter status"
     shown_as: ["specified"]
   - id: epics_done_total
-    value: "48/52"
+    value: "47/51"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["48/52", "48 of 52"]
+    shown_as: ["47/51", "47 of 51"]
   - id: fleet_epics_done_total
-    value: "623/655"
+    value: "633/718"
     source: "_bmad-output/program-pyforge"
     method: "sum over every initiative the program holds of done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["623/655", "623 of 655"]
+    shown_as: ["633/718", "633 of 718"]
   - id: fleet_stories_done_total
-    value: "2233/2298"
+    value: "2349/2824"
     source: "_bmad-output/program-pyforge"
     method: "sum over every initiative the program holds of done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["2233/2298", "2233 of 2298"]
+    shown_as: ["2349/2824", "2349 of 2824"]
   - id: groundtruth_atlas_phases
     value: "22"
     source: "pixi run -e pyforge-guild bmad-groundtruth"
@@ -97,15 +97,15 @@ facts:
     method: "JSON key mcp_tools"
     shown_as: ["46"]
   - id: groundtruth_pixi_envs
-    value: "36"
+    value: "34"
     source: "pixi run -e pyforge-guild bmad-groundtruth"
     method: "JSON key pixi_envs"
-    shown_as: ["36"]
+    shown_as: ["34"]
   - id: groundtruth_schema_version
-    value: "29"
+    value: "30"
     source: "pixi run -e pyforge-guild bmad-groundtruth"
     method: "JSON key schema_version"
-    shown_as: ["29"]
+    shown_as: ["30"]
   - id: groundtruth_skill_version
     value: "8.110.4"
     source: "pixi run -e pyforge-guild bmad-groundtruth"
@@ -117,35 +117,35 @@ facts:
     method: "the roster's stations, in roster order (structural)"
     shown_as: ["herald, marshal, atlas, warden, mason, doctor, scribe, steward", "8"]
   - id: herald_epics_done_total
-    value: "73/75"
+    value: "71/72"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["73/75", "73 of 75"]
+    shown_as: ["71/72", "71 of 72"]
   - id: herald_stories_done_total
-    value: "210/214"
+    value: "209/214"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["210/214", "210 of 214"]
+    shown_as: ["209/214", "209 of 214"]
   - id: marshal_epics_done_total
-    value: "132/138"
+    value: "129/136"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["132/138", "132 of 138"]
+    shown_as: ["129/136", "129 of 136"]
   - id: marshal_stories_done_total
-    value: "614/624"
+    value: "618/628"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["614/624", "614 of 624"]
+    shown_as: ["618/628", "618 of 628"]
   - id: mason_epics_done_total
-    value: "48/52"
+    value: "47/51"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["48/52", "48 of 52"]
+    shown_as: ["47/51", "47 of 51"]
   - id: mason_stories_done_total
-    value: "149/155"
+    value: "149/154"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["149/155", "149 of 155"]
+    shown_as: ["149/154", "149 of 154"]
   - id: mason_verbs
     value: "recipe, package, environment, self-check"
     source: "pixi run --frozen -e pyforge-mason mason --help"
@@ -157,62 +157,62 @@ facts:
     method: "project.version"
     shown_as: ["0.1.0"]
   - id: poster_last_commit_date
-    value: "2026-12-19"
+    value: "2026-12-26"
     source: "presentations/pyforge-mason/project/PyForge Mason Infographic standalone.html"
     method: "git log -1 --format=%cs -- <poster> (last commit touching the poster)"
-    shown_as: ["2026-12-19"]
+    shown_as: ["2026-12-26"]
   - id: recipes_count
     value: "8075"
     source: "recipes/ (git ls-files)"
     method: "count of TRACKED recipes/<name>/ directories (git ls-files -- recipes; untracked local dirs and dot-dirs never count), excluding the staged-recipes templates recipes/example/ and recipes/examples/"
     shown_as: ["8075"]
   - id: scribe_epics_done_total
-    value: "43/45"
+    value: "46/68"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["43/45", "43 of 45"]
+    shown_as: ["46/68", "46 of 68"]
   - id: scribe_stories_done_total
-    value: "101/106"
+    value: "114/181"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["101/106", "101 of 106"]
+    shown_as: ["114/181", "114 of 181"]
   - id: spec_capabilities
-    value: "37"
+    value: "38"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md"
     method: "distinct MASON-CAP-N capability lines of the initiative ticket, never a requirement line or a prose mention"
-    shown_as: ["37", "MASON-CAP-1..37", "MASON-CAP-1..MASON-CAP-37"]
+    shown_as: ["38", "MASON-CAP-1..38", "MASON-CAP-1..MASON-CAP-38"]
   - id: spec_status
     value: "in-progress"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md"
     method: "frontmatter status of the initiative ticket the Spec is folded into"
     shown_as: ["in-progress"]
   - id: steward_epics_done_total
-    value: "156/166"
+    value: "163/207"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["156/166", "156 of 166"]
+    shown_as: ["163/207", "163 of 207"]
   - id: steward_stories_done_total
-    value: "637/663"
+    value: "666/1046"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["637/663", "637 of 663"]
+    shown_as: ["666/1046", "666 of 1046"]
   - id: stories_done_total
-    value: "149/155"
+    value: "149/154"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["149/155", "149 of 155"]
+    shown_as: ["149/154", "149 of 154"]
   - id: tree_commit_date
-    value: "2026-12-19"
+    value: "2026-12-26"
     source: "git log -1 --format=%cs"
     method: "HEAD commit date (YYYY-MM-DD)"
-    shown_as: ["2026-12-19"]
+    shown_as: ["2026-12-26"]
   - id: warden_epics_done_total
-    value: "37/38"
+    value: "36/36"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden"
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
-    shown_as: ["37/38", "37 of 38"]
+    shown_as: ["36/36", "36 of 36"]
   - id: warden_stories_done_total
-    value: "101/103"
+    value: "102/102"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["101/103", "101 of 103"]
+    shown_as: ["102/102", "102 of 102"]

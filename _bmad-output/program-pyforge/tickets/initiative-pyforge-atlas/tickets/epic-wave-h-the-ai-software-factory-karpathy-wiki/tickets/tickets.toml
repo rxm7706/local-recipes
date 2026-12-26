@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-22", "ATLAS-CAP-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-1-scaffold-the-karpathy-wiki-folder-structure-and-agent-personas"
+ledger_key = "9-1-scaffold-the-karpathy-wiki-folder-structure-and-agent-personas"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-22", "ATLAS-CAP-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-2-implement-agno-compilation-linting-and-q-a-crews"
+ledger_key = "9-2-implement-agno-compilation-linting-and-q-a-crews"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-REQ-22", "ATLAS-CAP-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-3-integrate-la-suite-docs-rest-api-sync"
+ledger_key = "9-3-integrate-la-suite-docs-rest-api-sync"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["ATLAS-REQ-6", "ATLAS-REQ-22", "ATLAS-CAP-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-4-orchestrate-crews-via-dagster"
+ledger_key = "9-4-orchestrate-crews-via-dagster"

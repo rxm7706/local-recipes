@@ -22,29 +22,28 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 
 ## I/O & Edge-Case Matrix
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
-| `helm install` of core + OCP overlay on the running cluster **Then** the four honestly-unverified items are proven — Route admission, SCC enforcement, PVC bind… | as in epics.md | the four honestly-unverified items are proven — Route admission, SCC enforcement, PVC binding, official postgres/redis images under an SCC-assigned arbitrary UID (contingency ladder: dataMountPath/UI… | fail loud; never silent skip |
+| `helm install` of core + OCP overlay on the running cluster **Then** the four honestly-unverified items are proven — Route admission, SCC enforcement, PVC bind… | as in tickets.toml | the four honestly-unverified items are proven — Route admission, SCC enforcement, PVC binding, official postgres/redis images under an SCC-assigned arbitrary UID (contingency ladder: dataMountPath/UI… | fail loud; never silent skip |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: attended run + a dated verification record in the 12.1 spec's orbit
 Ledger key: `12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster.md`.
 
 ## Epic excerpt
 
@@ -70,7 +69,7 @@ silent notes.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.7)
+## Criteria (Story 12.7)
 
 **Type:** verification • **Effort:** M • **Deps:** S-12.4, S-12.5, S-12.6 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-65
 **Surface:** attended run + a dated verification record in the 12.1 spec's orbit

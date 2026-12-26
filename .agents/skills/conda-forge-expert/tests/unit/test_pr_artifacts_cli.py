@@ -365,7 +365,7 @@ class TestCheckNameMatching:
         assert pra._check_name_matches("Custom-Build", "owner/repo", "custom-build")
 
     def test_unknown_repo_returns_false_no_substring_fallback(self):
-        """v8.14.0-post-review patch: unknown-shape repos no longer match
+        """v8.14.0-post-review patch: unknown-shape repos do not match
         via permissive substring. Caller must pass --check-name."""
         assert not pra._check_name_matches("foo-bar-build", "owner/bar", None)
 

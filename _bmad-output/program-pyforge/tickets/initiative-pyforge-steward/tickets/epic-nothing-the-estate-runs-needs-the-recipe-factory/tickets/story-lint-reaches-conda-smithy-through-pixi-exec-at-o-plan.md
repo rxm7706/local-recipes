@@ -18,10 +18,9 @@ surface:
   - '.claude/skills/conda-forge-expert/tests/conftest.py'
   - '.claude/skills/conda-forge-expert/tests/unit/test_stub_smithy_maintainer_lookups.py'
   - '.claude/skills/conda-forge-expert/tests/meta/test_conda_smithy_pin_spelled_once.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-lint-reaches-conda-smithy-through-pixi-exec-at-o-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - .claude/skills/conda-forge-expert/SKILL.md
 warnings: []
 deferred: []
@@ -45,7 +44,7 @@ Ledger key: `159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-it
 
 **Always:** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; no suite request reaches GitHub.
 
-**Never:** install `conda-smithy` in `cfe`; spell the pin twice; hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** install `conda-smithy` in `cfe`; spell the pin twice; hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -75,7 +74,7 @@ Ledger key: `159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-it
 - 2026-12-03, the independent review (a fresh read-only session): the pin sat in the default feature's `[activation.env]`, which `pyforge-foundry-full` (it composes `cfe-tasks` with no default feature) never reads, so its `lint` ran `pixi exec --spec ""`. It moves to `[feature.cfe-tasks.activation.env]`; the pin-once test fails if it returns to the default feature (red first), `environment.yaml` drops the variable, and both `cfe` and `pyforge-foundry-full` export it. Docs that said `pixi run -e conda-smithy lint recipes/<name>` (a retired environment, and a task that takes no path) name `pixi run -e cfe validate <recipe.yaml>` and `pixi run -e cfe lint`.
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.3)
+## Criteria (Story 159.3)
 
 As a maintainer whose recipe lint must match what conda-forge runs,
 I want the lint leg to call `conda-smithy` through `pixi exec` at one exact pin, and the offline test stub to follow that pin,
@@ -90,6 +89,6 @@ So that `validate` reports the linter's findings in `cfe` and the suite makes no
 **And** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; a cold `pixi exec` solve is measured and named in the Story's evidence (it downloads the linter's own environment on the first lint of a machine)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-61` (FR-62). Restored on the evidence of `archive-v6/epics.md` line 11546, the archived Story 159.3's `**FR/AD:**` field: spec-pyforge-steward CAP-188; FR-62; works with `spec-pyforge-mason`; no AD moves
+The entry covers `STEWRD-REQ-61` (FR-62).

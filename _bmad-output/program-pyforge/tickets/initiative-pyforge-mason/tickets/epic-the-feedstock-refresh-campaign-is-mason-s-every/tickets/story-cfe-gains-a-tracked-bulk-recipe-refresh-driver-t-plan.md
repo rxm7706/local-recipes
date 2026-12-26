@@ -10,7 +10,6 @@ flag-exempt: recipe-build
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
   - .claude/skills/conda-forge-expert/SKILL.md
@@ -376,8 +375,8 @@ fetch and the hash calculation are mocked, so no test touches the network.
 - Never drop a maintainer handle. The refresh path never rewrites a `source.url`. Only `--repair` rewrites one, and
   only from a hashed `files.pythonhosted.org` URL to the canonical form, with the sha256 unchanged and verified.
 - Never apply a dependency or pin change, or override a deliberate maintainer choice: report it.
-- Do not touch `src/shared/packages/pyforge-mason/`, `pixi.lock`, `recipes/**`, any `SPEC.md`, or
-  `sprint-status-ledger.yaml`. The driver runs only on fixture trees here, and refreshing real recipes is Stories
+- Do not touch `src/shared/packages/pyforge-mason/`, `pixi.lock`, `recipes/**`, any initiative ticket, or
+  a plan's `status` by hand. The driver runs only on fixture trees here, and refreshing real recipes is Stories
   25.1 and 25.2's work.
 - In `pixi.toml`, touch only the one task table. This is Epic 25's one dated exception to its no-`pixi.toml`
   boundary.
@@ -416,7 +415,7 @@ Dream: `docs/dreams/pyforge-mason.md` § Realization log → *2026-10-09 — Rul
 driver, so Track B can continue*.
 Ledger key: `25-3-cfe-gains-a-tracked-bulk-recipe-refresh-driver-that-the-refresh-waves-run-through`.
 Ledger status at mint: `backlog`.
-Deps: —. Story 25.2 now depends on this story (`epics.md` § Story 25.2, **Deps:** S-25.3). Its Wave 0 runs this
+Deps: —. Story 25.2 now depends on this story (`tickets.toml` § Story 25.2, **Deps:** S-25.3). Its Wave 0 runs this
 story's `--repair` mode over the recipes 25.1's landing damaged (operator ruling, 2026-10-09).
 Flag: `flag-exempt: recipe-build` (recipe-factory tooling, not a runtime capability).
 Minted 2026-10-09 from the operator's ruling of the same day: mint a driver story so Story 25.2 can continue.
@@ -492,7 +491,7 @@ Verification:
 
 Residual: operator dry-runs over live Wave A / repair manifests not executed in this run; `--build` exercised via mocks only.
 
-## Criteria from v6 epics.md (Story 25.3)
+## Criteria (Story 25.3)
 
 As the operator running the feedstock refresh waves,
 I want one tracked conda-forge-expert driver that refreshes a wave of recipes from a manifest,
@@ -513,7 +512,6 @@ CAP, so no FR moves); AD-1; AD-15; CFE Rule 1 + Rule 2; CFE G52, G53, G92, G95, 
 - `pixi.toml`, one `[feature.local-recipes.tasks.refresh-wave]` table, in its own commit.
 - No `recipes/**` file, and no `src/shared/packages/pyforge-mason/` file.
 
-**Spec:** `planning-artifacts/specs/spec-25-3-cfe-gains-a-tracked-bulk-recipe-refresh-driver-that-the-refresh-waves-run-through.md`
 **Given** Story 25.1 refreshed 92 recipes with uncommitted `.cursor/` scripts, and Story 25.2 is `blocked` with 96
 v1-refresh recipes queued and no driver in the repo. 25.2's autotick pilot failed on a recipe with no `context.name`
 (`recipe_updater.py:86-91`).
@@ -548,6 +546,8 @@ defects:
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 2874 (Story 25.3's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

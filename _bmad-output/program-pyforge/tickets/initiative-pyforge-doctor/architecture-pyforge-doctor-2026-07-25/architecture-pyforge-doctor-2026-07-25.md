@@ -6,10 +6,10 @@ altitude: feature
 paradigm: facade over existing instruments (pipes-and-filters gather → normalize →
   rank)
 scope: pyforge-doctor v1 — the doctor CLI (check/monitor/diagnose verbs) as an in-repo
-  pixi workspace member consolidating pyforge-warden + cf_atlas
+  pixi workspace member consolidating pyforge-warden + conda_forge_atlas
 status: final
 created: '2026-07-25'
-updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
+updated: '2026-12-25'
 currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 landing;
   the PRD re-dated 2026-09-24 reconciling against spec-pyforge-doctor''s 2026-09-24T06:55
   memlog move). No AD added or changed — the five reference-page generators are
@@ -18,7 +18,7 @@ currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 
   2026-09-17 (prd→arch cascade after the one-chain doctor
   fold). No AD added or changed. Reviewed 2026-09-14 — chain-currency sweep cascade
   (the PRD re-dated 2026-09-14 after reconciling against spec-pyforge-doctor''s 2026-09-12
-  SPEC.md + 2026-09-14 memlog). Appended § Currency reconciliation — 2026-09-14: the
+  the initiative ticket + 2026-09-14 memlog). Appended § Currency reconciliation — 2026-09-14: the
   as-built sources/ divergence bullet was found STALE against live code and corrected
   (20 modules, 22 dispatcher entries); the four new sources named by the Spec delta
   (capability_ledger, capability_effect, general_docs_consistency, status_body_consistency,
@@ -71,7 +71,7 @@ title: "Architecture Spine — pyforge-doctor"
 **Facade over existing instruments**, internally a **pipes-and-filters** pipeline
 (gather → normalize → partition/rank) with exactly one narrow subprocess exception.
 Doctor's own code is *coordination and ranking*, not detection: it never spawns a
-scan engine or a database query that warden or cf_atlas doesn't already own.
+scan engine or a database query that warden or conda_forge_atlas doesn't already own.
 
 - **Facade layer** (`pyforge.doctor.cli`) — the three verbs (`check`/`monitor`/
   `diagnose`), each a thin entrypoint composing the filters below.
@@ -91,8 +91,8 @@ graph LR
     CLI --> GA["doctor.sources.atlas"]
     CLI --> GE["doctor.checks.env_hygiene"]
     GW --> W["pyforge.warden.engines.run_doctor_checks (library call)"]
-    GA -->|MCP client| A["cf_atlas MCP tools"]
-    GA -->|CLI fallback, no MCP client| AC["cf_atlas CLI subprocess (doctor.cli_bridge)"]
+    GA -->|MCP client| A["conda_forge_atlas MCP tools"]
+    GA -->|CLI fallback, no MCP client| AC["conda_forge_atlas CLI subprocess (doctor.cli_bridge)"]
     GW --> N["doctor.normalize -> Finding"]
     GA --> N
     GE --> N
@@ -178,7 +178,7 @@ graph LR
   never a shell string; `NO_COLOR=1`; `stdin=DEVNULL`; bounded timeout; typed failure
   via a `Finding` with `status=fail`, never a raw traceback).
 
-### AD-6 — `monitor --fleet` prefers cf_atlas's MCP tools; CLI is the fallback
+### AD-6 — `monitor --fleet` prefers conda_forge_atlas's MCP tools; CLI is the fallback
 
 - **Binds:** FR-4, FR-5
 - **Prevents:** two divergent code paths (MCP vs. CLI) producing different Finding
@@ -341,9 +341,8 @@ src/shared/packages/pyforge-doctor/
 **Prevents:** a self-report wearing Doctor's badge; a verdict that fails exactly when
 the judged station is broken.
 **Rule:** `sources/marshal.py` derives its judgement from the **durable artifacts** —
-tracked `sprint-status-ledger.yaml` files and git history (from the cutover, each tracked
-build plan's `status` at two revisions, read through the store adapter; see § Currency
-reconciliation — 2026-12-17) — and imports no `pyforge.<station>` package, asserted by
+each tracked build plan's `status`, at `HEAD` and in the working tree, read through the
+store adapter, and git history (see § Currency reconciliation — 2026-12-17) — and imports no `pyforge.<station>` package, asserted by
 `tests/meta/test_source_independence.py` (AST-based, and lazy-import aware because lazy
 is exactly how AD-1's warden import legitimately works).
 **Why this differs from AD-1.** `sources/warden.py` deliberately DOES import warden
@@ -450,7 +449,7 @@ green row: on 2026-11-10, over an empty tree, 27 of the 29 `detectors-ci` Doctor
 that had passed.
 **Rule:** a Doctor source that cannot measure its subject reports one cannot-evaluate WARN (`<source>-unevaluable`,
 evidence `unevaluable: true`), never an OK and never nothing; a source returns no finding only after it measured.
-One exception, asked by its caller (amended 2026-11-30, doctor Story 78.2): a blocking CI step may run `hunk-survival`
+One exception, asked by its caller (doctor Story 78.2): a blocking CI step may run `hunk-survival`
 with `--fail-unevaluable`, and its cannot-evaluate finding is then a FAIL with check `hunk-survival-unevaluable` and
 evidence `unevaluable: true`. The source's own cannot-evaluate WARN keeps its check and evidence and changes only its
 status; a gather that raised, which `degrade_on_exception` leaves as a WARN with check `hunk-survival` and evidence
@@ -559,7 +558,7 @@ reopen, no module boundary moved, nothing to add to the divergence list above.
 ## Currency reconciliation — 2026-09-14
 
 *Chain-currency sweep cascade: the PRD re-dated 2026-09-14 after reconciling against
-`spec-pyforge-doctor`'s 2026-09-12 SPEC.md and 2026-09-14 memlog, which fires the
+`spec-pyforge-doctor`'s 2026-09-12 the initiative ticket and 2026-09-14 memlog, which fires the
 `prd→arch` edge. This section is the as-built check: does the spine above still
 describe the package.*
 
@@ -598,17 +597,6 @@ minted as an AD here.
 **No further content change required.** `updated:` bumped to record the cascade and
 the re-count.
 
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
-check ran.*
-
 ## Currency reconciliation — 2026-09-24
 
 *`prd→arch` cascade (CHAIN-CURRENCY-RUNBOOK.md): the PRD re-dated to 2026-09-24 (Story 30.3
@@ -642,7 +630,7 @@ or changed. `updated:` bumped.*
 
 *`prd→arch` cascade for FR-20 / DOCTOR-CAP-87 (Epic 35, capability-ledger's post-PIN check reads only live Specs). The change
 sits inside the existing `capability-ledger` source (`sources/capability_ledger.py`), in the same gather pipeline: the
-post-PIN loop reads each added `SPEC.md`'s frontmatter `status` with the reader `iter_live_specs` already uses and skips a
+post-PIN loop reads each added the initiative ticket's frontmatter `status` with the reader `iter_live_specs` already uses and skips a
 non-live Spec. No new component, port, finding kind or station boundary. AD-2's exit domain is unchanged (the finding is
 still a WARN, which never changes the exit code), and the source stays read-only. No AD added or changed. `updated:`
 bumped.*
@@ -736,7 +724,7 @@ Checked against every AD. It lands on them as written:
   no station. It is not AD-11's case, which forbids building the Marshal durability verdict from the station it
   judges: this source judges the CI surfaces, and a broken or absent steward reads as `ci-pause-unobserved`, never as a
   clean fleet.
-- **AD-6.** `monitor --fleet` gains no `ci` axis; its axes stay cf_atlas Watch axes.
+- **AD-6.** `monitor --fleet` gains no `ci` axis; its axes stay conda_forge_atlas Watch axes.
 - **NFR-1 and NFR-4.** Read-only, and not in `doctor check`'s default set, so the speed budget does not move.
 
 **Content changed:** this section only. `updated:` bumped. No AD added, amended or removed.
@@ -960,8 +948,8 @@ from the amended DOCTOR-CAP-102, and DOCTOR-CAP-29 is amended:
 
 ## Currency reconciliation — 2026-12-06 (the pixi-currency staleness check retires)
 
-*Chain-currency cascade (PRD -> arch), Story 21.17.* DOCTOR-CAP-69 is retired with the campaigns whose ledgers it read, and
-its source leaves the package: `sources/pixi_currency.py`, the `pixi-currency-ledger` `Source` member, its registry
+*Chain-currency cascade (PRD -> arch), Story 21.17.* DOCTOR-CAP-69 is retired, like the campaigns whose ledgers it read, and
+its source is out of the package: `sources/pixi_currency.py`, the `pixi-currency-ledger` `Source` member, its registry
 row, its dispatcher entry and its `report-schema.json` value.
 
 - **No AD moves.** One module behind the dispatcher leaves, as modules join behind it (the 2026-09-14 divergence
@@ -975,7 +963,7 @@ row, its dispatcher entry and its `report-schema.json` value.
 
 ## Currency reconciliation — 2026-12-06 (doctor's detectors read the v7 ticket tree)
 
-*Chain-currency cascade (PRD -> arch), Epic 83.* FR-37 to FR-39 are registered for the move to BMAD v7: one adapter
+*Chain-currency cascade (PRD -> arch), Epic 83.* FR-37 to FR-39 are registered for the BMAD v7 ticket tree: one adapter
 through which every source reads the planning store, and upstream's coverage trace and specification linter as two
 advisory sources. Twenty-one existing capabilities each gain one sentence, tagged unbuilt, on what they read after the
 cutover.
@@ -990,7 +978,7 @@ cutover.
 - **One decision is left to Story 83.1:** whether "a source reaches the planning store only through the adapter" is
   written as an AD when it lands, or stays a capability rule held by its guard. This section does not add it.
 - **What the spine names that the move retires.** The `sources/` modules listed in the dated counts above read
-  `epics.md`, a `SPEC.md`, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
+  `tickets.toml`, an initiative ticket, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
   record. The Story that moves a module records it in its own reconciliation.
 - **Read-only holds (NFR-1).** Neither new source writes; the trace baseline is a tracked data file a Story stamps,
   never a source.
@@ -998,10 +986,10 @@ cutover.
 **Content changed:** this section and the `updated:` annotation (the date was already 2026-12-06). No AD added,
 removed or amended.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-07 (the operator's answers on BMAD v7 reach doctor's part)
 
 *Chain-currency cascade (PRD -> arch), Epics 83 and 84.* FR-40 is registered and FR-37 to FR-39 are restated for the
-operator's rulings (s) to (bf) of 2026-12-07 on the move to BMAD v7: nine initiatives, prefixed capability ids, a
+operator's rulings (s) to (bf) of 2026-12-07 on BMAD v7: nine initiatives, prefixed capability ids, a
 skill tree under `.agents/skills/`, and two sources that become gates once converted history is clean.
 
 - **No AD moves at the mint.** The adapter still sits behind the dispatcher and imports no station package (AD-11). It
@@ -1078,7 +1066,7 @@ landings beside them. Each move read against the ADs:
 - **Modules.** Stories 83.2 to 83.11 changed what `sources/chain.py`, `ledger.py`, `marshal.py`,
   `status_body_consistency.py`, `burn_down_audit.py`, `frontmatter_duplicate_keys.py` and `bmad_method.py` read (lines
   1389, 1391 and 1398); none moves a port, an adapter boundary or the gather -> normalize -> rank pipeline. The dated
-  counts and lists above (20 modules, 22 dispatcher entries; the modules that read `epics.md` or a ledger) stay as dated
+  counts and lists above (20 modules, 22 dispatcher entries; the modules that read `tickets.toml` or a ledger) stay as dated
   record, as the section of 2026-12-06 says.
 
 **Content changed:** this section, AD-11's artifact sentence and test cite, AD-13's test path and `updated:`. No AD is added or

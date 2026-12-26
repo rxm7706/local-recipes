@@ -2,8 +2,8 @@
 type: initiative
 title: "pyforge-mason"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, ../../../../../../archive/docs/dreams/packaging-factory.md, ../../briefs/brief-pyforge-mason-2026-07-25/brief.md, ../../briefs/brief-pyforge-mason-2026-07-25/addendum.md, ../../prds/prd-pyforge-mason-2026-07-25/review-adversarial.md]
-companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md, ../../prds/prd-pyforge-mason-2026-07-25/prd.md, ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md, ../../epics.md, ../../../../../../archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/campaign-state.yaml, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/capabilities-pyforge-mason/capabilities-pyforge-mason.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-pyforge-mason-2026-07-25/brief-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-pyforge-mason-2026-07-25/addendum.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/review-adversarial.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/campaign-state.yaml, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/capabilities-pyforge-mason/capabilities-pyforge-mason.md]
 after: []
 status: in-progress
 risk: low
@@ -12,7 +12,7 @@ surface:
 owner-dream:
   pyforge-mason: docs/dreams/pyforge-mason.md
 covers-dreams:
-  pyforge-mason: [docs/dreams/pyforge-mason.md, archive/docs/dreams/packaging-factory.md, archive/docs/dreams/conda-forge-expert-rebuild.md, archive/docs/dreams/copilot-cli-packaging.md, archive/docs/dreams/db-gpt-packaging.md, archive/docs/dreams/django-accelerator-framework.md, archive/docs/dreams/fleet-stewardship.md, archive/docs/dreams/machine-checked-recipe-knowledge.md, archive/docs/dreams/miniforge-installer.md, archive/docs/dreams/pixi-container-image.md, archive/docs/dreams/presenton-pixi-image.md, archive/docs/dreams/pyforge-mason-recipe-validator.md, archive/docs/dreams/reusable-cicd-workflows.md]
+  pyforge-mason: [docs/dreams/pyforge-mason.md]
 ---
 
 # pyforge-mason
@@ -87,7 +87,7 @@ It's 11pm in a SCIF.
 - MASON-REQ-58 (FR-58): `mason recipe build factory/recipes/<r>` shall build a factory-island recipe with the native build. ← MASON-CAP-36
 - MASON-REQ-59 (FR-59): Mason's build-engine hook, air-gap distribution registry and boot re-index shall each hold their contract. ← MASON-CAP-37
 - MASON-REQ-60 (FR-60): Mason's suite shall fail when the CLI paths, environment variables, exit codes, error identifiers or MCP names differ between the code and `contract.md`. ← MASON-CAP-5
-- MASON-REQ-61 (FR-61): Mason's suite shall split into a package half that reads only the package and a live-tree half that holds every repository-reading module. ← MASON-CAP-7, spec-pyforge-steward:STEWRD-CAP-175
+- MASON-REQ-61 (FR-61): Mason's suite shall split into a package half that reads only the package and a live-tree half that holds every repository-reading module. ← MASON-CAP-7, STEWRD-CAP-175
 - MASON-REQ-62 (FR-62): Mason's adapters shall pass a wrapped script only options it declares, and name only scripts that exist at the resolved CFE root. ← MASON-CAP-7
 - MASON-REQ-63 (FR-63): Every git-tracked Containerfile shall follow the estate's one pixi base-layer convention, with pinned `FROM` tags and no credential-shaped `ENV` key. ← MASON-CAP-27
 - MASON-REQ-64 (FR-64): The four recipe build workflows shall diff the changed-recipe set from the full remote-tracking ref `refs/remotes/origin/<base>`. ← MASON-CAP-28
@@ -115,7 +115,7 @@ It's 11pm in a SCIF.
 - MASON-CAP-21: `failure-catalog.yaml` shall derive from SKILL.md gotchas with greppable signatures and `enforced_by:` pointers.
 - MASON-CAP-22: Every non-null pointer shall resolve against the live check surface, so catalog-to-SKILL.md drift fails CI.
 - MASON-CAP-23: conda-forge-expert shall run the autonomous recipe lifecycle loop that its SKILL.md specifies.
-- MASON-CAP-24: `cf_atlas.db` shall answer what to work on, whether it is safe, and what depends on it.
+- MASON-CAP-24: `conda_forge_atlas.db` shall answer what to work on, whether it is safe, and what depends on it.
 - MASON-CAP-25: `conda_forge_server.py` shall expose recipe-authoring, atlas and scanning tools to agent sessions.
 - MASON-CAP-26: Every conda-forge effort shall end with a Rule-2 retro that lands skill edits plus a CHANGELOG semver entry.
 - MASON-CAP-27: Every estate Containerfile shall follow one pixi base-layer convention.
@@ -135,10 +135,10 @@ It's 11pm in a SCIF.
 
 - **The central decision — wrap by capability, not by product.** Mason **wraps** the packaging machinery by subprocess for all recipe operations and **builds** natively for `package` and `environment`. The boundary is drawn by *capability*. Pure porcelain was rejected because two of the three charter verb families have **nothing to wrap** — no wheel build, no upload path and no lock orchestration exists anywhere in the wrapped machinery's 41,410 lines, so a pure wrapper is not a smaller Mason but a Mason missing its reason to exist. Extraction/reimplementation was rejected on three independently sufficient grounds: **governance makes a fork structurally adversarial** (Rule 1 makes the skill authoritative over any conflicting story, and Rule 2 mandates that every conda-forge effort *edits the skill* — so a fork is continuously invalidated by the loop that governs the domain); **the in-repo precedent failed** (a sibling project rebuilt ~29,000 lines across 32 merged stories and the 8,902-line original is still the live runtime — nothing routes to the rebuild); and **it forks the moat**, converting 106 gotchas and 10 constraints from an appreciating asset into a depreciating one. The accepted cost, paid deliberately: **Mason is not standalone** — `mason recipe` requires a discoverable installation and is inert without one.
 - **Knowledge-free core.** No module in Mason may contain a conda-forge gotcha identifier, policy constant, pin table, recipe-format field default, or selector/platform rule. Recipe semantics enter Mason only as opaque data through the port. Enforced by a meta-test with an explicit deny-list — because this repository has already proven that intent alone does not prevent the failure.
-- **The port is the sole caller.** One module may name a wrapped script, hold its path, or spawn its process; every script used is declared once in a module-level table there, and a use-case calls a named adapter function rather than passing a script name. *(Amended 2026-08-10: AD-3 carries a two-entry carve-out — `resolve.py`'s root-marker constant and `errors.py`'s guidance echo, each allowlisted with a rationale comment; script names and process-spawning have no exception.)*
+- **The port is the sole caller.** One module may name a wrapped script, hold its path, or spawn its process; every script used is declared once in a module-level table there, and a use-case calls a named adapter function rather than passing a script name. *(AD-3 carries a two-entry carve-out — `resolve.py`'s root-marker constant and `errors.py`'s guidance echo, each allowlisted with a rationale comment; script names and process-spawning have no exception.)*
 - **Subprocess only — never import, importlib, or exec.** Five of the wrapped modules are physically unimportable (hyphenated filenames, including the 2,653-line recipe generator, in a tree governed by a changelog sentinel so renaming is unavailable); import would inherit `__file__`-relative data resolution that is meaningless from an installed location, a repo-root anchor that varies across scripts, 55+ credential environment reads, and a documented hang history with no in-import timeout. Every invocation is a timed subprocess returning a typed result in which a non-zero return code is **data, not an exception**. The driving adapter then projects it: `recipe validate`, `build`, `diagnose`, `optimize`, `scan` and `update`, `package build` and `environment lock` exit 1 when the wrapped tool's return code is non-zero, with the result rendered under an `ok` envelope, and `recipe submit` exits 1 on a `failed` ship state; `recipe new` alone raises (`recipe:generation-failed`) when its generator exits non-zero. *(Second sentence added 2026-11-25, operator ruling of that date, Story 42.1. Until then the driving adapter exited 0 for `recipe build`, `diagnose`, `optimize`, `scan`, `update` and `submit` and for `package build`, whatever the wrapped tool returned.)*
 - **Capability tiers are structural, not conventional.** CFE-dependent: the recipe use-cases and **only** the `conda-forge` ship target. CFE-independent: everything else. The port resolves **per target, not per command** — a PyPI ship must succeed with the machinery absent. The exception is a named one-entry allow-list; a blanket "except where CFE is needed" formulation is explicitly forbidden, because that phrasing is the erosion the rule exists to stop.
-- **The wrapped surface is read-only for the mason-CLI effort; the sanctioned rebuild replaces it under its own Spec's gates** *(amended 2026-08-10, correct-course — operator directive: the current skill is unsustainable, we rebuild and shift to the mason rebuilt version; parallel-run shape with equivalence-harness / dual-landing / end-cutover mitigations; see `spec-conda-forge-expert-rebuild` and amended AD-15)*. No *implementation* commit of THIS effort writes to the governed tree. Behaviour Mason needs and the machinery lacks is an open question routed to that machinery's own retrospective — never a local patch, never a vendored copy. Exactly one sanctioned exception: the closing retrospective, identified by a `retro:` subject plus a changelog entry in the same commit, with the check asserting it is used **once** so it cannot be borrowed to sneak an implementation change through.
+- **The wrapped surface is read-only for Mason.** No *implementation* commit of this station writes to the governed tree. Behaviour Mason needs and the machinery lacks is an open question routed to that machinery's own retrospective — never a local patch, never a vendored copy. Exactly one sanctioned exception: the closing retrospective, identified by a `retro:` subject plus a changelog entry in the same commit, with the check asserting it is used **once** so it cannot be borrowed to sneak an implementation change through.
 - **Degradation is designed behaviour, never a crash.** An unresolvable root makes recipe commands exit non-zero naming the three discoverable resolution steps (flag, environment, upward walk), how to satisfy each, and the not-found terminal state they leave, while the other two verb families run unaffected. No command emits a Python traceback for this condition.
 - **Resolution is a pure decision over inputs.** The resolution chains are pure functions over (explicit argument, environment mapping, start directory) performing filesystem *reads* only — never writes, network, or process spawns — and the outcome always records which step matched, so self-diagnosis reports without re-resolving.
 - **Dependencies point inward only, and no use-case imports `subprocess`.** That single rule is what stops recipe logic leaking inward one helper at a time.
@@ -177,17 +177,14 @@ It's 11pm in a SCIF.
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/
 - companion — glossary.md
 - companion — contract.md
-- companion — ../../prds/prd-pyforge-mason-2026-07-25/prd.md
-- companion — ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md
-- companion — ../../epics.md
-- companion — ../../../../../../archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md
+- companion — prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md
+- companion — architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md
 - companion — feedstock-refresh.md
 - companion — campaign-state.yaml
 - companion — capabilities-pyforge-mason/capabilities-pyforge-mason.md, each capability's former line text, intent and Success
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Assumption: The Charter's verb cadence (`recipe build`, `package --ship`, `environment lock`) is binding product scope, taken verbatim and never confirmed with a stakeholder.
 - Assumption: "Dual-ecosystem" means conda-forge + PyPI. npm, CRAN, CPAN and LuaRocks are *source* ecosystems for recipe generation, not ship targets.
 - Assumption: The target operator is the individual maintainer or small team already using pixi — not conda-forge core infrastructure, where the autotick-bot is the incumbent and Mason would be redundant.

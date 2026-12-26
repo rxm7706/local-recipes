@@ -62,7 +62,7 @@ Type / Effort / Deps: retro / S / S-19.4.
 **Never:**
 - Do not demote CFE, move a gotcha out of it, or mark it superseded; do not SKF-compile or version-nest it.
 - Do not touch `src/shared/packages/pyforge-mason/**` or any Mason skill in the retro commit.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -129,7 +129,7 @@ Verification:
   - `[false]` `[defer]` When to open pyforge-mason first — enhancement beyond Epic 19 pointer; no harm at stated scope.
   - `[false]` `[defer]` Failure-remediation row lacks guide link — no canonical CFE guide file for that campaign yet.
 
-## Criteria from v6 epics.md (Story 19.5)
+## Criteria (Story 19.5)
 
 As the maintainer of `conda-forge-expert`,
 I want CFE to know it is one of Mason's skills and where Mason's other skills live,
@@ -150,6 +150,8 @@ carries a dated minor-version entry naming Epic 19 (a "guidance held" entry if n
 CFE suite stay green; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-51` (FR-51). `MASON-REQ-51` is restored from `archive-v6/epics.md` line 2172 (Story 19.5's `FR/AD` line: `spec-pyforge-mason CAP-29 (FR-51)`).
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

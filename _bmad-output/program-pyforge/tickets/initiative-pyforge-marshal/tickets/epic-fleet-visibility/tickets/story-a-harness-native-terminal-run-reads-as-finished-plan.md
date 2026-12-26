@@ -23,7 +23,7 @@ deferred:
 
 ## Intent
 
-**Problem:** A run bmad-loop started directly (without `marshal factory spin`) writes journal
+**Problem:** A run bmad-loop started directly (without `marshal factory loop`) writes journal
 events in bmad-loop's own vocabulary (`run-start`, `story-start`, `session-start`/`session-end`,
 `story-done`, `run-stop`) with no `run-launch`/`run-resume` entry — the only shape
 `_gather_run_journal_facts` folds for a launch pid. So `launch_pid` is `None`,
@@ -43,7 +43,7 @@ unrecoverable instead of degrading immediately.
 **Always:** A run the port reports terminal shows a finished state with a WARN naming the gap
 (mirroring `journal_unreadable`'s own shape) — never a healthy state with no signal. `pyforge-steward`'s
 existing home (`.bmad-loop/runs/20260820-140536-988f`) is the acceptance fixture: it must read as
-finished after this story, with no re-spin.
+finished after this story, with no restart.
 
 **Never:** `cli/status.py` and `core/status.py` learn no bmad-loop journal kind — no
 harness-specific string appears outside the adapter (the seam this story routes through exists
@@ -81,7 +81,7 @@ positive and must never weaken a destructive guard.
 - Given a loop-home run with no `run-launch`/`run-resume` entry, when `_gather_run_journal_facts` returns `launch_pid=None`, then the derivation consults the new `HarnessPort` capability rather than degrading on the spot
 - Given a run the port reports terminal, then the row reports finished with a WARN naming the gap, never a healthy state with no signal
 - Given a run the port cannot classify or reports non-terminal, then the row stays `unknown` and `is_run_live` stays conservatively live
-- Given `pyforge-steward`'s existing home as the acceptance fixture, when this story lands, then it reads as finished without a re-spin
+- Given `pyforge-steward`'s existing home as the acceptance fixture, when this story lands, then it reads as finished without a restart
 
 ## Spec Change Log
 
@@ -120,7 +120,7 @@ positive and must never weaken a destructive guard.
 - `core/status.py` — `harness_native_terminal` fact + `build_fleet_row` branch + `MRS-STATUS-013`
 - `core/findings.py`, `core/verdict.py` — register/classify MRS-STATUS-013 (and 012 gap-fill)
 - Tests: `test_status.py`, `test_harness_bmadloop_run_terminal_verdict.py`, `test_findings.py`
-- `sprint-status-ledger.yaml` — story 5-11 → done
+- Story status — story 5-11 → done
 
 **Review:** 5 patches applied, 2 deferred (steward live fixture; terminal+no-snapshot path), 7 rejected/false.
 
@@ -130,10 +130,10 @@ positive and must never weaken a destructive guard.
 
 **Residual risks:** Multi-run homes pick the lexicographically latest `.bmad-loop/runs/` entry when no marshal launch pid exists; steward acceptance requires manual `marshal status --project pyforge-steward`.
 
-## Criteria from v6 epics.md (Story 5.11)
+## Criteria (Story 5.11)
 
 As the operator,
-I want a run that bmad-loop started directly — without `marshal factory spin` — to report its
+I want a run that bmad-loop started directly — without `marshal factory loop` — to report its
 real state once it has finished,
 So that a station is not stuck at `unknown` forever merely because Marshal did not launch it
 itself, and `fleet-picture` can assert that station's liveness again.
@@ -141,11 +141,11 @@ itself, and `fleet-picture` can assert that station's liveness again.
 **Type:** feature • **Effort:** M • **Deps:** S-5.1, S-5.8 • **FR/AD:** FR-196; AD-5
 **Surface:** `core/status.py`, `cli/status.py`, `ports/harness.py`, `adapters/harness_bmadloop.py`
 
-**Why now.** `pyforge-steward` has read `UNKNOWN — 18 left, needs re-spin` since 2026-08-20, and
+**Why now.** `pyforge-steward` has read `UNKNOWN - 18 left, needs dispatch` since 2026-08-20, and
 `DW-STATUS-2026-09-08-1` traced it end to end. Its newest loop-home run
 (`.bmad-loop/runs/20260820-140536-988f`) carries 32 journal events in bmad-loop's OWN vocabulary
 — `run-start`, `story-start`, `session-start`/`session-end`, `story-done`, and a graceful
-terminal `run-stop` — and not one `run-launch`/`run-resume`, which is the shape `cli/spin.py`
+terminal `run-stop` — and not one `run-launch`/`run-resume`, which is the shape `cli/loop_run.py`
 writes and the only shape `_gather_run_journal_facts` folds for a launch pid. So
 `journal_facts.launch_pid is None`, `cli/status.py`'s FIRST `journal_unreadable` branch fires,
 and the whole row degrades — even though the same journal plainly records the run as over, and
@@ -177,8 +177,8 @@ the adapter
 **Then** the row stays `unknown` and `is_run_live` keeps it conservatively live — this narrows a
 false positive and must not weaken any destructive guard
 **And** `pyforge-steward`'s existing home is the acceptance fixture: it reads as finished after
-this story, without a re-spin
+this story, without a restart
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-196` (FR-196). Restored: `MARSHL-REQ-196` from `archive-v6/epics.md` line 1631 (Story 5.11's `**FR/AD:**` line: `FR-196`).
+The entry covers `MARSHL-REQ-196` (FR-196).

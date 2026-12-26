@@ -186,7 +186,7 @@ semantics (`NULL IN (...)` excludes the row) that `_legacy_ci_red(None)` encodes
 original planning pass judged a `.fill_null(False)` addition out of scope on that basis.
 Review (Blind Hunter, cross-checked against this project's audit ledger where
 AUD-ATLAS-012 is filed as a distinct, genuine defect — not a pandas-version artifact —
-plus `sprint-status.yaml`'s own note on this story: "Related: AUD-ATLAS-012 ... may share
+plus `tickets.toml`'s own note on this story: "Related: AUD-ATLAS-012 ... may share
 a root cause; verify") judged this correctness should not depend incidentally on the
 pandas option's specific mechanics. `ci_red` now matches its siblings (`has_open_prs`,
 `has_open_issues`, `is_actionable`) by coalescing its NULL-prone input explicitly, so its
@@ -239,7 +239,7 @@ Rejected (4, dropped silently per triage rules — noted here only for this pass
 
 Deferred (1, medium — appended to `deferred-work.md` as a NEW entry per the orchestrator's instruction; no existing entries touched): `ci_red` is duplicated as raw SQL outside the declared-once `metrics.py` definition (`wasm/index.html`'s projected column; `tests/publish/test_emit_range.py`'s FILTER), and the AUD-ATLAS-012 NULL-coalesce lives only in the metrics.py copy — the surfaces agree on a NULL `ci_status` today only through downstream truthiness accidents.
 
-Rejected (8, dropped per triage rules — noted for this pass's record): the spec's frozen Never-clause vs the shipped `.fill_null` "contradiction" (the layered spec format already records the override — Design Notes/tasks/pass-1 triage give the single reconciling reading: `.fill_null` is the AUD-ATLAS-012 fix, not part of the AUD-ATLAS-011 mechanism the Never clause scopes to; the intent-contract is frozen by design); `reset_option` re-flip fragility (re-raise of a pass-1 decision — state-scoping half already a ledger entry, re-flip half rejected as speculative; the new canary adds detection inside this suite); the pandera empty-frame landmine (already ledger entry #1 from pass 1 — the reviewer checked `planning-artifacts/deferred-work-ledger.md`, the wrong file, and reported it untracked); the test comment's pointer to the gitignored Tier-3 ledger (matches this repo's actual deferred-work convention; the durable record is this spec); the unpinned Ibis-internal dependency of the fix's semantic-layer half (pass-1 rejection stands — the six named tests cover that path; a speculative upper bound contradicts dep policy); the commit message under-reporting the second test edit (immutable record, minor); frames built before `pyforge.atlas` import escaping the pin (within-package ordering is guaranteed by Python's package-init semantics; the cross-package half is ledger entry #2); "deferred-work.md does not exist" (factually wrong — verified present with both pass-1 entries).
+Rejected (8, dropped per triage rules — noted for this pass's record): the spec's frozen Never-clause vs the shipped `.fill_null` "contradiction" (the layered spec format already records the override — Design Notes/tasks/pass-1 triage give the single reconciling reading: `.fill_null` is the AUD-ATLAS-012 fix, not part of the AUD-ATLAS-011 mechanism the Never clause scopes to; the intent-contract is frozen by design); `reset_option` re-flip fragility (re-raise of a pass-1 decision — state-scoping half already a ledger entry, re-flip half rejected as speculative; the new canary adds detection inside this suite); the pandera empty-frame landmine (already ledger entry #1 from pass 1 — the reviewer checked `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`, the wrong file, and reported it untracked); the test comment's pointer to the gitignored Tier-3 ledger (matches this repo's actual deferred-work convention; the durable record is this spec); the unpinned Ibis-internal dependency of the fix's semantic-layer half (pass-1 rejection stands — the six named tests cover that path; a speculative upper bound contradicts dep policy); the commit message under-reporting the second test edit (immutable record, minor); frames built before `pyforge.atlas` import escaping the pin (within-package ordering is guaranteed by Python's package-init semantics; the cross-package half is ledger entry #2); "deferred-work.md does not exist" (factually wrong — verified present with both pass-1 entries).
 
 ## Verification
 
@@ -298,7 +298,7 @@ six regression tests plus the new canary, which localize any future breakage.
 
 - frontmatter `status` `shipped` → `done` (ledger row `10-4-preserve-null-identity-under-pandas-3-0: done`).
 
-## Criteria from v6 epics.md (Story 10.4)
+## Criteria (Story 10.4)
 
 As a consumer of the semantic layer,
 I want a NULL group key to come back as `None`, not `NaN`,

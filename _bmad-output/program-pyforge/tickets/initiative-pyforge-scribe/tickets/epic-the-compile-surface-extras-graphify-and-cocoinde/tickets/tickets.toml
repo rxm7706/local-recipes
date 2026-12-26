@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = ["4.1"]
 hitl = false
 risk = "low"
-v6_key = "6-1-the-graphify-ingest-extra-and-its-move-list-verbs"
+ledger_key = "6-1-the-graphify-ingest-extra-and-its-move-list-verbs"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["6.1"]
 hitl = false
 risk = "low"
-v6_key = "6-2-the-cocoindex-incremental-ingest-extra"
+ledger_key = "6-2-the-cocoindex-incremental-ingest-extra"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["2.3"]
 hitl = false
 risk = "low"
-v6_key = "6-3-the-graph-node-staleness-flag"
+ledger_key = "6-3-the-graph-node-staleness-flag"

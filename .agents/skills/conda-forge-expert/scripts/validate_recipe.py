@@ -450,7 +450,7 @@ def validate_meta_yaml(path: Path) -> ValidationResult:
     except Exception as e:
         return ValidationResult(False, [f"File read error: {e}"], [], [])
 
-    info.append("meta.yaml (legacy format) detected")
+    info.append("meta.yaml (v0 format) detected")
 
     # Check for license_file
     if "license_file" not in content:
@@ -473,7 +473,7 @@ def validate_meta_yaml(path: Path) -> ValidationResult:
             warnings.append("CFEP-25: noarch:python should use python_min variable")
 
     # Check for compiler without stdlib (basic check). go-nocgo (pure Go, no
-    # CGO) and the legacy compiler("go") do not link against the C stdlib --
+    # CGO) and compiler("go") do not link against the C stdlib --
     # same exemption as the v1 structured check above and recipe_optimizer.py's
     # STD-001 (CFE retro G101).
     compiler_names = re.findall(r"compiler\(\s*['\"]([^'\"]+)['\"]\s*\)", content)

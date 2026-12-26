@@ -19,6 +19,7 @@ from test_dispatch_fleet import (
     _FU_OTHER_SLUG,
     _FU_SLUG,
     _FU_STORY,
+    TICKET_ENTRIES,
     FakeBuildHarness,
     FakeFs,
     FakeHarness,
@@ -62,36 +63,33 @@ _K_ESTATE = "44-5-move-the-estate"
 _K_CFE = "44-6-cfe-comes-home"
 _K_LAUNCH = "44-12-launch"
 
-_STEWARD_EPICS = """\
-## Epic 44: Launch the Foundry
-
-### Story 44.3: The kernel
-
-**Type:** feature • **Deps:** —
-
-### Story 44.4: Fold the packages
-
-**Type:** feature • **Effort:** L • **Deps:** S-44.3, S-44.12
-
-**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch. File-move story superseded.
-Ledger stays `backlog`.
-
-### Story 44.5: Move the estate
-
-**Type:** feature • **Deps:** S-44.3
-
-**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch as a tree copy. Ledger stays `backlog`.
-
-### Story 44.6: CFE comes home
-
-**Type:** feature • **Deps:** S-44.12
-
-**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch as a cell move. Ledger stays `backlog`.
-
-### Story 44.12: Launch
-
-**Type:** feature • **Deps:** —
-"""
+_STEWARD_ENTRIES: dict[str, dict[str, object]] = {
+    "44.3": {
+        "after": [],
+    },
+    "44.4": {
+        "after": ["44.3", "44.12"],
+        "description": (
+            "**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch. File-move story superseded.\n"
+            "Ledger stays `backlog`."
+        ),
+    },
+    "44.5": {
+        "after": ["44.3"],
+        "description": (
+            "**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch as a tree copy. Ledger stays `backlog`."
+        ),
+    },
+    "44.6": {
+        "after": ["44.12"],
+        "description": (
+            "**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch as a cell move. Ledger stays `backlog`."
+        ),
+    },
+    "44.12": {
+        "after": [],
+    },
+}
 
 #: Steward's 2026-09-27 ledger: 44.3 and 44.12 done, 44.4-44.6 backlog. Marshal Story 139.26: the drain reads the
 #: ticket tree only, where a ready ticket whose prerequisite is not done is held and never queued, so 44.5 and 44.6
@@ -121,10 +119,10 @@ def _write_spec(repo: Path, slug: str, key: str, *, surface: str | None = None, 
     return path
 
 
-def _write_epics(repo: Path, slug: str, text: str) -> None:
-    planning = repo / "_bmad-output" / "projects" / slug / "planning-artifacts"
-    planning.mkdir(parents=True, exist_ok=True)
-    (planning / "epics.md").write_text(text, encoding="utf-8")
+def _write_entries(repo: Path, slug: str, entries: dict[str, dict[str, object]]) -> None:
+    project = repo / "_bmad-output" / "projects" / slug
+    project.mkdir(parents=True, exist_ok=True)
+    (project / TICKET_ENTRIES).write_text(json.dumps(entries), encoding="utf-8")
 
 
 def _write_queue_config(repo: Path, text: str) -> None:
@@ -136,7 +134,7 @@ def _write_queue_config(repo: Path, text: str) -> None:
 def _seed_steward(repo: Path, *, queue_config: str | None = None) -> None:
     """The 2026-09-27 replay: 44.4's spec has no `## Verification`, 44.4-44.6
     are parked in prose only, and the override list names only done keys."""
-    _write_epics(repo, _STEWARD, _STEWARD_EPICS)
+    _write_entries(repo, _STEWARD, _STEWARD_ENTRIES)
     _write_spec(repo, _STEWARD, _K_FOLD, body=_UNBOUND_SPEC_BODY)
     _write_queue_config(
         repo,
@@ -613,17 +611,14 @@ def test_a_merge_the_spec_does_not_corroborate_is_not_already_landed(
 # AC 6 -- Deps readiness, in both modes
 # --------------------------------------------------------------------------
 
-_DEPS_EPICS = """\
-## Epic 44: Launch
-
-### Story 44.3: The kernel
-
-**Deps:** —
-
-### Story 44.4: Fold the packages
-
-**Deps:** S-44.3
-"""
+_DEPS_ENTRIES: dict[str, dict[str, object]] = {
+    "44.3": {
+        "after": [],
+    },
+    "44.4": {
+        "after": ["44.3"],
+    },
+}
 
 
 #: Marshal Story 139.26: the sequence that puts 44.4 ahead of its unmet dep 44.3 on the ticket tree, where the feed
@@ -632,7 +627,7 @@ _HELD_FIRST = f"{_K_FOLD},{_K_KERNEL}"
 
 
 def _seed_unmet_deps(repo: Path) -> dict[str, tuple[tuple[str, str], ...]]:
-    _write_epics(repo, _STEWARD, _DEPS_EPICS)
+    _write_entries(repo, _STEWARD, _DEPS_ENTRIES)
     _write_spec(repo, _STEWARD, _K_KERNEL, surface="src/kernel/**")
     _write_spec(repo, _STEWARD, _K_FOLD, surface="src/fold/**")
     # A live override puts 44.4 first, ahead of its unmet dep 44.3.
@@ -1814,7 +1809,7 @@ def test_held_reason_names_unmet_deps_then_the_wave_rule_then_falls_back(tmp_pat
 
 def _seed_held_wave(repo: Path) -> dict[str, tuple[tuple[str, str], ...]]:
     """44.4 is the only backlog story and its Dep 44.3 is not done: the queue walk answers DISPATCH, the wave admits none."""
-    _write_epics(repo, _STEWARD, _DEPS_EPICS)
+    _write_entries(repo, _STEWARD, _DEPS_ENTRIES)
     _write_spec(repo, _STEWARD, _K_FOLD, surface="src/fold/**")
     return {_STEWARD: ((_K_FOLD, "backlog"),)}
 
@@ -1913,7 +1908,7 @@ def test_a_wave_that_refuses_its_only_story_reports_held_and_names_it_once(
     tmp_path: Path,
 ) -> None:
     """The refusal loop already names a story the wave itself refused; the held block must not name it again."""
-    _write_epics(tmp_path, _STEWARD, _DEPS_EPICS)
+    _write_entries(tmp_path, _STEWARD, _DEPS_ENTRIES)
     specs = dispatch_core.planning_specs_dir(tmp_path, _STEWARD)
     specs.mkdir(parents=True, exist_ok=True)
     # A multi-line `surface:` block is unsupported, so the wave never fans the story out (CAP-5).
@@ -2221,7 +2216,7 @@ def test_check_env_reads_the_difficulty_the_ticket_declares(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Marshal Story 139.28: the environment check routes by the difficulty the ticket declares in its story file,
-    the text the launch reads (``ticket_declaring_file``), never by a tracked v6 story spec."""
+    the text the launch reads (``ticket_declaring_file``), never by a project's story file."""
     slug = "pyforge-marshal"
     _write_spec(tmp_path, slug, "22-7-fleet")  # the tracked spec declares no difficulty: the map's `medium` routes it
     story_file = tmp_path / "story-22-7-fleet.md"
@@ -2276,7 +2271,7 @@ def test_the_prose_park_scan_reads_the_reader_s_row_and_runs_no_find(tmp_path: P
         no_surface=(),
         declarations={},
         deps_graph={},
-        v6_keys={},
+        ledger_keys={},
         findings=(),
     )
     cycle = dispatch_cli.StationCyclePlan(
@@ -2317,7 +2312,7 @@ def test_the_prose_park_scan_finds_a_parked_ticket_by_any_spelling_of_its_key(tm
         no_surface=(),
         declarations={},
         deps_graph={},
-        v6_keys={},
+        ledger_keys={},
         findings=(),
     )
     cycle = dispatch_cli.StationCyclePlan(

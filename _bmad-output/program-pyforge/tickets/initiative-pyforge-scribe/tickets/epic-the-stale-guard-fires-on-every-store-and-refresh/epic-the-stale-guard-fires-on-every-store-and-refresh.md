@@ -19,7 +19,7 @@ Minted 2026-11-25 from the station Dream's entry of the same date on the operato
 - Every defect is reproduced by a failing test before it is fixed; one the tree does not show is closed as not a defect and no code moves for it.
 - The PostgreSQL store stays DML-only: no relation or column is created at runtime.
 - No GraphStore Protocol method is added, and no exit code outside `contract.md` is minted.
-- The compile time rides the schema each store already has: the flat file's `compiled_at` key, and one reserved row of the node relation on the PostgreSQL and the plane store. No relation, column or changeset is added for it, the row is never a graph node, and SCRIBE-CAP-26's text moves only through a memlog correction and a re-derive of `spec-pyforge-scribe` (operator ruling 2026-11-25), never a hand edit of `SPEC.md`.
+- The compile time rides the schema each store already has: the flat file's `compiled_at` key, and one reserved row of the node relation on the PostgreSQL and the plane store. No relation, column or changeset is added for it, the row is never a graph node, and SCRIBE-CAP-26's text moves only through a memlog correction and a re-derive of `spec-pyforge-scribe` (operator ruling 2026-11-25), never a hand edit of the initiative ticket.
 
 ## Outcome
 
@@ -43,4 +43,3 @@ Minted 2026-11-25 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 35` (ledger key `epic-35`: done).

@@ -51,7 +51,7 @@ on a python-foundry worktree. Pass the STEWRD-CAP-1 steward slice.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 54.3)
+## Criteria (Story 54.3)
 
 As a platform operator,
 I want `pyforge steward` regenerated in foundry with CLI and MCP

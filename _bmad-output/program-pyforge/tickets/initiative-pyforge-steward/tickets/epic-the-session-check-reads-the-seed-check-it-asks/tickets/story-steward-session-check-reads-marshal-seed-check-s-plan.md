@@ -84,7 +84,6 @@ Type / Effort / Deps: fix / S / —.
 - Do not treat the seed check's exit code as the verdict, and do not surface its HARD findings as kit findings — they are
   marshal's (Kinship: the parallel marshal mint).
 - Do not change marshal's envelope, `MRS-DISP-049`, or `cli/dispatch.py`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -154,7 +153,7 @@ Hand-built in an interactive session together with Story 79.1. Verification:
   ccr-store: layer-off; codegraph-index: missing` and `codegraph-index` reads `missing`; no "unparseable"; exit 1.
 - Mutation (AC6): restoring the top-level `payload["kit"]` read fails the recorded-document test and 11 others.
 
-## Criteria from v6 epics.md (Story 73.1)
+## Criteria (Story 73.1)
 
 As the operator whose every dispatch warned `MRS-DISP-049`,
 I want the session check to read the kit from the seed check's JSON envelope whatever the seed check exits,

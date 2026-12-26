@@ -5,7 +5,7 @@ This is a [Kedro](https://docs.kedro.org) project. These guidelines help AI codi
 <!-- bmad:context -->
 <!-- Verified 2026-11-25 against 21087f55c9. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
-## pyforge-atlas (Kedro/Dagster/DuckDB cf_atlas migration)
+## pyforge-atlas (Kedro/Dagster/DuckDB conda_forge_atlas migration)
 
 The `pyforge.atlas` Kedro project: Kedro pipelines over a Parquet store read through DuckDB, Dagster glue, an MCP
 face; Python 3.14, pixi env `pyforge-atlas`. These rules are exclusive to `src/shared/packages/pyforge-atlas/`; the

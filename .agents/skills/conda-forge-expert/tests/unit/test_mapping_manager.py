@@ -4,7 +4,7 @@ from __future__ import annotations
 
 class TestMappingManager:
     def test_uses_conda_forge_metadata_not_grayskull(self, load_module):
-        """Fix #3 regression: the script no longer hits the dead
+        """Fix #3 regression: the script does not hit the dead
         grayskull URL. It should use conda_forge_metadata."""
         mod = load_module("mapping_manager.py")
         assert hasattr(mod, "fetch_conda_forge_metadata_mapping")

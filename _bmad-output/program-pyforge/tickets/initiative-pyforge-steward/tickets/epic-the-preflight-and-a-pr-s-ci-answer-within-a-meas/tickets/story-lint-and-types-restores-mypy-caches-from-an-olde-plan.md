@@ -63,7 +63,7 @@ Ledger key: `117-29-lint-and-types-restores-mypy-caches-from-an-older-lock`.
 - The restore step's keys are now the full key, the same-lock prefix, and `mypy-${{ runner.os }}-`. AC1: one line.
 - AC2 is read from the next PR that moves the lock; this PR leaves the lock as it is.
 
-## Criteria from v6 epics.md (Story 117.29)
+## Criteria (Story 117.29)
 
 As the operator whose PR moves `pixi.lock`,
 I want Lint and types to start mypy from main's cache even when the lock changed,
@@ -72,13 +72,12 @@ So that a lock change does not cost a cold mypy run.
 **Type:** chore • **Effort:** S • **Deps:** 117.24 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/lint-types.yml`
-**Spec:** `planning-artifacts/specs/spec-117-29-lint-and-types-restores-mypy-caches-from-an-older-lock.md`
 **Given** the mypy cache's key and its one restore key both carry `pixi.lock`'s hash, so a PR that moves the lock runs mypy cold (58 s for `pyforge-foundry-full`; the workflow took 157 to 178 s on PRs #2415 and #2417 against 77 to 102 s otherwise)
 **When** a last restore key takes main's newest cache whatever its lock
 **Then** such a PR's mypy starts warm, and mypy re-checks every module against its source's hash
 **And** main still saves a cache only under the full key
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8299, the archived Story 117.29's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

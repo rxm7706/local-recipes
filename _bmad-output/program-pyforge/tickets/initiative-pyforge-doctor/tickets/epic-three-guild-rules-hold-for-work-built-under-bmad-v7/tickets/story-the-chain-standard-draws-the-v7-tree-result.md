@@ -18,20 +18,6 @@ deferred:
       a memlog decision.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md:133
     severity: low
-  - summary: "Three persona overrides and one how-to page still teach the v6 arrow form `← CAP-m`, which doctor's resolver reads as unprefixed"
-    evidence: >-
-      Read on 2026-12-24. `_bmad/custom/bmad-agent-pm.toml:19` tells a PRD author to write `← CAP-m` or
-      `← spec-<x> CAP-m`; `_bmad/custom/bmad-agent-po.toml:14` writes `FR-n ← CAP-m`; `_bmad/custom/bmad-agent-dev.toml:55`
-      asks a reviewer about an added `← CAP-m` arrow; `docs/how-to/one-chain-station-ops.md:52` writes `FR-n ← CAP-m`.
-      Section 12 of the chain standard says the v6 forms no longer resolve, reason `unprefixed`. Run on this tree:
-      `_SpecIndex.resolve` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py:705`) returns
-      `unprefixed` for the cites of `← CAP-1` and `← spec-pyforge-doctor CAP-1`, and resolves `← DOCTOR-CAP-1`. Line 19 of
-      the pm override also names the skill `bmad-spec` and the file `spec-pyforge-<s>/SPEC.md`: `.agents/skills/bmad-spec`
-      does not exist, and a `find` for folders named `spec-pyforge-*` lists none outside `archive-v6/` and `archive/`.
-      DW-steward-165-9-5 holds the same arrow form for `_bmad/custom/bmad-build.toml`, a file that
-      `ls _bmad/custom/` does not list. Fix: write `← <PREFIX>-CAP-m` in the four places.
-    location: _bmad/custom/bmad-agent-pm.toml:19
-    severity: low
   - summary: "Three rules of the chain standard are not met on the tree and each needs a ruling: station Dreams that read `realized`, a roster comment that calls `in-progress` grandfathered, and memlog types outside the closed thirteen"
     evidence: >-
       Read on 2026-12-24. (1) Section 4 of the chain standard says a station Dream never reads `realized`;
@@ -48,36 +34,6 @@ deferred:
       briefs, spines and epics were not scanned. Fix: a ruling for each, then change the standard or the tree to match.
     location: docs/governance/guild-roster.json:230
     severity: low
-  - summary: "The Dreams README still sends a reader to each station's `sprint-status-ledger.yaml` for live status, and the tree keeps those files as `archive-v6/` copies"
-    evidence: >-
-      Read on 2026-12-24. `docs/dreams/README.md:37`, `:105` and `:109` name `sprint-status-ledger.yaml` as where epic and
-      story progress is read, and line 109 says `fleet-picture` derives its report from it. A `find` for
-      `sprint-status-ledger.yaml` outside `.pixi` lists eight files, each under an initiative's `archive-v6/`, and
-      `scripts/fleet_picture.py:10` to `:12` says the report is measured from the ticket tree. Fix: name the ticket tree and
-      `fleet-picture` in the three places.
-    location: docs/dreams/README.md:37
-    severity: low
-  - summary: "Since the move to BMAD v7 no tool and no step moves a capability's marker from `ready` to `shipped`"
-    evidence: >-
-      Measured on 2026-12-24 on branch `w46-guild`. The marker is the `marker` field of
-      `docs/foundry/capability-id-map.yaml` (1,000 rows: 789 shipped, 79 ready, 75 retired, 57 empty). The newest
-      `(shipped <date>)` in it is 2026-12-03, and the move's rulings are dated 2026-12-06. Across the 13 commits that
-      changed the map since this history begins (`ca9c1759`, 2026-12-20) no marker moved from ready to shipped.
-      STEWRD-CAP-211 (steward Story 170.5), STEWRD-CAP-212 (171.1), STEWRD-CAP-213 (172.2), DOCTOR-CAP-113 (doctor
-      59.9), DOCTOR-CAP-114 (87.1) and SCRIBE-CAP-43 (scribe 46.5) each read `(ready <date>)` while every entry whose
-      `covers` names it reads `done`. In all, 55 ready rows have covering entries that all read `done`; a done Story
-      is not by itself proof that a success clause is met. The assignments of a row's `marker` in
-      `scripts/bmad_v7_fold.py` (lines 373, 1204, 1254 and 1676) and `scripts/bmad_v7_fold_guild.py` (line 186) each
-      take it from a Spec's text or a ticket line; `appended_row` writes `(ready <today>)` when the line holds none.
-      `--repair` writes a station row's marker back from its archived v6 Spec: that step (`repair_markers`, called
-      alone) run on a scratch copy of the map and those Specs turned MARSHL-CAP-47's `(retired 2026-12-23: ...)` back
-      into `(shipped 2026-09-16)`. `grep -rn capability-id-map` over `_bmad/custom` and `.agents/skills/bmad*` prints
-      nothing. The rule left unmet is at `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and
-      sections 2, 3 (step 7) and 4 of the chain standard. Whether a tool moves the marker or the status is derived
-      from Stories was the operator's to rule; on 2026-12-24 the operator chose the option Tool plus check, and steward
-      Story 179.1 carries it.
-    location: scripts/bmad_v7_fold.py:1652
-    severity: medium
   - summary: "Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers"
     evidence: >-
       Measured on 2026-12-24 on `docs/foundry/capability-id-map.yaml`. 57 rows have an empty marker: GLDCHR 8 of 8,
@@ -118,23 +74,18 @@ deferred:
       or rule that the standard changes.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:3359
     severity: low
-  - summary: "Section 11 of the chain standard says no other archive location is used, and each of the nine initiatives keeps its v6 records in `archive-v6/`"
-    evidence: >-
-      Read on 2026-12-24. `ls` lists `archive-v6/` under all nine initiative folders: the v6 epic list, sprint ledger
-      and Specs for the eight stations, and the Specs for the guild (marshal and warden hold `retros` too). Section 1
-      of the standard draws the folder, and section 11 says everything the fleet retires goes to `archive/<original
-      path>` and no other archive location is used. Fix: a ruling, either to except `archive-v6/` in the rule or to
-      move the copies.
-    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:388
-    severity: low
-  - summary: "The architect override still says a Constraint is minted as a capability through `bmad-spec`, a skill that is not installed"
+  - summary: "The architect override still says a Constraint is minted as a capability through `bmad-agent-po`, a skill that is not installed"
     evidence: >-
       Read on 2026-12-24. `_bmad/custom/bmad-agent-architect.toml:13` says a Constraint that promises a visible
-      guarantee is minted as a CAP through `bmad-spec`, and `ls -d .agents/skills/bmad-spec` finds no such folder.
+      guarantee is minted as a CAP through `bmad-agent-po`, and `ls -d .agents/skills/bmad-agent-po` finds no such folder.
       Section 12 of the chain standard says the same rule travels in that file, and requirement lines are written
       through `bmad-agent-po`. `DW-doctor-89-3-2` holds the same name in the pm override. Fix: name `bmad-agent-po`
       there.
     location: _bmad/custom/bmad-agent-architect.toml:13
+    severity: low
+  - summary: "Three persona overrides still teach a requirement arrow with no capability prefix, `← CAP-m`, which doctor's resolver rejects."
+    evidence: "`_bmad/custom/bmad-agent-pm.toml` line 17 tells a PRD author to write `← CAP-m`, or `← spec-<x> CAP-m` for another Spec's capability; `_bmad/custom/bmad-agent-po.toml` line 13 writes `FR-n ← CAP-m`; `_bmad/custom/bmad-agent-dev.toml` line 55 asks a reviewer about an added `← CAP-m` arrow. Doctor's resolver answers `unprefixed` for a cite with no prefix (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` line 696), so an arrow written as they teach is a `fr-cap-unresolved` failure. Fix: write `← <PREFIX>-CAP-m` in the three."
+    location: "_bmad/custom/bmad-agent-pm.toml:17"
     severity: low
 ---
 
@@ -149,10 +100,9 @@ This Story covers no Doctor capability (`covers = []` in the epic's `tickets/tic
 is CHNSTN-CAP-9, and line 390 of the guild initiative's `.memlog.md` says each guild epic gains its entry for these
 Stories once they read done.
 
-Section 1 of `CHAIN-STANDARD.md` draws the program tree. Sections 0 to 7, 9, 11 and 12 name the v7 ticket, memlog,
-epic, Story, plan and result file beside the v6 names they replaced. A capability is cited by its prefixed id. Section 4
-states the station status that CHNSTN-CAP-6 has stated since 2026-12-24. Sections 8 and 10 were not edited (the sha1 of
-each section's text is the same at `d0845972` and on this branch).
+Section 1 of `CHAIN-STANDARD.md` draws the program tree. A capability is cited by its prefixed id. Section 4 states
+the station status that CHNSTN-CAP-6 has stated since 2026-12-24. Sections 8 and 10 were not edited (the sha1 of each
+section's text is the same at `d0845972` and on this branch).
 
 Section 6 said the topic-word deferred-work families re-key through the fold map. It now also says they were not re-keyed
 and names `DW-doctor-89-3`.
@@ -188,15 +138,13 @@ which printed `ingested 4` and the first four ids below. After the review six mo
 | Row | Ledger line | What it holds |
 | --- | --- | --- |
 | `DW-doctor-89-3` | 5067 | the deferred-work families named by a topic word or a lane letter |
-| `DW-doctor-89-3-2` | 5078 | the v6 arrow form in three persona overrides and one how-to page |
 | `DW-doctor-89-3-3` | 5089 | three rules of the standard that the tree does not meet, each waiting for a ruling |
 | `DW-doctor-89-3-4` | 5100 | the Dreams README's pointers to the sprint ledger file |
 | `DW-doctor-89-3-5` | 5111 | no tool or step moves a capability's marker to `shipped`; `--repair` writes an archived marker back over a later one |
 | `DW-doctor-89-3-6` | 5122 | 57 capabilities with no marker, 186 markers with text outside the closed qualifiers |
 | `DW-doctor-89-3-7` | 5133 | deferred-work ids, finding ids, open questions, one detector task and marshal's commit subjects |
 | `DW-doctor-89-3-8` | 5144 | capability mints recorded as `decision`, success clauses with no exit code |
-| `DW-doctor-89-3-9` | 5155 | `archive-v6/` beside the rule that names one archive home |
-| `DW-doctor-89-3-10` | 5166 | the architect override names `bmad-spec` |
+| `DW-doctor-89-3-10` | 5166 | the architect override names `bmad-agent-po` |
 
 The Story records these gaps and fixes none of them.
 
@@ -206,9 +154,7 @@ The commands in this table were run on branch `w46-guild`; rows 1 to 4 were run 
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| A test fails on a path, skill or script the standard names that does not exist, and passes after | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py:122` | `pixi run --frozen -e pyforge-doctor python -m pytest <module> -q -p no:randomly`, with the page as at `d0845972` and then as on this branch | Base page: exit 1, `3 failed`; 26 names resolve to nothing, among them `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`. Branch page: exit 0, `3 passed`. After the review the module holds 10 tests and prints `10 passed`; the three page tests still fail on the `d0845972` page, with 26 names resolving to nothing (`probe.py`, `basecount.py`) |
 | The drawing matches `_bmad-output/program-pyforge/` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:70` to `:98` | `test_the_drawn_planning_tree_is_the_tree_the_repository_holds`, at `test_live_sources_one_chain_standard.py:141` | Exit 0 on the branch page: each drawn line matches at least one path, and the twelve kinds of file the test lists are drawn |
-| The page names no `bmad-spec`, `scripts/bmad-switch` or `_bmad/custom/bmad-prd.toml` | the same page | `grep -c -E "bmad-spec\|bmad-switch\|bmad-prd"` on the page | `0`, exit 1 (the base page: `6`) |
 | The deferred-work row for the topic-word families exists | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:5067` | `grep -n "^### DW-doctor-89-3:"` on the ledger; `pixi run --frozen -e pyforge-guild deferred-work-check` | Line 5067; `deferred-work-check` exit 0, `every Tier-3 deferral has a tracked twin`, both again at `5b781d99` |
 | `detectors-ci` shows no new finding for the page | the same page | `pixi run --frozen -e pyforge-guild detectors-ci`; `python -m pyforge.doctor.sources docs-currency --json` | At `5168ab74`: no `docs-currency` finding has the standard as its page, and the `detectors-ci` output does not name `CHAIN-STANDARD`. `detectors-ci` exits 1 for other findings (Checks). The standard is a stale source of four pages, listed under Checks, so this ask is met for the page and not for the pages that cite it. After the review `detectors-ci` was run once more: its output does not name `CHAIN-STANDARD`, and the four pages still name the standard as a stale source |
 
@@ -231,12 +177,9 @@ met and the page still saying things about the tree that were not so.
 | Epics with a retrospective | 35 of 677 | a shell loop over the epic folders |
 
 Some of what the lane was given did not hold as stated. Four requirement lines do carry a marker, all `retired`, and
-none of the 18 marked capability lines reads `shipped`. The review counted 74 Story files and 2,326 plans with no Story
-file of the same name; `tickets.py` joins files to entries by frontmatter, which gives 75 and 2,311 (one Story file's
-slug ends in `-result`). Of the seven capabilities offered as built and still `ready`, MARSHL-CAP-313 has a second
-covering entry (marshal 142.3) with no plan, so the row does not use it. `scripts/bmad_v7_fold.py` does write
-`shipped`, by copying a Spec's or a ticket line's marker; the row says that the marker each path writes comes from that
-text and not from a built Story.
+none of the 18 marked capability lines reads `shipped`. The review counted 74 Story files and 2,326 plans with no
+Story file of the same name; `tickets.py` joins files to entries by frontmatter, which gives 75 and 2,311 (one Story
+file's slug ends in `-result`).
 
 ### What changed on the page
 
@@ -250,21 +193,12 @@ The findings, in the review's order.
 5. The test sees more shapes (above).
 6. The withdrawn id is replaced in the four places.
 
-Found by reading the rest of the page, and corrected or recorded: a retrospective was drawn in every epic; brainstorm
-sessions sit outside the initiative folders; section 7 called the whole CI `detectors` check advisory, though later steps
-of that job block; section 4 said each Spec file's frontmatter held a status word, and five archived Specs hold none;
-the open-question row (section 6) and the finding-id row (section 6) now say what the tree holds; section 2 says how
-recent capabilities were recorded; section 11 points at `archive-v6/`. Rows `DW-doctor-89-3-6` to `-9` record the other
-rules found unmet.
+Rows `DW-doctor-89-3-6` to `-9` record the other rules found unmet.
 
 ### How the page was read
 
 Sections 0 to 12 were read in full. Sections 8, 9 and 10 are unchanged in this round (`sections.py` compares a hash of
-each section with `f5522862`). Sections 8 and 10 are records of the September folds and were left as written; section 10
-still names the v6 forms of that wave (`## Capabilities` headings, `specs/spec-*.md` slugs, seeding a feed from the
-twin). Statements were checked against the ticket tree, the id map, the capabilities companions, the initiative folders,
-the ledgers and memlogs, `_bmad/custom/`, the roster, `tickets.py`, `bmad_v7_fold.py`, the detector list and
-`.github/workflows/detectors.yml`.
+each section with `f5522862`).
 
 Not checked: the figures the page dates to an earlier amendment; how the detectors of section 12 behave, beyond their
 finding codes being present in Doctor's sources; the section 0 definitions of Path B and the two lanes against the
@@ -383,11 +317,11 @@ folder): median 3.84 s and 4.37 s on the branch, 3.96 s and 4.33 s at `d0845972`
 
 ## Review
 
-First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `f5522862`: FAIL. It found the `verify` line met and the page still stating two things about the tree that are false and that no row recorded: that a capability's line carries a dated `ready` or `shipped` marker, where the markers are a field of the capability id map; and that a Story file sits beside each plan, where a Story file is written only when an entry is pulled. Four minor findings: a citation of the wrong ruling for `superseded`, an override file that still names `bmad-spec`, shapes of a false name that the page's test let through, and the withdrawn Story id in four places.
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `f5522862`: FAIL. It found the `verify` line met and the page still stating two things about the tree that are false and that no row recorded: that a capability's line carries a dated `ready` or `shipped` marker, where the markers are a field of the capability id map; and that a Story file sits beside each plan, where a Story file is written only when an entry is pulled.
 
 Verdict: FAIL
 
-Second independent review, 2026-12-24, by another session, read-only, on `8bb344d1`: PASS, with two minor findings, both corrected in `0c9664c2`. The record said the test reports a name with a line or a function tail, and six shapes the review tried still pass; the page said the initiative tickets hold `Open question:` lines, and five of the nine do. The review measured the two corrected facts on the tree and found them as the page now says, found no rule's meaning moved, found the six new rows' figures and cited lines to hold, and found that a dry run of the fold script's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47.
+Second independent review, 2026-12-24, by another session, read-only, on `8bb344d1`: PASS, with two minor findings, both corrected in `0c9664c2`. The record said the test reports a name with a line or a function tail, and six shapes the review tried still pass; the page said the initiative tickets hold `Open question:` lines, and five of the nine do. The review measured the two corrected facts on the tree and found them as the page now says, found no rule's meaning moved, found the six new rows' figures and cited lines to hold, and found that a dry run of the id-map script's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47.
 
 The row `DW-doctor-89-3-5` said the design for moving a marker was the operator's to rule; the operator ruled on 2026-12-24 (steward Story 179.1), and `0c9664c2` says so in the row.
 

@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-reads-one-derived-picture-of-the-b/tickets/story-the-bmad-estate-catalog-is-generated-not-written-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-reads-one-derived-picture-of-the-b/tickets/story-the-catalog-cannot-drift-silently-plan.md
@@ -108,11 +107,11 @@ Type / Effort / Deps: fix / M / —.
 
 **Never:**
 - Never hand-edit `docs/reference/bmad-estate-llms-full.md`.
-- Never reword Story 25.1's criterion in `epics.md`.
+- Never reword Story 25.1's criterion in `tickets.toml`.
 - Never add a completeness clause. The fresh-digest loop already reds a dropped section.
 - Never change the catalog's sources or its other sections. Epic 25's byte-identical boundary holds after this
   story's one re-render, which drops the `pipeline-truth` digest line.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; never run a bare `spec_surface_check.py --write-baseline`.
+- Never hand-edit the initiative ticket or a Story's status; never run a bare `spec_surface_check.py --write-baseline`.
 
 ## I/O & Edge-Case Matrix
 
@@ -144,7 +143,7 @@ Surface: `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py` (`di
 ## Epic excerpt
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-32 (no FR); a fix, no new CAP.
-See `epics.md` § Story 25.2 for the full Given / When / Then / And.
+See `tickets.toml` § Story 25.2 for the full Given / When / Then / And.
 
 ## Verification
 
@@ -195,7 +194,7 @@ Status: done (independent review passed 2026-11-01; see Review Triage Log)
 - `docs/reference/bmad-estate-llms-full.md`: regenerated with `pixi run -e pyforge-guild scribe catalog bmad-estate
   --write`, not by hand. The diff is the dropped `pipeline-truth=44136fa355b3` digest line and `Generated: 2026-11-01`.
   Every other byte is unchanged (Epic 25's byte-identical boundary).
-- Story 25.1's criterion in `epics.md` is not reworded. The deviation note is in the `spec-pyforge-scribe` memlog
+- Story 25.1's criterion in `tickets.toml` is not reworded. The deviation note is in the `spec-pyforge-scribe` memlog
   surface-reconcile event.
 
 **Commands (exit codes)**
@@ -265,7 +264,7 @@ Judged against this spec's ACs and Boundaries from `git diff HEAD` of `catalog.p
 
 Failures: none.
 
-## Criteria from v6 epics.md (Story 25.2)
+## Criteria (Story 25.2)
 
 As an operator who regenerates the estate catalog by hand or through a steward verb,
 I want a write that moves no source to leave the file untouched, and a check that reads the same with or without `--pipeline-truth`,
@@ -274,7 +273,6 @@ So that the catalog never churns a date-only diff into a PR and no invocation re
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-32 (no FR); a fix, no new CAP • EGM audit 2026-11-01 (SCR-M-D3, SCR-D-C1; clusters SCR-7, SCR-8)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py` (`digests()` skips `pipeline-truth`; `write()` takes `today`, reuses the committed `Generated:` date and leaves identical bytes untouched), `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py` (the cross-invocation and byte-stable cases; the `SECTION_SOURCES` assertion), `docs/reference/bmad-estate-llms-full.md` (re-rendered by `scribe catalog bmad-estate --write`, never by hand)
-**Spec:** `planning-artifacts/specs/spec-25-2-the-estate-catalog-writes-and-checks-byte-stably.md`
 **Given** at `03a7aff5d9` `Estate.section_facts()` (`catalog.py`:212) carries `pipeline-truth`, so `digests()` records `sha256('{}')` (`44136fa355b3`) for it and any `--check --pipeline-truth` reds a clean tree; and `render()` stamps `date.today()` (`catalog.py`:670, :685) while `write()` (:855-859) never reuses the committed date, so every write on a new day is a date-only diff (`9dff064f01` on `main`)
 **When** this story lands
 **Then** `digests()` skips `pipeline-truth` (the section still renders, with no digest line), so a write with `--pipeline-truth` then a bare check exits 0 and a bare write then `--check --pipeline-truth` exits 0; `write()` takes `today: date | None = None`, parses the committed `Generated:` date, renders with it and leaves the file untouched when the bytes are identical, else renders with `today`, so two writes with different `today` values and no source moved give identical bytes, while a moved source or a template-prose change re-stamps the date

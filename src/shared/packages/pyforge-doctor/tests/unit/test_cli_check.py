@@ -181,8 +181,8 @@ def test_bmad_core_findings_reach_both_renders(monkeypatch, tmp_path: Path, caps
                 source=Source.BMAD_METHOD_VERSION_DRIFT,
                 check="bmad-method-version-drift",
                 status=DoctorStatus.WARN,
-                message="installed bmad-method 6.9.0 is behind pixi.toml's declared floor >=6.11.0",
-                evidence={"installed": "6.9.0", "declared_floor": ">=6.11.0"},
+                message="installed bmad-method 7.9.0 is behind pixi.toml's declared floor >=7.11.0",
+                evidence={"installed": "7.9.0", "declared_floor": ">=7.11.0"},
             ),
         ),
     )

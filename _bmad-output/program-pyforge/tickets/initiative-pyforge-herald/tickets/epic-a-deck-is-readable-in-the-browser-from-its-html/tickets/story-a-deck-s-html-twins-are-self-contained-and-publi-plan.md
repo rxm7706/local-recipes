@@ -100,7 +100,7 @@ Type / Effort / Deps: feature / M / S-28.2, S-29.1.
 - Do not parse `.pptx` in the browser, and add no PPTXjs, jQuery or JSZip.
 - Do not publish a twin that fails the scan, or loosen the scan to let one through.
 - Do not change a deck's content or design; only where its fonts and images load from.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -167,7 +167,7 @@ Memlog reconcile: `../../../.memlog.md` and `_bmad-output/program-pyforge/ticket
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 30.1)
+## Criteria (Story 30.1)
 
 As an operator publishing decks for readers inside the airgap,
 I want every deck's HTML twin to load nothing from another origin, and `herald deck publish` to put the twins in the store,
@@ -202,6 +202,6 @@ So that the portal can show a deck where fonts.googleapis.com and jsDelivr are u
 **And** with the flag ON, `herald deck publish <slug>` puts the twins in the store and records them in the manifest; with it OFF, publish behaves exactly as Story 29.1 left it; `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-40` (FR-10.3). Restored on the evidence of `archive-v6/epics.md` line 1341, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-55 (FR-10.3; D5); AD-22 • flag: `pyforge.herald.deck_viewer`
+The entry covers `HERALD-REQ-40` (FR-10.3).

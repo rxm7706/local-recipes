@@ -14,7 +14,6 @@ import pytest
 from pyforge.core import planning_store
 from pyforge.core.process import ProcessError, ProcessResult
 from pyforge.testing_kit.ticket_store import Entry, Epic, Initiative, Plan, build_store
-from scope_triangle import point_scope_triangle
 from test_dispatch_fleet import FakeHarness, ticket_feed_from
 
 from pyforge.marshal.adapters.fs_local import FsError
@@ -66,7 +65,6 @@ def _init_git_repo(path: Path, *, scope_slug: str | None = None) -> None:
         capture_output=True,
     )
     if scope_slug is not None:
-        point_scope_triangle(path, scope_slug)
         os.environ["BMAD_ACTIVE_PROJECT"] = scope_slug
 
 
@@ -579,7 +577,7 @@ def test_resolve_story_spec_path_finds_tracked_spec(tmp_path: Path) -> None:
 
 class _FakeVcsForSpecTextAtRef:
     """A minimal ``VcsPort`` double: ``file_text_at_ref`` looks up canned
-    content keyed by the exact ``(ref, path)`` pair it was called with --
+    content keyed by the exact ``(ref, path)`` pair it received --
     review finding for Story 51.7/CAP-255: ``spec_text_at_ref`` itself
     (the impure half every ``corroborated_merged_story_keys`` caller
     shares) had no direct test at all before this."""
@@ -600,7 +598,7 @@ def test_story_spec_rel_path_is_the_repo_relative_posix_path_of_the_resolved_spe
 
     assert (
         dispatch_core.story_spec_rel_path(tmp_path, slug, "79.1")
-        == "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-79-1-a-landing-promotes.md"
+        == "_bmad-output/projects/pyforge-marshal/specs/spec-79-1-a-landing-promotes.md"
     )
 
 
@@ -702,7 +700,7 @@ def test_run_dispatch_surfaces_the_context_payload(
     """Story 28.1 (SPEC-marshal-token-economy CAP-1): `dispatch_once`'s
     returned AND journaled data both carry the SAME `context` payload
     `core/policy.py::resolve_context_layers` computes -- the one
-    composition site both `render_policy_toml` (bmad-loop spin) and this
+    composition site both `render_policy_toml` (a loop run) and this
     engine (factory dispatch) resolve from. Story 33.2 enables layers in the
     tracked marshal-policy.toml; this test pins an explicit layers-off
     composition to preserve the absent-block contract."""
@@ -1018,7 +1016,7 @@ def test_dispatch_states_the_wire_disposition_even_when_the_launch_fails(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
     """``ports/build_harness.py`` promises the wire disposition is "a
-    recorded fact of every dispatch", and ``cli/spin.py`` echoes its own
+    recorded fact of every dispatch", and ``cli/loop_run.py`` echoes its own
     unconditionally -- but the ``BuildHarnessError`` branch returns without
     ever reaching a launch result, so the key went missing from precisely
     the envelope an operator most wants to inspect. A consumer reading
@@ -1242,7 +1240,6 @@ def _dispatch(
     would leave a dispatch that provisioned nothing exiting 0 with the
     whole suite still green.
     """
-    point_scope_triangle(repo_root, slug)
     os.environ["BMAD_ACTIVE_PROJECT"] = slug
     _seed_spec(repo_root, slug, story)
     monkeypatch.chdir(repo_root)
@@ -1616,7 +1613,7 @@ def test_gather_dispatch_git_facts_does_not_leak_another_stations_templated_key(
     subjects = ("Merge 22.11 into main",)
     vcs = _SubjectsVcs(tmp_path, subjects)
 
-    owns = Entry(1, "Owns", v6_key="1-1-atlas-owns-story", plan=Plan("done"))
+    owns = Entry(1, "Owns", ledger_key="1-1-atlas-owns-story", plan=Plan("done"))
     build_store(tmp_path, [Initiative("atlas", epics=(Epic(1, "Epic", entries=(owns,)),))])
     fs = FakeFs()
 
@@ -1639,14 +1636,14 @@ def test_gather_dispatch_git_facts_still_recognizes_the_project_own_templated_ke
 ) -> None:
     """The corroboration signal must not become a blanket denial: once
     atlas's own tickets name "22.11" as one of ITS stories (marshal Story
-    139.6: a ticket's kept v6 key, never a sprint ledger), the identical
+    139.6: a ticket's ``ledger_key``), the identical
     templated merge subject IS trusted for atlas."""
     from pyforge.marshal.dispatch_supervisor.__main__ import gather_dispatch_git_facts
 
     subjects = ("Merge 22.11 into main",)
     vcs = _SubjectsVcs(tmp_path, subjects)
 
-    owned = Entry(1, "Owned", v6_key="22-11-atlas-owns-this-one", plan=Plan("built"))
+    owned = Entry(1, "Owned", ledger_key="22-11-atlas-owns-this-one", plan=Plan("built"))
     build_store(tmp_path, [Initiative("atlas", epics=(Epic(1, "Epic", entries=(owned,)),))])
     fs = FakeFs()
 
@@ -1948,7 +1945,7 @@ def test_a_backlog_worktree_spec_is_rewritten_before_launch_and_journaled(
     """Story 83.8: worktree ``backlog`` -> ``ready-for-dev``; primary copy and ledger untouched."""
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
-    story = "83-8-dispatch-hands-a-session-a-story-status-bmad-build-auto-recognizes"
+    story = "83-8-dispatch-hands-a-session-a-story-status-the-build-recognizes"
     specs = dispatch_core.planning_specs_dir(tmp_path, slug)
     primary_spec = specs / f"spec-{story}.md"
     worktree = _write_worktree_spec(tmp_path, slug, story, _BACKLOG_SPEC)
@@ -1977,7 +1974,7 @@ def test_launch_without_the_backlog_rewrite_leaves_the_worktree_spec_at_backlog(
     """Story 83.8 mutation: disabling the rewrite leaves ``backlog`` on disk and off the journal."""
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
-    story = "83-8-dispatch-hands-a-session-a-story-status-bmad-build-auto-recognizes"
+    story = "83-8-dispatch-hands-a-session-a-story-status-the-build-recognizes"
     specs = dispatch_core.planning_specs_dir(tmp_path, slug)
     primary_spec = specs / f"spec-{story}.md"
     worktree = _write_worktree_spec(tmp_path, slug, story, _BACKLOG_SPEC)
@@ -1985,7 +1982,7 @@ def test_launch_without_the_backlog_rewrite_leaves_the_worktree_spec_at_backlog(
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
         dispatch_core,
-        "rewrite_worktree_spec_status_for_bmad_build_auto",
+        "rewrite_worktree_spec_status_for_launch",
         lambda text: (text, None),
     )
     fs = FakeFs()
@@ -2515,7 +2512,7 @@ def _followup_ledger_text(*, status: str = "open") -> str:
     candidate = deferred_work.followup_review_candidate(
         _FOLLOWUP_SPEC,
         dispatch_core.normalize(_FOLLOWUP_STORY),
-        f"_bmad-output/projects/{_FOLLOWUP_SLUG}/planning-artifacts/specs/spec-{_FOLLOWUP_STORY}.md",
+        f"_bmad-output/projects/{_FOLLOWUP_SLUG}/specs/spec-{_FOLLOWUP_STORY}.md",
     )
     assert candidate is not None
     row = deferred_work.render_followup_review_entry(candidate, promoted_date="2026-09-28")
@@ -2559,7 +2556,7 @@ class _OriginVcs(FakeVcs):
 
 
 def _seed_followup_spec(repo: Path, text: str = _FOLLOWUP_SPEC) -> Path:
-    """The story's tracked spec in the primary checkout; returns the station's planning-artifacts dir."""
+    """The story's tracked spec in the primary checkout; returns the station's project folder."""
     specs = dispatch_core.planning_specs_dir(repo, _FOLLOWUP_SLUG)
     specs.mkdir(parents=True, exist_ok=True)
     (specs / f"spec-{_FOLLOWUP_STORY}.md").write_text(text, encoding="utf-8")
@@ -2614,7 +2611,7 @@ def test_a_follow_up_review_launch_journals_the_marker_with_the_open_row(
 
     fs, harness, attempt, _vcs = _launch_followup_story(tmp_path, monkeypatch)
 
-    # `bmad-build-auto` is launched on the `done` spec, and the INTENT names the row it serves.
+    # The build is launched on the `done` spec, and the INTENT names the row it serves.
     assert len(harness.calls) == 1
     assert attempt.data["session_pid"] == 4242
     assert _launch_intent(fs)["followup_review"] == {"dw_id": "DW-FRR-51-2"}
@@ -3021,7 +3018,7 @@ def test_the_session_verdict_of_a_normal_run_is_still_completed_by_the_stories_m
     assert vcs.reads == [ORIGIN_MAIN, ORIGIN_MAIN]
 
 
-_READER_SPEC_REL = f"_bmad-output/projects/{_FOLLOWUP_SLUG}/planning-artifacts/specs/spec-51-11-halt.md"
+_READER_SPEC_REL = f"_bmad-output/projects/{_FOLLOWUP_SLUG}/specs/spec-51-11-halt.md"
 
 
 class _SpecOnlyVcs(_ReaderVcs):
@@ -3273,7 +3270,7 @@ def test_the_cap4_retry_hands_a_follow_up_runs_marker_to_the_landing(
 
 def _dispatch_cap4_retry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, followup_review: FollowupReview | None):
     """``dispatch_once`` on a `done` spec whose flag is false (Story 29.2's land-only path), the story's latest
-    run having been launched with ``followup_review``; returns what the CAP-4 seam was called with."""
+    run having been launched with ``followup_review``; returns the arguments the CAP-4 seam received."""
     from pyforge.marshal.core.identity import normalize, render_feed_key
 
     _init_git_repo(tmp_path, scope_slug=_FOLLOWUP_SLUG)
@@ -3322,7 +3319,7 @@ def test_the_cap4_retry_of_a_story_whose_latest_run_was_normal_passes_no_marker(
 def test_relocated_spec_path_maps_primary_tree_onto_worktree(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     wt = tmp_path / "wt"
-    rel = Path("_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-42-5.md")
+    rel = Path("_bmad-output/projects/pyforge-steward/specs/spec-42-5.md")
     (repo / rel).parent.mkdir(parents=True)
     (wt / rel).parent.mkdir(parents=True)
     (repo / rel).write_text("primary\n", encoding="utf-8")
@@ -3345,9 +3342,9 @@ def test_relocated_spec_path_keeps_already_worktree_path(tmp_path: Path) -> None
 _BACKLOG_SPEC = "---\nstatus: 'backlog'\ndifficulty: medium\n---\n# spec\n"
 
 
-def test_rewrite_worktree_spec_status_for_bmad_build_auto_rewrites_backlog_only() -> None:
+def test_rewrite_worktree_spec_status_for_launch_rewrites_backlog_only() -> None:
     """Story 83.8: the pure rewrite is the mutation guard's seam."""
-    rewritten, payload = dispatch_core.rewrite_worktree_spec_status_for_bmad_build_auto(_BACKLOG_SPEC)
+    rewritten, payload = dispatch_core.rewrite_worktree_spec_status_for_launch(_BACKLOG_SPEC)
     assert payload == {"from": "backlog", "to": "ready-for-dev"}
     assert parse_spec_status(rewritten) == "ready-for-dev"
     assert parse_spec_status(_BACKLOG_SPEC) == "backlog"
@@ -3367,8 +3364,8 @@ def test_rewrite_worktree_spec_status_for_bmad_build_auto_rewrites_backlog_only(
         "---\nstatus: built\n---\n",
     ],
 )
-def test_rewrite_worktree_spec_status_for_bmad_build_auto_leaves_every_other_shape_unchanged(text: str) -> None:
-    new, payload = dispatch_core.rewrite_worktree_spec_status_for_bmad_build_auto(text)
+def test_rewrite_worktree_spec_status_for_launch_leaves_every_other_shape_unchanged(text: str) -> None:
+    new, payload = dispatch_core.rewrite_worktree_spec_status_for_launch(text)
     assert new == text
     assert payload is None
 
@@ -3545,7 +3542,7 @@ def test_dispatch_drops_a_tier_mapped_model_catalogued_under_a_different_provide
 ) -> None:
     """2026-09-12 (dispatch-tier-routing-fails-safe): the dispatch engine's
     own counterpart to render_policy_toml's provider-mismatch guard on the
-    spin engine. `dev = "composer-2.5-fast"` carries no explicit harness,
+    loop-run engine. `dev = "composer-2.5-fast"` carries no explicit harness,
     so it was resolved BEFORE the live binary+authcheck walk below ran --
     when the declared cost catalog says that model belongs to `cursor` but
     the walk (here `FakeBuildHarness`, which always lands on the first
@@ -4176,66 +4173,13 @@ def test_resolve_max_parallel_cli_override_wins() -> None:
 # --------------------------------------------------------------------------
 
 
-def test_dispatch_launches_despite_primary_triangle_naming_another_station(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Story 64.1 (CAP-273, FR-219): the PRIMARY checkout's shared marker
-    naming another station's slug must never block a dispatch launch, and
-    dispatch never touches it. Marshal Story 139.17: nothing reads the
-    marker or the two top-level links after the move to BMAD v7, so the
-    dispatch worktree gets neither (see the worktree tests below)."""
-    slug = "pyforge-marshal"
-    _init_git_repo(tmp_path, scope_slug=slug)
-    point_scope_triangle(tmp_path, "pyforge-steward")
-    os.environ["BMAD_ACTIVE_PROJECT"] = slug
-    story = "64-1-worktree-scope"
-    _seed_spec(tmp_path, slug, story)
-    monkeypatch.chdir(tmp_path)
-    primary_marker = tmp_path / "_bmad" / "custom" / ".active-project"
-    primary_planning_link = tmp_path / "_bmad-output" / "planning-artifacts"
-    primary_implementation_link = tmp_path / "_bmad-output" / "implementation-artifacts"
-    marker_before = primary_marker.read_text(encoding="utf-8")
-    planning_target_before = primary_planning_link.readlink()
-    implementation_target_before = primary_implementation_link.readlink()
-    fake_fs = FakeFs()
-    harness = FakeBuildHarness()
-    attempt = dispatch_once(
-        slug=slug,
-        story=story,
-        fs=fake_fs,
-        vcs=FakeVcs(tmp_path),
-        build_harness=harness,
-        process=FakeProcess(),
-    )
-    assert [f for f in attempt.findings if f.code == "MRS-DISP-041"] == []
-    assert attempt.launched
-    worktree = Path(str(attempt.data["worktree_path"]))
-    # AC #1: the fake harness records exactly one launch, for this slug.
-    assert [c["project_slug"] for c in harness.calls] == [slug]
-    # AC #1: the primary checkout's marker bytes and both readlink targets
-    # are identical before and after -- dispatch never touches them.
-    assert primary_marker.read_text(encoding="utf-8") == marker_before
-    assert primary_planning_link.readlink() == planning_target_before
-    assert primary_implementation_link.readlink() == implementation_target_before
-    # AC #2: every write this run made is under the dispatch worktree or
-    # `_bmad-output/projects/<slug>/` -- never the primary's own corners.
-    allowed_roots = (worktree, tmp_path / "_bmad-output" / "projects" / slug)
-    for written in (*fake_fs.files, *(path for path, _target in fake_fs.repointed)):
-        assert any(written == root or root in written.parents for root in allowed_roots), (
-            f"write outside allowed scope: {written}"
-        )
-
-
-def test_a_dispatch_worktree_holds_no_marker_and_no_top_level_artifact_link(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Marshal Story 139.17 (MARSHL-CAP-278): a dispatch writes
-    neither `_bmad/custom/.active-project` nor the two top-level links
-    `_bmad-output/planning-artifacts` and `_bmad-output/implementation-artifacts`
-    into its worktree -- v7 has no `planning_artifacts` key, so nothing reads them."""
+def test_a_dispatch_worktree_holds_no_top_level_artifact_link(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Marshal Story 139.17 (MARSHL-CAP-278): a dispatch writes no
+    `_bmad-output/implementation-artifacts` link into its worktree -- nothing
+    of the build reads one."""
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path)
-    story = "139-17-no-marker"
+    story = "139-17-no-link"
     _seed_spec(tmp_path, slug, story)
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
@@ -4250,77 +4194,10 @@ def test_a_dispatch_worktree_holds_no_marker_and_no_top_level_artifact_link(
     )
     assert attempt.launched
     worktree = Path(str(attempt.data["worktree_path"]))
-    marker = worktree / "_bmad" / "custom" / ".active-project"
-    links = (worktree / "_bmad-output" / "planning-artifacts", worktree / "_bmad-output" / "implementation-artifacts")
-    assert not marker.exists()
-    assert marker not in fake_fs.files
-    for link in links:
-        assert not link.is_symlink() and not link.exists(), link
-    assert [path for path, _target in fake_fs.repointed if path in links] == []
+    link = worktree / "_bmad-output" / "implementation-artifacts"
+    assert not link.is_symlink() and not link.exists()
+    assert [path for path, _target in fake_fs.repointed if path == link] == []
     assert [f for f in attempt.findings if f.code in {"MRS-DISP-006", "MRS-DISP-041"}] == []
-
-
-def test_dispatch_neither_reads_nor_rewrites_a_v6_marker_a_reused_worktree_still_holds(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """A REUSED dispatch worktree left from before the move, whose marker and
-    links name a DIFFERENT station, is no longer drift (marshal Story 139.17):
-    nothing reads them, so the dispatch launches and leaves each byte-identical."""
-    slug = "pyforge-marshal"
-    _init_git_repo(tmp_path, scope_slug=slug)
-    story = "64-1-foreign-worktree-marker"
-    worktree = dispatch_core.dispatch_worktree_path(tmp_path, slug, "64.1")
-    worktree.mkdir(parents=True)
-    point_scope_triangle(worktree, "pyforge-steward")
-    worktree_marker = worktree / "_bmad" / "custom" / ".active-project"
-    marker_before = worktree_marker.read_text(encoding="utf-8")
-    implementation_link = worktree / "_bmad-output" / "implementation-artifacts"
-    link_before = implementation_link.readlink()
-    _seed_spec(tmp_path, slug, story)
-    monkeypatch.chdir(tmp_path)
-    fake_fs = FakeFs()
-    attempt = dispatch_once(
-        slug=slug,
-        story=story,
-        fs=fake_fs,
-        vcs=FakeVcs(tmp_path),
-        build_harness=FakeBuildHarness(),
-        process=FakeProcess(),
-    )
-    assert [f for f in attempt.findings if f.code == "MRS-DISP-041"] == []
-    assert attempt.launched
-    assert worktree_marker.read_text(encoding="utf-8") == marker_before
-    assert implementation_link.readlink() == link_before
-    assert worktree_marker not in fake_fs.files
-
-
-def test_dispatch_never_writes_the_marker_so_a_refusing_fs_cannot_block_it(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Before marshal Story 139.17 a refused marker write was MRS-DISP-006 and
-    nothing launched; the dispatch writes no marker now, so it launches."""
-
-    class _RefusingFs(FakeFs):
-        def write_text_atomic(self, path: Path, content: str) -> None:
-            if path.name == ".active-project":
-                raise FsError(f"cannot write {path}")
-            super().write_text_atomic(path, content)
-
-    slug = "pyforge-marshal"
-    _init_git_repo(tmp_path, scope_slug=slug)
-    story = "64-1-worktree-scope-write-fails"
-    _seed_spec(tmp_path, slug, story)
-    monkeypatch.chdir(tmp_path)
-    attempt = dispatch_once(
-        slug=slug,
-        story=story,
-        fs=_RefusingFs(),
-        vcs=FakeVcs(tmp_path),
-        build_harness=FakeBuildHarness(),
-        process=FakeProcess(),
-    )
-    assert [f for f in attempt.findings if f.code == "MRS-DISP-006"] == []
-    assert attempt.launched
 
 
 def test_dispatch_refuses_bmad_active_project_env_disagreement(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -4343,25 +4220,10 @@ def test_dispatch_refuses_bmad_active_project_env_disagreement(tmp_path: Path, m
     assert "pyforge-atlas" in finding.message
 
 
-def test_format_scope_drift_names_each_disagreeing_corner() -> None:
-    from pyforge.marshal.scope import ScopeDrift, format_scope_drift
-
-    drift = ScopeDrift(
-        expected="project-a",
-        marker="project-b",
-        planning_artifacts="project-b",
-        implementation_artifacts="project-b",
-    )
-    text = format_scope_drift(drift)
-    assert text.startswith("scope drift:")
-    assert "expected 'project-a'" in text
-    assert "marker='project-b'" in text
-
-
 # --- Story 74.2 (FTFLAG-CAP-3): the pre-session flag-gate consult ---------------
 
 _FLAG_STORY = "22-1-the-dispatch-verb-launches-one-governed-isolated-story-session"
-_FLAG_SPEC_REL = f"_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-{_FLAG_STORY}.md"
+_FLAG_SPEC_REL = f"_bmad-output/projects/pyforge-marshal/specs/spec-{_FLAG_STORY}.md"
 _FLAG_RED_ROW = {
     "kind": "flag-missing",
     "severity": "fail",

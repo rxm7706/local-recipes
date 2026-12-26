@@ -2,8 +2,8 @@
 
 Four PURE ``data -> pandas.DataFrame`` report nodes that PROPOSE curated-seed
 additions (they NEVER mutate the seeds — the byte-identical-seed guarantee is a
-pipeline test, AC-2). Each ports its legacy ``classify`` contract VERBATIM from
-the shipped read-only CLI (the reference contract; do NOT re-derive the
+pipeline test, AC-2). Each ports the ``classify`` contract VERBATIM from
+its conda-forge-expert read-only CLI (the reference contract; do NOT re-derive the
 heuristics), reading already-loaded seed + ground-truth data via catalog
 datasets (§ 3.4 Seed-freshness report nodes table; AD-15 / AD-3):
 

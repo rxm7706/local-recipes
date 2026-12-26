@@ -24,7 +24,7 @@ scratch and no longer exist.
 
 **Verdict: NOT READY.** The Spec does not describe the code in several load-bearing places, the cutover machinery contradicts its own Spec, and the capability ledger cannot be trusted as a routing map.
 
-Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/`; `P/` = `R/_bmad-output/projects/pyforge-steward/planning-artifacts/`; `SPEC` = `P/specs/spec-pyforge-steward/SPEC.md`; `S/` = `R/src/shared/packages/pyforge-steward/src/pyforge/steward/`; `T/` = `R/src/shared/packages/pyforge-steward/tests/`.
+Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/`; `P/` = `R/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`; `SPEC` = steward's Spec, `P/initiative-pyforge-steward.md`; `S/` = `R/src/shared/packages/pyforge-steward/src/pyforge/steward/`; `T/` = `R/src/shared/packages/pyforge-steward/tests/`.
 
 ### MUST REFRESH (blocks cutover)
 
@@ -110,7 +110,6 @@ Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-rec
 | Cross-station imports | `S/session.py:98-99`; `S/upgrade.py:3569-3570` | V | grep |
 | A-tree literals | `S/corridor.py:53`, `measures.py:24`, `catalog.py:68`, `preflight_ci.py:1698`, `upgrade.py:141` | V | AST string scan |
 | Case-list count | `P/specs/spec-foundry-regenerate-not-fold/case-list.md` | V | script |
-| Epic 44 stale text | `P/epics.md:2740,2749`; `P/specs/spec-python-foundry-cutover/cutover.md:19` | V | read |
 
 ### NOT CHECKED
 
@@ -125,9 +124,6 @@ Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-rec
 ## Cross-cutting findings (main session, 2026-11-10)
 
 Measured by the session that ran the nine audits, at A `82a2b18828` and B `origin/main` `a762a14`.
-The nine station reports live beside each station's chain:
-`_bmad-output/projects/pyforge-<station>/planning-artifacts/research/cutover-readiness-audit-2026-11-10.md`
-(core, the testing kit and the host: `pyforge-marshal/.../cutover-readiness-audit-core-host-2026-11-10.md`).
 
 ### The two roots
 
@@ -164,7 +160,7 @@ The nine station reports live beside each station's chain:
   `spec-pyforge-unifying-strategy` host rows, 8 warden, 5 testing charter, 4 cutover).
 - Stories 44.4, 44.5 and 44.6 sat at `backlog` with their dependencies (44.3, 44.12) `done` and no
   parked marker in their text. Story 44.14 (the rebuild harness) is `blocked`.
-- `steward`'s `epics.md` carries 30 lines that bind an epic to `STEWRD-CAP-1..145`, an artifact of the
+- `steward`'s `tickets.toml` carries 30 lines that bind an epic to `STEWRD-CAP-1..145`, an artifact of the
   fold's remint note, whatever the size of the Spec named.
 
 ### Detectors and fleet state (run on the primary checkout the same day)
@@ -178,7 +174,7 @@ The nine station reports live beside each station's chain:
   `docs/foundry/manifest.*`. `story-status` audits 1,690 stories and checks none ("no run record").
 - `fleet-picture`: 1,690 of 1,720 stories done, 14 blocked; every loop home 380 to 514 commits behind
   `origin/main`; bmad-loop 0.12.0 installed against 0.13.2 upstream (marshal caps `<0.13`);
-  bmad-method 6.12.2 against 6.12.4.
+  an earlier `bmad-method` build installed, behind its upstream.
 - CI on `82a2b188`: station tests, lint and types, detectors and Pages all succeeded.
 
 ### Faults shared by every station Spec

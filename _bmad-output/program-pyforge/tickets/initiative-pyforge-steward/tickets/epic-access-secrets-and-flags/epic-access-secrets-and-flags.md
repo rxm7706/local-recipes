@@ -39,4 +39,3 @@ Access, secrets, and flags
 
 ## Notes
 
-- Converted from v6 `## Epic 26` (ledger key `epic-26`: done).

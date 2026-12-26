@@ -32,7 +32,7 @@ baseline_revision: 5bbfc3752713e39468877e808ba275ff76c97ea0
 
 **Block If:** A change would reopen CAP-3's five (`bmb`, `tea`, `cis`, `utility-skills`, `manticore`) or the WDS skip.
 
-**Never:** `steward provision --module skf`. Put `pyforge.*` under `src/platform/`. Run `scripts/bmad-switch`. Start Story 32.2. Invent native npm/uv/pnpm commands. Drive npm `Installer` classes from a chat transcript.
+**Never:** `steward provision --module skf`. Put `pyforge.*` under `src/platform/`. Start Story 32.2. Invent native npm/uv/pnpm commands. Drive npm `Installer` classes from a chat transcript.
 
 ## I/O & Edge-Case Matrix
 
@@ -50,8 +50,7 @@ baseline_revision: 5bbfc3752713e39468877e808ba275ff76c97ea0
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/install-class-playbook.md` — add CAP-3 scripted walk; dashboard steward surface = `steward deploy dashboard` / Kedro-Viz / `/console/` (not Guildhall generate.py). Native-wire cells stay matrix citations (31.1 lock).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md` — citation source (read-only).
+- Native-wire cells stay matrix citations (31.1 lock).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/fresh_clone.py` — `prove(repo)` + forbidden-pattern scan; reuse `suite.probe_wired` for class predicates; extra dashboard checks (kedro-viz, no four pixi tasks, deploy help).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `--prove-class-path` on provision; keep `INSTALL_CLASS_PLAYBOOK` pointer; do not embed `npx` in help (31.1).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` — dispatch `--prove-class-path` (after `--module`, before `--verify`); do not change `_SUPPORTED_MODULES`.
@@ -119,7 +118,7 @@ Verification: 49 passed (`test_fresh_clone_class_path.py` + playbook + wired-cla
 
 Residual: `--runner` still reports retired (Story 5.1) rather than materializing; CAP-3 proves the flag + runner-home file. VS Code `bmad-dashboard-install` pixi task remains for 31.2 class scoring.
 
-## Criteria from v6 epics.md (Story 31.3)
+## Criteria (Story 31.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-31.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-29
 **Surface:** documented/scripted fresh-clone path (CI or recorded run)

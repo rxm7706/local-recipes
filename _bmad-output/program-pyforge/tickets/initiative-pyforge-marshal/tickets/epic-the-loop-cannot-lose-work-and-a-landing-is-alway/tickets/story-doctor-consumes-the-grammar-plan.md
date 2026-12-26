@@ -35,7 +35,7 @@ baseline_revision: 6503b15991
 
 ## Code Map
 
-- Parent: `spec-landing-evidence-grammar/SPEC.md` (MARSHL-CAP-127)
+- Parent: `spec-landing-evidence-grammar` (MARSHL-CAP-127)
 - Consumer: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` (`:479-517`)
 - Grammar: `pyforge.core.landing_evidence` (pyforge-core, 20-8)
 - Tests: doctor conformance + story-status integration on live false-positive cases
@@ -61,7 +61,7 @@ Verification (local):
 - `pixi run -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/ -q` → 1087 passed
 - `pixi run -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/test_landing_evidence_conformance.py -q` → 13 passed
 
-## Criteria from v6 epics.md (Story 20.9)
+## Criteria (Story 20.9)
 
 **Type:** feature • **Effort:** S • **Deps:** S-20.8 • **FR/AD:** FR-191 (spec-landing-evidence-grammar, MARSHL-CAP-127)
 **Surface:** `pyforge-doctor` `sources/marshal.py` story-status evidence routes (`:479-517`)
@@ -70,6 +70,6 @@ place of route 2/route 3's private dialects, the three standing false positives 
 marshal 10-1, mason 3-7) go green with **no per-story whitelist**, and a genuinely-unlanded story
 fails exactly as today — absence-of-match stays hedged.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-127` and `MARSHL-REQ-41` (FR-191). Restored: `MARSHL-CAP-127` from `archive-v6/epics.md` line 3405 (Story 20.9's `**FR/AD:**` line: `spec-landing-evidence-grammar, CAP-2`); `MARSHL-REQ-41` from `archive-v6/epics.md` line 3405 (Story 20.9's `**FR/AD:**` line: `FR-191`).
+The entry covers `MARSHL-CAP-127` and `MARSHL-REQ-41` (FR-191).

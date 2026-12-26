@@ -42,7 +42,6 @@ baseline_revision: '94935697bd15e25fd1fdfdd1d8bf7165c6a6c0e4'
 Parent Spec capability: `spec-self-hosted-bmad-marketplace CAP-4 CAP-7`.
 Surface: docs/foundry/frames/; a generated index or existing chrome page..
 Ledger key: `60-4-frame-index-and-a-thin-browse-list`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-60-4-frame-index-and-a-thin-browse-list.md`.
 
 ## Code Map
 
@@ -80,7 +79,7 @@ Blocking condition: none
 - `../../../.memlog.md`: `catalog.py`, `test_catalog.py`, `frame-index.yaml`, `browse.yaml`, `README.md`.
 - `spec-self-hosted-bmad-marketplace/.memlog.md`: Story 60.4 landing note (STEWRD-CAP-120 / STEWRD-CAP-123).
 
-## Criteria from v6 epics.md (Story 60.4)
+## Criteria (Story 60.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-60.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-120 STEWRD-CAP-123
 **Surface:** `docs/foundry/frames/`; a generated index or existing chrome page.
@@ -92,6 +91,6 @@ install hint)
 **And** it is not an App Store, MyBMAD, Collab, or nebari-frames
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-123`. Restored on the evidence of `archive-v6/epics.md` line 4243, the archived Story 60.4's `**FR/AD:**` field: spec-pyforge-steward CAP-120 CAP-123
+The entry covers `STEWRD-CAP-123`.

@@ -178,7 +178,7 @@ logger = logging.getLogger(__name__)
 
 ON_SHIP_PATH = "/stations/herald/api/v1/webhooks/on-ship"
 ON_PR_CLOSE_PATH = "/stations/herald/api/v1/webhooks/on-pr-close"
-"""The two routes ``epics.md``'s Story 13.4 AC names literally. Exported so
+"""The two routes Story 13.4's AC names literally. Exported so
 Story 13.6's ASGI host wiring (out of this story's Surface) has one place
 to import them from rather than re-typing the literals."""
 
@@ -358,7 +358,7 @@ def verify_signature(
 
     The timestamp's shape is validated the same defensive way the hex
     signature half already is, before either reaches ``int()``/``hmac``:
-    non-empty, no longer than ``_MAX_TIMESTAMP_HEADER_LEN``, and composed
+    non-empty, at most ``_MAX_TIMESTAMP_HEADER_LEN`` characters, and composed
     only of ASCII decimal digits (so a leading ``+``/``-`` or stray
     whitespace -- both of which bare ``int()`` accepts -- is rejected
     rather than silently parsed)."""

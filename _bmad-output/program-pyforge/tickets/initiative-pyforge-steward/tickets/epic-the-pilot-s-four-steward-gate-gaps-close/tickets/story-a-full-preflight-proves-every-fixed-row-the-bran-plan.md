@@ -20,13 +20,12 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/'
   - 'src/shared/packages/pyforge-steward/tests/meta/'
   - 'pixi.toml'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md'
   - 'docs/how-to/run-a-deferral-burn-down.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-pilot-s-four-steward-gate-gaps-close/tickets/story-a-full-preflight-proves-every-fixed-row-the-bran-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-cursor-pilot-burns-down-four-small-warden-rows/tickets/story-the-cursor-pilot-s-four-warden-fixes-plan.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
@@ -83,7 +82,7 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
 - Never commit this Story's verb, lane or receipt rule apart from Story 157.1's rules 3 to 6 (finding C5).
 - Never let a catch-all swallow a crash without printing its exception line (the fourth look's Medium).
 - Never add a CI job for the lane: it needs the station environments, and the receipt is CI's proof that it ran (ruling D3).
-- Never `pixi add` or `pixi update`; never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never `pixi add` or `pixi update`; never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -242,7 +241,7 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
   a `name-error` hunk (uncovered, D55). A fourth follow-up stages only the paths a revert leaves, moves `_row_spans`
   beside `_branch_rows`, its one user, and re-cites row -2 with the fixture that pins the staging.
 
-## Criteria from v6 epics.md (Story 157.2)
+## Criteria (Story 157.2)
 
 As an operator who requires a full preflight's receipt on every non-recipe PR,
 I want that preflight to prove every fixed row the branch resolves, and its receipt to require it,
@@ -251,13 +250,12 @@ So that a test that passes without its fix cannot reach a merge through any auto
 **Type:** feature • **Effort:** M • **Deps:** 157.1 (commit order: doctor 78.1's fix commit, 157.1's commit A, commit A's independent review and its follow-ups (D66), then this Story's; 78.1 reads `done` only after it, third look, Lows) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-186 and STEWRD-CAP-159 (each amended 2026-11-30; STEWRD-CAP-186 again on the planning review, ruling D42; STEWRD-CAP-159 re-rendered under D43; both again on the re-review, rulings D45 to D47; STEWRD-CAP-186 again on the third look, rulings D49 and D53, the fourth look, rulings D58 and D59, the fifth look, ruling D62, the sixth look, rulings D63 to D65, and the seventh look, ruling D67); FR-60 and FR-32 (amended with them); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a preflight lane and the receipt it gates)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py`, `src/shared/packages/pyforge-steward/tests/unit/`, `src/shared/packages/pyforge-steward/tests/meta/`, `pixi.toml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `docs/how-to/run-a-deferral-burn-down.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
 **Given** no lane runs `prove-row` (`pixi.toml:1822`), a tautological fixed row passes `deferred-work` and `hunk-survival`, the receipt is posted after any green full run (`preflight_receipt.py:194-213`), and the preflight's install phase installs only lane environments (`preflight.py:1916-1941`)
 **When** `steward preflight prove-rows --per-hunk` judges every fixed row resolved in `merge-base(origin/main, HEAD)..HEAD`, each at its own fix commit against its own nodes; a full preflight installs the station environments those rows run in, then runs the verb as the blocking lane `preflight-prove-rows` (ruling D35), listing every `inert` and `not-judged` hunk (ruling D41) and writing its report under the run's id outside the scratch; and the receipt is posted only when the journal shows that lane green, recording the proved rows and the `not-judged` count read from that report
 **Then** fixture repositories show `prove-rows` exit 0 on a branch with no fixed row and on one whose rows are proved, 1 when one row is not proved (a fix with a hunk no test pins among them, or a hunk that adds a name and changes behaviour whose nodes only error on the name, D45), and 2 with no `origin/main` or a row it cannot judge; a row merged in from `origin/main` is not judged; a row whose fix has an unpinned hunk reds the lane, and so the full preflight and its receipt; a range whose row runs in a station environment no lane needs installs that environment before any lane starts; a faked journal whose last green full record lacks the lane posts no receipt, while one with it records `proved` and `unjudged` from the lane's report; a green full run whose report is missing posts no receipt; a reuse record reads the report of its `reused_run_id`; a row whose fix leaves an uncovered `name-error` hunk, or whose preparatory commit adds a `REGISTRY` row, reds the lane (F3, D58); and `preflight.py`'s lane-future and receipt catch-alls print their exception line with its class; a fix-commit import hunk its pinned hunk uses passes (G3); wiring in a commit outside `location:` that touches the fix commit's judged `.py` file reds the lane (G4); an earlier row's preparatory commit in a later row's window reads `prepares <station>:<DW-id>` and passes; and an in-process `preflight.py` node's crash fills its result's `crash` field; since the sixth look, a row whose pure-add helper only some nodes reach (row -2's `prove_rows`, through `preflight_verify.py:274`) reads `name-error` and is covered by its pinned user (D63), a row fixed in two commits passes (D64), and a preparatory pure add only an older fix commit uses reds the lane (N2), through this row alone, the other row proved and this row's hunk read `unpinned` with `why` `preparatory, uncovered`, never `prepares` (the seventh look's Low); and a row whose test-only follow-up re-cites it passes (M-b)
 **And** on this branch `prove-rows --per-hunk --json` exits 0 listing DW-steward-cursor-pilot-2026-11-30-1 and -2, and on the PR's final `HEAD` it exits 0 naming all eight Cursor-pilot gate rows, each with a hunk `pinned`, none `unpinned`, and every `name-error` hunk and every `prepared` hunk covered by a pinned hunk through its `used_by` (D45 as amended by D55; D58); every fixed row the branch resolves names a node of its own per judged hunk, doctor's as subprocesses, each node asserting no crash first (D49), its node shape named file by file; the full preflight journals the lane `ok` and keeps its report; DW-steward-cursor-pilot-2026-11-30-2 is resolved by the commit that also lands Story 157.1's fix-commit, failure-reading, `--per-hunk` and preparatory-commit rules (rules 3 to 6); steward's suites pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-59` (FR-60). Restored on the evidence of `archive-v6/epics.md` line 11307, the archived Story 157.2's `**FR/AD:**` field: spec-pyforge-steward CAP-186 and CAP-159 (each amended 2026-11-30; CAP-186 again on the planning review, ruling D42; CAP-159 re-rendered un
+The entry covers `STEWRD-REQ-59` (FR-60).

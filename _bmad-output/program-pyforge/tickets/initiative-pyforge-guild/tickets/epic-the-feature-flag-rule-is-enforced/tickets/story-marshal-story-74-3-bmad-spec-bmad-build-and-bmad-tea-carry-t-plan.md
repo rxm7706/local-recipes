@@ -1,11 +1,11 @@
 ---
-title: "marshal Story 74.3: bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides"
+title: "marshal Story 74.3: bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides"
 ticket: 10
 status: done
 created: '2026-12-19'
 ---
 
-# Plan: marshal Story 74.3: bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides
+# Plan: marshal Story 74.3: bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides
 
 ## Intent
 
@@ -15,13 +15,12 @@ created: '2026-12-19'
 
 ## Evidence
 
-- Built by: marshal Story 74.3, "bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides".
+- Built by: marshal Story 74.3, "bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides".
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-every-capability-ships-behind-a-flag-the-fixture/tickets/story-bmad-spec-bmad-build-and-bmad-tea-carry-the-flag-plan.md` (its status reads `done`).
-- The work that enforces the rule: `_bmad/custom/bmad-build.toml` and `_bmad/custom/bmad-tea.toml` carry the Builder and TEA flag mandates as persistent facts, `_bmad/custom/bmad-agent-po.toml` (line 13) carries the Architect mandate that the retired `bmad-spec.toml` carried, and no installer-owned `SKILL.md` is edited.
 
-## Covers (v7 ids)
+## Covers
 
-- FTFLAG-CAP-6: The `_bmad/custom/` overrides `bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates.
+- FTFLAG-CAP-6: The `_bmad/custom/` overrides `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates.
 
 ## Result
 

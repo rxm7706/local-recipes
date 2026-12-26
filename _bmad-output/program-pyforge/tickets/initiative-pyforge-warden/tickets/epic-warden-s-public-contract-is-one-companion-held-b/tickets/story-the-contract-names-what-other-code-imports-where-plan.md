@@ -12,7 +12,7 @@ difficulty: 'medium'
 story: '26.3'
 spec: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
 surface:
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md
   - src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
@@ -85,7 +85,6 @@ Type / Effort / Deps: chore / M / S-26.1.
 
 ## Binding
 
-- Story: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md` § *Story 26.3: The contract names what other code imports, where each capability lives, and the open slots*.
 - Dream: `docs/dreams/pyforge-warden.md`, Realization log, *2026-11-10 (the cutover readiness audit)*; the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log, second addendum).
 - Ledger key: `26-3-the-contract-names-what-other-code-imports-where-each-capability-lives-and-the-open-slots`.
 - Deps: S-26.1.
@@ -96,7 +95,7 @@ Type / Effort / Deps: chore / M / S-26.1.
 
 - `ad_citation_check` (2026-11-11): the `tea-test-review` row of `contract.md` section 8 cited the module roster as a bare AD id copied from the `tea_advisory.py` docstring, and pyforge-warden's spine defines no ADs. Fixed in `contract.md`: the row now cites `suite:AD-9` (steward's spine, *One module roster, one config-pin path*). Re-run: `pixi run --frozen -e pyforge-guild ad-citation-check` and the 26.3 acceptance checks.
 
-## Criteria from v6 epics.md (Story 26.3)
+## Criteria (Story 26.3)
 
 As a second root that rebuilds warden and the packages that call it,
 I want the companion to name the hook book, the report's open slots, the engines, the Python symbols other packages import and where each capability's code lives,
@@ -105,13 +104,12 @@ So that a caller outside the package is never broken by a rebuild that did not k
 **Type:** chore • **Effort:** M • **Deps:** S-26.1 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-28 (FR-45); decision D1
 **Flag:** none (`flag-exempt: detector-or-gate`)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md` (sections 8 to 12), `src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py`
-**Spec:** `planning-artifacts/specs/spec-26-3-the-contract-names-what-other-code-imports-where-each-capability-lives-and-the-open-slots.md`
 **Given** atlas, doctor, `django-warden` and three platform tests importing `pyforge.warden` names no Spec text names, `django-warden` realizing WARDEN-CAP-16, WARDEN-CAP-17 and WARDEN-CAP-29 under another Spec's surface, and untyped `advisory` and `actuation` slots
 **When** `contract.md` sections 8 to 12 are appended (hook specs, entry points and optional ids; the open slots' key sets; engines and ranges and bundled data; the import surface; *Where each capability lives*) and `tests/meta/test_contract_surface.py` derives them
 **Then** the test passes with synthetic negatives for an unlisted item, a stale row and a stale allowlist entry; every `pyforge.warden` module imported outside the package, the 10 entry points, the three hook specs and the seven optional ids are in `contract.md`
 **And** *Where each capability lives* has one row per WARDEN-CAP-1..WARDEN-CAP-29 and every path it names exists, the lenses cite `spec-pyforge-steward:STEWRD-CAP-32`, and `lint-types` exits 0; the schema stays 1.1.0 (operator ruling 2026-11-10)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-45` (FR-45). Restored on the evidence of `archive-v6/epics.md` line 1501, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-28 (FR-45).
+The entry covers `WARDEN-REQ-45` (FR-45).

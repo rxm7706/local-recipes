@@ -16,18 +16,9 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
-  - docsite/README.md
-  - docsite/build.py
-  - docsite/content/dossier.yml
-  - docsite/templates/blocks.html.j2
-  - docsite/tools/pages_second_host.py
-  - src/shared/packages/pyforge-herald/src/pyforge/herald/pages_host.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
-  - .github/workflows/dashboard.yml
   - src/platform/config/flags.json
 declared_low_risk: false
 ---
@@ -143,7 +134,7 @@ Type / Effort / Deps: feature / S / — (steward Story 99.3 is `done` on `main`,
 - Do not add a herald CLI verb, a portal page or an MCP tool for this.
 - Do not add a second deploy caller, a second flag file, or a flag read from an environment variable as a provider
   (the Guild step hands the build a resolved value, as HERALD-CAP-56's does).
-- Do not hand-edit the snapshot, `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit the snapshot, an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -226,7 +217,7 @@ Status: done
 
 Verification: `pyforge-herald-test`, `site-check`, `pages-check`, `flag-gate-check`, and `python scripts/spec_surface_reconcile.py` exit 0 on the story tree (2026-10-14). Committed snapshot `docsite/content/ci-status.json` captured from steward `ci status --json`. Flag `pyforge.herald.ci_surfaces_tile` defaults off; dev overlay on. Production Pages deploy keeps the tile off until the operator flips the flag.
 
-## Criteria from v6 epics.md (Story 39.1)
+## Criteria (Story 39.1)
 
 As a reader of the dossier who cannot see the repository's variables or its Actions tab,
 I want one tile that lists every CI surface that is paused, parked, opted out, drifted, stuck or overdue, with its
@@ -242,7 +233,6 @@ shape and the tile's rows, `docsite/README.md` (the block and the refresh comman
 `src/shared/packages/pyforge-herald/tests/`; `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`,
 `docs/governance/flag-inventory/pyforge-herald.md`; `.github/workflows/dashboard.yml` and `docsite-check.yml` (a Guild
 step that hands the flag to the `site` build, as HERALD-CAP-56's does; no `if:` line changes)
-**Spec:** `planning-artifacts/specs/spec-39-1-the-dossier-tile-shows-every-ci-surface-that-is-not-live.md`
 **Given** steward Story 99.3's `pyforge steward ci status --json` (envelope `{fetched_at, repo, rate_limit, rows[]}`,
 `$id: urn:local-recipes:pyforge-steward:ci-status-schema`), and a dossier whose estate section says nothing about the
 pipeline that lands it
@@ -260,6 +250,6 @@ verdict enum differs from the tile's order; an import-boundary test finds no `py
 docsite code; `pyforge-herald-test` is green, its flag test running the key in both states with `flag_states`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-44` (FR-11.1). Restored on the evidence of `archive-v6/epics.md` line 1860, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-59 (FR-11.1), extending CAP-11, on CAP-43 and CAP-47 (the dossier as one source, rendered into the site and the artifact) and AD-21; reads `pyforge-steward:CAP-166` • Dream 2026-10-12 and 2026-10-14 (ci ...
+The entry covers `HERALD-REQ-44` (FR-11.1).

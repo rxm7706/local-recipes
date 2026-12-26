@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-09-28 (night) from the station Dream's entry of the same name and the operator's ruling of that night. The
 capability-ledger source (`fcl:CAPBLT-CAP-2`, Story 55.2) inventories only `ready` and `in-progress` Specs, but its post-PIN check
-warned for every `SPEC.md` added after the ledger's PIN, whatever its status: eight permanent WARNs on `main`, seven
+warned for every initiative ticket added after the ledger's PIN, whatever its status: eight permanent WARNs on `main`, seven
 `absorbed` and one `draft`. A new epic, because Epic 33's only story is `blocked` and Epic 34 is the Guild's relay.
 **HARD boundaries:** the HARD findings and the per-CAP post-PIN `--append` WARN do not change; the finding keeps its
 message and `kind: append`; the source stays read-only and writes no ledger row; `docs/foundry/capability-ledger.yaml` is
@@ -42,4 +42,3 @@ Minted 2026-09-28 (night) from the station Dream's entry of the same name and th
 
 ## Notes
 
-- Converted from v6 `## Epic 35` (ledger key `epic-35`: done).

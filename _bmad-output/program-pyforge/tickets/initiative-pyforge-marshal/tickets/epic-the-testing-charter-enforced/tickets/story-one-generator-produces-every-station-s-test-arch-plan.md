@@ -28,7 +28,7 @@ baseline_revision: e163eb9216
 
 ## Boundaries & Constraints
 
-**Never:** Implement 19.2 shared kit or 19.3 coverage gates. Never `scripts/bmad-switch`. Finalize marshal ledger only (may write under each station's planning docs as the generator output — that is the story's product).
+**Never:** Implement 19.2 shared kit or 19.3 coverage gates. Finalize marshal ledger only (may write under each station's planning docs as the generator output — that is the story's product).
 
 </intent-contract>
 
@@ -52,7 +52,7 @@ PR: old PR 673
 Merge SHA: 48423b19b790ff1a068ec882fcbda85f9d0167ad
 Tests: `pixi run -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py -q` — 6 passed; CI green on PR #673.
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-129, FR-132
 **Surface:** `scripts/bmad_tea_playwright.py` (or successor), all 8 `test-architecture.md`
@@ -61,6 +61,6 @@ Tests: `pixi run -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/t
 and produces a changed document when tests moved — its first real run replaces the audit's
 routed hand-sweep.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-151` (FR-129) and `MARSHL-REQ-154` (FR-132). Restored: `MARSHL-REQ-151` from `archive-v6/epics.md` line 3275 (Story 19.1's `**FR/AD:**` line: `FR-129`); `MARSHL-REQ-154` from `archive-v6/epics.md` line 3275 (Story 19.1's `**FR/AD:**` line: `FR-132`).
+The entry covers `MARSHL-REQ-151` (FR-129) and `MARSHL-REQ-154` (FR-132).

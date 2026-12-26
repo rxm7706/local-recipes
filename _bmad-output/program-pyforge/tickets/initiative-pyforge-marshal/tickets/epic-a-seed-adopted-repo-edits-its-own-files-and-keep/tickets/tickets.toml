@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 97.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-12", "MARSHL-REQ-108", "MARSHL-REQ-123", "MARSHL-REQ-124",
 after = []
 hitl = false
 risk = "low"
-v6_key = "97-1-seed-accept-records-an-intended-edit-and-repo-owned-files-leave-the-guard"
+ledger_key = "97-1-seed-accept-records-an-intended-edit-and-repo-owned-files-leave-the-guard"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-15", "MARSHL-REQ-116", "MARSHL-REQ-120", "MARSHL-REQ-121",
 after = ["97.1"]
 hitl = false
 risk = "low"
-v6_key = "97-2-a-seed-update-dry-run-on-an-adopted-repo-plans-only-real-changes"
+ledger_key = "97-2-a-seed-update-dry-run-on-an-adopted-repo-plans-only-real-changes"

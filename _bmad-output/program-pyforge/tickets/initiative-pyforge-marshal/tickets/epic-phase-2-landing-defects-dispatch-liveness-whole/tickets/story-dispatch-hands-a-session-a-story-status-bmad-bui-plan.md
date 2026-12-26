@@ -1,5 +1,5 @@
 ---
-title: "83.8: Dispatch hands a session a story status bmad-build-auto recognizes"
+title: "83.8: Dispatch hands a session a story status bmad-agent-dev recognizes"
 type: bugfix
 ticket: 8
 created: '2026-10-03'
@@ -9,8 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - .claude/skills/bmad-build-auto/step-01-clarify-and-route.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py
 deferred: []
@@ -21,7 +19,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** A story spec is minted at `status: 'backlog'` to match its ledger row, but `backlog` is not a status bmad-build-auto recognizes (`step-01-clarify-and-route.md`: draft, ready-for-dev, in-progress, in-review, blocked, done; "status missing or unrecognized: HALT with status `blocked`"). Claude sessions have fallen through to planning; on 2026-10-03 a Cursor session for 83.5 followed the rule literally, halted before any work and set the spec `blocked` (run `pyforge-marshal-20261003T020120169Z-d937e761`).
+**Problem:** A story spec is minted at `status: 'backlog'` to match its ledger row, but `backlog` is not a status bmad-agent-dev recognizes (`step-01-clarify-and-route.md`: draft, ready-for-dev, in-progress, in-review, blocked, done; "status missing or unrecognized: HALT with status `blocked`"). Claude sessions have fallen through to planning; on 2026-10-03 a Cursor session for 83.5 followed the rule literally, halted before any work and set the spec `blocked` (run `pyforge-marshal-20261003T020120169Z-d937e761`).
 
 **Approach:** Before it launches the session, dispatch rewrites a worktree spec whose frontmatter status is `backlog` to `ready-for-dev`, in the worktree copy only, and journals the rewrite on the launch. Any other status is left as it is.
 
@@ -30,7 +28,7 @@ Type / Effort / Deps: fix / S / —.
 
 ### Living CAP citations
 
-- Story 22.11 / Story 28.20 (the dispatch launch path). A defect at the seam with bmad-build-auto, so no new CAP; `spec-feature-flag-governance` Q1: a `fix` needs no flag.
+- Story 22.11 / Story 28.20 (the dispatch launch path). A defect at the seam with bmad-agent-dev, so no new CAP; `spec-feature-flag-governance` Q1: a `fix` needs no flag.
 
 ## Acceptance Criteria
 
@@ -43,7 +41,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Always:** Fix the defect where dispatch prepares the worktree, and pin it with a test that fails without the fix. Rewrite only the frontmatter `status:` line.
 
-**Never:** Never edit the spec on `main` or in the primary checkout. Never change the ledger. Never edit `.claude/skills/bmad-build-auto/` (installer-owned).
+**Never:** Never edit the spec on `main` or in the primary checkout. Never change the ledger. Never edit `.claude/skills/bmad-agent-dev/` (installer-owned).
 
 </intent-contract>
 
@@ -73,7 +71,7 @@ Minted 2026-10-03 at the operator's request (the ninth defect from landing Phase
 
 Status: done
 
-Summary: Before launching `bmad-build-auto`, dispatch rewrites a worktree story spec whose frontmatter reads `status: backlog` to `ready-for-dev`, persists the change only in the worktree copy, and records `spec_status_rewrite` on the `dispatch-launch` INTENT journal entry.
+Summary: Before launching `bmad-agent-dev`, dispatch rewrites a worktree story spec whose frontmatter reads `status: backlog` to `ready-for-dev`, persists the change only in the worktree copy, and records `spec_status_rewrite` on the `dispatch-launch` INTENT journal entry.
 
 Files changed:
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` — pure `rewrite_worktree_spec_status_for_bmad_build_auto`
@@ -93,10 +91,10 @@ Verification:
 
 Residual risk: none identified; primary-checkout spec and ledger remain untouched by design.
 
-## Criteria from v6 epics.md (Story 83.8)
+## Criteria (Story 83.8)
 
 As the operator who mints story specs at `backlog`,
-I want dispatch to hand the session a status bmad-build-auto routes on,
+I want dispatch to hand the session a status bmad-agent-dev routes on,
 So that no session halts before any work on a status it does not recognize.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** Story 22.11 / Story 28.20 (the dispatch launch path) •

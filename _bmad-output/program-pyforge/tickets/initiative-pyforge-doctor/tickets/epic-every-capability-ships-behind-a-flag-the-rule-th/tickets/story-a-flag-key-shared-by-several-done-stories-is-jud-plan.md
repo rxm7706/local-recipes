@@ -9,7 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-the-flag-gate-reads-the-tree-metadata-per-enviro-plan.md
   - scripts/flag_gate_check.py
   - scripts/flag_rule.py
@@ -137,7 +136,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger status at mint: `backlog`.
 - Deps: —.
 - Guild Spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md` records the DOCTOR-CAP-2 → 34.6 mapping; no contract
-  change, `SPEC.md` untouched.
+  change, the initiative ticket untouched.
 - Minted 2026-10-07 with Story 6.13, in one chain commit. Epic 34's `[epic_surfaces]` entry already admits every path
   above.
 
@@ -192,7 +191,7 @@ Status: done
 - `tests/scripts/test_flag_gate_check.py`
 - `docs/reference/story-spec-flag-block.md` (co-governor: spec-34-1 story spec surface; guild memlog names both)
 
-## Criteria from v6 epics.md (Story 34.6)
+## Criteria (Story 34.6)
 
 As the operator who had to rewrite steward 74.1's historical `flag.default` before Story 74.2 could land,
 I want the per-environment check to judge a flag key that several `done` stories declare against the latest of them only,
@@ -201,7 +200,6 @@ So that a later story can change its key's per-environment value without turning
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-2 (Story 34.3's per-environment clause) • reopens Epic 34 (Story 41.5) • Dream 2026-10-07 (detector gaps)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `scripts/flag_gate_check.py` (`judge_spec_env_defaults`, about :381-:417, and the `judge_one` / `run_spec` path that feeds it), `tests/scripts/test_flag_gate_check.py`, `docs/reference/story-spec-flag-block.md` (one sentence for a shared key)
-**Spec:** `planning-artifacts/specs/spec-34-6-a-flag-key-shared-by-several-done-stories-is-judged-against-the-latest-one.md`
 **Given** steward 74.1 (`done`, `pyforge.steward.object_store_consumer` off everywhere) and 74.2 (`done`, the same key on in dev and staging), and `src/platform/config/flag-overlays.json` carrying 74.2's values (`37800e84e5`), which today reports two `flag-default-env-mismatch` FAILs on 74.1's spec (reproduced on `966b166f76`)
 **When** the gate runs, in tree mode or with `--spec`
 **Then** for a key that more than one `done` flagged story spec of one station declares, it judges the tree against the declaration with the highest story key only (the `spec-<epic>-<story>-` filename's epic number, then story number, compared as integers, so `87-11` follows `87-3`), and an earlier `done` spec's `flag.default` is history, never a finding; the 74.1/74.2 case reads zero FAIL, and reverting the overlay to off reds 74.2's spec alone

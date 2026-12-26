@@ -19,7 +19,7 @@ declared_low_risk: false
 
 **Problem:** Two authoritative sources in this repo contradict every other source that
 describes the same fact. `src/shared/packages/pyforge-doctor/README.md:6` claims Doctor
-consolidates warden + cf_atlas signals into "its own exit-code gate" — but
+consolidates warden + conda_forge_atlas signals into "its own exit-code gate" — but
 `.claude/skills/pyforge-doctor/skill-brief.yaml`, `CLAUDE.md`'s SKF block, and `AGENTS.md`
 all state explicitly that Doctor's findings are "advisory — not a second PR gate," "never a
 competing PR verdict." "Gate" is a loaded, specifically-owned term in this repo (Warden
@@ -107,7 +107,7 @@ stay advisory — not a second PR gate," matching `skill-brief.yaml`/`CLAUDE.md`
 Files changed:
 - `src/shared/packages/pyforge-doctor/README.md`
 - `AGENTS.md`
-Review: `bmad-build-auto`'s own 4-layer pass — 10 Blind Hunter observations (all
+Review: `bmad-agent-dev`'s own 4-layer pass — 10 Blind Hunter observations (all
 defer/reject, out of scope or AC already met), 0 Edge Case findings, no verification gaps
 (doc-only change), diff matches the minimal surgical fix reading. 0 patch findings, no
 follow-up review recommended.
@@ -115,12 +115,12 @@ Verification: `pixi run --frozen -e local-recipes dreams-hygiene-check` — exit
 confirmed both corrected lines.
 Blocking condition: none
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-general-docs-consistency CAP-1
-(`SPEC.md` success)
+(the initiative ticket success)
 **Surface:** `src/shared/packages/pyforge-doctor/README.md`, `AGENTS.md`.
-**Given** `pyforge-doctor/README.md` claims doctor consolidates warden + cf_atlas signals into
+**Given** `pyforge-doctor/README.md` claims doctor consolidates warden + conda_forge_atlas signals into
 "its own exit-code gate," contradicting `skill-brief.yaml`/`CLAUDE.md`/`AGENTS.md`'s "advisory
 — not a second PR gate," and `AGENTS.md` assigns Herald "keeping the Dream → spec handoff
 portable across agents," contradicting Herald's own Dream (which assigns that to Marshal,

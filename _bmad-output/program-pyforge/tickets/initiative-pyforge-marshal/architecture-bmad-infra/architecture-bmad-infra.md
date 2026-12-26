@@ -4,7 +4,7 @@ part_id: bmad-infra
 display_name: BMAD infrastructure
 project_type_id: infra
 date: 2026-09-06
-source_pin: 'BMAD 6.12.4 / conda-forge-expert v8.109.0'
+source_pin: 'conda-forge-expert v8.109.0'
 type: architecture
 title: "Architecture: BMAD Infrastructure (Part 4)"
 created: '2026-09-06'
@@ -12,19 +12,11 @@ created: '2026-09-06'
 
 # Architecture: BMAD Infrastructure (Part 4)
 
-> **Re-grounded 2026-08-24** (source_pin → **BMAD 6.11.0 / conda-forge-expert v8.84.0**; CAP-7 /
-> marshal Story 25-7; living-doc cadence owned by **marshal** per SYNC-RUNBOOK). Corrected against
-> the live install: BMAD-METHOD **6.11.0** (was pinned here as 6.10.0); **90 real skills** in
-> `.claude/skills/` = 94 dirs − 4 nonskill; **52 `bmad-*`** (32 active + **20** deprecated v7-removal
-> forwarders); **5** BMAD agents (Paige / `bmad-agent-tech-writer` **retired** in 6.11); renames
-> `bmad-build` / `bmad-build-auto` / `bmad-project-context` / `bmad-deep-recon`; the **render
-> pipeline** (`_bmad/scripts/render_skill.py` → immutable snapshots under `_bmad/render/`);
-> nonskill dirs are `cf-atlas-legacy`, `cfe-recipe-generation`, `knowledge`, `shared` (not a stray
-> `data/` as "current"). Active BMAD projects under `_bmad-output/projects/` are the **8** Smith
-> stations (portfolio peers dissolved/archived earlier). Live factory facts (`bmad-groundtruth`):
-> cf_atlas **schema v29**, **46 MCP tools**, **22** atlas phases, gotchas **G1–G110**, **26** pixi
-> envs, CFE **v8.84.0**. Historical note: the 2026-07-25 pass had re-grounded an earlier 6.6.0-era
-> draft onto the then-current 6.10.0 install — that revision is superseded here, not rewritten.
+> Active BMAD projects under `_bmad-output/projects/` are the **8** Smith stations (portfolio peers
+> dissolved/archived earlier). Live factory facts (`bmad-groundtruth`): conda_forge_atlas **schema v29**, **46
+> MCP tools**, **22** atlas phases, gotchas **G1–G110**, **26** pixi envs, CFE **v8.84.0**.
+> Historical note: the 2026-07-25 pass had re-grounded an earlier 6.6.0-era draft onto the
+> then-current 6.10.0 install — that revision is superseded here, not rewritten.
 
 BMAD-METHOD is an AI-driven software development framework that this repository hosts as a
 **multi-project installation**. A single BMAD installer (`_bmad/`) drives spec + planning + dev +
@@ -52,44 +44,28 @@ skill**. The hand that builds is never the gate that judges.
 
 > **Re-grounded 2026-09-05** (`source_pin` v8.84.0 → **conda-forge-expert v8.86.1**; hand pass per SYNC-RUNBOOK row 84 after the `bmad-drift` `pin-behind` warn). BMAD core stays **6.11.0** in `_bmad/` (the 6.12.0 core upgrade is planned, not applied), while the 2026-09-05 pixi upgrade sweep moves the `bmad-method` pin to **>=6.12.0** in `pixi.toml` / `environment.yaml` — the pin-fan-out step of that upgrade landing early. bmad-suite metapackage **2026.9.5** (v8.86.0 retro: `bmad-eval-quality` joined as the 14th recipe, `bmad-method-wds-expansion` retired). Live factory pin row (2026-09-05): schema **v29** · MCP **46** · atlas phases **22** · gotchas **G1–G113** · pixi envs **28** · CFE **v8.86.1**. CFE releases in the window: v8.82.0–v8.82.3 (`scripts/_paths.py` shared data-dir/repo-root helper; `_http.py` JFrog credential host-gate + public-host floor + credential-kind gating; G108), v8.83.0 (G109/G110; SelfExplainML publish flow in the cheatsheet), v8.84.0 (`github_updater.py --head` HEAD-advance), v8.84.1 (`bmad_suite_metapackage.py` marker-splice fix + test), v8.85.0 (3.11 floor; 438 recipes lost a redundant `context.python_min`, 47 unparseable recipes repaired; `tests/meta/test_dashboard_renders.py` retired), v8.85.1 (G82 / CI-provider table correction), v8.85.2 (`_paths.get_repo_root` marker walk; both compiled slices back in equivalence), v8.86.0 (G111–G113; HEAD mode increments `build.number`; `config/failure-catalog.yaml` regenerated), v8.86.1 (`tests/meta/test_recipe_maintainers_nonempty.py`; the G26 marker-split extension re-landed from orphaned commit `74bc80fe61`). live `bmad-groundtruth` 2026-09-05: schema **v29**, MCP tools **46**, atlas phases **22 executable / 23 cataloged** — all three unchanged since the 2026-07-29 pass; gotchas now **G1–G113** (v8.82.0 G108 `sys.executable` for internal subprocess calls; v8.83.0 G109 upstream can renumber past a dev snapshot, G110 npm bin maps are release-mutable; v8.86.0 G111 `noarch_platforms` is required for selector-carrying noarch recipes, G112 npm-from-commit-archive build with a clean prod reinstall, G113 same-version content changes bump `build.number`); pixi **28 envs / 31 features / 236 tasks (146 in `local-recipes`)** counted from `pixi.toml` (`[environments]` keys / distinct `[feature.<x>…]` names / `[feature.<x>.tasks.<t>]` headers); SKILL.md **4,287 lines**; **71 `.py` files under `scripts/`** (including the `_`-prefixed shared helpers) and **63 entries in `.agents/scripts/conda-forge-expert/`**; conda-forge's Python floor is **3.11** since 2026-09-02 (v8.85.0 — the generator now reads it from the installed pinning). Body figures below that predate this pass (18 / 20 / 26 envs, 17 features, 152 / 106 tasks, G1–G107 / G1–G110, 3,887 lines, 66 canonical scripts) are historical — read them against the live numbers here.
 
-> **Re-grounded 2026-09-06** (`source_pin` → **BMAD 6.12.0 / conda-forge-expert v8.86.4**; marshal
-> Story 30.3 / `spec-bmad-611-era-alignment` CAP-10, after steward Epic 14's first core apply —
-> PR #1074 + #1076, commit `4fa185be56`). BMAD core + `bmm` bump to **6.12.0** in
-> `_bmad/_config/manifest.yaml` (`steward upgrade bmad-core --target 6.12.0 --apply` ran the
-> installer as sole writer). **`installShims: true`** — all 20 v6-shims plus
-> `bmad-checkpoint-preview`'s forwarding shim to `bmad-walkthrough` stay installed; the
-> `--no-shims` retirement is steward Story 14.9, **not yet run**. The custom `skf` module still
-> reads **`version: main` / `source: custom`** in the manifest — **not yet pinned to v2.1.0**
-> (that pin is Story 46.7, a different repo's pixi env; do not read the commit title
-> "skf 2.1.0 re-coherent" as a manifest pin — it names the installer tool version used to
-> reconcile the module, not the recorded module version). CFE bumped **v8.86.1 → v8.86.4**:
-> v8.86.2 (strict duplicate-mapping-key `recipe.yaml` audit; 31 recipes fixed), v8.86.3 (the
-> retired-BMAD-skill-ID regression guard's tracked-id tuple — which guards bare mentions of an
-> id that is INSTALLED as a live forwarding shim, not one that is gone — gains
-> the retired shim id `bmad-checkpoint-preview` as its 21st tracked id, since 6.12.0 renamed it to forward to
-> `bmad-walkthrough` — marshal Story 30.1), v8.86.4 (`test_bmad_loop_skills_match_installed.py`
-> proves the three vendored `bmad-loop-*` skills match the installed package — marshal Story
-> 30.4). Live `bmad-groundtruth` 2026-09-06: schema **v29** · MCP **46** · atlas phases **22** ·
-> gotchas **G1–G113** · pixi envs **28** — all five UNCHANGED since the 2026-09-05 pass. **Not
-> touched this pass** (out of Story 30.3's scope; residual for a future full re-ground): the
-> Mission statement above, the "Live factory pin" / "BMAD dependency pins" table rows, the
-> Rebuild-checklist's `bmad-method` mentions, and the whole "Installed Skills" section below,
-> INCLUDING the "At a Glance" table's own "Skill directories" / "Skill split" rows (lines
-> ~109-110, immediately above this note) and the matching counts in the source-tree comment
-> (~line 600) and the rebuild-checklist bullet (~line 1229) — all four cite the same stale
-> **94** dirs / **52** `bmad-*` (32 active + **20** deprecated forwarders) figures. A spot-check
-> during this pass found the live count is **121** directories / **109** `SKILL.md` files / **71**
-> bare `bmad-*` dirs (new `bmad-agent-<station>` personas, `bmad-cis-*` Creative Intelligence
-> Suite skills, and 7 `pyforge-<station>` skills have landed since 2026-09-05; separately, the
-> "20 deprecated forwarders" sub-count is ALSO stale on its own terms — Story 30.1 grew the
-> guard to 21 tracked ids the same week — but is left unchanged here rather than partially
-> corrected, since the surrounding 52/32 totals cannot be recomputed with confidence without
-> the same full re-audit). All of it is known-stale pending a dedicated re-audit, not just the
-> "Installed Skills" section by itself.
+> The custom `skf` module still reads **`version: main` / `source: custom`** in the manifest — **not yet
+> pinned to v2.1.0** (that pin is Story 46.7, a different repo's pixi env; do not read the commit title "skf
+> 2.1.0 re-coherent" as a manifest pin — it names the installer tool version used to reconcile the module,
+> not the recorded module version). Live `bmad-groundtruth` 2026-09-06: schema **v29** · MCP **46** · atlas
+> phases **22** · gotchas **G1–G113** · pixi envs **28** — all five UNCHANGED since the 2026-09-05 pass.
+> **Not touched this pass** (out of Story 30.3's scope; residual for a future full re-ground): the Mission
+> statement above, the "Live factory pin" / "BMAD dependency pins" table rows, the Rebuild-checklist's
+> `bmad-method` mentions, and the whole "Installed Skills" section below, INCLUDING the "At a Glance" table's
+> own "Skill directories" / "Skill split" rows (lines ~109-110, immediately above this note) and the matching
+> counts in the source-tree comment (~line 600) and the rebuild-checklist bullet (~line 1229) — all four cite
+> the same stale **94** dirs / **52** `bmad-*` (32 active + **20** deprecated forwarders) figures. A
+> spot-check during this pass found the live count is **121** directories / **109** `SKILL.md` files / **71**
+> bare `bmad-*` dirs (new `bmad-agent-<station>` personas, `bmad-cis-*` Creative Intelligence Suite skills,
+> and 7 `pyforge-<station>` skills have landed since 2026-09-05; separately, the "20 deprecated forwarders"
+> sub-count is ALSO stale on its own terms — Story 30.1 grew the guard to 21 tracked ids the same week — but
+> is left unchanged here rather than partially corrected, since the surrounding 52/32 totals cannot be
+> recomputed with confidence without the same full re-audit). All of it is known-stale pending a dedicated
+> re-audit, not just the "Installed Skills" section by itself.
 
 > **Re-grounded 2026-10-04** (`source_pin` → **conda-forge-expert v8.91.5**; hand pass per [SYNC-RUNBOOK.md](../SYNC-RUNBOOK.md) Step 2, after the `bmad-drift` `surface-changed` warns pixi_envs 30 → 35, gotcha_max 117 → 120 and skill_version 8.90.5 → 8.91.5 against the 2026-09-12 baseline). One structural change in the window: the default pixi env is now `pyforge-guild` (`pixi.toml`'s `# default-env: pyforge-guild` line, with `default` as its alias), not `local-recipes`. Live factory row (2026-10-04, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G120** · CFE **v8.91.5**; schema, MCP tools and atlas phases are unchanged. Gotchas added since G113: G114 (a noarch recipe's local build proves only the native leg), G115 (staged-recipes discards the `__win` variant of a noarch recipe), G116 (a noarch recipe with a `build.bat` but no `__unix`/`__win` split ships only the build platform's entry point), G117 (`pixi upgrade --pinning-strategy latest-up` deletes deliberate upper bounds), G118 (one name, a different artifact on another channel), G119 (`pixi lock` keeps a locked record past a new `channel =` pin) and G120 (a Maven source build is not the published jar). pixi **36 environments** across **36 features**: the `[environments]` keys plus the `[environments.python-agent-platform]` table (the drift check counted only the former, and read 35, until doctor Story 6.12). The five added since the baseline are `pyforge-guild` and its alias `default` (the Guild runtime env), `pyforge-foundry-full` and `pyforge-foundry-full-stack` (the laptop SBOM install and its local platform stack, fnd:CUTOVR-CAP-12), and `site`. Body figures below that predate this pass (15 / 18 / 20 / 26 / 28 envs, a `local-recipes` default env, G1–G107 / G1–G110 / G1–G113, 3,887 lines) are historical; read them against the live numbers here. Release notes for the window: `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
-> **Re-grounded 2026-12-06** (`source_pin` → **BMAD 6.12.4 / conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](../SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). BMAD core moved inside the 6.12 minor twice: 6.12.0 → 6.12.2 on 2026-10-13 (`635841c7be`) and 6.12.2 → 6.12.4 on 2026-12-06 (PR #2518; `_bmad/_config/manifest.yaml`). `pixi.toml` caps `bmad-method` below 7. The installed core and modules, the skills by family, the suite roster, the pins and the harness range are now derived in `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current): read a version there, and treat the version figures in this document's body as historical. This document's subject is otherwise unchanged by the CFE window. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and no longer in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. In this document's body these statements also predate the window's changes and stay as written: `docs/specs/` described as a tracked tier or cited as a live path (retired to `archive/docs/specs/` on 2026-10-10); `dashboard.yml` described as the deploy workflow (deleted 2026-10-14, steward Story 102.1; `.github/workflows/pages.yml` builds `docs-site/` and is the one Pages deploy); the `bmad-preflight` task described as broken (since 2026-11-18 it runs `pyforge steward session check`, steward Story 126.3); the atlas dashboard, WASM and publish tasks (`dashboard-dryrun`, `dashboard-serve`, `vizro-ai-dryrun`, `wasm-build`, `wasm-smoke`, `publish`, `publish-range`, `test-packaging`) named without an environment (they live in the `pyforge-atlas` feature, which the `pyforge-atlas`, `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack` environments compose, and not in `cfe` or `pyforge-guild`: seven since 2026-11-25, steward Story 136.8, and `test-packaging` since 2026-12-03, steward Story 159.4). These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
+> The installed core and modules, the skills by family, the suite roster, the pins and the harness range are now derived in `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current): read a version there, and treat the version figures in this document's body as historical. This document's subject is otherwise unchanged by the CFE window. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and not in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
 > **Re-grounded 2026-12-06, later** (`source_pin` → **conda-forge-expert v8.109.0**; marshal Story 25.9, after the `bmad-drift` `surface-changed` warn skill_version 8.108.0 → 8.109.0 against the baseline Story 25.8 stamped). One MINOR, the retro of steward Story 100.15, no new gotcha: the bmad-suite metapackage recipe now carries the pin policy's caps beside its floors, so it cannot solve `bmad-method` to core 7, and its anchor for the core is `bmad-method --help`; the three member recipes moved to their floors (`bmad-method` 6.12.4 build 1, `bmad-loop` 0.13.2, `bmad-module-skill-forge` 12.0.0). The installed versions are still read from `docs/reference/bmad-estate-llms-full.md`. Schema v29, 46 MCP tools, 22 atlas phases, G1–G131 and the 36 environments are unchanged. Release notes: `.claude/skills/conda-forge-expert/CHANGELOG.md` v8.109.0.
 
@@ -98,11 +74,9 @@ Operationalized:
   by `_bmad/scripts/resolve_config.py`.
 - **Render pipeline** — `_bmad/scripts/render_skill.py` materializes immutable, content-addressed
   skill snapshots under `_bmad/render/<skill>/<project-slug>-<root_hash>/<generation_hash>/` before
-  an agent follows `workflow.md` (skills such as `bmad-build` invoke this on activation).
+  an agent follows `workflow.md` (skills such as `bmad-agent-dev` invoke this on activation).
 - Active-project resolution via CLI flag → env var → marker file → none, in priority order —
   **plus** the two `_bmad-output/` symlinks that write-skills actually resolve through.
-- Per-project artifacts under `_bmad-output/projects/<slug>/{planning-artifacts,implementation-artifacts}/`,
-  with the tier rules enforcing what may be tracked where.
 - **The Spec** as the unit of contract, derived on every run from an append-only `.memlog.md`.
 - **bmad-loop** (`>=0.11.0`) as the deterministic DEV → VERIFY → REVIEW → VERIFY → COMMIT harness,
   one isolated loop home per project.
@@ -121,7 +95,6 @@ Operationalized:
 |---|---|
 | Installer root | `_bmad/` |
 | Multi-project root | `_bmad-output/projects/` |
-| BMAD-METHOD version | **6.12.0** (`_bmad/_config/manifest.yaml`; `_bmad/{bmm,core}/config.yaml` headers agree) |
 | Install / last update | installed 2026-04-30, last updated 2026-09-06 |
 | Installed modules | `core` 6.12.0, `bmm` 6.12.0 (both `source: built-in`) + `skf` **`main`** (`source: custom`, not yet pinned to v2.1.0 — Story 46.7) |
 | Registered IDEs | `claude-code` |
@@ -129,14 +102,10 @@ Operationalized:
 | Skill split | **52** `bmad-*` (32 active + 20 deprecated forwarders) · **16** `skf-*` · **21** engineering-practice · **1** repo-specific (`conda-forge-expert`) |
 | BMAD agents | **5** (analyst / architect / dev / pm / ux-designer) — tech-writer retired in 6.11 |
 | Render pipeline | `_bmad/scripts/render_skill.py` → `_bmad/render/<skill>/…` immutable snapshots |
-| Currently active | ephemeral — `scripts/bmad-switch --current` or `BMAD_ACTIVE_PROJECT` / marker; not a fixed doc field |
 | Config merge layers | 6 (layers 2 and 4 are optional; both currently absent) |
 | Per-skill customization layers | 3 (`resolve_customization.py`) |
 | BMAD projects (active, this repo) | **8** Smith stations under `_bmad-output/projects/` |
-| Specs (`planning-artifacts/specs/spec-*/SPEC.md`) | **107** (live count; grows with story-spec promotions) |
-| Active-project marker | `_bmad/custom/.active-project` (gitignored, single-line slug) |
 | Active-project symlinks | `_bmad-output/{planning,implementation}-artifacts` (gitignored) |
-| Switcher CLI | `scripts/bmad-switch` (stdlib-only) — parallel agents: prefer `BMAD_ACTIVE_PROJECT` |
 | Loop-home provisioner | `scripts/bmad-loop-worktree` |
 | Config resolver | `_bmad/scripts/resolve_config.py` |
 | Per-skill customization resolver | `_bmad/scripts/resolve_customization.py` |
@@ -158,7 +127,6 @@ and the framework are interchangeable; the tiers are not, and are never crossed.
 |---|---|---|---|
 | **0 — Dream** | `docs/dreams/*.md` (**115** Dreams + a README as of this re-ground — recount before citing) | the raw human aspiration | tracked, permanent |
 | **1 — Intake spec (LEGACY)** | `docs/specs/*.md` (**19**) | former hand-authored tier, superseded by Tier 2 | tracked, phasing out — author no new files here |
-| **2 — Spec & planning** | `_bmad-output/projects/<slug>/planning-artifacts/` | `bmad-spec` output + PRD, architecture, epics+stories, gate reports. **The active contract.** | tracked, permanent |
 | **3 — Execution output** | `_bmad-output/projects/<slug>/implementation-artifacts/` | story files, sprint YAMLs, test outputs, retros, run scratch | **gitignored — nothing here may be git-tracked** |
 
 Two rules carry weight:
@@ -169,27 +137,26 @@ Two rules carry weight:
   spec-driven build the spec *is* the contract, so per-story intent contracts must survive worktree
   teardown and exist in every clone. bmad-loop drafts a story spec into the run's gitignored Tier-3
   dir as scratch; **after the story merges, the spec is promoted into the tracked
-  `planning-artifacts/specs/` subdir and committed.** Motivating incident: pyforge-warden lost 13 of
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` subdir and committed.** Motivating incident: pyforge-warden lost 13 of
   31 story specs outright (all of Epics 3 and 4), plus 8 husks, to Tier-3 worktree teardown before
   the convention existed — recovered 2026-07-25 to 31/31. Recovery-source hierarchy, highest
   fidelity first: Claude Code session transcripts (`~/.claude/projects/**/*.jsonl`, where the
   `Write`/`Edit` tool calls survive verbatim) → surviving bmad-loop run-worktree snapshots →
-  regeneration from `epics.md` (Intent + ACs only — the contract, not the narrative).
+  regeneration from `tickets.toml` (Intent + ACs only — the contract, not the narrative).
 
 Dream-first is mandatory: before any non-trivial effort a Dream must exist in `docs/dreams/<slug>.md`
-and BMAD must have produced its Spec from it (`bmad-spec` for small scope, or the
-`bmad-prd` / `bmad-architecture` / `bmad-create-epics-and-stories` chain).
+and BMAD must have produced its Spec from it (`bmad-agent-po` for small scope, or the
+`bmad-agent-pm` / `bmad-agent-architect` / `bmad-agent-po` chain).
 
 ---
 
 ## The Spec — the Unit of Contract
 
-A Spec is a folder under `<project>/planning-artifacts/specs/spec-<slug>/` containing `SPEC.md`,
-its `.memlog.md`, and any spec-authored companions. Produced and maintained solely by `bmad-spec`.
+Produced and maintained solely by `bmad-agent-po`.
 
 ### Shape
 
-`SPEC.md` carries exactly five mandatory headings, in order — `## Why`, `## Capabilities`,
+the initiative ticket carries exactly five mandatory headings, in order — `## Why`, `## Capabilities`,
 `## Constraints`, `## Non-goals`, `## Success signal` — plus optional trailing `## Assumptions` and
 `## Open Questions`. Each capability carries a stable `CAP-N` ID with an **Intent** (what, never how)
 and a **Success** clause; IDs are never reused and never renumbered.
@@ -198,7 +165,7 @@ Frontmatter keys observed in live specs: `spec` / `id`, `status`, `owner-dream`,
 `surface:`, `surface-drift:`, `surface-drift-exclude:`, `companions:`, `sources:`, `open_questions:`,
 `assumptions:`.
 
-`bmad-spec` enforces eight Spec Law rules over that shape (both fields per capability; intents
+`bmad-agent-po` enforces eight Spec Law rules over that shape (both fields per capability; intents
 describe WHAT; constraints must actually rule something out; at least one explicit non-goal;
 testable success signal; stable IDs; preservation of every load-bearing source claim; lean prose).
 
@@ -217,17 +184,17 @@ testable success signal; stable IDs; preservation of every load-bearing source c
                       │
         ┌─────────────┴───────────────┐
         ▼                             ▼
-    SPEC.md                    spec-authored companions
+    the initiative ticket                    spec-authored companions
  (five-field contract)       (glossary.md, waves.md, …)
 ```
 
 - Writes go through `_bmad/scripts/memlog.py` (`init` / `append`), which is **write-only and blind**:
   every command is an atomic, context-free write (temp + fsync + rename) that echoes the new state as
   one line of JSON, so the caller never re-reads the file mid-session. The one read is on resume.
-- The memlog is explicitly **not a deliverable**. `SPEC.md` and every spec-authored companion are
-  **re-derived on each run** from it. A hand-edit to `SPEC.md` from outside `bmad-spec` is
+- The memlog is explicitly **not a deliverable**. the initiative ticket and every spec-authored companion are
+  **re-derived on each run** from it. A hand-edit to the initiative ticket from outside `bmad-agent-po` is
   unsupported and is overwritten on the next derive.
-- On an update operation the **memlog, not the rendered `SPEC.md`, is the authority** on what was
+- On an update operation the **memlog, not the rendered the initiative ticket, is the authority** on what was
   decided and on capability IDs.
 - Deriving the contract from a living log instead of editing it in place is what lets PRD, UX,
   architecture and epics runs land in any order and feed the same Spec without merge drift: the log
@@ -240,8 +207,8 @@ testable success signal; stable IDs; preservation of every load-bearing source c
 
 | Kind | Location | Ownership |
 |---|---|---|
-| **Spec-authored companion** | sibling of `SPEC.md` (`waves.md`, `glossary.md`, …) | `bmad-spec` owns and may edit |
-| **Adopted companion** | referenced by relative path, anywhere in the repo | the originating skill owns it; `bmad-spec` **never** edits it |
+| **Spec-authored companion** | sibling of the initiative ticket (`waves.md`, `glossary.md`, …) | `bmad-agent-po` owns and may edit |
+| **Adopted companion** | referenced by relative path, anywhere in the repo | the originating skill owns it; `bmad-agent-po` **never** edits it |
 | **`sources:`** | fully-absorbed inputs | listed for audit only — downstream does **not** read them |
 
 The split is implicit by path; downstream consumers treat both companion kinds the same and must
@@ -309,8 +276,6 @@ artifacts.
                                              │ if unset
                             ┌────────────────┴────────────────┐
                             │ Priority 3: _bmad/custom/       │ (marker file, gitignored)
-                            │     .active-project             │
-                            │   Managed by: scripts/bmad-switch│
                             └────────────────┬────────────────┘
                                              │ if missing
                             ┌────────────────┴────────────────┐
@@ -322,14 +287,11 @@ artifacts.
 ### Half 2 — the symlinks that write-skills actually resolve through
 
 ```
-_bmad-output/planning-artifacts        ──symlink──▶  projects/<slug>/planning-artifacts
 _bmad-output/implementation-artifacts  ──symlink──▶  projects/<slug>/implementation-artifacts
 ```
 
-`_bmad/bmm/config.yaml` hard-codes
 
 ```yaml
-planning_artifacts: "{project-root}/_bmad-output/planning-artifacts"
 implementation_artifacts: "{project-root}/_bmad-output/implementation-artifacts"
 ```
 
@@ -337,10 +299,9 @@ and **that key does not compose with a project's `output_folder` override**. So 
 that writes planning artifacts resolves **through these symlinks, not through the marker**. Marker
 and symlinks must always agree.
 
-`scripts/bmad-switch <slug>` re-points both symlinks atomically **and then** writes the marker —
-marker last, so a failed re-point aborts before the two can disagree. It also provisions the Tier-3
-backlink when run inside a loop-home worktree, so a worktree's `implementation-artifacts` resolves
-to the main checkout's canonical store and sprint feeds stay single-sourced.
+It also provisions the Tier-3 backlink when run inside a loop-home worktree, so a worktree's
+`implementation-artifacts` resolves to the main checkout's canonical store and sprint feeds stay
+single-sourced.
 
 Before 2026-07-14 the script wrote **only** the marker and left the symlinks wherever they last
 pointed. That produced an observed **10-hour desync** — symlinks on `pyforge-warden` while the marker
@@ -348,52 +309,27 @@ said `local-recipes` — in which a routine local-recipes doc re-sync would have
 pyforge-warden's PRD, epics and architecture. `--current` and `--list` now warn on any disagreement;
 heed the warning before running any BMAD write-skill.
 
-### The `scripts/bmad-switch` helper
-
-```bash
-scripts/bmad-switch --list                 # list known projects under _bmad-output/projects/
-scripts/bmad-switch --current              # print the active project (warns on marker/symlink desync)
-scripts/bmad-switch <slug>                 # set active project (re-points symlinks, THEN writes marker)
-scripts/bmad-switch --clear                # remove the marker (no active project)
-```
-
-The script validates `<slug>` against `^[a-z0-9][a-z0-9_-]*$` and that `_bmad-output/projects/<slug>/`
-exists. It refuses to touch an artifact path that exists and is not a symlink.
-
-**Why a marker file vs. just the env var:** the marker survives across shells, so re-opening Claude
-Code in a fresh session picks up the right project automatically. The env var is for ephemeral
-overrides — one command against a different project without changing global state.
-
 ### HARD rule (since 2026-07-25) — parallel agents never touch the switch
 
-The marker **and** the symlinks are **per-working-tree global state**, so `bmad-switch` is a mutex
-that nobody holds. Two concurrent BMAD write-agents silently re-point each other's target mid-write.
+Two concurrent BMAD write-agents silently re-point each other's target mid-write.
 
-1. Write to `_bmad-output/projects/<slug>/planning-artifacts/…` **literally**. Never rely on the
-   symlink from a parallel agent.
-2. **Never call `scripts/bmad-switch` from a parallel agent.** Pass `BMAD_ACTIVE_PROJECT=<slug>`
-   per invocation instead (Priority 2 — per-call, no global mutation).
+1. Never rely on the symlink from a parallel agent.
 3. **Verify placement after writing.** The failure mode is silent; nothing errors.
 
-Live incident (2026-07-25, an 11-Spec derivation fan-out): five concurrent agents each ran
-`bmad-switch`; the shared symlink was observed moving pyforge-doctor → pyforge-marshal →
-pyforge-mason → deckcraft mid-run, and one agent's 30-entry memlog landed under the wrong project's
-tree. Everything was recovered intact **only because the agents checked**.
+Everything was recovered intact **only because the agents checked**.
 
 ---
 
 ## Multi-Project Layout
 
 **8 active Smith-station projects** under `_bmad-output/projects/` (atlas, doctor, herald, marshal,
-mason, scribe, steward, warden). Every one has `.bmad-config.toml` + `planning-artifacts/` +
-`implementation-artifacts/`. Earlier peers (`local-recipes` as a BMAD project slug, genesis,
-deckcraft, unity-/wasm- stacks, …) were dissolved or archived — see `_bmad-output/PROJECTS.md`
-and `archive/` for the historical map; do not invent a 14-project live tree from older docs.
+mason, scribe, steward, warden). Earlier peers (`local-recipes` as a BMAD project slug, genesis,
+deckcraft, unity-/wasm- stacks, …) were dissolved or archived — see `_bmad-output/PROJECTS.md` and
+`archive/` for the historical map; do not invent a 14-project live tree from older docs.
 
 ```
 _bmad-output/
 ├── PROJECTS.md                                # multi-project index
-├── planning-artifacts        -> projects/<active>/planning-artifacts        (gitignored symlink)
 ├── implementation-artifacts  -> projects/<active>/implementation-artifacts  (gitignored symlink)
 │
 └── projects/
@@ -401,30 +337,27 @@ _bmad-output/
     ├── pyforge-scribe/  pyforge-steward/  pyforge-warden/
     │   ├── project-context.md             # retired; not a live rulebook
     │   ├── .bmad-config.toml              # layer 5 (project team, committed)
-    │   ├── planning-artifacts/            # PRD, architecture*, epics, specs/
-    │   │   └── specs/spec-<slug>/{SPEC.md,.memlog.md,<companions>.md}
+    │   │   └── specs/spec-<slug>/{the initiative ticket,.memlog.md,<companions>.md}
     │   └── implementation-artifacts/      # Tier 3 — gitignored
     └── pyforge-marshal/
         ├── project-context.md             # retired; not a live rulebook
         ├── SYNC-RUNBOOK.md                # ONLY here — marshal-owned detector → reconciler map
         ├── .bmad-config.toml
-        ├── planning-artifacts/
         └── implementation-artifacts/
 ```
 
 The eight are **Smith** projects — the PyForge Guild's stations, each productizing one capability:
 Herald (visual media / the Design↔Code bridge), Marshal (orchestration, productizing bmad-loop),
-Atlas (the cf_atlas data pipeline), Warden (dependency compliance), Mason (packaging, wrapping the
+Atlas (the conda_forge_atlas data pipeline), Warden (dependency compliance), Mason (packaging, wrapping the
 conda-forge-expert skill), Doctor (health and diagnostics), Scribe (team knowledge), Steward
 (platform/ops). Living factory-doc re-ground for `architecture-bmad-infra.md` + all eight
 `project-context.md` files is a **marshal** duty (SYNC-RUNBOOK / CAP-7), not a per-station relay.
 
 ### Spec ownership
 
-Specs live under each station's `planning-artifacts/specs/spec-*/SPEC.md`. Live count as of this
-re-ground: **107** SPEC.md files across the 8 projects (includes promoted per-story specs). Treat
-the filesystem count as groundtruth — do not hard-code a portfolio total into other docs without
-re-counting.
+Live count as of this re-ground: **107** the initiative ticket files across the 8 projects (includes promoted
+per-story specs). Treat the filesystem count as groundtruth — do not hard-code a portfolio total into other
+docs without re-counting.
 
 ### Artifact naming is not uniform
 
@@ -432,8 +365,8 @@ A rebuild must not assume one shape across stations:
 
 - **PRD**: some stations use a flat `prd.md` / `PRD.md`; most Smiths use a dated `prds/` subdirectory.
 - **Architecture**: mix of flat `architecture.md` / `architecture-*.md` and dated `architecture/` trees.
-- **Epics**: every active Smith carries `epics.md` (and often epic-scoped companions).
-- **Per-story specs**: promoted into tracked `planning-artifacts/specs/` after merge (durable, not
+- **Epics**: every active Smith carries `tickets.toml` (and often epic-scoped companions).
+- **Per-story specs**: promoted into tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` after merge (durable, not
   Tier-3). Counts move with every promotion — recount rather than cite a frozen portfolio total.
 
 ### `_bmad-output/PROJECTS.md`
@@ -479,9 +412,7 @@ Defined in `_bmad/config.toml` under `[agents.bmad-agent-<role>]`, each with `na
 | `bmad-agent-pm` | Product Manager | John | 📋 |
 | `bmad-agent-ux-designer` | UX Designer | Sally | 🎨 |
 
-**Historical gloss (6.11):** `bmad-agent-tech-writer` / **Paige** shipped in earlier 6.x installs and
-is **retired** — no skill directory and no `[agents.*]` entry remain. Do not invoke or document it
-as current.
+Do not invoke or document it as current.
 
 **Station personas (8 — added since the 2026-09-05 pass):** `bmad-agent-atlas`, `bmad-agent-doctor`,
 `bmad-agent-herald`, `bmad-agent-marshal`, `bmad-agent-mason`, `bmad-agent-scribe`,
@@ -503,16 +434,12 @@ any two of these three is the standard reading error.
 
 ### Spec & planning (active)
 
-`bmad-spec` (**the Spec producer**), `bmad-prd`, `bmad-architecture`,
-`bmad-create-epics-and-stories`, `bmad-ux`, `bmad-product-brief`, `bmad-prfaq`,
-`bmad-sprint-planning` (6.11 readiness gate absorbed the former
-`bmad-check-implementation-readiness` surface).
 
 ### Discovery / customization (active)
 
-`bmad-project-context` — **6.11 successor** of retired `bmad-document-project` / retired `bmad-generate-project-context`. It maintains a **verified `AGENTS.md` block only**; it does **not**
-produce brownfield living docs (`architecture-*`, `project-overview`, `project-context.md`). Those
-are re-grounded by hand / plain agents on the marshal SYNC-RUNBOOK cadence. Also: `bmad-customize`.
+It maintains a **verified `AGENTS.md` block only**; it does **not** produce brownfield living docs (`architecture-*`,
+`project-overview`, `project-context.md`). Those are re-grounded by hand / plain agents on the marshal SYNC-RUNBOOK
+cadence. Also: `bmad-customize`.
 
 ### Research (active)
 
@@ -521,16 +448,13 @@ skills (those three IDs survive only as deprecated forwarders).
 
 ### Implementation (active)
 
-`bmad-build` (was the retired `bmad-quick-dev`) — implement any intent against existing conventions.
-`bmad-build-auto` (was the retired `bmad-dev-auto`) — **one iteration of an unattended development loop**.
-`bmad-forge-idea` — persona-driven interrogation that hardens or kills an idea cheaply.
 
-`bmad-build-auto` ends a turn only by halting with an explicit terminal `status`, written either
+`bmad-agent-dev` ends a turn only by halting with an explicit terminal `status`, written either
 into `{spec_file}`'s frontmatter (plus an `## Auto Run Result` section) or, when no spec file is
 known, into a result file under implementation-artifacts. Subagents must be invoked
 **synchronously**.
 
-Many active skills (`bmad-build` among them) **must** run
+Many active skills (`bmad-agent-dev` among them) **must** run
 `uv run …/_bmad/scripts/render_skill.py --project-root … --skill …` on activation and then follow
 the printed absolute `workflow.md` — they do not execute source Markdown in-place.
 
@@ -542,15 +466,9 @@ workflow. The former standalone lens / editorial skill IDs are deprecated forwar
 
 ### Sprint + retro + loop support
 
-`bmad-sprint-planning`, `bmad-correct-course`, `bmad-retrospective`, `bmad-loop-setup`,
-`bmad-loop-resolve`, `bmad-loop-sweep`. (`bmad-sprint-status` is a deprecated forwarder.)
 
 ### Process / facilitation
 
-`bmad-advanced-elicitation`, `bmad-brainstorming`, `bmad-walkthrough`, `bmad-help`,
-`bmad-party-mode`, `bmad-qa-generate-e2e-tests`. (**6.11 removed `bmad-index-docs`** with no
-replacement — maintain `index.md` by hand. **`bmad-shard-doc` is also gone** — no skill directory
-and no deprecated forwarder; do not invoke it.)
 
 ### Deprecated `bmad-*` skills — retired 2026-09-06 (0 remain)
 
@@ -562,43 +480,20 @@ same-line gloss (the CAP-1 guard, `test_no_retired_bmad_skill_ids.py`, still enf
 
 | Retired shim (gone) | Forwarded to / note |
 |---|---|
-| retired `bmad-quick-dev` | `bmad-build` |
-| retired `bmad-dev-auto` | `bmad-build-auto` |
-| retired `bmad-create-story` | `bmad-build` |
-| retired `bmad-dev-story` | `bmad-build` |
-| retired `bmad-create-prd` | `bmad-prd` (create) |
-| retired `bmad-edit-prd` | `bmad-prd` (update) |
-| retired `bmad-validate-prd` | `bmad-prd` (validate) |
-| retired `bmad-create-architecture` | `bmad-architecture` |
-| retired `bmad-market-research` | `bmad-deep-recon` |
-| retired `bmad-domain-research` | `bmad-deep-recon` |
-| retired `bmad-technical-research` | `bmad-deep-recon` |
-| retired `bmad-sprint-status` | `bmad-sprint-planning` (status surfaces) |
-| retired `bmad-document-project` | `bmad-project-context` (AGENTS.md only — not brownfield docs) |
-| retired `bmad-generate-project-context` | `bmad-project-context` |
-| retired `bmad-review-adversarial-general` | `bmad-review` |
-| retired `bmad-review-edge-case-hunter` | `bmad-review` |
-| retired `bmad-review-verification-gap` | `bmad-review` |
-| retired `bmad-editorial-review` | `bmad-review` |
-| retired `bmad-editorial-review-prose` | `bmad-review` |
-| retired `bmad-editorial-review-structure` | `bmad-review` |
-| retired `bmad-checkpoint-preview` | `bmad-walkthrough` |
 
 ### Creative Intelligence Suite — `bmad-cis-*` (10 — added since the 2026-09-05 pass)
 
 A separate persona/workflow family (`bmad-cis-*`, module CIS), provisioned by steward Story 46.8
 alongside `_bmad/config.yaml`'s CIS bookkeeping:
 
-`bmad-cis-agent-brainstorming-coach`, `bmad-cis-agent-creative-problem-solver`,
-`bmad-cis-agent-design-thinking-coach`, `bmad-cis-agent-innovation-strategist`,
-`bmad-cis-agent-presentation-master`, `bmad-cis-agent-storyteller`, `bmad-cis-design-thinking`,
-`bmad-cis-innovation-strategy`, `bmad-cis-problem-solving`, `bmad-cis-storytelling`.
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`.
 
 ### Skill Forge — `skf-*` (16)
 
-Separately managed module (`_bmad/skf/`, version **2.1.0** per `_bmad/_config/manifest.yaml`
-module `skf` — prefer that over `_bmad/_config/skf-manifest.yaml`, which can lag). Compiles
-repositories and docs into version-pinned, provenance-backed agent skills. Its
+Compiles repositories and docs into version-pinned, provenance-backed agent skills. Its
 `forge_data_folder` points at
 `_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data` (Tier-3, gitignored).
 
@@ -635,15 +530,9 @@ does not discover them — not counted in the 88 real skills.
 | `knowledge/` | shared knowledge notes |
 | `shared/` | shared `data/`, `references/`, `scripts/`, health-check helpers |
 
-**SKF-forged versioned skill stores (9 — 8 added since the 2026-09-05 pass, `cf-atlas-legacy` predates
-it):** `<name>/active` points
-at a pinned `<version>/<name>/SKILL.md` — a real, documented skill card by SKF's own convention, but
-one directory level too deep for Claude Code's top-level scan, so this table treats them the same
-way it already treated `cf-atlas-legacy/` (the original member of this shape). Documented instead in
-`CLAUDE.md`'s own "[SKF Skills]" block, which each station persona (§ above) fronts:
+Documented instead in `CLAUDE.md`'s own "[SKF Skills]" block, which each station persona (§ above)
+fronts:
 
-`cf-atlas-legacy/`, `cfe-recipe-lifecycle/`, `pyforge-atlas/`, `pyforge-doctor/`,
-`pyforge-herald/`, `pyforge-marshal/`, `pyforge-scribe/`, `pyforge-steward/`, `pyforge-warden/`.
 
 Note: `pyforge-mason` has no SKF-forged skill-card entry as of this re-ground; mason's own tooling
 routes through `conda-forge-expert` instead (unexplained gap otherwise — not investigated further,
@@ -663,7 +552,6 @@ current**. Do not count `data/` as one of these.
   88  real skills (top-level SKILL.md)
  + 3  nonskill dirs, no skill structure (cfe-recipe-generation, knowledge, shared)
  + 9  SKF-forged versioned skill stores, one level too deep for the top-level scan
-      (cf-atlas-legacy, cfe-recipe-lifecycle, pyforge-{atlas,doctor,herald,marshal,scribe,steward,warden})
  ───
  100  directories in .claude/skills/
 ```
@@ -672,9 +560,6 @@ current**. Do not count `data/` as one of these.
 
 ## Installer Layout (`_bmad/`)
 
-> BMAD 6.x is skill-based: workflows live in `.claude/skills/`, and the module directories carry
-> configuration, help indexes, and (in 6.11) the **render** snapshot tree. The old
-> `_bmad/bmm/{1-analysis,2-plan-workflows,…}/` phase directory tree does not exist.
 
 ```
 _bmad/
@@ -684,7 +569,7 @@ _bmad/
 │   ├── skf-manifest.yaml  # Skill Forge detail manifest
 │   ├── skill-manifest.csv
 │   ├── files-manifest.csv
-│   └── bmad-help.csv
+│   └── bmad.csv
 ├── bmm/                   # config.yaml + module-help.csv  (NO phase directories)
 ├── core/                  # config.yaml + core module assets
 ├── custom/                # customization + active-project marker (below)
@@ -733,7 +618,6 @@ _bmad/custom/
 ├── config.toml              # layer 3 (global custom team) — currently comments only
 ├── config.user.toml         # layer 4 (global custom user, gitignored) — absent
 ├── .gitignore               # ignores *.user.toml
-├── .active-project          # active-project marker (gitignored, single-line slug)
 ├── bmad-agent-dev.toml      # per-skill override for Amelia
 └── bmad-agent-pm.toml       # per-skill override for John
 ```
@@ -880,9 +764,6 @@ layout). The reason is the same path-length trap as `--frozen`: the sibling layo
 `workDirectory` at roughly 238 characters versus roughly 197 under the short root, and long paths
 panic `pixi-build-python`.
 
-`--verify <a> <b>` provisions two homes and asserts, for each: the marker equals the slug; the
-planning-artifacts symlink points at that slug; the Tier-3 `implementation-artifacts` resolves back
-to the main checkout's canonical store; and the **main checkout's active project is unchanged**.
 
 > **Known stale line (not fixed here — outside this doc's edit scope):** the script's own docstring,
 > step 1, still describes the old `../<repo>-loop-<slug>` layout even though `DEFAULT_LOOP_HOME_ROOT`
@@ -893,12 +774,7 @@ one-time solve. The **first** agent session in a new loop home also hits the Cla
 prompt and sits until accepted — attach to the loop's tmux and accept once; later story worktrees
 under the same home inherit the trust.
 
-**Cutover readiness (target state, not built here):** what a loop home must contain after the
-python-foundry cutover flip re-provisions it — remote, `pyforge.toml` name, marker/symlink/backlink
-consistency, rendered policy, refreshed `_bmad-output` relays, no in-flight run — plus the check
-proving each item and the "retired" vs "re-provisioned" wording reconciliation, is defined in
-`archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-loop-home-fleet-refresh/loop-home-cutover-readiness.md`
-(marshal Story 31.5). Steward Story 44.12 builds the re-provisioning mechanism against it.
+Steward Story 44.12 builds the re-provisioning mechanism against it.
 
 ---
 
@@ -910,7 +786,7 @@ are the BMAD skills themselves (see `SYNC-RUNBOOK.md`). None of them is a skill 
 ### `bmad_drift_check.py` — the doc↔factory sync loop
 
 Keeps the `_bmad-output/projects/local-recipes/` artifacts honest about volatile factory facts
-(skill version, cf_atlas schema, MCP tool count, atlas phase count, pixi env count, gotcha range) and
+(skill version, conda_forge_atlas schema, MCP tool count, atlas phase count, pixi env count, gotcha range) and
 filing conventions.
 
 Finding kinds actually emitted by the current source (16, across three severities):
@@ -926,11 +802,6 @@ Finding kinds actually emitted by the current source (16, across three severitie
 > `count-stale`). The other nine were added to the code without updating the docstring — read the
 > code, not the header.
 
-**The pin gate is the repo's drift contract:** a doc re-syncs when the skill CHANGELOG **MINOR**
-exceeds the doc's `source_pin`; PATCH bumps do not count as drift. `uncovered` is why a new file
-under `planning-artifacts/` is a HARD finding — every project file must be classified in the
-detector's `TRACKED` table (this doc is classified `living`, so the `count-stale` probes for
-`schema v<N>`, `<N> MCP tools`, `G1–G<N>` and `<N> pixi envs` apply to it).
 
 Modes: `--json` / `--groundtruth` (live facts as machine-readable JSON), `--integrity-only` (exit
 non-zero on HARD only — what the meta-test uses), `--fix` (safe mechanical archive moves),
@@ -940,7 +811,7 @@ non-zero on HARD only — what the meta-test uses), `--fix` (safe mechanical arc
 ### `spec_surface_check.py` — every file bound to a contract
 
 Enforces the regenerable-factory contract (`spec-regenerable-factory` CAP-3): a Spec declares the
-code it governs via `surface:` globs in `SPEC.md` frontmatter, and the checker enforces two things.
+code it governs via `surface:` globs in the initiative ticket frontmatter, and the checker enforces two things.
 
 - **Coverage** — every tracked file matches at least one Spec surface **or** a reason-tagged entry in
   `scripts/spec_surface_allowlist.txt`. There are no silent exemptions: an allowlist line without a
@@ -1026,7 +897,7 @@ Two source modes:
 
 | Mode | Where | Behaviour |
 |---|---|---|
-| `sprint-status` (default) | local only | reads each project's `sprint-status.yaml` and sets every mapped story to its full status (done / active / gated / pending). Richest view — but those files are Tier-3 **gitignored**, so this cannot run in CI. |
+| `sprint-status` (default) | local only | reads each project's `tickets.toml` and sets every mapped story to its full status (done / active / gated / pending). Richest view — but those files are Tier-3 **gitignored**, so this cannot run in CI. |
 | `git` | CI | derives the DONE set from `main`'s commit subjects (bmad-loop merge commits + atlas `story(...)` / `GN:` / `HN:` commits). |
 
 The `git` mode **only ever upgrades a story to `done`; it never downgrades.** In-flight `active` /
@@ -1107,20 +978,17 @@ the CHANGELOG nor the Spec memlog is a `spec_surface_check.py` finding.
 1. A Dream exists at docs/dreams/<slug>.md               (Tier 0 — mandatory, always-on)
                 │
                 ▼
-2. bmad-spec distils it → planning-artifacts/specs/spec-<slug>/
-   {.memlog.md (canonical), SPEC.md (derived), companions}      (Tier 2)
+   {.memlog.md (canonical), the initiative ticket (derived), companions}      (Tier 2)
                 │
                 ▼
-3. Active project confirmed — scripts/bmad-switch --current
    (parallel agents: BMAD_ACTIVE_PROJECT=<slug> instead; never call the switch)
                 │
         ┌───────┴────────┐
         │ attended       │ unattended
         ▼                ▼
-4a. bmad-build       4b. bmad-loop drives DEV→VERIFY→REVIEW→VERIFY→COMMIT
-    / bmad-build-auto    in a loop home (~/.bmad-loops/<slug>), one worktree
+4a. bmad-agent-dev       4b. bmad-loop drives DEV→VERIFY→REVIEW→VERIFY→COMMIT
+    / bmad-agent-dev    in a loop home (~/.bmad-loops/<slug>), one worktree
                          + branch per story, squash-merged
-                         (deprecated shims: bmad-quick-dev / bmad-dev-auto)
                 │
                 ▼
 5. Every agent reads project-context.md (foundational rules) on spawn
@@ -1139,7 +1007,7 @@ the CHANGELOG nor the Spec memlog is a `spec_surface_check.py` finding.
        │
        ▼
 9. Story merges → its story spec is PROMOTED from Tier-3 scratch into the
-   tracked planning-artifacts/specs/ subdir and committed
+   tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/ subdir and committed
        │
        ▼
 10. Rule 2 check: was this a conda-forge effort? → bmad-retrospective updates
@@ -1164,21 +1032,20 @@ re-sync, a PATCH does not — detected by `scripts/bmad_drift_check.py`, reconci
 
 ### Planning artifacts (Tier 2 — tracked)
 
-`_bmad-output/projects/local-recipes/planning-artifacts/`:
 - `PRD.md`, `architecture.md` + the four part docs (`architecture-conda-forge-expert.md`,
-  `architecture-cf-atlas.md`, `architecture-mcp-server.md`, this file), `integration-architecture.md`
-- `epics.md`, `project-overview.md`, `source-tree-analysis.md`, `development-guide.md`,
+  `architecture-conda-forge-atlas.md`, `architecture-mcp-server.md`, this file), `integration-architecture.md`
+- `tickets.toml`, `project-overview.md`, `source-tree-analysis.md`, `development-guide.md`,
   `deployment-guide.md`, `index.md`, `project-parts.json`
 - `implementation-readiness-report.md`, `validation-report-PRD.md`, the PRFAQ pair, `research/`
-- **`specs/`** — the 8 local-recipes Specs, each a folder of `SPEC.md` + `.memlog.md` + companions
-- `change-history/` — sprint-change-proposals from `bmad-correct-course` (9 archived)
+- **`specs/`** — the 8 local-recipes Specs, each a folder of the initiative ticket + `.memlog.md` + companions
+- `change-history/` — sprint-change-proposals from `bmad-agent-po` (9 archived)
 
 Every tracked doc carries a `source_pin`; a missing or corrupt one is a HARD `pin-missing` finding.
 
 ### Implementation artifacts (Tier 3 — gitignored, nothing tracked)
 
 `_bmad-output/projects/local-recipes/implementation-artifacts/`:
-- `sprint-status.yaml` — the Guildhall's local source mode reads this
+- `tickets.toml` — the Guildhall's local source mode reads this
 - `deferred-work.md` — cross-spec deferred items in DW format; carries a `Last reconciled:` stamp
   (a stale or missing stamp is a `deferred-stale` finding)
 - `retros/` — archived per-effort retrospectives (frozen historical records)
@@ -1186,7 +1053,7 @@ Every tracked doc carries a `source_pin`; a missing or corrupt one is a HARD `pi
 
 > The previous revision pointed at repo-root `docs/specs/*.md` as the canonical BMAD-consumable
 > intake specs. That tier is **legacy** as of the 2026-07-23 restructure — the active contract is the
-> Tier-2 Spec produced by `bmad-spec` from a Tier-0 Dream. `docs/specs/` (19 files) is retained for
+> Tier-2 Spec produced by `bmad-agent-po` from a Tier-0 Dream. `docs/specs/` (19 files) is retained for
 > in-flight efforts only; author no new files there.
 
 ### Auto-memory
@@ -1246,10 +1113,6 @@ per task into the run directory.
 - The marker + symlinks are per-working-tree state, so concurrency needs an extra isolation layer
 
 **Mitigations**, in the order they were learned:
-1. The resolution chain (CLI flag → env var → marker → none) makes the choice explicit at every
-   layer, and `scripts/bmad-switch --current` is a one-line sanity check.
-2. `bmad-switch` re-points the symlinks **and** the marker, marker last, and warns on desync
-   (2026-07-14, after the 10-hour desync near-miss).
 3. `scripts/bmad-loop-worktree` gives each concurrent loop its **own** working tree, so per-tree
    state stops being contended (2026-07-15+).
 4. Parallel *agents* inside one tree must not switch at all — literal paths plus
@@ -1270,17 +1133,15 @@ See `integration-architecture.md` for full cross-part contracts. Summary:
   now mechanically checked, not only conventionally required.
 - **→ Part 1 indirectly via auto-memory**: `feedback_bmad_uses_cfe_skill.md` and
   `feedback_bmad_runs_cfe_retro.md` reinforce the rules across sessions.
-- **→ Parts 2 and 3**: still no direct dependency at runtime — BMAD does not read `cf_atlas.db` or
+- **→ Parts 2 and 3**: still no direct dependency at runtime — BMAD does not read `conda_forge_atlas.db` or
   call MCP tools except through Part 1. But `bmad_drift_check.py` **reads** live Part 2/3 facts
   (schema version, MCP tool count, atlas phase count, gotcha range, pixi env count) to grade this
   doc set, so Part 4's governance layer has a read-only dependency on Parts 2 and 3.
 - **→ `recipes/`**: governed by `local-recipes/spec-fleet-stewardship` (coverage only, drift
   `exempt`); per-recipe control remains the CFE 10-step loop.
-- **→ `scripts/bmad-switch`**: user-facing CLI for marker + symlink management; reads
-  `_bmad-output/projects/` to validate slugs.
 - **→ `scripts/bmad-loop-worktree`**: provisions loop homes; asserts isolation from the main
   checkout.
-- **→ the Guildhall**: consumes bmad-loop merge-commit subjects and Tier-3 `sprint-status.yaml`;
+- **→ the Guildhall**: consumes bmad-loop merge-commit subjects and Tier-3 `tickets.toml`;
   publishes to GitHub Pages. Its done-detection is coupled to the loop's merge-subject format.
 
 ---
@@ -1289,31 +1150,23 @@ See `integration-architecture.md` for full cross-part contracts. Summary:
 
 1. **Run the BMAD installer** (`bmad-method >=6.11.0`) in a fresh repo. It writes:
    - `_bmad/config.toml` (Layer 1) and, optionally, `_bmad/config.user.toml` (Layer 2)
-   - `_bmad/_config/` (`manifest.yaml`, `skill-manifest.csv`, `files-manifest.csv`, `bmad-help.csv`)
-   - `_bmad/bmm/` and `_bmad/core/` — **config + help CSV only; no phase directories**
    - `_bmad/scripts/{resolve_config,resolve_customization,memlog,render_skill}.py`
    - `.claude/skills/bmad-*` (52 skills at 6.11.0: 32 active + 20 deprecated v7-removal forwarders;
      5 agent personas — tech-writer retired)
-2. **Install the Skill Forge module** (`skf` v2.1.0 per `manifest.yaml`) if wanted → `_bmad/skf/` +
-   `_bmad/_config/skf-manifest.yaml` + 16 `.claude/skills/skf-*`. Point `forge_data_folder` at a
-   Tier-3 path (here: `_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data`).
+2. Point `forge_data_folder` at a Tier-3 path (here:
+   `_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data`).
 3. **Add engineering-practice skills** (21): copy from upstream or author. Not BMAD-installer-managed.
 4. **Add `conda-forge-expert`** (Part 1) under `.claude/skills/conda-forge-expert/` — the repo-specific
    addition that ties Parts 1–3 to BMAD.
 5. **Create `_bmad/custom/`** with a `config.toml` and a `.gitignore` ignoring `*.user.toml`. Add
    per-skill `<skill-name>.toml` overrides as customizations accumulate (here: `bmad-agent-dev.toml`,
    `bmad-agent-pm.toml`).
-6. **Create `_bmad-output/projects/<slug>/` per project** — each with `.bmad-config.toml` (committed),
-   optional `.bmad-config.user.toml` (gitignored), `planning-artifacts/`, and a **gitignored**
-   `implementation-artifacts/`. Gitignore Tier 3 *before* the first run.
+6. Gitignore Tier 3 *before* the first run.
 7. **Create the two gitignored symlinks** `_bmad-output/{planning,implementation}-artifacts`. Without
    them every write-skill lands in repo-root `_bmad-output/`.
-8. **Add `scripts/bmad-switch`** — must re-point both symlinks **and then** write the marker, warn on
-   desync, and provision the Tier-3 backlink inside worktrees. (~320 lines, stdlib only.)
 9. **Create `_bmad-output/PROJECTS.md`** — the multi-project index (switching, config layering, the
    project table, adding a project, reading/running against a non-active project).
-10. **Seed Tier 0**: author `docs/dreams/<slug>.md` for each effort, then run `bmad-spec` to derive
-    `planning-artifacts/specs/spec-<slug>/`. Nothing downstream is legitimate without a Spec.
+10. Nothing downstream is legitimate without a Spec.
 11. **Author or refresh agent instructions** via `bmad-project-context` (writes the verified
     `AGENTS.md` block). Living brownfield docs (`architecture-*`, station `project-context.md`) are
     re-grounded by hand / plain agents — give each a `source_pin`; marshal owns the cadence.

@@ -11,14 +11,12 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md'
   - 'src/shared/packages/pyforge-herald/src/pyforge/herald/*.py'
   - 'src/shared/packages/pyforge-herald/tests/*.py'
   - 'src/shared/packages/pyforge-herald/web/package.json'
   - 'src/shared/packages/pyforge-herald/pyproject.toml'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/{adr-quality-readiness-checklist,nfr-criteria,test-levels-framework,risk-governance,test-quality}.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/{adr-quality-readiness-checklist,nfr-criteria,test-levels-framework,risk-governance,test-quality}.md'
 ---
 
 # Test Design Progress — pyforge-herald (system-level)
@@ -29,29 +27,18 @@ inputDocuments:
 
 - Config resolution: TEA's own `{project-root}/_bmad/tea/config.yaml` does not exist in this
   repo (a disclosed, known gap — steward 46.3 provisioned the skill repo-wide without a
-  materialized runtime config). Substituted the unresolved values from
-  `_bmad/custom/config.toml`'s `[modules.tea]` table, with `test_artifacts` resolved as
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald` for this run (per the
-  `{output_folder}/planning-artifacts` template, `output_folder` taken from
-  `_bmad-output/projects/pyforge-herald/.bmad-config.toml`). `communication_language`
-  resolved to `English` (`_bmad/custom/config.toml [core]`, matching
-  `_bmad/config.toml [core].document_output_language`). No `user_name` key resolves anywhere
-  in `_bmad/config*.toml` / `_bmad/custom/config*.toml` for this repo (only BMAD persona
-  names — Mary, John, Sally, Winston, Amelia — appear under `[agents.*]`); the git/author
-  identity `rxm7706` was used for the document `Author` field instead.
+  materialized runtime config). No `user_name` key resolves anywhere in `_bmad/config*.toml`
+  / `_bmad/custom/config*.toml` for this repo (only BMAD persona names — Mary, John, Sally,
+  Winston, Amelia — appear under `[agents.*]`); the git/author identity `rxm7706` was used
+  for the document `Author` field instead.
 - **Rule A (User Intent / artifact-based inference)** — pyforge-herald has **both** a
   finalized PRD (`prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md`, status `final`, two PRD bodies:
   Moment 1 Pitch + the Moments 2–4 satellite) **and** a finalized Architecture
   (`architecture-pyforge-herald-2026-08-01/ARCHITECTURE-SPINE.md`, AD-1..AD-20 plus the
   2026-08-26 Canopy/as-built reconciliation) **and** a complete epic/story breakdown
-  (`epics.md`, 18 epics / 50 stories per its own frontmatter, all `done` in
-  `sprint-status-ledger.yaml` except Epic 18's 3 stories, which are cross-station `blocked`).
+  (`tickets.toml`, 18 epics / 50 stories per its own frontmatter, all `done`
+  except Epic 18's 3 stories, which are cross-station `blocked`).
   Per step-01's rule A: "Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first."
-- **Rule B (file-based fallback)** — confirms the same answer independently:
-  `{implementation_artifacts}/sprint-status.yaml` does not exist for this station in this
-  worktree (`_bmad-output/projects/pyforge-herald/implementation-artifacts/` doesn't exist at
-  all; the tracked ledger lives at `planning-artifacts/sprint-status-ledger.yaml`, a
-  differently-named file per this repo's own generated-ledger convention) → **System-Level**.
 - No ambiguity to resolve interactively; `execution_hints.autonomous: true` — proceeded
   without asking.
 
@@ -98,8 +85,8 @@ disabled-in-practice per the deviation above; the conceptual fragment applies in
 JS-specific ones), `playwright-cli.md` (browser-automation `auto`).
 
 **Artifacts loaded:** PRD (both bodies + 2026-08-26 reconciliation), Architecture spine
-(AD-1..AD-20 + satellite + reconciliation), `epics.md` (epic list + all `### Story` headings),
-`sprint-status-ledger.yaml` (50-story done/blocked status), the existing generated
+(AD-1..AD-20 + satellite + reconciliation), `tickets.toml` (epic list + all `### Story` headings),
+the 50 Stories' done/blocked statuses, the existing generated
 `test-architecture.md` baseline (context only, not authoritative for this workflow's shape),
 the full `src/pyforge/herald/*.py` module list (21 modules) and `tests/*.py` inventory (45
 files, cross-checked docstrings for `test_performance_epic11.py`,

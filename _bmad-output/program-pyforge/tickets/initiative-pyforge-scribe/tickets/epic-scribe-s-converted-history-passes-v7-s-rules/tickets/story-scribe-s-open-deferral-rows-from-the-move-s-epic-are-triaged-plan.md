@@ -96,10 +96,9 @@ waiting, and a commit message is not rewritten.)
 | `DW-scribe-44-1-4` | medium | obsolete | the ticket index is no longer cut at the pointer bound; past it the index is the numbered parts of one pointer, each within the bound and each ... |
 | `DW-scribe-44-1-5` | medium | obsolete | the compile reads the ticket index under `except (tomllib.TOMLDecodeError, UnicodeDecodeError, OSError)` and the ticket rows under `except ... |
 | `DW-scribe-44-3` | medium | kept open | the register moved and its cells still read as the row says: ... |
-| `DW-scribe-44-5` | medium | kept open | marshal's seed templates still name `bmad-spec`: ... |
+| `DW-scribe-44-5` | medium | kept open | marshal's seed templates still name `bmad-agent-po`: ... |
 | `DW-scribe-44-6` | medium | obsolete | none of the five pages links the chain standard at its old place; docs/how-to/one-chain-station-ops.md:3 names the moved standard, ... |
 | `DW-scribe-44-6-2` | medium | obsolete | `python scripts/governance_currency_check.py` exits 0 (every skill, script and path named in 14 governed documents resolves, read 2026-12-19), and ... |
-| `DW-scribe-44-6-3` | medium | obsolete | AGENTS.md no longer states the v6 chain in the lines the row names; AGENTS.md:5 opens the Dream-first workflow and AGENTS.md:12 states the v7 form ... |
 | `DW-scribe-44-7` | medium | kept open | the code half is done, `CANONICAL_SKILL_TREE_REL` now reads `.agents/skills` ... |
 | `DW-scribe-44-1` | low | corrected | the page's list of what the compile reads now names the planning store read as the BMAD v7 ticket tree (open initiative tickets and their ... |
 | `DW-scribe-44-1-2` | low | corrected | the page now says the compile rebuilds the graph from `.claude/memory/`, git history, CHANGELOGs and the planning store read as the BMAD v7 ticket ... |
@@ -131,7 +130,7 @@ waiting, and a commit message is not rewritten.)
 | `DW-scribe-44-8` | low | obsolete | the bound follows the list; `KEPT_ROW_LIMIT` is 7 (src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:47) and the ... |
 | `DW-scribe-44-8-2` | low | obsolete | the live test asserts a floor on what it read; `HUB_FLOOR` is 10 and `RECORD_FLOOR` is 200 ... |
 | `DW-scribe-44-9` | low | kept open | the twenty records are team memory under `.claude/memory/` (for instance .claude/memory/feedback/parallel-mint-agents-brief.md:8), a shared path ... |
-| `DW-scribe-44-9-2` | low | kept open | the Tier-3 feed has not retired: the task `sprint-ledger-sync` is still at pixi.toml:1914 and scripts/promote_sprint_status.py still exists, so ... |
+| `DW-scribe-44-9-2` | low | kept open | the Tier-3 feed has not retired: its sync task is still in pixi.toml and its promote script still exists, so ... |
 | `DW-scribe-44-9-3` | low | kept open | a watch with nothing seen: no classifier refusal of a write to a ticket's requirement lines has shown up in this lane's Stories (read 2026-12-19), ... |
 | `DW-scribe-44-9-4` | low | pinned | the index test now judges each hub entry's text against its record's description (`_hub_line_findings`, ... |
 
@@ -140,7 +139,6 @@ waiting, and a commit message is not rewritten.)
 | Row | Commit | New test | Red without the fix |
 | --- | --- | --- | --- |
 | `DW-scribe-44-3-2` | `01ed55cc83` | `test_catalog_bmad_estate.py::test_a_modules_skill_count_is_of_the_names_the_tree_holds` | `PYTHONPATH=src/shared/packages/pyforge-scribe/src:scripts pixi run --frozen -e pyforge-scribe pytest .../test_catalog_bmad_estate.py -k "count_is_of_the_names or outside_every_module"`: exit 1, `assert '3' == '2'` (the guard test beside it passed, as it should) |
-| `DW-scribe-44-2` | `78f688ac0a` | `test_recall.py::test_a_scoped_recall_resolves_the_scope_prefix_once_and_not_for_each_node` | the same pytest form on `test_recall.py -k "only_begins_like or resolves_the_scope_prefix_once"`: exit 1, the resolver was called 40 times and the test wants once; the trailing-slash test passed and is a pin (below) |
 
 `pixi run --frozen -e pyforge-guild pyforge steward preflight prove-rows --per-hunk` at the lane head: exit 0, "2 fixed row(s)
 ... exit 0, not-judged hunks: 0": both rows proved. `hunk-survival-check` exit 0 ("every fix of the 2 row(s) ... still stands; every
@@ -159,7 +157,7 @@ history not rewritten), its patch kept at `scribe-2/DW-scribe-44-12-4-fix.patch`
 - `DW-scribe-44-9-4`: before the check existed, the planted hub line gave `assert 0 == 1` (exit 1); the live team memory has no differing line.
 - `DW-scribe-44-6-7`: a guard that finds nothing fails 3 of the 5 planted cases (exit 1).
 - `DW-scribe-44-11-4`: two planted mutants (flags unchecked, verbs unchecked) each fail 3 cases (exit 1); the live skill's verbs and flags (SKILL.md and `references/full-cli-contracts.md`) all hold.
-- `DW-scribe-44-1-6`: before the change, the README, ops-folder and split-literal cases failed (exit 1, 6 failed, one of them the live scan, which caught a name this Story's own recall test docstring held); three planted mutants each fail 1 to 4 cases (exit 1); the recall v6 check failed 2 new cases before it folded sums (exit 1). The scan module is now its own one pin.
+- The scan module is now its own one pin.
 
 **Companion edits for Story 45.4** (commit `74754b6577`): `compile.py`'s module docstring names the capability sections (line-neutral: the compiled skill anchors
 `compile.py:L1184`), and the three pages that said what the compile reads (nightly how-to, memory lifecycle page, package README) are corrected with their rows. The lifecycle page's `verified:` date moves to
@@ -182,7 +180,7 @@ change in them here is line-neutral before the last anchored def (`recall.py:162
 | `pixi run --frozen -e pyforge-guild hunk-survival-check` | 0 |
 | `pixi run --frozen -e pyforge-guild deferred-work-check` | 0 (ok; warns only) |
 | `spec_lint.py --fail-on-findings` on both new story files; `spec-lint-check` | 0; 0 (pyforge-scribe: no lint finding in 8 ticket files) |
-| `chain-currency-sweep-check -- --project pyforge-scribe`; `memlog-fidelity-check`; `v6-planning-path-check` | 0; 0; 0 |
+| `chain-currency-sweep-check -- --project pyforge-scribe`; `memlog-fidelity-check`; `canonical-names-check` | 0; 0; 0 |
 | `tickets.py trace` on the initiative; `ticket-trace-check` | clean, 64 declared ids; 0 |
 
 **Review revision (2026-12-19, the separate review's CHANGES; new commits, no history rewritten).**

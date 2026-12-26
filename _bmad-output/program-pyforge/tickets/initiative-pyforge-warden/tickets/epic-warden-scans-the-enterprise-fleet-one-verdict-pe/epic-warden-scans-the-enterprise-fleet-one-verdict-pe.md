@@ -52,4 +52,3 @@ Minted 2026-09-28 from the same Dream entry (ruling 2: "scan the enterprise flee
 
 ## Notes
 
-- Converted from v6 `## Epic 16` (ledger key `epic-16`: done).

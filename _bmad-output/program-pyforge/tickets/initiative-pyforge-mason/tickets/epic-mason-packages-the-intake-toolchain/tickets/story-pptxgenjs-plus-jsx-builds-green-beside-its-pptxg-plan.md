@@ -116,7 +116,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not open a staged-recipes, feedstock or upstream PR.
 - Do not wire the package into Herald, `pixi.toml` or `pixi.lock`; Herald adopts it on its own chain.
 - Do not touch `src/shared/packages/pyforge-mason/`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -188,7 +188,7 @@ Verification: `recipe-build` green both recipes; validate/lint-optimize clean; c
 
 Follow-up review recommended: false
 
-## Criteria from v6 epics.md (Story 21.5)
+## Criteria (Story 21.5)
 
 As the Herald station, which will adopt `pptxgenjs-plus-jsx` for decks,
 I want a local conda recipe for the JSX companion, next to a `pptxgenjs-plus` at the version it pins,
@@ -212,6 +212,8 @@ only (G103)
 lands a CFE `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-53` (FR-53). `MASON-REQ-53` is restored from `archive-v6/epics.md` line 2365 (Story 21.5's `FR/AD` line: `spec-pyforge-mason CAP-31 (FR-53)`).
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

@@ -18,7 +18,6 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
 warnings: []
 deferred: []
@@ -73,7 +72,7 @@ Ledger key: `64-1-doctor-s-source-cites-marshal-s-and-the-cutover-s-decisions-qu
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent only. The review confirmed the marshal and cutover rewrites against their headings (`pyforge-marshal:AD-16` from its heading only). Not checked: whether a bare tag in doctor's own range means marshal's.
 
-## Criteria from v6 epics.md (Story 64.1)
+## Criteria (Story 64.1)
 
 As a reader of doctor's source,
 I want a decision of another spine cited with that spine's prefix,
@@ -82,7 +81,6 @@ So that a bare `AD-n` here always means doctor's own spine.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station:CHNSTN-CAP-9 (the chain standard is one page, and that page holds the id grammar; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: citations in comments and messages are corrected)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/bare_merge.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`
-**Spec:** `planning-artifacts/specs/spec-64-1-doctor-s-source-cites-marshal-s-and-the-cutover-s-decisions-qualified.md`
 **Given** five doctor modules cite marshal's and the cutover spine's decisions bare, one of them a number doctor's own spine also defines
 **When** each is written with the prefix of the spine it means (`pyforge-marshal:AD-n` for marshal's, `fnd:AD-22` for the cutover's)
 **Then** `ad-citation-check` reports no bare tag in doctor's source that doctor's spine does not define

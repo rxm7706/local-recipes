@@ -45,7 +45,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Always:** `pyforge.core` stays stdlib-only (no `import pyforge.<station>`). Forward argv; do not re-parse station flags. Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`. Reuse `PosixProcess`. Primary console script per `pyforge-*` dist (skip `*-mcp` and `pyforge-testing-kit`).
+**Always:** `pyforge.core` stays stdlib-only (no `import pyforge.<station>`). Forward argv; do not re-parse station flags. Reuse `PosixProcess`. Primary console script per `pyforge-*` dist (skip `*-mcp` and `pyforge-testing-kit`).
 
 **Block If:** A change would add a third-party runtime dep to pyforge-core, import a station package, or put `pyforge.*` under `src/platform/`.
 
@@ -76,7 +76,6 @@ deferred:
 - `src/shared/packages/pyforge-core/tests/meta/conftest.py` — reuse `PACKAGES_ROOT` / `sibling_station_dirs`
 - `src/shared/packages/pyforge-core/tests/meta/test_leaf_constraint.py` — **read-only** unless a new import fails it
 - `.github/workflows/pyforge-core.yml` — **new** PR/push job: pip-install pyforge-core + pytest; run `tests/` (parity matrix is CI)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-22-prep-atlas-kedro-cli-introspection.md` — **named** preparatory story (atlas Kedro CLI); id must match the matrix constant
 - Mason `cli.py` noun/verb argparse is the grammar exemplar; do not copy mason duties
 - Station CLIs (read-only): steward/herald/warden/mason/doctor argparse; marshal `cli/*.py` `add_parser`; scribe Typer; atlas `__main__.py` Kedro `find_run_command` — unintrospectable
 
@@ -142,7 +141,7 @@ Verification: 141 passed on the spec command subset; `dispatch_argv(['pyforge','
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 As a packaging engineer,
 I want `pyforge <station> <noun> <verb>` to match each station binary,
@@ -154,8 +153,8 @@ So that I do not memorize eight CLIs.
 **And** no station logic is copied into `pyforge-core`; dispatch only
 **And** a station CLI that cannot be introspected gets a named preparatory story rather than a silent skip
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-5`. Restored on the evidence of `archive-v6/epics.md` line 1825, the archived Story 22.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-5 / canopy:FR-13 • canopy:AD-14
+The entry covers `UNIFY-CAP-5`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-13` (FR-13), which its entry covers. The entry's `covers` carries it since the conversion.

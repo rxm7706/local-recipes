@@ -1,4 +1,4 @@
-"""Story 155.2 (STEWRD-CAP-159, amended 2026-11-29; ruling D19): the preflight's scratch lands on disk.
+"""Story 155.2 (STEWRD-CAP-159; ruling D19): the preflight's scratch lands on disk.
 
 ``_mk_scratch_root`` with no ``scratch_parent`` used the system temp directory, which was tmpfs on 2026-11-29: herald's
 built-site lane failed there and 60 of the next 72 pushes skipped the preflight. It now keeps an on-disk ``TMPDIR`` and

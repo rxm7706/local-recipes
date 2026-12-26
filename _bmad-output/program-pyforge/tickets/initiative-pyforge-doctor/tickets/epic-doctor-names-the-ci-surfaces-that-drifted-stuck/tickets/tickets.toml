@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-89", "STEWRD-CAP-166", "DOCTOR-REQ-22"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "45-1-doctor-names-every-ci-surface-that-drifted-stuck-or-outlived-its-review-date"
+ledger_key = "45-1-doctor-names-every-ci-surface-that-drifted-stuck-or-outlived-its-review-date"
 
 [[entry]]
 id = 3
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-89"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "45-3-the-fleet-picture-meta-test-names-every-probe-main-calls"
+ledger_key = "45-3-the-fleet-picture-meta-test-names-every-probe-main-calls"
 
 [[entry]]
 id = 4
@@ -34,4 +34,4 @@ covers = ["DOCTOR-CAP-89"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "45-4-the-ci-pause-relay-keeps-steward-s-reason"
+ledger_key = "45-4-the-ci-pause-relay-keeps-steward-s-reason"

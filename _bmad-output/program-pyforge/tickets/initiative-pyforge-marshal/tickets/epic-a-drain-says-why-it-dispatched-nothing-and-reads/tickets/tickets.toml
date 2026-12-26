@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 81.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,19 +10,19 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-1-a-drain-cycle-whose-wave-holds-every-story-reports-held-instead-of-crashing"
+ledger_key = "81-1-a-drain-cycle-whose-wave-holds-every-story-reports-held-instead-of-crashing"
 
 [[entry]]
 id = 2
 type = "story"
 title = "The drain plan reads a prose park only where one is written, never in a story's own rules"
 description = "a story's own intent-contract rules (\"Do not dispatch a follow-up whose row is closed…\") not reported as a park"
-verify = "it returns no park; a \"parked\" or \"do not dispatch\" line outside the intent contract, or in the story's `epics.md`"
+verify = "it returns no park; a \"parked\" or \"do not dispatch\" line outside the intent contract, or in the story's `tickets.toml`"
 covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-2-the-drain-plan-reads-a-prose-park-only-where-one-is-written-never-in-a-story-s-own-rules"
+ledger_key = "81-2-the-drain-plan-reads-a-prose-park-only-where-one-is-written-never-in-a-story-s-own-rules"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["MARSHL-REQ-193"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-3-the-campaign-supervisor-keeps-retry-environment-blocks-across-its-cycles"
+ledger_key = "81-3-the-campaign-supervisor-keeps-retry-environment-blocks-across-its-cycles"

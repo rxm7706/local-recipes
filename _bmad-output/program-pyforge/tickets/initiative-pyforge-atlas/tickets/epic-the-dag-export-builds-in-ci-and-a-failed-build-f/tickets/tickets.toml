@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-62"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-1-the-dag-export-builds-in-ci-and-a-failed-build-fails-its-task"
+ledger_key = "32-1-the-dag-export-builds-in-ci-and-a-failed-build-fails-its-task"

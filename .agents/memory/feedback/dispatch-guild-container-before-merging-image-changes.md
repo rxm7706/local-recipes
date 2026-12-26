@@ -11,4 +11,3 @@ guild-container runs only on a push to main and on a dispatch, never on a pull r
 
 **How to apply:** Run the scan test locally, then dispatch the workflow on the branch and read guild-container.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-the-guild-image-s-secret-scans-pass-and-run.md item (1)

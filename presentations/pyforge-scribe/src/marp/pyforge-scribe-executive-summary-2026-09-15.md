@@ -40,7 +40,7 @@ One command files a rule into team memory, committed with the code; an index of 
 Memory, memlogs, retros, Specs, deck facts, git history and transcripts are rebuilt into one graph every night, unattended — derived, disposable, re-computable from the record.
 
 **Memory that stays true**
-One cited answer, the same for every operator and worktree. A superseded record ends and never vanishes (built into the compile; the capture flag is next); a node whose source moved since the compile is withheld rather than served stale.
+One cited answer, the same for every operator and worktree. A record a later one supersedes ends and never vanishes (built into the compile; the capture flag is next); a node whose source moved since the compile is withheld rather than served stale.
 
 ---
 
@@ -48,10 +48,10 @@ One cited answer, the same for every operator and worktree. A superseded record 
 
 | Metric | Value |
 | --- | --- |
-| Stories done in the ticket tree | **<span data-fact="stories_done_total">101/106</span>** |
-| Epics done in the ticket tree | **<span data-fact="epics_done_total">43/45</span>** |
-| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">35</span>** |
-| Command groups behind one written contract | **<span data-fact="scribe_verbs">5</span>** |
+| Stories done in the ticket tree | **<span data-fact="stories_done_total">114/181</span>** |
+| Epics done in the ticket tree | **<span data-fact="epics_done_total">46/68</span>** |
+| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">42</span>** |
+| Command groups behind one written contract | **<span data-fact="scribe_verbs">6</span>** |
 
 ---
 
@@ -71,4 +71,4 @@ Scribe · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

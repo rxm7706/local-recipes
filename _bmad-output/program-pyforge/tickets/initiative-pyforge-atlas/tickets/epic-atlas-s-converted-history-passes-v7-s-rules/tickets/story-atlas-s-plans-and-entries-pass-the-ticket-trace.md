@@ -14,7 +14,6 @@ surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-s-converted-history-passes-v7-s-rules/epic-atlas-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
@@ -76,6 +75,6 @@ Verify: `pixi run -e pyforge-guild ticket-trace-check` reports only the gaps the
 
 - needs: steward:165.9
 - needs: doctor:83.11
-- Decision: 2026-12-18 — operator ruling (dj), 'Restore, then I rule drops (Recommended)'. A trace lane restores each cover that an archived v6 coverage map or a done Story proves; the ids left go to the operator in one batch per station, each with a proposal to cover or drop it.
+- Decision: 2026-12-18 — operator ruling (dj), 'Restore, then I rule drops (Recommended)'.
 - Counted 2026-12-18 at `7978755c61`: `tickets.py trace` reports 161 gaps for atlas: 95 uncovered, 3 epic-uncovered, 4 plan-missing-id (two of them new, from Story 54.2: ATLAS-CAP-8 and ATLAS-CAP-69), 48 undeclared-after and 11 order-conflict.
 - Assumption: a gap in a done plan clears by adding the missing id to that plan's body only, without a change to its `status` or `baseline_revision`.

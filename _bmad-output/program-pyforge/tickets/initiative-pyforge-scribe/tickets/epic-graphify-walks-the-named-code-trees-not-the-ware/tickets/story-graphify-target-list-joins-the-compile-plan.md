@@ -29,19 +29,18 @@ When graphify ingest has no explicit target, walk
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `6a49e9f223` (2026-09-13, "Merge pull request #1317 from rxm7706/scribe/15-1-graphify-targets"). Ledger row `15-1-graphify-target-list-joins-the-compile: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/SKILL.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/README.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-graphify-walks-the-named-code-trees-not-the-ware/tickets/story-graphify-target-list-joins-the-compile-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/spec-scribe-graphify-nightly-currency/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/spec-scribe-graphify-target-list/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/spec-scribe-graphify-target-list/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/spec-scribe-in-flight-story-specs/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/spec-scribe-knowledge-layers/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/spec-scribe-knowledge-layers/later-caps.md` (+14 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `6a49e9f223` (2026-09-13, "Merge pull
+request #1317 from rxm7706/scribe/15-1-graphify-targets"). Ledger row `15-1-graphify-target-list-joins-the-compile:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `15-1-graphify-target-list-joins-the-compile: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Type:** feature • **Effort:** S • **Deps:** S-8.2 • **FR/AD:** `spec-scribe-graphify-target-list` CAP-1
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py`

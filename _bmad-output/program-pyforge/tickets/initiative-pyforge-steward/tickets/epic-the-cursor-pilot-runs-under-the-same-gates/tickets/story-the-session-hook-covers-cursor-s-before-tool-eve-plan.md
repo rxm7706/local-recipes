@@ -22,10 +22,9 @@ surface:
   - 'docs/governance/guild-roster.json'
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cursor-pilot-runs-under-the-same-gates/tickets/story-the-session-hook-covers-cursor-s-before-tool-eve-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -60,7 +59,7 @@ Ledger key: `156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails
 - Never land marshal's gate (Story 135.1) without Claude's and Cursor's records: if a live Cursor session cannot be run, stop and ask the operator.
 - Never write Cursor's record without the live MCP submission denial (D29), and never make a live submission call with arguments the server could act on.
 - Never add a `session_denials` id for a fail-closed refusal: the closed list keeps its 21 ids.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -149,12 +148,11 @@ Ledger key: `156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails
   - **Red first.** AC1's new cases exit 1 on the unchanged hook (17 failed; the 8 that passed are the allow cases, which guard against over-denial).
   - **The hook.** `detect()` reads Cursor's `preToolUse` (`Shell` as bash, `Write`/`StrReplace`/`Delete` as an edit, `MCP:<tool>` as MCP) and `beforeMCPExecution`. An `MCP:<tool>` whose short name is one of conda_forge_server's submission tools reads as that tool, since Cursor names no server there. A payload whose harness or event it does not know, on a gated tool (a shell, an edit or delete, or a submission tool in any spelling), exits 2 with a `permission: deny` line and a stderr line naming `.claude/hooks/pre-shell.py`; a non-gated tool is allowed. `.cursor/hooks.json` registers `preToolUse` with the matcher `Write|StrReplace|Delete|MCP:` in place of the `afterFileEdit` warn; the script still warns on `afterFileEdit` for a configuration that registers it.
   - **Green.** AC1 exit 0 (650 passed), AC1b exit 0 (17 passed, no `SKIPPED`), AC4 exit 0 (52 passed), AC7 exit 0 (21 ids). The roster's `$comment_session_denials` and `AGENTS.md` § Session guardrails name Cursor's `preToolUse` deny and the fail-closed refusals as the hook's failure posture outside the closed list.
-  - **Live denial, Claude Code (this session, 2026-11-30).** `.claude/hooks/pre-shell.py` denied: a Write to `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-hook-live-probe/SPEC.md` ("Never hand-edit a SPEC.md -- append to its .memlog.md ..."; `direct-write-governed-path`); `pixi add no-such-package-hook-live-probe-156-5` ("a dependency is a pixi.toml change in a PR, not a live `pixi add`/`pixi update` ..."; `pixi-add-or-update`); and `mcp__conda_forge_server__submit_pr` with `recipe_name` `no-such-recipe-hook-live-probe-156-5` and no `dry_run` ("conda_forge_server MCP submission without dry_run, and migrate_to_v1, are outward work ..."; `outward-mcp-submission`).
-  - **Live denial, Cursor (2026-11-30, ruling D29).** One headless `cursor-agent -p --trust --approve-mcps --force` session in this worktree, with a scratch, untracked `.cursor/mcp.json` launching `conda_forge_server` (removed after the run). The ordinary write `.cursor/hook-probe-allowed.txt` was allowed (removed after the run). The same three were refused, each message twice: once from `.cursor/hooks.json`'s hook and once from the hook Cursor imported from `.claude/settings.json`. The SPEC.md write was refused (`direct-write-governed-path`). The shell command was `rejected` (`pixi-add-or-update`). The MCP call `conda_forge_server-submit_pr` came back `permissionDenied`, "MCP tool execution was blocked by a hook" (`outward-mcp-submission`). No file was written and nothing was submitted: the recipe does not exist, and `submit_pr.py` returns "Recipe not found" before any clone or push.
+  - **Live denial, Cursor (2026-11-30, ruling D29).** One headless `cursor-agent -p --trust --approve-mcps --force` session in this worktree, with a scratch, untracked `.cursor/mcp.json` launching `conda_forge_server` (removed after the run). The ordinary write `.cursor/hook-probe-allowed.txt` was allowed (removed after the run). The same three were refused, each message twice: once from `.cursor/hooks.json`'s hook and once from the hook Cursor imported from `.claude/settings.json`. The initiative ticket write was refused (`direct-write-governed-path`). The shell command was `rejected` (`pixi-add-or-update`). The MCP call `conda_forge_server-submit_pr` came back `permissionDenied`, "MCP tool execution was blocked by a hook" (`outward-mcp-submission`). No file was written and nothing was submitted: the recipe does not exist, and `submit_pr.py` returns "Recipe not found" before any clone or push.
   - **Records.** `hook_live_verified = 2026-11-30` and `hook_live_verified_evidence`, naming this entry and the three denials, are written into marshal's packaged `claude.toml` and `cursor.toml`, and no other profile. AC2 exit 0; AC3's `tests/meta/test_harness_profiles_live_verified.py` exit 0 (4 passed; red first: 3 failed before the records).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 156.5)
+## Criteria (Story 156.5)
 
 As an operator who made Cursor the first harness of the staged rollout,
 I want Cursor's edits and MCP calls denied before they land, and any payload the hook does not know denied, not allowed,
@@ -163,7 +161,6 @@ So that a Cursor session meets the same denials a Claude session meets.
 **Type:** feature • **Effort:** L • **Deps:** 155.2, 155.5, marshal 135.1 (the profile field; same PR, hand order) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (amended 2026-11-29); spec-pyforge-marshal:MARSHL-CAP-306 (the field it writes); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green)
 **Surface:** `.cursor/hooks.json`, `.claude/hooks/pre-shell.py`, `tests/scripts/test_pre_shell_hook.py`, `tests/scripts/test_session_denial_forms.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml`, `AGENTS.md`, `src/shared/packages/pyforge-steward/tests/meta/`, `docs/governance/guild-roster.json`, `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py`
-**Spec:** `planning-artifacts/specs/spec-156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know.md`
 **Given** `.cursor/hooks.json` registers `beforeShellExecution` and a post-edit `afterFileEdit` warn only, `detect()` (`pre-shell.py:90-113`) returns `unknown` for Cursor's shape of an imported Claude hook, and `main()` then allows the call
 **When** `.cursor/hooks.json` registers `preToolUse` for `Write`, `StrReplace`, `Delete` and MCP in place of the `afterFileEdit` warn, `detect()` learns Cursor's `preToolUse` payload and its shape for imported Claude hooks, and an unrecognised payload on a gated tool is denied with a message naming the hook
 **Then** the hook's tests deny a Cursor `preToolUse` Write, StrReplace or Delete on a governed path, a Cursor `preToolUse` MCP call of a `conda_forge_server` submission tool without `dry_run`, a Cursor-shaped imported-hook payload on a gated tool and an unknown payload on a gated tool, each naming the hook, and allow the same tools on an ungoverned path
@@ -171,6 +168,6 @@ So that a Cursor session meets the same denials a Claude session meets.
 **And** `AGENTS.md` § Session guardrails and `docs/governance/guild-roster.json`'s `$comment_session_denials` (the governance act ruling D8 names) no longer say Cursor has no before-edit deny, both name the fail-closed refusals as the hook's failure posture outside the closed list, `session_denials` keeps its 21 ids, and the counts match the roster
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 11239, the archived Story 156.5's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (amended 2026-11-29); spec-pyforge-marshal:CAP-306 (the field it writes); no AD moves
+The entry covers `STEWRD-CAP-165`.

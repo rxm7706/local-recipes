@@ -21,7 +21,7 @@ without the hyphen) got no arrow. A chore under `spec-one-chain-per-station` CHN
 flag is added. It is a new epic because the concern is the PRD's traceability, not any capability epic.
 **HARD boundaries:**
 - Only the six approved arrows change; no FR title, body, number or spelling moves.
-- No `SPEC.md` change and no detector rule change.
+- No initiative ticket change and no detector rule change.
 
 ## Outcome
 
@@ -33,4 +33,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's FR 
 
 ## Notes
 
-- Converted from v6 `## Epic 19` (ledger key `epic-19`: done).

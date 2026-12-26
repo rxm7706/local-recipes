@@ -26,10 +26,6 @@ never unpatches:
   that maps connection failures to a tidy "unreachable" error by catching
   ``OSError`` broadly would otherwise swallow the denial, and the escape
   hatch would look exactly like a passing test.
-
-The ``live`` carve-out, the ``HERALD_DESIGN_CREDENTIALS`` guard and the
-``FakeCaller``/``credentials_file`` fixtures retired with the Claude Design
-transport (HERALD-CAP-4, HERALD-CAP-25; herald Story 67.3).
 """
 
 from __future__ import annotations
@@ -113,7 +109,7 @@ def build_cache_root(basetemp: Path, *, xdist_worker: str | None) -> Path:
     return (basetemp.parent if xdist_worker else basetemp) / "herald-build-cache"
 
 
-#: Story 73.1 (amended 2026-12-05): a directory inside the checkout (these tests'), and where a session's temporary
+#: Story 73.1: a directory inside the checkout (these tests'), and where a session's temporary
 #: files go when ``TMPDIR`` shares no directory with it -- the laptop path Story 117.13 names. A temporary root shares a
 #: directory below ``/`` with this one exactly when it shares one with the checkout and its install, and the package
 #: half reads nothing outside its package.
@@ -127,7 +123,7 @@ def shares_a_directory(path: Path, other: Path) -> bool:
 
 
 def build_temp_root(current: Path, inside: Path, fallback: Path) -> Path | None:
-    """Story 73.1 (amended 2026-12-05): where this session's temporary files go so Astro can build -- ``current`` when it
+    """Story 73.1: where this session's temporary files go so Astro can build -- ``current`` when it
     shares a directory with ``inside`` (a directory inside the checkout), else ``fallback`` when that does, else
     ``None`` (left as it is).
 
@@ -141,7 +137,7 @@ def build_temp_root(current: Path, inside: Path, fallback: Path) -> Path | None:
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """Story 73.1 (amended 2026-12-05): before any temporary directory is made, a session whose ``TMPDIR`` (``/tmp``
+    """Story 73.1: before any temporary directory is made, a session whose ``TMPDIR`` (``/tmp``
     when unset) shares no directory with the checkout moves it to :data:`FALLBACK_TMPDIR`; xdist workers and every
     child inherit it. The full preflight's documented ``TMPDIR`` and CI's ``runner.temp`` on the built-site step already
     share one; a CI job with ``TMPDIR`` unset moves to the runner's own ``~/.cache``. ``--basetemp`` and

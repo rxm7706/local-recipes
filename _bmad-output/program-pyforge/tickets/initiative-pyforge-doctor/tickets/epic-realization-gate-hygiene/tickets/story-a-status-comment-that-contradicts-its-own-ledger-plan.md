@@ -52,7 +52,7 @@ declared_low_risk: false
 
 **Execution:**
 - `feature` -- parse a frontmatter status line's trailing comment for an epic/story key reference.
-- `feature` -- reconcile the named key against every tracked project's `sprint-status-ledger.yaml`.
+- `feature` -- reconcile the named key against every tracked project's sprint ledger.
 - `feature` -- emit a WARN finding naming both the comment and the live ledger row on contradiction.
 - `feature` -- handle "no key named" (ignore) and "key absent from every ledger" (unresolvable) as distinct, non-agreement outcomes.
 - `feature` -- add tests covering the live contradiction case, the no-key case, the unresolvable-key case, and the agreement case.
@@ -75,7 +75,7 @@ declared_low_risk: false
 
 Status: done
 
-**Summary:** Implemented DOCTOR-CAP-75 in `status_body_consistency.py`: parse frontmatter `status:` comments for epic/story keys with claimed ledger statuses, reconcile against every tracked `sprint-status-ledger.yaml`, and emit WARN findings on contradiction or unresolvable keys. Wired into `_gather_all` alongside DOCTOR-CAP-72..DOCTOR-CAP-74.
+**Summary:** Implemented DOCTOR-CAP-75 in `status_body_consistency.py`: parse frontmatter `status:` comments for epic/story keys with claimed ledger statuses, reconcile against every tracked sprint ledger, and emit WARN findings on contradiction or unresolvable keys. Wired into `_gather_all` alongside DOCTOR-CAP-72..DOCTOR-CAP-74.
 
 **Files changed:**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/status_body_consistency.py` — DOCTOR-CAP-75 gather, parsers, ledger index
@@ -97,7 +97,7 @@ Status: done
   - `[false]` `[reject]` `load_ledger_status_index` keeps only the first project for duplicate keys — verified epic-14 reads `done` fleet-wide; live scan fires once as intended
   - `[false]` `[reject]` `_resolve_story_ledger_key` picks first prefix match when multiple story keys share a prefix — no live comment uses ambiguous story references; spec scopes to explicitly named keys
 
-## Criteria from v6 epics.md (Story 21.15)
+## Criteria (Story 21.15)
 
 **Type:** feature • **Effort:** XS • **Deps:** S-21.12 • **FR/AD:** spec-status-body-consistency CAP-4 • batch § 2.4 D1
 **Surface:** the same new source module, `tests/unit/`

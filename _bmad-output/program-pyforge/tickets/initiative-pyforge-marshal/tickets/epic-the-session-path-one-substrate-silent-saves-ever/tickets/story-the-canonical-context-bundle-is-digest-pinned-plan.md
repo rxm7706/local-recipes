@@ -13,7 +13,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)   # retrofit block (spec-feature-flag-governance CAP-7, operator ruling R6 of 2026-10-26): the key joins the tree when this story builds
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -41,11 +40,11 @@ Type / Effort / Deps: feature / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -59,7 +58,7 @@ Type / Effort / Deps: feature / M / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Verification
 
@@ -71,7 +70,7 @@ Contract recovered from `epics.md` Story 46.2 (Intent + ACs) so `marshal factory
 
 - 2026-11-10 -- frontmatter `status` `backlog` -> `done` (marshal Story 114.1, the cutover-readiness audit's story-spec drift): the ledger key has read `done` since 2026-09-24 (`0ba6c15cff`); the landing left this spec behind. No contract change.
 
-## Criteria from v6 epics.md (Story 46.2)
+## Criteria (Story 46.2)
 
 As an operator running mixed harnesses,
 I want a canonical, digest-pinned context bundle extending Story 28.8's

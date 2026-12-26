@@ -428,10 +428,10 @@ checks:
     profile: desktop
     class: usable
     severity: advisory
-    what: this checkout's conda-forge-expert data set exists (cf_atlas.db and cf_atlas_meta.json under .claude/data/conda-forge-expert/, which is per checkout); the files are never read.
+    what: this checkout's conda-forge-expert data set exists (conda_forge_atlas.db and conda_forge_atlas_meta.json under .claude/data/conda-forge-expert/, which is per checkout); the files are never read.
     probe:
-      - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas.db}
-      - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas_meta.json}
+      - {kind: file, path: .claude/data/conda-forge-expert/conda_forge_atlas.db}
+      - {kind: file, path: .claude/data/conda-forge-expert/conda_forge_atlas_meta.json}
     remedy:
       command: pixi run -e cfe bootstrap-data --profile maintainer
       who: operator
@@ -463,7 +463,7 @@ checks:
     remedy:
       command: pixi run -e pyforge-guild marshal init <station-slug>
       who: operator
-      note: only `marshal factory dispatch` and `spin` need a loop home; `marshal init` provisions one under that root
+      note: only `marshal factory dispatch` and `loop` need a loop home; `marshal init` provisions one under that root
 
   - id: tmux
     profile: desktop
@@ -471,12 +471,12 @@ checks:
     severity: advisory
     platforms: [linux-64, osx-arm64]
     needs: [pixi]
-    what: tmux, bmad-loop's spin multiplexer, resolves inside pyforge-guild, where marshal's spin and the loop detectors run (the environment's own on linux-64, the host's elsewhere).
+    what: tmux, bmad-loop's session multiplexer, resolves inside pyforge-guild, where marshal's loop and the loop detectors run (the environment's own on linux-64, the host's elsewhere).
     probe: {kind: command, env: pyforge-guild, argv: [tmux, -V]}
     remedy:
       command: pixi global install tmux
       who: operator
-      note: only `marshal factory spin` and the loop watchdogs need it
+      note: only `marshal factory loop` and the loop watchdogs need it
 
   # ── container ──────────────────────────────────────────────────────────────────────────────────────────────
   - id: engine

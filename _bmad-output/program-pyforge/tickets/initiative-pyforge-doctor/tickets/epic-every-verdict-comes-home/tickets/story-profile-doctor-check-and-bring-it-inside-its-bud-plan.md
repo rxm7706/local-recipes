@@ -5,14 +5,14 @@ ticket: 1
 created: "2026-08-08"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md"
+recovery_source: "tickets.toml"
 recovery_date: "2026-08-09"
 ---
 
-<!-- RECOVERED 2026-08-09 Tier 3 (epics.md-derived Intent + ACs). No session transcript,
+<!-- RECOVERED 2026-08-09 Tier 3 (tickets.toml-derived Intent + ACs). No session transcript,
      bmad-loop worktree snapshot, or Tier-3 draft survived — this story landed via hand-driven
      PR #323, not a bmad-loop run, so no spec was ever drafted to promote. Regenerated from
-     epics.md (which carries a complete, numbers-bearing Outcome section) plus its merged-PR
+     tickets.toml (which carries a complete, numbers-bearing Outcome section) plus its merged-PR
      Delivery Record, per CLAUDE.md's recovery priority order. -->
 
 ## Intent
@@ -87,7 +87,7 @@ found a blind one.
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
 **Summary:** landed on `main` as `ca254233ed` (2026-08-14, "Merge branch 'bmad-loop/20260813-094917-9bba/6-11-the-classifier-recognizes-a-spike-report' into land/doctor-6"). Ledger row `6-1-profile-doctor-check-and-bring-it-inside-its-budget: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/SPEC.md`, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
+**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, the `spec-bmad-drift-new-artifact-shape` Spec, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
 **Residual risks:** none recorded — no run record survived to carry them.
 **Follow-up review recommendation:** false
 
@@ -95,7 +95,7 @@ found a blind one.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.1)
+## Criteria (Story 6.1)
 
 As the operator,
 I want `doctor check` measured and inside SM-C1 before anything is added to it,
@@ -133,6 +133,6 @@ untouched. Residual: the walk is still `incomplete` (`SDKs/` is 39,379 of 52,968
 holds no Python) — split out as `DW-DOCTOR-2026-08-08-2`, since it needs a design decision,
 not a bigger constant. Epic 6's remaining stories are unblocked.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 590: Story 6.1's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

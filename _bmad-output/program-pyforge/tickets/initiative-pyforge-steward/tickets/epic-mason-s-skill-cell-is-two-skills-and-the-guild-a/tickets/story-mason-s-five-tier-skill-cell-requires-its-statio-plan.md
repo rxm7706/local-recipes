@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / — (cross-station gate above).
 - Do not start before mason Story 19.1 is on `main`; do not flip this story's ledger key, or any other `blocked` key.
 - Do not create `.claude/skills/pyforge-mason/` here — it is mason's (Story 19.1).
 - Do not change `TIERS`, `STATIONS`, `DENOMINATOR` or `DECLARED_COMPLETE`'s membership.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -94,7 +94,7 @@ Type / Effort / Deps: fix / S / — (cross-station gate above).
 Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-160 (FR-33).
 Dream: `docs/dreams/pyforge-steward.md` § Realization log → *2026-09-28 — Proposed: Mason's skill cell is two skills, and the Guild environment answers `pyforge mason`*.
 Ledger key: `72-2-mason-s-five-tier-skill-cell-requires-its-station-skill-and-conda-forge-expert`.
-Ledger status at mint: `blocked`, until mason Story 19.1 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (19.1 `done`), through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`.
+Ledger status at mint: `blocked`, until mason Story 19.1 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (19.1 `done`), through the Tier-3 feed.
 Deps: — . Cross-station gate: mason Story 19.1 (`spec-pyforge-mason:MASON-CAP-29`).
 Minted 2026-09-28 so `marshal factory dispatch` can resolve this spec once the operator unblocks it.
 
@@ -153,7 +153,7 @@ Status: done
 
 **Residual risk:** Live 40/40 depends on both Mason skills remaining on `main`; fixture tests cover partial trees only.
 
-## Criteria from v6 epics.md (Story 72.2)
+## Criteria (Story 72.2)
 
 As the operator who ruled that Mason's skills are its own and CFE is one of them,
 I want the five-tier check to count Mason's skill cell only when both skills are there,

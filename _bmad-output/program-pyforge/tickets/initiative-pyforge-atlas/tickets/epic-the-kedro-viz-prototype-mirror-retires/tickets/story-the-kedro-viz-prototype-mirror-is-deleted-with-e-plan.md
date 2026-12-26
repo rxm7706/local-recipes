@@ -18,10 +18,9 @@ surface:
   - '.claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md'
   - 'docs/how-to/pixi-tasks.md'
   - 'docs/reference/github-workflows.md'
-  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference-that-keeps-it-alive.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-kedro-viz-prototype-mirror-retires/tickets/story-the-kedro-viz-prototype-mirror-is-deleted-with-e-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
 deferred: []
@@ -45,7 +44,7 @@ Ledger key: `57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference
 
 **Always:** remove every tracked reference that would name a missing path or task; keep `kedro-viz-publish.yml` unchanged.
 
-**Never:** archive the mirror (history keeps it); edit the lab's dependency table; hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** archive the mirror (history keeps it); edit the lab's dependency table; hand-edit the initiative ticket or a Story's status.
 
 ## Acceptance Criteria
 
@@ -74,7 +73,7 @@ Ledger key: `57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference
 
 - 2026-12-03: minted and built from the station Dream's entry of the same date on the operator's ruling.
 
-## Criteria from v6 epics.md (Story 57.1)
+## Criteria (Story 57.1)
 
 As an operator who wants atlas's DAG shown only from the DAG itself,
 I want the stale prototype mirror, its tasks and the references to it removed,
@@ -83,7 +82,6 @@ So that the tree carries no second, drifting copy of the atlas pipelines.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-62 (the real DAG's export, which supersedes the mirror; realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/prototype/packages/pyforge-atlas-kedro-viz/` (deleted), `pixi.toml` (the four `*-proto` tasks), `.github/workflows/pyforge-station-tests.yml`, `.dockerignore`, `.claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md`, `docs/how-to/pixi-tasks.md` and `docs/reference/github-workflows.md` (regenerated), the `spec-pyforge-atlas` surface
-**Spec:** `planning-artifacts/specs/spec-57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference-that-keeps-it-alive.md`
 **Given** the mirror's 39 tracked files, its four hand-run pixi tasks, two workflow path filters, a `.dockerignore` comment, a CFE cheatsheet entry and the Spec's surface glob, while no build, test or publish reads it
 **When** the directory and its tasks are deleted and each reference is removed or corrected
 **Then** `src/prototype/` holds no tracked file; no task, workflow or tracked configuration names the mirror; `kedro-viz-publish.yml` is unchanged; atlas's package and live-tree suites, `detectors-ci` and a full-scope `pr-preflight` exit 0

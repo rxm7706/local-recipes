@@ -142,10 +142,10 @@ Status: done
 
 **Residual risks:** Operators must pre-populate `existingSecret` with external `DATABASE_URL` / `MIGRATION_DATABASE_URL`; the chart does not compose URLs (by design, pap:AD-12). No consumer profile migrated to this overlay in this story.
 
-## Criteria from v6 epics.md (Story 51.1)
+## Criteria (Story 51.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy
-AD-1 datastores exception (`SPEC.md` § Constraints, dated 2026-09-11)
+AD-1 datastores exception (the initiative ticket § Constraints, dated 2026-09-11)
 **Note:** Mirrors the existing OCP overlay's own additive shape
 (`src/platform/deploy/overlays/ocp/core-overrides.yaml`) — a values file layered with `helm
 ... -f`, never a rewrite of the base chart. `DATABASE_URL`/`MIGRATION_DATABASE_URL` are

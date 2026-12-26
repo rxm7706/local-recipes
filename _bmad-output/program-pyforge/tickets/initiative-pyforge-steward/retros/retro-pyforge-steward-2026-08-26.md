@@ -17,7 +17,7 @@ the strategy pack (`_bmad-output/program-pyforge/tickets/initiative-pyforge-stew
 verification records
 (`spec-12-1-…-verification-2026-08-25.md`, `sprint-change-proposal-2026-08-26-*.md`).
 
-> Format note: solo / AI-driven effort (bmad-loop runs + single-story `bmad-build-auto`
+> Format note: solo / AI-driven effort (bmad-loop runs + single-story `bmad-agent-dev`
 > dispatches under the fleet's one-story-in-flight-per-station discipline); substance run
 > faithfully, no fabricated dialogue.
 

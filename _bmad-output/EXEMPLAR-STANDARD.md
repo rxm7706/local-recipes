@@ -1,555 +1,572 @@
+---
+title: The Dream-to-Code operating model
+type: companion
+spec: pyforge-marshal
+status: ready
+created: "2026-07-27"
+updated: "2026-12-26"
+---
+
 # The Dream-to-Code operating model
 
-**Reference implementation: `projects/pyforge-atlas/planning-artifacts/`.**
-Established 2026-07-27, extended to the full chain 2026-07-28. Applies to every BMAD
-project in this repo under bmad-method ≥ 6.12 with bmad-loop.
+This page is the standard of how this estate goes from a Dream to code. It holds the invariants, the initiative that is
+the reference, what an initiative's folder contains, where each initiative stands, what a station's tests must have,
+and how to verify all of it.
 
-> **This file is a companion of the fleet-consistency contract in `spec-pyforge-marshal`**
-> (MARSHL-CAP-107..MARSHL-CAP-109, absorbed 2026-09-16 from `spec-fleet-consistency-standard`, whose pointer
-> folder sits at `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-fleet-consistency-standard/`
-> since 2026-10-27). That contract is binding; this file is the enumeration behind it — the tables and
-> invariants its normative sentences cite, per the kernel/companion rule below. It keeps this
-> path because `pixi.toml`'s `dream-chain` detector names it as its `Contract:` and 33 other
-> files reference it.
->
-> **Rewritten 2026-09-07 (CAP-1).** Two sections were removed rather than refreshed: a
-> 16-stage table mapping each stage to a BMad skill, and dated conformance-status snapshots.
-> The first restated BMAD's own skill set and had gone two versions stale — it named
-> <!-- governance-currency:ignore-start (cited as REMOVED; these must NOT resolve) -->
-> `bmad-document-project`, `bmad-create-story`, `bmad-check-implementation-readiness` and
-> `bmad-dev-auto` (all removed or renamed in 6.11–6.12) plus three research skills 6.12
-> <!-- governance-currency:ignore-end -->
-> consolidated into `bmad-deep-recon`. The second was a hand-run measurement this document's
-> own text already warned goes stale the moment it is written. Both are now derived: the
-> skills are discoverable under `.claude/skills/`, the conformance status comes from the
-> detectors named in § *Verifying conformance*, and CAP-6's `governance-currency` detector
-> fails when any reference here stops resolving.
+**Who reads it.** The owner of a new station or a new product, and anyone who changes a check that judges one.
 
----
+**What it does not hold.** It points to these pages and copies none of them:
+
+| For | Read |
+|---|---|
+| The names, statuses, ids, folders and markers of the chain, and the order of its steps | `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` |
+| How a product is planned, reviewed and released | `docs/how-to/plan-and-build-a-pyforge-product.md` |
+| The tiers, the policy lines and the pull request checklist | `AGENTS.md` |
+| The installed BMAD skills and who wields each | `docs/reference/bmad-estate-llms-full.md` |
+| Every detector, its scope and its task | `docs/reference/detectors.md` |
+| What an exit code means in each program | `docs/reference/judgement-vocabulary.md` |
+
+Where this page and the chain standard disagree on a name, a status, an id or a folder, the chain standard wins and this
+page changes.
+
+## What the standard is for
+
+One question must have a mechanical answer for every initiative: *is this station's record complete, and does the code
+still answer to it?* The initiatives grow at different speeds and hold different work, so their shape has to be the same
+for the question to have one answer. The invariants fix that shape, the checks decide it, and the conformance table says
+where each initiative stands.
+
+A rule on this page names the check that holds it. Where no check holds a rule, the page says so. A rule without a check
+is held by a reader's care and by review alone.
 
 ## The invariants
 
-Decided 2026-07-28 (operator). **Consistency first: one operating model, one ownership
-model, one build tree — across every Dream-to-Code chain, with no per-artifact
-exceptions.** These are not guidelines; a violation is a detector finding.
+There are six. They bind every Dream, every Spec, every initiative and every detector. None has an exception for a small
+piece of work: a tier with nothing to say says so in one line, and a judgement of size is not something a check can read.
 
-INV-0..INV-3 were the original three plus `owner-dream:`. **INV-4 and INV-5 were added
-2026-08-08** and extend the same principle from the artifacts to the *instruments*: a
-detector must itself be owned (INV-4) and must read one shared declaration of convention
-rather than carry its own (INV-5). Both came from measurement, not theory — see each.
+| Invariant | Held by | Holds at |
+|---|---|---|
+| INV-0, INV-1, INV-2, INV-3 | `dream-chain` | exit 0 |
+| INV-4, that a detector is owned | `spec-surface`, and the registry in `scripts/detectors.py` | exit 0 |
+| INV-4, that the owner is not the subject | the three tests named under INV-4, for doctor's sources and the two shared gates; for any other script, no check | the tests pass |
+| INV-5, one declaration and one register | one check for each convention, listed under INV-5 | exit 0 |
 
-*Enforcement is stated per invariant and is not uniform.* INV-0..3 are enforced by
-`dream-chain-check`; INV-4's ownership half is enforced by `spec-surface-check`, its §6 half
-is not yet enforced (`pyforge-doctor` S-6.10); INV-5's canonical forms are partly enforced
-by `forward-dependency-check`'s coverage classes, and its "detectors read the register" rule
-is **not yet mechanically checked** — that is honest status, not an aspiration dressed as a
-gate.
+A doctor source exits 0 when nothing fails and 2 when something does. A finding whose name ends in `-unevaluable` is a
+warning that the source could not read its input: it exits 0 and it is no pass.
 
-### INV-0 — Every Spec declares `owner-dream:`
+`chain-completeness` has invariants of its own, INV-A to INV-D. They are that detector's and are not on this page.
 
-Not decided — **discovered**, while validating the detector against pyforge-atlas. It is
-listed first because INV-1 and INV-2 cannot be measured without it.
+### INV-0: every Spec declares its owner Dream
 
-The first cut of `dream_chain_check.py` reported **21** Dreams without a Spec. The true
-number is **11**. The other 10 had Specs that simply never declared the link, and an
-eleventh (`spec-upstream-discovery`) had frontmatter that would not parse at all — its
-`open_questions` list contained an unquoted `(legacy default: monthly):`, and the
-detector's `except: return {}` turned that silently into "no Spec."
+**Rule.** A Spec is a slug that an initiative ticket names in its frontmatter. The ticket's `owner-dream:` mapping gives
+that slug the path of its Dream.
 
-The lesson is the session's recurring one: **a detector's own bugs propagate outward as
-confident, wrong numbers.** Validate a new detector against a chain you already know well
-before trusting its backlog.
+**Why.** Without the link the chain cannot be walked, and INV-1 and INV-2 cannot be measured.
 
-*Measured at adoption: 10 Specs missing the link; 1 unparseable (fixed 2026-07-28).*
+**The check.** `dream-chain` reads `owner-dream:` and `surface:` of the nine initiative tickets. `memlog-fidelity-check`
+also holds that each Dream named there exists.
 
-### INV-1 — Every Dream has a Spec
+**How it fails.** `spec-without-dream-link`, for a slug in `surface:` that `owner-dream:` does not name. A frontmatter
+block that does not parse is `unparseable-frontmatter`, a warning, and is never read as "no Spec".
 
-All Dreams in `docs/dreams/*.md` get a Spec, **including `archived` and `pitched` ones**.
-No status is exempt.
+### INV-1: every Dream has a Spec
 
-An archived Dream's Spec is not busywork: it records the contract that was abandoned and
-why, so a future reader learns from the retirement instead of rediscovering the idea. A
-pitched Dream's Spec is what makes the pitch reviewable.
+**Rule.** Every file of `docs/dreams/` except its README has a Spec. No status is exempt, `dreamt` and `archived`
+included.
 
-*Measured at adoption: **11** of 31 Dreams have no Spec. Only one is `realized` —
-`agent-tool-surface` (marshal), i.e. shipped work with no governing contract — and two are
-`specified` (`pyforge-herald`, `team-memory`); the remaining 8 are dreamt/pitched/archived.
-An earlier draft of this section claimed 21, and named `design-code-bridge` as a second
-realized-without-a-Spec case. Both were wrong, from the INV-0 defect above.*
+**Why.** The Spec of an early Dream is what makes the Dream reviewable. The Spec of an abandoned one records what was
+abandoned and why.
 
-### INV-2 — Owning is becoming, at the planning tier
+**The check.** `dream-chain`. A Spec covers a Dream through `owner-dream:`, through `covers-dreams:`, or through a
+`## Satellite: <title>` heading of its ticket that holds the Dream's title.
 
-> **The station owns the chain.** A Dream may start anywhere, but it is assigned to a
-> station at birth, and its whole Dream→Code chain — Spec, PRD, architecture, epics,
-> stories — then lives in that station's project.
-> — Charter § 5, as amended 2026-07-28
+**How it fails.** `dream-without-spec`, naming the Dream, its owner and the ticket where the Spec belongs.
 
-| Dream `owner:` | Chain lives in |
+### INV-2: owning is becoming, at the planning tier
+
+**Rule.** A Dream names one station in `owner:`, and its whole planning chain sits in that station's initiative
+(Charter § *5. The Stations*).
+
+| Dream `owner:` | Its chain sits in |
 |---|---|
-| a Smith (`marshal`, `mason`, `atlas`, …) | `projects/pyforge-<owner>/planning-artifacts/` |
-| `guild` — the two constitutive Dreams only | `docs/governance/` (2026-08-02: `pyforge-genesis` dissolved — no Smith may own the Charter that constitutes the Smiths) |
+| a station (`marshal`, `mason`, `atlas` and the rest) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/` |
+| `guild` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/` |
 
-**It does not rename the package.** This is the distinction the superseded Charter clause
-missed. What ships is declared by a Spec's `surface:`, which does not move when the planning
-tree does: `spec-deckcraft` filed under `pyforge-herald/` still builds `apps/deckcraft/**`,
-not `pyforge-herald`. Three of the four projects the old clause worried about
-(`unity-data-stack`, `wasm-analytics-stack`, `presenton-pixi-image`) declare no `pyforge-*`
-surface at all. *Planning home* and *package identity* are independent axes; the old clause
-forbade the first to protect the second, and only the second needed protecting.
+`guild` owns only what no station can: the Charter, and a gate that judges all eight stations. The `guild_dreams` list of
+`docs/governance/guild-roster.json` names those Dreams, and adding to it is a decision of the Charter.
 
-**The constitutive Specs are not project-shaped.** The two Dreams that *precede* the Smiths —
-`pyforge-charter` and `pyforge-genesis` — record the origin Dream, the Charter, the Lexicon,
-and the Guild's membership. `owner: guild` is terminal for exactly these two; a third is an
-unassigned Dream hiding behind a collective noun. Their Spec kernels live at
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-`docs/governance/spec-pyforge-charter/` and `docs/governance/spec-pyforge-genesis/` — not a
-<!-- governance-currency:ignore-end -->
-`_bmad-output/projects/<x>/planning-artifacts/` tree, since they own no product and no
-Smith-shaped scaffolding (2026-08-02: the `pyforge-genesis` *project* dissolved for exactly
-this reason — see below).
+A product or a cross-station seam is no owner. It is a Spec of its own in the ticket of the station that owns it, with a
+`fold-exemption:` from the roster's closed list, and its documents sit in a folder named for it in that initiative.
 
-**Genesis's installer is not constitutive.** `genesis init` / `genesis adopt` — standing up
-a repo with the pixi environment, bmad-method, bmad-loop, multi-project wiring, skill-forge
-and the BMM/BMB/TEA modules — is buildable work owned by the **Marshal**, whose Charter
-toolkit already lists every one of those components and whose cadence already opens with
-`marshal init`. Constitutive records and the machine that installs them are different nouns.
+**Planning home and package identity are two things.** What a Spec ships is its `surface:`. The Spec of a product sits in
+its owner's initiative and the product keeps its own package.
 
-**The placeholder is retired.** `local-recipes` — what this monorepo started as — is intake
-only: somewhere a Dream can land before it has a station. Applying INV-2 moves all 8 of its
-Specs out, leaving zero, and it is then removed. A Spec still sitting there is an
-unassigned-ownership finding, not a settled location.
+**Why.** An unowned Dream is work nobody answers for. A chain filed away from its owner makes the owner look clean while
+its findings sit elsewhere.
 
-**Target: 8 projects (the 8 Smiths).** No ninth. The constitutive Specs live at
-`docs/governance/`, deliberately outside the project roster — see the amendment below.
+**The check.** `dream-chain`, and `bmad-drift` for a Dream that names no station (`dream-unowned`). `chain-sprawl`
+refuses a new Dream file or Spec that has no exemption.
 
-*Corrections on the record (2026-07-28).* Three earlier drafts of this section were wrong and
-are superseded: (1) a split between "project scope" and "owner scope", which let a station
-show clean while owning open findings; (2) `guild` as non-terminal intake plus a
-"constitutive exemption" parking the Charter in the placeholder — two inventions that kept
-the placeholder alive to hold one file; (3) a new `pyforge-guild` project, when the
-constitutive home already existed and is named Genesis. Each was an exception invented to
-make an inconvenient case come out tidy; the rule was sufficient every time.
+**How it fails.** `spec-location-mismatch` for a Spec outside its owner's initiative, `owner-unassigned` for a Dream that
+claims `guild` and is not in the roster's list.
 
-*Measured at adoption: 10 chains to move, 5 projects dissolved.*
+### INV-3: one build tree, sharded
 
-*Amendment (2026-08-02): `pyforge-genesis` itself dissolved.* The correction above rejected a
-*new*, differently-named project (`pyforge-guild`) as an invented exception — that reasoning
-holds. It did not anticipate the actual defect: `pyforge-genesis`, though correctly named and
-correctly excluded from Smith ownership, was still *shaped like a Smith's project* — carrying
-a `.bmad-config.toml`, an `epics.md`, a `test-architecture.md`, a PRD and architecture that
-existed only to say "there is no product here." That scaffolding was real vestigial debt
-(dead test fixtures, a fabricated bulk-commit-era `test-architecture.md`), not a second
-naming mistake. The fix is not a new project; it is *no project* — the two Spec kernels move
-to `docs/governance/`, a plain documentation directory with no `.bmad-config.toml` and no
-Smith-shaped machinery to keep vestigially current. `pyforge.doctor.sources.fleet_scan` and
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-`scripts/dream_chain_check.py` both special-case this location for the two `owner: guild`
-chains. The Dream files themselves (`docs/dreams/pyforge-genesis.md`,
-<!-- governance-currency:ignore-end -->
-`docs/dreams/pyforge-charter.md`) are unchanged; only their Spec kernels' physical home moved.
-The rest of the old project is archived at `archive/_bmad-output/projects/pyforge-genesis/`,
-never deleted.
+**Rule.** All planning sits in one program tree, `_bmad-output/program-pyforge/`. Each station's initiative holds a PRD
+folder, an architecture folder and a breakdown, `tickets/tickets.toml`, whose epics each have a folder. The guild's
+initiative has no PRD and no architecture: it owns no product.
 
-*Further amendment (2026-08-08, found stale 2026-08-15 while auditing `docs/` for this repo's
-own housekeeping): the two-kernel split above did not last either.* Commit `a3b5fefae8`
-("charter: absorb pyforge-genesis; `owner: guild` closes at one Dream") went one step further
-than this amendment anticipated: `spec-pyforge-genesis`'s capabilities were absorbed directly
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-into `spec-pyforge-charter` as GLDCHR-CAP-5..GLDCHR-CAP-8, and `docs/dreams/pyforge-genesis.md` itself was
-folded into `docs/dreams/pyforge-charter.md` as "§ Satellite: The Seed" — **neither file exists
-standalone any more.** `docs/governance/spec-pyforge-genesis/` was moved to
-<!-- governance-currency:ignore-end -->
-`archive/docs/governance/spec-pyforge-genesis/` (archived, not deleted, same convention as
-everything else here). The constitutive tier is now genuinely **one Dream, one Spec kernel** —
-`docs/dreams/pyforge-charter.md` / the charter Spec, which the move to BMAD v7 folded into the guild
-initiative (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, its
-`GLDCHR-CAP-*` lines; the v6 `SPEC.md` is kept byte for byte under that folder's `archive-v6/specs/spec-pyforge-charter/`)
-— not two files at one shared location as this section's 2026-08-02 text still describes above. Verified directly
-2026-08-15: `docs/governance/` then contained only `spec-pyforge-charter/` and `guild-roster.json`.
+**Why.** Every reader, human or program, finds the same document in the same place for every station. One resolver,
+`pyforge.core.planning_store`, answers where that place is.
 
-### INV-3 — One build tree, sharded
+**The check.** `dream-chain` for the three parts. `chain-completeness` for the tree inside them: each epic of the
+breakdown has a folder, each folder is in the breakdown, each plan belongs to an entry.
+`tests/scripts/test_planning_store_has_one_resolver.py` for the resolver.
 
-<!-- governance-currency:ignore-start (BMAD v7 removed both skills; they are named as the 6.10 shape's producers) -->
-Every project's `planning-artifacts/` used the 6.10 sharded shape — what the 6.10 skills `bmad-prd` and
-`bmad-architecture` emitted. BMAD v7 removed both skills (John and Winston, `bmad-agent-pm` and
-`bmad-agent-architect`, coach those documents now), and the converted estate keeps its planning records in the
-program store, `_bmad-output/program-pyforge/`, so this shape describes the pre-v7 tree:
-<!-- governance-currency:ignore-end -->
+**How it fails.** `prd-not-sharded`, `architecture-not-sharded` and `epics-missing`, each naming the initiative and the
+skill that writes the missing part.
 
-```
-planning-artifacts/
-├── specs/spec-<slug>/          SPEC.md + peer companions (+ .memlog.md)
-├── prds/prd-<slug>-<date>/     prd.md, .memlog.md, addendum.md, review-*.md
-├── architecture/architecture-<slug>-<date>/
-│                               ARCHITECTURE-SPINE.md, .memlog.md, reviews/
-├── epics.md
-├── briefs/  research/  retros/
-└── README.md
-```
+### INV-4: every detector has an owning station, and it is never the station it judges
 
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-Flat `prd.md` / `architecture.md` is the output of `bmad-create-prd` /
-`bmad-create-architecture` — deprecated wrappers slated for removal in v7 — and is
-<!-- governance-currency:ignore-end -->
-non-conformant.
+**Rule, first half: a detector is owned.** A source of doctor's has a row in the registry
+`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py` that names the station it judges and the
+station that owns it. A detector that is a script is claimed by one Spec's `surface:`.
 
-*Measured at adoption: 9 of 14 projects sharded; 5 flat (local-recipes, pyforge-marshal,
-pyforge-warden, pyforge-genesis, deckcraft); 2 with no `epics.md` at all
-(unity-data-stack, wasm-analytics-stack).*
+**Rule, second half: the owner is not the subject.** A station keeps its own guards before it writes. It is not the final
+word on itself, and it may not weaken, re-threshold or disable a check that judges it (Charter § *6. Doctor*). A gate
+that can red all eight stations belongs to no station: the coverage gate is in the surface of the guild's initiative.
 
-### INV-4 — Every detector has an owning station, and it is never the station it judges
+**Why.** A station that owns the check of its own work grades itself, and the grade fails in the one case that matters,
+when that station's own code is what broke.
 
-Added 2026-08-08. The instruments that enforce this model must themselves be inside it —
-the same argument INV-0..3 make about artifacts, applied to the checks.
+**The checks for the first half.**
 
-**Two halves, both required:**
+- `spec-surface` fails a tracked file that no Spec claims and `scripts/spec_surface_allowlist.txt` does not list
+  (`ungoverned`). An allowlist line is an exemption with its reason, not an owner.
+- `scripts/detectors.py` fails a script that looks like a detector and declares no scope or has no task.
+- `src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py` fails a source with no registry row.
 
-1. **Ownership is explicit.** Every detector resolves to exactly one owning station via a
-   Spec's `surface:` globs. A detector no Spec claims is a finding, never a silent
-   exemption.
-2. **The owner is not the subject.** A detector whose subject is station X's artifact may
-   not be owned by station X. Charter §6: *"the Doctor holds the verdict on the Marshal's
-   conformance — the one station that would otherwise grade itself,"* and *"the Marshal may
-   not weaken, re-threshold or disable a check that judges the Marshal."* The producing
-   station keeps its **pre-write operational guards**; it loses only the authority to be
-   the final word on itself. Two layers, not a transfer.
+**The checks for the second half.**
 
-**Why this became an invariant.** Measured 2026-08-08: `scripts/spec_surface_allowlist.txt`
-carried a blanket `scripts/**` exemption whose stated reason named 2 detectors. The
-directory had grown to 12, and the glob silently absorbed **20 tracked files — 6 detectors
-plus the registry itself** — with no finding emitted, because the checker reports a glob
-matching *nothing* (`stale-allowlist`) but never one matching *too much*. Of the 13
-detectors, **10 judge an artifact another station produces, and none belonged to Doctor.**
-Marshal owns the ledger, the board, the Dream→Spec chain and the spec surface — and owned
-the detectors grading all four.
+- `src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py` fails a source of doctor's that imports the
+  package of a station it judges. It allows one import, with its reason written beside it: the `warden-doctor` source
+  relays what warden reports of its own environment, which is no judgement of an artifact.
+- `src/shared/packages/pyforge-doctor/tests/meta/test_coverage_gate_stays_outside_every_station.py` and
+  `src/shared/packages/pyforge-doctor/tests/meta/test_flag_gate_stays_outside_every_station.py` hold the two gates that
+  judge every station outside every station's package.
 
-**Enforcement, stated honestly.** Half is live: the blanket glob was split into per-file
-entries on 2026-08-08, so a newly added unclaimed detector now produces `[ungoverned]`
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-(verified by mutation — a throwaway `scripts/zz_fake_detector.py` was flagged where the
-<!-- governance-currency:ignore-end -->
-glob had absorbed it). Half is **not yet enforced**: no check asserts owner ≠ subject. That
-is `pyforge-doctor` Story 6.10's meta-test, behind Epic 6's re-home of the 10 judging
-detectors — itself sequenced behind S-6.1, because `doctor check` is 7.04s against a
-documented 5.0s budget and 10 new gathers land on it.
+**What no check holds.**
 
-*The one deliberate exception, and why it is not a loophole:* `sources/warden.py` **does**
-import warden, because it relays an instrument's self-report about its own environment.
-That is a different act from judging an artifact. The exception is allowlisted with its
-reason recorded, not assumed.
+- For a detector that is a script, nothing compares its owner with its subject, and nothing fails a script that two
+  Specs claim. On 2026-12-26 the scan finds 30 such scripts: 22 in one Spec's surface, one
+  (`scripts/llms_full_check.py`) in two, and seven on the allowlist with no owner.
+- Doctor owns every source of its registry. One of them, `env-hygiene`, names doctor as its subject too, and the sources
+  whose subject is the whole fleet judge doctor's own initiative with the rest. No other station judges that row.
 
-### INV-5 — One convention, and exactly one register of its exceptions
+### INV-5: one convention, and one register of its exceptions
 
-Added 2026-08-08, after the root cause of four separate defects turned out to be the same
-thing: **detectors accommodating variant conventions privately instead of reading one
-declaration.**
+**Rule.**
 
-**The canonical conventions** (normative for all new work, every station, every artifact):
+1. A convention is declared once. Code reads the declaration and never carries a copy.
+2. A detector never carries a private accommodation for one station. Such a branch is a second copy of the convention,
+   free to drift from the first, even while it works.
+3. A deviation is fixed in the data. Where the data cannot change, the exception has a row in that convention's one
+   register, with its reason. A register that is a dated baseline only shrinks.
 
-| Surface | Canonical form |
-|---|---|
-| Story heading | `### Story <epic>.<num>: Title` |
-| Ledger / sprint key | `<epic>-<num>-<kebab-title>` |
-| Board story id | `<epic>.<num>` |
-| Epic heading | `## Epic <n>: Title` — level 2 exactly; an `###` is invisible to every `^## Epic` parser in the estate |
-| Epic ledger key | `epic-<n>`, paired 1:1 with the heading above; `epic-<n>-retrospective` is that epic's retro row, never a second epic |
-| `**Deps:**` | `S-<epic>.<num>` · `S-<epic>.*` · `<station>:S-<epic>.<num>` · `—` (see row 11) |
+**Why.** A private accommodation hides a deviation from every other reader. Four programs that each guess at one
+station's shape are four places to repair.
 
-*Measured 2026-08-08 — the convention is already near-universal:* 7 of 8 stations are
-**100% conformant** on headings and ledger keys (marshal 86, herald 47, mason 38, steward
-33, warden 31, doctor 28, scribe 9 — all plain/numeric, zero alias). `pyforge-atlas` is the
-single outlier.
+| Convention | Declared in | Its register of exceptions | The check |
+|---|---|---|---|
+| Stations, Dream statuses, exemption reasons, exit codes | `docs/governance/guild-roster.json` | the `KEPT` tables of the test | `src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py` |
+| The estate's names, and the terms no tracked file holds | `docs/governance/canonical-names.toml` | the same file's `[[check.skip]]` and `exempt` | `canonical-names-check` |
+| Where the planning store is | `src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py` | the `PINS` table of the test, empty | `tests/scripts/test_planning_store_has_one_resolver.py` |
+| One Dream and one Spec for each station | the roster's `fold_exemptions` | the unit's own `fold-exemption:`, and `docs/governance/chain-sprawl-baseline.json` | `chain-sprawl` |
+| A requirement cites a capability | the chain standard § 12 | `docs/governance/fr-baseline.json` | `fr-without-cap` |
+| A capability is cited by its prefixed id | `docs/foundry/capability-id-map.yaml` | `scripts/cap_citation_files.toml` | `cap-citation-check` |
+| An architecture decision is cited with its spine | the station's spine | `scripts/.ad-citation-baseline.json` | `ad-citation-check` |
+| A tracked file has a governing Spec | each ticket's `surface:` | `scripts/spec_surface_allowlist.txt` | `spec-surface` |
+| One Python version | `pixi.toml`, the `interpreter` feature | none | `target-version-check` |
 
-**The rule:**
-
-1. **All work uses the canonical form. No exceptions, no size-based carve-outs** (see below).
-2. **Detectors never carry a private accommodation.** A detector that pattern-matches a
-   station-specific shape inline is non-conformant *even when it works* — it is a second
-   copy of a convention, free to drift from the first.
-3. **A deviation is fixed in the DATA, not tolerated in the parser.** If normalizing the
-   data is genuinely impossible, the exception is registered below with its reason — and the
-   register is empty, which is the target state.
-
-**The legacy register: EMPTY.**
-
-It had exactly one entry for about an hour. Recording why it closed, because the reasoning
-generalizes:
-
-Atlas's alias heading (`### Story A1 (2.1):`) was coupled to its alias ledger key (`a1-…`),
-and the first instinct was that the pair was irreducible — its completion signal for Epics
-1–10 was a `story(A1)` commit subject across merged PRs #58–#105, so renaming the heading
-would orphan the key and renaming the key would orphan the shipped record. A 2026-07-30
-attempt had already failed and left a warning in `generate.py`: *"DO NOT fix this by teaching
-the parser atlas's convention. Tried and reverted."*
-
-**That warning is about the parser, and it was obeyed. The data was fixed instead.** Two
-things made it safe, both checkable rather than argued: since 2026-07-30 the *tracked ledger*
-is the completion signal — it exists precisely so doneness is not reconstructed from commit
-subjects, which remain valid history but stop being load-bearing; and the alias→canonical map
-is **derivable from atlas's own headings** (38 entries, never hand-typed). So on 2026-08-08
-all four surfaces moved in lockstep — 38 headings, 32 tracked ledger keys, 64 Tier-3 feed
-keys (`development_status` *and* `story_meta`), 32 story-spec filenames (`git mv`), 32 board
-story ids — with 57 `done` before and 57 after.
-
-**What the register's emptiness bought.** Four codebases had each grown a private
-accommodation for that one station: `generate.py`'s refuse-to-overwrite guard,
-`dashboard_drift_check`'s *"accepts either id form and stays agnostic"*,
-`chain_completeness_check`'s alias-**or**-parenthetical matcher, and — added the same morning,
-while fixing the third — an alias branch in `forward_dependency_check`. Three were deleted
-outright, each verified by **byte-identical detector output** before and after.
-`generate.py`'s guard stays, because it protects *every* project from a parse failure
-blanking curated state; what left it is the atlas special case.
-
-`ledger_regression_check` also gained a real capability rather than an exemption: a vanished
-`done` key is excused only when the completion still exists in the same ledger, still
-terminal, under a key with a byte-identical descriptive tail. A genuine loss has no surviving
-twin, so it still fires — mutation-tested both ways.
-
-**The disposition for any future deviation:** fix the data. Register nothing you have not
-first tried to normalize.
-
-### Why no size-based exemption
-
-The tempting rule is "small artifacts skip the PRD/epics tier." It was considered and
-**rejected**: it makes conformance a judgement call, judgement calls drift, and the drift
-is invisible. A uniform model is mechanically checkable; a tasteful one is not.
-
-Where a tier genuinely has nothing to say, it says so in one line. That is cheaper than
-arguing about thresholds forever, and it keeps the detector honest.
-
----
+**What no check holds.** Rule 2 has no check of its own. Review holds it, with this question: does this branch name one
+station?
 
 ## The Exemplar
 
-**`pyforge-atlas` is the single exemplar for all 16 stages of the Dream-to-Code chain.**
+**`initiative-pyforge-mason` is the reference.** Copy its shape when you lay a new station's chain, and compare with it
+when a document and a check seem to disagree.
 
-**Full pipeline (16 stages — verified in generator.py and index.html):**
-Dream · Deck · Spec · Rsch · Brief · PRD · UX · Arch · Context · Epics · Sprint · TEA · Gates · Code · Tested · Retro
+**How the reference is chosen.** It is a station initiative that no check of the
+[conformance table](#conformance-status) fails, that shows every part of this standard, and that is judged by checks
+another station owns. The reference follows the table when it changes. On 2026-12-26 no check of the table fails doctor,
+mason, scribe or warden:
 
-**Stage definitions:**
-- **Dream** — Raw human aspiration / starting point, documented in `docs/dreams/`
-- **Deck** — Rendered presentation of the Dream (Herald renders via design system)
-- **Spec** — Five-field BMAD spec: Problem/Goal/Scope/Success/Constraints
-- **Rsch** — Research stage: domain, market, and technical research (`bmad-deep-recon`, which BMAD 6.12 consolidated those three former skills into; its built-in types cover market, domain, technical, competitive, user-voice and academic-lit)
-- **Brief** — Research findings summary and key insights synthesized from Rsch stage
-- **PRD** — Product requirements document with features, success metrics, out-of-scope
-- **UX** — User experience design (UI mockups, flows, component specs) — optional per surface
-- **Arch** — Architecture and API specifications with implementation contracts
-- **Context** — Project context, assumptions, and dependencies documentation
-- **Epics** — Epic breakdown and acceptance criteria per story, in `epics.md` (canonical per AD-72; the derived `epics-with-stories.md` this line used to name was retired fleet-wide 2026-09-07, Story 32.4 — BMAD 6.12 produces it nowhere)
-- **Sprint** — Sprint planning with velocity estimates and story-to-epic mapping
-- **TEA** — Test Architecture: test strategy, coverage targets, test-per-story specs
-- **Gates** — Implementation readiness gates (spec-complete, architecture-final, tests-passing)
-- **Code** — Source code implementation of stories and features
-- **Tested** — **Code + Tests (per TEA) + PR + Merged + Retro** — full delivery cycle, execution complete
-- **Retro** — Retrospective capturing lessons learned, feedback, and next improvements
+- warden's PRD has no memlog and no status;
+- doctor and scribe have no `integration/` suite, and doctor owns the checks that judge it;
+- mason is left.
 
-**Which skill produces each stage** is discoverable under `.claude/skills/` and in the BMad
-docs; it is deliberately not tabulated here. The table that used to sit in this spot named
-four skills that had not existed for two BMAD versions, and nothing caught it — see the
-rewrite note at the top of this file, and CAP-6's `governance-currency` detector.
-**Parallelization notes:**
-- **Deck** renders while **Spec** is being produced (can start from draft Spec)
-- **Rsch** is gathered during **PRD** workshops/interviews (collected, not a separate phase)
-- **Context** is typically derived from the Spec/PRD/Arch chain rather than standalone work
-- **UX** runs parallel to **Arch** for user-facing surfaces; omitted entirely for backend/infrastructure work
+**What to copy from it:**
 
-**What an exemplar is:**
-- The most complete and mature project in the portfolio
-- The working tree reference when documentation and code diverge
-- The source of truth for layout, conventions, and completeness standards
+- one Dream, `docs/dreams/pyforge-mason.md`, at `specified`, with every later idea a dated section of it;
+- a ticket whose frontmatter names one Spec, its Dream and its surface;
+- a PRD, an architecture and a brief, each in its own dated folder with its own memlog;
+- every capability in four places that agree: the ticket, the companion, the id map and the ledger;
+- three test suites, `unit/`, `integration/` and `meta/`, and a test that holds the split of its two halves.
 
-**Why `pyforge-atlas`:** it carried the most complete chain when the standard was
-established — a shipped retro (a terminal stage), all three research disciplines present, and
-the sharded planning structure every project has since adopted. The per-stage tallies that
-justified the pick were a 2026-07-27 snapshot and are not restated here; `fleet-picture` and
-the detectors in § *Verifying conformance* derive current status.
+**What not to copy from it.** Three requirements are open there, and no check fails them: two References lines of its
+ticket and three folder names in its README lead nowhere, and seven of its files are of no registered kind.
 
-## Planning-artifacts detail
+### The stages of a chain
 
-The Spec named at the top of this file is the contract; this document is its enumeration, and
-`pyforge-atlas` is the working reference. When the three disagree that is a finding to
-reconcile, not an automatic win for any one of them: re-derive from the code or API
-(§ *Provenance rules*, rule 3), correct whichever was wrong, and leave the correction on the
-record. The previous text here made this document automatically lose to the exemplar tree,
-which is why nobody fixed it for two months.
+A chain has sixteen stages. `scripts/fleet_scan.py` declares them, and
+`python -m pyforge.doctor.sources chain-completeness --layers --project pyforge-<station>` reports which a station holds.
+A stage that does not apply is declared so: `ux` applies only to a chain with a user interface of its own.
 
----
+| Stage | Where it sits | Who writes it |
+|---|---|---|
+| Dream | `docs/dreams/pyforge-<station>.md` | the owner, with the operator's words verbatim |
+| Deck | `presentations/pyforge-<station>/project/` | herald (`docs/how-to/presentation-deck.md`) |
+| Spec | the initiative ticket and its `.memlog.md` | `bmad-agent-po` |
+| Research | dated `domain-`, `market-` and `technical-` folders, and `research/` | `bmad-deep-recon` |
+| Brief | `brief-pyforge-<station>-<date>/` | `bmad-agent-analyst` |
+| PRD | `prd-pyforge-<station>-<date>/` | `bmad-agent-pm` |
+| UX | a `ux-` document in the initiative folder | `bmad-agent-ux-designer` |
+| Architecture | `architecture-pyforge-<station>-<date>/` | `bmad-agent-architect` |
+| Context | `AGENTS.md`, or the package's own | `bmad-project-context` |
+| Epics | the breakdowns, `tickets.toml`, and each epic's file | `bmad-agent-po` |
+| Sprint | the statuses, read from the same breakdowns and the plans they join | `_bmad/method/scripts/tickets.py` |
+| Test architecture | the package's `tests/` | `bmad-tea`, and each Story's builder |
+| Gates | dated `implementation-readiness-report-` folders | whoever reviews the plan's readiness, by hand |
+| Code | `src/shared/packages/pyforge-<station>/` | `bmad-agent-dev`, dispatched by marshal |
+| Verified | the pixi task `pyforge-<station>-test` | the Story that adds the test |
+| Retrospective | `retros/`, and `epic-<slug>-retrospective.md` beside an epic | `bmad-retrospective` |
 
-## Why a standard
+## The initiative folder in detail
 
-Fourteen projects live under `_bmad-output/projects/`, built across three different BMAD
-eras. They diverged in shape, not just content: some carry a flat `prd.md`, some a dated
-`prds/<run>/` folder; some have story specs, some have stubs; one has a deferred-work
-ledger and the rest do not. Divergence is fine while a project is in flight and expensive
-once you need to answer "is this project's record complete?" across all of them.
+The tree is drawn in the chain standard § 1. This section says what each kind of file is for, who writes it, and what
+fails when it is wrong. The registry of the kinds is the shape rules of
+`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, and a new kind is added there first.
 
-The standard exists so that question has a mechanical answer.
+**The contract**
+
+| File | What it holds | Written by | Held by |
+|---|---|---|---|
+| `initiative-pyforge-<station>.md` | the Spec: its capabilities and requirements, one line each, then Constraints, Boundaries, References and Notes. Its frontmatter carries `owner-dream:`, `covers-dreams:`, `surface:` and `fold-exemption:` by Spec slug | `bmad-agent-po` | `dream-chain`, `spec-lint`, `ticket-trace` |
+| `.memlog.md` | the decisions, one line each, oldest first; a decision is written here before the line it changes | the memlog script of `bmad-agent-po`, append only | `memlog-fidelity-check` |
+| `capabilities-pyforge-<station>/` | one section for each capability: its intent and its success | `bmad-agent-po` | `capability-ledger` |
+| `contract.md` | the public surface of the station's package | the Story that changes the surface | the package's `tests/meta/test_public_contract.py` |
+| any other companion | one enumeration that a line of the ticket compresses | the Story that changes it | see [the kernel/companion rule](#the-kernelcompanion-rule) |
+
+**The planning documents**
+
+| File | What it holds | Written by | Held by |
+|---|---|---|---|
+| `prd-pyforge-<station>-<date>/` | the PRD, its `.memlog.md`, and any addendum or review | `bmad-agent-pm` | `dream-chain`, `fr-without-cap` |
+| `architecture-pyforge-<station>-<date>/` | the spine of decisions, its `.memlog.md` and its `reviews/` | `bmad-agent-architect` | `dream-chain`, `ad-citation-check` |
+| `brief-`, `domain-`, `market-` and `technical-` folders, `research/` | the inputs, each in a folder or file with its date | `bmad-agent-analyst`, `bmad-deep-recon` | `chain-currency-sweep-check`, by date |
+| `test-architecture.md` | each Story against the tests that cover it | generated by `scripts/bmad_tea_playwright.py` | `tea-playwright-check` |
+| `test-design-architecture.md`, `test-design-qa.md`, `test-design/` | the risks and the levels that answer them | `bmad-tea-test-design` | review |
+
+**The tickets**
+
+| File | What it holds | Written by | Held by |
+|---|---|---|---|
+| `tickets/tickets.toml` | one `[[epic]]` for each epic, in build order | `_bmad/method/scripts/tickets.py` | `chain-completeness` |
+| `tickets/epic-<slug>/epic-<slug>.md` | the epic: what it covers and what must stay true | `bmad-agent-po` | `ticket-trace`, `spec-lint` |
+| `tickets/epic-<slug>/tickets/tickets.toml` | one `[[entry]]` for each Story, with `covers` and `after` | `_bmad/method/scripts/tickets.py` | `chain-completeness`, `forward-dependency` |
+| `story-<slug>.md`, and `bug-` and `spike-` files | the Story's requirements and how each is verified | `tickets.py pull`, then `bmad-agent-po` | `spec-lint`, `ticket-trace` |
+| `story-<slug>-plan.md` or `story-<slug>-result.md` | the Story's status and its build record | `bmad-agent-dev`; marshal marks `done` when the Story lands | `chain-completeness`, `story-status`, `ledger-regression` |
+| `epic-<slug>-retrospective.md`, `retros/` | what the work taught | `bmad-retrospective` | `chain-currency-sweep-check`, by date |
+
+**The records beside them**
+
+| File | What it holds | Written by | Held by |
+|---|---|---|---|
+| `deferred-work-ledger.md` | each deferral, its evidence and its resolution | `scripts/deferred_work_intake.py`; a person writes the resolution | `deferred-work` |
+| `marshal-policy.toml` | the station's settings for a dispatch, where they differ from marshal's defaults | by hand, reviewed | `marshal config` reads it |
+| `rekey-<date>.md` | the old and new id of everything a fold renumbered | the pull request that folds | `ledger-regression` reads it |
+| `retired-<date>.md` | the key of each `done` Story a pull request removes because what it built is gone | the pull request that removes them | `ledger-regression` reads it |
+| `README.md` | what the folder holds and where it differs from the others on purpose | by hand | no check |
+| `<unit>/` | the documents of one Spec unit: a seam's contract, or a product's whole plan | the unit's owner | the checks of each kind above |
+
+Execution output is not here. It sits in `_bmad-output/projects/pyforge-<station>/implementation-artifacts/`, which git
+ignores, and nothing under it is ever tracked.
 
 ## The conformance table
 
-| # | Requirement | Why it is load-bearing |
-|---|---|---|
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-| **1** | PRD lives in `prds/prd-<slug>-<date>/` with `prd.md`, `.memlog.md`, and any `addendum.md` / `review-*.md` / `validation-report.*` | This is what `bmad-prd` binds (`{prd_output_path}/{run_folder_pattern}/`). A flat `prd.md` is pre-6.10 `bmad-create-prd` output — a deprecated wrapper slated for removal in v7. |
-| **2** | Architecture lives in `architecture/architecture-<slug>-<date>/ARCHITECTURE-SPINE.md` with its `.memlog.md` and `reviews/` | Same reason: the 6.10 skill `bmad-architecture` (removed in v7) bound a spine run folder. A flat `architecture.md` predates the spine concept. |
-<!-- governance-currency:ignore-end -->
-| **3** | Core docs carry `status` / `created` / `updated` frontmatter | `stepsCompleted:` alone records *which workflow steps ran*, not whether the document is final. Only the former survives a reader who wasn't there. |
-| **4** | A Spec kernel exists at `specs/spec-<slug>/SPEC.md` | The Spec is the unit of contract. The planning chain decomposes it; it does not replace it. |
-| **5** | Companions are **peer contracts** in the kernel directory; `companions:` frontmatter lists only those; the chain (PRD / spine / epics) lives in `sources:` | Two different relationships. Conflating them makes "what is normative?" unanswerable. |
-| **6** | Every kernel Constraint that compresses an enumeration cross-references its companion inline | A companion nobody is pointed to is documentation, not contract. |
-| **7** | Per-story specs are tracked in `specs/`, never left in gitignored `implementation-artifacts/` | In a spec-driven build the spec *is* the contract. Tier-3 specs die on worktree teardown — this has already cost this repo real artifacts twice. |
-| **8** | Every story has a delivery record — in its spec and in `epics.md` | Otherwise the planning chain reads as pre-implementation forever, no matter what shipped. |
-| **9** | The deferred-work ledger is tracked in `planning-artifacts/` | The bmad-loop ledger is Tier-3 and gets truncated. If it matters after the run, it belongs in Tier-2. |
-| **10** | `planning-artifacts/README.md` explains the layout and any deliberate asymmetry | The next reader is an agent with no session context. |
-| **11** | A story's `**Deps:**` field is **machine-readable**: `S-<epic>.<num>` (story) · `S-<epic>.*` (whole epic) · `<station>:S-<epic>.<num>` (cross-station) · `—` (none). Prose is allowed only as *trailing context* after the refs, never as the whole declaration. | A dependency the harness cannot parse is a dependency it dispatches into. `bmad-loop`'s picker has no `depends_on` concept, so `epics.md` is the only place a dependency is stated — and until 2026-08-08 two stations stated theirs in prose. **Mason reported measured-and-clean with 0 of 30 declarations parseable**; atlas had 5 of 43. Enforced by `forward-dependency-check`'s coverage classes (`PARTIAL` names the ratio); it reports today and gates once the 59-declaration migration lands. |
-| **12** | A package's tests resolve to `unit/`, `integration/` or `meta/` — see § *The test-suite standard* | Eight names for two concepts left 51 real test files matched by no suite glob, so the coverage gate measured nothing at two stations and silently under-measured two more. |
-| **13** | A dated planning artifact uses the hyphenated ISO form `<name>-YYYY-MM-DD.md` | `bmad_drift_check.py`'s classifier matches only that form. The compact `-YYYYMMDD` variant lands as `uncovered` — real findings buried under false ones the moment the detector is pointed at a new station. |
-| **14** | A package's `requires-python` equals the floor its environment actually installs | `pixi.toml` pins `python = ">=3.14.7,3.14.*"`; eight of ten packages declared `>=3.12`, a compatibility claim no environment in this repo has ever exercised. Declaring an untested floor is the same failure as a fabricated test-architecture doc — it reads as verified to the next agent. |
+The requirements come first, and the status of each initiative follows. A requirement's number is stable: cite it as
+*requirement 7 of the conformance table*.
+
+### The requirements
+
+| # | Requirement | Why it is load-bearing | The check |
+|---|---|---|---|
+| **1** | The PRD is `prd-<slug>-<date>/prd-<slug>-<date>.md`, with its `.memlog.md` beside it. A product's decisions are on its initiative's memlog | One place to look, and the reason behind each line beside it | `dream-chain` holds the folder; none holds the memlog |
+| **2** | The architecture is `architecture-<slug>-<date>/architecture-<slug>-<date>.md`, with its `.memlog.md`. A product's folder opens with `arch-spine-` | The same | `dream-chain` for the folder, `memlog-fidelity-check` for the memlog |
+| **3** | The PRD and the architecture carry `status`, `created` and `updated` | A reader who was not there can tell whether a document is final and how old it is | none |
+| **4** | Each capability has a line in the ticket, a section in the companion, a row with a marker in the id map and a row in the capability ledger | The Spec is the unit of contract. The four places answer four questions: what, how it is proved, where it stands, where it goes | `capability-ledger` for the ledger and the id map; none for the section or the marker |
+| **5** | `sources:` lists what the ticket is derived from, `companions:` lists what a reader downstream must read, and every path in both exists | Two relationships. Mixed, they leave no answer to *what is normative here?* | none |
+| **6** | Each companion is named in the ticket's body, by the line it enumerates or under References, and every reference resolves | A companion nobody is pointed to is documentation, not contract | none |
+| **7** | A Story's files sit beside its entry in the ticket tree, and nothing under `implementation-artifacts/` is tracked | Execution output dies with its worktree, and a contract must not | the session guard, and `bmad-drift` for marshal's folder |
+| **8** | A Story that has started has a plan or a result file that says where it stands | Otherwise the record reads as if nothing were built | `chain-completeness`, `story-status` |
+| **9** | A deferral that a build wrote is a row of the tracked ledger, and a closed row cites its evidence | What a build put off is lost with its worktree unless a tracked file holds it | `deferred-work` |
+| **10** | `README.md` says what the folder holds and explains each deliberate difference | The next reader has no session to remember | none |
+| **11** | A Story's `after` names entries or epics that exist, an entry ready to start never waits on one later in build order, and each path a ticket gives as context is there | A dependency a program cannot read is one it dispatches into | `ticket-trace`, `forward-dependency` |
+| **12** | Every test file sits in `unit/`, `integration/` or `meta/` | The folder tells a reader and a coverage gate which suite a test belongs to | none |
+| **13** | Every file is of a registered kind, and a dated name ends in `-YYYY-MM-DD` | A file no rule names is a file no check reads | `bmad-drift`, for marshal's initiative alone |
+| **14** | A package's `requires-python` is the floor its environment installs | A floor nothing runs reads as verified and is not | `target-version-check` |
+
+### Conformance status
+
+Measured on 2026-12-26 at commit `558afc18d`, with the commands of [Verifying conformance](#verifying-conformance).
+`ok` is no finding, a number is a count of findings, and `n/a` marks a requirement that does not apply. The last column is
+`chain-currency-sweep-check`: no document of the chain is older than what it is derived from.
+
+| Initiative or unit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | Current |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| atlas | ok | ok | ok | ok | ok | ok | ok | ok | ok | stale | ok | 1 | 28 | ok | stale |
+| doctor | ok | ok | ok | ok | ok | 1 | ok | ok | ok | stale | ok | ok | 8 | ok | ok |
+| herald | 1 | ok | ok | 1 | ok | ok | ok | ok | ok | stale | ok | ok | 14 | ok | stale |
+| marshal | ok | ok | ok | ok | ok | 2 | ok | ok | 8 | stale | ok | ok | ok | ok | stale |
+| **mason** | ok | ok | ok | ok | ok | 2 | ok | ok | ok | stale | ok | ok | 7 | ok | ok |
+| scribe | ok | ok | ok | ok | ok | 2 | ok | ok | ok | stale | ok | ok | 28 | ok | ok |
+| steward | ok | ok | ok | 28 | ok | 2 | ok | ok | 1 | stale | ok | ok | 61 | ok | ok |
+| warden | 1 | ok | 1 | ok | ok | ok | ok | ok | ok | stale | ok | ok | 13 | ok | ok |
+| guild | n/a | n/a | n/a | 27 | ok | ok | ok | ok | n/a | none | ok | n/a | ok | n/a | n/a |
+| `pyforge-knowledge-packs` (scribe) | ok | ok | ok | ok | none | none | ok | ok | ok | ok | ok | n/a | 22 | n/a | n/a |
+| `pyforge-pipeline-workbench` (steward) | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | n/a | 43 | n/a | n/a |
+
+`dream-chain` reports no finding for any row, so INV-0 to INV-3 hold for all of them.
+
+**What each open cell is:**
+
+- **1 and 3.** Herald's and warden's PRD folders have no `.memlog.md`. Warden's PRD has no `status`.
+- **4.** A capability whose row of the id map has an empty marker: one of herald's, 28 of steward's, 27 of the guild's.
+- **5 and 6.** Scribe's ticket lists no document of `pyforge-knowledge-packs`. A number under 6 is a line of the ticket's
+  References whose path leads nowhere.
+- **9.** A deferral that a plan holds and the ledger does not.
+- **10.** Each station's README names folders or files that are not there. The guild's initiative has no README.
+- **12.** `src/shared/packages/pyforge-atlas/tests/tools/test_live_artifactory_transport.py` sits outside the three
+  suites.
+- **13.** A file of no registered kind. Most are companions at the top of an initiative folder, epic memlogs and a
+  product's documents. `bmad-drift` judges marshal's initiative alone, so no check fails them. The figures of scribe and
+  steward leave out the files of their product, which has its own row.
+- **Current.** The PRD and the architecture of atlas and marshal are dated before their code, and herald's brief before
+  its research. The `--layers` command below, with `--json`, names each pair.
+
+**This table is a measurement with a date, not a promise.** The commands decide. When they and the table disagree,
+measure again and write what they say.
+
+Two checks are not in the table because each judges a change, not a state: `ledger-regression` compares a branch with
+`main`, and `spec-surface` compares the tree with the last stamped baseline. A pull request answers to both.
 
 ## The test-suite standard
 
-Adopted 2026-09-07 (CAP-2). **BMAD 6.12's Python default, plus exactly one addition:**
+**One layout, for every package:**
 
 ```
 tests/
-├── conftest.py        shared fixtures, at the tests root
-├── unit/              fast, isolated — includes CLI-contract tests
-├── integration/       real engines, corpora, oracles, end-to-end gates
-├── meta/              the repo's own rules about itself
+├── conftest.py        fixtures the suites share, where there are any
+├── unit/              fast and isolated, tests of the CLI's contract included
+├── integration/       real engines, builds and end-to-end gates
+├── meta/              the package's rules about itself
 ├── fixtures/          data, never collected
-└── _support/          helper modules, never collected (leading underscore)
+└── _support/          helper modules, never collected
 ```
 
-`unit/` and `integration/` are BMAD 6.12's defaults. `meta/` is the single justified
-addition: 8/8 station adoption and load-bearing — the spec-surface, portal and five-tier
-tests live there. `api/` is a 6.12 default this fleet does not use and does not adopt.
+- **The level decides the folder, not the subject.** A test that needs something provisioned (a browser, a server, a
+  built artifact) is an integration test. A test of a command's arguments and exit code is a unit test.
+- **A subject is a folder inside a suite**, `unit/<topic>/` or `integration/<topic>/`, never a sibling of `unit/`.
+- **A package needs `unit/` and `meta/`.** It has `integration/` when it has a test of that level. Doctor and scribe have
+  none.
+- No check holds the three names. `scripts/run_station_coverage_gate.py` measures these folders and nothing else, so a
+  test in another folder is not measured.
 
-**What this replaced, and why the names collapsed.** The fleet had grown eight names covering
-two concepts. `conformance/` was chosen independently by two stations for *different* things:
-steward's 32 files are CLI-verb contract tests, which its own `test-architecture.md` classifies
-as unit level; warden's 19 are oracle and engine gates (dogfood, corpus determinism, perf,
-parallelism), which are integration weight. Marshal had declared both concepts as `contract/`
-and `oracle/` and left each holding a single placeholder file. Herald had steward's concept
-with no directory at all — 43 of its 47 test files loose at the tests root. So the fold is by
-*level*, not by name: CLI-contract → `unit/`, oracle/engine → `integration/`.
+**Two halves, for every station.** A module that reads the repository outside its own package carries
+`pytestmark = pytest.mark.live_tree`, a marker the package's `pyproject.toml` declares. A test marked `slow` runs in
+neither half and has a task of its own.
 
-`marshal/support/` was never a suite — it holds `__init__.py` and `testing_kit.py`. The
-leading underscore keeps helper modules out of suite globs by shape rather than by exception.
+| Half | Task | Runs |
+|---|---|---|
+| Package | `pyforge-<station>-test` | the modules without the marker. They read nothing outside the package, so the half can judge a rebuild of it |
+| Live tree | `pyforge-<station>-live-test` | the marked modules. A missing input is a failure there, never a skip |
 
-**Domain structure survives inside a suite.** `pyforge-atlas`'s topic directories (catalog,
-pipelines, semantic, …) are a domain taxonomy, not a suite taxonomy; they live at
-`unit/<topic>/` with their structure intact. Nesting by domain under a suite is conformant;
-inventing a sibling of `unit/` for a domain is not.
+Each task runs in `-e pyforge-<station>`. Mason, scribe and warden each hold the split with a test of their own
+(`src/shared/packages/pyforge-mason/tests/meta/test_live_tree_split.py` is the one to copy), and doctor holds its package
+half to the whole of its surface (`src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py`).
+Steward's `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` holds that continuous
+integration runs a half when any file that half reads changes.
 
-**But the level still decides which suite a domain sits under.** Three of atlas's topic
-directories are `integration/<topic>/`, not `unit/`: `dashboard/` launches Playwright's
-managed Chromium, `publish/` needs the DuckDB `httpfs` extension, and `wasm/` needs a built
-WASM artifact — each fails loud rather than skipping when its prerequisite is absent (by
-design: a misconfigured CI must not pass a gate having verified nothing). A suite that cannot
-run without provisioning is not a unit suite. Found the honest way, by CI: they were placed in
-`unit/` on 2026-09-07 and moved on 2026-09-08 when the coverage lane — which provisions none
-of those three — went red.
+**What every station's suites must have:**
+
+1. `tests/meta/test_public_contract.py`, which fails when the package's public surface and the initiative's `contract.md`
+   differ. All eight have it.
+2. For each rule the package states about itself (one owner of an exit code, one caller of an adapter, no import of a
+   judged station), a meta-test that fails on a planted violation. A guard that matches nothing is a failing test, not a
+   passing one.
+3. A coverage floor of 80% on each source module a pull request touches (`scripts/coverage_gates_ci.py`, task
+   `pyforge-<station>-coverage-gate`). The floors are in `docs/governance/coverage-thresholds.toml`, which no station
+   edits for itself. That file also sets 70% for `integration/`. No gate judges that figure:
+   `scripts/run_station_coverage_gate.py` measures it for one station on request.
+4. For a new test, a run that shows it failing before its fix (`AGENTS.md` § *Behavioural guidelines*).
+5. For each skip, a reason in writing. Scribe keeps a closed list of its skips, and doctor pins the count of its own.
+
+What each station's tests are about is the testing charter's, `docs/reference/test-charter.md`. The shared test tools are
+the package `src/shared/packages/pyforge-testing-kit/`, and its contract is
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md`.
 
 ## The kernel/companion rule
 
-> If a normative claim in the kernel cannot be reviewed or refuted without an enumeration,
-> that enumeration is a **companion** — a contract, not documentation.
+A **kernel** is a compressed normative sentence of a ticket: a requirement line or a Constraint. The word names what the
+sentence does. It is never a name for the Spec (Charter § *Branding*).
 
-Worked examples from the exemplar:
+> If a normative claim in the kernel cannot be reviewed or refuted without an enumeration,
+> that enumeration is a **companion**: a contract, not documentation.
 
 | Kernel claim | Without the table | Companion |
 |---|---|---|
-| "TTLs are declared per dataset, never a global constant" | unverifiable | `catalog-contract.md` |
-| "Gates are never weakened, and the verify set only grows" | unenforceable against an unenumerated set | `gate-contract.md` |
-| "The legacy phases survive the port with their contracts intact" | names no contract | `signals.md` |
-| "Three markers, never interchanged" | three words that look like synonyms | `degradation-contract.md` |
+| Each dataset has one producing pipeline and a declared time to live | cannot be verified | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md` |
+| Gates are never weakened, and the verify set only grows | cannot be enforced against a set nobody listed | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md` |
+| Three degradation markers, never interchanged | three words that look like synonyms | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/degradation-contract.md` |
+| The verdict lattice is frozen at seven rungs | names an order and does not show it | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/verdict-contract.md` |
 
-The pattern originates in `pyforge-warden` (`verdict-contract.md` / `axes.md` /
-`extraction-contract.md`); pyforge-atlas is where it was generalized.
-
-**Companions hold tables; the kernel holds the compressed normative sentence.** A companion
-that argues rather than enumerates has drifted into being a second kernel.
+1. **The ticket holds the sentence and the companion holds the table.** A companion that argues has become a second
+   kernel. Its argument goes to the memlog.
+2. **The sentence names its companion inline**, and the ticket lists the companion under `companions:` and under
+   References.
+3. **A companion sits in the initiative folder.** A companion of one Spec unit sits in the unit's folder. The prefix
+   table of `docs/foundry/capability-id-map.yaml` says which folder that is.
+4. **A companion that a program can read has a test that reads it.** Every station's `contract.md` has one, and so has
+   atlas's `catalog-contract.md`. A table no test reads is held by review.
+5. **The capabilities companion is the one every initiative has.** The ticket says what a capability is in one clause;
+   the companion keeps its intent and its success, which names the command that proves it.
+6. **A capability's text changes through `bmad-agent-po`**, its decision first on the memlog, in the ticket and in the
+   companion together.
 
 ## Provenance rules
 
-These are the ones most likely to be violated with good intentions.
+1. **Never fabricate a session record.** A plan's or a result file's record says what happened. Where a session left no
+   record, write one from durable evidence (the pull request, its merge date, the commits, the files changed) and label
+   it as derived.
+2. **A recovered original keeps its shape.** A Story file recovered word for word keeps its shape and the banner that
+   says so, even where its siblings look different. Say in the README why it differs.
+3. **Derive counts; do not restate them.** A number comes from the code, the tree or a command at the moment it is read.
+   Where a page needs one, it gives the date and the command, as the conformance table does.
+4. **A correction stays on the record, and the record is the memlog.** A wrong claim gets a `correction` line on the
+   initiative's memlog that says what was claimed and why it was wrong. The page then says only what is true
+   (the chain standard § 11).
+5. **Your own earlier claim is not evidence.** Read the file again in the session that cites it.
 
-1. **Never fabricate a session record.** A `Dev Agent Record` or `Review Triage Log` describes
-   something that happened. If the session never emitted one, say so and supply a
-   `## Delivery Record` derived from durable evidence (PR body, merge date, commit list, exact
-   file list from the diff) — labeled as derived.
-2. **Recovered originals are not normalized.** If a spec was recovered verbatim, it keeps its
-   original shape and its `<!-- RECOVERED … -->` banner even when siblings look different.
-   Uniformity is worth less than provenance. Document the asymmetry instead of erasing it.
-3. **Derive counts; do not restate them.** Every number in a companion should be reproducible
-   from the code or the API. The exemplar's "86 datasets / 7 pipelines / 7 gates" came from
-   `catalog.yml` and `pixi.toml`, and the kernel's own "six gates" prose was found wrong
-   against it.
-4. **Corrections stay on the record.** When a claim is found wrong, correct it *and* say what
-   it used to say and why it was wrong. The exemplar's ledger and SPEC both carry dated
-   corrections rather than silent edits.
+**What is cited, and in which form:**
+
+| Cited | Form | The check |
+|---|---|---|
+| A fact in a file | `path:line`, from the repository's root, or `path::name` for a function or a test | `deferred-work`, in a ledger's `verified:` and `resolution:` lines |
+| A command's verdict | the command in backticks, then its exit code | the same |
+| A capability | `<PREFIX>-CAP-n`, always with its prefix (`STEWRD-CAP-201`) | `cap-citation-check` |
+| A requirement of a ticket | `<PREFIX>-REQ-n` | `ticket-trace` |
+| A requirement of a PRD | `FR-n` or `NFR-n`, followed by the capability it realizes, `← <PREFIX>-CAP-n` | `fr-without-cap` |
+| An architecture decision | `<spine>:AD-n`; the plain `AD-n` only inside its own project | `ad-citation-check` |
+| A Story | `<epic>.<entry>`, with its station outside that station's own files (`doctor Story 83.3`) | none |
+| A deferral | `DW-<STATION>-<n>` | `deferred-work` |
+| A section of a page | the page's path, then § and the heading's own words | none |
+| A ruling | its date, and the operator's words verbatim | none |
+
+**A closed deferral cites what closed it.** `fixed` needs a `path:line` and a test node. `already fixed` needs a
+`path:line`. `obsolete` needs a `path:line`, or a command with its exit code. `duplicate of <id>` needs a row that exists
+and one cited fact.
+
+**Never cite a file only one machine has**: a path in a home folder, or an agent's private memory. `home-path-citations`
+fails it.
 
 ## Verifying conformance
 
-<!-- governance-currency:ignore-start (archived/retired by name -- these must NOT resolve) -->
-**`scripts/dream_chain_check.py` was retired 2026-08-10** (`c698d4b1ad`, superseded by Doctor
-<!-- governance-currency:ignore-end -->
-sources per the same pattern `bmad_drift_check.py` followed for its own verdict — CLAUDE.md
-§ "Keeping BMAD artifacts in sync"). Its INV-0/INV-1 half (Spec linkage) now lives at
-`python -m pyforge.doctor.sources dream-chain`; INV-2/INV-3 (station ownership, build-tree
-shape) are **still not ported** — they have never been measured by anything but a hand-run
-`find`/`grep`. That gap is now a named open question on
-`spec-fleet-consistency-standard`, rather than a caveat under a table: the dated conformance
-snapshots those runs produced were removed in the 2026-09-07 rewrite precisely because a
-hand-derived measurement pinned into a document is the failure mode this file keeps
-re-learning. INV-0/1 findings **are** the migration backlog — derived, never hand-listed.
+Run each task as `pixi run -e pyforge-guild <task>` from the repository's root, and read the verdict from the exit code,
+never through a pipe. The second column is what the task runs.
+
+| Task | Command | Holds at | A finding exits |
+|---|---|---|---|
+| `dream-chain-check` | `python -m pyforge.doctor.sources dream-chain` | 0 | 2 |
+| `memlog-fidelity-check` | `python scripts/memlog_fidelity_check.py` | 0 | 1 |
+| `chain-sprawl-check` | `python -m pyforge.doctor.sources chain-sprawl` | 0 | 2 |
+| `chain-completeness-check` | `python -m pyforge.doctor.sources chain-completeness` | 0 | 2 |
+| `ticket-trace-check` | `python -m pyforge.doctor.sources ticket-trace` | 0 | 2 |
+| `spec-lint-check` | `python -m pyforge.doctor.sources spec-lint` | 0 | 2 |
+| `forward-dependency-check` | `python -m pyforge.doctor.sources forward-dependency` | 0 | 2 |
+| `story-status-check` | `python -m pyforge.doctor.sources story-status` | 0 | 2 |
+| `capability-ledger-check` | `python -m pyforge.doctor.sources capability-ledger` | 0 | 2 |
+| `fr-without-cap-check` | `python -m pyforge.doctor.sources fr-without-cap` | 0 | 2 |
+| `deferred-work-check` | `python -m pyforge.doctor.sources deferred-work` | 0 | 2 |
+| `bmad-drift-check` | `python -m pyforge.doctor.sources bmad-drift` | 0 | 2 |
+| `chain-currency-sweep-check` | `python scripts/chain_currency_sweep_check.py` | 0 | 1 |
+| `cap-citation-check` | `python scripts/cap_citation_check.py` | 0 | 1 |
+| `ad-citation-check` | `python scripts/ad_citation_check.py` | 0 | 1 |
+| `tea-playwright-check` | `python scripts/tea_playwright_check.py` | 0 | 1 |
+| `target-version-check` | `python scripts/target_version_check.py` | 0 | 1 |
+| `canonical-names-check` | `python scripts/canonical_names_check.py` | 0 | 1 |
+| `governance-currency` | `python scripts/governance_currency_check.py` | 0 | 1 |
+| `ledger-regression-check` | `python -m pyforge.doctor.sources ledger-regression` | 0 | 2 |
+| `spec-surface-check` | `python -m pyforge.doctor.sources spec-surface` | 0 | 2 |
+
+`pixi run -e pyforge-guild detectors-ci` runs all of them but `canonical-names-check`, with the rest of the
+repository-scope detectors. Its exit 0 is part of the merge bar (`AGENTS.md` § *Running and verifying*).
+
+**One station's chain, stage by stage.** Exit 0 when the stages are there and current, 2 when one is not:
 
 ```bash
-pixi run -e local-recipes python -m pyforge.doctor.sources dream-chain            # INV-0/1 report
-pixi run -e local-recipes python -m pyforge.doctor.sources dream-chain --json     # machine-readable
-pixi run -e local-recipes governance-currency                                     # CAP-6: this file's own references resolve
+python -m pyforge.doctor.sources chain-completeness --layers --project pyforge-mason
 ```
 
-`scripts/bmad_drift_check.py` remains the `local-recipes`-scoped detector and owns the
-`dream-unowned` check (`GUILD_DREAMS` = the two constitutive Dreams).
-
-**This document is now checked, not trusted.** `governance-currency` (CAP-6,
-`scripts/governance_currency_check.py`) resolves every `bmad-*` skill name, script path and
-file reference in this file, `AGENTS.md`, `CLAUDE.md` and `docs/reference/test-charter.md`,
-and fails naming each one that no longer exists. It was written because the 16-stage table
-removed above named four skills that had not existed for two BMAD versions, and no gate
-noticed — the same class of defect INV-4 identified for detectors, applied to the prose that
-governs them.
-
-**Validate a new detector against a chain you already know.** The first cut of
-`dream_chain_check.py` reported 21 Dreams without a Spec; the true number was 11. Ten Specs
-existed but declared no link, and one had frontmatter that would not parse — which
-`except: return {}` turned silently into "missing." A detector's own bugs propagate outward
-as confident, wrong numbers, and this document repeated them until the exemplar was used as
-the test case.
-
-The mechanical spot-checks used alongside it:
+**The requirements no check holds.** Requirements 7 and 12 are one line each. Each prints nothing and exits 1 when the
+requirement holds:
 
 ```bash
-# companions all exist and are all cross-referenced from the kernel
-python3 - <<'PY'
-import yaml, re, pathlib
-p = pathlib.Path('specs/spec-<slug>')
-t = (p / 'SPEC.md').read_text()
-fm = yaml.safe_load(t.split('---')[1])
-body = t.split('---', 2)[2]
-refs = set(re.findall(r'`([a-z-]+\.md)`', body))
-for c in fm['companions']:
-    print(('OK  ' if (p / c).exists() else 'MISS'), c, '| referenced' if c in refs else '| NOT REFERENCED')
-PY
-
-# every story has exactly one contract, and no spec carries a sibling's
-grep -c '^### Story ' specs/spec-*.md
-
-# nothing Tier-3 became tracked
-git status --porcelain | grep implementation-artifacts
-
-# the switch is not desynced before any write-skill runs
-scripts/bmad-switch --current && readlink -f _bmad-output/planning-artifacts
+git ls-files | grep '/implementation-artifacts/'
+git ls-files 'src/shared/packages/pyforge-*/tests/*' | grep '/test_[^/]*\.py$' | grep -vE '/tests/(unit|integration|meta)/'
 ```
+
+This script counts requirements 1, 3, 4, 5, 6 and 13 for each initiative. It exits 0 and judges nothing:
+
+```python
+import re
+import subprocess
+from pathlib import Path
+
+import yaml
+from pyforge.core.planning_store import initiative_dir, initiatives
+from pyforge.doctor.sources import factory
+
+
+def front(path):
+    return yaml.safe_load(path.read_text(encoding="utf-8").split("---", 2)[1])
+
+
+root = Path.cwd()
+tracked = subprocess.run(["git", "ls-files", "_bmad-output"], capture_output=True, text=True, check=True).stdout.splitlines()
+rows = yaml.safe_load((root / "docs/foundry/capability-id-map.yaml").read_text(encoding="utf-8"))["capabilities"]
+units = factory._spec_companion_folders(root)
+for name in initiatives():
+    folder = initiative_dir(root, name)
+    ticket = folder / f"{folder.name}.md"
+    body = ticket.read_text(encoding="utf-8").split("---", 2)[2]
+    documents = [d for kind in ("prd", "architecture") for d in folder.glob(f"{kind}-pyforge-{name}-*")]
+    listed = [path for key in ("sources", "companions") for path in front(ticket).get(key) or []]
+    cited = re.findall(r"^- [\w ]+ — ([^\s,`]+)", body.split("\n## References", 1)[1].split("\n## ", 1)[0], re.M)
+    here = folder.relative_to(root).as_posix() + "/"
+    print(
+        name,
+        "| 1:", sum(not (d / ".memlog.md").is_file() for d in documents),
+        "| 3:", sum(not {"status", "created", "updated"} <= set(front(d / f"{d.name}.md")) for d in documents),
+        "| 4:", sum(not row["marker"] for row in rows if row["initiative"] == folder.name),
+        "| 5:", sum(not (root / path).exists() for path in listed),
+        "| 6:", sum(not (root / path).exists() and not (folder / path).exists() for path in cited),
+        "| 13:", sum(factory.classify(root / f, root, spec_companions=units) == "UNKNOWN" for f in tracked if f.startswith(here)),
+    )
+```
+
+**Validate a new detector against a chain you already know**, before you trust what it reports. A detector's own bug
+travels outward as a confident, wrong number: one that reads an unparseable file as a missing one reports work that does
+not exist.
+
+**A new station or product owner starts here:** lay the initiative as the reference has it, run `dream-chain-check`,
+`chain-completeness-check` and `ticket-trace-check` until each exits 0, then add a row to the conformance table.

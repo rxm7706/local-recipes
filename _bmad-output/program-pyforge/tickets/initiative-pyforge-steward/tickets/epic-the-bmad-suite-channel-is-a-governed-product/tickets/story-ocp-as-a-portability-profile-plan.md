@@ -6,9 +6,7 @@ created: '2026-08-23'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/docs/dreams/ocp-as-a-portability-profile.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-12-1-the-vanilla-chart-with-an-ocp-overlay.md'
+context: []
 warnings: []
 baseline_revision: 11069e182e
 shipped_ref: 'fa1436585c06e6750f1cdeffba78cb41b2c5a6e4'
@@ -55,7 +53,7 @@ Merge SHA: fa1436585c06e6750f1cdeffba78cb41b2c5a6e4
 Verification: helm lint (0 errors), workflow YAML parse; first green ocp-portability-smoke deferred to operator (CRC_PULL_SECRET + opt-in)
 Story 12-7: skipped per operator directive (attended OCP verification deferred)
 
-## Criteria from v6 epics.md (Story 12.9)
+## Criteria (Story 12.9)
 
 **Type:** infra • **Effort:** M • **Deps:** S-12.1, S-12.2 (pattern) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-78, STEWRD-CAP-79, STEWRD-CAP-80 (parent spec-pyforge-steward STEWRD-CAP-103 / pap:AD-11)
 **Surface:** platform CI (`.github/workflows/platform-ci.yml`), `deploy/README.md` honesty line

@@ -1,6 +1,6 @@
 """Where the planning store is: the one resolver (CORE-CAP-16; marshal Story 139.1).
 
-After the move to BMAD v7 the estate's planning store is one program, ``program-pyforge``, under
+The estate's planning store is one program, ``program-pyforge``, under
 ``_bmad-output/``. It holds one initiative for each of the eight stations and a ninth, the guild's, which holds the
 four governance Specs and is no station (operator rulings 2026-12-07 (ah), (ai) and (bf)). Every station asks this
 module where its initiative is, for a checkout root it passes, and builds any path under the initiative from

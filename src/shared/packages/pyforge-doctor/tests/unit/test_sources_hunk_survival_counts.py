@@ -1,7 +1,7 @@
-"""Doctor Story 78.2 (DOCTOR-CAP-102, amended 2026-11-30; rows DW-doctor-cursor-pilot-2026-11-30-2 and
+"""Doctor Story 78.2 (DOCTOR-CAP-102; rows DW-doctor-cursor-pilot-2026-11-30-2 and
 DW-doctor-cursor-pilot-2026-11-30-3): hunk survival counts a repeated line, and fails closed in CI.
 
-Row -2, the count rule. A hunk whose lines no longer read contiguous at head is undone when the 2026-11-29 rule says so
+Row -2, the count rule. A hunk whose lines do not read contiguous at head is undone when the 2026-11-29 rule says so
 (none of its telling added lines is in the file and every telling removed line is), or when its lines are counted
 against the fix commit's own post-image: each telling line it added occurs at head fewer times by at least its copies in
 the hunk, each telling line it removed occurs at least its copies more, and either it removed a telling line or its own
@@ -316,7 +316,7 @@ def test_the_fixtures_change_what_they_say() -> None:
 # ---------------------------------------------------------------------------------------------------------------
 
 
-#: Bug 77.3: the fix stops calling a reader and marks the import it no longer uses; the lines between keep the two hunks
+#: Bug 77.3: the fix stops calling a reader and marks the import it leaves unused; the lines between keep the two hunks
 #: apart.
 _GATE_NAME = "    is_result_file,\n"
 _GATE_MARKED = "    is_result_file,  # noqa: F401 -- unused; a later commit takes it out\n"

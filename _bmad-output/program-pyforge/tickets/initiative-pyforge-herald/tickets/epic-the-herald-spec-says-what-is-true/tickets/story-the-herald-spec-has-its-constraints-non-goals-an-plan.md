@@ -8,35 +8,32 @@ difficulty: medium
 story: '50.2'
 spec: pyforge-herald
 surface:
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/artifact-tracking-matrix.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/workflow-stages.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/six-act-framework.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/station-roster.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/bridge-protocol.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/epic-structure.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/facts-ledger.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/prds/prd-pyforge-herald-2026-08-01/prd.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/architecture/architecture-pyforge-herald-2026-08-01/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/briefs/brief-pyforge-herald-2026-08-01/brief.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed.md   # its own `deferred:` entry
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-50-3-herald-s-public-contract-is-one-companion-and-a-meta-test-holds-the-code-to-it.md   # `deferred:` entry only
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids.md   # `deferred:` entry only, if Story 50.4 listed one
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-52-1-herald-s-live-tree-readers-carry-the-live-tree-marker.md   # `deferred:` entry only
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-52-2-herald-s-landing-record-names-this-checkout-s-forge-and-its-package-names-python-3-14.md   # `deferred:` entry only
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/artifact-tracking-matrix.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/workflow-stages.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/station-roster.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/bridge-protocol.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epic-structure.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/brief-pyforge-herald-2026-08-01/brief-pyforge-herald-2026-08-01.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-the-herald-spec-has-its-constraints-non-goals-an-plan.md   # its own `deferred:` entry
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-herald-s-public-contract-is-one-companion-and-a-plan.md   # `deferred:` entry only
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-herald-s-source-comments-and-docstrings-cite-the-plan.md   # `deferred:` entry only, if Story 50.4 listed one
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-suite-and-package-stand-as-an-oracle-a/tickets/story-herald-s-live-tree-readers-carry-the-live-tree-m-plan.md   # `deferred:` entry only
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-suite-and-package-stand-as-an-oracle-a/tickets/story-herald-s-landing-record-names-this-checkout-s-fo-plan.md   # `deferred:` entry only
   - docs/dreams/pyforge-herald.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/retros/retro-pyforge-herald-2026-11-*.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/implementation-readiness-report-2026-11-*.md
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md
   - docs/dreams/pyforge-herald.md
   - docs/dreams/pyforge-unifying-strategy.md
@@ -67,7 +64,7 @@ facts-ledger). CHAIN-STANDARD § 3 step 7 needs one last writer: once the code s
 read shipped, and the PRD, spine, brief, epics and Dream carry the landing.
 
 **Approach:** Runs last in herald's unit, after every code story, in one session: memlog entries first, then one
-anchored script re-derive of `SPEC.md` (both self-validate passes logged), then the cascade. No code changes. It is
+anchored script re-derive of the initiative ticket (both self-validate passes logged), then the cascade. No code changes. It is
 the second and last build-time writer of the Spec.
 
 - **(a) Three sections.** Constraints, Non-goals and Assumptions are re-derived from the memlog entries of those
@@ -93,9 +90,9 @@ the second and last build-time writer of the Spec.
   that the widened `surface:` newly governs and that this PR did not change (`scripts/deck_export.py`); otherwise those
   paths read `drift-presumed`. Doctor:S-58.4 runs the scoped stamp once, after the last edit.
 - **(g) Cascade.** `updated:` and one dated line on the PRD, the spine (no AD: the how did not change), the brief and
-  `epics.md`. The PRD's FR text is the mint's and is only verified here.
-- **(h) Ledger.** This story does not write it. The CLOSE-LEDGERS job promotes every story of this change to `done`
-  (Tier-3 feed, then `sprint-ledger-sync -- --project herald`, then `story-status-check`).
+  `tickets.toml`. The PRD's FR text is the mint's and is only verified here.
+- **(h) Ledger.** This story does not write it. The CLOSE-LEDGERS job promotes every story of this change to `done`,
+  then runs `story-status-check`.
 - **(i) Deferred-work ledger.** It writes, with their ids verbatim, the rows the other stories' Planned deferral
   sections name, each with that story spec's `deferred:` entry in the same change:
   `DW-herald-50-3-2`, `DW-herald-52-1-1` and `DW-herald-52-2-1`. If Story 50.4 listed a citation the remint map could
@@ -122,9 +119,9 @@ Type / Effort / Deps: chore / M / S-50.1, S-50.3, S-50.4, S-51.1, S-51.2, S-52.1
 - Read every verdict from the exit code.
 
 **Never:**
-- Never hand-edit `SPEC.md`, never run `spec_surface_check.py --write-baseline` (doctor:S-58.4 stamps once), and never
+- Never hand-edit the initiative ticket, never run `spec_surface_check.py --write-baseline` (doctor:S-58.4 stamps once), and never
   append a reconcile line to another Spec's memlog.
-- Never write `sprint-status-ledger.yaml` or the Tier-3 feed.
+- Never write a plan's `status` by hand, or the Tier-3 feed.
 - Never rewrite a companion's body, and never move a CAP id.
 
 ## Acceptance Criteria
@@ -154,7 +151,7 @@ EOF
 - **AC3 — Why is measured and dated.**
   `git grep -nF -e '1764 lines' -e '26 subparsers' -e 'spec-herald-moments-2-4-live-backend`, `in-progress`' -- _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`.
   Expected: exit 1 (no match).
-- **AC4 — The audit's unnamed items are named.** Run `grep -c` on `SPEC.md` for each of `scripts/deck_export.py`,
+- **AC4 — The audit's unnamed items are named.** Run `grep -c` on the initiative ticket for each of `scripts/deck_export.py`,
   `  - contract.md`, `export_notices_snapshot.py`, `pyforge-herald-test-built`, `marketplace.ts` and
   `cannot be regenerated`. Expected: six counts, each at least 1.
 - **AC5 — Each 2026-08-02 companion is dated.**
@@ -285,7 +282,7 @@ EOF
 ## Planned deferral (written at build)
 
 The row below is not in the deferred-work ledger yet. This story writes it to
-`planning-artifacts/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` and adds it to this spec's `deferred:` frontmatter in the same change,
 because `deferred-work-check` refuses a frontmatter deferral with no tracked twin. Station deferred-work rows are
 written at build, never at mint.
 
@@ -305,7 +302,7 @@ severity, where it is and the problem, then what round 1 did (2026-11-12).
    the gap. The self-validate passes and the readiness report called the five-field contract whole regardless.
    **Fixed.** One `(assumption by claude)` memlog entry restores it with its provenance (`broadsheet`, `modernist`
    and `nocturne`, 84 tracked files on 2026-11-12; excluded from the deck roster by name in `scripts/fleet_scan.py`'s
-   `_NOT_A_DECK`; read by path only by `pptx_native.py`). `SPEC.md` was written back from its HEAD copy (a file
+   `_NOT_A_DECK`; read by path only by `pptx_native.py`). the initiative ticket was written back from its HEAD copy (a file
    write, not a git write) and re-rendered by `render_50_2.py` with the bullet added. The counts move to 10
    Assumptions bullets and five entries recorded that day, in `updated:`, in the section's italic note and in a
    superseding `(decision by claude)` memlog entry: the memlog is append-only, so the earlier sections decision stays
@@ -385,7 +382,7 @@ severity, where it is and the problem; what round 2 did (2026-11-12) follows the
    `## Constraints`, `## Non-goals` and `## Assumptions`; the memlog decision of 2026-09-09 (memlog line 262). Round 1
    fixed one dangling citation (spec-pyforge-herald:HERALD-CAP-30's "see Assumptions"), but audit MUST 3 names a second one
    ("yet line 96 and HERALD-CAP-30 cite them"): the note still reads "HER-1, HER-2, HER-3 and both Constraints/two of the
-   Non-goals below are unchanged from the pre-consolidation version", and no section below carries them. `SPEC.md`
+   Non-goals below are unchanged from the pre-consolidation version", and no section below carries them. the initiative ticket
    at `4251c42229^` had two station-level constraints ("The Dream is Tier 0 and this Spec is Tier 2"; "Ownership does
    not move with the work") and two station-level non-goals ("Owning the console", its Guildhall referent pending a
    Charter amendment; "Infrastructure. Moved to Marshal"). The 2026-09-17 fold dropped all four, none was ever a typed
@@ -413,7 +410,7 @@ severity, where it is and the problem; what round 2 did (2026-11-12) follows the
 **What round 2 did (2026-11-12).**
 
 1. **Fixed.** Each of the four station-level entries still holds, so each is restored, not retired, by one typed memlog
-   entry with its provenance (`SPEC.md` at `4251c42229^`, first written 2026-07-29 in `55ce2f4bae`, dropped by the
+   entry with its provenance (the initiative ticket at `4251c42229^`, first written 2026-07-29 in `55ce2f4bae`, dropped by the
    2026-09-17 fold): two `(constraint by claude)` entries (the Tier 0 and Tier 2 rule, which AGENTS.md § The tiers
    still states; "Ownership does not move with the work", Charter §5's outcome-and-mechanism rule) and two
    `(non-goal by claude)` entries ("Owning the console", its rule left un-reworded as the question entry of 2026-09-09
@@ -421,7 +418,7 @@ severity, where it is and the problem; what round 2 did (2026-11-12) follows the
    `(assumption by claude)` entry renders the 2026-09-09 decision's Guildhall dependency, re-measured that day: the
    Charter's open question is still open, factory-console's Dream is archived and its Spec absorbed, and
    `retired-console-check` is registered. A superseding `(decision by claude)` entry sets the counts (10, 5 and 11
-   bullets). `SPEC.md` was written back from its HEAD copy (a file write) and re-rendered by `render_50_2.py`, which
+   bullets). the initiative ticket was written back from its HEAD copy (a file write) and re-rendered by `render_50_2.py`, which
    now also asserts the two citation anchors (the consolidation note and spec-pyforge-herald:HERALD-CAP-30's "see
    Assumptions") once in the pre-render copy, each added bullet once and each section's bullet count in its output;
    a second run refuses. Both self-validate passes are logged as memlog events: the coherence pass resolves every
@@ -450,7 +447,7 @@ severity, where it is and the problem; what round 2 did (2026-11-12) follows the
    `…; pixi run -e pyforge-guild fr-without-cap-check`. New: `…; pixi run --frozen -e pyforge-guild
    fr-without-cap-check`. The two `grep -c` counts and their expected `1` and `1` are unchanged.
 4. **Fixed.** Every capability id in the retro and the readiness report now reads `spec-pyforge-herald:CAP-n` (a range
-   as `spec-pyforge-herald:HERALD-CAP-58..HERALD-CAP-61`), and AD-23 reads `herald:AD-23`, the spine prefix herald's `epics.md`
+   as `spec-pyforge-herald:HERALD-CAP-58..HERALD-CAP-61`), and AD-23 reads `herald:AD-23`, the spine prefix herald's `tickets.toml`
    uses; `grep -P '(?<![:\w.-])(CAP|AD)-\d+'` finds no bare id in either file.
 
 **Round 2 result (2026-11-12).** Every acceptance command was re-run on the round-2 tree, each verdict read from its
@@ -469,7 +466,7 @@ This ruling binds the implementer and the reviewer. It closes round 3's major in
 items are restored or retired (the reviewer's option a). The absorbed Specs' SPEC-text bullets are tracked, not
 restored.
 
-1. **Herald's own five pre-fold items** (herald's SPEC.md at `4251c42229^`). Give each item one typed memlog
+1. **Herald's own five pre-fold items** (herald's initiative ticket at `4251c42229^`). Give each item one typed memlog
    entry. Write it with `uv run _bmad/scripts/memlog.py` from the repo root, and cite that provenance in it.
    - Restore the non-goals "Replacing Moment 1" and "Marketing proclamation". Only update their wording to
      today's names.
@@ -508,10 +505,10 @@ round 3 did follows, by ruling item.
    6, the readiness report's `DW-herald-50-2-2` concern row, the round-2 superseding decision on
    `../../../.memlog.md` and this spec's round-2 line ("every loss of the fold"). Round 2 claimed every
    loss of the 2026-09-17 fold (`4251c42229`) was restored or tracked, and the ledger row's evidence said round 2
-   "restored what the fold dropped from SPEC.md itself". Neither held. Five items of herald's own `SPEC.md` at
+   "restored what the fold dropped from the initiative ticket itself". Neither held. Five items of herald's own initiative ticket at
    `4251c42229^` were rendered nowhere, retired by no change entry and named in no row: the constraints
    "Multi-surface readiness" and "No silent shipping", and the non-goals "Replacing Moment 1", "Implementing
-   automation yet" and "Marketing proclamation". And the fold stubbed the nine absorbed Specs' `SPEC.md`, whose 89
+   automation yet" and "Marketing proclamation". And the fold stubbed the nine absorbed Specs' the initiative ticket, whose 89
    Constraints, Non-goals and Assumptions bullets at `4251c42229^` stood against 26 typed memlog entries, while the row
    scoped the loss to the archived typed entries alone.
 2. **minor** — bare ids in text this story wrote: the spine's § Currency reconciliation — 2026-11-12 (its citations
@@ -521,9 +518,9 @@ round 3 did follows, by ruling item.
 
 **What round 3 did (2026-11-12), by ruling item.**
 
-1. **Herald's five pre-fold items: closed.** Five typed memlog entries, each citing `SPEC.md` at `4251c42229^` (line
+1. **Herald's five pre-fold items: closed.** Five typed memlog entries, each citing the initiative ticket at `4251c42229^` (line
    174, 181, 196, 197 or 198), its first writing on 2026-08-02 by the consolidation (`0db72d1e9b`) and its archived
-   source line (spec-herald-pitch `SPEC.md:153`; spec-herald-moments-2-4 `SPEC.md:87`, `:93`, `:97`, `:99`).
+   source line (spec-herald-pitch `the initiative ticket:153`; spec-herald-moments-2-4 `the initiative ticket:87`, `:93`, `:97`, `:99`).
    "Replacing Moment 1" and "Marketing proclamation" are restored by `(non-goal by claude)` entries, worded with
    today's names only (`herald deck`, spec-pyforge-herald:HERALD-CAP-4..HERALD-CAP-10; `herald progress`, `herald success` and
    `herald notice`, spec-pyforge-herald:HERALD-CAP-11..HERALD-CAP-13). "Implementing automation yet" is retired by a `(change by
@@ -539,13 +536,13 @@ round 3 did follows, by ruling item.
    bullets, and the order (the constraint after the etag bullet, the two non-goals after "Real-time collaboration", as
    the pre-fold text ordered them), and says why the typed-minus-retired arithmetic reads one under the bullets in
    Constraints and Non-goals: the two retire entries of this round retire SPEC-text items that had no typed entry.
-   `SPEC.md` was written back from its HEAD copy (a file write) and re-rendered once by `render_50_2.py`, which now
+   the initiative ticket was written back from its HEAD copy (a file write) and re-rendered once by `render_50_2.py`, which now
    also asserts the three added bullets once and in their places, no bullet for the two retired items, and the new
    counts. Both self-validate passes are logged as memlog events: the render is byte-identical (the same script re-run
-   on a scratch HEAD copy outside the worktree writes a file equal to `SPEC.md` byte for byte), and a second run
+   on a scratch HEAD copy outside the worktree writes a file equal to the initiative ticket byte for byte), and a second run
    refuses and writes nothing (on the worktree, and with its own output as the pre-render copy). Against the round-2
    render only `updated:`, the Constraints and Non-goals italic notes and the three added bullets differ; every round-2
-   bullet stands byte for byte. Each of the 12 Constraints and 10 Non-goals bullets of herald's `SPEC.md` at
+   bullet stands byte for byte. Each of the 12 Constraints and 10 Non-goals bullets of herald's initiative ticket at
    `4251c42229^` is now rendered, retired by a dated change entry, or was already struck in that text ("Re-specifying
    Moments 2–4", AMENDED 2026-08-02).
 2. **The nine absorbed Specs' SPEC-text items: tracked, not restored.** `DW-herald-50-2-2`'s evidence and fix are
@@ -585,7 +582,7 @@ all in the window doctor Story 58.4 closes); AC15 `2026-11-12 2026-11-11`; AC16 
 exit 0, `pyforge-herald: current`; AC18 `2`; AC19 `1 []`. Doctor's three live deferred-work and hygiene test modules
 (8 passed) and herald's `test_public_contract.py` and `test_verify_claims_emit.py` (47 passed) are green.
 
-## Criteria from v6 epics.md (Story 50.2)
+## Criteria (Story 50.2)
 
 As a reader of herald's Spec and its chain,
 I want the Spec's Constraints, Non-goals and Assumptions back, its Why measured, its companions dated, HERALD-CAP-46 and HERALD-CAP-62 marked shipped, and the PRD, spine, brief, epics and Dream re-stamped,
@@ -594,8 +591,7 @@ So that the Spec is a whole five-field contract and herald's chain reads current
 **Type:** chore • **Effort:** M • **Deps:** S-50.1, S-50.3, S-50.4, S-51.1, S-51.2, S-52.1, S-52.2 • **FR/AD:** no FR or AD moves; spec-pyforge-herald HERALD-CAP-46 and HERALD-CAP-62 flip to shipped; the Spec's Constraints, Non-goals and Assumptions re-derived from the memlog; CHAIN-STANDARD § 3 step 7 • Dream 2026-11-10 (cutover readiness)
 **Cross-station gate:** steward Story 121.7 (the capability ledger regenerated after every Spec sweep), held by the single PR's integration order, not by a ledger `blocked` row
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `planning-artifacts/specs/spec-pyforge-herald/SPEC.md` and `.memlog.md` (the three sections, `surface:` gains `scripts/deck_export.py`, `companions:` gains `contract.md`, the Why measured and dated, HERALD-CAP-46 and HERALD-CAP-62 shipped, one `Surface reconcile` event per story naming each governed path it moved); the six 2026-08-02 companions (one `> **Standing:**` line each) and `facts-ledger.md` (line 50, and a note on line 40); the PRD, the spine, the brief and `epics.md` (re-stamps); `planning-artifacts/deferred-work-ledger.md` (the rows the other stories' Planned deferral sections name, `DW-herald-50-2-1`, `DW-herald-cutover-2026-11-10-1` and `-2`); the `deferred:` frontmatter of its own story spec and of the spec-50-3, spec-50-4 (only if Story 50.4 listed an unplaced citation), spec-52-1 and spec-52-2 story specs; `docs/dreams/pyforge-herald.md` (the landed line); a new `retros/retro-pyforge-herald-2026-11-*.md` and `implementation-readiness-report-2026-11-*.md`
-**Spec:** `planning-artifacts/specs/spec-50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` and `.memlog.md` (the three sections, `surface:` gains `scripts/deck_export.py`, `companions:` gains `contract.md`, the Why measured and dated, HERALD-CAP-46 and HERALD-CAP-62 shipped, one `Surface reconcile` event per story naming each governed path it moved); the six 2026-08-02 companions (one `> **Standing:**` line each) and `facts-ledger.md` (line 50, and a note on line 40); the PRD, the spine, the brief and `tickets.toml` (re-stamps); `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` (the rows the other stories' Planned deferral sections name, `DW-herald-50-2-1`, `DW-herald-cutover-2026-11-10-1` and `-2`); the `deferred:` frontmatter of its own story spec and of the spec-50-3, spec-50-4 (only if Story 50.4 listed an unplaced citation), spec-52-1 and spec-52-2 story specs; `docs/dreams/pyforge-herald.md` (the landed line); a new `retros/retro-pyforge-herald-2026-11-*.md` and `implementation-readiness-report-2026-11-*.md`
 **Given** the seven other stories of Epics 50, 51 and 52 are done on the integration branch, and the Spec's headings are Why, Capabilities, Fold provenance and Open Questions only
 **When** the story re-derives the Spec once from the memlog (constraints, non-goals and assumptions, the new assumptions, the frontmatter, the Why, the two marker flips, the reconcile events) and then re-stamps the chain
 **Then** `## Constraints`, `## Non-goals` and `## Assumptions` exist, each rendering every live memlog entry of its type; no capability reads `ready`; HERALD-CAP-46 names only check keys `verify_claims.py` has; every governed path the change moved has a reconcile line naming its full path

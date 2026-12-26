@@ -15,7 +15,6 @@ surface:
   - 'scripts/flag_inventory.py'
   - 'tests/scripts/test_flag_rule.py'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
 warnings: []
 deferred: []
@@ -83,7 +82,7 @@ Ledger key: `70-1-the-flag-scripts-read-each-story-spec-once-and-each-path-witho
 
 **Acceptance:** AC1: 512 passed. AC2: 1,235 passed, 3 skipped.
 
-## Criteria from v6 epics.md (Story 70.1)
+## Criteria (Story 70.1)
 
 As the operator whose PRs wait on the Detectors job's library part,
 I want the flag inventory and the flag gate to stop re-parsing the same frontmatter and re-walking the same paths,
@@ -92,7 +91,6 @@ So that the suite's two live inventory runs, its floor, take half the time.
 **Type:** chore • **Effort:** S • **Deps:** 34.4 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/flag_rule.py`, `scripts/flag_inventory.py`, `tests/scripts/test_flag_rule.py`
-**Spec:** `planning-artifacts/specs/spec-70-1-the-flag-scripts-read-each-story-spec-once-and-each-path-without-walking-its-parents.md`
 **Given** a live inventory run takes 17.0 s, most of it YAML-parsing each story spec's frontmatter four times and testing each of 105,354 paths against the root by resolving it and walking its parents
 **When** the frontmatter parse is kept by its text (each caller gets a copy), `repo_relative` resolves only when the lexical form is not under the root, and `flag_rule.lexical_tail` decides `relative_to` in one comparison
 **Then** the inventory runs in 7.8 s and the gate in 2.9 s (from 4.75 s), and their eight reports, outputs, judgments and frontmatter reads are identical to `origin/main`'s

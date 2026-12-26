@@ -2,7 +2,7 @@
 
 Complete workflow pipeline for Herald Pitch Expansion from Design authoring to multi-format export and delivery.
 
-> **Standing:** a record of 2026-08-02, the seven-stage workflow planned for the pitch expansion; not re-checked line by line. The live deck workflow is `docs/how-to/presentation-deck.md` with the deck verbs `contract.md` lists, its run commands use `-e pyforge-guild`, and Stages 4b and 6 (narration and the manticore render) retired with spec-pyforge-herald:HERALD-CAP-6 on 2026-11-10 (Story 50.2, 2026-11-12). The Claude Design legs of Stages 1–3 (seeding, authoring in Design, the etagged pull) retired with spec-pyforge-herald:HERALD-CAP-4 on 2026-11-28: deck sources are authored in the repository (HERALD-CAP-1), and the refresh run (HERALD-CAP-66) replaces the pull.
+> **Standing:** a record of 2026-08-02, the seven-stage workflow planned for the pitch expansion; not re-checked line by line. The live deck workflow is `docs/how-to/presentation-deck.md` with the deck verbs `contract.md` lists, its run commands use `-e pyforge-guild`, and Stages 4b and 6 (narration and the manticore render) do not run: spec-pyforge-herald:HERALD-CAP-6 is retired (Story 50.2, 2026-11-12).
 
 ---
 
@@ -20,11 +20,11 @@ Complete workflow pipeline for Herald Pitch Expansion from Design authoring to m
 - All decisions logged to `.memlog.md` (canonical source of truth)
 
 **Outputs:**
-- ✓ SPEC.md kernel (5 fields, 7 capabilities)
+- ✓ the initiative ticket kernel (5 fields, 7 capabilities)
 - ✓ .memlog.md (decision log)
 - ✓ Companion files (artifact tracking, workflow, framework, stations)
 
-**Who does it**: BMAD skills (`bmad-spec` → `bmad-prd` → `bmad-architecture` → `bmad-create-epics-and-stories`)
+**Who does it**: BMAD skills (`bmad-agent-po` → `bmad-agent-pm` → `bmad-agent-architect` → `bmad-agent-po`)
 
 ---
 
@@ -319,7 +319,7 @@ npm install
 
 ```
 ┌─ Stage 1: Spec ─────────────────────────────────────────┐
-│ Dream → SPEC.md (kernel + companions)                   │
+│ Dream → the initiative ticket (kernel + companions)                   │
 └─────────────────────────────────────────────────────────┘
                            ↓
 ┌─ Stage 2: Design ───────────────────────────────────────┐
@@ -365,7 +365,7 @@ npm install
 
 ## Checklist: Seven Stages
 
-- [ ] **Stage 1**: Spec produced (SPEC.md + companions + .memlog.md)
+- [ ] **Stage 1**: Spec produced (the initiative ticket + companions + .memlog.md)
 - [ ] **Stage 2**: 9 Design projects seeded; prototypes authored; speaker notes complete
 - [ ] **Stage 3**: All 9 `.dc.html` protos pulled; all `.md` variants extracted
 - [ ] **Stage 4a**: `npm run build` passes; HTML renderss; fragments regenerable

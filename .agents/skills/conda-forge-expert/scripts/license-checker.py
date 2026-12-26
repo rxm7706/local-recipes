@@ -209,8 +209,6 @@ def extract_license_info(recipe_path: Path) -> tuple[Optional[str], Optional[str
     return license_id, license_file
 
 
-# Provenance: check_license_semantics ported from OT-FT-CDO/auto-recipe@8b53eda
-# src/auto_recipe/verify/checks.py (operator-owned org).
 _COPYLEFT_AXIS_RE = re.compile(
     r"^(GPL|LGPL|AGPL|GFDL)-[\d.]+-(only|or-later)$",
     re.IGNORECASE,

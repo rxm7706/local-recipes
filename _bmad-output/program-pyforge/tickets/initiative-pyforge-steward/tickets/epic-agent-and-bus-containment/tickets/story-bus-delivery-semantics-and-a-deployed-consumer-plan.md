@@ -10,7 +10,6 @@ baseline_revision: "1af2ca2b629b3f9a83da8ebe9d651d56a89de9b3"
 followup_review_recommended: true
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -274,9 +273,8 @@ subscribing station; register the Warden→Doctor→Mason vocabulary; add
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `42-3-bus-delivery-semantics-and-a-deployed-consumer`. Host never imports `pyforge.*`. Consumer group name = station token. One stream, one DLQ (AD-8). Loop-depth ceiling unchanged.
+Ledger key `42-3-bus-delivery-semantics-and-a-deployed-consumer`. Host never imports `pyforge.*`. Consumer group name
+= station token. One stream, one DLQ (AD-8). Loop-depth ceiling unchanged.
 
 **Block If:** Implementation would add a second bus, trim the DLQ automatically, or make retries unbounded again.
 
@@ -292,7 +290,7 @@ Ledger key `42-3-bus-delivery-semantics-and-a-deployed-consumer`. Host never imp
 - [x] traceparent extension + Celery header propagation
 - [x] Tests incl. real redis-server
 - [x] Review-pass findings P1–P17 applied (2026-09-03; see Verification § Review pass)
-- [x] Ledger `42-3-bus-delivery-semantics-and-a-deployed-consumer` → `review` (done 2026-09-03 via `sprint-ledger-sync --project steward`); `done` follows landing.
+- [x] Ledger `42-3-bus-delivery-semantics-and-a-deployed-consumer` → `review` (done 2026-09-03); `done` follows landing.
 
 ## Verification
 
@@ -381,7 +379,7 @@ Ledger key `42-3-bus-delivery-semantics-and-a-deployed-consumer`. Host never imp
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 42.3). Sprint change proposal:
+`tickets.toml` Story 42.3). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
 ## Review Triage Log
@@ -431,7 +429,6 @@ Blocking condition: none
 - `src/platform/deploy/charts/platform/templates/consume-events-deployment.yaml` (new) — one Deployment per station in `events.consumers`.
 - `src/platform/deploy/charts/platform/templates/redis-networkpolicy.yaml`, `templates/_helpers.tpl`, `values.yaml`, `src/platform/deploy/README.md` — consumer admission, fullname helper, `events:` values, docs.
 - `src/platform/tests/test_cloudevents_redis_broker.py`, `src/platform/tests/test_chart_invariants.py` — 31 story tests (six ACs, never-clauses, real redis-server, chart invariants, review-pass regressions).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` (`42-3-… → review`), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, this spec.
 
 **Review findings breakdown.** 17 patches applied (1 high, 4 medium, 12 low); 6 deferred (2 medium, 4 low) into the frontmatter `deferred` list; 21 rejected as noise or outside the intent (deterministic-error fast-fail, span-per-hop/tracestate, publish-time schema binding, compose service, station reactions, pass-based harvest cadence, Redis < 7 shapes, and similar). No intent_gap, no bad_spec, no loopback.
 
@@ -445,7 +442,7 @@ Blocking condition: none
 
 **Residual risks.** See the `deferred` list: CI proves the delivery semantics only against the in-memory double (no `redis-server` in `platform-ci-test`); same-group crash-mid-handler remains at-most-once (A-3, out of scope); the handler timeout is a budget, not an enforced limit; consumer names are pod names (dead consumers accumulate); no in-process broker reconnect and no liveness probe on the consumer Deployment; compose has no consumer service and, with one `REDIS_URL`, the canopy:AD-10 guard would refuse one there. The ledger key stays at `review`; `done` follows landing via the marshal's promotion.
 
-## Criteria from v6 epics.md (Story 42.3)
+## Criteria (Story 42.3)
 
 As a platform operator,
 I want attempt-counted retries with backoff, DLQ for well-formed failing events, a deployed consumer per station, and `traceparent` on the envelope,

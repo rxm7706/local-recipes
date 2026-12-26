@@ -17,7 +17,7 @@ contract's copy and adds the tree, the faces and the do-not-carry list. Rewritte
 
 ## The capability ledger (rulings 2026-11-10)
 
-The plan has one layer: the **capability ledger**, `docs/foundry/capability-ledger.yaml`, one row per capability of a live Spec. `steward cutover plan --regenerate` writes the derived fields (id, spec, station, heading, path) from the live Specs and keeps the decided ones; `--append` adds rows for new capabilities only (`spec-foundry-capability-ledger:CAPBLT-CAP-1`, `fnd:AD-25`). A row's mode is `rebuild` (B re-derives it; A is its oracle until `verified-in-foundry`), `retire` (never appears on B), `A-only` (with an expiry Story or date) or `B-only` (named on a Spec before `done`), plus `pending` for a row waiting on a named operator question. Its state is `planned`, `rebuilding`, `verified-in-foundry` or `cut`. There is no file manifest. The seed of foundry is `docs/dreams/` plus every Spec and spine `.memlog.md`, `archive/**/.memlog.md` included, with no backfill; every rendered document is re-derived there (`fnd:AD-20`), and a Frame is a pointer to that seed. A rebuild is a regeneration drill with the archive as oracle (`fnd:AD-18`, `fnd:AD-21`); a capability entering `rebuilding` freezes its source at once, and Doctor judges the freeze (`fnd:AD-22`).
+The plan has one layer: the **capability ledger**, `docs/foundry/capability-ledger.yaml`, one row per capability of a live Spec. `steward cutover plan --regenerate` writes the derived fields (id, spec, station, heading, path) from the live Specs and keeps the decided ones; `--append` adds rows for new capabilities only (`spec-foundry-capability-ledger:CAPBLT-CAP-1`, `fnd:AD-25`). A row's mode is `rebuild` (B re-derives it; A is its oracle until `verified-in-foundry`), `retire` (never appears on B), `A-only` (with an expiry Story or date) or `B-only` (named on a Spec before `done`), plus `pending` for a row waiting on a named operator question. Its state is `planned`, `rebuilding`, `verified-in-foundry` or `cut`. There is no file manifest. A rebuild is a regeneration drill with the archive as oracle (`fnd:AD-18`, `fnd:AD-21`); a capability entering `rebuilding` freezes its source at once, and Doctor judges the freeze (`fnd:AD-22`).
 
 **Mode is decided per row by the written rules of `spec-foundry-capability-ledger` `modes.md`** (operator 2026-11-10; the four scored signals are retired). The rulings: a capability whose artifact is deleted on A is `retire`; a closed one-time campaign is `retire`; host, platform and portal capabilities are `A-only` with Story 121.5 as expiry; the testing kit is `rebuild`; conda-forge-expert is `A-only` on mason Story 39.2; a capability never built is `B-only` when a live `blocked` or `backlog` Story carries it and `retire` when none does. By area (the ledger rows decide; this table summarises them):
 
@@ -54,7 +54,7 @@ carries a foundry URL. This campaign's publish path is SelfExplainML (D2);
 
 | Phase | CAP | Story | Do | Done when | Gate |
 |---|---|---|---|---|---|
-| — | CUTOVR-CAP-2 input, CUTOVR-CAP-9 | 44.1 | **Retired 2026-11-10** (operator, second addendum ruling 3): its file-manifest half retired with `steward cutover apply`; its ledger half lands in Stories 121.1 to 121.7 | — | the ledger key stays `blocked` and is never dispatched |
+| — | CUTOVR-CAP-2 input, CUTOVR-CAP-9 | 44.1 | **Retired 2026-11-10** (operator, second addendum ruling 3): there is no file manifest and no `steward cutover apply`; its ledger half lands in Stories 121.1 to 121.7 | — | the ledger key stays `blocked` and is never dispatched |
 | — | Constraints | 44.2 document fixes | R-23 `readOnlyRootFilesystem` + Windows / free-threading claims aligned to the Containerfile and `pixi.toml` platforms; R-24 Keycloak `26.4.0` pinned once; R-25 "no station-domain models on `django-<station>`"; `stack.md` / `convergence.md` floor `3.12.*` → `3.14.*` | edits land; `DW-RT-2026-09-02-7/-8/-9` resolved | — |
 | 0 — Open foundry | CUTOVR-CAP-1 | 44.3 | create `rxm7706/python-foundry` (private), workspace `pyforge`, empty of recipes, lean `pixi.toml`, estate-only CI; env export automated or not carried (R-17a) | clone exists; fresh-clone local `detectors-ci` + `platform-ci-local` green (CRC IFF Helm chart present); GHA twin may stay red | **outward**; operator-flipped; done 2026-09-13 |
 | 1a — retired | CUTOVR-CAP-2 | 44.4 | **Retired 2026-11-10** (operator ruling 2): no package fold; B rebuilds the kernel (Epic 54, `fnd:CUTOVR-CAP-11`) | — | the ledger key stays `blocked` and is never dispatched |
@@ -64,7 +64,7 @@ carries a foundry URL. This campaign's publish path is SelfExplainML (D2);
 | 4 — Working set | CUTOVR-CAP-5 | 44.8 | carry in-flight and sole-maintainer recipes into the working set only | `factory/recipes/` is the working set; universe not copied (count ceiling asserted against a working-set list) | deps 44.7 |
 | 5 — Mason → conda-forge | CUTOVR-CAP-6 | 44.9 | `submit` → staged-recipes or bot fork; `update` → feedstock maintainer-edit | an agent PR never opens `local-recipes` (asserted on the submit path) | **outward + Mason**; deps 44.8 (and 44.6, retired 2026-11-10) |
 | — | CUTOVR-CAP-1..3 | 44.11 Windows-native estate | generated per-machine links (junctions on Windows), long-path preflight, no shell-only tasks, win-64 CI leg, `var/` state home | link check and detectors green on a Windows runner; a stock Windows clone runs recipes and station CLIs | deps 44.3 |
-| — | CUTOVR-CAP-2 prerequisite | 44.13 memlog fidelity | in `local-recipes`: fold every hand-edit in a rendered SPEC.md (unifying strategy first) back into memlog entries; prove each Spec re-renders without loss | `bmad-spec` re-derive of every Spec is byte-equivalent to the rendered file, or the diff is recorded as memlog entries | done 2026-09-10; `scripts/memlog_fidelity_check.py` holds the seed |
+| — | CUTOVR-CAP-2 prerequisite | 44.13 memlog fidelity | in `local-recipes`: fold every hand-edit in a rendered the initiative ticket (unifying strategy first) back into memlog entries; prove each Spec re-renders without loss | `bmad-agent-po` re-derive of every Spec is byte-equivalent to the rendered file, or the diff is recorded as memlog entries | done 2026-09-10; `scripts/memlog_fidelity_check.py` holds the seed |
 | — | CUTOVR-CAP-9 | 44.14 rebuild harness + oracle gate | Dream + memlog → re-derived Spec → spine → epics in foundry; Marshal drains under a budget; the archived suite runs as oracle; a `rebuilding` row's freeze is judged by Doctor (`spec-pyforge-doctor:DOCTOR-CAP-94`) | one pilot capability (Scribe) rebuilt end to end and `verified-in-foundry` through the oracle gate | deps 44.12 |
 | — | CUTOVR-CAP-10 | 44.15 Actions-minutes metering | `steward budget check` meters the account's Actions minutes (billing API through a `user`-scoped key in `steward keys`) against included minutes and the declared ceiling; `--json` for Marshal drains and 44.14 when those spend minutes | a real under/over verdict; a refused runner is a finding, never a cheap green | later, not Launch; unhooked from 44.3 (D1b) |
 | — | CUTOVR-CAP-8 | 44.12 cutover flag | `pyforge.cutover_root` flag + `pyforge-core` reader; `steward cutover plan` and `flip` | done 2026-09-13; its replay half is retired (operator ruling 2) | — |
@@ -91,7 +91,7 @@ nothing flips it automatically. (Retired: 44.1, 44.4, 44.5 and 44.6 on 2026-11-1
 | CUTOVR-CAP-12 | steward 67.5 | developer guide, `AGENTS.md`, Mason / CFE docs name the SBOM | no doc names `-e local-recipes` as the laptop install | deps 67.2 |
 | CUTOVR-CAP-14 | herald 26.1 (steward index 67.6) | dossier Estate / Foundation / Synthesis / Verified + a structural test | `pixi run -e site site-check` exit 0; the structural test asserts every Verified item cites a source | — |
 | CUTOVR-CAP-15 | scribe 21.1 (steward index 67.7) | `AGENTS.md` estate-first through `bmad-project-context` | parity meta-test and `governance-currency` green | — |
-| — (spine) | steward 67.8 | `bmad-architecture` amends fnd:AD-1, fnd:AD-21 and the roles table for no-archive | the spine names no read-only archive; the oracle is a pinned SHA | — |
+| — (spine) | steward 67.8 | `bmad-agent-architect` amends fnd:AD-1, fnd:AD-21 and the roles table for no-archive | the spine names no read-only archive; the oracle is a pinned SHA | — |
 
 Campaign phase 5 (close conda-forge gaps) is minted as Mason stories from 67.3's list.
 
@@ -149,8 +149,8 @@ the `recipes/` universe · the 268 registered worktrees · `local-recipes` git h
 
 ## The file manifest (retired 2026-11-10)
 
-There is no file manifest. Story 44.1's manifest half retired with `steward cutover apply`
-(operator ruling 2 of 2026-11-10); the plan is the capability ledger,
+There is no file manifest and no `steward cutover apply`
+(operator ruling 2 of 2026-11-10; Story 44.1's manifest half is retired); the plan is the capability ledger,
 `docs/foundry/capability-ledger.yaml`, generated by `steward cutover plan` (§ The capability
 ledger, `fnd:CUTOVR-CAP-9`, `spec-foundry-capability-ledger`). B records its epoch in
 `docs/foundry/EPOCH.md` and keeps its repository and its CI (operator ruling 1 of 2026-11-10).

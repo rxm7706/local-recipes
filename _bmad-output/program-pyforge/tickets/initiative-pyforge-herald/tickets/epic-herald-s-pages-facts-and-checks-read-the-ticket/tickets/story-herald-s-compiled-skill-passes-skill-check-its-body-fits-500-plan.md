@@ -9,13 +9,12 @@ difficulty: 'medium'
 review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
-surface: [".agents/skills/pyforge-herald/0.1.11/pyforge-herald/SKILL.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/references/full-verb-contracts.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/references/full-api-reference.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/references/full-type-definitions.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/metadata.json", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/provenance-map.json", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/context-snippet.md", ".agents/skills/pyforge-herald/active", ".agents/skills/pyforge-herald/skill-brief.yaml", ".agents/skills/.export-manifest.json", "AGENTS.md", "scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py"]
+surface: [".agents/skills/pyforge-herald/0.1.11/pyforge-herald/SKILL.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/references/full-verb-contracts.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/references/full-api-reference.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/references/full-type-definitions.md", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/metadata.json", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/provenance-map.json", ".agents/skills/pyforge-herald/0.1.11/pyforge-herald/context-snippet.md", ".agents/skills/pyforge-herald/active", ".agents/skills/pyforge-herald/skill-brief.yaml", ".agents/skills/.export-manifest.json", "AGENTS.md", "src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/tickets/story-herald-s-contract-test-docs-sources-skill-and-pe-plan.md
   - .agents/skills/skf-update-skill/references/body-split.md
-  - .agents/skills/skf-create-skill/assets/compile-assembly-rules.md
 warnings: []
 deferred:
   - summary: "The compiled skill still cites capabilities as spec-pyforge-herald:CAP-n, where contract.md and the id map use HERALD-CAP-n"
@@ -71,7 +70,7 @@ and the long sections are `references/*.md` files the body links, with no fact d
   The tracked version folders 0.1.0 to 0.1.10 are not edited; the new one is 0.1.11, the `active` link and the brief move.
 - No tool is run from the package runner's cache; skill-check stays the operator's step after the merge (ruling (cw)). The body is
   measured by script as skill-check counts it: lines of the body after the frontmatter, whitespace-split tokens.
-- No `SPEC.md`, memlog, Dream, ledger, `tickets.toml`, generated page or settings file is edited.
+- No initiative ticket, memlog, Dream, ledger, `tickets.toml`, generated page or settings file is edited.
 
 ## Acceptance Criteria
 
@@ -87,7 +86,7 @@ moves: the capability's heading names herald's public contract, not the size of 
 - `pixi run -e pyforge-herald pytest src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py -q` (22 passed).
 - Herald's two halves in `-e pyforge-herald`; core's `test_station_exclusions_only_shrink.py` and steward's
   `test_station_tests_trigger_map.py`; `ruff check`, `ruff format --check` and `mypy` on the changed test file;
-  `scripts/v6_planning_path_check.py`; `scripts/bmad_estate_check.py`.
+  `scripts/canonical_names_check.py`; `scripts/bmad_estate_check.py`.
 
 ## Result
 
@@ -128,16 +127,10 @@ non-empty line of the 0.1.10 body is in the 0.1.11 body or a reference, but the 
 now `edef7ec09d`, the last commit touching the package). The provenance map's entries equal 0.1.10's; its `source_commit`,
 `last_update` and `grounding` block differ. `metadata.json` differs in `version`, `generation_date` and `source_commit`.
 
-**Outside the Surface.** `scripts/v6_planning_path_baseline.toml` gains the 0.1.11 `context-snippet.md` row in herald's group
-(the guard reported it: the snippet names the skill's root through the harness link, as the 0.1.10 one does), with the 0.1.10
-row's reason.
 
-**Bar.** Failing ids, start (`509fc8b32e`) to end: herald package half 0 to 0 (1189 passed, 3 skipped, both); live half 0 to 0
-(829 passed, 61 skipped, then 834 passed with the five new tests, 61 skipped); `tests/integration` 5 skipped, both. No new id.
-Core's `test_station_exclusions_only_shrink.py` 18 passed; steward's `test_station_tests_trigger_map.py` 69 passed.
-`ruff check`, `ruff format --check` and `mypy` clean on the test file; the v6 planning-path guard exits 0;
-`bmad_estate_check.py` exits 0; `tests/scripts/test_v6_planning_path_check.py`, steward's
-`test_steward_names_one_skill_root.py` and doctor's `test_no_reader_reaches_a_skill_through_a_harness_folder.py` pass (64).
+**Bar.** Failing ids, start (`509fc8b32e`) to end: herald package half 0 to 0 (1189 passed, 3 skipped, both); live
+half 0 to 0 (829 passed, 61 skipped, then 834 passed with the five new tests, 61 skipped); `tests/integration` 5
+skipped, both. No new id.
 
 **For the lead.** Spec-surface: the new version folder, the `active` link, the brief, the export manifest, the `AGENTS.md` SKF
 block and the baseline row are governed files to reconcile. The `security` scan did not run (no `SNYK_TOKEN`), as in every

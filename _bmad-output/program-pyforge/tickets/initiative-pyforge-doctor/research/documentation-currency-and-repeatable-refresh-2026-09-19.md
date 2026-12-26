@@ -50,7 +50,7 @@ map has no enforcement.
 2. **`docs-map-hygiene` contradicts the map it enforces.** It scans every `.md` under `docs/` and
    `src/platform/`, but `docs/MAP.md` § *Outside this map* explicitly excludes governance, intake,
    dashboard, station/package READMEs and skill dirs. On the merged tree it reports **44 unmapped
-   files**: `.memlog.md` and `SPEC.md` under `docs/governance/`, foundry frames, intake dumps,
+   files**: `.memlog.md` and the initiative ticket under `docs/governance/`, foundry frames, intake dumps,
    platform overlay READMEs, section `README.md` index pages — plus ~10 genuinely unmapped how-to /
    reference pages that *are* real map gaps. Wired into `detectors-ci` as **"Always FAIL"** it
    would red every PR until `MAP.md` lists every markdown file in the estate. It also violates the
@@ -59,7 +59,7 @@ map has no enforcement.
    fail once green.
 3. **The chain is a sketch.** `specs/spec-29-1-check-docs-map.md` is a 32-line hand-written Spec
    (five fields) filed as a story spec; its **DOCTOR-CAP-82 and Epic 29 / Story 29.1 collide** with the
-   doctor DOCTOR-CAP-82 / Epic 29 minted an hour earlier (#1526); no `bmad-spec` derivation, no
+   doctor DOCTOR-CAP-82 / Epic 29 minted an hour earlier (#1526); no `bmad-agent-po` derivation, no
    capability-ledger row, a two-line epics stub, and the source docstring cites
    `spec-check-docs-map` — a Spec folder that does not exist. The right home is
    `spec-pyforge-doctor` as an extension of DOCTOR-CAP-63/64 (the map) — **DOCTOR-CAP-83**, Epic 30.

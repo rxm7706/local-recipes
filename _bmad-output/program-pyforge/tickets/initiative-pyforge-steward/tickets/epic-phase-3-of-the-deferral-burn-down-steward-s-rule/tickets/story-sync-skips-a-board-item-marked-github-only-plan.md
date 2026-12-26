@@ -16,7 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -89,7 +88,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 Added by Story 84.5; no older entry is edited. The *Review pass (post-fix)* `[false]` verdicts on H1-H3 were wrong: the three findings were real and were fixed in that same run (the platform shipped-flag pin gained the key, the tests moved to two real `PYFORGE_FLAGS_PATH` trees, and the gate checks the marker before it reads the flag and warns on `FlagConfigError`), so they read as fixed, not false. Two lines in the first *Review pass* were true when written and are superseded: "empty mapping loads as `None`" (`github_only_marker: {}` is refused at load since the 84.4 evening fixes) and "unit tests monkeypatch the flag gate" (the tests use two real `PYFORGE_FLAGS_PATH` trees). The corrected live lines, on Story 84.5's tree: the skip `raise SyncGitHubOnlySkipped` is `src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py:1309` in `_read_both_sides`, and the skip path (`except SyncGitHubOnlySkipped`, the info log, the `ok` result) is `sync.py:1381-1384` in `reconcile`; DW-8-5-2's `verified:` line cites both.
 
 ### 2026-10-03 (night) — Landed with follow-ups chained as Story 84.5 (operator ruling, as for marshal 84.1)
-The fourth review: all five formerly surviving mutants now fail a test; the try/except-removed mutant fails; config refuses `{}` and a lone field half; both fixtures clear `PYFORGE_ENVIRONMENT`; the example config states the production requirement and the unlinked-only rule; steward suite, coverage gate, flag gate and lint-types exit 0. Chained as Story 84.5: the production test is false-green (its flag tree has no metadata, so the read fails rather than the overlay saying off; add the five metadata fields and assert no WARNING) and the requested `PYFORGE_ENVIRONMENT=prod` marker case is missing; the no-marker unknown-environment test must prove the flag is never read (the reorder mutants survive); config still accepts a `label` with a lone `field_id` or `field_value`, and `sync.py`'s unreachable `isinstance(label, str)` branch remains; DW-8-5-2's `verified:` line cites `sync.py:1301` and `:1373-1376` (the skip `raise` is `:1299`, the skip path `:1371-1374`); the stale Review pass entries (H1-H3 `[false]`, `{}` loads as None, tests monkeypatch the gate).
+Chained as Story 84.5: the production test is false-green (its flag tree has no metadata, so the read fails rather than the overlay saying off; add the five metadata fields and assert no WARNING) and the requested `PYFORGE_ENVIRONMENT=prod` marker case is missing; the no-marker unknown-environment test must prove the flag is never read (the reorder mutants survive); config still accepts a `label` with a lone `field_id` or `field_value`, and `sync.py`'s unreachable `isinstance(label, str)` branch remains; DW-8-5-2's `verified:` line cites `sync.py:1301` and `:1373-1376` (the skip `raise` is `:1299`, the skip path `:1371-1374`); the stale Review pass entries (H1-H3 `[false]`, `{}` loads as None, tests monkeypatch the gate).
 
 ### 2026-10-03 (evening) — Independent re-review (operator session) — sent back (tests only)
 The production code now does what H1-H3 and M1-M2 asked (proved by probe: with `PYFORGE_ENVIRONMENT=prod` and with a broken `flag-overlays.json`, the batch completes with per-item results, with or without a marker). The operator session fixed the platform lane (a long line; the chart assertion now compares the dev render and the key set) and the flag gate (helper renamed `_write_flagd_tree`; a test pins the key literal); keep those commits. Change the TESTS only:
@@ -161,8 +160,7 @@ Verification:
 - `python scripts/spec_surface_reconcile.py` — OK
 - `python scripts/flag_gate_check.py` — ok (0 fail for this spec)
 
-## Criteria from v6 epics.md (Story 84.4)
+## Criteria (Story 84.4)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **Closes:** DW-8-5-2 •
 **Surface:** src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py, sync-config schema, src/platform/config/flags.json and flag-overlays.json; steward tests
-**Spec:** `planning-artifacts/specs/spec-84-4-sync-skips-a-board-item-marked-github-only.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

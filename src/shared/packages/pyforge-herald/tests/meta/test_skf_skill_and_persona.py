@@ -390,9 +390,9 @@ def test_context_files_not_hand_edited():
         # A second managed marker, `bmad:context`, is the sanctioned surface for
         # content moved by `bmad-project-context adopt`/`audit` (Story 30.2,
         # 2026-09-06, D1). A well-formed bmad:context block is legitimate,
-        # tool-mediated content the same way an SKF managed section is; the
-        # unconditional "must not change" assertion this test used to carry is
-        # retired in favor of checking both markers stay well-formed. CLAUDE.md
+        # tool-mediated content the same way an SKF managed section is, so
+        # this test checks that both markers stay well-formed, not that the
+        # file never changes. CLAUDE.md
         # carries no bmad:context marker, so this check applies to AGENTS.md
         # only -- checking it against CLAUDE.md would be a vacuous 0==0 pass.
         if name == "AGENTS.md":
@@ -543,7 +543,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert CONTENT_SKILL_MD in customize
     assert "pyforge herald" in customize
     assert MCP_PATH in customize
-    assert "bmad-build" not in customize
 
 
 _DJANGO_HERALD_PREFIX = "src/shared/packages/django-herald/"

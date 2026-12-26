@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-REQ-38", "WARDEN-REQ-40", "WARDEN-CAP-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-1-the-versioned-compliancereport-schema-amendment"
+ledger_key = "6-1-the-versioned-compliancereport-schema-amendment"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-REQ-32", "WARDEN-REQ-33", "WARDEN-REQ-37", "WARDEN-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-2-license-axis-producer-gate-flags"
+ledger_key = "6-2-license-axis-producer-gate-flags"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["WARDEN-REQ-34", "WARDEN-REQ-35", "WARDEN-REQ-37", "WARDEN-CAP-4", "WA
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-3-currency-axis-producer-gate-flags"
+ledger_key = "6-3-currency-axis-producer-gate-flags"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["WARDEN-REQ-36", "WARDEN-CAP-4", "WARDEN-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-4-kev-feed-provisioning-enrichment-the-fail-on-kev-gate"
+ledger_key = "6-4-kev-feed-provisioning-enrichment-the-fail-on-kev-gate"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["WARDEN-REQ-33", "WARDEN-REQ-35", "WARDEN-REQ-37", "WARDEN-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-5-two-mode-policy-integration"
+ledger_key = "6-5-two-mode-policy-integration"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-6-engine-version-range-pinning"
+ledger_key = "6-6-engine-version-range-pinning"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["WARDEN-REQ-36", "WARDEN-CAP-4", "WARDEN-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-7-epss-feed-the-min-epss-gate"
+ledger_key = "6-7-epss-feed-the-min-epss-gate"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["WARDEN-REQ-39", "WARDEN-CAP-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-8-baseline-grandfathering"
+ledger_key = "6-8-baseline-grandfathering"
 
 [[entry]]
 id = 9
@@ -106,16 +106,16 @@ covers = ["WARDEN-REQ-40"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-9-fix-pr-actuator"
+ledger_key = "6-9-fix-pr-actuator"
 
 [[entry]]
 id = 10
 type = "story"
 title = "Amendment design spike — finding-ID families, verdict encoding, rung-discriminator & fold semantics (decision record)"
 description = "the amendment's unspecified shapes pinned in a decision record before 6.1 freezes them"
-verify = "a committed decision record (planning-artifacts) pins: the license/currency finding-ID family grammars (single-line, colon-delimited, injective — same rules as the three shipped families) and the typed verdict encoding (schema-validated fields policy/waivers/baselines key on); the suppression rung-discriminator shape (a closed `baseline | waiver` marker on echoed suppressions); and the Gap-B merge"
+verify = "colon-delimited, injective — same rules as the three shipped families) and the typed verdict encoding (schema-validated fields policy/waivers/baselines key on); the suppression rung-discriminator shape (a closed `baseline | waiver` marker on echoed suppressions); and the Gap-B merge"
 covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-10-amendment-design-spike-finding-id-families-verdict-encoding-rung-discriminator-fold-semantics"
+ledger_key = "6-10-amendment-design-spike-finding-id-families-verdict-encoding-rung-discriminator-fold-semantics"

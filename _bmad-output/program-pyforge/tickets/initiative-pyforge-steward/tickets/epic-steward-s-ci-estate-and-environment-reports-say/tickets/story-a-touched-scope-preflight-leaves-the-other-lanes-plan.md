@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-every-preflight-run-journals-each-lane-s-wall-ti-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-the-preflight-runs-the-lanes-ci-would-run-for-th-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-preflight-honors-what-ci-will-skip-and-says-plan.md
@@ -143,7 +142,7 @@ Type / Effort / Deps: feature / M / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.6, 71.7, 71.8, 71.10, 99.5, 103.5): the
   lane list read from `pixi.toml`, the lanes CI's rules select, concurrent lanes, the journal and the budget check
   that reads it. This story adds a second scope to the same runner and a duty that reads its journal. It mints no CAP
-  and changes no `SPEC.md`. STEWRD-CAP-154 (the pre-push hook) is unchanged.
+  and changes no initiative ticket. STEWRD-CAP-154 (the pre-push hook) is unchanged.
 - **Governance.** The steward modules and tests are on `spec-pyforge-steward`'s surface, and `spec-pyforge-core`
   co-governs every station's `src/`; the core flag test is on `spec-pyforge-core`'s; the flag tree, the overlay and
   the platform test are on the platform's and the flag governance Spec's (`scripts/.spec-surface-baseline.json`).
@@ -265,7 +264,7 @@ fixture `pixi.toml` files, fixture repositories and injected lane runners. None 
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-159 (the preflight: lane list, selection, concurrent runner,
-  journal, budget). No CAP is minted, and no `SPEC.md` text changes.
+  journal, budget). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   2026-10-15 addition (CI arbitrates the deferred lanes).
 - Epic: Epic 103, whose heading now names this feature. Epics 71, 88, 90 and 98, which shipped STEWRD-CAP-159, are `done`.
@@ -390,7 +389,7 @@ should-fixes and four nits. Each has its resolution here; the fixes land on the 
 - 2026-10-15 (review): PASS, with two should-fixes and four nits. The should-fixes and nit 3 are resolved on the
   branch; nits 4-6 are recorded as `DW-steward-103-6-1`..`-3` (§ Review). No AC changed.
 
-## Criteria from v6 epics.md (Story 103.6)
+## Criteria (Story 103.6)
 
 As the operator pushing a wave of branches from a loaded host,
 I want `pr-preflight` to run only what my diff touches and leave every other lane it would run to GitHub CI, chosen by a flag or an environment variable,
@@ -399,7 +398,6 @@ So that a push waits minutes rather than half an hour, and one command at the en
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (Stories 71.1, 71.2, 71.7, 99.5, 103.5); STEWRD-CAP-154 (the pre-push hook, unchanged); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups; the 2026-10-15 addition, CI arbitrates the deferred lanes) • operator rulings 2026-10-15 (verbatim in the `spec-pyforge-steward` memlog)
 **Flag:** `pyforge.steward.preflight_ci_arbitrates` (new, minted by this story; default off, on in dev, off in staging and production)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (scope resolution, `run_preflight` about :764-:1137, the journal record about :1103-:1132, `main` about :1166), `preflight_ci.py` (the paths a lane's command names, the touched test), a new `preflight_verify.py` (the `preflight` duty and `verify-deferred`), `cli.py` (`DUTIES` about :49-:79, `_HELP`, `build_parser`, `resolve_duty`), their unit tests under `src/shared/packages/pyforge-steward/tests/unit/` (new `test_preflight_scope.py` and `test_preflight_verify_deferred.py`; the duty counts in `test_cli.py`, `test_restore_duty.py` and `test_estate.py`), `tests/scripts/test_lint_types_gate.py` (the hook's side; amended in implementation), `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/platform/tests/test_openfeature_file_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `docs/governance/flag-inventory/pyforge-steward.md` (regenerated), `AGENTS.md` (§ Running and verifying)
-**Spec:** `planning-artifacts/specs/spec-103-6-a-touched-scope-preflight-leaves-the-other-lanes-to-ci-and-verify-deferred-catches-up.md`
 **Given** `fccf4f3ee7`. `run_preflight` runs every lane CI's own workflow rules select for the diff (Story 71.2), about 21 of 37 on a station branch and all of them on a shared-surface change, and `PYFORGE_PREFLIGHT_SKIP=1` (the hook's one opt-out) skips all of them. Under host load 29–114 on 2026-10-14/15 a run took 13–28 min and timed out (`chain_currency_sweep_check` past its 300 s limit, atlas's e2e port binds past 60 s), while GitHub runs the same lanes in about 10 min. Five planning detectors, `spec-surface-check`, `flag-gate-check`, `story-status-check`, `ledger-regression-check` and `chain-completeness-check`, are guild tasks of their own and took 0.6–2.9 s each at `f7be77efad`
 **When** `pr-preflight` runs with `PYFORGE_PREFLIGHT_SCOPE=touched`, or with the variable unset while the flag reads on
 **Then** of the lanes the selection and the CI pause filter leave, it runs a lane only when the diff (committed and working tree) changes its station package (`src/shared/packages/pyforge-<x>/` or `django-<x>/` for a lane in environment `pyforge-<x>`) or a path its own command line names, the five detectors in place of `detectors-ci` and in its environment, each lane those need, and every lane of the `lint-types` closure when a Python file under `src/` changed; every other lane is deferred, printed on stdout and journaled, and the run's journal record gains `mode` (`full` or `touched`) and `deferred` (each lane's `lane`, `environment` and `reason`, "CI arbitrates"); `PYFORGE_PREFLIGHT_SCOPE=full`, or the flag off with the variable unset, runs today's selection and journals `mode: full` with an empty `deferred`; any other value of the variable refuses with exit 2, never falling back, and an unreadable diff runs every selected lane and says so; `pyforge steward preflight verify-deferred [--since YYYY-MM-DD]` lists every journaled run since that date that deferred lanes and every push the skip log says skipped the preflight (branch, head, lanes, why), then runs `pixi run --frozen -e pyforge-guild pr-preflight` with `PYFORGE_PREFLIGHT_SCOPE=full` on HEAD and exits 0 green, 1 red, 2 on a bad date and 3 when the preflight could not run

@@ -33,7 +33,7 @@ pytestmark = pytest.mark.live_tree
 
 #: What each runner needs in the environment: PyYAML for the default runner, ``uv`` for the BMAD-native one.
 PACKAGES = ("pyyaml", "uv")
-#: The script-running verbs of ``pyforge.core.ticket_tree``; ``read_statuses`` and ``v6_keys`` start no process.
+#: The script-running verbs of ``pyforge.core.ticket_tree``; ``read_statuses`` and ``ledger_keys`` start no process.
 VERBS = frozenset({"status", "next_tickets", "find", "trace", "mark", "program_status"})
 #: The CI runners that run these environments' suites are linux-64.
 PLATFORM = "linux-64"

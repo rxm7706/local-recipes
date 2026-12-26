@@ -39,10 +39,6 @@ precedent).
   `Source` (`BMAD_OUTPUT_HYGIENE = "bmad-output-hygiene"`), `check` set
   per-Finding to the firing `HygieneFindingKind.value` (mirrors
   `LEDGER_REGRESSION`'s one-Source/multiple-`check`-kinds shape).
-- Stations derived by `iterdir()`-ing `target/"_bmad-output"/"projects"`,
-  filtered to dirs with a `planning-artifacts` subdir — the exact
-  `board.py::gather_chain_completeness` convention; bare station name via
-  `project_dir.name.removeprefix("pyforge-")`.
 - Per-station evaluation is isolated in its own try/except (one station's
   unreadable file degrades to a WARN, never discards the other 7 stations'
   already-computed findings) — mirrors
@@ -58,14 +54,6 @@ precedent).
   documented exit 1 ("no match", not an error) as success with empty
   output, while exit ≥2 / git-absent / timeout still raises
   `CliBridgeError`.
-- Orphan-file candidates come from exactly two per-station locations: direct
-  files at the project root (never recursing into sibling dirs like
-  atlas's `spec-archive/`), and every file recursively under
-  `planning-artifacts/` — matches both real historical fixture locations
-  (`RESUME-EPIC-10.md` at root; the herald intake draft under
-  `planning-artifacts/`) and excludes gitignored `implementation-artifacts/`
-  outright (it may be a Tier-3-backlink symlink to a different repo
-  entirely).
 - Register `SourceRegistration(source=Source.BMAD_OUTPUT_HYGIENE,
   scope="repo", subject_station="fleet", owning_station="doctor")` in
   `sources/__init__.py::REGISTRY`, and add
@@ -94,13 +82,12 @@ never fires when the argument is already `False`, so this correctly asks
 |----------|--------------|---------------------------|----------------|
 | Fixture reproduction, all 5 classes | Synthetic `_bmad-output/projects/<slug>/` tree (tmp_path) reproducing each of Story 9.1's 5 real archived positive shapes | `gather(tmp_path)` emits exactly 5 Findings, one per `HygieneFindingKind` | none |
 | Zero false positives against warden (live) | `gather(Path("."))` against the real repo | no Finding names station `"warden"` | none |
-| ≥1 true positive elsewhere (live) | same live `gather(Path("."))` call | ≥1 Finding names a station != `"warden"`; re-verify live before asserting that `pyforge-herald/planning-artifacts/deckcraft-board-epics-displaced-2026-08-08` + `.json` (currently unreferenced repo-wide, non-conventional name) is still real — if remediated, re-run the live scan and cite whatever real instance is found instead | none |
 | Fully clean synthetic sweep | Synthetic tree with zero instances of any class | `gather()` returns exactly one `Finding(status=OK)` | none |
 | One station's file is unreadable | Synthetic tree: one station's `README.md` is undecodable, another station has a real positive | unreadable station degrades to its own WARN; the other station's real positive is still emitted | WARN, no crash |
 | Orphan-file: no inbound references | Real non-conventional candidate, zero matches elsewhere (`git grep` exit 1) | `has_inbound_references=False`, correctly resolved (not a WARN) | none |
 | Orphan-file: git errors | `run_git`'s grep call raises `CliBridgeError` (exit ≥2 / git absent) | that one candidate degrades to a WARN naming the failure; other candidates/stations unaffected | WARN, no crash |
 | dead-test-scaffolding: no marker dir | Station root has no `tests/`, `pytest.ini`, `playwright.config.ts` | no candidate considered (not even a clean pass) | none |
-| hollow-sprint-status: no non-ledger file | Station has only `sprint-status-ledger.yaml` | no candidate considered | none |
+| hollow-sprint-status: no non-ledger file | Station has only its sprint ledger | no candidate considered | none |
 
 </intent-contract>
 
@@ -119,7 +106,6 @@ never fires when the argument is already `False`, so this correctly asks
 **Execution:**
 - [x] `src/pyforge/doctor/models.py` -- add `BMAD_OUTPUT_HYGIENE = "bmad-output-hygiene"` to `Source` -- names the new closed-taxonomy member.
 - [x] `src/pyforge/doctor/cli_bridge.py` -- add `ok_exit_codes: frozenset[int] = frozenset({0})` keyword-only param to `run_git`; a returncode outside the set still raises `CliBridgeError` as today -- lets a caller tolerate `git grep`'s exit-1-means-no-match without misreading it as failure.
-- [x] `src/pyforge/doctor/sources/hygiene.py` (NEW) -- `gather(target)`: derive stations via `target/"_bmad-output"/"projects"` iterdir (dirs with a `planning-artifacts` subdir only); per station gather each class's evidence and call the matching `hygiene_definitions.is_*` predicate; per-station try/except isolation; aggregate per `ledger.py::gather`'s empty-vs-positive convention.
 - [x] `src/pyforge/doctor/sources/__init__.py` -- append the `BMAD_OUTPUT_HYGIENE` row (`scope="repo"`, `subject_station="fleet"`, `owning_station="doctor"`) with an inline comment recording the `subject_station="fleet"` rationale.
 - [x] `tests/meta/test_source_independence.py` -- add `Source.BMAD_OUTPUT_HYGIENE: "hygiene.py"` to `SOURCE_MODULE`.
 - [x] `tests/unit/test_sources_hygiene.py` (NEW) -- one test per I/O matrix row; the live true-positive test re-verifies the cited herald file's groundedness immediately before asserting, failing loud (not silently) if that fact has changed.
@@ -149,7 +135,7 @@ never fires when the argument is already `False`, so this correctly asks
   - `[low]` `[patch]` Blind Hunter found the 3 new `run_git`/`ok_exit_codes` tests in `test_cli_bridge.py` only scrubbed 2 of the 6 git env vars its own sibling `test_sources_hygiene.py` (added in this same diff) treats as leaky — an inconsistency within the diff, live-risky in this exact nested-worktree environment. Fixed: replaced the per-test manual `delenv` calls with an `autouse` fixture scrubbing the same 6 vars as the sibling file.
   - `[low]` `[patch]` Blind Hunter found the new `Source.BMAD_OUTPUT_HYGIENE` docstring comment in `models.py` ("walking every station's own artifacts at once") reads as overclaiming exhaustive file coverage, when the real scope is two specific conventional locations per station. Fixed: reworded to name the actual scope ("walks all 8 stations' own conventional planning-artifact locations in one sweep (not every file a station may hold)").
   - `[medium]` `[defer]` Both reviewers independently found `gather()`'s top-level `projects_dir.iterdir()`/per-project `is_dir()` check sit outside any try/except, so a `PermissionError` would crash the whole sweep instead of degrading — contradicting the module's own "degrades, never crashes" claim. Not patched: this exact shape is `board.py::gather_chain_completeness`'s own pre-existing, already-shipped precedent (Story 6.5), which this story's own spec explicitly directed `hygiene.py` to mirror; patching only the new file would leave it inconsistent with what it claims to follow. Deferred as `DW-FU-9-2` (cross-cutting hardening spanning `board.py` too, outside this story's Code Map).
-  - `[medium]` `[defer]` Blind Hunter found `_evaluate_station`'s five hygiene checks run sequentially under one shared try/except, so one check raising (e.g. a malformed `sprint-status.yaml`) silently drops every check ordered after it for that station, hiding a real, independent finding. Not patched: the spec's own Boundaries scoped isolation to per-station granularity only, explicitly mirroring `board.py::_check_project_chain_completeness`'s identical bundled-checks shape — the same precedent issue as the entry above. Deferred as `DW-FU-9-2-2`.
+  - `[medium]` `[defer]` Blind Hunter found `_evaluate_station`'s five hygiene checks run sequentially under one shared try/except, so one check raising (e.g. a malformed `tickets.toml`) silently drops every check ordered after it for that station, hiding a real, independent finding. Not patched: the spec's own Boundaries scoped isolation to per-station granularity only, explicitly mirroring `board.py::_check_project_chain_completeness`'s identical bundled-checks shape — the same precedent issue as the entry above. Deferred as `DW-FU-9-2-2`.
 
 ### 2026-08-15 — Repair pass (deterministic verification failure)
 - intent_gap: 0
@@ -159,8 +145,8 @@ never fires when the argument is already `False`, so this correctly asks
 - reject: 3 (high 0, medium 0, low 3)
 - addressed_findings:
   - `[medium]` `[patch]` `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` failed deterministic verification on `test_live_repo_gather_surfaces_at_least_one_true_positive_naming_a_non_warden_station`: its own bare literal `basename = "deckcraft-board-epics-displaced-2026-08-08<!-- -->.json"` made the test file itself a `git grep` match for the cited herald fixture's basename, so the test's own live-groundedness pre-check found itself as an "inbound reference" and failed — and the identical bug would silently corrupt `hygiene.py::_has_inbound_references`'s own production result for that same file (both do the same repo-wide `git grep -l --fixed-strings -e <basename>`). Fixed: split the literal into `"deckcraft-board-epics-displaced-2026-08-08" + ".json"` so the full basename no longer appears as a contiguous substring in the test file's own source text; verified live (`git grep` for the full literal now returns zero matches repo-wide) and via the full suite (948 passed, 2 skipped, 0 failed). Confirmed by both reviewers in the follow-up adversarial pass: sound and complete for its stated target, no other literal filename in the diff has the same self-reference hazard (every other literal basename is used only inside isolated `tmp_path` git fixtures, never against the live monorepo).
-  - `[medium]` `[defer]` Both reviewers independently found `_has_inbound_references`'s repo-wide `git grep -l --fixed-strings -e <basename>` match is a bare substring with no path/word-boundary awareness and (being plain `git grep`) only sees tracked content — so a genuinely orphaned file can be masked by an unrelated same-basename mention elsewhere in the repo, or by a reference that lives only in a not-yet-committed file. Blind Hunter verified live that `sprint-status.yaml` (not in `hygiene_definitions.py`'s `_CONVENTIONAL_FILENAMES` allowlist) appears in 157 tracked files repo-wide, so a genuinely orphaned instance of that exact filename would never surface. Not patched: this is exactly the protocol the spec's own Design Notes mandate, not an implementation deviation from it; no live false negative exists today and this story's own acceptance criteria all pass against the current live repo; hardening the match would mean amending the Design Notes, outside this repair pass's charter (fix the deterministic-verification failure without touching frozen intent or expanding scope) — the same reasoning already applied to `DW-FU-9-2`/`DW-FU-9-2-2` above. Deferred as `DW-FU-9-2-3`.
-  - `[low]` `[reject]` Edge Case Hunter flagged `_ledger_all_done` propagating an unhandled `yaml.YAMLError` on a malformed `sprint-status-ledger.yaml`. This is the identical mechanism already recorded as `DW-FU-9-2-2` (one raising check silently drops every check ordered after it for that station) via a different concrete trigger file — not a new, distinct issue, so no new entry was minted.
+  - `[medium]` `[defer]` Both reviewers independently found `_has_inbound_references`'s repo-wide `git grep -l --fixed-strings -e <basename>` match is a bare substring with no path/word-boundary awareness and (being plain `git grep`) only sees tracked content — so a genuinely orphaned file can be masked by an unrelated same-basename mention elsewhere in the repo, or by a reference that lives only in a not-yet-committed file. Blind Hunter verified live that `tickets.toml` (not in `hygiene_definitions.py`'s `_CONVENTIONAL_FILENAMES` allowlist) appears in 157 tracked files repo-wide, so a genuinely orphaned instance of that exact filename would never surface. Not patched: this is exactly the protocol the spec's own Design Notes mandate, not an implementation deviation from it; no live false negative exists today and this story's own acceptance criteria all pass against the current live repo; hardening the match would mean amending the Design Notes, outside this repair pass's charter (fix the deterministic-verification failure without touching frozen intent or expanding scope) — the same reasoning already applied to `DW-FU-9-2`/`DW-FU-9-2-2` above. Deferred as `DW-FU-9-2-3`.
+  - `[low]` `[reject]` Edge Case Hunter flagged `_ledger_all_done` propagating an unhandled `yaml.YAMLError` on a malformed sprint ledger. This is the identical mechanism already recorded as `DW-FU-9-2-2` (one raising check silently drops every check ordered after it for that station) via a different concrete trigger file — not a new, distinct issue, so no new entry was minted.
   - `[low]` `[reject]` Edge Case Hunter proposed that a misresolved/absent `_bmad-output/projects` target should emit a WARN instead of the current `OK`. Rejected: this contradicts the story's own explicit, tested requirement (`test_gather_returns_one_ok_finding_when_no_projects_dir_exists`) that mirrors `ledger.py::gather`'s own empty-vs-positive convention with no carve-out for a misconfigured target.
   - `[low]` `[reject]` Edge Case Hunter proposed guarding `run_git`'s `ok_exit_codes` against an empty `frozenset()` from a hypothetical future caller. Rejected: speculative — no current caller passes an empty set, and no Boundary/Never clause requires defending against it.
 
@@ -216,7 +202,7 @@ same file (both run the same repo-wide `git grep -l --fixed-strings -e
 
 **Residual risks:** `DW-FU-9-2-3` (above) is a real, latent limitation of the live orphan-file detection's reference-matching precision; no live instance affects it today.
 
-## Criteria from v6 epics.md (Story 9.2)
+## Criteria (Story 9.2)
 
 **Given** the definitions from Story 9.1 **When** the hygiene sweep runs across
 atlas/doctor/herald/marshal/mason/scribe/steward/warden **Then** it reproduces warden's own

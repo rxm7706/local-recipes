@@ -9,7 +9,6 @@ review_loop_iteration: 3
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py
@@ -54,11 +53,9 @@ each detector as one summary line, so the backlog is read as three findings and 
    absorbed its target (a fold's "Consolidated into" banner, a rename), or make it plain text or a plain link where
    none did; add a
    `## Realization log` to each archived Dream without one, from its own history.
-4. Add one `docs/dreams/README.md` row per missing Dream, derived from its own frontmatter (`title:`, `status:`), in
-   a table for the backlog; replace the README's sentence that rows are not added by hand with the ruling. Most of
-   these Dreams are archived, and CHAIN-STANDARD §11 (`spec-one-chain-per-station` CHNSTN-CAP-11, 2026-09-29) moves an archived Dream to
-   `archive/docs/dreams/` one station per PR, so each row is interim: it goes in the PR that moves its file
-   (`readme-table-orphan` names a row whose file is gone). The §11 moves themselves are not this story.
+4. Add one `docs/dreams/README.md` row per missing Dream, derived from its own frontmatter (`title:`, `status:`), in a
+   table for the backlog; replace the README's sentence that rows are not added by hand with the ruling. The §11 moves
+   themselves are not this story.
 5. Cite each orphan planning file from the record it belongs to (its companion readiness report, its Spec memlog, or
    its epic).
 6. Reconcile every Spec governing a changed file (memlog event naming the paths), stamp each, and re-stamp any
@@ -191,7 +188,7 @@ Type / Effort / Deps: fix / L / S-30.3.
   code after review 2 (3,819 passed, 1 skipped, then the task's second leg 4 passed). The live orphan row's mutation:
   removing the mcp-host readiness report's citation fails it (`no longer cites`); restoring it passes.
   `PYTHONSAFEPATH=1 python scripts/docs_bmad_estate.py --check` exits 0.
-- Promotion: the feed key, `sprint-ledger-sync -- --project doctor` (30-4 done, epic-30 done again), the epic's
+- Promotion: the feed key, the ledger sync for doctor (30-4 done, epic-30 done again), the epic's
   `**Status:** done` and this spec's `status: done`; doctor's `test-architecture.md` names 30.4
   (`tea-playwright-all`, other stations' fingerprint-only drift reverted). Chain currency: the memlog's 2026-10-24
   entries put the spec ahead of the PRD past the two-day window, so doctor's PRD and spine carry a 2026-10-24
@@ -212,18 +209,17 @@ Type / Effort / Deps: fix / L / S-30.3.
   so this branch's atlas ledger lacked it); after merging `origin/main` (`f3420328c6`), exit 0, 26 of 37 lanes. Its
   one remaining note is the expected pre-merge `done-but-unmerged` warn for 30-4. The review-3 nit fixes after it
   are docs, a test docstring, memlogs and the doctor stamp; the pre-push hook's preflight covers them.
-- Outside these three detectors and not changed: `status-body-consistency` warns on 12 `SPEC.md` files' open
+- Outside these three detectors and not changed: `status-body-consistency` warns on 12 the initiative ticket files' open
   questions, none of them touched here.
 - Residual risks: the 64 interim README rows (Approach 4); `DW-doctor-30-4-1` (`docs-currency` reads a generator's
   could-not-run exit as stale, so in an env without `pyforge.scribe` the BMAD-estate page reads stale; detector code
   is outside this story); `DW-doctor-30-4-2` (the dead-reference scan's false positives this story reworded around).
 
-## Criteria from v6 epics.md (Story 30.4)
+## Criteria (Story 30.4)
 
 **Type:** fix • **Effort:** L • **Deps:** S-30.3 • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-doctor DOCTOR-CAP-84 (documentation currency), DOCTOR-CAP-42 (the fleet hygiene sweep)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `scripts/docs_bmad_estate.py` (new: the generator door `docs/map.yaml` names for `docs/reference/bmad-estate-llms-full.md`) with `tests/scripts/test_docs_bmad_estate.py` (listed in `tests/scripts/scripts-lib-test.txt`) and its `scripts/spec_surface_allowlist.txt` line, doctor's live-tree pins (`tests/unit/test_sources_chain_dreams_hygiene.py`, `tests/unit/test_sources_hygiene.py`), doctor's deferred-work ledger (two rows), `docs/map.yaml`, `docs/MAP.md` (the retired Tier 1 row), the 19 authored-stale pages under `docs/{tutorials,how-to,reference,explanation}/` (content and `verified:`), `docs/dreams/README.md` (rows and the backlog sentence), the `docs/dreams/*.md` files the three Dream classes name, the five orphan planning files' citing records (marshal's epics and deferred-work ledger, steward's epics and mcp-host readiness report), the memlog of every Spec governing a changed file (the surface reconcile), `scripts/.spec-surface-baseline.json` (the scoped stamps)
-**Spec:** `planning-artifacts/specs/spec-30-4-the-docs-dreams-and-planning-warn-backlog-is-cleared.md`
 **Given** `9ab7ef1cf1`, where `dreams-hygiene` reports 121 warnings (64 `dream-readme-missing`, 23 `dream-status-trailing-comment`, 32 `kinship-wikilink-dead`, 2 `realization-log-missing`), `docs-currency` 20 (19 `docs-currency-authored-stale`, 1 `docs-currency-generated-stale`) and `bmad-output-hygiene` 5 `orphan-file`, and a full-scope `pr-preflight` shows each detector as one line
 **When** the change lands
 **Then** `python -m pyforge.doctor.sources dreams-hygiene`, `docs-currency` and `bmad-output-hygiene` report no warning; each authored page was re-read against every source that moved past its `verified:` and corrected where needed before its re-stamp; each Dream file has a README row derived from its frontmatter; each dead Kinship link points at the Dream that absorbed its target or is gone

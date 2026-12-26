@@ -1,6 +1,6 @@
 /**
- * The one header on the pages other stations mount (Story 53.1, HERALD-CAP-63; pyforge-herald:AD-23,
- * amended 2026-11-22), written at `astro:build:done` beside the CSP pass (`src/lib/artifact.ts`): each HTML page of the
+ * The one header on the pages other stations mount (Story 53.1, HERALD-CAP-63; pyforge-herald:AD-23),
+ * written at `astro:build:done` beside the CSP pass (`src/lib/artifact.ts`): each HTML page of the
  * tree mounted at `dashboard/` (the Vizro export, steward's `deploy static` boards) and of the marketplace gets the theme script, a link to the site's
  * theme sheet, the header's script and the header itself, and its body becomes the page's `<main>`. The mounting
  * station ships no copy of the menu; it reads the theme variables by name, with fallbacks of its own. The Kedro-Viz

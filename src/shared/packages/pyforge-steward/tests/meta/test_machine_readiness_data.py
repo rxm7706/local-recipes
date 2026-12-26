@@ -60,7 +60,7 @@ OTHER_ROWS = {
     "ocp": ("crc", "oc", "crc-pull-secret", "crc-running"),
     "nkp": ("nic", "nkp-docker"),
 }
-#: Story 158.6 (STEWRD-CAP-183, amended 2026-11-30): the six advisory desktop rows, each with its class
+#: Story 158.6 (STEWRD-CAP-183): the six advisory desktop rows, each with its class
 #: and the remedy's ``who``.
 ROWS_158_6 = {
     "claude-instruction-mode": ("configuration", "operator"),
@@ -70,7 +70,7 @@ ROWS_158_6 = {
     "loop-homes": ("configuration", "operator"),
     "tmux": ("software", "operator"),
 }
-CFE_DATA = ("cf_atlas.db", "cf_atlas_meta.json")
+CFE_DATA = ("conda_forge_atlas.db", "conda_forge_atlas_meta.json")
 #: Words that would make a probe a write: no row's command may carry one as its verb.
 WRITE_VERBS = frozenset(
     {
@@ -873,7 +873,7 @@ def test_the_listing_names_all_five_profiles_and_probes_nothing(repo_root: Path)
 
 
 def test_the_tmpdir_and_hook_python_rows_say_what_and_who(doc: dict[str, Any]) -> None:
-    """Story 155.2 (STEWRD-CAP-183, amended 2026-11-29): a tmpfs temporary directory is the agent's to
+    """Story 155.2 (STEWRD-CAP-183): a tmpfs temporary directory is the agent's to
     move (the preflight's own default), and an interpreter too old for the session hook is the operator's to install."""
     rows = {row["id"]: row for row in doc["checks"]}
 
@@ -893,7 +893,7 @@ def test_the_tmpdir_and_hook_python_rows_say_what_and_who(doc: dict[str, Any]) -
 def test_gh_status_write_is_not_ok_for_an_account_without_push_permission(
     tmp_path: Path, repo_root: Path, doc: dict[str, Any]
 ) -> None:
-    """Story 156.2 (STEWRD-CAP-183, amended 2026-11-29): the full preflight posts its receipt, a commit
+    """Story 156.2 (STEWRD-CAP-183): the full preflight posts its receipt, a commit
     status, with the operator's gh; an account that cannot push to the repository cannot post one."""
     deps, recorder = _everything_present(tmp_path, repo_root, doc, "linux-64")
     recorder.gh_push = "false"
@@ -911,7 +911,7 @@ def test_gh_status_write_is_not_ok_for_an_account_without_push_permission(
 
 
 def test_desktop_rows_pin_the_six_advisory_rows(doc: dict[str, Any], repo_root: Path) -> None:
-    """Story 158.6 (STEWRD-CAP-183, amended 2026-11-30): six advisory desktop rows, each with a probe kind
+    """Story 158.6 (STEWRD-CAP-183): six advisory desktop rows, each with a probe kind
     from the closed list, reading by presence, with the remedy the Story names. A list a row derives from (the
     instruction-mode script's exits, the MCP SDK module the server imports, the configs that launch it, the CFE data
     files) is read from the file that holds it."""

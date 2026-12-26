@@ -18,7 +18,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the skills c
 
 **HARD boundaries:**
 - The page's columns, order and categories, the generator's `--check` exit codes (0 current, 1 stale) and its `--root` option do not move; no other generator changes.
-- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of the initiative ticket.
 
 ## Outcome
 
@@ -38,5 +38,4 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the skills c
 
 ## Notes
 
-- Converted from v6 `## Epic 79` (ledger key `epic-79`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 79.1 waits on Story 30.3, so this Epic waits on Epic 30 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.

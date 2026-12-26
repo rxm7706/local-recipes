@@ -91,8 +91,6 @@ carries a commit SHA of this branch; find a fix by the row id in its commit subj
 
 **Fixed (16).** Each has its own commit and a new test that fails without it (the red runs are below).
 
-- DW-doctor-83-2-5 (medium) and DW-doctor-83-15 (low): board's v6 citation parsers, which no caller reaches, are deleted.
-- DW-doctor-83-15-2 (low): capability_effect's v6 `SPEC.md` reader, which no source reaches, is deleted.
 - DW-doctor-83-3-5 (low): a one-space list item and an indented table row read as requirement lines, as `tickets.py` does.
 - DW-doctor-83-3-6 (low): a marker-less `ID: text` line of a requirement section reads as a requirement.
 - DW-doctor-83-2-8 (low): chain-completeness reads each initiative's tickets once per run.
@@ -113,7 +111,6 @@ carries a commit SHA of this branch; find a fix by the row id in its commit subj
 - DW-doctor-83-2-6: the no-initiative branch of chain-completeness is reached by a test.
 - DW-doctor-83-2-7: the live test that could no longer fail is restated.
 - DW-doctor-83-2-9: the independence meta-test sees the ticket reader reached through the `pyforge.core` package.
-- DW-doctor-83-7-7: a project folder holding several ledgers yields no v6 home, held by a test.
 - DW-doctor-83-12-6: the live regression reads herald's `DW-FU-15-1` row through the store adapter.
 
 **Corrected (3, all low).** Comment or text only; no test can hold it.
@@ -138,14 +135,11 @@ carries a commit SHA of this branch; find a fix by the row id in its commit subj
   - DW-doctor-83-6-7: marshal's dispatch hands the flag gate the ticket's declared plan path.
 - Low (23):
   - Store adapter and guards: DW-doctor-83-1, 83-1-5, 83-1-6, 83-1-7, 83-1-9, 83-1-10, 83-1-11, 83-3-7, 83-9, 83-9-2.
-  - Removed or moved v6 code: DW-doctor-83-2 (`_canonical_epics` is gone), 83-3-4 (the flag inventory moved to the
-    ticket tree's join).
   - Chain and intake: DW-doctor-83-7-3, 83-13-2.
   - Pages, task descriptions, test modules and token tables their owners already corrected: DW-doctor-83-14, 83-14-3,
     83-14-4, 83-8-4, 83-8-5, 83-6-4.
   - Mutants now killed or contract now holds: DW-doctor-83-11-3, 83-11-4, 83-11-5.
 
-**Retired (2, both low).** DW-doctor-83-6-6 and DW-doctor-83-6-10: the v6 conversion they judge ran once and ended.
 
 **Kept open with a dated `verified:` reason (32).**
 
@@ -182,8 +176,7 @@ the repo.
 | DW-doctor-83-5 | `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:157-160` (pyforge-core, marshal Story 139.1's reader) | In `_breakdown`, change `except tomllib.TOMLDecodeError as exc:` to catch `(tomllib.TOMLDecodeError, OSError, UnicodeDecodeError)` and raise `TicketTreeError` naming the file; a core test plants an undecodable breakdown. Doctor's adapter already wraps both (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py:466-467`), but any other caller of `read_statuses` sees a raw `UnicodeDecodeError` or `OSError`. |
 | DW-doctor-83-2-10 | `pixi.toml:1646` (`[feature.guild-tasks.tasks.forward-dependency-check]`, `description`) | New text: "Detector: an entry's after waits on an entry or a whole epic later in build order that is not done, read from the v7 ticket tree through the store adapter (doctor Story 83.2, DOCTOR-CAP-93): each [[entry]]'s after over the nine initiatives, a story's status its plan's, a prerequisite met only at done. Only a forward wait of an actionable entry (no plan, backlog or ready-for-dev) is judged; tickets.py's tree flags are ticket-trace's (doctor Story 83.11). A store the adapter cannot read is one cannot-evaluate coverage WARN, an initiative it cannot read that initiative's unmeasured WARN." Then regenerate `docs/how-to/pixi-tasks.md` (`pixi run -e pyforge-guild docs-pixi-tasks`). The Assumption naming `DEFERRED_SPECS` at `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md:233` also changes (planning, the doctor rewrite lane). The source it describes reads the ticket tree (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deps.py:18-39`). |
 | DW-doctor-83-5-4 | `pixi.toml:1444` (`story-status-check`, `description`) | Change the opening "Detector: no story reads `done` in a sprint feed without having landed." to "Detector: no story whose plan reads `done` lacks its landing (the plan, not a sprint feed, since doctor Story 83.5)."; regenerate `docs/how-to/pixi-tasks.md`. The source judges plans (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py:663`). |
-| DW-doctor-83-12-3 | `pixi.toml:1915` (`sprint-ledger-sync`) and `pixi.toml:1444` | Remove the `sprint-ledger-sync` task, or mark it retired in its description, when marshal Story 139.24 stops marshal writing the sprint feed (ruling (ae)); the `story-status-check` half is the DW-doctor-83-5-4 change above. |
-| DW-doctor-83-4 | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:11` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md:11` (planning, the rewrite lanes') | Re-point eleven v6 planning paths in the surface globs to their homes in the initiative folder (the map is `_bmad-output/program-pyforge/migration-v6-v7/homes-pyforge-marshal.tsv`): marshal's nine `_bmad-output/projects/*/planning-artifacts/marshal-policy.toml` globs and `_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json`; atlas's `_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md`. Put a `Surface reconcile` line on each initiative's memlog, then a scoped stamp. The `spec-surface` run lists the eleven as stale-surface WARNs on 2026-12-18. |
+| DW-doctor-83-12-3 | `pixi.toml:1915` (the ledger sync task) and `pixi.toml:1444` | Remove the ledger sync task, or mark it retired in its description, when marshal Story 139.24 stops marshal writing the sprint feed (ruling (ae)); the `story-status-check` half is the DW-doctor-83-5-4 change above. |
 | DW-doctor-83-3 | `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/initiative-pyforge-<station>.md` (planning, the rewrite lanes') | Restore eight fold-damaged requirement lines from their FR's definition in the station's PRD, through `bmad-agent-po` (memlog first), ids kept: herald `:80` (HERALD-REQ-49), marshal `:268` and `:271` (MARSHL-REQ-229, MARSHL-REQ-232), warden `:75` (WARDEN-REQ-44), mason `:30` and `:87` (MASON-REQ-1, MASON-REQ-58), steward `:104` and `:118` (STEWRD-REQ-60, STEWRD-REQ-74). An FR the PRD only mentions (HERALD FR-14.2) is the operator's to rule. |
 | DW-doctor-83-15-3 (fixed) | `docs/governance/flag-inventory/pyforge-steward.md` (generated) | Regenerate it (`pixi run -e pyforge-guild flag-inventory`): after the fix its `### ACCEL (in-progress)` and `### PLTFRM (in-progress)` headings read under `pyforge-unifying-strategy`. No gate checks the report's currency; regenerate it with the lane's merge. |
 | none | `docs/reference/roadmap.md` (generated) | `scripts/docs_roadmap.py` counts each initiative's open deferred-work entries, so every deferral lane's closures make the page stale (`docs-currency` exits 2 with `docs-currency-generated-stale` on it). Regenerate it once, after every lane has merged (`pixi run -e pyforge-guild python scripts/docs_roadmap.py`), not in each lane. |
@@ -211,13 +204,6 @@ The review returned CHANGES: one medium and four low findings, fixed in new comm
 
 ### Red-first runs
 
-- DW-doctor-83-2-5 and DW-doctor-83-15 (one fix): `pixi run --frozen -e pyforge-doctor python -m pytest -q
-  src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_board_keeps_no_v6_citation_parser`
-  on the unfixed `sources/board.py`: exit 1, 4 failed; with the fix: exit 0.
-- DW-doctor-83-15-2: `pixi run --frozen -e pyforge-doctor python -m pytest -q
-  src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_verified.py` with the restated tests and
-  the new `test_the_v6_spec_md_reader_is_gone` on the unfixed sources: exit 1, 8 failed (the new test's eight cases),
-  9 passed (the restated tests pass on the ticket tree before and after); with the fix: exit 0.
 - DW-doctor-83-3-5: `pixi run --frozen -e pyforge-doctor python -m pytest -q
   src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py::test_an_item_indented_by_one_space_and_an_indented_table_row_are_requirements`
   on the unfixed `sources/store.py`: exit 1 (the fixture's first capability id read where its three were expected); with the fix: exit 0,
@@ -257,8 +243,6 @@ The review returned CHANGES: one medium and four low findings, fixed in new comm
   with the `held == 0` branch disabled: exit 1; `test_live_tree_reports_none_of_the_retired_spec_status_codes` with a
   `spec-status-missing` finding planted: exit 1; both green on the real code (exit 0). The mutants were scratch edits,
   reverted (no diff on `sources/board.py`).
-- DW-doctor-83-7-7 (test only): `test_a_project_folder_holding_several_ledgers_yields_no_v6_home` with `v6_ledger`
-  loosened to `homes[0] if homes else None`: exit 1; on the real code: exit 0 (scratch mutant, reverted).
 - DW-doctor-83-14-2: `test_a_skill_the_lock_installs_is_not_dead_though_its_folder_is_absent` before the fix: exit 1
   (`bmad-locked` read dead); with it: exit 0, the docs-currency tests and the contract test pass (188).
 - DW-doctor-83-9-5: `test_one_modules_skills_locked_at_two_refs_above_the_floor_is_the_divergence_warn` before the fix:

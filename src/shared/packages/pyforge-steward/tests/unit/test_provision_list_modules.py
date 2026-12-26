@@ -1,8 +1,7 @@
 """`module_install_states` + `format_module_states` + `provision --list-modules` CLI dispatch — Stories 6.2 and 165.3.
 
-The states are read from the tree's v7 install record: the lock the Skills CLI writes, each module's own `bmod.toml` and
-the module set. It is a pure filesystem read: no subprocess runs here. The 6.x roster, which named the modules that
-conda packages' installers laid, left with those installers (Story 173.2).
+The states are read from the tree's install record: the lock the Skills CLI writes, each module's own `bmod.toml` and
+the module set. It is a pure filesystem read: no subprocess runs here.
 """
 
 from __future__ import annotations
@@ -31,8 +30,8 @@ def _full_namespace(**overrides):
 # ── a tree with no install record ────────────────────────────────────────
 
 
-def test_a_tree_with_no_install_record_has_no_modules_whatever_6x_roster_it_holds(tmp_path, monkeypatch, capsys):
-    """Story 173.2: the 6.x roster is not read, since steward can no longer install what it names."""
+def test_a_tree_with_no_install_record_has_no_modules_whatever_its_config_names(tmp_path, monkeypatch, capsys):
+    """Story 173.2: a table of `_bmad/custom/config.toml` that names a module is no install record."""
     (tmp_path / "_bmad/custom").mkdir(parents=True)
     (tmp_path / "_bmad/config.yaml").write_text("bmb:\n  output_folder: skills\n", encoding="utf-8")
     (tmp_path / "_bmad/custom/config.toml").write_text('[modules.tea]\nprovisioned_by = "steward"\n', encoding="utf-8")
@@ -104,7 +103,7 @@ def test_format_module_states_empty_json_is_an_empty_object():
 
 
 def _v7_record_tree(
-    root, *, record_skills=("bmad", "bmad-help"), folders=("bmad", "bmad-help"), locked=None, row_skills=None
+    root, *, record_skills=("bmad", "bmad-distill"), folders=("bmad", "bmad-distill"), locked=None, row_skills=None
 ):
     """A v7 tree: a module set row ``core-tools``, a lock, and the record ``bmod-core`` under ``.agents/skills/``.
 
@@ -158,7 +157,7 @@ def test_list_modules_takes_precedence_over_everything_else(tmp_path, monkeypatc
     assert "nope" not in result.summary
 
 
-def test_v7_list_modules_lists_the_installed_modules_from_the_record_and_no_6x_name(tmp_path, monkeypatch, capsys):
+def test_v7_list_modules_lists_the_installed_modules_from_the_record(tmp_path, monkeypatch, capsys):
     """Then: `steward provision` lists the installed modules from the record (the lock and each `bmod.toml`)."""
     _v7_record_tree(tmp_path)
     monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
@@ -171,8 +170,8 @@ def test_v7_list_modules_lists_the_installed_modules_from_the_record_and_no_6x_n
 
 def test_v7_list_modules_names_a_record_that_lists_a_skill_no_folder_holds(tmp_path, monkeypatch, capsys):
     """Then: it names a module whose record and skills disagree, the partial install upstream warns of: here the
-    record lists `bmad-help` and no folder holds it."""
-    _v7_record_tree(tmp_path, folders=("bmad",), locked=("bmod-core", "bmad", "bmad-help"))
+    record lists `bmad-distill` and no folder holds it."""
+    _v7_record_tree(tmp_path, folders=("bmad",), locked=("bmod-core", "bmad", "bmad-distill"))
     monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
 
     rc = main(["provision", "--list-modules"])
@@ -181,7 +180,7 @@ def test_v7_list_modules_names_a_record_that_lists_a_skill_no_folder_holds(tmp_p
     out = capsys.readouterr().out
     line = next(line for line in out.splitlines() if line.strip().startswith("core-tools"))
     assert "partial:" in line
-    assert "its record (.agents/skills/bmod-core/bmod.toml) lists bmad-help, which no folder holds" in line
+    assert "its record (.agents/skills/bmod-core/bmod.toml) lists bmad-distill, which no folder holds" in line
 
 
 def test_v7_list_modules_does_not_count_a_skill_the_module_set_leaves_out(tmp_path, monkeypatch, capsys):
@@ -190,9 +189,9 @@ def test_v7_list_modules_does_not_count_a_skill_the_module_set_leaves_out(tmp_pa
     the row does list still is (the case above)."""
     _v7_record_tree(
         tmp_path,
-        record_skills=("bmad", "bmad-help", "bmad-build"),
-        folders=("bmad", "bmad-help"),
-        row_skills=("bmod-core", "bmad", "bmad-help"),
+        record_skills=("bmad", "bmad-distill", "bmad-walkthrough"),
+        folders=("bmad", "bmad-distill"),
+        row_skills=("bmod-core", "bmad", "bmad-distill"),
     )
     monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
 
@@ -205,7 +204,7 @@ def test_v7_list_modules_does_not_count_a_skill_the_module_set_leaves_out(tmp_pa
 def test_v7_list_modules_names_a_skill_whose_record_does_not_list_it(tmp_path, monkeypatch, capsys):
     """A skill folder that names `bmod-core` as its record while the record does not list it is the other half of the
     partial install: skills without their record."""
-    _v7_record_tree(tmp_path, record_skills=("bmad",), folders=("bmad", "bmad-help"))
+    _v7_record_tree(tmp_path, record_skills=("bmad",), folders=("bmad", "bmad-distill"))
     monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
 
     rc = main(["provision", "--list-modules", "--json"])
@@ -213,7 +212,7 @@ def test_v7_list_modules_names_a_skill_whose_record_does_not_list_it(tmp_path, m
     assert rc == EXIT_OK
     payload = json.loads(capsys.readouterr().out)
     assert payload["core-tools"].startswith("partial: ")
-    assert "bmad-help names bmod-core as its module record, which does not list it" in payload["core-tools"]
+    assert "bmad-distill names bmod-core as its module record, which does not list it" in payload["core-tools"]
 
 
 def test_v7_list_modules_names_a_skill_whose_record_is_missing(tmp_path, monkeypatch, capsys):
@@ -240,17 +239,17 @@ def test_v7_list_modules_names_a_row_whose_skills_the_lock_does_not_hold(tmp_pat
     assert rc == EXIT_OK
     state = json.loads(capsys.readouterr().out)["core-tools"]
     assert state.startswith("partial: ")
-    assert "docs/governance/bmad-module-set.toml names bmad-help, which skills-lock.json does not hold" in state
+    assert "docs/governance/bmad-module-set.toml names bmad-distill, which skills-lock.json does not hold" in state
 
 
 def test_v7_list_modules_names_a_row_skill_whose_folder_is_a_link(tmp_path, monkeypatch, capsys):
     """The review of Story 165.3: the real tree holds a row's skill only as a real folder; a link under
     `.agents/skills/` to a folder elsewhere leaves the row partial."""
     tree = _v7_record_tree(tmp_path)
-    elsewhere = tmp_path / "elsewhere" / "bmad-help"
+    elsewhere = tmp_path / "elsewhere" / "bmad-distill"
     elsewhere.parent.mkdir()
-    (tree / "bmad-help").rename(elsewhere)
-    (tree / "bmad-help").symlink_to(elsewhere, target_is_directory=True)
+    (tree / "bmad-distill").rename(elsewhere)
+    (tree / "bmad-distill").symlink_to(elsewhere, target_is_directory=True)
     monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
 
     rc = main(["provision", "--list-modules", "--json"])
@@ -258,7 +257,7 @@ def test_v7_list_modules_names_a_row_skill_whose_folder_is_a_link(tmp_path, monk
     assert rc == EXIT_OK
     state = json.loads(capsys.readouterr().out)["core-tools"]
     assert state == (
-        "partial: its row in docs/governance/bmad-module-set.toml names bmad-help, which skills-lock.json does not "
+        "partial: its row in docs/governance/bmad-module-set.toml names bmad-distill, which skills-lock.json does not "
         "hold at v7.2.1 with a folder"
     )
 

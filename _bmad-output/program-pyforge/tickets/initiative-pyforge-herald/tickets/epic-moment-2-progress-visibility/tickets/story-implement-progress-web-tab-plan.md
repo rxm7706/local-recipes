@@ -14,12 +14,8 @@ warnings: []
 
 ## Intent
 
-**Problem:** `epics-with-stories.md`'s Story 8.4 (lines 492-537) specs a `ProgressTab.jsx` reading
-`REST API /api/herald/progress?station=<name>&date_range=<start>..<end>` -- a live backend Epic
-7/8's actual architecture (a static Vite dashboard talking only to Claude Design's MCP surface) has
-no way to serve. Epic 7 had already shipped `ProgressPanel.jsx` as a shared `MomentPanel`
-placeholder (echoing the active sidebar filters, showing an empty state) pending Epic 8's real
-data.
+Epic 7 had already shipped `ProgressPanel.jsx` as a shared `MomentPanel` placeholder (echoing the
+active sidebar filters, showing an empty state) pending Epic 8's real data.
 
 **Approach (scaled-down, 2026-08-08 scope decision, consistent with spec-8-1/8-2/8-3):**
 `ProgressPanel.jsx` becomes its own component (no longer wrapping `MomentPanel`), fetching a
@@ -190,24 +186,25 @@ README's documented workflow.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `6be39246da` (2026-08-15, "doctor: land Story 8.4 -- sprint ledger, dashboard, epics outcome, spec promotion, Epic 8 done"); also `b70a02bae1` (2026-08-15, "doctor: Story 8.4 -- the baseline re-stamps so a second --fix run is a no-op"); also `35d1b71215` (2026-08-08, "herald: Story 8.4 — Progress web tab (static progress.json snapshot)"). Ledger row `8-4-implement-progress-web-tab: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-deferred-work-backlog-comes-home/tickets/story-the-baseline-re-stamps-so-a-second-run-is-a-no-o-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `6be39246da` (2026-08-15, "doctor: land
+Story 8.4 -- sprint ledger, dashboard, epics outcome, spec promotion, Epic 8 done"); also `b70a02bae1` (2026-08-15,
+"doctor: Story 8.4 -- the baseline re-stamps so a second --fix run is a no-op"); also `35d1b71215` (2026-08-08,
+"herald: Story 8.4 — Progress web tab (static progress.json snapshot)"). Ledger row `8-4-implement-progress-web-tab:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.4)
+## Criteria (Story 8.4)
 
 **Status:** done  ·  **Ledger key:** `8-4-implement-progress-web-tab`
 
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-10` (FR-3.4). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 122 maps FR-3.1 to FR-3.4 to Epic 8, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

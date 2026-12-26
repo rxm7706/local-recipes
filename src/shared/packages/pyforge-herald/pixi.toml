@@ -24,9 +24,8 @@ version = "0.*"
 python = "3.14.10.*"    # steward Story 149.1: the build host runs the estate's one Python, pixi.toml's [feature.interpreter.dependencies]; target-version-check holds the two equal
 hatchling = "*"
 
-# Runtime deps. The MCP SDK left with the Claude Design transport (herald
-# Story 67.3 retired it; steward Story 152.3 dropped the declaration): no
-# module of this package imports `mcp`.
+# Runtime deps. No module of this package imports `mcp`, so the MCP SDK is
+# not declared.
 [package.run-dependencies]
 python = ">=3.14"
 httpx2 = ">=2.5.0"        # Story 6.4's evidence-link HTTP client; evidence.py imports it directly
@@ -42,10 +41,9 @@ playwright = ">=1.62.1"          # CLI + browser driver
 playwright-python = ">=1.62.0"   # the `import playwright` bindings
 pillow = ">=12.3.0"              # render_gate's contact-sheet compositing
 # Story 15.1: pptx_pipeline.py's template-parse-then-fill CAP-1 (never
-# hand-written OOXML). Floor matches pyproject.toml's own `python-pptx` pin;
-# was already declared there and in root pixi.toml's
-# [feature.pyforge-herald.dependencies], just missing from this package's
-# own run-dependencies (the table that actually feeds the built .conda).
+# hand-written OOXML). Floor matches pyproject.toml's own `python-pptx` pin
+# and root pixi.toml's [feature.pyforge-herald.dependencies]; this table is
+# the one that feeds the built .conda.
 python-pptx = ">=1.0.2"
 # Story 29.1 (CAP-54): deck_store's S3 adapter imports boto3. Floor matches
 # pyproject.toml and root pixi.toml's [feature.pyforge-herald.dependencies].

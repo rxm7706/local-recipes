@@ -9,12 +9,10 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/commit.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/worktree_checkpoint.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/chain_regen.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py
 declared_low_risk: false
@@ -97,7 +95,7 @@ Type / Effort / Deps: fix / S / none.
   commit contains only promotion paths"), which this fix keeps. The finalize that failed is Story 28.24
   (`spec-marshal-drain-self-resolution` CAP-7). The idle checkpoint is Story 34.2, the landing heal is Story 59.1
   (`spec-pyforge-marshal` MARSHL-CAP-269), and the rename and staged-deletion handling is Story 83.16. This story fixes the
-  realization of shipped behaviour, so it needs no new CAP and no SPEC.md change.
+  realization of shipped behaviour, so it needs no new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (ignored-directory commit). Operator
@@ -222,7 +220,7 @@ Status: done
 
 **Residual risk:** New untracked files under ignored directories still refused at finalize (intended). Live journal proof waits for the next `.cursor/rules/*.mdc` dispatch edit.
 
-## Criteria from v6 epics.md (Story 88.1)
+## Criteria (Story 88.1)
 
 As the operator who committed doctor 37.1 by hand after its finalize refused `.cursor/rules/specs.mdc`,
 I want every commit marshal makes to stage a tracked file wherever it lives,
@@ -231,12 +229,11 @@ So that a session's work is never left uncommitted because git ignores the direc
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-4 (FR-30; Story 4.1's commit port, AD-29), with Story 28.24's finalize (← spec-marshal-drain-self-resolution CAP-7), Story 34.2's checkpoint, Story 59.1's heal (MARSHL-CAP-269) and Story 83.16's rename handling • Dream 2026-10-10 (ignored-directory commit) • operator ruling 2026-10-10 "Mint both (Recommended)"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py` (`commit_paths` about :1130-:1204, its `git add -- <path>` at :1181; `merge_ref_resolving`'s `git add -- <rel>` at :1583; `stage_index_paths` at :1964-:1987), the docstrings of `ports/commit.py` and `ports/vcs.py`; `tests/unit/test_vcs_git.py`
-**Spec:** `planning-artifacts/specs/spec-88-1-marshal-commits-a-tracked-file-under-an-ignored-directory.md`
 **Given** a tracked file under a directory `.gitignore` excludes. On git 2.43.0, `git add -- <path>` exits 1 for it ("The following paths are ignored by one of your .gitignore files"), modified or deleted, staged or not, and `git add -u -- <path>` exits 0. Doctor 37.1 (run `pyforge-doctor-20261010T145603286Z-16048b81`) edited `.cursor/rules/specs.mdc` (`.gitignore:693` is `.cursor/`); its finalize journaled `failed_step: commit` naming that path, the run ended `stopped_externally`, and the story was committed by hand (PR #2081)
 **When** `commit_paths`, `merge_ref_resolving` or `stage_index_paths` stages a named path
 **Then** a path the index tracks is staged with `git add -u -- <path>` and an untracked path with `git add -- <path>`, through one helper and one index read. A modified, staged or deleted tracked file under an ignored directory commits; finalize and the idle checkpoint commit the doctor 37.1 shape; the heal commits a conflicted file under an ignored directory
 **And** an untracked path under an ignored directory is still refused with a `VcsCommandError` naming it, and it never enters the index (no `-f`, no `-A`). Story 83.16's rename and staged-deletion tests pass unchanged, and `stage_index_paths` still returns 0 rather than raising. Restoring the plain `git add --` for tracked paths fails the new tests (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-54` (FR-30). Restored: `MARSHL-REQ-54` from `archive-v6/epics.md` line 9814 (Story 88.1's `**FR/AD:**` line: `FR-30`).
+The entry covers `MARSHL-REQ-54` (FR-30).

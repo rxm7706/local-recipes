@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-non-python-lockfiles-scan-through-osv-scanner-s-plan.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/report.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/native_lockfiles.py
@@ -51,7 +50,7 @@ false-green refuted) and WAR-M-C2, accepted by the operator on 2026-11-01; resid
   `--all-packages` to the osv-scanner argv under the tested osv range.
 - `src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py` pins the composed status of a clean-lock and a vulnerable-lock npm fixture.
 - WARDEN-CAP-26 drops "the other axes honestly not-applicable" and states the unknown-then-warn behaviour through the
-  `spec-pyforge-warden` `bmad-spec` re-derive (with WAR-CL-3's), never a hand edit.
+  `spec-pyforge-warden` `bmad-agent-po` re-derive (with WAR-CL-3's), never a hand edit.
 
 Ledger key: `16-9-a-non-python-repo-s-license-and-currency-rows-report-what-ran`.
 Type / Effort / Deps: fix / M / —.
@@ -77,8 +76,8 @@ Type / Effort / Deps: fix / M / —.
   it and the osv version-range test still passes.
 - **AC4 — The comment is true.** The `interfaces.py` comment about native-lockfile components describes the findings
   the engines emit.
-- **AC5 — The contract follows.** WARDEN-CAP-26 states today's unknown-then-warn behaviour through a `bmad-spec` re-derive; no
-  `SPEC.md` hand edit.
+- **AC5 — The contract follows.** WARDEN-CAP-26 states today's unknown-then-warn behaviour through a `bmad-agent-po` re-derive; no
+  the initiative ticket hand edit.
 - **AC6 — Green.** `pixi run --frozen -e pyforge-warden pyforge-warden-test` passes and the `ComplianceReport`
   validates at 1.1.0.
 
@@ -88,7 +87,7 @@ Type / Effort / Deps: fix / M / —.
 (additive only); the extractor imports no execution primitive.
 
 **Never:** make the license or currency engines skip non-Python components (the ruling keeps them running); amend the
-never-false-green Constraint; hand-edit `SPEC.md`.
+never-false-green Constraint; hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -152,7 +151,7 @@ vulnerable packages.
   `inventory_count_for_axis` fails 8 (the counting test, both row tests, the vuln-lock row assertion, the four gated
   cases). The file was restored byte-identical (`cmp`).
 - AC5: two events appended to `../../../.memlog.md` (the surface reconcile and the WARDEN-CAP-26 behaviour line);
-  the WARDEN-CAP-26 text itself changes only through the session's `bmad-spec` re-derive (with WAR-CL-3's), never by hand.
+  the WARDEN-CAP-26 text itself changes only through the session's `bmad-agent-po` re-derive (with WAR-CL-3's), never by hand.
 
 **Commands run (exit codes):**
 - `pixi run --frozen -e pyforge-warden pytest src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py -q` — 0 (28 passed).
@@ -179,10 +178,10 @@ vulnerable packages.
   - Common evidence (one run for all eight stories, exit codes read from `$?`): `pixi run --frozen -e pyforge-warden pyforge-warden-test` exit 0 (2255 unit+meta, 265 other); the twelve touched warden unit/meta test files together exit 0 (290 passed, 0 skipped; opengrep 1.30.2 and osv-scanner present); `ruff check` and `ruff format --check` over every changed warden, django-warden and platform test file exit 0; `python scripts/lint_types.py ruff-format` exit 0 and `python scripts/lint_types.py mypy` exit 0 (`pyforge-warden ok`); `pixi run --frozen -e pyforge-guild lint-types` exit 1 only from `pyforge-doctor`'s I001 in `tests/unit/test_sources_pages_liveness.py`, another station's in-flight file (`pyforge-warden` and `django-warden` ruff legs ok); `pixi run -e pyforge-guild platform-ci-local -- --test` (private ports) exit 0, RESULT: PASS, 1377 passed / 14 skipped; touched warden modules' unit coverage all at or above 81%. Mutations ran on scratch copies only (warden via `PYTHONPATH`, django-warden via `pytest -o pythonpath=`), never on the worktree.
   - Reviewer probe: four npm reports (clean lock, vulnerable lock, clean lock gated on license, mixed dry-run) validate against `report-schema.json` at 1.1.0; the license and currency rows read N=2 (clean) and N=1 (vulnerable); ungated `warn`, gated `indeterminate`.
   - Mutations: dropping `--all-packages` turns 5 red (every clean-lock case); the old `inventory_count_for_axis` turns 8 red.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 16.9)
+## Criteria (Story 16.9)
 
 As a reader of a fleet repo's warden report for an npm, Go or Cargo project,
 I want the license and currency rows to count the components those axes judged,
@@ -191,10 +190,9 @@ So that a row never reads `deps_total=0` while the same scan carries `license:un
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43); a fix, no new CAP • EGM audit 2026-11-01 (WAR-M-D1, contested and settled in cluster; WAR-M-C2; cluster WAR-CL-5) • operator ruling 2026-11-01 (state today's unknown-then-warn behaviour and fix the `deps_total=0` rows)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/report.py` (the per-axis coverage rows, about :385-398 at `03a7aff5d9`), `src/shared/packages/pyforge-warden/src/pyforge/warden/native_lockfiles.py` (`inventory_count_for_axis`, about :353-358; the osv-scanner argv, about :248-259), `src/shared/packages/pyforge-warden/src/pyforge/warden/interfaces.py` (the comment at about :454-457), `src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py`
-**Spec:** `planning-artifacts/specs/spec-16-9-a-non-python-repo-s-license-and-currency-rows-report-what-ran.md`
 **Given** two npm fixture repos, one whose `package-lock.json` is clean and one that pins a known-vulnerable version, and their offline database
 **When** `warden scan` runs with `pyforge.warden.non_python_ecosystems` on
 **Then** the license and currency rows count the npm components that drew `license:unknown` and `currency:unknown` findings instead of `deps_total=0`; those findings warn when the axis is ungated and route to `indeterminate` when it is gated; the test pins the composed status of both fixtures
 **And** the `interfaces.py` comment that calls those axes not-applicable for native lockfile components says what the code does
-**And** the clean lock is probed for an empty inventory: if osv-scanner without `--all-packages` inventories 0 components and the scan hits the empty-extraction `indeterminate` (`cli.py` about :1482), the argv gains `--all-packages` under the tested osv range; WARDEN-CAP-26's "the other axes honestly not-applicable" becomes today's unknown-then-warn behaviour through the spec-pyforge-warden `bmad-spec` re-derive, never a hand edit; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
+**And** the clean lock is probed for an empty inventory: if osv-scanner without `--all-packages` inventories 0 components and the scan hits the empty-extraction `indeterminate` (`cli.py` about :1482), the argv gains `--all-packages` under the tested osv range; WARDEN-CAP-26's "the other axes honestly not-applicable" becomes today's unknown-then-warn behaviour through the spec-pyforge-warden `bmad-agent-po` re-derive, never a hand edit; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
 **Status:** done

@@ -35,7 +35,7 @@ baseline_revision: b2c47f209a
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-162)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-162)
 - Composition over `cli/land.py`, `deploy`, FR-187 merge subject, Story 4.1 promotion, Epic 15 ledger
 - `dispatch_supervisor` / verification → land handoff
 - Tests: verified dispatch lands + marshal-native classification; failed verification refuses land
@@ -61,7 +61,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6184 passed**, 12 deselected.
 Out of scope (Stories 22.5–22.6): overlap guard, attach/resume.
 
-## Criteria from v6 epics.md (Story 22.4)
+## Criteria (Story 22.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.2, S-22.3 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-162)
 **Surface:** composition over `cli/land.py`/`deploy`, FR-187 merge subject, Story 4.1 promotion, Epic 15 ledger machinery
@@ -71,6 +71,6 @@ ledger key advances (Epic 15) — with zero new landing or promotion code paths,
 landing classified marshal-native by `marshal_native_merged_keys` (never FR-186's
 `not-loop-native` bucket).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3600 (Story 22.4's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

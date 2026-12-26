@@ -35,7 +35,7 @@ which is why this story's ACs verify the handler directly rather than via a real
 
 **Always:**
 - First AC records the CI-system/events decision (this Spec's second open question, per
-  epics.md): CI system = **GitHub Actions** (the repo's only CI system). `on-ship` fires from
+  tickets.toml): CI system = **GitHub Actions** (the repo's only CI system). `on-ship` fires from
   a workflow step run after a successful push to `main` -- mirrors this repo's own existing
   "push to main = ship happened" convention (`dashboard.yml`/`detectors.yml`), not GitHub's
   native `pull_request closed+merged` event, which no existing workflow here uses.
@@ -138,7 +138,7 @@ prior stories or this spec's own first-AC decision.
 - [x] `src/pyforge/herald/cli.py` -- fix the stale docstring comment -- text only
 
 **Acceptance Criteria:**
-- [x] Given the epics.md "which CI system, which events" open question, when this story is
+- [x] Given the tickets.toml "which CI system, which events" open question, when this story is
   planned, then the decision (GitHub Actions; `on-ship` on push-to-main, `on-pr-close` on
   `pull_request closed` gated by payload `merged`+`gates_passed`) is recorded above as this
   spec's first, load-bearing constraint.
@@ -188,7 +188,7 @@ prior stories or this spec's own first-AC decision.
   (one JSON `ERROR`-level `logging.getLogger(__name__)` record), and `create_app` (a plain
   `async def app(scope, receive, send)` -- route/method checked before the body is read,
   HMAC checked before the body is parsed as JSON, per the I/O matrix's own ordering).
-- Routes are the literal paths `epics.md`'s own Story 13.4 line names:
+- Routes are the literal paths `tickets.toml`'s own Story 13.4 line names:
   `/api/herald/webhooks/on-ship` and `/api/herald/webhooks/on-pr-close` (`webhook.ON_SHIP_PATH`/
   `ON_PR_CLOSE_PATH`).
 - **The retry-idempotency mechanism** (Design Notes' own "why idempotency matters" section):
@@ -776,7 +776,7 @@ closed. Beyond those: the strict unknown-field rejection makes the payload contr
 Story 13.6's workflow step must send exactly the documented fields -- which is the intent, and the
 right time to pin it is before the producer exists.
 
-## Criteria from v6 epics.md (Story 13.4)
+## Criteria (Story 13.4)
 
 **Type:** feature • **Effort:** L • **Deps:** S-13.3, steward:S-9.1 • **FR/AD:** LB-2
 **Surface:** new endpoint module, HMAC verification, retry/backoff, operator alerts

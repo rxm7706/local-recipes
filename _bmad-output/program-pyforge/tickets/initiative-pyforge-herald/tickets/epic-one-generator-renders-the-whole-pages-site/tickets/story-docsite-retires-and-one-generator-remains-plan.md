@@ -11,20 +11,12 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-one-generator-renders-the-whole-pages-site/tickets/story-astro-renders-the-dossier-from-dossier-yml-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-one-generator-renders-the-whole-pages-site/tickets/story-astro-assembles-the-artifact-mounts-redirects-an-plan.md
-  - docsite/README.md
-  - docsite/build.py
-  - docsite/tools/assemble_pages.py
-  - docsite/tools/verify_claims.py
-  - docsite/content/dossier.yml
-  - docsite/content/site.yml
   - docs-site/README.md
-  - docs-site/scripts/sidebar_from_map.py
   - docs-site/astro.config.mjs
   - docs/map.yaml
   - pixi.toml
@@ -80,7 +72,7 @@ beside the generator; the nav comes from doctor's registry.
   (TypeScript reading `docs/map.yaml` at build) or shrinking both scripts, with Story 43.3's origin check (under 40) and
   the `publicDir` population script inside the same 300.
 - **The record.** `spec-pyforge-herald`'s `surface:` loses `docsite/**` through a memlog entry and the script render
-  (never a hand edit of `SPEC.md`); `scripts/.spec-surface-baseline.json` is re-stamped scoped; `AGENTS.md`'s citation
+  (never a hand edit of the initiative ticket); `scripts/.spec-surface-baseline.json` is re-stamped scoped; `AGENTS.md`'s citation
   of `docsite/content/dossier.yml` (§ *Where things are*, Cutover state) moves to the new path, and `scribe`'s
   instruction-surface parity test and `governance-currency` stay green.
 
@@ -144,7 +136,7 @@ Type / Effort / Deps: feature / M / 43.2, 43.3, 43.4, 43.5, 43.6, doctor 48.1 (`
 - Keep every URL (AC7) and the 44 redirects (operator ruling 2026-10-13); `docs/` never moves.
 - Keep the five vendored files byte-identical (AD-21 rule 5); everything else under `docs-site/` is herald's and counts
   toward the 300 lines.
-- Route the `SPEC.md` surface change through the memlog and the script render; stamp scoped for every Spec the detector
+- Route the initiative ticket surface change through the memlog and the script render; stamp scoped for every Spec the detector
   names (`spec-pyforge-herald`; the co-governors of `pixi.toml`, `AGENTS.md`, the flag tree and `src/` as named).
 - Regenerate `environment.yaml` and run `pyforge-station-tests` because `pixi.toml` changed (AGENTS.md § Policy and
   pre-PR item 7); the PR carries the `maintenance` label.
@@ -154,7 +146,7 @@ Type / Effort / Deps: feature / M / 43.2, 43.3, 43.4, 43.5, 43.6, doctor 48.1 (`
 - Do not rename `docs-site/` (the brainstorm's rule: never rename `docs-site/`; the clash ends by dissolving `docsite/`).
 - Do not edit `docs/map.yaml` `sections:` (doctor's) or `docs/MAP.md`; name a needed row in the report.
 - Do not keep a Jinja template, a `dist/` path or a `site-*` task "for safety"; the flag's off state ends here.
-- Do not hand-edit `SPEC.md`, `sprint-status-ledger.yaml` or `scripts/.spec-surface-baseline.json` outside a scoped
+- Do not hand-edit the initiative ticket, a plan's `status` or `scripts/.spec-surface-baseline.json` outside a scoped
   stamp.
 
 ## I/O & Edge-Case Matrix
@@ -181,7 +173,7 @@ Type / Effort / Deps: feature / M / 43.2, 43.3, 43.4, 43.5, 43.6, doctor 48.1 (`
 - Ledger key: `43-7-docsite-retires-and-one-generator-remains`.
 - Ledger status at mint: `backlog`.
 - Deps: Stories 43.2, 43.3, 43.4, 43.5, 43.6 (station-local) and doctor Story 48.1 (`docs/map.yaml` `sections:`),
-  `done` on `main` before this story's PR opens. Named here and in `epics.md`, never as a `blocked` row. `marshal
+  `done` on `main` before this story's PR opens. Named here and in `tickets.toml`, never as a `blocked` row. `marshal
   factory dispatch` stamps `baseline_revision` with the launch commit.
 - Surface: `marshal-policy.toml` `[epic_surfaces]."43"`.
 - Flag: none — `flag-exempt: flag-infrastructure` (`spec-feature-flag-governance` Q2); retires
@@ -220,7 +212,7 @@ the five vendored files keep their hashes
 - `pixi run --frozen -e pyforge-guild governance-currency` — expected: exit 0 (AC9).
 - `pixi run --frozen -e pyforge-guild lint-types` — expected: exit 0.
 - `pixi run --frozen -e pyforge-guild detectors-ci` — expected: exit 0, read from the exit code.
-- `uv run _bmad/scripts/memlog.py append --workspace _bmad-output/program-pyforge/tickets/initiative-pyforge-herald --type event --text "Surface reconcile <date>: docsite/** leaves the surface ..."`, the script render of `SPEC.md`'s `surface:`, `git add`, then `python scripts/spec_surface_check.py --write-baseline --spec pyforge-herald/spec-pyforge-herald` and one scoped stamp per co-governor the detector names, then `pixi run --frozen -e pyforge-guild spec-surface-check` — expected: exit 0 (AC9).
+- `uv run _bmad/scripts/memlog.py append --workspace _bmad-output/program-pyforge/tickets/initiative-pyforge-herald --type event --text "Surface reconcile <date>: docsite/** leaves the surface ..."`, the script render of the initiative ticket's `surface:`, `git add`, then `python scripts/spec_surface_check.py --write-baseline --spec pyforge-herald/spec-pyforge-herald` and one scoped stamp per co-governor the detector names, then `pixi run --frozen -e pyforge-guild spec-surface-check` — expected: exit 0 (AC9).
 - `pixi run --frozen -e pyforge-guild pr-preflight` — expected: exit 0.
 
 **Mutations (each restored afterwards):**
@@ -349,7 +341,7 @@ from its exit code:
 
 - 2026-10-15 (independent reviews A and B: FAIL, 8 should-fix and their nits; resolved, builder A6; status stays
   `in-review`). Review B's second and third should-fix (the open deferred-work rows and the active Specs' CAP text that
-  name moved paths) are the other lane's (the `SPEC.md` re-derives and the ledgers), not changed here.
+  name moved paths) are the other lane's (the initiative ticket re-derives and the ledgers), not changed here.
   - **F1 -- the CSP decision is enforced.** `pages-check` reads each page's own CSP meta and requires the sha256 of
     every inline `<script>` in its `script-src-elem` / `script-src` / `default-src`, and of every `on*=` handler with
     `'unsafe-hashes'` in its `script-src-attr` / `script-src` / `default-src`, unless `'unsafe-inline'` holds (and no
@@ -447,7 +439,7 @@ from its exit code:
     with the export present). No file of the built artifact matches `fonts.googleapis|cdn\.`. The five vendored files
     keep their recorded hashes (`test_docs_site_validators.py`).
   - **AC9.** `AGENTS.md` cites `docs-site/src/content/dossier/dossier.yml`; the scribe parity test and
-    `governance-currency` pass. The `SPEC.md` `surface:` change and the scoped stamps are the orchestrator's (memlog,
+    `governance-currency` pass. The initiative ticket `surface:` change and the scoped stamps are the orchestrator's (memlog,
     script render, stamp), named in the report.
   - **AC10.** See *Verification run (2026-10-15)* below.
 - 2026-10-15 (built; **the ported pages and the build, the carry-ins**):
@@ -568,7 +560,7 @@ from its exit code:
     touches (it keeps `docsite/**` for the deletions); `scripts/spec_surface_allowlist.txt` names none.
   - **Left as they are, with the reason**: the planning and history record (`_bmad-output/**` specs, epics, PRDs,
     spines, ledgers, memlogs; `docs/dreams/**`; `docs/intake/**`; `.claude/memory/**`; `.steward/estate-refresh/*`);
-    `SPEC.md` surfaces and `scripts/.spec-surface-baseline.json` (the orchestrator's reconcile); the retired
+    the initiative ticket surfaces and `scripts/.spec-surface-baseline.json` (the orchestrator's reconcile); the retired
     `docsite-check` rows of `docs/governance/ci-surfaces.yaml` (`state: retired`, a workflow id); the generated
     capability-ledger heading "the docsite has a PR gate" (from HERALD-CAP-49's heading); `docs/governance/flag-rule-baseline.json`
     (spec file names); fixture names in tests that build a temporary repository (`test_sources_docs_map_hygiene.py`,
@@ -611,7 +603,7 @@ from its exit code:
   the content and the templates; `docs-site/scripts/sidebar_from_map.py` 297 lines). The 300-line budget's arithmetic
   is stated so the implementing session plans the sidebar's move before it starts.
 
-## Criteria from v6 epics.md (Story 43.7)
+## Criteria (Story 43.7)
 
 As the foundry that rebuilds this surface from its Spec,
 I want the Jinja renderer, the assembler, the templates, the second build path and the `docsite/` directory gone, the
@@ -621,13 +613,12 @@ So that one generator and under 300 lines of bespoke Python describe the whole s
 **Type:** feature • **Effort:** M • **Deps:** 43.2, 43.3, 43.4, 43.5, 43.6, doctor 48.1 (`docs/map.yaml` `sections:`) • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.4), AD-23; retires the `pyforge.herald.pages_one_generator` flag
 **Flag:** none — `flag-exempt: flag-infrastructure` (`spec-feature-flag-governance` Q2): the story retires the flag that gated Epic 43
 **Surface:** `docsite/` (deleted: `build.py`, `tools/assemble_pages.py`, `tools/verify_claims.py` moves to `docs-site/scripts/`, the templates, `assets/fonts/`, `README.md` folded into `docs-site/README.md`), `docsite/content/*.yml` moved to `docs-site/src/content/`, `docs-site/scripts/sidebar_from_map.py` (reads `docs/map.yaml` `sections:` for the Herald, Status, Pipelines, Dashboards and Changes entries; the `site.yml` nav list retires), `pixi.toml` (`site`, `site-check`, `site-verify`, `site-serve` retire; `pages-build`/`pages-check` stay), `flags.json`, `flag-overlays.json`, the flag inventory, `spec-pyforge-herald` `surface:` (`docsite/**` leaves), `scripts/.spec-surface-baseline.json`, `AGENTS.md` (the `docsite/content/dossier.yml` citation moves), tests
-**Spec:** `planning-artifacts/specs/spec-43-7-docsite-retires-and-one-generator-remains.md`
 **Given** Stories 43.1 to 43.6 render every herald page through Astro behind the flag, and doctor Story 48.1 has given `docs/map.yaml` its `sections:` list
 **When** the story lands
 **Then** `docsite/` does not exist; the dossier and site content live under `docs-site/src/content/`; the nav of every prefix comes from `docs/map.yaml`; no `site`, `site-check`, `site-verify` or `site-serve` task remains and `pages-check` is the one build check; the flag and its reader are gone; `wc -l` over `docs-site/**/*.py` is under 300; the five vendored files keep their hashes
 **And** the built artifact holds every URL the 2026-10-13 artifact held plus the new prefixes (HERALD-CAP-61's success list); `AGENTS.md` cites the dossier at its new path; `spec-surface-check`, `governance-currency`, `pages-check`, `docs-site-validate` and `pyforge-herald-test` exit 0; `scribe`'s instruction-surface parity test is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-35` (FR-12.4). Restored on the evidence of `archive-v6/epics.md` line 2150, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.4), AD-23; retires the `pyforge.herald.pages_one_generator` flag
+The entry covers `HERALD-REQ-35` (FR-12.4).

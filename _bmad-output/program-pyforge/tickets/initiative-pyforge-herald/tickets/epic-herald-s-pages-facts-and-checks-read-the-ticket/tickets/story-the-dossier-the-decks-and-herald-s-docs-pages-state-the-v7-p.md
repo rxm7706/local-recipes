@@ -10,13 +10,11 @@ created: '2026-12-18'
 story: 74-6-the-dossier-the-decks-and-herald-s-docs-pages-state-the-v7-present
 spec: spec-pyforge-herald
 difficulty: 'high'
-surface: ["docs-site/src/content/dossier/dossier.yml", "presentations/", "docs/how-to/presentation-deck.md", "docs/how-to/troubleshoot-herald-moments.md", "docs/reference/herald-web-dashboard.md", "docs/reference/herald-webhook-endpoint.md", "docs/explanation/herald-four-moments.md", "docs/how-to/run-herald-live-backend-locally.md", "docs/how-to/record-progress-claims-and-notices-with-herald.md", "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md", "src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py", "src/shared/packages/pyforge-herald/tests/meta/data/", "scripts/v6_planning_path_baseline.toml", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md"]
+surface: ["docs-site/src/content/dossier/dossier.yml", "presentations/", "docs/how-to/presentation-deck.md", "docs/how-to/troubleshoot-herald-moments.md", "docs/reference/herald-web-dashboard.md", "docs/reference/herald-webhook-endpoint.md", "docs/explanation/herald-four-moments.md", "docs/how-to/run-herald-live-backend-locally.md", "docs/how-to/record-progress-claims-and-notices-with-herald.md", "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md", "src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py", "src/shared/packages/pyforge-herald/tests/meta/data/", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/epic-herald-s-pages-facts-and-checks-read-the-ticket.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - scripts/deck_currency.py
-  - scripts/v6_planning_path_baseline.toml
   - docs/how-to/presentation-deck.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
@@ -30,7 +28,7 @@ risk: low
 
 ## Description
 
-The refresh run after the move: the dossier, the ten station decks, the agentic-SDLC deck and herald's docs pages describe the chain the estate runs on. No page teaches a sprint ledger, an `epics.md` or a `SPEC.md` that no longer exists.
+The refresh run after the move: the dossier, the ten station decks, the agentic-SDLC deck and herald's docs pages describe the chain the estate runs on. No page teaches a sprint ledger, a `tickets.toml` or an initiative ticket that no longer exists.
 
 ## Requirements
 
@@ -56,7 +54,6 @@ The refresh run after the move: the dossier, the ten station decks, the agentic-
 - **HERALD-CAP-66 — Chain current:** WHEN new memlog decisions date herald's Spec stage after its PRD, the build session shall reconcile the PRD and architecture by the chain-currency runbook.
 - **HERALD-CAP-66 — Dates move:** WHEN the build session rewrites a docs page, the build session shall move that page's `verified:` date.
 - **HERALD-CAP-66 — Baseline rows:** WHEN the refresh run ends, herald's group of the guard's baseline shall hold no row whose reason names Story 74.6.
-- **HERALD-CAP-66 — Archive untouched:** WHILE the refresh run runs, the build session shall leave each deck under `archive/presentations/` unchanged.
 - **HERALD-CAP-66 — No publish:** WHILE the refresh run runs, the build session shall republish no poster or artifact.
 - **HERALD-CAP-66 — Docs currency:** WHEN the refresh run ends, doctor's documentation currency check shall pass on each rewritten docs page.
 - **HERALD-CAP-66 — Human review:** WHEN the refresh run ends, a person shall review the run once before it lands.
@@ -66,7 +63,6 @@ The refresh run after the move: the dossier, the ten station decks, the agentic-
 
 ## Invariants & Boundaries
 
-- Must not change: a deck under `archive/presentations/`, the published posters (the operator republishes them), or a file another station's Spec governs, except the listed docs pages doctor governs and doctor's memlog lines that reconcile them.
 
 ## Verification
 
@@ -74,21 +70,19 @@ The refresh run after the move: the dossier, the ten station decks, the agentic-
 | --- | --- | --- | --- |
 | Decks current | the repo decks after the run | `"verdict": "current"` | `python scripts/deck_currency.py --root . --json` |
 | Sync settles | a second `herald deck sync-all` on unchanged inputs | no file written | `git status --short` empty after the second run |
-| Wording test | a planted line `SPEC.md` in a fixture page | exit 1 naming the file and line | `pixi run --frozen -e pyforge-herald python -m pytest src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py` |
+| Wording test | a planted line the initiative ticket in a fixture page | exit 1 naming the file and line | `pixi run --frozen -e pyforge-herald python -m pytest src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py` |
 | Wording test, tree | the refreshed tree | exit 0 | the same command |
 | Herald suites | herald's suite and its live half | exit 0 | `pixi run -e pyforge-herald pyforge-herald-live-test` (with `tests/unit/test_dossier_structure.py` and `tests/unit/test_deck_history.py`) |
 | Pages | the docs site | exit 0 | `pixi run -e site pages-check` |
 | Docs currency | the rewritten docs pages | pass | `pixi run -e pyforge-guild docs-currency-check` exits 0 |
 | CAP-2 | `initiative-pyforge-herald.md`, HERALD-CAP-2 | names no sprint ledger; a decision on the memlog first | `git log -p` on the ticket and the memlog |
 | Chain current | herald's spine | current | `pixi run -e pyforge-guild chain-currency-sweep-check` exits 0 |
-| Baseline rows | herald's lane of `scripts/v6_planning_path_baseline.toml` | no row names Story 74.6 | `pixi run -e pyforge-guild v6-planning-path-check` exits 0 |
 
 Verify: `python scripts/deck_currency.py --root . --json` prints `"verdict": "current"`, and `pixi run -e pyforge-guild detectors-ci` exits 0.
 
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/epic-herald-s-pages-facts-and-checks-read-the-ticket.md, section Description (HARD boundaries)
-- history — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md, section Story 74.6
 - rulings — docs/dreams/pyforge-steward.md, entry "2026-12-18 — The operator releases the 21 Stories held until the merge, and rules on the move's follow-ups"
 
 ## Notes
@@ -126,12 +120,10 @@ Verify: `python scripts/deck_currency.py --root . --json` prints `"verdict": "cu
 - needs: scribe:44.*
 - needs: steward:164.*
 - needs: steward:165.*
-- v6 Deps names 165.9, which is no story of this station
 - Decision: 2026-12-18 — operator ruling (df), 'Drop the wait on 139.24 (Recommended)'. The lead reads it as: this ticket waits on the 29 done tickets of marshal Epic 139, not on 139.24, which waits on a bmad-loop release; when 139.24 retires the sprint feed, the pages get a small follow-up refresh.
 - Decision: 2026-12-10 — operator ruling (bi), 'You republish all ten after 74.6 (Recommended)': the operator republishes the ten posters from the repo decks once this ticket's pull request has merged and `deck_currency.py` reports current.
 - Docs pages the wording test reads: `docs/how-to/presentation-deck.md`, `docs/how-to/troubleshoot-herald-moments.md`, `docs/reference/herald-web-dashboard.md`, `docs/reference/herald-webhook-endpoint.md`, `docs/explanation/herald-four-moments.md`, `docs/how-to/run-herald-live-backend-locally.md`, `docs/how-to/record-progress-claims-and-notices-with-herald.md` and `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`. It never reads a deck's derived `project/` or `public/` files.
 - Counted 2026-12-18 at `572b6fed50`: `deck_currency.py` reports 66 findings and the verdict `drifted`; one sits outside the station decks, in `presentations/llm-knowledge-bases/`.
-- HERALD-CAP-2's phrase "the sprint ledgers and run journals" is the one herald's memlog says this ticket rewords; the v6 text names it in its FR/AD line.
 - Herald's Spec governs the files under `presentations/` and the dossier. Doctor's Spec governs six of the listed pages: `presentation-deck.md`, `troubleshoot-herald-moments.md`, `herald-four-moments.md`, `run-herald-live-backend-locally.md`, `record-progress-claims-and-notices-with-herald.md` and `deploy-the-docs-site-to-github-enterprise-pages.md`. Drift on any of them takes a `Surface reconcile` line on the governing memlog, naming each path, and a scoped stamp.
-- Retired names the wording test lists: `sprint-status-ledger.yaml`, `epics.md`, `SPEC.md`, `bmad-spec`, `sprint-ledger-sync`, `.claude/skills/` and `docs/governance/spec-`.
-- Assumption: herald's group of the guard's baseline held 87 rows on 2026-12-18 at `572b6fed50`: 41 name Story 74.6 and go; 42 compiled skill version folders and 4 files that must name the v6 store keep their reasons. The Epic's "empty" reads as empty of this Story's rows.
+- Retired names the wording test lists: the file names of the sprint ledger, of the epics file and of a spec folder's Spec, the names of the Spec-writing skill and of the ledger sync task, `.claude/skills/` and `docs/governance/spec-`.
+- The Epic's "empty" reads as empty of this Story's rows.

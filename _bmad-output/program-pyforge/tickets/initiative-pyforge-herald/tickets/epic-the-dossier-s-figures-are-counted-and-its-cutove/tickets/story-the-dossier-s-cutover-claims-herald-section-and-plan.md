@@ -22,7 +22,6 @@ context:
   - docs/dreams/pyforge-unifying-strategy.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml
   - docs/foundry/capability-ledger.yaml
   - src/platform/config/flags.json
   - docs-site/src/content/dossier/dossier.yml
@@ -77,7 +76,7 @@ no product behaviour changes.
 - **Asserts.** Every row of A→B.3, each body line of the Operator watch callout and each § 10 row carries `asserts:`.
   It is a list from a closed grammar that the test resolves as data:
   - `story:<station>/<E>-<S>=<status>` and `epic:<station>/<E>=<status>`, against that station's tracked
-    `sprint-status-ledger.yaml`;
+    Story and epic statuses;
   - `flag:pyforge.cutover_root=<variant>`, against `src/platform/config/flags.json`;
   - `ledger:mode:<mode>=<n>` (used as `ledger:mode:move=0`) and `ledger:claim:verified-in-foundry=<n>`, against
     `docs/foundry/capability-ledger.yaml`;
@@ -287,7 +286,7 @@ EOF
   recommendation in the same addendum kept the plan's default re-read scope.
 - 2026-11-10: status set to blocked (forward dependency on a later epic; unblocked only with operator confirmation).
 
-## Criteria from v6 epics.md (Story 51.2)
+## Criteria (Story 51.2)
 
 As the operator who reads the dossier's A→B section as the cutover's state,
 I want every A→B row, the herald section and the stale prose rewritten from the tree and the 2026-11-10 rulings, each A→B claim carrying assertions a test resolves,
@@ -297,7 +296,6 @@ So that the page says what is true today and turns red the day a row it states s
 **Cross-station gates:** doctor Story 56.5 (`docs/map.yaml` is written after its stamp edit) and steward Story 124.1 (the suites' two task halves), held by the single PR's integration order, not by ledger `blocked` rows; build after control-plane's ledger and Epic 44 edits are on the branch
 **Flag:** `flag-exempt: detector-or-gate` (`type: docs`, as Story 26.1; the test judges the content; the agent-surface edit removes machine keys from published text and adds none)
 **Surface:** `docs-site/src/content/dossier/dossier.yml` (everything Story 51.1 did not touch: the A→B rows and their `asserts:`, the header comment, `eyebrow`, `summary`, the `estate` and `verified` sections, the `herald` section, the four steward duty statements, § 09.3, the § 09.6 Shape column, § 09.7, `footer`); `src/shared/packages/pyforge-herald/tests/meta/test_dossier_cutover_claims.py` (new, `live_tree`); `docs-site/src/lib/agent-surface.ts` (`asserts`, `check`, `source` and `section` join `NON_TEXT_KEYS`); `tests/meta/test_agent_surface_and_changes.py`; `docs/map.yaml` and `docs/MAP.md` (only where another unit asked for a row)
-**Spec:** `planning-artifacts/specs/spec-51-2-the-dossier-s-cutover-claims-herald-section-and-stale-prose-are-true-today-and-a-test-resolves-each-claim.md`
 **Given** on 2026-11-10 the dossier says 44.4 to 44.6 are parked at backlog (they are `blocked`), dates its control plane 2026-10-14, says B is rebuilt from Frame + Spec, lists 8 of 12 deck verbs, says herald has no MCP server code, counts steward's duties as 15, names the dead path `site/tools/verify_claims.py`, and no test reads an A→B row against a ledger
 **When** the story rewrites those lines from the tree and the rulings and gives every A→B.3 row, Operator watch line and § 10 row an `asserts:` list from the closed grammar (`story:`, `epic:`, `flag:`, `ledger:mode:`, `ledger:claim:`, `ledger:claim-field=`)
 **Then** `test_dossier_cutover_claims.py` resolves every assert against the tracked ledgers, the flag tree and the capability ledger, and its planted cases fail on a false, unasserted or unresolvable claim; the herald section's chips equal the deck parser's verbs and its text names `start_notice` and `get_notice`; the `pyforge.cutover_root` row states the ruled flip trigger

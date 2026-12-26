@@ -10,9 +10,6 @@ final_revision: fc776507251c3010b227b4bd5f0f571e567beac0
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-divergence-and-endgame-guard-proven-red-firs-plan.md
 warnings: ['ci-net-red-on-arrival']
 deferred:
@@ -97,9 +94,7 @@ equivalence-harness test, so a real divergence has somewhere to fail loudly.
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-2-ci-enforcement-for-the-guard-and-the-equivalence-net`.
+- Ledger key `12-2-ci-enforcement-for-the-guard-and-the-equivalence-net`.
 - Pick and record exactly one of the two branches: (a) make the CI job fail specifically when
   `cfe_rebuild_guard_check` reports findings (without necessarily changing every other
   repo-scope detector's enforcement posture in the same pass), or (b) add a dated note to
@@ -110,7 +105,7 @@ equivalence-harness test, so a real divergence has somewhere to fail loudly.
   a strictly read-only pytest *invocation*, never an edit, run via the existing pixi test
   tasks (`test` / `test-all` in `pixi.toml`), which today cover "not slow" and "everything
   incl. slow+network" respectively but neither matches "slow but not network" exactly.
-- Per SPEC.md's own Constraint ("the test net is the safety rail"), this new CI step is new
+- Per initiative ticket's own Constraint ("the test net is the safety rail"), this new CI step is new
   ground, not a replacement for the existing offline `pyforge-mason-test` / `platform-ci.yml`
   jobs — it must not remove or narrow any test coverage that already runs elsewhere.
 
@@ -128,7 +123,7 @@ separate decision rather than silently expanding this story's scope.
   detector while claiming pre-condition (a) closed without saying so explicitly — scope the
   change to `cfe_rebuild_guard_check` specifically, or record explicitly that a broader change
   was made and why.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -155,7 +150,6 @@ separate decision rather than silently expanding this story's scope.
   that includes the slow-marked slice-1 equivalence test while still excluding network-marked
   tests — neither existing task matches that combination exactly, so this likely needs a new
   marker expression or a dedicated pixi task rather than a new script.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — if branch (b) is chosen, add the dated acceptance note near `campaign.re_scope_gate`
   (same section, same dated-note style Story 6.4 used) rather than inventing a new top-level
   key.
@@ -216,7 +210,7 @@ separate decision rather than silently expanding this story's scope.
 
 ## Design Notes
 
-**Why branch (a):** it genuinely closes GATHERED GAPS #2's guard half and makes SPEC.md's
+**Why branch (a):** it genuinely closes GATHERED GAPS #2's guard half and makes the initiative ticket's
 MASON-CAP-16 "fails CI" literally true, where branch (b) only accepts residual risk. The Block-If
 condition did not trigger: no repo-wide policy change was needed — the 2026-07-31
 advisory-only operator decision stands untouched for every other repo-scope detector; the
@@ -304,7 +298,7 @@ blocked by the Never clause). DW-12-2-3 in particular deserves prompt attention 
 owns the CFE surface, since it is the one gap that could make this story's own "offline-safe"
 guarantee false in practice.
 
-## Criteria from v6 epics.md (Story 12.2)
+## Criteria (Story 12.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-conda-forge-expert-rebuild CAP-3 (re-scope pre-condition (a))
 **Given** the advisory-only detectors CI step (always `exit 0`, findings surface as

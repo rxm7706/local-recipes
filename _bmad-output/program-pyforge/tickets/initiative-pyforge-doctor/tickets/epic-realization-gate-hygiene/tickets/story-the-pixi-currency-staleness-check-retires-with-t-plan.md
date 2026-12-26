@@ -9,14 +9,13 @@ story: 21-17-the-pixi-currency-staleness-check-retires-with-the-campaigns-it-wat
 spec: spec-pyforge-doctor
 surface:
   - docs/dreams/pyforge-doctor.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/prds/prd-pyforge-doctor-2026-07-25/prd.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/test-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/pixi_currency.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
@@ -34,8 +33,8 @@ surface:
   - pixi.toml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py
   - src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-foundry-cutover/launch-slice.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/launch-slice.md
   - docs/how-to/pixi-tasks.md
   - docs/reference/detectors.md
   - docs/map.yaml
@@ -47,15 +46,14 @@ surface:
   - .claude/skills/pyforge-doctor/skill-brief.yaml
   - docs/how-to/diagnose-with-doctor.md
   - docs/reference/roadmap.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - presentations/pyforge-doctor/**
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
   - scripts/.spec-surface-baseline.json
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-21-17-the-pixi-currency-staleness-check-retires-with-the-campaigns-it-watched.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-realization-gate-hygiene/tickets/story-the-pixi-currency-staleness-check-retires-with-t-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - archive/docs/dreams/pixi-candidate-currency.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-realization-gate-hygiene/tickets/story-the-pixi-candidate-ledgers-get-their-staleness-c-plan.md
   - docs/governance/pin-policy.yaml
 warnings: []
@@ -73,9 +71,7 @@ declared_low_risk: false
 ✔ pixi-currency-ledger   pass         0.6s  [pixi-currency-ledger] pixi-currency-ledger-stale: warn -- external-tracking-ledger is 327 pixi.toml commit(s) behind (threshold 30; last ledger touch 2026-08-30 23:13:49 -0500)
 ```
 
-The source, `sources/pixi_currency.py` (DOCTOR-CAP-69, Story 21.7), finds the last commit that touched each of four ledger
-sections of `archive/docs/dreams/pixi-candidate-currency.md` and counts the `pixi.toml` commits since; more than 30 is
-a WARN. All four are stale (measured 2026-12-06 with the source's own `git log -L` and `git rev-list --count`):
+All four are stale (measured 2026-12-06 with the source's own `git log -L` and `git rev-list --count`):
 
 | Ledger section | Last touch | `pixi.toml` commits since |
 |---|---|---|
@@ -124,14 +120,11 @@ chore / S / none.
 
 **Always:**
 - Remove every live wire to the source in the same change, so no reader names a source that does not exist.
-- Leave the record: `archive/docs/dreams/pixi-candidate-currency.md`, Story 21.7 and its story spec, the dated
-  counts in the spine, the steward estate-refresh journals under `.steward/estate-refresh/`, and the Dreams' dated
-  prose stay as written.
 
 **Never:**
 - Never weaken another detector, threshold or test; never silence the warning by any means other than removing the
   check.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 </intent-contract>
 
@@ -213,12 +206,5 @@ fixed.
 - Minor, fixed (it predates this story). No test showed that a failing warn-only check alone leaves the reconcile
   green: `test_a_failing_warn_check_alone_leaves_the_reconcile_green` does, with a stand-in check.
 
-## Criteria from v6 epics.md (Story 21.17)
+## Criteria (Story 21.17)
 
-**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-69 (retired 2026-12-06); no FR cites it; no AD moves
-**Flag:** none (a retirement chore, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/pixi_currency.py` and `tests/unit/test_sources_pixi_currency.py` (removed), the `Source` member in `models.py`, its rows in `sources/__init__.py` and `sources/__main__.py`, `data/report-schema.json`, the doctor tests that list sources, `scripts/detectors.py`, `tests/scripts/test_detectors_doctor_sources.py`, `pixi.toml` (the task), steward's `estate_reconcile.py` and its test, the contract's three rows, `docs/how-to/pixi-tasks.md`, `docs/reference/detectors.md`, `docs/foundry/capability-ledger.yaml`, `tests/durations/pyforge-doctor-live.json`
-**Spec:** `planning-artifacts/specs/spec-21-17-the-pixi-currency-staleness-check-retires-with-the-campaigns-it-watched.md`
-**Given** `detectors-ci` warns `pixi-currency-ledger-stale` on four ledger sections of `archive/docs/dreams/pixi-candidate-currency.md` that are 300 to 329 `pixi.toml` commits behind, and nothing writes them, since the campaigns they served (DOCTOR-CAP-66 to DOCTOR-CAP-68, DOCTOR-CAP-70) were retired on 2026-11-10 **When** the source, its `Source` member, registry row, dispatcher entry, schema value, detectors row, pixi task and unit tests are removed on the operator's ruling of 2026-12-06 ("Yes, retire it") **Then** `detectors-ci` and steward's `estate reconcile` run no `pixi-currency-staleness-check`, and the warning is gone
-**And** no other detector, threshold or test is weakened, steward's warn-only check mechanism stays (with no member), and the archived Dream and Story 21.7's story spec stay as the record
-**Status:** done

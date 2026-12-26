@@ -28,11 +28,10 @@ nothing.
 Every ``git`` call goes through ``pyforge.core.process.PosixProcess.run``, the
 one sanctioned subprocess seam (CORE-CAP-6). The kit declares
 ``pyforge-core`` as a runtime dependency (marshal Story 74.1, the operator
-ruling of 2026-09-30 that retired Q-26's stdlib-leaf premise), so this module
-no longer opts out of ``pyforge-core``'s subprocess sole-ownership scan.
-``PosixProcess.run`` never raises for a non-zero exit; ``_git_out`` restores
-the ``CalledProcessError`` the old ``check_output`` calls raised, so a failing
-``git`` is still loud.
+ruling of 2026-09-30), so this module does not opt out of ``pyforge-core``'s
+subprocess sole-ownership scan. ``PosixProcess.run`` never raises for a
+non-zero exit; ``_git_out`` raises ``CalledProcessError`` for one, so a
+failing ``git`` is loud.
 
 A diff is taken from the merge base of the base and ``HEAD``, never the base's
 tip (steward Story 133.4): a branch behind its base is judged on its own changes,

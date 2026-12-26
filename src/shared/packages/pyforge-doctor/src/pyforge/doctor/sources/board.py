@@ -1,24 +1,19 @@
-"""The board-truthfulness gather filters -- Doctor's verdict on the fleet-
-status console + its data feeds (Story 6.5, FR-15).
+"""The board-truthfulness gather filters -- Doctor's verdict on chain
+completeness and on the Guildhall console (Story 6.5, FR-15).
 
 **Why this module exists, and why it is HERE rather than in ``pyforge.marshal``.**
 
 Charter §6, ratified 2026-07-28: *"the Doctor holds the verdict on the Marshal's
-conformance — the one station that would otherwise grade itself."* The Guildhall
-board (``docs/dashboard/``) is Marshal's own console, and three read-only judges of
-it grew up OUTSIDE Doctor as repo-root scripts: ``scripts/chain_completeness_check.py``
-(does every station's plan match its record?), ``scripts/dashboard_drift_check.py``
-(does the committed board still match the feeds that fed it?) and
-``docs/dashboard/check_layout.py`` (does the board's console bar actually render
-without overlapping or clipping?). Story 6.4 proved the ledger port pattern; this
-module is the board's turn, porting all three verbatim in behavior.
+conformance — the one station that would otherwise grade itself."* This module
+holds the read-only judges ``chain-completeness`` (does every station's plan
+match its record?), ``dashboard-drift`` and ``check-layout`` (is any part of the
+Guildhall console back in the tree?), and the per-project chain-layers audit.
 
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS -- tracked planning docs, the
-    committed ``data.js``, and (for ``dashboard_drift``) the gitignored Tier-3
-    feeds and their tracked twins -- and never imports ``pyforge.marshal`` (or
-    any other station package).
+    This module reads the DURABLE ARTIFACTS -- the planning store's tickets and
+    plans, and tracked files -- and never imports ``pyforge.marshal`` (or any
+    other station package).
 
 Mirrors ``sources/ledger.py``'s and ``sources/marshal.py``'s own independence
 rationale exactly: a board-truthfulness verdict assembled from Marshal's own code
@@ -29,22 +24,14 @@ would be Marshal's self-report wearing Doctor's badge.
 the three gathers below documents its own specific "cannot evaluate" paths; see
 each function's own docstring.
 
-**One ``data.js`` reader remains.** ``_board_lines`` (used by
-``gather_chain_completeness``) parses the committed file with a fixed-prefix strip.
-It once had a sibling, ``_load_data_js``, which read the same file by regex for
-``gather_dashboard_drift``; the two were deliberately NOT unified because that is
-what their respective source scripts each did. *(2026-09-14: the sibling and the
-whole retired-Guildhall helper island it belonged to were deleted -- provably
-unreachable once the console retired. This note is kept because the reasoning still
-governs ``_board_lines``: consolidating readers would
-be a redesign this story's Boundaries explicitly rule out ("preserve, don't
-redesign"); each stays exactly as strict or as lenient as its own original.
+**The ``data.js`` reader.** ``_board_lines`` (used by
+``gather_chain_completeness``) parses ``docs/dashboard/data.js`` with a
+fixed-prefix strip. The tree holds no such file, so INV-C is not evaluated.
 """
 
 from __future__ import annotations
 
 import contextlib
-import http.server
 import importlib.util
 import json
 import re
@@ -72,11 +59,9 @@ __all__ = (
 
 # === gather_chain_completeness ==============================================
 #
-# Ported from scripts/chain_completeness_check.py (Story 6.5) and moved to the
-# BMAD v7 ticket tree by doctor Story 83.2 (DOCTOR-CAP-57, DOCTOR-CAP-93). The
+# Over the ticket tree (doctor Story 83.2, DOCTOR-CAP-57, DOCTOR-CAP-93). The
 # nine initiatives are read together through the store adapter
-# (``sources/store.py``, doctor Story 83.1); nothing of the v6 store is read.
-# Each invariant keeps its check codes:
+# (``sources/store.py``, doctor Story 83.1). Each invariant and its check codes:
 #
 # * INV-A (``spec-not-decomposed``): every capability line of the nine
 #   initiative tickets (``- <PREFIX>-CAP-<n>: ...``) is covered. A cover names
@@ -87,10 +72,7 @@ __all__ = (
 #   requirement line is not judged on its own, and nothing is resolved through
 #   the capability id map (rulings 2026-12-07 (aj) and (be); the lead's
 #   decision (b) of 2026-12-12). The store keeps no per-Spec status, so every
-#   capability line is judged: the v6 exemptions by a Spec's ``status`` and
-#   ``DEFERRED_SPECS`` retire, and with them the three codes that read a
-#   Spec's status (``spec-status-missing``, ``delivered-spec-not-decomposed``,
-#   ``spec-status-roster-degraded``).
+#   capability line is judged.
 # * INV-B: every entry against its plan. An entry with no plan reads
 #   ``planned`` or ``backlog``; one that reads anything else has lost its plan
 #   (``story-without-ledger-key``). A plan core's reader joins to no entry is
@@ -123,17 +105,14 @@ _CAP_MAX_RANGE_SPAN = 500
 
 def _board_lines(data_js: Path) -> dict[str, tuple[int, int]] | None:
     """``{station: (done, total)}`` from ``data.js``, or ``None`` when it
-    cannot be read -- verbatim from the original (a fixed-prefix strip, not
-    the regex ``gather_dashboard_drift`` uses; see this module's own
-    docstring for why the two stay separate)."""
+    cannot be read (a fixed-prefix strip)."""
     try:
         text = data_js.read_text(encoding="utf-8")
         if not text.startswith(_CHAIN_DATA_JS_PREFIX):
             return None
         data = json.loads(text[len(_CHAIN_DATA_JS_PREFIX) :].rstrip().rstrip(";"))
     except Exception:  # noqa: BLE001 -- "cannot read the generated board" is
-        # the one thing this function promises to degrade on, mirroring the
-        # original script's own broad except.
+        # the one thing this function promises to degrade on.
         return None
     projects = data.get("projects") if isinstance(data, dict) else None
     if not isinstance(projects, dict):
@@ -303,7 +282,7 @@ def _check_chain_completeness(target: Path, board: dict[str, tuple[int, int]] | 
     of what it names). ``store.StoreUnavailable`` from the adapter's list of initiatives propagates.
 
     One initiative that cannot be read is one ``chain-completeness-unevaluable`` WARN and hides no other
-    initiative's findings (the v6 port's per-project isolation, kept). Its covers are then unread, so an INV-A
+    initiative's findings. Its covers are then unread, so an INV-A
     finding elsewhere says so: a capability only it covers reads as uncovered.
     """
     names = store.initiatives(target)
@@ -395,7 +374,7 @@ def _check_initiative(
                 "project": project,
                 "subject": f"{len(missing)} story(ies)",
                 "status": _listed([f"{entry.ref} ({entry.status})" for entry in missing]),
-                "ids": [entry.v6_key or entry.ref for entry in missing],
+                "ids": [entry.ledger_key or entry.ref for entry in missing],
                 "detail": (
                     "an entry reads a status no plan records — an entry with no plan reads `planned` or `backlog`, "
                     "so its plan file is missing and the board counts a status nothing holds"
@@ -521,8 +500,7 @@ def _check_initiative(
 
 def gather_chain_completeness(target: Path) -> tuple[Finding, ...]:
     """Judge whether every capability line of the nine initiatives is covered and every entry agrees with its plan
-    (doctor Story 83.2) -- the library form of ``scripts/chain_completeness_check.py``'s own ``main()``, minus the
-    print/exit CLI surface. Every INV-A/B/C/D violation becomes one FAIL ``Finding``; a store the adapter cannot
+    (doctor Story 83.2). Every INV-A/B/C/D violation becomes one FAIL ``Finding``; a store the adapter cannot
     read, or one holding no initiative, is one cannot-evaluate WARN (``chain-completeness-unevaluable``,
     ``evidence["unevaluable"] is True``), never a vacuous OK (DOCTOR-CAP-93), and an unexpected error
     degrades through ``degrade_on_exception`` rather than raising.
@@ -655,9 +633,9 @@ def _feeds_edges(
 ) -> tuple[list[dict], list[dict]]:
     """The feeds edges one station's audit judges, and those it retires (doctor Story 83.10).
 
-    After the move to the ticket tree one file can hold two stages: the initiative
+    One file can hold two stages: the initiative
     ticket can hold the Spec and the PRD, and the ticket tree's breakdowns hold the
-    epics and the statuses the sprint ledger held. Marshal's reader reports a stage
+    epics. Marshal's reader reports a stage
     every file of which an earlier stage also holds as merged into that stage
     (``merged``, the fleet row's map, marshal Story 139.14). An edge is judged only
     where both of its ends are files of their own (operator ruling 2026-12-07 (al),
@@ -939,54 +917,35 @@ def _gather_chain_completeness(target: Path) -> tuple[Finding, ...]:
 
 # === gather_dashboard_drift (scope="repo", FR-7 reintroduction gate) ========
 #
-# Ported from scripts/dashboard_drift_check.py -- see that script's own module
-# docstring for the full three-way rationale (stale-done, missing-story,
-# twin-stale/twin-missing/twin-ahead) and why this check is LOCAL-ONLY: it
-# reads each project's gitignored Tier-3 `sprint-status.yaml`, invisible to CI.
+# The Guildhall generator, its data.js and the four dashboard pixi tasks stay
+# gone: a path or task that returns is a FAIL.
 
 _DRIFT_STORY_HEADING = re.compile(r"^###\s+Story\s+([0-9]+\.[0-9]+[a-z]?)\s*[:—-]")
 _DRIFT_DONE = frozenset({"done"})
 
 
 def _load_foreign_module(path: Path, mod_name: str):
-    """``exec_module`` the Python file at ``path`` and return it -- the body
-    behind ``_load_dashboard_generate``, the same
-    ``importlib.util.spec_from_file_location`` dynamic load the original
-    ``dashboard_drift_check.py`` already used (Boundaries: preserve, don't
-    redesign). WHICH file is the caller's call, and it must never be one from
-    the tree being judged (``locate_checkout_script``, Story 40.1).
-
-    Sole caller since Story 6.9: ``gather_check_layout`` used to share this
-    helper via its own ``_load_check_layout`` (dynamically loading
-    ``check_layout.py`` to reuse its assertions), but that origin file was
-    deleted and its logic ported into this module as permanent code -- and
-    that ported code was itself deleted on 2026-09-14, once the retired
-    console made it unreachable. There is nothing left for it to load. This
-    helper's own hardening was originally consolidated from two near-copies
-    that had already drifted (only one had the ``sys.path``/``sys.modules``
-    guards below); kept as ONE helper rather than trimmed back to inline
-    code, since a future gather reusing another station's script the same
-    way ``gather_dashboard_drift`` reuses ``generate.py`` would need it again.
+    """``exec_module`` the Python file at ``path`` and return it -- the loader
+    behind ``_load_dashboard_generate`` (``scripts/fleet_scan.py``) and
+    ``_tickets_script`` (``tickets.py``). WHICH file is the caller's call, and
+    it must never be one from the tree being judged
+    (``locate_checkout_script``, Story 40.1).
 
     Three things this adds over a bare ``exec_module``, each guarding the
     Doctor PROCESS from a file it does not own:
 
-    * ``sys.path`` is snapshotted and restored. ``generate.py`` does an
-      unguarded ``sys.path.insert(0, REPO_ROOT/"scripts")`` at import time --
-      harmless in the one-shot script this was ported from, but here it
-      permanently prepends an ARBITRARY ``target``'s ``scripts/`` to Doctor's
-      import path and grows it on every call, so a later import inside Doctor
-      could resolve against a foreign tree.
+    * ``sys.path`` is snapshotted and restored. A loaded script may
+      ``sys.path.insert`` at import time, which would grow Doctor's import path
+      on every call, so a later import inside Doctor could resolve against a
+      foreign tree.
     * A half-initialised module is not left behind in ``sys.modules`` when
       ``exec_module`` raises.
     * ``SystemExit`` is converted to a plain ``Exception``. A foreign file is
       free to call ``sys.exit()`` at import; ``SystemExit`` is a
       ``BaseException``, so ``degrade_on_exception`` -- which documents that
       it deliberately never catches one -- would let it escape the gather and
-      break ``gather_dashboard_drift``'s own "never a raised exception"
-      contract. The since-deleted ``_load_data_js`` made the same conversion
-      for the same reason; the loader had been left out. ``KeyboardInterrupt``
-      is NOT converted.
+      break a gather's own "never a raised exception" contract.
+      ``KeyboardInterrupt`` is NOT converted.
     """
     if not path.is_file():
         raise FileNotFoundError(f"{path} not found")
@@ -1028,10 +987,9 @@ def _load_foreign_module(path: Path, mod_name: str):
 # from it let any caller that handed ``gather(target)`` another tree run that
 # tree's Python with Doctor's privileges (DW-FU-6-5-9, Story 40.1). ``target``
 # still supplies every byte of DATA the audit reads -- the loader re-points the
-# script's ``REPO_ROOT`` / ``DREAMS_DIR`` / ``ARCHIVE_DREAMS_DIR`` /
-# ``_PIXI_TASKS`` at it (the script fixes the first three at import from the
-# checkout's own root, so a name missing from that list would silently read the
-# checkout's files) -- and with no checkout above Doctor the load raises
+# script's ``REPO_ROOT`` / ``DREAMS_DIR`` / ``_PIXI_TASKS`` at it (the script
+# fixes the first two at import from the checkout's own root, so a name missing
+# from that list would silently read the checkout's files) -- and with no checkout above Doctor the load raises
 # ``FileNotFoundError``, which ``_gather_chain_layers_audit`` reports as
 # ``chain-layers-audit-unevaluable``.
 
@@ -1050,8 +1008,6 @@ def _load_dashboard_generate(target: Path):
     gen.REPO_ROOT = root
     if hasattr(gen, "DREAMS_DIR"):
         gen.DREAMS_DIR = root / "docs" / "dreams"
-    if hasattr(gen, "ARCHIVE_DREAMS_DIR"):
-        gen.ARCHIVE_DREAMS_DIR = root / "archive" / "docs" / "dreams"
     if hasattr(gen, "_PIXI_TASKS"):
         gen._PIXI_TASKS = None
     return gen
@@ -1164,108 +1120,15 @@ def _gather_dashboard_drift(target: Path) -> tuple[Finding, ...]:
 
 
 # === gather_check_layout =====================================================
-#
-# This section once held a full browser-driven layout gate, ported from
-# docs/dashboard/check_layout.py: it launched chromium over a served
-# docs/dashboard/, measured the Guildhall console bar at five widths x five
-# font-pressures, and kept "could not measure" and "measured, and it is broken"
-# on deliberately separate verdicts. See that origin script's own module
-# docstring, and this file's git history, for the rationale and the two live
-# incidents behind it (a broken status chip surviving three green gates; the
-# fix for it trading one visual bug for another).
-#
-# DELETED 2026-09-14 (DW-DASHBOARD-DEAD-CODE-1). The Guildhall console retired;
-# docs/dashboard/{generate.py,data.js,index.html} are gone and
-# `retired-console-check` FAILS CI if any returns. `gather_check_layout` below
-# had already been reduced to a pure retirement assertion -- FAIL if a retired
-# path reappears, OK otherwise -- and an AST call-graph pass proved the whole
-# orchestration island beneath it (`_run_check_layout`, `_serve_layout_dir`,
-# `_check_layout_geometry`, `_layout_chip_rows`, `_suppress_close` and the ten
-# `_LAYOUT_*` probe constants) had NO live caller at all: `_run_check_layout`
-# was called by nothing, and everything else only by it. The same pass found a
-# second orphan island on the dashboard-drift side (`_check_dashboard_drift` ->
-# `_check_project_dashboard_drift` -> `_drift_epics_md_ids`, plus `_load_data_js`
-# and `_board_projects`), deleted with it -- 494 lines, zero behaviour change,
-# verified by byte-comparing this module's `--json` findings before and after.
-#
-# Nothing registered was touched: both gathers, their DISPATCH entries, their
-# `Source` members and `report-schema.json` are unchanged. Only `_LAYOUT_CHECK`
-# survives here, because the live gather still emits it as the check name.
-#
-# If the console is ever revived, this is a rewrite against whatever replaces
-# it, not a revert -- the deleted code measured a bar that no longer exists.
 
 _LAYOUT_CHECK = "console-bar-layout"
 
-# --- ported verbatim from docs/dashboard/check_layout.py's own module-level
-# constants (see that script's history, recoverable via
-# `git show HEAD~1:docs/dashboard/check_layout.py` after this story's
-# deletion commit) -- values and comments carried unchanged.
-
-# Widths above the 720px collapse breakpoint, where the three-column grid is
-# live and all four assertions apply; plus one below it, where stacking is the
-# designed behaviour and only no-overlap/in-bounds are meaningful.
-# demand -- carried verbatim; unused in the origin too (dead there already,
-# not a porting artifact).
-
-# Chips inside the status row. `#chip-gen` deliberately excluded -- it lives in
-# `.cbrow` now, and treating it as a row member made the gate report a phantom
-# "bar wrapped to 2 rows" (the two elements are in different containers, at the
-# same one-line bar height of 34px).
-
-# Font sizes in px applied to `.cchip`. 11 is the design size; the rest simulate
-# a wider font face or a zoomed browser, which is how the operator hits at 11px
-# what a runner does not. Above 11 the bar is EXPECTED to grow taller as the
-# outer chips wrap -- that is the correct degradation -- so the one-row assertion
-# is scoped to the design size only. Centring and non-overlap must hold at ALL
-# sizes; they are the invariants.
-
-
-class _LayoutQuietHandler(http.server.SimpleHTTPRequestHandler):
-    """SimpleHTTPRequestHandler logs every GET to stderr, which buries the one
-    line a detector is supposed to emit. A gate's output is its whole product.
-
-    Ported verbatim from the origin's own ``_QuietHandler``; renamed only to
-    keep this module's ``_Layout*``/``_layout_*`` prefix consistent now that
-    it lives beside ``board.py``'s other sources."""
-
-    def log_message(self, *_args):  # noqa: D102
-        pass
-
-
-def _layout_warn(message: str, target: Path) -> tuple[Finding, ...]:
-    return (
-        Finding(
-            source=Source.CHECK_LAYOUT,
-            check=_LAYOUT_CHECK,
-            status=DoctorStatus.WARN,
-            message=message,
-            evidence={"target": str(target)},
-        ),
-    )
-
 
 def gather_check_layout(target: Path) -> tuple[Finding, ...]:
-    """Judge whether the Guildhall console bar's status chips actually
-    render without overlapping, clipping, or escaping the bar -- the library
-    form of ``docs/dashboard/check_layout.py``'s own ``main()``, minus the
-    print/exit CLI surface.
+    """Judge that no part of the Guildhall console is back in the tree.
 
-    NEVER CLAIMS GREEN IT DID NOT MEASURE, mirroring the original's own
-    contract (its docstring: "a detector that cannot run reports unknown,
-    never green"). A missing ``data.js``, an unimportable ``playwright``, no
-    launchable chromium, or a bar that never rendered at any width all
-    degrade to exactly ONE WARN ``Finding`` -- never a FAIL, never a raised
-    exception. An INDIVIDUAL width that could not be measured while others
-    were adds one WARN ``Finding`` of its own and leaves the measured
-    widths' real verdict intact (see ``_run_check_layout`` for why
-    cannot-measure must not be reported as a layout FAIL). ``playwright``
-    stays an optional, try/except-guarded import here: this package's pixi
-    env does not install it (Boundaries).
-
-    Story 6.9: no longer gates on loading ``check_layout.py`` -- the
-    assertions are permanent code in this module now (see the section header
-    above), so there is nothing left to fail to load.
+    No layout gate stands behind this source, since the tree holds no Guildhall generator: an OK row says that
+    nothing was measured, never that a layout is right. A console blob or generator that returns is one FAIL.
     """
     retired = target / "docs" / "dashboard" / "data.js"
     generator = target / "docs" / "dashboard" / "generate.py"
@@ -1287,7 +1150,7 @@ def gather_check_layout(target: Path) -> tuple[Finding, ...]:
             source=Source.CHECK_LAYOUT,
             check=_LAYOUT_CHECK,
             status=DoctorStatus.OK,
-            message="Guildhall layout gate retired with the generator; Kedro-Viz is not measured",
+            message="no Guildhall console in the tree; no layout gate runs and Kedro-Viz is not measured",
             evidence={"retired": True},
         ),
     )

@@ -17,7 +17,6 @@ flag:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-the-gitops-branch-of-the-monorepo-is-the-gitops.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-the-gitops-branch-has-one-named-writer-enforced-plan.md
   - docs/dreams/pyforge-steward.md
@@ -62,7 +61,7 @@ Type / Effort / Deps: feature / L / S-118.8.
 - Refuse before `nic` starts; refuse by name.
 
 **Never:**
-- Never run `deploy nic up` against any cloud, never run `deploy nic up --yes`, never create a repository, ruleset, token, deploy key or Hetzner resource from an agent session; never write the `GITOPS_DEPLOY_KEY` inventory row; never point `repository.existing` at `main`; never add a dependency to `pixi.toml`; never hand-edit `SPEC.md`.
+- Never run `deploy nic up` against any cloud, never run `deploy nic up --yes`, never create a repository, ruleset, token, deploy key or Hetzner resource from an agent session; never write the `GITOPS_DEPLOY_KEY` inventory row; never point `repository.existing` at `main`; never add a dependency to `pixi.toml`; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -116,7 +115,7 @@ Summary (2026-11-27, hand-built in the landing worktree `gitops-guard-2026-11-27
 
 Command exit codes (2026-11-27, read from `$?`, never through a pipe):
 
-- `pixi run -e pyforge-guild sprint-ledger-sync -- --project steward` — 0 (wrote the 118-9 key; it also carried `117-30-…: done` from the shared feed, a story merged to `origin/main` as 43e89b275a after this branch's base).
+- the status sync for steward, from the worktree's feed — 0 (wrote the 118-9 key; it also carried `117-30-…: done` from the shared feed, a story merged to `origin/main` as 43e89b275a after this branch's base).
 - `pixi run --frozen -e pyforge-guild story-status-check` — 0.
 - `pixi run --frozen -e pyforge-guild python _bmad/scripts/bmad_tea_playwright.py --project pyforge-steward` — 0; `… --check` — 0 (546 story ids).
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — 0 (2273 passed, 3 skipped).
@@ -134,7 +133,7 @@ Command exit codes (2026-11-27, read from `$?`, never through a pipe):
 - `python scripts/chain_currency_sweep_check.py --project pyforge-steward` — 0.
 - `pixi run --frozen -e pyforge-guild spec-surface-check` — 2: co-governor drift for the session owner (`spec-pyforge-doctor`: `docs/how-to/host-nebari.md`; `spec-pyforge-unifying-strategy`: `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/platform/tests/test_openfeature_file_flags.py`; `spec-pyforge-core`: `src/shared/packages/pyforge-core/tests/unit/test_flags.py`), plus a pre-existing warn on `src/platform/compose/mcp-host/Containerfile` this branch did not touch. Nothing stamped.
 - `pixi run --frozen -e pyforge-guild detectors-ci` — 1: three detectors red, each named above or pending a commit: `chain-completeness` (the `117-30` key), `spec-surface` (the co-governor drift), `docs-currency` (`docs/how-to/host-nebari.md` lists `src/platform/deploy/nic/my-nebari-hetzner.yaml` and `scripts/nic_config_secret_scan.py`, which are not in git history until committed); every other detector passed, `flag_gate_check` included.
-- `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py` (in `pyforge-scribe`, `PYTHONPATH=scripts`) — 1: the `(decision)` memlog entry recording this split is not bookkeeping, so `spec-pyforge-steward` reads behind its memlog until `SPEC.md` is rendered.
+- `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py` (in `pyforge-scribe`, `PYTHONPATH=scripts`) — 1: the `(decision)` memlog entry recording this split is not bookkeeping, so `spec-pyforge-steward` reads behind its memlog until the initiative ticket is rendered.
 
 Owed outside this story: the steward skill's `[SRC:…cli.py:Lnnnn]` anchors after the `deploy nic` parser move by two lines (the recompile, STW-R-F2 and STW-R-F3, stays with Story 118.3); the `precommit-config-check` task description in `pixi.toml` still names two hooks (not edited: a `pixi.toml` change fires every station suite); whether `steward init`'s `git-hooks` row should require the `pre-commit` hook type on every machine is the operator's call.
 
@@ -163,7 +162,7 @@ Owed outside this story: the steward skill's `[SRC:…cli.py:Lnnnn]` anchors aft
 - 2026-11-27, second review, finding 6 (`deploy_key_findings` failed open): fixed — a key is write-enabled unless GitHub reports `read_only: true`, and a sole write-enabled key not titled `GITOPS_DEPLOY_KEY` is a finding (118.9 AC1 and 118.3 AC1 name it the only writer); the how-to says the operator titles it so; tests `test_a_deploy_key_counts_as_write_enabled_unless_github_says_read_only`, `test_the_one_write_enabled_deploy_key_must_be_titled_gitops_deploy_key`.
 - 2026-11-27, second review, finding 7 (stale text): fixed — `.pre-commit-config.yaml` says "any policy hook" and `docs/tutorials/onboard-a-machine.md`'s sample lists `pre-commit, commit-msg, pre-push` (no other two-hook claim on that page); test `test_every_hook_type_is_named_where_a_reader_learns_the_hooks`.
 
-## Criteria from v6 epics.md (Story 118.9)
+## Criteria (Story 118.9)
 
 As the operator who wants a Nebari platform the estate runs itself,
 I want the guards Story 118.3's Hetzner run needs (the protected `gitops/` branch and its declared ruleset, the branch refusal on every action, the kill switch, the secret scans, the deploy key's inventory row and the consent gate) built and tested before that run,
@@ -172,13 +171,12 @@ So that the attended Hetzner run waits only on the inputs only I can supply.
 **Type:** feature • **Effort:** L • **Deps:** S-118.8 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-178 / FR-52 and STEWRD-CAP-176 / FR-50 (extends STEWRD-CAP-165; works with spec-pyforge-steward STEWRD-CAP-1); split from Story 118.3 on the operator's ruling of 2026-11-27 ("Yes, build code half"); lands on AD-1, AD-8 and AD-9; no AD moves.
 **Flag:** `pyforge.steward.nkp_gitops_branch` (minted here, moved from Story 118.3 on 2026-11-27; default ON in dev, staging and production: a kill switch; OFF makes every `deploy nic` action refuse a `repository.existing` config with usage code 2; kind's `repository.local` is unaffected)
 **Surface:** `docs/governance/guild-roster.json` (`protected_refs` gains `refs/heads/gitops/`, kind `operational-branch`, bypass `DeployKey`), `docs/governance/rulesets/protected-refs.json` (regenerated from the roster), `scripts/_protected_refs_ruleset_lib.py`, `scripts/protected_refs_ruleset_check.py`, `tests/scripts/test_protected_refs_ruleset_check.py` (fixtures to `tmp_path`; `tests/scripts/fixtures/protected_refs_ruleset/` removed), `tests/scripts/test_pre_shell_hook.py`, `.pre-commit-config.yaml`, `scripts/nic_config_secret_scan.py`, `tests/scripts/test_nic_config_secret_scan.py`, `tests/scripts/scripts-lib-test.txt`, `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic.py`, `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py`, `src/shared/packages/pyforge-steward/tests/unit/test_keys_plaintext_secret_scan.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `src/platform/deploy/nic/my-nebari-hetzner.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `docs/how-to/host-nebari.md`
-**Spec:** `planning-artifacts/specs/spec-118-9-the-gitops-branch-is-guarded-before-any-cloud-run.md`
 **Given** Story 118.8 named `nic`'s deploy key as the one writer of `gitops/<project_name>` and amended Story 118.3, the roster's `protected_refs` knows nothing of `gitops/`, every ruleset document declares no bypass actor, `run_nic` sends any branch to `nic`, `up` takes no `--yes`, `keys` resolves any `.env` name, the summary echoes `nic`'s last output line, and the operator ruled on 2026-11-27 that the agent-buildable half of Story 118.3 lands now
 **When** `guild-roster.json` `protected_refs` lists `refs/heads/gitops/` (kind `operational-branch`) and the hook tests deny `git push origin --delete gitops/x`, the rendered `docs/governance/rulesets/protected-refs.json` declares `refs/heads/gitops/**` with `creation`, `update`, `deletion` and `non_fast_forward` and the repository's deploy keys as its only bypass actor, and the live check reds a second write-enabled deploy key (118.3 AC1); every `deploy nic` action refuses `branch: main` and `feature/x` with usage code 2 before `nic` starts and accepts `gitops/my-nebari-hetzner` (118.3 AC2); `pyforge.steward.nkp_gitops_branch` joins `src/platform/config/flags.json` and the three shipped-flag tables (118.3 AC5); the pre-commit hook `nic-config-secret-scan`, the kind GitOps commit and the post-`up` scan of `origin/main..origin/gitops/<project_name>` refuse a planted secret-shaped value with the `steward keys audit --secrets` pattern table (118.3 AC6); `GITOPS_DEPLOY_KEY` resolves only with its issued `.steward/keys-inventory.yaml` row (118.3 AC7); and `up` on any provider but local kind refuses without `--yes`, which the parser takes for `up` only (118.3 AC8)
 **Then** a unit test pins `up` on branch `main` refused with usage code 2 and no subprocess; both flag states are tested (OFF refuses every action on a `repository.existing` config with usage code 2, kind unaffected); a test feeds a secret-shaped last line and finds it absent from the summary; the deploy key's missing row refuses with usage code 2 before `.env` is read; the tracked Hetzner config `src/platform/deploy/nic/my-nebari-hetzner.yaml` (`cluster.hetzner` with one master and two `cpx31` workers, Let's Encrypt, `/shared` on `longhorn`, `repository.existing` on `rxm7706/local-recipes` with `branch: gitops/my-nebari-hetzner`) holds no secret and names its operator-owned values as `.invalid` placeholders, and `steward deploy nic validate` on it refuses with usage code 2 without reaching a cloud; `docs/how-to/host-nebari.md` names each guard and the operator-owned inputs
 **And** `pyforge-steward-test`, `pyforge-steward-live-test`, `tests/scripts/test_pre_shell_hook.py` (its `steward-deploy-nic-up-yes` cases included), `tests/scripts/test_protected_refs_ruleset_check.py`, `tests/scripts/test_nic_config_secret_scan.py`, `flag-gate-check` and `lint-types` exit 0; no token, key, repository, ruleset or Hetzner resource is created and no `deploy nic up` runs against a cloud; the `GITOPS_DEPLOY_KEY` row stays the operator's to write
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-49` (FR-50) and `STEWRD-REQ-51` (FR-52). Restored on the evidence of `archive-v6/epics.md` line 9134, the archived Story 118.9's `**FR/AD:**` field: spec-pyforge-steward CAP-178 / FR-52 and CAP-176 / FR-50 (extends CAP-165; works with spec-pyforge-steward CAP-1); split from Story 118.3 o
+The entry covers `STEWRD-REQ-49` (FR-50) and `STEWRD-REQ-51` (FR-52).

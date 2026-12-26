@@ -160,7 +160,7 @@ The operator's third ask in this session: one Pages site that combines Docs, Ove
 | Docs | `/tutorials/ /how-to/ /reference/ /explanation/` | the shelf, `docs/map.yaml` order | doctor | per merge | today |
 | Overview + Dossier | `/herald/`, `/herald/dossier/` | `dossier.yml` prose + computed stats + `presentations/*/facts.yaml` + `status.json` tiles | herald | per deploy; prose carries "measured on" | today → M3 |
 | Infographics, Decks | `/herald/infographics/`, `/herald/decks/<slug>/` | design twins + `facts.yaml` (HERALD-CAP-35/53/55) | herald | per deploy | today |
-| **Fleet board** (static MyBMAD twin) | `/status/` | `sprint-ledger-query --format json` (8 ledgers + `epics.md`) and `scripts/fleet_picture.py` (done / in-progress / blocked + ATTENTION) | steward (engine) → herald (render) | per deploy + scheduled every 6 h with the no-op skip | **new, M2-era** |
+| **Fleet board** (static MyBMAD twin) | `/status/` | `sprint-ledger-query --format json` (8 ledgers + `tickets.toml`) and `scripts/fleet_picture.py` (done / in-progress / blocked + ATTENTION) | steward (engine) → herald (render) | per deploy + scheduled every 6 h with the no-op skip | **new, M2-era** |
 | **Guild status** | `/status/ci/` | `steward ci status --json` (paused / stuck / overdue surfaces, Epic 99), `steward estate status`, bmad-estate catalog versions | steward → herald | same | **new, M2-era** |
 | **Runs & progress** | `/status/runs/` | `marshal status --format json`, `herald progress --json` (Moment 2: shipped, cost, unblocked) | marshal/herald → herald | same | **new, M3** |
 | Pipelines | `/pipelines/` (today `/dashboard/kedro-viz/`) | Kedro-Viz export via workflow artifact | atlas | on export change | M2 |
@@ -232,7 +232,7 @@ No external readers were available in this session; the operator's 2026-10-12 ru
 
 ### User Feedback
 
-Collected so far (operator, from the Dream's realization log and the 2026-10-12 rulings): the root must lead to the herald pages (ruled, shipped as Story 40.1); the dossier must show paused or stuck CI surfaces (ruled, planned as a CI-surfaces tile); a Pages fix lands before the second-host story (ruled 2026-10-08); the docs must match BMAD-METHOD's pattern so upstream skills apply unchanged (asked 2026-09-20). This session's mid-run asks: whether MyBMAD can be shown on Pages (answered by Y3: not as-is; Lane 1 sidecar plus a Pages board snapshot), and that the CIS module be used to generate ideas and requirements (this session: `bmad-brainstorming` + `bmad-cis-design-thinking`; requirements themselves are `bmad-spec`'s to mint).
+Collected so far (operator, from the Dream's realization log and the 2026-10-12 rulings): the root must lead to the herald pages (ruled, shipped as Story 40.1); the dossier must show paused or stuck CI surfaces (ruled, planned as a CI-surfaces tile); a Pages fix lands before the second-host story (ruled 2026-10-08); the docs must match BMAD-METHOD's pattern so upstream skills apply unchanged (asked 2026-09-20). This session's mid-run asks: whether MyBMAD can be shown on Pages (answered by Y3: not as-is; Lane 1 sidecar plus a Pages board snapshot), and that the CIS module be used to generate ideas and requirements (this session: `bmad-brainstorming` + `bmad-creative-agent-director`; requirements themselves are `bmad-agent-po`'s to mint).
 
 ### Key Learnings
 
@@ -257,8 +257,8 @@ Collected so far (operator, from the Dream's realization log and the 2026-10-12 
 Under the repo's Dream-first workflow, in order:
 
 1. **Dream append** — a dated 2026-10-13 entry on `docs/dreams/pyforge-herald.md`: the four-mechanism finding, the measured numbers, the M6 staged direction, the target site map above as "what it looks like when real", the Y3 placement rule, the MyBMAD ruling; Kinships to steward (deploy duct, budgets, CI-surfaces, `ledger-query`), doctor (`map.yaml`, liveness probe), atlas (Kedro-Viz export, Vizro static boards), marshal (`status --format json`), the cutover (`fnd:CUTOVR-CAP-14`, rebuild mode).
-2. **`bmad-spec`** mints the CAPs on `spec-pyforge-herald` (one per stage, plus the placement rule as a constraint on AD-21), with decisions D-n on its memlog.
-3. **Epics and stories** in herald's `epics.md` + ledger: M1 as one fix story (or a two-story epic: trigger/cost; hygiene), M2 as one epic, M3 as one epic; a steward story for the `pages` duty and the registry row; an atlas story for the artifact handoff or the retire.
+2. **`bmad-agent-po`** mints the CAPs on `spec-pyforge-herald` (one per stage, plus the placement rule as a constraint on AD-21), with decisions D-n on its memlog.
+3. **Epics and stories** in herald's `tickets.toml` + ledger: M1 as one fix story (or a two-story epic: trigger/cost; hygiene), M2 as one epic, M3 as one epic; a steward story for the `pages` duty and the registry row; an atlas story for the artifact handoff or the retire.
 4. **Spikes first** in M2/M3: artifact handoff; block-parity render; Pagefind over `publicDir`.
 5. **Retire** at the end of M3: `docsite/`, `docsite-check.yml`, `import_artifact.py`, `export_pages_host_env.py`, the `pages_second_host` flag, the `dist/` path — each with its memlog reconcile and scoped spec-surface stamp.
 

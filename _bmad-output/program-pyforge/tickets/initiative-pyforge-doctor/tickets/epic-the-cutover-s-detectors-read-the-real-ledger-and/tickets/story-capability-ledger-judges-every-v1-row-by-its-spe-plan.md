@@ -18,7 +18,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -48,14 +47,14 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
 ## Boundaries & Constraints
 
 **Always:**
-- Inject the clock; read the ledger, the Specs and each station's `sprint-status-ledger.yaml` as data (AD-1, AD-11).
+- Inject the clock; read the ledger, the Specs and each station's sprint ledger as data (AD-1, AD-11).
 - Compare headings against `extract_caps`' own output (the heading-case table in `spec-foundry-capability-ledger/extract.md` is the one fixture both extractors are tested against).
 - Fixture Specs use made-up project names; the module loses its `live_tree` mark and its tracked-path literals.
 
 **Never:**
 - Never judge a row's `state` or read a header `states:`; never treat a bare `<E>.<S>` as a steward key (it is control-plane's `bad-expiry-form`; here it is `a-only-expiry-unresolved`).
 - Never decide when the flag flips: `flip` only reports after the flag reads foundry.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -77,7 +76,7 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
   pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py -q -p no:cacheprovider -k expiry
   ```
 
-- **AC4 — Row truth, governance Specs, cells and the absent ledger.** Expected: exit 0, 9 or more selected; each FAIL carries its own evidence kind, pending is one WARN, a docs/governance/spec-*/SPEC.md row resolves, the two absent cases are single WARNs with evidence['unevaluable'] is True.
+- **AC4 — Row truth, governance Specs, cells and the absent ledger.** Expected: exit 0, 9 or more selected; each FAIL carries its own evidence kind, pending is one WARN, a governance Spec's row resolves, the two absent cases are single WARNs with evidence['unevaluable'] is True.
 
   ```bash
   pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py -q -p no:cacheprovider -k 'heading_drift or archived_spec_row or orphan_row or bad_mode or pending_mode or governance_spec_row or cells_entry or no_ledger_is_unevaluable or no_capabilities_is_unevaluable'
@@ -128,7 +127,7 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
 ## Notes
 
 - Code incomplete against rulings 3 and 4, plus a vacuous OK (audit defect).
-- Expiry forms (steward Story 120.2, modes.md Schema v1): a Story expiry is the quoted, qualified `<station>:<E>.<S>` and resolves against that station's `sprint-status-ledger.yaml` key prefix `<E>-<S>-` (`steward:44.8` in steward's, `mason:39.2` in mason's); `YYYY-MM-DD`; `flip`. A `CutoverRootError` is one cannot-evaluate WARN for the flip rows only.
+- Expiry forms (steward Story 120.2, modes.md Schema v1): a Story expiry is the quoted, qualified `<station>:<E>.<S>` and resolves against that station's ledger key prefix `<E>-<S>-` (`steward:44.8` in steward's, `mason:39.2` in mason's); `YYYY-MM-DD`; `flip`. A `CutoverRootError` is one cannot-evaluate WARN for the flip rows only.
 - Governance Spec ids are the folder name minus `spec-` (as `_cite_id` does) unless `extract.md` says otherwise.
 - A heading mismatch and an archived row FAIL at once: steward Story 121.3 regenerates the ledger inside this same PR, so `capability-ledger-check` is red on the branch from this story until 121.3, and its exit 0 is judged at steward Story 121.7 (regeneration after every Spec sweep); until then new CAP ids read `unclassified` by design. The PR bar sits on Story 58.4.
 - The one repo reader (steward's case-list.md through `parents[6]`) moves to `test_live_capability_ledger_case_list.py` (an explicit path, no root hand-off). Qualify bare CAP ids in the module.
@@ -146,22 +145,13 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
 
-## Criteria from v6 epics.md (Story 56.2)
+## Criteria (Story 56.2)
 
 As the operator whose ruling 4 of 2026-11-10 gives the `A-only` expiry a detector,
 I want `capability-ledger` to judge every v1 row by its Spec, its heading, its mode and its expiry clock,
 So that an untrue row or a lapsed expiry is a named finding and an absent ledger is never an OK.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **Cross-station deps:** marshal:S-117.2, steward:S-120.2 (in the story spec) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-95 (minted 2026-11-10), DOCTOR-CAP-87 (amended 2026-11-10); FR-26 ← DOCTOR-CAP-95, DOCTOR-CAP-87; AD-1, AD-3, AD-5, AD-15; spec-foundry-capability-ledger:CAPBLT-CAP-2, spec-foundry-capability-ledger:CAP-4
-**Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_capability_ledger_case_list.py`
-**Spec:** `planning-artifacts/specs/spec-56-2-capability-ledger-judges-every-v1-row-by-its-spec-heading-its-mode-and-its-expiry-clock.md`
-**Given** at `82a2b18828` the source matches rows by id alone (`capability_ledger.py:179-184`), reads station Spec folders only, judges no expiry and answers OK `nothing to classify yet` when the ledger is absent
-**When** it resolves each row against the live Specs of `_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md` and `docs/governance/spec-*/SPEC.md`, compares the row's heading with the extract's, and judges each `A-only` expiry by its form (a date, the quoted qualified `<station>:<E>.<S>`, `flip`) against an injected clock
-**Then** `orphan-row`, `heading-drift`, `archived-spec-row` and `bad-mode` are FAILs (`pending` one WARN); a date warns 30 days or less ahead and fails once past; a Story expiry fails when its station's key is done or absent; `flip` fails once the root of record reads foundry; an unquoted number fails; a missing ledger is one WARN with `unevaluable: true`
-**And** `test_capability_ledger.py` (35 or more tests) runs in the package half with no `live_tree` mark; the case-list reader moves alone to `test_live_capability_ledger_case_list.py`; the vacuous OK text is gone; `capability-ledger-check` is red on the branch until steward Story 121.3 regenerates the ledger and is judged green at steward Story 121.7
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-26` (FR-26). Restored `DOCTOR-REQ-26` on `archive-v6/epics.md` line 3713: Story 56.2's `FR/AD` line names `FR-26`.
+The entry covers `DOCTOR-REQ-26` (FR-26).

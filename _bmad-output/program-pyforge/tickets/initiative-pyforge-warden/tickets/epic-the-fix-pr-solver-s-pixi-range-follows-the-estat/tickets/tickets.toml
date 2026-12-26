@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,5 +10,5 @@ covers = ["WARDEN-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-1-the-fix-pr-solver-admits-pixi-0-85"
+ledger_key = "34-1-the-fix-pr-solver-admits-pixi-0-85"
 notes = ["needs: steward:148.2"]

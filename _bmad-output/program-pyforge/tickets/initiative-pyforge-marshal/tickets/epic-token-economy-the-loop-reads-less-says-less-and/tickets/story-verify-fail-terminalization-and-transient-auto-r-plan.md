@@ -8,10 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-verify-fail-terminalization/SPEC.md
-  - docs/dreams/marshal-dependency-aware-dispatch.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-sanctioned-retry-after-an-operator-initiated-sto-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -90,15 +87,15 @@ verify-fail zombie 2026-09-01.
 
 ## Spec Change Log
 
-- 2026-09-01: drafted via bmad-spec; MARSHL-CAP-198 implemented same session (P0)
+- 2026-09-01: drafted via bmad-agent-po; MARSHL-CAP-198 implemented same session (P0)
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9541dc6f80` (2026-09-01, "feat(marshal): Story 28.17 verify-fail terminalization (P0)"). Ledger row `28-17-verify-fail-terminalization-and-transient-auto-redispatch: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/fleet-drain-queue.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-verify-fail-terminalization-and-transient-auto-r-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-verify-fail-terminalization/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-verify-fail-terminalization/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `docs/dreams/marshal-dependency-aware-dispatch.md`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_supervisor_state.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_hotfix.py`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9541dc6f80` (2026-09-01, "feat(marshal):
+Story 28.17 verify-fail terminalization (P0)"). Ledger row
+`28-17-verify-fail-terminalization-and-transient-auto-redispatch: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
@@ -106,7 +103,7 @@ verify-fail zombie 2026-09-01.
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `28-17-verify-fail-terminalization-and-transient-auto-redispatch: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 28.17)
+## Criteria (Story 28.17)
 
 As a marshal operator,
 I want a verify-refused dispatch with a dead session to terminalize as failed with preserve,
@@ -118,6 +115,6 @@ So that overnight `--stories` drains retry transient test failures instead of he
 **And** after a terminalized run with `MRS-GATE-001` **When** the next fleet `drain --once` cycle runs **Then** the story is not permanently blocked by `MRS-DRAIN-005` and may redispatch (transient retry)
 **And** sibling to Story 28.13 — does not replace SIGTERM/stopped taxonomy
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-198`, `MARSHL-CAP-199` and `MARSHL-CAP-200`. Restored: `MARSHL-CAP-198` from `archive-v6/epics.md` line 4692 (Story 28.17's `**FR/AD:**` line: `CAP-1..3`); `MARSHL-CAP-199` from `archive-v6/epics.md` line 4692 (Story 28.17's `**FR/AD:**` line: `CAP-1..3`); `MARSHL-CAP-200` from `archive-v6/epics.md` line 4692 (Story 28.17's `**FR/AD:**` line: `CAP-1..3`).
+The entry covers `MARSHL-CAP-198`, `MARSHL-CAP-199` and `MARSHL-CAP-200`.

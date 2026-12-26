@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
 warnings: []
 deferred: []
@@ -72,7 +71,7 @@ Ledger status (do not edit the ledger): `done`.
 **Residual risks:** none.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 20.1)
+## Criteria (Story 20.1)
 
 As the maintainer of the instruction surface,
 I want `test_instruction_surface_parity.py` to fail on a `TODO:` / `FIXME:` / "not yet landed" line between the `bmad:context` markers,

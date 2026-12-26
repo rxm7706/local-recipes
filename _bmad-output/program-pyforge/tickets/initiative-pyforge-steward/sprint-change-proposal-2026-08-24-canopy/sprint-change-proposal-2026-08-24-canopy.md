@@ -12,7 +12,7 @@ title: "Sprint Change Proposal — 2026-08-24 (Canopy)"
 ## Issue Summary
 
 **Trigger:** Phase 5 of `spec-pyforge-unifying-strategy` (the Canopy). The Dream is approved;
-`bmad-spec`, PRD, architecture spine, and epic decomposition are complete. Steward already
+`bmad-agent-po`, PRD, architecture spine, and epic decomposition are complete. Steward already
 shipped Epics 1–17 (host, engines, deploy, bootstrap) under `spec-python-agent-platform`.
 This proposal records how the Canopy chain **adjusts interpretation of shipped work** and
 **appends** Epics 18–30 — it does not reopen completed engine-integration stories.
@@ -53,7 +53,7 @@ Peer stations receive their own Phase 5 proposals; Marshal additionally retires
 ### Epic impact — appended (Epics 18–30)
 
 - **Epics 18–30:** The steward build for the Canopy. No duplicate implementation stories
-  beyond what `epics.md` already lists. Packaging stories **26.3** (OpenFeature) and **27.1**
+  beyond what `tickets.toml` already lists. Packaging stories **26.3** (OpenFeature) and **27.1**
   (Liquibase) stay **blocked** until operator-owned feedstocks land on the platform channel
   (canopy:AD-16).
 - **Epic 19 → Epic 27 sequencing:** S-19.1 (warden reusable-app triple + URL move) must
@@ -66,7 +66,7 @@ Peer stations receive their own Phase 5 proposals; Marshal additionally retires
   Isolation from parent AD-5 **still binds**; schema count amends to four (+ `liquibase`).
 - **`specs/spec-python-agent-platform/ARCHITECTURE-SPINE.md`:** parent AD-n remain read-only;
   cite as **parent AD-n** when Canopy work references them.
-- **`epics.md`:** Epics 18–30 appended 2026-08-24; this proposal adds the Canopy obligations
+- **`tickets.toml`:** Epics 18–30 appended 2026-08-24; this proposal adds the Canopy obligations
   block and does not rewrite Epic 11 story text.
 - **Open question `lane1-serves-dw-h3`:** joint steward/atlas; **not answered here** — stays
   out of stories until resolved (see deferred-work ledger `DW-CANOPY-2026-08-24`).
@@ -105,7 +105,7 @@ NEW: Epic 11 stories 11.1–11.4 remain done. Isolation, search_path, and engine
      pre-upgrade Job + DML-only app role land — not a reopen of 11.1/11.2.
 ```
 
-**`epics.md` — append Canopy obligations block (2026-08-24):**
+**`tickets.toml` — append Canopy obligations block (2026-08-24):**
 ```
 NEW: ## Canopy obligations (2026-08-24) — steward owns the Canopy; Epics 18–30 are the build;
      Epic 11 isolation remains done; Epic 27 supersedes production DDL mechanism; Phase 5
@@ -144,19 +144,19 @@ artifacts.
 
 **Scope classification: Moderate.**
 
-**Routed to:** Steward implementation via `bmad-build` / `bmad-dev-auto` on Epics 18–30
+**Routed to:** Steward implementation via `bmad-agent-dev` / `bmad-agent-dev` on Epics 18–30
 stories, sequenced by epic dependencies (18 before 19/20/21; 19.1 before Epic 27 DDL revoke;
 20.2 before 24.1; 27.1 operator gate before 27.2).
 
 **Action items (approved 2026-08-24):**
 1. ✅ This sprint-change-proposal (approved).
-2. ✅ Append `## Canopy obligations (2026-08-24)` to `epics.md`.
+2. ✅ Append `## Canopy obligations (2026-08-24)` to `tickets.toml`.
 3. ✅ Append `DW-CANOPY-2026-08-24` to `deferred-work-ledger.md`.
 4. Implement Epics 18–30 per existing story decomposition — **no new stories** beyond
-   `epics.md`.
+   `tickets.toml`.
 5. Hold S-26.3 and S-27.1 until operator packaging clears.
 6. Do not reopen or re-queue 11.1/11.2; route DDL governance to Epic 27.
-7. Peer stations: run their own Phase 5 `bmad-correct-course` (physical paths, pinned
+7. Peer stations: run their own Phase 5 `bmad-agent-po` (physical paths, pinned
    `BMAD_ACTIVE_PROJECT`).
 
 **Success criteria:** Canopy build proceeds from Epics 18–30 without Epic 11 regression;

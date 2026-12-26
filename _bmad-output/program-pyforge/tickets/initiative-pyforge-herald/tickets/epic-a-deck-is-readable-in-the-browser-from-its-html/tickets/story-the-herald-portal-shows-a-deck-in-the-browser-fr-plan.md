@@ -21,7 +21,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-readable-in-the-browser-from-its-html/tickets/story-a-deck-s-html-twins-are-self-contained-and-publi-plan.md
   - src/shared/packages/django-herald/src/django_herald_portal/views.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/station_api.py
-  - src/platform/tests/test_herald_portal_deck_status.py
 deferred: []
 declared_low_risk: false
 ---
@@ -91,7 +90,7 @@ Type / Effort / Deps: feature / M / S-29.2, S-30.1.
 - Do not send a CORS header, and do not add `django-cors-headers`.
 - Do not serve a twin from git or from the local filesystem in production; the store is its home.
 - Do not let a view write the store or `DeckExport`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -173,7 +172,7 @@ Verification:
 
 Residual risk: Playwright zero-foreign-origin test depends on Chromium and live_server; validated in platform CI, not re-run locally here.
 
-## Criteria from v6 epics.md (Story 30.2)
+## Criteria (Story 30.2)
 
 As a reader inside the enterprise network without PowerPoint,
 I want to open a deck from the herald portal and read it in my browser,
@@ -203,6 +202,6 @@ So that I can see the current deck without a download or a desktop application.
 **And** an anonymous call is refused and a caller without the herald role gets 403; with the flag OFF the list and viewer answer 404 and the home page is unchanged; `platform-ci-local -- --test` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-41` (FR-10.4). Restored on the evidence of `archive-v6/epics.md` line 1376, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-55 (FR-10.4; D5); AD-22, AD-12 (amended 2026-09-28 (night)) • flag: `pyforge.herald.deck_viewer`
+The entry covers `HERALD-REQ-41` (FR-10.4).

@@ -11,4 +11,3 @@ A rename (entry point, command, module) can be named in capability text. Grep th
 
 **How to apply:** `git grep -n '<old literal>' -- _bmad-output/program-pyforge/tickets/initiative-pyforge-<station>` for each renamed name.
 
-**Source:** archive/.claude/memory/feedback/traps-met-renaming-registration-names-across-four-packages-2.md item (3)

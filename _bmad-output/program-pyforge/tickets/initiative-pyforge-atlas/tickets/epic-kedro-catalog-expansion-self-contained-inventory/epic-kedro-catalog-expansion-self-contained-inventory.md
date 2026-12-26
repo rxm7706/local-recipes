@@ -17,7 +17,7 @@ risk: low
 **Spec binding.** Decomposes `spec-atlas-kedro-catalog-expansion` CAP-1..4 (+ optional ATLAS-CAP-40..6) —
 `docs/dreams/atlas-kedro-catalog-expansion.md`. Makes pyforge-atlas bootstrap and materialize
 the public index + identity export Parquet the inventory quartet consumes via `--live-catalog`,
-without `cf_atlas.db` on the Kedro path. **Renumbered 2026-08-29** from draft Epic 18 to avoid
+without `conda_forge_atlas.db` on the Kedro path. **Renumbered 2026-08-29** from draft Epic 18 to avoid
 collision with Epic 18 (Kedro hooks) in this file.
 
 ## Outcome
@@ -30,4 +30,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 20` (ledger key `epic-20`: done).

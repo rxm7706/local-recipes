@@ -12,12 +12,11 @@ updated: "2026-09-07"
 
 **This is a cross-station retro, not an epic closeout.** The owning effort is marshal
 Epic 32 (`spec-fleet-consistency-standard`); this records what changed *inside
-pyforge-mason* and what its maintainer should know. The full effort retro lives at
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/retros/`.
+pyforge-mason* and what its maintainer should know.
 
 ## What changed here
 
-`requires-python` raised `>=3.12` -> `>=3.14` with the platform floor folded into the PRD, spine and epics; `epics-with-stories.md` retired after an audit confirmed its OQ-E2/OQ-E5 open questions were already in `epics.md`. No test-tree move: mason already matched the standard (`unit/` + `integration/` + `meta/`).
+`requires-python` raised `>=3.12` -> `>=3.14` with the platform floor folded into the PRD, spine and epics; `epics-with-stories.md` retired after an audit confirmed its OQ-E2/OQ-E5 open questions were already in `tickets.toml`. No test-tree move: mason already matched the standard (`unit/` + `integration/` + `meta/`).
 
 ## Verification
 

@@ -15,11 +15,11 @@ context:
 deferred:
   - id: identity-mirror-out-of-scope-patch-files
     summary: "Outside CAP-35's scope, 249 recipes name a patch file that is not on disk, counted by parsing each recipe's source.patches with templated paths skipped, grpc-cpp among them (recipe at 1.83.0, patches from 1.74.1), so they cannot build locally; and 7 recipes keep patch files their recipe.yaml never names: ansi2html, cassandra-driver, dbus-python, grpc-cpp, pymupdf, python-magic and salt. The campaign builds none of them. Mirror each patch directory from its feedstock when a story needs that recipe."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md:73
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-in-scope-recipes-take-back-what-the-identity-plan.md:73
     severity: low
   - id: identity-mirror-moved-recipes-backwards
     summary: "The identity mirror moved 17 of 949 comparable recipes to an older version, 11 of them in CAP-35's scope, because each sat ahead of its feedstock. CAP-35 holds a recipe at the published version, so most stand. The one that broke something is reactpy: an operator-directed local-only 2.0.0b13 became 1.1.0, so reactpy-django 6.0.0b1, which pins reactpy >=2.0.0b13 and whose success record dates from 2026-07-14, can no longer solve. Restore the v2 chain or retire reactpy-django."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md:73
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-in-scope-recipes-take-back-what-the-identity-plan.md:73
     severity: medium
 declared_low_risk: false
 ---
@@ -128,7 +128,7 @@ A separate reviewer found one high, three medium and five low items. The high: `
 - 2026-11-05: review applied.
 - 2026-11-05: the operator retired `reactpy-django`; Story 25.23 carries it, and the `reactpy` patch this story kept goes with it.
 
-## Criteria from v6 epics.md (Story 25.22)
+## Criteria (Story 25.22)
 
 As the maintainer of the feedstock refresh campaign,
 I want every in-scope recipe to carry its feedstock's dependencies and no unexplained patch file,
@@ -138,13 +138,14 @@ So that a recipe's build record is not green, or blocked, because of what a mirr
 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1); its spec records `flag-exempt: recipe-build`
 **Recipes:** `clickclick`, `contextvars`, `django-ai-assistant`, `pdfplumber`, `pip-audit`, `pydeck`, `sqlalchemy-dremio`, `weasyprint`, `reactpy`, plus `apache-airflow-providers-google` and `conda` for their patch files
 **Surface:** `recipes/<name>/` for each recipe above, and the CFE retro surface
-**Spec:** `planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md`
 **Given** commit `20b2f459fa` mirrored recipes from feedstocks and lost patches and dependencies
 **When** each in-scope recipe is compared with the commit before it and with its live feedstock
 **Then** each dependency the feedstock lists and no note explains is restored, and each patch file nothing names is reconnected or deleted with a dated reason
 **And** each changed recipe's record is written by a `refresh-wave` build, what lies outside MASON-CAP-35's scope is counted and deferred, and no feedstock or upstream PR opens
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3503 (Story 25.22's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

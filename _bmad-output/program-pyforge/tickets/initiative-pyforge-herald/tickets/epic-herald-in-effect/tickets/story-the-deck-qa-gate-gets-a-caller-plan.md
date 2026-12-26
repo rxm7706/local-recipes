@@ -114,7 +114,7 @@ a deliberate choice, never accidental, and never a second PR gate.
   - `[false]` `[reject]` Intent divergence on mandatory exercise — acceptance run completed locally; artifacts gitignored, not committable.
   - `[false]` `[reject]` "At least one caller" unsatisfied — `[feature.pyforge-herald.tasks.deck-qa]` in tracked `pixi.toml` plus meta test.
   - `[false]` `[reject]` Partial verify-checklist transformation — intent required naming the task as a step, not converting every manual step.
-  - `[defer]` `[defer]` `sprint-status-ledger.yaml` still `backlog` — ledger sync is a separate steward workflow (`sprint-ledger-sync`), not this story's code surface.
+  - `[defer]` `[defer]` the Story's ledger row still `backlog` — moving it is a separate steward workflow, not this story's code surface.
   - `[defer]` `[defer]` pyforge-herald SKILL.md Quick Start omits `deck-qa` — agent skill refresh out of scope; CLI unchanged.
   - `[defer]` `[defer]` `docs/dreams/deck-visual-qa.md` still "BUILT, NOT IN EFFECT" — Dream status reconciliation is a follow-on steward/doc pass.
   - `[defer]` `[defer]` Worked Example 1 not amended with deck-QA run record — story execution task satisfied by local run; worked-example append is optional per presentation-deck §7.
@@ -144,7 +144,7 @@ Status: done
 - `.herald/deck-qa/agentic-sdlc/render/` — 51 files including `contact-sheet.png`
 - `pixi run -e pyforge-herald pyforge-herald-test` — 1255 passed, 4 skipped
 
-## Criteria from v6 epics.md (Story 19.3)
+## Criteria (Story 19.3)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** `spec-deck-visual-qa` CAP-1..3 (Epic 14: 14.1/14.2/14.3, all `done`) • batch row C6
 **Surface:** `pixi.toml` (a `deck-qa` task in the `local-recipes` or `pyforge-herald` feature), `docs/how-to/presentation-deck.md` § verify checklist, optionally `.github/workflows/` (a deck lane), `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py` (unchanged — this story adds no gate)

@@ -296,7 +296,7 @@ def test_guard_fires_on_os_open_write_and_writer_lock_is_exempt() -> None:
     synthetic = "import os\nos.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n"
     assert _os_write_violations(ast.parse(synthetic)) == [2]
     tree = _parse(PACKAGE_DIR / "sources" / "writer_lock.py")
-    assert _os_write_violations(tree), "writer_lock.py no longer writes with os.open"
+    assert _os_write_violations(tree), "writer_lock.py does not write with os.open"
     assert Path("sources/writer_lock.py") in _EXEMPT_RELATIVE_PATHS
     copy_calls = [
         node

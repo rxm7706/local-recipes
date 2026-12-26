@@ -120,7 +120,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.3)
+## Criteria (Story 2.3)
 
 As the repo maintainer,
 I want `steward deploy dashboard --dry-run` to build and diff without committing or pushing,
@@ -138,6 +138,6 @@ So that I can review a dashboard change before it goes live.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-10` (FR-10). Restored on the evidence of `archive-v6/epics.md` line 103, the archived FR Coverage Map (ruling (dq)): FR-10: Epic 2 (Deploy) - Story 2.3 - dry-run
+The entry covers `STEWRD-REQ-10` (FR-10).

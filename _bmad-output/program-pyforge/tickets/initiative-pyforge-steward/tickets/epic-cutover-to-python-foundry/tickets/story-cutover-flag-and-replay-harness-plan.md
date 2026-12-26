@@ -44,7 +44,7 @@ log. Do not flip the default to `foundry` in this Story.
 **Never:**
 - Never flip `pyforge.cutover_root` to `foundry`.
 - Never dispatch 44.8 / 44.9 / 44.10 / 44.11 / 44.15.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 - Never commit on the shared primary checkout.
 
 ## I/O & Edge-Case Matrix
@@ -78,19 +78,18 @@ log. Do not flip the default to `foundry` in this Story.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `08613ac92f` (2026-09-13, "Merge pull request #1339 from rxm7706/steward-44-12-cutover-harness"). Ledger row `44-12-cutover-flag-and-replay-harness: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/platform/config/flags.json`, `src/shared/packages/django-pyforge/src/django_pyforge/flags.py`, `src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py`, `src/shared/packages/pyforge-core/tests/unit/test_cutover_root.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cli.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `08613ac92f` (2026-09-13, "Merge pull
+request #1339 from rxm7706/steward-44-12-cutover-harness"). Ledger row `44-12-cutover-flag-and-replay-harness: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `backlog` → `done` (ledger row `44-12-cutover-flag-and-replay-harness: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 44.12)
+## Criteria (Story 44.12)
 
 > **Amended 2026-11-10 — stays `done`; its consumer clause is carried by later Stories.** Operator ruling 2
 > of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log): `pyforge.cutover_root` is the
@@ -113,6 +112,6 @@ So that `local-recipes` keeps evolving until the flip and foundry never falls be
 **And** a flip is refused while any loop is running and is recorded in the Dream's Realization log
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-8`. Restored on the evidence of `archive-v6/epics.md` line 2936, the archived Story 44.12's `**FR/AD:**` field: fnd:CAP-8 • fnd:AD-2, fnd:AD-17, fnd:AD-18 • canopy:AD-11
+The entry covers `CUTOVR-CAP-8`.

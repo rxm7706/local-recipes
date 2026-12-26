@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-station-tests-run-when-what-they-read-changes/tickets/story-station-tests-run-when-what-they-read-changes-plan.md
   - docs/dreams/pyforge-steward.md
   - .github/workflows/cfe-regression-net.yml
@@ -94,7 +93,7 @@ the list from the CFE tests' own source and fails when a filter misses one — t
 
 ## Binding
 
-- Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159; no CAP minted; no `SPEC.md` change.
+- Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159; no CAP minted; no initiative ticket change.
 - Dream: `docs/dreams/pyforge-steward.md` § Realization log, the 2026-10-14 (the CFE regression lane runs when what its
   tests load changes) entry.
 - Epic: Epic 104 (new), Story 104.1. `epic-104` and `epic-104-retrospective` are minted with it.
@@ -106,7 +105,7 @@ the list from the CFE tests' own source and fails when a filter misses one — t
 
 ## Epic excerpt
 
-Story 104.1 in `epics.md` § Epic 104: the CFE regression lane runs when what its tests load changes.
+Story 104.1 in `tickets.toml` § Epic 104: the CFE regression lane runs when what its tests load changes.
 
 ## Verification
 
@@ -141,7 +140,7 @@ Status: done
 - `.github/workflows/cfe-regression-net.yml` — both `paths:` filters list the five repo-root scripts the CFE meta tests load
 - `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` — new: derives the loaded scripts from the tests' AST and asserts both filters cover them
 
-## Criteria from v6 epics.md (Story 104.1)
+## Criteria (Story 104.1)
 
 As the maintainer of a repo-root script,
 I want the conda-forge-expert regression lane to run when I change a script its tests load,
@@ -150,7 +149,6 @@ So that a change like doctor 45.1's breaks the lane in its own PR, not someone e
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fix under spec-pyforge-steward STEWRD-CAP-159 (pr-preflight and CI select lanes from the workflow files, Story 71.2), the shape of Story 98.1 • Dream 2026-10-14 (the CFE regression lane runs when what its tests load changes) • operator ask in session
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/cfe-regression-net.yml` (both `paths:` filters); `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` (new)
-**Spec:** `planning-artifacts/specs/spec-104-1-cfe-regression-net-runs-when-a-script-its-tests-load-changes.md`
 **Given** a workflow whose filters list `.claude/skills/conda-forge-expert/**`, `.claude/scripts/conda-forge-expert/**`, `.claude/tools/conda_forge_server.py`, `pixi.toml`, `pixi.lock` and itself, and CFE meta tests that load `scripts/fleet_picture.py`, `fleet_scan.py`, `loop_stall_check.py`, `spec_surface_check.py` and `unpushed_work_check.py` by path
 **When** a PR or a push to `main` changes one of those scripts
 **Then** `cfe-regression-net` runs, because both filters list all five

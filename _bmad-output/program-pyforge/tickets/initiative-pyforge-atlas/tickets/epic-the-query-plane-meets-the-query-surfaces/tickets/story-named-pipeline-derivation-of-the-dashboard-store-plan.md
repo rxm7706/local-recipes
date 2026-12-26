@@ -9,7 +9,6 @@ baseline_revision: '440a9183981350421605dd17b61b8a4fc9d4312d'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-kedro-writes-the-parquet-cache-plan.md
@@ -60,7 +59,7 @@ deferred:
 ## Intent
 
 **Problem:** two dashboard data gaps are open and both trace to un-materialized stores. (1)
-DW-D2-2: `dashboard/data.py`'s `staleness-report`/`query-atlas`/`detail-cf-atlas` pages are
+DW-D2-2: `dashboard/data.py`'s `staleness-report`/`query-atlas`/`detail-conda-forge-atlas` pages are
 "BSL-wired SHELL pages (packages composed store not yet materialized — DW-D2)" — they bind to
 `build_packages_model` over `PACKAGES_PARQUET =
 "primary/semantic_packages/semantic_packages.parquet"`, which no pipeline writes today
@@ -87,7 +86,7 @@ a second code path.
 
 ## Acceptance Criteria
 
-Lifted verbatim from `epics.md` (Story 20.3):
+Lifted verbatim from `tickets.toml` (Story 20.3):
 
 > **Given** the sealed seven pipelines' canonical outputs **When** the NAMED downstream plane
 > pipeline runs (one `kedro run --pipeline <named>`) **Then** the composed semantic stores the
@@ -164,7 +163,7 @@ gated on this story); produce the CIS two-spine specs (Story 20.4 — unrelated,
   must satisfy, and the existing honest bookkeeping of which per-package fields are
   `deferred-input-not-in-migrated-store` (must not be fabricated by the new pipeline).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` `DW-D2-2`
-  (line 360) — the entry this story closes, citing this story, per `epics.md`'s own instruction.
+  (line 360) — the entry this story closes, citing this story, per `tickets.toml`'s own instruction.
 
 ## Review Triage Log
 
@@ -320,7 +319,7 @@ but is worth a future look if it recurs.
 - `pixi run -e pyforge-atlas kedro-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 - `pixi run -e pyforge-atlas kedro-catalog-check` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 19.3)
+## Criteria (Story 19.3)
 
 **Effort:** M • **Deps:** — • **Status:** done
 **Given** the sealed seven pipelines' canonical outputs **When** the NAMED downstream plane
@@ -333,6 +332,6 @@ per-call choice — canonical datasets direct, or the plane as the fast path **A
 `dashboard/data.py`'s "BSL-wired SHELL pages" banner retires, with DW-D2-2 closed citing this
 story.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-49`. Restored on the evidence of `archive-v6/epics.md` line 1815: Story 19.3 heading names CAP-6 of `spec-atlas-query-dashboards` (= ATLAS-CAP-49).
+The entry covers `ATLAS-CAP-49`.

@@ -818,8 +818,8 @@ jobs:
       #
       # `/app` ITSELF is asserted non-writable for a different reason. On
       # POSIX, the right to unlink or rename an entry comes from the
-      # DIRECTORY, not the file -- so an earlier revision of this story that
-      # set `$HOME=/app` and made `/app` group-0-writable let the runtime user
+      # DIRECTORY, not the file -- so an image that
+      # sets `$HOME=/app` and makes `/app` group-0-writable lets the runtime user
       # `rm /app/entrypoint.sh` and `mv /app/config`, i.e. replace the very
       # script the next start executes. Nothing in this job could see it. That
       # is why `$HOME` is now the dedicated `/app/.home`, and why this asserts

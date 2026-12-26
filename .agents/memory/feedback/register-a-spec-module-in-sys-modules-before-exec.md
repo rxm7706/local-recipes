@@ -11,4 +11,3 @@ On Python 3.14 a dataclass in a module loaded with `importlib.util.spec_from_fil
 
 **How to apply:** Use the same three-line loader everywhere a script is loaded by path.
 
-**Source:** archive/.claude/memory/feedback/traps-met-declaring-the-estate-s-python-once-and-moving-pixi.md item (1), archive/.claude/memory/feedback/traps-met-making-the-chain-currency-sweep-scan-the-fleet-onc.md item (2)

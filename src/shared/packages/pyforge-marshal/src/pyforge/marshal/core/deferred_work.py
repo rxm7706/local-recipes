@@ -63,7 +63,7 @@ convention, scoped to the ``DW-FU-`` prefix. ``render_ledger_entry``'s
 verbatim, giving that detector's OWN (differently-scoped) regex something
 to find too.
 
-**The dispatch twin (Story 66.1, CAP-275).** A dispatched ``bmad-build-auto``
+**The dispatch twin (Story 66.1, CAP-275).** A dispatched build
 session that ends ``done`` with ``followup_review_recommended: true`` writes
 no damping block at all -- the flag is copied into the tracked spec and
 nothing reads it again. ``followup_review_candidate`` /
@@ -329,8 +329,6 @@ _FOLLOWUP_REVIEW_SEVERITY = "low"
 # mention (the live marshal ledger's ``verified:`` line names ``DW-FRR-51-2``) or a placeholder is not a row.
 _FOLLOWUP_REVIEW_HEADING_RE = re.compile(r"^#{2,4}[ \t]+(?P<id>DW-FRR-[A-Za-z0-9-]+)", re.MULTILINE)
 
-_PLANNING_ARTIFACTS_MARKER = "/planning-artifacts/"
-
 
 def followup_review_id(story_key: StoryKey) -> str:
     """The dispatch twin's row id: ``DW-FRR-<epic>-<seq><suffix>`` (Story 66.1)."""
@@ -347,7 +345,7 @@ def _tracked_followup_review_ids(tracked_text: str) -> frozenset[str]:
 class FollowupReviewCandidate:
     """A landed story whose tracked spec asks for a follow-up review (Story 66.1): ``story_key``,
     ``spec_path`` (the tracked spec, repo-relative -- the row's ``location:``) and ``source_spec``
-    (the same file in the ``planning-artifacts/specs/...`` form the ledger's ``source_spec:`` lines use)."""
+    (what the ledger's ``source_spec:`` line names)."""
 
     story_key: StoryKey
     spec_path: str
@@ -367,9 +365,7 @@ def followup_review_candidate(
         return None
     if not followup_review_recommended(spec_text):
         return None
-    _, marker, tail = spec_path.partition(_PLANNING_ARTIFACTS_MARKER)
-    source_spec = f"planning-artifacts/{tail}" if marker else spec_path
-    return FollowupReviewCandidate(story_key=story_key, spec_path=spec_path, source_spec=source_spec)
+    return FollowupReviewCandidate(story_key=story_key, spec_path=spec_path, source_spec=spec_path)
 
 
 def followup_review_to_promote(

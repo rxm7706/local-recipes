@@ -24,7 +24,7 @@ _EXPECTED_NODE_COUNTS = {
 
 # Story B5 external-refresh assets (§ 3.4) — these write the separately-built
 # external stores (vdb / OSV / mapping cache / GitHub / GitLab / Codeberg / registry /
-# PyPI-JSON live-fetch stores), NOT the legacy-surface data outputs B4 parity-diffs.
+# PyPI-JSON live-fetch stores), NOT the data outputs B4 parity-diffs.
 # They are the § 3.4 MIGRATION BOUNDARY, so they are deliberately OUT of the parity
 # harness's NODE_REGISTRY (mirrors AD-14's "not parity-gated" discipline). Story 21.2
 # adds the GitHub/GitLab+Codeberg/registry/PyPI-JSON trigger nodes — same boundary as
@@ -58,19 +58,19 @@ _NEW_SIGNAL_NODES = {
     "derive_release_velocity",
     # Story B10 migration-readiness classification (FR-21) — same AD-14 boundary.
     "classify_migration_readiness",
-    # Story 34.8 migration-status driver -- the category lists to the detail sweep (no legacy surface).
+    # Story 34.8 migration-status driver -- the category lists to the detail sweep (no `conda_forge_atlas.db` surface).
     "drive_migration_status",
     # Story 21.4 Anaconda-main materializer (Tier 1, CAP-2) — a NEW source with no
-    # legacy cf_atlas.db surface to diff against; same AD-14 additive-rider boundary.
+    # legacy conda_forge_atlas.db surface to diff against; same AD-14 additive-rider boundary.
     "enumerate_anaconda_main_packages",
-    # Story 25.1/25.2 dependency-history builder — no legacy parity surface (CAP-61).
+    # Story 25.1/25.2 dependency-history builder — no `conda_forge_atlas.db` surface to diff (CAP-61).
     "build_repo_dependency_history",
     # Story 37.5 the rollup's snapshot history and the cve-watcher's diff (CAP-69) — legacy keeps
-    # vuln_history in cf_atlas.db, but the B4 harness diffs no history surface; same AD-14 boundary.
+    # vuln_history in conda_forge_atlas.db, but the B4 harness diffs no history surface; same AD-14 boundary.
     "snapshot_vulnerability_rollup",
     "diff_vulnerability_snapshots",
     # Story 37.9 the mapping-gap classification (CAP-69) — legacy mapping_gap is a CLI report, not a
-    # cf_atlas.db surface the B4 harness diffs; same AD-14 boundary.
+    # conda_forge_atlas.db surface the B4 harness diffs; same AD-14 boundary.
     "classify_mapping_gap",
 }
 

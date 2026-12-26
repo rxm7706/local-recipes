@@ -68,7 +68,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Touch Marshal loop homes. No `workspace status` / multi-repo set (13.2–13.4). Never `scripts/bmad-switch`.
+**Never:** Touch Marshal loop homes. No `workspace status` / multi-repo set (13.2–13.4).
 
 </intent-contract>
 
@@ -119,7 +119,7 @@ deferred:
 - **Verification:** full pyforge-steward suite **747 passed**.
 - **Residual risks:** concurrent bookkeeping writers; no auto-fetch of `origin/main`; freshly created equal-tip branches look "merged" to `--merged-only`; slug path normalization collisions.
 
-## Criteria from v6 epics.md (Story 13.1)
+## Criteria (Story 13.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** spec-pyforge-steward STEWRD-CAP-104, STEWRD-CAP-105, STEWRD-CAP-107, STEWRD-CAP-108
 **Surface:** `src/shared/packages/pyforge-steward/` (workspace duty), steward CLI

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 143.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "143-1-steward-s-source-cites-other-spines-decisions-qualified"
+ledger_key = "143-1-steward-s-source-cites-other-spines-decisions-qualified"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "143-2-where-a-station-s-mcp-code-lives-is-one-rule-and-where-each-station-keeps-state-is-one-page"
+ledger_key = "143-2-where-a-station-s-mcp-code-lives-is-one-rule-and-where-each-station-keeps-state-is-one-page"

@@ -16,7 +16,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/app.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/data.py
@@ -151,7 +150,7 @@ read (the nodes are pure).
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77).
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-19.
-- Epic 37 / Story 37.4 in `planning-artifacts/epics.md`.
+- Epic 37 / Story 37.4 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -177,7 +176,7 @@ read (the nodes are pure).
 - 2026-10-22: written with the implementation (branch `atlas-37-4-board-projections`, cut from `main` at
   `a81732d0a3`).
 
-## Criteria from v6 epics.md (Story 37.4)
+## Criteria (Story 37.4)
 
 As the operator,
 I want the two shell boards to get their models and the two coverage boards their projections,
@@ -191,6 +190,6 @@ So that four more boards render rows from a public run.
 **Then** the four boards render rows; with the flag off they read as before
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-77` (FR-77). Restored on the evidence of `archive-v6/epics.md` line 2853: FR/AD names FR-77.
+The entry covers `ATLAS-REQ-77` (FR-77).

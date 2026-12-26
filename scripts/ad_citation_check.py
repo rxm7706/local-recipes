@@ -40,10 +40,9 @@ artifacts of an over-specific pattern:
 Hence `_AD_DEF` anchors on the heading (or bold run) and the number and assumes
 NOTHING about what follows. Verify the detector, not just the artifact.
 
-AFTER THE FOLD (marshal Story 139.19, BMAD v7). The planning chain no longer
-lives in `_bmad-output/projects/<project>/planning-artifacts/`. Each station's
-Specs folded into its initiative of the planning store, which
-`pyforge.core.planning_store` resolves, the guild's among them:
+THE PLANNING STORE (marshal Story 139.19). Each station's Specs are its
+initiative of the planning store, which `pyforge.core.planning_store` resolves,
+the guild's among them:
 
   * a capability is a requirement line of the initiative ticket,
     `- <PREFIX>-CAP-<n>: <text>`, and a line derived from the PRD reads
@@ -65,10 +64,9 @@ Specs and no spine, so a bare id there names no one Spec.
 
 A few forms a dated record cites belong to no row's `cited_as`: the unifying
 strategy's `pap:CAP-7` to `pap:CAP-20` are `UNIFY-CAP-7` to `UNIFY-CAP-20`
-(steward's remode table says so), but a form in `cited_as` makes the fold's
-`--repair` rewrite the dated records that hold it, and `write_map` regenerates
-the rows. They sit in the map's own top-level `dated_forms` key, before
-`capabilities:`, which `--repair` ignores and `write_map` keeps with the head.
+(steward's remode table says so), but `cited_as` holds the forms a rewrite of
+citations replaces, and a dated record is not rewritten. They sit in the map's
+own top-level `dated_forms` key, before `capabilities:`.
 `--write-dated-forms` derives it from the remode table, never by hand, and
 refuses a row whose target has no row or no requirement line. Four forms have no
 target at all -- `daf:CAP-2` (closed, not absorbed), `fnr:CAP-6`, a seventh
@@ -113,10 +111,10 @@ _REMODE_RELPATH = "foundry-capability-ledger/remode-2026-11-10.md"
 _REMODE_HEADING = "The Unifying rename"
 _REMODE_ROW = re.compile(r"^\| pap:CAP-(\d+) \| pyforge-unifying-strategy:UNIFY-CAP-\1 \|$")
 _DATED_FORMS_NOTE = (
-    "# `dated_forms`: forms a dated record cites that no row's `cited_as` can carry (a form there makes the fold's",
-    "# `--repair` rewrite the dated records that hold it). Derived, never typed, by",
+    "# `dated_forms`: forms a dated record cites that no row's `cited_as` carries: `cited_as` holds the forms a rewrite",
+    "# of citations replaces, and a dated record is not rewritten. Derived, never typed, by",
     "# `python scripts/ad_citation_check.py --write-dated-forms` from the remode table's \"The Unifying rename\";",
-    "# `--repair` ignores this key and `write_map` keeps it with the rest of the head (marshal Story 139.19).",
+    "# `scripts/ad_citation_check.py` reads each as the id it names (marshal Story 139.19).",
 )
 
 #: Known-broken bare citations, recorded 2026-09-08 so the debt is visible and
@@ -134,10 +132,22 @@ _CAP_BASELINE_PATH = ROOT / "scripts" / ".cap-citation-baseline.json"
 
 
 def _today() -> str:
-    """The date a baseline is stamped with. Was two hard-coded literals
-    ("2026-09-08" / "2026-09-10") until 2026-09-14, so every later re-stamp
-    still claimed those dates (Story 43.1)."""
+    """The date a baseline is stamped with: the day of the stamp, never a literal (Story 43.1)."""
     return datetime.date.today().isoformat()
+
+
+def _cited_at(row: str) -> str | None:
+    """Where the citation of a CAP finding first stands, ``<file>:<line>``, or None when no line of the file holds it.
+    ``row`` is the finding's own text, ``<project>: <file> cites [bare ]<token>, <what is wrong>``."""
+    head, _, rest = row.partition(" cites ")
+    rel = head.partition(": ")[2]
+    token = rest.removeprefix("bare ").split(", ", 1)[0]
+    cited = re.compile(rf"(?<![A-Za-z0-9_-]){re.escape(token)}(?![0-9])")
+    try:
+        lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return None
+    return next((f"{rel}:{number}" for number, line in enumerate(lines, start=1) if cited.search(line)), None)
 
 #: Citations to a THIRD-PARTY tool's own documented ADs. These can never
 #: resolve against a spine in this fleet, because the tool that defines them
@@ -208,7 +218,7 @@ _CAP_DEF = re.compile(
 #: An unprefixed CAP citation. The lookbehind rejects `suite:CAP-1` / `fnd:CAP-1`.
 _CAP_CITE = re.compile(r"(?<![\w:-])CAP-(\d+)")
 
-#: A spine is the dated run folder `bmad-architecture` writes in an initiative,
+#: A spine is the dated run folder `bmad-agent-architect` writes in an initiative,
 #: `architecture-<project>-<date>/<the same name>.md`, or -- when a Spec adopts
 #: one as a companion -- `ARCHITECTURE-SPINE.md` in that Spec's companion folder,
 #: which the table of prefixes names (steward's pap host spine, carried there
@@ -450,9 +460,8 @@ def _companion(ticket: pathlib.Path) -> pathlib.Path:
 
 
 def _skipped_lines(path: pathlib.Path, text: str, ticket: pathlib.Path) -> set[int]:
-    """The definition text of a file, never read as citations: an initiative ticket's ``## Requirements``, an
-    archived SPEC.md's ``## Capabilities``, and each ``## <PREFIX>-CAP-<n>`` section of the initiative's
-    capabilities companion, which holds the text a requirement line carried before it was rewritten."""
+    """The definition text of a file, never read as citations: an initiative ticket's ``## Requirements``
+    and each ``## <PREFIX>-CAP-<n>`` section of the initiative's capabilities companion, which holds the text a requirement line carried before it was rewritten."""
     if path == _companion(ticket):
         skipped: set[int] = set()
         inside = False
@@ -462,8 +471,7 @@ def _skipped_lines(path: pathlib.Path, text: str, ticket: pathlib.Path) -> set[i
             if inside:
                 skipped.add(i)
         return skipped
-    heading = "Requirements" if path == ticket else "Capabilities" if path.name == "SPEC.md" else None
-    block = _section_block(text, heading) if heading else None
+    block = _section_block(text, "Requirements") if path == ticket else None
     return set(range(*block)) if block else set()
 
 
@@ -536,7 +544,7 @@ def main() -> int:
 
     # --- FAIL: a spine folder that does not name its own project ------------
     #
-    # THE ROOT CAUSE, not a symptom. `bmad-architecture`'s run_folder_pattern
+    # THE ROOT CAUSE, not a symptom. The architecture skill's run_folder_pattern
     # is `architecture-{project_name}-{date}` and upstream is explicit that the
     # default "fits the common case (one spine per project, at the altitude
     # above epics)". Every one of steward's extra spines exists because that
@@ -545,7 +553,7 @@ def main() -> int:
     # seven held at one. Checking the folder name is what stops the ninth.
     #
     # A companion spine sits in a folder the table of prefixes names for one of
-    # the initiative's Specs -- bmad-spec's own adopted-companion convention, not
+    # the initiative's Specs -- the adopted-companion convention, not
     # drift. One in any other folder is a finding.
     for name, folder in initiatives:
         slug = f"pyforge-{name}"
@@ -761,12 +769,12 @@ def main() -> int:
 
     if "--write-cap-baseline" in sys.argv:
         stamped: dict = {"recorded": _today(), "known": cap_findings}
-        # the reason a row is debt and the line it stands on survive a re-stamp for as long as the row is found
+        # the reason a row is debt survives a re-stamp for as long as the row is found; its line is read again
         try:
             kept = json.loads(_CAP_BASELINE_PATH.read_text(encoding="utf-8")).get("reasons", {})
         except (OSError, ValueError):
             kept = {}
-        if reasons := {row: why for row, why in kept.items() if row in cap_findings}:
+        if reasons := {row: {**why, "at": _cited_at(row) or why["at"]} for row, why in kept.items() if row in cap_findings}:
             stamped["reasons"] = reasons
         _CAP_BASELINE_PATH.write_text(json.dumps(stamped, indent=1) + "\n", encoding="utf-8")
         print(f"[cap-citation] baseline written: {len(cap_findings)} known issue(s)")

@@ -9,7 +9,6 @@ review_loop_iteration: 14
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-scratch-worktrees-become-one-command/tickets/story-workspace-clean-delete-removes-a-gone-or-landed-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py
@@ -127,7 +126,7 @@ Read at `bdb49ec39f` in `src/shared/packages/pyforge-steward/src/pyforge/steward
 - **Shipped behaviour, amended.** `spec-pyforge-steward` STEWRD-CAP-157 is amended in place (memlog decision 2026-10-23).
   The amended text says a workspace's landing refs are its source and the trunk, and that a workspace started `--from`
   a local branch whose branch lands on `origin/main` reads merged, leaves a note, and is dropped by `--delete`.
-  `SPEC.md` was re-rendered by a scratchpad script that asserts each anchor once; the operator approved that route in
+  the initiative ticket was re-rendered by a scratchpad script that asserts each anchor once; the operator approved that route in
   chat on 2026-10-23.
 - **Unchanged.** STEWRD-CAP-106 (`status`), STEWRD-CAP-107 (`clean --merged-only`), STEWRD-CAP-108 (own worktrees only), STEWRD-CAP-155 (archive,
   never the environments), STEWRD-CAP-158 (full refs) and Story 13.5's `--delete` contract all stay as written. They now read
@@ -217,7 +216,7 @@ workspace `--from base` with another.
     per-worktree ref; otherwise it gets the baseline's verdict. Its own clean still loses a detached commit, as at
     the baseline (`DW-steward-13-6`). Every clean unregisters only its own worktree, never a sibling (review 8).
 - Never change `ahead`/`behind`, the bookkeeping format, the exit codes or the CLI flags.
-- Never hand-edit `sprint-status-ledger.yaml`, and never edit `SPEC.md` except by the approved render script.
+- Never change a plan's `status` by hand, and never edit the initiative ticket except by the approved render script.
 
 **At landing:** `workspace.py` and the new test are in `spec-pyforge-steward`'s surface; `spec-surface-check` names
 any co-governor. Append the reconcile to each Spec it names, then one scoped stamp each. Promote the story to `done`
@@ -265,7 +264,7 @@ before the merge.
 - Ledger key: `13-6-a-workspace-started-from-another-branch-is-landed-once-its-branch-is-on-main`.
 - Ledger status at mint: `backlog`.
 - Deps: S-13.5 (`done`).
-- Spec: `../../../.memlog.md` records the decision; `SPEC.md`'s STEWRD-CAP-157 is re-rendered.
+- Spec: `../../../.memlog.md` records the decision; the initiative ticket's STEWRD-CAP-157 is re-rendered.
 
 ## Verification
 
@@ -302,7 +301,7 @@ before the merge.
 3. **should-fix, fixed.** STEWRD-CAP-157's text said "the first landing ref that resolves". The code takes the first one
    that resolves and holds HEAD and the branch, so the text was re-rendered to match, and a remote non-trunk source
    test pins it.
-4. **should-fix, fixed.** Story 13.6's And clause in `epics.md` (one old test adjusted; four landed tests red at the
+4. **should-fix, fixed.** Story 13.6's And clause in `tickets.toml` (one old test adjusted; four landed tests red at the
    baseline).
 5. **should-fix, fixed** except one. New tests pin:
    - the note's `recorded source:` line;
@@ -454,7 +453,7 @@ Nit 4 (matrix "longest remote prefix") is fixed. Nit 5 (the deleted-directory er
 8. **nit, fixed.** Wording fixes:
    - the Approach now names per-worktree refs and the lock;
    - the present-worktree loss is a second deferral (`DW-steward-13-6-2`);
-   - Story 13.6 in `epics.md` is qualified;
+   - Story 13.6 in `tickets.toml` is qualified;
    - the test name is fixed;
    - the deferral is captured in team memory.
 9. **nit, pre-existing.** `exp31` Q1 is `DW-steward-13-6-2`.
@@ -528,7 +527,7 @@ The verifier's "to defer" items are the fourth `deferred:` entry: the `--merged-
 unregistered worktree, the pin strength, `status`'s `PermissionError`, and the `DW-steward-13-6` wording. By the
 operator's ruling, Story 13.6 lands.
 
-## Criteria from v6 epics.md (Story 13.6)
+## Criteria (Story 13.6)
 
 As the operator cleaning up a stacked workspace after its PR merged,
 I want `steward workspace status` and `clean` to judge it landed when its branch is on `origin/main`, whatever branch it was started from,
@@ -539,7 +538,6 @@ So that a landed workspace is removed by the tool, never by hand.
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py` (`status_of` `:687`, `_branch_merged_into_or_unlanded` `:735`,
 `_landed_note_body` `:989`-`:1023`, the archive's branch removal `:1123`-`:1132`, `_delete_eligibility` `:1168`, `:1179`, `_execute_delete` `:1198`,
 `clean_workspaces` `:1263`), `src/shared/packages/pyforge-steward/tests/unit/test_workspace_stacked_landing.py` (new)
-**Spec:** `planning-artifacts/specs/spec-13-6-a-workspace-started-from-another-branch-is-landed-once-its-branch-is-on-main.md`
 **Given** `bdb49ec39f`, where every landing check asks whether the branch is an ancestor of the recorded source, and STEWRD-CAP-157's proof accepts only a source
 under `refs/remotes/` (`_source_commit` `:788`, `:797`), so a workspace started `--from` a local branch is never landed (Story 71.13's: `status` `unmerged`,
 `clean --delete` `not-merged`, removed by hand after its merge as `bdb49ec39f`)

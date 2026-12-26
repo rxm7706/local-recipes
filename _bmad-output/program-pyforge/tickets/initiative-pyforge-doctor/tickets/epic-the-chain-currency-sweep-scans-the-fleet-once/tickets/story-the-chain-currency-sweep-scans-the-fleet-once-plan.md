@@ -20,7 +20,6 @@ surface:
   - 'tests/scripts/test_chain_currency_sweep_check.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
 warnings: []
 deferred: []
@@ -78,7 +77,7 @@ Ledger key: `69-1-the-chain-currency-sweep-scans-the-fleet-once`.
 - The package half now names `chain-audit-verdict`, so it leaves the oracle's gap list (`test_package_half_is_the_oracle.py`, 23 to 22 entries).
 - AC1: 50 passed. AC2: exit 0.
 
-## Criteria from v6 epics.md (Story 69.1)
+## Criteria (Story 69.1)
 
 As the operator whose PRs wait on the Detectors job,
 I want the chain-currency sweep to load `fleet_scan.py` and scan the fleet once for all eight stations,
@@ -87,7 +86,6 @@ So that the sweep stops repeating the same fleet scan, git blames included, once
 **Type:** chore • **Effort:** S • **Deps:** 55.2 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py`, `scripts/chain_currency_sweep_check.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_board_chain_layers_audit.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py`, `tests/scripts/test_chain_currency_sweep_check.py`
-**Spec:** `planning-artifacts/specs/spec-69-1-the-chain-currency-sweep-scans-the-fleet-once.md`
 **Given** the sweep audits eight stations, each audit loads `fleet_scan.py` and runs `scan_fleet()` again, and the sweep takes 43 s alone here and 86 s of the 132 s Detectors job
 **When** `board.gather_chain_layers_audits` audits the stations over one load, one fleet scan and one Dream orphan index, and the sweep makes that one call
 **Then** every station's findings equal the one-project audit's, and the sweep runs in under a quarter of the time

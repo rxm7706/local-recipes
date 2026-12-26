@@ -35,7 +35,7 @@ before/after a real CFE MINOR release, recorded with the CFE version and date, p
 **Block If:** Mason v1 (Epics 1-5, including sibling story 5.5) has not been declared done -- HALT
 blocked. No real CFE MINOR version has landed since the recorded baseline (`v8.81.0`,
 2026-07-29) -- HALT blocked. Either condition alone is sufficient; this run hits both:
-- `sprint-status.yaml` (Tier-3 feed, checked 2026-08-20): `epic-5: backlog`; `5-4-free-inheritance-
+- `tickets.toml` (Tier-3 feed, checked 2026-08-20): `epic-5: backlog`; `5-4-free-inheritance-
   verification: backlog` (this story); `5-5-rule-2-conda-forge-expert-retrospective: backlog`.
   Epic 5 is not done.
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` top entry (checked 2026-08-20): still
@@ -52,8 +52,6 @@ regardless). Never mark SM-4 satisfied without a dated, real observation.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md`
   §7 (SM-4 definition, line 829) and §10 D-4 ("Revisit when SM-1 and SM-4 are both demonstrated",
   line 971) -- unchanged since the prior run; re-read in full this session, content identical.
-- `_bmad-output/implementation-artifacts/sprint-status.yaml` -- authoritative live story-status
-  feed; confirms Epic 5 / 5.4 / 5.5 are all still `backlog` as of 2026-08-20.
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` -- source of the "did a real CFE MINOR bump
   land" signal. Still **v8.81.0** as of 2026-08-20 -- no change since the prior baseline.
 - `src/shared/packages/pyforge-mason/src/pyforge/mason/recipe.py` -- the CFE-dependent verb family
@@ -62,7 +60,7 @@ regardless). Never mark SM-4 satisfied without a dated, real observation.
 ## Tasks & Acceptance
 
 **Execution (deferred until both Block If conditions clear):**
-- [ ] Confirm Mason v1 is declared done -- Epics 1-5 all `done` in `sprint-status.yaml`, including
+- [ ] Confirm Mason v1 is declared done -- Epics 1-5 all `done` in `tickets.toml`, including
       5.5's closing retrospective.
 - [ ] Confirm a CFE MINOR version has shipped after that ship point (`CHANGELOG.md` top entry
       version greater than the baseline recorded at ship time).
@@ -87,7 +85,7 @@ prior run's own finding. Re-invoke this spec once both Block-If conditions clear
 ## Verification
 
 **Manual checks (if no CLI):**
-- `sprint-status.yaml`: Epics 1-5 all `done` (including 5.5) confirms the ship precondition.
+- `tickets.toml`: Epics 1-5 all `done` (including 5.5) confirms the ship precondition.
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` top entry version > `8.81.0` with a MINOR bump
   confirms the CFE-side precondition.
 
@@ -100,10 +98,7 @@ version has landed since the recorded baseline**
 **Summary:** Independently re-verified both Block-If conditions against live repo state on
 2026-08-20. Both still hold:
 
-- **Epic 5 not done.** `_bmad-output/implementation-artifacts/sprint-status.yaml` (lines 69-75):
-  `epic-5: backlog`; `5-4-free-inheritance-verification: backlog` (this story, not yet closed);
-  `5-5-rule-2-conda-forge-expert-retrospective: backlog`. Stories 5.1-5.3 are `done`, but the epic
-  itself and its two remaining stories are open.
+- Stories 5.1-5.3 are `done`, but the epic itself and its two remaining stories are open.
 - **No new CFE MINOR version.** `.claude/skills/conda-forge-expert/CHANGELOG.md` top entry (line 5)
   is still **v8.81.0** (Jul 29, 2026) -- byte-identical to the baseline recorded in the prior run
   (`spec-5-4-free-inheritance-verification.md`, 2026-08-15). No release has shipped in the
@@ -116,10 +111,10 @@ expert/` or any recipe surface was touched. This is the expected, designed outco
 not a failure.
 
 **Action taken:** none beyond this spec file's own status/result fields. No other file was created,
-edited, or deleted; `sprint-status.yaml` and the PRD were left unmodified.
+edited, or deleted; `tickets.toml` and the PRD were left unmodified.
 
 **Recommendation:** re-invoke this recheck again once Story 5.5 lands and Epic 5 is declared `done`
-in `sprint-status.yaml`, and periodically thereafter until `CHANGELOG.md`'s top entry advances past
+in `tickets.toml`, and periodically thereafter until `CHANGELOG.md`'s top entry advances past
 `8.81.0` with a MINOR bump.
 
 ## Resolution record — 2026-08-27
@@ -129,7 +124,7 @@ Both Block-If conditions cleared the day after this recheck, and the story close
 this directory's README documents from the Phase-1 audit). Verified 2026-08-27: the only 5-4
 files in gitignored `implementation-artifacts/` are byte-identical twins of the two tracked
 `blocked` run records — no third (closing) spec exists anywhere, because the close was a
-hand-driven operator decision recorded directly in `epics.md`, not a bmad-loop run that drafted
+hand-driven operator decision recorded directly in `tickets.toml`, not a bmad-loop run that drafted
 a spec. **This dated record stands in for the never-written closing-run spec**, and this file's
 `status:` now reflects the story's real state.
 
@@ -148,7 +143,7 @@ a spec. **This dated record stands in for the never-written closing-run spec**, 
   the affected verb identified (`optimize_recipe` → `recipe_optimizer.py`, whose
   `_read_conda_forge_python_floor()` v8.82.0 repaired) with an executed A/B; the verb re-run
   green through the inherited code (`mason recipe optimize recipes/channels --format json` →
-  `status: ok`). The commit recorded the dated SM-4 satisfaction block in `epics.md` § Story
+  `status: ok`). The commit recorded the dated SM-4 satisfaction block in `tickets.toml` § Story
   5.4 (the AC's designated record; the PRD §7 location this spec named was superseded by that
   operator choice), flipped `5-4-free-inheritance-verification` and `epic-5` to `done` in the
   tracked ledger, and opened `DW-5-4-1` in `deferred-work-ledger.md`.
@@ -159,7 +154,7 @@ a spec. **This dated record stands in for the never-written closing-run spec**, 
   or the next floor bump — that residual is deferred work, not a blocked story, which is why
   this file reads `done` rather than re-blocked.
 
-## Criteria from v6 epics.md (Story 5.4)
+## Criteria (Story 5.4)
 
 As the **product owner**,
 I want **evidence that a CFE improvement reaches Mason with no change to Mason**,

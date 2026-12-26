@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -15,7 +14,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** `llms-full-check` reads every station's own nested manifest, not just root pixi.toml (contract recovered from epics.md Intent + ACs).
+**Problem:** `llms-full-check` reads every station's own nested manifest, not just root pixi.toml (contract recovered from tickets.toml Intent + ACs).
 
 **Approach:** `scripts/llms_full_check.py` (`STATION_MANIFESTS`, `station_run_deps()`, `run()`), `tests/scripts/test_llms_full_check.py` (new)
 
@@ -25,7 +24,7 @@ Type / Effort / Deps: feature / S / S-36.1.
 
 ### Living CAP citations
 
-- Cited from epics.md: `spec-library-catalog-manifest-sync` CAP-2
+- Cited from tickets.toml: `spec-library-catalog-manifest-sync` CAP-2
 
 ## Acceptance Criteria
 
@@ -33,11 +32,11 @@ Type / Effort / Deps: feature / S / S-36.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: feature / S / S-36.1.
 
 ## Source
 
-Contract recovered from `epics.md` Story 36.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 36.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 36.2 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 36.2)
+## Criteria (Story 36.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-36.1 • **FR/AD:** `spec-library-catalog-manifest-sync` CAP-2
 **Surface:** `scripts/llms_full_check.py` (`STATION_MANIFESTS`, `station_run_deps()`, `run()`), `tests/scripts/test_llms_full_check.py` (new)

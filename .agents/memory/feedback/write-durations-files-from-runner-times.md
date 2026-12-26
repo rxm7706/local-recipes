@@ -11,4 +11,3 @@ A durations file written on a laptop does not balance CI shards: the runner took
 
 **How to apply:** Probe, write, then score the file offline (`simulate-a-split-offline-before-pushing-durations`) before committing it.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (1), archive/.claude/memory/feedback/traps-met-rebalancing-herald-s-live-shards-and-fixing-its-pa.md item (2), archive/.claude/memory/feedback/traps-met-sharding-platform-ci-s-test-job-and-building-the-l.md item (3), archive/.claude/memory/feedback/traps-met-benchmarking-the-preflight-s-core-planning-and-ref.md item (5), item (6), archive/.claude/memory/feedback/traps-met-rebalancing-the-live-halves-ci-shards-and-cutting.md item (1), item (4)

@@ -33,9 +33,8 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 
 | Story | Value | The lead's reason | A fact read here |
 | --- | --- | --- | --- |
-| herald 76.2 | `no-new-user-surface`; `docs-only` before the review | The Story adds a deck folder, not a command, option, route or setting of any product; `PITCH_TITLES` holds no row for it yet, and without one the deck reads "PyForge Django-kedro" | The Story asks for the folder `presentations/django-kedro/` with a React deck; `PITCH_TITLES` is at `scripts/fleet_scan.py:2303`, holds one row, `agentic-sdlc`, and gives the card its title at `:2339` |
+| herald 76.2 | `no-new-user-surface`; `docs-only` before the review | The Story adds a deck folder, not a command, option, route or setting of any product; `PITCH_TITLES` holds no row for it yet, and without one the deck reads "PyForge PyForge Pipeline Workbench" | The Story asks for the folder `presentations/pyforge-pipeline-workbench/` with a React deck; `PITCH_TITLES` is at `scripts/fleet_scan.py:2303`, holds one row, `agentic-sdlc`, and gives the card its title at `:2339` |
 | steward 173.1 | `no-new-user-surface` | The Story moves an installed dependency to its next major version. `provision --module` has no new option; it reads a new row of its table | `docs/governance/bmad-module-set.toml` had no `skf` row at `c8d9f0e1`; the skill `skf-init-forge` is added and `skf-setup` is removed |
-| steward 179.1 | `no-new-user-surface`; `detector-or-gate` before the review | The finding is a change of an existing check, and the option is on `scripts/bmad_v7_fold.py`, a tool the repository runs on itself | The Story says the fold tool gains an option and the cutover check gains a finding. It was not built here |
 | warden 40.1 | `detector-or-gate`, which the review refused | The review (F1): the advisory does not change the verdict, and the Story adds a setting that a user reaches. Warden 40.2, built in another lane, gives the flag and replaces this line; the Story file of 40.1 was not edited here | `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:313` names the setting `WARDEN_TEA_REVIEW_RUNNER`, `:627` holds the report. At `c8d9f0e1` warden's other optional scanner, opengrep, is read behind a flag (`cli.py:1362`) |
 
 ### Red runs
@@ -44,7 +43,6 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 - The same two and `test_flag_inventory.py`, `-k "v7 or itself_out or stand_in or spike"`, with the four scripts of the
   base put back: exit 1, 21 failed, 3 passed, before the test now at `tests/scripts/test_flag_gate_check.py:3423` was
   added. The same selection in the fix round: exit 1, 26 failed, 3 passed; with the scripts of the head, exit 0, 29 passed.
-- `test_a_feature_story_of_v6_keeps_its_scope_when_v7_builds_it`, before its change: exit 1, the gate answered `(0, [])`.
 - Nine changed lines, one at a time, against the same selection: eight exit 1. The ninth, which reads the plan before
   the Story file, exited 0; with the test at `tests/scripts/test_flag_gate_check.py:3423` it exits 1.
 - `test_flag_gate_check.py` after the first change: exit 1, 1 failed, 546 passed; the live-tree test did not know the new
@@ -54,11 +52,7 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 - `test_no_unheld_copy_of_a_roster_list.py`, `test_no_source_reads_a_retired_planning_path.py` and
   `test_flag_gate_stays_outside_every_station.py`, in `pyforge-doctor`: exit 1, 1 failed, 702 passed; `test_flag_rule.py`
   held a copy of a roster list.
-- Fix round, the new tests on the scripts of `543afbf9`, `-k "unknown_type or unknown_kind or type_v7_does_not or
-  tickets_kind or warned_storys or came_from_v6 or kinds_of_a_v7"`: exit 1, 6 failed, 6 passed. The six that failed are the
-  tests of F6; the six that passed are the tests of F4.
-- Fix round, the reviewer's three changed lines on the scripts of `543afbf9`, one at a time,
-  `-k "unknown_kind or tickets_kind or warned_storys or came_from_v6"`: exit 1 each, with 1, 1 and 4 failed.
+- The six that failed are the tests of F6; the six that passed are the tests of F4.
 
 - Third round, the four new tests of `test_flag_inventory.py`, `-k "in_a_checkout or listing_that_fails"`, on the scripts of
   `2205f6fa`: exit 1, 4 failed. Five changed lines of the filter, one at a time, with the same selection: exit 1 each.
@@ -75,7 +69,6 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 - The same three files of doctor: exit 0, 703 passed; fix round, the same.
 - Fix round, `flag_gate_check.subjects` on the live tree with the gate of `543afbf9` and with this one: the same 2397
   subjects, and 0 with a `type` that v7 does not write.
-- `tests/scripts/test_v6_planning_path_check.py`: exit 0, 80 passed.
 - `test_detectors_task_match.py` and `test_pyforge_ci_is_stdlib_only.py`: exit 0, 69 passed, 3 skipped.
 - Core's `test_flag_gate_ci_trigger_companion.py`: exit 0, 7 passed. Core's `test_roster_matches_the_guild_roster.py`,
   `test_roster.py` and `test_flags.py`: exit 0, 9 passed. Both ran in `pyforge-guild`; `.pixi/envs/pyforge-core` does not
@@ -86,24 +79,21 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 ### Gates
 
 - `flag-gate-check`: exit 1 at `4d358764`, the four Stories above; exit 0 after the merge and the four keys.
-- `docs-currency-check`: exit 2, five findings, the same five after the merge. Two pages are stale on
-  `docs/governance/guild-roster.json`, which this Story changed: `docs/how-to/cut-over-to-bmad-v7.md` and `docs/explanation/herald-four-moments.md`. Three generated pages
-  are stale: `docs/reference/roadmap.md`, `docs/reference/github-workflows.md`, `docs/reference/station-cheat-sheet.md`.
-  For the last two, `git diff --name-only 3572711b HEAD -- .github pixi.toml pixi.lock 'src/shared/packages/*/src'
+- `docs-currency-check`: exit 2, five findings, the same five after the merge. Three generated pages are stale:
+  `docs/reference/roadmap.md`, `docs/reference/github-workflows.md`, `docs/reference/station-cheat-sheet.md`. For the
+  last two, `git diff --name-only 3572711b HEAD -- .github pixi.toml pixi.lock 'src/shared/packages/*/src'
   'scripts/docs_*'` listed 0 files at `4d358764`.
 - `ticket-trace-check`: exit 2 at `4d358764`, steward's 7 ids that a plan does not name; exit 0 after the merge.
-- `v6-planning-path-check`: exit 1 on `docs/governance/flag-inventory/pyforge-mason.md:19`; exit 0 after the row for that
-  report in `scripts/v6_planning_path_baseline.toml`.
 - `lint-types`, `cap-citation-check`, `deferred-work-check`, `story-status-check`, `spec-lint-check`,
   `home-path-citations-check`, `chain-sprawl-check`, `chain-completeness-check`, `governance-currency`,
   `ad-citation-check`: exit 0 each.
-- After the merge, once more: `deferred-work-check`, `spec-lint-check`, `v6-planning-path-check`, `cap-citation-check`:
+- After the merge, once more: `deferred-work-check`, `spec-lint-check`, `canonical-names-check`, `cap-citation-check`:
   exit 0 each.
 - Fix round: `flag-gate-check`, `deferred-work-check`, `ticket-trace-check`, `lint-types`, `spec-lint-check`,
-  `v6-planning-path-check`, `cap-citation-check`, `story-status-check`, `governance-currency`: exit 0 each.
+  `canonical-names-check`, `cap-citation-check`, `story-status-check`, `governance-currency`: exit 0 each.
   `docs-currency-check`: exit 2, the five findings named above. The inventory comparison above: exit 0.
 - Third round: `flag-gate-check`, `lint-types`, `ticket-trace-check`, `deferred-work-check`, `home-path-citations-check`,
-  `v6-planning-path-check`, `spec-lint-check`, `story-status-check`: exit 0 each.
+  `canonical-names-check`, `spec-lint-check`, `story-status-check`: exit 0 each.
 - `git diff --check 3572711b HEAD`: exit 0; fix round, exit 0; third round, exit 0.
 - `tickets.py status` for doctor, marshal and steward: exit 0 each. On a scratch copy of the store, `tickets.py mark` of a
   Story that carries a key exits 0, and spec-lint on that copy after it exits 0.

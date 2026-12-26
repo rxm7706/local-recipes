@@ -4,11 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import pytest
-from pyforge.core.process import PosixProcess, ProcessError, ProcessResult
 from pyforge.testing_kit.flags import flag_states, flagd_tree
 
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
@@ -19,7 +17,6 @@ from pyforge.marshal.core.refresh import (
     STEP_FAST_FORWARD,
     STEP_PUSH,
     STEP_RENDER_POLICY,
-    STEP_SYNC_STATUS,
     RefreshStep,
     is_incomplete_refresh,
     ordered_steps,
@@ -45,7 +42,6 @@ def test_is_incomplete_when_ff_done_and_render_failed():
         fast_forward=RefreshStep(STEP_FAST_FORWARD, "done"),
         push=RefreshStep(STEP_PUSH, "done"),
         render_policy=RefreshStep(STEP_RENDER_POLICY, "failed", "boom"),
-        sync_status=RefreshStep(STEP_SYNC_STATUS, "done"),
     )
     assert is_incomplete_refresh(steps) is True
 
@@ -55,7 +51,6 @@ def test_not_incomplete_when_ff_skipped():
         fast_forward=RefreshStep(STEP_FAST_FORWARD, "skipped", "already current"),
         push=RefreshStep(STEP_PUSH, "done"),
         render_policy=RefreshStep(STEP_RENDER_POLICY, "failed"),
-        sync_status=RefreshStep(STEP_SYNC_STATUS, "done"),
     )
     assert is_incomplete_refresh(steps) is False
 
@@ -332,179 +327,6 @@ def test_cli_wired_through_main(tmp_path, monkeypatch):
     assert main(["refresh", "--help"]) == 0
 
 
-def test_sync_status_step_skips_when_no_tracked_ledger(tmp_path):
-    result = refresh_mod._sync_status_step("acme", tmp_path, [])
-    assert result.status == "skipped"
-    assert "sprint-status-ledger.yaml" in result.detail
-
-
-def test_sync_status_step_skips_when_script_missing(tmp_path):
-    ledger = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "sprint-status-ledger.yaml"
-    ledger.parent.mkdir(parents=True)
-    ledger.write_text("development_status:\n  epic-1: backlog\n", encoding="utf-8")
-    result = refresh_mod._sync_status_step("acme", tmp_path, [])
-    assert result.status == "skipped"
-    assert "promote_sprint_status.py" in result.detail
-
-
-def _seed_ledger_and_script(tmp_path: Path, slug: str = "acme") -> None:
-    ledger = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "sprint-status-ledger.yaml"
-    ledger.parent.mkdir(parents=True)
-    ledger.write_text("development_status:\n  epic-1: backlog\n", encoding="utf-8")
-    script = tmp_path / "scripts" / "promote_sprint_status.py"
-    script.parent.mkdir(parents=True)
-    script.write_text("# stub\n", encoding="utf-8")
-
-
-# Story 52.1 (SPEC-pyforge-core CAP-6): `_sync_status_step` runs through
-# `PosixProcess.run`, so these four stubs fake THAT seam (the
-# `test_harness_bmadloop_engine_liveness.py` convention) -- never `subprocess`.
-
-
-def test_sync_status_step_syncs_the_feed_from_the_tracked_ledger(tmp_path, monkeypatch):
-    """Story 107.1: the step runs ``promote_sprint_status.py --feed-only`` for the
-    project key (the slug without ``pyforge-``), and never ``sprint_plan.py``,
-    whose 60-character slugs put a second key for every long title into the feed."""
-    _seed_ledger_and_script(tmp_path, "pyforge-acme")
-    calls: list[tuple[list[str], Path, float | None]] = []
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        calls.append((list(argv), cwd, timeout_s))
-        return ProcessResult(
-            returncode=0,
-            stdout=json.dumps({"ok": True, "dropped": ["1-1-a-trunc", "1-2-b_x"], "repaired": ["2-1-new"]}),
-            stderr="",
-        )
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    findings: list = []
-    result = refresh_mod._sync_status_step("pyforge-acme", tmp_path, findings)
-    assert result.status == "done"
-    assert result.detail == "1 repaired, 2 stale-slug dropped"
-    assert findings == []
-    assert len(calls) == 1
-    argv, cwd, timeout_s = calls[0]
-    assert argv[0] == sys.executable
-    assert argv[1] == str(tmp_path / "scripts" / "promote_sprint_status.py")
-    assert argv[2:] == ["--project", "acme", "--feed-only"]
-    assert not any("sprint_plan" in arg for arg in argv)
-    assert cwd == tmp_path
-    assert timeout_s == refresh_mod._SYNC_STATUS_TIMEOUT_S
-
-
-def test_sync_status_step_names_a_stale_key_kept_ahead_of_the_ledger(tmp_path, monkeypatch):
-    _seed_ledger_and_script(tmp_path)
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        return ProcessResult(
-            returncode=0, stdout=json.dumps({"ok": True, "dropped": [], "kept": ["3-1-old"], "repaired": []}), stderr=""
-        )
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    result = refresh_mod._sync_status_step("acme", tmp_path, [])
-    assert result.status == "done"
-    assert result.detail == "1 stale-slug kept (ahead of the ledger; re-key with --rekey)"
-
-
-def test_sync_status_step_reports_a_skipped_feed_sync(tmp_path, monkeypatch):
-    _seed_ledger_and_script(tmp_path)
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        return ProcessResult(returncode=0, stdout=json.dumps({"ok": True, "skipped": "no tracked twin"}), stderr="")
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    result = refresh_mod._sync_status_step("acme", tmp_path, [])
-    assert result.status == "skipped"
-    assert result.detail == "no tracked twin"
-
-
-def test_sync_status_step_reports_in_sync_when_nothing_moved(tmp_path, monkeypatch):
-    _seed_ledger_and_script(tmp_path)
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        return ProcessResult(
-            returncode=0,
-            stdout=json.dumps({"ok": True, "dropped": [], "repaired": []}),
-            stderr="",
-        )
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    result = refresh_mod._sync_status_step("acme", tmp_path, [])
-    assert result.status == "done"
-    assert result.detail == "in sync"
-
-
-def test_sync_status_step_reports_failure_and_finding(tmp_path, monkeypatch):
-    _seed_ledger_and_script(tmp_path)
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        return ProcessResult(returncode=1, stdout="", stderr="boom")
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    findings: list = []
-    result = refresh_mod._sync_status_step("acme", tmp_path, findings)
-    assert result.status == "failed"
-    assert result.detail == "boom"
-    assert any(f.code == "MRS-REFRESH-008" for f in findings)
-
-
-def test_sync_status_step_reports_failure_when_launch_raises(tmp_path, monkeypatch):
-    """A launch failure (`PosixProcess.run` raising `ProcessError` -- the
-    typed form of the raw `OSError`/`TimeoutExpired` the old clause caught)
-    is the same caller-visible outcome as before: a `failed` step plus an
-    `MRS-REFRESH-008` finding, never an escaped exception."""
-    _seed_ledger_and_script(tmp_path)
-
-    def _boom(self, argv, *, cwd, timeout_s=None):
-        raise ProcessError("executable not found: 'python3' (no interpreter on PATH)")
-
-    monkeypatch.setattr(PosixProcess, "run", _boom)
-    findings: list = []
-    result = refresh_mod._sync_status_step("acme", tmp_path, findings)
-    assert result.status == "failed"
-    assert "no interpreter on PATH" in result.detail
-    assert any(f.code == "MRS-REFRESH-008" for f in findings)
-    assert any("failed to launch" in f.message for f in findings)
-
-
-def test_sync_status_step_reports_failure_when_child_times_out(tmp_path, monkeypatch):
-    """The timeout-shaped `ProcessError` (the message `PosixProcess.run`
-    produces for a child exceeding `timeout_s` -- that mapping itself is
-    pyforge-core's own tested contract, not pinned here) passes through
-    `_sync_status_step` unchanged: the same `failed` step + `MRS-REFRESH-008`
-    finding as any other launch failure, with the seam's message verbatim
-    in `result.detail`."""
-    _seed_ledger_and_script(tmp_path)
-
-    def _timeout(self, argv, *, cwd, timeout_s=None):
-        raise ProcessError(f"command timed out after {timeout_s}s: {' '.join(argv)}")
-
-    monkeypatch.setattr(PosixProcess, "run", _timeout)
-    findings: list = []
-    result = refresh_mod._sync_status_step("acme", tmp_path, findings)
-    assert result.status == "failed"
-    assert f"timed out after {refresh_mod._SYNC_STATUS_TIMEOUT_S}s" in result.detail
-    assert "promote_sprint_status.py" in result.detail
-    assert any(f.code == "MRS-REFRESH-008" for f in findings)
-
-
-def test_run_refresh_includes_sync_status_step(tmp_path, capsys, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    home = tmp_path / "acme"
-    home.mkdir()
-    vcs = _FakeVcs(
-        worktrees=(WorktreeEntry(path=home, branch="loop/acme"),),
-        behind={"acme": 2},
-    )
-    monkeypatch.setattr(vcs, "repo_common_root", lambda start: tmp_path)
-    run_refresh(_ns(), vcs=vcs)
-    out = json.loads(capsys.readouterr().out)
-    row = out["data"]["homes"][0]
-    steps = {s["name"]: s for s in row["steps"]}
-    assert "sync_status" in steps
-    assert steps["sync_status"]["status"] == "skipped"  # no tracked ledger under tmp_path
-
-
 # --- Coverage of the remaining branches (Story 52.1 coverage gate) --------
 
 
@@ -591,37 +413,6 @@ def test_compose_effective_unprobeable_path_falls_through_to_the_reader(monkeypa
     assert type(effective).__name__ == "EffectivePolicy"
 
 
-# _sync_status_step: exit 0 but no JSON / not ok
-
-
-def test_sync_status_step_exit_zero_without_ok_json_is_a_failure(tmp_path, monkeypatch):
-    _seed_ledger_and_script(tmp_path)
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        return ProcessResult(returncode=0, stdout="not json at all", stderr="")
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    findings: list = []
-    result = refresh_mod._sync_status_step("acme", tmp_path, findings)
-    assert result.status == "failed"
-    assert result.detail == "not json at all"
-    assert any(f.code == "MRS-REFRESH-008" for f in findings)
-
-
-def test_sync_status_step_reports_the_scripts_own_error_field(tmp_path, monkeypatch):
-    _seed_ledger_and_script(tmp_path)
-
-    def _fake_run(self, argv, *, cwd, timeout_s=None):
-        return ProcessResult(
-            returncode=0, stdout=json.dumps({"ok": False, "error": "unknown --project key 'acme'"}), stderr=""
-        )
-
-    monkeypatch.setattr(PosixProcess, "run", _fake_run)
-    result = refresh_mod._sync_status_step("acme", tmp_path, [])
-    assert result.status == "failed"
-    assert result.detail == "unknown --project key 'acme'"
-
-
 # _refresh_one_home: the remaining failure branches
 
 
@@ -636,7 +427,6 @@ def test_dirt_probe_failure_fails_ff_and_skips_push_and_render(tmp_path, capsys,
     assert "dirt probe failed" in steps["fast_forward"]["detail"]
     assert steps["push"]["status"] == "skipped"
     assert steps["render_policy"]["status"] == "skipped"
-    assert steps["sync_status"]["status"] == "skipped"
     assert row["incomplete"] is False
     assert "MRS-REFRESH-003" in codes
     assert vcs.ff_calls == []

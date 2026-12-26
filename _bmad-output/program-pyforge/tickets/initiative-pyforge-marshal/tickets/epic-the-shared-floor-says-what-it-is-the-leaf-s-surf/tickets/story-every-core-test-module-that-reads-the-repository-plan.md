@@ -31,7 +31,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-unifying-strategy.md
   - src/shared/packages/pyforge-doctor/pyproject.toml
@@ -145,7 +144,6 @@ Ledger key: `117-1-every-core-test-module-that-reads-the-repository-carries-the-
 
 Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-14; memlog 2026-11-10, rendered by Story 117.5) and the spec-pyforge-core:CORE-CAP-8 amendment; FR-252 <- spec-pyforge-core:CORE-CAP-14, written by Story 114.1 after Story 117.5's render; AD-66, AD-68 (the guards' verdicts unchanged). Kinship: spec-pyforge-steward:STEWRD-CAP-175 (the two-halves mechanism).
 
-- Epic: Epic 117 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 117.1: Every core test module that reads the repository carries the live_tree marker`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
@@ -158,9 +156,9 @@ Parent: `spec-pyforge-core` (spec-pyforge-core:CORE-CAP-14; memlog 2026-11-10, r
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-117.5, later in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; `SPEC.md` is rendered by Story 117.5.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). Its open Deps (S-117.5, later in this epic) name no later epic of this station, so the one forward-dependency policy of this PR's mints (a story is minted `blocked` only when its Deps name a later epic) leaves it `backlog`; the integration branch's wave order and marshal's Deps-aware drain hold them. The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-core` came first; the initiative ticket is rendered by Story 117.5.
 
-## Criteria from v6 epics.md (Story 117.1)
+## Criteria (Story 117.1)
 
 As a second root rebuilding the leaf,
 I want every core test module that reads the repository marked `live_tree`,
@@ -169,15 +167,14 @@ So that the unmarked rest is an oracle I can run from the package alone.
 **Type:** feature • **Effort:** M • **Deps:** S-117.5 • **FR/AD:** realizes spec-pyforge-core:CORE-CAP-14 (with Story 117.7) and the spec-pyforge-core:CORE-CAP-8 amendment (FR-252, written by Story 114.1); AD-66, AD-68 (the guards' verdicts unchanged) • spec-pyforge-steward:STEWRD-CAP-175 (Kinship: the mechanism)
 **Flag:** none — `flag-exempt: detector-or-gate` (roster `flag_exemptions`): a test task and its lane; a gated gate reports a silent green
 **Surface:** `src/shared/packages/pyforge-core/pyproject.toml` (the marker), `src/shared/packages/pyforge-core/tests/meta/conftest.py`, `tests/meta/test_atomic_write_sole_ownership.py`, `tests/meta/test_cli_parity_matrix.py`, `tests/meta/test_conformance_lane_wired.py`, `tests/meta/test_coverage_gate_ci_trigger_companion.py`, `tests/meta/test_exception_root_sole_ownership.py`, `tests/meta/test_flag_gate_ci_trigger_companion.py`, `tests/meta/test_plugin_registration_conformance.py`, `tests/meta/test_preserve_refs_sole_grammar.py`, `tests/meta/test_process_sole_ownership.py`, `tests/meta/test_verdict_lattice_sole_ownership.py`, `tests/unit/test_roster.py`, `tests/unit/test_roster_matches_the_guild_roster.py` (new), `tests/unit/test_league_measure.py`, `tests/unit/test_league_measure_reads_the_tracked_catalog.py` (new), all under `src/shared/packages/pyforge-core/`
-**Spec:** `planning-artifacts/specs/spec-117-1-every-core-test-module-that-reads-the-repository-carries-the-live-tree-marker.md`
 **Given** at `82a2b18828` `pyforge-core` registers no `live_tree` marker, ten meta modules and parts of `test_roster.py` and `test_league_measure.py` read the repository, and steward's trigger-map derivation cannot tell core's package half from the tree
 **When** the marker is registered (doctor's text), the ten meta modules and the meta conftest carry `pytestmark = pytest.mark.live_tree`, and the roster and league-measure tests that read the tree move, names unchanged, to two new `live_tree` modules under `tests/unit`
 **Then** the package half (`-m "not live_tree" --strict-markers`) and the live half each pass, both are non-empty and they add up to the whole collection; steward's derivation finds an outside read only in `tests/unit/test_flags.py`, which Story 117.7 splits
 **And** the lane-wired meta-test accepts today's whole-suite job or the two halves and reds a dropped half (at least two `test_detector_fires_when_a_half_is_dropped_*` pass), the pip-install lane's file list and the 17 `k-core` case-list nodeids still resolve, and `pyforge-core-test` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-14`, `CORE-CAP-8` and `MARSHL-REQ-252` (FR-252). Restored: `CORE-CAP-14` from `archive-v6/epics.md` line 11768 (Story 117.1's `**FR/AD:**` line: `spec-pyforge-core:CAP-14`); `CORE-CAP-8` from `archive-v6/epics.md` line 11768 (Story 117.1's `**FR/AD:**` line: `spec-pyforge-core:CAP-8`); `MARSHL-REQ-252` from `archive-v6/epics.md` line 11768 (Story 117.1's `**FR/AD:**` line: `FR-252`).
+The entry covers `CORE-CAP-14`, `CORE-CAP-8` and `MARSHL-REQ-252` (FR-252).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-REQ-210` (FR-210). Restored: `MARSHL-REQ-210` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `CORE-CAP-8`, which Story 117.1 covers.

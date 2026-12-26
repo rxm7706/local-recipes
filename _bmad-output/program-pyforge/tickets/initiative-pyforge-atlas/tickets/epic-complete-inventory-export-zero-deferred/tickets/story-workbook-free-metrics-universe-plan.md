@@ -9,13 +9,6 @@ followup_review_recommended: false
 baseline_revision: 'c9db13fa23cc9d39e2a149b3cfc47bc7a1f77690'
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/sprint-change-proposal-2026-08-30/sprint-change-proposal-2026-08-30.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-3-tier-0-harden-and-live-catalog-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-4-tier-1-catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-5-tier-2-sources.md'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: []
 ---
@@ -107,7 +100,7 @@ Parquet verification) — the xlsx path is retired by Story 23.9, not here.
 
 **Block If:** Stories 21.4 (Tier 1 raw datasets) and 21.5 (`enterprise_jfrog_names`,
 `enterprise_conda_maintainers`) are not both `status: done` — the node's inputs do not
-exist before them. Do NOT fabricate a substitute universe from `cf_atlas.db`, the
+exist before them. Do NOT fabricate a substitute universe from `conda_forge_atlas.db`, the
 workbook, or a hand-written seed.
 
 **Never:**
@@ -318,7 +311,7 @@ story's `done_checkpoint` actually relies on.
 - frontmatter `status` `in-review` → `done` (ledger row `22-8-workbook-free-metrics-universe-kedro-inventory_universe-analysis-xlsx-optional: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 22.8)
+## Criteria (Story 22.8)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.4, S-21.5 • **Status:** done
 **Given** Tier 0–2 Parquet + the OT board dataset **When** `derived_artifacts` runs

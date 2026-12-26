@@ -63,7 +63,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not qualify an argument git reads as a branch name: `branch -D`, attaching an existing branch to a worktree (`add_worktree`'s attach path is bare on purpose), `<branch>@{upstream}`.
 - Do not change what is fetched, pushed or merged when no tag shadows a branch.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -109,7 +109,7 @@ Verified clean: every call site of all 30 `VcsPort` methods — local-branch rev
 - `[low]` `[patch]` **The meta test had no completeness guard** — it now classifies every `str` parameter of every `VcsPort` method (`worktree_unified_patch`, `fetch`, `commit_paths_onto_remote_tip` added).
 - `[low]` `[patch]` **The scan missed spellings** — it now renders f-strings, `+`, `%`, `format`, `join` and conditionals, resolves function-local and imported literal bindings, spares a hand-built `refs/heads/…`, and flags a `*_ref` name or `refs/` template reaching a name-taking parameter; the self-test pins each. Not scanned, by design: direct git argv outside the adapter (AD-4), method aliases, `functools.partial`.
 - `[low]` `[note]` Four call sites (`cli/gate`, `cli/adapters`, `dispatch_land`, `dispatch_supervisor`) are pinned by the meta test alone, not by a fake — accepted: the meta test's literal/constant rule catches each.
-- `[nit]` `[patch]` The chain said `dispatch` mints from local `main` (it mints from `refs/remotes/origin/main` since 60.1) — corrected in this spec, MARSHL-CAP-271, the Dream entry. The validator refuses ref namespaces (`heads/`, `tags/`, `remotes/`) and judges only an ASCII space; `schemas/policy.json` describes the rule. `epics.md` counts bumped; the DW entry closes at landing.
+- `[nit]` `[patch]` The chain said `dispatch` mints from local `main` (it mints from `refs/remotes/origin/main` since 60.1) — corrected in this spec, MARSHL-CAP-271, the Dream entry. The validator refuses ref namespaces (`heads/`, `tags/`, `remotes/`) and judges only an ASCII space; `schemas/policy.json` describes the rule. `tickets.toml` counts bumped; the DW entry closes at landing.
 
 ### Review 2 — 2026-09-27, independent adversarial reviewer, commits through `eacafa23d5` — FAIL (1 medium, 4 low)
 
@@ -134,7 +134,7 @@ Verified clean: `GitVcs.fetch` from `refs/heads/<ref>` updates `refs/remotes/<re
 - `[low]` `[patch]` **The port docstrings of `push` and `fetch` were stale** — both now say they take a branch NAME the adapter qualifies; `fetch`'s error names the ref it ran.
 - `[nit]` `[patch]` Only `fleet_scan.py` and `bmad-loop-worktree` are on this Spec's surface; `fleet_picture.py`, `unpushed_work_check.py` and `worktree_sweep.py` are allowlisted operator tooling marshal runs — corrected here, in the review-1 line, the Dream, FR-217 and the memlog. The Story's Surface names `core/status.py`, `fetch` and `worktree_sweep.py`; the closed DW says three reviews.
 
-## Criteria from v6 epics.md (Story 61.1)
+## Criteria (Story 61.1)
 
 As the operator whose landings, statuses and deploys read the local `main` and the story branches,
 I want marshal to ask git for `refs/heads/<branch>` everywhere it reads one of its own branches,
@@ -153,6 +153,6 @@ So that a tag named like a branch can never stand in for it, and a landing base 
 **Then** each reads the branch, never the tag, and the heal's push succeeds
 **And** `landing_base_branch = "origin/main"` is refused (MRS-POLICY-002) and `land` / `batch-pr` refuse to run on it; no revision argument of a `VcsPort` read receives a bare local branch name; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-217` (FR-217). Restored: `MARSHL-REQ-217` from `archive-v6/epics.md` line 7370 (Story 61.1's `**FR/AD:**` line: `FR-217`).
+The entry covers `MARSHL-REQ-217` (FR-217).

@@ -82,7 +82,7 @@ Type / Effort / Deps: fix / S / — (lands with Story 73.1).
 **Never:**
 - Do not change steward `main()`'s stream for a failed duty's summary; other duties and their tests depend on it.
 - Do not relax AC5: a `layer-off`, missing or stale kit entry stays non-ok.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -147,7 +147,7 @@ Hand-built in an interactive session, reviewed by a separate agent (two passes).
 - The real `steward session check --json` streams (exit 1, 0 bytes on stdout, the report on stderr) fed to `_surface_session_precondition_findings`: `non-ok findings: token-kit, codegraph-index`.
 - Mutation: removing the stderr read fails the stderr, noisy-stderr and end-to-end tests.
 
-## Criteria from v6 epics.md (Story 79.1)
+## Criteria (Story 79.1)
 
 As the operator dispatching stories,
 I want the session-precondition warning on a dispatch to name what actually failed,

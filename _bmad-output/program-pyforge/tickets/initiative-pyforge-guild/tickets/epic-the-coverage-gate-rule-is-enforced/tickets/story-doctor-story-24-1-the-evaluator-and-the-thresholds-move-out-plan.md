@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-ships-outside-every-station-it/tickets/story-the-evaluator-and-the-thresholds-move-out-of-mar-plan.md` (its status reads `done`).
 - The work that enforces the rule: `scripts/coverage_gate.py` and `docs/governance/coverage-thresholds.toml` sit outside every `pyforge.<station>` package, so no station evaluates the CI gate that judges it or holds the floor that binds it.
 
-## Covers (v7 ids)
+## Covers
 
 - GATCOV-CAP-1: `coverage_gate.py` shall live outside every `pyforge.<station>` package, so no station governs the gate that judges it.
 - GATCOV-CAP-2: A station shall not lower the thresholds `coverage_thresholds.toml` sets for it without the judging station's verdict.

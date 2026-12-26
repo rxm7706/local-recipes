@@ -402,7 +402,7 @@ def test_exhausted_entry_trimmed_from_stream_is_acked_with_an_error_log(
     assert calls == []
     assert _pending(broker, GROUP) == []
     assert list_quarantined(broker) == []
-    records = [r for r in caplog.records if "no longer in" in r.getMessage()]
+    records = [r for r in caplog.records if "is not in" in r.getMessage()]
     assert len(records) == 1
     record = records[0]
     assert record.stream_id == stream_id  # type: ignore[attr-defined]

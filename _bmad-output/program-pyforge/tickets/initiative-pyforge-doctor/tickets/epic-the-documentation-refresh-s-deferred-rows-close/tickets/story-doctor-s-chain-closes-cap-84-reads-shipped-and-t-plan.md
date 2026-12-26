@@ -12,13 +12,11 @@ followup_review_recommended: false
 declared_low_risk: false
 flag-exempt: detector-or-gate   # tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list)
 surface:
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status-ledger.yaml'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - docs/dreams/pyforge-doctor.md
   - docs/_STYLE_GUIDE.md
@@ -30,7 +28,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** DOCTOR-CAP-84 still reads ready and Story 59.8 review because the doctor `SPEC.md` could not be re-derived in the session; doctor's incident log stays in its package because a marshal capability names the path.
+**Problem:** DOCTOR-CAP-84 still reads ready and Story 59.8 review because the doctor the initiative ticket could not be re-derived in the session; doctor's incident log stays in its package because a marshal capability names the path.
 
 **Approach:** The operator runs the one re-derive script the session prepared (or allows the write), the doctor ledger's rows read resolved, and the incident log's package home is recorded as the decision it is.
 
@@ -47,11 +45,11 @@ Ledger key: `60-4-doctor-s-chain-closes-cap-84-reads-shipped-and-the-incident-lo
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, an initiative ticket or a generated page.
 
 ## Acceptance Criteria
 
-**Given** DOCTOR-CAP-84 still reads ready and Story 59.8 review because the doctor `SPEC.md` could not be re-derived in the session; doctor's incident log stays in its package because a marshal capability names the path
+**Given** DOCTOR-CAP-84 still reads ready and Story 59.8 review because the doctor the initiative ticket could not be re-derived in the session; doctor's incident log stays in its package because a marshal capability names the path
 **When** the operator runs the one re-derive script the session prepared (or allows the write), the doctor ledger's rows read resolved, and the incident log's package home is recorded as the decision it is
 **Then** DOCTOR-CAP-84 reads shipped, Story 59.8 done, and `chain-completeness-check` and `story-status-check` exit 0
 **And** `DW-doctor-59-4-1`'s incident-log half and Story 59.8 reads resolved in its ledger with the commit that closed it
@@ -80,22 +78,13 @@ Ledger key: `60-4-doctor-s-chain-closes-cap-84-reads-shipped-and-the-incident-lo
 
 - 2026-11-18: minted from the station Dream's 2026-11-18 entry and the operator's rulings of the same date.
 
-## Criteria from v6 epics.md (Story 60.4)
+## Criteria (Story 60.4)
 
 As the operator who develops on a macOS laptop and merges one PR,
 I want the operator runs the one re-derive script the session prepared (or allows the write), the doctor ledger's rows read resolved, and the incident log's package home is recorded as the decision it is,
 So that `DW-doctor-59-4-1`'s incident-log half and Story 59.8 closes in this change.
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (as amended 2026-11-17), DOCTOR-CAP-2 and DOCTOR-CAP-3 (realized, no text change); FR-17 ← DOCTOR-CAP-84; AD-1, AD-15
-**Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
-**Spec:** `planning-artifacts/specs/spec-60-4-doctor-s-chain-closes-cap-84-reads-shipped-and-the-incident-log-s-home-is-settled.md`
-**Given** DOCTOR-CAP-84 still reads ready and Story 59.8 review because the doctor `SPEC.md` could not be re-derived in the session; doctor's incident log stays in its package because a marshal capability names the path
-**When** the operator runs the one re-derive script the session prepared (or allows the write), the doctor ledger's rows read resolved, and the incident log's package home is recorded as the decision it is
-**Then** DOCTOR-CAP-84 reads shipped, Story 59.8 done, and `chain-completeness-check` and `story-status-check` exit 0
-**And** `DW-doctor-59-4-1`'s incident-log half and Story 59.8 reads resolved in its ledger with the commit that closed it
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-2` and `DOCTOR-CAP-3`. Restored `DOCTOR-CAP-2` on `archive-v6/epics.md` line 4098: Story 60.4's `FR/AD` line names `CAP-2`; `DOCTOR-CAP-3` on `archive-v6/epics.md` line 4098: Story 60.4's `FR/AD` line names `CAP-3`.
+The entry covers `DOCTOR-CAP-2` and `DOCTOR-CAP-3`.

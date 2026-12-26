@@ -29,7 +29,7 @@ real `mason --help`, the way Story 29.1 and atlas Stories 33.1 and 33.2 did.
 Updated to 0.1.1 on 2026-11-25 by `skf-update-skill` (mason Story 42.1, operator
 ruling 2026-11-25 "Exit 1 on failure"): a failed wrapped tool makes Mason exit 1.
 Updated to 0.1.2 on 2026-11-26 by `skf-update-skill`: the self-diagnosis command is
-`self-check`, and its old spelling, the doctor station's name, is no longer accepted;
+`self-check`, and the doctor station's name is not accepted as a spelling of it;
 the citations follow the moved lines.
 Updated to 0.1.3 on 2026-12-16 by `skf-update-skill` (steward Story 165.6, which moved the station
 contract to the v7 program store), from the source at `565bde76a6` and the tree as it stands: no export was
@@ -69,7 +69,7 @@ conflicting worlds into one lockfile [SRC:src/pyforge/mason/cli.py:L113-L117]
 (spec-pyforge-mason:CAP-5): every parser path, option and positional, every
 environment variable, the exit codes, the error identifiers, the MCP tool and
 portal-job names and the feature-flag keys (none: Mason reads no flag), plus the
-JSON envelope, the ship states and the self-check report as prose [SRC:README.md:L35-L36].
+JSON envelope, the ship states and the self-check report as prose [SRC:README.md:L35-L35].
 The MCP names and exit codes in this skill are rows of that file; where they
 differ, the contract and the code win.
 

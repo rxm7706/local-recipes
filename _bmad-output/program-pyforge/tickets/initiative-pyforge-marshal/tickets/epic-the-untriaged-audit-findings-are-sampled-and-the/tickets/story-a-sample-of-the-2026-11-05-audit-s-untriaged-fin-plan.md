@@ -8,13 +8,13 @@ difficulty: 'small'
 story: 129-1-a-sample-of-the-audit-s-untriaged-findings-is-triaged-and-recorded
 spec: spec-pyforge-marshal
 surface:
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-129-1-a-sample-of-the-audit-s-untriaged-findings-is-triaged-and-recorded.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-untriaged-audit-findings-are-sampled-and-the/tickets/story-a-sample-of-the-2026-11-05-audit-s-untriaged-fin-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md
-  - .claude/memory/project/operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl.md
+  - .agents/memory/project/operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -69,7 +69,7 @@ none.
 - The counts, the interval (Clopper-Pearson 25.1-54.6 % for 18 of 46) and 8 re-checked verdicts held.
 - **Minor, one phrase, two verdicts.** S06 was rejected and S60 accepted for the same skill-frontmatter phrase. Fixed: the research file says S06 is covered by S60's ruling.
 
-## Criteria from v6 epics.md (Story 129.1)
+## Criteria (Story 129.1)
 
 As the operator deciding whether to triage the 918 untriaged audit findings,
 I want a stratified sample checked against the current tree, with the accept rate it implies,
@@ -78,7 +78,6 @@ So that I spend on a full pass only if the sample says it pays.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-302 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`
-**Spec:** `planning-artifacts/specs/spec-129-1-a-sample-of-the-audit-s-untriaged-findings-is-triaged-and-recorded.md`
 **Given** 918 medium and low findings from the 2026-11-05 audit that no one has triaged
 **When** 60 of them, stratified by station and stage with a fixed seed, are checked against `main` by six Sonnet agents
 **Then** the research file records every sampled finding's verdict, severity after triage and recommendation, the accept rate by reviewer severity, and a recommendation on the remaining 858

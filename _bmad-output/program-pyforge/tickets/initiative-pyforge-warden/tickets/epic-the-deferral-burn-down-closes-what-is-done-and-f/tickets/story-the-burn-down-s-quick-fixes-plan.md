@@ -8,7 +8,7 @@ difficulty: 'easy'
 story: 37-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-warden
 surface:
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
   - src/platform/tests/test_warden_fleet_inventory.py
   - src/platform/tests/test_warden_fleet_proposal_stale_portal.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/hygiene.py
@@ -20,7 +20,7 @@ surface:
   - tests/scripts/test_exit_code_domains_are_declared.py
   - tests/scripts/test_pyforge_ci_is_stdlib_only.py
   - pixi.toml
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-37-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -50,7 +50,7 @@ Ledger key: `37-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -73,7 +73,7 @@ Ledger key: `37-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: status done. The station's quick-fix list is closed.
 
-## Criteria from v6 epics.md (Story 37.2)
+## Criteria (Story 37.2)
 
 As an operator clearing warden's small deferred rows,
 I want each quick fix made and proved by a test,
@@ -82,7 +82,6 @@ So that the row can close without a new capability.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`, `src/platform/tests/test_warden_fleet_inventory.py`, `src/platform/tests/test_warden_fleet_proposal_stale_portal.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/hygiene.py`, `src/shared/packages/pyforge-warden/tests/unit/test_hygiene.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/pypi_manifests.py`, `src/shared/packages/pyforge-warden/tests/unit/test_pypi_manifests.py`, `src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py`, `src/shared/packages/pyforge-warden/tests/fixtures/projects`, `tests/scripts/test_exit_code_domains_are_declared.py`, `tests/scripts/test_pyforge_ci_is_stdlib_only.py`, `pixi.toml`
-**Spec:** `planning-artifacts/specs/spec-37-2-the-burn-down-s-quick-fixes.md`
 **Given** the triage lists 7 warden quick fixes, sorted with the worst first, each still to be re-read against the tree
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `warden`'s package suite, live-tree suite and `lint-types` exit 0

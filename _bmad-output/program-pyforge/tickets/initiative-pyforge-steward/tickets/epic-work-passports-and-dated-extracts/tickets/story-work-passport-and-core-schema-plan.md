@@ -53,7 +53,6 @@ baseline_revision: 'b338a1c7b968255480f18d70cd5e45e6f9b1f681'
 Parent Spec capability: `spec-work-passports-dated-extracts CAP-2`.
 Surface: the existing Postgres join store..
 Ledger key: `61-2-work-passport-and-core-schema`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-2-work-passport-and-core-schema.md`.
 
 ## Code Map
 
@@ -144,7 +143,7 @@ passport with a vendor one).
 ### 2026-09-19 — Review pass
 - verdicts: 14 findings — high 0, medium 1, low 11, false 2, maybe-false 0
 - findings:
-  - `[false]` (Blind Hunter) `sprint-status-ledger.yaml` still reads `backlog` for `61-2-work-passport-and-core-schema` with no ledger update in the diff. Refuted: per this repo's own convention (AGENTS.md) and 61.1's own identical, already-litigated finding, the spec's internal dev-loop `status` and the ledger's story status are two intentionally decoupled tracks — ledger promotion happens via a separate `sprint-ledger-sync` step, never automatically during dev.
+  - `[false]` (Blind Hunter) the ledger still reads `backlog` for `61-2-work-passport-and-core-schema` with no ledger update in the diff. Refuted: per this repo's own convention (AGENTS.md) and 61.1's own identical, already-litigated finding, the spec's internal dev-loop `status` and the ledger's story status are two intentionally decoupled tracks — ledger promotion happens in a separate step, never automatically during dev.
   - `[low]` `[reject]` (Blind Hunter) This spec's own Design Notes cites the pre-diff `WorkPassport` docstring wording ("61.2 remains the story of record and builds on it") as the dated rationale for building on the existing model, and this diff rewords that docstring — the citation now describes a historical, not current, docstring state. Rejected per this workflow's own rule: a finding whose only fix is editing this build's spec is rejected outright; the citation still correctly attributes the parent Spec's STEWRD-CAP-140 ruling (unchanged by this diff) that actually drove the decision.
   - `[false]` (Blind Hunter) `_HELP["passport"]`'s "mints a FRESH UUID per inbound key" could be misread as a uniqueness/dedupe guarantee. Refuted: the same help string's second clause, in the identical diff hunk, reads "...never merges by Jira key or GitHub number (Story 61.2)" — read as the one string it is, the clarifying clause resolves the ambiguity the isolated first half appeared to raise.
   - `[low]` `[patch]` (Blind Hunter + Verification Gap Reviewer, grouped — identical claim) `WorkPassportAdmin.list_filter`/`search_fields` gained `"vendor_id"` but no test asserts either tuple (only `list_display` is asserted), unlike the sibling `CorridorLoadAdmin`, whose own test does assert both. Verified: `test_work_passport_model_and_admin` in `test_dashboard_admin_and_htmx.py` only checks `list_display`. Action: extend that test to assert `list_filter` and `search_fields` include `vendor_id`, mirroring `CorridorLoadAdmin`'s precedent.
@@ -244,7 +243,7 @@ connection against.
   `title`; the blank-`vendor_id` error path untested through the duty layer; `_refused()` dropped
   `jira_key`/`github_item_id`/`title` unlike `corridor_load.py`'s precedent; a whitespace-only
   nickname passed the "at least one nickname" check). High 0.
-- Rejected (2, `false`): "`sprint-status-ledger.yaml` not updated" — the dev-loop spec status and
+- Rejected (2, `false`): the ledger not updated — the dev-loop spec status and
   the ledger status are intentionally decoupled tracks per AGENTS.md (identical to 61.1's own
   litigated finding); "`_HELP['passport']`'s phrasing reads as a dedupe guarantee" — the same help
   string's own second clause ("never merges by Jira key or GitHub number") resolves the ambiguity
@@ -297,9 +296,9 @@ so the work is treated as converged.
 
 **Residual risks.**
 - The `maintenance` PR label (deferred above) — mechanical, owed at PR-open time.
-- No ledger/PR mechanics were run: `sprint-status-ledger.yaml` still reads `backlog` for
-  `61-2-work-passport-and-core-schema` (ledger promotion via `sprint-ledger-sync` and any
-  PR/label mechanics are a separate step, per AGENTS.md, from this single-story `bmad-build-auto`
+- No ledger/PR mechanics were run: the ledger still reads `backlog` for
+  `61-2-work-passport-and-core-schema` (ledger promotion and any
+  PR/label mechanics are a separate step, per AGENTS.md, from this single-story `bmad-agent-dev`
   dispatch); no `pr-preflight`/shared-surface station suite was run since this branch touches
   only `pyforge-steward`'s own tree and no `pixi.toml`/`pyforge-core` shared surface.
 - No wiring exists yet from an actual uploaded vendor extract file's individual rows into
@@ -317,7 +316,7 @@ admin and a flag-gated `passport_sync` — STEWRD-CAP-140's identity rule realiz
 story's declared surface (no `vendor_id`; not the existing Postgres join store; 61.1's corridor not
 landed). This story builds on that model; it does not mint a second one.
 
-## Criteria from v6 epics.md (Story 61.2)
+## Criteria (Story 61.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-61.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-140
 **Surface:** the existing Postgres join store.

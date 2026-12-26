@@ -14,15 +14,12 @@ both the shorthand list form and the explicit `{ features = [...] }` table
 form) and `materialize_environment` (a `pixi install -e <name>` subprocess
 wrap). Wired as `steward provision --env <name>`.
 
-Story 5.1 RETIRED the Story 3.2 slice. `provision --runner bmad-loop` used to
-wrap the LEGACY `scripts/bmad-loop-worktree`; `marshal init` is a strict
-superset (worktree + marker/symlink agreement + the pyforge-marshal:AD-11 never-write proof +
-an idempotent step report), so two stations were shipping two ways to make the
-same thing, one of them the weaker one. `--runner` now REPORTS and points at
-`marshal init <slug>`; it never provisions. `run_bmad_loop_worktree` and its
-stdout parser are deleted rather than left importable — a retirement that
-leaves the old path callable is a deprecation, not a removal.
-`_BMAD_LOOP_WORKTREE_RELATIVE_PATH` survives: `repo_root()` locates the
+`provision --runner bmad-loop` REPORTS and points at `marshal init <slug>`; it
+never provisions (Story 5.1). `marshal init` makes a loop home (the worktree,
+its Tier-3 backlink and its symlink, behind pyforge-marshal:AD-11's write
+boundary, with an idempotent step report), so this station holds no second way
+to make one and no wrapper of `scripts/bmad-loop-worktree`.
+`_BMAD_LOOP_WORKTREE_RELATIVE_PATH` stays: `repo_root()` locates the
 monorepo by finding that script, which is unrelated to running it.
 
 Story 3.3 slice: `format_environments` — read-only text/`--json` rendering
@@ -41,14 +38,7 @@ Module provisioning (`--module`, Epic 6; the present mechanism is Story
 through the Skills CLI the locked `bmad-method` package carries. Steward
 never reimplements that installer (AD-1).
 
-Story 173.2 (STEWRD-CAP-214) RETIRED the mechanism before it: the setup-skill
-scripts of `bmad-builder` (Story 6.1), the `*-install` entry points of the TEA,
-CIS, utility-skills and manticore conda packages (Story 15.3), the code that
-wrote the 6.x roster in `_bmad/custom/config.toml` and read it back (its tables
-stay there), and the copy of a labs skill out of its conda package (Story 46.5).
-No locked package holds those installers since the bmad packages that only
-SelfExplainML holds left the lock, so the backends are deleted rather than left
-to fail, as `--runner`'s was. A tree with no module set is refused by name.
+A tree with no module set is refused by name (Story 173.2, STEWRD-CAP-214).
 
 `--list-modules` (Story 6.2): `module_install_states`, a read-only reading of
 the tree's v7 install record, and `format_module_states`, which mirrors
@@ -203,11 +193,10 @@ _SYNC_EXPORT_CMD: tuple[str, ...] = ("pixi", "project", "export", "conda-environ
 
 
 def check_environment_sync(*, cwd: str | Path) -> tuple[bool, str]:
-    """Sync-gate check (Story 3.4 / FR-15; linter workflows retired in 99.7).
+    """Sync-gate check (Story 3.4 / FR-15).
 
     Reads `environment.yaml`, runs `pixi project export conda-environment -e
-    build`, and compares both `.rstrip()`'d — the same recipe the staged-recipes
-    linter used before retirement (AD-1: one comparison, never two).
+    build`, and compares both `.rstrip()`'d (AD-1: one comparison, never two).
 
     Returns `(in_sync, diff_text)`. `diff_text` is empty when in sync,
     otherwise a unified diff (`environment.yaml` vs. the freshly exported
@@ -258,8 +247,7 @@ def _run_verify(ns: argparse.Namespace) -> DutyResult:  # noqa: ARG001 -- no fla
 # ── Module and plugin provisioning (Story 165.3, STEWRD-CAP-196) ────────────
 #
 # A module is provisioned by its row in the module set, through the Skills CLI the locked `bmad-method` carries (see
-# `provision_row` below). The 6.x way, a conda package's own installer or setup scripts run by steward, left with those
-# packages (Story 173.2, STEWRD-CAP-214): no locked package holds them, so a tree with no module set is refused.
+# `provision_row` below), so a tree with no module set is refused (Story 173.2, STEWRD-CAP-214).
 
 # Story 46.5: the operator's 2026-09-06 consent decision (adoption-register.md row 10 and its § 2) -- exactly these four
 # of the skills `bmad-labs/skills` ships. A fixed constant, never derived from the row or from upstream's folder
@@ -285,8 +273,8 @@ _SKILLS_RELATIVE_PATH = skill_tree.CANONICAL
 _GUILD_ENV_RELATIVE_PATH = Path(".pixi/envs/pyforge-guild")
 
 # TEA's own default (`"{output_folder}/test-artifacts"`) is overridden -- stored as an UNRESOLVED template string, never
-# a pre-resolved absolute path. Story 165.3: the answer follows Story 164.3's config change (judgment J22), the planning
-# store's program folder under `{project-root}`, read from `pyforge.core.planning_store`.
+# a pre-resolved absolute path. The answer is the planning store's program folder under `{project-root}`, read from
+# `pyforge.core.planning_store`.
 _TEST_ARTIFACTS_ANSWER_OVERRIDE = "{project-root}/" + planning_store.store_root(Path()).as_posix()
 _TEST_ARTIFACTS_ANSWER_KEY = "test_artifacts"
 
@@ -321,8 +309,8 @@ def _format_called_process_error(exc: subprocess.CalledProcessError) -> str:
 
 
 def _run_module(ns: argparse.Namespace) -> DutyResult:
-    """`provision --module <name>`: the module set's row of that name, or the row a 6.x module name became."""
-    return _run_row(ns, "--module", _V6_MODULE_NAMES.get(ns.module, ns.module), root=repo_root(), only=None)
+    """`provision --module <name>`: the module set's row of that name."""
+    return _run_row(ns, "--module", ns.module, root=repo_root(), only=None)
 
 
 def _run_plugin(ns: argparse.Namespace) -> DutyResult:
@@ -353,17 +341,14 @@ def _run_plugin(ns: argparse.Namespace) -> DutyResult:
 
 # ── The v7 install record (Story 165.3, STEWRD-CAP-196 and STEWRD-CAP-191) ──────────────────────────────────
 #
-# On BMAD v7 there is no `_bmad/_config/manifest.yaml`: what is installed is the lock the Skills CLI writes
-# (`skills-lock.json`) and each installed module's own record, the `bmod.toml` in the real tree, read the way upstream's
-# `bmad` skill reads it (`.agents/skills/bmad/scripts/setup.py`, `discover_installation` and `member_names`): a
+# What is installed is the lock the Skills CLI writes (`skills-lock.json`) and each installed module's own record, the
+# `bmod.toml` in the real tree, read the way upstream's `bmad` skill reads it (`.agents/skills/bmad/scripts/setup.py`, `discover_installation` and `member_names`): a
 # `bmod.toml` with a `[bmod]` table that holds a `code` is a module record; its skills are its `skills` list, else the
 # folder that holds it when the file also holds a `[skill]` table (a module of one skill); a skill whose `[skill] bmod`
 # names a folder with no record, a skill its named record does not list, and a listed skill with no folder are the
 # partial install upstream warns of ("a record without its skills, or skills without their record").
 
 _MODULE_RECORD_NAME = "bmod.toml"
-#: The module set's rows that a 6.x module name installed (`--module utility-skills` laid the utility skills).
-_V6_MODULE_NAMES: dict[str, str] = {"utility-skills": "utility"}
 
 
 @dataclass(frozen=True)
@@ -612,15 +597,13 @@ def skills_cli_command(source: str, *, cwd: str | Path) -> str:
 
 def module_provision_hint(code: str, *, cwd: str | Path) -> str | None:
     """The ``steward provision --module`` command that installs the module ``code`` on the tree at ``cwd``: a module is
-    its row in the module set, so the command names the row ``code`` is (a 6.x name by the row it became), and there is
-    none when no row is, or when the tree has no module set."""
-    row = _V6_MODULE_NAMES.get(code, code)
+    its row in the module set, so there is none when no row is named ``code``, or when the tree has no module set."""
     try:
         rows = _read_module_set(Path(cwd)).get("source", ()) or ()
     except RuntimeError:
         return None
-    named = any(isinstance(r, dict) and r.get("name") == row for r in rows)
-    return f"steward provision --module {row}" if named else None
+    named = any(isinstance(r, dict) and r.get("name") == code for r in rows)
+    return f"steward provision --module {code}" if named else None
 
 
 def _row_source(row: dict[str, object]) -> str:
@@ -749,8 +732,8 @@ def _foreign_folders(record: InstallRecord, row: dict[str, object], names: tuple
     return foreign
 
 
-#: TEA's `test_artifacts` answer: the program folder of the planning store, as Story 164.3's conversion pinned it in
-#: `_bmad/custom/config.toml` (judgment J22), unresolved, so BMAD resolves `{project-root}` per checkout.
+#: TEA's `test_artifacts` answer: the program folder of the planning store, as `_bmad/custom/config.toml` pins it,
+#: unresolved, so BMAD resolves `{project-root}` per checkout.
 _TEA_ROW = "tea"
 
 
@@ -1086,19 +1069,17 @@ def _run_env(ns: argparse.Namespace) -> DutyResult:
 def _run_runner(ns: argparse.Namespace) -> DutyResult:
     """`provision --runner bmad-loop` — RETIRED (Story 5.1, AD-5).
 
-    This wrapped the *legacy* `scripts/bmad-loop-worktree` while `marshal init`
-    (Marshal Epic 1, 10 shipped stories) is a strict superset: the same worktree
-    plus the marker/symlink agreement invariant, the pyforge-marshal:AD-11 never-write proof, and
-    an idempotent `done | skipped | failed` step report. Two stations shipping
-    two ways to make the same thing, one of them the weaker one.
+    `marshal init` (Marshal Epic 1) makes a loop home: the worktree, its Tier-3
+    backlink and its symlink, behind pyforge-marshal:AD-11's write boundary, with
+    an idempotent `done | skipped | failed` step report. Steward holds no second
+    way to make one.
 
     It REPORTS rather than DELEGATES, deliberately. This station imports nothing
     from `pyforge.marshal` and shells to no `marshal` binary; proxying the front
-    door would create the first cross-station coupling and re-wrap exactly the
-    machinery this story removes. The Marshal/Steward seam puts judgment with the
+    door would create the first cross-station coupling. The Marshal/Steward seam puts judgment with the
     owning station and the front door with Marshal, so Steward points at it.
 
-    Never silently provisions: the legacy path is gone, not deprecated-but-live.
+    Never provisions, silently or otherwise: `--runner` only reports.
     `--env <name>` alone (pixi environments, genuinely Steward's) is untouched.
     """
     runner = ns.runner
@@ -1114,12 +1095,10 @@ def _run_runner(ns: argparse.Namespace) -> DutyResult:
         ok=False,
         summary=(
             f"provision --runner bmad-loop is RETIRED (Story 5.1). Use "
-            f"`marshal init {slug}` — it provisions the same worktree plus the "
-            f"marker/symlink agreement check, the never-write proof and an "
-            f"idempotent step report, none of which the legacy "
-            f"scripts/bmad-loop-worktree this wrapped provides. "
-            f"`steward provision --env {slug}` still materializes the pixi "
-            f"environment, which remains Steward's."
+            f"`marshal init {slug}` — it makes the loop home's worktree, its "
+            f"Tier-3 backlink and its symlink, and reports each step. "
+            f"`steward provision --env {slug}` materializes the pixi "
+            f"environment, which is Steward's."
         ),
     )
 

@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md", "tests/scripts/test_bmad_v7_execution_branch_page.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - AGENTS.md
@@ -101,7 +100,7 @@ Ledger key: `164-14-a-wave-of-stories-lands-as-one-pull-request-and-the-page-say
 
 **Never:**
 - Never change a script, a hook, a check, a roster row or a flag.
-- Never edit a `SPEC.md`, a memlog, a ledger, `epics.md`, a Dream, `docs/map.yaml`, `docs/MAP.md` or the spec-surface baseline: the lead session reconciles them.
+- Never edit an initiative ticket, a memlog, a ledger, `tickets.toml`, a Dream, `docs/map.yaml`, `docs/MAP.md` or the spec-surface baseline: the lead session reconciles them.
 - Never flip a `blocked` key; the page says an agent never does.
 
 ## Acceptance Criteria
@@ -137,11 +136,11 @@ Built 2026-12-11 on the branch `v7-w1-s164-14`, cut from wave 1's branch at `b3a
 - **Each pattern is load-bearing.** A one-off mutation removed each of the 122 patterns of `REQUIRED_PARTS` from its own section of the amended page, one at a time; the part went red every time, and none survived.
 - **The quote rule.** `ruling_quotes` finds a single-quoted label ending `(Recommended)` that the test does not list, and a double-quoted span that is not (by)'s words. It passes on the amended page, and three planted quotes fail it, as the test `test_a_page_quoting_a_ruling_beyond_its_label_fails` holds.
 - **Steward's suite.** `pixi run -e pyforge-steward pyforge-steward-test` exited 0 (2735 passed and 4 skipped, then 33 passed) and `pyforge-steward-live-test` exited 0 (2121 passed and 4 skipped, then 74 passed).
-- **Other lanes.** `docs-map-hygiene-check` exited 0. `docs-currency-check` exited 2 on one finding, `docs/reference/roadmap.md` stale against `scripts/docs_roadmap.py`. The roadmap derives from each station's `SPEC.md`, ledger, `epics.md` and deferred-work ledger, which this Story does not touch (a story spec is not one of its sources), so the finding is not this Story's: the lead session's `SPEC.md` renders of 2026-12-11 moved past the roadmap's stamp, and the lead session restamps it. No other lane was run; `pr-preflight` and `detectors-ci` are the lead session's.
-- **For the lead session to reconcile.** The page is on `spec-pyforge-doctor`'s surface (`scripts/.spec-surface-baseline.json` lists it under `pyforge-doctor/spec-pyforge-doctor`), so its change takes a `Surface reconcile` line on that Spec's memlog, a `git add` and a scoped stamp, which are the lead session's. `spec-surface-check` exited 0 on the working tree before the commit ("no drift"). The Story's ledger row and its `**Status:**` line in `epics.md` move on the lead session's `done`, after the separate review passes. The page's command block names `<wave-branch>` as a branch on `origin`, so the lead session pushes a wave's branch before a Story's worktree is cut from it.
+- **Other lanes.** `docs-map-hygiene-check` exited 0. `docs-currency-check` exited 2 on one finding, `docs/reference/roadmap.md` stale against `scripts/docs_roadmap.py`. The roadmap derives from each station's initiative ticket, ledger, `tickets.toml` and deferred-work ledger, which this Story does not touch (a story spec is not one of its sources), so the finding is not this Story's: the lead session's initiative ticket renders of 2026-12-11 moved past the roadmap's stamp, and the lead session restamps it. No other lane was run; `pr-preflight` and `detectors-ci` are the lead session's.
+- **For the lead session to reconcile.** The page is on `spec-pyforge-doctor`'s surface (`scripts/.spec-surface-baseline.json` lists it under `pyforge-doctor/spec-pyforge-doctor`), so its change takes a `Surface reconcile` line on that Spec's memlog, a `git add` and a scoped stamp, which are the lead session's. `spec-surface-check` exited 0 on the working tree before the commit ("no drift"). The Story's ledger row and its `**Status:**` line in `tickets.toml` move on the lead session's `done`, after the separate review passes. The page's command block names `<wave-branch>` as a branch on `origin`, so the lead session pushes a wave's branch before a Story's worktree is cut from it.
 - **Review and `done`.** One full review, on Sonnet and in a separate session (operator ruling (bx)), read the build's diff and passed it with no finding that sends the Story back: the six ruling labels match steward's Dream character for character, every clause of the Story's When is on the page, each of the 122 patterns turns its part red when removed from its section, and every part Story 164.8's test held still holds. Its five other findings are this story spec's `deferred:` entries and the steward deferred-work ledger's rows. The lane merged into the wave's branch as `4982aa386d`, and the lead session wrote `done` in the wave's pull request, before it merged, through the worktree's own feed on 2026-12-11.
 
-## Criteria from v6 epics.md (Story 164.14)
+## Criteria (Story 164.14)
 
 As the operator who ruled that the move lands in waves and gave the lead session a standing word,
 I want the execution branch's page to state the wave, who merges it and what the standing word reaches,
@@ -156,6 +155,6 @@ So that every build session and every review session follows the procedure the r
 **And** the page quotes no ruling's text as the operator's words beyond the picked labels and (by)'s own words; no script, hook or check changes here; by ruling (p) the Story is done when both halves of steward's suite pass in `pyforge-steward` and the page's test passes, and it leaves no other lane red
 **Status:** done (minted released on 2026-12-11 by the lead session under operator ruling (cd), 'Pre-approve, keep final gate (Recommended)')
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-72` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 11917, the archived Story 164.14's `**FR/AD:**` field: spec-pyforge-steward CAP-199 (as amended 2026-12-11 for operator rulings (bz), (cc) and (cd) of that day); FR-73; no AD moves
+The entry covers `STEWRD-REQ-72` (FR-73).

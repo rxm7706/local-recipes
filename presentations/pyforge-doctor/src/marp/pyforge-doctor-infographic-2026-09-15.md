@@ -27,7 +27,7 @@ DOCTOR · The Physician · `docs/dreams/pyforge-doctor.md`
 
 # PyForge Doctor — the infographic
 
-The poster's acts, one scene each, read beside `PyForge Doctor Infographic standalone.html`. Spec <span data-fact="spec_capabilities">DOCTOR-CAP-1..107</span> · <span data-fact="caps_shipped">78</span> shipped · ticket tree <span data-fact="stories_done_total">244/250</span> stories.
+The poster's acts, one scene each, read beside `PyForge Doctor Infographic standalone.html`. Spec <span data-fact="spec_capabilities">116</span> · <span data-fact="caps_shipped">89</span> shipped · ticket tree <span data-fact="stories_done_total">265/267</span> stories.
 
 ---
 
@@ -39,7 +39,7 @@ PyForge Doctor — check the vitals, diagnose the fault, keep the ecosystem aliv
 
 ## Scene 02 — Act I — Instruments everywhere, one physician
 
-The health signal already exists across Warden's engine self-check, cf_atlas's staleness, advisory, abandonment and adoption signals, the story plans in the ticket tree, the Specs and git. Doctor is the chart over all of them: one closed Source tag per instrument, one tri-state status, one Finding shape, and one report out of a facade whose own code is coordination, ranking and judgement.
+The health signal already exists across Warden's engine self-check, conda_forge_atlas's staleness, advisory, abandonment and adoption signals, the story plans in the ticket tree, the Specs and git. Doctor is the chart over all of them: one closed Source tag per instrument, one tri-state status, one Finding shape, and one report out of a facade whose own code is coordination, ranking and judgement.
 
 ---
 
@@ -83,4 +83,4 @@ Check the vitals. Diagnose the fault. Keep the ecosystem alive. The physician ho
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

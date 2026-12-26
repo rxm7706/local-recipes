@@ -4,30 +4,29 @@ type: feature
 ticket: 1
 status: done
 regenerated: '2026-07-25'
-source: 'epics.md (authoritative intent + acceptance criteria) + shipped code on main'
-original_spec: 'NEVER AUTHORED as a file — wave B9-H4 ran through the in-session agent loop, not bmad-create-story (which wrote files only for waves 0/A/B1-B8), confirmed by the migration session itself. Nothing was lost; there is no original to recover. Intent+ACs below are the real epics.md contract.'
+source: 'tickets.toml (authoritative intent + acceptance criteria) + shipped code on main'
 enriched: '2026-07-25 (merged PR #92 body + main commit log; dev narrative recovered, review-triage partial)'
 ---
 
 > **Contract-spec — no original ever existed (corrected 2026-07-25).** This story
 > (wave B9–H4) was built by the atlas migration's **in-session agent loop**, which —
-> unlike `bmad-create-story` (used only for waves 0/A/B1–B8) — never emitted a per-story
+> unlike `bmad-agent-po` (used only for waves 0/A/B1–B8) — never emitted a per-story
 > spec file. The atlas migration session (`01FYyQvBJuXwySiaMUUYCqBZ`) confirmed this
 > exhaustively: no such file exists in `implementation-artifacts/`, `.bmad-loop/runs/`
 > (which never existed for atlas), any git worktree, git history, or anywhere on disk.
 > **Nothing was lost — there is no original to recover.** This file carries the
 > load-bearing contract (Intent + Acceptance Criteria **verbatim** from the tracked
-> `planning-artifacts/epics.md`) plus a dev narrative reconstructed from the merged record
+> `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`) plus a dev narrative reconstructed from the merged record
 > (the "Dev narrative" section below). A fuller BMAD-story-format reconstruction (Dev
 > Agent Record + File List + Review Triage Log, built from the agent-loop transcripts) is
 > at `../../spec-archive/retro-story-files/7-1-f1.md` — the operator's web-session archive.
 
-## Contract (from epics.md — verbatim, authoritative)
+## Contract (from tickets.toml — verbatim, authoritative)
 
 ### Story F1 (7.1): Complete the DuckDB consolidation + prove the cold-start claim
 
 As the operator,
-I want all legacy-`cf_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
+I want all legacy-`conda_forge_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
 So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not promises.
 
 **Acceptance Criteria:** (spec § 9 Story F1, binding)
@@ -55,7 +54,7 @@ So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not pro
 
 ## Dev Notes
 
-**Planning metadata (from `epics.md`):**
+**Planning metadata (from `tickets.toml`):**
 
 - **FRs:** FR-5.
 - **Invariants:** AD-4 (grep gate), AD-19, SM-C1 (do not chase cold-start).
@@ -72,7 +71,7 @@ So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not pro
 **It is called a grep gate; it is actually an AST scan.** `_sqlite_hits()` parses each module
 and walks the tree for `import sqlite3`, `from sqlite3 import …`, and **dynamic**
 `__import__("sqlite3")` / `import_module("sqlite3")`. The reason matters: a string literal
-mentioning `cf_atlas.db` in a docstring is **not** a hit, so the parity and audit provenance
+mentioning `conda_forge_atlas.db` in a docstring is **not** a hit, so the parity and audit provenance
 comments — which necessarily name the legacy store — do not false-positive. A literal grep
 would have forced those comments to be deleted or obfuscated.
 
@@ -84,7 +83,7 @@ buys diagnosability.
 
 **The one legitimate exception is pinned by test, not by convention.**
 `test_the_only_legacy_sqlite_reader_is_the_parity_comparator_in_tests` asserts the boundary:
-the B4 credentialed comparator reads the **external** legacy `cf_atlas.db` to prove parity
+the B4 credentialed comparator reads the **external** legacy `conda_forge_atlas.db` to prove parity
 before retirement, and it lives in `tests/`, never in `src/`. It reads the old store in order
 to retire it — it is not the migrated engine, and the gate encodes that distinction so nobody
 has to remember it.
@@ -97,7 +96,6 @@ SM-C1: do not chase cold-start. Cold is network-bound and was never the win.
 
 ### References
 
-- [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md#Story-F1]
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#§9-Story-F1]
 - [Architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md]
 
@@ -136,7 +134,7 @@ SM-C1: do not chase cold-start. Cold is network-bound and was never the win.
 
 ### Agent Model Used
 
-In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-dev-story` story-file run.
+In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-agent-dev` story-file run.
 
 ### Completion Notes List
 
@@ -145,7 +143,7 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - (tests/singularity, pixi duckdb-singularity): an AST scan asserts NO sqlite3
   - read/write path anywhere in the migrated pyforge/atlas surface (FR-5/AD-4), and
   - pins the ONE legitimate legacy-SQLite reader — the B4 credentialed parity
-  - comparator that reads the EXTERNAL legacy cf_atlas.db to prove parity before
+  - comparator that reads the EXTERNAL legacy conda_forge_atlas.db to prove parity before
   - retirement — to tests/, never the shipped src package (it reads the OLD store
   - to retire it; it is not the migrated engine). Also asserts DuckDB is present as
   - the engine.
@@ -195,11 +193,13 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9f13e032de` (2026-09-07, "scribe: sprint-ledger-sync -- Story 7.1 + epic-7 flip to done"); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 -- audit-file-refs pass over docs/reference/, capture landed"); also `30589a72e9` (2026-08-07, "herald: Story 7.1 + 7.2 — web dashboard layout, tabs, sidebar, tooltips & inline help"). Ledger row `7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9f13e032de` (2026-09-07, a scribe ledger
+commit: Story 7.1 + epic-7 flip to done); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 --
+audit-file-refs pass over docs/reference/, capture landed"); also `30589a72e9` (2026-08-07, "herald: Story 7.1 + 7.2 —
+web dashboard layout, tabs, sidebar, tooltips & inline help"). Ledger row
+`7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
@@ -207,12 +207,12 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 - frontmatter `status` `shipped` → `done` (ledger row `7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
 - **Delivered 2026-07-18 — PR #92.** Full record: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-f-the-duckdb-singularity/tickets/story-complete-the-duckdb-consolidation-prove-the-cold-plan.md`.
 
 As the operator,
-I want all legacy-`cf_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
+I want all legacy-`conda_forge_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
 So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not promises.
 
 **Acceptance Criteria:** (spec § 9 Story F1, binding)

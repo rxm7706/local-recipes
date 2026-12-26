@@ -46,4 +46,3 @@ Value delivered.
 
 ## Notes
 
-- Converted from v6 `## Epic 6` (ledger key `epic-6`: done).

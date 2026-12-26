@@ -45,8 +45,7 @@ records = ["bmad-method-7.3.0-hb68f8a3_1 (linux-64, osx-arm64)", "bmad-method-7.
 # `bmad-method install -m core-tools#v7.3.0,method#v7.3.0,<code>#v7.3.0 -t <the install ids> -y --no-telemetry`, for
 # another project only (STEWRD-CAP-196); without `method#v7.3.0` the installer can add `method` from its default branch.
 # The conda package is 7.3.0 (operator 2026-12-23, Story 170.4), its Skills CLI 1.9.1. v7.3.0 adds `bmad-distill`
-# and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`. The estate also drops `bmad-build` and
-# `bmad-build-auto`, which v7.3.0 ships (operator 2026-12-23, Story 170.5, STEWRD-CAP-211): `bmad-agent-dev` builds.
+# `bmad-agent-dev`, which v7.3.0 ships (operator 2026-12-23, Story 170.5, STEWRD-CAP-211): `bmad-agent-dev` builds.
 
 [[source]]
 name = "core-tools"
@@ -168,7 +167,7 @@ skills = [
 ]
 
 # The four labs skills, kept by ruling 2026-12-06 (h), at the commit `recipes/bmad-labs-skills` pins (upstream's
-# `main` no longer holds `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
+# `main` does not hold `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
 # Skills CLI runs directly with the four named: `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <four>`.
 [[source]]
 name = "labs"

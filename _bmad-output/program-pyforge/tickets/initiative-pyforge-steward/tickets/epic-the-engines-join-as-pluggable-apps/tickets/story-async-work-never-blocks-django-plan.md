@@ -8,7 +8,7 @@ baseline_revision: 'a1b777252250e954f2fa3dfae6196021dc004d72'
 final_revision: '131eae1b88b913f777f83b578c8a545372f23abc'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/ARCHITECTURE-SPINE.md', '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/SPEC.md']
+context: []
 warnings: []
 ---
 
@@ -56,7 +56,7 @@ warnings: []
 - [x] `src/platform/dbgpt_integration/tasks.py` -- add `soft_time_limit=`/`time_limit=` kwargs to `text_to_sql`'s `@shared_task(...)` decorator, sized above its own documented ~27s-direct/longer-through-the-hop reality (with headroom), without touching `CELERY_TASK_SOFT_TIME_LIMIT`'s global default
 - [x] `src/platform/langflow_integration/tasks.py` (new) -- one small, real, verifiable `@shared_task` that calls something Langflow-side in-process (Pattern A), proving the registry-driven dispatch shape is symmetric across both patterns; add a matching test
 - [x] Real verification (see Verification section): bring up the full compose stack including the new `worker` service, dispatch `text_to_sql.delay(...)` for real, confirm `/ht/` stays responsive concurrently, confirm a deliberately-wrong sidecar host/port produces `DbgptSidecarUnreachableError` (not a hang or a raw exception)
-- [x] Update `sprint-status-ledger.yaml`: `11-3-async-work-never-blocks-django: done`
+- [x] Update the Story's status: `11-3-async-work-never-blocks-django: done`
 
 **Acceptance Criteria:**
 - Given the compose stack with the new `worker` service running, when `text_to_sql.delay(...)` is dispatched, then the task executes out-of-process through a real Celery broker/worker and its result is retrievable (AC1)
@@ -91,18 +91,17 @@ The `Block If` did not trigger: `lfx.processing.process.run_graph` (imported by 
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `8bea0ed706` (2026-08-21, "Merge pull request #599 from rxm7706/steward/11-3-async-worker-wiring-land"). Ledger row `11-3-async-work-never-blocks-django: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-engines-join-as-pluggable-apps/tickets/story-async-work-never-blocks-django-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/platform/compose/compose.yml`, `src/platform/dbgpt_integration/tasks.py`, `src/platform/dbgpt_integration/tests.py`, `src/platform/langflow_integration/tasks.py`, `src/platform/langflow_integration/tests.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `8bea0ed706` (2026-08-21, "Merge pull
+request #599 from rxm7706/steward/11-3-async-worker-wiring-land"). Ledger row `11-3-async-work-never-blocks-django:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 11.3)
+## Criteria (Story 11.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-11.1, S-11.2 • **FR/AD:** pap:PLTFRM-CAP-4, pap:AD-17
 **Surface:** `src/platform/config/celery*`, worker wiring
@@ -112,6 +111,6 @@ REST call to the sidecar's AWEL endpoint (never through the public edge) — the
 responsive under a long-running agent task, and the new failure mode (timeout / partial
 result, now including a sidecar-unreachable case) is named and handled, not discovered.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 973, the archived Story 11.3's `**FR/AD:**` field: pap:CAP-4, pap:AD-17
+The entry covers `PLTFRM-CAP-4`.

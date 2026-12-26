@@ -8,8 +8,7 @@ baseline_revision: '822bc2a96f3e1d16c7c75316a78f5a278ab4b0ce'  # this run's actu
 final_revision: '2c3d032c9afbf5082f0336f193e681de3f12be10'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-jira-github-projects-sync/SPEC.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -21,7 +20,7 @@ warnings: ['oversized']
 `sync reconcile` requires exactly one of `--github-item`/`--jira-issue` per invocation. The
 architecture's default operating mode, `trigger=schedule` (AD-1, default over webhook), depends
 on a candidate-enumeration step that decides which linked items to reconcile on each tick --
-inserted 2026-08-13 by `bmad-correct-course` (`sprint-change-proposal-2026-08-13.md`) as a
+inserted 2026-08-13 by `bmad-agent-po` (`sprint-change-proposal-2026-08-13.md`) as a
 genuine decomposition gap: no story ever assigned this producer. `trigger=schedule` cannot
 actually run today.
 
@@ -198,7 +197,7 @@ pyforge-steward-dogfood` -- both checks green, drift clean.
 Cold-context review of the full story diff since this run's true baseline (`822bc2a96f3e...`,
 recovered per the Auto Run Result session note above), covering `sync.py`, `cli.py`,
 `test_sync_duty.py`, and `test_sync_reconcile_propagation.py`. Blind Hunter
-(`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`) ran
+(`bmad-review`) and Edge Case Hunter (`bmad-review`) ran
 independently, no shared context. Every finding below was verified by hand against the actual
 worktree source before triage, not taken at face value from either reviewer's report.
 
@@ -367,8 +366,8 @@ surface are untouched, per the frozen contract's "Always"/"Never".
 - `_bmad-output/implementation-artifacts/spec-8-4-the-schedule-trigger-enumerates-real-candidates.md`
   -- this file (task/AC checkmarks, Review Triage Log, this section).
 
-**Review findings breakdown:** Blind Hunter (`bmad-review-adversarial-general`) and Edge Case
-Hunter (`bmad-review-edge-case-hunter`) ran independently, no shared context, over the full diff.
+**Review findings breakdown:** Blind Hunter (`bmad-review`) and Edge Case
+Hunter (`bmad-review`) ran independently, no shared context, over the full diff.
 16 unique findings after dedup (6 were raised by both reviewers independently, e.g. the missing
 `OSError`/`URLError` catch and the missing `null`-node guard -- counted once each). 9 patched
 (4 medium: unhandled `null` `nodes`/`pageInfo`, an unguarded `null` node crashing enumeration, an
@@ -419,7 +418,7 @@ worth a future story if a deployed board proves large enough to need them.
 
 ### 2026-08-13 — Session note: work recovered from an abandoned sibling attempt
 
-This run's harness re-invoked `bmad-dev-auto 8-4-the-schedule-trigger-enumerates-real-candidates`
+This run's harness re-invoked `bmad-agent-dev 8-4-the-schedule-trigger-enumerates-real-candidates`
 as a fresh attempt (dev-2, same run `20260813-160412-936a`) even though this exact spec already
 existed with `status: done` above. Investigation found the completed, twice-reviewed
 implementation was real but orphaned: the orchestrator's `dev-decision` log recorded the reason as
@@ -498,12 +497,12 @@ board-wide `fieldValues(first: 50)` cap) are real but bounded -- neither blocks 
 Acceptance Criteria, and both are pre-existing whole-CLI/whole-module characteristics this
 story's new batch mode surfaces more consequentially rather than causes outright.
 
-## Criteria from v6 epics.md (Story 8.4)
+## Criteria (Story 8.4)
 
 **FR/AD:** FR-27 (AD-2/AD-5) • **Effort:** M • **Deps:** S-8.1
 **Given** `trigger=schedule` fires **Then** every linked item whose current `updated_at`
 differs from its recorded per-field baseline is selected as a candidate and reconciled through
 the existing single-pair `reconcile()` engine, in one run, with no `--github-item`/
 `--jira-issue` pair required per invocation.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated.*

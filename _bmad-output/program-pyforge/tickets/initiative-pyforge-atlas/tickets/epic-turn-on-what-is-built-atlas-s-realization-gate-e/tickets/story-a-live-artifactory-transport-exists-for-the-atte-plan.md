@@ -95,7 +95,7 @@ exactly one HTTP round-trip per `AqlRequest`.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 24.4)
+## Criteria (Story 24.4)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** unblocks Story 24.2's credentialed path • operator request 2026-09-10
 **Surface:** `src/shared/packages/pyforge-atlas/tools/live_artifactory_transport.py` (new — NOT inside `src/pyforge/atlas/`, which `tests/unit/catalog/test_no_inline_io.py`'s `IO_DENYLIST` bans `requests`/`urllib3`/`httpx` from anywhere in; `tools/` mirrors the existing `tools/bootstrap.py` sibling-location precedent for attended-operator scripts), `src/shared/packages/pyforge-atlas/tests/tools/test_live_artifactory_transport.py`

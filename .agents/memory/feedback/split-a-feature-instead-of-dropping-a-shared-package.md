@@ -11,4 +11,3 @@ Dropping a package from a feature changes every environment that composes the fe
 
 **How to apply:** List the environments composing the feature (`grep -n '<feature>' pixi.toml`) before editing it.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (3)

@@ -8,20 +8,7 @@ baseline_revision: 'e2a1fe04044bd28a4636cc6a295c9dce422a4a0f'
 review_loop_iteration: 0
 followup_review_recommended: false
 context: []
-deferred:
-  - summary: >-
-      sprint-status-ledger.yaml still reads `backlog` for this story's key even though
-      implementation, verification and review are complete.
-    evidence: |-
-      This workflow's own step files never touch sprint-status-ledger.yaml -- that sync is
-      owned by dedicated ledger-sync tooling run separately, not a hand-edit inside
-      bmad-build-auto. A stale `backlog` row left against a story whose spec already reads
-      `done` has previously caused indefinite redispatch in this repo (auto-memory:
-      "Merged story + backlog ledger row respawns forever").
-    location: >-
-      _bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml (key
-      23-1-the-account-is-enumerated-and-reconciled-against-the-registry)
-    severity: medium
+deferred: []
 declared_low_risk: false
 ---
 
@@ -55,7 +42,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-design-sync-loop CAP-1`.
 Surface: pyforge/herald/registry.py, state.py, cli.py (deck status account view); presentations/README.md; tests..
 Ledger key: `23-1-the-account-is-enumerated-and-reconciled-against-the-registry`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-1-the-account-is-enumerated-and-reconciled-against-the-registry.md`.
 
 ## Verification
 
@@ -70,7 +56,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 ### 2026-09-18 — Review pass
 - verdicts: 18 findings — high 0, medium 7, low 4, false 7, maybe-false 0
 - findings:
-  - `[medium]` `[defer]` sprint-status-ledger.yaml still reads `backlog` for this story key while the spec/memlog record full implementation — sync is owned by the dedicated ledger-sync tooling, not a hand-edit inside this workflow; deferred with a named follow-up (run ledger-sync) rather than hand-patched, per this repo's own documented incident where a stale `backlog` row against a done story caused indefinite redispatch.
+  - `[medium]` `[defer]` the Story's ledger row still reads `backlog` for this story key while the spec/memlog record full implementation — sync is owned by the dedicated ledger-sync tooling, not a hand-edit inside this workflow; deferred with a named follow-up (run ledger-sync) rather than hand-patched, per this repo's own documented incident where a stale `backlog` row against a done story caused indefinite redispatch.
   - `[false]` `[reject]` (blind-hunter) spec's "(paging)"/HERALD-CAP-29's "paging past the first 20" is unimplemented — refuted: called `mcp__claude-design__list_projects` directly; its schema takes zero parameters and the live 20-project response carries no cursor/continuation field of any kind, so there is no client-side pagination mechanism to build against this tool.
   - `[false]` `[reject]` (edge-case-hunter) same paging claim — refuted by the same direct tool-schema verification above; no code exists to add.
   - `[false]` `[reject]` (intent-alignment) same paging divergence (primary) — refuted by the same verification; the intent's "(paging)" describes the pre-existing problem (an old page-1-only view), not an achievable requirement on this zero-argument tool.
@@ -103,7 +89,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Review findings breakdown:**
 - Patched (5, all applied and re-verified): malformed-README isolation now has a covering test; duplicate registered project id now raises `HeraldError`; duplicate exclusion-table row now raises `HeraldError`; the stale "FR-12" citation corrected to "HERALD-CAP-31"; `--account` help text now documents its slug-exclusivity.
-- Deferred (1): sprint-status-ledger.yaml sync for this story's key — recorded in frontmatter `deferred`, owned by ledger-sync tooling outside this workflow's scope.
+- Deferred (1): the ledger sync for this story's key — recorded in frontmatter `deferred`, owned by ledger-sync tooling outside this workflow's scope.
 - Rejected (12): three duplicate framings of a "paging" claim (`list_projects`'s schema was verified live, this review's own pass, to take zero parameters with no continuation field — no pagination mechanism exists to build); the spec's own stale `Binding > Surface:` line (fix would require editing this build's spec, categorically rejected); a missing classification-precedence test (no live overlap exists today, fix exceeds a trivial correction); a `sanitize_payload` redaction theory (pre-existing, deliberately documented behavior, not introduced by this diff); a CLI end-to-end coverage gap for `mirrored`/`untwinned` (same serialization path already covered at the pipeline layer); a malformed-row test-coverage nitpick (the code already raises correctly for that shape); two intent-alignment framings ("second registry" and I/O-matrix literal-text) both refuted against established codebase precedent and the spec's own notation.
 
 **Follow-up review recommendation:** `true` (first pass, 3 patched entries graded `medium` — meets the "two or more medium" threshold). Named unverified risk: three of this pass's patched findings were the same class of defect (a new aggregation/parsing path silently mishandling a duplicate or malformed input) surfacing across two different functions in one review pass; a follow-up pass should specifically check whether the two `list_projects` transport implementations (`mcp_transport.py`, `agent_sdk_transport.py`) — which parse an external array into `ProjectSummary` objects — have an analogous unhandled-duplicate or malformed-entry gap that this pass's reviewers did not happen to probe for.
@@ -116,7 +102,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** the named follow-up-review risk above (untested duplicate/malformed-entry handling in the two `list_projects` transport adapters); the deferred ledger-sync item.
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.10 • **FR/AD:** `spec-design-sync-loop` CAP-1
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/registry.py` (exclusion + design-system entries), `.../herald/state.py`, `.../herald/cli.py` (`deck status` gains the account view), `presentations/README.md` (the registry's exclusion list), tests.

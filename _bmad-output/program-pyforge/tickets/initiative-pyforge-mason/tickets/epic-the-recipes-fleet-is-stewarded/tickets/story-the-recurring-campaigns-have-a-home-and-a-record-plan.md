@@ -46,7 +46,7 @@ and no new stories.
 - Never author a new file under `docs/specs/`.
 - Never mint `.claude/skills/pyforge-mason/`.
 - Never edit `recipes/**` as part of this promotion.
-- Never hand-edit `sprint-status-ledger.yaml`.
+- Never hand-edit a plan's `status`.
 - Never read dormancy as a failed capability — the success criterion is "evidence
   lands when a wave runs."
 
@@ -66,13 +66,12 @@ and no new stories.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` — Track A/B; Waves B–F evidence; Wave H remaining.
 - `docs/how-to/feedstock-platform-expansion.md` — dual-goal per-feedstock workflow.
 - `docs/how-to/feedstock-failure-remediation.md` — FLAKE / REAL_FIX / BLOCKED loop.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-fleet-stewardship/` — MASON-CAP-20 pointer + `.memlog.md`.
 - `docs/dreams/fleet-stewardship.md` — archived practice Dream.
 
 ## Tasks & Acceptance
 
 **Execution:**
-- `docs` — bind MASON-CAP-20 to Story 17.3 (already in `epics.md`).
+- `docs` — bind MASON-CAP-20 to Story 17.3 (already in `tickets.toml`).
 - `docs` — this file is the tracked story-spec promotion.
 
 **Acceptance Criteria:**
@@ -82,7 +81,7 @@ and no new stories.
 
 ## Spec Change Log
 
-- 2026-09-18: Promoted tracked `spec-<ledger-key>.md` from `epics.md` + MASON-CAP-20 verified line. No new implementation.
+- 2026-09-18: Promoted tracked `spec-<ledger-key>.md` from `tickets.toml` + MASON-CAP-20 verified line. No new implementation.
 
 ## Review Triage Log
 
@@ -112,7 +111,7 @@ Status: done
 This file is the missing tracked story spec for ledger key
 `17-3-the-recurring-campaigns-have-a-home-and-a-record`.
 
-## Criteria from v6 epics.md (Story 17.3)
+## Criteria (Story 17.3)
 
 As a recipe maintainer,
 I want refresh (Track A/B), platform expansion and red-PR remediation to run as named,

@@ -922,7 +922,7 @@ def test_a_remote_named_in_non_utf8_never_crashes_a_landing_check(repo: Path, tm
 
 @pytest.mark.usefixtures("non_utf8_file_names", "non_utf8_git_arguments")
 def test_delete_of_a_pruned_non_utf8_workspace_never_crashes(repo: Path, tmp_path: Path) -> None:
-    """Review 10: ``worktree remove`` echoes a path git no longer lists; its output is never decoded."""
+    """Review 10: ``worktree remove`` echoes a path git does not list; its output is never decoded."""
     bookkeeping = repo / ".steward" / "workspaces.yaml"
     odd = tmp_path / os.fsdecode(b"gone\xff-wt")
     start_workspace("gone", root=repo, bookkeeping=bookkeeping, path=odd, from_ref="origin/main")
@@ -1053,7 +1053,7 @@ def test_a_pruned_present_workspace_in_a_non_utf8_repository_never_crashes(tmp_p
     wt = base_dir / "d1-wt"
     start_workspace("d1", root=work, bookkeeping=bookkeeping, path=wt, from_ref="origin/main")
     admin = Path(_git("rev-parse", "--absolute-git-dir", cwd=wt).stdout.strip())
-    shutil.rmtree(admin)  # git no longer lists it; the directory stays, its .git link now dangles
+    shutil.rmtree(admin)  # git does not list it; the directory stays, its .git link dangles
     result = clean_workspaces(
         slug="d1", root=work, bookkeeping=bookkeeping, archive_dir=base_dir / "a", confirm=lambda _slug: True
     )
@@ -1068,7 +1068,7 @@ def test_a_workspace_the_user_cannot_enter_is_an_error_row_and_the_sweep_goes_on
     locked_out = tmp_path / "w-wt"
     start_workspace("w", root=repo, bookkeeping=bookkeeping, path=locked_out, from_ref="origin/main")
     admin = Path(_git("rev-parse", "--absolute-git-dir", cwd=locked_out).stdout.strip())
-    shutil.rmtree(admin)  # git no longer lists it
+    shutil.rmtree(admin)  # git does not list it
     other = tmp_path / "z-wt"
     start_workspace("z", root=repo, bookkeeping=bookkeeping, path=other, from_ref="origin/main")
     locked_out.chmod(0)

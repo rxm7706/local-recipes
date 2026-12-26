@@ -14,14 +14,14 @@ source_pin: 'conda-forge-expert v8.108.0'
 
 > **Re-grounded 2026-10-04** (`source_pin` → **conda-forge-expert v8.91.5**; hand pass per [SYNC-RUNBOOK.md](SYNC-RUNBOOK.md) Step 2, after the `bmad-drift` `surface-changed` warns pixi_envs 30 → 35, gotcha_max 117 → 120 and skill_version 8.90.5 → 8.91.5 against the 2026-09-12 baseline). One structural change in the window: the default pixi env is now `pyforge-guild` (`pixi.toml`'s `# default-env: pyforge-guild` line, with `default` as its alias), not `local-recipes`. Live factory row (2026-10-04, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G120** · CFE **v8.91.5**; schema, MCP tools and atlas phases are unchanged. Gotchas added since G113: G114 (a noarch recipe's local build proves only the native leg), G115 (staged-recipes discards the `__win` variant of a noarch recipe), G116 (a noarch recipe with a `build.bat` but no `__unix`/`__win` split ships only the build platform's entry point), G117 (`pixi upgrade --pinning-strategy latest-up` deletes deliberate upper bounds), G118 (one name, a different artifact on another channel), G119 (`pixi lock` keeps a locked record past a new `channel =` pin) and G120 (a Maven source build is not the published jar). pixi **36 environments** across **36 features**: the `[environments]` keys plus the `[environments.python-agent-platform]` table (the drift check counted only the former, and read 35, until doctor Story 6.12). The five added since the baseline are `pyforge-guild` and its alias `default` (the Guild runtime env), `pyforge-foundry-full` and `pyforge-foundry-full-stack` (the laptop SBOM install and its local platform stack, fnd:CUTOVR-CAP-12), and `site`. Body figures below that predate this pass (15 / 18 / 20 / 26 / 28 envs, a `local-recipes` default env, G1–G107 / G1–G110 / G1–G113, 3,887 lines) are historical; read them against the live numbers here. Release notes for the window: `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
-> **Re-grounded 2026-12-06** (`source_pin` → **conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). The integration fact that moved is the environment each part runs in: the recipe tasks, the atlas CLIs and the MCP server run in `cfe`, and the detectors run in `pyforge-guild`. The Family 1 environment table in this document's body predates that move; a dated note above it gives the live rows. The MCP server is now also launched from two tracked configs, `.cursor/mcp.json` and `.agents/mcp_config.json`, both in `cfe`, so Contract 7b (MCP registration as an operator step, not a repo artifact) now holds for Claude Code only; a dated note under it says so. The other contracts between the parts did not change. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and no longer in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. In this document's body these statements also predate the window's changes and stay as written: the MCP server described as registered by hand in `~/.claude.json`, or as registered by nothing in the repository (true for Claude Code only, since `.cursor/mcp.json` and `.agents/mcp_config.json` are tracked); the cf-graph cache named `cf-graph-countyfair.tar.gz` (four `cf-graph-<kind>.tar.gz` files since v8.102.0; the old name is a fallback); `staged-recipes-linter.yml` and `scripts/linter.py` described as a gate on every PR (the workflow was deleted 2026-10-14, steward Story 99.7). These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
+> **Re-grounded 2026-12-06** (`source_pin` → **conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). The integration fact that moved is the environment each part runs in: the recipe tasks, the atlas CLIs and the MCP server run in `cfe`, and the detectors run in `pyforge-guild`. The Family 1 environment table in this document's body predates that move; a dated note above it gives the live rows. The MCP server is now also launched from two tracked configs, `.cursor/mcp.json` and `.agents/mcp_config.json`, both in `cfe`, so Contract 7b (MCP registration as an operator step, not a repo artifact) now holds for Claude Code only; a dated note under it says so. The other contracts between the parts did not change. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and not in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. In this document's body these statements also predate the window's changes and stay as written: the MCP server described as registered by hand in `~/.claude.json`, or as registered by nothing in the repository (true for Claude Code only, since `.cursor/mcp.json` and `.agents/mcp_config.json` are tracked); the cf-graph cache named `cf-graph-countyfair.tar.gz` (four `cf-graph-<kind>.tar.gz` files since v8.102.0; the old name is a fallback); `staged-recipes-linter.yml` and `scripts/linter.py` described as a gate on every PR (the workflow was deleted 2026-10-14, steward Story 99.7). These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
 
 The five parts of `local-recipes` are conceptually separable but **operationally interdependent** — with one important asymmetry. Parts 1–4 (the factory) are tightly coupled by a shared `scripts/` directory, a shared data directory, and a shared auth chain. **Part 5 (the product line) is coupled to almost none of that on purpose**: it shares the pixi workspace and the `pyforge` namespace, and nothing else. Reading Part 5's contracts as "more of the same" is the single easiest way to misunderstand this system.
 
 This document is the contract sheet: what each part expects from the others, where data flows, where coupling lives, where it is deliberately absent, and where the cross-cutting concerns (auth, env vars, security, governance) sit.
 
-A rebuild that gets the parts right individually but misses these contracts will produce a non-functional system. Read this *after* the four architecture docs (`architecture-{conda-forge-expert,cf-atlas,mcp-server,bmad-infra}.md`); Part 5 has no part-doc, so its detail lives here and in `_bmad-output/projects/pyforge-*/planning-artifacts/`.
+A rebuild that gets the parts right individually but misses these contracts will produce a non-functional system.
 
 ---
 
@@ -52,7 +52,7 @@ A rebuild that gets the parts right individually but misses these contracts will
                                               │                           │                       │
                                               ▼ (atlas pipeline)          ▼ (MCP wire format)     │
                                 ┌──────────────────────────┐   ┌────────────────────────┐         │
-                                │   Part 2: cf_atlas        │   │  Part 3: MCP server     │         │
+                                │   Part 2: conda_forge_atlas        │   │  Part 3: MCP server     │         │
                                 │   - 22 exec. phases       │   │  - 46 tools (44 sync    │         │
                                 │     (B → S; 23 cataloged) │◀──│    + 2 async), stdio    │         │
                                 │   - schema v29            │   │  - thin subprocess      │         │
@@ -83,7 +83,7 @@ A rebuild that gets the parts right individually but misses these contracts will
                           ┌───────────────────────────────────────────────────┐                     │
                           │  Shared state: .claude/data/conda-forge-expert/   │◀────────────────────┘
                           │  ★ ABSENT in this checkout (gitignored, unbuilt)  │
-                          │  - cf_atlas.db (SQLite WAL)                       │
+                          │  - conda_forge_atlas.db (SQLite WAL)                       │
                           │  - vdb/, vdb-cache/                                │
                           │  - cve/                                            │
                           │  - pypi_conda_map.json                             │
@@ -123,21 +123,21 @@ Each contract is a relationship between two parts (or a part and a shared resour
 
 ### Contract 1: Part 1 ↔ Part 2 — Shared `scripts/` directory
 
-**Description**: cf_atlas lives **inside** Part 1's `.claude/skills/conda-forge-expert/scripts/` directory. The orchestrator (`conda_forge_atlas.py`), the 22 executable phase functions, the query CLIs, and the support modules (`_cf_graph_versions.py`, `_parquet_cache.py`, `_sbom.py`) are all in this directory alongside Part 1's recipe-lifecycle scripts.
+**Description**: conda_forge_atlas lives **inside** Part 1's `.claude/skills/conda-forge-expert/scripts/` directory. The orchestrator (`conda_forge_atlas.py`), the 22 executable phase functions, the query CLIs, and the support modules (`_cf_graph_versions.py`, `_parquet_cache.py`, `_sbom.py`) are all in this directory alongside Part 1's recipe-lifecycle scripts.
 
 **Why this coupling exists**: the atlas serves Part 1's recipe-authoring queries (`scan_for_vulnerabilities`, `check_dependencies`, `behind-upstream`, etc.). Moving the atlas to a separate directory would force Part 1's scripts to import across a module boundary that doesn't exist today.
 
 **Rebuild implication**: don't try to separate Part 2 into its own subdirectory or package. The shared `scripts/` is the contract.
 
-**Correction (2026-07-25)**: this contract is intact, but it is no longer the *only* atlas. Part 5's `pyforge-atlas` is a separate, properly-packaged reimplementation living outside `.claude/` entirely (Contract 12). The rule above still binds the legacy pipeline — it is not an argument against the reimplementation, and a rebuild should not "resolve" the apparent tension by merging them.
+**Correction (2026-07-25)**: this contract is intact, but it is not the *only* atlas. Part 5's `pyforge-atlas` is a separate, properly-packaged reimplementation living outside `.claude/` entirely (Contract 12). The rule above still binds the `conda_forge_atlas.py` pipeline — it is not an argument against the reimplementation, and a rebuild should not "resolve" the apparent tension by merging them.
 
 ### Contract 2: Parts 1+2 → Shared data directory
 
-**Description**: Both parts read/write `.claude/data/conda-forge-expert/`. Part 2 owns the writes (atlas phases populate `cf_atlas.db`, the cve_manager populates `cve/`, vdb tools populate `vdb/`); Part 1 owns the reads (recipe-lifecycle scripts query cf_atlas.db for intelligence).
+**Description**: Both parts read/write `.claude/data/conda-forge-expert/`. Part 2 owns the writes (atlas phases populate `conda_forge_atlas.db`, the cve_manager populates `cve/`, vdb tools populate `vdb/`); Part 1 owns the reads (recipe-lifecycle scripts query conda_forge_atlas.db for intelligence).
 
 **Data directory contents** (as documented; see the correction below):
-- `cf_atlas.db` + `cf_atlas.db-shm` + `cf_atlas.db-wal` — SQLite (WAL mode) primary
-- `cf_atlas_meta.json` — atlas run metadata
+- `conda_forge_atlas.db` + `conda_forge_atlas.db-shm` + `conda_forge_atlas.db-wal` — SQLite (WAL mode) primary
+- `conda_forge_atlas_meta.json` — atlas run metadata
 - `cf-graph-<kind>.tar.gz` — cf-graph offline snapshot, four files since v8.102.0 (corrected 2026-12-06; `cf-graph-countyfair.tar.gz` is the pre-split fallback)
 - `pypi_conda_map.json` — PyPI→conda name cache
 - `vdb/`, `vdb-cache/` — AppThreat vulnerability DB
@@ -149,7 +149,7 @@ Each contract is a relationship between two parts (or a part and a shared resour
 
 **Rebuild implication**: data directory location is referenced by name in many scripts. Changing it requires a sweep.
 
-**Correction (2026-07-25)**: the "(verified)" tag on the contents list is no longer honest — **`.claude/data/conda-forge-expert/` does not exist in this checkout at all**. It is gitignored and the atlas has never been built in this working tree. The list above is the *expected* layout per the code that writes it (which is verifiable), not an observed directory listing (which is not). Mark every downstream row-count, cache-size or freshness claim accordingly. **[UNVERIFIABLE IN THIS CHECKOUT]**
+**Correction (2026-07-25)**: the "(verified)" tag on the contents list is not honest — **`.claude/data/conda-forge-expert/` does not exist in this checkout at all**. It is gitignored and the atlas has never been built in this working tree. The list above is the *expected* layout per the code that writes it (which is verifiable), not an observed directory listing (which is not). Mark every downstream row-count, cache-size or freshness claim accordingly. **[UNVERIFIABLE IN THIS CHECKOUT]**
 
 **Also**: Part 5 does **not** participate in this contract. `pyforge-atlas` writes Parquet under its own `data/<layer>/<dataset>/`; the two stores never share a path.
 
@@ -201,7 +201,7 @@ Defined in `CLAUDE.md` § "BMAD ↔ conda-forge-expert integration":
 
 **Rebuild implication**: CLAUDE.md is load-bearing. A rebuild that doesn't reproduce Rules 1 + 2 verbatim will degrade BMAD-CFE coordination silently.
 
-**Correction (2026-07-25)**: two additions to the mandate set, same prose-enforced character. (1) **CI-gate pre-emption**: any PR touching files outside `recipes/` must carry the `maintenance` label, and any PR touching `pixi.toml` must ship a regenerated `environment.yaml` — pre-empted at PR-open, not after red CI (see Cross-Cutting Concerns § CI gates). Since every Part 4 and Part 5 change is outside `recipes/` by definition, this is now a routine part of the BMAD↔repo handoff. (2) **Story-spec promotion**: `bmad-loop` drafts a story spec into the run's gitignored `implementation-artifacts/`; after merge it must be **promoted into the tracked `planning-artifacts/specs/`**. Story specs are durable, not Tier-3. The motivating incident (pyforge-warden losing 13 of 31 story specs to worktree teardown) is exactly the silent degradation this contract section exists to prevent.
+**Correction (2026-07-25)**: two additions to the mandate set, same prose-enforced character. (1) **CI-gate pre-emption**: any PR touching files outside `recipes/` must carry the `maintenance` label, and any PR touching `pixi.toml` must ship a regenerated `environment.yaml` — pre-empted at PR-open, not after red CI (see Cross-Cutting Concerns § CI gates). Since every Part 4 and Part 5 change is outside `recipes/` by definition, this is now a routine part of the BMAD↔repo handoff. (2) **Story-spec promotion**: `bmad-loop` drafts a story spec into the run's gitignored `implementation-artifacts/`; after merge it must be **promoted into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`**. Story specs are durable, not Tier-3. The motivating incident (pyforge-warden losing 13 of 31 story specs to worktree teardown) is exactly the silent degradation this contract section exists to prevent.
 
 ### Contract 5: Parts 1–3 → `_http.py` cross-cutting auth chain
 
@@ -224,7 +224,7 @@ Defined in `CLAUDE.md` § "BMAD ↔ conda-forge-expert integration":
 `skip_auth=True` returns an empty dict without consulting any env var or netrc entry — the call-site opt-out for known-public endpoints (e.g. `dev.azure.com`'s public feedstock-builds project). Its docstring names it the mitigation "until a host allowlist lands".
 
 **Correction (2026-07-25)** — three things in the previous version of this contract were **wrong**, not merely stale:
-- The GitHub step used `Authorization: token <...>`. It is **`Bearer`** (`_http.py` line 223). A rebuild copying the old scheme would send a header GitHub no longer accepts for fine-grained tokens.
+- The GitHub step used `Authorization: token <...>`. It is **`Bearer`** (`_http.py` line 223). A rebuild copying the old scheme would send a header GitHub does not accept for fine-grained tokens.
 - **truststore was listed as step 1 of the *auth* chain.** It is not an auth step — it is TLS/CA verification, applied once at process start, in a different function. Conflating them demotes the real step 1 (the JFrog header), which is the step carrying the security defect.
 - The chain was presented as **linear**; it is **host-branching**, and `JFROG_USERNAME`/`JFROG_PASSWORD` Basic auth was missing entirely.
 
@@ -261,7 +261,7 @@ Defined in `CLAUDE.md` § "BMAD ↔ conda-forge-expert integration":
 
 **Rebuild implication**: keep envs separate. Conda-resolve concerns get cheaper when the default env is lean; vuln-db users pay the cost only when scanning.
 
-**Correction (2026-07-25)**: `vuln-db` is no longer the *only* env-separation contract — it is now the mildest instance of a general rule. Six **product** envs (Contract 8) each set `no-default-feature = true`, which is a stronger separation than `vuln-db`'s (they exclude the default dependency set entirely rather than adding to it). The rationale generalizes accordingly: env membership is a **contract**, and a cross-env dependency union silently drops deps — it has broken `main` twice (PRs #113, #115). See Cross-Cutting Concerns § Pixi env contract.
+**Correction (2026-07-25)**: `vuln-db` is not the *only* env-separation contract — it is now the mildest instance of a general rule. Six **product** envs (Contract 8) each set `no-default-feature = true`, which is a stronger separation than `vuln-db`'s (they exclude the default dependency set entirely rather than adding to it). The rationale generalizes accordingly: env membership is a **contract**, and a cross-env dependency union silently drops deps — it has broken `main` twice (PRs #113, #115). See Cross-Cutting Concerns § Pixi env contract.
 
 ### Contract 7: Part 3 ↔ Out-of-band state files
 
@@ -280,7 +280,7 @@ Both gitignored. Tolerated when absent.
 
 ### Contract 7b: Part 3 ↔ Claude Code — server registration lives outside the repo
 
-**Description**: the legacy MCP server is registered in **`~/.claude.json`** (user-level), with **stdio** transport. There is **no `.mcp.json` in the repo**, and `.claude/settings.json` carries **no `mcpServers` block**.
+**Description**: the `conda_forge_server.py` MCP server is registered in **`~/.claude.json`** (user-level), with **stdio** transport. There is **no `.mcp.json` in the repo**, and `.claude/settings.json` carries **no `mcpServers` block**.
 
 *(2026-12-06: this contract now holds for Claude Code only. `.cursor/mcp.json` and `.agents/mcp_config.json` are tracked and launch the server in the `cfe` environment, so for Cursor and Antigravity the registration is a repo artifact.)*
 
@@ -327,38 +327,35 @@ For `pyforge-doctor` the extra is **declared but not yet wired** — Doctor's co
 - 7 pipeline runners: `run_core_pipeline`, `run_vcs_health_pipeline`, `run_pypi_intelligence_pipeline`, `run_vulnerability_pipeline`, `run_seed_gaps_pipeline`, `run_universal_sbom_pipeline`, `run_derived_artifacts_pipeline`
 - 4 introspection/query: `read_atlas_dataset`, `list_atlas_pipelines`, `list_atlas_datasets`, `query_vizro_ai`
 
-**This is separate from and additive to the legacy 46-tool server (Contract 3).** The two surfaces:
-- expose **different** capabilities (recipe lifecycle + cf_atlas queries vs. Kedro pipeline execution + Parquet dataset reads)
+**This is separate from and additive to the 46-tool `conda_forge_server.py` server (Contract 3).** The two surfaces:
+- expose **different** capabilities (recipe lifecycle + conda_forge_atlas queries vs. Kedro pipeline execution + Parquet dataset reads)
 - follow **different** internal patterns (subprocess wrappers over a foreign script tree vs. in-process calls into its own library)
 - are registered **independently** by the operator (Contract 7b)
 
-**Rebuild implication**: never quote a combined tool count, and never route a legacy tool through the new server or vice versa. The counts to state are "46 (legacy)" and "11 (pyforge-atlas)". Conflating them is the most likely documentation error in this area, which is why it is called out in three places.
+**Rebuild implication**: never quote a combined tool count, and never route a `conda_forge_server.py` tool through the `pyforge-atlas` server or vice versa. The counts to state are "46 (`conda_forge_server.py`)" and "11 (pyforge-atlas)". Conflating them is the most likely documentation error in this area, which is why it is called out in three places.
 
 ### Contract 11: Part 4 internal — the active-project switch is marker **plus** symlinks
 
 **Description**: selecting the active BMAD project requires **two** things to agree:
 
-1. the `.active-project` marker file (`_bmad/custom/.active-project`), resolved by `_bmad/scripts/resolve_config.py` in priority order CLI flag > `BMAD_ACTIVE_PROJECT` env var > marker > none; and
 2. two **gitignored symlinks**:
    ```
-   _bmad-output/planning-artifacts       -> projects/<slug>/planning-artifacts
    _bmad-output/implementation-artifacts -> projects/<slug>/implementation-artifacts
    ```
 
-**Why the symlinks are the load-bearing half**: `_bmad/bmm/config.yaml` hard-codes `planning_artifacts: "{project-root}/_bmad-output/planning-artifacts"`, and that key **does not compose** with a project's `output_folder` override. So **every BMAD skill that writes planning artifacts resolves through the symlinks**, not through the marker. The marker governs config layering; the symlinks govern where bytes land.
+So **every BMAD skill that writes planning artifacts resolves through the symlinks**, not through the marker. The marker governs config layering; the symlinks govern where bytes land.
 
 **The failure mode** is silent and cross-project: when the two disagree, a write-skill targets the *other* project. Live near-miss 2026-07-14 — symlinks on `pyforge-warden`, marker on `local-recipes`; a routine local-recipes doc re-sync would have overwritten pyforge-warden's PRD, epics and architecture.
 
 **Mitigations, in order of strength**:
-- Always switch via `scripts/bmad-switch <slug>` — since 2026-07-14 it re-points the symlinks **atomically and writes the marker last**, so a failed re-point cannot desync. Never hand-edit the marker.
-- `scripts/bmad-switch --current` / `--list` warn on desync; heed the warning before any write-skill.
-- **HARD rule (2026-07-25): parallel agents address projects by physical path and never call `scripts/bmad-switch`.** The marker+symlink pair is per-working-tree global state — a mutex nobody holds. Reading another project's artifacts never requires switching; read the path directly.
+- Never hand-edit the marker.
+- Reading another project's artifacts never requires switching; read the path directly.
 
-**Rebuild implication**: reproduce **both halves**, and reproduce the atomic ordering inside `bmad-switch`. A rebuild that ships only the marker will appear to work for one project and corrupt the second.
+A rebuild that ships only the marker will appear to work for one project and corrupt the second.
 
 ### Contract 12: Part 5 ↔ Part 2 — parallel reimplementation bound by parity, *not* a replacement
 
-**Description**: `pyforge-atlas` reimplements Part 2's pipeline on Kedro/Dagster/Parquet. The v8.79.0 CHANGELOG states the relationship explicitly: it "is a parallel reimplementation, not a replacement of `conda_forge_atlas.py`… authored no conda recipes and changed no operational guidance." **The legacy pipeline remains authoritative.**
+**Description**: `pyforge-atlas` reimplements Part 2's pipeline on Kedro/Dagster/Parquet. The v8.79.0 CHANGELOG states the relationship explicitly: it "is a parallel reimplementation, not a replacement of `conda_forge_atlas.py`… authored no conda recipes and changed no operational guidance." **The `conda_forge_atlas.py` pipeline remains authoritative.**
 
 **Shape of the reimplementation**:
 - **7 modular pipelines**: `core`, `pypi_intelligence`, `vulnerability`, `vcs_health`, `universal_sbom`, `seed_gaps`, `derived_artifacts` — a regrouping of the 22 executable phases, not a renumbering
@@ -366,13 +363,13 @@ For `pyforge-doctor` the extra is **declared but not yet wired** — Doctor's co
 - **Storage**: Parquet under `data/<layer>/<dataset>/`, read by **Ibis→DuckDB at query time** (AD-4, "Ibis → DuckDB ONLY"). **There is no persisted `.duckdb` file** — DuckDB is an engine over Parquet, never a store
 - **Contracts**: `conf/base/catalog.yml` (800 lines)
 
-**The binding artifact** is the `parity/` package — `frame_diff.py`, `evidence.py`, `legacy_surface.py` — plus **frozen per-node JSON parity fixtures**. This is the verification contract: the reimplementation is correct exactly insofar as its frames match the legacy pipeline's on the frozen fixtures. Parity is the gate for any future cutover; until then, two pipelines coexist by design.
+**The binding artifact** is the `parity/` package — `frame_diff.py`, `evidence.py`, `legacy_surface.py` — plus **frozen per-node JSON parity fixtures**. This is the verification contract: the reimplementation is correct exactly insofar as its frames match the `conda_forge_atlas.py` pipeline's on the frozen fixtures. Parity is the gate for any future cutover; until then, two pipelines coexist by design.
 
-**The contract deliberately NOT inherited** — and this is the most instructive line in the whole document. `conf/base/catalog.yml`'s header states that the legacy `_http.py` **global credential injection is "FIXED, not ported"**: no global injection exists in the reimplementation; a credential attaches **per-dataset**, only where the destination host requires it, and one dataset is annotated with `skip_auth` semantics so that **no credential is ever attached to that host**.
+**The contract deliberately NOT inherited** — and this is the most instructive line in the whole document. `conf/base/catalog.yml`'s header states that the skill's `_http.py` **global credential injection is "FIXED, not ported"**: no global injection exists in the reimplementation; a credential attaches **per-dataset**, only where the destination host requires it, and one dataset is annotated with `skip_auth` semantics so that **no credential is ever attached to that host**.
 
 That is the direct architectural answer to Contract 5's `JFROG_API_KEY` cross-host leak — the defect that has been "deferred to v2" across several release lines. A working design now exists in-repo. Backporting it into `_http.py` is an implementation task, not a design task.
 
-**Rebuild implication**: build both, and build the parity fixtures with them. A rebuild that ships only the reimplementation loses the verification contract *and* the legacy behaviour it is measured against; a rebuild that ships only the legacy pipeline loses the credential fix. Do not resolve the duplication by cutting over — the cutover criterion is parity, and parity is the artifact that decides.
+**Rebuild implication**: build both, and build the parity fixtures with them. A rebuild that ships only the reimplementation loses the verification contract *and* the behaviour it is measured against; a rebuild that ships only the `conda_forge_atlas.py` pipeline loses the credential fix. Do not resolve the duplication by cutting over — the cutover criterion is parity, and parity is the artifact that decides.
 
 ---
 
@@ -462,14 +459,14 @@ The permission UI applies to:
 
 `scripts/spec_surface_check.py` enforces, over `git ls-files`:
 
-- **coverage** — every tracked file matches ≥1 spec `surface:` glob (declared in `SPEC.md` frontmatter) **or** a reason-tagged entry in `scripts/spec_surface_allowlist.txt`. No silent exemptions; every allowlist entry is printed with its reason.
+- **coverage** — every tracked file matches ≥1 spec `surface:` glob (declared in the initiative ticket frontmatter) **or** a reason-tagged entry in `scripts/spec_surface_allowlist.txt`. No silent exemptions; every allowlist entry is printed with its reason.
 - **drift** — a governed file changed (vs. `scripts/.spec-surface-baseline.json`) while its spec's `.memlog.md` did not move: code drifting out from under its contract.
 
 Specs are keyed **`<project>/<spec>`**, never the bare directory name — the same slug legitimately exists in two projects, and a bare-name key silently dropped one surface. Exits non-zero on any finding: "never false-green."
 
 Live (2026-07-25): **22 specs · 7,888 tracked files · 6,323 governed · 1,567 allowlisted**.
 
-**Why it is a cross-cutting concern and not a part**: it governs *all five parts* uniformly, and it is the only mechanism in the system that notices a file nobody claimed. Note the direct consequence for this document's own tier: adding a new file under `planning-artifacts/` that no spec surface claims is a HARD `uncovered` finding — new planning artifacts must land inside an existing governed surface, which is why this doc grew Contracts 8–12 rather than spawning a `part-5-architecture.md`.
+**Why it is a cross-cutting concern and not a part**: it governs *all five parts* uniformly, and it is the only mechanism in the system that notices a file nobody claimed.
 
 ---
 
@@ -479,7 +476,7 @@ Live (2026-07-25): **22 specs · 7,888 tracked files · 6,323 governed · 1,567 
 
 ```
 1. User: "Package <pkg> for conda-forge"
-2. Claude Code activates BMAD (bmad-quick-dev) given the request shape.
+2. Claude Code activates BMAD (bmad-agent-dev) given the request shape.
 3. BMAD reads project-context.md → sees Rule 1 → invokes Skill: conda-forge-expert.
 4. CFE skill activates → reads SKILL.md.
 5. CFE step 1: generate_recipe_from_pypi (MCP tool) →
@@ -505,7 +502,7 @@ Every arrow is a cross-part contract.
 2. Tier 2 wrapper: .agents/scripts/conda-forge-expert/atlas_phase.py
 3. Subprocess: Tier 1 .claude/skills/conda-forge-expert/scripts/atlas_phase.py
 4. atlas_phase.py imports conda_forge_atlas as cfa.
-5. cfa.open_db() opens .claude/data/conda-forge-expert/cf_atlas.db (WAL mode).
+5. cfa.open_db() opens .claude/data/conda-forge-expert/conda_forge_atlas.db (WAL mode).
 6. cfa.init_schema(conn) — idempotent migration to v29.
 7. cfa.run_single_phase("F", conn) →
        phase_f_downloads() reads PHASE_F_SOURCE env var →
@@ -531,7 +528,7 @@ Phase F doesn't touch BMAD, Part 1's recipe-lifecycle, or Part 3's MCP server. S
        ✗ NOT .claude/data/conda-forge-expert/.  ✗ NO .duckdb file is written.
 6. Reads go through Ibis → DuckDB at QUERY time (AD-4), via semantic/metrics.py.
 7. parity/frame_diff.py compares the resulting frames against frozen per-node
-   JSON fixtures captured from the legacy pipeline → parity evidence.
+   JSON fixtures captured from the `conda_forge_atlas.py` pipeline → parity evidence.
 ```
 
 **Both paths run today, and that is the design** (Contract 12). Step 7 — not step 5 — is what makes the second path trustworthy. Note that steps 3 and 5 are each a *deliberate non-inheritance* of a factory contract; a reader who expects Contract 2 or Contract 5 to apply here will misdiagnose every credential and every output path.
@@ -549,7 +546,7 @@ Phase F doesn't touch BMAD, Part 1's recipe-lifecycle, or Part 3's MCP server. S
 5. CI consumes the exit code as the gate.
 ```
 
-The doctrine "the hand that builds is never the gate that judges" is realized here structurally: findings and verdict live in different modules, and the verdict module is single-owner. `pyforge-doctor` mirrors the shape exactly (`urn:local-recipes:pyforge-doctor:report-schema`, title `DoctorReport`, its own `verdict.py`) and its stated purpose is to consolidate pyforge-warden + cf_atlas signals into that one envelope — making it the clearest example of the cross-part contract pattern the whole system is built on.
+The doctrine "the hand that builds is never the gate that judges" is realized here structurally: findings and verdict live in different modules, and the verdict module is single-owner. `pyforge-doctor` mirrors the shape exactly (`urn:local-recipes:pyforge-doctor:report-schema`, title `DoctorReport`, its own `verdict.py`) and its stated purpose is to consolidate pyforge-warden + conda_forge_atlas signals into that one envelope — making it the clearest example of the cross-part contract pattern the whole system is built on.
 
 ### Air-gapped recipe authoring (JFrog-routed)
 
@@ -575,17 +572,16 @@ The doctrine "the hand that builds is never the gate that judges" is realized he
 | Tier 1 script doesn't emit JSON | Part 3 ↔ Part 1 | `_run_script` falls back to `{"error": "Failed to parse JSON output", stdout, stderr, exit_code}` — caller sees the error |
 | `JFROG_API_KEY` set in shell that calls external hosts | All parts → enterprise | Documented in 3 places (CLAUDE.md, project-context.md, enterprise-deployment.md); no automated detection |
 | MCP server not registered in a fresh clone | Part 3 / Part 5 | **Correction**: this was recorded as "missing `.mcp.json` (deferred work)". Registration lives in `~/.claude.json` **by design** (Contract 7b); the failure mode is a clone with no server and no explanation. Fix by documenting operator setup, not by adding `.mcp.json` |
-| `cf_atlas.db` schema older than **v29** | Parts reading the DB | `init_schema()` runs on every connection open and migrates additively; safe to call on stale DBs |
+| `conda_forge_atlas.db` schema older than **v29** | Parts reading the DB | `init_schema()` runs on every connection open and migrates additively; safe to call on stale DBs |
 | `pypi_conda_map.json` stale (>7d) | Part 1 name resolution | `update_mapping_cache` MCP tool refreshes; TTL is informational, not enforced |
-| Multiple BMAD projects writing to same artifacts | Part 4 multi-project | **Correction**: the marker alone does **not** resolve this — write-skills resolve through the two symlinks (Contract 11). Marker/symlink desync silently targets the *other* project (near-miss 2026-07-14). `bmad-switch` re-points atomically, marker last; parallel agents must use physical paths and never switch |
 | Build's `build.pid` leaks (orphan process) | Part 3 trigger_build | Manual cleanup; `_active_build` reference is per-server-process only |
 | Stray `src/pyforge/__init__.py` added to any dist | Part 5 internal (C8) | Silently shadows the other four dists' subpackages — missing modules, no import error. Assert the absence in a test |
 | `gate` extra promoted to a run-dep | Part 5 internal (C9) | Makes `pyforge-warden` mandatory for every external consumer of atlas/doctor, destroying the warden-optional install. Review manifest "simplifications" |
 | Cross-env dependency union drops deps | All parts → pixi | Has broken `main` twice (PRs #113, #115). No automated detector; explicit review of manifest consolidation is the only guard |
 | The two MCP surfaces get conflated | Parts 3 + 5 | Documented as separate and additive (46 legacy + 11 atlas); never quote a combined count, never cross-route a tool |
-| Parity fixtures rot while the legacy pipeline moves | Part 5 ↔ Part 2 (C12) | Frozen per-node fixtures diffed by `parity/frame_diff.py`; a legacy change that breaks parity is a finding, not a silent divergence |
+| Parity fixtures rot while the `conda_forge_atlas.py` pipeline moves | Part 5 ↔ Part 2 (C12) | Frozen per-node fixtures diffed by `parity/frame_diff.py`; a change to that pipeline that breaks parity is a finding, not a silent divergence |
 | PR reds on the inherited staged-recipes linter | All parts → CI | Pre-empt at PR-open: `maintenance` label for any non-`recipes/` change; regenerate `environment.yaml` on any `pixi.toml` change (**ungated** by the label) |
-| Story spec lost to worktree teardown | Part 4 → Tier 2 | Story specs are **durable/tracked**: promote from the run's gitignored `implementation-artifacts/` into `planning-artifacts/specs/` after merge. pyforge-warden lost 13 of 31 before this convention existed |
+| Story spec lost to worktree teardown | Part 4 → Tier 2 | Story specs are **durable/tracked**: promote from the run's gitignored `implementation-artifacts/` into `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` after merge. pyforge-warden lost 13 of 31 before this convention existed |
 | Long loop-home paths panic pixi-build-python 0.8.3 | Part 4 harness | Loop homes at `~/.bmad-loops/<slug>`; `BMAD_LOOP_HOME_ROOT` overrides |
 
 ---
@@ -595,12 +591,11 @@ The doctrine "the hand that builds is never the gate that judges" is realized he
 | Part | Version source | Bump trigger |
 |---|---|---|
 | Part 1 (skill) | `CHANGELOG.md` TL;DR + `MANIFEST.yaml: version` (separate surfaces) | Semver: PATCH for fixes, MINOR for new gotchas/sections, MAJOR for breaking workflow changes. CHANGELOG bumps on every release; MANIFEST bumps only on portability protocol changes (currently **v7.0.0**; release is **v8.79.1**). |
-| Part 2 (cf_atlas) | `SCHEMA_VERSION` constant in `conda_forge_atlas.py` (line 139) + CHANGELOG of skill | Schema version increments on every additive migration. Currently **v29**. |
+| Part 2 (conda_forge_atlas) | `SCHEMA_VERSION` constant in `conda_forge_atlas.py` (line 139) + CHANGELOG of skill | Schema version increments on every additive migration. Currently **v29**. |
 | Part 3 (MCP server) | No explicit version — implied by Part 1's CHANGELOG | If MCP tool signature changes, treat as Part 1 MINOR bump. |
-| Part 4 (BMAD) | `_bmad/bmm/config.yaml` header (Generated by BMAD installer Version: **6.10.0**) | Set by BMAD installer; bump via `bmad-method` package upgrade. |
 | **Part 5 (products)** | **Five independent** `pyproject.toml: version` surfaces, one per dist | Product semver, decoupled from the skill release line. A skill release does **not** imply a product release, or vice versa. |
 | **Part 5 (report schemas)** | `$id`-carrying `report-schema.json` per product (`urn:local-recipes:pyforge-{warden,doctor}:report-schema`) | **Frozen contracts.** Any change is consumer-visible; the `$id` is the compatibility handle, so a breaking change needs a new one, not an edit. |
-| **Part 5 (parity fixtures)** | Frozen per-node JSON fixtures under `pyforge-atlas`' `parity/` scope | Re-captured only when the legacy pipeline's behaviour intentionally changes — otherwise a diff is a **finding**, not a refresh trigger (Contract 12). |
+| **Part 5 (parity fixtures)** | Frozen per-node JSON fixtures under `pyforge-atlas`' `parity/` scope | Re-captured only when the `conda_forge_atlas.py` pipeline's behaviour intentionally changes — otherwise a diff is a **finding**, not a refresh trigger (Contract 12). |
 
 **Six version surfaces now, not four**, and they intentionally do not move together. The rebuild trap is assuming one release line: bumping the skill does not release the products, and shipping a product does not invalidate the atlas schema.
 
@@ -616,7 +611,7 @@ If any of these break, the system silently degrades:
 
 1. **The shared `scripts/` directory** (Contract 1) — Parts 1 + 2 live together. Don't separate. (This binds the *legacy* atlas only; it is not an argument against Part 5.)
 2. **The shared data directory** (Contract 2) — `.claude/data/conda-forge-expert/` is the single source of mutable state **for Parts 1–3**. Part 5 does not use it.
-3. **The thin-wrapper subprocess pattern** (Contract 3) — the legacy server's tools shell out to Part 1's `scripts/`. Don't inline.
+3. **The thin-wrapper subprocess pattern** (Contract 3) — the `conda_forge_server.py` server's tools shell out to Part 1's `scripts/`. Don't inline.
 4. **CLAUDE.md Rules 1 + 2** (Contract 4) — without these, BMAD-CFE coordination is anarchy. Now joined by CI-gate pre-emption and story-spec promotion.
 5. **`_http.py` as the only outbound HTTP path for Parts 1–3** (Contract 5) — including the JFROG_API_KEY mitigation discipline, and the correct **Bearer** scheme for GitHub.
 6. **The `vuln-db` env separation** (Contract 6) — don't bundle AppThreat into the default env.
@@ -626,7 +621,7 @@ If any of these break, the system silently degrades:
 9. **One-directional, extras-gated package edges** (Contract 9) — `gate = ["pyforge-warden"]` stays an extra, never a run-dep.
 10. **Two MCP surfaces, additive and separate** (Contract 10) — 46 legacy + 11 atlas. Never merged, never combined in a count.
 11. **Marker *and* symlinks for the active project** (Contract 11) — both halves, atomic ordering, and physical paths for parallel agents.
-12. **Parity, not cutover** (Contract 12) — `parity/` fixtures bind the reimplementation to the legacy pipeline; and the credential fix (`_http.py` global injection "FIXED, not ported") must survive the rebuild.
+12. **Parity, not cutover** (Contract 12) — `parity/` fixtures bind the reimplementation to the `conda_forge_atlas.py` pipeline; and the credential fix (`_http.py` global injection "FIXED, not ported") must survive the rebuild.
 
 Plus the cross-cutting items (36 pixi envs in two families as of 2026-12-06, env-var inheritance, permission gates, CI gates, spec-surface governance) are setup conditions, not contracts per se, but the rebuild must establish them before any part can function.
 
@@ -642,7 +637,7 @@ Plus the cross-cutting items (36 pixi envs in two families as of 2026-12-06, env
                               ▼
            ┌──────────────────────────────────────┐
            │  Claude Code activates BMAD skill    │ Part 4
-           │  bmad-quick-dev                       │
+           │  bmad-agent-dev                       │
            └──────────────┬───────────────────────┘
                           │ reads project-context.md
                           │ sees Rule 1 mandate
@@ -663,12 +658,12 @@ Plus the cross-cutting items (36 pixi envs in two families as of 2026-12-06, env
            ┌──────────────────────────────────────┐
            │  Tier 1 Python scripts                │ Part 1 implementation
            │  read/write recipe.yaml + query      │
-           │  cf_atlas.db via _http.py             │
+           │  conda_forge_atlas.db via _http.py             │
            └──────────────┬───────────────────────┘
                           │
                           ▼
            ┌──────────────────────────────────────┐
-           │  Shared data: cf_atlas.db, vdb/,      │ Parts 1+2 shared
+           │  Shared data: conda_forge_atlas.db, vdb/,      │ Parts 1+2 shared
            │  cve/, mapping caches                 │
            └──────────────┬───────────────────────┘
                           │ build green, PR opened
@@ -678,7 +673,7 @@ Plus the cross-cutting items (36 pixi envs in two families as of 2026-12-06, env
            │  Updates SKILL.md / CHANGELOG.md /    │ Rule 2
            │  reference/* / guides/*               │
            │  + promote the story spec into        │ durable, NOT Tier-3
-           │    planning-artifacts/specs/ (tracked)│
+           │    _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/ (tracked)│
            └──────────────────────────────────────┘
 ```
 
@@ -690,7 +685,6 @@ This is the canonical flow **for factory work**, and every other factory workflo
         Dream (docs/dreams/*.md, Tier 0)
                     │  BMAD distils
                     ▼
-        Spec (Tier 2, planning-artifacts/) — Why · Capabilities ·
               Constraints · Non-goals · Success signal
                     │  derived from an append-only .memlog.md,
                     │  RE-RENDERED, never hand-patched
@@ -707,7 +701,7 @@ This is the canonical flow **for factory work**, and every other factory workflo
         gate: verdict.py → exit code   |   spec_surface_check.py → coverage+drift
                     │
                     ▼
-        merge → PROMOTE the story spec into planning-artifacts/specs/ (tracked)
+        merge → PROMOTE the story spec into _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/ (tracked)
 ```
 
 Two things distinguish it. First, no `conda-forge-expert` invocation and no Rule-2 CFE retro — Part 5 work touches no recipe, so Rules 1 and 2 do not fire (they fire only when a story touches conda-forge work, which for Part 5 is the exception, not the rule). Second, the governing artifact is a **Spec**, and the harness — not a skill — is what enforces the loop. Skills execute; the harness governs; and per doctrine the harness is deliberately not itself a skill.

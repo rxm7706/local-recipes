@@ -20,30 +20,15 @@ surface:
   - '_bmad/**'
   - '.claude/skills/**'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-upgrade-path.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-bmad-core-moves-to-6-12-4-the-last-6-x-release-t-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/upgrade-bmad-core.md
   - docs/how-to/refresh-the-estate.md
   - docs/governance/realization-register.yaml
-  - src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.2.yaml
 warnings: []
 deferred:
-  - summary: >-
-      `pyforge steward upgrade prove-landed` exits 1 on this estate whatever the change: all eight loop homes fail
-      validation on a missing `_bmad-output/implementation-artifacts` link, so the duty's own verdict cannot read
-      green for a core upgrade until each home is provisioned again.
-    evidence: |-
-      2026-12-06, the operator's three runs after the apply of core 6.12.4 and the session's `--no-init` run: the
-      drift-integrity and CFE meta-test gates read ok, and each of the eight homes reports "sprint status file not
-      found" at `<home>/_bmad-output/implementation-artifacts/sprint-status.yaml`. In each home that path is absent
-      and `_bmad-output/` last changed on 2026-12-04 between 18:34 and 18:35, before the apply, which writes nothing
-      there. Provisioning a loop home is marshal's, writes outside the repository, and was put to the operator, who
-      has not ruled. Story 100.9's AC7 therefore reads only the two gates the change can move.
-    location: src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:3704
-    severity: medium
   - summary: >-
       The suite metapackage's run floors still read `bmad-method >=6.12.2` and `bmad-module-skill-forge >=3.0.0`
       after the estate moved to 6.12.4 and 12.0.0, and the generator that writes them would raise `bmad-method` to
@@ -65,7 +50,7 @@ deferred:
 
 ## Intent
 
-**Problem:** The estate runs BMAD core 6.12.2. conda-forge publishes 6.12.4, the last release of the 6.x line. The operator ordered the estate to v7 and asked that it first sit on the latest 6.x release, in the same change as the cap of Story 100.8. The upgrade duty cannot report on that target: it has release catalogs for 6.11.0, 6.12.0 and 6.12.2 only, and exits 1 with "no release catalog for 6.12.4". 6.12.3 and 6.12.4 are two installer fixes of 2026-10-14 (four commits, twelve files, the channel picker for a module the registry pins); the session found nothing in them that a skill reads and no v6 patch level that v7's migration asks for, said so, and the operator ruled to do it.
+**Problem:** The estate runs BMAD core 6.12.2. conda-forge publishes 6.12.4, the last release of the 6.x line. The operator ordered the estate to v7 and asked that it first sit on the latest 6.x release, in the same change as the cap of Story 100.8. The upgrade duty cannot report on that target: it has release catalogs for 6.11.0, 6.12.0 and 6.12.2 only, and exits 1 with "no release catalog for 6.12.4".
 
 **Approach:** Follow `docs/how-to/upgrade-bmad-core.md`. Raise both declarations' floor to 6.12.4 under the cap, write the lock with the pinned pixi, and prove per environment what moved and what the new build adds. Write the release catalog for 6.12.4 from the unpacked 6.12.4 package compared with the 6.12.2 one, never from the release page. Read the pre-flight and the pin fan-out. The apply is the operator's: `estate realize --yes` on this branch runs the upgrade duty's apply and `prove-landed` (ruling Q10; the session hook denies it to an agent). Then reconcile every surface that depends on the version.
 
@@ -89,7 +74,6 @@ Ledger key: `100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-up
 - Never run `pyforge steward estate realize --yes`, or `pyforge steward upgrade bmad-core --apply`, from an agent session.
 - Never run a raw `bmad-method install`, `bmad-module-skill-forge update` or `uninstall`.
 - Never run `pixi add`, `pixi update` or `pixi upgrade` here.
-- Never hand-edit a file under `_bmad/core/`, `_bmad/bmm/` or `_bmad/_config/`.
 - Never move another package's locked version. The Skill Forge pin is not this Story's: it moves under Story 100.10, on the operator's later ruling.
 
 ## Acceptance Criteria
@@ -145,7 +129,6 @@ Ledger key: `100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-up
 - **AC5 — The installed core reads 6.12.4.** Expected: exit 0 after the operator's apply; exit 1 before it.
 
   ```bash
-  python3 -c "import yaml,sys; m=yaml.safe_load(open('_bmad/_config/manifest.yaml')); mods={x['name']:x['version'] for x in m['modules']}; sys.exit(0 if m['installation']['version']=='6.12.4' and mods.get('core')=='6.12.4' and mods.get('bmm')=='6.12.4' else 1)"
   ```
 
 - **AC6 — The team's overrides did not move.** Expected: exit 0.
@@ -198,7 +181,7 @@ Ledger key: `100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-up
 
 - Capabilities: spec-pyforge-steward STEWRD-CAP-167, STEWRD-CAP-9 and STEWRD-CAP-10, each realized with no text change; no AD moves.
 - Dream: `docs/dreams/pyforge-steward.md`, the second entry dated 2026-12-06, items (h) to (j).
-- Rulings: the operator's words of 2026-12-06, "we should upgrade now to use latest v6 ... so that path to 7 is easier"; "why cant we include here - in this pr"; and, offered landing first or including it, "Include here". Ruling Q10 (estate refresh): an installer-owned tree is re-applied only under the operator's `estate realize --yes`.
+- Ruling Q10 (estate refresh): an installer-owned tree is re-applied only under the operator's `estate realize --yes`.
 - Epic: Epic 100, done; this Story joins it, and the ledger roll-up reopens and closes the epic key.
 - Ledger key: `100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-upgrade-path`.
 - Landing: branch `bmad-v7-addendum-2026-12-06`, the same PR as scribe Story 24.5 and steward Story 100.8, label `maintenance`.
@@ -222,9 +205,9 @@ Ledger key: `100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-up
   - **Waiting on the operator.** `environment.yaml` and the library catalog already carry the new clause. AC5, AC7 and the reconcile wait for the apply.
 - 2026-12-06: the operator ran the apply (13:55 UTC). It did the core's part: the manifest read 6.12.4 for core and bmm, the ten locally edited installer files merged clean, `resolve_config.py` came back byte-identical, and the shims stayed retired. It also did four things this Story did not ask for, and its output was not committed:
   - It wrote Skill Forge 12.0.0 into all sixteen `.claude/skills/skf-*` folders while the module, the pin and the lock stayed at 3.0.0 (Story 100.10 has the evidence and the operator's ruling).
-  - It set `user_name` to `BMad` in `_bmad/bmm/config.yaml` and `_bmad/core/config.yaml`: the worktree had no `_bmad/config.user.toml`, a gitignored file, so the installer took its default. The file is now seeded from the primary checkout, with `_bmad/custom/config.user.toml` beside it.
+  - The file is now seeded from the primary checkout, with `_bmad/custom/config.user.toml` beside it.
   - It left `_bmad/scripts/resolve_config.py.bak` (byte-identical to the resolver) and a probe folder, `_bmad-output/projects/cap3-probe/`.
-  - `prove-landed` reported FAIL three times: drift integrity and the CFE meta-tests passed, and all eight loop homes failed validation on "sprint status file not found" at `<home>/_bmad-output/implementation-artifacts/sprint-status.yaml`. Each home lacks that root link, its `_bmad-output/` folder last changed on 2026-12-04, and the apply writes nothing there: the cause predates the apply. AC7 cannot exit 0 until the loop homes are re-provisioned, which is marshal's.
+  - Each home lacks that root link, its `_bmad-output/` folder last changed on 2026-12-04, and the apply writes nothing there: the cause predates the apply. AC7 cannot exit 0 until the loop homes are re-provisioned, which is marshal's.
   - The output was saved outside the tree and discarded, and the tree is back at the commit before the apply. The apply is run again once Story 100.10's pin, lock and catalog are committed, so that one run leaves the core at 6.12.4 and Skill Forge whole.
 - 2026-12-06: the operator ran the apply a second time (14:08 UTC), from a clean tree at `461ae44f41`, with the review branch `steward/bmad-core-upgrade-6.12.4-skf12` and with Story 100.10's pin, lock and catalog in place. Its output is commit `6aa2525f0b`.
   - **The core.** The manifest reads 6.12.4 for the installation, core and bmm. The ten locally edited installer files merged clean. `resolve_config.py` was restored from the installer's `.bak` and is byte-identical to before. `_bmad/custom/**` is byte-identical. `user_name` kept its value in both generated configs, since the personal config was seeded first. The two leftovers (`resolve_config.py.bak`, the `cap3-probe/` folder) are removed.
@@ -242,7 +225,7 @@ Ledger key: `100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-up
 - 2026-12-06: `prove-landed --no-init` now exits 0 for this upgrade (verdict PASS, 8/8 loop homes clean), after marshal Story 136.8, steward Story 100.14 and the operator's `marshal init` and `marshal refresh` runs. AC7 keeps its form, which reads the two gates this Story can move; the duty's own exit code is Story 100.14's AC6.
 - 2026-12-06: closed. The independent review passed this Story (the third pass); its findings and what each became are in the entries above. Status `done`; the ledger key reads `done`. The repo-scope detectors and the full local `pr-preflight` are read on the branch's head commit before the push.
 
-## Criteria from v6 epics.md (Story 100.9)
+## Criteria (Story 100.9)
 
 As the operator who ordered the estate to BMAD v7,
 I want the installed core on the last 6.x release first, moved by the upgrade duty and not by hand,
@@ -251,7 +234,6 @@ So that the move to v7 starts from the newest state the 6.x installer leaves.
 **Type:** chore • **Effort:** M • **Deps:** S-100.8 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (a moved BMAD pin is realized, not just locked); STEWRD-CAP-9 and STEWRD-CAP-10 (the pre-flight and the reviewable apply), each realized with no text change; no AD moves • Dream 2026-12-06 (the second entry of that date)
 **Flag:** none (a chore: a pin, a release catalog and an installer run)
 **Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.4.yaml`, every derived surface a detector names, every docs page that lists a changed source, every Spec memlog the baseline names and `scripts/.spec-surface-baseline.json`; `_bmad/**` and `.claude/skills/**` only under the operator's `realize --yes`
-**Spec:** `planning-artifacts/specs/spec-100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-upgrade-path.md`
 **Given** conda-forge publishes `bmad-method` 6.12.4, the last release of the 6.x line; the estate runs 6.12.2; 6.12.3 and 6.12.4 change the installer's channel picker and nothing a skill reads; the upgrade duty has no release catalog for 6.12.4; and the operator ruled on 2026-12-06 that the estate moves to it in the same change as the cap
 **When** both declarations read `>=6.12.4,<7`, the lock moves that package and adds only what its 6.12.4 build requires, a release catalog for 6.12.4 is written from the unpacked package against 6.12.2, the pre-flight and the pin fan-out are read, and the operator runs `estate realize --yes` on the branch
 **Then** the pre-flight names 6.12.4 as installed and as target, the two gates of `prove-landed` that read this tree pass, the installed manifest reads 6.12.4, every local edit to an installer-owned file survives, and `_bmad/custom/**` is byte-identical

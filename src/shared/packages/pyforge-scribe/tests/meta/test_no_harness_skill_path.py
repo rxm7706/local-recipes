@@ -42,12 +42,8 @@ PINS: Mapping[str, str] = {
     "tests/meta/test_harness_projection.py": (
         "plants a harness folder's skill link to show the generator leaves links alone (Story 44.7)"
     ),
-    "tests/meta/test_team_memory_retired_names.py": (
-        "holds the retired harness path the team-memory check names and the planted lines it is shown to flag "
-        "(Story 44.8)"
-    ),
-    "tests/meta/data/team_memory_retired_names.toml": (
-        "names the retired harness path and the kept records that still hold it until Story 44.9 re-points them"
+    "tests/meta/test_team_memory_currency.py": (
+        "names the harness path no team-memory record may cite and the planted lines it is shown to flag (Story 44.8)"
     ),
 }
 

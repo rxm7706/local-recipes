@@ -36,4 +36,3 @@ canopy:FR-6 inventory is done.
 
 ## Notes
 
-- Converted from v6 `## Epic 30` (ledger key `epic-30`: done).

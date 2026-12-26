@@ -10,8 +10,8 @@ further-behind reality, since CAP-1 only ever compares against what
 extension of ``sources/factory.py``'s existing ``BMAD_DRIFT``.** ``BMAD_DRIFT``
 judges a DIFFERENT artifact class entirely -- ``pyforge-marshal``'s own
 project-doc currency (skill version, schema version, MCP tool counts, ...),
-ported from ``bmad_drift_check.py`` and tightly coupled to that script's own
-HARD/DRIFT/INFO severity mapping. This module has no such origin script and
+tightly coupled to ``sources/factory.py``'s own
+HARD/DRIFT/INFO severity mapping. This module has no such mapping and
 a single trivial version comparison: ``pixi.toml`` declares
 ``bmad-method >=X.Y.Z`` in one or more ``[feature.*.dependencies]`` tables,
 and the installed BMAD-METHOD modules are what was actually installed (since
@@ -60,7 +60,7 @@ own no-local-persistence precedent).
 **CAP-4 (Story 14.1, Epic 14): the suite pass.** Epic 10 watched only the
 CORE; the suite tools around it stayed invisible -- in the live 2026-08-21
 upgrade session ``bmad-loop`` sat at 0.9.0 vs upstream 0.11.0 (0.9.0 stalls
-every unattended session on BMAD >= 6.11) and TEA lagged 1.19.1 vs 1.23.2
+every unattended session of that date) and TEA lagged 1.19.1 vs 1.23.2
 (1.19.1's ``tea-test-review`` bin was published empty), with no ambient
 signal. ``_gather`` therefore also runs a suite pass: the watched set is
 DERIVED from ``pixi.toml``'s own ``bmad-*`` dependency keys (never a
@@ -100,7 +100,7 @@ watched set is now the UNION of steward's tracked
 ``recipes/<name>/recipe.yaml``, including ``mybmad-dashboard``) and every
 ``bmad-*`` pin ``_dependency_tables`` already walks -- deduped, sorted --
 falling back to pixi-only when the manifest is absent (fail-open). Upstream
-resolution is no longer npm-first: ``_resolve_upstream_latest`` reads each
+resolution is registry-first, not npm-first: ``_resolve_upstream_latest`` reads each
 member's ``extra.cfe-upstream-registry`` and queries the authoritative
 registry (``github`` -> GitHub only, ``npm`` -> npm only, ``pypi`` -> PyPI
 only); when the registry is absent/unknown, every applicable source is tried
@@ -118,8 +118,8 @@ CAP-1/CAP-2/CAP-4/Story 15.1 all compare the INSTALLED tool against
 upstream -- none of them ever checks whether the SelfExplainML anaconda.org
 channel this repo actually publishes to serves what
 ``recipes/<name>/recipe.yaml`` declares, or whether that recipe itself has
-caught up to upstream. The channel served a stale ``bmad-method 6.3.0`` for
-four months with no ambient signal. Two new fail-open, warn-only checks
+caught up to upstream. A channel can serve a stale build for months with
+no ambient signal. Two fail-open, warn-only checks
 ride the SAME Source for every package this module already watches (CORE
 plus every ``_suite_packages``-derived pin): ``bmad-channel-drift`` (the
 anaconda.org channel's ``latest_version`` is behind the recipe's own
@@ -169,8 +169,7 @@ installed suite package behind its own pin is a ``bmad-suite-floor-drift``
 WARN. ``gather(target, offline=True)`` runs only these no-network checks.
 
 **Doctor Story 83.9 (DOCTOR-CAP-13 and DOCTOR-CAP-14, amended
-2026-12-06): what is installed, as BMAD v7 records it.** v7's cleanup deletes
-the v6 installer's manifest, so nothing here reads it. Under operator ruling
+2026-12-06): what is installed, as BMAD v7 records it.** Under operator ruling
 2026-12-06 (c) the record of what is installed is the tracked
 ``skills-lock.json`` the Skills CLI writes: one entry per skill, naming the
 ``source`` repository, the ``ref`` it is locked at and the ``skillPath`` inside
@@ -249,14 +248,14 @@ class _Unevaluable(PyforgeError, Exception):
 
 
 #: One ``>=X.Y.Z`` piece of a comma-separated pixi constraint, internal
-#: whitespace allowed (``">= 6.11.0"``). A compound range such as
-#: ``">=6.11.0,<7"`` contributes its floor piece; upper bounds and
+#: whitespace allowed (``">= 7.2.0"``). A compound range such as
+#: ``">=7.2.0,<8"`` contributes its floor piece; upper bounds and
 #: wildcard pieces carry no floor and are skipped (DW-FU-10-1-6).
 _FLOOR_RE = re.compile(r"^>=\s*(\d+\.\d+\.\d+)$")
 
 
 def _parse_version(text: str) -> tuple[int, int, int]:
-    """``"6.11.0"`` -> ``(6, 11, 0)``. Raises ``ValueError`` on anything that
+    """``"7.2.0"`` -> ``(7, 2, 0)``. Raises ``ValueError`` on anything that
     is not exactly three dot-separated PLAIN-DIGIT segments -- caught by the
     outer ``degrade_on_exception``, never handled ad hoc inline here.
     ``str.isdigit()``, not a bare ``int()`` call: ``int()`` alone accepts a
@@ -307,9 +306,9 @@ def _constraint_floor(constraint: object) -> tuple[int, int, int] | None:
     """The ``>=X.Y.Z`` floor a pixi dependency spec declares, or ``None``
     when it declares none this module can read.
 
-    Accepts a plain string (``">=6.11.0"``), a compound range
-    (``">=6.11.0,<7"``, the highest floor piece wins) and an inline table's
-    ``version`` key (``{ version = ">=6.11.0", channel = "..." }``)
+    Accepts a plain string (``">=7.2.0"``), a compound range
+    (``">=7.2.0,<8"``, the highest floor piece wins) and an inline table's
+    ``version`` key (``{ version = ">=7.2.0", channel = "..." }``)
     (DW-FU-10-1-2, DW-FU-10-1-6)."""
     if isinstance(constraint, dict):
         constraint = constraint.get("version")
@@ -351,7 +350,7 @@ def _declared_floors(data: dict) -> list[tuple[int, int, int]]:
     (``feature.python``, ``feature.local-recipes``).
 
     Raises ``ValueError`` if ``bmad-method`` is declared nowhere at all, or
-    if no declared constraint carries a readable floor (``==6.11.0``, ``*``,
+    if no declared constraint carries a readable floor (``==7.2.0``, ``*``,
     a git URL) -- both are "cannot evaluate", left to the outer
     ``degrade_on_exception``. A table with an unreadable constraint beside
     one with a good floor does NOT raise: ``_gather`` compares against the
@@ -452,7 +451,7 @@ def _fetch_latest_upstream_version(
 #: GitHub-only source (no npm release at all) resolves to a 404 on this
 #: helper. Story 15.1 (DW-14-1-1) adds a GitHub releases/tags fallback for
 #: exactly that case (see ``_fetch_latest_github_release``), so such a
-#: package is no longer necessarily invisible -- it stays unchecked only
+#: package is checked too -- it stays unchecked only
 #: when its own ``recipes/<name>/recipe.yaml`` carries no github mapping,
 #: or GitHub itself has neither a Release nor a tag to offer (live
 #: 2026-08-21: 6 of the 10 watched pins, bmad-loop included, were
@@ -553,7 +552,7 @@ def _manifest_suite_members(target: Path) -> tuple[str, ...]:
 
 def _manifest_deprecated_members(target: Path) -> frozenset[str]:
     """Every ``suite-members.yaml`` entry marked ``deprecated`` (doctor Story
-    83.9): a member the manifest no longer lists as active is not watched,
+    83.9): a member the manifest marks ``deprecated`` is not watched,
     whether a ``pixi.toml`` pin or a lock source would otherwise bring it in
     (rulings 2026-12-07 (aq) and (ar); steward Story 164.6 marked seven).
     Empty when the manifest is absent or unreadable."""
@@ -1751,8 +1750,7 @@ def _record_divergence_findings(
     unreadable: dict[str, str],
 ) -> tuple[Finding, ...]:
     """One WARN naming every way the module records and ``skills-lock.json``
-    disagree (doctor Story 83.9; DW-FU-10-1-7's divergence, which the v6
-    manifest's ``modules`` list held): a module the lock names, by a
+    disagree (doctor Story 83.9): a module the lock names, by a
     BMAD-METHOD skill's folder or by a ``bmod-<code>`` record skill, that no
     record holds; a record whose skill the lock does not name; a record whose
     version is not the release its own lock entry's ref names (a ref that is a

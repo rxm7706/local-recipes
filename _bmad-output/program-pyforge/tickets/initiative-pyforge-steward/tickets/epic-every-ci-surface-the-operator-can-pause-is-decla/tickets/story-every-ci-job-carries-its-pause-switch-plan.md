@@ -10,9 +10,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-ci-surfaces-are-declared-once-and-the-workfl-plan.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
   - scripts/ci_surface_gates.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
@@ -138,7 +136,7 @@ Type / Effort / Deps: feature / M / S-99.1.
   chain runs unattended (operator direction 2026-10-13). Adds the fragment-grammar resolver detail the epic implies
   (`preflight_ci` evaluates only `needs` comparisons today) and records the missing `actionlint`.
 
-## Criteria from v6 epics.md (Story 99.2)
+## Criteria (Story 99.2)
 
 As the operator who could pause three jobs out of about thirty,
 I want every push, pull-request and scheduled job to read the master, workflow and (for an expensive job) job switch
@@ -154,6 +152,6 @@ So that one variable stops any surface, and a manual dispatch still runs it.
 **And** `preflight_ci` resolves each `vars.X` to the registry's declared state (a `paused` row reads `'true'`; any other row and an unregistered name read `''`, GitHub's value for an unset variable), so no site turns `unknown` because of a `vars.*` term and lane selection over the 2026-10-12 fixture diffs is identical before and after the sweep; a fixture with `PAUSE_ALL_CI=true` evaluates every job to skip except under `workflow_dispatch`.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6500, the archived Story 99.2's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

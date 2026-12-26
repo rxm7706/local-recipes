@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/tests/unit/test_ci_pause.py
 deferred: []
@@ -67,7 +66,7 @@ pixi run --frozen -e pyforge-steward pyforge-steward-live-test
 
 - 2026-11-04 — independent review (separate agent, read-only): clean. The injected `now` reaches the run through the patched `_production_deps`; assertions and `ci.py` are unchanged; every sibling `CiDeps` in the file injects `now`, so the epics block and the Dream entry hold.
 
-## Criteria from v6 epics.md (Story 99.9)
+## Criteria (Story 99.9)
 
 As the operator landing any branch on or after a date a test names,
 I want the `ci pause` dry-run test to read a fixed clock, as its sibling tests do,
@@ -76,13 +75,12 @@ So that `pyforge-steward-live-test` does not go red on `main` on a calendar date
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-166 (FR-39) • Dream 2026-11-04 (a test that reads the real clock expires) • landed with the parked EGM stories because its red blocks the merge bar
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/unit/test_ci_pause.py` (`test_main_pause_dry_run_no_live_gh`)
-**Spec:** `planning-artifacts/specs/spec-99-9-the-ci-pause-dry-run-test-carries-its-own-clock.md`
 **Given** `9c04677719`, where `test_main_pause_dry_run_no_live_gh` passes `--review-by 2026-11-01` through `main` with the real clock
 **When** the suite runs after 2026-11-01
 **Then** the test passes, because its `CiDeps` injects `now` at 2026-10-13 like every sibling test in the file
 **And** `ci.py` does not change: a past `review_by` is still refused; `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6606, the archived Story 99.9's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39) • Dream 2026-11-04 (a test that reads the real clock expires) • landed with the parked EGM stories bec
+The entry covers `STEWRD-CAP-166`.

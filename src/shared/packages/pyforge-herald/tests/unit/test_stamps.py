@@ -1,6 +1,6 @@
 """``stamps.py``: a derived artifact's ``<artifact-path>.stamp.json`` names the hash of
 each input and the tool versions that derived it -- never a commit, an etag or a time
-(HERALD-CAP-33 as amended 2026-11-28; herald Story 67.5).
+(HERALD-CAP-33; herald Story 67.5).
 
 ``test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag`` and
 ``test_a_stamp_does_not_change_on_unchanged_inputs`` are CAP-33's success clause: they

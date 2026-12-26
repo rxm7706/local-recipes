@@ -10,11 +10,7 @@ _bmad-output/projects/*/implementation-artifacts/
 # No trailing slash = matches the symlink too.
 _bmad-output/projects/*/implementation-artifacts
 
-# A parked loop home keeps what `marshal init` wrote before the move to BMAD v7:
-# the active-project marker and the two root artifact links. Nothing reads them
-# after the move; they stay ignored so such a home stays clean.
-_bmad/custom/.active-project
-_bmad-output/planning-artifacts
+# The top-level link `marshal init` writes into a loop home.
 _bmad-output/implementation-artifacts
 # Personal per-project config.
 _bmad-output/projects/*/.bmad-config.user.toml
@@ -28,7 +24,7 @@ _bmad-output/projects/*/.bmad-config.user.toml
 # repo permanently dirty -- the same failure the symlink rule above prevents.
 .bmad-loop/policy.toml
 # Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
-# wire-compression bmad-loop profile overlay `factory spin` writes per
+# wire-compression bmad-loop profile overlay `factory loop` writes per
 # adapter when the `wire` layer is on. Untracked and not ignored, it makes
 # `bmad-loop run` refuse the loop home with "git worktree is not clean" --
 # the same failure shape `.bmad-loop/policy.toml` above already exists to

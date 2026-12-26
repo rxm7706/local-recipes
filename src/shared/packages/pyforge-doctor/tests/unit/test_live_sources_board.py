@@ -1,5 +1,4 @@
-"""Doctor Story 58.1 (DOCTOR-CAP-97) -- the live-tree half of
-``test_sources_board.py``.
+"""Doctor Story 58.1 (DOCTOR-CAP-97) -- ``sources.board`` on this repository.
 
 These tests judge ``board``'s chain-completeness gather against this
 repository's own planning store (restated by doctor Story 83.2 for the ticket
@@ -59,20 +58,3 @@ def test_live_tree_reports_no_capability_a_cover_names() -> None:
         for capability in finding.evidence["ids"]
     }
     assert not reported & named, sorted(reported & named)[:20]
-
-
-#: The three codes that read a Spec's status, retired by doctor Story 83.2: the ticket tree keeps no per-Spec status.
-_RETIRED_SPEC_STATUS_CODES = frozenset(
-    {"spec-status-missing", "delivered-spec-not-decomposed", "spec-status-roster-degraded"}
-)
-
-
-def test_live_tree_reports_none_of_the_retired_spec_status_codes() -> None:
-    """Doctor Story 84.5 (DW-doctor-83-2-7, restating the v6 ``spec-status-missing`` test, which could no longer fail):
-    the ticket tree keeps no per-Spec status, so chain-completeness emits none of the three codes that read one."""
-    repo_root = _require_repo_root()
-    findings = board.gather_chain_completeness(repo_root)
-    retired = [f for f in findings if f.check in _RETIRED_SPEC_STATUS_CODES]
-    assert not retired, "chain-completeness emits a retired Spec-status code:\n  " + "\n  ".join(
-        f"{f.check}: {f.message}" for f in retired
-    )

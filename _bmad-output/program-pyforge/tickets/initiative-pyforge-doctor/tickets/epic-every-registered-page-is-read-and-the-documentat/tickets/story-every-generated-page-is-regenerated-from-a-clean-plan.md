@@ -28,7 +28,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -61,7 +60,7 @@ Type / Effort / Deps: chore / M / —.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill or an initiative ticket.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
@@ -125,7 +124,7 @@ Type / Effort / Deps: chore / M / —.
 - 2026-11-17 (Story 59.8): the `-dirty` clause and its AC half dropped: both `recipes/ctranslate2/` and `recipes/CTranslate2/` are tracked, so a macOS checkout is never clean (`DW-doctor-59-1-1`); the stamp is cosmetic.
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.1)
+## Criteria (Story 59.1)
 
 As the operator who reads the reference shelf,
 I want each generated page regenerated from a clean tree, and `docs/reference/github-workflows.md` rendered from `.github/workflows/*.yml`,
@@ -134,7 +133,6 @@ So that no reference page carries a `-dirty` stamp and the workflow inventory na
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
 **Surface:** `scripts/docs_github_workflows.py`, `tests/scripts/test_docs_github_workflows.py`, `pixi.toml`, `docs/reference/github-workflows.md`, `docs/how-to/github-actions-recipe-ci.md`, `docs/how-to/pixi-tasks.md`, `docs/reference/detectors.md`, `docs/reference/environments.md`, `docs/reference/skills-catalog.md`, `docs/reference/station-cheat-sheet.md`, `docs/reference/bmad-estate-llms-full.md`, `docs/map.yaml`, `docs/MAP.md`
-**Spec:** `planning-artifacts/specs/spec-59-1-every-generated-page-is-regenerated-from-a-clean-tree-and-the-workflow-inventory-is-the-sixth.md`
 **Given** four of the five generated pages carry a stamp taken on a `-dirty` tree, and the hand-written `docs/reference/github-workflows.md` says "refreshed 2026-08-15" and names 9 of the 18 workflow files
 **When** `scripts/docs_github_workflows.py` joins the five generators in their pattern (`_docs_gen_common.py`, a `docs-github-workflows` task, a file in `docs-gen-test`), the page's still-true prose moves to `docs/how-to/github-actions-recipe-ci.md`, and all six generators and `scribe catalog bmad-estate --write` run after the last commit that touches their sources (a stamp still reads `-dirty` on a case-insensitive checkout: `DW-doctor-59-1-1`)
 **Then** every workflow file under `.github/workflows/` has a row; each generator is idempotent on the unchanged tree; `docs/map.yaml` registers the page as `kind: generated`

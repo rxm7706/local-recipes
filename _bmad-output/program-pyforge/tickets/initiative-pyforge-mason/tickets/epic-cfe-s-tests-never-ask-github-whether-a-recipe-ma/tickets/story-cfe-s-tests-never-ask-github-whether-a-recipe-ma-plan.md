@@ -174,7 +174,7 @@ Verification:
 
 Residual risks: runtime lint with no `GH_TOKEN` still does the unauthenticated GitHub HEAD (required). Tests marked `network` keep the real lookup and can still flake if they lint a recipe; `test-ci` deselects them.
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 As a maintainer whose PR runs the CFE regression lane,
 I want CFE's tests to answer conda-smithy's maintainer lookup locally,
@@ -193,6 +193,8 @@ github.com
 the real lookup; the `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason
 pyforge-mason-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-56` (FR-56). `MASON-REQ-56` is restored from `archive-v6/epics.md` line 3551 (Story 26.1's `FR/AD` line: `spec-pyforge-mason CAP-34 (FR-56)`).
+## Covers
+
+The entry covers `MASON-REQ-56` (FR-56).

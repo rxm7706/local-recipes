@@ -117,7 +117,7 @@ The differentiator versus Mason: **Mason's job ends when the artifact reaches th
 
 ## The creed
 
-# Nothing the factory needs is missing. Nothing it no longer needs stays privileged.
+# Nothing the factory needs is missing. Nothing it does not need stays privileged.
 
 Provision the line. Hold the keys. Keep the lights on.
 
@@ -129,4 +129,4 @@ Steward · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

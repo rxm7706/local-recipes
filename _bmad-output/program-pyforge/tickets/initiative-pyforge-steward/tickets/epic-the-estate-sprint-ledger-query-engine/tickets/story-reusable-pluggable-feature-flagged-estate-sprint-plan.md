@@ -12,7 +12,7 @@ deferred:
     evidence: "`views.py` ships a view factory only; `routing.py` / `asgi.py` carry websocket patterns; `grep -rn build_navigation_view src/` finds no URLconf reference (implementer report, PR #1507 review 2026-09-19)."
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/views_htmx.py
     severity: low
-  - summary: "Every HTMX render re-parses all eight stations' `epics.md` + ledgers (no caching, no mtime check); fine for a handful of operators, a hot loop for a dashboard polling on a timer. A `pre_query` hook or a source-level mtime cache is the shape when it matters."
+  - summary: "Every HTMX render re-parses all eight stations' `tickets.toml` + ledgers (no caching, no mtime check); fine for a handful of operators, a hot loop for a dashboard polling on a timer. A `pre_query` hook or a source-level mtime cache is the shape when it matters."
     evidence: "`sprint_backlog_view` builds a fresh `SprintLedgerQueryEngine()` per request and `TrackedLedgerSource.load_station` reads the files every call."
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/views_htmx.py
     severity: low
@@ -29,7 +29,7 @@ final_revision: '1ff4b6d212084d74e3be6112221a4261822d74f0'
 
 ## Intent
 
-**Problem:** eight stations each keep a tracked `sprint-status-ledger.yaml` and an `epics.md`;
+**Problem:** eight stations each keep a tracked status ledger and a `tickets.toml`;
 operators, agent tools, execution runners and dashboards read them by ad-hoc scans, and every
 consumer that wants a different shape (Herald facts, an Atlas dataset, Jira, GitHub Projects,
 Marshal's runnable set) re-implements the parse.
@@ -45,7 +45,6 @@ with `fleet_scan.parse_sprint_status`, which stays the reader of record.
 ## Boundaries & Constraints
 
 **Always:**
-- Read the TRACKED `planning-artifacts/` twin — never the gitignored Tier-3 feed, never `docs/dashboard/data.js`.
 - stdout carries the payload only; every diagnostic (sync outcome, `--output` confirmation, warnings) goes to stderr and `DutyResult.details`.
 - A flag left off refuses the gated export (`ok=False`, an actionable message) — never a silent run, never a silent no-op.
 - `get_runnable_backlog()` reads the same Deps grammar marshal's `spec_deps` does (`S-x.y`, bare `x.y`, `station S-x.y (note)`, sentinels `— – - none nothing n/a`, `x.*` skipped), keyed `(station, canonical key)`.
@@ -71,7 +70,7 @@ with `fleet_scan.parse_sprint_status`, which stays the reader of record.
 | `--station nope` / `--status bogus` / `--format dossier` | refused naming the known set (argparse exit 2 for the format) |
 | `--epic 65` | only Epic 65's stories; `--epic 99` → 0 matches, `ok=True` |
 | ledger missing / unparsable / `development_status` null | empty map, station still listed; null story value → `backlog` + one warning per ledger |
-| `epics.md` unreadable | station skipped with a warning |
+| `tickets.toml` unreadable | station skipped with a warning |
 | a repeated `### Epic N` heading (the "Epic List" preamble) | one epic, never a duplicate; epic status = ledger `epic-N:` key, `unknown` when absent |
 | story block followed by `## Deferred Work` with its own `**Status:** done` | the trailing section never folds into the last story |
 | `?station=../../etc` on the HTMX view | `400`, no path created |
@@ -134,7 +133,7 @@ Minted 2026-09-19 at the review of PR #1507: the session that opened the PR had 
   - `[medium]` `[patch]` `sprint-ledger-postgres-sync` was registered in `guild-tasks`, where no env has django — moved to the `pyforge-steward` feature.
   - `[low]` `[patch]` The module docstring claimed an OpenFeature SDK; `cli.py`'s help listed a `dossier` format that did not exist and omitted `summary`; `--format` choices were a copied list — docstring corrected; choices from `default_formatter_names()`; duplicate registration raises.
   - `[low]` `[patch]` `SprintLedgerQueryEngine()` defaulted to `Path.cwd()` — a `repo_root()` walk-up (the per-duty precedent in `budget.py` / `provision.py`); the HTMX view takes `settings.PYFORGE_REPO_ROOT` → `$PYFORGE_REPO_ROOT` → the walk-up.
-  - `[low]` `[patch]` Null / non-dict ledger values, unreadable `epics.md`, a story block swallowing the trailing `## Deferred Work` section, `JIRA-`/`GH-` aliases matching inside words — all handled, each with a fixture test.
+  - `[low]` `[patch]` Null / non-dict ledger values, unreadable `tickets.toml`, a story block swallowing the trailing `## Deferred Work` section, `JIRA-`/`GH-` aliases matching inside words — all handled, each with a fixture test.
   - `[low]` `[patch]` `--epic` (STEWRD-CAP-146) missing from the CLI — added with a test.
   - `[low]` `[patch]` Order-dependent dashboard tests and a tautological `assert "Found" in html` — self-sufficient fixtures under `tmp_path`, exact `Found <strong>N</strong>` counts.
   - `[intent_gap]` `[patch]` No tracked story spec, a Story citing `CAP-1..4` nothing defined, Surface paths that do not exist, no station memlog entry for changed `src/` — this spec; Story 65.1 with the real CAP ids and paths; memlog entries on `spec-pyforge-steward`, `spec-pyforge-core`, `spec-pyforge-scribe`, `spec-work-passports-dated-extracts`.
@@ -165,7 +164,7 @@ Minted 2026-09-19 at the review of PR #1507: the session that opened the PR had 
   dedicated worktree, then re-merged with `main` so the spec-surface baseline is main's. Twenty-three
   findings (4 high) across the engine, the sync path, the HTMX view, the admin and the chain — all
   patched except three low deferrals. The chain was rebuilt the way a new Dream-to-code effort
-  would have run: a dated seed on `docs/dreams/pyforge-steward.md`, `bmad-spec` deriving a proper
+  would have run: a dated seed on `docs/dreams/pyforge-steward.md`, `bmad-agent-po` deriving a proper
   kernel from the sketch (the derivation record is now a note on the station memlog; the
   standalone pair is removed — `chain-sprawl` reads no status), the fold into `spec-pyforge-steward`
   STEWRD-CAP-146..149 (+ a STEWRD-CAP-140 partial note), Epic 65 / Story 65.1 with real CAP ids and Surface,
@@ -181,12 +180,12 @@ Minted 2026-09-19 at the review of PR #1507: the session that opened the PR had 
 - **Files changed:** see Code Map, plus the chain: `docs/dreams/pyforge-steward.md` (seed entry),
   `docs/dreams/sprint-ledger-query-module.md` (removed) + its `docs/dreams/README.md` row,
   `specs/spec-sprint-ledger-query-module/` (removed; record folded into the station memlog),
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/{SPEC.md,.memlog.md}`, `epics.md` (Epic 65), `sprint-status-ledger.yaml`,
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/{the initiative ticket,.memlog.md}`, `tickets.toml` (Epic 65), the Story's status,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-work-passports-and-dated-extracts/tickets/story-work-passport-and-core-schema-plan.md` (note), `docs/foundry/capability-ledger.yaml`,
   co-governor memlogs (`pyforge-marshal/spec-pyforge-core`, `pyforge-scribe/spec-pyforge-scribe`,
   `pyforge-steward/spec-work-passports-dated-extracts`), `scripts/.spec-surface-baseline.json` (scoped).
 
-## Criteria from v6 epics.md (Story 65.1)
+## Criteria (Story 65.1)
 
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-146, STEWRD-CAP-147, STEWRD-CAP-148, STEWRD-CAP-149 (folded from `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-sprint-ledger-query-engine/tickets/story-reusable-pluggable-feature-flagged-estate-sprint-plan.md` 2026-09-19) • partially realizes STEWRD-CAP-140 (Story 61.2 remains the story of record)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py`, `.../steward/dashboard/models.py` (`WorkPassport`), `.../steward/dashboard/admin.py`, `.../steward/dashboard/views_htmx.py`, `.../steward/dashboard/passport_sync.py`, `.../steward/dashboard/migrations/0002_workpassport.py`, `.../steward/cli.py` (`ledger-query` duty), `.../steward/data/sprint-ledger-query.schema.json`, tests (`test_sprint_ledger_query.py`, `test_dashboard_admin_and_htmx.py`, `test_cli.py`, `test_restore_duty.py`, `tests/meta/test_invariants.py`), `pixi.toml` (two tasks), `.claude/skills/bmad-sprint-ledger-query/SKILL.md`, `AGENTS.md` (pre-PR checklist). Surface paths corrected at review 2026-09-19 (the mint named `steward/models.py` etc. at paths that do not exist).

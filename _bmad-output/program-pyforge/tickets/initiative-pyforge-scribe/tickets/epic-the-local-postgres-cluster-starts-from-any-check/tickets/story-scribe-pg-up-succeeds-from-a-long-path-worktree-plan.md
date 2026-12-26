@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not move the data directory out of the checkout.
 - Do not flip any Epic 44 `blocked` key.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 - Do not start a server inside the unit test.
 
 ## I/O & Edge-Case Matrix
@@ -52,7 +52,6 @@ Parent Spec capability: `spec-pyforge-scribe SCRIBE-CAP-31`.
 Dream: `docs/dreams/pyforge-scribe.md` § *2026-09-25 — The local Postgres cluster starts from any worktree*.
 Ledger key: `22-1-scribe-pg-up-succeeds-from-a-long-path-worktree`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-22-1-scribe-pg-up-succeeds-from-a-long-path-worktree.md`.
 
 ## Epic excerpt
 
@@ -112,7 +111,7 @@ Verified 2026-09-26:
 - `docs-currency-check`, `llms-full-check`, `pixi-version-check` and `pixi lock --check` exit 0.
 - The operator's cluster on 5433 was only read (`pg_isready`, `SHOW`), never started or stopped.
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 As a contributor running scribe's suite from a worktree the estate named,
 I want the cluster's Unix socket to live in a short per-user directory,

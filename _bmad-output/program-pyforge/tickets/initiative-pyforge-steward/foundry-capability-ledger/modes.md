@@ -39,7 +39,7 @@ schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-11-10"
 source_sha: "<the HEAD the Specs were read at; check never compares it>"
-extract: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
+extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
 frozen_states: [rebuilding]
@@ -48,7 +48,7 @@ capabilities:
     spec: pyforge-unifying-strategy
     station: pyforge-steward
     heading: The host renders from the accelerator shape
-    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/SPEC.md
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "steward:121.5"
     note: same text as pyforge-steward:STEWRD-CAP-98..103 (Story 48.8 merge)
@@ -56,14 +56,14 @@ capabilities:
     spec: python-foundry-cutover
     station: pyforge-steward
     heading: The laptop SBOM
-    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-foundry-cutover/SPEC.md
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
   - id: pyforge-testing-charter:TEST-CAP-4
     spec: pyforge-testing-charter
     station: pyforge-marshal
     heading: Coverage gate enforced, not just measured
-    path: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-testing-charter/SPEC.md
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
     # launch: true                 only on a row launch-slice.md names
@@ -74,14 +74,14 @@ capabilities:
     spec: pyforge-atlas
     station: pyforge-atlas
     heading: the query-plane estate source has a producer
-    path: _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/SPEC.md
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
     mode: B-only
     note: never built; atlas Story 36.3 (blocked) carries it (rule 7)
   - id: pyforge-herald:HERALD-CAP-6
     spec: pyforge-herald
     station: pyforge-herald
     heading: Video-Scripts Framework
-    path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
     mode: retire
   # A pending row (rule 9) adds pending_on: "<unit> Q<n>".
   # A row the generator added without a decision adds defaulted: "YYYY-MM-DD".
@@ -133,7 +133,7 @@ written empty.
 | `spec` | derived | the Spec folder name without `spec-` |
 | `station` | derived | `extract.md` § Station rule |
 | `heading` | derived | the heading as `extract.md` normalises it |
-| `path` | derived | the Spec's `SPEC.md`, relative to the repository root |
+| `path` | derived | the Spec's initiative ticket, relative to the repository root |
 | `mode` | decided | one of `modes`, by § The rules of 2026-11-10 |
 | `expiry` | decided | `A-only` rows only; a quoted string (§ Expiry) |
 | `state` | decided | `rebuild` rows only; one of `states`; `planned` until B starts |
@@ -164,8 +164,8 @@ of `skill`, `scripts`, `mcp-server` and `data`), `path`, `mode` (`A-only`),
 Always a quoted string, in one of three forms:
 
 - `"<station>:<E>.<S>"`: the short station key (`steward`, `mason`, ...) and
-  a Story key, resolved against that station's `sprint-status-ledger.yaml`
-  key prefix `<E>-<S>-`. Never bare: an unquoted `44.10` reads as the
+  a Story key, resolved against the status of entry `<E>.<S>` of that station's
+  initiative. Never bare: an unquoted `44.10` reads as the
   number `44.1`.
 - `"YYYY-MM-DD"`.
 - `"flip"`: the row stays on A until the root of record flips to `foundry`.
@@ -184,18 +184,15 @@ judged by `steward cutover plan --check`, which also refuses any other form.
 
 ### Marker tokens
 
-A capability's status is the `marker` field of its row in
-`docs/foundry/capability-id-map.yaml`; `scripts/bmad_v7_fold.py --ship`
-moves it from ready to shipped (`CHAIN-STANDARD.md` § 4). Before the move to
-BMAD v7 it sat on the Spec heading line, after the bold title. The
-generator and the check read these forms and no others:
+A capability's marker is in its row of `docs/foundry/capability-id-map.yaml`.
+The generator and the check read these forms and no others:
 
 | Token | Reads as |
 |---|---|
 | `(ready YYYY-MM-DD…)` | the contract binds; its success is not met yet |
 | `(shipped YYYY-MM-DD…)` | its success is met |
 | `(retired YYYY-MM-DD[: <reason>])` | retired; the row is `retire` |
-| `RETIRED YYYY-MM-DD` | the legacy retired form inside the bold title (`fnd:CUTOVR-CAP-7`) |
+| `RETIRED YYYY-MM-DD` | the bare retired form, with no parentheses |
 
 After the date, `CHAIN-STANDARD.md` § 4 (as steward Story 120.3 amends it)
 names three qualifiers that follow a semicolon: `not met: <clause>, DW-<id>`,
@@ -229,8 +226,8 @@ ruling 4), and `remode-2026-11-10.md` records each with it:
 `pyforge-warden:WARDEN-CAP-29` `A-only`, expiry `"steward:121.5"` (its portal half).
 
 A later ruling decides the rows of one Spec unit by name. Every row of
-`django-kedro` (`DJKDRO-CAP-n`) is `A-only`, expiry `"flip"`: by operator
-ruling 57 of `docs/dreams/django-kedro.md`, given on 2026-12-25, its code is
+`pyforge-pipeline-workbench` (`PPLWKB-CAP-n`) is `A-only`, expiry `"flip"`: by operator
+ruling 57 of `docs/dreams/pyforge-pipeline-workbench.md`, given on 2026-12-25, its code is
 built on A in one movable folder, and its rows stay on A until the root of
 record moves. The rules below would give `retire` while no Story carries a
 row, and `B-only` once one does. The folder moves to B as it is (ruling 64),
@@ -243,7 +240,7 @@ That `A-only` with the expiry
 too, is the product owner's reading. This file records the ruling, and
 `remode-2026-11-10.md` does not.
 
-Every row of `knowledge-packs` (`KNWPCK-CAP-n`) is `A-only`, expiry `"flip"`,
+Every row of `pyforge-knowledge-packs` (`KNWPCK-CAP-n`) is `A-only`, expiry `"flip"`,
 for the same reason: it is the second product of the pattern for products
 (`docs/dreams/pyforge-steward.md`, entry of 2026-12-25), its code is built on
 A in one movable folder, and its rows stay on A until the root of record moves.
@@ -270,7 +267,7 @@ Rule 7 is ruling 3 ("a capability that was never built is not `rebuild`")
 as the second addendum settles it: `pyforge-atlas:ATLAS-CAP-68` is `B-only`
 because atlas Story 36.3 (`blocked`) carries it, and the addendum's "Retire
 both" retires `pyforge-atlas:ATLAS-CAP-18` to `ATLAS-CAP-31` and `pyforge-mason:MASON-CAP-8` to
-`CAP-13`. A citing Story is one in the station's `epics.md` whose FR/AD or
+`CAP-13`. A citing Story is one in the station's `tickets.toml` whose FR/AD or
 Parent line names the capability; a live one's ledger key reads `blocked` or
 `backlog`. Steward Story 121.6's `rebuild-never-built` finds a `rebuild` row
 that rule 7 should have caught.

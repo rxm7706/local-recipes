@@ -110,7 +110,7 @@
     "governance"
   ],
   "$comment_flag_exemptions": [
-    "The CLOSED list of reasons a story spec of `type: feature`, or a BMAD v7 Story of",
+    "The CLOSED list of reasons a story spec of `type: feature`, or a Story of",
     "`type: story` minted from 2026-12-24, may carry a `flag-exempt:` value instead of a",
     "`flag:` block (spec-feature-flag-governance CAP-1, operator ruling Q2",
     "2026-09-28). scripts/flag_rule.py reads THIS list and nothing else -- the code holds no",
@@ -126,7 +126,7 @@
     "changes a tool the repository runs on itself, and adds no command, option, route, screen",
     "or setting that a user can reach at run time; a story that adds one carries a `flag:`",
     "block), standalone-product (added by the operator's ruling of 2026-12-25, number 58 of",
-    "docs/dreams/django-kedro.md, which chose the lead's recommendation: the story builds a",
+    "docs/dreams/pyforge-pipeline-workbench.md, which chose the lead's recommendation: the story builds a",
     "product that stands alone and is switched",
     "by a flag of its own; the lead's addition: a story that changes something of the estate",
     "carries another value or a `flag:` block). The block's shape and both spellings are",
@@ -162,8 +162,8 @@
     "pyforge-warden came to read `in-spec` while shipped 31/31, and deckcraft",
     "`dreamt` while holding a deck AND a Spec (both found + fixed 2026-07-25).",
     "",
-    "`pitched` (Ruling 6, archive/docs/dreams/vocabulary-one-name-one-job.md, operator",
-    "accepted 2026-09-15) is DECLARED, OPTIONAL, NOT REQUIRED. Never required",
+    "`pitched` (Ruling 6, operator accepted 2026-09-15) is DECLARED, OPTIONAL,",
+    "NOT REQUIRED. Never required",
     "to advance `dreamt` to `specified`; never backfilled onto an existing",
     "Dream. Use it only once Herald has actually made the case (a deck",
     "exists) and the Spec is still `draft` -- forcing the rung on every Dream",
@@ -450,12 +450,6 @@
       "kind": "legacy",
       "scope": "both",
       "rules": ["deletion", "update", "non_fast_forward"]
-    },
-    {
-      "refname": "refs/tags/pre-bmad-v7",
-      "kind": "cutover-tag",
-      "scope": "both",
-      "rules": ["deletion", "update", "non_fast_forward"]
     }
   ],
   "session_denials": [
@@ -531,10 +525,9 @@
     {
       "id": "direct-write-governed-path",
       "applies_to": "edit_write",
-      "trigger": "a direct write to the capability id map, to a file under an archive-v6/ folder of the planning store, to a container ticket's requirement or invariant lines with no decision appended first to the ticket's .memlog.md, or to a tracked path under implementation-artifacts/",
+      "trigger": "a direct write to the capability id map, to a container ticket's requirement or invariant lines with no decision appended first to the ticket's .memlog.md, or to a tracked path under implementation-artifacts/",
       "reason": {
-        "id_map": "Never hand-edit docs/foundry/capability-id-map.yaml -- the fold writes it; change what the fold reads and run `scripts/bmad_v7_fold.py`, as the lead session does after each landing.",
-        "archive": "Never hand-edit a file under an archive-v6/ folder of the planning store -- it is the v6 record the conversion and the fold archived byte for byte; the live text is the initiative ticket and its tickets.",
+        "id_map": "Never hand-edit docs/foundry/capability-id-map.yaml -- `scripts/capability_id_map.py` writes it: `--append-row` for a new capability, `--ship` for a marker.",
         "container_ticket": "Never hand-edit a container ticket's requirement or invariant lines; change them through `bmad-agent-po` (Sofia), which records the decision in the ticket's `.memlog.md` first.",
         "implementation_artifacts": "Never track anything under implementation-artifacts/ -- it is Tier 3 and gitignored; this path is already tracked, which is the bug to fix, not to perpetuate by editing it further."
       }

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-1-restore-atlas-dependency-completeness-so-the-suite-can-collect"
+ledger_key = "10-1-restore-atlas-dependency-completeness-so-the-suite-can-collect"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-2-truth-up-the-spec-kernel-and-its-companions"
+ledger_key = "10-2-truth-up-the-spec-kernel-and-its-companions"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-3-uniform-story-spec-frontmatter-without-laundering-provenance"
+ledger_key = "10-3-uniform-story-spec-frontmatter-without-laundering-provenance"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-4-preserve-null-identity-under-pandas-3-0"
+ledger_key = "10-4-preserve-null-identity-under-pandas-3-0"
 
 [[entry]]
 id = 5
@@ -58,8 +58,8 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-5-stamp-advisory-data-with-its-build-provenance-ad-17"
-notes = ["supersedes: spec-10-5-stamp-advisory-data-with-its-build-provenance-ad-17.md names spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md its successor (kept in archive-v6/specs/)"]
+ledger_key = "10-5-stamp-advisory-data-with-its-build-provenance-ad-17"
+notes = []
 
 [[entry]]
 id = 6
@@ -71,7 +71,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-6-make-run-admission-real-or-stop-claiming-it"
+ledger_key = "10-6-make-run-admission-real-or-stop-claiming-it"
 
 [[entry]]
 id = 7

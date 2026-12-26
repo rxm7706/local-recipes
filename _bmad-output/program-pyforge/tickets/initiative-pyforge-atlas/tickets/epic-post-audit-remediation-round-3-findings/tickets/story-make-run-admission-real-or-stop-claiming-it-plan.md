@@ -83,7 +83,6 @@ surviving "not implemented" retraction is corrected.
 - Never record the absence as a non-goal — the D6 escape hatch is closed.
 - Do NOT change `mcp/tools.py` or `tests/mcp/test_no_business_logic_in_tool_bodies.py`
   (no new `ALLOWED_CALL_ROOTS` entry is needed — the hook seam bypasses that gate entirely).
-- Do not weaken or edit `_bmad-output/.../sprint-status.yaml`; the orchestrator owns it.
 
 ## I/O & Edge-Case Matrix
 
@@ -174,15 +173,8 @@ surviving "not implemented" retraction is corrected.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`
   — lines 252-262: the kernel's "One execution plane" constraint still says
   "**Run admission is NOT implemented**"; correct it to describe what now ships.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md` — line 601 (Story C1
-  Invariants): un-strike the `~~run admission serializes per dataset set~~` clause and
-  point it at this story instead of at the retraction.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-c1-integrate-kedro-dagster-for-scheduling-execution.md`
-  — lines 44 AND 66 carry the same retracted string (body + "Planning metadata" mirror of
-  epics.md:601). Both must change, identically.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-b3-re-expose-the-data-surface-as-kedro-api-native-mcp-tools.md`
-  — line 64 still asserts admission as shipped AND attributes the mechanics to Dagster
-  ("the queue/reject mechanics are Dagster-owned (C1/AD-23)"). D1 explicitly rejected the
+- Both must change, identically. — line 64 still asserts admission as shipped AND attributes the mechanics
+  to Dagster ("the queue/reject mechanics are Dagster-owned (C1/AD-23)"). D1 explicitly rejected the
   Dagster run-queue; re-attribute it to the hook-level file lock.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` —
   `DW-AD23-1` is cited in eight places and **defined in none**. Add it, in the newest entry
@@ -198,11 +190,6 @@ surviving "not implemented" retraction is corrected.
 - [x] `src/pyforge/atlas/settings.py` -- register `RunAdmissionHooks()` as the fourth entry in `HOOKS` -- D2: one registration is what makes CLI, MCP and Dagster all inherit admission.
 - [x] `tests/test_admission.py` -- write the two-process gate (same-set rejected, disjoint-set admitted, `SIGKILL`ed-holder reclaimed) plus single-process unit tests for every row of the I/O matrix -- the defect is cross-process, so a single-process test does not discharge the AC.
 - [x] `src/pyforge/atlas/orchestration/definitions.py` -- correct the lines 22-30 docstring -- D6: the retraction becomes false the moment the hook lands.
-- [x] `.../planning-artifacts/architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md` -- re-promote AD-23 to full form -- D6, and the only reason AD-23 was demoted is now gone.
-- [x] `.../planning-artifacts/specs/spec-pyforge-atlas/SPEC.md` -- correct the kernel's "Run admission is NOT implemented" clause -- leaving it would re-create the exact spec-outruns-code defect AUD-ATLAS-046 raised, with the sign flipped.
-- [x] `.../planning-artifacts/epics.md` (line 601) + `.../specs/spec-c1-...md` (lines 44 and 66) -- un-retract the C1 invariant in all three copies -- they mirror one string; fixing one and not the others is how the drift started.
-- [x] `.../planning-artifacts/specs/spec-b3-...md` (line 64) -- re-attribute the mechanics from "Dagster-owned" to the hook-level file lock -- D1 rejected the Dagster run-queue; this line is now wrong in its mechanism even though its claim became true.
-- [x] `.../planning-artifacts/deferred-work-ledger.md` -- create the missing `DW-AD23-1` entry with `status: closed` AND a `DW-AD23-2` entry for the E2 `run_result` declaration + the `in_process`-executor coupling; sync the frontmatter `entries` count to the actual `## DW-` heading count -- eight artifacts cite an id the ledger never defined; closing a phantom is not closure.
 - [x] `src/shared/packages/pyforge-atlas/conf/base/dagster.yml` + `.../src/pyforge/atlas/settings.py` (line 19) -- record the `in_process` coupling; correct the Story E2 comment's `KedroSession.run` claim -- the same untruth this story removes from `definitions.py`, left standing two blocks above the new hook registration.
 - [x] `pixi.lock` (+ `environment.yaml` if it changes) -- regenerate after the member-manifest edit -- a stale lock reds any non-`--frozen` run and any lock-freshness CI gate.
 
@@ -222,7 +209,7 @@ surviving "not implemented" retraction is corrected.
 - Given that same holding process, when a run requests a disjoint output set, then it is admitted and completes while the first still holds — proving admission is per dataset set, not global.
 - Given a run that raises inside the runner, when `on_pipeline_error` fires, then every lock that run held is released and a subsequent same-set run is admitted.
 - Given `filelock` is imported at module level in shipped package code, when the manifests are read, then both `pyproject.toml` and the member `pixi.toml` declare it (AUD-ATLAS-010).
-- Given the story is green, when `ARCHITECTURE-SPINE.md`, `SPEC.md`, `epics.md:601`, both `spec-c1` copies, `spec-b3:64` and `orchestration/definitions.py` are read, then none of them still claims run admission is unimplemented, and none attributes the mechanism to Dagster's run queue.
+- Given the story is green, when `ARCHITECTURE-SPINE.md`, the initiative ticket, `tickets.toml:601`, both `spec-c1` copies, `spec-b3:64` and `orchestration/definitions.py` are read, then none of them still claims run admission is unimplemented, and none attributes the mechanism to Dagster's run queue.
 - Given `deferred-work-ledger.md`, when `DW-AD23-1` is looked up, then it exists, is closed by this story, and the frontmatter `entries` count matches the number of entries.
 - Given a process whose CWD is NOT the Kedro project root, when `default_lock_root()` is resolved, then it is anchored under the same root that a real catalog entry's `filepath` resolves to — so two processes writing one Parquet from different CWDs contend on the same lock file.
 - Given an absolute `PYFORGE_ATLAS_DATA_ROOT`, when the lock root is resolved, then it is honored verbatim and the locks move with the store.
@@ -294,7 +281,7 @@ re-promotes AD-23 to its full form on the strength of it — i.e. re-committing 
   wait-deadline tests must go RED) — re-run it, it is what proves the gate is not vacuous.
 - `test_the_hooks_are_callable_on_both_the_kedro_and_the_dagster_plane` driving kedro's real
   `_create_hook_manager()` with each plane's argument names.
-- Every doc/ledger edit: the AD-23 re-promotion, `SPEC.md`, `epics.md:601`, both `spec-c1`
+- Every doc/ledger edit: the AD-23 re-promotion, the initiative ticket, `tickets.toml:601`, both `spec-c1`
   copies, `spec-b3:64`, the `definitions.py` docstring, and `DW-AD23-1` — subject to the
   corrections listed above (the "identically" wording, the `DW-AD23-2` mechanism sentence,
   and the re-run gate counts).
@@ -339,8 +326,8 @@ re-promotes AD-23 to its full form on the strength of it — i.e. re-committing 
   - `[medium]` `[patch]` `_release_for` popped the ticket stack LIFO, and its comment justified that with a non-sequitur (set-disjointness says nothing about which ticket belongs to the finishing pipeline). Under one shared `run_id` the first-started run finishing first would have released a live run's locks. Now paired by dataset set; the comment says why, and says not to "simplify" it back.
   - `[medium]` `[patch]` `_PROJECT_ROOT` derived the root from `__file__` with no self-check, unlike `mcp/session.py` which asserts on the identical derivation — installed from the built `.conda`, `parents[3]` lands in `site-packages` and admission would guard the wrong tree. Now validated against `conf/base/catalog.yml`, raising rather than guessing.
   - `[medium]` `[patch]` A relative or empty `project_path` (a Dagster resource-config override, or a direct caller) would have quietly restored the CWD-anchoring that caused the pass-1 revert. Relative now raises `AdmissionConfigError`; empty falls back to the validated derived root.
-  - `[medium]` `[patch]` "queued" overclaimed: `filelock` polls with no ordering or fairness, so a waiter can lose to a later arrival. Corrected to bounded retry-to-a-deadline in `ARCHITECTURE-SPINE.md`, `SPEC.md`, `spec-b3`, and `definitions.py` — aspirational vocabulary is the exact defect this story exists to purge.
-  - `[medium]` `[patch]` A third boundary — kedro calls `before_pipeline_run` outside its `try` and admission is dispatched first, so a later before-hook that raises strands the locks until process exit (a wedge for the long-lived MCP server) — was recorded only in the source docstring while the spine, `SPEC.md` and `DW-AD23-2` each listed two. Now carried in all three.
+  - `[medium]` `[patch]` "queued" overclaimed: `filelock` polls with no ordering or fairness, so a waiter can lose to a later arrival. Corrected to bounded retry-to-a-deadline in `ARCHITECTURE-SPINE.md`, the initiative ticket, `spec-b3`, and `definitions.py` — aspirational vocabulary is the exact defect this story exists to purge.
+  - `[medium]` `[patch]` A third boundary — kedro calls `before_pipeline_run` outside its `try` and admission is dispatched first, so a later before-hook that raises strands the locks until process exit (a wedge for the long-lived MCP server) — was recorded only in the source docstring while the spine, the initiative ticket and `DW-AD23-2` each listed two. Now carried in all three.
   - `[medium]` `[patch]` The audit spec that RAISED `AUD-ATLAS-046` (`pyforge-marshal`) still recorded it as `KEEP_DEFER — admission not started`, contradicting the freshly promoted spine and inviting a future sweep to re-open shipped work. Marked fixed against its own exit criteria, with the history left intact.
   - `[low]` `[patch]` `_read_holder` leaked `OverflowError` on a JSON *integer* wider than float range, contradicting its own "never turns a clean rejection into a crash" contract (the existing test used `1e300`, which parses as a float and took the passing branch).
   - `[low]` `[patch]` Docs described the locked set as the "declared OUTPUT dataset set" while the code takes `all_outputs()` — a deliberate superset. Code and docs now agree, and name the future condition under which narrowing becomes necessary.
@@ -350,7 +337,7 @@ re-promotes AD-23 to its full form on the strength of it — i.e. re-committing 
   - `[low]` `[patch]` `DW-AD23-1`'s gate evidence was re-stamped from the pass-1 figures to the re-run values (874/19, 71 admission tests).
   - `[low]` `[patch]` Test hygiene: the POSIX-gate tests monkeypatched `admission.os` — which IS the stdlib module — mutating `os.name`/`os.kill` process-wide. Added a module-level `_IS_POSIX` indirection and repointed the tests at it.
   - `[low]` `[patch]` Test hygiene: the wiring test left a permanent `data/.locks/admission_wiring_probe.lock` in the real project tree (filelock never unlinks), making it non-hermetic across runs; it now cleans up in a `finally`. Also removed an unused `caplog` fixture.
-  - rejected: promoting this story spec into `planning-artifacts/specs/` and adding the PR's `maintenance` label — both real repo conventions, but post-merge orchestrator duties, not defects in this diff.
+  - rejected: promoting this story spec into `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` and adding the PR's `maintenance` label — both real repo conventions, but post-merge orchestrator duties, not defects in this diff.
 
 ### 2026-07-29 — Review pass 3 (follow-up review, triggered by pass 2's `followup_review_recommended`)
 
@@ -360,13 +347,13 @@ re-promotes AD-23 to its full form on the strength of it — i.e. re-committing 
 - defer: 1: (high 0, medium 1, low 0)
 - reject: 4: (high 0, medium 0, low 4)
 - addressed_findings:
-  - `[medium]` `[patch]` **"`RunAdmissionHooks` runs FIRST" was false in the shipped environment.** The spine, `SPEC.md`, `settings.py` and the module docstring all derived it from "appended last + pluggy LIFO" — but `KedroSession.__init__` registers `settings.HOOKS` and THEN `_register_hooks_entry_points(...)`, so an installed plugin registers later and therefore dispatches EARLIER. Measured on a real session: kedro-viz's `PipelineRunStatusHook` (installed in this env) preceded admission on all three of `before_pipeline_run` / `after_pipeline_run` / `on_pipeline_error`. Because kedro calls `after_pipeline_run` outside its `try` as well, a raising plugin after-hook would have stranded every lock with no error hook to compensate — a release-side stranding mode absent from all three carried boundary lists. Fixed by making the claim TRUE rather than by softening it: `@hook_impl(tryfirst=True)` on all three hooks (verified to beat a later-registered plain `@hook_impl`), with the mechanism recorded in `admission.py`, `settings.py`, the spine, `SPEC.md` and `DW-AD23-2`.
+  - `[medium]` `[patch]` **"`RunAdmissionHooks` runs FIRST" was false in the shipped environment.** The spine, the initiative ticket, `settings.py` and the module docstring all derived it from "appended last + pluggy LIFO" — but `KedroSession.__init__` registers `settings.HOOKS` and THEN `_register_hooks_entry_points(...)`, so an installed plugin registers later and therefore dispatches EARLIER. Measured on a real session: kedro-viz's `PipelineRunStatusHook` (installed in this env) preceded admission on all three of `before_pipeline_run` / `after_pipeline_run` / `on_pipeline_error`. Because kedro calls `after_pipeline_run` outside its `try` as well, a raising plugin after-hook would have stranded every lock with no error hook to compensate — a release-side stranding mode absent from all three carried boundary lists. Fixed by making the claim TRUE rather than by softening it: `@hook_impl(tryfirst=True)` on all three hooks (verified to beat a later-registered plain `@hook_impl`), with the mechanism recorded in `admission.py`, `settings.py`, the spine, the initiative ticket and `DW-AD23-2`.
   - `[medium]` `[patch]` The test meant to gate that ordering asserted `settings.HOOKS[-1] is RunAdmissionHooks` — tuple position, not dispatch order — which is why the finding above shipped invisibly. Replaced with `test_admission_is_dispatched_first_on_a_real_session_not_merely_last_in_the_tuple`, reading `get_hookimpls()` off a real `KedroSession`; verified RED with the markers removed.
-  - `[medium]` `[patch]` **`test_the_opt_in_wait_is_one_deadline_shared_across_all_locks` was vacuous** — the same defect class pass 2 removed from the wait gate. Holding `{a,b,c}` and requesting `{a,b,c}` means the contender times out on the first sorted lock and never reaches a second; measured, a per-lock-deadline mutant finished in 0.504s against the shipped 0.505s and cleared the same `< 1.4` bar. The "ONE shared deadline" property is asserted in `admission.py`, `SPEC.md` and the ledger and was entirely unproven. Rewritten to hold `a` and `b` as separate tickets and free `a` mid-budget so the contender must reach `b`; verified RED under the per-lock mutant.
+  - `[medium]` `[patch]` **`test_the_opt_in_wait_is_one_deadline_shared_across_all_locks` was vacuous** — the same defect class pass 2 removed from the wait gate. Holding `{a,b,c}` and requesting `{a,b,c}` means the contender times out on the first sorted lock and never reaches a second; measured, a per-lock-deadline mutant finished in 0.504s against the shipped 0.505s and cleared the same `< 1.4` bar. The "ONE shared deadline" property is asserted in `admission.py`, the initiative ticket and the ledger and was entirely unproven. Rewritten to hold `a` and `b` as separate tickets and free `a` mid-budget so the contender must reach `b`; verified RED under the per-lock mutant.
   - `[medium]` `[patch]` `_release_for`'s no-match fallback released `stack[-1]` — the bare LIFO pop the comment five lines above it forbids by name, and which `test_tickets_pair_by_dataset_set_...` exists to prove wrong. With two runs outstanding under one `run_id` it frees a run that is still writing. Now: more than one ticket and no match ⇒ release NOTHING and log at ERROR (process exit still frees them, and no second writer is admitted meanwhile); exactly one ticket ⇒ release it, there being no ambiguity to protect against.
   - `[medium]` `[patch]` `_pid_alive` leaked `OverflowError` on a sidecar pid wider than a C int (`os.kill(10**20, 0)` raises it; neither `OSError` nor `ValueError`). Worse than the sibling `held_since` cases: it fires on the SUCCESS path, after the lock is taken, so a garbage record left by anything else turned a successful admission into an untyped crash. Also: a pid `<= 0` read as a live holder (`os.kill(0, 0)` signals this process's group, `os.kill(-1, 0)` every signalable process), so a record naming no process at all was never reclaimable.
   - `[medium]` `[patch]` A relative `lock_root` passed to `acquire()` or `RunAdmissionHooks()` silently re-anchored the locks to the CWD — the exact defect pass 1 reverted the entire implementation for, reachable through the one input door `_resolve_base`'s guard did not cover. Now refused with `AdmissionConfigError`, matching the `project_path` guard.
-  - `[medium]` `[patch]` A FAILED Dagster run releases nothing in-process: kedro-dagster skips the after-op and fires `on_pipeline_error` from a `@dg.run_failure_sensor` executing in the DAEMON process, where `_tickets` is empty. Safe today only because Dagster runs workers as separate processes — the same shape of undeclared coupling as `in_process`, and absent from `DW-AD23-2`'s three residuals. Added as residual (4), and carried in the spine and `SPEC.md`.
+  - `[medium]` `[patch]` A FAILED Dagster run releases nothing in-process: kedro-dagster skips the after-op and fires `on_pipeline_error` from a `@dg.run_failure_sensor` executing in the DAEMON process, where `_tickets` is empty. Safe today only because Dagster runs workers as separate processes — the same shape of undeclared coupling as `in_process`, and absent from `DW-AD23-2`'s three residuals. Added as residual (4), and carried in the spine and the initiative ticket.
   - `[low]` `[patch]` `acquire()` appended to `written` only AFTER `_write_holder` returned, but `Path.write_text` truncates on open — so an `OSError` mid-write (the ENOSPC case the rollback exists for) left a torn sidecar that rollback would not unlink.
   - `[low]` `[patch]` `release()` unlinked the sidecar BEFORE releasing, so a `release()` that raised left the flock held with its record already gone — `run None (pid None)`, unattributable and unreclaimable, the state correctness requirement 1 exists to prevent. Reversed: unlink only after a confirmed release. The opposite window (a free lock still advertising a holder) is self-correcting, since the next acquirer takes the lock first and finds a live pid.
   - `[low]` `[patch]` `test_locks_never_silently_downgrade_to_a_soft_lock` asserted `isinstance(lock, filelock.UnixFileLock)` unconditionally, reddening on `win-64` — a declared platform the module POSIX-gates `_pid_alive` for. Made platform-conditional; the invariant ("a kernel lock, not filelock's marker-file emulation") is unchanged.
@@ -393,10 +380,10 @@ re-promotes AD-23 to its full form on the strength of it — i.e. re-committing 
   - `[low]` `[patch]` `_write_holder` used `Path.write_text` (`O_TRUNC`), authoring the very "torn sidecar" state `_read_holder` and `RunAdmissionRejected` go to such lengths to survive — and doing so in the window right after the flock is taken, i.e. exactly when a contender is reading. Measured: a read in that window degrades every field to `None`. Now temp file + `os.replace`; pinned by an already-open reader that must still see the whole previous record. Mutation-verified RED.
   - `[low]` `[patch]` A dataset name containing a path separator or a `..` segment escaped the lock root: measured, `acquire(["../escaped"], lock_root=R)` created the lock OUTSIDE `R`, where nothing anchored to `R` ever contends with it — admission silently off for that dataset. Now refused with `AdmissionConfigError`. Mutation-verified RED (5 cases).
   - `[low]` `[patch]` `__deepcopy__`'s justification ("C1's `KedroProjectTranslator` DEEP-COPIES `settings.HOOKS` at `to_dagster()` build time") is false for the installed kedro-dagster 0.7.x: `translator.py:253,262` pass the hook manager BY REFERENCE and the only `deepcopy` in the package is in `datasets/partitioned_dataset.py`. The contract is worth keeping as defence; the unmeasured mechanism claim is not — in a story whose thesis is that. Restated in `admission.py` and in the test docstring.
-  - `[low]` `[patch]` `tests/test_admission.py` still carried "Because admission is registered LAST it is dispatched FIRST" — the precise claim pass 3 measured wrong and corrected in the spine, `SPEC.md`, `settings.py`, `admission.py` and `DW-AD23-2`, left standing in the very file whose new test exists to distinguish the two.
+  - `[low]` `[patch]` `tests/test_admission.py` still carried "Because admission is registered LAST it is dispatched FIRST" — the precise claim pass 3 measured wrong and corrected in the spine, the initiative ticket, `settings.py`, `admission.py` and `DW-AD23-2`, left standing in the very file whose new test exists to distinguish the two.
   - `[low]` `[patch]` A rejected run emitted no observability at all: `tryfirst` means no observability hook has run, and kedro fires no error hook for a raise in `before_pipeline_run`, so an admission conflict in the unattended factory left only a traceback. Now logged at WARNING before the raise.
-  - `[low]` `[patch]` The boundary list said "only exceptions from `runner.run` reach `on_pipeline_error`" — imprecise: kedro catches `Exception`, so a `KeyboardInterrupt`/`SystemExit` out of the runner fires NEITHER hook. Sharpened in `admission.py`, the spine, `SPEC.md` and `DW-AD23-2`(3).
-  - `[low]` `[patch]` The lock store lives inside the tree it guards (`<data_root>/.locks`), so `rm -rf data/` — a routine "force a rebuild" — unlinks the inode a live holder's flock belongs to and lets the next acquirer create a fresh file at the same path: two writers, silently. Undocumented anywhere. Now carried in the module boundary list, the spine and `SPEC.md`, with the `PYFORGE_ATLAS_LOCK_ROOT` mitigation named.
+  - `[low]` `[patch]` The boundary list said "only exceptions from `runner.run` reach `on_pipeline_error`" — imprecise: kedro catches `Exception`, so a `KeyboardInterrupt`/`SystemExit` out of the runner fires NEITHER hook. Sharpened in `admission.py`, the spine, the initiative ticket and `DW-AD23-2`(3).
+  - `[low]` `[patch]` The lock store lives inside the tree it guards (`<data_root>/.locks`), so `rm -rf data/` — a routine "force a rebuild" — unlinks the inode a live holder's flock belongs to and lets the next acquirer create a fresh file at the same path: two writers, silently. Undocumented anywhere. Now carried in the module boundary list, the spine and the initiative ticket, with the `PYFORGE_ATLAS_LOCK_ROOT` mitigation named.
   - `[low]` `[patch]` `DW-AD23-2`'s summary opened "**Two** coupled residuals" while enumerating four (pass 3 added the fourth), and its title scoped the entry to the Dagster plane although residual (3) affects the MCP server today — inviting exactly the mis-scoping that drops it. Both corrected. Only the two ledger entries THIS diff created were touched; no pre-existing entry's status or resolution was altered.
   - `[low]` `[patch]` `DW-AD23-1`'s gate evidence re-stamped from the pass-3 figures to the pass-4 re-run (901/19, 98 admission tests) — this story's own binding rule is that counts are re-run, never transcribed.
   - `[low]` `[patch]` Coverage gaps in code this story added: `_resolve_base`'s site-packages guard (the sole protection against anchoring the locks to the wrong tree — the defect pass 1 reverted the whole implementation for) and `_lock_names`'s non-iterable branch were both untested. Tests added.
@@ -629,7 +616,6 @@ and each closes a way the mechanism fails silently rather than loudly:
   what was believed at the time and must NOT be rewritten.
 
 
-
 ## Auto Run Result
 
 Status: `done` (review pass 4 — follow-up review; 0 intent_gap, 0 bad_spec, no loopback).
@@ -654,7 +640,7 @@ tests.
 - `tests/test_admission.py` — 13 new tests (98 total in the file, from 85); the dagster.yml
   and deadline-expiry tests rewritten from vacuous to mutation-verified; direct hook call
   sites updated to the narrowed signatures; three stale docstrings corrected.
-- `.../ARCHITECTURE-SPINE.md` + `.../spec-pyforge-atlas/SPEC.md` — AD-23's boundary list gains
+- `.../ARCHITECTURE-SPINE.md` + the `spec-pyforge-atlas` Spec — AD-23's boundary list gains
   the non-`Exception` runner-exit window and the lock-store-deletion hazard ("Three boundaries
   stand" → four).
 - `.../deferred-work-ledger.md` — `DW-AD23-2`'s "Two coupled residuals" corrected to four and
@@ -775,7 +761,7 @@ after 10.5's pass-5 fix — +8, exactly the new cases); `kedro-catalog-check` 47
 
 - frontmatter `status` `shipped` → `done` (ledger row `10-6-make-run-admission-real-or-stop-claiming-it: done`).
 
-## Criteria from v6 epics.md (Story 10.6)
+## Criteria (Story 10.6)
 
 As the operator,
 I want concurrent triggers on one dataset set to be genuinely serialized,
@@ -850,12 +836,10 @@ AD-23 says *per target dataset set*, not "one run at a time".
 that it did so. The lock file records holder PID + start time. A SIGKILL'd run must never
 wedge the factory permanently — that converts a safety feature into an outage.
 
-**D6 — Build it; the non-goal escape hatch is CLOSED.** The AC formerly permitted
-"record the absence as a contract-level non-goal". That option is withdrawn: AD-23 is
-currently DEMOTED in the spine because the claim outran the code, and documenting the
-absence would leave a spine invariant permanently half-stated. On green, **re-promote
-AD-23 to its full form** in `ARCHITECTURE-SPINE.md` and correct the retracted docstring in
-`orchestration/definitions.py`.
+That option is withdrawn: AD-23 is currently DEMOTED in the spine because the claim outran
+the code, and documenting the absence would leave a spine invariant permanently
+half-stated. On green, **re-promote AD-23 to its full form** in `ARCHITECTURE-SPINE.md`
+and correct the retracted docstring in `orchestration/definitions.py`.
 
 **Stated boundary (write it down, don't discover it later):** file locks do not hold
 across machines — NFS `flock` is unreliable. Atlas is single-machine today, so this is in

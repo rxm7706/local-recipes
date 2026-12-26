@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-21", "MARSHL-CAP-22", "MARSHL-REQ-175", "MARSHL-REQ-176"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "18-1-marshals-capabilities-become-named-typed-tools"
+ledger_key = "18-1-marshals-capabilities-become-named-typed-tools"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-23", "MARSHL-CAP-24", "MARSHL-REQ-177", "MARSHL-REQ-178"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "18-2-parity-and-coverage-are-gated-numbers"
+ledger_key = "18-2-parity-and-coverage-are-gated-numbers"

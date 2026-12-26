@@ -26,7 +26,7 @@ own Given clause exactly).
 from the packaged revision, verify the diff is exactly those 10 files / 15 lines and nothing
 else, confirm the retired-ID guard stays green, and re-check the atlas ledger's
 `DW-FU-20-4-3` deferred-work entry (a `{{project_name}}` placeholder in
-`bmad-cis-design-thinking/template.md`) against the refreshed copy.
+`bmad-creative-agent-director/template.md`) against the refreshed copy.
 
 ## Boundaries & Constraints
 
@@ -41,7 +41,7 @@ else, confirm the retired-ID guard stays green, and re-check the atlas ledger's
   after the provision to confirm the retired-ID guard stays green (the CIS skills are
   process/facilitation skills that could plausibly cite an old id in prose).
 - Re-check atlas's `DW-FU-20-4-3` deferred-work entry (the `{{project_name}}` placeholder in
-  `bmad-cis-design-thinking/template.md`) against the refreshed file content: if the
+  `bmad-creative-agent-director/template.md`) against the refreshed file content: if the
   placeholder is now resolved/handled correctly, close the ledger entry with evidence; if not,
   re-verify and record why it stays open.
 
@@ -64,18 +64,18 @@ else, confirm the retired-ID guard stays green, and re-check the atlas ledger's
 
 ## Code Map
 
-- `.claude/skills/bmad-cis-agent-brainstorming-coach/SKILL.md`,
-  `bmad-cis-agent-creative-problem-solver/SKILL.md`, `bmad-cis-agent-design-thinking-coach/SKILL.md`,
-  `bmad-cis-agent-innovation-strategist/SKILL.md`, `bmad-cis-agent-presentation-master/SKILL.md`,
-  `bmad-cis-agent-storyteller/SKILL.md`, `bmad-cis-design-thinking/SKILL.md`,
-  `bmad-cis-innovation-strategy/SKILL.md`, `bmad-cis-problem-solving/SKILL.md`,
-  `bmad-cis-storytelling/SKILL.md` — the 10 files; each gains `--project-root {project-root}`
+- `.claude/skills/bmad-creative-agent-director/SKILL.md`,
+  `bmad-creative-agent-director/SKILL.md`, `bmad-creative-agent-director/SKILL.md`,
+  `bmad-creative-agent-director/SKILL.md`, `bmad-creative-agent-director/SKILL.md`,
+  `bmad-creative-agent-director/SKILL.md`, `bmad-creative-agent-director/SKILL.md`,
+  `bmad-creative-agent-director/SKILL.md`, `bmad-creative-agent-director/SKILL.md`,
+  `bmad-creative-agent-director/SKILL.md` — the 10 files; each gains `--project-root {project-root}`
   on its `resolve_customization.py` invocation line(s), via re-provisioning, never by hand.
 - `.pixi/envs/local-recipes/share/bmad-creative-intelligence-suite/skills/` — the packaged
   source of truth `steward provision` copies from; already confirmed (via direct diff of the
   storyteller skill) to already carry the `--project-root` flag.
 - `_bmad-output/projects/pyforge-atlas/...` deferred-work ledger — `DW-FU-20-4-3` entry to
-  re-check against the refreshed `bmad-cis-design-thinking/template.md`.
+  re-check against the refreshed `bmad-creative-agent-director/template.md`.
 - `.claude/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py` — read-only
   verification gate, run after the provision.
 
@@ -95,7 +95,7 @@ else, confirm the retired-ID guard stays green, and re-check the atlas ledger's
 - Given the same diff, when inspected line-by-line, then it shows exactly 15 lines, all adding
   `--project-root {project-root}` to a `resolve_customization.py` invocation.
 - Given the refreshed tree, when the retired-ID guard test runs, then it stays green.
-- Given atlas's `DW-FU-20-4-3`, when the refreshed `bmad-cis-design-thinking/template.md` is
+- Given atlas's `DW-FU-20-4-3`, when the refreshed `bmad-creative-agent-director/template.md` is
   checked, then the ledger entry is closed with evidence or re-verified open with a recorded
   reason.
 
@@ -106,13 +106,13 @@ else, confirm the retired-ID guard stays green, and re-check the atlas ledger's
 ### 2026-09-06 — Review pass
 - verdicts: 9 findings — high 0, medium 0, low 3, false 6, maybe-false 0
 - findings:
-  - `[low]` `[defer]` Blind Hunter: sprint-status-ledger.yaml still lists `46-8-...` as `backlog` — verified true. Deferred to step 11 (PR-landing), which syncs all touched stories' ledger rows together.
+  - `[low]` `[defer]` Blind Hunter: the station's ledger still lists `46-8-...` as `backlog` — verified true. Deferred to step 11 (PR-landing), which syncs all touched stories' ledger rows together.
   - `[low]` `[defer]` Blind Hunter: `fleet-drain-queue.yaml` still lists `46-8-...` under pyforge-steward's queue — verified true; same root cause as the ledger row above, same deferral (step 11). No active fleet-drain supervisor is running against this branch in this session, so the "respawns forever" risk this memory note warns about does not apply here — it will be cleared as part of the same step-11 ledger sync.
   - `[low]` `[patch]` Blind Hunter: `customization-inventory.md` row C11 lacked the "DONE" annotation sibling rows (C10, C14) carry once their story lands — verified true against the doc's own established convention. Fixed: appended a dated DONE note with the verification evidence.
-  - `[low]` `[defer]` Blind Hunter: `epics.md`'s Story 46.8 block has no `**Status:** done` / `**Outcome**` block, unlike other completed stories in the same file — verified true (confirmed the convention exists at the cited lines). Deferred to step 11, which explicitly adds each story's Outcome note in `epics.md` as part of PR landing.
+  - `[low]` `[defer]` Blind Hunter: `tickets.toml`'s Story 46.8 block has no `**Status:** done` / `**Outcome**` block, unlike other completed stories in the same file — verified true (confirmed the convention exists at the cited lines). Deferred to step 11, which explicitly adds each story's Outcome note in `tickets.toml` as part of PR landing.
   - `[low]` `[reject]` Blind Hunter: no regression test guards the packaged-vs-installed CIS drift from recurring on a future version bump — verified true but rejected: this is a new capability (a drift-detection test) the story's own text never asks for; a good future enhancement, not a defect in this story's delivered scope.
   - `[false]` `[reject]` Blind Hunter: this diff needs the `maintenance` PR label — true but not a diff-level finding; already accounted for at PR-open time (step 11).
-  - `[false]` `[reject]` Edge Case Hunter: explicit `--project-root` skips `resolve_customization.py`'s `warn_on_masked_override` diagnostic — verified true as a mechanical fact, but refuted as a defect: this is the exact invocation shape the PACKAGED (target) revision itself uses, already independently verified byte-identical, and already the standard shape adopted fleet-wide for other skills (`bmad-brainstorming`, `bmad-agent-analyst`, `bmad-spec`, `bmad-customize`) per the Verification Gap Reviewer's own cross-check. Adopting the upstream package's chosen behavior is this story's job, not a regression to guard against.
+  - `[false]` `[reject]` Edge Case Hunter: explicit `--project-root` skips `resolve_customization.py`'s `warn_on_masked_override` diagnostic — verified true as a mechanical fact, but refuted as a defect: this is the exact invocation shape the PACKAGED (target) revision itself uses, already independently verified byte-identical, and already the standard shape adopted fleet-wide for other skills (`bmad-brainstorming`, `bmad-agent-analyst`, `bmad-agent-po`, `bmad-customize`) per the Verification Gap Reviewer's own cross-check. Adopting the upstream package's chosen behavior is this story's job, not a regression to guard against.
   - `[false]` `[reject]` Verification Gap Reviewer: no gaps found — every claim in the diff and the spec verified against live code.
   - `[false]` `[reject]` Intent Alignment Auditor: the diff carries no artifact proving the `steward provision` CLI command was actually run, or that the retired-ID guard was re-checked — refuted: both were independently verified by the orchestrator outside the diff itself (re-ran `test_no_retired_bmad_skill_ids.py` directly: 9 passed; ran `detectors-ci`: clean) — verification evidence for a diff-review pass is expected to live in the review record, not embedded inside the diff, which is a content artifact, not an execution log.
 
@@ -142,7 +142,7 @@ collision guard, since the skills were originally added via a hand-committed WIP
 than genuine provisioning; resolved by removing the 10 directories after byte-verifying
 packaged-vs-installed content differed ONLY in the expected 15 lines, then re-running the
 identical command, which succeeded via the installer's own rmtree+copytree). Re-verified
-atlas's `DW-FU-20-4-3` against the refreshed `bmad-cis-design-thinking/template.md` — still
+atlas's `DW-FU-20-4-3` against the refreshed `bmad-creative-agent-director/template.md` — still
 genuinely open (an unrelated upstream placeholder bug), recorded with dated evidence. Review
 pass fixed one documentation-consistency gap (customization-inventory.md's C11 row DONE
 annotation) and rejected/deferred the rest as either out of this XS story's scope or already
@@ -168,14 +168,14 @@ provision run (the module's own legacy-format roster bookkeeping — a different
 provisioning, suggesting steward's own `provision --module cis` path has not yet been updated
 to it) — left untracked, not committed; out of this story's scope to fix steward's own
 provisioning tool. Two low-severity items deferred to step 11 (ledger/drain-queue sync,
-epics.md Status/Outcome line).
+tickets.toml Status/Outcome line).
 
-## Criteria from v6 epics.md (Story 46.8)
+## Criteria (Story 46.8)
 
 **Type:** chore • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-31 • AD-1 • customization-inventory C11
 **Surface:** `.claude/skills/bmad-cis-*/SKILL.md` (10 files), `steward provision --module cis` (idempotent re-provision)
 **Given** the packaged `bmad-creative-intelligence-suite` 0.3.2 passes `--project-root {project-root}` on every `resolve_customization` call and the installed copies do not (15 lines across 10 files) **When** `PATH="$PWD/.pixi/envs/local-recipes/bin:$PATH" pixi run -e pyforge-steward steward provision --module cis --json` runs **Then** `git diff --stat -- '.claude/skills/bmad-cis-*'` shows exactly those 10 files / 15 lines, nothing else moves, and the retired-ID guard stays green
-**And** atlas `DW-FU-20-4-3` (the `{{project_name}}` placeholder in `bmad-cis-design-thinking/template.md`) is re-checked against the refreshed copy and closed or re-verified in the atlas ledger
+**And** atlas `DW-FU-20-4-3` (the `{{project_name}}` placeholder in `bmad-creative-agent-director/template.md`) is re-checked against the refreshed copy and closed or re-verified in the atlas ledger
 **Status:** done
 **Outcome (2026-09-06):** re-provisioned exactly the 10 files / 15 lines; retired-ID guard
 stayed green. `DW-FU-20-4-3` re-verified still genuinely open (unrelated upstream placeholder

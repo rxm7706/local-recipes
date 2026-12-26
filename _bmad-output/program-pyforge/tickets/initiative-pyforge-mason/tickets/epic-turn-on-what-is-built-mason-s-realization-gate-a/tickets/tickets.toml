@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-CAP-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-1-mason-s-own-env-satisfies-the-cfe-import-floor"
+ledger_key = "16-1-mason-s-own-env-satisfies-the-cfe-import-floor"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-2"]
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "16-2-a-first-estate-caller-of-mason-recipe"
+ledger_key = "16-2-a-first-estate-caller-of-mason-recipe"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-3-mason-s-mcp-tool-surface-passes-the-cli-tool-parity-gate"
+ledger_key = "16-3-mason-s-mcp-tool-surface-passes-the-cli-tool-parity-gate"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-4-the-containerfile-convention-guard-derives-its-file-list"
+ledger_key = "16-4-the-containerfile-convention-guard-derives-its-file-list"

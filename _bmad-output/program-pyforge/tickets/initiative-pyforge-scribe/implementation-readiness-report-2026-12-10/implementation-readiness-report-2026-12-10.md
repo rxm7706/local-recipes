@@ -11,7 +11,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 
 **Ledger:** 101 story rows. 1 backlog, 11 blocked, 89 done.
 
-**Verdict:** Backlog 29.2 has a story spec and waits on its cleanup date. Epic 44 (epics.md, minted 2026-12-06) is scribe's part of the move to BMAD v7. Stories 44.1–44.11 are ledger blocked and have no story spec. This report does not flip a key.
+**Verdict:** Backlog 29.2 has a story spec and waits on its cleanup date. Epic 44 (tickets.toml, minted 2026-12-06) is scribe's part of the move to BMAD v7. Stories 44.1–44.11 are ledger blocked and have no story spec. This report does not flip a key.
 
 ## Not done
 
@@ -30,4 +30,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule | blocked | no |
 | 44-9-the-team-memory-rules-that-name-a-retired-artifact-are-re-pointed-or-archived | blocked | no |
 
-No `SPEC.md` and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no plan's `status` is edited by hand. No `blocked` key is flipped.

@@ -18,7 +18,6 @@ context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -156,7 +155,7 @@ Parent: `spec-pyforge-steward` (CHAIN-STANDARD section 6)
   steward's help and output only; since this story it also holds every comment and docstring under the package's
   `src` and `tests`. The companion is outside this story's surface; the closer amends the note with the row above.
 
-## Criteria from v6 epics.md (Story 122.4)
+## Criteria (Story 122.4)
 
 As someone reading steward's source or tests as the oracle,
 I want every capability id in a comment, docstring or package-data description to be today's,
@@ -165,7 +164,6 @@ So that a reader can tell which capability a module or a test serves.
 **Type:** chore • **Effort:** L • **Deps:** S-120.5, S-121.1, S-121.2, S-121.3, S-121.6, S-121.7, S-122.3, S-124.2, S-124.3 • **FR/AD:** spec-pyforge-steward (CHAIN-STANDARD section 6: code citations migrate when their module is touched) • a chore; no new CAP, no AD moves
 **Flag:** none (a chore)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/**/*.py` (comment and docstring lines only), `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/*.yaml` (comment lines only), `src/shared/packages/pyforge-steward/src/pyforge/steward/data/track.schema.json` (the `description` string at :5 only), `src/shared/packages/pyforge-steward/tests/unit/**/*.py and src/shared/packages/pyforge-steward/tests/meta/**/*.py` (comment and docstring lines only), `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py` (the comment and docstring domain is switched on)
-**Spec:** `planning-artifacts/specs/spec-122-4-comments-and-docstrings-in-steward-s-source-and-tests-cite-today-s-capability-ids.md`
 **Given** about 300 bare citations in source comments and docstrings and 271 test lines name ids of absorbed Specs, and package data comments and one schema description do too
 **When** the same provenance map re-keys every comment, docstring and data-description citation, and `test_cap_citations.py` switches on its comment (tokenize) and docstring (ast) domain
 **Then** the citation test exits 0 over every `.py` under the package's src and tests and fires on a planted comment and docstring; the `rekey_pairs` guard passes; every modified file's syntax tree, docstrings blanked, equals its tree at `$BASE`; no line is added or removed; no pre-fold phrase is left under steward's source or data; each changed data file parses to the same value with every `description` blanked

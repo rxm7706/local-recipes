@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred: []
@@ -71,7 +70,7 @@ Ledger key: `127-1-the-tea-generator-links-a-story-to-a-test-file-by-whole-name-
 - `test_story_links_keep_the_bounded_token_rule` compares the matcher with the old regex over 13 stems and 7 story ids: boundaries, the `story_` prefix, hyphens, a double underscore, a lettered id and a stem with no match.
 - AC1: 18 passed. AC2: every station's matrix is current.
 
-## Criteria from v6 epics.md (Story 127.1)
+## Criteria (Story 127.1)
 
 As the operator whose PR waits on marshal's live half,
 I want the TEA generator to link stories to test files without compiling a pattern for each pair,
@@ -80,13 +79,12 @@ So that its two live smoke tests, and every regeneration of the matrices, take u
 **Type:** chore • **Effort:** S • **Deps:** 19.1 • **FR/AD:** spec-pyforge-testing-charter:TEST-CAP-2 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad/scripts/bmad_tea_playwright.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py`
-**Spec:** `planning-artifacts/specs/spec-127-1-the-tea-generator-links-a-story-to-a-test-file-by-whole-name-parts.md`
 **Given** `_stories_linked_to_test` compiles one bounded regex per story and test file, 342,612 for marshal, overflowing `re`'s cache, and rendering the eight stations takes 12.5 s
 **When** a story's token is matched against the stem's contiguous `_`-separated parts
 **Then** every station's document is byte-identical and the eight render in under a second
 **And** a test holds the new matcher to the bounded regex's answer on a table of stems
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `TEST-CAP-2`. Restored: `TEST-CAP-2` from `archive-v6/epics.md` line 12187 (Story 127.1's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-2`).
+The entry covers `TEST-CAP-2`.

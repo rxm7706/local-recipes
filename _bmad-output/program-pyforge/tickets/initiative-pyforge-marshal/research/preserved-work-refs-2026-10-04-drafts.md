@@ -14,10 +14,10 @@ These are drafts of candidate B from `preserved-work-refs-2026-10-04.md` § 7, a
 applied. Each draft names the surface it would land on. Applying them follows the Dream-first chain
 (AGENTS.md § Dream-first workflow):
 1. Append the Dream entry.
-2. `bmad-spec` mints the CAP. Its memlog lines are appended with `uv run _bmad/scripts/memlog.py`;
-   `SPEC.md` is never hand-edited.
+2. `bmad-agent-po` mints the CAP. Its memlog lines are appended with `uv run _bmad/scripts/memlog.py`;
+   the initiative ticket is never hand-edited.
 3. Run the PRD and spine currency cascade.
-4. Add the stories to `epics.md` with their ledger rows (Tier-3 feed, then `sprint-ledger-sync`).
+4. Add the stories to `tickets.toml` with their ledger rows (Tier-3 feed, then the hand ledger sync).
 5. Write a tracked story spec per story.
 
 Numbers assume the state measured on 2026-10-04. Marshal's highest CAP is 286, its PRD's highest FR
@@ -45,8 +45,8 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
   that prefix. Tags are unprotected server-side. The unpushed-work detector reports 0 dangling
   commits because `git fsck` exits 1, while 20,135 exist, 19,412 of them marshal's own merged-check
   objects. `marshal land` and Story 87.1's `--retire` both delete refs the new ruleset protects.
-  **What it looks like when fixed:** one rule in every mode (spin, dispatch on every harness, drain,
-  bare bmad-loop, bmad-build, bmad-build-auto, hand `land/*` rebuilds, steward workspaces, Claude
+  **What it looks like when fixed:** one rule in every mode (loop, dispatch on every harness, drain,
+  bare bmad-loop, bmad-agent-dev, bmad-agent-dev, hand `land/*` rebuilds, steward workspaces, Claude
   Code and Cursor agent worktrees). Work outlives its working copy only as a commit reachable from an
   annotated `preserve/` tag on `origin`. Nothing removes a working copy whose unique content has no
   such tag. Retirement adds an `archive/<ref path>` twin and never removes reachability. One declared
@@ -78,7 +78,7 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
 
 ## (b) Spec delta — `spec-pyforge-marshal` MARSHL-CAP-287
 
-### House-format bullet (for `bmad-spec` to derive into SPEC.md § Capabilities)
+### House-format bullet (for `bmad-agent-po` to derive into the initiative ticket § Capabilities)
 
 ```markdown
 - **MARSHL-CAP-287 — preserved work is an annotated tag on origin, and nothing destroys a working copy it
@@ -98,7 +98,7 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
     cleanup deleted the loop homes, `loop/*` and 33 `attempt-preserve/*` on `origin`, and the
     research measured 98 deleted tips reachable from nothing.)
   - **success:** against real git repositories with a bare `origin` and harness fakes, no network:
-    - each producer (spin intent gap, bmad-loop promotion, dispatch failed / stopped / blocked,
+    - each producer (loop intent gap, bmad-loop promotion, dispatch failed / stopped / blocked,
       drain cycle, sweeper, the `build` fact) yields exactly one well-formed annotated tag on
       `origin` per preserved commit, with every trailer;
     - a dirty tree is snapshotted with its untracked files and no branch moves;
@@ -113,12 +113,12 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
     - `pyforge-marshal-test` and `scripts-suite` are green.
 ```
 
-### Five fields (the neutral contract `bmad-spec` distils)
+### Five fields (the neutral contract `bmad-agent-po` distils)
 
 **1. Intent.** Make "is this work saved?" a reachability fact with one answer in every mode, and stop
 every tool, skill and hand path from creating a preserve that is not durable or deleting one that
-is. The tools covered are marshal spin, dispatch and drain, bare bmad-loop under marshal's rendered
-policy, the sweeper, the detectors, and status. The skills are bmad-build and bmad-build-auto. The
+is. The tools covered are marshal loop, dispatch and drain, bare bmad-loop under marshal's rendered
+policy, the sweeper, the detectors, and status. The skills are bmad-agent-dev and bmad-agent-dev. The
 hand paths are `land/*` rebuilds and agent worktrees. Steward's hook, roster, rulesets and workspace
 clean are the co-governed half.
 
@@ -329,7 +329,7 @@ removes a working copy whose unique content no such tag holds; retirement adds a
 
 ## (d) Stories
 
-Conventions follow marshal's `epics.md`:
+Conventions follow marshal's `tickets.toml`:
 - **Type • Effort • Deps • FR/AD**, then **Surface**, then Given/When/Then criteria.
 - Every story also carries the station's verification commands: `pyforge-marshal-test`,
   `pyforge-deps-test`, and `scripts-suite` for scripts.
@@ -417,7 +417,7 @@ Everything else in 87.1 stands.
 - **Given** the flag off
   **Then** the verb is listed disabled and refuses with the usage exit code (flag governance Q3).
 
-### Story 87.4 — Spin parks every attempt as a preserve tag before bmad-loop can prune it
+### Story 87.4 — The loop parks every attempt as a preserve tag before bmad-loop can prune it
 
 **Type:** feature (MARSHL-CAP-287, flag) • **Effort:** M • **Deps:** 87.3 • **FR/AD:** FR-234, FR-189, AD-81, AD-74
 
@@ -563,15 +563,15 @@ Everything else in 87.1 stands.
 **Type:** feature (MARSHL-CAP-287; the facts call the flag-gated verb) • **Effort:** S • **Deps:** 87.3 • **FR/AD:** FR-234, AD-81
 
 **Surface:**
-- `_bmad/custom/bmad-build-auto.toml` (`persistent_facts`);
-- `_bmad/custom/bmad-build.toml` (new). The installed step files are never edited; they are installer-owned (AGENTS.md § Known pitfalls). Behaviour lands at `.claude/skills/bmad-build-auto/step-04-review.md:71-72` and `.claude/skills/bmad-build/step-04-review.md:63-64`;
+- `_bmad/custom/bmad-agent-dev.toml` (`persistent_facts`);
+- `_bmad/custom/bmad-agent-dev.toml` (new). The installed step files are never edited; they are installer-owned (AGENTS.md § Known pitfalls). Behaviour lands at `.claude/skills/bmad-agent-dev/step-04-review.md:71-72` and `.claude/skills/bmad-agent-dev/step-04-review.md:63-64`;
 - `C/landing_evidence.py:172-181` (convention text);
 - `scripts/bmad_loop_baseline_drift_check.py:28-31, 309-313`;
 - `docs/how-to/pixi-tasks.md:64`, `docs/how-to/troubleshoot-bmad-agent-loops.md:38`;
 - `.claude/memory/reference/bmad-loop-escalation-and-landing-traps.md:10-14`, via a `scribe capture` correction, not a hand edit.
 
 **Acceptance criteria:**
-- **Given** the rendered `bmad-build-auto` and `bmad-build` skills
+- **Given** the rendered `bmad-agent-dev` skills
   **When** `render_skill.py` resolves their customization
   **Then** the persistent facts say: before any `intent_gap` or `bad_spec` revert, run
   `marshal preserve tag --producer build --story <slug> <N.M> --from .`, and cite the tag in the
@@ -672,13 +672,13 @@ Everything else in 87.1 stands.
   **Then** the tarball still captures them, and is reported as host-local.
 - Station code does not import `pyforge.marshal`; `test_no_station_assumes_local_recipes.py` stays green.
 
-### Ledger keys (for the Tier-3 feed, then `sprint-ledger-sync`)
+### Ledger keys (for the Tier-3 feed, then the hand ledger sync)
 
 ```
 pyforge-marshal:
   87-2-the-unpushed-work-detector-fails-closed-and-sees-tags-and-custom-refs
   87-3-preserved-work-has-one-grammar-and-one-verb
-  87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it
+  87-4-loop-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it
   87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin
   87-6-land-retire-and-the-station-branch-never-fight-the-protected-list
   87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work

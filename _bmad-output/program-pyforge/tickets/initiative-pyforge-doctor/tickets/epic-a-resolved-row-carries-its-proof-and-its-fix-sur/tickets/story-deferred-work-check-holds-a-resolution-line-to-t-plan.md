@@ -15,12 +15,11 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py'
   - 'src/shared/packages/pyforge-doctor/tests/fixtures/chain/'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-resolved-row-carries-its-proof-and-its-fix-sur/tickets/story-deferred-work-check-holds-a-resolution-line-to-t-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - AGENTS.md
 warnings: []
@@ -54,7 +53,7 @@ Ledger key: `77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-it
 - Never fail a line dated before the cutoff.
 - Never rewrite a ledger row to make the check pass; a row that fails is fixed by its owning station's Story or reopened.
 - Never import a station package beyond doctor's own.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -127,10 +126,10 @@ Ledger key: `77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-it
   - One of the 80 audit lines is a real catch: steward `DW-FU-7-2-2` reads `duplicate of DW-FU-10-2-3`, and no tracked row has that heading. `DW-FU-10-2-3` was the Tier-3 id of steward `DW-10-2-3`, a different finding, before promotion. The line is dated 2026-11-29, so it is grandfathered. Story 42.2 carries a steward row for it. No ledger line was rewritten.
   - `report-schema.json` is unchanged. Its `check` is an open string with no list of codes, and `verified-line-uncited` is not listed there either. The code is registered in `contract.md`.
   - The doctor live suite also showed a chain gap: the chain's three new CAPs (doctor DOCTOR-CAP-102, steward `spec-pyforge-steward:STEWRD-CAP-186`, marshal `spec-pyforge-marshal:MARSHL-CAP-306`) had no rows in `docs/foundry/capability-ledger.yaml` (`test_capability_ledger_reports_no_fail_on_the_regenerated_ledger`). The rows were added by `pyforge steward cutover plan --append`, mode `rebuild`, defaulted 2026-11-30.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 - 2026-11-30: `detectors-ci`'s cap-citation reds this file's bare cross-project citations in the change log above; they now read `spec-pyforge-steward:STEWRD-CAP-186` and `spec-pyforge-marshal:MARSHL-CAP-306`.
 
-## Criteria from v6 epics.md (Story 77.1)
+## Criteria (Story 77.1)
 
 As an operator reading a closed deferred-work row,
 I want its resolution line to cite the file, the commit or the command that proves it,
@@ -139,7 +138,6 @@ So that a closure no one can check fails the pull request that wrote it.
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-29 (amended 2026-11-29); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py`, `src/shared/packages/pyforge-doctor/tests/fixtures/chain/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json`
-**Spec:** `planning-artifacts/specs/spec-77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs.md`
 **Given** `deferred-work-check` judges `verified:` lines by `verified_line_cites` and a cutoff, and reads no `resolution:` line, so 365 of the 486 resolution lines dated 2026-11-29 cite neither a path:line nor a commit
 **When** a `resolution:` line dated on or after `RESOLUTION_CITATION_CUTOFF` (the landing date) is held to its verdict: `fixed:` a path:line or a commit SHA plus a test node; `already fixed:` a path:line or a commit SHA; `obsolete:` a path:line, a commit SHA or a backticked command with its exit code; `duplicate of DW-<id>` an existing target id plus one cited fact; any other verdict word one cited fact
 **Then** a fixture ledger with a bare "re-checked against the tree" resolution line FAILs as `resolution-line-uncited`, naming the row, its verdict and what is missing, and the evidence-carrying lines of commit `7782858300` pass

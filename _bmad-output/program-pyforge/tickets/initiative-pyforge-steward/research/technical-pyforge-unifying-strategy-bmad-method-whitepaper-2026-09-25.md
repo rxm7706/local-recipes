@@ -32,45 +32,42 @@ ecosystem), the other is Hub-centric.
 
 Checked against `.claude/skills/bmad-*/`, `_bmad/`, `recipes/bmad-*/`, the adoption register
 (`specs/spec-bmad-suite-lifecycle/adoption-register.md`), the installed `bmad_loop` package and
-`.claude/docs/bmad-method-llms-full.txt`. Installed versions: BMAD core and bmm **6.12.0**
-(`_bmad/_config/manifest.yaml`, `installShims: false`); `bmad_loop` **0.11.1** in `bmad-suite-full`;
-the `local-recipes` env also carries a stale `bmad_loop-0.8.1.dist-info` beside 0.11.1.
+`.claude/docs/bmad-method-llms-full.txt`.
 
 | # | Claim | Verdict | Evidence | What is actually true |
 |---|---|---|---|---|
-| 1 | `bmad-spec` kernel = Why · Capabilities (CAP-N) · Constraints · Non-Goals · Success Signals | verified, nuance | `.claude/skills/bmad-spec/SKILL.md:9,55,67`; `assets/spec-template.md:11-45` | Five fields; the fifth is "Success signal" (singular). The template also carries Assumptions and Open Questions. |
-| 2 | Review is three lenses: Blind Hunter, Edge Case Hunter, Acceptance Auditor (= Verification Gap Finder) | **contradicted** | `bmad-code-review/customize.toml:48-100`; `bmad-build/customize.toml:83-120`; `bmad-build-auto/customize.toml:54-105` | `bmad-code-review` has four lenses — Blind Hunter, Edge Case Hunter, Verification Gap Reviewer, Acceptance Auditor (the Auditor is separate and runs only at `review_mode="full"`). `bmad-build` has three and no Auditor; `bmad-build-auto` adds an Intent Alignment Auditor. |
-| 3 | `bmad-build-auto` lifecycle draft → ready-for-dev → in-progress → in-review → done, plus blocked; repair loop capped at 5 | verified | `bmad-build-auto/spec-template.md:5`; `step-04-review.md:70` | The cap counts bad-spec loopbacks via `review_loop_iteration`. |
-| 4 | Halts `blocked: no subagents` when the harness cannot spawn subagents | verified | `bmad-build-auto/workflow.md:53` | — |
+| 1 | `bmad-agent-po` kernel = Why · Capabilities (CAP-N) · Constraints · Non-Goals · Success Signals | verified, nuance | `.claude/skills/bmad-agent-po/SKILL.md:9,55,67`; `assets/spec-template.md:11-45` | Five fields; the fifth is "Success signal" (singular). The template also carries Assumptions and Open Questions. |
+| 2 | Review is three lenses: Blind Hunter, Edge Case Hunter, Acceptance Auditor (= Verification Gap Finder) | **contradicted** | `bmad-code-review/customize.toml:48-100`; `bmad-agent-dev/customize.toml:83-120`; `bmad-agent-dev/customize.toml:54-105` | `bmad-code-review` has four lenses — Blind Hunter, Edge Case Hunter, Verification Gap Reviewer, Acceptance Auditor (the Auditor is separate and runs only at `review_mode="full"`). `bmad-agent-dev` has three and no Auditor; `bmad-agent-dev` adds an Intent Alignment Auditor. |
+| 3 | `bmad-agent-dev` lifecycle draft → ready-for-dev → in-progress → in-review → done, plus blocked; repair loop capped at 5 | verified | `bmad-agent-dev/spec-template.md:5`; `step-04-review.md:70` | The cap counts bad-spec loopbacks via `review_loop_iteration`. |
+| 4 | Halts `blocked: no subagents` when the harness cannot spawn subagents | verified | `bmad-agent-dev/workflow.md:53` | — |
 | 5 | Six standardized blocking reasons | partly true | `step-01..04`; `llms-full.txt:3562-3576` | All six exist, but the docs call the list "typical" and name 13 (e.g. `matrix ambiguity`, `patch verification failed`, `finalization left repository dirty`). |
 | 6 | Intent-gap patch preserved under implementation artifacts; recovery = `git apply` + status `in-review` + re-invoke | verified | `step-04-review.md:71`; `llms-full.txt:3578` | — |
 | 7 | Five invocation shapes incl. folder-and-identifier dispatch over `stories.yaml` | verified | `llms-full.txt:3453-3459`; `step-01-clarify-and-route.md:33-43` | — |
 | 8 | `bmad-loop`: `[scm] isolation = "worktree"`, `[sweep] auto = true`, `[sweep] repeat = true`, `sweep` / `decisions` subcommands, `.bmad-loop/decisions.json` | partly contradicted | `bmad_loop/policy.py:29,330,334,510,1038-1040`; `cli.py:4201,4262`; `decisions.py:14,33` | `sweep.auto` is an enum (`never` \| `per-epic` \| `run-end`) — `auto = true` fails validation. `repeat` is a bool; `isolation = "worktree"` is valid (default `none`); the subcommands and `decisions.json` exist. |
-| 9 | Sprint mode (`sprint-status.yaml`) and stories mode (`stories.yaml`) | verified | `bmad_loop/sprintstatus.py:1`; `stories_engine.py:1-4` | In this estate the feed is per-project and has a tracked twin (`sprint-status-ledger.yaml`). |
+| 9 | Sprint mode (`tickets.toml`) and stories mode (`stories.yaml`) | verified | `bmad_loop/sprintstatus.py:1`; `stories_engine.py:1-4` | In this estate the feed is per-project and has a tracked twin. |
 | 10 | Persona codes Mary `BA-01` … Amelia `SE-05`, Murat `TA-06` | **contradicted** | `_bmad/config.toml:28-66` | The roster keys agents by skill id with name, title and icon; no such codes exist. Murat is TEA, outside that roster. |
-| 11 | `bmad-builder` validation = "19 structural rules across 6 categories" | unverifiable here | `bmad-workflow-builder/references/scan-orchestration.md:3,11-28` | Analyze runs 4 checking scripts then 5 LLM lenses; no 19/6 count found. |
+| 11 | `bmad-builder` validation = "19 structural rules across 6 categories" | unverifiable here | `bmad-toolsmith/references/scan-orchestration.md:3,11-28` | Analyze runs 4 checking scripts then 5 LLM lenses; no 19/6 count found. |
 | 12 | TEA: 36-row criteria registry, write-time file hook, `tea-test-review` headless gate, nine workflows | partly true | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml:32,60-63`; adoption register `:40` | `tea-test-review` CLI and nine workflows confirmed (a pixi task since steward Story 46.3). The 36-row registry and write-time hook were not found. |
 | 13 | Three config layers (shipped / `_bmad/custom/` / `_bmad/config.user.toml`) with an "anti-subtraction" invariant | partly contradicted | `bmad-customize/SKILL.md:66-79,94`; `_bmad/config.toml:1-10` | Per-skill layers are `customize.toml` → `_bmad/custom/{skill}.toml` → `_bmad/custom/{skill}.user.toml`; `_bmad/config.user.toml` is installer-owned central config. "Anti-subtraction" is not a term in the skills: merges have no delete step, but an override can empty a lens's `instruction` and so drop it silently. |
-| 14 | `bmad-quick-dev` → `bmad-build`, `bmad-dev-auto` → `bmad-build-auto` with forwarding shims; `bmad-quick-dev.toml` migrates | partly true | `_bmad/bmm/v6-shims/README.md:9-10`; `bmad_loop/policy.py:273-274` | Renames and shims are real; this install runs with shims off. No text prescribes the `.toml` migration. `[dev] skill = "bmad-dev-auto"` survives as a permanent adapter discriminator (`AGENTS.md` pitfalls). |
 | 15 | bmad-suite = 13 active members; parked list | verified | `recipes/bmad-suite/recipe.yaml:31-45`; `suite-members.yaml:6-13,82-93` | The table is **this repo's own** register (it cites doctor Story 19.1) — so it is downstream of us, not independent evidence. `bmad-story-automator` is "retired without a local recipe", not a parked member. |
-| 16 | Readiness gate yields PASS / CONCERNS / FAIL | verified | `bmad-sprint-planning/SKILL.md:52,57` | — |
-| 17 | `bmad-prd` modes in `steps-c/`, `steps-e/`, `steps-v/`; trade-offs in `.memlog.md` | partly contradicted | `bmad-prd/SKILL.md:14,24,30-36` | Create/Update/Validate are modes inside `SKILL.md` + `references/validate.md`; the `steps-c/e/v` layout is TEA's. Rejected alternatives go to `addendum.md`. |
+| 16 | Readiness gate yields PASS / CONCERNS / FAIL | verified | `bmad-agent-po/SKILL.md:52,57` | — |
+| 17 | `bmad-agent-pm` modes in `steps-c/`, `steps-e/`, `steps-v/`; trade-offs in `.memlog.md` | partly contradicted | `bmad-agent-pm/SKILL.md:14,24,30-36` | Create/Update/Validate are modes inside `SKILL.md` + `references/validate.md`; the `steps-c/e/v` layout is TEA's. Rejected alternatives go to `addendum.md`. |
 | 18 | `forge-report.html` / `forged-idea.md`; `brainstorm.html` / `brainstorm-intent.md` | verified | `bmad-forge-idea/SKILL.md:12,100,104`; `bmad-brainstorming/references/finalize.md:20-21` | `forged-idea.md` only when the idea ends "Hardened"; brainstorm artifacts are opt-in outside "Ideate for me". |
 
 **Tally.** 8 of 18 claims hold as stated (3, 4, 6, 7, 9, 15, 16, 18); 1 holds with a nuance (1);
 6 are partly true or partly contradicted (5, 8, 12, 13, 14, 17); 2 are contradicted (2, 10); 1 is
 unverifiable here (11).
 
-**Reading.** Reliable on the `bmad-build-auto` worker contract (lifecycle, halts, dispatch shapes,
+**Reading.** Reliable on the `bmad-agent-dev` worker contract (lifecycle, halts, dispatch shapes,
 patch recovery), `bmad-loop`'s two modes, and suite membership. Unreliable on review-lens naming,
 persona codes, customization layers and several specific counts. Any Spec that wants to lean on a
 claim in § 3 re-verifies it against the installed skill first.
 
 ## 2. What bears on the estate
 
-1. **Three execution modes are already the estate's modes.** `bmad-build` (interactive) is the
-   session path; `bmad-build-auto` (worker) is what `marshal factory dispatch` runs; `bmad-loop`
-   (orchestrator) is `spin` / the drains. The paper supplies outside names, not new mechanism.
+1. **Three execution modes are already the estate's modes.** `bmad-agent-dev` (interactive) is the
+   session path; `bmad-agent-dev` (worker) is what `marshal factory dispatch` runs; `bmad-loop`
+   (orchestrator) is `loop` / the drains. The paper supplies outside names, not new mechanism.
 2. **"Deterministic infrastructure over model persuasion"** is the estate's own direction
    (the `pre-shell.py` deny hook, `pr-preflight`, the detectors). The 2026-09-25 drain stop
    showed where it is still missing: the shared BMAD marker (`MRS-DISP-041`) and a landing
@@ -99,8 +96,8 @@ Created by Brian Madison and governed within the open-source [bmad-code-org](htt
 
 Crucial to the operational scalability of the framework is its tripartite execution architecture. The platform supports three distinct modes of execution tailored to varying degrees of task ambiguity, risk tolerance, and workflow maturity:
 
-1. **Interactive Guided Implementation (`bmad-build`)**: A developer-in-the-loop paradigm characterized by proactive codebase reconnaissance, intent gap discovery, interactive plan approval gates, and multi-lens code review.
-2. **Autonomous Single-Session Worker Execution (`bmad-build-auto`)**: A self-contained, unattended worker primitive that processes a single session-sized unit of work from an immutable contract, executing planning, implementation, and verification across a formal frontmatter state machine before halting with deterministic terminal signals.
+1. **Interactive Guided Implementation (`bmad-agent-dev`)**: A developer-in-the-loop paradigm characterized by proactive codebase reconnaissance, intent gap discovery, interactive plan approval gates, and multi-lens code review.
+2. **Autonomous Single-Session Worker Execution (`bmad-agent-dev`)**: A self-contained, unattended worker primitive that processes a single session-sized unit of work from an immutable contract, executing planning, implementation, and verification across a formal frontmatter state machine before halting with deterministic terminal signals.
 3. **Orchestrated Continuous Development Loops (`bmad-loop`)**: An external, deterministic Python-based orchestration engine that drives multi-story epics, manages disposable fresh-context agent sessions, enforces git worktree isolation, automates deferred-work sweeps, and closes the delivery cycle with evidence-based retrospectives.
 
 This whitepaper provides an exhaustive technical analysis of the BMad architecture, its foundational philosophy, the full module ecosystem hosted under [GitHub bmad-code-org](https://github.com/bmad-code-org), the technical operational contracts of its execution modes, and the organizational patterns required for enterprise transition from "in-the-loop" oversight to "on-the-loop" governance.
@@ -138,11 +135,11 @@ The BMad Method structures development into four distinct phases as formalized i
 
 | Phase 1: Analysis (Optional) | Phase 2: Planning & Solutioning | Phase 3 & 4: Implementation & Verification |
 |---|---|---|
-| bmad-brainstorming | bmad-prd | bmad-build (Interactive) |
-| bmad-forge-idea | bmad-ux | bmad-build-auto (Worker) |
-| bmad-deep-recon | bmad-architecture | bmad-loop (Orchestrator) |
-| bmad-product-brief | bmad-spec | Blind / Edge / Audit Review |
-| bmad-prfaq | bmad-sprint-planning | bmad-retrospective |
+| bmad-brainstorming | bmad-agent-pm | bmad-agent-dev (Interactive) |
+| bmad-forge-idea | bmad-agent-ux-designer | bmad-agent-dev (Worker) |
+| bmad-deep-recon | bmad-agent-architect | bmad-loop (Orchestrator) |
+| bmad-agent-analyst | bmad-agent-po | Blind / Edge / Audit Review |
+| bmad-agent-pm | bmad-agent-po | bmad-retrospective |
 
 ##### Phase 1: Problem Space Analysis and Idea Hardening
 
@@ -151,22 +148,22 @@ Phase 1 provides structured discovery workflows for greenfield initiatives, ambi
 - **`bmad-brainstorming`**: Facilitates structured ideation sessions across three selectable operating modes (Facilitator, Creative Partner, or Ideate for Me). It captures brainstorming intent into structured documents (`brainstorm.html`, `brainstorm-intent.md`) and maintains an append-only memory log.
 - **`bmad-forge-idea`**: Implements Socratic, adversarial pressure-testing. The skill interrogates the user's premise one question at a time, forcing resolution on user definitions, value propositions, and operational assumptions. It produces a comprehensive `forge-report.html` and, upon successful validation, extracts a durable `forged-idea.md`.
 - **`bmad-deep-recon`**: Gathers targeted domain, market, and technical intelligence to substantiate architectural or commercial decisions, compiling empirical findings into a structured `research.md`.
-- **`bmad-product-brief` & `bmad-prfaq`**: Synthesize customer-backward narratives, executive summaries, and initial product boundaries without prematurely generating engineering constraints.
+- **`bmad-agent-analyst` & `bmad-agent-pm`**: Synthesize customer-backward narratives, executive summaries, and initial product boundaries without prematurely generating engineering constraints.
 
 ##### Phase 2: Systematic Planning and Invariant Specification Architecture
 
 Phase 2 translates validated intent into durable, machine-readable specifications that govern implementation:
 
-- **`bmad-prd`**: Generates or validates comprehensive Product Requirements Documents (`prd.md`). It supports three distinct operational modes—Create (`steps-c/`), Update (`steps-e/`), and Validate (`steps-v/`)—and logs all trade-offs into `.memlog.md`.
-- **`bmad-ux`**: Formalizes user experience flows, information architecture, and UI behavior contracts, generating `DESIGN.md` and `EXPERIENCE.md`.
-- **`bmad-architecture`**: Formulates the technical blueprint, producing the system's `ARCHITECTURE-SPINE.md`. It standardizes data schemas, API contracts, cross-cutting security boundaries, and assigns stable architectural decision identifiers (`AD-N`) that downstream stories inherit as non-negotiable constraints.
-- **`bmad-spec`**: Serves as the central translation engine of the planning phase. It ingests upstream documentation and condenses it into the canonical 5-field specification kernel (`SPEC.md`). The five immutable fields comprise:
+- **`bmad-agent-pm`**: Generates or validates comprehensive Product Requirements Documents (`prd.md`). It supports three distinct operational modes—Create (`steps-c/`), Update (`steps-e/`), and Validate (`steps-v/`)—and logs all trade-offs into `.memlog.md`.
+- **`bmad-agent-ux-designer`**: Formalizes user experience flows, information architecture, and UI behavior contracts, generating `DESIGN.md` and `EXPERIENCE.md`.
+- **`bmad-agent-architect`**: Formulates the technical blueprint, producing the system's `ARCHITECTURE-SPINE.md`. It standardizes data schemas, API contracts, cross-cutting security boundaries, and assigns stable architectural decision identifiers (`AD-N`) that downstream stories inherit as non-negotiable constraints.
+- **`bmad-agent-po`**: Serves as the central translation engine of the planning phase. It ingests upstream documentation and condenses it into the canonical 5-field specification kernel (the initiative ticket). The five immutable fields comprise:
   1. **Why**: The commercial, operational, or technical justification for the change.
   2. **Capabilities (`CAP-N`)**: Discrete functional features, tagged with persistent identifiers.
   3. **Constraints**: Non-negotiable technical, operational, performance, or regulatory boundaries.
   4. **Non-Goals**: Explicit exclusions preventing scope creep and agentic hallucination.
   5. **Success Signals**: Measurable, deterministic criteria establishing verifiable completion.
-- **`bmad-sprint-planning` & Readiness Gates**: Prior to entering implementation, epics undergo an adversarial readiness audit evaluating whether any developer or agent would need to invent undocumented decisions. The gate yields an explicit status: `PASS`, `CONCERNS`, or `FAIL`, establishing the machine-readable board state in `sprint-status.yaml`.
+- **`bmad-agent-po` & Readiness Gates**: Prior to entering implementation, epics undergo an adversarial readiness audit evaluating whether any developer or agent would need to invent undocumented decisions. The gate yields an explicit status: `PASS`, `CONCERNS`, or `FAIL`, establishing the machine-readable board state in `tickets.toml`.
 
 ##### Phase 3: Convergent Implementation and Context Hydration
 
@@ -180,7 +177,7 @@ Implementation outputs must undergo multi-tiered verification before merging:
   - *Blind Hunter*: Inspects code quality, syntax correctness, and security vulnerabilities without prior knowledge of intent, identifying defects that stand out purely on code merit.
   - *Edge Case Hunter*: Traces boundary conditions, state mutation race conditions, null pointer paths, and concurrency hazards.
   - *Acceptance Auditor / Verification Gap Finder*: Reconciles code changes strictly against acceptance criteria, ensuring complete capability delivery and verifying that adequate automated tests accompany the changes.
-- **`bmad-retrospective`**: Evaluates completed epics against the durable repository evidence. The retrospective cross-references commit logs and test reports against `SPEC.md` and `stories.yaml`, logging systemic insights into `sprint-status.yaml` to govern future iterations.
+- **`bmad-retrospective`**: Evaluates completed epics against the durable repository evidence. The retrospective cross-references commit logs and test reports against the initiative ticket and `stories.yaml`, logging systemic insights into `tickets.toml` to govern future iterations.
 
 ---
 
@@ -188,7 +185,7 @@ Implementation outputs must undergo multi-tiered verification before merging:
 
 The core execution layer of BMad bridges the gap between high-level specifications and repository file mutations. As documented across [Build a Change](https://docs.bmad-method.org/build/build-a-change/) and [Autonomous Development Loops](https://docs.bmad-method.org/build/autonomous-development-loops/), the framework establishes three specialized execution modes.
 
-| Architectural Dimension | Interactive Mode (`bmad-build`) | Autonomous Worker (`bmad-build-auto`) | Orchestrated Loop (`bmad-loop`) |
+| Architectural Dimension | Interactive Mode (`bmad-agent-dev`) | Autonomous Worker (`bmad-agent-dev`) | Orchestrated Loop (`bmad-loop`) |
 |---|---|---|---|
 | Primary Execution Harness | AI Coding IDE (Claude, Cursor, Copilot) | AI Harness with Subagent Capabilities | External Python CLI / TUI Engine |
 | Human Interaction Model | Synchronous, in-the-loop pairing | Asynchronous, completely unattended | Asynchronous supervisory ("on-the-loop") |
@@ -199,21 +196,21 @@ The core execution layer of BMad bridges the gap between high-level specificatio
 | Review Execution | Integrated tri-lens review with prompt | Subagent-driven multi-lens audit | Post-run verify commands & sweep bundles |
 | Repository Mutation | Local diff and optional commit | Local commit on success; patch on halt | Automated commits, merges, and sweep logs |
 
-##### Mode 1: Interactive Guided Implementation (`bmad-build`)
+##### Mode 1: Interactive Guided Implementation (`bmad-agent-dev`)
 
-`bmad-build` serves as the primary interactive driver for engineers operating inside AI coding IDEs (such as Claude Code, Cursor, Copilot Workspace, or Codex). It is engineered for exploratory work, foundational system design, and high-risk stories where implementation choices establish patterns for subsequent modules.
+`bmad-agent-dev` serves as the primary interactive driver for engineers operating inside AI coding IDEs (such as Claude Code, Cursor, Copilot Workspace, or Codex). It is engineered for exploratory work, foundational system design, and high-risk stories where implementation choices establish patterns for subsequent modules.
 
 **Operational Workflow:**
 
-1. **Intent Ingestion and Evidence Reconnaissance**: The engineer invokes `/bmad-build` accompanied by an intent expression—ranging from a conversational problem description to a bug tracker URL or a formal story file. The skill inspects the repository, locating relevant files, architectural constraints, and configuration files before prompting the user.
-2. **Intent Gap Discovery**: Rather than executing an exhaustive preliminary questionnaire, `bmad-build` identifies only material ambiguities that cannot be resolved through codebase inspection. Gaps are categorized across three dimensions: *Intent Gaps* (unstated assumptions that directly alter functional output), *Irreversible Actions* (destructive schema migrations, external API invocations, or data deletions), *Footprint* (cross-system file modifications exceeding safe single-session thresholds).
+1. **Intent Ingestion and Evidence Reconnaissance**: The engineer invokes `/bmad-agent-dev` accompanied by an intent expression—ranging from a conversational problem description to a bug tracker URL or a formal story file. The skill inspects the repository, locating relevant files, architectural constraints, and configuration files before prompting the user.
+2. **Intent Gap Discovery**: Rather than executing an exhaustive preliminary questionnaire, `bmad-agent-dev` identifies only material ambiguities that cannot be resolved through codebase inspection. Gaps are categorized across three dimensions: *Intent Gaps* (unstated assumptions that directly alter functional output), *Irreversible Actions* (destructive schema migrations, external API invocations, or data deletions), *Footprint* (cross-system file modifications exceeding safe single-session thresholds).
 3. **Interactive Plan Approval**: If significant gaps or risks are detected, the agent drafts a lightweight implementation plan and prompts the engineer for approval. The engineer may refine assumptions, narrow scope, or reject flawed architectural directions.
 4. **Implementation and Self-Healing Review**: Upon plan approval, the skill generates code, runs local test suites, and initiates the multi-lens code review pipeline. Deficiencies attributable to the current task are fixed autonomously; pre-existing codebase defects are captured and redirected to `deferred-work.md`.
 5. **Human Walkthrough and Terminal Hand-off**: The workflow concludes by presenting a diff summary, offering guided verification via `bmad-walkthrough`, and preparing a localized Git commit with conventional commit semantics.
 
-##### Mode 2: Autonomous Single-Session Worker Execution (`bmad-build-auto`)
+##### Mode 2: Autonomous Single-Session Worker Execution (`bmad-agent-dev`)
 
-Located at [skills/bmad-build-auto](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/skills/bmad-build-auto), `bmad-build-auto` represents the unattended execution primitive. Unlike interactive tools, `bmad-build-auto` does not query the user, negotiate trade-offs, or manage backlogs. It operates as an isolated, idempotent worker assigned to execute exactly one session-sized unit of work.
+Located at [skills/bmad-agent-dev](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/skills/bmad-agent-dev), `bmad-agent-dev` represents the unattended execution primitive. Unlike interactive tools, `bmad-agent-dev` does not query the user, negotiate trade-offs, or manage backlogs. It operates as an isolated, idempotent worker assigned to execute exactly one session-sized unit of work.
 
 **Core Operational Characteristics:**
 
@@ -224,22 +221,22 @@ Located at [skills/bmad-build-auto](https://github.com/bmad-code-org/BMAD-METHOD
 
 ##### Mode 3: Orchestrated Continuous Development Loops (`bmad-loop`)
 
-Hosted in its dedicated repository at [bmad-code-org/bmad-loop](https://github.com/bmad-code-org/bmad-loop), `bmad-loop` is an external, deterministic Python-based CLI and Terminal User Interface (TUI) orchestrator. It automates the execution of entire epics by coordinating a sequence of `bmad-build-auto` worker sessions.
+Hosted in its dedicated repository at [bmad-code-org/bmad-loop](https://github.com/bmad-code-org/bmad-loop), `bmad-loop` is an external, deterministic Python-based CLI and Terminal User Interface (TUI) orchestrator. It automates the execution of entire epics by coordinating a sequence of `bmad-agent-dev` worker sessions.
 
 **Core Operational Characteristics:**
 
 - **Clean Separation of Concerns**: Pure Python manages all deterministic scheduling, file parsing, Git repository state, and CLI/TUI rendering. The LLM is confined exclusively to creative implementation and review within isolated, disposable agent contexts.
 - **Git Worktree Isolation**: Under `[scm] isolation = "worktree"`, `bmad-loop` clones independent Git worktrees for story execution. If an autonomous worker fails catastrophically or pollutes the workspace, the failure is quarantined without corrupting the developer's primary checkout.
-- **Dual Pipeline Ingestion**: The orchestrator schedules work from either classic `sprint-status.yaml` boards (Sprint Mode) or structured `stories.yaml` files within an epic directory (Stories Mode).
+- **Dual Pipeline Ingestion**: The orchestrator schedules work from either classic `tickets.toml` boards (Sprint Mode) or structured `stories.yaml` files within an epic directory (Stories Mode).
 - **Automated Deferred Sweeps**: Review findings and split-off tasks deferred by workers are collected, triaged, and bundled into follow-up implementation runs through automated sweep policies (`[sweep] auto = true`).
 
 ---
 
-#### Deep Dive: The Worker Contract and State Machine of `bmad-build-auto`
+#### Deep Dive: The Worker Contract and State Machine of `bmad-agent-dev`
 
 ##### Primary Invocation Shapes
 
-`bmad-build-auto` accepts five distinct invocation input shapes: Free-Form Intent (raw natural language directive), Issue or Ticket Pointer, Intent File Path, Existing Spec Path (resume execution), Folder-and-Identifier Dispatch (epic spec folder + story identifier).
+`bmad-agent-dev` accepts five distinct invocation input shapes: Free-Form Intent (raw natural language directive), Issue or Ticket Pointer, Intent File Path, Existing Spec Path (resume execution), Folder-and-Identifier Dispatch (epic spec folder + story identifier).
 
 ##### Spec Frontmatter Lifecycle and Deterministic State Transitions
 
@@ -273,7 +270,7 @@ Hosted in its dedicated repository at [bmad-code-org/bmad-loop](https://github.c
 
 ##### Folder-and-Identifier Dispatch Mechanisms
 
-Folder+ID dispatch decouples the worker from hardcoded file naming conventions. When invoked with `<spec-folder>` and `<story-id>`: the worker reads `<spec-folder>/stories.yaml`, extracts the matching record, inspects `<spec-folder>/stories/` for an existing file. **First Dispatch** (no file exists): verifies parent `SPEC.md` exists, hydrates context from parent spec + preceding completed stories, creates the story file, transitions `draft` → `ready-for-dev`. **Resume Dispatch** (exactly one matching file): evaluates existing frontmatter status and resumes at the corresponding phase. Multiple matches or an existing `blocked` file: halts immediately to prevent destructive overwrites.
+Folder+ID dispatch decouples the worker from hardcoded file naming conventions. When invoked with `<spec-folder>` and `<story-id>`: the worker reads `<spec-folder>/stories.yaml`, extracts the matching record, inspects `<spec-folder>/stories/` for an existing file. **First Dispatch** (no file exists): verifies parent the initiative ticket exists, hydrates context from parent spec + preceding completed stories, creates the story file, transitions `draft` → `ready-for-dev`. **Resume Dispatch** (exactly one matching file): evaluates existing frontmatter status and resumes at the corresponding phase. Multiple matches or an existing `blocked` file: halts immediately to prevent destructive overwrites.
 
 ##### Blocking Conditions, Intent Gap Patches, and Recovery Protocols
 
@@ -291,16 +288,16 @@ Folder+ID dispatch decouples the worker from hardcoded file naming conventions. 
 
 ##### Workspace Isolation via SCM Worktrees
 
-Under `[scm] isolation = "worktree"`, the engine instantiates a dedicated secondary worktree outside the primary repository checkout. `bmad-build-auto` executes within this isolated tree; on success the engine merges the resulting commit back; on unrecoverable failure the entire worktree is discarded without collateral impact.
+Under `[scm] isolation = "worktree"`, the engine instantiates a dedicated secondary worktree outside the primary repository checkout. `bmad-agent-dev` executes within this isolated tree; on success the engine merges the resulting commit back; on unrecoverable failure the entire worktree is discarded without collateral impact.
 
 ##### Dual Backlog Processing: Sprint Mode vs. Stories Mode
 
-1. **Sprint Mode (Default)**: Ingests `_bmad-output/implementation-artifacts/sprint-status.yaml`. Traverses sequentially, dispatching workers for `ready-for-dev` stories, updating status through `in-progress` → `review` → `done`.
-2. **Stories Mode (Opt-In)**: Ingests `<spec-folder>/stories.yaml` generated by `bmad-spec`. Strict Folder+ID dispatch, validating linear dependencies, reading output states from individual story spec files.
+1. Traverses sequentially, dispatching workers for `ready-for-dev` stories, updating status through `in-progress` → `review` → `done`.
+2. **Stories Mode (Opt-In)**: Ingests `<spec-folder>/stories.yaml` generated by `bmad-agent-po`. Strict Folder+ID dispatch, validating linear dependencies, reading output states from individual story spec files.
 
 ##### Deferred Work Sweeps, Decision Triage, and Auto-Bundling
 
-- **Structured Deferral**: `bmad-build-auto` records out-of-scope defects into the spec's `deferred` frontmatter list (summary, evidence, source location, severity: `high`/`medium`/`low`).
+- **Structured Deferral**: `bmad-agent-dev` records out-of-scope defects into the spec's `deferred` frontmatter list (summary, evidence, source location, severity: `high`/`medium`/`low`).
 - **Deferred Sweeps (`bmad-loop sweep`)**: At epic boundaries, aggregates all deferred items, correlates duplicates, filters false positives, groups into "sweep bundles."
 - **Out-of-Band Decision Triage (`bmad-loop decisions`)**: Unresolved ambiguities surfaced via CLI/TUI; operator dismisses, approves for bundling, or logs into `.bmad-loop/decisions.json`.
 - **Iterative Sweep Cycles**: `[sweep] repeat = true` re-triages after each cycle until zero actionable findings or a cycle threshold.
@@ -314,7 +311,7 @@ The open-source org at [GitHub bmad-code-org](https://github.com/bmad-code-org):
 ##### Core Framework: `BMAD-METHOD`
 [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) — primary methodology, workflows, templates, agent definitions.
 
-**Specialized Personas**: Mary (`BA-01`, Business Analyst), John (`PM-02`, Product Manager), Sally (`UX-03`, UX Designer), Winston (`SA-04`, System Architect, authors `AD-N` decision records), Amelia (`SE-05`, Senior Software Engineer, drives both `bmad-build` and `bmad-build-auto`).
+**Specialized Personas**: Mary (`BA-01`, Business Analyst), John (`PM-02`, Product Manager), Sally (`UX-03`, UX Designer), Winston (`SA-04`, System Architect, authors `AD-N` decision records), Amelia (`SE-05`, Senior Software Engineer, drives both `bmad-agent-dev`).
 
 ##### Autonomous Execution Engine: `bmad-loop`
 [bmad-code-org/bmad-loop](https://github.com/bmad-code-org/bmad-loop) — unattended execution cycles, worktree sandboxing, backlog sweeps.
@@ -326,13 +323,13 @@ The open-source org at [GitHub bmad-code-org](https://github.com/bmad-code-org):
 [bmad-method-test-architecture-enterprise](https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise) — Persona Murat (`TA-06`, Master Test Architect). Strict P0–P3 risk prioritization matrix, replacing line-coverage targets with behavior-driven validation. Nine testing workflows (TEA Academy, framework setup, CI integration, ATDD, Playwright E2E, NFR evidence audits). 36-row criteria registry, write-time file hook blocking anti-patterns pre-disk, `tea-test-review` headless CLI gate for CI/CD.
 
 ##### Developer Experience: `bmad-method-ui`
-[bmad-code-org/bmad-method-ui](https://github.com/bmad-code-org/bmad-method-ui) — VS Code Extension (IDE sidebar GPS, parses `sprint-status.yaml`) and Next.js Standalone Dashboard (`MyBMAD`, browser-based team visibility, no local IDE required).
+[bmad-code-org/bmad-method-ui](https://github.com/bmad-code-org/bmad-method-ui) — VS Code Extension (IDE sidebar GPS, parses `tickets.toml`) and Next.js Standalone Dashboard (`MyBMAD`, browser-based team visibility, no local IDE required).
 
 ##### Creative Intelligence Suite (CIS) and Domain Modules
 `bmad-module-creative-intelligence-suite` (lateral thinking, adversarial red-teaming), `bmad-module-game-dev-studio` (GDD/mechanics/level design), `bmad-method-wds-expansion` (Whiteport Design System tokens).
 
 ##### Deprecated Predecessors and Migration Pathways
-`bmad-automator` — archived, superseded by `bmad-loop`. Legacy identifiers unified: `bmad-quick-dev` → `bmad-build`, `bmad-dev-auto` → `bmad-build-auto`, with non-destructive compatibility forwarding shims.
+`bmad-automator` — archived, superseded by `bmad-loop`.
 
 ---
 
@@ -358,8 +355,8 @@ The open-source org at [GitHub bmad-code-org](https://github.com/bmad-code-org):
 
 ##### Staged Organizational Transition: In-the-Loop to On-the-Loop
 
-1. **Stage 1 (Assisted Individuals)**: `bmad-build` for discrete tasks — interactive human-in-the-loop pairing.
-2. **Stage 2 (Structured Pod Delivery)**: `bmad-spec`, `bmad-prd`, TEA — shared repo-native contracts, automated multi-lens review.
+1. **Stage 1 (Assisted Individuals)**: `bmad-agent-dev` for discrete tasks — interactive human-in-the-loop pairing.
+2. **Stage 2 (Structured Pod Delivery)**: `bmad-agent-po`, `bmad-agent-pm`, TEA — shared repo-native contracts, automated multi-lens review.
 3. **Stage 3 (On-the-Loop Autonomous Orchestration)**: `bmad-loop` executes entire backlogs unattended across sandboxed worktrees — engineering bandwidth shifts to architectural curation and retrospective evaluation.
 
 ##### The Pod-of-Four Organizational Topology
@@ -378,13 +375,13 @@ Four multi-disciplinary engineers + shared PM/EM leadership. At least one member
 
 1. **Sharded Multi-Layer Review Architecture** — isolated adversarial perspectives (Blind Hunter, Edge Case Hunter, Acceptance Auditor) mitigate LLM confirmation bias; an agent reviewing its own code with full intent-knowledge systematically overlooks missing validations.
 2. **Deterministic Infrastructure Over Model Persuasion** — structural enforcement increasingly delegated to deterministic code (Python worktree managers, 19-rule static skill linters, Git hooks) rather than elaborate system prompts, for enterprise-grade reproducibility.
-3. **The Pre-Planning Halt as an Economic Lever** — the "intent gap" halt in `bmad-build-auto` is a major economic optimization: halting during planning costs one conversational turn; permitting an ambiguous run through code/tests/review expends tens of thousands of unnecessary tokens and produces diffs that must be reverted.
+3. **The Pre-Planning Halt as an Economic Lever** — the "intent gap" halt in `bmad-agent-dev` is a major economic optimization: halting during planning costs one conversational turn; permitting an ambiguous run through code/tests/review expends tens of thousands of unnecessary tokens and produces diffs that must be reverted.
 
 ---
 
-#### The bmad-quick-dev Pathway: Lineage, Architectural Role, and Evolution
+#### The bmad-agent-dev Pathway: Lineage, Architectural Role, and Evolution
 
-In BMAD v5/early v6, `bmad-quick-dev` (Developer Amelia's menu trigger `QD`) was the primary implementation workflow. Post-v6.2.0 consolidation, refactored/unified into `bmad-build` (`BD`) and its headless counterpart `bmad-build-auto`. The "Quick Dev Path" is an accelerated trajectory: direct intent/issue → single-session spec → tri-lens verified implementation, optimized for changes under 500 LOC (vs. the full PRD → UX → Architecture → Epics → Stories path). Legacy configs migrate `_bmad/custom/bmad-quick-dev.toml` → `bmad-build.toml`.
+The "Quick Dev Path" is an accelerated trajectory: direct intent/issue → single-session spec → tri-lens verified implementation, optimized for changes under 500 LOC (vs. the full PRD → UX → Architecture → Epics → Stories path).
 
 #### The Canonical bmad-suite Ecosystem: Package Topology and Governance
 
@@ -406,7 +403,7 @@ The `bmad-suite` metapackage is the single source of truth for ecosystem populat
 | `bmad-dashboard` | VS Code extension for live project telemetry |
 | `mybmad-dashboard` | Self-hosted web dashboard for BMad Method V6 projects |
 
-**Deprecated/Parked** (never in `recipe.yaml` deps): `bmad-method-wds-expansion` (retired 2026-09-05, folded into `bmad-ux`), `bmad-autopilot`/`bmalph` (superseded by `bmad-loop`), `bmad-dashboard-extension` (superseded by `bmad-dashboard`), `bmad-story-automator` (recipe deleted 2026-08-21). Packaging via Pixi + conda-forge for pinning and release auditing.
+Packaging via Pixi + conda-forge for pinning and release auditing.
 
 ---
 
@@ -458,10 +455,10 @@ stateDiagram-v2
 
 #### Synthesis and Strategic Conclusions
 
-BMad is a fundamental architectural departure from both naive AI code completion and unconstrained autonomous agent frameworks: primacy of the specification, repo-native plain-text state persistence, disciplined three-tiered execution (`bmad-build`, `bmad-build-auto`, `bmad-loop`) — a defensible, auditable foundation for scaling AI-native software engineering.
+BMad is a fundamental architectural departure from both naive AI code completion and unconstrained autonomous agent frameworks: primacy of the specification, repo-native plain-text state persistence, disciplined three-tiered execution (`bmad-agent-dev`, `bmad-loop`) — a defensible, auditable foundation for scaling AI-native software engineering.
 
 - **Invest in Front-Loaded Intent** — the highest-leverage contribution occurs before code generation; rigorous specs are the sole defense against codebase degradation.
-- **Select the Appropriate Execution Mode** — interactive (`bmad-build`) for foundational/pattern-setting work; autonomous workers/loops once architectural patterns have stabilized.
+- **Select the Appropriate Execution Mode** — interactive (`bmad-agent-dev`) for foundational/pattern-setting work; autonomous workers/loops once architectural patterns have stabilized.
 - **Enforce Independent Quality Gates** — couple autonomous loops with TEA so test suites stay durable, behavior-focused, and immune to generative rot.
 
 #### References
@@ -478,4 +475,3 @@ BMad is a fundamental architectural departure from both naive AI code completion
 10. [BMad Builder Repository](https://github.com/bmad-code-org/bmad-builder)
 11. [Test Architecture Enterprise](https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise)
 12. [BMad Method UI Repository](https://github.com/bmad-code-org/bmad-method-ui)
-13. [BMad Method v6.2.1 Changelog and Announcements](https://www.bmadcode.com/bmad-method-v6-2-1-rebuilt-code-review-smarter-quick-dev-and-a-growing-global-community/)

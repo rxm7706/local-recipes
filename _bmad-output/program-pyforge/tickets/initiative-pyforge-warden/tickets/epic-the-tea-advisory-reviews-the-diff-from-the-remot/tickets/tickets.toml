@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-23", "WARDEN-REQ-50"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-1-the-tea-advisory-diffs-from-the-remote-tracking-ref"
+ledger_key = "13-1-the-tea-advisory-diffs-from-the-remote-tracking-ref"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["WARDEN-CAP-23", "WARDEN-REQ-50"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-2-a-tea-skip-on-a-missing-ref-reaches-the-report"
+ledger_key = "13-2-a-tea-skip-on-a-missing-ref-reaches-the-report"

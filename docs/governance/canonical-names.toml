@@ -1,0 +1,312 @@
+# Canonical names, and the terms no tracked file holds.
+#
+# This file is the one source for the names of the estate's products and stations and for the terms that are not
+# names here. `scripts/canonical_names_check.py` (pixi task `canonical-names-check`) reads it and fails on any
+# tracked file that holds a `[[term]]` pattern outside that term's `exempt` paths.
+#
+# The operator set these names on 2026-12-26. Each `ruling` holds the option the operator chose, word for word.
+
+[rulings]
+scope = "Everything, records too"
+product_name = "Pipeline Workbench (Recommended)"
+unit_slugs = "Full package names (Recommended)"
+further_terms = "cf-atlas-legacy / cf_atlas, marshal factory spin, Claude Design, BMAD v6 move machinery"
+archive = "Delete it (Recommended)"
+atlas_store = "conda_forge_atlas (Recommended)"
+capability_prefix = "PPLWKB (Recommended)"
+marshal_verbs = "keep both verbs, restore marshal factory spin as parked"
+marshal_loop_verb = "factory loop (Recommended)"
+done_stories = "Retire by rule, re-key what lives. No bypass"
+present_tense = "We want a single PR - that's easily reviewable the 6700 lines stay in PR 57"
+pixi_and_refresh = "Refresh with pixi can be its own pr after 57"
+
+[products.pyforge-knowledge-packs]
+display = "PyForge Knowledge Packs"
+package = "pyforge-knowledge-packs"
+command = "pyforge-knowledge-packs"
+unit = "pyforge-knowledge-packs"
+id_prefix = "KNWPCK"
+dream = "docs/dreams/pyforge-knowledge-packs.md"
+owner = "scribe"
+
+[products.pyforge-pipeline-workbench]
+display = "PyForge Pipeline Workbench"
+package = "pyforge-pipeline-workbench"
+command = "pyforge-pipeline-workbench"
+unit = "pyforge-pipeline-workbench"
+id_prefix = "PPLWKB"
+dream = "docs/dreams/pyforge-pipeline-workbench.md"
+owner = "steward"
+
+[stations]
+names = ["atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden"]
+package_prefix = "pyforge-"
+# Each station's verbs are read from its code: the generated page is the list.
+verbs = "docs/reference/station-cheat-sheet.md"
+# Marshal runs a Story two ways: `marshal factory dispatch`, one bmad-agent-dev session for each Story, and
+# `marshal factory loop`, the bmad-loop engine over a station's Stories in its loop home (parked).
+
+[check]
+# Dated records: logs of events. A `state_only` term tells of the past, and is not judged in a file one of these globs
+# names (`*` matches across folders). Every other term is judged in them as in any file.
+records = [
+    "*.memlog.md",
+    "*deferred-work-ledger.md",
+    "*/retros/*",
+    "*/research/*",
+    "*/reviews/*",
+    "*retrospective*",
+    "*readiness-report*",
+    "*readiness-audit*",
+    "*readiness-assessment*",
+    "*/rekey-*.md",
+    "*/retired-*.md",
+    "_bmad-output/program-pyforge/tickets/*/tickets/*",
+    "_bmad-output/brainstorming/*",
+    "docs/dreams/*",
+    "*CHANGELOG.md",
+    ".steward/*",
+    ".agents/memory/*",
+    "docs/foundry/capability-id-map.yaml",
+    "docs/foundry/capability-ledger.yaml",
+    "*/sprint-change-proposal-*",
+    "*-research-20*",
+    "*/prfaq-*",
+    "*campaign-spec-completion-*",
+    "*validation-report*",
+    "*review-adversarial*",
+    "*review-rubric*",
+    "*-evidence.md",
+    "*epics-regenerable-factory.md",
+    "*/test-architecture.md",
+    "*test-design*",
+    "*design-thinking-*",
+    "*/specs/*-draft.txt",
+    "*campaign-state.yaml",
+    "*/technical-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/*",
+    "*/remode-20*",
+]
+
+# A dated record inside a state document: from a heading that starts with `heading` to the next heading of its
+# level or above. A `state_only` term is not judged in it.
+[[check.record_section]]
+glob = "*"
+heading = "## Currency reconciliation"
+reason = "a dated log of a stage's re-stamps, kept inside a PRD, an architecture document or a brief"
+
+[[check.record_section]]
+glob = "*"
+heading = "## Fold provenance"
+reason = "a dated note of which documents a fold brought together"
+
+[[check.record_section]]
+path = ".agents/skills/conda-forge-expert/SKILL.md"
+heading = "## Version History"
+reason = "the skill's changelog, kept at the end of its body"
+
+# One line of one file that holds a tool's own words. A `state_only` term is not judged on it.
+[[check.quote]]
+path = "presentations/pyforge-steward/src/slides/manifest.json"
+text = "nothing it no longer needs stays privileged"
+reason = "steward's creed, in the words of its Dream: a rule of least privilege, not a story"
+
+[[check.quote]]
+path = "presentations/pyforge-steward/src/slides/fragments/10-keep-the-lights-on.html"
+text = "Nothing it no longer needs"
+reason = "steward's creed, in the words of its Dream: a rule of least privilege, not a story"
+
+[[check.quote]]
+path = "src/platform/compose/dbgpt/Containerfile"
+text = "falls back to the legacy behavior of splitting"
+reason = "a line of DB-GPT's own alembic.ini, written out as its publisher ships it"
+
+[[check.quote]]
+path = ".agents/skills/conda-forge-expert/SKILL.md"
+text = "is no longer read by pnpm"
+reason = "pnpm's own warning, quoted so a reader can find it by its text"
+# Paths the check never reads, each with its reason.
+[[check.skip]]
+path = "docs/governance/canonical-names.toml"
+reason = "this file holds every pattern it forbids"
+
+[[check.skip]]
+path = "tests/scripts/test_canonical_names_check.py"
+reason = "the check's own test holds sample text for each pattern"
+
+[[check.skip]]
+path = "pixi.lock"
+reason = "generated lock; package names and hashes only"
+
+[[check.skip]]
+path = "recipes"
+reason = "a recipe holds an upstream package's own names, source addresses and versions"
+
+[[check.skip]]
+path = "src/shared/packages/pyforge-warden/tests/fixtures/corpus"
+reason = "recorded upstream recipes that warden's tests scan as they were published"
+
+[[check.skip]]
+path = "scripts/.spec-surface-baseline.json"
+reason = "a machine-written list of governed paths and hashes; it names the paths of files inside pinned upstream skill folders"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retired-2026-12-26.md"
+reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/retired-2026-12-26.md"
+reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retired-2026-12-26.md"
+reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
+glob = "presentations/*/deck-stage.js"
+reason = "the deck runtime, vendored as its publisher wrote it"
+
+[[check.skip]]
+glob = "presentations/*/image-slot.js"
+reason = "the deck runtime, vendored as its publisher wrote it"
+
+[[check.skip]]
+path = ".agents/skills/conda-forge-expert/reference/conda-forge-yml-reference-full.md"
+reason = "generated from conda-smithy's own schema; the words are upstream's"
+
+[[check.skip]]
+path = "_bmad/scripts"
+reason = "written by the BMAD installer; each file equals its copy in a pinned skill folder"
+
+[[check.skip]]
+path = "_bmad/method"
+reason = "written by the BMAD installer; each file equals its copy in a pinned skill folder"
+
+[[check.skip]]
+path = ".bmad-loop/bmad_loop_hook.py"
+reason = "written by bmad-loop's installer; the words are its publisher's"
+
+[[check.skip]]
+path = "src/platform/db/changelog/changes"
+reason = "Liquibase changesets; a changeset that has run is not edited"
+
+[[check.skip]]
+path = "src/shared/packages/pyforge-doctor/tests/fixtures/chain/resolution-lines-7782858300.txt"
+reason = "resolution lines recorded from a past tree, the input of a regression test"
+
+[[check.skip]]
+path = "docs/governance/flag-rule-baseline.json"
+reason = "a machine-written list of Story paths"
+
+[[check.skip]]
+path = "tests/scripts/fixtures/antigravity_hooks"
+reason = "recorded hook payloads of real sessions, kept byte for byte"
+
+[[check.skip]]
+path = "tests/scripts/fixtures/cursor_hooks"
+reason = "recorded hook payloads of real sessions, kept byte for byte"
+
+[[check.skip]]
+path = "tests/scripts/fixtures/claude_hooks"
+reason = "recorded hook payloads of real sessions, kept byte for byte"
+
+[[check.skip]]
+path = "src/shared/packages/pyforge-scribe/tests/fixtures/claude-compact-observed-43-2.jsonl"
+reason = "a recorded session payload, kept byte for byte"
+
+[[check.skip]]
+path = ".agents/skills/conda-forge-expert/tests/data/bom-1.6.schema.json"
+reason = "CycloneDX's published schema, in its publisher's words"
+
+[[check.skip]]
+path = "_bmad/skf"
+reason = "the skill-forge module's installed scripts, byte for byte the copy skills-lock.json pins under .agents/skills/bmod-skf"
+
+[[check.skip]]
+lock = "skills-lock.json"
+reason = "a skill folder this lock pins by content hash is its publisher's text; an edit breaks the hash"
+
+# One entry per term. `pattern` is a PCRE. `use` names what a writer uses in its place; an empty `use` means the
+# thing is gone and the sentence that names it goes with it. `exempt` lists path prefixes the term may appear under.
+
+[[term]]
+id = "product-working-name"
+pattern = '(?i)django[-_ ]kedro'
+use = "pyforge-pipeline-workbench (in prose: PyForge Pipeline Workbench)"
+
+[[term]]
+id = "product-id-prefix"
+pattern = 'DJKDRO'
+use = "PPLWKB"
+
+[[term]]
+id = "product-unit-slug"
+pattern = '(?<!pyforge-)(?<![A-Za-z0-9_])knowledge-packs(?![A-Za-z0-9_])'
+use = "pyforge-knowledge-packs (in prose: PyForge Knowledge Packs)"
+
+[[term]]
+id = "bmad-skill-name"
+pattern = '(?<![A-Za-z0-9_-])(bmad-help|bmad-ticket|bmad-quick-dev|bmad-dev-auto|bmad-build-auto|bmad-build|bmad-ingest|bmad-checkpoint-preview|bmad-eval-runner|bmad-testarch-[a-z-]+|bmad-teach-me-testing|bmad-distillator|bmad-index-docs|bmad-init|bmad-shard-doc|bmad-market-research|bmad-domain-research|bmad-technical-research|bmad-review-adversarial-general|bmad-review-edge-case-hunter|bmad-review-verification-gap|bmad-editorial-review(-prose|-structure)?|bmad-spec|bmad-sprint-planning|bmad-create-epics-and-stories|bmad-correct-course|bmad-sprint-status|bmad-preview-ticketing|bmad-check-implementation-readiness|bmad-create-story|bmad-dev-story|bmad-quick-spec|bmad-quick-flow|bmad-quick-dev-new-preview|bmad-prd|bmad-create-prd|bmad-edit-prd|bmad-validate-prd|bmad-product-brief|bmad-create-product-brief|bmad-product-brief-preview|bmad-prfaq|bmad-ux|bmad-create-ux-design|bmad-architecture|bmad-create-architecture|bmad-agent-sm|bmad-agent-qa|bmad-agent-quick-flow-solo-dev|bmad-agent-tech-writer|bmad-investigate|bmad-document-project|bmad-generate-project-context|bmad-agent-bmm-[a-z-]+|bmad-bmm-[a-z-]+|bmad-agent-builder|bmad-workflow-builder|bmad-module-builder|bmad-bmb-setup|bmod-cis|bmad-cis-[a-z-]+|bmod-founder)(?![A-Za-z0-9_-])'
+use = "the installed skill: bmad, bmad-agent-po, bmad-agent-dev, bmad-agent-pm, bmad-agent-analyst, bmad-agent-architect, bmad-agent-ux-designer, bmad-review, bmad-deep-recon, bmad-distill, bmad-shard-pro, bmad-walkthrough, bmad-eval, bmad-toolsmith, bmad-tea-*, bmad-creative-agent-director, bmad-project-context"
+
+[[term]]
+id = "planning-store-path"
+pattern = 'sprint-status\.yaml|(?<!dated-)planning-artifacts|(?<![A-Za-z0-9_-])epics\.md|(?<![A-Za-z0-9_-])SPEC\.md|_bmad/(bmm|core|_config)(?![A-Za-z0-9_-])|bmad-switch|\.active-project'
+use = "the program tree: _bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/ (ticket, memlog, tickets.toml, Story plan or result file)"
+
+[[term]]
+id = "bmad-major-6"
+pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|BMad 6(?![0-9])|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
+use = ""
+
+[[term]]
+id = "archive-tree"
+pattern = '(?<![A-Za-z0-9_-])archive/(_bmad-output|docs|\.claude|presentations)(?![A-Za-z0-9_-])|(?<!heads/)(?<!tags/)archive/\*\*'
+use = ""
+
+[[term]]
+id = "atlas-store-name"
+pattern = 'cf-atlas-legacy|cf_atlas(?![A-Za-z0-9])|cf-atlas(?![A-Za-z0-9-])'
+use = "conda_forge_atlas (the database conda_forge_atlas.db; the tasks build-conda-forge-atlas, detail-conda-forge-atlas, query-conda-forge-atlas, stats-conda-forge-atlas)"
+
+[[term]]
+id = "marshal-verb"
+pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+'
+use = "marshal factory loop (parked: it refuses with MRS-LOOP-019; its codes are MRS-LOOP-NNN). marshal factory dispatch runs a Story today"
+
+[[term]]
+id = "sprint-ledger"
+pattern = 'sprint-status-ledger|sprint-ledger-sync|promote_sprint_status'
+use = "a Story's status is the `status` of its plan, or of its result file where it has no plan; `_bmad/method/scripts/tickets.py` and marshal's landing move it"
+
+[[term]]
+id = "deck-round-trip"
+pattern = 'Claude Design'
+use = "presentations/<slug>/ in this repository (docs/how-to/presentation-deck.md)"
+# The skills catalog quotes each skill's own description, and a pinned upstream skill names that product among the
+# tools it can bridge to.
+exempt = ["docs/reference/skills-catalog.md"]
+
+[[term]]
+id = "bmad-6-release"
+state_only = true
+pattern = 'BMAD-METHOD 6(?![0-9])|bmad-method 6\.[0-9]'
+use = "a state document names the release the estate runs; a release number in a dated record is a fact of its day"
+
+[[term]]
+id = "transition-wording"
+state_only = true
+# A product's interface copy speaks of time on purpose: the page of a finished run "no longer changes".
+exempt = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/"]
+pattern = '(?i)\bno longer\b|\bused to (be|live|hold|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|RE-STAMPED|(?<!; )\bamended [0-9]{4}\b'
+use = "say what is true now; a dated record, a file the records list names, may tell what happened"
+
+[[term]]
+id = "legacy-wording"
+state_only = true
+pattern = '(?i)\b(the|a|its|their|this|that|each|any|no) legacy\b|\blegacy (name|path|form|layout|store|file|alias|shim|code|term|skill|key|flag|field|format|folder|tree|script|check|test)s?\b'
+use = "name the thing that stands today; where code still handles an old form, remove the handling or name it for what it reads"
+
+[[term]]
+id = "history-phrase"
+pattern = '(?i)formerly|previously (called|known|named)|renamed (from|to)|migrated from|used to be called|now called'
+use = "say what is true now"

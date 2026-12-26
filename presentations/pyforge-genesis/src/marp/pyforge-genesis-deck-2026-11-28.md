@@ -166,7 +166,7 @@ Supervised start to finish by **Marshal**, opened and closed by **Herald**:
 | Station | Reached by | What it refuses |
 | --- | --- | --- |
 | **Herald** | `herald deck currency` | publishing to claude.ai — that is the operator's act |
-| **Marshal** | `marshal factory spin` | authoring the verdicts it sequences on |
+| **Marshal** | `marshal factory loop` | authoring the verdicts it sequences on |
 | **Atlas** | `pyforge atlas run` | exposing its internals — the pipeline names are the contract |
 | **Warden** | `warden scan` | a second gate: the command line is the sole verdict |
 | **Mason** | `mason recipe build` | replacing the craft skill; shipping without a yes |
@@ -250,4 +250,4 @@ Genesis · PyForge · Dream to Code — `docs/dreams/` · write yours
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

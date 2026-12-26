@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-vizro-boards-read-what-the-pipelines-write-o/tickets/story-the-pages-vizro-export-builds-the-public-atlas-d-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-a-vulnerability-feed-that-cannot-be-reached-keep-plan.md
@@ -178,7 +177,7 @@ moved AC3 to Story 34.15; not committed). AC3 is that story's; every other AC is
   returns without raising, which is what `kedro run` turns into exit 0.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`: `DW-atlas-37-2-1` reads
   `status: closed` with a `resolved:` line naming this story's change and test (AC7).
-- Planning: the Tier-3 feed key `34-14-...` moved `backlog` -> `in-progress` and `sprint-ledger-sync` promoted it;
+- Planning: the Tier-3 feed key `34-14-...` moved `backlog` -> `in-progress` and a hand sync promoted it;
   without that, `tests/meta/test_planning_record.py::test_epics_per_story_status_matches_sprint_ledger` reds on the
   epics Status line this amendment set.
 - AC4: both pipelines stay registered with nodes (the AC1 test and the retrofit test), and `kedro run --pipelines
@@ -201,7 +200,7 @@ moved AC3 to Story 34.15; not committed). AC3 is that story's; every other AC is
   files: `tuple-drops-query-plane-cache` (the tuple without `query_plane_cache`): exit 1, the AC1 test and all four
   integration cases fail, the run stopping on `query_plane_estate_source`; `sum-ignores-tuple` (the pre-34.14 sum):
   exit 1, the AC1 test, the AC5 bootstrap-job test and all four integration cases fail.
-- `pixi run -e pyforge-guild sprint-ledger-sync -- --project atlas`: exit 0; `pixi run --frozen -e pyforge-guild
+- The hand sync for atlas: exit 0; `pixi run --frozen -e pyforge-guild
   story-status-check`: exit 0; `pixi run --frozen -e pyforge-guild deferred-work-check`: exit 0.
 
 ### Earlier pass: blocked (2026-11-01)
@@ -317,7 +316,7 @@ Commands (each run from the worktree root; exit codes read from `$?`):
     `ruff format --check .` would reformat `tools/lasuite_bringup.py` and `wasm/build.py`. The epics Status line and
     the ledger key still read `in-progress`; the session owner promotes them.
 
-## Criteria from v6 epics.md (Story 34.14)
+## Criteria (Story 34.14)
 
 As an operator running `pyforge atlas run` with no `--pipelines`,
 I want `__default__` to hold only the pipelines a fresh data root can feed,
@@ -326,13 +325,12 @@ So that a plain run exits 0 and fills the public datasets, as ATLAS-CAP-64's suc
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-64 (FR-72); a fix, no new CAP • AD-13 • EGM audit 2026-11-01 (ATL-M-D1, ATL-D-R2, ATL-D-C3) • closes `DW-atlas-37-2-1`
 **Flag:** none (a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py` (an excluded tuple beside `AFTER_RUN_PIPELINES`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py` (the `bootstrap_data` job and `NODE_TIMEOUTS`, read against the same exclusion), `src/shared/packages/pyforge-atlas/tests/unit/test_pipeline_inventory.py`, `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_definitions_dryrun.py`, `src/shared/packages/pyforge-atlas/tests/integration/test_plain_run_fresh_root.py` (new); (amended 2026-11-01) `src/shared/packages/pyforge-atlas/tests/unit/test_retrofit_flags.py` (its manifest-inventory test reads the `universal_sbom` nodes inside `__default__`)
-**Spec:** `planning-artifacts/specs/spec-34-14-a-plain-run-on-a-fresh-data-root-exits-0.md`
 **Given** `register_pipelines()` sums every registered pipeline except `catalog_index` into `__default__`, so a plain run holds `query_plane_cache`, whose input `query_plane_estate_source` has no producer while Story 36.3 is blocked, and `universal_sbom`, whose intake load needs `--params sbom_intake_path`; Story 37.2's live run on a fresh scratch root exited 1 after 12 of 86 nodes (`DW-atlas-37-2-1`)
 **When** `query_plane_cache` and `universal_sbom` sit in an excluded tuple beside `AFTER_RUN_PIPELINES`, the same two the `pyforge-atlas-bootstrap` task in `pixi.toml` leaves out
 **Then** a plain run over a fresh data root, its public fetches served from recorded responses under the socket guard in `tests/conftest.py`, exits 0, and its assertion names `pypi_intelligence_scored` and the three vulnerability feeds (`vulnerability_cisa_kev_raw`, `vulnerability_epss_raw`, `vulnerability_cwe_catalog_raw`); a second run over the filled root with every fetch refused exits 0 and keeps each public store's last-good file under its `stale` marker (amended 2026-11-01: the second run, with every fetch refused, moved to Story 34.15; the run test lowers `verification_sets.core_packages_enumerated_floor` and `pypi_universe_floor` through runtime params, so "plain run" means `__default__` with no `--pipelines`, not the default parameters)
 **And** both excluded pipelines stay reachable through `pyforge atlas run --pipelines`, the `bootstrap_data` job carries none of their ops, `NODE_TIMEOUTS` still budgets their nodes, Story 36.3 removes `query_plane_cache` from the tuple when it lands, a test fails when `query_plane_cache` is put back into `__default__` (mutation), and `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2641: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

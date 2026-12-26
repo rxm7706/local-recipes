@@ -129,7 +129,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not add a task to the Guild, or move a recipe-factory dependency into it; recipe work stays in `-e local-recipes`.
 - Do not raise a `postgresql`/`libpq` pin or lift a psycopg cap to clear a solve (fnd:CUTOVR-CAP-12).
 - Do not run a live `pixi add` / `pixi update`; edit the manifest and re-solve.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -197,7 +197,7 @@ Verification: `pyforge-steward-test` pass; `pyforge mason --help` and `pyforge m
 
 ## Review Triage Log
 
-## Criteria from v6 epics.md (Story 72.1)
+## Criteria (Story 72.1)
 
 As an agent working from the session default,
 I want `pyforge mason …` to resolve in `-e pyforge-guild`,

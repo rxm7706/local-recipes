@@ -11,8 +11,7 @@ stepsCompleted:
   - step-07-validation
   - step-08-complete
 inputDocuments:
-  - planning-artifacts/prd.md
-  - planning-artifacts/implementation-readiness-report-2026-07-11.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-2026-07-11/implementation-readiness-report-2026-07-11.md
   - docs/specs/pyforge-warden.md
   - docs/specs/cfe-atlas-datapipeline-kedro-migration.md
 referenceImplementation: src/shared/packages/pyforge-warden/  # pixi build member; stories 1.1-1.4 shipped (14 modules incl. models/verdict/interfaces/report/hygiene/engines/inventory; 4 runtime deps); deptry+osv-scanner conda run-deps
@@ -41,7 +40,7 @@ completedAt: '2026-07-11'
 project_name: 'pyforge-warden'
 user_name: 'rxm7706'
 date: '2026-07-11'
-updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (warden's TEA advisory runs the skill, Epic 40): chain-currency cascade (PRD -> arch); no AD added, amended or removed. Prior "2026-12-18"   # RE-STAMPED 2026-12-18 (warden's requirement lines in EARS form, warden Story 39.1): chain-currency cascade (PRD -> arch); no AD added, amended or removed. Prior "2026-11-29"   # RE-STAMPED 2026-11-29 (warden discovers the PyPI manifests): chain-currency cascade (PRD -> arch); no AD added, amended or removed. Prior 2026-11-26: RE-STAMPED 2026-11-26 (the tag rule reaches station source): chain-currency cascade (PRD -> arch); no AD added, amended or removed. Prior 2026-11-12: RE-STAMPED 2026-11-12 (the cutover readiness close, warden Story 25.2): prd->arch cascade; § Project Structure's tree is re-drawn as built (every module under src/pyforge/warden), the two Python floor lines read 3.14 (decision D6), and the 2026-08-26 determinism.py bullet no longer says --deterministic pins anything (operator ruling 2026-11-10). No AD added, amended or removed. See § Currency reconciliation — 2026-11-10. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (the Spec's 2026-11-01 re-derive of CAP-23..CAP-26; fix stories 13.2, 14.4, 15.2 and 16.6-16.10, all done): they land on the 2026-09-28 Decisions 1 and 2 and the subprocess, temp-file and verdict rules as written; the Technical Constraints pixi line reads 0.80.0 (was 0.72.2) and the fix-PR actuator's egress bullet is scoped by process, as Decision 2 already decided; manifest_locations.py recorded; no AD added, amended or removed. See § Currency reconciliation — 2026-11-01. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 20.2): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 20.2) (the 23 NFR lines arrowed; eight requirement ids re-spelled to the CHAIN-STANDARD § 6 grammar by operator ruling): this spine's live citations of NFR-R3a/NFR-R3b, NFR-P-warm/-cold/-concurrency, FR30, FR33 and FR35 read NFR-R3.1/NFR-R3.2, NFR-P2/P3/P4, FR-30, FR-33 and FR-35; no AD added, amended or removed. See § Currency reconciliation — 2026-10-26 (Story 20.2). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 20.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 20.1) (the Spec's capability text restored; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 20.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 19.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-25 (Story 19.1) (six FR arrows written to the capabilities that realize them); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 19.1). Prior "2026-10-11"   # RE-STAMPED 2026-10-11: chain-currency cascade (spec -> PRD -> arch) for the operator's 2026-10-11 rulings (Story 16.1 re-scoped to an operator-designated github.com organisation read through the operator's gh login; Story 16.5 minted); lands on the 2026-09-28 Decision 2 as written, no AD amended. See § Currency reconciliation — 2026-10-11. Prior: RE-STAMPED 2026-10-10: chain-currency cascade (spec -> PRD -> arch) for Stories 15.1 and 16.1's gates clearing (keys blocked -> backlog by operator ruling); no AD amended. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-07: chain-currency cascade (spec -> PRD -> arch) for Story 17.1's landing and Stories 14.1-14.2 (FR-41 / CAP-24); lands on the 2026-09-28 Decision 1 and the subprocess, temp-file and no-execution rules as written, no AD amended; one older divergence recorded (tea_advisory.py spawns its own subprocess). See § Currency reconciliation — 2026-10-07. Prior 2026-10-03 (Phase 4+5)   # RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 17, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28: chain-currency cascade (spec -> PRD -> arch) for FR-41..FR-43 / CAP-24..26 (Epics 14-16); § Currency reconciliation — 2026-09-28 appended (two boundary decisions recorded, no prior decision reversed). Prior 2026-09-27   # RE-STAMPED 2026-09-27: chain-currency cascade for CAP-23 (prd -> arch), no AD delta; the dead first `updated:` key (2026-09-20, fleet consistency pass) removed -- YAML last-wins read only this one. Prior 2026-09-20   # RE-STAMPED 2026-09-20: chain-currency cascade (py-rattler floor, foundry-full union solve), no AD delta; prior 2026-09-17: one-chain warden fold cascade (PRD -> spine). Duplicate `updated:` key removed so YAML last-wins matches the 2026-09-17 front-matter stamp. No AD added, changed or removed.
+updated: "2026-12-24"
 currency_review: "Reviewed 2026-09-07 — cascade from the PRD's 2026-09-07 reconciliation (Epic 11 landed: two advisory lenses registered in the existing pyforge.core.hooks plugin bundle, no new architectural surface; DW-FU-11-2's fail-closed roster-missing posture resolved inside the existing plugin-error seam). v1 body and the 2026-08-26 entry below remain accurate. See § Currency reconciliation — 2026-09-07."
 type: architecture
 title: "Architecture Decision Document"
@@ -82,7 +81,7 @@ The **resolved-inventory object** is the spine (this *is* Gap B): discovery + ex
 - Complexity concentrates in exactly the three blocking gaps: the lossy E1 extractor, the resolved-inventory model (Gap B), and the osv/deptry output-orchestration + verdict math (Gaps A & C).
 
 ### Technical Constraints & Dependencies
-- **stdlib-lean library** (argparse / tomllib / re + the targeted safe deps: PyYAML `safe_load`, packaging, cyclonedx-python-lib, `jsonschema` — a RUNTIME dep per FR14; the original "empty `dependencies`" scaffold note is superseded, 4 runtime deps shipped); engines (`deptry`, `osv-scanner`) as **conda run-deps** (provisioned, not fetched — OD1).
+- **stdlib-lean library** (argparse / tomllib / re + the targeted safe deps: PyYAML `safe_load`, packaging, cyclonedx-python-lib, `jsonschema` — a RUNTIME dep per FR14; 4 runtime deps shipped); engines (`deptry`, `osv-scanner`) as **conda run-deps** (provisioned, not fetched — OD1).
 - **Pinned engine contracts (2026-07-11):** deptry = no-severity + `--json-output`; osv = `--format json` (JSON→stdout, else→stderr) + exit `{0 clean, 1 vulns-found=EXPECTED, 127 DB-load/coverage error, 128 no-packages}` — Story-1.4-reconciled: 127 is multiplexed and a DB-absent/empty 127 → `indeterminate` (coverage gap, gated by the content pre-flight below), other 127 → `error`; 128 → `indeterminate`.
 - python ≥ 3.14, the package's `requires-python` (decision D6, 2026-11-10: the source uses PEP 758's unparenthesised `except A, B:`); pixi ≥ 0.80.0, the workspace's `requires-pixi` (**a build/dev-env floor — the tool never invokes pixi at runtime**, except the fix-PR actuator's real `--open-fix-prs` path under a tested range whose floor is that same `requires-pixi` — § Currency reconciliation — 2026-09-28, Decision 1; `pixi.lock` is `safe_load`-parsed; clarified 2026-07-12; floor corrected 2026-11-01 from 0.72.2, Story 14.4); `pixi-build-python` packaging; never-writes-repo (NFR-R3.1/S4); offline-first vuln data.
 - **Open dependency question (D1):** the waiver YAML writer may pull one small YAML lib *or* emit-for-human-to-commit — resolved in Architectural Decisions.
@@ -109,7 +108,7 @@ CLI tool — a **non-interactive, single-process, stdlib-only Python CLI**. No w
 
 ### Selected Starter: NONE — use the existing scaffold
 
-**Rationale** *(wording superseded by the library-policy revision — the binding constraint is stdlib-LEAN + no-execution, § NFR-S1 reframe; the no-CLI-framework conclusion still holds)*: the lean-runtime constraint is load-bearing (lightweight fleet gate + S1 security), so no third-party CLI framework is permissible. The existing scaffold at `src/shared/packages/pyforge-warden/` already establishes the entire foundation.
+**Rationale** *(the binding constraint is stdlib-LEAN + no-execution, § NFR-S1 reframe; the no-CLI-framework conclusion holds)*: the lean-runtime constraint is load-bearing (lightweight fleet gate + S1 security), so no third-party CLI framework is permissible. The existing scaffold at `src/shared/packages/pyforge-warden/` already establishes the entire foundation.
 
 **Technical stack (locked — versions fixed by PRD + scaffold, nothing to verify):**
 - Language/runtime: Python ≥ 3.14 (the package's `requires-python`; decision D6, 2026-11-10)
@@ -209,8 +208,8 @@ Per the directive to relax pure-stdlib: **stdlib where it suffices, targeted lib
 - **Determinism (NFR-R3.2) → `--deterministic` mode** pins the volatile-field set (timestamps, CycloneDX `serialNumber`/`bom-ref` from a content hash, set-ordering→sorted, abs-paths→repo-relative, DB-version); default is decision-deterministic.
 - **Engine orchestration** runs deptry + osv **in parallel** through the `_engine_env()` normalization helper (temp-file output, `NO_COLOR=1`, `stdin=DEVNULL`, utf-8 decode → undecodable = typed error).
 
-### 🚩 PRD deltas to land via `bmad-correct-course` (kept in sync)
-New `indeterminate` verdict state (revises J9/FR20/status vocab) · name-level CVE tier (new FR) · bundled conda→pypi map (v1 asset) · DEP001-blocks-by-default with mapping-confidence (revises FR18/Gap-A) · kill symmetric positioning (coverage-by-artifact-resolvability: pixi.lock = vuln-hero, bare recipe = hygiene + risk-surface + lock-nudge) · no-version-assumption guardrail · direct-vs-locked coverage · **library-policy NFR revisions (P1 "lean not stdlib-only", S1 "no execution not no-imports")** · the E1 supported-construct matrix as an owned deliverable. *(FR9/D1 no longer changes — TOML reversal withdrawn.)*
+### 🚩 PRD deltas to land via `bmad-agent-po` (kept in sync)
+New `indeterminate` verdict state (revises J9/FR20/status vocab) · name-level CVE tier (new FR) · bundled conda→pypi map (v1 asset) · DEP001-blocks-by-default with mapping-confidence (revises FR18/Gap-A) · kill symmetric positioning (coverage-by-artifact-resolvability: pixi.lock = vuln-hero, bare recipe = hygiene + risk-surface + lock-nudge) · no-version-assumption guardrail · direct-vs-locked coverage · **library-policy NFR revisions (P1 "lean not stdlib-only", S1 "no execution not no-imports")** · the E1 supported-construct matrix as an owned deliverable. *(FR9/D1 does not change — TOML reversal withdrawn.)*
 
 ## Implementation Patterns & Consistency Rules
 
@@ -338,26 +337,25 @@ src/shared/packages/pyforge-warden/
     ├── fixtures/               # corpus, eligibility_corpus, lockfiles, osv-db, projects, SAST rules and trips, adversarial names
     ├── unit/                   # per-module
     ├── meta/                   # AST-denylist, sole-ownership walls, socket guard, public contract + proof map, live_tree marker
-    └── integration/            # renamed from conformance/ 2026-09-07: corpus, oracles, determinism, egress, performance
 ```
 
 ### Boundary contracts
 - **Internal spine (module boundary):** `ResolvedInventory` is the *only* cross-stage object. Discovery/routing/extract **produce** it; hygiene/vuln **annotate** it; report/sbom/verdict **read** it. No stage reaches around it.
 - **Security boundary:** `extract/` is a **no-execution zone** — imports no execution primitive, no `jinja2`, `safe_load` only (AST-denylist meta-test). `engines.py` is the *only* module that spawns subprocesses, always via `_engine_env()`.
-- **External contracts (versioned):** `report-schema.json` (`ComplianceReport`, `schema_version`) → stdout/`--output`; CycloneDX 1.6 SBOM → `--sbom-output`; the frozen exit-code enum `{0,1,2,130}`; the `[tool.pyforge-warden]` config-key schema. cf_atlas (FR-16/18, post-v1) consumes the report contract.
+- **External contracts (versioned):** `report-schema.json` (`ComplianceReport`, `schema_version`) → stdout/`--output`; CycloneDX 1.6 SBOM → `--sbom-output`; the frozen exit-code enum `{0,1,2,130}`; the `[tool.pyforge-warden]` config-key schema. conda_forge_atlas (FR-16/18, post-v1) consumes the report contract.
 - **Trust boundary:** the waiver file + the offline OSV DB + the baseline file are **untrusted/verified inputs** — `waiver.py` validates schema + enforces expiry (integrity delegated to git/CODEOWNERS); the DB's trust-anchor is conda package integrity + build-date staleness.
 - **One suppression engine (F8, 2026-07-16; module boundary corrected 2026-07-24):** matching-by-finding-ID + expiry is implemented ONCE — `waiver.py`'s `apply_waivers`, extended (never re-implemented) with a `baseline` parameter in story 6.8, both file formats and the matching core living in `waiver.py` itself (not a separate `baseline.py` — see the Baseline & grandfathering bullet above for why); the tie-break (waiver wins where both match; echoed once, via the 6.1 rung-discriminator) is decided there; pipeline position = policy evaluation, pre-verdict.
 
 ### Epic → structure mapping
 | Epic | Modules | FRs |
 |---|---|---|
-| **Manifest bridge** *(delivery: epics.md E1/E2)* | `discovery` · `routing` · `extract/*` · `mapping` · `inventory` | FR1–FR7 |
+| **Manifest bridge** *(delivery: tickets.toml E1/E2)* | `discovery` · `routing` · `extract/*` · `mapping` · `inventory` | FR1–FR7 |
 | **Hygiene axis** *(delivery: E1)* | `engines`(deptry) · `hygiene` | FR8–FR9 |
 | **Vulnerability axis** *(delivery: E1/E2)* | `engines`(osv) · `vuln` | FR10–FR13 |
 | **Report + gate** *(delivery: E1/E3/E4)* | `report` · `sbom` · `verdict` · `waiver` · `cli` · `config` · `determinism` · `errors` | FR14–FR31 + C0 |
-| **Multi-axis expansion** *(delivery: epics.md Epic 6, 2026-07-15/16)* | `license` · `currency` · `feeds` · `baseline` · `actuator` · `engines`(new producers) · `report`(6.1 amendment) · `models` | FR32–FR40 + NFR-S9 |
+| **Multi-axis expansion** *(delivery: tickets.toml Epic 6, 2026-07-15/16)* | `license` · `currency` · `feeds` · `baseline` · `actuator` · `engines`(new producers) · `report`(6.1 amendment) · `models` | FR32–FR40 + NFR-S9 |
 
-*(Rows are capability groupings, deliberately un-numbered since 2026-07-16 — the earlier architecture-local E-numbers collided with epics.md's delivery-epic numbers; each row cites its delivery epics inline.)*
+*(Rows are capability groupings, deliberately un-numbered since 2026-07-16 — the earlier architecture-local E-numbers collided with tickets.toml's delivery-epic numbers; each row cites its delivery epics inline.)*
 
 ### Data flow
 `cli` → `config` → `discovery` → `routing` → `extract/*` → **`inventory`** → (`engines`: deptry ‖ osv ‖ license ‖ currency in parallel — all four axes, 2026-07-15) → `hygiene`/`vuln`/`license`/`currency` annotate inventory → `report` + `sbom` (projections) + `verdict` (lattice → status + exit; exit FIXED here) → [`--open-fix-prs`: `cli` invokes `actuator` post-verdict] → `cli` assembles the final report (incl. `actuation`) and emits it (stdout) + exit code. Suppression (`waiver` + `baseline` via the one engine) applies at policy evaluation, pre-verdict. Errors surface as typed `ErrorKind` at the CLI boundary; `--bypass` routes through `waiver`.
@@ -386,7 +384,7 @@ Decisions are documented with the pinned engine contracts + versions; patterns a
 **Minor:** the P-warm p95 threshold + `--db-max-age` default need calibration against the reference corpus.
 
 ### Validation Issues Addressed
-The false-green triad + the Gap-C ecosystem-identity predicate + the E1 non-rendering strategy were the substantive issues, all resolved in § Core Architectural Decisions. One **cross-document caveat**: the architecture revised ~7 PRD-locked decisions (new `indeterminate` state, DEP001-blocks, name-level tier, library policy, kill-symmetric-positioning, etc.) — the **PRD is temporarily inconsistent until a `bmad-correct-course` pass lands those deltas** (the 🚩 list). This is scheduled next; it's why the status below is "with minor gaps," not fully turnkey.
+The false-green triad + the Gap-C ecosystem-identity predicate + the E1 non-rendering strategy were the substantive issues, all resolved in § Core Architectural Decisions. One **cross-document caveat**: the architecture revised ~7 PRD-locked decisions (new `indeterminate` state, DEP001-blocks, name-level tier, library policy, kill-symmetric-positioning, etc.) — the **PRD is temporarily inconsistent until a `bmad-agent-po` pass lands those deltas** (the 🚩 list). This is scheduled next; it's why the status below is "with minor gaps," not fully turnkey.
 
 ### Architecture Completeness Checklist
 **Requirements Analysis** — [x] context analyzed · [x] scale/complexity assessed · [x] constraints identified · [x] cross-cutting concerns mapped
@@ -398,12 +396,12 @@ The false-green triad + the Gap-C ecosystem-identity predicate + the E1 non-rend
 **Overall Status: READY WITH MINOR GAPS** *(re-affirmed 2026-07-16 post-D12: the multi-axis expansion is additive to the spine — same lattice, same inventory, one sanctioned schema amendment)* — all 16 checklist axes covered and no Critical Gaps; the original 4 bounded first-story items are closed or story-owned (map → 2.1 · confidence threshold → FR18 · denominator → 1.9 · OSV DB → the 1.4 decision record); remaining minor gap = the actuator socket-deny carve-out (story 6.9, reviewed per-epic).
 **Confidence: HIGH** — the design was adversarially stress-tested (two roundtable rounds) and the sharpest defect (beachhead false-green) was caught and fixed before ratification.
 **Key strengths:** the never-false-green acceptance spine (C0 → triad → guards); the single-model + canonical-enum discipline; the non-rendering-by-construction security posture; the honest coverage contract grounded in real engine + recipe-format facts.
-**Future enhancement (re-tiered 2026-07-16 per D12 — KEV/EPSS gates + the baseline ratchet moved INTO v1):** SARIF · registry perimeter · engine-swappability · cf_atlas promotion (backlog) · full conda↔PyPI reconciliation.
+**Future enhancement (re-tiered 2026-07-16 per D12 — KEV/EPSS gates + the baseline ratchet moved INTO v1):** SARIF · registry perimeter · engine-swappability · conda_forge_atlas promotion (backlog) · full conda↔PyPI reconciliation.
 
 ### Implementation Handoff
 **AI agent guidelines:** follow § Core Architectural Decisions + § Implementation Patterns exactly; use the single `ResolvedInventory` + canonical enums; keep `extract/` execution-free; route all subprocesses through `_engine_env()`; sort before every emit.
 **First implementation priority:** complete-the-scaffold — wire E1 (`discovery` → `routing` → `extract/*` → `inventory`) into the `cli.py` stub + stand up the corpus-conformance + differential-oracle harness, then generate `data/conda_pypi_map.json` from the atlas.
-**Execution model (2026-07-12 — "Option B"):** stories are driven by **`bmad-dev-auto`** sessions orchestrated by **`bmad-loop`** (`DEV → VERIFY → REVIEW → VERIFY → COMMIT`; policy at `.bmad-loop/policy.toml`), per `docs/specs/bmad-loop-adoption.md`. The deterministic `[verify]` gate is `pixi run -e pyforge-warden pyforge-warden-test` — so the 1.1/1.2 contract tests + C0a/C0c gates mechanically police every later story. Gates graduate: `per-story-spec-approval` (1.1/1.2) → `per-epic` (E2+). The epics' Given/When/Then ACs are the contract dev-auto's spec conversion must preserve verbatim; CRITICAL escalations resolve via `bmad-loop-resolve`; the sprint feed is `sprint-status.yaml` from `bmad-sprint-planning`.
+**Execution model (2026-07-12 — "Option B"):** stories are driven by **`bmad-agent-dev`** sessions orchestrated by **`bmad-loop`** (`DEV → VERIFY → REVIEW → VERIFY → COMMIT`; policy at `.bmad-loop/policy.toml`), per `docs/specs/bmad-loop-adoption.md`. The deterministic `[verify]` gate is `pixi run -e pyforge-warden pyforge-warden-test` — so the 1.1/1.2 contract tests + C0a/C0c gates mechanically police every later story. Gates graduate: `per-story-spec-approval` (1.1/1.2) → `per-epic` (E2+). The epics' Given/When/Then ACs are the contract dev-auto's spec conversion must preserve verbatim; CRITICAL escalations resolve via `bmad-loop-resolve`; the sprint feed is `tickets.toml` from `bmad-agent-po`.
 
 ## Currency reconciliation — 2026-08-26
 
@@ -556,17 +554,6 @@ One-chain warden fold reminted spec-pyforge-warden WARDEN-CAP-1..22. No AD added
 ## Currency reconciliation — 2026-09-20
 
 *Chain-currency sweep: `spec-pyforge-warden`'s `.memlog.md` moved 2026-09-20 (py-rattler test-oracle floor 0.26.0 → 0.25.0 for the pyforge-foundry-full union solve; surface reconcile) while this document sat at 2026-09-17. `prd→arch` cascade — no AD added, changed or removed. `updated:` bumped to record that the check ran.*
-
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
-check ran.*
 
 ## Currency reconciliation — 2026-09-27
 

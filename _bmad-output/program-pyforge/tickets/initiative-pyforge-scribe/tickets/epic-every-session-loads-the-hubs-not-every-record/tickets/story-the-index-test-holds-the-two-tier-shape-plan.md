@@ -10,7 +10,7 @@ spec: spec-pyforge-scribe
 flag-exempt: detector-or-gate   # a meta-test that judges; a gated gate reports a silent green (spec-feature-flag-governance Q2)
 surface:
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-37-2-the-index-test-holds-the-two-tier-shape.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-loads-the-hubs-not-every-record/tickets/story-the-index-test-holds-the-two-tier-shape-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -82,7 +82,7 @@ detector-or-gate) / S / 37.1.
 - **Minor, fixtures.** No fixture planted a hub linked twice or a hub line to a missing record, though the code caught both. Fixed: `hub-linked-twice` and `hub-links-a-missing-record` join `test_index_guard_names`.
 - **Major (CI, carried by steward Story 117.45).** `pyforge-station-tests.yml` fired scribe's live half only for `MEMORY.md` and `feedback/`, so a capture under a project or reference hub would not run this test. Fixed in the same PR under steward's story.
 
-## Criteria from v6 epics.md (Story 37.2)
+## Criteria (Story 37.2)
 
 As the owner of team memory,
 I want a test that fails when the imported index lists anything but hubs, grows past its budget, or indexes a landing receipt,
@@ -91,13 +91,12 @@ So that the index cannot drift back to one line per record.
 **Type:** feature • **Effort:** S • **Deps:** S-37.1 • **FR/AD:** FR-55 (SCRIBE-CAP-36); no AD moves
 **Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2: a meta-test that judges; a gated gate reports a silent green)
 **Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`
-**Spec:** `planning-artifacts/specs/spec-37-2-the-index-test-holds-the-two-tier-shape.md`
 **Given** a test that requires `MEMORY.md` to link every record and to stay under 200 lines, on the stated ground that Claude Code truncates an import past 200 lines
 **When** the test is rewritten for the two tiers
 **Then** it exits 1 naming the file for each case SCRIBE-CAP-36's success lists, each planted in a fixture tree beside its clean twin, and exits 0 on the live tree
 **And** its stated ground is the tokens every session pays and Claude Code's 200-line warning, not a truncation
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-22` (FR-55). Restored on the evidence of `archive-v6/epics.md` line 1533, the archived Story's `**FR/AD:**` field: FR-55 (CAP-36); no AD moves.
+The entry covers `SCRIBE-REQ-22` (FR-55).

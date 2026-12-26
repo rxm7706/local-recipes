@@ -15,17 +15,17 @@ formula comes from in ``METRIC_PROVENANCE``. Two kinds:
 
 - ``legacy-formula`` — the expression is a faithful port of an EXPLICIT legacy CLI
   formula (cited by file + symbol). The ``tests/unit/semantic`` parity fixtures anchor
-  it by re-implementing that legacy formula INDEPENDENTLY (verbatim copy of the
-  legacy function / SQL predicate) and asserting the Ibis port matches — a real
+  it by re-implementing that CLI formula INDEPENDENTLY (verbatim copy of the
+  conda-forge-expert function / SQL predicate) and asserting the Ibis port matches — a real
   legacy anchor, never "both sides compute the same thing".
 - ``migrated-node-derived-flag-recapture`` — the migrated Parquet dataset is a
   B2/B4 SHAPE-ONLY port whose columns do not carry the exact legacy signal, so the
   expression is declared over the migrated column and FLAGGED for legacy recapture
   (exactly the B2 shape-only-seed discipline). A green gate here proves the Ibis
-  expression is self-consistent, NOT that it reproduces the legacy value.
+  expression is self-consistent, NOT that it reproduces the conda-forge-expert value.
 
 ``data_wiring`` records whether the metric's inputs already live in a migrated
-Parquet dataset (``migrated-column``) or whether the legacy input column is not yet
+Parquet dataset (``migrated-column``) or whether the ``conda_forge_atlas.db`` input column is not yet
 in the migrated store (``deferred-input-not-in-migrated-store``) — in the latter
 case D1 lands the FORMULA + its anchor; D2 wires the live data.
 """
@@ -53,7 +53,7 @@ def staleness_age_days(t: Any, now_unix: int) -> Any:
     ``ts`` falsy (NULL **or** 0) → NULL; otherwise integer floor-division. ``now`` is
     injected so the offline gate is deterministic. The result is cast to int64 so a
     Parquet round-trip that coerces ``latest_conda_upload`` to float (a nullable
-    integer column becomes float64 through pandas/DuckDB) still yields the legacy
+    integer column becomes float64 through pandas/DuckDB) still yields ``staleness_report.py``'s
     integer day count.
     """
     ts = t.latest_conda_upload
@@ -81,7 +81,7 @@ def adoption_stage(t: Any, now_unix: int | None = None) -> Any:
         if age <= 365:         return "mature"
         return "unknown"
 
-    The legacy CALL SITE coalesces both count args before ``_classify``
+    The CLI's CALL SITE coalesces both count args before ``_classify``
     (``adoption_stage.py:106`` — ``_classify(age_days, releases_30d or 0,
     total_versions or 0)``), so a brand-new package with NULL ``total_versions`` reaches
     the ``unknown`` first branch, not ``silent``. ``total_versions``/``releases_30d`` are
@@ -144,13 +144,13 @@ def ci_red(t: Any) -> Any:
         p.gh_default_branch_status IN ('failure', 'error')
 
     Declared over the migrated ``core_feedstock_health.ci_status`` column, which the
-    B-wave shape port renamed from ``gh_default_branch_status``. The value DOMAIN is
+    B-wave shape port fills from ``gh_default_branch_status``. The value DOMAIN is
     ASSUMED identical ({'failure','error',...}) and FLAGGED for legacy recapture — the
     migrated node is a shape port (§ PARITY_NOTES B-seeds), so this is anchored to the
     migrated column, not a credentialed legacy capture.
 
     AUD-ATLAS-012: a NULL ``ci_status`` (CI state never observed) must NOT read as
-    CI-red — the legacy predicate is a ``--filter``, where a NULL simply fails to match
+    CI-red — the ``feedstock_health.py`` predicate is a ``--filter``, where a NULL simply fails to match
     and is therefore not ci-red. ``.fill_null(False)`` restores that parity, matching the
     sibling predicates below in effect (not mechanism): ``has_open_prs`` /
     ``has_open_issues`` coalesce their NULL-prone *inputs* (``fill_null(0) > 0``), while
@@ -212,7 +212,7 @@ def release_trend_label(t: Any) -> Any:
         return "stable"
 
     Declared over ``releases_30d`` / ``releases_90d`` / ``releases_365d`` (each
-    ``fill_null(0)``-coalesced — the legacy call site always passes int counts,
+    ``fill_null(0)``-coalesced — ``release_cadence.py``'s call site always passes int counts,
     never NULL). Integer division would truncate the ratio, so ``r30`` /
     ``older_60`` are cast to float64 before dividing (a 0/0 division degrades to
     NaN, never raises, and the CASE branch order never selects that value).
@@ -269,7 +269,7 @@ def python_min_bump_status(t: Any) -> Any:
     non-NULL value that doesn't match ``3\\.(\\d+)`` (e.g. ``"garbage"`` or
     ``"3.9.1"``) extracts to an empty string on DuckDB, which ``_python_minor``'s
     ``.nullif("")`` folds to NULL too — so the ``isnull()`` guard below covers
-    both the missing-value and malformed-value cases the same way the legacy
+    both the missing-value and malformed-value cases the same way ``pyver_breakdown.py``'s
     ``is None`` check does, and neither case ever raises.
     """
     d = _python_minor(t.declared_python_min)
@@ -339,7 +339,7 @@ METRIC_PROVENANCE: dict[str, dict[str, str]] = {
         "note": "gh_default_branch_status IN ('failure','error') mapped onto the "
         "migrated ci_status column; value domain assumed identical, needs recapture. "
         "NULL ci_status coalesces to FALSE (AUD-ATLAS-012 .fill_null) — an unobserved "
-        "CI state is not ci-red, matching the legacy --filter's NULL-excludes semantics.",
+        "CI state is not ci-red, matching the feedstock_health.py --filter's NULL-excludes semantics.",
     },
     "has_open_prs": {
         "kind": "dimension",

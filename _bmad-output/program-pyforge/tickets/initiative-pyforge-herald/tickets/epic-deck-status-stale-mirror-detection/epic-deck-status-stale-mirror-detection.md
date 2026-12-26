@@ -26,4 +26,3 @@ Deck status & stale-mirror detection
 
 ## Notes
 
-- Converted from v6 `## Epic 3` (ledger key `epic-3`: done).

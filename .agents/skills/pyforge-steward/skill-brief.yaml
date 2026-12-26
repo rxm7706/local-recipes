@@ -56,7 +56,7 @@ scope:
     machine.py are the modules cli.py resolves for init, initrepo and
     validate-fast; init reads docs/governance/machine-readiness.yaml
     (profiles desktop, container, pod, ocp, nkp; --profile, --class, --deep,
-    --list, --repo; exits 0/1/2/3), and validate-fast and initrepo no longer
+    --list, --repo; exits 0/1/2/3), and validate-fast and initrepo do not
     require podman.
     Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
     the description says "Do not use to author station personas; the persona
@@ -68,7 +68,7 @@ scope:
     --format json and the reverse (pyforge-core's align_json_options, Story
     144.1), except ledger-query --format, glass export --format and glass --json.
     Updated 2026-11-28 as 0.1.4 (steward Story 152.1): the Design-deck duty
-    retired with the Claude Design bridge, so the parser registers 30 duties
+    and its bridge are out of the code, so the parser registers 30 duties
     and the duty table and Usage list carry none of it.
     Updated 2026-11-30 as 0.1.5 (steward Stories 155.2, 155.3 and 156.1 to
     156.4): the preflight duty gains prove-row and receipt post, steward init

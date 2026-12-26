@@ -6,8 +6,7 @@ created: '2026-08-23'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-12-1-the-vanilla-chart-with-an-ocp-overlay.md'
+context: []
 warnings: []
 baseline_revision: 88be2d2e07c8dec2df4501b0c95256a18a331e29
 final_revision: a16e8686f0687f946be2f319d5ca09e5eaf48af6
@@ -68,7 +67,7 @@ final_revision: a16e8686f0687f946be2f319d5ca09e5eaf48af6
 
 **PR:** old PR 640 — merge `a16e8686f0687f946be2f319d5ca09e5eaf48af6`
 
-## Criteria from v6 epics.md (Story 12.5)
+## Criteria (Story 12.5)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-63 (closes the Epic-12-kickoff follow-up 12.1 bound out)
 **Surface:** `src/platform/deploy/charts/platform/`, `tests/test_chart_invariants.py`

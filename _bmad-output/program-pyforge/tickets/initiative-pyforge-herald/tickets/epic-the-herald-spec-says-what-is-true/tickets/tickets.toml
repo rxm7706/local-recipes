@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-1", "HERALD-CAP-4", "HERALD-CAP-6", "HERALD-CAP-8", "HERAL
 after = []
 hitl = false
 risk = "low"
-v6_key = "50-1-every-herald-capability-s-marker-and-text-say-what-is-true"
+ledger_key = "50-1-every-herald-capability-s-marker-and-text-say-what-is-true"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-46", "HERALD-CAP-62"]
 after = ["50.1", "50.3", "50.4", "51.1", "51.2", "52.1", "52.2"]
 hitl = false
 risk = "low"
-v6_key = "50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed"
+ledger_key = "50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["UNIFY-CAP-20", "HERALD-REQ-50"]
 after = ["52.1"]
 hitl = false
 risk = "low"
-v6_key = "50-3-herald-s-public-contract-is-one-companion-and-a-meta-test-holds-the-code-to-it"
+ledger_key = "50-3-herald-s-public-contract-is-one-companion-and-a-meta-test-holds-the-code-to-it"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = ["50.1", "50.3", "52.2"]
 hitl = false
 risk = "low"
-v6_key = "50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids"
+ledger_key = "50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids"

@@ -21,14 +21,13 @@ surface:
   - 'pixi.toml'
   - 'docs/reference/detectors.md'
   - 'docs/how-to/pixi-tasks.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
   - 'src/shared/packages/pyforge-doctor/tests/unit/'
   - 'src/shared/packages/pyforge-doctor/tests/meta/'
   - 'tests/scripts/test_detectors_doctor_sources.py'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-resolved-row-carries-its-proof-and-its-fix-sur/tickets/story-a-resolved-row-s-fix-survives-the-branch-and-a-t-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - AGENTS.md
 warnings: []
@@ -41,7 +40,7 @@ deferred: []
 
 **Problem:** Nothing ties a later commit to a resolved row whose hunk it reverts, and nothing compares a row's named paths with its resolving diff (gap analysis section 2). Five late lane commits of PR #2460 (`54de38fab4`, `0e0e367c38`, `8b74f44194`, `c174bcd950`, `870b8c6437`) reverted fixes; a subject regex finds two of the five. The proven alternative is hunk survival (gap analysis section 3, item 3; demonstrated in section 8: `core_sources.py`'s fix PRESENT at `b7a9d747ab`, GONE at `870b8c6437`).
 
-**Approach:** A new module `sources/hunk_survival.py`, registered like `writer-lock` (the `Source` member, the `REGISTRY` row with scope `repo`, the `DISPATCH` entry, the report-schema enum, the `_DOCTOR_SOURCE_TASKS` pair in `scripts/detectors.py`, a `hunk-survival-check` task, the generated `docs/reference/detectors.md` and `docs/how-to/pixi-tasks.md`, the contract table and the source meta-tests). Range: the merge-base of `origin/main` and `HEAD` (first parent on a push to `main`), `--base` and `--head` overriding, as `ledger.py` does. For each row that becomes `resolved` or `closed` in the range, `git log -S` (or the ledger diff walk) finds the commit that wrote its resolution line; its diff outside `**/deferred-work-ledger.md` and `_bmad-output/**/planning-artifacts/**` is checked per file with `git apply --check -R` against `HEAD`'s blobs in a temporary index or directory, never the working tree. A test-only row (every `location:` path under a `tests/` directory or named `test_*.py`) whose resolving commit touches any other non-planning path FAILs. A later resolution line on the same row naming a later commit re-cites it; `status: open` at `HEAD` reopens it. Build the fixture repository first; replay the two real ranges last and record each finding.
+**Approach:** A new module `sources/hunk_survival.py`, registered like `writer-lock` (the `Source` member, the `REGISTRY` row with scope `repo`, the `DISPATCH` entry, the report-schema enum, the `_DOCTOR_SOURCE_TASKS` pair in `scripts/detectors.py`, a `hunk-survival-check` task, the generated `docs/reference/detectors.md` and `docs/how-to/pixi-tasks.md`, the contract table and the source meta-tests). Range: the merge-base of `origin/main` and `HEAD` (first parent on a push to `main`), `--base` and `--head` overriding, as `ledger.py` does. A test-only row (every `location:` path under a `tests/` directory or named `test_*.py`) whose resolving commit touches any other non-planning path FAILs. A later resolution line on the same row naming a later commit re-cites it; `status: open` at `HEAD` reopens it. Build the fixture repository first; replay the two real ranges last and record each finding.
 
 Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests`. Type / Effort / Deps: feature / L / —. Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green).
 
@@ -62,7 +61,7 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
 - Never judge a row whose resolution line was written before the range.
 - Never fail a planning-only closure for having no hunk.
 - Never gate on a subject regex.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -169,9 +168,9 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
   - The compiled doctor skill moves to 0.1.7: the 6 exports `models.py` and `sources/__main__.py` hold moved, re-anchored line by line. `test_skf_domain_skill.py` read the old anchors (exit 1) and passes on 0.1.7. The `--base`/`--head` prose names `hunk-survival`. AGENTS.md's SKF block and `.claude/skills/.export-manifest.json` follow.
   - Registered as the Approach lists: the `Source` member, the `REGISTRY` row, `DISPATCH`, `--base`/`--head`, the report-schema enum, `_DOCTOR_SOURCE_TASKS`, the `hunk-survival-check` task, the regenerated `docs/reference/detectors.md` and `docs/how-to/pixi-tasks.md`, the contract rows, and the five source meta-tests. `tests/scripts/test_detectors_doctor_sources.py` gains the registry test (AC5).
   - `test_read_only_guard.py` needs no exemption: the source writes nothing.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 77.2)
+## Criteria (Story 77.2)
 
 As an operator merging a burn-down,
 I want a row whose fix a later commit reverted, or a test-only row that changed production code, to fail the pull request,
@@ -180,7 +179,6 @@ So that a ledger that reads `resolved` means the fix is still on the branch.
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-102 (minted 2026-11-29); DOCTOR-CAP-78 (the range, realized); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json`, `scripts/detectors.py`, `pixi.toml`, `docs/reference/detectors.md`, `docs/how-to/pixi-tasks.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `src/shared/packages/pyforge-doctor/tests/unit/`, `src/shared/packages/pyforge-doctor/tests/meta/`, `tests/scripts/test_detectors_doctor_sources.py`
-**Spec:** `planning-artifacts/specs/spec-77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests.md`
 **Given** the burn-down of PR #2460 reverted the fixes of `DW-atlas-egm-2026-11-1`, `DW-FU-53-3` and `DW-2-9-1` in later "clear the red lanes" commits while the rows stayed `resolved`, and the test-only row `DW-marshal-87-14` shipped a production change to `worktree_sweep.py`
 **When** a new Doctor source `hunk-survival` reads `origin/main..HEAD` as `ledger-regression` reads it, finds the commit that wrote each resolved row's resolution line, checks that its diff outside the ledgers and planning files still reverse-applies at `HEAD`, and checks that a row whose `location:` names test paths only was resolved by a commit that touches test paths only
 **Then** `python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 870b8c6437` FAILs naming the three reverted fixes and the scope of `DW-marshal-87-14`, and a tiny-git-repo fixture takes a surviving hunk, a reverted hunk, an out-of-scope test-only row, a re-cited row, a reopened row and a planning-only closure each to its verdict

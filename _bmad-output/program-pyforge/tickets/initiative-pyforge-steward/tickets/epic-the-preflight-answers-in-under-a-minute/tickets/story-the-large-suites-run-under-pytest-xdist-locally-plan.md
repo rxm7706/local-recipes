@@ -53,7 +53,7 @@ Type / Effort / Deps: feature / L / S-71.4, S-71.5.
 - Do not change a coverage floor or `docs/governance/coverage-thresholds.toml`.
 - Do not touch `test-ci` or any file under `.claude/skills/conda-forge-expert/`.
 - Do not grow the not-covered list: atlas's Chromium/DuckDB/WASM tests and herald's browser check keep their current provisioning and gating.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -103,7 +103,7 @@ Status: done
 
 **Follow-up review recommended:** false
 
-## Criteria from v6 epics.md (Story 71.6)
+## Criteria (Story 71.6)
 
 As the operator pushing an atlas, doctor, warden or marshal branch,
 I want each station suite that alone would take half the minute to run on every core, in the preflight and on the runner alike,

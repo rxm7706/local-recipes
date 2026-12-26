@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - src/platform/tests/test_oidc_identity.py
   - src/platform/conftest.py
   - src/platform/config/observability/logging.py
@@ -103,7 +102,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-steward` STEWRD-CAP-87** (telemetry, absorbed from `spec-platform-fifteen-factors`; Story 16.3 built the
   platform's structlog configuration). The leak makes later tests log outside that configuration, so tests of it pass
   or fail by test order. This story restores and guards it. It changes no behaviour STEWRD-CAP-87 names, so it needs no new
-  CAP and no `SPEC.md` change. The two files it changes are on `spec-pyforge-unifying-strategy`'s surface.
+  CAP and no initiative ticket change. The two files it changes are on `spec-pyforge-unifying-strategy`'s surface.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only test harness
   code.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-11 (structlog configuration leak). The
@@ -185,7 +184,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-87 (telemetry), built by Story 16.3. No CAP is minted, and no
-  `SPEC.md` text changes.
+  the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (structlog configuration leak) entry.
 - Epic: Epic 94 (new). Epic 16, which built the configuration and the OIDC tests, is `done`, so the fix opens its own
   epic. `epic-94` and `epic-94-retrospective` are minted with it.
@@ -267,7 +266,7 @@ Status: done
 
 **Residual risk:** Same as spec — per-logger cached chains before restore; root logger handler churn from `django.setup()` re-runs remains out of scope.
 
-## Criteria from v6 epics.md (Story 94.1)
+## Criteria (Story 94.1)
 
 As the operator whose platform tests can only trust a log assertion if no earlier test has rewired structlog,
 I want the OIDC sync test to put structlog's configuration back, and a guard that fails any platform test that does not,
@@ -276,7 +275,6 @@ So that a leak is reported in the test that causes it, instead of breaking which
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-87 (Story 16.3; Story 16.5's OIDC tests) • Dream 2026-10-11 (structlog configuration leak) • operator ask 2026-10-11 "Do this task here: Stop test_oidc_identity leaking structlog config"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/platform/tests/test_oidc_identity.py` (a restoring fixture, requested by `test_sync_ignores_unmatched_groups_and_logs` about :77-:92), `src/platform/conftest.py` (an autouse guard beside `_isolate_caches` about :23-:61)
-**Spec:** `planning-artifacts/specs/spec-94-1-no-platform-test-leaves-structlog-configured-differently.md`
 **Given** `e4ab638bb6`, where `test_sync_ignores_unmatched_groups_and_logs` calls `structlog.configure(processors=[KeyValueRenderer()], wrapper_class=make_filtering_bound_logger(0), logger_factory=PrintLoggerFactory(), cache_logger_on_first_use=False)` (:80-:85) and never restores it; a probe test run after it sees that configuration and its event goes to stdout, not `caplog` (1 failed, 18 passed), while run alone, or after the file with that test deselected, it sees the platform's configuration from `configure_structlog()`
 **When** the platform suite runs
 **Then** a fixture in the test module saves `structlog.get_config()` (its processors list copied) before that test and calls `structlog.configure(**saved)` after it, pass or fail, so a probe run after the module sees the platform's configuration; and an autouse guard in `src/platform/conftest.py` records the configuration once per session before the first test, compares it after every test and, on a difference, restores the baseline and fails that test at teardown, naming its node id and the keys that differ

@@ -11,26 +11,23 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-5-4-free-inheritance-verification.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-prove-the-seam-holds/tickets/story-free-inheritance-verification-plan.md
   - docs/dreams/pyforge-mason.md
   - docs/foundry/capability-ledger.yaml
   - scripts/deferred_work_intake.py
   - scripts/fleet_scan.py
 surface:
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/.memlog.md
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/retros/retro-pyforge-mason-2026-11-*.md
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-5-4-free-inheritance-verification.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   - docs/dreams/pyforge-mason.md
 deferred:
   - id: open-mason-deferrals-untriaged
     summary: "108 open mason deferrals are untriaged against what has shipped since; 72 carry no severity. Counted by the 2026-11-10 audit; the burn-down is a Dream-sized effort of its own, as the 2026-10-01 campaign was."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
     severity: low
   - id: two-story-specs-carry-a-2-suffix
     summary: "Two mason story specs carry a `-2` suffix no ledger key has (spec-2-5-mason-recipe-validate-2.md, spec-5-4-free-inheritance-verification-2.md); CHAIN-STANDARD section 5 names a story spec by its key exactly. Both are entries in docs/governance/flag-rule-baseline.json, which only scripts/flag_rule_baseline.py writes, so a rename needs that script's pass."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-5-4-free-inheritance-verification-2.md
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-prove-the-seam-holds/tickets/story-free-inheritance-verification-plan.md
     severity: low
 ---
 
@@ -53,7 +50,7 @@ deferred:
 - (3) This story writes its own two rows (Notes) to its `deferred:`, then runs `python scripts/deferred_work_intake.py --fix --project mason` in the pyforge-guild environment for this station's story specs (Stories 37.1, 38.3 and 39.1 write their rows at build; every story spec carries `deferred: []` at mint).
 - (4) Story 5.4's first spec to `status: 'superseded'` with a pointer to the recheck spec (its ledger key stays done); `DW-mason-25-2-3` judged on its evidence: closed with the commits that prove it, or open with a dated note of what remains.
 - (5) One closing Realization-log line on `docs/dreams/pyforge-mason.md`, `- **<date> (cutover readiness, closed)** — ...` (CHAIN-STANDARD § 3 step 7).
-- (6) Ledger: story promotion to `done` for every story of this change runs once per project in the CLOSE-LEDGERS job (Tier-3 feed, then `sprint-ledger-sync -- --project mason`, then `story-status-check`); this story does not write `sprint-status-ledger.yaml`. Story 39.2 stays `blocked`.
+- (6) Ledger: story promotion to `done` for every story of this change runs once per project in the CLOSE-LEDGERS job, followed by `story-status-check`; this story does not write the tracked ledger. Story 39.2 stays `blocked`.
 
 Ledger key: `37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger`.
 Ledger status: `blocked` (forward dependency, 2026-11-10; unblocked only with operator confirmation once its later-epic deps are done).
@@ -71,9 +68,9 @@ Type / Effort / Deps: chore / M / S-37.1, S-37.2, S-37.3, S-38.1, S-38.2, S-38.3
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never write `sprint-status-ledger.yaml`; never use `--allow-regression`.
+- Never write a plan's `status` by hand; never use `--allow-regression`.
 - Never close a deferral on a bare note.
-- Never hand-edit a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -92,7 +89,7 @@ python3 -  <<'EOF'
 """Exit 0 when the mason chain's dates are in feed order and none trails the code. Run from the repo
 root; no argv. Mirrors scripts/fleet_scan.py `_artifact_dates` (frontmatter `updated:` first, then the
 path date, then git's last touch), `_spec_feeds_updated` and `_memlog_contract_updated` (Story 6.13: the
-spec stage is the later of SPEC.md's date and the memlog's contract date; when the memlog's last entry is
+spec stage is the later of the initiative ticket's date and the memlog's contract date; when the memlog's last entry is
 bookkeeping, a `(event) Surface reconcile` or `(event) Story N.M landed` line, the contract date is the
 latest git-blame day of the entries that are not, an uncommitted line counting as today) and `_currency`
 (feeds fire only past a 2-day grace; behind-code has none) for one station: research -> brief -> prd ->
@@ -174,8 +171,7 @@ research = stage(f"{PA}/research/*.md")
 brief = stage(f"{PA}/briefs/brief-pyforge-mason-*/brief*.md")
 prd = stage(f"{PA}/prds/prd-pyforge-mason-*/prd.md")
 arch = stage(f"{PA}/architecture/architecture-pyforge-mason-*/*.md")
-epics = stage(f"{PA}/epics.md")
-spec = max(stage(f"{PA}/specs/spec-pyforge-mason/SPEC.md"), memlog_contract(f"{PA}/specs/spec-pyforge-mason/.memlog.md"))
+spec = max(stage(f"{PA}/initiative-pyforge-mason.md"), memlog_contract(f"{PA}/.memlog.md"))
 code = git_last(f"{PKG}/pyproject.toml")
 retro = stage(f"{PA}/retros/*pyforge-mason*.md")
 gate = stage(f"{PA}/implementation-readiness-report*.md", f"{PA}/validation-report-PRD*.md")
@@ -211,7 +207,6 @@ Expect: 0 and 0; the rows written at build to the `deferred:` lists of Stories 3
 **AC4 — This story spec carries the burn-down and naming rows.**
 
 ```bash
-python3 - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-37-4-*.md' 'open mason deferrals' '-2' <<'EOF'
 """Exit 0 when a story spec's frontmatter `deferred:` list carries one row for each phrase given (case-
 insensitive match in the row's summary). Run from the repo root. argv: story spec path (glob allowed),
 then one or more phrases."""
@@ -243,7 +238,6 @@ Expect: `status: closed` with the commits that prove it (Stories 25.5 to 25.12, 
 **AC6 — Story 5.4's first spec no longer contradicts its ledger key.**
 
 ```bash
-grep -n "^status:" _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-5-4-free-inheritance-verification.md
 ```
 
 Expect: prints `status: 'superseded'`.
@@ -359,7 +353,7 @@ Expect: prints the count and [], exit 0.
 - Parent: `spec-pyforge-mason`.
 - Requirements: none.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 37, `### Story 37.4: Mason's change closes: retro, surface reconcile, deferrals and ledger` in `planning-artifacts/epics.md`.
+- Epic 37, `### Story 37.4: Mason's change closes: retro, surface reconcile, deferrals and ledger` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-9 (cutover readiness plan).
 - Findings closed: SHOULD: stories (5.4 story spec says blocked, ledger says done); SHOULD: deferred work (DW-mason-25-2-3 beside MASON-CAP-35's marker).
 
@@ -371,18 +365,9 @@ Expect: prints the count and [], exit 0.
   - id `open-mason-deferrals-untriaged`; severity low; location `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md`; summary: "108 open mason deferrals are untriaged against what has shipped since; 72 carry no severity. Counted by the 2026-11-10 audit; the burn-down is a Dream-sized effort of its own, as the 2026-10-01 campaign was."
   - id `two-story-specs-carry-a-2-suffix`; severity low; location `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-prove-the-seam-holds/tickets/story-free-inheritance-verification-plan.md`; summary: "Two mason story specs carry a `-2` suffix no ledger key has (spec-2-5-mason-recipe-validate-2.md, spec-5-4-free-inheritance-verification-2.md); CHAIN-STANDARD section 5 names a story spec by its key exactly. Both are entries in docs/governance/flag-rule-baseline.json, which only scripts/flag_rule_baseline.py writes, so a rename needs that script's pass."
 
-## Criteria from v6 epics.md (Story 37.4)
+## Criteria (Story 37.4)
 
 As the operator closing the mason chain of the cutover-readiness PR,
 I want one closing story that writes the retro, the surface reconcile, the deferral rows and the ledger moves,
 So that the chain is current by the sweep's own rules and every gap the stories recorded has a ledger row.
 
-**Type:** chore • **Effort:** M • **Deps:** S-37.1, S-37.2, S-37.3, S-38.1, S-38.2, S-38.3, S-39.1 • **FR/AD:** spec-pyforge-mason, the chain close (CHAIN-STANDARD § 3 step 7); no CAP and no FR
-**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `planning-artifacts/specs/spec-pyforge-mason/.memlog.md`, `planning-artifacts/retros/retro-pyforge-mason-2026-11-*.md`, `planning-artifacts/deferred-work-ledger.md`, `planning-artifacts/specs/spec-5-4-free-inheritance-verification.md`, `docs/dreams/pyforge-mason.md` (one closing line)
-**Spec:** `planning-artifacts/specs/spec-37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger.md`
-**Given** Stories 37.1 to 39.1 have landed and control-plane's capability ledger is regenerated (its story spec names the cross-station dependency)
-**When** the retro runs over Epics 37 to 39, the memlog names every moved path, the deferral intake runs and the Tier-3 feed moves
-**Then** a mason retro dated within two days of the package `pyproject.toml` change exists, the chain-currency sweep exits 0 for mason, and the story specs' `deferred:` rows carry DW-mason ids
-**And** Story 5.4's first spec reads `superseded`, `DW-mason-25-2-3` is judged on its evidence, the Dream carries one closing line, and story-status, ledger-regression and chain-completeness exit 0
-**Status:** done

@@ -34,7 +34,7 @@ def mod():
 @pytest.fixture()
 def fixture_db(tmp_path, mod):
     import conda_forge_atlas as atlas_mod
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     # conda_license values with package counts
     licenses = [
@@ -117,7 +117,7 @@ def test_load_upstream_corrupt_cache_never_raises(mod, tmp_path):
 
 def test_source_file_null_licenses_no_crash(mod, fixture_db, tmp_path, capsys):
     # {"licenses": null} must not crash iterating None (PR #42)
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     src = tmp_path / "licenses.json"
     src.write_text(json.dumps({"licenses": None}), encoding="utf-8")
     rc = mod.main(["--db", str(db_path), "--source-file", str(src)])
@@ -125,7 +125,7 @@ def test_source_file_null_licenses_no_crash(mod, fixture_db, tmp_path, capsys):
 
 
 def test_cli_source_file_json_and_schema_untouched(mod, fixture_db, tmp_path, capsys):
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     src = tmp_path / "licenses.json"
     src.write_text(json.dumps(
         {"licenses": [{"licenseId": x} for x in UPSTREAM]}), encoding="utf-8")

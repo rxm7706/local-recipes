@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
@@ -179,7 +178,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not create a directory for any of Wave F's other 18 packages (Story 25.14).
 - Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):` commit. Do not touch
   `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -275,7 +274,7 @@ Script: inline Python scan of `recipes/*/recipe.yaml` literal `package.name` —
 
 - 2026-10-10 build-auto pass: AC 1–10 satisfied locally; gates/builds documented in Run results; `pyforge-mason-test` and `spec_surface_reconcile.py` green after `retro(cfe): v8.99.3` commit.
 
-## Criteria from v6 epics.md (Story 25.13)
+## Criteria (Story 25.13)
 
 As a co-maintainer of these two feedstocks,
 I want a local mirror of each, taken from the feedstock's own recipe, with every other maintainer kept,
@@ -290,7 +289,6 @@ carlodri). No local recipe declares either name. The bindings `zxing-cpp-python`
 2026-09-08, and `recipes/zxing-cpp` still holds them; that directory is Story 25.9's.
 **Surface:** `recipes/dbt-snowflake/` and `recipes/zxing-cpp-python/` (new); the CFE retro surface, committed alone as
 `retro(cfe): …`.
-**Spec:** `planning-artifacts/specs/spec-25-13-wave-f-mirrors-the-two-co-maintained-feedstocks-that-have-no-local-recipe.md`
 **Given** the operator answered Track B Q2 "create them" on 2026-10-09, and a mint-time read found these two among
 Wave A's 20 no-local-recipe names are feedstocks with no local recipe in any directory
 **When** the story reads each feedstock live, copies its `recipe/` directory into `recipes/<feedstock>/` through
@@ -307,6 +305,8 @@ outside `rxm7706/local-recipes`, no `mason recipe submit` or `mason package ship
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3211 (Story 25.13's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

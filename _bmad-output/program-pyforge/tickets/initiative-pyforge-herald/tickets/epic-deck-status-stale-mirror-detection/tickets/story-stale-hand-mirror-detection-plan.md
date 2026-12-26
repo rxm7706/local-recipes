@@ -6,7 +6,7 @@ created: '2026-08-07'
 status: done
 review_loop_iteration: 1
 followup_review_recommended: true
-context: ['spec-3-1-herald-deck-status-slug.md']
+context: []
 warnings: []
 ---
 
@@ -14,12 +14,8 @@ warnings: []
 
 ## Intent
 
-**Problem:** Before Herald existed, at least one Design project (the cautionary
-`"Local recipes repository connection"` fixture named in `bridge-protocol.md` § Pilot evidence, a
-hand-mirrored copy of `presentations/pyforge-atlas/`) was built by manually copying an entire repo
-app-tree into Claude Design file-by-file -- exactly the workflow the bridge exists to replace. Nothing
-in Herald can currently tell an operator that a given Design project is secretly one of these stale
-mirrors rather than a normal bridge project; an operator has to notice by eye.
+Nothing in Herald can currently tell an operator that a given Design project is secretly one of these
+stale mirrors rather than a normal bridge project; an operator has to notice by eye.
 
 **Approach:** Add `stale_mirror: bool` to every `DeckStatus` `deck_pipeline.status` (Story 3.1)
 returns, computed by a small, concrete, testable heuristic (`_is_stale_mirror`) over
@@ -167,7 +163,7 @@ reach `_is_stale_mirror` at all, and whether the heuristic reads any file body (
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.2)
+## Criteria (Story 3.2)
 
 **Status:** done  ·  **Ledger key:** `3-2-stale-hand-mirror-detection`
 

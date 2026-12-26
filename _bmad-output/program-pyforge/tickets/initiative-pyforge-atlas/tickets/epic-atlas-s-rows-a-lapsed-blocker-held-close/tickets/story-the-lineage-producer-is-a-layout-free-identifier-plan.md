@@ -14,13 +14,12 @@ surface:
   - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py'
   - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/**'
   - 'src/shared/packages/pyforge-atlas/tests/**'
-  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/contract.md'
-  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md'
   - 'docs/**'
-  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
@@ -103,7 +102,7 @@ Ledger key: `53-2-the-lineage-producer-is-a-layout-free-identifier`.
 - 2026-11-25: AC1 exit 1 (no line matches, as expected); AC2 exit 0; AC3 exit 0 (2995 passed, 27 skipped; 53 passed, 5 skipped). `pyforge-atlas-live-test` exit 0. The memlog reconcile, the scoped stamp and the ledger row are the session lead's.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff), its findings applied; the deferred-work row or rows are closed in their ledgers by the session lead, and the full local `pr-preflight` gates the PR that lands it (branch `named-blocker-rows-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 53.2)
+## Criteria (Story 53.2)
 
 As a reader of an OpenLineage event atlas emitted,
 I want the producer on every event and facet to name the package, not a path in one repository's tree,
@@ -112,7 +111,6 @@ So that the producer is true on either root and never points at a page that does
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-73 (the public contract, whose `Lineage producer` section records the value; the section moves with the constant); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the constant named a path that never existed after the package moved)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/**`, `src/shared/packages/pyforge-atlas/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md`, `docs/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-53-2-the-lineage-producer-is-a-layout-free-identifier.md`
 **Given** `DW-atlas-46-1-7` reports that the producer URI names a path that does not exist, and the operator rules that the producer is a layout-free URN
 **When** a test that fails on the unchanged tree is written, and the constant, the tests that pin it and `contract.md` move to `urn:local-recipes:pyforge-atlas`
 **Then** every event and facet atlas emits carries `urn:local-recipes:pyforge-atlas` as its producer, no file under the package names the old URL, and `contract.md` records the value the code has

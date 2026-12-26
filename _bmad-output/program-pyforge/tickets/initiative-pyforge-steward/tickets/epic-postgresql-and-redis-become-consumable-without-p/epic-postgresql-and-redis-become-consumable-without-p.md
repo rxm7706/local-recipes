@@ -14,7 +14,7 @@ risk: low
 
 ## Description
 
-Minted 2026-09-11 via `bmad-correct-course`
+Minted 2026-09-11 via `bmad-agent-po`
 (`sprint-change-proposal-2026-09-11-ad-1-datastores-exception.md`, seeded from
 `docs/dreams/platform-datastores-consumed-not-self-hosted.md`, the direct follow-up Epic
 50's own Non-goals left open — that effort scoped itself to object storage only). **The AD-1
@@ -33,7 +33,7 @@ own already-external treatment or any already-shipped feature.
 
 ## Outcome
 
-Minted 2026-09-11 via `bmad-correct-course` (`sprint-change-proposal-2026-09-11-ad-1-datastores-exception.md`, seeded from `docs/dreams/platform-datastores-consumed-not-self-hosted.md`, the direct follow-up Epic 50's own Non-goals left open — that effort scoped itself to object storage only).
+Minted 2026-09-11 via `bmad-agent-po` (`sprint-change-proposal-2026-09-11-ad-1-datastores-exception.md`, seeded from `docs/dreams/platform-datastores-consumed-not-self-hosted.md`, the direct follow-up Epic 50's own Non-goals left open — that effort scoped itself to object storage only).
 
 ## References
 
@@ -41,4 +41,3 @@ Minted 2026-09-11 via `bmad-correct-course` (`sprint-change-proposal-2026-09-11-
 
 ## Notes
 
-- Converted from v6 `## Epic 51` (ledger key `epic-51`: done).

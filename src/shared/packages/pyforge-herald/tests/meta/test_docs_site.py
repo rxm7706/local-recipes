@@ -50,7 +50,7 @@ def test_docs_site_symlink_targets_repo_docs() -> None:
 
 def test_the_site_environment_takes_the_estate_nodejs() -> None:
     """Steward Story 149.2: nodejs is declared once, in the node feature, and the site environment composes it; the
-    site feature no longer carries a copy of the pin to keep in step with the python feature's."""
+    site feature carries no copy of the pin to keep in step with the python feature's."""
     root = _repo_root()
     pixi = tomllib.loads((root / "pixi.toml").read_text(encoding="utf-8"))
     assert "nodejs" not in pixi["feature"]["site"]["dependencies"]

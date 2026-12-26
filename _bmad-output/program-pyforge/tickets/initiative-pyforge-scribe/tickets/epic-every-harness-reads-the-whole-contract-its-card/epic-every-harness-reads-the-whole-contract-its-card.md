@@ -33,13 +33,13 @@ Phase 3 of the harness-parity effort: one PR with doctor Epic 78, steward Epics 
 - 43.2 anchors each card clause, not each item (M2);
 - 43.3 alone owns the `.gitignore` comment (R1), carries steward's `test_skf_domain_skills.py` (R3), and records the loop homes' `marshal adapters sync` as an operator act (M7).
 
-The third look at `61b3b08a40` brought D49 to D53. D49, D50 and D51 touch no scribe Story. D52 words D48 as 43.1 implements it: the root's Read-on-trigger table keeps its nine rows, the test-pinned estate-catalog row among them, plus one pointer row. D53 approves the render of the SPEC.md text the third look's fixes move; the scribe fixes move none. Its Mediums and Lows:
+The third look at `61b3b08a40` brought D49 to D53. D49, D50 and D51 touch no scribe Story. D52 words D48 as 43.1 implements it: the root's Read-on-trigger table keeps its nine rows, the test-pinned estate-catalog row among them, plus one pointer row. D53 approves the render of the initiative ticket text the third look's fixes move; the scribe fixes move none. Its Mediums and Lows:
 
 - 43.1 re-budgets § Behavioural guidelines and § How each harness from terse drafts (the root now sums to about 16.2 KB), and keeps 256 bytes for the blocked steward Stories' status lines: the draft and the final size each stop and ask above 16,128 bytes, and AC3 checks it, with the draft recorded before `ready-for-dev`. 43.1 also checks the twelve pitfall index rows, keeps Pre-PR item 10's sub-bullet shape and the six `CARD_ANCHORS` phrases inside the block, and runs its `tests/scripts` file in `pyforge-ci`;
 - 43.2 keeps the observed `/compact` as a scrubbed transcript fixture that AC11 parses;
 - 43.4 keeps 43.1's cap test and its message beside the D6 window row.
 
-The fourth look at `af667ccc03` brought D57 to D59. D57 moves Cursor's re-verification out of steward 158.1 into a new steward Story, 158.7, which lands in its own later PR; 158.1 stays a 43.1 Dep and re-verifies Claude only. D58 touches no scribe Story. D59 approves the render of the SPEC.md text the fourth look's fixes move; the scribe fixes move none. Its findings on the 43.x Stories:
+The fourth look at `af667ccc03` brought D57 to D59. D57 moves Cursor's re-verification out of steward 158.1 into a new steward Story, 158.7, which lands in its own later PR; 158.1 stays a 43.1 Dep and re-verifies Claude only. D58 touches no scribe Story. D59 approves the render of the initiative ticket text the fourth look's fixes move; the scribe fixes move none. Its findings on the 43.x Stories:
 
 - F5: 43.1's 16,128-byte line binds its own cut only. The 256-byte reserve is the blocked steward Stories' to spend, up to D6's 16,384 bytes. 43.1's table gains a root-lines budget, about 197 of 199 lines.
 - 43.1's stop-and-ask now needs proof (Medium). The draft is a tracked companion file, hashed in its bullet. A cap ruling is a bullet naming D<n> and its bytes, backed by a scribe memlog decision. The root table holds exactly ten rows, the nine kept `When` cells unchanged. 43.1 also names 16,128 as its own planning rule; no section-1 row sets it (Low).
@@ -62,7 +62,7 @@ The seventh look at `a68f8a10f1` brought D66 and D67. Neither touches a scribe S
 - `/.agents/` stays ignored; tracked files under it are force-added, and marshal's loop-home projection keeps working: marshal Story 136.4's skills half lands first, in an earlier commit of the same PR. The `.gitignore` comment on `/.agents/` is 43.3's alone (re-review R1).
 - Nested `AGENTS.md` files hold package-scoped rules only; no new nested file in this Epic.
 - Capture hygiene: no secrets, decision-grade facts only, one reusable rule per record, every record with `--description`. A personal file is deleted only on the operator's yes in the session.
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 
@@ -85,4 +85,3 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "every harnes
 
 ## Notes
 
-- Converted from v6 `## Epic 43` (ledger key `epic-43`: done).

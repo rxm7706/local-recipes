@@ -254,7 +254,7 @@ are both inherited, pre-existing design choices from Story 7.1, not new fragilit
 detectors.yml-is-advisory-only fact is a repo-wide, already-known, already-decided gap
 (2026-07-31) that this story's own spec explicitly forbids touching.
 
-## Criteria from v6 epics.md (Story 7.2)
+## Criteria (Story 7.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-7.1 • **FR/AD:** spec-machine-checked-recipe-knowledge CAP-2
 **Given** the catalog **Then** every non-null `enforced_by` resolves against the live CFE

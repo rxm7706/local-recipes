@@ -1,10 +1,10 @@
 """BSL metric-parity fixtures (Story D1, AC-4 — the AD-7 metric-semantics anchor).
 
-Each core metric is proven to MATCH the legacy CLI formula. The DW-B1-1 discipline is
+Each core metric is proven to MATCH the conda-forge-expert CLI formula. The DW-B1-1 discipline is
 enforced structurally: the expected value on every assertion is computed by an
-INDEPENDENT re-implementation of the legacy formula (a verbatim copy of the legacy
-Python function, or the legacy SQL predicate translated to pandas) — NEVER by calling
-the BSL expression under test. So a divergence between the Ibis port and the legacy
+INDEPENDENT re-implementation of that formula (a verbatim copy of the CLI's
+Python function, or its SQL predicate translated to pandas) — NEVER by calling
+the BSL expression under test. So a divergence between the Ibis port and the CLI
 formula fails the gate; both sides never "compute the same thing".
 
 Legacy sources (cited at each anchor):
@@ -26,8 +26,8 @@ from pyforge.atlas.semantic import models
 from pyforge.atlas.semantic.query_helpers import bsl_query
 
 # ===========================================================================
-# LEGACY ANCHORS — independent re-implementations of the legacy formulas.
-# These are COPIED from the legacy source; they must not import the BSL layer.
+# LEGACY ANCHORS — independent re-implementations of the CLI formulas.
+# These are COPIED from the conda-forge-expert source; they must not import the BSL layer.
 # ===========================================================================
 
 
@@ -107,7 +107,7 @@ def test_adoption_stage_matches_legacy_classify(parquet_table):
                 [800, 400, 10, 100, 200, None, 730, 365, 0, 50, None, None],
                 dtype="Int64",
             ),
-            # NULL releases/versions exercise the legacy call-site `... or 0` coalescing:
+            # NULL releases/versions exercise the CLI call-site `... or 0` coalescing:
             #   newpkg     — NULL age + NULL total_versions → "unknown" (new/no-history)
             #   nulltv_old — NULL age + NON-NULL total_versions → age→99999 → "silent"
             "releases_30d": pd.array([0, 0, 3, 1, 0, 0, 0, 0, 5, 2, None, 0], dtype="Int64"),
@@ -129,7 +129,7 @@ def test_adoption_stage_matches_legacy_classify(parquet_table):
     for _, r in df.iterrows():
         ts = r["latest_conda_upload"]
         age = (NOW - int(ts)) // 86400 if not pd.isna(ts) and ts else None  # legacy adoption_stage.py:103
-        # mirror the legacy CALL SITE exactly (adoption_stage.py:106): the count args
+        # mirror the CLI's CALL SITE exactly (adoption_stage.py:106): the count args
         # are coalesced `... or 0` BEFORE _classify — so the anchor is faithful, not a
         # copy of the port's own coalescing.
         rel = 0 if pd.isna(r["releases_30d"]) else int(r["releases_30d"])

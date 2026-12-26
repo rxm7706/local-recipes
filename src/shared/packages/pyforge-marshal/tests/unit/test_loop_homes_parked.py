@@ -1,6 +1,6 @@
 """Story 139.7 (MARSHL-CAP-309): the loop homes are parked.
 
-``marshal factory spin``, ``attach`` and ``resume`` refuse with ``MRS-SPIN-019`` and marshal's usage exit code, and
+``marshal factory loop``, ``attach`` and ``resume`` refuse with ``MRS-LOOP-019`` and marshal's usage exit code, and
 ``--help`` marks each ``[parked]``; ``marshal homes`` gives each home ``home_state: "parked"`` and the reason;
 ``marshal refresh`` fast-forwards a home and writes no ``.bmad-loop/policy.toml``; ``marshal preflight`` on a parked,
 otherwise sound home exits 0 with the parked finding and no story-feed error; ``marshal config
@@ -30,8 +30,8 @@ from test_init import (
 )
 from test_refresh import _FakeVcs, _ns
 
+from pyforge.marshal.cli import loop_run as loop_run_mod
 from pyforge.marshal.cli import refresh as refresh_mod
-from pyforge.marshal.cli import spin as spin_mod
 from pyforge.marshal.cli.init import run_homes, run_preflight
 from pyforge.marshal.cli.main import main
 from pyforge.marshal.cli.refresh import run_refresh
@@ -41,19 +41,19 @@ from pyforge.marshal.core.model import Severity, Verdict
 from pyforge.marshal.core.verdict import EXIT_OK, EXIT_USAGE, classify
 from pyforge.marshal.ports.vcs import WorktreeEntry
 
-_VERBS = ("spin", "attach", "resume")
+_VERBS = ("loop", "attach", "resume")
 
 
 def test_the_parked_code_is_registered_warn_and_names_the_reason_and_both_conditions():
     assert status_core.LOOP_HOMES_PARKED is True
-    assert "MRS-SPIN-019" in REGISTERED_CODES
-    assert classify("MRS-SPIN-019") == Verdict.WARN
+    assert "MRS-LOOP-019" in REGISTERED_CODES
+    assert classify("MRS-LOOP-019") == Verdict.WARN
     finding = status_core.parked_finding()
-    assert (finding.code, finding.severity) == ("MRS-SPIN-019", Severity.WARN)
+    assert (finding.code, finding.severity) == ("MRS-LOOP-019", Severity.WARN)
     reason = status_core.PARKED_REASON
     assert "sprint-status" in reason and "ticket mode" in reason
     assert "released bmad-loop" in reason and "harness range" in reason
-    assert "marshal factory spin" in reason and "one home" in reason
+    assert "marshal factory loop" in reason and "one home" in reason
 
 
 def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_release_must_drive():
@@ -66,7 +66,7 @@ def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_relea
 
 
 def test_the_parked_reason_keeps_the_condition_other_surfaces_quote():
-    """The run-watch skill, the compiled skill, the cut-over script and its runbook each quote the first un-park
+    """The run-watch skill and the compiled skill each quote the first un-park
     condition word for word (``tests/meta/test_station_persona.py`` holds the run-watch skill to it,
     ``tests/meta/test_skill_follows_the_v7_store.py`` the compiled skill). A reword of the reason that breaks the quote would leave them describing
     a condition the verb no longer prints, so the quote is held here, against the constant."""
@@ -82,7 +82,7 @@ def test_each_verb_refuses_with_the_parked_code_and_the_usage_exit(verb, tmp_pat
     exit_code = main(["factory", verb, "pyforge-marshal"])
     captured = capsys.readouterr()
     assert exit_code == EXIT_USAGE
-    assert captured.err.startswith(f"marshal factory {verb}: MRS-SPIN-019 ")
+    assert captured.err.startswith(f"marshal factory {verb}: MRS-LOOP-019 ")
     assert status_core.PARKED_REASON in captured.err
     assert captured.out == ""
     assert list(tmp_path.iterdir()) == []
@@ -96,11 +96,11 @@ def test_the_parked_handler_never_reaches_the_launch_and_delegates_once_unparked
         calls.append(args)
         return EXIT_OK
 
-    handler = spin_mod.parked_verb(verb, launch)
+    handler = loop_run_mod.parked_verb(verb, launch)
     args = argparse.Namespace(slug="pyforge-marshal")
     assert handler(args) == EXIT_USAGE
     assert calls == []
-    assert "MRS-SPIN-019" in capsys.readouterr().err
+    assert "MRS-LOOP-019" in capsys.readouterr().err
 
     monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
     assert handler(args) == EXIT_OK
@@ -167,7 +167,7 @@ def test_refresh_fast_forwards_a_home_and_writes_no_harness_policy(tmp_path, cap
     assert vcs.ff_calls == [(home, "refs/remotes/origin/main")]
     assert steps["fast_forward"]["status"] == "done"
     assert steps["render_policy"]["status"] == "skipped"
-    assert "MRS-SPIN-019" in steps["render_policy"]["detail"]
+    assert "MRS-LOOP-019" in steps["render_policy"]["detail"]
     assert row["incomplete"] is False
     assert "MRS-REFRESH-007" not in {finding["code"] for finding in out["findings"]}
     assert not (home / ".bmad-loop" / "policy.toml").exists()
@@ -182,7 +182,7 @@ def test_preflight_on_a_parked_sound_home_exits_ok_with_the_parked_finding_and_n
     fs = FakeFs(project_dirs={home})
     vcs = FakeVcs(repo_root=repo_root)
     harness = _converged_harness()
-    harness.feed_error = "sprint status file not found: /nowhere/sprint-status.yaml"
+    harness.feed_error = "sprint status file not found: /nowhere/feed"
     _seed_acknowledged(fs, tmp_path, ["claude"])
     captured = io.StringIO()
     old_stdout, sys.stdout = sys.stdout, captured
@@ -193,10 +193,10 @@ def test_preflight_on_a_parked_sound_home_exits_ok_with_the_parked_finding_and_n
     payload = json.loads(captured.getvalue())
     codes = [finding["code"] for finding in payload["findings"]]
     assert exit_code == EXIT_OK
-    assert codes == ["MRS-SPIN-019"]
+    assert codes == ["MRS-LOOP-019"]
     assert payload["data"]["story_feed"] == {"parked": True, "reason": status_core.PARKED_REASON}
     assert "story_feed_error" not in harness.calls
-    assert not any(call.startswith("ledger_story_statuses") for call in harness.calls)
+    assert not any(call.startswith("feed_story_statuses") for call in harness.calls)
 
 
 def test_preflight_text_prints_the_parked_line_in_place_of_the_feed(repo_root, tmp_path, capsys):  # noqa: F811
@@ -208,7 +208,7 @@ def test_preflight_text_prints_the_parked_line_in_place_of_the_feed(repo_root, t
     exit_code = run_preflight(_preflight_namespace(slug), vcs=vcs, fs=fs, harness=_converged_harness())
     out = capsys.readouterr().out
     assert exit_code == EXIT_OK
-    assert "story_feed: parked (MRS-SPIN-019)" in out
+    assert "story_feed: parked (MRS-LOOP-019)" in out
     assert "story_feed: resolvable=" not in out
 
 
@@ -218,7 +218,7 @@ def test_config_write_harness_policy_refuses_with_the_parked_code(tmp_path, caps
     exit_code = main(["config", "--project", "pyforge-marshal", "--write-harness-policy", str(home)])
     captured = capsys.readouterr()
     assert exit_code == EXIT_USAGE
-    assert captured.err.startswith("marshal config: MRS-SPIN-019 ")
+    assert captured.err.startswith("marshal config: MRS-LOOP-019 ")
     assert captured.out == ""
     assert not (home / ".bmad-loop").exists()
 
@@ -226,21 +226,21 @@ def test_config_write_harness_policy_refuses_with_the_parked_code(tmp_path, caps
 # --- the Tier-3 paths answer through the planning store (reading 7) ---------------------------------------------
 
 
-def test_spin_supervisor_and_retire_tier3_paths_answer_through_execution_dir(tmp_path):
+def test_loop_supervisor_and_retire_tier3_paths_answer_through_execution_dir(tmp_path):
     from pyforge.core.planning_store import execution_dir
 
     from pyforge.marshal.cli import retire as retire_mod
     from pyforge.marshal.supervisor import __main__ as supervisor_main
 
     for slug in ("pyforge-marshal", "marshal"):
-        assert spin_mod._tier3_path(tmp_path, slug) == execution_dir(tmp_path, slug)
+        assert loop_run_mod._tier3_path(tmp_path, slug) == execution_dir(tmp_path, slug)
         assert supervisor_main._tier3_path(tmp_path, slug) == execution_dir(tmp_path, slug)
         assert retire_mod._tier3_path(tmp_path, slug) == execution_dir(tmp_path, slug)
-    # A fixture slug that names no station keeps the pre-move place.
-    legacy = tmp_path / "_bmad-output" / "projects" / "acme" / "implementation-artifacts"
-    assert spin_mod._tier3_path(tmp_path, "acme") == legacy
-    assert supervisor_main._tier3_path(tmp_path, "acme") == legacy
-    assert retire_mod._tier3_path(tmp_path, "acme") == legacy
+    # A fixture slug that names no station has its folder under ``projects/``.
+    unnamed = tmp_path / "_bmad-output" / "projects" / "acme" / "implementation-artifacts"
+    assert loop_run_mod._tier3_path(tmp_path, "acme") == unnamed
+    assert supervisor_main._tier3_path(tmp_path, "acme") == unnamed
+    assert retire_mod._tier3_path(tmp_path, "acme") == unnamed
 
 
 # Marshal Story 139.18: the text forms show a parked home as parked (the JSON forms carry it from Story 139.7).

@@ -31,7 +31,7 @@ final_revision: '2bb4ad65b82a7dfa16e4c17df1bcac422de1225f'
 - `herald deck --help` (via `pixi run -e pyforge-herald herald deck --help`) exits 0 and its help text is 100% argparse-generated (no hand-written help strings) — this satisfies FR-26 incrementally; later stories add the real `seed`/`pull`/`status`/`watch` subcommands under the same `deck` subparser group.
 - `src/pyforge/` has no `__init__.py` (native namespace package, same as warden/atlas) — only `src/pyforge/herald/__init__.py` exists, exposing `__version__ = "0.1.0"`.
 
-**Block If:** N/A — no undecided design axis remains; every shape choice is fixed by the warden precedent and epics.md's AD-1/AD-2/AC text.
+**Block If:** N/A — no undecided design axis remains; every shape choice is fixed by the warden precedent and tickets.toml's AD-1/AD-2/AC text.
 
 **Never:**
 - No transport, bridge-core, state, error-hierarchy, or registry code — those are Stories 1.2–1.5. `cli.py` in this story registers only the empty `deck` subcommand group, no `seed`/`pull`/`status`/`watch` parsers.
@@ -134,6 +134,6 @@ No source files changed -- the intent-contract's file list (`cli.py`, `__init__.
 
 **Residual risks:** the `bmad-ui` local-channel path instability (deferred) only affects that optional, manual, non-CI-gated feature -- `pyforge-herald`'s own gate and consumers never touch it, and it self-heals wherever `build_artifacts/linux64` is actually populated. No risk to `pyforge-herald` itself.
 
-## Criteria from v6 epics.md (Story 1.1)
+## Criteria (Story 1.1)
 
 **Status:** done  ·  **Ledger key:** `1-1-package-scaffold-for-pyforge-herald`

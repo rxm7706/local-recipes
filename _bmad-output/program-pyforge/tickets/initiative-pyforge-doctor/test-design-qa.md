@@ -9,8 +9,6 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-design-architecture.md
 ---
 
@@ -21,7 +19,7 @@ test, how, and what's needed from other teams — scoped to Epic 20, Doctor's on
 undelivered surface (Epics 1–19, 108 stories, already ship their own tests).
 
 **Date:** 2026-09-07
-**Author:** rxm7706 (via `bmad-testarch-test-design` / TEA, autonomous run)
+**Author:** rxm7706 (via `bmad-tea-test-design` / TEA, autonomous run)
 **Status:** Draft
 **Project:** pyforge-doctor
 
@@ -48,11 +46,11 @@ covered.
 
 - P0 tests: ~3 (structural non-import guards + fail-open proofs — the two properties
   Epic 20's own text names as join conditions for `detectors`/`detectors-ci`)
-- P1 tests: ~5 (per-story fixture proofs named directly in `epics.md`'s Given/When/Then)
+- P1 tests: ~5 (per-story fixture proofs named directly in `tickets.toml`'s Given/When/Then)
 - P2 tests: ~3 (cross-station sequencing + carried-debt regression)
 - P3 tests: ~2 (documented follow-ups, non-blocking)
 - **Total**: ~13 tests (~0.5–1.5 weeks, 1 engineer, alongside Epic 20's own implementation
-  — this is a small epic: Effort S/S/M/XS/XS per `epics.md`)
+  — this is a small epic: Effort S/S/M/XS/XS per `tickets.toml`)
 
 ---
 
@@ -101,7 +99,7 @@ other teams or an architecture decision.
 ### QA Infrastructure Setup (Pre-Implementation)
 
 1. **Test fixtures** — all three Epic 20 fixtures are already named concretely in
-   `epics.md`'s own Given/When/Then clauses (the 2026-08-21 `bmad-loop 0.9.0` lag; a
+   `tickets.toml`'s own Given/When/Then clauses (the 2026-08-21 `bmad-loop 0.9.0` lag; a
    planted `[core] user_skill_level` collision; a planted frozen-path edit) — no new
    fixture design is required, only construction.
 2. **Test Environments** — no new environment needed. `pixi run -e pyforge-doctor
@@ -190,7 +188,7 @@ threshold; once decided, the validation above is fully specified.
 - [ ] R-6's absent-vs-malformed-ledger distinction agreed (blocks Story 20.3 fixture work)
 - [x] Test environment ready — no new environment needed, existing `pixi run -e
       pyforge-doctor pyforge-doctor-test` harness is sufficient
-- [x] Fixtures identified — all three Epic 20 fixtures are already named in `epics.md`'s
+- [x] Fixtures identified — all three Epic 20 fixtures are already named in `tickets.toml`'s
       own Given/When/Then text (2026-08-21 lag; planted config collision; planted
       frozen-path edit)
 
@@ -214,8 +212,8 @@ threshold; once decided, the validation above is fully specified.
 
 Roles are not individually named in the PRD/architecture beyond "doctor dev" and
 "architecture" (this is a single-operator internal tool with agent-driven
-implementation via `marshal factory spin pyforge-doctor` or direct `bmad-build`/
-`bmad-build-auto`, not a named human team) — omitted per template guidance rather than
+implementation via `marshal factory loop pyforge-doctor` or direct `bmad-agent-dev`/
+`bmad-agent-dev`, not a named human team) — omitted per template guidance rather than
 invented.
 
 ---
@@ -242,11 +240,11 @@ invented.
 
 ### P1 (High)
 
-**Criteria:** Per-story fixture proofs named directly in `epics.md`'s own text; medium risk (3-5); no workaround yet but well-specified.
+**Criteria:** Per-story fixture proofs named directly in `tickets.toml`'s own text; medium risk (3-5); no workaround yet but well-specified.
 
 | Test ID | Requirement | Test Level | Risk Link | Notes |
 | --- | --- | --- | --- | --- |
-| **P1-001** | Story 20.1: 13/13 `packages_checked`, each naming its probe class (tag/commit-pinned/npm); 2026-08-21 `bmad-loop 0.9.0 vs 0.11.0` fixture fires `warn` | Unit | — | Fixture already named in `epics.md` |
+| **P1-001** | Story 20.1: 13/13 `packages_checked`, each naming its probe class (tag/commit-pinned/npm); 2026-08-21 `bmad-loop 0.9.0 vs 0.11.0` fixture fires `warn` | Unit | — | Fixture already named in `tickets.toml` |
 | **P1-002** | Story 20.2: planted `[core] user_skill_level` beside `[modules.bmm] user_skill_level` fires `warn` naming both paths; today's tree reports `ok`; a missing config layer file is fail-open | Unit | R-4 | Depends on P0-001 landing first |
 | **P1-003** | Story 20.3: planted frozen-path edit under a `rebuilding`/`moving` capability fails, naming the capability and path; an edit outside any frozen path passes; absent ledger is `ok` (pre-cutover) | Unit | R-6 | Distinguish from P0-003's malformed-ledger case explicitly |
 | **P1-004** | Story 20.1: fail-open — an unreachable registry (GitHub/npm/anaconda) query yields no Finding, no error, `packages_checked` still accurate for the reachable subset | Unit | — | Mirrors Story 10.2's already-shipped precedent exactly |
@@ -263,7 +261,7 @@ invented.
 | Test ID | Requirement | Test Level | Risk Link | Notes |
 | --- | --- | --- | --- | --- |
 | **P2-001** | Story 20.4: routing-line meta-test — `bmad-agent-doctor/SKILL.md` names `bmad-os-root-cause-analysis` "to find a cause, never to change a verdict"; register row present; AD-2/AD-11 meta-test passes; CLAUDE.md untouched | Unit/meta | R-8 | Deferred until steward 46.2 unblocks |
-| **P2-002** | Story 20.5: `bmad-spec` re-derive leaves `dream-chain-check`/`spec-surface-check` green, `status: shipped` intact, § Open Questions empty | Doc/process check | — | Docs-only story (Effort XS) |
+| **P2-002** | Story 20.5: `bmad-agent-po` re-derive leaves `dream-chain-check`/`spec-surface-check` green, `status: shipped` intact, § Open Questions empty | Doc/process check | — | Docs-only story (Effort XS) |
 | **P2-003** | Carried-debt regression (R-2): after extracting the shared AST alias-resolution helper, the 3 existing meta-tests it replaces (`test_no_warden_import.py`, `test_sources_warden_no_subprocess.py`, `test_cli_bridge_sole_subprocess.py`) still pass unchanged | Unit/meta | R-2 | Opportunistic, alongside Epic 20's `sources/` work |
 
 **Total P2:** 3 tests
@@ -331,7 +329,7 @@ recurring theme — R-1/R-5's class of concern).
 | Priority | Count | Effort Range | Notes |
 | --- | --- | --- | --- |
 | P0 | 3 | ~1-2 days | Conformance test (P0-001) is the most involved — requires reading `render_skill.py` closely |
-| P1 | 5 | ~2-3 days | All 5 fixtures are already named concretely in `epics.md`; construction, not design |
+| P1 | 5 | ~2-3 days | All 5 fixtures are already named concretely in `tickets.toml`; construction, not design |
 | P2 | 3 | ~1 day | P2-001 blocked on steward 46.2; P2-002/P2-003 are small |
 | P3 | 2 | ~0.5 day | Both opportunistic, low cost |
 | **Total** | **13** | **~0.5-1.5 weeks** | **Alongside Epic 20's own S/S/M/XS/XS-sized implementation, not a separate QA phase** |
@@ -343,7 +341,7 @@ recurring theme — R-1/R-5's class of concern).
 - Excludes ongoing maintenance of the existing 61-file suite (already maintained as
   part of each shipped story's own definition of done).
 - No dedicated QA role exists on this project — implementation and test authorship are
-  the same `doctor dev` actor (bmad-build/bmad-build-auto or a `marshal factory spin`
+  the same `doctor dev` actor (bmad-agent-dev/bmad-agent-dev or a `marshal factory loop`
   dispatch), consistent with every prior epic's own pattern.
 
 **Dependencies from other teams:**
@@ -456,6 +454,6 @@ pixi run -e pyforge-doctor pyforge-doctor-test
       carried debts, per this workflow's own template shape (distinct from the
       mechanically-generated `test-architecture.md`'s per-story matrix)
 
-**Generated by:** BMad TEA Agent (`bmad-testarch-test-design`, Create mode, System-Level)
-**Workflow:** `bmad-testarch-test-design`
+**Generated by:** BMad TEA Agent (`bmad-tea-test-design`, Create mode, System-Level)
+**Workflow:** `bmad-tea-test-design`
 **Version:** 5.0 (Step-File Architecture)

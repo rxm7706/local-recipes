@@ -88,7 +88,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not delete, move or `.gitignore` anything under `.claude/skills/`; the leftovers are the operator's to clean.
 - Do not import any `pyforge.<station>` module and make no network call.
-- Do not hand-edit `docs/reference/bmad-estate-llms-full.md`, `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `docs/reference/bmad-estate-llms-full.md`, a Story's status or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -116,7 +116,7 @@ Flag: none. This is a `fix` (`spec-feature-flag-governance` Q1).
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-32 • Dream 2026-09-30 (Realization log)
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py` (`read_skills`), `tests/unit/test_catalog_bmad_estate.py` (the git-work-tree cases).
-See `epics.md` § Story 25.1 for the full Given / When / Then / And.
+See `tickets.toml` § Story 25.1 for the full Given / When / Then / And.
 
 ## Verification
 
@@ -147,7 +147,7 @@ See `epics.md` § Story 25.1 for the full Given / When / Then / And.
   `main` from `a1dbda7915` on. The dispatch's verification did not include `lint-types`, and the lane is not in the
   `detectors-ci` merge gate. Fixed by reformatting that one line; recorded on `spec-pyforge-scribe`'s memlog.
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 As an operator running `pr-preflight` on a checkout where marshal's token-economy kit deployed the `caveman` skill,
 I want the estate catalog to count only the skill directories that are part of the tree,

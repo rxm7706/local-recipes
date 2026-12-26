@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - docs/dreams/pyforge-marshal.md
@@ -56,8 +55,8 @@ operator watches. Line numbers are at `03a7aff5d9` (the challenger's `src/` is u
 - **The contract follows the code.** The memlog events for MAR-M-D1 and MAR-M-Z4 are already on `spec-pyforge-marshal`
   (2026-11-01, commit `7dde4a0202`). Re-derive MARSHL-CAP-298 (an unevaluable session exits 1; findings never change the exit
   code), MARSHL-CAP-300 (the result is visible in `marshal watch` and `marshal status`) and MARSHL-CAP-302 (a partly errored audit is
-  unevaluable, settling its "exits 0" text against the Constraint "unevaluable is failure") with `bmad-spec`, never by
-  hand. Then the chain-currency cascade re-stamp (`updated:` on the PRD, the architecture spine and `epics.md`), `git
+  unevaluable, settling its "exits 0" text against the Constraint "unevaluable is failure") with `bmad-agent-po`, never by
+  hand. Then the chain-currency cascade re-stamp (`updated:` on the PRD, the architecture spine and `tickets.toml`), `git
   add`, and the scoped spec-surface stamp for every Spec `spec-surface-check` names.
 - **`type: fix`, no flag.** MARSHL-CAP-298 and MARSHL-CAP-300 already promise this behaviour; the paths stay behind the existing
   `pyforge.marshal.egm_*` switches (`spec-feature-flag-governance` Q1).
@@ -90,7 +89,7 @@ Type / Effort / Deps: fix / M / —.
   `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py`).
 - **AC5 — The deferral closes.** `DW-marshal-113-3-1` reads closed by Story 113.8 in the deferred-work ledger, and
   `deferred-work-check` stays green.
-- **AC6 — The contract.** MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 are re-derived by `bmad-spec` (both self-validate passes
+- **AC6 — The contract.** MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 are re-derived by `bmad-agent-po` (both self-validate passes
   logged); `spec-surface-check`, `chain-currency-sweep-check` and `chain-completeness-check` exit 0.
 - **AC7 — Mutation.** Making the coverage check return nothing fails AC1's tests; reverting the audit exit to
   `errors and not reports` fails AC3's. Restore each.
@@ -107,7 +106,7 @@ Type / Effort / Deps: fix / M / —.
 - Any change to how `MRS-DISP-067` is graded (it stays WARN), or to the dispatch launch when the switch is off.
 
 **Never:**
-- Never hand-edit `SPEC.md`; never let a finding count change an exit code; never write a ledger.
+- Never hand-edit the initiative ticket; never let a finding count change an exit code; never write a ledger.
 - A story that fails its independent review twice drops to `backlog` and the landing PR proceeds without it (operator
   ruling 2026-11-01).
 
@@ -131,7 +130,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, their tests,
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` and the re-derived `SPEC.md`;
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` and the re-derived the initiative ticket;
   within `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 by the EGM fleet audit (marshal Story 113.7); implemented in the Story 113.7 landing PR.
 
@@ -183,7 +182,7 @@ What changed:
   its own key and text).
 
 Not done here (session owner): AC5 (`DW-marshal-113-3-1` closes at promotion; the deferred-work ledger is not edited
-here) and AC6 (the `bmad-spec` re-derive of MARSHL-CAP-298/300/302, the chain-currency re-stamp and the scoped spec-surface
+here) and AC6 (the `bmad-agent-po` re-derive of MARSHL-CAP-298/300/302, the chain-currency re-stamp and the scoped spec-surface
 stamp). Two `spec-pyforge-marshal` memlog events carry the surface reconcile and the new behaviour for the re-derive.
 
 Commands (exit codes):
@@ -203,22 +202,22 @@ Commands (exit codes):
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC5 is closed. AC6 is closed except for the `SPEC.md` render: the auto-mode classifier refused the
+Status: blocked. AC5 is closed. AC6 is closed except for the initiative ticket render: the auto-mode classifier refused the
 render script for this session (`[Auto-Mode Bypass]`), and it was not retried. No code changed in this round.
 
 - **AC5, closed.** `DW-marshal-113-3-1` in
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` now carries
   `resolved: 2026-11-01 (marshal Story 113.8, spec-pyforge-marshal MARSHL-CAP-300)` and `status: closed`.
   `deferred-work-check` exits 0.
-- **AC6, the re-derive (`bmad-spec`, headless).** The memlog decision is appended to `../../../.memlog.md`.
+- **AC6, the re-derive (`bmad-agent-po`, headless).** The memlog decision is appended to `../../../.memlog.md`.
   It re-derives MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 success from the Story 113.8 behaviour event. For coherence, the
   Constraint *The challenger never gates* now names an unevaluable session or sweep (exit 1) beside the refusals,
   never a finding. The anchor-asserting render script is
   `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_8.py`
-  (argument: the `SPEC.md` path). It makes 8 substitutions: the frontmatter `updated:` note, the three CAP provenance
+  (argument: the initiative ticket path). It makes 8 substitutions: the frontmatter `updated:` note, the three CAP provenance
   arrows, the MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 success clauses, and the Constraint. It asserts every needle once,
   undo-to-original byte for byte, an unchanged CAP definition count (303) and an unchanged line count (1388). A dry
-  run on a scratch copy exits 0. **Not done:** writing `SPEC.md` and logging the two self-validate passes. That step is
+  run on a scratch copy exits 0. **Not done:** writing the initiative ticket and logging the two self-validate passes. That step is
   the session owner's, under the operator-approved route of 2026-11-01. It cannot run from this subagent.
 - **AC6, the cascade.**
   - Brief: `updated: 2026-11-01` and § *Currency reconciliation — 2026-11-01* close research→brief, marshal's only
@@ -226,7 +225,7 @@ render script for this session (`[Auto-Mode Bypass]`), and it was not retried. N
   - PRD: § 48, and the FR-240, FR-242 and FR-244 bodies follow the re-derive. No arrow moves.
   - Spine: § *Currency reconciliation — 2026-11-01 (Story 113.8)*. No AD is added or amended. The AD-7/AD-8 and
     AD-5/AD-26 readings are recorded.
-  - `epics.md` already reads 2026-11-01 and no story text moves, so it is not stamped. None of these files is on
+  - `tickets.toml` already reads 2026-11-01 and no story text moves, so it is not stamped. None of these files is on
     marshal's spec surface.
 - Commands, exit codes read from `$?`:
   - `deferred-work-check`: 0.
@@ -301,17 +300,17 @@ render script for this session (`[Auto-Mode Bypass]`), and it was not retried. N
   - Failures:
     1. AC5 is not met. `DW-marshal-113-3-1` (`deferred-work-ledger.md:9167`) is unedited and carries no closure naming
        Story 113.8.
-    2. AC6 is not met. There is no `bmad-spec` re-derive of MARSHL-CAP-298, MARSHL-CAP-300 or MARSHL-CAP-302: `SPEC.md` is unchanged, so
+    2. AC6 is not met. There is no `bmad-agent-po` re-derive of MARSHL-CAP-298, MARSHL-CAP-300 or MARSHL-CAP-302: the initiative ticket is unchanged, so
        MARSHL-CAP-298 never says that an unevaluable session exits 1. No self-validate pass is logged for these stories, and
        `chain-currency-sweep-check` exits 1. The memlog events the re-derive needs are present.
-    Neither failure needs a code change. One `bmad-spec` re-derive of `spec-pyforge-marshal` can cover Stories 113.8
+    Neither failure needs a code change. One `bmad-agent-po` re-derive of `spec-pyforge-marshal` can cover Stories 113.8
     and 113.10–113.13, with both self-validate passes logged. The DW closure and marshal's cascade re-stamp then close
     this story; return it to `in-review` after that.
   - Not blocking: the `cli/dispatch.py` diff also carries Story 113.9's `launch_model` plumbing, and 113.9 is
     `blocked`. Landing 113.8 without 113.9 means separating that hunk.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code
-  (`origin/main..HEAD`) and the rendered `SPEC.md` against this spec, not against the Auto Run Result or the fix
+  (`origin/main..HEAD`) and the rendered the initiative ticket against this spec, not against the Auto Run Result or the fix
   rounds. **Verdict: pass**; status set to `done`.
   - AC1 holds. `unevaluable_reason` returns a reason for another stage, no reviewers (empty or blank) or a missing
     dispatched `agent_type(persona)`. `run_one` turns it into an `error` outcome with `report` `None`, and `_run`
@@ -378,7 +377,7 @@ render script for this session (`[Auto-Mode Bypass]`), and it was not retried. N
       `test_challenge_harness.py`) exits 0 (158 passed). Each mutant was restored, and `git status` shows the live
       package untouched.
 
-## Criteria from v6 epics.md (Story 113.8)
+## Criteria (Story 113.8)
 
 As the operator reading a challenge report or a dispatch,
 I want a report that misses a dispatched reviewer, lists none or names another stage to be unevaluable, an audit in which any station errors to be unevaluable, and `marshal watch` and `marshal status` to show a dispatch's readiness result,
@@ -386,14 +385,13 @@ So that a reviewer that never ran never reads as a clean bill, and MARSHL-CAP-30
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-298 (FR-240), MARSHL-CAP-300 (FR-242) and MARSHL-CAP-302 (FR-244); a fix, no new CAP; AD-5, AD-26, AD-28 • EGM audit 2026-11-01 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, cluster MAR-CL4: MAR-M-D1, MAR-M-Z4) • closes `DW-marshal-113-3-1` by a fix • operator ruling 2026-11-01: implemented in the Story 113.7 landing PR
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the verb stays behind Story 113.1's `pyforge.marshal.egm_challenge`, `--audit` behind Story 113.5's `pyforge.marshal.egm_audit`, and the launch intent carries `readiness_challenge` only while Story 113.3's `pyforge.marshal.egm_dispatch_readiness` is on)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (`parse_report` and a reviewer-coverage check beside it), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`run_one`, the `--audit` exit), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (`gather_dispatch_journal_facts`, the `readiness_challenge` fact), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (`DW-marshal-113-3-1` closed), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-spec`, never by hand)
-**Spec:** `planning-artifacts/specs/spec-113-8-a-challenge-that-did-not-fully-run-never-reads-as-clean-and-watch-shows-the-readiness-result.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (`parse_report` and a reviewer-coverage check beside it), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`run_one`, the `--audit` exit), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (`gather_dispatch_journal_facts`, the `readiness_challenge` fact), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (`DW-marshal-113-3-1` closed), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-agent-po`, never by hand)
 **Given** `03a7aff5d9`, where `parse_report` (`core/challenge.py:382-426`) trusts the report's own `reviewers` list, `run_one` (`cli/challenge.py:342`) exits 0 on any report that parses, `--audit` exits 0 unless every station errors (`cli/challenge.py:664`), and neither `marshal watch` nor `marshal status` reads the launch intent's `readiness_challenge` (`DW-marshal-113-3-1`)
 **When** the story lands
 **Then** a report whose `reviewers` list misses any dispatched `agent_type(persona)`, is empty, or whose `stage` differs from the one requested is unevaluable: outcome `error`, exit 1, and `MRS-DISP-067` from the dispatch readiness hook; an `--audit` in which any station errors returns `exit_code_for(Verdict.UNEVALUABLE)`; `marshal watch` and `marshal status` show a dispatch's `readiness_challenge` (its report path and whether it is red), with `MRS-DISP-067` when red
-**And** findings never change the exit code; `DW-marshal-113-3-1` is closed by this fix in the deferred-work ledger; MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 are re-derived by `bmad-spec` from the memlog events already on `spec-pyforge-marshal` (an unevaluable session exits 1; the result is visible in watch and status; a partly errored audit is unevaluable, settling MARSHL-CAP-302's "exits 0" against the Constraint "unevaluable is failure"), with the chain-currency cascade re-stamp and the scoped spec-surface stamp; the marshal unit coverage floor stays at 80%; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
+**And** findings never change the exit code; `DW-marshal-113-3-1` is closed by this fix in the deferred-work ledger; MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 are re-derived by `bmad-agent-po` from the memlog events already on `spec-pyforge-marshal` (an unevaluable session exits 1; the result is visible in watch and status; a partly errored audit is unevaluable, settling MARSHL-CAP-302's "exits 0" against the Constraint "unevaluable is failure"), with the chain-currency cascade re-stamp and the scoped spec-surface stamp; the marshal unit coverage floor stays at 80%; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-240` (FR-240), `MARSHL-REQ-242` (FR-242) and `MARSHL-REQ-244` (FR-244). Restored: `MARSHL-REQ-240` from `archive-v6/epics.md` line 11319 (Story 113.8's `**FR/AD:**` line: `FR-240`); `MARSHL-REQ-242` from `archive-v6/epics.md` line 11319 (Story 113.8's `**FR/AD:**` line: `FR-242`); `MARSHL-REQ-244` from `archive-v6/epics.md` line 11319 (Story 113.8's `**FR/AD:**` line: `FR-244`).
+The entry covers `MARSHL-REQ-240` (FR-240), `MARSHL-REQ-242` (FR-242) and `MARSHL-REQ-244` (FR-244).

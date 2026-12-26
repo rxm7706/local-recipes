@@ -10,7 +10,6 @@ baseline_revision: c3f75232a15bb3c28730c546e8f955cda59054df
 baseline_commit: c3f75232a15bb3c28730c546e8f955cda59054df
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -43,7 +42,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`. Ledger key `33-2-first-portal-slice-provision-list`.
+Ledger key `33-2-first-portal-slice-provision-list`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -60,17 +59,17 @@ deferred:
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `planning-artifacts/specs/`.
+- [x] Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 33.2 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 33.2 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 
 ## Review Triage Log
 
@@ -135,7 +134,7 @@ Bind to epics.md Story 33.2 and the 2026-08-25 station-skill-portal SCP. Follow 
 - Fail if PortalClient is skipped, raw HTTP appears, chrome is copied, or platform imports pyforge.
   [`test_first_portal_slice_provision_list.py:78`](../../../../../../../src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py#L78)
 
-## Criteria from v6 epics.md (Story 33.2)
+## Criteria (Story 33.2)
 
 As a platform operator,
 I want `GET /stations/steward/` to show the named pixi environments (`provision --list`),
@@ -145,6 +144,6 @@ So that one operator job works in HTMX without leaving the host session.
 **Given** an authenticated steward-role session **When** the operator opens `/stations/steward/` **Then** HTMX renders the environment inventory from the station via `django-pyforge`'s PortalClient only
 **And** no raw HTTP, no `pyforge.*` import under `src/platform/`, no chrome copy in `django-steward`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-10` (FR-10). Restored on the evidence of `archive-v6/epics.md` line 2304, the archived Story 33.2's `**FR/AD:**` field: FR-10 • canopy:AD-7
+The entry covers `STEWRD-REQ-10` (FR-10).

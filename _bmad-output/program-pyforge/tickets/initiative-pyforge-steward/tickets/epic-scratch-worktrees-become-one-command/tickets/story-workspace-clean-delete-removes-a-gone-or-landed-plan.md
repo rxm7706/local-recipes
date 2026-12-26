@@ -9,8 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-scratch-worktree-lifecycle/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-scratch-worktrees-become-one-command/tickets/story-workspace-verbs-over-git-worktree-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-housekeeping-that-does-not-leak-and-a-gate-journ/tickets/story-a-workspace-archive-holds-the-work-not-the-envir-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-archive-only-for-work-that-has-not-landed/tickets/story-workspace-clean-keeps-a-note-not-a-tarball-for-a-plan.md
@@ -145,7 +143,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger key: `13-5-workspace-clean-delete-removes-a-gone-or-landed-workspace-without-a-prompt-or-an-archive`.
 - Ledger status at mint: `backlog`.
 - Deps: —.
-- Spec: `../../../.memlog.md` records the mint; no contract change, `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; no contract change, the initiative ticket untouched.
 - Story 85.5 (`blocked`) changes how `clean` treats an unlanded worktree; this story refuses one and leaves that path
   alone.
 - Minted 2026-10-07 with Stories 63.7 and 85.6, in one chain commit. Epic 13's `[epic_surfaces]` entry gains
@@ -202,7 +200,7 @@ Verification:
 
 Residual risk: merged branch with Tier-3 ignored non-symlink work refuses with `not-merged` when landed proof fails (same safety posture as archive path).
 
-## Criteria from v6 epics.md (Story 13.5)
+## Criteria (Story 13.5)
 
 As the operator who ruled on 2026-10-06 that an abandoned scratch workspace is deleted, not archived, and whose `.steward/workspaces.yaml` lists 34 workspaces that no longer exist,
 I want a non-interactive `steward workspace clean --delete` that deletes a workspace git proves landed and drops a record whose worktree is already gone, leaving no tarball, note or tag,
@@ -211,7 +209,6 @@ So that the bookkeeping lists only open workspaces and no agent hand-edits it.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-107, STEWRD-CAP-108 (← spec-scratch-worktree-lifecycle CAP-4, CAP-5; Story 13.1), spec-pyforge-steward STEWRD-CAP-155, STEWRD-CAP-157 and STEWRD-CAP-158 unchanged • reopens Epic 13 (doctor Story 41.5) • Dream 2026-10-07 (tooling gaps)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py` (`clean_workspaces`, the removal half of `_archive_worktree`, `format_clean`, the clean branch of `WorkspaceDuty.run`), `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` (the `clean` subparser gains `--delete`), `src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete.py` (new), `docs/how-to/manage-worktrees-with-bmad.md` (its one sentence on steward's scratch worktrees; governed by `spec-pyforge-doctor`)
-**Spec:** `planning-artifacts/specs/spec-13-5-workspace-clean-delete-removes-a-gone-or-landed-workspace-without-a-prompt-or-an-archive.md`
 **Given** no TTY on stdin and bookkeeping holding (a) a record whose worktree and branch are both gone, (b) a clean worktree whose HEAD and branch are on its source, (c) a worktree with a commit not on its source, (d) a worktree with an uncommitted edit or an untracked file, and (e) a record whose worktree is gone but whose branch exists and is not on its source (measured on `b364823896`: 34 of the primary checkout's 38 rows are (a); `clean <slug>` reports them `declined`, and `--merged-only` reports each as an error, keeps it and exits 1)
 **When** `steward workspace clean --delete` runs over the fleet, or `steward workspace clean <slug> --delete` for one record
 **Then** (a) loses its record; (b) loses its worktree, its local branch and its record; neither leaves a tarball, a `.landed.txt` note, a `.missing.txt` marker or a tag; (c), (d) and (e) keep their worktree, branch and record and are reported with the reason (`not-merged`, `dirty`, `branch <b> not on <source>`); the proof for (b) is STEWRD-CAP-157's, with the source and branch read by full ref (STEWRD-CAP-158); a gone worktree whose branch is on its source loses the branch and the record

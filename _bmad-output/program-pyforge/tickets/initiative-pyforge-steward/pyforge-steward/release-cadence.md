@@ -68,9 +68,6 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
    evidence: commit `4fa185be56` ("upgrade BMAD Method 6.11.0 -> 6.12.0 core+bmm via steward
    upgrade bmad-core").
 
-   **Verified pass (--no-shims retirement, 6.12.0, 2026-09-07):** owner **steward** |
-   same command with `--no-shims` appended (Story 14.9 / STEWRD-CAP-9) | exit **0** |
-   evidence: commit `e7b5d6d05e`; `_bmad/_config/manifest.yaml` reads `installShims: false`.
 
 5. **Steward — prove-landed.**
    `pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init` gives one verdict
@@ -93,15 +90,10 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
 
 6. **Marshal — era round.** Open a round of CAPs on `spec-bmad-611-era-alignment` (one round per
    shift, IDs never reused): retired-ID guard follows the new shim roster, `persistent_facts` /
-   customization hooks re-checked, living docs re-grounded (`architecture-bmad-infra.md`
+   customization hooks re-checked, living docs grounded again (`architecture-bmad-infra.md`
    `source_pin`), bmad-loop skill copies re-diffed (meta-test 30.4), policy knobs re-checked.
    Decompose as a new marshal epic; every apply passes `--no-shims` from 2026-09-06 on.
 
-   **Verified pass (6.12 era tail, 2026-09-06/07):** owner **marshal** |
-   Stories 30.1–30.5 (`pixi run -e pyforge-marshal pyforge-marshal-test` green per story) | exit
-   **0** per story verification |
-   evidence: marshal ledger keys 30-1 through 30-5 `done`; harness template now emits
-   `bmad-build-auto`; guard tuple widened for 21 shim ids.
 
 7. **Mason — suite refresh.** For each moved member: `steward suite advance` (tag or HEAD mode)
    through the CFE factory flow → local green build → operator `anaconda upload` →
@@ -128,8 +120,7 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
 
    **Verified pass (6.12 era, 2026-09-06/09):** owner **steward** |
    memlog `(event)` lines on `spec-bmad-method-core-upgrade`, `spec-bmad-suite-lifecycle`, and
-   station relay Specs; ledger sync via `pixi run -e local-recipes sprint-ledger-sync -- --project
-   pyforge-steward` | exit **0** |
+   station relay Specs; that day's status sync for steward | exit **0** |
    evidence: core-upgrade memlog events 2026-09-06 (STEWRD-CAP-6..9 land); **note:** core-upgrade stays
    `in-progress` until the *next* release applies with zero hand recoveries (AD-7) — this step does
    not flip it on the 6.12 apply alone.
@@ -176,7 +167,4 @@ with zero hand recoveries counts as live proof).
 
 ## Watches that change this runbook
 
-- TOML cutover (`_bmad/bmm/config.yaml` retired) — kills the multi-project planning-artifacts
-  symlink; step 4 must halt and re-plan.
-- `bmad-ticket` tree in a tagged release — retires `sprint-status.yaml`; a new marshal Dream.
 - v7 — the shims are already gone here; the guard tuple stays until upstream removes the ids.

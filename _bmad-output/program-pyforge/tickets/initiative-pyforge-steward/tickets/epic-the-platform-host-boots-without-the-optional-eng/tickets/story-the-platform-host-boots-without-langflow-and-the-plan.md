@@ -9,7 +9,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-platform-host-boots-without-herald-and-says-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-engines-join-as-pluggable-apps/tickets/story-langflow-joins-as-a-pluggable-app-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-in-effect/tickets/story-one-real-ship-records-itself-against-a-persisten-plan.md
@@ -130,9 +129,9 @@ Type / Effort / Deps: fix / M / S-87.1.
 - **canopy:AD-16** (local-first, pixi-provisioned): the env change stays in `pixi.toml`.
 - **The estate's PostgreSQL 17** (fnd:CUTOVR-CAP-12, AGENTS.md § Policy): no `postgresql` or `libpq` pin to 18, and no
   psycopg, psycopg2 or pgvector cap lifted.
-- This story mints no CAP and changes no `SPEC.md` text. fnd:CUTOVR-CAP-12's success sentence names `platform-dev` and
+- This story mints no CAP and changes no initiative ticket text. fnd:CUTOVR-CAP-12's success sentence names `platform-dev` and
   `platform-object-storage` as the layer. The cutover memlog records that `platform-ci-test` joins them, for the next
-  `bmad-spec` pass.
+  `bmad-agent-po` pass.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag.
 
 ## Acceptance Criteria
@@ -220,7 +219,7 @@ Type / Effort / Deps: fix / M / S-87.1.
 - Never change `[feature.platform-ci-test]`'s entries, `[feature.python-agent-platform]` or `[feature.platform-dev]`.
   The image, `platform-dev` and Platform CI envs stay byte-identical in `pixi.lock`.
 - Never raise a `postgresql` or `libpq` pin to 18, or lift a psycopg, psycopg2 or pgvector cap, to clear the solve.
-- Never hand-edit `sbom-gaps.md`, `environments.md`, `environment.yaml`, `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit `sbom-gaps.md`, `environments.md`, `environment.yaml`, the initiative ticket or a plan's `status`.
 - Never write `import pyforge` or `from pyforge` under `src/platform/`.
 - Never change the deployed stage-1 refusal for `LANGFLOW_SUPERUSER_PASSWORD` (`config/startup/stage_one.py:103`). A
   deployed image always carries Langflow, and the local runtime skips stage 1.
@@ -257,7 +256,7 @@ Type / Effort / Deps: fix / M / S-87.1.
   `19-2-one-real-ship-records-itself-against-a-persistent-store` key to `backlog` once this story is `done` on `main`.
   That flip is herald's write; this story never touches herald's ledger.
 - Spec: the `spec-pyforge-unifying-strategy`, `spec-python-foundry-cutover` and `spec-pyforge-steward` memlogs record
-  the ruling, the evidence and the mint. `SPEC.md` files are untouched and no CAP is minted.
+  the ruling, the evidence and the mint. the initiative ticket files are untouched and no CAP is minted.
 - Surface: Epic 87's `[epic_surfaces]` entry holds every path in the Always list.
 
 ## Verification
@@ -300,7 +299,7 @@ Type / Effort / Deps: fix / M / S-87.1.
 
 - No review has run yet.
 
-## Criteria from v6 epics.md (Story 87.2)
+## Criteria (Story 87.2)
 
 > **Retired 2026-10-10 — never dispatch.** The operator's ruling "Via the sidecar (Recommended)" drops
 > "87.2's full-stack composition" and routes herald's webhook through the mcp-host sidecar (Story 87.3). The ledger
@@ -314,13 +313,12 @@ So that `config.asgi:application` runs from the laptop stack env, which cannot h
 **Type:** fix • **Effort:** M • **Deps:** S-87.1 (reuses its optional-component helper) • **FR/AD:** `spec-pyforge-unifying-strategy` UNIFY-CAP-10 (the host half; Story 11.1's Langflow mount); `spec-python-foundry-cutover` fnd:CUTOVR-CAP-12 (the layer env) and fnd:CUTOVR-CAP-13 (the gap list); canopy:AD-16 • Dream 2026-10-10 (host without Langflow) • gates herald Story 19.2's live proof (cross-station)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/platform/config/asgi.py` (the Langflow import `:65`-`:66`, its routes `:91`-`:99` and `:146`-`:149`, its lifespan `:188`-`:189`), `src/platform/langflow_integration/asgi.py` (`_LifespanManager` moves to a Langflow-free module and is re-exported here), `src/platform/config/optional_components.py` (87.1's helper), `src/platform/tests/test_host_boots_without_langflow.py` (new), `pixi.toml` (`[environments] pyforge-foundry-full-stack`), `pixi.lock`, `environment.yaml`, `docs/reference/environments.md` (through `docs-environments`), `docs/foundry/sbom-gaps.md` (through `sbom-gaps-check -- --write-doc`), `docs/reference/library-llms-full.md` (only if `llms-full-check` reds), `src/shared/packages/pyforge-steward/tests/meta/` (one test that pins the composition).
-**Spec:** `planning-artifacts/specs/spec-87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it.md`
 **Given** `2d90c634f3`, where `pyforge-foundry-full-stack` composes `platform-dev` and `platform-object-storage` but none of the host's Django packages (`import config` stops at `config/celery_app.py:4`), and `config/asgi.py:65`-`:66` builds Langflow's app at import; herald's `mcp >=2.2.0` and langflow-base 1.12.x's `mcp <2.0.0` keep Langflow and herald out of one env
 **When** the host imports with Langflow absent, and `pyforge-foundry-full-stack` composes `[feature.platform-ci-test]`, the feature Platform CI already imports the host in without Langflow
 **Then** with Langflow absent, `import config.asgi` succeeds and one WARNING record names Langflow and the missing module. `/langflow/…`, `/health` and `/health_check` return 404 with a `detail` that says Langflow is not installed on this host. The lifespan reaches `lifespan.startup.complete` and `lifespan.shutdown.complete`, with the FastAPI and MCP lifespans still entered. In `pyforge-foundry-full-stack`, `cd src/platform && python -c "import config.asgi"` exits 0, and `GET /stations/herald/api/v1/health` and `…/openapi.json` return 200 through `config.asgi.application`.
 **And** with Langflow present nothing changes, and only a missing `langflow` is skipped. The lock moves through `pixi lock` only (no live `pixi add` or `pixi update`), and only `pyforge-foundry-full-stack`'s environment block changes. No `postgresql` or `libpq` pin passes 17, and no psycopg, psycopg2 or pgvector cap is lifted. `environment.yaml`, `docs/reference/environments.md` and `docs/foundry/sbom-gaps.md` are regenerated by their own tools. If composing `platform-ci-test` does not solve, the story falls back to a `platform-host` feature at `platform-ci-test`'s pins; if that does not solve either, it stops and records the solver's conflict rather than relaxing a pin. `sbom-gaps-check`, `llms-full-check`, `pixi run -e pyforge-guild pyforge-station-tests`, `platform-ci-local -- --test` and `lint-types` are green. Every Spec `spec-surface-check` names gets a memlog entry and one scoped stamp.
 **Status:** blocked (retired 2026-10-10)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-12` and `CUTOVR-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 6057, the archived Story 87.2's `**FR/AD:**` field: `spec-pyforge-unifying-strategy` CAP-10 (the host half; Story 11.1's Langflow mount); `spec-python-foundry-cutover` fnd:CAP-12 (the layer e
+The entry covers `CUTOVR-CAP-12` and `CUTOVR-CAP-13`.

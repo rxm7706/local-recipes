@@ -2,8 +2,7 @@
 
 Ruling 1 of 2026-11-10 (docs/dreams/pyforge-unifying-strategy.md, Realization log) says A writes every
 Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips, B reads A at a pinned
-SHA, the seed is Dream plus memlog (the second addendum, item 7: `archive/**/.memlog.md` included, no
-backfill) and a Frame is a pointer. AGENTS.md's bmad:context block stated the reverse until scribe
+SHA, the seed is Dream plus memlog and a Frame is a pointer. AGENTS.md's bmad:context block stated the reverse until scribe
 Story 32.1 refreshed it. This guard reads the block and names each required clause that is missing
 and each superseded clause that came back, so the wording cannot drift back unseen.
 """
@@ -30,9 +29,8 @@ REQUIRED_CLAUSES: dict[str, tuple[str, ...]] = {
     "B reads A at a pinned SHA": ("reads A at a pinned SHA",),
     # Story 44.5 (SCRIBE-CAP-27; operator ruling 2026-12-07 (as), "Dream, ticket and its memlog (Recommended)"): the
     # seed clause as steward Story 165.7 words it, naming the Dream, the station's initiative ticket and its memlog.
-    "the seed is the Dream, the initiative ticket and its memlog, archived memlogs included": (
+    "the seed is the Dream, the initiative ticket and its memlog": (
         "the seed: the Dream, the initiative ticket and its memlog",
-        "`archive/**/.memlog.md`",
     ),
     "a Frame is a pointer": ("a Frame is a pointer",),
     "the mode table is the capability ledger": ("the mode table, `docs/foundry/capability-ledger.yaml`",),
@@ -44,7 +42,7 @@ SUPERSEDED_CLAUSES: dict[str, re.Pattern[str]] = {
     "the writer lock given to B": re.compile(r"\bare B[’']s\b"),
     "A pins B's SHA": re.compile(r"\bA pins B[’']s SHA"),
     "the mode table given to B": re.compile(r"\b[Tt]he (?:mode )?table is B[’']s"),
-    # Story 44.5: the v6 seed, before ruling (as) named the initiative ticket in it.
+    # Story 44.5: ruling (as) names the initiative ticket in the seed.
     "the seed as Dream plus memlog": re.compile(r"\bDream plus memlog\b"),
 }
 

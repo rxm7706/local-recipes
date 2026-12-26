@@ -1,7 +1,7 @@
 """Steward Story 165.13 (STEWRD-CAP-195): the script that rewrites every live capability citation to its prefixed id.
 
 Every fixture is a scratch git repository under ``tmp_path`` with a small capability id map; the planted texts cite
-capabilities in the forms of before the move on purpose, so the list sets this file aside (``[kept]``).
+capabilities in the other forms on purpose, so the list sets this file aside (``[kept]``).
 """
 
 from __future__ import annotations
@@ -587,7 +587,7 @@ def test_a_citation_split_over_two_lines_stays_as_written_and_is_named(
             [("spec-pyforge-steward CAP-999", "qualified")],
         ),
         # no citation over two lines
-        ("spec-pyforge-steward\n(STEWRD-CAP-195), as the fold wrote it", []),
+        ("spec-pyforge-steward\n(STEWRD-CAP-195), a bracket between", []),
         ("spec-pyforge-steward\n\nCAP-195", []),
         ("the works of steward.\nCAP-93", []),
         # no form of the map's: the whole name is one the table does not list
@@ -755,7 +755,7 @@ def test_a_spec_name_left_before_its_own_prefixed_id_is_dropped(
 @pytest.mark.parametrize(
     "text",
     [
-        "the Spec spec-pyforge-steward (STEWRD-CAP-195) as the fold wrote it",  # a bracket stands between
+        "the Spec spec-pyforge-steward (STEWRD-CAP-195) with a bracket between",  # a bracket stands between
         "spec-pyforge-steward CUTOVR-CAP-12",  # the Spec of another prefix
         "STEWRD-CAP-195 and CUTOVR-CAP-12",
     ],
@@ -841,7 +841,7 @@ PLANTED = {
     "docs/dreams/pyforge-steward.md": "## 2026-12-07 — entry\n\nspec-pyforge-steward CAP-195 and fnd:CAP-12.\n",
     "x/.memlog.md": "- 2026-12-07: spec-pyforge-steward CAP-195\n",
     "y/retros/r.md": "fnd:CAP-12\n",
-    "archive/z.md": "spec-pyforge-steward CAP-7\n",
+    "z/CHANGELOG.md": "spec-pyforge-steward CAP-7\n",
     "src/pkg/mod.py": '"""Story 1.1 (spec-pyforge-steward CAP-195)."""\nX = "fnd:CAP-12"\n',
     "docs/how-to/broken.md": "spec-pyforge-steward CAP-999 has no row.\nA bare CAP-7 names no Spec.\n",
 }
@@ -879,7 +879,7 @@ def test_write_rewrites_the_live_files_and_no_dated_record(
         "docs/dreams/pyforge-steward.md",
         "x/.memlog.md",
         "y/retros/r.md",
-        "archive/z.md",
+        "z/CHANGELOG.md",
         "docs/how-to/broken.md",
     ):
         assert (root / rel).read_text() == PLANTED[rel], rel
@@ -947,7 +947,7 @@ def test_list_prints_each_file_with_its_judgment(
     )
 
 
-def test_the_dated_rules_cover_a_dream_a_memlog_a_retro_an_archive_and_a_dated_name(
+def test_the_dated_rules_cover_a_dream_a_memlog_a_retro_a_change_log_and_a_dated_name(
     tmp_path: Path,
 ) -> None:
     judgments = m.load_judgments(_repo(tmp_path, {}))
@@ -956,8 +956,6 @@ def test_the_dated_rules_cover_a_dream_a_memlog_a_retro_an_archive_and_a_dated_n
         "a/b/.memlog.md",
         ".memlog.md",
         "x/retros/r.md",
-        "archive/a/b.md",
-        "_bmad-output/x/archive-v6/plan.md",
         "CHANGELOG.md",
         "pkg/CHANGELOG.md",
         ".steward/estate-refresh/2026-10-14.json",
@@ -985,11 +983,7 @@ def test_a_team_memory_record_whose_name_holds_a_date_is_live(tmp_path: Path) ->
     judgments = m.load_judgments(_repo(tmp_path, {}))
     for rel in (*MEMORY_RECORDS, ".agents/memory/feedback/since-epic-2026-12-03-x.md"):
         assert judgments.of(rel).judged == "live", rel
-    for rel in (
-        "docs/2026-10-14-note.md",
-        "archive/.claude/memory/project/2026-09-25-x.md",
-    ):
-        assert judgments.of(rel).judged == "dated", rel
+    assert judgments.of("docs/2026-10-14-note.md").judged == "dated"
 
 
 def test_the_real_list_judges_the_two_dated_memory_records_live_and_the_copied_fixture_dated() -> (

@@ -55,7 +55,7 @@ Ledger key: `117-42-the-kedro-catalog-check-runs-once-on-atlas-s-shorter-live-sh
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.42)
+## Criteria (Story 117.42)
 
 As the operator whose pull request waits on `atlas-test`, the longest station job,
 I want `kedro-catalog-check` to run once rather than in each of its three shards,
@@ -64,13 +64,12 @@ So that each shard is 7 s shorter.
 **Type:** chore • **Effort:** S • **Deps:** 117.41 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`atlas-test`, `atlas-live-test`), `docs/reference/github-workflows.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-117-42-the-kedro-catalog-check-runs-once-on-atlas-s-shorter-live-shard.md`
 **Given** `atlas-test` runs 99 to 105 s on each of three shards and 7 s of each is `kedro-catalog-check`, and atlas's live half fires on every path its package half fires on
 **When** the check moves to `atlas-live-test`'s second shard (76 s against 87 s on PR #2446), under `if: matrix.group == '2'`
 **Then** the check runs once per run, on a shard with room for it, and `atlas-test`'s shards end 7 s sooner
 **And** the local preflight is unchanged: `kedro-catalog-check` is not one of its lanes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8508, the archived Story 117.42's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

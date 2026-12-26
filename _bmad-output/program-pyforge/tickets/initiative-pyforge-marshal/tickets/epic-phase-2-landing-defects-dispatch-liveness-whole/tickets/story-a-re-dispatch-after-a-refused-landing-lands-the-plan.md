@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred: []
 declared_low_risk: false
 ---
@@ -99,7 +98,7 @@ Minted 2026-10-02 at the operator's request to chain the defects found landing P
 
 Status: done
 
-**Summary:** Extended the single-story dispatch land-only gate (Story 29.2) so a latest run whose journal records a refused `dispatch-land` outcome takes MARSHL-CAP-4 re-verify/merge without launching `bmad-build-auto` while the worktree spec reads `in-progress` or `in-review`. After an operator send-back to `ready-for-dev` or `draft`, re-dispatch always launches a session.
+**Summary:** Extended the single-story dispatch land-only gate (Story 29.2) so a latest run whose journal records a refused `dispatch-land` outcome takes MARSHL-CAP-4 re-verify/merge without launching `bmad-agent-dev` while the worktree spec reads `in-progress` or `in-review`. After an operator send-back to `ready-for-dev` or `draft`, re-dispatch always launches a session.
 
 **Files changed:**
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py` — `_REFUSED_LANDING_LAND_ONLY_STATUSES`; `should_take_harness_done_land_only` send-back guard
@@ -111,7 +110,7 @@ Status: done
 
 **Follow-up review recommended:** false
 
-## Criteria from v6 epics.md (Story 83.7)
+## Criteria (Story 83.7)
 
 As the operator who fixed a branch whose landing was refused,
 I want a single-story dispatch to land that branch without starting a new session,

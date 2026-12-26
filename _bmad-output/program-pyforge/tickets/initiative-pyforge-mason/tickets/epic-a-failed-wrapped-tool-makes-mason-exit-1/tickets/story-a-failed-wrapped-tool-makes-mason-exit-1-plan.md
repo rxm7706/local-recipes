@@ -15,22 +15,21 @@ surface:
   - 'src/shared/packages/pyforge-mason/src/pyforge/mason/exit_codes.py'
   - 'src/shared/packages/pyforge-mason/src/pyforge/mason/recipe.py'
   - 'src/shared/packages/pyforge-mason/tests/**'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/contract.md'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/.memlog.md'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/prds/prd-pyforge-mason-2026-07-25/prd.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md'
   - '.claude/skills/pyforge-mason/**'
   - 'src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py'
   - 'src/platform/tests/test_station_cli.py'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md'
   - '.claude/memory/project/2026-11-06-operator-rulings-on-wiring-the-seven-start-tools.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-pypi-test-rehearsal-asks-the-index-it-upload/tickets/story-the-pypi-test-rehearsal-asks-the-index-it-upload-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   - docs/dreams/pyforge-mason.md
 warnings: []
@@ -52,7 +51,7 @@ deferred: []
 - Write the failing test first: one parametrized test named `failed_wrapped_tool` drives the seven verbs through `main()` with a failed wrapped result and expects exit 1; it fails on the unchanged tree. Its sibling cases hold exit 0 for a return code of 0 and for `not_attempted`, `pending` and `terminal`. Story 41.1's `wrapped_tool_exit` test and the tests named `..._failed_child_still_renders_ok` take the new exit and keep their envelope assertions.
 - Move every statement of the old exit in the same change: `contract.md` (the `EXIT_OK` and `EXIT_FAILED` rows, § *Ship states*, the envelope's `data` bullet, the `run_build` paragraph), the compiled station skill by the route its meta-tests accept, and `cli.py`'s comments and the `_dispatch_package_ship` docstring.
 - The one outside reader: the `start_build` row in `station_cli.py` takes `result_codes` of 0 and 1, so a failed build still reaches `_judge_build`, which still fails the run with the build's own return code and the tail of its log; the docstring says what Mason now does.
-- The Spec and the spine move by their own routes: MASON-CAP-2, MASON-CAP-5 and the "Subprocess only" constraint of `SPEC.md` through the memlog correction and the re-derive (never a hand edit), AD-4 by a dated note in the spine, and the PRD by a dated currency note that says no requirement moves (FR-32's code list is unchanged).
+- The Spec and the spine move by their own routes: MASON-CAP-2, MASON-CAP-5 and the "Subprocess only" constraint of the initiative ticket through the memlog correction and the re-derive (never a hand edit), AD-4 by a dated note in the spine, and the PRD by a dated currency note that says no requirement moves (FR-32's code list is unchanged).
 
 Ledger key: `42-1-a-failed-wrapped-tool-makes-mason-exit-1`.
 
@@ -76,7 +75,7 @@ Ledger key: `42-1-a-failed-wrapped-tool-makes-mason-exit-1`.
 - Never raise for a non-zero delegated return code, and never set the envelope's `status` to `error` for one.
 - Never interpret a wrapped tool's return code (no table of "findings" codes): that is recipe knowledge.
 - Never change `doctor` (always 0), or the exit of `not_attempted`, `pending` and `terminal`.
-- Never hand-edit a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a plan's `status`.
 - Never import `pyforge` in a file under `src/platform/`.
 
 ## Acceptance Criteria
@@ -99,7 +98,7 @@ Ledger key: `42-1-a-failed-wrapped-tool-makes-mason-exit-1`.
   pixi run --frozen -e pyforge-mason pytest src/shared/packages/pyforge-mason/tests/unit/test_cli.py -q
   ```
 
-- **AC3 — No statement of the old exit is left.** Expected: exit 0 (exit 1 at mint: `git grep` finds the three sentences in `contract.md`, the compiled skill and `station_cli.py`). No page under `docs/` states the old exit at mint; the path is listed so one added later is caught. `SPEC.md` is not searched: it quotes the superseded wording on purpose.
+- **AC3 — No statement of the old exit is left.** Expected: exit 0 (exit 1 at mint: `git grep` finds the three sentences in `contract.md`, the compiled skill and `station_cli.py`). No page under `docs/` states the old exit at mint; the path is listed so one added later is caught. the initiative ticket is not searched: it quotes the superseded wording on purpose.
 
   ```bash
   ! git grep -n -F -e 'says nothing about the delegated tool' -e 'exits 0 in every state' -e 'exits 0 whatever the build did' -- _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md .claude/skills/pyforge-mason/0.1.1 .claude/memory/project/2026-11-06-operator-rulings-on-wiring-the-seven-start-tools.md src/shared/packages/pyforge-mason/src src/shared/packages/django-pyforge docs/how-to docs/reference docs/explanation docs/tutorials
@@ -171,7 +170,7 @@ Ledger key: `42-1-a-failed-wrapped-tool-makes-mason-exit-1`.
 - 2026-11-25: review findings closed (second pass). `django_pyforge.station_cli`: the mason `start_build` row takes `result_codes` of 0 and 1, so a failed build with a report reaches `_judge_build`, which fails the run by the build's own return code and the tail of its log; its docstring says what Mason now does. Test first in `src/platform/tests/test_station_cli.py`: the pinned row's codes become `{0, 1}`, the failed-build case fakes `exit 1` with `data.returncode` 1, a new case holds exit 1 with no report to a failed verb, and a new case holds a passing build to a result; 3 failed on the unchanged row, then 90 passed, run against a throwaway PostgreSQL from the `platform-dev` environment on 127.0.0.1:25471 (torn down). The compiled station skill is regenerated by `skf-update-skill` (headless, from the module copy) as version 0.1.1, beside 0.1.0, which the tool keeps unchanged; `active` points at 0.1.1, and its `EXIT_OK` and `EXIT_FAILED` rows, the `run_build` row, the CI gate, the envelope `data` bullet, the ship-state exits and the dispatch rule match `contract.md`. Not exported: the AGENTS.md SKF block and `.claude/skills/.export-manifest.json` still name 0.1.0 until `skf-export-skill` runs. AC3 now searches `.claude/skills/pyforge-mason/0.1.1` and the team-memory entry in place of the whole skill group: the skill-forge version model keeps every earlier version folder unchanged, as the doctor, marshal and steward skill groups do, so 0.1.0 keeps the old wording as a record. Docstrings in `cli.py`, `exit_codes.py` and `recipe.py` that stated the rule as every wrapping verb's now name the verbs as `contract.md`'s `EXIT_FAILED` row does (`recipe new` raises; a `recipe submit` dry run exits 0). The team-memory entry of 2026-11-06 no longer states the old exit as a live trap. Surface widened to `exit_codes.py`, `recipe.py` and that memory entry.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied and re-reviewed; the full local `pr-preflight` gates the PR that lands it (branch `open-rows-and-onboarding-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 42.1)
+## Criteria (Story 42.1)
 
 As the operator, a script or a CI step that runs `mason recipe build`, `scan`, `optimize`, `update` or `submit`,
 I want Mason's exit code to be 1 when the tool it wraps failed,
@@ -179,8 +178,7 @@ So that a failed build or submission is never read as a pass by a caller that re
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-2 and MASON-CAP-5 (each amended 2026-11-25); AD-4 as amended 2026-11-25; reads `spec-pyforge-unifying-strategy:UNIFY-CAP-20` (no text change)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a verb whose wrapped tool failed exits 1 for every caller at once, by the operator ruling of 2026-11-25, and a flag would leave two exit contracts to read)
-**Surface:** `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py`, `src/shared/packages/pyforge-mason/tests/**`, `planning-artifacts/specs/spec-pyforge-mason/contract.md`, `planning-artifacts/specs/spec-pyforge-mason/SPEC.md`, `planning-artifacts/specs/spec-pyforge-mason/.memlog.md`, `planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md`, `planning-artifacts/prds/prd-pyforge-mason-2026-07-25/prd.md`, `.claude/skills/pyforge-mason/**`, `src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py`, `src/platform/tests/test_station_cli.py`, `planning-artifacts/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-42-1-a-failed-wrapped-tool-makes-mason-exit-1.md`
+**Surface:** `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py`, `src/shared/packages/pyforge-mason/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md`, `.claude/skills/pyforge-mason/**`, `src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py`, `src/platform/tests/test_station_cli.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md`
 **Given** `recipe build`, `diagnose`, `optimize`, `scan` and `update` and `package build` exit 0 when the tool they wrap returned non-zero, `recipe submit` exits 0 when its ship state is `failed`, `contract.md` § *Exit codes* and § *Ship states*, the compiled station skill and `cli.py`'s reading of AD-4 state that exit as intended, Story 41.1's test pins it, and the `start_build` row of django-pyforge's verb table accepts exit 0 alone
 **When** a test that fails on the unchanged tree first holds each of those seven verbs to exit 1 on a failed wrapped tool, `cli.py` then projects the return code or the ship state through `exit_codes.py`, Story 41.1's test takes the new exits, `contract.md` and the compiled skill state the new rule, the Spec's MASON-CAP-2 and MASON-CAP-5 and the spine's AD-4 are amended by their own routes, and the `start_build` row accepts exit 1 with a report
 **Then** each of the seven verbs exits 1 when its wrapped tool's return code is non-zero or its ship state is `failed` and exits 0 otherwise, under an envelope whose `status` is `ok` and whose `data` carries the same return code or state as before; `not_attempted`, `pending` and `terminal` exit 0; `doctor` exits 0; and no exit code outside 0, 1, 2, 3 and 130 exists

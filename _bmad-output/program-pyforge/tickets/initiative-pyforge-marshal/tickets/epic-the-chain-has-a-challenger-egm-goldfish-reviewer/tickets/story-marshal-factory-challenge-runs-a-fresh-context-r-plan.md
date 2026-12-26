@@ -17,7 +17,6 @@ flag:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/glossary.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
@@ -64,7 +63,7 @@ Type / Effort / Deps: feature / L / none.
 - Read the key only through `pyforge.core.flags`; spell it literally at the read site.
 
 **Never:**
-- Never make a model call from Marshal; never invoke an EGM skill through `Skill`; never pass `AGENTS.md`, `CLAUDE.md`, a memlog or session text to a reviewer; never mint a new exit code; never write a ledger, a `SPEC.md` or a story spec's `status`; never run `egm-bootstrap`.
+- Never make a model call from Marshal; never invoke an EGM skill through `Skill`; never pass `AGENTS.md`, `CLAUDE.md`, a memlog or session text to a reviewer; never mint a new exit code; never write a ledger, an initiative ticket or a story spec's `status`; never run `egm-bootstrap`.
 
 </intent-contract>
 
@@ -102,14 +101,14 @@ Summary: built by hand in the single Epic 113 PR (2026-11-01, operator direction
 
 - 2026-11-01: minted from the station Dream's entry of 2026-11-01 (EGM challenger) at the operator's direction: full integration, everything reversible and behind flags, ad hoc or integrated, a one-time audit.
 - 2026-11-01: built. Deviations (Spec memlog, 2026-11-01): the version pin lives in `[challenge].plugin_version` because `enabledPlugins` carries no version; the plugin-cache Read rules sit in the challenge session's own `--settings` (`adapters/challenge_harness.py`), never in `claude.toml`'s shared dispatch argv; the challenger always runs on the packaged claude profile; the design-critic agent is `egm:egm-design`; review fixes add the adapter isolation check (`omitClaudeMd`, read-only tools), the installed-version check, a journaled refusal, a working-tree change check and a restricted orchestrator session.
-- 2026-11-01: amended in place, append-only (operator ruling 2026-11-01; EGM audit MAR-M-Z1, MAR-D-C2, MAR-D-R1, MAR-M-C2, MAR-M-Z6, MAR-D-C4, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`): the code spawns five reviewer agents and never `egm:egm-synthesizer`, the orchestrator session assembles `report.json`, and each stage's default group is `DEFAULT_REVIEWERS` in `core/challenge.py` (Approach bullets 1 and 5 trail it); the version pin AC4 names is `[challenge].plugin_version`, not `.claude/settings.json` (AC6 already says so); `epics.md` Story 113.1's Given and Then carry the same dated notes. No AC body, status or key moved.
+- 2026-11-01: amended in place, append-only (operator ruling 2026-11-01; EGM audit MAR-M-Z1, MAR-D-C2, MAR-D-R1, MAR-M-C2, MAR-M-Z6, MAR-D-C4, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`): the code spawns five reviewer agents and never `egm:egm-synthesizer`, the orchestrator session assembles `report.json`, and each stage's default group is `DEFAULT_REVIEWERS` in `core/challenge.py` (Approach bullets 1 and 5 trail it); the version pin AC4 names is `[challenge].plugin_version`, not `.claude/settings.json` (AC6 already says so); `tickets.toml` Story 113.1's Given and Then carry the same dated notes. No AC body, status or key moved.
 - 2026-11-05: dated note added beside the story's And (EGM audit MAR-D-F2, marshal Story 113.18): Story 113.11 overtook it.
 
 ## Review Triage Log
 
 - 2026-11-01: independent review (fresh subagent, read the diff against this spec) returned FAIL with blockers B1 (two named test files absent) and B2 (the audit refused six stations with no glossary) and should-fix S1-S11; every finding was fixed in the same PR except S7 (`marshal watch` display), recorded as DW-marshal-113-3-1. See the Spec memlog's 2026-11-01 review entry.
 
-## Criteria from v6 epics.md (Story 113.1)
+## Criteria (Story 113.1)
 
 As an operator or a harness,
 I want one verb that points goldfish reviewers at one chain artifact and writes their flat deficiency report under Tier 3,
@@ -117,8 +116,7 @@ So that what the house assumes and never wrote down becomes visible without anyo
 
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-298 (FR-240); AD-1, AD-3, AD-5, AD-7, AD-19
 **Flag:** `pyforge.marshal.egm_challenge` (default off; off, the verb stays listed and refuses with the usage code — spec-feature-flag-governance:FTFLAG-CAP-7 Q3)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (new; registered from `cli/spin.py`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py` (new; the challenge session's own `--settings` read rules on the plugin cache), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `test_challenge_core.py`, `test_challenge_harness.py` (new), `.claude/settings.json` (`enabledPlugins` `egm@egm`, `extraKnownMarketplaces`), `src/platform/tests/test_openfeature_file_flags.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md`
-**Spec:** `planning-artifacts/specs/spec-113-1-marshal-factory-challenge-runs-a-fresh-context-review-of-one-chain-artifact.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (new; registered from `cli/loop_run.py`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py` (new; the challenge session's own `--settings` read rules on the plugin cache), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `test_challenge_core.py`, `test_challenge_harness.py` (new), `.claude/settings.json` (`enabledPlugins` `egm@egm`, `extraKnownMarketplaces`), `src/platform/tests/test_openfeature_file_flags.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md`
 **Given** the EGM plugin is pinned in `.claude/settings.json` at the version the cache holds and `pyforge.marshal.egm_challenge` is on (amended 2026-11-01 in place: the version pin is `[challenge].plugin_version` (default `0.1.0`), checked against `~/.claude/plugins/installed_plugins.json` and the plugin cache's `plugin.json`; `.claude/settings.json` only enables `egm@egm` and its marketplace, EGM audit MAR-M-Z6, MAR-D-C4)
 **When** `marshal factory challenge --project <station> --target <path> --stage {mint,decompose,readiness,drift,rules}` runs
 **Then** the stage's reviewer group (`egm:egm-zoom-out`, `egm:egm-design`, `egm:egm-comprehension`, `egm:egm-implementation-readiness`, `egm:egm-codebase-details`, `egm:egm-synthesizer`, as the stage selects) is spawned through the harness session, one flat deficiency report lands under `implementation-artifacts/egm/<run>/`, the run journal carries an intent entry before the first spawn and an outcome after the last, and the exit code is 0 whatever the findings say (amended 2026-11-01 in place: five reviewer agents, never `egm:egm-synthesizer`; the orchestrator session assembles `report.json`, and each stage's default group is `DEFAULT_REVIEWERS` in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (mint and rules: zoom-out, design, comprehension; decompose: implementation-readiness, codebase-details; readiness: implementation-readiness; drift: codebase-details, zoom-out) unless a `[challenge]` block overrides it; findings never change the exit code, but a session that fails, times out or writes no valid report exits 1 (unevaluable), EGM audit MAR-M-Z1, MAR-D-C2, MAR-D-R1, MAR-M-C2, MAR-M-D1)
@@ -126,6 +124,6 @@ So that what the house assumes and never wrote down becomes visible without anyo
 **Note 2026-11-05 (EGM audit MAR-D-F2):** Story 113.11 overtook the And above: a plugin or Claude Code refusal journals `challenge-refused`, and the switch-off and no-block refusals write nothing.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-240` (FR-240). Restored: `MARSHL-REQ-240` from `archive-v6/epics.md` line 11202 (Story 113.1's `**FR/AD:**` line: `FR-240`).
+The entry covers `MARSHL-REQ-240` (FR-240).

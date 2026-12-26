@@ -37,9 +37,8 @@ the same story; `mcp-builder` has since been routed by atlas 24.1
 `_ROUTING_STORY_NOT_YET_LANDED` below;
 `test_no_labs_skill_outside_the_consent_list_is_present` guards the
 separate CAP-35 invariant that only the operator's four-name 2026-09-06
-consent list ever lands under `.claude/skills/`; since the move to BMAD v7
-(Story 164.6) it reads the committed Skills CLI lock, the labs skills' one
-source (Story 164.1).
+consent list ever lands under `.claude/skills/`; it reads the committed
+Skills CLI lock, the labs skills' one source (Story 164.1).
 """
 
 from __future__ import annotations
@@ -62,7 +61,7 @@ FORBIDDEN_STATUS_WORDS = re.compile(
     r"complete|paused|superseded)\b"
 )
 
-# Story 165.5: the companion sits where the fold (Story 164.4) left it, reached through the resolver.
+# Story 165.5: the companion is reached through the resolver.
 REGISTER_RELATIVE = (
     planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "adoption-register.md"
 ).as_posix()
@@ -278,7 +277,7 @@ def _other_personas_silent(root: Path, station: str, name: str) -> list[str]:
 # -- the other three names' routing lines were each a DIFFERENT,
 # not-yet-landed station story named directly in the register's own § 2
 # rows (`mcp-builder` -> atlas 24.1, `slides-generator` -> herald 18.3,
-# `multi-repo-git-ops` -> marshal 31.6; epics.md Epic 46's own boundary
+# `multi-repo-git-ops` -> marshal 31.6; steward Epic 46's own boundary
 # text: "Station-side halves are their own stories ... and are named in
 # each story's acceptance, never restated here"). All three now have their
 # persona mention landed (`bmad-agent-atlas`, `bmad-agent-herald`,
@@ -340,8 +339,8 @@ def test_skill_routing_matches_ad2_for_every_currently_provisioned_row():
         for name in _skill_names(skill_cell):
             if not _skill_dir_exists(skills_dir, name):
                 # Not provisioned in this tree (mc-*, which lives in the studio
-                # root; eval-quality, a CLI; and, since the move to BMAD v7, the
-                # bmad-builder and bmad-cis-* skills): this story never asserts
+                # root; eval-quality, a CLI; and the bmad-builder and
+                # bmad-cis-* skills, whose members § 4 holds): this story never asserts
                 # against a skill that does not exist (I/O & Edge-Case Matrix).
                 continue
             checked_names.append(name)
@@ -350,18 +349,16 @@ def test_skill_routing_matches_ad2_for_every_currently_provisioned_row():
                 _assert_single_station_skill(root, station, name, claude_md)
 
     # Not vacuous: the currently-provisioned all-station prefix (skf-*) was
-    # actually exercised. The multi-station bmad-cis-* row no longer is: the
-    # creative suite left the suite's active set at the move to BMAD v7
-    # (operator ruling 2026-12-07 (aq), Story 164.6), Story 164.1 retired its
-    # skills and Creative's come from the Skills CLI lock.
+    # actually exercised. The multi-station bmad-cis-* row is not: the creative
+    # suite is not in the suite's active set (operator ruling 2026-12-07 (aq),
+    # Story 164.6), and Creative's skills come from the Skills CLI lock.
     assert not any(n.startswith("bmad-cis") for n in checked_names), (
-        "a bmad-cis-* skill is provisioned again, though the creative suite left at the move to BMAD v7"
+        "a bmad-cis-* skill is provisioned, though the creative suite is not in the active set"
     )
     assert any(n.startswith("skf-") for n in checked_names), (
         "expected the skf-* row to be checked -- register or skill tree shape changed"
     )
-    # Since the move to BMAD v7 (Story 164.6) TEA's row names the skills the lock installs, so its multi-station
-    # row is exercised too.
+    # TEA's row names the skills the lock installs (Story 164.6), so its multi-station row is exercised too.
     assert any(n.startswith("bmad-tea") for n in checked_names), (
         "expected the TEA row's bmad-tea* skills to be checked -- register or skill tree shape changed"
     )
@@ -399,9 +396,8 @@ def _wired_base_category(cell: str) -> str:
 def test_wired_column_agrees_with_live_pipeline_truth_for_every_row():
     """The story's own Given/When/Then: `steward suite pipeline-truth`'s
     `wired` column agrees with the register for every row of its § 1 (a
-    disagreement is a finding on the register, not silently ignored). Since
-    the move to BMAD v7 (Story 164.6) § 1 and the live report hold the six
-    active members. Only the `wired` stage is
+    disagreement is a finding on the register, not silently ignored). § 1
+    and the live report hold the six active members (Story 164.6). Only the `wired` stage is
     probed live (a local skills-tree/`_bmad`-dir census, no network) -- every
     other stage is stubbed out via `ProbeHooks` so this stays as fast and
     offline-safe as the rest of the suite; a one-time hand-run of the full
@@ -598,9 +594,9 @@ def test_the_cell_a_stale_line_asks_for_passes(tmp_path, cell: str):
     assert _stale_version_cells(_version_fixture(tmp_path, asked), _FIXTURE_REPOS) == []
 
 
-# ── § 4 the members that left at the move to BMAD v7 (Story 164.6) ─────────
+# ── § 4 the members outside the active set (Story 164.6) ───────────────────
 
-#: A § 4 Wired cell that begins with this word is the value the row held at the move, kept as history; the page says
+#: A § 4 Wired cell that begins with this word is the value the row held when its member left the active set; the page says
 #: so once, in § 4's opening paragraph. Every other § 4 Wired cell is what the live wired probe reads.
 _HISTORICAL_WIRED_MARK = "was "
 
@@ -611,7 +607,7 @@ _WIRED_NOT_FOUND = frozenset({"unwired", "missing"})
 
 def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
     """(member, cell, live, detail) for each § 4 Wired cell that does not agree with the live wired probe, but for a
-    cell with the historical mark on a member the probe no longer finds; an AssertionError when § 4's members are not
+    cell with the historical mark on a member the probe does not find; an AssertionError when § 4's members are not
     the roster's deprecated rows."""
     from pyforge.steward.suite import SUITE_PACKAGES, probe_wired
 
@@ -639,10 +635,10 @@ def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
 
 
 def test_section_4_holds_the_departed_members_and_each_wired_cell_is_live_or_marked():
-    """Since the move to BMAD v7 (Story 164.6) § 4 holds the seven members that left the suite's active set: its rows
+    """§ 4 holds the seven members outside the suite's active set (Story 164.6): its rows
     are exactly the roster's `deprecated` rows, and each Wired cell either agrees with the live wired probe (local and
-    offline, like § 1's test) or begins with `was`, the page's mark of the value the row held at the move, on a member
-    the probe no longer finds."""
+    offline, like § 1's test) or begins with `was`, the page's mark of the value the row held then, on a member
+    the probe does not find."""
     disagreements = _section_4_disagreements(_repo_root())
     assert not disagreements, (
         "adoption-register.md § 4 'Wired' cell(s) disagree with the live wired probe; the historical mark "
@@ -743,7 +739,7 @@ def _locked_skill_names(root: Path, source_name: str) -> set[str]:
 
 def _labs_consent_violations(locked_labs: set[str], consent: tuple[str, ...]) -> list[str]:
     """Labs skill names the lock holds outside the consent list -- the CAP-35 consent-boundary invariant
-    (Story 46.5). Since the move to BMAD v7 the lock is the labs skills' one source (Story 164.1): a skill under
+    (Story 46.5). The lock is the labs skills' one source (Story 164.1): a skill under
     `.claude/skills/` is a link to a locked skill or on the estate's own list (`skill-lock-check`)."""
     return sorted(set(locked_labs) - set(consent))
 
@@ -753,8 +749,7 @@ def test_no_labs_skill_outside_the_consent_list_is_present():
     list (read from `provision.py`'s own `_LABS_CONSENT_SKILLS` -- never
     re-declared here, avoiding a second, divergent copy of the same list)
     may ever land from `bmad-labs/skills`, whose repository holds 22 skills.
-    Since the move to BMAD v7 (Story 164.6) they land through the committed
-    Skills CLI lock (Story 164.1), so the lock's entries from the labs source
+    They land through the committed Skills CLI lock (Story 164.1), so the lock's entries from the labs source
     are what this checks."""
     from pyforge.steward.provision import _LABS_CONSENT_SKILLS
 
@@ -771,8 +766,8 @@ def test_labs_consent_violation_check_is_not_vacuous(tmp_path):
     """Not-dead-code proof (mirrors `test_single_station_branch_is_not_dead_code`'s
     own synthetic-fixture precedent): the consent-violation check above must
     actually RED when a fifth, non-consented labs skill is locked -- never a
-    check that only ever reports clean. Since the move to BMAD v7 (Story
-    164.6) the names are the lock's labs entries."""
+    check that only ever reports clean. The names are the
+    lock's labs entries."""
     consent = ("mcp-builder", "slides-generator", "multi-repo-git-ops", "release-please")
     locked = {"mcp-builder", "release-please"}
 

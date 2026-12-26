@@ -115,8 +115,7 @@ the 25-minute idle default (`no-idle-samples` in dispatch journals).
 - `cli/status.py` — render named reasons and measured zeros in savings summary
 - `supervisor/__main__.py` — journal string graph stats
 - `tests/unit/test_layer_savings_sources.py` — getter, aggregate, benchmark, and status tests
-- `planning-artifacts/reviews/token-economy-benchmark-2026-09-09.md` — off-leg baseline artifact
-- `planning-artifacts/sprint-status-ledger.yaml` — 33-1 → done
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/reviews/token-economy-benchmark-2026-09-09.md` — off-leg baseline artifact
 
 **Review:** 6 patches applied (2 medium, 4 low). 9 rejected (false/incomplete diff scope). 2 deferred
 (helper extraction, aggregate exception swallow).
@@ -126,7 +125,7 @@ the 25-minute idle default (`no-idle-samples` in dispatch journals).
 **Verification:**
 - `pixi run -e pyforge-marshal pyforge-marshal-test -k layer_savings` — PASS (28 tests)
 - `pixi run -e pyforge-marshal pyforge-marshal-test` — PASS (full fast suite)
-- `pixi run -e local-recipes sprint-ledger-sync -- --project marshal --repair-feed` — PASS (33-1 done)
+- The hand ledger sync (`--repair-feed`) — PASS (33-1 done)
 
 **Residual risks:** Live harness off-leg with real token counts still requires a completed
 `1-1-marshal-conformance-smoke` run in a loop home; this story records named-reason rows under
@@ -139,7 +138,7 @@ layers-off. On-leg measured delta waits for Story 33.2.
 - `pixi run -e pyforge-marshal pyforge-marshal-test -k layer_savings` -- expect green (11 getter tests)
 - Off-leg artifact: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/reviews/token-economy-benchmark-2026-09-09.md`
 
-## Criteria from v6 epics.md (Story 33.1)
+## Criteria (Story 33.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-marshal-token-economy CAP-7, CAP-9 • Dream § *Gates* (measurement first) • `DW-FU-3-6-6`
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (the five stub getters), `core/token_economy_benchmark.py`, `core/supervise.py`, `cli/check.py`, `src/shared/packages/pyforge-marshal/tests/unit/**`, a committed artifact under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/reviews/token-economy-benchmark-2026-xx-xx.md`
@@ -147,6 +146,6 @@ layers-off. On-leg measured delta waits for Story 33.2.
 **And** a getter whose source is genuinely absent returns a **named unavailable reason**, never `None` — `DW-FU-3-6-6`'s mid-session ceiling blindness is answered by a savings block that distinguishes "zero saved" from "not measured", and no later story in this epic may enable a layer whose getter is still a stub
 **And** the idle-threshold question (Q-14) closes here as a read, not an experiment: one wave of per-session timing is read from the dispatch journals (`_bmad-output/projects/<slug>/implementation-artifacts/dispatch-runs/*/journal.jsonl`) and the 25-minute default (`core/policy.py:475`) is confirmed or re-set from that data (operator 2026-09-09)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-180` and `MARSHL-CAP-182`. Restored: `MARSHL-CAP-180` from `archive-v6/epics.md` line 5235 (Story 33.1's `**FR/AD:**` line: `spec-marshal-token-economy CAP-7`); `MARSHL-CAP-182` from `archive-v6/epics.md` line 5235 (Story 33.1's `**FR/AD:**` line: `CAP-9`).
+The entry covers `MARSHL-CAP-180` and `MARSHL-CAP-182`.

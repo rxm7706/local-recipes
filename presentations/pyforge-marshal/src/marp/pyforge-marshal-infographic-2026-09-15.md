@@ -44,7 +44,7 @@ One story down the line: the spec, the dispatch into a fresh worktree, an option
 
 ## Scene 11 — Three ways work flows
 
-One story through the measured front door, factory dispatch; an epic through a loop home, factory spin; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
+One story through the measured front door, factory dispatch; an epic through a loop home, factory loop, parked until a released bmad-loop reads the ticket tree; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
 
 ## Scene 12 — Graduated autonomy
 
@@ -80,11 +80,11 @@ The operating model installs. Greenfield, seed init builds a Dream-first reposit
 
 ## Scene 20 — The stack Marshal drives
 
-The method core and its modules, the engine wrapped never absorbed, this harness, the conda-forge-expert craft, the builder, the test architect, the creative suite, the loop's own skills, Skill Forge and the shared floor — versions shown only where a ledger row derives them.
+The method core and its modules, the engine wrapped never absorbed, this harness, the conda-forge-expert craft, the toolsmith, the test architect, the creative director, the loop's own skills, Skill Forge and the shared floor — versions shown only where a ledger row derives them.
 
 ## Scene 21 — Which mode, which verb
 
-The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story, spin for an epic, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
+The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story or a station's stories in order, loop for an epic once its park ends, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
 
 ## Scene 22 — Escalation and the ledger
 
@@ -124,4 +124,4 @@ Write the Dream. The factory does the rest. Every artifact traces to an aspirati
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

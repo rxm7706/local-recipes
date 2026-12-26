@@ -606,7 +606,7 @@ When migrating an existing feedstock, the conda-forge package on the channel is 
 
 The v1 `package.name:` MUST match the **package name conda-forge already ships**, not the folder name or the GitHub repo name. Changing it during the migration would:
 - Mint a parallel package on conda-forge (e.g. `confluent-kafka-python` *and* `python-confluent-kafka`)
-- Orphan existing users on the old name (their `conda install python-confluent-kafka` continues to resolve to the legacy v0 build; the new v1 build only ships under the new name)
+- Orphan existing users on the old name (their `conda install python-confluent-kafka` continues to resolve to the v0 build; the new v1 build only ships under the new name)
 - Fail review on staged-recipes / feedstock review because the rename isn't deliberate
 
 **Verify before pushing**:
@@ -702,7 +702,7 @@ The local-recipes mirror is captured at some point in time, but the deployed fee
 ```bash
 # Feedstock's live version + build number
 gh api repos/conda-forge/<name>-feedstock/contents/recipe/meta.yaml --jq .content | base64 -d | grep -E "set version|number:"
-# Latest upstream (so you don't migrate at a version already superseded upstream)
+# Latest upstream (so you don't migrate at a version upstream has already moved past)
 gh api repos/<org>/<repo>/releases/latest --jq .tag_name
 ```
 

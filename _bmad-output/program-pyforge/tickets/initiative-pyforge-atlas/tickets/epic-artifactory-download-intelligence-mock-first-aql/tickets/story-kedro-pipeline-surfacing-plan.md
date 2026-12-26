@@ -199,7 +199,7 @@ fetch node fully inert -- no adapter/transport constructed, no live instance con
 
 **Residual risks:** None new from this story's own diff. Pre-existing, deferred: `DW-FU-15-3` (`tests/catalog/conftest.py::PREFIX_TO_PIPELINE` mis-buckets `derived_purl_exports` to `derived_artifacts` by naming convention, unrelated to this story).
 
-## Criteria from v6 epics.md (Story 14.3)
+## Criteria (Story 14.3)
 
 **Effort:** S • **Deps:** S-15.2 • **Status:** done
 **Given** the adapter + join **When** the work registers as a new atlas Kedro pipeline

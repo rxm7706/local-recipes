@@ -1,10 +1,10 @@
 """`recipe-generator.py` installs only the recipes its own rattler-build run produced.
 
 The CRAN, CPAN and LuaRocks subcommands hand the work to
-`rattler-build generate-recipe`. The helper behind them used to run the tool inside
-the output folder and then take the newest `*/recipe.yaml` there as the result. A
-run that wrote nothing (LuaRocks prints its recipe by default) therefore picked a
-recipe that was already in the folder, rewrote its first line and replaced its
+`rattler-build generate-recipe`. A helper that ran the tool inside
+the output folder and then took the newest `*/recipe.yaml` there as the result would, on a
+run that wrote nothing (LuaRocks prints its recipe by default), pick a
+recipe that was already in the folder, rewrite its first line and replace its
 `conda-forge.yml`.
 
 The stub below stands in for rattler-build and follows what the real 0.81.0 binary

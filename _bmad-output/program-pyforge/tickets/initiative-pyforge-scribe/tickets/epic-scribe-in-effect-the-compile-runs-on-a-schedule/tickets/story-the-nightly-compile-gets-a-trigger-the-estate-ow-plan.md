@@ -171,7 +171,7 @@ gets the already-shipped Story 3.3 capability into effect and makes it provable.
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 **Type:** feature • **Effort:** M • **Deps:** S-3.3 • **FR/AD:** FR-9 • FR-11 • `spec-pyforge-scribe` SCRIBE-CAP-2 success signal ("4 consecutive scheduled runs") • batch row C6
 **Surface:** a checked-in trigger definition (a `pixi.toml` task plus the estate-side hook that invokes it — a marshal dispatch hook, or a versioned systemd-user/`launchd` unit the bootstrap installs; **not** `.github/workflows/`), `src/shared/packages/pyforge-scribe/docs/cli-runbooks.md` § *Installing the nightly trigger*, a freshness/staleness check reachable from the detector set, `.claude/data/pyforge-scribe/graph.json` (read only — still gitignored, still derived)

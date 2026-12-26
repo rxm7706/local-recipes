@@ -22,7 +22,7 @@ scratch and no longer exist.
 
 HERALD A→B CUTOVER READINESS — read-only audit, 2026-11-10
 
-Paths: R=/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes · H=R/src/shared/packages/pyforge-herald · S=R/_bmad-output/projects/pyforge-herald/planning-artifacts · SPEC=S/specs/spec-pyforge-herald/SPEC.md · DOS=R/docs-site/src/content/dossier/dossier.yml
+Paths: R=/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes · H=R/src/shared/packages/pyforge-herald · S=R/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/ · SPEC=herald's Spec as it stood on 2026-11-10 · DOS=R/docs-site/src/content/dossier/dossier.yml
 
 VERDICT: Not ready as a rebuild input. The dossier's A→B state claims are still true today, but the Spec's status markers and superseded CAP text do not describe the code, B holds no herald oracle, and the dossier's dates, typed figures, herald section and CI tile are stale.
 
@@ -65,7 +65,7 @@ README "47 stories (12 epics)"; SPEC Why "1764 lines, 26 subparsers" (1,943 / 30
 | Finding | path:line | V/I | How |
 |---|---|---|---|
 | Marker counts | SPEC:141-367 | V | script |
-| Ledger all done | S/sprint-status-ledger.yaml | V | yaml count |
+| Every Story done | herald's Story statuses on 2026-11-10 | V | yaml count |
 | Webhook route | H/src/pyforge/herald/webhook.py:181 vs SPEC:290 | V | grep |
 | No Constraints section | SPEC:112,139,371,375 | V | grep |
 | B has no herald | B origin/main ls-tree, case-list.md | V | git show |
@@ -75,7 +75,6 @@ README "47 stories (12 epics)"; SPEC Why "1764 lines, 26 subparsers" (1,943 / 30
 | MCP face | R/src/shared/packages/django-herald/src/django_herald_portal/mcp_asgi.py:10-13 | V | read |
 | Typed vs measured | DOS:1257-1340 | V | measurer run |
 | Skill age | R/.claude/skills/pyforge-herald/0.1.0/pyforge-herald/metadata.json | V | git log |
-| Story 29.5 backlog | R/_bmad-output/projects/pyforge-steward/planning-artifacts/sprint-status-ledger.yaml:185 | V | grep |
 | No live_tree split | R/pixi.toml:3270 vs 641,3185 | V | grep |
 | Cost not derived | H/src/pyforge/herald/progress.py | V | grep 0 |
 | sync-all unproven | S/specs/spec-pyforge-herald/sync-proof-2026-09-19.md | V | read |
@@ -83,4 +82,4 @@ README "47 stories (12 epics)"; SPEC Why "1764 lines, 26 subparsers" (1,943 / 30
 
 ## NOT CHECKED
 
-CI run 36277374647; live `gh` pause state; whether the claude.ai routine exists (no repo capture found); any suite, detector or site build. Intent-versus-code read closely for about 15 of 61 CAPs, the rest by script. Test path literals: 3 of 44 unresolved sampled, all fixtures or absence tests. Companions, django-herald code and Design-side state not reviewed. `scripts/deck_export.py` surface check covered `SPEC.md` files only.
+CI run 36277374647; live `gh` pause state; whether the claude.ai routine exists (no repo capture found); any suite, detector or site build. Intent-versus-code read closely for about 15 of 61 CAPs, the rest by script. Test path literals: 3 of 44 unresolved sampled, all fixtures or absence tests. Companions, django-herald code and Design-side state not reviewed. `scripts/deck_export.py` surface check covered the initiative ticket files only.

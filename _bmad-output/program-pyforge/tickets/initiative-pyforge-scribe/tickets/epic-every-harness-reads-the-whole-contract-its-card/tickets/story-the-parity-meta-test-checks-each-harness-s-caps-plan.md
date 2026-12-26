@@ -15,10 +15,9 @@ surface:
   - 'src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py'
   - '.github/workflows/pyforge-station-tests.yml'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
-  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-parity-meta-test-checks-each-harness-s-caps-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
   - AGENTS.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/
@@ -85,7 +84,7 @@ Ledger key: `43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and
 **Never:**
 - Never skip a clause for a harness that is not installed; an unverified profile asserts nothing by design, and that is not a skip.
 - Never write a profile's `hook_live_verified` field; only a live denial writes it (D9).
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -181,7 +180,7 @@ The guard tests are named: `test_harness_window_guard_names_each_broken_row`, `t
 - 2026-11-30: the fourth look at `af667ccc03`, under the operator's ruling D59 of that day. Low: no AC named 43.1's kept `test_agents_md_root_fits_the_d6_cap`. AC1's after-line now runs it by name and greps its message in the module. F5: step 1 says the blocked steward Stories may spend 43.1's 256-byte reserve up to this row's 16,384 bytes. Rulings D57 and D58 change nothing in this Story, and no CAP text or AD moves.
 - 2026-12-02: built on the scribe lane after 43.1's cut (`7812aa2ad9`). AC1 and AC2 red first: with each guard a stub that returns `[]`, the guard tests exit 1 with `assert [] == ['codex']` and `assert [] == ['claude']`; the hook-registration and shadow-file guard tests failed the same way. Then the four guards: AC1 to AC5 and AC8 exit 0, the module 126 passed, scribe's package suite passes. AC1 also needed 43.1's D6 message as a literal in the module, so `test_agents_md_root_fits_the_d6_cap` states "ruling D6 caps the root at 16384 bytes and 199 lines" verbatim. The live-verified harnesses read from marshal's profiles today are claude, cursor and antigravity. AC7: scribe's live suite passes except `test_spec_not_behind_memlog`, on marshal and steward memlog entries held for the end-of-PR render (the base's).
 
-## Criteria from v6 epics.md (Story 43.4)
+## Criteria (Story 43.4)
 
 As a reviewer of an instruction-file change,
 I want the parity meta-test to red a change that breaks any first-class harness,
@@ -190,13 +189,12 @@ So that parity is a gate, not a promise.
 **Type:** feature • **Effort:** M • **Deps:** 43.1, 43.3, steward 158.2, marshal 136.2 • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (amended 2026-11-30, and again under D42); FR-16 (amended with SCRIBE-CAP-27); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a meta-test that judges)
 **Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `.github/workflows/pyforge-station-tests.yml`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`
-**Spec:** `planning-artifacts/specs/spec-43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks.md`
 **Given** the parity module checks neither the harness windows, nor skill discovery, nor hook registration, nor the files that shadow `AGENTS.md`
 **When** it gains `harness_window_breaks`, `skill_discovery_breaks`, `hook_registration_breaks` and `shadow_file_breaks`, each with fixture trees, a live assertion and a mutation case per clause, the fixture cases shown red against a stub first
 **Then** it exits 1, naming the clause, for an `AGENTS.md` past a harness's window, a curated skill a first-class harness cannot reach or reaches through a second file, a live-verified harness whose file does not register the session hook, or a tracked shadow file
 **And** it exits 0 on the live tree once 43.1, 43.3 and 158.2 have landed, and scribe's suites and steward's trigger-map test pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-16` (FR-16). Restored on the evidence of `archive-v6/epics.md` line 1885, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under D42); FR-16 (amended with CAP-27); no AD moves.
+The entry covers `SCRIBE-REQ-16` (FR-16).

@@ -1,4 +1,4 @@
-"""Story 14.10, restated on v7 by Story 165.1: the next-release rehearsal.
+"""Story 14.10 (restated by Story 165.1): the next-release rehearsal.
 
 It moves a throwaway worktree's BMAD-METHOD rows to a prerelease tag in the invocation shape the release-cadence
 runbook documents (``NEXT_REHEARSAL_ARGV``, which ``tests/meta/test_release_cadence_runbook.py`` holds to that

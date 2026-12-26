@@ -10,7 +10,6 @@ followup_review_recommended: true
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-drain-runs-the-follow-up-review-a-landed-story/tickets/story-a-follow-up-review-run-is-judged-and-landed-by-i-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
 warnings:
@@ -64,7 +63,7 @@ Type / Effort / Deps: feature / S / 73.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 73.2. Gate every follow-up on its row's state; read spec state and landing order from `origin/main`. Keep queue selection, the cap and the order pure in `core/` (AD-4). Queue follow-ups after the implementable backlog. Count the cap per campaign, across every station and cycle, from the campaign's own journal.
+**Always:** Implement only the Surface named in `tickets.toml` Story 73.2. Gate every follow-up on its row's state; read spec state and landing order from `origin/main`. Keep queue selection, the cap and the order pure in `core/` (AD-4). Queue follow-ups after the implementable backlog. Count the cap per campaign, across every station and cycle, from the campaign's own journal.
 
 **Never:**
 - Do not put a `done` key back in `station_backlog`'s implementable set or flip any ledger key.
@@ -72,7 +71,6 @@ Type / Effort / Deps: feature / S / 73.1.
 - Do not queue more follow-ups in one campaign than `dispatch.max_followup_reviews_per_campaign`, and do not let a station's project layer raise or lower it (amended 2026-09-28).
 - Do not change `--stories`, `plan_station_queue`'s mode semantics or `dispatch_once` (Story 73.1 owns the launch).
 - Do not build `drain --plan` here (Story 65.1).
-- Do not hand-edit `sprint-status-ledger.yaml`, `deferred-work-ledger.md` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 Co-governing Specs: `spec-pyforge-marshal` (owner of `src/shared/packages/pyforge-marshal/**`) and `spec-pyforge-core` (co-governs every station's `src/`) — reconcile each one the spec-surface detector names.
 
@@ -109,7 +107,7 @@ Paths sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/` (`<pk
 - `<pkg>/cli/config.py` -- `read_repo_policy_defaults`, `conventional_project_policy_path`, `_read_project_policy`: the repository layer and a station's project layer.
 - `<pkg>/core/findings.py` -- registered finding codes; any new code is registered here (prefer an existing `MRS-DRAIN-*` code if one fits).
 - `tests/unit/test_dispatch_fleet.py` (fleet fakes, `execute_fleet_cycle`, `run_fleet_drain`), `test_drain_plan.py`, `test_policy.py`, `test_deferred_work.py`.
-- Read-only: `sprint-status-ledger.yaml`, `deferred-work-ledger.md`, every `SPEC.md`, `.claude/skills/bmad-build-auto/`.
+- Read-only: the tracked ledger, `deferred-work-ledger.md`, every initiative ticket, `.claude/skills/bmad-agent-dev/`.
 
 ## Tasks & Acceptance
 
@@ -174,7 +172,7 @@ Paths sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/` (`<pk
   - `[medium]` `[patch]` IA-8 `plan_followup_reviews` fetches from `drain --plan`, a network read the contract did not ask for, and no test asserts it — same claim and evidence as EC-6. Entry B.
   - `[low]` `[reject]` IA-9 The mutation tests monkeypatch the function under test and assert the mutated outcome instead of showing a named real test failing — the real tests fail under the mutation: removing the cap fails 16 tests (the 181-row campaign, the newest-first and cap-zero cases, the cap-across-cycles test, the plan's waiting count and others) and removing the row gate fails 9 (the closed-row, second-cycle, stale-row and row-parser tests), run against the unmodified suite with the mutation injected by a pytest plugin from the scratchpad; the in-suite tests record the criterion's mutated outcome.
   - `[low]` `[reject]` IA-10 Other corroborated-merge readers (`dispatch_supervisor`, `dispatch_land`, finalize, `status.py`) are not touched, and the open-row filter in `_reconcile_campaign_blocked` applies to every blocked entry — those readers are Story 73.1's surface and carry its marker; the two guards the contract names, and both entries of Story 73.1's deferred D1 (`_reconcile_campaign_blocked`, `drain_plan.merged_keys`), are handled here; the second claim is EC-11's.
-  - `[low]` `[reject]` IA-11 The diff edits files beyond the Surface `epics.md` lists (`deferred_work.py`, `drain_plan.py`, `findings.py`, `verdict.py`, `schemas/policy.json`) and tests beyond its three — each is required by the contract: the row read is "through Story 73.1's parser in `core/deferred_work.py`", a new finding code must be registered and classified (the registry meta tests), `policy.json` describes the `dispatch` field, and the plan criterion needs `drain_plan.py`; all sit inside marshal's default surface (`spec_surface_reconcile.py` exits 0) and the intent does not exclude them.
+  - `[low]` `[reject]` IA-11 The diff edits files beyond the Surface `tickets.toml` lists (`deferred_work.py`, `drain_plan.py`, `findings.py`, `verdict.py`, `schemas/policy.json`) and tests beyond its three — each is required by the contract: the row read is "through Story 73.1's parser in `core/deferred_work.py`", a new finding code must be registered and classified (the registry meta tests), `policy.json` describes the `dispatch` field, and the plan criterion needs `drain_plan.py`; all sit inside marshal's default surface (`spec_surface_reconcile.py` exits 0) and the intent does not exclude them.
 
 ## Design Notes
 
@@ -234,7 +232,7 @@ Blocking condition: none
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — exit 0, 9757 passed, 1 skipped, 12 deselected (9745 before the patch round, plus its 12 new tests).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — exit 0, 130 passed, 3 skipped.
 - `pixi run --frozen -e pyforge-guild lint-types` — exit 0 (ruff, `ruff format --check`, mypy "no issues" over ten packages, target-version and pre-commit checks).
-- `python scripts/spec_surface_reconcile.py` — exit 0; `pixi run --frozen -e pyforge-guild spec-surface-check` — exit 0 (warn-only `stale-surface` globs of `spec-pyforge-steward`, none a path this change touched). No `--write-baseline` was run; the sprint-status ledger, the deferred-work ledger and every `SPEC.md` are untouched, and nothing under `implementation-artifacts/` is tracked.
+- `python scripts/spec_surface_reconcile.py` — exit 0; `pixi run --frozen -e pyforge-guild spec-surface-check` — exit 0 (warn-only `stale-surface` globs of `spec-pyforge-steward`, none a path this change touched). No `--write-baseline` was run; the sprint-status ledger, the deferred-work ledger and every initiative ticket are untouched, and nothing under `implementation-artifacts/` is tracked.
 - Matrix audit: the 71 tests added by the implementation ran by name verbosely (81 cases, 0 failed, 0 skipped), and the 12 patch-round tests the same (12 passed). Rows map to tests: open row with an empty backlog (`test_an_empty_backlog_and_an_open_row_dispatch_one_follow_up_review`); row closed after landing (`test_once_the_review_landed_and_its_row_closed_nothing_is_dispatched`); non-empty backlog (`test_a_non_empty_backlog_dispatches_first_and_the_follow_up_queues_after_it`); stale row and no row (`test_a_stale_open_row_and_a_row_less_spec_dispatch_nothing_and_the_stale_row_is_named`); failed follow-up (`test_a_follow_up_whose_run_failed_is_a_campaign_block_like_any_story`, `test_a_follow_up_refused_this_campaign_is_blocked_from_the_journal_not_retried`); unreadable ledger (`test_an_unreadable_deferred_work_ledger_queues_nothing_for_that_station_and_names_the_path`); 181 rows (`test_181_open_rows_a_campaign_dispatches_exactly_the_two_newest_landings`); cap spent (`test_the_cap_holds_across_every_cycle_of_one_campaign_from_its_journal`); cap 0 (`test_a_cap_of_zero_in_the_repository_defaults_queues_nothing_and_names_every_row_waiting`); project layer (`test_a_station_project_layer_that_sets_the_cap_draws_a_warn_and_changes_nothing`); invalid cap (`test_an_invalid_follow_up_review_cap_rejects_the_dispatch_block_as_a_bad_max_parallel_does`); no merge subject (`test_a_candidate_with_no_merge_subject_on_origin_main_sorts_after_every_matched_one`).
 - Mutations, each injected by a pytest plugin from the scratchpad into the unmodified suite (the unmutated suite passes): the cap removed from the selection fails 16 tests; the row gate removed fails 9; the follow-up set emptied at `_station_blocked_map` fails 3; the follow-up entry's marker skip removed (`followup_entry` forced false) fails 6.
 - Matched sources: `pixi run` in this worktree imports `src/shared/packages/pyforge-marshal/src/pyforge/marshal/` of this worktree (checked), so the runs above tested this tree.
@@ -250,7 +248,7 @@ Blocking condition: none
 
 **Process note.** The implementation and the four review layers ran as blocking Agent calls and returned inline. The patch round re-engaged the same implementation agent by id with `SendMessage`, which resumes an agent in the background and offers no blocking form; this run waited for it by polling its transcript until it was idle with no pending tool call, and used its work only after that, checking it against the diff and the runs above rather than its report. The Edit and Write tools were not used under `implementation-artifacts/`.
 
-## Criteria from v6 epics.md (Story 73.2)
+## Criteria (Story 73.2)
 
 As the operator draining a station,
 I want open follow-up-review rows whose story still asks for one queued after the station's backlog, a bounded few per campaign,
@@ -286,6 +284,6 @@ removing the cap queues more than 2 (mutations); `pixi run --frozen -e pyforge-m
 **Amended 2026-09-28 (operator ruling):** the per-campaign cap `dispatch.max_followup_reviews_per_campaign` (default 2, newest
 landings first) joins the story (key, status and Deps kept); the prior text queued every qualifying row, in ledger order.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-228` (FR-228). Restored: `MARSHL-REQ-228` from `archive-v6/epics.md` line 7951 (Story 73.2's `**FR/AD:**` line: `FR-228`).
+The entry covers `MARSHL-REQ-228` (FR-228).

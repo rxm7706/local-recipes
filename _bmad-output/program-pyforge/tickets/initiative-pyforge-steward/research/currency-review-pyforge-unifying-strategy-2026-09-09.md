@@ -9,14 +9,14 @@ head: fe4025ea90
 # Currency review — the Unifying Strategy chain at 2026-09-09
 
 **Scope.** `docs/dreams/pyforge-unifying-strategy.md` (613 lines) and its chain —
-`spec-pyforge-unifying-strategy/{SPEC.md, stack.md, convergence.md, resilience-invariants.md,
+`spec-pyforge-unifying-strategy/{the initiative ticket, stack.md, convergence.md, resilience-invariants.md,
 architecture-diagrams.md, console-parity-inventory.md}`, `spec-python-foundry-cutover/`, steward
-`epics.md` / `sprint-status-ledger.yaml` — against live code at `main` `fe4025ea90`.
+`tickets.toml` and status ledger — against live code at `main` `fe4025ea90`.
 
 **Method.** Four independent read-only audits (Dream factual claims; the cutover section; chain
 self-consistency and CAP-1..19 status; sibling-Dream impact), each instructed to treat the ledger as
 a claim to be tested rather than as evidence. Every headline finding below was then re-verified
-directly by the reviewing session. Nothing was edited; `scripts/bmad-switch` was not run.
+directly by the reviewing session.
 
 **Trigger.** Operator request for a deep analysis of impact and changes, after 384 commits and 13
 merged PRs (#1079–#1091) since the Dream's last substantive update.
@@ -43,9 +43,7 @@ Running that today destroys the operator's Epic 44 gate, silently.
 | Fact | Evidence |
 |---|---|
 | Tracked twin holds 14 stories at `blocked` | `sprint-status-ledger.yaml:152-166` |
-| Tier-3 feed holds all 15 at `backlog` | `implementation-artifacts/sprint-status.yaml:141-155` (mtime Sep 7 04:49) |
 | The syncer guards only `done` | `scripts/promote_sprint_status.py:91` `TERMINAL = frozenset({"done"})`, with `:88-90` stating `blocked` is "deliberately NOT guarded" |
-| The generator was fixed; the syncer was not | `.claude/skills/bmad-sprint-planning/scripts/sprint_plan.py:77` `STICKY_STATUSES = {"story": frozenset({"blocked"})}` — no counterpart in the syncer |
 | Merge keeps the feed's value | `promote_sprint_status.py`: the 14 rows are neither `lost` (not `done`) nor `missing` (present in the feed), so `merged = dict(incoming)` survives and is written to the twin, with `lost` then set to `[]` so the refusal is bypassed |
 
 The three stories un-gated are the outward, irreversible ones: 44.3 creates a GitHub repository,
@@ -69,7 +67,7 @@ and only then leave that instruction in the Dream.
 
 ### 1.1 The Dream breaks its own shipped constraint, unguarded
 
-`SPEC.md:488` — **"Always:** the living Dream is ≤ 400 lines". The Dream is **613 lines**, and its
+`the initiative ticket:488` — **"Always:** the living Dream is ≤ 400 lines". The Dream is **613 lines**, and its
 own Realization log at `:572` claims 43.1 achieved compliance. It regressed the day 43.1 landed and
 grew steadily since. **No line-count detector exists**; the cutover Spec then records the overage as
 by-design (`initiative-pyforge-steward.md:189`), so two Specs in one chain disagree about the
@@ -77,7 +75,7 @@ same rule. A HIGH red-team directive is silently regressed.
 
 ### 1.2 `open_questions: []` and "Residual: none" are false
 
-`SPEC.md:35`, `:52`. Actually open:
+`the initiative ticket:35`, `:52`. Actually open:
 
 - **Five red-team directives.** `DW-RT-2026-09-02-2..6` (R-18 sizing, R-19 network baseline, R-20
   secrets, R-21 observability, R-22 live streaming) are `status: open`, all dispositioned
@@ -122,7 +120,7 @@ and genuinely verified.
 
 | Statement | Reality |
 |---|---|
-| `SPEC.md:346` and `:624` — "no `GraphStore` class exists in `pyforge-scribe`" | `graph_store.py:59` defines it, with three drivers (`graph_store_pg.py`, `graph_store_plane.py`, `graph_store_plugins.py`) |
+| `the initiative ticket:346` and `:624` — "no `GraphStore` class exists in `pyforge-scribe`" | `graph_store.py:59` defines it, with three drivers (`graph_store_pg.py`, `graph_store_plane.py`, `graph_store_plugins.py`) |
 | `resilience-invariants.md:104` — "No CloudEvents envelope exists today" | `django_pyforge/events/constants.py` ships it |
 | `resilience-invariants.md:103` — "no `read_only=True` appears on any DuckDB file handle" | It appears twice and is AST-enforced |
 
@@ -131,7 +129,7 @@ Each currently reads as a live "not built" instruction to any agent that loads t
 ### 1.6 The Python floor contradicts itself, and the fix does not cover the worst site
 
 The Dream decided `3.14.*` (43.6 shipped 2026-09-03) and its own measured matrix shows `3.14.*` on
-all 31 environments. Surviving `3.12.*`: `SPEC.md:73`, **`SPEC.md:315` (under Constraints, marked
+all 31 environments. Surviving `3.12.*`: `the initiative ticket:73`, **`the initiative ticket:315` (under Constraints, marked
 "Always:")**, `stack.md:18`, `stack.md:33`, `convergence.md:32`. Story 44.2's scope names only
 `stack.md` and `convergence.md`, so **the two SPEC occurrences are unowned** — and 44.2 is `blocked`.
 
@@ -142,7 +140,7 @@ its closing prose caught up while the table did not, so the file asserts and den
 `pixi.toml:230-246` now reads "Do not author recipes here".
 
 The `cachebox` row's premise is also wrong — conda-forge ships 5.2.3, pinned at `pixi.toml:240` and
-`:456`. Consequence: `SPEC.md:29`'s surface glob **`recipes/cachebox/**` points at a directory that
+`:456`. Consequence: `the initiative ticket:29`'s surface glob **`recipes/cachebox/**` points at a directory that
 does not exist**.
 
 Other stale rows: `boring-semantic-layer` stated `>=0.3.18` against live pins of `>=0.2.0`
@@ -168,7 +166,7 @@ shipped measures are `downloads_total` / `downloads_30d`, a sum rather than a ve
 
 ### 1.9 Epic 47 hard-gates Phase 0 and the Dream does not know it
 
-`epics.md:2884` — "Story 44.3 is not flipped while any P line is red (AD-8)". Of the P1–P18
+`tickets.toml:2884` — "Story 44.3 is not flipped while any P line is red (AD-8)". Of the P1–P18
 readiness lines in `spec-bmad-suite-lifecycle/cutover-readiness.md`: **P2** is this Spec's own
 never-re-derive exception, state "exception live"; **P7** is "violated"; **P16** readiness
 "undefined". Stories 47.3 and 47.5 additionally write into Epic 44's own surface globs and `Deps:`
@@ -195,7 +193,7 @@ and `[[intelligence-hub]]`, `[[bmad-suite-lifecycle]]`, `[[build-league-scorecar
 `docs/dreams/intelligence-hub.md` (updated 2026-09-09) § *How alignment with the Unifying Strategy
 would proceed* proposes a `nebariapp.yaml` template in the Foundry Helm chart, a NIC profile beside
 the OCP profile, a **fourth `hub:` CAP prefix on a Spec that would `extends:` this one**, a
-`bmad-correct-course`-minted Constraints block, and a Grounding bullet. Every collision is named and
+`bmad-agent-po`-minted Constraints block, and a Grounding bullet. Every collision is named and
 acknowledged; nothing is chosen; realization footprint is zero. But the Unifying Dream mentions
 `intelligence-hub` **zero times** while intelligence-hub names it three.
 
@@ -230,7 +228,7 @@ Related, and already executed ahead of the Dream: `recipes/nebari-infrastructure
   argparse; only the Grounding's `--update --dream <path>` form works, and the bad string is
   hardcoded in `scripts/pixi_env_matrix.py::render_markdown`, so every regeneration re-stamps it.
 - **Product-noun drift** — the Dream retires "Agent Canopy"/"the Canopy" at `:35`; the Spec still
-  uses them as live terms at `SPEC.md:256`, `:397`, `:505`. The `canopy:` id prefix is correct and stays.
+  uses them as live terms at `the initiative ticket:256`, `:397`, `:505`. The `canopy:` id prefix is correct and stays.
 - **MinIO named in two atlas artifacts** as deferred/open requirements against `stack.md:76`'s
   "Never: a fourth backing service". Deferred, not active, but unacknowledged.
 - **A second Lane-3 runtime ships unnamed** — `pyforge/atlas/views/` is a live Bokeh WebSocket
@@ -257,7 +255,7 @@ Recorded so the correction pass does not disturb it. All verified live:
 
 ## 3. Recommended landing
 
-Precedent is the 2026-09-02 red-team review in this directory, which fed `bmad-correct-course` and
+Precedent is the 2026-09-02 red-team review in this directory, which fed `bmad-agent-po` and
 minted Epics 40–43.
 
 1. **Fix the syncer first** (§0). It is a live hazard on irreversible operations and is independent
@@ -265,7 +263,7 @@ minted Epics 40–43.
 2. **Documentation-only corrections now**, since they are factual drift rather than design changes:
    the Python floor at all five sites, the three false statements, the obsolete feedstock table, the
    measured numbers, the Kinships line, the broken regeneration command.
-3. **`bmad-correct-course` on `spec-pyforge-unifying-strategy`** for what is genuinely contractual: a
+3. **`bmad-agent-po` on `spec-pyforge-unifying-strategy`** for what is genuinely contractual: a
    dated Residual block replacing `open_questions: []`, the CAP-namespace pass on the CAP axis, the
    Epic 47 gate inserted ahead of "operator flips 44.3", and a realized-versus-verified column on the
    capability list.

@@ -8,10 +8,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py
-  - scripts/promote_sprint_status.py
 deferred: []
 declared_low_risk: false
 ---
@@ -22,7 +20,7 @@ declared_low_risk: false
 
 **Problem:** the operator expects a done epic to reopen when a story is added to it. The two ledger tools disagree on that.
 
-- **The sync reopens it.** `sprint-ledger-sync` (`scripts/promote_sprint_status.py` `apply_epic_rollups`, since marshal Story 28.24, 2026-09-10) recomputes every `epic-N` row from its stories. A new `backlog` story under `epic-85: done` therefore writes `epic-85: in-progress`.
+- **The sync reopens it.** The ledger sync (the ledger promote script's `apply_epic_rollups`, since marshal Story 28.24, 2026-09-10) recomputes every `epic-N` row from its stories. A new `backlog` story under `epic-85: done` therefore writes `epic-85: in-progress`.
 - **The guard refuses it.** `ledger-regression` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` `_check`, `TERMINAL = {"done"}`; blocking in Detectors since the 2026-09-14 ruling) parses epic keys like story keys. It reports the reopen as `done-key-regressed: 1 story key(s) moved out of done`, which it is not. Measured on 2026-10-04: chaining marshal Story 85.4 under Epic 85 exited 2, with key `epic-85`, `done -> in-progress`.
 - **The sibling has the same gap.** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` (`MARSHAL_DURABILITY`, working tree against `HEAD`, around :510) would flag the same reopen before the commit.
 - **Epic keys still need guarding.** On 2026-10-03, three landing promotions on `main` (`1be676d263`, `fd328844d6`, `cc137c9faa`) dropped `epic-66`, `epic-35` and `epic-17` from `done` to `backlog` while every story in them stayed `done`. Main's Detectors went red on each push. Those were bad roll-ups, and the guard was right.
@@ -54,7 +52,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Never exempt epic keys wholesale. Never weaken the check for a story key, a deleted key or a re-key.
-- Never change `promote_sprint_status.py`'s roll-up. It already does what the operator expects.
+- Never change the ledger promote script's roll-up. It already does what the operator expects.
 
 **Overlap:** Story 41.2 also edits `sources/ledger.py` and `sources/marshal.py` (one status parser, one terminal test). Whichever lands second keeps this rule.
 
@@ -114,7 +112,7 @@ Type / Effort / Deps: fix / S / —.
   - Mutant: dropping the chain clause fails a test.
   - Replay: the atlas fold ranges (`86d1cdf3ee`, `93bcba96dc`) read `ok`. `1be676d263`, `fd328844d6` and `cc137c9faa` still read `done-key-regressed`. The reviewer had run the same change over all 18 real-map ranges: all `ok`.
 
-## Criteria from v6 epics.md (Story 41.5)
+## Criteria (Story 41.5)
 
 As the operator who adds a fix story to the epic it belongs to,
 I want `ledger-regression` to accept the epic reopening that the sync's roll-up writes,
@@ -122,7 +120,6 @@ So that a fix joins its own epic instead of a new one, while a bad roll-up still
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-15 (Story 6.4), DOCTOR-CAP-78 •
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`; their tests under `src/shared/packages/pyforge-doctor/tests/`
-**Spec:** `planning-artifacts/specs/spec-41-5-a-new-story-reopens-its-done-epic-without-reading-as-a-ledger-regression.md`
 **Given** a done epic that gains a new non-done story, and the sync's roll-up of that epic to `in-progress`
 **When** `ledger-regression` and `MARSHAL_DURABILITY` judge the change
 **Then** neither reports a regression

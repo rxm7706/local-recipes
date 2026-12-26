@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
 """The detector registry — derived from the filesystem, never hand-listed.
 
-WHY THIS EXISTS. On 2026-07-31 this repo had **three** registries of its own
-detectors and no two agreed:
-
-    8 scripts on disk · 7 pixi tasks · 3 rows on the dashboard · 0 in CI
-
-`dream_chain_check` — the newest — was missing from two of the three, and
-`check_layout` from all of them. That is the shape a hand-written list always
-takes: it omits exactly the newest thing, because adding a detector and
-remembering every place that names it are separate acts and only the first is
-forced. `scripts/fleet_scan.py` already derives a task's *command* from
-`pixi.toml` "DERIVED, never declared twice" — but the list of detectors above it
-was typed by hand, and that was the bug.
+WHY THIS EXISTS. A hand-written list of detectors always omits exactly the
+newest thing, because adding a detector and remembering every place that names it
+are separate acts and only the first is forced. `scripts/fleet_scan.py` derives a
+task's *command* from `pixi.toml` ("DERIVED, never declared twice"), and the list
+of detectors is derived the same way.
 
 So: discover detectors by scanning, and **fail on the registry's own gaps**. A
 script that declares itself a detector but has no pixi task (no task whose
@@ -29,8 +22,7 @@ SCOPE, declared by each detector rather than inferred here:
 
 The split is not an inconvenience to route around. It is the factory's missing
 observation plane showing up as a deployment constraint: the runtime detectors
-are precisely the ones with nowhere to run, which is the gap
-archive/docs/dreams/fidelity-enforcement.md exists to close.
+are precisely the ones with nowhere to run.
 
 EXIT CODES, and the rule that governs them:
 
@@ -268,10 +260,9 @@ def _doctor_sources() -> tuple[bool, list[dict]]:
     return True, [reg.to_json_dict() for reg in list_sources()]
 
 
-# Story 6.9: the ten retiring `scripts/*_check.py` (+ `docs/dashboard/
-# check_layout.py`) origins, each now a `pyforge.doctor.sources.__main__.
-# DISPATCH` entry -- paired here with the pixi task name that invokes it, so
-# a result row looks like a scanned detector's own `{"task": ...}` field.
+# Story 6.9: each `pyforge.doctor.sources.__main__.DISPATCH` entry that is a
+# detector -- paired here with the pixi task name that invokes it, so a result
+# row looks like a scanned detector's own `{"task": ...}` field.
 # The dispatch mapping itself is NOT re-declared here (imported from
 # `DISPATCH` at call time below) -- only the pixi-task-name pairing, which
 # has no other home, is.
@@ -329,9 +320,6 @@ _DOCTOR_SOURCE_TASKS: tuple[tuple[str, str], ...] = (
     # an unfolded station both pass (eventual consistency).
     ("chain-sprawl", "chain-sprawl-check"),
     ("fr-without-cap", "fr-without-cap-check"),
-    # Story 36.1 (CHNSTN-CAP-11): a fold is complete
-    # before its file moves -- offline, deterministic, read-only.
-    ("fold-complete", "fold-complete-check"),
     # Story 30.1 (DOCTOR-CAP-83): docs/MAP.md vs the four
     # Diátaxis quadrants -- missing link FAIL, unmapped page WARN.
     ("docs-map-hygiene", "docs-map-hygiene-check"),

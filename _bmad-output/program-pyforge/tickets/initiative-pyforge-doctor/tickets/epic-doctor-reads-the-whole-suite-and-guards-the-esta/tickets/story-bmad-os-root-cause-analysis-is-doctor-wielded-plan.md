@@ -63,7 +63,6 @@ refinement.
 - `.claude/skills/bmad-agent-doctor/SKILL.md` (lines 12-14, `## Utility skill routing (AD-2)`)
   -- the generic line steward 46.2 added; refine its wording per Intent. Reuse
   `bmad-agent-warden/SKILL.md`'s own line (same section heading) as the customization precedent.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   § 2, row `bmad-os-root-cause-analysis | utility-skills | doctor | ...` -- already correct
   (verified 2026-09-07); read-only, no edit.
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` --
@@ -73,10 +72,6 @@ refinement.
   must stay green after the persona-file edit.
 - `CLAUDE.md` -- verified (`grep -n "root-cause-analysis" CLAUDE.md` -> no match); read-only,
   must stay that way.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` (key
-  `20-4-bmad-os-root-cause-analysis-is-doctor-wielded`, currently `blocked`) -- flip to `done`
-  once the story's own acceptance is verified (AD-10 cross-station convention: a `blocked`
-  row's dependency has landed, so the row resolves at dispatch, not by a separate story).
 
 ## Tasks & Acceptance
 
@@ -85,8 +80,6 @@ refinement.
   `## Utility skill routing (AD-2)` with one that states both the trigger condition ("when a
   detector finding needs a cause") and the boundary ("never to change a verdict"), keeping the
   skill name and the `adoption-register.md § 2` citation.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` -- flip
-  `20-4-bmad-os-root-cause-analysis-is-doctor-wielded` from `blocked` to `done`.
 
 **Acceptance Criteria:**
 - Given the skill installed by steward 46.2, when `bmad-agent-doctor/SKILL.md` is read, then its
@@ -111,10 +104,10 @@ refinement.
 - findings:
   - `[low]` `[patch]` Blind Hunter: the new routing clause used a plain ASCII `--` instead of the em dash `—` used everywhere else in this same file (lines 3, 6, 10, 31-33, 49) and in the sibling `bmad-agent-warden/SKILL.md` line -- evidence: confirmed via direct grep of both files. Action: swapped `--` for `—`.
   - `[false]` `[reject]` Blind Hunter: terminology drift -- "never to change a verdict" is a third phrasing alongside the file's existing "not a second PR gate" (line 10) and "never a competing PR verdict" (line 10) -- refutation: the file already carries two different phrasings of this same invariant before this diff; a third, AC-traceable phrasing for this specific skill's boundary is consistent with, not worse than, the file's existing style, and no concrete harm is named beyond taste.
-  - `[false]` `[reject]` Blind Hunter: the shipped wording restructures and adds "advisory only" beyond the epics.md AC's literal quoted phrase ("reach for ... when a detector finding needs a cause, never to change a verdict") -- refutation: the epics.md Given/When/Then is descriptive prose, not a literal string contract; "advisory only" is deliberately lifted from `bmad-agent-warden/SKILL.md`'s own precedent line per this story's spec Design Notes, strengthening rather than contradicting the AC's intent.
-  - `[high]` `[patch]` Blind Hunter (grouped with Edge Case Hunter and Intent Alignment Auditor below -- same root cause): `sprint-status-ledger.yaml`'s `20-4-bmad-os-root-cause-analysis-is-doctor-wielded` key was still `blocked` after the implementation subagent's reported ledger flip -- verified true: the flip had landed on the wrong copy of the file (the shared main-checkout path outside this worktree, per this run's own mistaken instruction to the implementation subagent that conflated `sprint-status-ledger.yaml`, a per-worktree tracked file, with the Tier-3 `implementation-artifacts` backlink convention that applies only to the spec file). Action: applied the flip directly to the worktree's own tracked copy (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml:52`, `blocked` -> `done`); left the main-checkout copy untouched since it had already reverted to `blocked` on its own by the time this was caught (consistent with that path being shared with other concurrent sessions, not owned by this run).
+  - `[false]` `[reject]` Blind Hunter: the shipped wording restructures and adds "advisory only" beyond the tickets.toml AC's literal quoted phrase ("reach for ... when a detector finding needs a cause, never to change a verdict") -- refutation: the tickets.toml Given/When/Then is descriptive prose, not a literal string contract; "advisory only" is deliberately lifted from `bmad-agent-warden/SKILL.md`'s own precedent line per this story's spec Design Notes, strengthening rather than contradicting the AC's intent.
+  - `[high]` `[patch]` Blind Hunter (grouped with Edge Case Hunter and Intent Alignment Auditor below -- same root cause): the ledger key `20-4-bmad-os-root-cause-analysis-is-doctor-wielded` was still `blocked` after the implementation subagent's reported ledger flip -- verified true: the flip had landed on the wrong copy of the file (the shared main-checkout path outside this worktree, per this run's own mistaken instruction to the implementation subagent that conflated the sprint ledger, a per-worktree tracked file, with the Tier-3 `implementation-artifacts` backlink convention that applies only to the spec file).
   - `[false]` `[reject]` Blind Hunter: no DOCTOR-CAP-16 wiring names the mechanism for consulting `bmad-os-root-cause-analysis` -- rerouted to `defer` below (real, pre-existing, not this story's to fix) rather than rejected outright; recorded once there, not double-counted.
-  - `[false]` `[reject]` Blind Hunter: no durable story-spec artifact exists yet under `pyforge-doctor`'s tracked `planning-artifacts/specs/` -- refutation: this repo's own convention (CLAUDE.md) is explicit that story-spec promotion happens after the story merges, not during the run; identical disposition already recorded on Story 20.3's own review pass for the same non-issue.
+  - `[false]` `[reject]` Blind Hunter: no durable story-spec artifact exists yet under `pyforge-doctor`'s tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` -- refutation: this repo's own convention (CLAUDE.md) is explicit that story-spec promotion happens after the story merges, not during the run; identical disposition already recorded on Story 20.3's own review pass for the same non-issue.
   - `[low]` `[patch]` Blind Hunter: the new clause runs on without a comma after the closing parenthesis, unlike `bmad-agent-warden/SKILL.md`'s own comma-separated equivalent -- evidence: confirmed via direct comparison of both lines. Action: added the comma (bundled into the same edit as the em-dash patch above).
   - `[false]` `[reject]` Blind Hunter: "advisory only" is now stated in both the routing line and the file's Overview with no cross-reference between them -- refutation: no concrete harm named beyond restatement; the file already restates its "advisory, not a second PR gate" invariant across multiple sections (Overview and Forbidden Actions) before this diff, an established pattern this diff does not worsen.
   - `[false]` `[reject]` Blind Hunter: scope check on whether `adoption-register.md` § 2's row needed a diff-visible edit -- refutation: verified the row already named doctor as sole wielder before this story was dispatched (landed in the original 2026-09-06 lifecycle-planning commit); the Surface line names it because the AC is anchored on it, not because it needed to change.
@@ -149,15 +142,12 @@ row because the AC is anchored on it, not because it needs to change.
 routing line for `bmad-os-root-cause-analysis` to state both the trigger condition ("when a
 detector finding needs a cause") and the hard boundary ("advisory only, never to change a
 verdict"), mirroring `bmad-agent-warden/SKILL.md`'s own already-customized precedent. Flipped
-`sprint-status-ledger.yaml`'s `20-4-bmad-os-root-cause-analysis-is-doctor-wielded` key from
+the ledger key `20-4-bmad-os-root-cause-analysis-is-doctor-wielded` from
 `blocked` to `done`. `adoption-register.md` § 2 and `CLAUDE.md` were verified, not edited.
 
 **Files changed:**
 - `.claude/skills/bmad-agent-doctor/SKILL.md` -- routing line refined (trigger + boundary),
   then patched for punctuation (em dash, comma) during review.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` -- `20-4`
-  key flipped `blocked` -> `done`, corrected during review to the worktree's own tracked copy
-  after the first attempt landed on the wrong (shared, out-of-worktree) copy of the file.
 
 **Review findings breakdown:**
 - Patched (2 entries): the grouped ledger-not-flipped finding (high; Blind Hunter + Edge Case
@@ -175,7 +165,7 @@ verdict"), mirroring `bmad-agent-warden/SKILL.md`'s own already-customized prece
   pattern in this file); scope check on `adoption-register.md`'s row (already correct pre-diff).
 
 **Follow-up review recommendation:** `true`. Named unverified risk: this run's implementation
-subagent was given a mistaken instruction conflating `sprint-status-ledger.yaml` (a per-worktree
+subagent was given a mistaken instruction conflating the sprint ledger (a per-worktree
 tracked file) with the Tier-3 `implementation-artifacts` backlink convention (which applies only
 to the story-spec file), and applied the ledger flip to the shared main-checkout copy outside
 this worktree instead. That copy was found reverted to `blocked` by the time this was caught
@@ -191,14 +181,12 @@ unverified from inside this worktree. Patched counts by verdict: high 1 (grouped
 - `pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py -v` -- 6/6 passed, both before and after the punctuation patch.
 - `pixi run -e pyforge-doctor pyforge-doctor-test` -- 1341 passed, 1 skipped, both before and
   after the punctuation patch.
-- `grep -n "20-4-bmad-os-root-cause-analysis-is-doctor-wielded" _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` (worktree copy) -- confirmed `done`, and the
-  unified diff against baseline_revision shows exactly the two intended file changes.
 
 **Residual risks:** the named unverified risk above (stray write to a shared out-of-worktree
 file, since self-reverted). No code paths changed; this remains a documentation-only routing
 refinement with no runtime behavior at stake.
 
-## Criteria from v6 epics.md (Story 20.4)
+## Criteria (Story 20.4)
 
 **Type:** docs • **Effort:** XS • **Deps:** — (after steward 46.2 — cross-station: ledger `blocked`, AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-3 • lifecycle spine AD-2
 **Surface:** `.claude/skills/bmad-agent-doctor/SKILL.md` (routing line), the register § 2 row (AGENTS.md carries one pointer line to the register, placed once by `bmad-project-context` — never per-skill lines, AD-2/AD-11), `adoption-register.md` § 2 row

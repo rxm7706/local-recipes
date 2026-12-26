@@ -40,4 +40,3 @@ Minted 2026-09-25 from steward's `docs/dreams/pyforge-unifying-strategy.md` § *
 
 ## Notes
 
-- Converted from v6 `## Epic 21` (ledger key `epic-21`: done).

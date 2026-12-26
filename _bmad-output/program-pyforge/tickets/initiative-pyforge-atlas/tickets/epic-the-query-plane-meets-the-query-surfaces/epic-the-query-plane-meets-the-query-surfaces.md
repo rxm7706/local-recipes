@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Decomposes **`spec-atlas-query-dashboards`**
-(`planning-artifacts/specs/spec-atlas-query-dashboards/SPEC.md`) **ATLAS-CAP-48..ATLAS-CAP-50** — the
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`) **ATLAS-CAP-48..ATLAS-CAP-50** — the
 2026-08-27 extension minted from the three operator rulings dated 2026-08-26 in the steward
 strategy SPEC § Open Questions (`query-plane-face`: both faces, one boot script, parity part
 of done; `query-plane-catalog`: named new pipeline as the opt-in optimization layer, closed
@@ -31,7 +31,7 @@ no story home for dispatch).
 
 ## Outcome
 
-Decomposes `spec-atlas-query-dashboards` (`planning-artifacts/specs/spec-atlas-query-dashboards/SPEC.md`) ATLAS-CAP-48..ATLAS-CAP-50 — the 2026-08-27 extension minted from the three operator rulings dated 2026-08-26 in the steward strategy SPEC § Open Questions (`query-plane-face`: both faces, one boot script, parity part of done; `query-plane-catalog`: named new pipeline as the opt-in optimization layer, closed seven sealed; `query-plane-scribe-cutover`: dual-write — covered by steward 34.5, no atlas story owed).
+Decomposes `spec-atlas-query-dashboards` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`) ATLAS-CAP-48..ATLAS-CAP-50 — the 2026-08-27 extension minted from the three operator rulings dated 2026-08-26 in the steward strategy SPEC § Open Questions (`query-plane-face`: both faces, one boot script, parity part of done; `query-plane-catalog`: named new pipeline as the opt-in optimization layer, closed seven sealed; `query-plane-scribe-cutover`: dual-write — covered by steward 34.5, no atlas story owed).
 
 ## References
 
@@ -39,4 +39,3 @@ Decomposes `spec-atlas-query-dashboards` (`planning-artifacts/specs/spec-atlas-q
 
 ## Notes
 
-- Converted from v6 `## Epic 19` (ledger key `epic-19`: done).

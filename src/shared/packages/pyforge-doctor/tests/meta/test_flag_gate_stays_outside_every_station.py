@@ -1,4 +1,4 @@
-"""Structural contract -- CAP-2 of ``docs/governance/spec-feature-flag-governance/SPEC.md``
+"""Structural contract -- FTFLAG-CAP-2 of ``initiative-pyforge-guild``
 (doctor Story 34.2): the flag gate ships outside every station.
 
 **Why it lives in Doctor's own package.** The flag gate judges every Smith's story specs and can

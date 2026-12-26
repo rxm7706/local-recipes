@@ -9,13 +9,13 @@ difficulty: medium
 story: 120.2
 spec: foundry-regenerate-not-fold
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-regenerate-not-fold/.memlog.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-regenerate-not-fold/SPEC.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-regenerate-not-fold/ab-sync.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/.memlog.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/SPEC.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/modes.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 context:
   - docs/dreams/pyforge-unifying-strategy.md
   - docs/dreams/pyforge-steward.md
@@ -23,7 +23,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -52,7 +51,7 @@ Ledger key: `120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-le
 
 **Never:**
 - Never write a rule that leaves a 2026-11-10 question pending: every one is ruled.
-- Never hand-edit SPEC.md; never mint a capability (expiry judging folds into fcl:CAPBLT-CAP-2, the rules into fcl:CAPBLT-CAP-1).
+- Never hand-edit the initiative ticket; never mint a capability (expiry judging folds into fcl:CAPBLT-CAP-2, the rules into fcl:CAPBLT-CAP-1).
 
 ## Acceptance Criteria
 
@@ -90,7 +89,7 @@ Ledger key: `120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-le
   ```
 - **AC9 — both SPECs are not older than their memlogs.** Expected: exit 0.
   ```bash
-  python3 -c "import re,sys;g=lambda p:re.search(r'(?m)^updated:\s*[\x22\x27]?(\d{4}-\d{2}-\d{2})',open(p).read()).group(1);d=sys.argv[1];s,m=g(d+'/SPEC.md'),g(d+'/.memlog.md');print(s,m);sys.exit(0 if s>=m else 1)" _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-foundry-regenerate-not-fold && python3 -c "import re,sys;g=lambda p:re.search(r'(?m)^updated:\s*[\x22\x27]?(\d{4}-\d{2}-\d{2})',open(p).read()).group(1);d=sys.argv[1];s,m=g(d+'/SPEC.md'),g(d+'/.memlog.md');print(s,m);sys.exit(0 if s>=m else 1)" _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-foundry-capability-ledger
+  # for each of the two Specs: a python3 one-liner read the `updated:` date of the Spec and of its `.memlog.md`, printed both, and exited 0 when the Spec's was not the earlier
   ```
 - **AC10 — chain detectors.** Expected: exit 0.
   ```bash
@@ -100,7 +99,7 @@ Ledger key: `120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-le
   ```bash
   python3 -c "import re,sys;t=open('_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md').read();h=[l for l in t.splitlines() if re.match(r'- \*\*CAP-[234] — ',l)];bad=[l[:14] for l in h if '(ready 2026-' not in l or 'PR #1344' not in l or '(shipped' in l];print(len(h),bad);sys.exit(0 if len(h)==3 and not bad else 1)"
   ```
-- **AC12 — the seed is never Frame + Spec in the regenerate and ledger Specs.** Expected: each file prints :0 (fnr SPEC.md:34, fcl SPEC.md:62 and ab-sync.md:15 today).
+- **AC12 — the seed is never Frame + Spec in the regenerate and ledger Specs.** Expected: each file prints :0 (fnr the initiative ticket:34, fcl the initiative ticket:62 and ab-sync.md:15 today).
   ```bash
   grep -c 'Frame + Spec' _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md
   ```
@@ -123,7 +122,7 @@ Parent: `spec-foundry-regenerate-not-fold` fnr:REGEN-CAP-1..5; `spec-foundry-cap
 - Epic: Epic 120.
 - Ledger key: `120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once` (`backlog` at mint).
 - Deps: —.
-- Surface: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` (each SPEC.md is re-derived by `bmad-spec` through the anchored script render, never by hand).
+- Surface: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` (each initiative ticket is re-derived by `bmad-agent-po` through the anchored script render, never by hand).
 - Minted 2026-11-10 by the cutover-readiness mint (control-plane unit), one PR from branch `cutover-readiness-2026-11-10`.
 
 ## Verification
@@ -138,7 +137,7 @@ Parent: `spec-foundry-regenerate-not-fold` fnr:REGEN-CAP-1..5; `spec-foundry-cap
 - Each owner Dream (`docs/dreams/foundry-regenerate-not-fold.md`, `docs/dreams/foundry-capability-ledger.md`) takes a dated 2026-11-10 Realization-log pointer line, written at mint (by the integrator: those files are outside the steward mint's owned paths); this story writes none.
 - Cross-station: doctor:S-56.1 and doctor:S-56.2 read this story's schema; name this story spec in their inputs.
 
-## Criteria from v6 epics.md (Story 120.2)
+## Criteria (Story 120.2)
 
 As the operator,
 I want `spec-foundry-regenerate-not-fold` and `spec-foundry-capability-ledger` to follow the rulings, with the ledger's schema v1 and rule table written once in `modes.md`,
@@ -146,8 +145,7 @@ So that the generator, the check and doctor's detectors read one definition, and
 
 **Type:** docs • **Effort:** M • **Deps:** — • **FR/AD:** spec-foundry-regenerate-not-fold fnr:REGEN-CAP-1..5 / spec-foundry-capability-ledger fcl:CAPBLT-CAP-1..3 (markers, companions and the seed and flip wording; the CAP text was rendered at mint) • no FR, no AD
 **Flag:** none (`type: docs`, `flag-exempt: docs-only`: planning prose only, no runtime path)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` (each SPEC.md is re-derived by `bmad-spec` through the anchored script render, never by hand)
-**Spec:** `planning-artifacts/specs/spec-120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` (each initiative ticket is re-derived by `bmad-agent-po` through the anchored script render, never by hand)
 **Given** the mint rendered fnr REGEN-CAP-1..5 and fcl REGEN-CAP-1..2, while `ab-sync.md` names B the Frame writer, the fnr Why and the fcl Constraints say `Frame + Spec`, both Specs keep `pyforge.cutover_root` at `local-recipes` until the kernel list is green, and `modes.md` has four modes and no schema
 **When** memlog entries carry the markers (fnr REGEN-CAP-1 shipped with the amendment date, REGEN-CAP-2..4 `(ready 2026-11-10; not met: …)` naming the PR #1344 prototype, fcl REGEN-CAP-1..3 shipped), the seed wording, the flip Constraint and the `remode-2026-11-10.md` companion declaration; each Spec is re-derived once; `modes.md` § Schema v1 and § The rules of 2026-11-10 and `extract.md` are written
 **Then** `ab-sync.md` reads `| Dream, Frame, Spec and the capability ledger | **Writer** until the flip |`; neither Spec nor `ab-sync.md` names B the writer or says `Frame + Spec`; fnr REGEN-CAP-3 lists no frames duty; all eight CAP headings carry dated markers; neither Spec keeps the flag at `local-recipes` until a kernel list is green
@@ -155,6 +153,6 @@ So that the generator, the check and doctor's detectors read one definition, and
 **And** `dream-chain-check` and `chain-sprawl-check` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CAPBLT-CAP-1`, `CAPBLT-CAP-3`, `REGEN-CAP-1`, `REGEN-CAP-2`, `REGEN-CAP-3` and `REGEN-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 9304, the archived Story 120.2's `**FR/AD:**` field: spec-foundry-regenerate-not-fold fnr:CAP-1..5 / spec-foundry-capability-ledger fcl:CAP-1..3 (markers, companions and the seed and flip word
+The entry covers `CAPBLT-CAP-1`, `CAPBLT-CAP-3`, `REGEN-CAP-1`, `REGEN-CAP-2`, `REGEN-CAP-3` and `REGEN-CAP-4`.

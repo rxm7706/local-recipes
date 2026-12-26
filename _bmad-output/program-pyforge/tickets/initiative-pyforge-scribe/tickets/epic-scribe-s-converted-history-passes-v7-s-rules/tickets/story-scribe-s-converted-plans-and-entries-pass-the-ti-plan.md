@@ -9,7 +9,6 @@ spec: spec-pyforge-scribe
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-s-converted-history-passes-v7-s-rules/epic-scribe-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/foundry/capability-id-map.yaml
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
@@ -20,18 +19,14 @@ context:
 
 ## Intent
 
-**Problem:** the conversion of 2026-12 carried scribe's 44 Epics and 105 entries over from the v6 `epics.md` with their
-v6 ids and citations. `tickets.py trace` and doctor's `ticket-trace` source report 78 gaps on the tree, by five
-classes: ids no epic covers, ids an epic declares that none of its entries covers, plans that do not name an id their
-ticket covers, entries that wait on an epic their own epic does not declare, and epics that wait on an epic later in the
-build order. Doctor's source counts them against a tracked baseline that only shrinks and gates nothing yet.
+Doctor's source counts them against a tracked baseline that only shrinks and gates nothing yet.
 
 **Approach:** the session path of operator ruling 2026-12-18 (dg), on lane branch `v7c-scribe`, after Story 45.1 (this
 Story's `after`). Each class is fixed through Sofia's rules (`board.md`, `ticket.md`) and `STEWRD-CAP-200`'s limits:
 
 - *Plans that miss an id* name it: a done plan gains a `## Covers (v7 ids)` section that names the ids its ticket covers;
   its `status`, its body and its `baseline_revision` stay as they are.
-- *Uncovered ids* are restored only where the archived v6 `epics.md` proves it: a Story's `**FR/AD:**` line, read through
+- *Uncovered ids* are restored only where `tickets.toml` proves it: a Story's `**FR/AD:**` line, read through
   `docs/foundry/capability-id-map.yaml` (`cited_as`) where it names an absorbed Spec's capability. The cover goes on the
   epic (its file and its breakdown entry, kept equal) and, where the epic declares no requirement lines or declares the
   id, on the entry. Every id without such proof goes to `<SCRATCH>/uncovered-proposals.md` for the operator; this Story
@@ -45,9 +40,6 @@ Story's `after`). Each class is fixed through Sofia's rules (`board.md`, `ticket
 **Always:** the ids `tickets.py trace` declares stay the same 64; each restored cover cites its archived line; the
 story file's sixteen EARS clauses are the criteria.
 
-**Never:** a minted, split or renumbered id; another plan's `status` or any plan's `baseline_revision`; a `Parked:` or
-`Dropped:` line; a Dream, an `archive/` or `archive-v6/` file; a change to `tickets.py`, doctor's source or its baseline
-(`ticket-trace-baseline.json`); scribe's code.
 
 ## Acceptance Criteria
 
@@ -71,7 +63,7 @@ plan does not restate them. Each is checked under Verification and its evidence 
 - `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the 47 files doctor's source hands for scribe>`
   exits 0 (the lint count stays 0).
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-scribe`, `memlog-fidelity-check` and
-  `v6-planning-path-check` exit 0; `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test` exits 0; scribe's
+  `canonical-names-check` exit 0; `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test` exits 0; scribe's
   `test_spec_not_behind_memlog.py` passes.
 - no plan's `status` or `baseline_revision` differs from `9bab3a0565`, except this Story's plan, which moves by `tickets.py mark`.
 
@@ -124,7 +116,7 @@ names an absorbed Spec's capability (`spec-scribe-knowledge-layers` CAP-5 for `S
 `docs/foundry/capability-id-map.yaml` lists it under the scribe id (`cited_as`); `spec-pyforge-scribe` CAP-n and `FR-n (CAP-n)`
 name the id directly. The arrows of the `SCRIBE-REQ-n` lines were not read as evidence.
 
-| Id | Entries that now cover it | Archived line (`archive-v6/epics.md`) |
+| Id | Entries that cover it | Evidence line |
 | --- | --- | --- |
 | `SCRIBE-CAP-1` | 37.3 | 1549 |
 | `SCRIBE-CAP-5` | 17.1 | 665 |
@@ -198,7 +190,7 @@ no Story waits on itself), not the mutual wait of ruling (dr), so no wait became
 | `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the 47 files>` | 0 |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-scribe` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` | 0 (585 passed, 5 skipped) |
 | `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test` | 0 (459 passed, 1 skipped) |
 | `pixi run --frozen -e pyforge-scribe python -m pytest -q .../tests/meta/test_spec_not_behind_memlog.py` | 0 (26 passed) |

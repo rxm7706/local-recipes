@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json
@@ -19,7 +18,6 @@ context:
   - scripts/_ci_surface_gates_render.py
   - docs/how-to/pause-ci.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py
-  - docsite/tools/ci_surfaces_tile.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing_ci_pauses.py
 declared_low_risk: false
 ---
@@ -122,7 +120,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.3, `steward ci status`): one row per surface with a
   verdict, `drift` meaning declared differs from live, and `--json` "the one shape the Doctor, Herald and Marshal
-  consumers read". This story makes that shape carry the master switch. It mints no CAP and changes no `SPEC.md`.
+  consumers read". This story makes that shape carry the master switch. It mints no CAP and changes no initiative ticket.
 - **Governance.** `ci.py` and `data/ci-status-schema.json` are on `spec-pyforge-steward`'s and `spec-pyforge-core`'s
   surfaces; `test_ci_status.py` on `spec-pyforge-steward`'s; `docs/how-to/pause-ci.md` on `spec-pyforge-doctor`'s
   (`scripts/.spec-surface-baseline.json`).
@@ -231,7 +229,7 @@ Every criterion runs the real `run_status` against a recorded `gh` fixture (the 
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.3's `steward ci status`). No CAP is minted, and no
-  `SPEC.md` text changes.
+  the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, item 1.
 - Epic: Epic 103 (new). Epic 99, which shipped STEWRD-CAP-166, is `done`, so the fix opens a new epic with the two other
   2026-10-14 follow-ups. `epic-103` and `epic-103-retrospective` are minted with it.
@@ -296,7 +294,7 @@ Residual risks: marshal landing line still lists master by `live_switch_value` o
 - 2026-10-14: minted from `DW-steward-101-1-1` (operator ruling 2026-10-14, recorded with Story 101.1). `type: fix`,
   no flag, no CAP. Bound to `spec-pyforge-steward` STEWRD-CAP-166 through Story 99.3.
 
-## Criteria from v6 epics.md (Story 103.1)
+## Criteria (Story 103.1)
 
 As the operator reading doctor's findings, the dossier tile or a landing's PR body while `PAUSE_ALL_CI` is on,
 I want the CI status report to carry the master switch and mark every surface it skips as paused,
@@ -305,13 +303,12 @@ So that none of the three readers says CI ran when it did not.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-166 (Story 99.3); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups) • closes `DW-steward-101-1-1`
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py` (`_build_rows` about :565, `_status_payload` about :714), `src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json` (one optional row property), `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py`, `docs/how-to/pause-ci.md` (the **Master switch** paragraph)
-**Spec:** `planning-artifacts/specs/spec-103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses.md`
 **Given** `846d8383f5`. `_build_rows` emits rows for registry surfaces and unregistered switches only, and counts `conventions.master` as registered, so `PAUSE_ALL_CI` never has a row; each verdict reads only the row's own switch, though every push, pull-request and schedule job reads `vars.PAUSE_ALL_CI != 'true'`. Doctor's `ci_pause_drift` WARNs only on `drift`, `stuck` and an overdue review; herald's tile lists every non-`live` row; marshal's landing rule lists a row only when its own `live_switch_value` is `true`
 **When** `pyforge steward ci status --json` runs with the master unset, `"false"` or `"true"`
 **Then** the payload has one `master:PAUSE_ALL_CI` row (declared `live`, the variable's live value, `live` while off, `drift` with a detail while on); every row whose jobs read the master, derived from the workflow files by `_ci_surface_gates_lib`'s parser, reads `paused` with a detail while it is on, below `drift`, `stuck` and `overdue`, and carries `paused_by_master`; drift is still judged on each row's own switch; the schema gains only the optional `paused_by_master` boolean and keeps its eight verdicts
 **And** with the master off every other row is unchanged; the master-on payload, kept as a steward fixture its test regenerates, read by doctor's, herald's and marshal's own code in their own environments gives one doctor WARN naming the master, a tile listing the master and every gated row, and a marshal list containing `master:PAUSE_ALL_CI`, with no consumer file changed; `docs/how-to/pause-ci.md` says what the report shows; four mutations fail named tests; `pyforge-steward-test`, `pyforge-doctor-test`, `pyforge-herald-test` and `lint-types` are green, and each governing Spec's memlog reconciles the changed paths before its scoped stamp
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 7087, the archived Story 103.1's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (Story 99.3); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups) • closes `DW-steward-101-1-1`
+The entry covers `STEWRD-CAP-166`.

@@ -80,9 +80,6 @@ empty or partial glob cannot pass vacuously.
   four-file enumeration this story's derivation should end up agreeing with (not import from
   directly unless that's the simplest correct approach — the two checks are for different
   concerns, base-layer convention vs. pixi-version pinning).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-pixi-container-image/` (or
-  wherever its Constraints section lives) — update the "until ≥2 Containerfiles diverge" line to
-  read against four Containerfiles.
 - `src/platform/compose/mcp-host/Containerfile` (read-only reference) — the previously-omitted,
   currently-compliant file this story brings under governance; no content change expected unless
   the new synthetic-regression test reveals an actual violation (not expected — the epic states it
@@ -146,7 +143,7 @@ Status: done
 
 **Files changed:**
 - `tests/packaging/test_containerfile_base_layer_convention.py` — derived file list, discovery tests, mcp-host synthetic regressions, updated floor counts
-- `spec-pixi-container-image/SPEC.md` — resolved DISAGREE paragraph; guard now derives from tracked tree
+- the Spec `spec-pixi-container-image` — resolved DISAGREE paragraph; guard now derives from tracked tree
 - `spec-16-4-…md` — story status and run metadata
 
 **Review:** 1 medium patch applied (untracked exclusion test). No deferrals. No rejected findings.
@@ -157,7 +154,7 @@ Status: done
 
 **Residual risks:** Module import calls `git ls-files` at load time; environments without git would fail at collection (consistent with other repo gates that require git).
 
-## Criteria from v6 epics.md (Story 16.4)
+## Criteria (Story 16.4)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pixi-container-image CAP-1 (restated 2026-09-09: *enumerated by glob, never a hard-coded list*) • steward Epic 49 (C6 effect gate)
 **Surface:** `tests/packaging/test_containerfile_base_layer_convention.py`

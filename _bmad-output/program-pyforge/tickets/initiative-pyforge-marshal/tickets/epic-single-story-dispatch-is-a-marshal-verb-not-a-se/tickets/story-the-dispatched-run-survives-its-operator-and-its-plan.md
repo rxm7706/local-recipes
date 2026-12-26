@@ -35,7 +35,7 @@ baseline_revision: e76e1818de6
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-164)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-164)
 - Journal + attach/resume (AD-22/AD-25/AD-30); Epic 1 work-preservation discipline
 - `cli/dispatch.py`, `dispatch_supervisor`, `core/status.py`
 - Tests: terminal-survival, attach/resume, unsupervised reconcile, journal timing fields
@@ -53,7 +53,7 @@ Merge policy: admin merge (`gh pr merge 706 --merge --admin --repo rxm7706/local
 Summary: Story 22.6 (FR-193 MARSHL-CAP-164) adds `marshal factory dispatch-attach` / `dispatch-resume` to re-spawn dead completion supervisors, journals per-story timing (`dispatch-timing` with baseline→final revisions for Epic 23), preserves failed dispatch work under `failed/<story>/changes.patch`, and extends `marshal status` with supervision/timing/preserve fields from journal + process facts alone. Completes Epic 22 dispatch slice (MARSHL-CAP-159..MARSHL-CAP-164).
 Files:
 - `core/dispatch_preserve.py`, `core/dispatch_survival.py` — preserve paths + timing/supervision pure helpers
-- `cli/dispatch.py`, `cli/spin.py` — dispatch-attach/resume verbs, supervisor re-spawn
+- `cli/dispatch.py`, `cli/loop_run.py` — dispatch-attach/resume verbs, supervisor re-spawn
 - `dispatch_supervisor/__main__.py` — timing + preserve journaling on completion
 - `cli/status.py`, `core/status.py`, `ports/vcs.py`, `adapters/vcs_git.py` — status overlay + worktree patch capture
 - `core/findings.py`, `core/verdict.py` — MRS-DISP-023..026
@@ -61,7 +61,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6219 passed**, 12 deselected.
 Finalize: chore commit on main after merge (ledger key `22-6-the-dispatched-run-survives-its-operator-and-its-journal-carries-the-timing-signal` → done).
 
-## Criteria from v6 epics.md (Story 22.6)
+## Criteria (Story 22.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-164)
 **Surface:** journal + attach/resume (AD-22/AD-25/AD-30 precedents), Epic 1's work-preservation discipline
@@ -73,6 +73,6 @@ recovery (the `changes.patch` analog); and the journal records per-story start/e
 baseline→final revisions — making dispatch the at-source producer of the effort signal
 Epic 23 renders (E23 consumes; neither depends on the other landing first).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-164` and `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-CAP-164` from `archive-v6/epics.md` line 3618 (Story 22.6's `**FR/AD:**` line: `spec-marshal-single-story-dispatch, CAP-6`); `MARSHL-REQ-193` from `archive-v6/epics.md` line 3618 (Story 22.6's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-CAP-164` and `MARSHL-REQ-193` (FR-193).

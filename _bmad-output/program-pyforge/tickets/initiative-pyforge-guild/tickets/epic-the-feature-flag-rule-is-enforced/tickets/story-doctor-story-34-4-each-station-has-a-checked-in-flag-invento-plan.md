@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-each-station-has-a-checked-in-flag-inventory-of-plan.md` (its status reads `done`).
 - The work that enforces the rule: `scripts/flag_inventory.py` writes a checked-in inventory of each station's runtime capabilities under `docs/governance/flag-inventory/`, joined to the one flag tree.
 
-## Covers (v7 ids)
+## Covers
 
 - FTFLAG-CAP-7: Doctor shall inventory each station's runtime-reachable capabilities against the flag tree, so each Smith can retrofit one flag per capability.
 

@@ -36,7 +36,7 @@ AUTHOR_ARGS = [
     "--what",
     "deprecated",
     "--why",
-    "superseded",
+    "replaced by v2",
     "--migration",
     "swap urls",
     "--deadline",

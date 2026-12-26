@@ -5,8 +5,7 @@ inputs (story Dev Notes "Domain-prefix rule": the chosen prefix->pipeline
 map is declared ONCE here so the checks are deterministic, not
 red-by-construction):
 
-- ``PREFIX_TO_PIPELINE``  — catalog-name prefix -> archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 5.2
-  pipeline.
+- ``PREFIX_TO_PIPELINE``  — catalog-name prefix -> pipeline.
 - ``EXPECTED_PIPELINE_COUNTS`` — per-pipeline entry counts (35 sources +
   38 outputs = 73 total; recorded in the A2 Dev Agent Record).
 - ``FLIP_LIST``           — the TTL-gated entries Story A3 flips to
@@ -188,7 +187,7 @@ EXPECTED_LIVE_OVERRIDE_POINTS = {
     "S3_PARQUET_BASE_URL",
     # Story 21.4 (Tier 1, CAP-2) — the ONLY 2 new override points the story adds
     # (Anaconda main + Basilisk /v1/packages reuse ANACONDA_CHANNEL_BASE_URL /
-    # BASILISK_BASE_URL). No legacy resolve_*_urls helper either way — they follow
+    # BASILISK_BASE_URL). No resolve_*_urls helper backs either — they follow
     # globals.yml's "new sources add exactly one override point" rule.
     "ANACONDA_DIST_BASE_URL",
     "AOSS_PREMIUM_BASE_URL",
@@ -211,7 +210,7 @@ STORY_23_1_OVERRIDE_POINTS = {
     "FEDORA_SRC_BASE_URL",
 }
 # ...plus the reserved 20th (A2-A2 / FR-19). Story B8 LANDED its nodes, but
-# no legacy resolve_*_urls helper ever backed it (the reserved slot was
+# no resolve_*_urls helper backs it (the reserved slot was
 # pre-declared, not ported) — which is exactly why it stays pinned SEPARATELY
 # from the 19 helper-backed live points (same statement as globals.yml).
 RESERVED_OVERRIDE_POINTS = {"BASILISK_BASE_URL"}
@@ -249,8 +248,8 @@ PATHS_ENV_VARS = {
 
 # Story 21.1: the three § 3.4 external-refresh store paths — exact key ->
 # expected `${paths.data_root}/<suffix>` suffix. No dedicated env var of
-# their own any more (superseded VDB_STORE_PATH / OSV_OFFLINE_STORE_PATH /
-# PYPI_CONDA_MAP_PATH — nothing in the codebase reads those names any more).
+# their own (nothing in the codebase reads VDB_STORE_PATH / OSV_OFFLINE_STORE_PATH /
+# PYPI_CONDA_MAP_PATH).
 DERIVED_STORE_PATHS = {
     "vdb_store": "stores/vdb",
     "osv_offline_store": "stores/osv",

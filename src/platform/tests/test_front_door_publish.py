@@ -69,9 +69,9 @@ def test_seed_lane1_homepage_is_idempotent_and_serves_root(client: Client) -> No
 def test_seed_lane1_homepage_replaces_wagtail_default_page_at_the_slug() -> None:
     """wagtailcore's initial data seeds a plain Page at slug "home" under root.
 
-    The seeder used to call add_child() straight over it and die on the duplicate
+    A seeder that calls add_child() straight over it dies on the duplicate
     slug from post_migrate -- i.e. during test-database creation, so every
-    DB-marked test errored before running. It must move the placeholder aside,
+    DB-marked test errors before running. It must move the placeholder aside,
     seed the HomePage at the slug, and drop the placeholder once no Site uses it.
     """
     root = Page.get_first_root_node()

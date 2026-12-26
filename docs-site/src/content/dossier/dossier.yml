@@ -574,7 +574,7 @@ sections:
   measured: '2026-11-26'
   blocks:
   - type: quote
-    md: '"Kedro/Dagster/DuckDB data-pipeline migration of the cf_atlas orchestrator (pyforge.atlas namespace package
+    md: '"Kedro/Dagster/DuckDB data-pipeline migration of the conda_forge_atlas orchestrator (pyforge.atlas namespace package
       beside pyforge.warden)." — the package''s own `pyproject.toml`'
   - type: stats
     stats:
@@ -686,9 +686,9 @@ sections:
     tone: amber
     label: Worth knowing before you rely on it
     body:
-    - 'The `cf_atlas` SQLite orchestrator, which Atlas is the rewrite of, is in the repository with its pixi tasks.
+    - 'The `conda_forge_atlas` SQLite orchestrator, which Atlas is the rewrite of, is in the repository with its pixi tasks.
       Atlas''s own code reads none of it. Retiring it is gated: `may_retire_legacy` answers no until a signed comparison,
-      run with real credentials, shows the legacy views and Atlas''s agree; none is recorded.'
+      run with real credentials, shows that orchestrator''s views and Atlas''s agree; none is recorded.'
     - 'Several subsystems are built to run offline and are not wired to a live service: the agent-to-agent channel
       is in-process only, retrieval defaults to an offline embedder, the "factory" crews run deterministically with
       their language-model and Wagtail connections left to be injected, and the Artifactory adapter is exercised
@@ -696,7 +696,7 @@ sections:
     - '`query_plane_cache` reads a source that nothing produces, and the `django-atlas` board page shows fixture
       rows, not Atlas data.'
   - type: verify
-    md: 'Not established from source: whether the legacy orchestrator is run anywhere, and whether the Dagster schedules
+    md: 'Not established from source: whether the `conda_forge_atlas` orchestrator is run anywhere, and whether the Dagster schedules
       are deployed.'
 - id: doctor
   kind: station
@@ -707,7 +707,7 @@ sections:
   measured: '2026-11-26'
   blocks:
   - type: quote
-    md: '"Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + cf_atlas
+    md: '"Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + conda_forge_atlas
       signals into one schema-validated DoctorReport." — the package''s own `pyproject.toml`'
   - type: stats
     stats:
@@ -988,9 +988,11 @@ sections:
   - type: engines
     engines:
     - name: bmad-loop
-      verb: '`factory spin / attach / resume / checkpoint`'
+      verb: '`factory loop / attach / resume / checkpoint`'
       body:
-      - A separate program with its own review, retry and landing. Marshal renders its policy and reads its journals.
+      - 'A separate program with its own review, retry and landing. Marshal renders its policy and reads its journals.
+        `loop`, `attach` and `resume` are parked with the loop homes: each refuses with `MRS-LOOP-019` and exit 2
+        until a released bmad-loop reads the ticket tree and drives `bmad-agent-dev`.'
     - name: bmad-agent-dev
       verb: '`factory dispatch / dispatch-attach / dispatch-resume / drain`'
       body:
@@ -1335,9 +1337,9 @@ sections:
       in-flight plans, planning pointers, named docs,
       the local `git log` and session transcripts. **Recall** reads only what compile produced.'
     - '`recall` ranks by plain token overlap, with no language model and no network. `--mode` narrows it to `planning`,
-      `memory` or `code`; `--scope <slug>` to one project; and it never returns a stale or superseded record. `index
-      build`, `report` and `refresh` maintain a declared-artifacts index, and `catalog bmad-estate` renders or checks
-      `docs/reference/bmad-estate-llms-full.md`.'
+      `memory` or `code`; `--scope <slug>` to one project; and it never returns a stale record or one a later record
+      supersedes. `index build`, `report` and `refresh` maintain a declared-artifacts index, and `catalog bmad-estate`
+      renders or checks `docs/reference/bmad-estate-llms-full.md`.'
     - 'Exit codes: 0 on success, 1 only when `catalog bmad-estate --check` finds drift, and 2 for a usage error
       or anything that stopped it running.'
   - type: h3
@@ -1355,7 +1357,7 @@ sections:
     - 'Team memory is tracked: one file per entry under `.agents/memory/<type>/`, one line in the hub that lists it, and one line per hub in `MEMORY.md`. The
       compiled graph is derived and ignored by git. Where the graph is stored is chosen by `PYFORGE_GRAPHSTORE_OWNER`:
       a flat JSON file by default (owner `scribe`), PostgreSQL with pgvector (owner `steward`), or Atlas''s DuckDB
-      file (owner `atlas`). A superseded record is marked ended, never deleted.'
+      file (owner `atlas`). A record that a later one names in `supersedes:` is marked ended, never deleted.'
   - type: h3
     num: S.4
     text: Relationships

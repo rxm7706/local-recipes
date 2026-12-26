@@ -71,7 +71,6 @@ factory successfully brought that dream to life.
 > story) and stays the voice + design surface. Charter: [[pyforge-herald]].
 
 ### Key Responsibilities & Workflows
-* **Design↔Code Bridge:** Owning the `herald` CLI (seed / pull / watch / export) that makes Claude Design and the repo one surface — decks round-trip, no manual downloads ([[pyforge-herald|design-code-bridge]]).
 * **Presentation Generation:** Ingesting raw concepts from **The Dream** to auto-render slide layouts (**The Deck**) for stakeholders and developers alike.
 * **Telemetry Infographics:** Converting the output files of Atlas and Warden into intuitive, math-calculated vector graphics, timeline charts, and dependency charts.
 * **Update Compilation:** Aggregating commit deltas, pipeline milestones, and metadata into crisp weekly updates and executive highlights.
@@ -79,9 +78,6 @@ factory successfully brought that dream to life.
 
 ### CLI Cadence
 ```bash
-# Seed a Dream's deck into Claude Design / pull the designed result back (the bridge)
-herald deck seed pyforge-charter && herald deck pull pyforge-charter
-
 # Capture a raw vision/dream and generate the initial strategic slide deck
 herald deck generate --prompt "Build More Architect Dreams: AI Platform Concept" --output ./docs/vision_deck.pptx
 
@@ -106,7 +102,7 @@ turning requirements into validated code without relying on "vibe coding."
 * **Official modules** — **BMM** (core, 34+ workflows) · **BMB** (BMad Builder — custom agents & workflows) · **TEA** (Test Architect — risk-based test strategy) · **BMGD** (Game Dev Studio — Unity / Unreal / Godot) · **CIS** (Creative Intelligence — innovation, brainstorming, design thinking).
 * **Web bundles** — selected BMad skills packaged as **Google Gemini Gems** and **ChatGPT Custom GPTs** for flat-rate upfront planning (brainstorming, product brief, PRFAQ, PRD, UX, market & industry research), then bring the artifacts into the IDE. `bmadcode.com/web-bundles`.
 * **Community plugins** — e.g. [skill-forge](https://github.com/armelhbobdad/bmad-module-skill-forge), a Jira delivery bridge.
-* **Autonomy** — **bmad-loop** + **bmad-dev-auto** for unattended, gated dev loops.
+* **Autonomy** — **bmad-loop** + **bmad-agent-dev** for unattended, gated dev loops.
 
 ### Core Identity
 * **Role:** Autonomous Build Factory Supervisor & Orchestrator
@@ -122,8 +118,8 @@ turning requirements into validated code without relying on "vibe coding."
 * **Spec Marshalling:** Ingesting markdown or YAML system specifications (**The Spec**, which solidifies **The Dream**) and breaking them down into highly targeted, isolated instruction blocks for sub-agents.
 * **Agent Mobilization:** Spawning and monitoring tactical sub-agents assigned to specialized roles (e.g., generating tests, drafting logic, or writing documentation).
 * **Defect Containment:** Intercepting errors, compiling stdout/stderr logs from failed test runs, and piping them back to sub-agents as explicit instructions for automated self-healing.
-* **Monorepo & Multi-Project Operation** *(moved from Herald, 2026-07-23)*: the machinery that runs many Dreams at once — project registration + switching (`scripts/bmad-switch`), per-project config/artifact isolation, and **concurrent loop homes** (`scripts/bmad-loop-worktree`: one worktree per loop, Tier-3 single-sourced).
-* **Cross-Agent Portability** *(moved from Herald, 2026-07-23)*: BMAD running on whichever agent the team uses — Devin, GitHub Copilot (incl. agents), Claude, Cursor — the method never vendor-locked ([[agent-portability]]); Herald keeps the comms face.
+* **Monorepo & Multi-Project Operation** *(moved from Herald, 2026-07-23)*: the machinery that runs many Dreams at once — project registration, per-project config/artifact isolation, and **concurrent loop homes** (`scripts/bmad-loop-worktree`: one worktree per loop, Tier-3 single-sourced).
+* **Cross-Agent Portability** *(moved from Herald, 2026-07-23)*: BMAD running on whichever agent the team uses — Devin, GitHub Copilot (incl. agents), Claude, Cursor — the method never vendor-locked (agent-portability); Herald keeps the comms face.
 
 ### CLI Cadence
 ```bash
@@ -131,7 +127,7 @@ turning requirements into validated code without relying on "vibe coding."
 marshal init --spec ./docs/system_spec.md
 
 # Spin up the factory, assign sub-agents, and run iterative code loops
-marshal factory spin --pipeline standard --target ./src
+marshal factory loop --pipeline standard --target ./src
 
 # Force sub-agents to evaluate code against tests and self-heal if necessary
 marshal gate evaluate --suite unit-tests
@@ -268,7 +264,7 @@ prescribing the fix before they become outages.
 * **Pre-flight Diagnostics:** A `doctor` self-check verifies every required engine and toolchain is present and correctly configured before Marshal spins the factory.
 * **Fleet Health Monitoring:** Continuously tracking feedstock health, version staleness, upstream drift, new advisories, and abandonment signals across the shipped estate.
 * **Remediation Guidance:** Translating health findings into prioritized, actionable worklists — what to patch, upgrade, or retire, and in what order.
-* **Verdict on the Marshal's conformance** *(ratified 2026-07-28)*: the cross-cutting practices — [[agent-tool-surface]], [[agent-portability]], [[agentic-sdlc-autonomy]] — are owned by the Marshal but bind all eight stations. Marshal detects, each station remediates its own row, and **the Doctor holds the verdict on Marshal's own row** — the one station that would otherwise grade itself. This is §5's *the hand that builds is never the gate that judges*, applied to process rather than code, and it follows existing precedent: the `JFROG_API_KEY` leak was a Steward remediation **on a Doctor finding**. *Governance is kept separate:* the Marshal may not weaken, re-threshold or disable a check that judges the Marshal — a conformance gate is amendable by its subject only through the Doctor's verdict, exactly as Mason cannot pass its own build by lowering Warden's bar. ***Scope, ruled 2026-09-14:*** *this prohibition reads **broadly**. "A check that judges the Marshal" is any check that can red a Marshal pull request — not only a conformance check on the three practices named at the head of this bullet. The analogy above settles it: Mason's build is not one of those three either, and the rule still reaches it, because the rule is about the **structural position of the threshold**, not about which practice is being measured. Live violation found the same day: `pyforge.marshal.coverage_gate` and its `coverage_thresholds.toml` ship inside the marshal package while `coverage-gates.yml` runs that gate over all eight stations, marshal included, with no `continue-on-error` — so a three-line `[stations.marshal]` edit to a file marshal owns lowers marshal's own blocking floor with no Doctor in the loop. Tracked for remedy; see [[coverage-gate-independence]].*
+* **Verdict on the Marshal's conformance** *(ratified 2026-07-28)*: the cross-cutting practices — agent-tool-surface, agent-portability, agentic-sdlc-autonomy — are owned by the Marshal but bind all eight stations. Marshal detects, each station remediates its own row, and **the Doctor holds the verdict on Marshal's own row** — the one station that would otherwise grade itself. This is §5's *the hand that builds is never the gate that judges*, applied to process rather than code, and it follows existing precedent: the `JFROG_API_KEY` leak was a Steward remediation **on a Doctor finding**. *Governance is kept separate:* the Marshal may not weaken, re-threshold or disable a check that judges the Marshal — a conformance gate is amendable by its subject only through the Doctor's verdict, exactly as Mason cannot pass its own build by lowering Warden's bar. ***Scope, ruled 2026-09-14:*** *this prohibition reads **broadly**. "A check that judges the Marshal" is any check that can red a Marshal pull request — not only a conformance check on the three practices named at the head of this bullet. The analogy above settles it: Mason's build is not one of those three either, and the rule still reaches it, because the rule is about the **structural position of the threshold**, not about which practice is being measured. Live violation found the same day: `pyforge.marshal.coverage_gate` and its `coverage_thresholds.toml` ship inside the marshal package while `coverage-gates.yml` runs that gate over all eight stations, marshal included, with no `continue-on-error` — so a three-line `[stations.marshal]` edit to a file marshal owns lowers marshal's own blocking floor with no Doctor in the loop. Tracked for remedy; see [[coverage-gate-independence]].*
 
 ### CLI Cadence
 ```bash
@@ -382,20 +378,20 @@ steward budget enforce --cap 1500usd/month
   below); the harness is the unit of governance; the station is the unit of
   accountability. Never invent a fourth register.
 - **"Spec" has four senses — say which.** The word is overloaded; these are distinct:
-  **the Spec** (`planning-artifacts/specs/spec-<slug>/SPEC.md`, the five-field
-  contract — the primary sense, capital S); **the planning chain** (PRD → architecture
-  → epics, the Spec's *decomposition*); **story specs** (per-story intent contracts,
-  tracked and durable); **legacy intake specs** (`docs/specs/`, phasing out). Never
-  call **the Spec** a "kernel" — that is `bmad-spec`'s internal jargon for its five-field
-  shape, and it demotes the most load-bearing artifact in the ecosystem to a tool
+  **the Spec** (the station's initiative ticket, the five-field contract — the primary
+  sense, capital S); **the planning chain** (PRD → architecture → epics, the Spec's
+  *decomposition*); **story specs** (per-story intent contracts, tracked and durable);
+  **legacy intake specs** (Tier 1, retired).
+- Never call **the Spec** a "kernel" — that is `bmad-agent-po`'s internal jargon for its
+  five-field shape, and it demotes the most load-bearing artifact in the ecosystem to a tool
   detail. *(Narrowed 2026-09-14: the ban is on that sense only. Three other senses are
   legitimate and in load-bearing use — a station's broad **umbrella spec** as against its
-  narrow story specs ("kernel spec", `spec-surface-overlap-tolerance`); the regenerated
-  core of B ("foundry kernel", Epic 54); and `guild-roster.json`'s "governance kernel".
-  Say which sense, as with Gate. This Charter used the banned form itself at the
-  Realization-log entry below, and `_bmad-output/EXEMPLAR-STANDARD.md` builds a named
-  "kernel/companion rule" on it — both of which the narrowed ban leaves standing, because
-  neither is calling the Spec a kernel.)*
+  narrow story specs ("kernel spec", `spec-surface-overlap-tolerance`); the regenerated core
+  of B ("foundry kernel", Epic 54); and `guild-roster.json`'s "governance kernel". Say which
+  sense, as with Gate. This Charter used the banned form itself at the Realization-log entry
+  below, and `_bmad-output/EXEMPLAR-STANDARD.md` builds a named "kernel/companion rule" on it
+  — both of which the narrowed ban leaves standing, because neither is calling the Spec a
+  kernel.)*
 - **The console keeps its terminal idiom**: masthead *PyForge · Guildhall*; the
   `pyforge ❯` prompt stays lowercase (a prompt is a technical surface).
 
@@ -420,7 +416,7 @@ documents change by **recorded amendment** (the Realization log), never by silen
 ### 2. The Spec — the unit of *contract*
 
 Where the Charter governs the **workers**, the Spec governs the **work**. It is the
-five-field contract (`SPEC.md`: Why · Capabilities · Constraints · Non-goals · Success
+five-field contract (the initiative ticket: Why · Capabilities · Constraints · Non-goals · Success
 signal) that BMAD distils from a Dream, and to which every downstream artifact is
 bound. It is the most load-bearing artifact in the ecosystem, because *spec-driven* is
 only true where a Spec exists to drive from — a plan without one is a plan, not a
@@ -468,7 +464,7 @@ died mid-story — the beings were literally killed — and the stations held: v
 stayed valid, committed work was recoverable, the contracts (specs, exit codes,
 frozen schemas) did not blink. Model tiering is the same property (swapping sonnet
 for opus swaps the being at the station; the obligations do not move), and
-[[agent-portability]] is the property at framework scale. Offices outlive
+agent-portability is the property at framework scale. Offices outlive
 officeholders — that is why the system survives its own mortality.
 
 **Every Dream is owned by exactly one station** (`owner:` in its frontmatter) —
@@ -484,7 +480,7 @@ Two clarifications, because both were live gaps until 2026-07-25:
   Realization log. Supersedes "owning is not becoming.")* The station owns the
   **chain**: a Dream's planning artifacts — Spec, PRD, architecture, epics,
   stories — live in the owning Smith's project. Atlas owning
-  [[unity-data-stack]] means that chain lives under `pyforge-atlas/`.
+  unity-data-stack means that chain lives under `pyforge-atlas/`.
   **It does not rename the package.** What ships is declared by the Spec's
   `surface:`, which is independent of which planning tree hosts it:
   `spec-deckcraft` under `pyforge-herald/` still builds `apps/deckcraft/**`, not
@@ -549,9 +545,8 @@ load-bearing, not poetic:
   CFE craft — Marshal's dev sessions pick up Mason's knowledge without becoming Mason.
   Rule 2: a skill sharpened by one effort upgrades **every future wielder**. Identity
   cannot be shared; equipment can. That asymmetry is the compounding-knowledge engine.
-- **Blades version; beings don't.** Skills carry semver, changelogs, retros. The
-  Smith wielding CFE v8 is the same one who wielded v6 — continuity of
-  accountability across upgraded capability.
+- **Blades version; beings don't.** Skills carry semver, changelogs, retros. The Smith wielding CFE v8 is the same
+  one who wielded v7 — continuity of accountability across upgraded capability.
 
 ### 7. The Guildhall — the unit of *accountability made real* (and the human's seat)
 
@@ -633,7 +628,7 @@ Working table: `spec-intelligence-hub/vocabulary-map.md`.)*
 The whitepaper names **six** shared abstractions — Frames · Cogs · Ops ·
 Guards · Gates · Tracks — and tiers **Organizational Memory** separately, as
 Layer-1 infrastructure rather than a seventh peer. *(Corrected 2026-09-14: this
-paragraph, `spec-intelligence-hub/SPEC.md` and `vocabulary-map.md` had all
+paragraph, the `spec-intelligence-hub` Spec and `vocabulary-map.md` had all
 folded Organizational Memory into the list and called them seven. The
 cross-walk table below still carries its row — the mapping is right, only the
 count and the tiering were wrong — and none of this section's substantive
@@ -659,9 +654,8 @@ agent treats “Cog” as a ninth Smith.
 
 *(Amended 2026-09-24 — steward Story 59.3 / `spec-vocabulary-one-name-one-job`
 CAP-3 (folded 2026-09-17 into `spec-pyforge-steward` CAP-133 — the id above is
-the originating capability, CAP-133 is where it lives now). Source:
-`archive/docs/dreams/vocabulary-one-name-one-job.md` § Operator rulings (accepted
-2026-09-15), Rulings 5 and 6.)*
+the originating capability, CAP-133 is where it lives now). Source: the operator
+rulings accepted 2026-09-15, Rulings 5 and 6.)*
 
 BMAD has its own daily nouns — Epic, Story, Sprint, PRD, Retrospective — and,
 same as the Hub whitepaper's vocabulary above, they have no walk of their
@@ -670,15 +664,15 @@ onto** this Lexicon; they **do not join** it.
 
 | BMAD term | Nearest Lexicon / estate surface |
 |---|---|
-| Epic | a capability grouping inside a Spec's decomposition, recorded in that station's `epics.md` |
-| Story | the numbered unit BMAD's chain produces from a Spec, tracked as a row in that station's `sprint-status-ledger.yaml` |
-| Sprint | a batch of Stories drawn for one `marshal factory spin` pass, tracked implicitly through that pass's own rows in the station's `sprint-status-ledger.yaml` — not a distinct artifact of its own |
-| PRD | a decomposition artifact beside the Spec, under `planning-artifacts/`, produced only for product/platform scope |
+| Epic | a capability grouping inside a Spec's decomposition, recorded in that station's `tickets.toml` |
+| Story | the numbered unit BMAD's chain produces from a Spec, tracked as an entry of that station's ticket tree, its status in its plan or its result file |
+| Sprint | a batch of Stories drawn for one `marshal factory loop` pass, tracked implicitly through each of those Stories' own status, in its plan or its result file — not a distinct artifact of its own |
+| PRD | a decomposition artifact beside the Spec, in the station's initiative folder, produced only for product/platform scope |
 | Retrospective | the mechanism that re-forges a Skill once an effort closes (Lexicon noun 6's Rule 2: "a skill sharpened by one effort upgrades **every future wielder**") |
 
 `Spec` deliberately has no row above and no reverse-walk entry below: BMAD
 and this estate already use the identical word for the identical thing —
-`bmad-spec` derives the same Spec this repo's planning chain binds to — so
+`bmad-agent-po` derives the same Spec this repo's planning chain binds to — so
 there is nothing to cross-walk.
 
 Three divergences, named in the open rather than left to infer:
@@ -691,19 +685,18 @@ Three divergences, named in the open rather than left to infer:
    `realized`, because CAP-7's Guildhall half is still unbacked, long after
    its stories landed). None of the three stands in for either of the
    others.
-2. **Ledger `blocked` is Guild-only.** `sprint-status-ledger.yaml`'s
-   `blocked` key has no BMAD counterpart — it is this estate's own
-   mechanism for a Story an operator has deliberately halted, and only an
+2. **`blocked` is the operator's to lift.** `blocked` is a status of
+   BMAD's ticket store too; this estate's own rule on it is that a plan
+   reads `blocked` for a Story an operator has deliberately halted, and only an
    operator flips it back.
-3. **BMAD's `optional` is a correctly-reused term, not an invented one.**
-   The story-ledger's `optional` value reuses BMAD's own retrospective
-   lattice, used exactly where it belongs (Ruling 5's own wording). This is
-   a separate, unrelated fact from a Dream sitting at `pitched` (Ruling 6,
-   `archive/docs/dreams/vocabulary-one-name-one-job.md`) — the two share no spelling
-   and nothing else beyond being stated side by side here: `pitched` is a
-   rung on the Dream ladder, used only once Herald has actually made the
-   case (a deck exists) and the Spec is still `draft`, never required and
-   never backfilled onto an existing Dream.
+3. **BMAD's `optional` is a correctly-reused term, not an invented one.** The
+   story-ledger's `optional` value reuses BMAD's own retrospective lattice, used
+   exactly where it belongs (Ruling 5's own wording). This is a separate,
+   unrelated fact from a Dream sitting at `pitched` (Ruling 6) — the two share
+   no spelling and nothing else beyond being stated side by side here: `pitched`
+   is a rung on the Dream ladder, used only once Herald has actually made the
+   case (a deck exists) and the Spec is still `draft`, never required and never
+   backfilled onto an existing Dream.
 
 **Reverse walk — Lexicon nouns with no BMAD counterpart:** Charter, Guild,
 Stations, Guildhall, Skills. `Spec` is the deliberate exception, explained
@@ -836,12 +829,10 @@ The model this Charter constitutes is not only *ours*. It is three things at onc
   day zero; and **brownfield**, layering the model onto an existing repo without
   disturbing what already runs. **This repo was the first brownfield adoption.**
 
-What is real: the **master vision deck** (`presentations/pyforge-genesis/`, retained
-under its original directory name as a published artifact with a Claude Design twin);
-the **origin document** `archive/docs/bmad-setup-plan.md` — *"greenfield + brownfield,
-multi-project, unattended"* — the plan that set this repo up, of which the seed is the
-generalization beyond one repo; and the operating model itself, proven in production
-here.
+What is real: the **master vision deck** (`presentations/pyforge-genesis/`, a
+published artifact); the plan that set this repo up — *"greenfield + brownfield,
+multi-project, unattended"* — of which the seed is the generalization beyond one
+repo; and the operating model itself, proven in production here.
 
 **The seed is what gets installed; the installer is what installs it**, and the two
 are different nouns — the first is constitutive and lives here, the second is
@@ -889,7 +880,7 @@ doctor check --env --engines
 herald deck generate --prompt "Architecting AI Networks" --output ./docs/vision_deck.pptx
 
 # Step 2 · Marshal spins up the factory floor to auto-generate code from the Spec contract
-marshal factory spin --spec ./docs/system_spec.md --method bmad
+marshal factory loop --spec ./docs/system_spec.md --method bmad
 
 # Step 3 · Atlas charts the multi-registry dependency map of the generated code
 atlas map --python 3.11 --ecosystem dual
@@ -945,20 +936,17 @@ herald broadcast slack,email --channel engineering-updates
 
 - **2026-09-14 (amendment, ruling)** — **`Track` is qualified in prose**, completing CAP-4's
   other half. Hub's *evidence Track* (`track.json`, Story 53.3) and BMAD's *planning track*
-  (Quick Flow / BMad Method / Enterprise) had shared one word with nothing naming the clash.
-  The operator chose the **stricter** remedy here than for `Gate`: not "name the collision and
-  say which", but write both out — *evidence Track*, *planning track* — wherever either appears.
-  The asymmetry is deliberate and worth recording: the planning-lane sense is **public-facing**,
+  (Quick Flow / BMad Method / Enterprise) had shared one word with nothing naming the clash. The
+  operator chose the **stricter** remedy here than for `Gate`: not "name the collision and say
+  which", but write both out — *evidence Track*, *planning track* — wherever either appears. The
+  asymmetry is deliberate and worth recording: the planning-lane sense is **public-facing**,
   taught on the Agentic-SDLC deck, while the evidence sense is what the estate's own code emits,
   so a reader meeting either in isolation has no context to disambiguate from. `Gate`'s three
-  senses all live inside the estate, where context usually supplies the answer.
-  Applied this pass to the surfaces we own: the 20 legacy intake-spec header rows in
-  `docs/specs/` and the live slide fragment. **Deliberately not applied** to
-  `presentations/agentic-sdlc/project/*` — those are byte-pulls from Claude Design, and editing
-  them locally would manufacture exactly the Design↔repo drift the 2026-08-01 amendment
-  (line ~826) was written to stop; the Design side has to change first. The two dated
-  `src/marp/*-2026-0*.md` snapshots keep their original wording, historical prose keeping its
-  original names. Closes `DW-VOCAB-2026-09-14-9`'s carried half.
+  senses all live inside the estate, where context usually supplies the answer. Applied this
+  pass to the surfaces we own: the 20 legacy intake-spec header rows in `docs/specs/` and the
+  live slide fragment. The two dated `src/marp/*-2026-0*.md` snapshots keep their original
+  wording, historical prose keeping its original names. Closes `DW-VOCAB-2026-09-14-9`'s carried
+  half.
 
 - **2026-09-14 (amendment, scope narrowing)** — **the "kernel" ban is narrowed to its one real
   target.** § Branding banned the word outright; the estate then went on using it in four senses,
@@ -984,7 +972,7 @@ herald broadcast slack,email --channel engineering-updates
   cross-walk-never-join, the Cogs/Smith collision, and the reverse walk (Charter · Guild ·
   Stations have no Hub counterpart) are all independent of how many abstractions upstream
   publishes. Two downstream artifacts inherited the same error and are corrected in the same pass:
-  `spec-intelligence-hub/SPEC.md` and its `vocabulary-map.md`. Found by the 2026-09-14 three-source
+  the `spec-intelligence-hub` Spec and its `vocabulary-map.md`. Found by the 2026-09-14 three-source
   reconciliation, which read the whitepaper directly rather than trusting our own restatement of
   it — the failure mode being that the count had been copied forward three times without anyone
   re-reading the source. Closes `DW-VOCAB-2026-09-14-1`.
@@ -1044,23 +1032,18 @@ herald broadcast slack,email --channel engineering-updates
   the verdict on Marshal's row — a question of fact (does that value ever leave the loop?), not
   of vocabulary, so the ruling above does not pre-judge it.
 
-- **2026-08-08 (amendment)** — **`owner: guild` closes at one Dream; `pyforge-genesis`
-  retires as a name and is absorbed here** (operator decision). §5 previously read
-  *"reserved for the **two** Dreams that precede the stations — this Charter … and
-  `pyforge-genesis`, the operating-model seed,"* (its link to the retired Dream unlinked on 2026-10-24, doctor Story
-  30.4) and located both chains in a `pyforge-genesis` project. That project had already dissolved on 2026-08-02, leaving
-  the constitutive pair split across two Dreams and two `docs/governance/` Specs for no
-  remaining reason: the installer half had moved to the Marshal on 2026-07-28, and what
-  was left was one record with two names. The seed's content is preserved verbatim as
-  § *Satellite: The Seed*; the Lexicon and membership capabilities fold into
-  `spec-pyforge-charter` as CAP-5..CAP-8. Retired artifacts are archived, never deleted:
-  `archive/docs/dreams/pyforge-genesis.md` and
-  `archive/docs/governance/spec-pyforge-genesis/`. `GUILD_DREAMS` drops to one entry in
-  **both** mirrors (`scripts/bmad_drift_check.py`, `pyforge.doctor.sources.fleet_scan`) in this
-  same commit, per the standing duplicated-constant constraint. **What did not change:**
-  the constitutive tier still exists and is still owned by no Smith — the circularity
-  argument that kept the Charter out of a station's tree in the first place is
-  untouched; one guild Dream is still not zero.
+- **2026-08-08 (amendment)** — **`owner: guild` closes at one Dream; `pyforge-genesis` retires as a name and is
+  absorbed here** (operator decision). §5 previously read *"reserved for the **two** Dreams that precede the stations
+  — this Charter … and `pyforge-genesis`, the operating-model seed,"* (its link to the retired Dream unlinked on
+  2026-10-24, doctor Story 30.4) and located both chains in a `pyforge-genesis` project. That project had already
+  dissolved on 2026-08-02, leaving the constitutive pair split across two Dreams and two `docs/governance/` Specs for
+  no remaining reason: the installer half had moved to the Marshal on 2026-07-28, and what was left was one record
+  with two names. The seed's content is preserved verbatim as § *Satellite: The Seed*; the Lexicon and membership
+  capabilities fold into `spec-pyforge-charter` as CAP-5..CAP-8. `GUILD_DREAMS` drops to one entry in **both**
+  mirrors (`scripts/bmad_drift_check.py`, `pyforge.doctor.sources.fleet_scan`) in this same commit, per the standing
+  duplicated-constant constraint. **What did not change:** the constitutive tier still
+  exists and is still owned by no Smith — the circularity argument that kept the Charter out of a station's tree in
+  the first place is untouched; one guild Dream is still not zero.
 - **2026-08-08 (addition)** — **§5 gains *Outcome and mechanism — where a story lives***.
   Four Specs across four stations independently asked the same unanswerable question —
   `jira-github-projects-sync` Q5 ("marshal vs steward"), `herald-moments-2-4-live-backend`
@@ -1072,8 +1055,8 @@ herald broadcast slack,email --channel engineering-updates
   clarification of §5's existing accountability separation, applied to collaboration
   rather than to judgment.
 - **2026-07-28 (ratified)** — **§6 the Doctor holds the verdict on the Marshal's
-  conformance.** The three cross-cutting practices ([[agent-tool-surface]],
-  [[agent-portability]], [[agentic-sdlc-autonomy]]) are Marshal-owned but bind all eight
+  conformance.** The three cross-cutting practices (agent-tool-surface,
+  agent-portability, agentic-sdlc-autonomy) are Marshal-owned but bind all eight
   stations, and until now nothing checked horizontally — every gate in the repo was
   vertical, each station's suite testing its own code. That is how the tool surface reached
   **2-station-of-6 coverage, with Marshal itself at zero**, inside a Dream marked
@@ -1133,24 +1116,25 @@ herald broadcast slack,email --channel engineering-updates
 - **2026-07-25** — the program console named: **PyForge · Guildhall** — the Charter constitutes the Guild; the Guildhall is where its work stands open.
 - **2026-07-25** — terminology sealed: **Forgemasters = agents = personas, wielding Skills** (brand · category · technical; Skills = unit of execution, not identity); constitutive line landed under the mission; H1 retitled.
 - **2026-07-25** — **§ The Lexicon** landed: the six-noun constitutional model (legitimacy · body · identity · accountability · execution · visibility), the authorization/audit chain, and the mission-to-noun mapping — refined from the operator-approved writeup.
-- **2026-07-25** — **the Spec named, the Smiths renamed** (operator correction): the
-  Lexicon gains **§2 The Spec — the unit of *contract***, closing a hole in a
+- **2026-07-25** — **the Spec named, the Smiths renamed** (operator correction):
+  the Lexicon gains **§2 The Spec — the unit of *contract***, closing a hole in a
   spec-driven constitution that had six organizational nouns and no word for the
-  contract itself; "kernel" retired as `bmad-spec` tool-jargon, with the four senses of
-  "spec" disambiguated in § Branding. **Forgemasters → Smiths**: one syllable, carries
-  the forge without repeating it, no rank baggage. Seven nouns; the chain now reads
-  Charter → Spec → Guild → Smiths → Stations → Skills → Guildhall.
+  contract itself; "kernel" retired as `bmad-agent-po` tool-jargon, with the four
+  senses of "spec" disambiguated in § Branding. **Forgemasters → Smiths**: one
+  syllable, carries the forge without repeating it, no
+  rank baggage. Seven nouns; the chain now reads Charter → Spec → Guild → Smiths →
+  Stations → Skills → Guildhall.
 - **2026-07-25** — accuracy correction (from the Warden research backfill): the Charter billed Warden as a flat "6-Axis" auditor while shipped v1 gates **four** axes; 5–6 are the
   Dream's Vision tier. Marked explicitly — overstating our own coverage is the one thing a
   never-false-green product cannot do in its own constitution.
 - **2026-07-31** — **Execution Doctrine clarified: Marshal sequences on verdicts it never authors** (operator ruling, propagated the same day through Marshal's Spec as a constraint, its PRD, and two new architecture decisions). Gating a downstream step on an upstream station's outcome reads that station's durable, schema-validated verdict artifact, pinned to the tree revision it judged — never an invocation of the judging station, never a re-derivation of its verdict. States explicitly what the doctrine already implied: sequencing is the read-only case of "the hand that builds is never the gate that judges," not an exception to it.
 - **2026-08-01** — housekeeping: two Design-side Lexicon artifacts in the `agentic-sdlc` deck (the summary slide and the "Lexicon → Charter → repo" worked-example slide, plus their two standalone poster exports) were found still describing the **pre-2026-07-25** six-noun model — "Forgemasters," no Spec row, a stale 25-Dream count. Corrected to the current seven-noun Lexicon and pulled into the repo for the first time (they had existed only in Design since 2026-07-25, never pulled — the exact class of drift the byte-exact-pull discipline in `docs/how-to/presentation-deck.md` exists to catch). No constitutional content changed; this is a downstream artifact catching up to an amendment already three entries above it.
 - **2026-08-02** — housekeeping, not a constitutional change: this Dream's own Spec kernel
-  (`spec-pyforge-charter`) moved from `_bmad-output/projects/pyforge-genesis/planning-artifacts/specs/`
-  to `docs/governance/spec-pyforge-charter/`, alongside the Lexicon's, when the `pyforge-genesis`
-  BMAD project dissolved (see that Dream's Realization log and `_bmad-output/EXEMPLAR-STANDARD.md`'s
-  amendment). No Smith absorbed it — the Charter still names no station accountable for itself.
-  The Charter's own text is unchanged.
+  (`spec-pyforge-charter`) moved to `docs/governance/spec-pyforge-charter/`, alongside the
+  Lexicon's, when the `pyforge-genesis` BMAD project dissolved (see the 2026-08-08 entry of this
+  log, and `_bmad-output/EXEMPLAR-STANDARD.md` § *INV-2*, which names the guild's initiative as
+  the home of the Charter's chain). No Smith absorbed it — the Charter still names
+  no station accountable for itself. The Charter's own text is unchanged.
 - **2026-09-09 (status correction, not an amendment)** — `pitched` → `specified`, per the
   fleet-readiness decision batch 2026-09-09 (row guild-B1 and Table A). This Dream's own Spec
   has been at `in-progress` since the 2026-08-08 fold and has carried CAP-1..CAP-8 through five
@@ -1182,7 +1166,7 @@ herald broadcast slack,email --channel engineering-updates
   - **Two questions are now open on the Spec's memlog, one closed.** Closed: `owner: guild`
     **stays** — it names the *absence of a station*, the one legal way a Dream has no accountable
     Smith, which is a job no other value does, so CAP-4 is satisfied rather than strained; §5
-    gains that reason on the next re-derive. Open: the **Guildhall referent** — `[[factory-console]]`
+    gains that reason on the next re-derive. Open: the **Guildhall referent** — `factory-console`
     is `superseded`, the Pages console retired-and-guarded, and the three live surfaces (Atlas's
     Vizro board, the Wagtail CMS, eight `django-*` portals) include none of Marshal's, while
     Herald's Spec still cites "the Guildhall is Marshal's"; because §7 is a Lexicon noun the
@@ -1203,7 +1187,7 @@ herald broadcast slack,email --channel engineering-updates
     2026-09-10): `_load_constitutive()` reads `guild_dreams`; a second roster
     entry is honored; roster failure warns and falls back. Do **not** mint a
     second doctor epic for the same verb. The Spec body still names the old
-    mirror until the next `bmad-spec` re-derive (memlog appended). HELD reason
+    mirror until the next `bmad-agent-po` re-derive (memlog appended). HELD reason
     that remains: **CAP-7 / CAP-2** — Guildhall referent still open; no
     successor surface refuses an unattributable row. Autonomy L1–L5 stays
     teaching-only on steward 59.4 until that hall exists.
@@ -1212,7 +1196,7 @@ herald broadcast slack,email --channel engineering-updates
   second instance of the 09-14 shape ("a gate that judges all eight Smiths").
   The structural test holds: its `chain-sprawl-check` grades every Smith's
   Dream/Spec count — steward alone carries 22 open Dreams and cannot judge
-  itself — where the counter-precedent [[vocabulary-one-name-one-job]] stays
+  itself — where the counter-precedent vocabulary-one-name-one-job stays
   steward's because it grades no one's row. The 09-14 entry's "first and only
   instance" is historical from this date. Mechanism stories stay Doctor's;
   per-station fold stories stay each Smith's. **Same entry, a reading:**
@@ -1225,7 +1209,7 @@ herald broadcast slack,email --channel engineering-updates
   is auditable. **Enforcement gap recorded** (Constraint *Gating amendments
   on tooling*): the detector does not exist yet; the reading is asserted, not
   enforced, until it lands. Artifacts moved in the same commit:
-  `guild-roster.json`, README row, this entry, the Spec memlog. `SPEC.md`
+  `guild-roster.json`, README row, this entry, the Spec memlog. The initiative ticket
   not hand-edited; re-derive on the next amendment (09-14 precedent).
 
 - **2026-09-18 (amendment, declaration)** — **The Spec ladder's eight statuses

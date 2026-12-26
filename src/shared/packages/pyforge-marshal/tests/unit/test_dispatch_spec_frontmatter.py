@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from pyforge.marshal.adapters.vcs_git import GitVcs
+from pyforge.marshal.core.dispatch_harness_done import is_plan_or_result_file
 from pyforge.marshal.core.dispatch_spec_frontmatter import (
     SPEC_FRONTMATTER_GATE_CODE,
     DispatchSpecFrontmatterResult,
@@ -81,7 +82,7 @@ def _story_spec_frontmatter_dup_keys(text: str) -> set[str]:
 
 
 def test_is_tracked_story_spec_path() -> None:
-    rel = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-96-1-x.md"
+    rel = "_bmad-output/projects/pyforge-marshal/specs/spec-96-1-x.md"
     assert is_tracked_story_spec_path(rel)
     assert not is_tracked_story_spec_path("docs/dreams/x.md")
 
@@ -89,20 +90,21 @@ def test_is_tracked_story_spec_path() -> None:
 def test_story_spec_paths_in_changed_scopes_to_story_specs() -> None:
     paths = story_spec_paths_in_changed(
         (
-            "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-a.md",
+            "_bmad-output/projects/pyforge-marshal/specs/spec-a.md",
             "src/foo.py",
         )
     )
-    assert paths == ("_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-a.md",)
+    assert paths == ("_bmad-output/projects/pyforge-marshal/specs/spec-a.md",)
 
 
-def test_tracked_story_specs_carry_each_top_level_frontmatter_key_once() -> None:
+def test_tracked_plans_carry_each_top_level_frontmatter_key_once() -> None:
     repo_root = _repo_root()
     files = [
         p
         for p in subprocess.check_output(["git", "-C", str(repo_root), "ls-files"], text=True).splitlines()
-        if "/planning-artifacts/specs/spec-" in p and p.endswith(".md")
+        if is_plan_or_result_file(Path(p))
     ]
+    assert files, "the ticket tree tracks no plan to judge"
     offenders: list[tuple[str, list[str]]] = []
     for rel in files:
         text = (repo_root / rel).read_text(encoding="utf-8")
@@ -143,9 +145,9 @@ def test_herald_shape_keeps_newer_true() -> None:
 
 
 def test_doctor_shape_keeps_newer_one(tmp_path: Path) -> None:
-    spec_dir = tmp_path / "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs"
+    spec_dir = tmp_path / "_bmad-output/projects/pyforge-doctor/specs"
     spec_dir.mkdir(parents=True)
-    rel = "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-test.md"
+    rel = "_bmad-output/projects/pyforge-doctor/specs/spec-test.md"
     spec_path = spec_dir / "spec-test.md"
     spec_path.write_text(
         "---\ntitle: t\nreview_loop_iteration: 0\nstatus: done\n---\n\nbody\n",
@@ -171,9 +173,9 @@ def test_doctor_shape_keeps_newer_one(tmp_path: Path) -> None:
 
 
 def test_ambiguous_same_commit_refuses(tmp_path: Path) -> None:
-    spec_dir = tmp_path / "_bmad-output/projects/pyforge-steward/planning-artifacts/specs"
+    spec_dir = tmp_path / "_bmad-output/projects/pyforge-steward/specs"
     spec_dir.mkdir(parents=True)
-    rel = "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-test.md"
+    rel = "_bmad-output/projects/pyforge-steward/specs/spec-test.md"
     spec_path = spec_dir / "spec-test.md"
     subprocess.run(["git", "init"], cwd=tmp_path, check=True, capture_output=True)
     spec_path.write_text(
@@ -201,9 +203,9 @@ def test_ambiguous_same_commit_refuses(tmp_path: Path) -> None:
 
 
 def test_equal_values_collapse_to_one_line(tmp_path: Path) -> None:
-    spec_dir = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
+    spec_dir = tmp_path / "_bmad-output/projects/pyforge-marshal/specs"
     spec_dir.mkdir(parents=True)
-    rel = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-test.md"
+    rel = "_bmad-output/projects/pyforge-marshal/specs/spec-test.md"
     spec_path = spec_dir / "spec-test.md"
     text = (
         "---\n"
@@ -250,7 +252,7 @@ class _CollapseVcs:
 
 
 def test_apply_commits_when_story_spec_changed(tmp_path: Path) -> None:
-    rel = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-x.md"
+    rel = "_bmad-output/projects/pyforge-marshal/specs/spec-x.md"
     spec_dir = tmp_path / "wt" / rel
     spec_dir.parent.mkdir(parents=True, exist_ok=True)
     spec_dir.write_text(
@@ -304,7 +306,7 @@ def test_verification_journals_spec_frontmatter_when_collapsed(tmp_path: Path, m
 
 def test_mutation_without_pre_verify_call_fails_ac2(tmp_path: Path) -> None:
     """AC8: removing the pre-verify call leaves a repeat in place (fixture shape)."""
-    spec_dir = tmp_path / "_bmad-output/projects/pyforge-herald/planning-artifacts/specs"
+    spec_dir = tmp_path / "_bmad-output/projects/pyforge-herald/specs"
     spec_dir.mkdir(parents=True)
     spec_path = spec_dir / "spec-test.md"
     spec_path.write_text(
@@ -355,7 +357,7 @@ def test_apply_returns_empty_when_changed_files_raises(tmp_path: Path) -> None:
 
 
 def test_apply_records_blame_failure(tmp_path: Path) -> None:
-    rel = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-x.md"
+    rel = "_bmad-output/projects/pyforge-marshal/specs/spec-x.md"
     spec_path = tmp_path / rel
     spec_path.parent.mkdir(parents=True)
     spec_path.write_text(
@@ -379,7 +381,7 @@ def test_apply_records_blame_failure(tmp_path: Path) -> None:
 
 
 def test_apply_leaves_uncommitted_when_commit_raises(tmp_path: Path) -> None:
-    rel = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-x.md"
+    rel = "_bmad-output/projects/pyforge-marshal/specs/spec-x.md"
     spec_path = tmp_path / rel
     spec_path.parent.mkdir(parents=True)
     spec_path.write_text(

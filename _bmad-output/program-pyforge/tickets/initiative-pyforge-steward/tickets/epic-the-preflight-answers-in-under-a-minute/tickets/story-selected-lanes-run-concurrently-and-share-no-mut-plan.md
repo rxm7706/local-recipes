@@ -52,7 +52,7 @@ Type / Effort / Deps: feature / M / S-71.2.
 - Do not change which lanes run (Story 71.2) or what a lane runs (Stories 71.4–71.6).
 - Do not start Postgres or any other service — scribe's Postgres stays on the not-covered list (`scribe-pg-up` first); the not-covered list does not grow.
 - Do not write outside `.steward/` and the lanes' own scratch dirs.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -87,7 +87,7 @@ Ledger status at mint: `backlog`.
 Status: done  
 Verification: `pixi run --frozen -e pyforge-steward pyforge-steward-test` (2185 passed); `python scripts/spec_surface_reconcile.py` (exit 0 after memlog reconcile on `spec-pyforge-steward`).
 
-## Criteria from v6 epics.md (Story 71.3)
+## Criteria (Story 71.3)
 
 As the operator on a 16-core laptop where one core was working,
 I want the selected lanes to run at the same time without stepping on each other,

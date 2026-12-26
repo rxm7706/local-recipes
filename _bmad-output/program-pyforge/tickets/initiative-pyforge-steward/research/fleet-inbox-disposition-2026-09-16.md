@@ -12,8 +12,8 @@ status: approved
 
 **Scope.** After PR #1379 minted tracked story specs for steward 59–62, doctor 23–24, and
 Herald 21.10 / 23.x, the operator asked what else in intake, Dream seeds, and deferred
-registers still needed **story decomposition** (`epics.md` + ledger keys +
-`spec-<ledger-key>.md`) so `marshal factory dispatch` / `bmad-build-auto` can run.
+registers still needed **story decomposition** (`tickets.toml` + ledger keys +
+`spec-<ledger-key>.md`) so `marshal factory dispatch` / `bmad-agent-dev` can run.
 
 **Ruling.** The rest of the inbox is **not a second decompose wave**. Most `specified`
 Dreams and `ready` SPECs already have epics; frontmatter was never flipped. Taking them
@@ -22,8 +22,8 @@ each row says what was decided and why, so a later session can reopen a named it
 without rediscovering the whole inbox.
 
 **Method.** Live join on `origin/main` at `b13856d281` (#1379): Dream frontmatter,
-`SPEC.md` `status:` / `open_questions:`, each station's `epics.md` +
-`sprint-status-ledger.yaml`, `DEFERRED_SPECS` in `pyforge.doctor.sources.board`,
+the initiative ticket `status:` / `open_questions:`, each station's `tickets.toml` +
+status ledger, `DEFERRED_SPECS` in `pyforge.doctor.sources.board`,
 `docs/intake/`, legacy `docs/specs/` (`bmad_drift_check.py --specs`), scribe
 `later-caps.md`, and the tracked deferred-work ledgers. No blocked ledger key was
 flipped. No intake tree was archived here — that is doctor Story 23.4.
@@ -41,7 +41,6 @@ dispositions **decompose vs dispatch vs park**.
 | Steward 59–62 | 19 stories | Repo-only. Start this campaign first (fleet-wide drain lock). | Stories + specs on `main` (#1379). |
 | Doctor 23–24 | 10 stories | After steward, or after that campaign ends. **23.4** is how leftover intake leaves the tree. | Same. |
 | Herald 22.1 + 23.1 / 23.2 / 23.5–23.8 | Repo | Specs exist (22.1 pre-existed; 23.x on #1379). | Same. |
-| Herald 21.6–21.9 | Specs already on `main` | Claude Design push is the AC. | Spec gap is closed; ACs are Design. |
 | Herald 21.10 | Spec on #1379 | After those Design pushes. | Registry story waits on decks that exist in Design. |
 | Herald 21.4 | Still no story spec | Design-gated. Mint a spec only if marshal must see the key. | Do not treat missing spec as a new epic. |
 
@@ -86,7 +85,7 @@ corrects the inbox README so the 2026-09-16 ruling is visible before 23.4 moves 
 
 | Dream | Disposition | Next act |
 |---|---|---|
-| `status-body-consistency` | **Only new Spec → Story worth minting.** Spec still `draft`. | Answer the scope OQ (Dreams+Specs vs all planning prose), `bmad-spec` to `ready`, **one** doctor epic. |
+| `status-body-consistency` | **Only new Spec → Story worth minting.** Spec still `draft`. | Answer the scope OQ (Dreams+Specs vs all planning prose), `bmad-agent-po` to `ready`, **one** doctor epic. |
 | `pixi-candidate-currency` | Doctor 21.7 `done`. **Flipped `realized` this PR.** | None. |
 | `spec-surface-overlap-tolerance` | Marshal Epic 42 shipped #1378. **Flipped `realized` this PR.** | None. |
 | `deferred-work-resolution-sweep` | Keep as a **program** Dream. | After status-body, optionally one re-verify story — not a ledger dump. |
@@ -125,4 +124,4 @@ The operator confirmed three rulings and left the Guildhall referent (Q1) open.
 | **Q4** | Charter Dream stays **`specified`**. `realized` would lie the same way `shipped` on the Spec would. | Frontmatter stays `specified`. STEWRD-CAP-3 leftover is closed in code; HELD is now **STEWRD-CAP-7 / STEWRD-CAP-2** (unbacked hall) only. |
 | **Q1** | Still open. | No Vizro / Wagtail / portal / Hub product until a Charter amendment names the hall. |
 
-Charter and autonomy stay in `DEFERRED_SPECS`. STEWRD-CAP-7 / AUT-3 wait on Q1. Charter `SPEC.md` still names `chain.py:96` as hardcoded — that body is stale; append the memlog, do not hand-edit the Spec; re-derive on the next Charter amendment.
+Charter and autonomy stay in `DEFERRED_SPECS`. STEWRD-CAP-7 / AUT-3 wait on Q1. Charter the initiative ticket still names `chain.py:96` as hardcoded — that body is stale; append the memlog, do not hand-edit the Spec; re-derive on the next Charter amendment.

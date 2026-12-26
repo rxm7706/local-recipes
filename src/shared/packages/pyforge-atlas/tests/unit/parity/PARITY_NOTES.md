@@ -23,8 +23,8 @@ B1's fixtures are **representative legacy-shaped seeds** that encode the per-pha
 `downloads_source` per row ∈ {anaconda-api, s3-parquet} (never `merged` — that
 is a run-summary label only, CFA:189-193; corrected by the B1 follow-up review),
 s3-only breakdowns, and
-calendar-month `downloads_30d`). They prove the migrated node reproduces the legacy
-contract shape + values on the representative case.
+calendar-month `downloads_30d`). They prove the migrated node reproduces the
+`conda_forge_atlas.py` contract shape + values on the representative case.
 
 The **full B4 credentialed live-parity run** — the exact row-count + value parity on
 the `v_actionable_packages`-family views under the Q1 default, from real operator
@@ -74,8 +74,8 @@ stay flagged `shape-only-seed-...`** (asserted by `test_capture_tooling.py`), an
 `parity-diff` remains NOT evidence of legacy parity.**
 
 **The credentialed-run mechanism (B4, AC-1/AC-3).** `parity_runner.py` compares the Kedro
-Parquet outputs of the legacy-surface (`v_actionable_packages`-family, Q1) views against the
-legacy `cf_atlas.db` tables — **FIXTURE mode** (synthetic, offline — the shipped in-loop gate)
+Parquet outputs of the parity (`v_actionable_packages`-family, Q1) views against the
+`conda_forge_atlas.db` tables — **FIXTURE mode** (synthetic, offline — the shipped in-loop gate)
 and **CREDENTIALED mode** (real DB + caller-supplied Kedro composition — the attended event,
 never a real DB in tests). The retirement gate `pyforge.atlas.parity.may_retire_legacy` permits
 legacy retirement (FR-4 `phase_state` removal) ONLY after every view has a credentialed,
@@ -97,4 +97,4 @@ Per AC-5's "reconciles — **or explicitly documents**" branch, B1 DOCUMENTS the
 
 The ~44-feedstock disagreement is a data-quality investigation beyond one story. It is
 recorded here and in the `enrich_maintainers` node docstring; B1 and B4 are both named
-owners in archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 3.3, and B4 finalizes the reconciliation.
+owners, and B4 finalizes the reconciliation.

@@ -9,17 +9,16 @@ difficulty: heavy
 story: 122.1
 spec: pyforge-steward
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/prds/prd-pyforge-steward-2026-07-25/prd.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/architecture/architecture-pyforge-steward-2026-07-25/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/briefs/brief-pyforge-steward-2026-07-25/brief.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-pyforge-steward-2026-07-25/brief-pyforge-steward-2026-07-25.md
 context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -30,9 +29,9 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Spec text is wrong where the code is right (MUST 6 and MUST 7 of the 2026-11-10 audit): a gone verb, a never-written driver, stale counts and line references, markers that lag their stories, archive-only companions, and two shipped duties with no capability. It is the one story that re-derives the steward SPEC.md in this PR, so it also carries control-plane's STEWRD-CAP-53 and STEWRD-CAP-6 requests and core-kit's STEWRD-CAP-46 finding.
+**Problem:** Spec text is wrong where the code is right (MUST 6 and MUST 7 of the 2026-11-10 audit): a gone verb, a never-written driver, stale counts and line references, markers that lag their stories, archive-only companions, and two shipped duties with no capability. It is the one story that re-derives the steward the initiative ticket in this PR, so it also carries control-plane's STEWRD-CAP-53 and STEWRD-CAP-6 requests and core-kit's STEWRD-CAP-46 finding.
 
-**Approach:** Verify each memlog `change` entry the Notes below list (written in the mint's fix pass on 2026-11-11) against the ledger, the merges and the tree, and append a correcting `change` entry wherever the tree differs: a `(ready <date>)` marker becomes `(shipped <date>)` only when every citing story reads `done`, the date being the merge day of the last one; then one bmad-spec re-derive (the anchored script render approved for this PR, both self-validate passes logged), then the cascade: brief, PRD, spine and epics `updated:` re-stamped once with a Currency reconciliation section naming this re-derive and the three cutover-Spec re-derives (FR delta: FR-53..FR-56, written at mint).
+**Approach:** Verify each memlog `change` entry the Notes below list (written in the mint's fix pass on 2026-11-11) against the ledger, the merges and the tree, and append a correcting `change` entry wherever the tree differs: a `(ready <date>)` marker becomes `(shipped <date>)` only when every citing story reads `done`, the date being the merge day of the last one; then one bmad-agent-po re-derive (the anchored script render approved for this PR, both self-validate passes logged), then the cascade: brief, PRD, spine and epics `updated:` re-stamped once with a Currency reconciliation section naming this re-derive and the three cutover-Spec re-derives (FR delta: FR-53..FR-56, written at mint).
 
 Ledger key: `122-1-the-steward-spec-s-markers-numbers-and-names-match-the-tree-and-restore-and-revoke-have-a-capability`. Type / Effort / Deps: docs / L / S-120.1, S-120.2, S-120.3, S-120.4, S-120.5.
 
@@ -43,14 +42,14 @@ Ledger key: `122-1-the-steward-spec-s-markers-numbers-and-names-match-the-tree-a
 ## Boundaries & Constraints
 
 **Always:**
-- Every amendment is a memlog `change` entry before the re-derive (the fix pass wrote them; a correction is a later entry, never an edit); never edit SPEC.md by hand.
+- Every amendment is a memlog `change` entry before the re-derive (the fix pass wrote them; a correction is a later entry, never an edit); never edit the initiative ticket by hand.
 - Verify every marker date against the ledger and the citing story's merge before writing it; a capability with an open story keeps `ready`, a story of this PR included: STEWRD-CAP-153 (Story 124.3 builds the package `pixi.toml` floor clause) and STEWRD-CAP-166 (Story 124.2 adds the registry rows) keep `ready` here, and Story 122.5 flips them.
 - Use CHAIN-STANDARD section 4's marker grammar as Story 120.3 amends it (`(retired <date>[: <reason>])`, `; superseded by CAP-n`); no `(unbuilt)` token.
 
 **Never:**
 - Never change code or tests.
 - Never amend STEWRD-CAP-21 (13 is the active suite membership the code asserts).
-- Never touch the spine's cutover satellite (from `## Satellite: python-foundry cutover` up to `## Satellite: secure-live-dashboards`; Story 120.1's, which rewrites it first, so no line number holds) or the Epic 44 block and binding lines of epics.md (Story 120.3's).
+- Never touch the spine's cutover satellite (from `## Satellite: python-foundry cutover` up to `## Satellite: secure-live-dashboards`; Story 120.1's, which rewrites it first, so no line number holds) or the Epic 44 block and binding lines of tickets.toml (Story 120.3's).
 - Never append a `Surface reconcile` line or run a stamp.
 
 ## Acceptance Criteria
@@ -137,7 +136,7 @@ Ledger key: `122-1-the-steward-spec-s-markers-numbers-and-names-match-the-tree-a
   ```
 - **AC21 — the Spec is not behind its memlog.** Expected: exit 0; prints two equal dates or the Spec's later.
   ```bash
-  python3 -c "import re,sys;d='_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/';s=re.search(r'^updated: \"?(\d{4}-\d{2}-\d{2})',open(d+'SPEC.md').read(),re.M).group(1);m=re.search(r'^updated: (\d{4}-\d{2}-\d{2})',open(d+'.memlog.md').read(),re.M).group(1);print(s,m);sys.exit(s<m)"
+  python3 -c "import re,sys;d='_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/';s=re.search(r'^updated: \"?(\d{4}-\d{2}-\d{2})',open(d+'the initiative ticket').read(),re.M).group(1);m=re.search(r'^updated: (\d{4}-\d{2}-\d{2})',open(d+'.memlog.md').read(),re.M).group(1);print(s,m);sys.exit(s<m)"
   ```
 
 </intent-contract>
@@ -150,7 +149,6 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-180 (minted 2026-11-10) and the marker
 - Epic: Epic 122.
 - Ledger key: `122-1-the-steward-spec-s-markers-numbers-and-names-match-the-tree-and-restore-and-revoke-have-a-capability` (`backlog` at mint).
 - Deps: S-120.1, S-120.2, S-120.3, S-120.4, S-120.5.
-- Surface: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` (re-derive only), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md` (the `change` entries), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md` (pointers on the FR-8..FR-11, UJ-2, D6 and SM-2 lines, the driver line and the Currency reconciliation section), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md` (the pointer on AD-4's `steward deploy dashboard` **Rule:** line, the `station_suite_ci.py` bullet (**No duty, port or adapter.**) of § *Currency reconciliation — 2026-10-27 (STEWRD-CAP-175)*, and the frontmatter `updated:`; anchored by content, since Story 120.1 rewrites the satellite above them first; not the cutover satellite, which is Story 120.1's), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md` (the frontmatter `updated:` and currency lines only), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-pyforge-steward-2026-07-25/brief-pyforge-steward-2026-07-25.md`.
 - Minted 2026-11-10 by the cutover-readiness mint (steward-station unit), one PR from branch `cutover-readiness-2026-11-10`.
 
 ## Verification
@@ -194,22 +192,13 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-180 (minted 2026-11-10) and the marker
 - Of the 15 `verified:` lines dated 2026-09-11, only STEWRD-CAP-7's carried a claim the tree now contradicts (the `1.4.1` floor); it is marked as that day's reading. The other 14 are dated readings already and are left as written; a re-verification of them, if wanted, rides the same deferred row.
 - `capability-ledger-check` reports heading-text mismatches between `docs/foundry/capability-ledger.yaml` and the live Specs (pre-existing, none from a marker this story moved); the ledger is regenerated from the live Specs by control-plane's `plan --regenerate` in Story 122.5's closing pass, so no row is written here.
 
-## Criteria from v6 epics.md (Story 122.1)
+## Criteria (Story 122.1)
 
 As someone who rebuilds steward from its Dream, memlog and Spec,
 I want every capability marker, count, verb, path and companion citation in `spec-pyforge-steward` to match the tree, and the two shipped duties `restore --drill` and `revoke --sub` to have the capability no Spec gave them,
 So that the Spec a second root reads is the contract the code keeps, not a record of verbs and scripts that are gone.
 
-**Type:** docs • **Effort:** L • **Deps:** S-120.1, S-120.2, S-120.3, S-120.4, S-120.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-180 / FR-54 (minted 2026-11-10, `shipped 2026-09-02`; the text this story re-derives); the markers and text of spec-pyforge-steward STEWRD-CAP-2, STEWRD-CAP-4, STEWRD-CAP-5, STEWRD-CAP-6, STEWRD-CAP-7, STEWRD-CAP-26, STEWRD-CAP-43, STEWRD-CAP-46, STEWRD-CAP-53, STEWRD-CAP-153, STEWRD-CAP-159, STEWRD-CAP-161, STEWRD-CAP-167, STEWRD-CAP-175 and the markers of spec-pyforge-steward STEWRD-CAP-146..STEWRD-CAP-150, STEWRD-CAP-152..STEWRD-CAP-164, STEWRD-CAP-166..STEWRD-CAP-174 • no AD moves
-**Flag:** none (`type: docs`, `flag-exempt: docs-only`; Spec text only)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` (re-derive only), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md` (the `change` entries), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md` (pointers on the FR-8..FR-11, UJ-2, D6 and SM-2 lines, the driver line and the Currency reconciliation section), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md` (the pointer on AD-4's `steward deploy dashboard` **Rule:** line, the `station_suite_ci.py` bullet (**No duty, port or adapter.**) of § *Currency reconciliation — 2026-10-27 (STEWRD-CAP-175)*, and the frontmatter `updated:`, anchored by content because Story 120.1 rewrites the satellite above them first; not the cutover satellite, `## Satellite: python-foundry cutover` up to `## Satellite: secure-live-dashboards`, which is Story 120.1's), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md` (the frontmatter `updated:` and currency lines only), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-pyforge-steward-2026-07-25/brief-pyforge-steward-2026-07-25.md`
-**Spec:** `planning-artifacts/specs/spec-122-1-the-steward-spec-s-markers-numbers-and-names-match-the-tree-and-restore-and-revoke-have-a-capability.md`
-**Given** the 2026-11-10 audit found `spec-pyforge-steward` naming `steward deploy dashboard` (gone since Story 102.3) and `scripts/station_suite_ci.py` (never written), 18 `(ready)` markers whose stories are all done, `budget check` promising three exit codes where the code returns 3, `51 Guild tasks` against 95, seven `pixi.toml:<line>` references to unrelated lines, six companions cited without their `archive/` path, five Constraint leads shaped like capability headings, and Open Questions waiting on done stories; STEWRD-CAP-179..STEWRD-CAP-182 were rendered at mint
-**When** the memlog `change` entry of each amended capability, written in the mint's fix pass, is verified against the tree and corrected by a later entry where the tree differs (each marker re-checked against the ledger and the merge of the last citing story; STEWRD-CAP-2 `(retired 2026-10-15; superseded by STEWRD-CAP-168)`; STEWRD-CAP-46's validator kept `shipped` and its never-built consumer half marked `(retired 2026-11-10: never built)`; control-plane's STEWRD-CAP-53 and STEWRD-CAP-6 entries, STEWRD-CAP-6 naming the frame-spec heads Story 120.4 read) and the Spec is re-derived once, followed by one cascade re-stamp of the brief, PRD, spine and epics
-**Then** every capability heading leads its parenthesis with a marker (182 headings), only the capabilities with an open story read `ready` (STEWRD-CAP-153 and STEWRD-CAP-166 among them while Stories 124.3 and 124.2 of this PR are open; Story 122.5 flips them), no capability id is defined twice, no Spec, PRD or spine line names the gone verb or the never-written script without saying so, and STEWRD-CAP-46, STEWRD-CAP-53 and STEWRD-CAP-180 read as ruled
-**And** `chain-completeness-check`, `fr-without-cap-check`, `ad-citation-check`, `governance-currency` and `story-status-check` exit 0; the Spec's Surface reconcile and scoped stamp are Story 122.5's and doctor Story 58.4's
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`, `STEWRD-CAP-169`, `STEWRD-CAP-170`, `STEWRD-CAP-172`, `STEWRD-CAP-173`, `STEWRD-CAP-174` and `STEWRD-REQ-53` (FR-54). Restored on the evidence of `archive-v6/epics.md` line 9492, the archived Story 122.1's `**FR/AD:**` field: spec-pyforge-steward CAP-180 / FR-54 (minted 2026-11-10, `shipped 2026-09-02`; the text this story re-derives); the markers and text of spe
+The entry covers `STEWRD-CAP-166`, `STEWRD-CAP-169`, `STEWRD-CAP-170`, `STEWRD-CAP-172`, `STEWRD-CAP-173`, `STEWRD-CAP-174` and `STEWRD-REQ-53` (FR-54).

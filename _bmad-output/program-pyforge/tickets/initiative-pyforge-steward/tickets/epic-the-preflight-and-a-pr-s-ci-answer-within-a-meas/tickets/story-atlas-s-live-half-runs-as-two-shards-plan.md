@@ -16,7 +16,6 @@ surface:
   - 'tests/durations/README.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - pixi.toml
 warnings: []
@@ -74,7 +73,7 @@ Ledger key: `117-28-atlas-s-live-half-runs-as-two-shards`.
 - Run as CI runs them on this machine, shard 1 passed 195, 106 and 50 tests in its three runs, and shard 2 passed 175, 58 and 53: 637 between them, none left empty. Each shard took 66.6 and 71.3 s, against 68.5 s unsharded: here the runs' start-up, not their tests, sets the time, as this Dream's measurement said. The CI shard times are read from the PR's own run.
 - AC1: both exit 0. AC2: the durations and workflow tests pass (57).
 
-## Criteria from v6 epics.md (Story 117.28)
+## Criteria (Story 117.28)
 
 As the operator whose PR waits on atlas's live half,
 I want it to run as two pytest-split shards like steward's,
@@ -83,13 +82,12 @@ So that atlas's longest station-test job is shorter.
 **Type:** chore • **Effort:** S • **Deps:** 117.10, 117.25 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `tests/durations/pyforge-atlas-live.json`, `tests/durations/README.md`
-**Spec:** `planning-artifacts/specs/spec-117-28-atlas-s-live-half-runs-as-two-shards.md`
 **Given** `atlas-live-test` runs as one job of 97 to 126 s (its test step 65 to 84 s), the longest unsharded station-test job
 **When** it runs as two shards, each taking its pytest-split group of the task's three pytest runs from a durations file written under xdist with four workers, and uploading its own coverage report
 **Then** every live test runs in exactly one shard, no shard's run is left empty, and `atlas-gate` merges both shards' reports with the package half's
 **And** the local preflight still runs the task unsharded
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8283, the archived Story 117.28's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

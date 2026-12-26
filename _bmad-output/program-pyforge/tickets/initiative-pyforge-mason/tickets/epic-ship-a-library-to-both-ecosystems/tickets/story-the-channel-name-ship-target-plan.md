@@ -177,14 +177,6 @@ inspection); no further human decision is needed.
 - [x] `tests/unit/test_errors.py` -- both new classes: identifier, message content, `__reduce__`
   round-trip (deepcopy/pickle), empty-`missing`/non-str-`missing`-item rejection for
   `ShipChannelCredentialMissingError`.
-- [x] `tests/unit/test_package.py` -- `ship_channel`: missing-credential case raises before
-  `build`/`pixi.upload` are called (mock both, assert not called); happy path (mocked `build`/
-  `upload`, correct `ShipTargetResult` with `target="channel:<name>"`, `state=TERMINAL`,
-  `reference=<name>`); build-produced-no-conda path (`FAILED`, `pixi.upload` not called); upload-
-  failure path (`FAILED`, `reference=None`, `pixi.upload` was called -- proving the rejection is
-  data, not a raised exception, and a second call for a different target would be unaffected);
-  `EngineAbsentError`/`PackageVersionMismatchError`/`PackageProjectPathError` from `build()`
-  propagate un-caught; default `target="library"`.
 
 **Acceptance Criteria:**
 - Given the `channel:<name>` target with a valid `PREFIX_API_KEY` and a built `.conda` artifact,
@@ -464,7 +456,7 @@ misparsed by pixi's clap CLI if either starts with `-`/`--`) and `DW-3-5-2` (no
 `stdin=subprocess.DEVNULL` isolation) remain open on the deferred-work ledger; neither is reachable
 in v1 since no CLI wiring exists yet (Story 3.9's scope).
 
-## Criteria from v6 epics.md (Story 3.5)
+## Criteria (Story 3.5)
 
 As an **enterprise user with a private channel**,
 I want **to upload my conda package to a named channel**,
@@ -487,6 +479,6 @@ So that **my organization consumes it without conda-forge involvement**.
 
 *Effort: S. Realizes FR-16 (channel form); AD-6, AD-12.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-16` (FR-16).

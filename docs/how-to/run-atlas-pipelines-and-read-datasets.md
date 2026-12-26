@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-atlas/tools/bootstrap.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md
   - src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to run the atlas pipelines and read their datasets
@@ -21,7 +21,7 @@ Use the `pyforge atlas` CLI to build atlas's conda-forge intelligence datasets o
 
 ## When to skip this
 
-- You want the legacy `cf_atlas.db` that `pyforge doctor monitor` reads. That is a different store, built by the `build-cf-atlas` task; see [How to diagnose with doctor](diagnose-with-doctor.md).
+- You want the `conda_forge_atlas.db` that `pyforge doctor monitor` reads. That is a different store, built by the `build-conda-forge-atlas` task; see [How to diagnose with doctor](diagnose-with-doctor.md).
 - You are changing atlas's code. Read `src/shared/packages/pyforge-atlas/AGENTS.md` first; it holds the subtree's own rules.
 
 :::note

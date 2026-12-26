@@ -9,7 +9,6 @@ final_revision: 'dbdb0773b1'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -33,15 +32,15 @@ Type / Effort / Deps: docs / S / S-46.7.
 
 ## Acceptance Criteria
 
-- Given an operator starts interactive Claude on the shared checkout When they follow the documented path Then the session is demonstrably wrapped or seeded per the declared `[context]` layers, and wholesale `epics.md` / PRD loads are a miss against retrieve/recall
+- Given an operator starts interactive Claude on the shared checkout When they follow the documented path Then the session is demonstrably wrapped or seeded per the declared `[context]` layers, and wholesale `tickets.toml` / PRD loads are a miss against retrieve/recall
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -55,7 +54,7 @@ Type / Effort / Deps: docs / S / S-46.7.
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.8 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.8 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Verification
 
@@ -71,13 +70,13 @@ Contract recovered from `epics.md` Story 46.8 (Intent + ACs) so `marshal factory
 ## Auto Run Result
 
 **Status:** done (reconstructed 2026-09-20 from the dispatch journal and `git`, after the fact — see the triage log)
-**Summary:** `CLAUDE.md` gained `## Interactive session path`: the interactive Claude Code session on the shared checkout is the documented convenience path (`caveman-install --only claude --with-hooks` once per machine, `headroom wrap claude --code-memory none` per session), `marshal factory dispatch` / `spin` stay the measured path, no second kit and no separate benchmark (operator decision 2026-09-16, `spec-pyforge-marshal` MARSHL-CAP-195 ← `spec-marshal-token-economy` CAP-22), and retrieve/recall discipline replaces wholesale `epics.md` / PRD loads once the session is open (AGENTS.md § *Scribe recall (session path)*, `marshal context retrieve`).
+**Summary:** `CLAUDE.md` gained `## Interactive session path`: the interactive Claude Code session on the shared checkout is the documented convenience path (`caveman-install --only claude --with-hooks` once per machine, `headroom wrap claude --code-memory none` per session), `marshal factory dispatch` / `loop` stay the measured path, no second kit and no separate benchmark (operator decision 2026-09-16, `spec-pyforge-marshal` MARSHL-CAP-195 ← `spec-marshal-token-economy` CAP-22), and retrieve/recall discipline replaces wholesale `tickets.toml` / PRD loads once the session is open (AGENTS.md § *Scribe recall (session path)*, `marshal context retrieve`).
 **Verification:** journal `dispatch-verification` verdict `verified` (the station's `verify_commands`); `dispatch-land` PR #1548 → merged `dbdb0773b1` (`Merge pyforge-marshal/46-8 into main`); `dispatch-completion` verdict `completed`; baseline `4d165707d9` → final `dbdb0773b1`; story window 2026-09-20T08:30:59Z → 09:14:58Z.
 **Files changed:** `CLAUDE.md` (+16, one section) — the PR's whole diff.
 **Residual risks:** the AC's "demonstrably wrapped or seeded per the declared `[context]` layers" is documented, not machine-checked — the token-economy layers are still OFF fleet-wide (Epic 28 note), so the wrap is an operator step until they are switched on.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 46.8)
+## Criteria (Story 46.8)
 
 As an operator starting an interactive Claude session on the shared checkout,
 I want the wrap + caveman skill + retrieve/recall discipline written once where
@@ -91,10 +90,10 @@ the one invocation; dispatch remains the measured path.
 **Given** an operator starts interactive Claude on the shared checkout
 **When** they follow the documented path
 **Then** the session is demonstrably wrapped or seeded per the declared
-`[context]` layers, and wholesale `epics.md` / PRD loads are a miss against
+`[context]` layers, and wholesale `tickets.toml` / PRD loads are a miss against
 retrieve/recall
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-195`. Restored: `MARSHL-CAP-195` from `archive-v6/epics.md` line 6342 (Story 46.8's `**FR/AD:**` line: `spec-marshal-token-economy CAP-22`).
+The entry covers `MARSHL-CAP-195`.

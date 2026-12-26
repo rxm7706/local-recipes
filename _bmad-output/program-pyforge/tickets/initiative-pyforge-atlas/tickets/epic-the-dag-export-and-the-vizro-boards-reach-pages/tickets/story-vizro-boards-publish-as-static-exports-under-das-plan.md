@@ -17,12 +17,10 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-dag-export-and-the-vizro-boards-reach-pages/tickets/story-the-dag-export-reaches-pages-as-a-workflow-artif-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/DESIGN.md
   - docs/dreams/pyforge-atlas.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
-  - archive/docs/intake/secure-live-dashboards/vizro-static-github-pages-workaround.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/app.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/data.py
@@ -30,7 +28,6 @@ context:
   - src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py
   - src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_provenance.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy.py
-  - docsite/tools/assemble_pages.py
   - .github/workflows/kedro-viz-publish.yml
   - src/platform/config/flags.json
   - pixi.toml
@@ -199,7 +196,7 @@ consumer step generalized; no blocked row).
 - Do not import Dagster, `kedro-mcp`, `pyforge.steward` or `subprocess` under `src/pyforge/atlas`; do not import vizro or
   plotly outside `dashboard/`.
 - Do not change the 34-page inventory, DESIGN.md's controls, or `dashboard-dryrun`'s assertions; do not hand-edit
-  `sprint-status-ledger.yaml` or any `SPEC.md`.
+  a Story's status or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -406,7 +403,7 @@ states
   into the Verification section beside AC7's command. Status stays `in-review`.
 - 2026-10-15 (the Pages one-PR endgame, pass 1b): the Epic excerpt above still read `pixi run -e local-recipes
   vizro-static-export` and "`VENDORED_ROOTS` unchanged", against AC1, AC7, AC8 and Always as amended. It is amended in
-  place, as Story 30.2's text in `epics.md` is, and `spec-pyforge-atlas` ATLAS-CAP-63 and FR-71 are re-derived to the same two
+  place, as Story 30.2's text in `tickets.toml` is, and `spec-pyforge-atlas` ATLAS-CAP-63 and FR-71 are re-derived to the same two
   rulings (the Spec memlog's decision of 2026-10-15). `docs/dashboard/README.md` names `-e pyforge-atlas` too. No AC
   changes; status stays `in-review`.
 - 2026-10-15 (landing preflight: unit coverage for static_export (the touched-module gate measures unit only)):
@@ -421,7 +418,7 @@ states
   `exported_at` from the export commit's committer time as the staleness clock, and the `access_column` refusal.
   The module reads 100% on the unit suite (245 statements, 68 branches). No source, floor or exclusion changed.
 
-## Criteria from v6 epics.md (Story 30.2)
+## Criteria (Story 30.2)
 
 As a reader of the Pages site who wants the atlas boards without a server,
 I want each board of the BSL-driven Vizro dashboard exported offline as a static page, with its data's build stamp,
@@ -432,13 +429,12 @@ stays on Lane 1.
 **Type:** feature • **Effort:** L • **Deps:** S-30.1 (cross-station, prose, never a blocked row: herald Story 43.3 (ATLAS-CAP-61, M3) `publicDir` mounts; steward 102.4's consumer step, generalized to this artifact) • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-63 (FR-71), extending ATLAS-CAP-8, ATLAS-CAP-40, ATLAS-CAP-42, ATLAS-CAP-50 and ATLAS-CAP-62 • AD-21 (amended 2026-10-14), AD-17, AD-8, AD-1; `sld:AD-10` (steward spine) • Dream 2026-10-13 • operator ruling 2026-10-13
 **Flag:** `pyforge.atlas.vizro_static_boards` (new; minted by this story; tree default off, dev on through the overlay. OFF: the task refuses with the flag-off message and writes nothing)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/static_export.py` (new: the exporter over `build_dashboard`, the vendored plotly copy, the manifest, the access-column refusal), `pixi.toml` (`vizro-static-export` under `[feature.pyforge-atlas.tasks]`; amended 2026-10-15, was `[feature.local-recipes.tasks]`), `.github/workflows/kedro-viz-publish.yml` (a second job — or its own workflow with its own registry row, the operator's call), `.gitignore` (`docs/dashboard/vizro/`), `docs/dashboard/README.md`, tests under `src/shared/packages/pyforge-atlas/tests/integration/dashboard/` and `tests/unit/` (the export on the fixture data root, the vendored script, the refusal, the manifest, the workflow shape, the flag in both states), `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-atlas.md`
-**Spec:** `planning-artifacts/specs/spec-30-2-vizro-boards-publish-as-static-exports-under-dashboard-vizro.md`
 **Given** the 34-page BSL-driven `Dashboard` object `dashboard-dryrun` builds offline in `-e local-recipes`, each page carrying its own AD-17 stamp, and the archived intake workaround whose `include_plotlyjs='cdn'` herald AD-21 forbids
 **When** `pixi run -e pyforge-atlas vizro-static-export` runs with the flag on against the fixture data root *(amended 2026-10-15, orchestrator ruling; operator may override)*
 **Then** it exits 0 and writes `docs/dashboard/vizro/index.html`, one `<page-id>/index.html` per exported page, exactly one `assets/plotly.min.js` (plotly's own `package_data` copy), and `manifest.json` with `exported_at`, `export_commit` and one `boards[]` entry per page (`id`, `title`, `path`, `data_build_timestamp`); `grep -rl cdn.plot.ly docs/dashboard/vizro` prints nothing and every `<script src=` resolves to the vendored file; the Run controls of `scan-project` and `env-inspect` are absent and those pages say they show the latest cached result
 **And** a fixture board with a declared access column makes the task exit 1 naming the board and write nothing (`sld:AD-10`); with the flag off it refuses and writes nothing; with the export under `docs/dashboard/vizro/`, `pixi run -e site pages-check` exits 0 with no cross-origin finding under `dashboard/vizro/`, the one `VENDORED_ROOTS` entry under the mount being the exact file `dashboard/vizro/assets/plotly.min.js` (herald:AD-21 rule 5; amended 2026-10-15, was "`VENDORED_ROOTS` unchanged"); the producer job uploads `docs/dashboard/vizro/` as `vizro-static-export` (`retention-days: 90`) and has no commit or push step; `dashboard-dryrun`, `kedro-test` and `kedro-catalog-check` green; the flag test runs the key in both states with `flag_states`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-71` (FR-71). Restored on the evidence of `archive-v6/epics.md` line 2296: FR/AD names FR-71.
+The entry covers `ATLAS-REQ-71` (FR-71).

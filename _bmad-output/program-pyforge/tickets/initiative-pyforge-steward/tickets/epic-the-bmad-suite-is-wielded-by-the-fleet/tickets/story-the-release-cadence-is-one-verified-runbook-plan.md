@@ -7,11 +7,7 @@ status: done
 review_loop_iteration: 1
 followup_review_recommended: false
 baseline_revision: '69192cd1b967436ed5cca1f628910f6ff866cb48'
-context:
-  - spec-bmad-suite-lifecycle/release-cadence.md
-  - spec-14-10-the-next-rehearsal-exercises-cap-6-s-fallback-and-cap-8-s-conflict-path-report-only.md
-  - spec-14-9-the-apply-retires-deprecation-shims-on-purpose-no-shims.md
-  - spec-bmad-method-core-upgrade/.memlog.md
+context: []
 warnings: []
 deferred: []
 declared_low_risk: true
@@ -61,17 +57,13 @@ the runbook and cross-checks the rehearsal argv plus the nine verification block
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/release-cadence.md`
   — **edit**: add `Verified pass` under steps 1–9; rewrite `@next` rehearsal as argv fence matching
   `NEXT_REHEARSAL_ARGV`.
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py` — **read-only**:
   `NEXT_REHEARSAL_ARGV` canonical recipe (Story 14.10).
 - `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py` — **new**:
   meta gate for nine blocks, argv parity, disclaimer, no-improvised scan.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`
   — append `(event)` for CAP-8 runbook verification.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — flip
-  `46-10-…` to `done` via Tier-3 feed + `sprint-ledger-sync`.
 
 ## Tasks & Acceptance
 
@@ -83,7 +75,7 @@ the runbook and cross-checks the rehearsal argv plus the nine verification block
 - `tests/meta/test_release_cadence_runbook.py` — add meta tests for blocks, argv, disclaimer,
   no-improvised — CI gate.
 - `spec-bmad-suite-lifecycle/.memlog.md` — append dated `(event)` — audit trail.
-- Tier-3 feed + `sprint-ledger-sync` — promote ledger key `46-10-…` to `done`.
+- Tier-3 feed — promote ledger key `46-10-…` to `done`.
 
 **Acceptance Criteria:**
 - Given `release-cadence.md`, when each numbered step 1–9 is read, then it contains a `Verified
@@ -122,7 +114,7 @@ Status: done
 - `tests/meta/test_release_cadence_runbook.py` — new meta gate (5 tests)
 - `spec-46-10-…md` — story contract (this file)
 - `spec-bmad-suite-lifecycle/.memlog.md` — CAP-8 runbook verification event
-- `sprint-status-ledger.yaml` — `46-10` → `done`, `epic-46` → `done`
+- Story status — `46-10` → `done`, `epic-46` → `done`
 
 **Verification:** `pixi run -e pyforge-steward pyforge-steward-test -- -k release_cadence_runbook -q` — 5 passed.
 
@@ -130,7 +122,7 @@ Status: done
 
 **Residual risks:** Live `npx bmad-method@next` throwaway worktree rehearsal remains operator-owned; fixture proof is the shipped gate.
 
-## Criteria from v6 epics.md (Story 46.10)
+## Criteria (Story 46.10)
 
 **Type:** chore • **Effort:** S • **Deps:** S-14.10 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-37 • AD-7 • PRD suite:FR-8
 **Surface:** `specs/spec-bmad-suite-lifecycle/release-cadence.md` (verified against the 14.9 apply and the 14.10 rehearsal)

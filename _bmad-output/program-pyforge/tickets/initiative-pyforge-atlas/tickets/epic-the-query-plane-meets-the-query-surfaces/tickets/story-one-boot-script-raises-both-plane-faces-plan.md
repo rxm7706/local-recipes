@@ -9,7 +9,6 @@ baseline_revision: '5bae7d330164a14de41ca789d8edefeab858a213'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/stack.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-read-only-live-attach-plan.md
@@ -62,7 +61,7 @@ Prove there is exactly one launch site with a grep-verifiable gate, mirroring th
 
 ## Acceptance Criteria
 
-Lifted verbatim from `epics.md` (Story 20.1):
+Lifted verbatim from `tickets.toml` (Story 20.1):
 
 > **Given** the shipped ATLAS-CAP-19 engine (steward 34.1–34.5) **When** the single pixi-sourced boot
 > script runs **Then** the in-process library face is available by default (AD-16 local-first;
@@ -224,7 +223,7 @@ Verified against the live tree 2026-08-27 (worktree HEAD `5bae7d3301`):
 
 **Acceptance Criteria:**
 
-- Given the epics.md AC block above (lifted verbatim), when `pixi run -e pyforge-atlas
+- Given the tickets.toml AC block above (lifted verbatim), when `pixi run -e pyforge-atlas
   query-plane-boot` runs with no stack signal, then it exits 0 having raised the library face
   and printed the structured stack-down notice.
 - Given the new dep landed, when `pixi run -e pyforge-atlas duckdb-singularity` runs, then both
@@ -366,7 +365,7 @@ passed.
 
 ## Auto Run Result
 
-Status: done (2026-08-27, bmad-build-auto single-story dispatch; resumed the 09:37 session's
+Status: done (2026-08-27, bmad-agent-dev single-story dispatch; resumed the 09:37 session's
 wip commit `9ce94fb846` after it died on the account usage limit — this run verified every wip
 claim rather than trusting it, then completed, reviewed, and patched).
 
@@ -442,7 +441,7 @@ score = 3×4 + 1×3 = 15 ≥ 5.
 - Launch contract verified against installed 0.31.0; floor `>=0.27.0` admits older solves
   whose argv contract was not re-verified (lock currently pins 0.31.0).
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 **Effort:** M • **Deps:** — • **Status:** done
 **Given** the shipped ATLAS-CAP-19 engine (steward 34.1–34.5) **When** the single pixi-sourced boot

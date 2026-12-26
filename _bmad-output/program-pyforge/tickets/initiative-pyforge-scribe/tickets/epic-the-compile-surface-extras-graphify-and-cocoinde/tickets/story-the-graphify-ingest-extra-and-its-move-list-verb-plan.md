@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: heavy
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/stack.md
   - docs/dreams/pyforge-unifying-strategy.md
 warnings:
@@ -50,11 +49,8 @@ summary (incl. God-node findings) and the move list — derived, gitignored arti
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-scribe` only — never `scripts/bmad-switch`. Ledger
-key `6-1-the-graphify-ingest-extra-and-its-move-list-verbs`. AD-1 (append-only capture is
-the only mutation path), AD-2 (write boundary), AD-6 (air-gap: extras off by default) all
-bind.
+Ledger key `6-1-the-graphify-ingest-extra-and-its-move-list-verbs`. AD-1 (append-only capture is
+the only mutation path), AD-2 (write boundary), AD-6 (air-gap: extras off by default) all bind.
 
 **Block If:** A change would create a second graph store-of-record, alter the `GraphStore`
 protocol, or put graphify output anywhere a detector treats as tracked product surface.
@@ -76,13 +72,13 @@ metric as a PR-gate verdict (Warden doctrine).
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (off-mode identical, port-only writes, report/move-list artifacts derived + gitignored,
-adapter-only import). Land this spec in `planning-artifacts/specs/`.
+adapter-only import). Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 6.1. The stack.md row: "`cocoindex` + `graphifyy` | scribe |
+Bind to tickets.toml Story 6.1. The stack.md row: "`cocoindex` + `graphifyy` | scribe |
 `scribe index`: AST graph + incremental index; link functions to Dream/PRD/spec_id |
 **bind**". The Grounding rules: "behind GraphStore" means ingest writes through the persist
 port; extras off by default. Consumers bind to the declared grammar only — marshal Story
@@ -103,7 +99,7 @@ SKILL.md is the contract they get.
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
 **Summary:** landed on `main` as `ca254233ed` (2026-08-14, "Merge branch 'bmad-loop/20260813-094917-9bba/6-11-the-classifier-recognizes-a-spike-report' into land/doctor-6"). Ledger row `6-1-the-graphify-ingest-extra-and-its-move-list-verbs: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/SPEC.md`, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
+**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, the `spec-bmad-drift-new-artifact-shape` Spec, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
 **Residual risks:** none recorded — no run record survived to carry them.
 **Follow-up review recommendation:** false
 
@@ -111,7 +107,7 @@ SKILL.md is the contract they get.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.1)
+## Criteria (Story 6.1)
 
 As a scribe operator,
 I want graphifyy bound as an optional `compile_surface` extra with report verbs,

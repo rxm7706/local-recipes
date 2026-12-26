@@ -10,7 +10,6 @@ baseline_revision: 41a4bbffa8298c7be0f50ee7d0177072d0b4e017
 followup_review_recommended: false
 severity: CRITICAL
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
@@ -130,12 +129,10 @@ required-settings gains the three OIDC keys the verifier needs.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `40-1-idp-bearer-is-verified-before-mint`. Host never imports
-`pyforge.*`. Reuse the existing `OIDC_*` settings; do not mint a second
-settings surface. `pyjwt` + `cryptography` are already pinned — no new
-dependency. Corporate CA via `truststore`, never `verify=False`.
+Ledger key `40-1-idp-bearer-is-verified-before-mint`. Host never imports `pyforge.*`.
+Reuse the existing `OIDC_*` settings; do not mint a second settings surface. `pyjwt` +
+`cryptography` are already pinned — no new dependency. Corporate CA via `truststore`,
+never `verify=False`.
 
 **Block If:** Implementation would keep the unverified decoder reachable
 behind a flag, env var, or `COMPONENT_RUNTIME=local` shortcut; add a shared
@@ -174,8 +171,7 @@ Logging a bearer or an assertion body.
 - [x] `resilience-invariants.md` RFC-3 row: append "Mint verifies the IdP
       bearer (Story 40.1)"; SPEC STEWRD-CAP-6 success line unchanged (it already
       says "independently verify").
-- [x] Ledger `40-1-idp-bearer-is-verified-before-mint` → `review` then `done`
-      via `sprint-ledger-sync`.
+- [x] Ledger `40-1-idp-bearer-is-verified-before-mint` → `review` then `done`.
 
 ## Design notes
 
@@ -243,7 +239,7 @@ Follow-up review recommendation: false (4 patches, 1 high — all addressed in t
 
 Residual risks: HTTPS JWKS path untested in CI (file:// only); structured logging not caplog-pinned; red-team R-1 extras (`nbf`, `azp`, `PyJWKClient`) intentionally out of spec scope.
 
-## Criteria from v6 epics.md (Story 40.1)
+## Criteria (Story 40.1)
 
 As a platform operator,
 I want `/assertion/mint/` to verify the presented IdP bearer (signature via the configured JWKS, `iss`, `aud`, `exp`) before signing a station assertion,
@@ -258,6 +254,6 @@ So that nobody can mint a valid assertion for any subject and any roles by base6
 **And** production stage-1 refuses without `COMPONENT_OIDC_ISSUER` / `COMPONENT_OIDC_JWKS_URL` / `COMPONENT_OIDC_AUDIENCE`
 **And** an AST policy test forbids any bearer decode outside the verifier
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-12` and `UNIFY-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 2520, the archived Story 40.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-6, CAP-12, canopy:FR-31 • canopy:AD-7, canopy:AD-15 • RFC-3 (revised) • red-team X-1 / R-1
+The entry covers `UNIFY-CAP-12` and `UNIFY-CAP-6`.

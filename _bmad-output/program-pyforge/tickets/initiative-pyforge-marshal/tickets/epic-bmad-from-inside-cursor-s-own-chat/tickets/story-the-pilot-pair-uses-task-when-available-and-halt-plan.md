@@ -35,9 +35,9 @@ declared_low_risk: false
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 45.3)
+## Criteria (Story 45.3)
 
-As an operator invoking `bmad-build-auto` from Cursor chat,
+As an operator invoking `bmad-agent-dev` from Cursor chat,
 I want reviewer subagents to run through the Task tool when that tool is present, and
 the workflow to HALT `blocked`/`no subagents` when it is not,
 So that review never silently degrades. Team memory is reached by `alwaysApply` plus
@@ -47,7 +47,7 @@ So that review never silently degrades. Team memory is reached by `alwaysApply` 
 **Surface:** the generated pilot `.mdc` files and any Cursor-facing note they carry;
 no change to headless `cursor-agent -p` dispatch (Story 22.8).
 **Given** Cursor Agent chat exposes the Task tool
-**When** `bmad-build-auto` reaches a mandatory reviewer step
+**When** `bmad-agent-dev` reaches a mandatory reviewer step
 **Then** the step launches a context-free Task subagent and consumes the in-turn result
 **Given** the running surface has no model-invoked Task tool (Ask, no-tools)
 **When** that same step is reached
@@ -58,6 +58,6 @@ scope)
 `.claude/memory/MEMORY.md`; no rule claims Claude Code's `@path` inline import
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-47` and `MARSHL-CAP-48`. Restored: `MARSHL-CAP-47` from `archive-v6/epics.md` line 6170 (Story 45.3's `**FR/AD:**` line: `spec-bmad-cursor-interactive-routing CAP-2`); `MARSHL-CAP-48` from `archive-v6/epics.md` line 6170 (Story 45.3's `**FR/AD:**` line: `CAP-3`).
+The entry covers `MARSHL-CAP-47` and `MARSHL-CAP-48`.

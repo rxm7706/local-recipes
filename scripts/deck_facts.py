@@ -153,7 +153,7 @@ LEDGER_PROXY = {"pyforge-unifying-strategy": "steward"}
 ID_MAP_REL = "docs/foundry/capability-id-map.yaml"
 # The ninth initiative, which holds the four governance Specs: in every fleet total, never a station row.
 GUILD = "guild"
-# The facts.yaml shape and source catalog: herald's companion, wherever the fold carried it.
+# The facts.yaml shape and source catalog: herald's companion, wherever its initiative holds it.
 CATALOG_SPEC, CATALOG_NAME = "pyforge-herald", "facts-ledger.md"
 CFE_SKILL_REL = ".agents/skills/conda-forge-expert/SKILL.md"
 GROUNDTRUTH_SOURCE = "pixi run -e pyforge-guild bmad-groundtruth"
@@ -165,9 +165,9 @@ DATE_ROWS = frozenset({"tree_commit_date", "poster_last_commit_date"})
 # editable package first, so the bound is generous.
 HELP_TIMEOUT_S = 600
 
-# A capability line of an initiative ticket, as the fold and its repair leave it (herald Story 74.3):
+# A capability line of an initiative ticket (herald Story 74.3):
 # `- <PREFIX>-CAP-<n>:`. A requirement line a conversion derived from a PRD (`<PREFIX>-REQ-<n>`, or `R<n>`
-# where the fold falls back to it) never matches, nor does a prose mention.
+# where a ticket numbers a line so) never matches, nor does a prose mention.
 _CAP_LINE = re.compile(r"^- (?P<prefix>[A-Z][A-Z0-9]*)-CAP-(?P<n>\d+):", re.MULTILINE)
 # A capability's marker (CHAIN-STANDARD section 4: three, closed): the first `(shipped <date>`,
 # `(ready <date>` or `(retired <date>` of the dated marker the capability id map keeps for it.
@@ -288,31 +288,16 @@ def frontmatter_scalar(path: Path, key: str) -> str | None:
     return None
 
 
-GENESIS_DREAMS_SOURCE = "docs/dreams/*.md + archive/docs/dreams/*.md"
+GENESIS_DREAMS_SOURCE = "docs/dreams/*.md"
 
 
 def genesis_dream_status_counts(root: Path) -> dict[str, int]:
-    """Status buckets for the pyforge-genesis deck (CHAIN-STANDARD §11).
-
-    Live ``docs/dreams/*.md`` files count by frontmatter ``status``. Archive-only
-    slugs under ``archive/docs/dreams/`` count toward ``archived`` when they carry
-    a status, never toward their frontmatter status bucket. A slug present in both
-    directories is counted once from ``docs/dreams/``.
-    """
+    """Status buckets for the pyforge-genesis deck: ``docs/dreams/*.md`` counted by frontmatter ``status``."""
     counts: dict[str, int] = {}
-    live_slugs: set[str] = set()
     for md in sorted((root / "docs/dreams").glob("*.md")):
         st = frontmatter_scalar(md, "status")
         if st:
-            live_slugs.add(md.stem)
             counts[st] = counts.get(st, 0) + 1
-    archive = root / "archive/docs/dreams"
-    if archive.is_dir():
-        for md in sorted(archive.glob("*.md")):
-            if md.stem in live_slugs:
-                continue
-            if frontmatter_scalar(md, "status"):
-                counts["archived"] = counts.get("archived", 0) + 1
     return counts
 
 
@@ -760,12 +745,6 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
              f"{ID_MAP_REL} names no Spec {slug} in its own CAP space")
 
     dream = root / "docs/dreams" / f"{slug}.md"
-    if not dream.is_file():
-        # CHNSTN-CAP-11 (CHAIN-STANDARD section 11): an archived
-        # Dream has one home, archive/docs/dreams/<same name>; the reader follows the move.
-        archived = root / "archive/docs/dreams" / f"{slug}.md"
-        if archived.is_file():
-            dream = archived
     dstatus = frontmatter_scalar(dream, "status")
     if dstatus:
         facts.append(fact("dream_status", dstatus, rel(dream), "frontmatter status"))
@@ -822,17 +801,10 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
     if slug == "pyforge-genesis":
         counts = genesis_dream_status_counts(root)
         facts.append(fact("dreams_total", str(sum(counts.values())), GENESIS_DREAMS_SOURCE,
-                          "count of Dreams with a frontmatter status (live by status; "
-                          "archive-only slugs toward archived)"))
+                          "count of Dreams with a frontmatter status"))
         for st in sorted(counts):
-            if st == "archived":
-                method = (
-                    "count of Dreams under archive/docs/dreams/ with a frontmatter status "
-                    "(archive location; not frontmatter status buckets)"
-                )
-            else:
-                method = f"count of files whose frontmatter status is {st}"
-            facts.append(fact(f"dreams_{st}", str(counts[st]), GENESIS_DREAMS_SOURCE, method))
+            facts.append(fact(f"dreams_{st}", str(counts[st]), GENESIS_DREAMS_SOURCE,
+                              f"count of files whose frontmatter status is {st}"))
 
     doc = {
         "deck": slug,

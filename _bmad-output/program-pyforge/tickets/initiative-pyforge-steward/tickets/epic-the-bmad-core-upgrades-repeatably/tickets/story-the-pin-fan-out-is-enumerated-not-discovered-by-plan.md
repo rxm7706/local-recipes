@@ -28,7 +28,7 @@ baseline_revision: ed2b1fe6c05d1ef870d452b757f82fd53ae39aed
 
 ## Boundaries & Constraints
 
-**Never:** Edit foreign-station pin sites. Never implement 14.5 prove-landed. Never `scripts/bmad-switch`. Steward 12-7 remains skipped. Finalize steward ledger only.
+**Never:** Edit foreign-station pin sites. Never implement 14.5 prove-landed. Steward 12-7 remains skipped. Finalize steward ledger only.
 
 </intent-contract>
 
@@ -52,7 +52,7 @@ PR: old PR 670
 Merge SHA: b9f1000a671c94266a72d487b2b10ae0935752d1
 Tests: 33 upgrade unit tests passed; CI green on #670
 
-## Criteria from v6 epics.md (Story 14.4)
+## Criteria (Story 14.4)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-12
 **Surface:** steward upgrade duty (report-only)

@@ -1,8 +1,8 @@
 """Gate check 6 (AC-4): per-host credential scoping — the FR-1 fix-not-port.
 
-The legacy `_http.py` defect (JFrog branch evaluated first, host computed
-but never consulted — L211-218 at b18cbb5) attached X-JFrog-Art-Api to
-EVERY outbound request when JFROG_API_KEY was set. The catalog inverts
+conda-forge-expert's `_http.py` at b18cbb5 (JFrog branch evaluated first, host
+computed but never consulted — L211-218) attaches X-JFrog-Art-Api to
+EVERY outbound request when JFROG_API_KEY is set. The catalog inverts
 this: a credential exists ONLY where a dataset's destination host requires
 it, and a JFrog-named key is never reachable from a non-JFrog host entry.
 
@@ -91,7 +91,7 @@ def test_artifactory_host_matcher_rejects_substring_tricks():
 
 
 def test_skip_auth_hosts_carry_no_credentials(catalog_config):
-    """endoflife.date has skip_auth semantics in the legacy chain — no
+    """endoflife.date is a public host — no
     credential is ever attached to it."""
     assert "credentials" not in catalog_config["pypi_endoflife_raw"]
 

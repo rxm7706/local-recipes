@@ -3,7 +3,7 @@
 implementation.
 
 ``notify_desktop`` monkeypatches ``subprocess.run`` directly (the SAME
-technique ``test_observer_mux.py``/``test_harness_bmadloop_spin.py`` use)
+technique ``test_observer_mux.py``/``test_harness_bmadloop_launch.py`` use)
 rather than requiring a real ``notify-send`` binary on the test host.
 ``notify_file`` is exercised both through a fake ``RecordPort`` (proving
 delegation -- the exact path/payload reach the injected collaborator

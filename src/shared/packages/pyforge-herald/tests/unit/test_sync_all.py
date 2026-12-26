@@ -1,10 +1,8 @@
 """``sync_all.sync_all`` -- the refresh run's one command
-(HERALD-CAP-36, as amended 2026-11-28): refresh -> derive, in order, for every deck
+(HERALD-CAP-36): refresh -> derive, in order, for every deck
 under ``presentations/`` or one ``--slug``, composed over hand-written fakes
 for both injected seams (no real ``pixi``/``npm``/``git`` subprocess for the
-orchestration tests). The pull, push, prove and publish legs and the
-``proof_dir`` seam retired with the Claude Design bridge (CAP-4, CAP-31,
-CAP-34, CAP-50; herald Story 67.3).
+orchestration tests).
 
 Herald Story 67.5 (CAP-66, CAP-36, CAP-33): behind ``pyforge.herald.deck_refresh``
 the derive runs only where an input hash moved. ``test_a_second_run_on_unchanged_inputs_writes_no_file``

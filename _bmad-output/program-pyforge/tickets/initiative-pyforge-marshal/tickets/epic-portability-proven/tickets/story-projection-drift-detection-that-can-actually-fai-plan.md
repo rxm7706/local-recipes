@@ -292,7 +292,7 @@ the check but it only ever produces visible output when there is something to ch
   own "a real operation this run needed was blocked" and `MRS-CHECK-002`'s own "a detector
   reported real findings" -- both `Verdict.ERROR`. `Verdict.WARN` is this codebase's own
   reserved tier for "a safe refusal" (`MRS-ADP-007`) or "a paper-trail gap that never blocks an
-  otherwise-viable operation" (`MRS-ADP-009/010`, `MRS-SPIN-015`) -- drift is neither: it is a
+  otherwise-viable operation" (`MRS-ADP-009/010`, `MRS-LOOP-015`) -- drift is neither: it is a
   positive, confirmed statement that an adapter's own projected tree no longer matches
   canonical, exactly the "real gap found" shape every `MRS-PREFLIGHT-*` code already uses
   `Verdict.ERROR` for.
@@ -402,18 +402,18 @@ from Story 2.1 -- confirmed identical on `main` via `git stash`, not introduced 
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `49a07c1cba` (2026-08-07, "Merge pull request #294 from rxm7706/marshal/6-3-projection-drift-detection"). Ledger row `6-3-projection-drift-detection-that-can-actually-fail: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad31_conformance_check_can_genuinely_fail.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_conformance.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_init.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `49a07c1cba` (2026-08-07, "Merge pull
+request #294 from rxm7706/marshal/6-3-projection-drift-detection"). Ledger row
+`6-3-projection-drift-detection-that-can-actually-fail: done`. **Verification:** the station's `verify_commands` ran
+in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 As the operator,
 I want drift between canonical and projected trees detected,
@@ -431,6 +431,6 @@ So that a projection mechanism cannot report clean simply because it is incapabl
 **And** reporting `clean` for a check that cannot fail is a meta-test failure
 **And** it runs as part of preflight whenever a non-default adapter is configured
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-71` (FR-42). Restored: `MARSHL-REQ-71` from `archive-v6/epics.md` line 1720 (Story 6.3's `**FR/AD:**` line: `FR-42`).
+The entry covers `MARSHL-REQ-71` (FR-42).

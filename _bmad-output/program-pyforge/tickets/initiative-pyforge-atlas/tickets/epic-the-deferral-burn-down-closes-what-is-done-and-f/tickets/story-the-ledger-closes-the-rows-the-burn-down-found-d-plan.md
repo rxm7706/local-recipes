@@ -8,8 +8,8 @@ difficulty: 'medium'
 story: 56-1-the-ledger-closes-the-rows-the-burn-down-found-done
 spec: spec-pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-56-1-the-ledger-closes-the-rows-the-burn-down-found-done.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-ledger-closes-the-rows-the-burn-down-found-d-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -39,7 +39,7 @@ Ledger key: `56-1-the-ledger-closes-the-rows-the-burn-down-found-done`. Type / E
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or a Story's status; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -61,7 +61,7 @@ Ledger key: `56-1-the-ledger-closes-the-rows-the-burn-down-found-done`. Type / E
 - 2026-11-29: status done. The twenty atlas closures that were still open were confirmed and closed.
 - 2026-11-29: the audit reopened DW-10-5-9, DW-10-6-4 and DW-13-3-7: they are owed follow-up reviews (`origin: review-budget-followup`), which only the operator can waive, and later commits to the same files are not that review.
 
-## Criteria from v6 epics.md (Story 56.1)
+## Criteria (Story 56.1)
 
 As an operator reading atlas's deferred-work ledger,
 I want the rows the burn-down found already fixed, obsolete or duplicate to say so,
@@ -70,7 +70,6 @@ So that the open list is only work that is still open.
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** the CAP named on each closed row (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-56-1-the-ledger-closes-the-rows-the-burn-down-found-done.md`
 **Given** the triage lists 31 atlas rows to close, and one of eight closures sampled across the fleet was wrong
 **When** each row is confirmed in the file, line or commit its evidence names, and its status becomes `resolved` (already fixed) or `closed` (obsolete or duplicate) with one resolution line dated 2026-11-29
 **Then** `deferred-work-check` exits 0, a row's `location:` is unchanged, and any row whose claim does not hold stays `open` and is named in the story spec's Spec Change Log

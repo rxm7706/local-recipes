@@ -1,7 +1,7 @@
 ---
 stepsCompleted: [1, 5]
 inputDocuments:
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-design-code-bridge/SPEC.md (settled kernel — not researched)'
+  - 'the Spec spec-design-code-bridge (settled kernel — not researched)'
   - 'docs/dreams/pyforge-herald.md'
   - 'docs/dreams/ecosystem-crew.md § 1 Herald'
 workflowType: 'research'
@@ -34,7 +34,7 @@ created: '2026-07-25'
 ## Research Overview
 
 Herald's flagship capability, the Design↔Code bridge CLI, is fully specced with zero open
-questions (`planning-artifacts/specs/spec-design-code-bridge/`) and is out of scope here. This
+questions (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`) and is out of scope here. This
 report covers only the **unspecced half** of Herald's charter — `herald updates compile`
 (turning pyforge's own build telemetry into weekly notables/executive highlights) and
 `herald broadcast` (delivering those compiled updates across Slack/email/wiki channels) — per
@@ -43,7 +43,7 @@ were surveyed across the two capability classes: **commit/fragment-driven change
 (release-please, towncrier) and **cross-repo digest + omnichannel release-comms delivery**
 (AI weekly-digest tools in the Gitmore class, Slack Workflow Builder + LaunchNotes-style
 multi-channel release announcements). Headline finding: none of the four analogues source from
-a project's own *internal* pipeline telemetry (sprint-status.yaml, gate reports, build-artifact
+a project's own *internal* pipeline telemetry (tickets.toml, gate reports, build-artifact
 JSON) the way Herald's Dream specifies — they all source from **git/PR history** or a
 **generic activity feed**. Herald's differentiator is telemetry-native sourcing (Warden/Atlas/
 Mason JSON, sprint-status, gate reports) rather than commit-message parsing — this is the one
@@ -95,7 +95,7 @@ _Source: [GitHub Activity Digest & Notification Tools 2026](https://gitmore.io/b
 for `updates compile --include notables,infographics` — but Gitmore-class tools still source
 from git/PR activity, never from a factory's own structured pipeline output (gate reports,
 compliance scores, epic/story completion). Herald should borrow the narrative-digest UX and
-explicitly diverge on sourcing: pyforge's `sprint-status.yaml`, Warden `ComplianceReport`,
+explicitly diverge on sourcing: pyforge's `tickets.toml`, Warden `ComplianceReport`,
 Atlas run summaries, and `docs/dashboard/data.js`-shaped telemetry are the source of record, not
 commit messages — this keeps `updates compile` deterministic and traceable to the artifacts
 Marshal's loop already produces, rather than re-deriving intent from prose commit subjects.

@@ -8,8 +8,8 @@ to_pin: 'conda-forge-expert v8.39.0'
 scope: major
 status: approved
 mode: batch
-artifacts_changed: ['planning-artifacts/PRD.md', 'planning-artifacts/epics.md']
-gates_to_regenerate: ['planning-artifacts/validation-report-PRD.md', 'planning-artifacts/implementation-readiness-report.md']
+artifacts_changed: ['_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md', '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml']
+gates_to_regenerate: ['_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/validation-report-PRD.md', '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/implementation-readiness-report/implementation-readiness-report.md']
 type: sprint-change-proposal
 title: "Sprint Change Proposal — PRD/epics structural re-sync v8.11.1 → v8.39.0"
 created: '2026-06-20'
@@ -22,18 +22,18 @@ created: '2026-06-20'
 The 2026-06-20 artifact audit and the new `scripts/bmad_drift_check.py` detector found the
 `local-recipes` BMAD planning set pinned to **conda-forge-expert v8.11.1** while the live factory is
 **v8.39.0** — ~28 releases of drift. The living architecture/overview/index docs were reconciled
-mechanically in the same session (commit `7410f8c4fc`), but **PRD.md and epics.md carry a
+mechanically in the same session (commit `7410f8c4fc`), but **PRD.md and tickets.toml carry a
 structural gap**: whole capability clusters that shipped after the pin have **no FRs, epics, or
 stories**, so they cannot be reconciled by a number-swap.
 
-Evidence (detector output): `pin-behind` on PRD.md + epics.md (v8.11.1 < v8.39.0);
+Evidence (detector output): `pin-behind` on PRD.md + tickets.toml (v8.11.1 < v8.39.0);
 `phase-list-stale` on PRD.md (atlas-phase list stops at N, omits O–S); plus internal count drift in
-epics.md (frontmatter **195** vs Wave Summary **173** vs epic-body sum **201**) and the readiness
+tickets.toml (frontmatter **195** vs Wave Summary **173** vs epic-body sum **201**) and the readiness
 report's "12 XL vs 0 XL remaining" contradiction.
 
 ## Section 2 — Impact Analysis
 
-- **PRD impact** — FR set is missing the cf_atlas PyPI-intelligence layer, the security-signals
+- **PRD impact** — FR set is missing the conda_forge_atlas PyPI-intelligence layer, the security-signals
   cluster, 7 MCP tools, the 9th pixi env, and the full gotcha range; several FRs cite stale counts
   (schema v25, 17 phases, 37 tools, 8 envs, G1-G6).
 - **Epic impact** — no epic covers phases O/P/Q/R/S, the schema v20→v28 migration chain + new
@@ -48,7 +48,7 @@ report's "12 XL vs 0 XL remaining" contradiction.
 
 ## Section 3 — Recommended Approach
 
-**Direct Adjustment + scoped replan.** Add **one new epic (Epic 14: cf_atlas PyPI-Intelligence +
+**Direct Adjustment + scoped replan.** Add **one new epic (Epic 14: conda_forge_atlas PyPI-Intelligence +
 Security-Signals Layer)** in Wave 3 and retrofit stories into existing epics, rather than rewriting
 the plan. Rationale: the rebuild plan's shape is sound; the gap is additive (post-pin capabilities),
 so it maps cleanly onto a new epic + targeted story inserts. A pure number-swap was rejected — it
@@ -70,7 +70,7 @@ would leave the new capabilities unrepresented in the work-breakdown.
 - Leave the §7 architectural-gaps "G1-G6" numbering untouched (distinct from Recipe-Authoring
   Gotchas); preserve the already-fixed §9 DW17 row.
 
-**epics.md** (applied this session):
+**tickets.toml** (applied this session):
 - Add **Epic 14** (Wave 3) covering schema v20→v28 + new tables, phases O/P/Q/R/S, and the
   security-signals cluster, authored at the granularity of E7/E8/E9.
 - Retrofit: Epic 1 +gcloud env story; Epic 6 +G7–G45 gotcha-authoring + new reference/guide docs;
@@ -82,17 +82,17 @@ would leave the new capabilities unrepresented in the work-breakdown.
 ## Section 5 — Implementation Handoff
 
 - **Scope classification: MAJOR** (new epic + work-breakdown change).
-- **Routed to:** `bmad-create-epics-and-stories` / `bmad-create-story` to deepen Epic 14 + retrofit
+- **Routed to:** `bmad-agent-po` / `bmad-agent-po` to deepen Epic 14 + retrofit
   story acceptance-criteria to full per-story detail as they are picked up (this proposal authors
   them at epic/story-title granularity matching the rest of the doc).
-- **Gates:** regenerate `validation-report-PRD.md` via `bmad-validate-prd` and
-  `implementation-readiness-report.md` via `bmad-check-implementation-readiness` against the synced
+- **Gates:** regenerate `validation-report-PRD.md` via `bmad-agent-pm` and
+  `implementation-readiness-report.md` via `bmad-agent-po` against the synced
   PRD/epics (resolves the "12 XL vs 0 XL" contradiction at the same time).
-- **Index:** run `bmad-index-docs` if the doc inventory shifts.
+- **Index:** run `bmad-shard-pro` if the doc inventory shifts.
 - **Baseline:** after the docs settle, `pixi run -e local-recipes bmad-drift-check -- --write-baseline`
   to re-anchor; `bmad-drift-check` should then show PRD/epics no longer `pin-behind`.
 
 ## Success criteria
 
 `pixi run -e local-recipes bmad-drift-check` reports **no** `pin-behind`/`phase-list-stale` on
-PRD.md or epics.md, the three epics totals agree, and the new capabilities have FRs + an epic.
+PRD.md or tickets.toml, the three epics totals agree, and the new capabilities have FRs + an epic.

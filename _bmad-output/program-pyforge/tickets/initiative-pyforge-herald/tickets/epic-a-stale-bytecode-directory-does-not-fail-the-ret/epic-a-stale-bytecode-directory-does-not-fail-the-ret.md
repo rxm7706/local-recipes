@@ -21,7 +21,7 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "a stale byte
 - Only the test changes. No production code, no package manifest, no governance file.
 - The new test fails before the change and passes after it, and a transport module or package that is really present still fails the check.
 - No flag: Story 71.1 is a fix (`spec-feature-flag-governance` Q1).
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 
@@ -42,4 +42,3 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "a stale byte
 
 ## Notes
 
-- Converted from v6 `## Epic 71` (ledger key `epic-71`: done).

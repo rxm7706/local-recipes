@@ -17,7 +17,7 @@ surface:
   - src/shared/packages/pyforge-atlas/tests/unit/singularity/test_duckdb_sole_engine.py
   - src/shared/packages/pyforge-atlas/pyproject.toml
   - src/shared/packages/pyforge-atlas/pixi.toml
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-48-3-the-retired-views-runtime-leaves-the-package-again.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-package-and-its-suite-stand-apart-from/tickets/story-the-retired-views-runtime-leaves-the-package-aga-plan.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-turn-on-what-is-built-atlas-s-realization-gate-e/tickets/story-retire-the-second-lane-3-runtime-plan.md
   - src/shared/packages/pyforge-atlas/pyproject.toml
@@ -136,7 +136,7 @@ Status: backlog (minted 2026-11-10).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 48.3)
+## Criteria (Story 48.3)
 
 As the operator who retired the second Lane-3 runtime on 2026-09-09,
 I want `pyforge/atlas/views/`, its tests, its two fences and its three run-dependencies gone from the package again,
@@ -145,7 +145,6 @@ So that the tree agrees with the ruling and with ATLAS-CAP-44..ATLAS-CAP-47's re
 **Type:** refactor • **Effort:** L • **Deps:** S-48.1 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-44..ATLAS-CAP-47 (retired 2026-09-09), ATLAS-CAP-36 (no legacy read through conda-forge-expert scripts); no FR; AD-4 (one engine, no second runtime)
 **Flag:** none (`type: refactor`, as Story 24.1 was: it removes a retired runtime and adds no runtime path)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/views/**` (deleted), `src/shared/packages/pyforge-atlas/tests/unit/views/**` (deleted), `src/shared/packages/pyforge-atlas/tests/unit/catalog/test_no_inline_io.py`, `src/shared/packages/pyforge-atlas/tests/unit/singularity/test_duckdb_sole_engine.py`, the member `pyproject.toml` and `pixi.toml` (`bokeh`, `tornado`, `starlette` dropped, in step)
-**Spec:** `planning-artifacts/specs/spec-48-3-the-retired-views-runtime-leaves-the-package-again.md`
 **Given** the operator retired `views/` on 2026-09-09, Story 24.1 deleted it on 2026-09-10, and a baseline-drift recovery re-landed it on 2026-09-18 (PR #1451) with no importer outside its own tests
 **When** the 7 modules and 7 test files are deleted, the ASGI fence and the indirect-exception paragraph go with them, and the three run-dependencies declared for it alone leave both member manifests byte for byte in step
 **Then** nothing in the package, `scripts/` or `.github/` names the module, no package code imports `bokeh`, `tornado` or `starlette`, and the station suite, `kedro-catalog-check` and `duckdb-singularity` pass

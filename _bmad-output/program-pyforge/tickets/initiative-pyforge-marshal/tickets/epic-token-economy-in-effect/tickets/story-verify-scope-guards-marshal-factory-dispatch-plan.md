@@ -7,9 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: 'e15c12a98a4fd3e76466b39e48ba2dd0cdbc56fc'
-context:
-  - spec-bmad-switch-scope-enforcement/SPEC.md
-  - spec-20-7-both-guards-hard-fail-on-drift.md
+context: []
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -19,8 +17,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Story 20.7 wired `verify_scope` at `scripts/bmad-switch` and `marshal init`
-only. Every parallel BMAD write enters through `marshal factory dispatch`, which stamps
+Every parallel BMAD write enters through `marshal factory dispatch`, which stamps
 `BMAD_ACTIVE_PROJECT` per invocation but never checks the repo triangle against the
 resolved project — so a desynced marker/symlink home still launches.
 
@@ -28,8 +25,6 @@ resolved project — so a desynced marker/symlink home still launches.
 boundary (before spec/harness/worktree work), hard-refusing with `MRS-DISP-041` and a
 message naming expected vs marker vs both artifact symlinks. Also refuse when
 `BMAD_ACTIVE_PROJECT` is set in the parent env and disagrees with the dispatch slug.
-Export `format_scope_drift` from `scope.py` so dispatch and bmad-switch share one
-wording shape (dispatch imports it; bmad-switch unchanged this story).
 
 ## Boundaries & Constraints
 
@@ -38,8 +33,8 @@ never a second triangle check body. Hard-fail (ERROR), never advisory. Check run
 `repo_root` against the dispatch `slug` before provisioning. Tests seed a real triangle
 when exercising dispatch in tmp repos.
 
-**Never:** No skill-injection mechanism. No `scripts/bmad-switch` edits. No change to
-`verify_scope` semantics. No `bmad-project-context` / AGENTS.md refresh in this story.
+**Never:** No skill-injection mechanism. No change to `verify_scope` semantics. No
+`bmad-project-context` / AGENTS.md refresh in this story.
 
 ## I/O & Edge-Case Matrix
 
@@ -56,12 +51,10 @@ when exercising dispatch in tmp repos.
 
 - `src/pyforge/marshal/scope.py` — add `format_scope_drift(ScopeDrift) -> str` (shared stderr/message shape)
 - `cli/dispatch.py:1318+` — `dispatch_once`: after `repo_root` resolution, before spec lookup; new `_dispatch_scope_refusal(repo_root, slug) -> Finding | None`
-- `core/findings.py` — register `MRS-DISP-041` (Story 33.9 / spec-bmad-switch-scope-enforcement CAP-1 third call site)
 - `core/verdict.py` — `MRS-DISP-041`: `Verdict.ERROR`
 - `tests/unit/test_dispatch.py` — drift/env refuse + happy path with seeded triangle
 - `tests/unit/scope_triangle.py` — shared `point_scope_triangle(root, slug)` for dispatch tests
 - `tests/unit/test_findings.py` — registry includes `MRS-DISP-041`
-- `planning-artifacts/sprint-status-ledger.yaml` — flip `33-9-verify_scope-guards-marshal-factory-dispatch` to `done` via sprint-ledger-sync
 
 ## Tasks & Acceptance
 
@@ -72,7 +65,6 @@ when exercising dispatch in tmp repos.
 - `tests/unit/scope_triangle.py` — shared triangle seeder for tmp repos
 - `tests/unit/test_dispatch.py` — matrix rows + fix existing dispatch tests to seed triangle
 - other dispatch test modules — seed triangle where `dispatch_once`/`run_dispatch` uses tmp_path
-- `planning-artifacts/sprint-status-ledger.yaml` — sync story to `done`
 
 **Acceptance Criteria:**
 - Given marker and both symlinks agree on slug B but dispatch targets slug A, when `dispatch_once` runs, then it returns `MRS-DISP-041` ERROR naming expected A and found B on each corner
@@ -104,8 +96,6 @@ work. Added `format_scope_drift` to `scope.py` for shared message shape.
 - `tests/unit/test_dispatch.py` — scope matrix tests + triangle/env seeding
 - `tests/unit/test_dispatch_fleet.py`, `test_dispatch_station_guard.py` — scope seeding
 - `tests/unit/test_findings.py` — registry entry
-- `planning-artifacts/specs/spec-33-9-*.md` — story spec (this file)
-- `planning-artifacts/sprint-status-ledger.yaml` — story 33.9 → done
 
 **Review:** 0 patches; no deferrals.
 
@@ -120,12 +110,8 @@ dispatch_station_guard + dispatch_fleet + findings — 174 passed.
 - `pixi run -e pyforge-marshal pyforge-marshal-test -- tests/unit/test_verify_scope.py tests/unit/test_dispatch.py tests/unit/test_dispatch_station_guard.py tests/unit/test_dispatch_fleet.py tests/unit/test_findings.py -q` — expected: all pass
 - `pixi run -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py -k scope -q` — expected: new scope guard tests pass
 
-## Criteria from v6 epics.md (Story 33.9)
+## Criteria (Story 33.9)
 
-**Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-switch-scope-enforcement CAP-1, CAP-2 • batch row **C10** (mars-A-B5)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py`, `cli/dispatch.py`, `tests/unit/**`, `CLAUDE.md` § *PARALLEL AGENTS* (pointer only, via `bmad-project-context` if the managed block moves)
-**Given** Story 20.7 shipped the shared stdlib-only primitive to exactly two hard-failing call sites (`scripts/bmad-switch:207-210,232-233` and `cli/init.py:247`) and said so, while the remaining exposure is the **parallel-agent** case `CLAUDE.md` documents as a HARD rule and auto-memory records as a live 2026-07-25 incident — and every parallel BMAD write today enters through `marshal factory dispatch`, which already stamps `BMAD_ACTIVE_PROJECT` per invocation **When** `verify_scope` is called at the dispatch boundary against the resolved project **Then** a dispatch whose resolved project disagrees with the marker, the symlinks or the passed `BMAD_ACTIVE_PROJECT` **refuses loudly** with all three values named, and a dispatch in agreement is unaffected
-**And** the skill-injection question stays deferred to the foundry cutover's 44.5 layout — this story invents no injection mechanism, because the two gitignored compatibility symlinks it would be designed against may not survive the cutover at all
 
 ## Prior builds
 
@@ -133,6 +119,6 @@ dispatch_station_guard + dispatch_fleet + findings — 174 passed.
 
 Minimal wave-probe spec for Story 33.8 — disjoint surface declaration only.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-75` and `MARSHL-CAP-76`. Restored: `MARSHL-CAP-75` from `archive-v6/epics.md` line 5284 (Story 33.9's `**FR/AD:**` line: `spec-bmad-switch-scope-enforcement CAP-1`); `MARSHL-CAP-76` from `archive-v6/epics.md` line 5284 (Story 33.9's `**FR/AD:**` line: `CAP-2`).
+The entry covers `MARSHL-CAP-75` and `MARSHL-CAP-76`.

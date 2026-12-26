@@ -79,7 +79,7 @@ Ledger status at mint: `backlog`.
   - [deferred] LOW: the platform's deliberate copy of the guard reads the short `origin/main` -- steward's surface: `DW-steward-platform-diff-guard-short-origin-main-2026-09-27`.
 - **Review 2 (2026-09-27, same agent, delta) — PASS:** every review-1 fix verified; no 62.1 finding remains.
 
-## Criteria from v6 epics.md (Story 62.1)
+## Criteria (Story 62.1)
 
 As any station whose meta tests guard what a branch adds,
 I want `pyforge-testing-kit`'s branch-diff guards to diff against `refs/remotes/origin/main`,
@@ -94,6 +94,6 @@ defaults, `origin/<branch>` read as its full refname), `src/shared/packages/pyfo
 **Then** each sees what the remote-tracking ref gives, never the shadow's empty diff
 **And** with no shadow every result is unchanged, the base-absent skip still fires, and the kit's suite and `pyforge-station-tests` stay green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-218` (FR-218). Restored: `MARSHL-REQ-218` from `archive-v6/epics.md` line 7397 (Story 62.1's `**FR/AD:**` line: `FR-218`).
+The entry covers `MARSHL-REQ-218` (FR-218).

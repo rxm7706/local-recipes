@@ -22,9 +22,8 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** `spec-one-chain-per-station:CHNSTN-CAP-11` (operator ruling 2026-09-29) retires `docs/specs/`. Its
-`presentation-deck.md` is a stub whose body lives at `docs/how-to/presentation-deck.md`; doctor Story 37.1 moves the stub
-to `archive/docs/specs/`. Herald's files still cite the stub:
+**Problem:** `spec-one-chain-per-station:CHNSTN-CAP-11` (operator ruling 2026-09-29) retires `docs/specs/`. Herald's
+files still cite the stub:
 - `deck_pipeline.py` (four comment and docstring citations);
 - `scripts/deck_export.py`, `scripts/deck_facts.py` and `scripts/deck_trio.py` (one each);
 - three `pixi.toml` task descriptions;
@@ -86,7 +85,7 @@ Type / Effort / Deps: chore / S / —.
 - Do not move or edit `docs/how-to/presentation-deck.md` in this story.
 - Do not re-render any deck poster or export.
 - Do not change a `pixi.toml` dependency or task command; descriptions only.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -145,7 +144,7 @@ Status: done
 
 **Residual risk:** None; doctor Story 37.1 still owns retiring the legacy stub file.
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
 As the owner of the deck family,
 I want every Herald citation of the deck contract to name `docs/how-to/presentation-deck.md`,

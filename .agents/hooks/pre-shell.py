@@ -1302,10 +1302,8 @@ def _resolve_against_cwd(cwd: str, path_str: str) -> Path:
     return p if p.is_absolute() else Path(cwd) / p
 
 
-#: Steward Story 165.8: the capability id map the fold writes (steward Story 164.4).
+#: Steward Story 165.8: the capability id map, which `scripts/capability_id_map.py` writes.
 _ID_MAP = "docs/foundry/capability-id-map.yaml"
-#: A planning store folder holding the v6 records the conversion and the fold archived byte for byte.
-_ARCHIVE_DIR = "archive-v6"
 #: A container ticket is `<kind>-<slug>.md` in its own folder `<kind>-<slug>/` (BMAD v7's ticket tree).
 _CONTAINER_KINDS = ("program-", "initiative-", "epic-")
 #: The sections whose lines `bmad-agent-po`'s SPEC alone derives: Requirements, Capabilities and Invariants, and
@@ -1396,8 +1394,8 @@ def _container_ticket_hand_edit(ctx: Context, rel: str) -> bool:
 
 
 def match_direct_write_governed_path(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
-    """Steward Story 165.8: what the BMAD v7 store guards against a hand edit -- the capability id map, the
-    archived v6 records, and a container ticket's requirement and invariant lines -- and a tracked Tier-3 path."""
+    """Steward Story 165.8: what the planning store guards against a hand edit -- the capability id map and a
+    container ticket's requirement and invariant lines -- and a tracked Tier-3 path."""
     if ctx.file_path is None:
         return None
     reasons = rule["reason"]
@@ -1406,8 +1404,6 @@ def match_direct_write_governed_path(ctx: Context, rule: dict[str, Any]) -> Opti
     if rel == _ID_MAP:
         return str(reasons["id_map"])
     inner = None if rel is None else _in_planning_store(ctx.repo_root, rel)
-    if inner is not None and _ARCHIVE_DIR in inner.split("/"):
-        return str(reasons["archive"])
     if inner is not None and rel is not None and _container_ticket_hand_edit(ctx, rel):
         return str(reasons["container_ticket"])
     if "implementation-artifacts" in resolved.parts and is_tracked(ctx.repo_root, str(resolved)):

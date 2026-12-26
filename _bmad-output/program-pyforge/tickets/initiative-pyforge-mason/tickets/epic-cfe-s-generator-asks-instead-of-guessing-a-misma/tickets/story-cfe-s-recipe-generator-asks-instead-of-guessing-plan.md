@@ -130,7 +130,7 @@ Type / Effort / Deps: fix / M / S-23.1.
 - Do not change the npm, CRAN, CPAN or LuaRocks paths.
 - Do not edit any `recipes/**` file.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -180,7 +180,7 @@ pick, and the default run keeps its exit code and recipe.
 
 - No independent review has run yet (implementation and review stay separate).
 
-## Criteria from v6 epics.md (Story 23.2)
+## Criteria (Story 23.2)
 
 As a recipe author generating a recipe from PyPI,
 I want `recipe-generator.py` to tell me which choices it could not settle, with the options and the default it took,
@@ -207,6 +207,8 @@ default run keeps exit 0, so `mason recipe new` and `cfe.generate_recipe` need n
 green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-55` (FR-55). `MASON-REQ-55` is restored from `archive-v6/epics.md` line 2560 (Story 23.2's `FR/AD` line: `spec-pyforge-mason CAP-33 (FR-55)`).
+## Covers
+
+The entry covers `MASON-REQ-55` (FR-55).

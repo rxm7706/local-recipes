@@ -1,9 +1,7 @@
 # TEA Equivalence Report — Story 31.1 (2026-09-07)
 
 **Contract:** `spec-bmad-suite-lifecycle` CAP-4 / AD-5, AD-9, AD-10; `spec-bmad-611-era-alignment`
-CAP-13. Verifies whether TEA's `bmad-testarch-test-design` (system-level) can replace
-`_bmad/scripts/bmad_tea_playwright.py`'s mechanically-generated `test-architecture.md` for each
-of the 8 PyForge stations, per Story 31.1's own Given/When/Then.
+CAP-13.
 
 ## Procedure
 
@@ -11,7 +9,7 @@ of the 8 PyForge stations, per Story 31.1's own Given/When/Then.
    refreshed all 8 stations' `test-architecture.md` immediately before running TEA, so the
    comparison is against each station's current Story Coverage Matrix + Test Inventory, not a
    stale snapshot.
-2. **TEA ran for real** against all 8 stations: `bmad-testarch-test-design`, Create mode, invoked
+2. **TEA ran for real** against all 8 stations: `bmad-tea-test-design`, Create mode, invoked
    via the Skill tool (never `render_skill.py` — steward 46.3 already disclosed that TEA's
    `workflow.yaml`/`instructions.md` format is structurally incompatible with `render_skill.py`'s
    `workflow.md` requirement; these skills are invoked the way Claude Code loads any skill
@@ -20,7 +18,7 @@ of the 8 PyForge stations, per Story 31.1's own Given/When/Then.
    `_bmad/custom/config.toml`'s `[modules.tea]` instead) and substituted those values directly, a
    reasonable, disclosed workaround rather than a silent one.
 3. **Mode routing**: all 8 stations independently resolved to **System-Level** (each has a PRD +
-   architecture set + `epics.md`; step-01's own rule prefers System-Level whenever both exist).
+   architecture set + `tickets.toml`; step-01's own rule prefers System-Level whenever both exist).
 4. **Equivalence check**: for each station, compared TEA's output (`test-design-architecture.md`,
    `test-design-qa.md`, `test-design/<slug>-handoff.md`) against the baseline's **Story Coverage
    Matrix** (every epic story id) and **Test Inventory** (every live test file path).
@@ -38,11 +36,11 @@ alone:
 | Station | Baseline stories | Baseline test files | Story ids named in TEA output | Test paths named verbatim | Verdict |
 |---|---|---|---|---|---|
 | pyforge-marshal | 208 | 181 | 0 (13 risk rows map to epics/parts, never a bare story id) | 0 | **narrowed** |
-| pyforge-herald | 50 (epics.md; generator counted 64 — see Observations) | 45 | 10 | 0 | **narrowed** |
+| pyforge-herald | 50 (tickets.toml; generator counted 64 — see Observations) | 45 | 10 | 0 | **narrowed** |
 | pyforge-atlas | 91 | 129 | 0 (epics/waves/gate names only) | 0 | **narrowed** |
 | pyforge-warden | 43 | 64 | ~16 | 0 | **narrowed** |
 | pyforge-mason | 61 | 39 | ~15–18 | 0 | **narrowed** |
-| pyforge-doctor | 113 (epics.md; generator counted 73 — see Observations) | 61 | ~8–10 | 0 | **narrowed** |
+| pyforge-doctor | 113 (tickets.toml; generator counted 73 — see Observations) | 61 | ~8–10 | 0 | **narrowed** |
 | pyforge-scribe | 19 | 19 | ~5 | 0 | **narrowed** |
 | pyforge-steward | 190 | 67 | ~30 | 0 | **narrowed** |
 
@@ -69,9 +67,9 @@ Disposition below), each pinned in that station's `.bmad-config.toml` under `[te
 unchanged `test_architecture_writer = "generator"` declaration (AD-9 "one writer, one path
 pinned").
 
-## `bmad-testarch-framework` — not invoked live, applicability-checked instead
+## `bmad-tea-framework` — not invoked live, applicability-checked instead
 
-The story names `bmad-testarch-test-design` / `-framework` together. `bmad-testarch-framework`'s
+The story names `bmad-tea-test-design` / `-framework` together. `bmad-tea-framework`'s
 own `workflow.yaml` states its purpose plainly: initialize a **Playwright or Cypress** JS/TS test
 framework (`default_output_file: "{test_dir}/README.md"`, i.e. `tests/README.md`). A repo-wide
 scan confirms no station has anything for it to initialize or manage:
@@ -91,14 +89,8 @@ own convention requires (not a silent skip).
 
 ## Disposition of TEA's new documents
 
-TEA's outputs are real, grounded, and useful in their own right (a risk register + QA coverage
-plan is complementary content the mechanical generator never produced) — they are **kept**, not
-discarded, at their own default paths:
-`planning-artifacts/{test-design-architecture,test-design-qa}.md`,
-`planning-artifacts/test-design/<slug>-handoff.md`, and the workflow's own
-`test-design-progress-system.md` checkpoint. They are informational additions alongside
-`test-architecture.md`, not a replacement for it — Story 31.2 (generator retirement) is refused
-for all 8 stations per this report (see that story's own spec).
+They are informational additions alongside `test-architecture.md`, not a replacement for it — Story 31.2 (generator
+retirement) is refused for all 8 stations per this report (see that story's own spec).
 
 ## Observations (disclosed, not fixed in this story)
 
@@ -109,7 +101,7 @@ for all 8 stations per this report (see that story's own spec).
   follow. This is a pre-existing generator limitation, not a regression from this story; flagged
   by the pyforge-marshal TEA run and confirmed by direct inspection.
 - **Herald and Doctor story-count discrepancy:** the generator's own `story_count` (herald 64,
-  doctor 73) disagrees with what each TEA run counted directly from `epics.md` (herald 50, doctor
+  doctor 73) disagrees with what each TEA run counted directly from `tickets.toml` (herald 50, doctor
   113 — doctor's run additionally noted 108 of its stories are already `done`/shipped and out of
   its own scope). Not investigated further here (root cause could be either side); a real,
   disclosed discrepancy worth a follow-up if `tea-playwright-check`'s drift gate is ever found
@@ -125,7 +117,7 @@ for all 8 stations per this report (see that story's own spec).
   every station's TEA output, cross-checked against each subagent's self-reported count (marshal,
   herald, mason verified directly by this story's own author; others cross-checked by spot count).
 - `git status` after each run confirmed only the 4 new files per station were created — no
-  existing file (`test-architecture.md`, `epics.md`, `sprint-status-ledger.yaml`,
+  existing file (`test-architecture.md`, `tickets.toml`, the tracked ledger,
   `implementation-artifacts/`) was modified, and the active project (`pyforge-marshal`) was never
   switched mid-run.
 - `pixi run -e local-recipes pytest .claude/skills/conda-forge-expert/tests/meta/test_bmad_artifacts_in_sync.py::test_bmad_artifacts_integrity` — failed before this pass's classifier fix (5 new pyforge-marshal file shapes were `uncovered`), passes after (see `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py::classify`).

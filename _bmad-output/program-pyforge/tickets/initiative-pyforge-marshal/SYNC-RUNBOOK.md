@@ -1,10 +1,7 @@
 # SYNC-RUNBOOK — keeping marshal's living factory documents accurate
 
-*Moved 2026-12-12 (marshal Story 139.15, the move to BMAD v7) from the v6 project folder to sit beside marshal's
-initiative ticket, with the living documents it keeps: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 The sync baseline stays in `_bmad-output/projects/pyforge-marshal/`, beside the Tier-3 folder (operator ruling
-2026-12-07 (ae)), where Doctor's `check_baseline` reads it. The skills named below are the ones the estate installs
-(BMAD 7.2.1); a skill v6 or 6.11 removed is described, never named.*
+2026-12-07 (ae)), where Doctor's `check_baseline` reads it.
 
 **Goal:** everything BMAD Quick Dev / BMAD-Method reads from this project always accurately
 portrays the live `local-recipes` repo, and can be **caught up after _any_ out-of-band change**
@@ -71,9 +68,6 @@ pixi run -e pyforge-guild bmad-groundtruth          # live facts as JSON
 python scripts/bmad_drift_check.py --fix            # auto-remediate the mechanical classes
 ```
 
-The tasks live in the `guild-tasks` feature, so they run in `pyforge-guild` (corrected 2026-12-06, marshal
-Story 25.8: the `local-recipes` environment these commands once named exposes no task since steward Epic 159,
-and this project folder was renamed from `local-recipes` to `pyforge-marshal`).
 
 The first two route through `python -m pyforge.doctor.sources bmad-drift` (the ported, read-only
 verdict). `--fix` is a mutation, not a verdict, so it never moved into Doctor (Charter §6) — it
@@ -97,7 +91,7 @@ git diff --stat "$BASE"..HEAD -- recipes .agents/skills .claude/tools pixi.toml
 | `count-stale` / `phase-list-stale` (living: `architecture-*`, `source-tree-analysis`, `project-overview`, `integration-architecture`, `*-guide`, `project-parts.json`) | living | **marshal** re-grounds living docs by hand or with a plain read-only agent when content is stale — **`count-stale` / `phase-list-stale` / `stale-rule` / `surface-changed` are the currency signals**, not `pin-behind`. After re-grounding, bump `source_pin` to record the act. **6.11 removed the brownfield document skill**, and its successor `bmad-project-context` does NOT produce brownfield docs. Cadence: after CFE MINOR / `surface-changed` / BMAD core minor (see When to run). Separately (no shared detector finding, since it isn't `source_pin`-tracked): run **`bmad-project-context`** in refresh/audit mode against the AGENTS.md `bmad:context` block on the same cadence — **not** a per-station relay (Story 30.2, 2026-09-06, retired the eight per-station rulebook files this cadence used to also re-ground) |
 | `count-stale` / structural drift (plan) | `PRD.md`, `epics-regenerable-factory.md` | **`bmad-agent-po`** (Sofia: replans the initiative's epics and stories when a change lands) and **`bmad-agent-pm`** (John, on `bmad-facilitate`: updates the PRD) when content is structurally stale (new epics/stories for net-new capabilities — not a number swap on `source_pin`) |
 | `pin-behind` (snapshot) | `validation-report-PRD.md`, `implementation-readiness-report.md` | regenerate fresh: **`bmad-agent-pm`** (John, on `bmad-facilitate`: validates the PRD), **`bmad-agent-po`** (Sofia: validates the ticket tree before a build) (a gate is only meaningful re-run against current artifacts — never number-patch a dated snapshot) |
-| `stale-rule` | any | hand-fix the rule, then add the bad pattern to `STALE_RULE_PATTERNS` in `sources/factory.py` (the ported verdict's own copy — `scripts/bmad_drift_check.py` no longer carries this constant) so it can never silently return |
+| `stale-rule` | any | hand-fix the rule, then add the bad pattern to `STALE_RULE_PATTERNS` in `sources/factory.py` (the ported verdict's own copy — `scripts/bmad_drift_check.py` does not carry this constant) so it can never silently return |
 | `spec-status-stale` | `implementation-artifacts/spec-*.md` | flip the spec's `status:` to its terminal value (it shipped — a matching retro exists) |
 | `deferred-stale` | `implementation-artifacts/deferred-work.md` | reconcile each item vs the CHANGELOG / live code, then refresh the `**Last reconciled:** … vX.Y.Z` stamp |
 | `index.md` after any move/refresh | `index.md` | hand-edit — **6.11 removed the index skill, and no installed skill regenerates the index** |
@@ -152,8 +146,8 @@ it can't classify — so a new doc can never silently escape the sync loop. Clas
 
 ## Issue classes from the 2026-06-20 audit (now all detector-covered)
 
-*The per-station `project-context` rulebook file class named in two rows below was retired
-2026-09-06 (Story 30.2) — that content is now covered by the AGENTS.md `bmad:context` managed
+*The per-station `project-context` rulebook file class named in two rows below is gone:
+its content is covered by the AGENTS.md `bmad:context` managed
 block. The rows remain as a historical record of the 2026-06-20 audit.*
 
 | Session issue | Detector finding that now catches it |

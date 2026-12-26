@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 4b4b9443725c637f
-story_count: 1051
-test_file_count: 218
+source_fingerprint: 9174f56a910e95ed
+story_count: 1047
+test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1051
-- **Epics parsed:** 210
-- **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 1047
+- **Epics parsed:** 207
+- **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4b4b9443725c637f`
+- **Source fingerprint:** `9174f56a910e95ed`
 
 ## Risk Assessment
 
@@ -42,9 +42,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 87: The platform host boots without the optional engines it mounts (fix under unifying CAP-10)
 - Epic 102: The Pages deploy workflow is steward's duct (spec-pyforge-steward STEWRD-CAP-168)
 - Epic 158: The session hook reaches every first-class harness, one live denial at a time (spec-pyforge-steward STEWRD-CAP-165 and STEWRD-CAP-183, amended)
-- Epic 184: Use a project's secrets (django-kedro E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)
-- Epic 191: Export a run as evidence (django-kedro E08; DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22)
-- Epic 194: Let an agent work through the same door (django-kedro E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)
+- Epic 184: Use a project's secrets (pyforge-pipeline-workbench E20; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-15)
+- Epic 191: Export a run as evidence (pyforge-pipeline-workbench E08; PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22)
+- Epic 194: Let an agent work through the same door (pyforge-pipeline-workbench E10; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-21, PPLWKB-CAP-24, PPLWKB-CAP-25)
 
 ### Medium-risk epics
 
@@ -141,10 +141,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 110: The steward PRD's first 31 FRs name the capabilities the Spec carries
 - Epic 111: The steward Spec's capability text is whole again, and the foundry inherits the amended rule (spec-one-chain-per-station CHNSTN-CAP-5 amended, CAP-7)
 - Epic 112: The Platform CI `test` job's budget covers a slow mirror (spec-pyforge-steward STEWRD-CAP-174 / FR-48)
-- Epic 113: Steward's planning artifacts fit the one-chain shape (spec-one-chain-per-station CHNSTN-CAP-11)
-- Epic 115: The archived steward Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 114: Every pre-rule steward runtime capability sits behind a kill switch (8 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)
-- Epic 116: The absorbed steward Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 118: An NKP cluster with the data-science pack runs from one tracked config (spec-pyforge-steward STEWRD-CAP-176..STEWRD-CAP-178 / FR-50..FR-52)
 - Epic 119: A start tool does the work it names (spec-pyforge-unifying-strategy UNIFY-CAP-20 / canopy:FR-51)
 - Epic 120: The cutover contract says what the operator ruled on 2026-11-10 (spec-python-foundry-cutover fnd:CUTOVR-CAP-2..5 fnd:CUTOVR-CAP-8 fnd:CUTOVR-CAP-9 fnd:CUTOVR-CAP-11 fnd:CUTOVR-CAP-14 / spec-foundry-regenerate-not-fold fnr:REGEN-CAP-1..5 / spec-foundry-capability-ledger fcl:CAPBLT-CAP-1..3)
@@ -192,47 +189,47 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 164: The estate installs BMAD v7 from a lock, and its planning store is one program tree (spec-pyforge-steward STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196 and STEWRD-CAP-199)
 - Epic 165: What moves BMAD and what reads the store read v7, and the way back is proved (spec-pyforge-steward STEWRD-CAP-191, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198 and STEWRD-CAP-199)
 - Epic 166: Steward's converted history, and the guild initiative's, pass v7's rules (spec-pyforge-steward STEWRD-CAP-200)
-- Epic 167: The fold script writes a new capability's id-map row (STEWRD-CAP-201)
+- Epic 167: The id-map script writes a new capability's id-map row (STEWRD-CAP-201)
 - Epic 168: Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)
 - Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
 - Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 - Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
 - Epic 173: The estate's bmad packages come from conda-forge (STEWRD-CAP-214)
-- Epic 174: The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
-- Epic 175: Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
-- Epic 177: Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 174: The trials before the Run stage (pyforge-pipeline-workbench; PPLWKB-CAP-1)
+- Epic 175: Bring the service up and sign in (pyforge-pipeline-workbench E22; PPLWKB-CAP-2, PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-12)
+- Epic 177: Record a run started elsewhere (pyforge-pipeline-workbench E16; PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11)
+- Epic 176: Run a pipeline from a page (pyforge-pipeline-workbench E01; PPLWKB-CAP-5, PPLWKB-CAP-6, PPLWKB-CAP-7, PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11)
+- Epic 178: Keep the files a run reads and writes (pyforge-pipeline-workbench E19; PPLWKB-CAP-9, PPLWKB-CAP-10, PPLWKB-CAP-11)
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 - Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)
 - Epic 181: The estate knows the knowledge packs (STEWRD-CAP-216)
-- Epic 182: Watch a run as it happens (django-kedro E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)
-- Epic 183: Start a run from a typed form (django-kedro E03; DJKDRO-CAP-3, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-14)
-- Epic 185: Start a pipeline on a timer (django-kedro E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)
-- Epic 186: Upgrade, back up and restore (django-kedro E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)
-- Epic 187: Keep every dataset version (django-kedro E04; DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18)
-- Epic 188: Give each person the access they need (django-kedro E05; DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40)
-- Epic 189: Replay a run and see what changed (django-kedro E07; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20)
-- Epic 190: See and switch the parts (django-kedro E17; DJKDRO-CAP-10, DJKDRO-CAP-21)
-- Epic 192: Install on one machine, with or without the internet (django-kedro E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)
-- Epic 193: Approve a run before it starts (django-kedro E09; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24)
-- Epic 195: Take a run away as a workbook or a deck (django-kedro E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 196: Read a project page that nobody wrote (django-kedro E28; DJKDRO-CAP-27, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 197: Walk from a figure back to its sources (django-kedro E29; DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 198: Open a dashboard as a signed-in person (django-kedro E25; DJKDRO-CAP-29, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 199: Let one agent write, run and show (django-kedro E26; DJKDRO-CAP-30, DJKDRO-CAP-10)
-- Epic 200: Learn the product from a public site (django-kedro E33; DJKDRO-CAP-39)
-- Epic 201: Run a pipeline that keeps no data (django-kedro E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)
-- Epic 202: Run a pipeline in Dagster (django-kedro E23; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)
-- Epic 203: Run a pipeline in Airflow (django-kedro E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)
-- Epic 204: Keep large datasets in DuckLake (django-kedro E15; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33)
-- Epic 205: Read the ledger from reporting tools (django-kedro E13; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34)
-- Epic 206: Say what the data means (django-kedro E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)
-- Epic 207: Install on a cluster (django-kedro E11; DJKDRO-CAP-10, DJKDRO-CAP-36)
-- Epic 208: Add a part that someone else wrote (django-kedro E32; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-37)
-- Epic 209: Start a project from a template (django-kedro E12; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38)
-- Epic 210: Keep projects current with their template (django-kedro E14; DJKDRO-CAP-10, DJKDRO-CAP-38)
+- Epic 182: Watch a run as it happens (pyforge-pipeline-workbench E02; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-13)
+- Epic 183: Start a run from a typed form (pyforge-pipeline-workbench E03; PPLWKB-CAP-3, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-14)
+- Epic 185: Start a pipeline on a timer (pyforge-pipeline-workbench E18; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-16)
+- Epic 186: Upgrade, back up and restore (pyforge-pipeline-workbench E21; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-17)
+- Epic 187: Keep every dataset version (pyforge-pipeline-workbench E04; PPLWKB-CAP-6, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-18)
+- Epic 188: Give each person the access they need (pyforge-pipeline-workbench E05; PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-19, PPLWKB-CAP-40)
+- Epic 189: Replay a run and see what changed (pyforge-pipeline-workbench E07; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-20)
+- Epic 190: See and switch the parts (pyforge-pipeline-workbench E17; PPLWKB-CAP-10, PPLWKB-CAP-21)
+- Epic 192: Install on one machine, with or without the internet (pyforge-pipeline-workbench E06; PPLWKB-CAP-7, PPLWKB-CAP-10, PPLWKB-CAP-23)
+- Epic 193: Approve a run before it starts (pyforge-pipeline-workbench E09; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22, PPLWKB-CAP-24)
+- Epic 195: Take a run away as a workbook or a deck (pyforge-pipeline-workbench E27; PPLWKB-CAP-26, PPLWKB-CAP-10, PPLWKB-CAP-11)
+- Epic 196: Read a project page that nobody wrote (pyforge-pipeline-workbench E28; PPLWKB-CAP-27, PPLWKB-CAP-10, PPLWKB-CAP-11)
+- Epic 197: Walk from a figure back to its sources (pyforge-pipeline-workbench E29; PPLWKB-CAP-28, PPLWKB-CAP-10, PPLWKB-CAP-11)
+- Epic 198: Open a dashboard as a signed-in person (pyforge-pipeline-workbench E25; PPLWKB-CAP-29, PPLWKB-CAP-10, PPLWKB-CAP-11)
+- Epic 199: Let one agent write, run and show (pyforge-pipeline-workbench E26; PPLWKB-CAP-30, PPLWKB-CAP-10)
+- Epic 200: Learn the product from a public site (pyforge-pipeline-workbench E33; PPLWKB-CAP-39)
+- Epic 201: Run a pipeline that keeps no data (pyforge-pipeline-workbench E31; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-31)
+- Epic 202: Run a pipeline in Dagster (pyforge-pipeline-workbench E23; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-32)
+- Epic 203: Run a pipeline in Airflow (pyforge-pipeline-workbench E24; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-32)
+- Epic 204: Keep large datasets in DuckLake (pyforge-pipeline-workbench E15; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-33)
+- Epic 205: Read the ledger from reporting tools (pyforge-pipeline-workbench E13; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-34)
+- Epic 206: Say what the data means (pyforge-pipeline-workbench E30; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-35)
+- Epic 207: Install on a cluster (pyforge-pipeline-workbench E11; PPLWKB-CAP-10, PPLWKB-CAP-36)
+- Epic 208: Add a part that someone else wrote (pyforge-pipeline-workbench E32; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-37)
+- Epic 209: Start a project from a template (pyforge-pipeline-workbench E12; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38)
+- Epic 210: Keep projects current with their template (pyforge-pipeline-workbench E14; PPLWKB-CAP-10, PPLWKB-CAP-38)
 
 ### Low-risk epics
 
@@ -267,7 +264,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | 164.11 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | 120.5, 165.7 |
-| `src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 142.1 |
@@ -313,9 +309,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | 124.2 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py` | unit | 164.3 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py` | unit | 164.4, 164.10, 167.1 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py` | unit | 164.10 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_mcp_config.py` | unit | none observed |
@@ -325,6 +318,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_check.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_set.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_show.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py` | unit | 165.3, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_ci_pause.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py` | unit | none observed |
@@ -896,7 +890,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 110.1 | Every steward PRD FR arrow names the Spec capability that realizes it | none observed |
 | 111.1 | The steward Spec's fold-cut capability text is restored, and the foundry inhe... | none observed |
 | 112.1 | The Platform CI `test` job installs only what its runner image lacks, and its... | none observed |
-| 113.1 | Steward's archived Spec folders and its superseded preparatory spec move to t... | none observed |
 | 114.1 | `steward budget`: a declared ceiling and an honest spend signal sits behind a... | none observed |
 | 114.2 | Frame draft re-grounding: the estate claims conformance the way the draft now... | none observed |
 | 114.3 | `workspace clean` removes merged worktrees, archived rather than deleted sits... | none observed |
@@ -906,8 +899,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 114.7 | steward reads `origin/main` and its own branches by their full refs sits behi... | none observed |
 | 114.8 | One client, carrying identity sits behind a kill switch | none observed |
 | 114.9 | 114.9: the retrofit kill switches retire on their cleanup date | none observed |
-| 115.1 | Steward's 36 archived Dreams leave the live tree | none observed |
-| 116.1 | Steward's absorbed Spec folders and the intake drops move to the archive home | none observed |
 | 117.1 | The steward suite runs under pytest-xdist and its serial remainder alone | none observed |
 | 117.2 | A station's coverage floor is judged from its own suite's run, and coverage-g... | none observed |
 | 117.3 | The preflight admits lanes longest-first by the cores they will use | none observed |
@@ -1106,15 +1097,15 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 162.1 | marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2 | none observed |
 | 163.1 | estate verify holds the Guild to 3 GiB | `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py` |
 | 164.1 | the installed BMAD skills come from one module set, and a committed lock reco... | none observed |
-| 164.2 | v7 setup runs from tracked answers, the v6 leftovers go, and every override r... | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
-| 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py` |
-| 164.4 | 164.4: Each station's Specs fold into its initiative, the citations are repai... | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py` |
+| 164.2 | BMAD setup runs from tracked answers, and every override renders or is rehomed | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
+| 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | none observed |
+| 164.4 | 164.4: Each station's Specs fold into its initiative, the citations are repai... | `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py` |
 | 164.5 | the bmad-method pin lifts to 7.2.0 with its policy row, the lock and environm... | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` |
 | 164.6 | the suite's members follow the v7 set, and its metapackage builds on v7 | `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
 | 164.7 | Skill Forge 12 runs beside v7, and the station briefs still validate | `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` |
 | 164.8 | the execution branch's procedure is one how-to page, and a check holds planni... | none observed |
 | 164.9 | every skill is a real folder under `.agents/skills/`, and each harness folder... | `src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` |
-| 164.10 | 164.10: The four governance Specs become the ninth initiative | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py`, `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py` |
+| 164.10 | 164.10: The four governance Specs become the ninth initiative | none observed |
 | 164.11 | every filter and surface that named a skill path names the real tree | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py`, `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` |
 | 164.12 | the conda-forge-expert skill works from the real tree, with one data directory | none observed |
 | 164.13 | nothing writes a real folder into a harness folder | `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py` |
@@ -1129,7 +1120,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 165.1 | the upgrade duty moves BMAD by pinned refs: its pre-flight and its apply read v7 | `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_reconcile.py` |
 | 165.2 | prove-landed and estate realize judge a v7 tree, and a parked loop home is ne... | `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py` |
 | 165.3 | module provisioning, the suite's pipeline-truth and the session check read th... | `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_list_modules.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
-| 165.4 | a guard names every reference to a v6 planning path | none observed |
 | 165.5 | steward's own duties read the ticket tree | `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py`, `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py`, `src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py`, `src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py`, `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_admin_and_htmx.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py`, `src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py`, `src/shared/packages/pyforge-steward/tests/unit/test_keys_http_bridge.py`, `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_pages.py`, `src/shared/packages/pyforge-steward/tests/unit/test_pages_duty.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_install_class_playbook.py`, `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py`, `src/shared/packages/pyforge-steward/tests/unit/test_steward_names_one_skill_root.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_52_1_consume_sidecar.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
 | 165.6 | atlas, mason and warden read the ticket tree: tests, skills and personas | none observed |
 | 165.7 | the Frames, the foundry seed and the capability ledger name the v7 store | `src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py`, `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_frame_preflight.py` |
@@ -1144,7 +1134,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 166.3 | the guild initiative's requirement lines pass v7's spec lint | none observed |
 | 166.4 | the guild initiative passes v7's ticket trace | `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` |
 | 166.5 | steward's open deferral rows from the move's Epics are triaged | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`, `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py`, `src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete_tier3.py` |
-| 167.1 | a capability minted after the fold gets its id-map row | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py` |
+| 167.1 | a capability minted after the fold gets its id-map row | none observed |
 | 168.1 | one MCP manifest renders every harness's configuration | `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` |
 | 168.2 | a machine's harness settings are checked against the repo's policy, and setup... | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py`, `src/shared/packages/pyforge-steward/tests/unit/test_machine_baseline.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py` |
 | 168.3 | every session and subagent brief follows one checked-in template | `src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py` |
@@ -1263,7 +1253,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 178.14 | The gates of release Run pass at one commit | none observed |
 | 178.15 | A person installs release Run by hand from its files and uses it | none observed |
 | 178.16 | Release Run is published on GitHub, and the estate installs it | none observed |
-| 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
+| 179.1 | a capability's marker moves to `shipped` through the id-map tool, and the cut... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
 | 181.1 | the estate's list names the knowledge packs | none observed |

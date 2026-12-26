@@ -26,22 +26,16 @@ evidence:
   rebuild*), all minted 2026-11-10 in `66a1d3ce24` from the station Dream's two entries of that date
   (`docs/dreams/pyforge-marshal.md`: *The Spec says what marshal is, and its roots come from one place*; *The shared
   floor says what it is*) and the operator rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`,
-  Realization log). Headings: `epics.md` lines 11330 (Epic 114) to 11748 (Story 118.2).
+  Realization log). Headings: `tickets.toml` lines 11330 (Epic 114) to 11748 (Story 118.2).
 - **Diff range:** `66a1d3ce24^..HEAD` (the mint's parent through scribe 31.4's build commit `501890d2ab`). 61 commits,
   no merges, no binary revisions. The range carries every unit's waves; this retro reads the marshal, core and kit
   paths and the marshal planning artifacts.
 - **Stories built and reviewed on the branch:** the 21 named in the evidence block; 116.5 is the story writing this
   document. Each build commit says the story passed an independent review and the wave gate.
-- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
-  `implementation-artifacts/sprint-status.yaml`, 2026-11-13): every key of the five epics (Epic 114: 3, Epic 115: 4,
-  Epic 116: 5, Epic 117: 8, Epic 118: 2). The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 114-135:
-  `blocked` or `backlog`; `epic-114`..`epic-118` `backlog`). The change's CLOSE-LEDGERS job promotes the built keys
-  after this retro.
-- **Evidence inventory.** Available: the epics and the 22 story specs (`planning-artifacts/specs/spec-114-*` to
-  `spec-118-*`), the per-story commits, the review and gate records the story specs carry (114.1 § Integrator note,
-  114.2 § Gate findings, 115.1 § Gate findings, 116.2 and 116.4 § Review findings, 117.7 § Review findings, 117.6
-  § Verification), the Spec memlogs, the three suites run today. Missing: the build agents' session logs (not kept in
-  the tree), so process lessons come from the review and gate records only.
+- The tracked ledger reads the same (the tracked ledger lines 114-135: `blocked` or `backlog`;
+  `epic-114`..`epic-118` `backlog`). The change's CLOSE-LEDGERS job promotes the built keys after this retro.
+- Missing: the build agents' session logs (not kept in the tree), so process lessons come from the review and gate
+  records only.
 
 ## Findings
 
@@ -50,7 +44,7 @@ next one.
 
 ### Spec-to-implementation reconciliation
 
-1. **Nine capabilities were built but still read ready.** Source: `SPEC.md` at `501890d2ab`
+1. **Nine capabilities were built but still read ready.** Source: the initiative ticket at `501890d2ab`
    (`spec-pyforge-marshal:MARSHL-CAP-13`, `spec-pyforge-marshal:MARSHL-CAP-23`, `spec-pyforge-marshal:MARSHL-CAP-208`,
    `spec-pyforge-marshal:MARSHL-CAP-227`, `spec-pyforge-marshal:MARSHL-CAP-229`, `spec-pyforge-marshal:MARSHL-CAP-261`,
    `spec-pyforge-marshal:MARSHL-CAP-287`, `spec-pyforge-marshal:MARSHL-CAP-304`, `spec-pyforge-marshal:MARSHL-CAP-305`
@@ -65,9 +59,9 @@ next one.
    *Instance:* defer, `DW-marshal-116-4-1`; Story 116.5's render moves markers only. *Prevention:* a contract change a
    review finds is minted into a story that owns the Spec's memlog and render, never left to a closer whose spec does
    not name it.
-3. **Three registered finding codes have no verdict-lattice member.** Source: `spec-114-3-...` § Planned deferral;
-   `contract.md` rows `MRS-CHAIN-005`, `MRS-PREFLIGHT-016`, `MRS-REFRESH-008` read `unclassified`;
-   `grep -n` of the three in `core/verdict.py` prints nothing (2026-11-13). `classify` raises `ValueError` on them.
+3. **Two registered finding codes have no verdict-lattice member.** Source: `spec-114-3-...` § Planned deferral;
+   `contract.md` rows `MRS-CHAIN-005` and `MRS-PREFLIGHT-016` read `unclassified`;
+   `grep -n` of the two in `core/verdict.py` prints nothing (2026-11-13). `classify` raises `ValueError` on them.
    *Instance:* defer, `DW-marshal-114-3-2`. *Prevention:* `tests/meta/test_public_contract.py` already reds the
    Verdict cell when a row is added, so the fix cannot land half-done.
 4. **Story 46.2 shipped without the flag it declared.** Source: `spec-114-1-...` § Integrator note (BUILD-3 gate):
@@ -87,12 +81,12 @@ next one.
 ### Story boundaries (diff-scope review, inline)
 
 7. **A header change in one story broke a sibling's pinned bytes.** Source: `spec-114-2-...` § Gate findings (BUILD-3):
-   the `-e pyforge-guild` header in `scripts/promote_sprint_status.py` (spec-pyforge-marshal:MARSHL-CAP-229) reddened two
+   the `-e pyforge-guild` header in the ledger promotion script (spec-pyforge-marshal:MARSHL-CAP-229) reddened two
    tests of Story 116.1's `tests/unit/test_land_epic_rollups.py`; fixed by a three-hunk patch in `2a2f4d6557`
    (`_HEADER_THEN` / `_HEADER_NOW`). *Instance:* fixed. *Prevention:* a story that changes a generator's output names,
    at mint, every test that pins that output's bytes.
 8. **Moving a test module broke another station's static citations.** Source: `spec-116-2-...` § Review findings
-   round 1, finding 1: moving `test_promote_sprint_status_regressions.py` made steward's
+   round 1, finding 1: moving the ledger promotion script's regression tests made steward's
    `tests/meta/test_cutover_case_list.py` fail twice (`case-list.md` row `k-launch-ledger-sync`). Fixed by keeping the
    module at its path, marked whole `live_tree`. *Instance:* fixed. *Prevention:* before moving a test module, `git grep`
    its node ids across tracked files (round 1 did it after the fact).
@@ -161,11 +155,10 @@ next one.
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` (read 2026-11-13: zero entries), so there was
-nothing to follow through on by id. The prior retro, `retro-pyforge-marshal-2026-10-25.md`, left six candidate fix
-stories, not minted. None is carried by Epics 114 to 118, and none is closed by this range's diff (no change to the
-verify-fix harness profile, the follow-up-review hold, the clean-clone lock check, the checkpoint re-lock,
-`fr-without-cap`'s trace or the cheat-sheet environment).
+The prior retro, `retro-pyforge-marshal-2026-10-25.md`, left six candidate fix stories, not minted. None is carried
+by Epics 114 to 118, and none is closed by this range's diff (no change to the verify-fix harness profile, the
+follow-up-review hold, the clean-clone lock check, the checkpoint re-lock, `fr-without-cap`'s trace or the
+cheat-sheet environment).
 
 ## Action items
 
@@ -174,7 +167,7 @@ All proposed; none is applied by this retrospective.
 | # | Action | Owner | Kind |
 |---|---|---|---|
 | 1 | Amend `spec-pyforge-marshal:MARSHL-CAP-305`'s guard clause to name the off-tree start (memlog change entry and render), closing `DW-marshal-116-4-1`. | marshal (next Spec story) | spec reconciliation |
-| 2 | Add `_CLASSIFY_TABLE` rows for `MRS-CHAIN-005`, `MRS-PREFLIGHT-016`, `MRS-REFRESH-008` and update `contract.md`'s Verdict cells, closing `DW-marshal-114-3-2`. | marshal | remediation |
+| 2 | Add `_CLASSIFY_TABLE` rows for `MRS-CHAIN-005` and `MRS-PREFLIGHT-016` and update `contract.md`'s Verdict cells, closing `DW-marshal-114-3-2`. | marshal | remediation |
 | 3 | Drop the two dead `ALLOW` entries in `test_spec_names_live_paths.py`, closing `DW-marshal-114-2-3`. | marshal | remediation |
 | 4 | Let `scripts/deferred_work_intake.py --project` accept the long project slug, or mint acceptance text with the short one; a Story under the Spec that owns the script. | the script's owning Spec | tooling |
 | 5 | Mint acceptance commands by running each once on the branch (`--frozen`, a baseline at the story's own parent) (finding 11). | marshal (plan mint) | process lesson |
@@ -210,5 +203,5 @@ closed in this change or an open ledger row by ruling. No blocking finding stand
 - Phase 5's `sprint_status.py update` was not run: this change writes no Tier-3 feed or ledger outside its
   CLOSE-LEDGERS job, so `epic-114-retrospective` to `epic-118-retrospective` stay `optional` and the action items above
   are recorded here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-marshal-2026-11-13.md`, the path Story 116.5 names
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/retro-pyforge-marshal-2026-11-13.md`, the path Story 116.5 names
   (the station's tracked retro home, which the chain-currency sweep reads), not the skill's default Tier-3 path.

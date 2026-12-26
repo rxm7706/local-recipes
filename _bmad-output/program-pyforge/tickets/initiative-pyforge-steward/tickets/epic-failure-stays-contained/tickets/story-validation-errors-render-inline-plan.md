@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 ---
 
@@ -30,7 +29,7 @@ warnings: []
 
 **Block If:** Implementation would add pydantic / django-htmx to pixi, put `pyforge.*` under `src/platform/`, or treat `django-lasuite` as form chrome.
 
-**Never:** Start 25.4 or Epic 26. MinIO/S3. `scripts/bmad-switch`. `bmad-loop`. Other stations' ledgers. A second per-station 422 mapper.
+**Never:** Start 25.4 or Epic 26. Other stations' ledgers. A second per-station 422 mapper.
 
 ## I/O & Edge-Case Matrix
 
@@ -108,7 +107,7 @@ Verification: `pixi run -e platform-ci-test pytest src/platform/tests/test_valid
 
 Residual: probe POST always applies a canned 422 (fixture originating surface, not a live FastAPI hop).
 
-## Criteria from v6 epics.md (Story 25.3)
+## Criteria (Story 25.3)
 
 As an operator on an HTMX form,
 I want 422 arrays as Django `ValidationError`s,
@@ -119,8 +118,8 @@ So that I see field errors in place.
 **And** `PydanticFormErrorBridge` lives in `django-pyforge`
 **And** the test fails if the bridge is removed
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-10`. Restored on the evidence of `archive-v6/epics.md` line 1906, the archived Story 25.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-10 / canopy:FR-28 • resilience BS-7
+The entry covers `UNIFY-CAP-10`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-28` (FR-28), which its entry covers. The entry's `covers` carries it since the conversion.

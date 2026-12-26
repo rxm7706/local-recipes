@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-60", "HERALD-REQ-45"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-1-the-fleet-board-and-guild-status-pages-render-at-build"
+ledger_key = "42-1-the-fleet-board-and-guild-status-pages-render-at-build"
 notes = ["needs: steward:102.2"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["HERALD-CAP-60", "HERALD-REQ-46"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-2-the-kedro-viz-mount-is-an-artifact-handoff-that-tolerates-absence"
+ledger_key = "42-2-the-kedro-viz-mount-is-an-artifact-handoff-that-tolerates-absence"
 notes = ["needs: steward:102.4", "needs: atlas:30.1"]
 
 [[entry]]
@@ -36,7 +36,7 @@ covers = ["HERALD-CAP-60", "HERALD-REQ-47"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-3-the-second-host-needs-no-flag"
+ledger_key = "42-3-the-second-host-needs-no-flag"
 notes = ["needs: steward:102.5"]
 
 [[entry]]
@@ -49,4 +49,4 @@ covers = ["HERALD-CAP-59", "HERALD-CAP-60", "HERALD-REQ-44", "HERALD-REQ-45"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-4-the-status-pages-pin-their-snapshot-lines"
+ledger_key = "42-4-the-status-pages-pin-their-snapshot-lines"

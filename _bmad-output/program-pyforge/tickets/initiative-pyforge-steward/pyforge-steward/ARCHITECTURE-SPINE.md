@@ -3,34 +3,25 @@ name: 'python-agent-platform (SPEC companion)'
 type: architecture-spine
 purpose: build-substrate
 altitude: feature
-scope: 'spec-python-agent-platform — the invariant set shared by the 12 stories of Epics 10-12 (10.1-12.3, incl. 10.5 added 2026-08-21) in pyforge-steward epics.md'
+scope: 'spec-python-agent-platform — the invariant set shared by the 12 stories of Epics 10-12 (10.1-12.3, incl. 10.5 added 2026-08-21) in pyforge-steward tickets.toml'
 status: final
 created: '2026-08-14'
 binds: [CAP-1, CAP-2, CAP-3, CAP-4, CAP-5, CAP-6]
-companion-of: ../../../../../../../archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/SPEC.md
-sources:
-  - '../../../../../../../archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/SPEC.md (the canonical contract, absorbed into spec-pyforge-steward and archived 2026-10-27; the three 2026-08-14 operator resolutions and the Docker+Podman constraint are read-only inputs here, not re-derived)'
-  - '../../../epics.md §§ Epic 10-12 (the 11 consuming stories)'
-  - '../../../../../../../archive/docs/dreams/python-agent-platform.md (owner Dream, archived 2026-10-26; Realization log carries the decision trail)'
+companion-of: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+sources: []
 ---
-> **Qualified `pap:` 2026-09-08.** These ids are now written `pap:AD-n`, matching how every
-> cross-Spec citation already spells them — this document's own line below demanded exactly
-> that ("Unifying Strategy must not treat these as canopy AD-1.."). It leaves the bare `AD-n`
-> namespace inside pyforge-steward to the station spine alone, so a bare citation there is
-> unambiguous. No citation changes meaning: `pap:AD-2` meant this document before and still does.
->
-> **Carried 2026-10-27 (spec-one-chain-per-station:CHNSTN-CAP-11).** This spine moved from
-> `spec-python-agent-platform/` into `spec-pyforge-steward/` when that absorbed Spec folder moved to
-> `archive/`. `SPEC.md` below means that archived Spec
-> (`archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/SPEC.md`),
-> not the station Spec beside this file, and `binds:` names that Spec's STEWRD-CAP-1..STEWRD-CAP-6.
+> **Qualified `pap:` 2026-09-08.** These ids are now written `pap:AD-n`, matching how every cross-Spec
+> citation already spells them — this document's own line below demanded exactly that ("Unifying Strategy
+> must not treat these as canopy AD-1.."). It leaves the bare `AD-n` namespace inside pyforge-steward to the
+> station spine alone, so a bare citation there is unambiguous. No citation changes meaning: `pap:AD-2`
+> meant this document before and still does.
 
 
-# Architecture Spine — python-agent-platform (companion to SPEC.md)
+# Architecture Spine — python-agent-platform (companion to the initiative ticket)
 
 This spine restates the SPEC's invariants as numbered ADs so every dev session across
 Epics 10–12 binds to one stable set. Cross-Spec citations use **`pap:AD-1`..`pap:AD-17`**
-(Unifying Strategy must not treat these as canopy:AD-1..). On any conflict, `SPEC.md` wins.
+(Unifying Strategy must not treat these as canopy:AD-1..). On any conflict, the initiative ticket wins.
 
 ## Invariants & Rules
 

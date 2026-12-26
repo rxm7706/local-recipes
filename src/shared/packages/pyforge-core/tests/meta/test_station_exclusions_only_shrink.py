@@ -1,5 +1,5 @@
 """Meta test -- a station left out of a kernel guard is left out path by path, and the list only shrinks
-(marshal Story 117.6; CORE-CAP-7 as amended 2026-11-10, FR-163).
+(marshal Story 117.6; CORE-CAP-7, FR-163).
 
 Two kernel guards leave stations out whole. The exception-root guard
 (``test_exception_root_sole_ownership.py``) does not scan ``pyforge-doctor`` or ``pyforge-steward``, the subprocess
@@ -179,7 +179,7 @@ def _check_only_shrinks(measured: frozenset[str], pinned: frozenset[str], *, pin
         problems.append(f"new entries outside the guard, not in {pin_name}: {new} -- {fix}; the pins never grow")
     stale = sorted(pinned - measured)
     if stale:
-        problems.append(f"pinned in {pin_name} but no longer measured: {stale} -- lower the pin (remove them)")
+        problems.append(f"pinned in {pin_name} but not measured: {stale} -- lower the pin (remove them)")
     if problems:
         raise AssertionError("\n".join(problems))
 

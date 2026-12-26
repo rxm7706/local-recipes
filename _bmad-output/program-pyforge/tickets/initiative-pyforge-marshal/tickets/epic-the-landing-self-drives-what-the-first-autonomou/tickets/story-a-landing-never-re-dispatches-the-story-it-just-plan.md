@@ -28,7 +28,7 @@ declared_low_risk: false
 - a genuine failed dispatch with zero changed paths and no merged evidence still blocks exactly as today (mutation test: removing the advance classification re-blocks the fixture)
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -43,7 +43,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-244`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the fleet cycle: `_live_dispatch_story_keys` / `_station_block_evidence` / `_classify_attempt`), `.../core/dispatch_fleet.py` (`plan_station_queue`, `classify_fleet_block`, the harness-done advance reason), `.../dispatch_supervisor/__main__.py` (only if a "session exited, finalize pending" journal fact is needed), tests.
 Ledger key: `50-1-a-landing-never-re-dispatches-the-story-it-just-landed`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-50-1-a-landing-never-re-dispatches-the-story-it-just-landed.md`.
 
 ## Code Map
 
@@ -56,7 +55,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - `.../cli/dispatch.py:3311-3336` -- the `plan.skipped` reporting loop; `basis` already branches on `is_harness_done_advance_reason`. Part B adds the already-landed branch; the emitted code stays `MRS-DRAIN-004` (no new finding code — same precedent as harness-done).
 - `.../cli/dispatch.py:3410-3435` -- the wave path's existing station-level `IN_FLIGHT` result + `MRS-DRAIN-006` WARN. Part A mirrors this shape verbatim.
 - `.../cli/dispatch.py:748` `latest_dispatch_run_dir` / `.../cli/dispatch.py:780-887` `gather_dispatch_journal_facts` -- the most-recent-run walk and the facts it already yields: `story_key`, `supervisor_pid`, `completion_verdict`, `landing_verdict`. **All four already journaled** (verified against the real run `pyforge-marshal-20260918T192013577Z-6d43d408`).
-- `.../cli/dispatch.py:1269-1301` -- `spin`'s in-flight probe already treats a live `supervisor_pid` as in flight. Precedent for Part A; the dispatch path simply never learned it.
+- `.../cli/dispatch.py:1269-1301` -- `loop`'s in-flight probe already treats a live `supervisor_pid` as in flight. Precedent for Part A; the dispatch path simply never learned it.
 - `.../core/dispatch_supervisor_state.py:29-35` -- `landing_journal_indicates_complete`. Reused as-is for Part A's clause (b).
 - `.../core/dispatch_retry.py:50-69` -- `classify_dispatch_block`. Unchanged; Part B runs *before* it so the already-landed shape is never re-classified as TRANSIENT (which would re-dispatch) or TERMINAL (which blocks).
 - `.../dispatch_supervisor/__main__.py` -- **not touched.** The spec's "only if" clause does not fire: `supervisor_pid`, absent `dispatch-completion`, and the `dispatch-land` verdict are all already on the journal.
@@ -94,7 +93,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Why the window exists, mechanically.** Two distinct holes, one per Part:
 
-- *Part A.* `resolve_dispatch_session_verdict` consults `session_pid` only. When the session exits and `dispatch_land`/`dispatch_land_finalize` are still running under a live `supervisor_pid`, either the run has a `landing_verdict` of `landed` → `COMPLETED` (so `station_story_block_facts` returns `None` → no block → **re-dispatch**), or it has neither → zero git progress → `FAILED` → **block**. Both are wrong while the ledger still says `backlog`: the correct reading is "in flight". `spin` already reasons this way (`cli/dispatch.py:1275`); dispatch did not.
+- *Part A.* `resolve_dispatch_session_verdict` consults `session_pid` only. When the session exits and `dispatch_land`/`dispatch_land_finalize` are still running under a live `supervisor_pid`, either the run has a `landing_verdict` of `landed` → `COMPLETED` (so `station_story_block_facts` returns `None` → no block → **re-dispatch**), or it has neither → zero git progress → `FAILED` → **block**. Both are wrong while the ledger still says `backlog`: the correct reading is "in flight". `loop` already reasons this way (`cli/dispatch.py:1275`); dispatch did not.
 - *Part B.* The re-dispatched session provisions a fresh worktree from *local* `main`, which still lags the just-pushed merge, so the spec there still reads `ready` and Story 29.2's `blocks_harness_relaunch` short-circuit never fires. The session runs, discovers the work is already merged, refuses itself, and exits with zero changed paths → `FAILED` → `TERMINAL` → `MRS-DRAIN-005`, `complete=true`, campaign over.
 
 **Advance, not block, not transient.** Part B deliberately runs *before* `classify_dispatch_block`. TRANSIENT would mean "re-dispatch it" — that is the loop itself. TERMINAL means "halt the station". An already-landed head is neither: it needs the same treatment `MRS-DISP-040` already gets, which is why the change is one widened predicate at `plan_station_queue:704` rather than a new branch:
@@ -133,7 +132,7 @@ def is_advance_reason(reason: str) -> bool:
 - frontmatter `status` `in-progress` → `done` (ledger row `50-1-a-landing-never-re-dispatches-the-story-it-just-landed: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 50.1)
+## Criteria (Story 50.1)
 
 As a fleet operator running `marshal factory drain --mode drain_to_zero`,
 I want the campaign supervisor to treat the window between a dispatch session exiting and

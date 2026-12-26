@@ -8,9 +8,7 @@ baseline_revision: 'c83924d3563e0aa7c78f6b6798ef41c9e64636be'
 final_revision: '4e308a98d6ec0880e13a6892cdfcde3aec8aab8a'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/specs/spec-python-agent-platform/SPEC.md'
-  - '{project-root}/docs/dreams/django-accelerator-framework.md'
+context: []
 warnings: ['oversized']
 difficulty: ''
 ---
@@ -205,7 +203,7 @@ Status: done
 **Summary:** A prior dev-auto session left `src/platform/**` fully rendered and all
 Tasks/ACs satisfied, but bmad-loop's own deterministic verify gate
 (`python scripts/spec_surface_reconcile.py`) was failing (123 findings). This repair
-session fixed the root cause (`spec-python-agent-platform`'s `SPEC.md` surface
+session fixed the root cause (`spec-python-agent-platform`'s the initiative ticket surface
 declared the bare directory `src/platform/`, which matches zero git-tracked files,
 instead of `src/platform/**`), reconciled the spec's memlog + baseline, bootstrapped
 genesis memlog/baseline entries for 8 other pre-existing, unrelated specs that were
@@ -215,11 +213,8 @@ Both of bmad-loop's own verify commands now pass cleanly on a committed, clean
 worktree.
 
 **Files changed (commit `4e308a98d6ec0880e13a6892cdfcde3aec8aab8a`):**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/SPEC.md` -- surface glob `src/platform/` -> `src/platform/**` (the root-cause fix)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md` -- new, records Story 10.1's render + this pass's patches
 - `scripts/spec_surface_allowlist.txt` -- removed the now-dead `environment.yaml` exemption line
 - `scripts/.spec-surface-baseline.json` -- baseline stamped for 9 specs (spec-python-agent-platform + 8 pre-existing unrelated specs)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/{spec-bmad-loop-baseline-drift,spec-bmad-loop-intent-gap-work-preservation,spec-bmad-switch-scope-enforcement}/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-scratch-worktree-lifecycle/.memlog.md` -- new genesis memlogs for pre-existing, unrelated draft specs (structural bootstrap only, no code drift, verified predates this story's `baseline_revision`)
 - `src/platform/docs/Makefile`, `src/platform/docs/make.bat` -- `APP` var fixed from stale pre-rename `../platform` to `../platformapp`
 - `src/platform/pyproject.toml` -- import-linter `root_packages`/`source_modules` now include `tests`
 - `src/platform/config/asgi.py` -- lifespan scope now forwards to `fastapi_application` instead of acking locally; bare `/api` (no trailing slash) now routes to FastAPI
@@ -234,7 +229,7 @@ worktree.
 
 **Residual risks:** `DW-FU-10-1` (deferred, not this story's to fix) -- `spec-python-agent-platform`'s pre-existing `environment.yaml` surface claim has no counterpart in several sibling specs (other BMAD projects) that also declare `pixi.toml`, risking a future misattributed drift finding against the wrong spec. No other known residual risk; all bmad-loop verify commands and the spec's own Acceptance Criteria are green.
 
-## Criteria from v6 epics.md (Story 10.1)
+## Criteria (Story 10.1)
 
 **Type:** foundation • **Effort:** L • **Deps:** none • **FR/AD:** pap:PLTFRM-CAP-1
 **Surface:** `src/platform/` (new), `.github/workflows/` (platform CI, paths-filtered)
@@ -247,8 +242,8 @@ and platform CI runs `working-directory: src/platform` filtered on `paths: [src/
 boundary is enforced: no `pyforge.*` import anywhere under `src/platform/` (a lint/test
 asserts it).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 869, the archived Story 10.1's `**FR/AD:**` field: pap:CAP-1
+The entry covers `PLTFRM-CAP-1`.
 
 Also added 2026-12-19 by steward Story 166.2: the entry covers `ACCEL-CAP-1`. Restored on operator ruling 2026-12-19 (ef): ACCEL-CAP-1, the accelerator contract, is covered by Epic 10 / Story 10.1 (the Story that builds the host's accelerator shape, which covers PLTFRM-CAP-1).

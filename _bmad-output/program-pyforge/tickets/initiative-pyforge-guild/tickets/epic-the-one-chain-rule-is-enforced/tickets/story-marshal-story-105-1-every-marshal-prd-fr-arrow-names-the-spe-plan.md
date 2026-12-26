@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-prd-s-fr-arrows-name-the-capabilitie/tickets/story-every-marshal-prd-fr-arrow-names-the-spec-capabi-plan.md` (its status reads `done`).
 - The work that enforces the rule: Every marshal PRD requirement names the Spec capability that realizes it, by an approved re-map of 71 headings, as the marshal pilot of the one-chain rule.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, sharding live, PRD re-derived.
 

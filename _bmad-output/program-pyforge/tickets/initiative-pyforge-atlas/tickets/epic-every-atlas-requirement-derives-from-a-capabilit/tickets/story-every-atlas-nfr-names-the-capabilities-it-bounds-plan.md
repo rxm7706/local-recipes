@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
   - docs/dreams/pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
@@ -60,7 +59,7 @@ Type / Effort / Deps: chore / S / 41.1.
 - Trace from the CAP's success text; record the table in the station memlog before editing the PRD.
 
 **Never:**
-- Never count arrows; never change an NFR's text; never hand-edit `SPEC.md`.
+- Never count arrows; never change an NFR's text; never hand-edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -102,7 +101,7 @@ Status: blocked (retired 2026-11-10, never dispatched; minted 2026-10-26, operat
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 41.3)
+## Criteria (Story 41.3)
 
 > **Retired 2026-11-10 — never dispatch.** Operator rulings of 2026-11-10
 > (`docs/dreams/pyforge-unifying-strategy.md` § Realization log, the second addendum, ruling 6): the ten NFR lines
@@ -120,8 +119,7 @@ So that the NFR tier derives from capabilities the way the FR tier now does, and
 
 **Type:** chore • **Effort:** S • **Deps:** 41.1 • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (amended 2026-10-26: an NFR cites the CAP(s) it bounds); CHAIN-STANDARD § 6 and § 12; the atlas capabilities each NFR bounds, traced
 **Flag:** none (`type: chore`)
-**Surface:** `planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md` (NFR-1..NFR-10 gain `← CAP-m` traced from each capability's success); `docs/governance/fr-baseline.json` (`projects.pyforge-atlas` loses the ten ids through `scripts/fr_baseline.py --prune`)
-**Spec:** `planning-artifacts/specs/spec-41-3-every-atlas-nfr-names-the-capabilities-it-bounds.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (NFR-1..NFR-10 gain `← CAP-m` traced from each capability's success); `docs/governance/fr-baseline.json` (`projects.pyforge-atlas` loses the ten ids through `scripts/fr_baseline.py --prune`)
 **Given** none of the atlas PRD's ten NFR lines cites a capability (measured 2026-10-26), so they sit in `fr-baseline.json`'s `projects` map as the pre-rule population
 **When** each NFR is traced against the Spec's capability successes (a performance bound names the CAP whose success it tightens; a portability bound names the CAP it constrains)
 **Then** every `NFR-n` line carries `← CAP-m`, each cited CAP is a definition line in `../../../initiative-pyforge-atlas.md`, and the independent review reads each arrow

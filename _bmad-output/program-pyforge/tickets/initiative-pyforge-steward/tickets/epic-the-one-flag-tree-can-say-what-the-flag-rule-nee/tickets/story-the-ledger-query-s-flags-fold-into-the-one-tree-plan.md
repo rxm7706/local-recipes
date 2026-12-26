@@ -104,7 +104,7 @@ Type / Effort / Deps: feature / M / S-76.1, S-76.2.
 **Never:**
 - Do not keep an environment-variable or file layer "for compatibility"; that is the second tree this story removes.
 - Do not turn any of the six flags on in any environment here.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -184,7 +184,7 @@ Verification:
 
 Residual risk: `pyforge-container` env omits `openfeature-file-eval`; container image builds that need FILE evaluation must use guild/steward envs or add a non-atlas slice.
 
-## Criteria from v6 epics.md (Story 76.3)
+## Criteria (Story 76.3)
 
 As a reviewer holding canopy:AD-11's "two trees is a review-blocking finding",
 I want the six steward flags that read `.steward/flags.json` and `FLAGS_<NAME>` to live in the one tree and evaluate

@@ -7,8 +7,8 @@ created: '2026-08-24'
 # Steward — Canopy chain implementation readiness (2026-08-24)
 
 Gate of `spec-pyforge-unifying-strategy` (UNIFY-CAP-1..18, Epics 18–30 plus Epic 32)
-after Phase 5 eight-station `bmad-correct-course` and the later-day STEWRD-CAP-18 bind.
-Method: `bmad-sprint-planning` readiness gate — could a developer implement
+after Phase 5 eight-station `bmad-agent-po` and the later-day STEWRD-CAP-18 bind.
+Method: `bmad-agent-po` readiness gate — could a developer implement
 these epics without inventing decisions nothing records?
 
 **Verdict: CONCERNS — proceed (2026-08-24).** Packaging gates remained. `lane1-serves-dw-h3`
@@ -31,10 +31,10 @@ station operating-model correct-courses (§6 revisited: not Warden-only).
 | Q5 measurement in the OM; scorecard **unpublished** | Dream Grounding; do not invent metrics |
 | Q6 Path B = Agent Canopy + persona; Tachyon = LLM adapter | SPEC STEWRD-CAP-16; PRD glossary |
 | Q7 HTMX portal; FastAPI compute; DRF on Atlas data-models only | SPEC CAP-3; `stack.md` |
-| Hooks/plugins as replaceable-layer principle (canopy:AD-21); Q8 is the PR-gate instance | Dream Grounding; canopy:AD-21; SPEC Always; all eight `epics.md` OM blocks |
+| Hooks/plugins as replaceable-layer principle (canopy:AD-21); Q8 is the PR-gate instance | Dream Grounding; canopy:AD-21; SPEC Always; all eight `tickets.toml` OM blocks |
 
 Station planning (all eight): `../sprint-change-proposal-2026-08-24-operating-model/change-history-sprint-change-proposal-2026-08-24-operating-model.md`,
-`epics.md` § Operating-model obligations, **`DW-OM-2026-08-24`**. Warden owns PR-gate
+`tickets.toml` § Operating-model obligations, **`DW-OM-2026-08-24`**. Warden owns PR-gate
 hook *specs*; plugins implement them. Every station records the Never: competing
 verdict. Atlas already *is* Kedro (pipeline hooks ≠ PR-gate book). Not a Kedro
 re-template of any station.
@@ -68,7 +68,7 @@ whole steward sprint feed.
 | Brief | `../brief-pyforge-unifying-strategy-2026-08-24/brief-pyforge-unifying-strategy-2026-08-24.md` | ready |
 | PRD | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md` | ready (this pass) |
 | Architecture | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md` | final (prior pass) |
-| Epics | `epics.md` Epics 18–32 (Epic 31 suite-install + Epic 32 STEWRD-CAP-18) | 18–30 unchanged in scope |
+| Epics | `tickets.toml` Epics 18–32 (Epic 31 suite-install + Epic 32 STEWRD-CAP-18) | 18–30 unchanged in scope |
 | Phase 5 | eight `sprint-change-proposal-2026-08-24-canopy.md` + Canopy obligations + `DW-CANOPY-2026-08-24` | approved |
 | Operating model | steward SCP + PRD/epic/spine edits; eight station OM SCPs + `DW-OM-2026-08-24` | approved (same day; §6 revisited to all eight) |
 | STEWRD-CAP-18 hook specs | steward `sprint-change-proposal-2026-08-24-hook-specs.md` + eight station hook-spec SCPs | approved; retracts Warden “record only” |
@@ -133,4 +133,4 @@ No MUST-FIX that would keep the Spec at `draft`. `lane1-serves-dw-h3` was
 
 Story 18.1 (`django-pyforge` chrome) is the first dispatchable story. S-32.1 may
 run in parallel. S-26.3 and S-27.1 wait on the operator. Scorecard draft is not
-a Canopy story. STEWRD-CAP-18 keys are in each station's `sprint-status-ledger.yaml`.
+a Canopy story. STEWRD-CAP-18 keys are in each station's ledger.

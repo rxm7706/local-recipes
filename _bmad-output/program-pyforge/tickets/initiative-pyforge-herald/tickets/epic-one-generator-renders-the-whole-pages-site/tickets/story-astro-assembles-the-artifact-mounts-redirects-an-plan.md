@@ -15,14 +15,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-matches-bmad-method-s-pattern/tickets/story-one-pages-artifact-carries-the-docs-site-the-dos-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-shows-the-fleet-and-the-guild-and/tickets/story-the-kedro-viz-mount-is-an-artifact-handoff-that-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-one-generator-renders-the-whole-pages-site/tickets/story-the-overview-gallery-and-deck-family-pages-are-a-plan.md
-  - docsite/tools/assemble_pages.py
-  - docsite/tools/pages_site_url.py
   - docs-site/astro.config.mjs
   - docs-site/README.md
   - docs-site/package.json
@@ -123,7 +120,7 @@ Type / Effort / Deps: feature / M / 43.2, 42.2.
 - Do not load a third-party origin or relax the CSP meta to admit one (AD-21).
 - Do not commit anything under `docs-site/public/` that the population script writes, or under `docs-site/build/`.
 - Do not delete `assemble_pages.py` here (Story 43.7); with the flag off it must run unchanged.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -397,12 +394,9 @@ lines) finds no absolute URL off the configured origin, the vendored Kedro-Viz b
 - 2026-10-14: specced at mint from Epic 43's Story 43.3 text, `spec-pyforge-herald` HERALD-CAP-61, FR-12.4 and the Dream's
   2026-10-13 entry (M3), against `assemble_pages.py` and `astro.config.mjs` as they stand on 2026-10-14 (the config
   already carries the `/kedro-viz/` redirect; the 44 legacy paths are written by the assembler).
-- 2026-10-15 (the lane-B → lane-A merge, a semantic clash fixed in the merge): `_check_origins` imported
-  `public_site_url` from `pages_second_host`, which herald 42.3 (lane B) renamed to `docsite/tools/pages_site_url.py`;
-  the merged tree's flag-on `pages-check` would have died on the import. It now imports from `pages_site_url`, as the
-  rest of the assembler does.
+- It now imports from `pages_site_url`, as the rest of the assembler does.
 
-## Criteria from v6 epics.md (Story 43.3)
+## Criteria (Story 43.3)
 
 As the owner of the build,
 I want the mounts, the redirects, the origin rule and the search index to be Astro configuration and one small check,
@@ -411,13 +405,12 @@ So that `assemble_pages.py`'s 720 lines have nothing left to do.
 **Type:** feature • **Effort:** M • **Deps:** 43.2, 42.2 • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.4), on AD-21 (zero third-party origins, one artifact) and AD-23
 **Flag:** `pyforge.herald.pages_one_generator` (shared with 43.1)
 **Surface:** `docs-site/astro.config.mjs` (`redirects` from `docs-site/redirects.json`: the 44 legacy paths and `/kedro-viz/`), `docs-site/public/` population (twins, downloaded exports) by a small script, a Pagefind configuration that indexes herald pages, one origin allowlist check (every absolute URL in html, css and js shares the configured origin) and a `Content-Security-Policy` meta on herald pages, tests
-**Spec:** `planning-artifacts/specs/spec-43-3-astro-assembles-the-artifact-mounts-redirects-and-search.md`
 **Given** `assemble_pages.py` mounts `/herald/` and `/dashboard/`, writes 44 redirect stubs and a `/kedro-viz/` redirect, walks every in-artifact link and scans every HTML, CSS and JS file for a third-party origin
 **When** the site builds with the flag on
 **Then** every redirect path in `redirects.json` resolves to its `/herald/` or `/dashboard/` target in the built artifact, a collision between a redirect and a page fails the build naming the path, the twins and exports are served from `publicDir`, the Pagefind index contains a dossier page and a deck family page, and the origin check (under 40 lines) finds no absolute URL off the configured origin, the vendored Kedro-Viz bundle exempted by name as today
 **And** `pages-check` exits 1 when a planted twin names `fonts.googleapis.com`; `docs-site-validate` is green; `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-35` (FR-12.4). Restored on the evidence of `archive-v6/epics.md` line 2083, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.4), on AD-21 (zero third-party origins, one artifact) and AD-23
+The entry covers `HERALD-REQ-35` (FR-12.4).

@@ -60,11 +60,11 @@ Root for all paths: `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recip
   - Specced: the cluster on `127.0.0.1:5433` (SCRIBE-CAP-31), the env split (SCRIBE-CAP-28), graphify (SCRIBE-CAP-6/7/9).
   - Not specced for B: schema DDL and `platform_app` grants, psycopg `<3.2.11` / libpq 17, the pgvector 0.8.1 cap with no win-64 build, the DuckDB plane, cocoindex, python-crontab / apscheduler / systemd unit, the git binary.
 - **S4 Package metadata against the estate.** `pyproject.toml` extras ask `psycopg>=3.3.4` (estate caps `<3.2.11`), `graphifyy>=0.9.51` (0.9.89), `cocoindex>=1.0.20` (1.0.25). The package `pixi.toml` says python `>=3.12` against `requires-python >=3.14`.
-- **S5 PRD.** 17 FRs with arrows only to CAP-1, 2, 3, 4, 27, 28 (none dangling); 26 CAPs have no FR. PRD, spine and epics dated 2026-11-05 are date re-stamps. `epics.md` has an unqualified `FR-45` and a missing input document.
+- **S5 PRD.** 17 FRs with arrows only to CAP-1, 2, 3, 4, 27, 28 (none dangling); 26 CAPs have no FR. PRD, spine and epics dated 2026-11-05 are date re-stamps. `tickets.toml` has an unqualified `FR-45` and a missing input document.
 - **S6 Memlog fidelity, 15 Spec folders.** Every one has a memlog, frontmatter, exactly one `updated:`, and memlog ≥ SPEC.
   - SPEC behind its memlog: herald 4, marshal 1, scribe 1, steward 8, cutover 4, regenerate-not-fold 1 (all `event`); capability-ledger 2 (one decision, one change).
   - `spec-pyforge-core` and `spec-pyforge-testing-charter` SPECs have no `updated:`; core has 29 events after its SPEC's last commit.
-  - Doctor's `spec-19-1-…` folder has a memlog and no SPEC.md.
+  - Doctor's `spec-19-1-…` folder has a memlog and no initiative ticket.
   - Story 44.13 is `done`. Its tool, `scripts/memlog_fidelity_check.py`, checks presence and a scratch diff, not `updated:` or SPEC-behind.
 - **S7 Team memory.** `MEMORY.md` is 143 lines against the 200 cap; 119 links match 119 files. Superseded and never linked: 4 CI-pause entries (registry shows 0 paused), 18 of 19 session-close entries, 16 "landed in dispatch worktree" entries, the 2026-09-19 operator inbox, and "PR #1607 not merged".
 - **S8 Stale citations in the Spec.** The Non-goal "Not SCRIBE-CAP-14" cites line ranges that have all moved and `pg16` (CI is pg17). Eight `later-caps:CAP-n` cites resolve only in the archive.
@@ -86,19 +86,18 @@ Held up: every path, anchor, task and env AGENTS.md names resolves; session deni
 | id | path:line | V/I | how |
 |---|---|---|---|
 | M1 | SPEC:80,181; `PKG/src/pyforge/scribe/models.py:72-76`; `.claude/memory/README.md` § Schema | V | read; frontmatter script over 119 files |
-| M2 | SPEC:126-131; `archive/_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-scribe-mines-raw-session-transcripts/` | V | read |
-| M3 | SPEC:90-175; `sprint-status-ledger.yaml` (scribe); `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4 | V | script, 32 CAPs to stories |
+| M3 | SPEC:90-175; scribe's tracked ledger; `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4 | V | script, 32 CAPs to stories |
 | M4 | SPEC:88; `scribe --help` tree; `src/shared/packages/django-scribe/src/django_scribe_portal/mcp_asgi.py:11-13`; `src/platform/db/changelog/changes/pyforge-scribe-{1..4}*.sql` | V | help; grep counts in SPEC and glossary |
 | M5 | `PKG/.../capture.py:61`; `cli.py` (0 hits) | V | grep |
 | M6 | `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:52-59`; `.memlog.md:279`; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py:97-123` | V | read |
 | M7 | `docs/foundry/frames/stations/scribe.frame.md` vs B `origin/main` | V | diff |
-| M8 | `AGENTS.md:10`; cutover `SPEC.md:201`; B `AGENTS.md`; steward ledger:235-249 | V | read (backlog = dispatchable is I) |
+| M8 | `AGENTS.md:10`; cutover `the initiative ticket:201`; B `AGENTS.md`; steward ledger:235-249 | V | read (backlog = dispatchable is I) |
 | M9 | `docs/foundry/capability-ledger.yaml` | V | yaml script |
 | S1 | `catalog.py:60-84,679`; `extras/graphify.py:54-62`; `tests/unit/conftest.py:18`; `scripts/realization_register_lib.py:66` | V | grep |
 | S2 | `PKG/tests/unit/conftest.py:79-92`; `pixi.toml:3225-3230` | V static, I on env effects | def counts, grep |
 | S3 | `cli.py:364-365`; `compile.py:186-191`; `ls .claude/data/pyforge-scribe` | V; SCRIBE-CAP-3 reading I | read |
 | S4 | `PKG/pyproject.toml:10,23,26,32`; `PKG/pixi.toml:24,28` | V | read |
-| S5 | scribe `prd.md:67-169`; `epics.md:377,385` | V | parse |
+| S5 | scribe `prd.md:67-169`; `tickets.toml:377,385` | V | parse |
 | S6 | 15 folders | V structure; I after-counts (first date in each entry) | script |
 | S7 | `.claude/memory/MEMORY.md`; `docs/governance/ci-surfaces.yaml` | V counts; I "superseded" | script |
 | S8 | SPEC:207 | V | sed |

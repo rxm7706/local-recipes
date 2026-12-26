@@ -45,7 +45,7 @@ This story documents a continuous practice; it does not add a new implementation
 - Never push an unproven change to a feedstock or staged-recipes.
 - Never author a new file under `docs/specs/` (legacy Tier 1).
 - Never mint `.claude/skills/pyforge-mason/`.
-- Never hand-edit `sprint-status-ledger.yaml`.
+- Never hand-edit a plan's `status`.
 - Never add a new story or change Epic 17's existing keys.
 
 ## I/O & Edge-Case Matrix
@@ -63,13 +63,12 @@ This story documents a continuous practice; it does not add a new implementation
 
 - `recipes/**` — product line (`surface-drift: exempt`); read-only for this promotion.
 - `.claude/skills/conda-forge-expert/tests/meta/test_recipe_yaml_parse_audit.py` — G92/G98 parse + duplicate-key audit.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-fleet-stewardship/` — owning Spec (folded pointer; MASON-CAP-18 text in git history `0cf57f3389` and `.memlog.md`).
 - `docs/dreams/fleet-stewardship.md` — archived practice Dream (folded into the mason station Dream).
 
 ## Tasks & Acceptance
 
 **Execution:**
-- `docs` — bind `spec-fleet-stewardship` CAP-1 to Story 17.1 in `epics.md` (already landed 2026-09-14).
+- `docs` — bind `spec-fleet-stewardship` CAP-1 to Story 17.1 in `tickets.toml` (already landed 2026-09-14).
 - `docs` — this file is the tracked story-spec promotion of that already-done row.
 
 **Acceptance Criteria:**
@@ -79,7 +78,7 @@ This story documents a continuous practice; it does not add a new implementation
 
 ## Spec Change Log
 
-- 2026-09-18: Promoted tracked `spec-<ledger-key>.md` from `epics.md` + MASON-CAP-18 verified line. No new implementation.
+- 2026-09-18: Promoted tracked `spec-<ledger-key>.md` from `tickets.toml` + MASON-CAP-18 verified line. No new implementation.
 
 ## Review Triage Log
 
@@ -111,7 +110,7 @@ Status: done
 **Summary:** Practice already in force. This file is the missing tracked story spec
 for ledger key `17-1-the-local-mirror-is-the-source-of-truth`.
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 As a recipe maintainer,
 I want `recipes/<feedstock>/` edited first and verified locally before anything is

@@ -156,10 +156,10 @@ code. Touch `dashboard/` (the separate, untouched Vizro module). Change any `STA
     "vacuous" characterization of the two structural-pin assertions as a standalone complaint
     (the real coverage gap it points at was patched above; the pins themselves match this
     file's own pre-existing `FORBIDDEN_MARKERS` convention for `ws://`/`wss://`/etc.);
-    `sprint-status-ledger.yaml:35` and `epics.md`'s Story 14.4 entry still reading
+    the tracked ledger's row and `tickets.toml`'s Story 14.4 entry still reading
     stale/backlog status (neither is touched by any step in this workflow — Stories
     14.1-14.3's "done" entries were evidently set by a downstream, post-merge process, and
-    epics.md sync is explicitly the responsibility of separate reconciler skills per this
+    tickets.toml sync is explicitly the responsibility of separate reconciler skills per this
     repo's documented convention, not dev-auto); no operator-facing health-check/doctor/
     startup-log surface for `resources.py` (a reasonable future enhancement, but outside this
     Effort:S story's explicit scope — the spec's own Code Map named "this story's regression
@@ -259,7 +259,7 @@ consumed by any production code path (by design — see Design Notes and the rev
 rejected "dead code" finding) — a future story that adds operator-facing surfacing (health
 check, startup log) would be a reasonable, separately-scoped follow-up, not required here.
 
-## Criteria from v6 epics.md (Story 13.4)
+## Criteria (Story 13.4)
 
 **Effort:** S • **Deps:** S-14.3 • **Status:** done
 **Given** the air-gapped render profile **When** any page — static fragment or WebSocket
@@ -270,6 +270,6 @@ assets and the emitted HTML contains zero references to external CDN hosts
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-47`. Restored on the evidence of `archive-v6/epics.md` line 1557: Story 13.4 heading names CAP-4 of `spec-atlas-query-dashboards` (= ATLAS-CAP-47).
+The entry covers `ATLAS-CAP-47`.

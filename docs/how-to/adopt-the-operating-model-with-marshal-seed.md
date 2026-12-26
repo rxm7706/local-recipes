@@ -9,7 +9,7 @@ sources:
   - src/shared/packages/pyforge-marshal/tests/meta/test_seed_accept_remedy_surfaces.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/findings.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/referenced_deps.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to adopt the operating model in another repository with `marshal seed`
@@ -41,7 +41,7 @@ Genesis tracks two independent clocks (architecture A-05):
 
 ## State file
 
-Genesis writes **one** tool-owned state file at `.marshal/seed-state.yml` (FR-102). It records what was installed, managed hashes, opt-outs, skips, and legacy paths — never hand-edit it. Copier's `.copier-answers.yml` is opaque to Genesis; answers are re-supplied programmatically on every engine call (AD-52).
+Genesis writes **one** tool-owned state file at `.marshal/seed-state.yml` (FR-102). It records what was installed, managed hashes, opt-outs, skips, and the paths classified `present-legacy` — never hand-edit it. Copier's `.copier-answers.yml` is opaque to Genesis; answers are re-supplied programmatically on every engine call (AD-52).
 
 Inspect versions without mutating:
 
@@ -123,7 +123,7 @@ Three things worth knowing before enabling a layer:
 - **A first index build is slow.** With the `structure-graph` layer enabled and no index yet, this runs a real `codegraph init` unattended; the ceiling is 900s (an incremental resync, 300s). A timeout degrades into a named finding, never a hang.
 - **`marshal seed check` verifies it.** The kit's three checks appear in the report (text and `--json`) whenever the target's `[context]` resolves, including the passing and declared-off ones.
 
-Which project's policy supplies the `[context]` declaration is resolved from `--project`, then `BMAD_ACTIVE_PROJECT`; no active-project marker is read after the move to BMAD v7, so pass one of the two.
+Which project's policy supplies the `[context]` declaration is resolved from `--project`, then `BMAD_ACTIVE_PROJECT`; nothing else names one, so pass one of the two.
 
 ### 6. Wire `check` into CI
 

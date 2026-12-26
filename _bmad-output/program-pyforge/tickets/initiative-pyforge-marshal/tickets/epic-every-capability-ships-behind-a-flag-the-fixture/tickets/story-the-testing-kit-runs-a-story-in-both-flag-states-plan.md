@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/dreams/feature-flag-governance.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-testing-kit/README.md
   - src/platform/tests/test_openfeature_file_flags.py
   - src/platform/config/flags.json
@@ -31,14 +30,14 @@ deferred:
       .github/workflows/pyforge-station-tests.yml
     severity: medium
   - summary: >-
-      spec-pyforge-core's SPEC.md still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a
+      spec-pyforge-core's initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a
       non-goal, after the 2026-09-30 operator ruling retired that premise.
     evidence: |-
-      SPEC.md:152 reads "a stdlib leaf by Q-26" and SPEC.md:217 reads "Not `pyforge-testing-kit`". The supersession is recorded on
+      the initiative ticket:152 reads "a stdlib leaf by Q-26" and the initiative ticket:217 reads "Not `pyforge-testing-kit`". The supersession is recorded on
       the .memlog.md of spec-pyforge-core, spec-pyforge-testing-charter and spec-feature-flag-governance (the sanctioned reconcile
-      path), but this story's Never clause and AGENTS.md forbid a hand edit of SPEC.md; it is re-derived with bmad-spec.
+      path), but this story's Never clause and AGENTS.md forbid a hand edit of the initiative ticket; it is re-derived with bmad-agent-po.
     location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/SPEC.md:152
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:152
     severity: low
 declared_low_risk: false
 ---
@@ -105,7 +104,6 @@ Type / Effort / Deps: feature / M / —.
 - Do not add Waffle, LaunchDarkly, flagd as a daemon, or an environment variable as a flag source.
 - Do not add a flag to the tree or change any station's code or tests.
 - Do not run a live `pixi add` / `pixi update`; edit the manifests and re-solve the lock.
-- Do not edit `SPEC.md` or `sprint-status-ledger.yaml`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -155,7 +153,7 @@ Kit root `K` = `src/shared/packages/pyforge-testing-kit`; modules `M` = `K/src/p
 
 ## Spec Change Log
 
-- 2026-09-30 -- operator ruling, unblocked (contract widened; recorded on `spec-feature-flag-governance`, `spec-pyforge-core` and `epics.md` Story 74.1, PR `unblock-wave1-2026-09-30` on `origin/main`): **migrate, as the leaf pin's own docstring prescribes -- do not retarget or loosen the pin.** Q-26's stdlib-leaf premise retires.
+- 2026-09-30 -- operator ruling, unblocked (contract widened; recorded on `spec-feature-flag-governance`, `spec-pyforge-core` and `tickets.toml` Story 74.1, PR `unblock-wave1-2026-09-30` on `origin/main`): **migrate, as the leaf pin's own docstring prescribes -- do not retarget or loosen the pin.** Q-26's stdlib-leaf premise retires.
   - The kit declares its real runtime dependencies: `openfeature-sdk>=0.10.0` (already added) and `pyforge-core` (the kit's pyproject, its package `pixi.toml`, and the root `pixi.toml` feature, then `pixi lock`; regenerate `environment.yaml`). pyforge-core does not depend on the kit, so there is no cycle.
   - `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py`: move its nine `subprocess` `run`/`check_output` version-control call sites onto `pyforge.core.process.PosixProcess.run` (behaviour unchanged; its own tests stay green).
   - `src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py` (now inside `[epic_surfaces]` `"74"` on `origin/main`): remove `branch_diff_guard.py` from `_EXEMPT_RELATIVE_PATHS`, delete `test_branch_diff_guard_is_excluded_from_the_scan`, `test_branch_diff_guard_would_fire_if_it_were_not_excluded` and `test_branch_diff_guard_exemption_rests_on_the_kits_leaf_declaration`, and add one test that the file is scanned and has no violations.
@@ -210,7 +208,7 @@ Policy: `marshal-policy.toml` `[epic_surfaces]` `"74"` admits the testing kit, t
 - verdicts: 35 findings — high 0, medium 5, low 20, false 10, maybe-false 0
 - findings:
   - `[low]` `[patch]` Blind Hunter 1, stale "leaf" wording — confirmed at `testing_kit/__init__.py:5`, `pixi.toml:1008` and `pixi.toml:3045` (root env and feature comments); reworded, comments and the docstring only. The pyproject "imports no station" wording stays true (`pyforge.core` is the kernel, not a station). Grouped with Edge Case Hunter 11.
-  - `[low]` `[defer]` Blind Hunter 2, Q-26's supersession only in memlogs — `../../../initiative-pyforge-marshal.md` still says "a stdlib leaf by Q-26" (`:152`) and keeps the "Not pyforge-testing-kit" non-goal (`:217`); real, but the fix is a re-derive of a SPEC.md, which the intent's Never clause and AGENTS.md forbid here, and the memlog entries on the core, charter and flag-governance Specs are the sanctioned reconcile. Recorded in `deferred`. No spec-19-2 Change Log entry is needed (that story is done).
+  - `[low]` `[defer]` Blind Hunter 2, Q-26's supersession only in memlogs — `../../../initiative-pyforge-marshal.md` still says "a stdlib leaf by Q-26" (`:152`) and keeps the "Not pyforge-testing-kit" non-goal (`:217`); real, but the fix is a re-derive of an initiative ticket, which the intent's Never clause and AGENTS.md forbid here, and the memlog entries on the core, charter and flag-governance Specs are the sanctioned reconcile. Recorded in `deferred`. No spec-19-2 Change Log entry is needed (that story is done).
   - `[medium]` `[patch]` Blind Hunter 3, nothing replaces the deleted premise pin — with `test_branch_diff_guard_exemption_rests_on_the_kits_leaf_declaration` gone and `tests/packaging` skipping the `pyforge` namespace, nothing pins that the kit declares the `pyforge-core` and `openfeature-sdk` it imports; added one kit test reading both manifests. Grouped with Edge Case Hunter 10.
   - `[low]` `[reject]` Blind Hunter 4, memlog dating — the 2026-09-30 entries name the operator ruling's own date (the story spec's Change Log), `memlog.py` stamps `updated:` from the wall clock, and memlogs are append-only; editing them is churn with no reader harm.
   - `[false]` `[reject]` Blind Hunter 5, the changed exception contract — no caller in `src/` or any station `tests/meta` catches `FileNotFoundError` from these guards (grep), both errors are loud, and a failing git exit still raises `CalledProcessError` (`_git_out`).
@@ -321,7 +319,7 @@ Exit codes read from files, on the final tree, worktree manifest, `--frozen`:
 - `PosixProcess.run` raises `ProcessError` for a missing `git` (previously `FileNotFoundError`) and decodes git output as UTF-8 with `errors="replace"`; no caller in the repository distinguishes them.
 - The kit suite is not in any CI lane (deferred above), so the flags family is guarded in CI only indirectly until a lane is added.
 
-## Criteria from v6 epics.md (Story 74.1)
+## Criteria (Story 74.1)
 
 As a station author whose story ships behind a flag,
 I want one fixture that runs my test with the flag ON and again with it OFF,
@@ -365,6 +363,6 @@ entry, the would-fire proof and the leaf pin leave `src/shared/packages/pyforge-
 and a test proves the file is scanned and clean. The surface widens to that one test file (`[epic_surfaces]` `"74"`),
 reconciled on `spec-pyforge-core`, and `pixi run -e pyforge-guild pyforge-station-tests` is green.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-152` (FR-130). Restored: `MARSHL-REQ-152` from `archive-v6/epics.md` line 8004 (Story 74.1's `**FR/AD:**` line: `FR-130`).
+The entry covers `MARSHL-REQ-152` (FR-130).

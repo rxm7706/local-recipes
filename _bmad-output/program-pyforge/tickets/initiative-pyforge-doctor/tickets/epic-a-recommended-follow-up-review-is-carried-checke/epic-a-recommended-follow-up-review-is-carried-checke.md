@@ -43,4 +43,3 @@ Minted 2026-09-28 from the station Dream's entry of the same name (operator ruli
 
 ## Notes
 
-- Converted from v6 `## Epic 33` (ledger key `epic-33`: done).

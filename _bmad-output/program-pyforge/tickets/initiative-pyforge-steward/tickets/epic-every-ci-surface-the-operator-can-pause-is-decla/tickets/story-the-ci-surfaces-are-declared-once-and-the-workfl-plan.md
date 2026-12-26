@@ -10,8 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/dreams/pyforge-steward.md
   - .github/workflows/pyforge-station-tests.yml
   - .github/workflows/platform-ci.yml
@@ -177,7 +175,7 @@ Status: done
 
 Implemented STEWRD-CAP-166 Story 99.1: seeded `docs/governance/ci-surfaces.yaml` (35 surfaces) with schema, offline/live checker `scripts/ci_surface_gates.py` + `_ci_surface_gates_lib.py`, `ci-surface-gates-check` pixi task, `detectors.py` discovery, regenerated `docs/reference/detectors.md`, and `tests/scripts/test_ci_surface_gates.py` (18 tests; module skips under `pyforge-ci` when `jsonschema` is absent). Verification: `ci-surface-gates-check`, `pyforge-steward-test` (2524 passed), `pyforge-doctor-scripts-test` (1504 passed, 27 skipped), `spec_surface_reconcile.py`, `spec-surface-check` OK. Memlog + scoped baseline stamps: `pyforge-steward/spec-pyforge-steward`, `pyforge-doctor/spec-pyforge-doctor`, `pyforge-marshal/spec-pyforge-core`. Healed: Py3.14 `except (A, B)` tuple syntax in `pyforge/doctor/sources/chain.py` (blocked `spec_surface_reconcile`). Operator after merge: `python scripts/ci_surface_gates.py --check --live` with authenticated `gh`.
 
-## Criteria from v6 epics.md (Story 99.1)
+## Criteria (Story 99.1)
 
 As the operator who found two pause switches documented only in comments beside their `if:`,
 I want one tracked registry naming every CI surface and its switch, and a check that holds the workflows to it,
@@ -186,13 +184,12 @@ So that no pause exists that the registry does not name.
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
 **Flag:** flag-exempt `detector-or-gate` (a registry check; a gated gate reports a silent green, spec-feature-flag-governance Q2)
 **Surface:** `docs/governance/ci-surfaces.yaml`, `docs/governance/ci-surfaces.schema.json`, `scripts/ci_surface_gates.py`, its tests and fixtures under `tests/scripts/`, `scripts/detectors.py` (one repo-scope entry), `pixi.toml` (`ci-surface-gates-check`), `docs/reference/detectors.md`
-**Spec:** `planning-artifacts/specs/spec-99-1-the-ci-surfaces-are-declared-once-and-the-workflows-are-judged-against-them.md`
 **Given** `938380474e`, where `PAUSE_CONTAINER_BUILDS`, `PAUSE_PLATFORM_CONTAINER_BUILDS` and four `PLATFORM_CI_*` opt-ins gate seven jobs and are documented only in workflow comments
 **When** the registry is seeded with every active workflow, every job that reads a `vars.*` switch today, each `workflow_dispatch`-only workflow (switch `null`), the six `disabled_manually` workflows, and today's state (`paused_since` 2026-10-04 and 2026-10-09, `review_by` 2026-11-01 per ruling Q8)
 **Then** `scripts/ci_surface_gates.py --check` exits 0 on the tree and exits 1 naming the workflow, job and switch on each planted fixture: a `vars.X` no row names, a row whose declared switch its job's `if:` does not read, a name outside the convention and its grandfather list (ruling Q7), a comparison other than the literal `'true'`
 **And** `--check --live` (authenticated `gh`) also reds a `disabled_manually` workflow without a `paused-manually` or `retired` row and exits 2 when it cannot observe (unauthenticated, or a 0/60 rate limit), and only the offline mode runs in `detectors-ci`; the schema rejects a row missing `owner`, `state` or `cost`, and a `paused` row missing `paused_since`, `reason` or `review_by`.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6483, the archived Story 99.1's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

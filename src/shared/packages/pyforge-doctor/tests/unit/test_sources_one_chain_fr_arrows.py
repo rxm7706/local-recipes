@@ -14,12 +14,12 @@ repository's own script). Story 50.2 adds fixture git repositories with a
 unread base is one WARN. The live-tree legs that pin the reference-heading
 and honest-lockstep cases this checkout carries are in the same live module.
 
-Doctor Story 83.3 restated the trees: each is a v7 program store built by the
-testing kit's builder. A station's PRD is the document named for its ``prd-*``
+Each tree is a program store built by the testing kit's builder (doctor Story
+83.3). A station's PRD is the document named for its ``prd-*``
 companion folder beside the initiative ticket, a capability is a requirement
 line ``<PREFIX>-CAP-n`` of an initiative ticket whose heading the id map
 (``docs/foundry/capability-id-map.yaml``) keeps, and a cite resolves when a
-line holds its prefixed id: a bare ``CAP-m`` or a v6 ``spec-<x> CAP-m`` is
+line holds its prefixed id: a bare ``CAP-m`` or a ``spec-<x> CAP-m`` is
 ``fr-cap-unresolved`` with the reason ``unprefixed``.
 """
 
@@ -202,9 +202,9 @@ def test_definition_grammar_markers_separators_and_references() -> None:
             "FR9 promises downstream consumers a field.",
             "  FR-10.)",
             "  (FR-8, FR-9.)",
-            "### FR-8..FR-11 superseded in part",
+            "### FR-8..FR-11 replaced in part",
             "### FR-7.1..FR-7.4: four arrows corrected",
-            "### FR-20 to FR-22 are superseded",
+            "### FR-20 to FR-22 are replaced",
             "### FR-23 through FR-25 are retired",
             "### FR-26 and FR-27 are folded",
             "- **FR9-was-KEV — cut REVERSED:** the original cut",
@@ -287,17 +287,17 @@ def test_citation_from_first_body_line_and_heading_parenthetical() -> None:
     assert by["FR-4"].cites == ((None, 1),) and by["FR-4"].offending == () and by["FR-4"].text.startswith("a hyphen")
 
 
-def test_a_prefix_never_carries_forward_to_the_next_cite_and_a_v6_qualifier_resolves_nothing(tmp_path: Path) -> None:
-    """On the v7 store an id is written with its prefix wherever it is written: ``THING-CAP-1, CAP-2`` cites one
-    capability and one bare number, and the v6 ``spec-thing CAP-1, CAP-2`` still reads as two cites of one Spec but
+def test_a_prefix_never_carries_forward_to_the_next_cite_and_a_spec_qualifier_resolves_nothing(tmp_path: Path) -> None:
+    """An id is written with its prefix wherever it is written: ``THING-CAP-1, CAP-2`` cites one
+    capability and one bare number, and ``spec-thing CAP-1, CAP-2`` reads as two cites of one Spec but
     resolves neither."""
     text = "\n".join(
         [
             "#### FR-1: both of the guild's ← THING-CAP-1, THING-CAP-2",
             "#### FR-2: one of theirs, one bare ← THING-CAP-1, CAP-2",
             "#### FR-3: one bare, one of theirs ← CAP-1, THING-CAP-2",
-            "#### FR-4: both, in the v6 form ← spec-thing CAP-1, CAP-2",
-            "#### FR-5: both, in the v6 parenthetical (spec-thing CAP-1, CAP-2)",
+            "#### FR-4: both, by Spec slug ← spec-thing CAP-1, CAP-2",
+            "#### FR-5: both, in a parenthetical (spec-thing CAP-1, CAP-2)",
             "",
         ]
     )
@@ -398,8 +398,8 @@ def test_prefixed_cite_resolves_against_any_initiatives_capability_line_never_an
                 "#### FR-3: no such Spec ← NOWHER-CAP-1",
                 "#### FR-4: absorbed pointer, no line left ← FOLDED-CAP-1",
                 "#### FR-5: another station's seam ← CORE-CAP-3",
-                "#### FR-6: the v6 qualifier of a defined id ← spec-guild-thing CAP-2",
-                "#### FR-7: superseded, no line left ← SUPSED-CAP-1",
+                "#### FR-6: the Spec qualifier of a defined id ← spec-guild-thing CAP-2",
+                "#### FR-7: replaced, no line left ← SUPSED-CAP-1",
                 "#### FR-8: unreadable ticket ← UNRDBL-CAP-1",
                 "",
             ]
@@ -752,9 +752,9 @@ def test_prune_drops_ids_that_gained_an_arrow_and_keys_that_stopped_firing(tmp_p
 def test_only_the_document_named_for_its_prd_folder_is_a_prd(tmp_path: Path) -> None:
     root = _tree(tmp_path, "#### FR-1: the one ← MARSHL-CAP-1\n")
     _prd(root, "#### FR-1: a reviewer's copy\n#### FR-2: and a review-only id\n", name="review-adversarial.md")
-    _prd(root, "#### FR-1: a v6 name\n#### FR-3: and a v6-only id\n", name="prd.md")
+    _prd(root, "#### FR-1: another name\n#### FR-3: and an id of its own\n", name="prd.md")
     _prd(root, "#### FR-4: a folder's other document\n", folder="prd-pyforge-marshal-2026-02-02", name="prd.md")
-    _ini(root, _STATION).files["prds/prd-pyforge-marshal-2026-01-01/prd.md"] = "#### FR-5: a v6 folder\n"
+    _ini(root, _STATION).files["prds/prd-pyforge-marshal-2026-01-01/prd.md"] = "#### FR-5: another folder\n"
     _write(root)
     findings = one_chain.gather_fr_without_cap(root)
     assert not _fails(findings)

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 66.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-275", "MARSHL-REQ-221"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "66-1-finalize-carries-a-recommended-follow-up-review-into-the-deferred-work-ledger"
+ledger_key = "66-1-finalize-carries-a-recommended-follow-up-review-into-the-deferred-work-ledger"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-275", "MARSHL-REQ-221"]
 after = ["66.1"]
 hitl = false
 risk = "low"
-v6_key = "66-2-every-landed-follow-up-recommendation-is-backfilled-and-held-by-a-meta-test"
+ledger_key = "66-2-every-landed-follow-up-recommendation-is-backfilled-and-held-by-a-meta-test"

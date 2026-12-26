@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-19"]
 after = ["8.4"]
 hitl = false
 risk = "low"
-v6_key = "14-1-named-docs-join-the-compile"
+ledger_key = "14-1-named-docs-join-the-compile"

@@ -1,6 +1,6 @@
 """FR-21 migration-readiness classification node tests (Story B10; NEW-SIGNAL, AD-14).
 
-Two MANDATORY fixture-enforced tests (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 9 Story B10):
+Two MANDATORY fixture-enforced tests (Story B10):
   1. Zero-code-change partitioning — feeding a NEW migration name through the category-list
      -> partition -> classification chain classifies it with NO code change (python314 then
      python315, both classify).
@@ -345,5 +345,5 @@ def test_output_dataset_is_in_the_frozen_new_signal_exclusion_set():
     assert "vcs_migration_readiness" in EXCLUDED_NEW_SIGNAL_DATASETS
     # the frozen set stays len==3 (B10 aligned to an ALREADY-present name; added none).
     assert len(EXCLUDED_NEW_SIGNAL_DATASETS) == 3
-    # never a legacy-surface parity dataset.
+    # never a parity-scoped dataset.
     assert parity_scoped_kedro_datasets() & EXCLUDED_NEW_SIGNAL_DATASETS == set()

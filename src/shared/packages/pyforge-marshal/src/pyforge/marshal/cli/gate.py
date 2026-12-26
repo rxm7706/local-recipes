@@ -28,7 +28,7 @@ exit 0, under ``"slug": "pyforge-marshal"``.)
 ``_read_project_policy``, and ``PolicyIOError`` all come from
 ``cli/config.py`` -- the SAME precedence (``--project`` flag, then
 ``$BMAD_ACTIVE_PROJECT``, then the empty string) and the SAME conventional
-``_bmad-output/projects/<slug>/planning-artifacts/marshal-policy.toml``
+``marshal-policy.toml``
 lookup ``marshal config`` uses, so "another project's gates never run"
 (FR-20) holds by construction rather than by a second, possibly-diverging
 copy of that logic.
@@ -42,7 +42,7 @@ to a standalone invocation. ``--run <id>`` folds that run's real journal
 (Story 2.3 -- ``core/journal.fold`` now has a real caller here, swapping
 the ``MRS-GATE-005`` stub Story 2.1 left for the actual fold call): the
 run's directory is located via ``--project``'s active project's loop home
-(``cli/init.py::_home_path``) and ``cli/spin.py::_run_dir``; if no loop
+(``cli/init.py::_home_path``) and ``cli/loop_run.py::_run_dir``; if no loop
 home resolves for the project, or the run's ``journal.jsonl`` does not
 exist or cannot be read, this reports the SAME ``MRS-GATE-005`` finding --
 broadened, per that code's own registered meaning, to cover "the requested
@@ -220,11 +220,11 @@ from .config import (
     repo_root,
 )
 from .init import _home_path
-from .spin import _format_utc_compact, _random_token, _run_dir, _tier3_path
+from .loop_run import _format_utc_compact, _random_token, _run_dir, _tier3_path
 
 # The run journal's own filename, under the run directory -- duplicated
-# verbatim from cli/spin.py/supervisor/__main__.py's own identical constant
-# (this package's established cross-module precedent: `cli/spin.py` itself
+# verbatim from cli/loop_run.py/supervisor/__main__.py's own identical constant
+# (this package's established cross-module precedent: `cli/loop_run.py` itself
 # duplicates several of `cli/init.py`'s helpers rather than reaching across
 # for a private symbol every module needs).
 # CAP-4: loop-home FILE read -- marshal's own file: the journal marshal writes in its own run dir, not bmad-loop run state
@@ -403,13 +403,13 @@ def _resolve_policy_source(candidate: Path, project_slug: str) -> tuple[Path | N
     project's own folder before this command reads -- and then EXECUTES --
     what it holds. Story 139.8: a station's folder is its initiative folder of
     the ticket tree (``config.project_policy_fence``); a slug that names no
-    station keeps ``<repo>/_bmad-output/projects/<slug>/``, the fence every
-    project had before the move, which the history below describes.
+    station keeps ``<repo>/_bmad-output/projects/<slug>/``, the fence the
+    findings below describe.
 
     Review finding (verified live): ``conventional_project_policy_path``
     BUILDS a path; it does not prove where that path RESOLVES. A symlink at
     the conventional location points anywhere on disk, so planting
-    ``projects/acme/planning-artifacts/marshal-policy.toml`` as a symlink to
+    ``projects/acme/marshal-policy.toml`` as a symlink to
     an out-of-tree file ran that file's ``verify_commands`` and reported
     ``verdict: clean``, ``status: ok``, exit 0, under ``"slug": "acme"`` --
     the exact "runs a file outside ``_bmad-output/projects/`` while still
@@ -423,8 +423,8 @@ def _resolve_policy_source(candidate: Path, project_slug: str) -> tuple[Path | N
     not tight enough, and the fence was self-defeating.
 
     (1) The fence has to be the SLUG's OWN directory, not the shared
-    ``projects/`` root. Symlinking ``projects/acme/planning-artifacts/
-    marshal-policy.toml`` to ``projects/victim/planning-artifacts/
+    ``projects/`` root. Symlinking ``projects/acme/
+    marshal-policy.toml`` to ``projects/victim/
     marshal-policy.toml`` stayed "contained", so ``--project acme`` ran
     VICTIM's ``verify_commands`` (the marker file was created) and reported
     ``verdict: clean``, exit 0, under ``"slug": "acme"`` -- verbatim the
@@ -540,12 +540,9 @@ def _load_run_fold(fs: FsPort, run_dir: Path) -> journal.FoldResult | None:
 
 def _find_spec_text(root: Path, project_slug: str, story_key: StoryKey) -> str | None:
     """Best-effort read of ``story_key``'s own TRACKED spec file text --
-    ``_bmad-output/projects/<slug>/planning-artifacts/specs/spec-<key>-*.md``,
-    or the bare ``spec-<key>.md`` form -- mirrors ``cli/spin.py::
-    _large_spec_bytes``'s own glob shape, applied to the DURABLE tracked
-    specs directory (this repo's own "story specs are durable (tracked)"
-    convention, ``.agents/memory``'s own promotion workflow) rather than
-    that helper's Tier-3 scratch location.
+    ``_bmad-output/projects/<slug>/specs/spec-<key>-*.md``,
+    or the bare ``spec-<key>.md`` form, for a project with no ticket
+    breakdown.
 
     ``None`` for "no spec file, or it could not be read" -- a legitimate,
     non-error "nothing to narrow against" per this story's own I/O matrix,
@@ -553,7 +550,7 @@ def _find_spec_text(root: Path, project_slug: str, story_key: StoryKey) -> str |
     suffix), the lexicographically first is used -- deterministic, though
     an operator relying on a specific one among several should not rely on
     this tie-break."""
-    specs_dir = root / "_bmad-output" / "projects" / project_slug / "planning-artifacts" / "specs"
+    specs_dir = root / "_bmad-output" / "projects" / project_slug / "specs"
     stem = f"spec-{render_filename_slug(story_key)}"
     try:
         titled = sorted(specs_dir.glob(f"{stem}-*.md"))
@@ -583,11 +580,11 @@ def _read_ticket_file(path: Path | None) -> str | None:
 def _story_texts(root: Path, project_slug: str, story_arg: str, story_key: StoryKey) -> tuple[str | None, str | None]:
     """``(plan text, declaring text)`` for ``--story`` (marshal Story 139.29, MARSHL-CAP-310).
 
-    On the ticket tree ``story_arg`` names a ticket of the station's initiative by its ``v6_key`` or any form of its
+    On the ticket tree ``story_arg`` names a ticket of the station's initiative by its ``ledger_key`` or any form of its
     reference, resolved as ``factory dispatch`` resolves it (``dispatch_core.ticket_row``): the plan text is the ticket's plan (its ``risk`` and its ``## Verification``), and
     the declaring text is the file the launch reads the ``surface`` in (``ticket_declaring_file``: the story file,
     else the plan). A ticket with no plan yet has no plan text, and a reference that names no ticket has neither. A
-    checkout whose initiative holds no breakdown keeps the v6 story spec (``_find_spec_text``) for both, as
+    project with no ticket breakdown has its story file (``_find_spec_text``) for both, as
     ``dispatch_verify`` does."""
     if dispatch_core.ticket_initiative(root, project_slug) is None:
         text = _find_spec_text(root, project_slug, story_key)
@@ -878,7 +875,7 @@ def evaluate_gate(
             #
             # (1) Python 3.12 pathlib PROPAGATES PermissionError for an
             # unsearchable ancestor (3.13+ suppresses all OSError), and this
-            # package's floor is 3.12 -- so an unreadable planning-artifacts/
+            # package's floor is 3.12 -- so an unreadable policy folder
             # crashed straight out through main()'s SystemExit/
             # KeyboardInterrupt relay: a traceback, no envelope at all, and
             # an exit code (1) inside AD-7's frozen domain but unrelated to
@@ -1155,7 +1152,7 @@ def evaluate_gate(
             )
         else:
             # Marshal Story 142.4: the name of the ticket's file tells a v7.3.0 result file from a plan; a story of a
-            # checkout from before the move has none.
+            # project with no ticket breakdown has none.
             row = dispatch_core.ticket_row(root, project_slug, args.story)
             spec_name = row.plan.name if row is not None and row.plan is not None else None
             declared, proof = (

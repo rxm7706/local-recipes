@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-1-the-local-mirror-is-the-source-of-truth"
+ledger_key = "17-1-the-local-mirror-is-the-source-of-truth"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["17.1"]
 hitl = false
 risk = "low"
-v6_key = "17-2-every-local-recipe-carries-its-internal-metadata-stripped-on-push"
+ledger_key = "17-2-every-local-recipe-carries-its-internal-metadata-stripped-on-push"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["17.1"]
 hitl = false
 risk = "low"
-v6_key = "17-3-the-recurring-campaigns-have-a-home-and-a-record"
+ledger_key = "17-3-the-recurring-campaigns-have-a-home-and-a-record"

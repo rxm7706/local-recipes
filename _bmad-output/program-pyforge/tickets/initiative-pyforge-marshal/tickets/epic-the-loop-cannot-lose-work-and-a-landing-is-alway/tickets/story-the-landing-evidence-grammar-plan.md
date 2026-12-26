@@ -34,7 +34,7 @@ baseline_revision: 9b488aee70
 
 ## Code Map
 
-- Parent: `spec-landing-evidence-grammar/SPEC.md` (MARSHL-CAP-126)
+- Parent: `spec-landing-evidence-grammar` (MARSHL-CAP-126)
 - Grammar home: `pyforge-core` module `pyforge.core.landing_evidence` (Story 14.2 shared-spine precedent)
 - Conformance: `pyforge-core/tests/unit/test_landing_evidence.py` + doctor/marshal conformance suites
 - Recovery commits: `accc097e6a`, `5290c9bcd2`, `03d8fc8c86`
@@ -69,7 +69,7 @@ Verification (local):
 - `pixi run -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/test_landing_evidence_conformance.py -q` → 13 passed
 - `pixi run -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/contract/test_landing_evidence_conformance.py -q` → 12 passed
 
-## Criteria from v6 epics.md (Story 20.8)
+## Criteria (Story 20.8)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-191 (spec-landing-evidence-grammar, MARSHL-CAP-126)
 **Surface:** the grammar artifact — contract with cross-package conformance test, shared data artifact, or `pyforge-core` module; the home is this story's own design decision inside the doctor-never-imports-`pyforge.marshal` boundary
@@ -81,6 +81,6 @@ three live recovery commits (`accc097e6a`, `5290c9bcd2`, `03d8fc8c86`) as writte
 one-time reviewed allowlist, never a history rewrite), with a conformance surface both packages
 test against.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-126` and `MARSHL-REQ-41` (FR-191). Restored: `MARSHL-CAP-126` from `archive-v6/epics.md` line 3394 (Story 20.8's `**FR/AD:**` line: `spec-landing-evidence-grammar, CAP-1`); `MARSHL-REQ-41` from `archive-v6/epics.md` line 3394 (Story 20.8's `**FR/AD:**` line: `FR-191`).
+The entry covers `MARSHL-CAP-126` and `MARSHL-REQ-41` (FR-191).

@@ -9,14 +9,13 @@ story: 121.3
 spec: foundry-capability-ledger
 surface:
   - docs/foundry/capability-ledger.yaml
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/remode-2026-11-10.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/remode-2026-11-10.md
 context:
   - docs/dreams/pyforge-unifying-strategy.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -99,7 +98,7 @@ Parent: `spec-foundry-capability-ledger` fcl:CAPBLT-CAP-1
 - The testing charter's anchor "steward:44.14" is recorded with its reason in the 2026-11-11 decision on the `spec-foundry-capability-ledger` memlog (the integrated plan named no anchor for those three rows; marshal:S-118.2 defers to this story).
 - Cross-station: doctor:S-57.1, atlas:S-48.3, atlas:S-36.3, mason:S-39.2 and warden:S-25.1 carry the markers and anchors these modes rely on.
 
-## Criteria from v6 epics.md (Story 121.3)
+## Criteria (Story 121.3)
 
 As the operator,
 I want the capability ledger's rows to take the 2026-11-10 rulings now, each change recorded with its rule,
@@ -108,7 +107,6 @@ So that the generator starts from decided data and no row waits on a question th
 **Type:** chore • **Effort:** L • **Deps:** S-120.2 • **FR/AD:** spec-foundry-capability-ledger fcl:CAPBLT-CAP-1 (the header, the decided fields and the written rules, applied) • no FR, no AD
 **Flag:** none (`type: chore`: one planning data file and its record)
 **Surface:** `docs/foundry/capability-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/remode-2026-11-10.md`
-**Spec:** `planning-artifacts/specs/spec-121-3-the-capability-ledger-takes-the-rulings-archived-rows-leave-modes-and-expiries-are-decided.md`
 **Given** 162 rows sit on 42 archived Specs, 87 rows are dated 2026-12-31, the 20 Unifying rows carry the `pap:` prefix while the real `pap:PLTFRM-CAP-1..6` have no rows, no row has a state and the header predates v1
 **When** a one-off script in the story's scratch folder (not committed) removes the archived rows, moves the header to v1 with `cells:`, renames the Unifying rows to `pyforge-unifying-strategy:CAP-n`, adds `pap:PLTFRM-CAP-1..6` (A-only "steward:121.5") and applies `modes.md`'s rules by group as the operator ruled on 2026-11-10
 **Then** every change is a `| id | was | is | rule |` row in `remode-2026-11-10.md`, the 162 removed ids are listed under `## Removed` by Spec, every rebuild row reads `state: planned`, every expiry is a quoted `<station>:<E>.<S>`, date or `flip`, no row reads `pending`, and none claims `verified-in-foundry`
@@ -116,6 +114,6 @@ So that the generator starts from decided data and no row waits on a question th
 **And** `remode-2026-11-10.md` carries `## Never built` and `## Station field`, and ends with the brief's proposed groups set against what was applied
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CAPBLT-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 9407, the archived Story 121.3's `**FR/AD:**` field: spec-foundry-capability-ledger fcl:CAP-1 (the header, the decided fields and the written rules, applied) • no FR, no AD
+The entry covers `CAPBLT-CAP-1`.

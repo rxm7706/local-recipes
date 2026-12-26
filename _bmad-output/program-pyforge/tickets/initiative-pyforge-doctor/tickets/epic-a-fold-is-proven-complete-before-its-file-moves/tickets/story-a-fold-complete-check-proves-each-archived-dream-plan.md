@@ -27,10 +27,8 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** `spec-one-chain-per-station` CHNSTN-CAP-11 (operator ruling 2026-09-29) moves every archived Dream out of
-`docs/dreams/` into `archive/docs/dreams/`, but only once its whole body sits, verbatim, in a dated section of its station
-Dream. Nothing checks that today, and the gap is real. Measured on `main` at `3e047430cf`, finding each archived
-satellite's long paragraphs in its station Dream:
+Nothing checks that today, and the gap is real. Measured on `main` at `3e047430cf`, finding each archived satellite's
+long paragraphs in its station Dream:
 
 - steward: 33 of 34 complete (steward's 2026-09-17 fold pasted bodies in).
 - marshal: 22 complete, 10 partial, 22 with nothing.
@@ -44,7 +42,6 @@ A fold PR that moves a file without this check can drop a Dream's only copy of i
 - `sources/chain.py` gains `gather_fold_complete(target)`, registered as `Source.FOLD_COMPLETE` (scope `repo`) in
   `sources/__init__.py`, with a dispatcher row in `sources/__main__.py`, a `fold-complete-check` task in `pixi.toml`, and a
   row in `scripts/detectors.py`'s `detectors-ci` list.
-- For each `archive/docs/dreams/*.md` not named in `docs/governance/fold-complete-baseline.json`:
   - read `owner:` with the chain module's frontmatter reader (Story 28.1's line-anchored reader);
   - the station Dream is `docs/dreams/pyforge-<owner>.md`;
   - split the archived body into paragraphs: blank-line separated, frontmatter and heading lines left out, whitespace
@@ -54,10 +51,7 @@ A fold PR that moves a file without this check can drop a Dream's only copy of i
 - Every `docs/dreams/*.md` whose frontmatter reads `status: archived` counts toward **one** WARN, naming the count per
   station. That is the migration's countdown. It is never a FAIL here; a later story can promote it once the last station
   folds.
-- The baseline file lists the seven paths expected under `archive/docs/dreams/` that are not folds of a station Dream: the
-  six already there (`deckcraft`, `design-code-bridge`, `herald-pitch-deck-family-expansion`, `modernist-identity`,
-  `pyforge-genesis`, `video-scripts`) and `pyforge-unifying-strategy-2026-08-23-topology.md`, the historical split of a live
-  Dream, which moves from `docs/dreams/archive/`. It only ever shrinks, like `chain-sprawl-baseline.json`.
+- It only ever shrinks, like `chain-sprawl-baseline.json`.
 
 Heading depth does not matter, because heading lines are left out: a satellite whose headings were demoted one level when
 pasted still matches.
@@ -76,7 +70,6 @@ Type / Effort / Deps: feature / M / —.
 
 ## Acceptance Criteria
 
-- Given a fixture `archive/docs/dreams/foo.md` with `owner: mason` and a `docs/dreams/pyforge-mason.md` holding every one of its long paragraphs When `fold-complete-check` runs Then it reports OK for `foo.md`
 - Given the same fixture with one long paragraph missing from the station Dream When it runs Then it FAILs naming `foo.md` and `1 paragraph missing`
 - Given the station Dream holds the satellite's paragraphs under headings one level deeper than the satellite's When it runs Then it reports OK
 - Given an archived Dream with no readable `owner:` (missing frontmatter, or a glued `---title:` opener) When it runs Then it FAILs naming the file
@@ -116,7 +109,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not FAIL on archived Dreams still in `docs/dreams/`: that is the WARN countdown.
 - Do not import any station's internals.
 - Do not move, edit or fold any Dream in this story.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -159,8 +152,6 @@ partly off; the corrections are in Design Notes.
   `tests/meta/test_source_independence.py` (~l.135) -- each pins the Source / DISPATCH / module map; add the new member.
 - `tests/unit/test_sources_one_chain.py` -- fixture style (`_roster`, `_dream`, `tmp_path` trees, a live-tree leg); the
   new tests go in `tests/unit/test_sources_one_chain_fold_complete.py` beside it.
-- Live tree today (read-only evidence): `archive/docs/dreams/` holds exactly the six baseline files; 158
-  `docs/dreams/*.md` read `status: archived`; `docs/dreams/archive/` holds the seventh baseline path.
 
 ## Binding
 
@@ -229,7 +220,6 @@ Flag: `flag-exempt: detector-or-gate` (a detector; flagging it OFF would be a si
     - `[low]` `[patch]` "Reads nothing" AC weakly tested (spies on `_frontmatter_parse` only) — test now records every `Path.open` / `read_text` / `read_bytes` call and asserts the baselined file is never among them; a sanity test proves the recorder catches an unbaselined read.
     - `[false]` `[reject]` Exit code contradicts the I/O matrix (FAIL exits 2, matrix says 1) — Doctor's exit domain is {0, 2, 130} (`verdict.py` `_EXIT_FAIL = 2`), `scripts/detectors.py:327` folds it to rc 1 for `detectors-ci`, and the fix asked for edits the read-only contract; the difference is recorded in Design Notes *Exit codes*.
     - `[low]` `[patch]` `fold-complete-no-owner` conflates missing, unparseable and invalid-slug owners — message now reads "missing, unparseable, or not a station slug" and the slug check is `fullmatch`.
-    - `[false]` `[reject]` OK summary hides failures, an absent archive dir is a silent OK, glob is non-recursive and lowercase — the summary counts only complete Dreams and every FAIL is its own finding; an absent `archive/docs/dreams/` means nothing is archived, so nothing is unproven; the contract names `archive/docs/dreams/*.md`.
     - `[low]` `[reject]` Matching is weaker than "a dated section" (whole-Dream substring, short paragraphs exempt, `#` lines inside code fences read as headings) — the whole-Dream substring and the 80-character floor are the contract's own rule; the fence case needs fence tracking (added branches) for a long `#` comment line nobody has shown.
     - `[low]` `[reject]` Live-tree tests are looser than their names (`<=`, WARN absence passes) — the WARN is meant to disappear once the last station folds, so pinning its presence would go stale by design; `<=` is the "only shrinks" property.
     - `[low]` `[patch]` Test gaps for branches the code adds — added a non-UTF-8 station Dream case (`fold-complete-no-station-dream`); banner-topped, CRLF, unclosed-fence and missing-directory bodies go through the reused chain reader, which has its own tests, and the mutation criterion was verified by a real mutation run (7 tests fail).
@@ -244,7 +234,6 @@ Flag: `flag-exempt: detector-or-gate` (a detector; flagging it OFF would be a si
     - `[low]` `[reject]` `#` lines inside a code fence are dropped as headings — needs fence tracking for a rare long comment line; see the Blind Hunter matching row.
     - `[low]` `[patch]` `$` in `_OWNER_RE` matches before a trailing newline, so `owner: "mason\n"` gives a misleading FAIL naming a path with a newline — `fullmatch`, with a test for `"mason\n"` and `Mason`.
     - `[low]` `[reject]` Stale or `./`-prefixed baseline entries — same as the Blind Hunter baseline row.
-    - `[low]` `[reject]` Nested or `.MD` files under the archive are never measured — the contract names `archive/docs/dreams/*.md`.
     - `[low]` `[reject]` A paragraph anywhere in the station Dream passes, not only in the dated section — the contract's rule is "a substring of the station Dream".
     - `[false]` `[reject]` Matrix says exit 1, code exits 2 — same as the Blind Hunter exit-code row.
     - `[low]` `[reject]` 34 glued-opener Dreams are excluded from the per-station counts (124 of 158) — a second parser is forbidden by the Always clause and the reader's glued-opener verdict is Story 28.1's; the WARN discloses the 34 and now stays alive while any remain.
@@ -270,7 +259,7 @@ Flag: `flag-exempt: detector-or-gate` (a detector; flagging it OFF would be a si
 
 Status: done
 
-**Summary.** Doctor gains a repo-scope source, `fold-complete`. For every `archive/docs/dreams/*.md` not in `docs/governance/fold-complete-baseline.json` it reads `owner:` with chain's `_frontmatter_parse`, splits the body with `_dream_body_after_frontmatter`, and FAILs naming the file and the count when a paragraph longer than 80 characters is not in `docs/dreams/pyforge-<owner>.md` (both whitespace-collapsed). An unreadable owner or a missing station Dream FAILs. One WARN counts the Dreams in `docs/dreams/` still reading `status: archived`, per station, and reports the ones with unreadable frontmatter beside it. It is read-only.
+**Summary.** Doctor gains a repo-scope source, `fold-complete`. An unreadable owner or a missing station Dream FAILs. One WARN counts the Dreams in `docs/dreams/` still reading `status: archived`, per station, and reports the ones with unreadable frontmatter beside it. It is read-only.
 
 **Files changed.**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` -- `gather_fold_complete`, `long_paragraphs`, `FOLD_COMPLETE_BASELINE_REL`.
@@ -300,27 +289,5 @@ Status: done
 - Pre-existing and not touched: `docs-currency` warns that the `docs/MAP.md` registry, `docs/reference/skills-catalog.md` and `docs/reference/station-cheat-sheet.md` are stale (the `MAP.md` render is identical from the baseline `map.yaml`).
 - The check proves presence of each long paragraph anywhere in the station Dream, not that it sits in a dated section, and exempts paragraphs of 80 characters or fewer; that is the contract's rule.
 
-## Criteria from v6 epics.md (Story 36.1)
+## Criteria (Story 36.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-11 (`SPEC.md` success: "the
-doctor check finds each archived Dream's paragraphs in its station Dream"; CHAIN-STANDARD §7 item 4 and §11); AD-2 •
-`flag-exempt: detector-or-gate`
-**difficulty:** medium
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` (a new `gather_fold_complete`),
-`sources/__init__.py` (`Source.FOLD_COMPLETE`, scope `repo`), `sources/__main__.py` (the dispatcher row), `pixi.toml` (a
-`fold-complete-check` task), `scripts/detectors.py` (a row in the `detectors-ci` list),
-`docs/governance/fold-complete-baseline.json` (the seven archive paths that are not folds of a station Dream: the six Dreams
-already under `archive/docs/dreams/` before the rule date, and the unifying strategy's 2026-08-23 topology split moving
-from `docs/dreams/archive/`; it only ever shrinks, the `chain-sprawl-baseline.json` shape), and doctor unit tests.
-**Given** an archived Dream under `archive/docs/dreams/` whose frontmatter `owner:` names a station, and that station's
-Dream `docs/dreams/pyforge-<owner>.md`
-**When** `pixi run -e pyforge-guild fold-complete-check` runs
-**Then** it FAILs naming each archived Dream with body paragraphs (blank-line separated, with headings and frontmatter left
-out, whitespace-normalized, longer than 80 characters) that are not found in the station Dream, and gives the count
-missing; it reports OK for a Dream whose paragraphs are all present, whatever the depth of its headings; and it FAILs an
-archived Dream whose owner cannot be read (missing or glued frontmatter)
-**And** the `docs/dreams/*.md` files whose frontmatter reads `status: archived` produce one WARN, naming the count per
-station (the migration's countdown), never a FAIL; baseline files are OK; on `main` today the source reports that WARN
-and exits 0; removing the paragraph comparison makes the incomplete-fold test fail (mutation); `pixi run --frozen -e
-pyforge-doctor pyforge-doctor-test` green
-**Status:** done

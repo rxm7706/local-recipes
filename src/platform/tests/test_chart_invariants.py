@@ -2896,7 +2896,7 @@ def test_story_48_3_web_worker_mcp_host_dbgpt_egress_peers():
         if "Egress" in (p["spec"].get("policyTypes") or [])
     )
     # spec-mcp-host-real-station-tools CAP-1: marshal's held-loop tools reach
-    # django_pyforge's ORM directly, so mcp-host is no longer DNS-only.
+    # django_pyforge's ORM directly, so mcp-host's egress is not DNS-only.
     assert _egress_peer_components(mcp_egress) == {"postgres"}
 
     dbgpt_egress = next(
@@ -3350,13 +3350,13 @@ def test_ocp_core_overrides_set_openshift_dns_egress_values():
 
 @requires_helm
 def test_ocp_overrides_dns_egress_matches_only_the_real_openshift_dns_pod():
-    """Recovery regression (2026-09-12, attended CRC exercise): the OCP
-    overlay's `networkPolicy.dns.podLabels` used to be a MAP, which Helm
-    deep-merges with the chart default's own `{k8s-app: kube-dns}` instead
-    of replacing it -- the rendered egress rule's `podSelector.matchLabels`
-    silently required BOTH labels (Kubernetes AND semantics), a selector no
-    real DNS pod on either system satisfies, so DNS egress was blocked the
-    moment `networkPolicy.enabled: true` was exercised on a live OpenShift
+    """Recovery regression (2026-09-12, attended CRC exercise): a MAP for
+    the OCP overlay's `networkPolicy.dns.podLabels` is one Helm deep-merges
+    with the chart default's own `{k8s-app: kube-dns}` instead of replacing
+    it -- the rendered egress rule's `podSelector.matchLabels` then silently
+    requires BOTH labels (Kubernetes AND semantics), a selector no real DNS
+    pod on either system satisfies, so DNS egress is blocked the moment
+    `networkPolicy.enabled: true` is exercised on a live OpenShift
     cluster. This test renders the ACTUAL merged NetworkPolicy (never just
     parses the override file in isolation, which passed even with the bug
     live) and asserts the DNS egress selector matches ONLY the OpenShift

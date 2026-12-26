@@ -45,7 +45,7 @@ RSS = (
 LEGACY = json.loads((DOCS_SITE / "redirects.json").read_text(encoding="utf-8"))["legacy"]
 READER_VIEWS = ("infographic-deck.html", "executive-summary.html")
 DECKS = "herald/decks/index.html"
-#: The decks index links its families (``herald/decks/<slug>/``); the plant's one is a legacy redirect's target.
+#: The decks index links its families (``herald/decks/<slug>/``); the plant's one is the target of a redirect in ``redirects.json``'s ``legacy`` list.
 FAMILY_LINK = '<a href="pyforge-atlas/index.html">Atlas</a>'
 
 # Story 52.1 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
@@ -88,7 +88,7 @@ def plant(root: Path, *, status: bool = False, menu: list[tuple[str, str]] | Non
         write(root / rel, _page(rel, menu=menu, shelf=True))
     for rel in ("herald/index.html", "herald/dossier/index.html", "herald/infographics/index.html"):
         write(root / rel, _page(rel, menu=menu))
-    write(root / DECKS, _page(DECKS, menu=menu, body=FAMILY_LINK))  # its family page is a legacy target below
+    write(root / DECKS, _page(DECKS, menu=menu, body=FAMILY_LINK))  # its family page is a redirect's target below
     write(root / "herald/artifact/dossier.html", "<title>The PyForge Dossier</title>\n<p>body</p>\n")
     for rel, text in (("llms.txt", "# PyForge\n"), ("llms-full.txt", "# PyForge\n"), ("facts.json", "{}\n")):
         write(root / rel, text)

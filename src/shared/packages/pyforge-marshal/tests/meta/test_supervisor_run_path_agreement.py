@@ -1,4 +1,4 @@
-"""Meta test (Story 3.4) -- ``supervisor/__main__.py`` and ``cli/spin.py``
+"""Meta test (Story 3.4) -- ``supervisor/__main__.py`` and ``cli/loop_run.py``
 must compute the SAME run-directory path, journal filename, launch kind and
 entry-timestamp format.
 
@@ -11,7 +11,7 @@ sound structural decision -- but it left the two copies pinned by nothing.
 Follow-up review finding: the supervisor's own unit tests assert path
 AGREEMENT nowhere (``read_text_calls`` is checked for length only, and
 every ``appended_lines`` tuple is unpacked as ``_, line, _``), so changing
-the run-directory layout in ``cli/spin.py`` -- e.g. ``runs/<run_id>`` ->
+the run-directory layout in ``cli/loop_run.py`` -- e.g. ``runs/<run_id>`` ->
 ``runs/<slug>/<run_id>`` -- kept the entire suite green while every real
 supervisor read a journal that does not exist, found no ``run-launch``
 entry, and exited inert on every single run: total, silent loss of
@@ -38,7 +38,7 @@ from pathlib import Path
 import pytest
 
 from pyforge.marshal.adapters.harness_bmadloop import BmadLoopHarness
-from pyforge.marshal.cli import spin as spin_module
+from pyforge.marshal.cli import loop_run as loop_run_module
 from pyforge.marshal.supervisor import __main__ as supervisor_module
 
 _HOME = Path("/home/acme-loop")
@@ -47,22 +47,22 @@ _RUN_ID = "acme-20260803T054512123Z-a1b2c3d4"
 
 
 def test_tier3_path_agrees():
-    assert supervisor_module._tier3_path(_HOME, _SLUG) == spin_module._tier3_path(_HOME, _SLUG)
+    assert supervisor_module._tier3_path(_HOME, _SLUG) == loop_run_module._tier3_path(_HOME, _SLUG)
 
 
 def test_run_dir_agrees():
-    assert supervisor_module._run_dir(_HOME, _SLUG, _RUN_ID) == spin_module._run_dir(_HOME, _SLUG, _RUN_ID)
+    assert supervisor_module._run_dir(_HOME, _SLUG, _RUN_ID) == loop_run_module._run_dir(_HOME, _SLUG, _RUN_ID)
 
 
 def test_journal_filename_agrees():
-    assert supervisor_module._JOURNAL_FILENAME == spin_module._JOURNAL_FILENAME
+    assert supervisor_module._JOURNAL_FILENAME == loop_run_module._JOURNAL_FILENAME
 
 
 def test_launch_kind_agrees():
     """The supervisor's inert-check looks for exactly the ``kind``
-    ``cli/spin.py`` writes -- a rename on either side alone makes every
+    ``cli/loop_run.py`` writes -- a rename on either side alone makes every
     supervisor inert on every run."""
-    assert supervisor_module._LAUNCH_KIND == spin_module._LAUNCH_KIND
+    assert supervisor_module._LAUNCH_KIND == loop_run_module._LAUNCH_KIND
 
 
 def test_bmad_loop_state_json_path_agrees_with_the_adapters_own_derivation(tmp_path):
@@ -116,12 +116,12 @@ def test_bmad_loop_state_json_path_agrees_with_the_adapters_own_derivation(tmp_p
     ],
 )
 def test_entry_timestamp_format_agrees(moment):
-    assert supervisor_module._format_entry_ts(moment) == spin_module._format_entry_ts(moment)
+    assert supervisor_module._format_entry_ts(moment) == loop_run_module._format_entry_ts(moment)
 
 
 def test_the_supervisor_still_does_not_import_the_cli():
     """The agreement above must never be achieved by the supervisor simply
-    importing ``cli/spin.py`` -- that is the AD-9 violation this whole
+    importing ``cli/loop_run.py`` -- that is the AD-9 violation this whole
     duplication exists to avoid. ``lint-imports`` proves it structurally
     (``test_ad9_supervisor_no_control_channel.py``); this asserts the
     cheap, direct version so a reader of THIS file cannot conclude the
@@ -159,11 +159,11 @@ def test_the_module_really_runs_under_dash_m(tmp_path):
     or ``main()`` IN-PROCESS, and the two real-child spawn tests in
     ``pyforge-core``'s ``tests/unit/test_process.py`` use ``-c`` -- so
     nothing ever executed the
-    one invocation ``cli/spin.py`` actually builds,
+    one invocation ``cli/loop_run.py`` actually builds,
     ``python -m pyforge.marshal.supervisor``. If ``supervisor/__main__.py``
     fell out of the wheel, or ``supervisor/__init__.py`` gained a failing
     import-time side effect, every sidecar would die at import while
-    ``spawn_detached`` still returned a pid, ``spin`` still printed
+    ``spawn_detached`` still returned a pid, ``loop`` still printed
     ``supervisor_pid`` and exited 0, and every run went unsupervised with
     the whole suite green.
 

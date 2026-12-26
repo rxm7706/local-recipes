@@ -42,4 +42,3 @@ Minted 2026-10-18 with Epics 34 and 35 (the operator's extras: "Basilisk vulns, 
 
 ## Notes
 
-- Converted from v6 `## Epic 36` (ledger key `epic-36`: in-progress).

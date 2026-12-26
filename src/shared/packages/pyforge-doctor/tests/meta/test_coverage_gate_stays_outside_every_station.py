@@ -1,6 +1,5 @@
-"""Structural contract -- CAP-3 of
-``docs/governance/spec-coverage-gate-independence/SPEC.md`` (doctor Story
-24.2).
+"""Structural contract -- GATCOV-CAP-3 of ``initiative-pyforge-guild``
+(doctor Story 24.2).
 
 Charter §5 -- the outcome/mechanism rule ("the hand that builds is never the
 gate that judges") -- is why this contract lives in Doctor's OWN package
@@ -25,7 +24,7 @@ Doctor Story 24.1 (CAP-1/CAP-2) moved the evaluator and its thresholds to
 outside every ``pyforge.<station>`` package, and added a MARSHAL-SCOPED
 regression test (``pyforge-marshal/tests/meta/test_ad3_ad4_import_linter.py
 ::test_old_coverage_gate_module_path_resolves_nowhere``) proving the old
-in-package import path no longer resolves. That test is necessarily
+in-package import path does not resolve. That test is necessarily
 narrow -- it can only prove marshal never reintroduces ITS OWN copy. CAP-3
 asks for the general case: reintroducing this SHAPE, in ANY of the eight
 stations, must fail a test structurally -- not wait for a future audit to

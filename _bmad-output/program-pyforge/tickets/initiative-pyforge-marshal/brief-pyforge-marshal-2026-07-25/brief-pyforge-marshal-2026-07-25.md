@@ -17,14 +17,12 @@ inputs:
   - docs/dreams/ecosystem-crew.md
   - docs/dreams/agent-portability.md
   - docs/dreams/agentic-sdlc-autonomy.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/specs/spec-bmad-loop-governance/SPEC.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/specs/spec-multi-loop-isolation/SPEC.md
   - docs/specs/bmad-loop-adoption.md
-  - planning-artifacts/research/market-agent-orchestration-research-2026-07-25.md
-  - planning-artifacts/research/domain-agent-portability-and-governance-research-2026-07-25.md
-  - planning-artifacts/research/technical-bmad-ecosystem-verification-research-2026-07-31.md
-  - planning-artifacts/research/market-agent-orchestration-research-2026-07-31.md
-  - planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/market-agent-orchestration-research-2026-07-25/market-agent-orchestration-research-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/domain-agent-portability-and-governance-research-2026-07-25/domain-agent-portability-and-governance-research-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/technical-bmad-ecosystem-verification-research-2026-07-31/technical-bmad-ecosystem-verification-research-2026-07-31.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/market-agent-orchestration-research-2026-07-31/market-agent-orchestration-research-2026-07-31.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
 type: brief
 ---
 
@@ -34,7 +32,7 @@ type: brief
 
 **Marshal** is the orchestration station of the pyforge Ecosystem Crew, productized: a deterministic CLI (`marshal`) that turns an approved spec into merged, verified code through gated, unattended development loops — and escalates to a human anything it cannot safely decide. Autonomy is a gradient, not a leap: attended stories first, then unattended loops wrapped in verify gates and quality gates, with every run visible in a durable journal.
 
-The capability already exists and already shipped real systems. It began as a hand-assembled stack — the external `bmad-loop` orchestrator plus `scripts/bmad-switch` and `scripts/bmad-loop-worktree` — which drove **pyforge-atlas to 57/57 stories** and **pyforge-warden to 43/43**, with **eight concurrent loop homes** on one machine. *(Updated 2026-08-01:)* **the product's first epic has now shipped through its own line** — Epic 1 · 10/10, six commands (`init · homes · preflight · config · teardown · --version`), 785 tests, coded `MRS-*` envelopes, one import-linter-enforced harness seam. What remains ahead: the supervisor for the failure modes the raw loop does not catch (Epic 3), gates as objects (Epic 2), the landing paper trail and PR lifecycle (Epic 4, now in charter), fleet status (Epic 5), and the portability layer proven rather than claimed (Epic 6). *(Updated 2026-08-26:)* **none of that remains ahead** — Epics 1–6 closed 50/50 by 2026-08-07 (Epic 4 PRs #266/#274–#282, Epic 5 #283–#288, Epic 6 9/9), and the tracked ledger now reads **165/165 stories done across Epics 1–27**, the folded-in seed installer (Epics 7–12) shipped as `marshal seed`. See § *Currency reconciliation — 2026-08-26* below.
+The capability already exists and already shipped real systems. *(Updated 2026-08-01:)* **the product's first epic has now shipped through its own line** — Epic 1 · 10/10, six commands (`init · homes · preflight · config · teardown · --version`), 785 tests, coded `MRS-*` envelopes, one import-linter-enforced harness seam. What remains ahead: the supervisor for the failure modes the raw loop does not catch (Epic 3), gates as objects (Epic 2), the landing paper trail and PR lifecycle (Epic 4, now in charter), fleet status (Epic 5), and the portability layer proven rather than claimed (Epic 6). *(Updated 2026-08-26:)* **none of that remains ahead** — Epics 1–6 closed 50/50 by 2026-08-07 (Epic 4 PRs #266/#274–#282, Epic 5 #283–#288, Epic 6 9/9), and the tracked ledger now reads **165/165 stories done across Epics 1–27**, the folded-in seed installer (Epics 7–12) shipped as `marshal seed`. See § *Currency reconciliation — 2026-08-26* below.
 
 The market timing remains favourable, but the slot **narrowed between intake and now** — the 2026-07-31 refresh (`market-agent-orchestration-research-2026-07-31.md`) supersedes this paragraph's original framing. Gated-unattended is no longer the differentiator: "Ralph loops" made overnight autonomy with stop criteria a named industry practice; Claude Code Auto Mode ships layered in-session safety with approval checkpoints first-party; and **Composio AO — the closest competitor — runs worktree-isolated agents that manage their own PR lifecycle behind milestone gates**. The intake-era observations (OpenHands hard-disabling approval headless, Jules auto-approving on a timer, Spec Kit's recommended-not-enforced sequencing) still hold individually. What remains genuinely unclaimed is **four properties in combination**: the spec as an *executable contract* (frozen-surface scope checks — everyone stops on tests, nobody on contract conformance); the supervisor *outside the session*, un-disableable; **never-false-green** as a verdict lattice (unevaluable ≠ pass); and the paper trail that *survives teardown*. Marshal's slot is those four, self-hosted, with first-party run evidence.
 
@@ -61,7 +59,7 @@ An operator running many projects with agent labour hits four failures that no a
 `marshal` is thin porcelain over the proven machinery plus the supervisory layer that machinery lacks. Four verbs, matching the Crew charter:
 
 - **`marshal init`** — provision an isolated loop home: a git worktree on `loop/<slug>`, per-worktree BMAD project switching, a single-sourced Tier-3 backlink, composed run policy, adapter skill-tree projection, and a preflight that fails loudly instead of hanging on a first-run trust dialog.
-- **`marshal factory spin`** — launch or resume a gated run against an approved spec. Backgrounded by default (the foreground-timeout footgun becomes structurally impossible), with a **supervisor** attached: idle-strand detection, hard token and wall-clock ceilings, and escalation surfacing.
+- **`marshal factory loop`** — launch or resume a gated run against an approved spec. Backgrounded by default (the foreground-timeout footgun becomes structurally impossible), with a **supervisor** attached: idle-strand detection, hard token and wall-clock ceilings, and escalation surfacing.
 - **`marshal gate evaluate`** — run the deterministic verify gates and scope checks standalone, callable by a human, by CI, or by the loop. The gate is a first-class, independently invocable object rather than a config line.
 - **`marshal deploy`** — land merged work: batch pull request, **automatic promotion of each merged story's spec into tracked planning artifacts**, sprint and console feed refresh, and merge-subject conformance.
 
@@ -127,10 +125,9 @@ Two to three years out, Marshal is the reference answer to a question the indust
 
 - **A1.** The reference customer is this factory and its operator; there is no external customer discovery. Success criteria are drawn from live operational evidence, not interviews.
 - **A2.** `bmad-loop` remains actively maintained upstream. It moved 0.8.1 → 0.9.0 within the adoption window, gaining pluggable multiplexers and six adapter profiles. *(Re-verified 2026-08-01, STRENGTHENED: ten releases Jun 29 → Jul 21; predecessors retired cleanly — `bmad-automator` archived Jul 13 with a migration notice to bmad-loop; the method repo at 51k stars with "Dev Loop Automation" on its roadmap — logged as a convergence watch item on the §5.4 revisit list, not a fork trigger.)* *(Re-verified 2026-08-26: still holds — the pin has since moved two minors with the product, now `bmad-loop >=0.11.0,<0.12` with 0.11.1 resolving; Epic 25 (`spec-bmad-611-era-alignment`) absorbed the 0.10/0.11 era — policy knobs, status vocabulary, installed-package pin tests — rather than being stranded by it, exactly the wrap-side cost §5.4 priced in.)*
-- **A3.** BMAD Method conventions (`sprint-status.yaml`, `epics.md`, planning/implementation artifact tiers) remain the story-feed contract.
+- **A3.** BMAD Method conventions (`tickets.toml`, `tickets.toml`, planning/implementation artifact tiers) remain the story-feed contract.
 - **A4.** Linux and macOS are the supported hosts for v1; Windows is WSL-only, consistent with the harness. *(Note 2026-08-01: upstream v0.9.0 shipped a Windows psmux backend — the assumption stands for v1, but the FR-58 register's "non-POSIX multiplexer" upstream-gap entry needs updating.)*
 - **A5.** Distribution through the local conda channel is acceptable for v1; `bmad-loop` is packaged here but not yet on conda-forge (`cfe-on-conda-forge-status: pending-submission-to-conda-forge`). *(Note 2026-08-26: the assumption held and became the shipped shape — `bmad-loop` is consumed as a plain conda run dependency built from `recipes/bmad-loop/recipe.yaml`; the git-pin era described in `docs/specs/bmad-loop-adoption.md` is over.)*
-- **A6.** Per repo convention (matching `deckcraft` and `pyforge-warden`), this brief is written flat into `planning-artifacts/` rather than into a `briefs/<run-folder>/` workspace with a `.memlog.md`; the brief's own frontmatter carries the input provenance.
 
 ## Open Questions
 
@@ -164,7 +161,6 @@ Two to three years out, Marshal is the reference answer to a question the indust
     "A3 BMAD Method conventions remain the story-feed contract",
     "A4 Linux/macOS hosts only for v1",
     "A5 local conda channel acceptable for v1 distribution",
-    "A6 flat planning-artifacts output per repo convention; no briefs/ run-folder or .memlog.md"
   ]
 }
 ```
@@ -174,14 +170,7 @@ Two to three years out, Marshal is the reference answer to a question the indust
 
 ## The seed installer (marshal seed)
 
-**Consolidated 2026-08-02 — see
-`archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/research/product-brief-pyforge-genesis.md`
-for the original standalone document.** The section below is the seed installer's own
-original product brief, folded into this single Marshal-station brief verbatim (own
-status/frontmatter preserved below for traceability), per explicit user override of the
-"kept separate on purpose" decision recorded in `docs/dreams/pyforge-marshal.md` /
-`docs/dreams/genesis-installer.md`. Nothing in Marshal's own brief above this line was
-changed.
+Nothing in Marshal's own brief above this line was changed.
 
 **Original frontmatter** (`research/product-brief-pyforge-genesis.md`):
 
@@ -194,14 +183,12 @@ inputs:
   - "{project-root}/docs/dreams/pyforge-genesis.md (Tier-0 Dream — the seed)"
   - "{project-root}/docs/dreams/ecosystem-crew.md (founding Dream — the eight personas)"
   - "{project-root}/docs/dreams/README.md (Dream conventions, Tier-0 contract)"
-  - "{project-root}/archive/docs/bmad-setup-plan.md (the origin document — Phases 0–10)"
   - "{project-root}/AGENTS.md (tiers + portability contract)"
   - "{project-root}/CLAUDE.md (multi-project pattern, durable story specs, sync loop)"
   - "{project-root}/_bmad-output/PROJECTS.md (multi-project index + registration procedure)"
-  - "{project-root}/scripts/bmad-switch, {project-root}/scripts/bmad-loop-worktree"
   - "{project-root}/docs/intake/gists/how-we-operate/HOW-WE-OPERATE.md"
-  - "planning-artifacts/research/domain-research-scaffolder-landscape.md"
-  - "planning-artifacts/research/technical-research-installer-implementation.md"
+  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/domain-research-scaffolder-landscape.md"
+  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/technical-research-installer-implementation.md"
 references:
   - "https://copier.readthedocs.io/en/stable/updating/ — the update algorithm Genesis wraps"
   - "https://github.com/github/spec-kit — closest comparable: an installer for a way of working"
@@ -222,13 +209,8 @@ day zero. **`genesis adopt`** layers that same model onto an existing repository
 disturbing what already runs. Distribution: dist `pyforge-genesis` / module
 `pyforge.genesis` / CLI `genesis`.
 
-The model Genesis installs is not theoretical. It was installed *here*, by hand, from a
-562-line setup plan (`archive/docs/bmad-setup-plan.md`), and then run hard enough to
-prove it: **pyforge-atlas** shipped 32 stories across waves 0–H through it (PRs #58–#105);
-**pyforge-warden** shipped 31 stories across 6 epics through it (PR #110); fifteen BMAD
-projects now share one installation; 25 Dreams sit at Tier 0 with a no-straggler policy
-binding each to exactly one project. The Dream set the gate — *"awaits its own
-`bmad-spec` run when the model stabilizes"* — and the model has stabilized. This brief
+The model Genesis installs is not theoretical. The Dream set the gate — *"awaits its own
+`bmad-agent-po` run when the model stabilizes"* — and the model has stabilized. This brief
 is the beginning of collecting on that.
 
 The hard part is not scaffolding. Scaffolding is a solved commodity — Copier, cruft,
@@ -282,13 +264,7 @@ efforts that must be preserved and *marked* legacy — never removed.
 Genesis is a small Python CLI that wraps a mature engine and adds the three things the
 engine does not know about: the model itself, brownfield safety, and conformance.
 
-**`genesis init <path>`** — greenfield. Materializes a complete Dream-first repository:
-`docs/dreams/` with the README, frontmatter contract, and one seed Dream; the tier layout
-with its gitignore rules; `AGENTS.md` carrying the portability contract plus the per-tool
-adapter files for whichever agents the user selects; the BMAD multi-project subtree
-(`_bmad-output/projects/<slug>/`, `.bmad-config.toml`, `PROJECTS.md` with the first row);
-`scripts/bmad-switch` with its atomic marker+symlink switch; the drift detector wired
-into CI; and the deck-family scaffolding.
+**`genesis init <path>`** — greenfield.
 
 **`genesis adopt`** — brownfield, and the verb that carries the product's risk. It runs
 **detect → plan → confirm → apply**, dry-run by default:
@@ -318,7 +294,6 @@ That last point is the core design idea. Files split into four classes by *who o
 | Class | Example | On update |
 |---|---|---|
 | **Referenced** | `bmad-method`, `copier`, `pixi` | version range only — nothing in the repo changes |
-| **Copied (managed)** | `scripts/bmad-switch`, the drift detector | regenerated wholesale; hash-guarded against hand-edits |
 | **Copied (seeded)** | a starter Dream, `.bmad-config.toml` | written once, repo-owned forever, never auto-touched |
 | **Generated (derived)** | `.cursor/rules/specs.mdc`, `GEMINI.md`, `PROJECTS.md` rows | recomputed from the neutral contract + repo state |
 
@@ -406,17 +381,9 @@ full Dream → spec → epics → loop-driven build, and **takes a later model u
   test, the pattern warden already established).
 - A simulated breaking model change (v1 → v2) is absorbed by a migration in an installed
   repo with no manual edits.
-- `genesis update` cannot write to `docs/dreams/**` or `**/planning-artifacts/**` — proven
-  by test, not by policy.
 - Time to a working Dream-first repo: **under 5 minutes**, versus the ten-phase manual
   setup plan.
 
-**Kill criteria.** Genesis pauses or rescopes if: the managed-region merge proves
-unreliable on real files (conflicts or corruption in the first two adopters); the empty-plan
-oracle against `local-recipes` cannot be reached without special-casing the model into
-incoherence (meaning the model is not actually extractable and the Dream's stabilization
-gate was called too early); or the model changes so fast that migrations cost more than
-hand-editing each installed repo would.
 
 #### Technical Approach
 
@@ -454,12 +421,10 @@ semver. They move independently — the model is what installed repos track.
 Genesis is a `crew`-owned Dream, and it sits close enough to two siblings that the lines
 must be drawn in the PRD or the products will overlap:
 
-- **Marshal** owns *operating* the multi-project machinery — `scripts/bmad-switch`,
-  `scripts/bmad-loop-worktree`, concurrent loop homes, graduated autonomy — after the
-  2026-07-23 ownership review, and already advertises `marshal init --spec …`. **Genesis
-  installs that machinery; Marshal runs it.** Proposed rule: Genesis's write scope is a
-  repo's *structure and conventions*; Marshal's is a repo's *executions*. `marshal init`
-  initializes a build from a spec; `genesis init` initializes the repo the spec lives in.
+- **Genesis installs that machinery; Marshal runs it.** Proposed rule: Genesis's write
+  scope is a repo's *structure and conventions*; Marshal's is a repo's *executions*.
+  `marshal init` initializes a build from a spec; `genesis init` initializes the repo the
+  spec lives in.
 - **Doctor** owns pre-flight toolchain verification. `genesis check` asks *"does this repo
   conform to the model?"*; `doctor check` asks *"is this machine able to run the factory?"*
   Genesis should verify referenced-dependency presence by delegating to Doctor where the
@@ -558,7 +523,7 @@ Unifying Strategy pack. Concrete deltas:
    The Executive Summary's verb list stands as history; the product outgrew it.
 
 2. **Shipped state.** The Executive Summary's "Epic 1 has now shipped … what remains
-   ahead" era is closed: the tracked `sprint-status-ledger.yaml` reads **165/165 story
+   ahead" era is closed: the tracked ledger reads **165/165 story
    keys done across Epics 1–27** (plus 31 done epic retros). Beyond Epics 1–6 that
    includes: the seed installer shipped as `marshal seed` (Epics 7–12, § "The seed
    installer (marshal seed)" below — no longer prospective); surface-drift
@@ -623,7 +588,7 @@ the *work* itself.
    hour and left 98 tips reachable from nothing, 83 of them under no protected name. The upstream engine
    prunes the prefix this repo parked durable work under, and a detector's printed remedy minted 682 public
    tags without review, 23 of which re-preserved purged history.
-2. **Solution, extended.** One rule in every mode Marshal runs (spin, dispatch on every harness, drain, bare
+2. **Solution, extended.** One rule in every mode Marshal runs (loop, dispatch on every harness, drain, bare
    bmad-loop under its rendered policy, the build skills, hand rebuilds): work outlives its working copy only
    as a commit reachable from an annotated `preserve/` tag, written by one grammar module in `pyforge.core`,
    pushed only through a content gate, and never deleted; retirement keeps reachability. Steward co-governs
@@ -692,11 +657,10 @@ brief's inputs. What marshal is for does not change. Five facts of its scope do:
 - **One real skill tree.** Every skill is a real folder under `.agents/skills/`, and each harness folder holds only
   tracked links. Marshal's projection stops laying links that git already tracks, and every path marshal matches a
   skill by names the real tree.
-- **The switch script is removed.** `scripts/bmad-switch` goes, with no stub, together with its session-hook
-  denial row. This plan reads the text under that ruling as: an interactive session selects its initiative the
-  upstream way, and marshal's automation keeps `BMAD_ACTIVE_PROJECT`.
+- This plan reads the text under that ruling as: an interactive session selects its initiative the upstream
+  way, and marshal's automation keeps `BMAD_ACTIVE_PROJECT`.
 - **The loop homes stay parked until a proof.** bmad-loop's three skills stay installed and locked at the released
-  tag. Provisionally, the homes un-park only after one Story proves `factory spin` in one home, once bmad-loop
+  tag. Provisionally, the homes un-park only after one Story proves `factory loop` in one home, once bmad-loop
   releases a ticket mode; the operator is asked again then.
 - **Converted history is rewritten after the merge.** The operator ruled that converted plans and requirement
   lines are judged by v7's rules and rewritten until clean. Marshal's share is its own Epic, run on `main` through

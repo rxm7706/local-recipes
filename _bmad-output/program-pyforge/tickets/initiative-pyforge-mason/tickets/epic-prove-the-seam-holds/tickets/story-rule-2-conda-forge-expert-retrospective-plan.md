@@ -40,7 +40,7 @@ surface this touches.
   `DW-2-10-2` deferred-work entry's own stated resolution path.
 - Every fix ships with a regression test; the skill's own test suite (unit + meta) must show zero
   regressions against a same-repo pre-change baseline, not merely "the new tests pass."
-- Any governed spec (`surface:` in its `SPEC.md`) whose files this touches gets its drift named in
+- Any governed spec (`surface:` in its initiative ticket) whose files this touches gets its drift named in
   its own `.memlog.md` per that spec's established reconciliation convention, before the surface
   baseline is restamped for it.
 - Bump `SKILL.md`/`MANIFEST.yaml`/`config/skill-config.yaml` version together (semver MINOR: new
@@ -95,10 +95,6 @@ closed, not open-ended.
   — NEW regression tests. `tests/unit/{test_http_resolvers,test_http_skip_auth,test_s3_resolver}.py`
   — updated (previously pinned the JFrog leak as existing behavior).
 - `.gitignore` — remove the stray `.claude/skills/data/` entry the wrong-depth bug produced.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-enterprise-airgap/{SPEC.md,
-  .memlog.md}` — closes that spec's own open question (the JFrog leak) which this retro resolves.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/
-  .memlog.md` — reconciles this retro's touch of the CFE surface it governs.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md` — closes
   `DW-2-10-2`.
 - `.claude/skills/conda-forge-expert/scripts/{github_updater,npm_updater,recipe-generator}.py`
@@ -170,7 +166,7 @@ closed, not open-ended.
   and scoped-restamp them, verifying zero foreign absorption.
 - [x] Mint `DW-5-5-11` (generic `*_BASE_URL` allowlist scoping) and `DW-5-5-12` (doctor's lost
   real-code line-number coverage) as NEW ledger entries; no existing entry modified.
-- [x] Update `sprint-status.yaml` (`5-5-rule-2-conda-forge-expert-retrospective: done`).
+- [x] Update `tickets.toml` (`5-5-rule-2-conda-forge-expert-retrospective: done`).
 - [x] Commit with a `retro:` subject.
 
 **Acceptance Criteria:**
@@ -236,7 +232,7 @@ closed, not open-ended.
     `test_paths.py` and `test_recipe_optimizer_python_floor.py`.
   - `[medium]` `[patch]` `CHANGELOG.md`/`SKILL.md` asserted "closes the leak"/"the durable fix
     landed" for the JFrog issue while the findings above show it did not, on three counts (Blind
-    Hunter) — `spec-enterprise-airgap/SPEC.md`'s `open_questions: []` closure was likewise an
+    Hunter) — `spec-enterprise-airgap`'s `open_questions: []` closure was likewise an
     overclaim at the moment it landed. Both docs rewritten to describe the actual, now-verified-
     complete fix scope (all patches in this same pass close every gap named); a follow-up memlog
     note added to `spec-enterprise-airgap/.memlog.md` recording that the closure claim is accurate
@@ -1036,7 +1032,7 @@ global declares must still be added by hand. (3) `DW-5-5-2`'s BMAD sync loop rem
 this pass bumped the skill version again, so `test_bmad_artifacts_integrity` stays red and the
 drift it reports has grown.
 
-## Criteria from v6 epics.md (Story 5.5)
+## Criteria (Story 5.5)
 
 As the **repository owner**,
 I want **the mandatory retrospective that closes any conda-forge effort**,
@@ -1079,6 +1075,6 @@ sanctioned-exception rule recognizes it
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-45` (FR-45) and `MASON-REQ-47` (FR-47).

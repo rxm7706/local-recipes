@@ -10,7 +10,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-platform-image-moves-to-python-3-14-plan.md"
   - ".github/workflows/platform-ci.yml"
   - "src/platform/compose/dbgpt/Containerfile"
@@ -40,8 +39,6 @@ at least one route. Do not add Celery/Postgres checks — that surface belongs t
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
 Ledger key `43-7-sidecar-runtime-validation-on-python-3-14`. Both assertions run under
 docker AND podman. Use container-exec probes that work in the minimal runtime image (no
 `find`, no `sqlite3` on PATH — verified live).
@@ -74,7 +71,7 @@ Assuming migration ran because `/api/health` returned 200.
 **Execution:**
 - `.github/workflows/platform-ci.yml` — confirm Story 43.7 steps present after health poll — implements SQLite store + API round-trip under both engines (already landed `182500bfbd0`; verify, do not duplicate).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-sidecar-runtime-validation-on-python-3-14-plan.md` — promote to tracked story spec with verification evidence.
-- Tier-3 `sprint-status.yaml` feed — set `43-7-sidecar-runtime-validation-on-python-3-14: done`; run `sprint-ledger-sync --project pyforge-steward`.
+- Tier-3 `tickets.toml` feed — set `43-7-sidecar-runtime-validation-on-python-3-14: done`.
 
 **Acceptance Criteria:**
 - Given the `dbgpt-sidecar` container healthy on 3.14, when `container-dbgpt` runs, then it asserts the SQLite metadata store exists at its in-container path under `$HOME/.dbgpt/workspace`, is non-empty, and carries the `alembic_version` row.
@@ -108,7 +105,7 @@ verification reproduced both CI assertions: SQLite store at
 | File | Change |
 |---|---|
 | `spec-43-7-sidecar-runtime-validation-on-python-3-14.md` | Tracked story spec authored and closed |
-| `sprint-status-ledger.yaml` | `43-7-sidecar-runtime-validation-on-python-3-14` → `done` |
+| Story status | `43-7-sidecar-runtime-validation-on-python-3-14` → `done` |
 
 ### Verification (local)
 
@@ -134,9 +131,9 @@ verification reproduced both CI assertions: SQLite store at
 - `pixi run -e local-recipes story-status-check` — expected: exit 0 after ledger sync
 
 **Manual checks (if no CLI):**
-- Confirm `.github/workflows/platform-ci.yml` lines 857-909 match the AC wording in epics.md Story 43.7.
+- Confirm `.github/workflows/platform-ci.yml` lines 857-909 match the AC wording in tickets.toml Story 43.7.
 
-## Criteria from v6 epics.md (Story 43.7)
+## Criteria (Story 43.7)
 
 As a platform operator,
 I want the `dbgpt-sidecar` image proven on 3.14 by exercising its metadata store and a real API round-trip, not by liveness alone,

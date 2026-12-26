@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 ---
@@ -22,9 +21,9 @@ context:
 
 **Approach:**
 - With Story 113.5 done and `pyforge.marshal.egm_audit` on in `dev`, run `marshal factory challenge --audit` once over the fleet (Tier-3 reports only).
-- Triage every finding with the operator: accept or reject, with a reason. Accepted findings become memlog events on their owning Spec through Story 113.6's bridge (or `memlog.py` by hand when 113.6 is not yet on), each followed by its Spec's `bmad-spec` re-derive in the same change where the finding changes the contract.
-- Write one `_bmad-output/projects/pyforge-<station>/planning-artifacts/research/egm-audit-2026-11.md` per station: the findings, the accept/reject per finding with the reason, and the headline counts (findings, accepted, rejected, per stage). Record the run's date and headline counts in the marshal Dream's Realization log.
-- The research file and the memlog lines land in one PR so `chain-currency` reads them together; no `SPEC.md`, ledger or story spec `status` moves from the audit alone.
+- Triage every finding with the operator: accept or reject, with a reason. Accepted findings become memlog events on their owning Spec through Story 113.6's bridge (or `memlog.py` by hand when 113.6 is not yet on), each followed by its Spec's `bmad-agent-po` re-derive in the same change where the finding changes the contract.
+- Record the run's date and headline counts in the marshal Dream's Realization log.
+- The research file and the memlog lines land in one PR so `chain-currency` reads them together; no initiative ticket, ledger or story spec `status` moves from the audit alone.
 - **Amended 2026-11-01 (the run).** The audit ran by hand on 2026-11-01, before the verb existed in a form that could review whole files; its Tier-3 reports are under `_bmad-output/projects/pyforge-marshal/implementation-artifacts/egm/audit-2026-11-01/`, with the triage in `triage-2026-11-01.md`. The operator ruled (2026-11-01) that this hand run counts as AC1, not journaled through the verb; the first automated `marshal factory challenge --audit` runs after Story 113.14 (EGM audit MAR-D-R2).
 - **Amended 2026-11-01 (scope, operator ruling).** The landing PR also carries the fix stories the audit produced, implemented in this PR: marshal 113.8–113.13, atlas 34.14, 34.15 (minted 2026-11-01 from 34.14's network-refused AC, session-owner ruling) and 35.5, doctor 45.4, 48.3 and 50.2, herald 42.4, mason 4.5 and 19.6, scribe 19.4, 22.2, 23.2 and 25.2, steward 118.6 and 29.4, warden 13.2, 14.4, 15.2 and 16.6–16.10; parked at backlog: marshal 113.14, mason 25.17 and 25.18, steward 118.7 and 118.8. Each fix story moves by its own implementation and independent review, never by 113.7; a fix story that fails its review twice drops to `backlog` and the PR proceeds.
 
@@ -42,7 +41,7 @@ Type / Effort / Deps: docs / M / 113.5.
 - **AC2 — The residue.** Eight `research/egm-audit-2026-11.md` files, one per station, each with every finding, its accept/reject and reason, and the headline counts. (Amended 2026-11-01: the file name is `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, a full date per AGENTS.md § Dates; the rules stage and the fleet totals live in marshal's file.)
 - **AC3 — The memlogs.** One memlog event per accepted finding on its owning Spec, through `memlog.py`; a re-derive where the contract changed. (Amended 2026-11-01: 226 findings accepted, 41 rejected, 2 deferred; the events and the operator's decisions are already on the owning memlogs; the re-derives ride the fix stories that change each contract.)
 - **AC4 — The Dream.** `docs/dreams/pyforge-marshal.md` § Realization log names the run's date and headline counts.
-- **AC5 — Green.** `chain-currency-sweep-check`, `chain-completeness-check`, `dream-chain-check`, `spec-surface-check` and `detectors-ci` are green on the PR; no `SPEC.md`, ledger or story spec `status` moved from the audit alone.
+- **AC5 — Green.** `chain-currency-sweep-check`, `chain-completeness-check`, `dream-chain-check`, `spec-surface-check` and `detectors-ci` are green on the PR; no initiative ticket, ledger or story spec `status` moved from the audit alone.
 
 ## Boundaries & Constraints
 
@@ -50,7 +49,7 @@ Type / Effort / Deps: docs / M / 113.5.
 - Land the research files and the memlog lines in one PR; re-derive a Spec whose contract a finding changes.
 
 **Never:**
-- Never hand-edit a `SPEC.md`; never write a ledger; never accept a finding without the operator's word; never run `egm-bootstrap`.
+- Never hand-edit an initiative ticket; never write a ledger; never accept a finding without the operator's word; never run `egm-bootstrap`.
 
 </intent-contract>
 
@@ -64,7 +63,7 @@ Parent: MARSHL-CAP-302
 - Epic: Epic 113, minted with this story.
 - Ledger key: `113-7-the-first-fleet-audit-runs-and-lands-its-residue`.
 - Deps: 113.5.
-- Surface: `marshal-policy.toml` `[epic_surfaces]."113"`. Amended 2026-11-01: the residue files `_bmad-output/projects/pyforge-<station>/planning-artifacts/research/egm-audit-2026-11-01.md` × 8, each station Spec's `.memlog.md`, `docs/dreams/pyforge-marshal.md` § Realization log, and the fix stories this PR carries: marshal 113.8–113.13, atlas 34.14, 34.15 (minted 2026-11-01 from 34.14's network-refused AC, session-owner ruling) and 35.5, doctor 45.4, 48.3 and 50.2, herald 42.4, mason 4.5 and 19.6, scribe 19.4, 22.2, 23.2 and 25.2, steward 118.6 and 29.4, warden 13.2, 14.4, 15.2 and 16.6–16.10; parked at backlog: marshal 113.14, mason 25.17 and 25.18, steward 118.7 and 118.8.
+- Surface: `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 in one chain commit.
 
 ## Verification
@@ -91,8 +90,8 @@ Summary:
 ## Spec Change Log
 
 - 2026-11-01: minted from the station Dream's entry of 2026-11-01 (EGM challenger); the operator's audit condition and session default 5 (one research file per station) bind here.
-- 2026-11-01: amended, status unchanged (EGM audit MAR-D-R2; operator rulings 2026-11-01): `declared_low_risk` set to false; Approach gains the hand-run bullet (the 2026-11-01 hand run counts as AC1, reports under `implementation-artifacts/egm/audit-2026-11-01/`, triage in `triage-2026-11-01.md`, first automated `--audit` after Story 113.14) and the scope bullet (the landing PR carries the fix stories the audit produced; five parked at backlog); AC1, AC2 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, rules stage and fleet totals in marshal's file) and AC3 (226 accepted, 41 rejected, 2 deferred; events and decisions already on the memlogs) carry dated amendments; the Binding Surface lists the residue files and the fix-story keys; `epics.md` Story 113.7's Surface and Given carry the same dated notes.
-- 2026-11-01 (review 1 failure fixed): the Approach scope bullet, the Binding Surface and `epics.md` Story 113.7's Surface line name atlas Story 34.15 beside 34.14 and 35.5 (minted the same day from 34.14's network-refused AC by session-owner ruling, done after two independent reviews); the marshal Dream's Realization line counts 23 fix stories on the other stations, not 22.
+- 2026-11-01: amended, status unchanged (EGM audit MAR-D-R2; operator rulings 2026-11-01): `declared_low_risk` set to false; Approach gains the hand-run bullet (the 2026-11-01 hand run counts as AC1, reports under `implementation-artifacts/egm/audit-2026-11-01/`, triage in `triage-2026-11-01.md`, first automated `--audit` after Story 113.14) and the scope bullet (the landing PR carries the fix stories the audit produced; five parked at backlog); AC1, AC2 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, rules stage and fleet totals in marshal's file) and AC3 (226 accepted, 41 rejected, 2 deferred; events and decisions already on the memlogs) carry dated amendments; the Binding Surface lists the residue files and the fix-story keys; `tickets.toml` Story 113.7's Surface and Given carry the same dated notes.
+- 2026-11-01 (review 1 failure fixed): the Approach scope bullet, the Binding Surface and `tickets.toml` Story 113.7's Surface line name atlas Story 34.15 beside 34.14 and 35.5 (minted the same day from 34.14's network-refused AC by session-owner ruling, done after two independent reviews); the marshal Dream's Realization line counts 23 fix stories on the other stations, not 22.
 
 ## Review Triage Log
 
@@ -116,7 +115,7 @@ Summary:
     is on `spec-pyforge-unifying-strategy`. The operator's triage decisions are on marshal's memlog (accept 226 / reject
     41 / defer 2; single PR; hand run is AC1; rules residue in marshal's file; resolve; catalog; audit scope) and each
     station's own rulings on its memlog. Every memlog change is append-only against `origin/main` (one `updated:` key
-    each). All eight station `SPEC.md` files differ from `origin/main`; every changed CAP block has a 2026-11-01
+    each). All eight station the initiative ticket files differ from `origin/main`; every changed CAP block has a 2026-11-01
     capability entry (or herald's `capability by claude` entries) behind it, each Spec has its two 2026-11-01
     Self-validate events, frontmatter `status` and every CAP `(ready <date>)` marker are unchanged. Every
     `spec-rederive` fix in the triage sits on one of these eight Specs; `spec-one-chain-per-station`'s four are `doc`
@@ -132,14 +131,14 @@ Summary:
     pre-existing story spec keeps its status (their edits are append-only notes, plus 118.3's dated Deps amendment);
     every new `done` story spec has an independent review whose last verdict is pass (113.8–113.13, 48.3, 50.2, 19.4,
     23.2 and 118.6 failed once and passed a second review; none failed twice).
-  - **Boundaries — pass.** No hand edit of a `SPEC.md` is visible: each diff is backed by memlog entries and the
+  - **Boundaries — pass.** No hand edit of an initiative ticket is visible: each diff is backed by memlog entries and the
     Self-validate events record the script render (the operator-approved route). Ledgers: each station's Tier-3 feed
     equals its tracked ledger on every story key (the only differences are three epic roll-up rows unchanged from
-    `main`), so the ledgers moved by feed and `sprint-ledger-sync`. No `egm-bootstrap` run: no README or other
+    `main`), so the ledgers moved by feed and the hand ledger sync. No `egm-bootstrap` run: no README or other
     bootstrap output among the branch's added files, and no mention in the diff.
   - **Failure 1 (record accuracy; fix before promotion).** The PR lands atlas Story 34.15 (`done`, minted 2026-11-01
     by the session owner from 34.14's AC3, independently reviewed twice, pass), but this spec's amended Approach scope
-    bullet, its Binding Surface and `epics.md` Story 113.7's Surface list only atlas 34.14 and 35.5. The marshal Dream
+    bullet, its Binding Surface and `tickets.toml` Story 113.7's Surface list only atlas 34.14 and 35.5. The marshal Dream
     line says "22 fix stories on the other stations" where 23 land (atlas 3, doctor 3, herald 1, mason 2, scribe 4,
     steward 2, warden 8). The atlas Dream (line 795) already names 34.15. Fix: a dated amendment adding 34.15, with its
     minting basis, to the three lists, and correct the Dream count to 23.
@@ -150,7 +149,7 @@ Summary:
     exit 1). The only content drift is steward's `nic:` help line, from `8ecec302e8` (2026-10-31) on `main`.
 - 2026-11-01 (independent reviewer, second review; judged the working tree on HEAD `5c8bfc3877`, fixes uncommitted):
   **pass**, no failures. Status left at `backlog` for the session owner.
-  - **Failure 1 — fixed.** The Approach scope bullet (line 28), the Binding Surface (line 66) and `epics.md` Story
+  - **Failure 1 — fixed.** The Approach scope bullet (line 28), the Binding Surface (line 66) and `tickets.toml` Story
     113.7's Surface line (11107) each name "atlas 34.14, 34.15 (minted 2026-11-01 from 34.14's network-refused AC,
     session-owner ruling) and 35.5". A dated Spec Change Log line records the fix. The marshal Dream's Realization line
     reads "23 fix stories on the other stations", which matches the 23 non-marshal `done` fix keys in the ledgers. Only
@@ -165,22 +164,13 @@ Summary:
     `dream-chain-check` 0, `dreams-hygiene-check` 0, `story-status-check` 0, `spec-surface-check` 0,
     `ad-citation-check` 0.
 
-## Criteria from v6 epics.md (Story 113.7)
+## Criteria (Story 113.7)
 
 As the operator,
 I want the one-time audit run over the existing stations, the repo rules and the current state, with its accepted findings on the record,
 So that where the fleet stands on 2026-11 is written down once, in the chain, and not in a chat.
 
-**Type:** docs • **Effort:** M • **Deps:** 113.5 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-302 (FR-244; the sweep's residue); no new CAP
-**Flag:** none (`type: docs`, spec-feature-flag-governance Q1)
-**Surface:** `_bmad-output/projects/pyforge-<station>/planning-artifacts/research/egm-audit-2026-11-01.md` × 8 (new), each station Spec's `.memlog.md` (one event per accepted finding, through Story 113.6's bridge or by hand), `docs/dreams/pyforge-marshal.md` § Realization log (the audit's date and headline counts) (amended 2026-11-01 in place: the research file is `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, a full date per AGENTS.md § Dates, and marshal's carries the rules stage and the fleet totals; the landing PR also carries the fix stories the audit produced (operator ruling 2026-11-01): marshal 113.8–113.13, atlas 34.14, 34.15 (minted 2026-11-01 from 34.14's network-refused AC, session-owner ruling) and 35.5, doctor 45.4, 48.3 and 50.2, herald 42.4, mason 4.5 and 19.6, scribe 19.4, 22.2, 23.2 and 25.2, steward 118.6 and 29.4, warden 13.2, 14.4, 15.2 and 16.6–16.10; parked at backlog: marshal 113.14, mason 25.17 and 25.18, steward 118.7 and 118.8; each moves by its own implementation and independent review, never by 113.7, EGM audit MAR-D-R2)
-**Spec:** `planning-artifacts/specs/spec-113-7-the-first-fleet-audit-runs-and-lands-its-residue.md`
-**Given** Story 113.5 is done and `pyforge.marshal.egm_audit` is on in `dev` (amended 2026-11-01 in place: the audit ran by hand on 2026-11-01, before the verb could review whole files; the operator ruled that the hand run counts as this story's run (AC1), not journaled through the verb; its Tier-3 reports are under `_bmad-output/projects/pyforge-marshal/implementation-artifacts/egm/audit-2026-11-01/` with the triage in `triage-2026-11-01.md`; 226 findings accepted, 41 rejected, 2 deferred, each accepted finding already an event on its owning Spec's memlog; the first automated `marshal factory challenge --audit` runs after Story 113.14, EGM audit MAR-D-R2)
-**When** `marshal factory challenge --audit` runs once over the fleet and the operator triages the reports
-**Then** one `research/egm-audit-2026-11.md` per station records the findings, the operator's accept/reject per finding and the headline counts, each accepted finding is a memlog event on its Spec, and the marshal Dream's Realization log names the run
-**And** every planning detector stays green (`chain-currency` reads each memlog line beside the research file in one change), and no `SPEC.md`, ledger or story spec `status` moves from the audit alone
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-244` (FR-244). Restored: `MARSHL-REQ-244` from `archive-v6/epics.md` line 11303 (Story 113.7's `**FR/AD:**` line: `FR-244`).
+The entry covers `MARSHL-REQ-244` (FR-244).

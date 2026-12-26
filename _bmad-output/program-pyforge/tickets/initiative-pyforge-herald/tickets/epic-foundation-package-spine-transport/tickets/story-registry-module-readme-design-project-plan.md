@@ -18,10 +18,6 @@ final_revision: '755e9d54b16d5e787e25d08907832a33338d8fc5'
 
 ## Intent
 
-**Problem:** Bridge-core has nowhere to durably record or read back a deck's linked Claude
-Design project (name, id, file URL) in the deck's own README, so Story 1.6 (`seed`) and every
-later CAP story would each invent ad-hoc markdown handling for the same block instead of
-sharing one owner (AD-8).
 
 **Approach:** Add `registry.py`, the sole owner of a deck README's `## Design project (the
 bridge's far end)` block: `register()` appends the block when absent or replaces it in place
@@ -41,13 +37,6 @@ sweep, which already names this exact module.
   "illustrative, not binding"): every other bridge-core module (`state.py`) takes an explicit
   path and never assumes a cwd, and a README is already 1:1 with its own deck, so a slug key
   inside the file would serve no purpose the shared `bridge-state.json`'s slug-keying serves.
-- Canonical section, heading fixed (matches the four already-hand-seeded pyforge-* deck
-  READMEs' own heading text): `## Design project (the bridge's far end)`, followed by exactly:
-  `Prototype lives in Claude Design project **"{project_name}"** (\`{project_id}\`):` then
-  `{file_url}` on its own line. `register()` against a README with no existing section appends
-  it, separated from prior content by exactly one blank line; against a README that already has
-  it, replaces the span from the heading line through the next `#`-prefixed line or EOF, in
-  place.
 - Both functions read/write UTF-8 text; `register()` writes atomically (temp file in the same
   directory + `os.replace`, mirroring `state.write`'s crash-safety pattern — same documented
   limit: no fsync, concurrency is not addressed).
@@ -67,8 +56,7 @@ sweep, which already names this exact module.
 - No parsing of the four already-hand-authored deck READMEs' existing prose
   (`presentations/pyforge-{herald,marshal,mason,doctor}/README.md`, plus older decks with
   divergent wording) — those predate this module and vary in phrasing; this story's round-trip
-  guarantee covers only registry.py's own canonical output. Do not edit any file under
-  `presentations/` or any planning-artifacts file (mirrors Story 1.4's identical boundary).
+  guarantee covers only registry.py's own canonical output.
 - No bootstrap-fallback wiring into `bridge.py`/`state.py` (AD-5's "read only as a bootstrap
   fallback when no state file exists") — that consumer lands with a later CAP story.
 - No `slug` parameter and no `presentations/<slug>/README.md` path derivation inside
@@ -335,6 +323,6 @@ tolerance decision lands — now ledgered); heading detection remains exact-stri
 (hand-edited variants append a second section — documented, spec-sanctioned); no fsync and
 no concurrent-writer handling (inherited, documented limit of the `state.write` pattern).
 
-## Criteria from v6 epics.md (Story 1.5)
+## Criteria (Story 1.5)
 
 **Status:** done  ·  **Ledger key:** `1-5-registry-module-readme-design-project`

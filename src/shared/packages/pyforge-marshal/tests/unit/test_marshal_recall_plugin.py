@@ -39,11 +39,10 @@ class _CountingScribe:
 
 
 @pytest.fixture
-def loop_home(tmp_path: Path) -> Path:
+def loop_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     home = tmp_path / "loop-home"
     home.mkdir()
-    (home / "_bmad" / "custom").mkdir(parents=True)
-    (home / "_bmad" / "custom" / ".active-project").write_text("pyforge-marshal", encoding="utf-8")
+    monkeypatch.setenv("BMAD_ACTIVE_PROJECT", "pyforge-marshal")
     bmad = home / ".bmad-loop"
     bmad.mkdir()
     (bmad / "policy.toml").write_text(

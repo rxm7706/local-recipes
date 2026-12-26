@@ -9,10 +9,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-phase-4-5-of-the-deferral-burn-down-herald-s-ope/tickets/story-the-deck-transport-sync-all-deck-tooling-and-doc-plan.md
-  - docsite/build.py
   - scripts/deck_trio.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py
 deferred: []
@@ -48,7 +46,7 @@ Type / Effort / Deps: fix / M / —.
 
 **Always:** Pin each behavioural fix with a test that fails without it. Re-cite each `verified:` line at its live `path:line`. Name every governed path on the owning memlog, then a scoped stamp.
 
-**Never:** Never re-push a poster to Claude Design. Never flip `epic-35` or any ledger key on the branch. Never run deck generation into the tracked tree.
+Never flip `epic-35` or any ledger key on the branch. Never run deck generation into the tracked tree.
 
 </intent-contract>
 
@@ -111,7 +109,7 @@ Verification:
 
 Residual: DW-FU-23-6-1 stays open until live `deck sync-all --slug pyforge-warden` reaches `unchanged`.
 
-## Criteria from v6 epics.md (Story 35.2)
+## Criteria (Story 35.2)
 
 As the owner of the deck family,
 I want Story 35.1's unfinished items done and its records corrected,
@@ -119,7 +117,6 @@ So that every closed row rests on a test that can fail or a proof that exists.
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** the capabilities that shipped each behaviour (Story 35.1's rows); no new CAP, no flag •
 **Surface:** `docsite/build.py` tests (`src/shared/packages/pyforge-herald/tests/unit/test_docsite_build.py`), `scripts/deck_trio.py` and `tests/scripts/test_deck_trio.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py`, `src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_pipeline.py`, `presentations/presenton-pixi-image/README.md`; the herald `deferred-work-ledger.md` and memlog
-**Spec:** `planning-artifacts/specs/spec-35-2-the-docs-site-checks-and-the-sync-proof-row-close-on-real-evidence.md`
 **Given** Story 35.1's post-landing review
 **When** each docs-site check gets a failing-case test, the act vocabulary and a unique layout name are pinned, and the tautological hash branch goes
 **Then** DW-FU-24-2-1 closes on tests that fail without their check, and DW-FU-23-6-1 is reopened until a live proof exists

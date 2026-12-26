@@ -70,7 +70,7 @@ Ledger key: `168-2-a-machine-s-harness-settings-are-checked-against-the-repo`. T
 7. `git diff origin/main...HEAD -- .claude/settings.json .claude/settings.local.json` prints nothing, and no repository file the Story adds names a home-directory path.
 8. Steward's two suites exit 0.
 9. STEWRD-CAP-203's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-10. STEWRD-CAP-203's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-203.
+10. STEWRD-CAP-203's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-203.
 
 </intent-contract>
 
@@ -198,11 +198,9 @@ the policy does not use). The exit code is 1 because of the machine's own `token
 
 ```text
   WARN machine-allows: 7 allow(s) permit what the repository forbids
-       - Claude Code .claude/settings.local.json (main checkout): Bash(pkill -9 -f bmad-spec) -- `pkill` is forbidden ...
-       - Claude Code .claude/settings.local.json (main checkout): Bash(bash scripts/bmad-switch pyforge-herald) -- `scripts/bmad-switch` is forbidden ...
+       - Claude Code .claude/settings.local.json (main checkout): Bash(pkill -9 -f bmad-agent-po) -- `pkill` is forbidden ...
        - Claude Code .claude/settings.local.json (main checkout): Bash(pkill -f "tail -f") -- `pkill` is forbidden ...
-       - Claude Code .claude/settings.local.json (main checkout): Bash(pkill -9 -f "bmad-spec\\|uv run") -- `pkill` is forbidden ...
-       - Claude Code .claude/settings.local.json (main checkout): Bash(scripts/bmad-switch pyforge-herald *) -- `scripts/bmad-switch` is forbidden ...
+       - Claude Code .claude/settings.local.json (main checkout): Bash(pkill -9 -f "bmad-agent-po\\|uv run") -- `pkill` is forbidden ...
        - Claude Code .claude/settings.local.json (main checkout): Bash(pkill -f "http.server 8000") -- `pkill` is forbidden ...
        - Antigravity (its user settings file): command(git push origin main) -- `git push origin main` is forbidden ...
   WARN machine-guards: 2 guard(s) missing on this machine
@@ -213,8 +211,6 @@ the policy does not use). The exit code is 1 because of the machine's own `token
        - Claude Code ~/.claude/settings.json: kubectl destructive writes (delete/scale/patch) against argocd, keycloak, cnpg-system, metallb-system, kube-system, nebari-system namespaces
 ```
 
-The build's first manual check, run from the worktree, saw one allow only (Antigravity's): the `pkill` and `bmad-switch` allows live in the main checkout's local
-settings file, which a worktree did not read (review finding 2, fixed below).
 
 **Review round of 2026-12-20: findings fixed.** Each fix has a test that fails with its source change reverted (`git diff <commit>^ <commit> -- <source file> | git apply -R`, then the command; restore with `git checkout -- <source file>`):
 

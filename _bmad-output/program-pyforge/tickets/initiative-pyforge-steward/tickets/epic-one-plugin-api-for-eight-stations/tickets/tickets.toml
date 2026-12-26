@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["UNIFY-CAP-18"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-1-shared-hook-spec-and-plugin-registration-in-pyforge-core"
+ledger_key = "32-1-shared-hook-spec-and-plugin-registration-in-pyforge-core"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["UNIFY-CAP-18"]
 after = ["32.1"]
 hitl = false
 risk = "low"
-v6_key = "32-2-steward-deploy-profile-adapters-are-plugins"
+ledger_key = "32-2-steward-deploy-profile-adapters-are-plugins"

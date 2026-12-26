@@ -12,16 +12,13 @@ review_loop_iteration: 1
 severity: "HIGH"
 decision: "hybrid (a)+(c) — operator 2026-09-02"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md"
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-mcp-era-isolation/SPEC.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-langflow-base-onnxruntime-pin-admits-python-3-14-plan.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-dbgpt-client-sqlalchemy-cap-admits-python-3-14-plan.md"
   - "pixi.toml"
   - "docs/dreams/pyforge-unifying-strategy.md"
-  - "recipes/langflow-base/recipe.yaml"
   - "recipes/db-gpt/recipe.yaml"
 warnings:
   - "The review's S-5 row and R-16 text said the mcp-host sidecar exists because of the interpreter split. That was imprecise: langflow-base pins `mcp >=1.28,<2.0` and the host faces need `mcp` 2.x, so the sidecar isolates the MCP SDK major, not the interpreter. Corrected in the report the same day."
@@ -82,10 +79,8 @@ register the two Mason stories as the gate for 43.6.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `43-5-one-interpreter-story`. Host never imports `pyforge.*`. No package
-floor changes in this story (Grounding "no silent raise").
+Ledger key `43-5-one-interpreter-story`. Host never imports `pyforge.*`. No package floor
+changes in this story (Grounding "no silent raise").
 
 **Block If:** Implementation would change any python pin in `pixi.toml`, edit a
 recipe, or touch `mcp-host` — those are 43.6 and Mason 13.x.
@@ -101,7 +96,7 @@ interpreter shim.
 - [x] `scripts/pixi_env_matrix.py` + test; Dream table replaced.
 - [x] Review report S-5 / R-16 + readiness wording (done 2026-09-02 with this amendment; verify).
 - [x] Dream Grounding "Python floor" bullet (done 2026-09-02; verify).
-- [x] Ledger `43-5-one-interpreter-story` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-5-one-interpreter-story` → `review` then `done`.
 
 ## Auto Run Result
 
@@ -156,7 +151,7 @@ Rejected: dream line-count creep (~446 lines) — matrix block is generated and 
 Solver probes recorded in `sprint-change-proposal-2026-09-02-red-team-high.md` § 7
 (amendment). Mason stories: `pyforge-mason` Epic 13.
 
-## Criteria from v6 epics.md (Story 43.5)
+## Criteria (Story 43.5)
 
 As a platform operator,
 I want the interpreter decision recorded as an AD with a measured per-environment matrix in place of the multi-Python claim,

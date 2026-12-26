@@ -380,7 +380,7 @@ requirements:
     - scipy >=1.0
 ```
 
-> **Required:** Every recipe that uses a compiler (`c`, `cxx`, `rust`, `fortran`, `cuda`, `go-cgo`) **must** include a matching `stdlib` entry in `requirements.build`. Omitting it causes automatic rejection by conda-forge CI. **Exception:** `go-nocgo` (pure Go, no CGO) and the legacy `compiler("go")` do not require `stdlib`. The same rule applies to `meta.yaml` recipes — use `{{ compiler('c') }}` + `{{ stdlib('c') }}`.
+> **Required:** Every recipe that uses a compiler (`c`, `cxx`, `rust`, `fortran`, `cuda`, `go-cgo`) **must** include a matching `stdlib` entry in `requirements.build`. Omitting it causes automatic rejection by conda-forge CI. **Exception:** `go-nocgo` (pure Go, no CGO) and `compiler("go")` do not require `stdlib`. The same rule applies to `meta.yaml` recipes — use `{{ compiler('c') }}` + `{{ stdlib('c') }}`.
 
 ### Conditional Dependencies
 
@@ -991,7 +991,7 @@ build:
 
 ### rattler-build Multi-Output Script Discovery (v0.63.0 — Apr 22, 2026)
 
-**Breaking change.** Multi-output recipes no longer auto-discover `build.sh`/`build.bat` files for individual outputs — each output must declare its build script explicitly:
+**Breaking change.** Multi-output recipes do not auto-discover `build.sh`/`build.bat` files for individual outputs — each output must declare its build script explicitly:
 
 ```yaml
 outputs:
@@ -1012,7 +1012,7 @@ Top-level (single-output) recipes still discover `build.sh`/`build.bat` automati
 The `--debug` flag was **removed** from build/test/render subcommands. Use the dedicated `rattler-build debug` subcommand instead:
 
 ```bash
-# Old (no longer works on v0.61+):
+# Old (fails on v0.61+):
 # rattler-build build -r recipe.yaml --debug
 
 # New:

@@ -72,11 +72,10 @@ items:
     history: []
 
   - id: staged-recipes-lfx-bundles-superseded
-    title: Close superseded staged-recipes PRs #33977 and #33978
+    title: Close staged-recipes PRs #33977 and #33978, whose bundles the langflow feedstock publishes
     source: finding:mason-25.15
     evidence:
       - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-six-duplicate-recipe-directories-retire-into-rec-plan.md
-      - archive/docs/specs/langflow-conda-forge.md:155-156
     target:
       tracker: github
       repo: conda-forge/staged-recipes
@@ -342,16 +341,16 @@ items:
     date: 2026-12-21
     history: []
 
-  - id: bmad-loop-module-record-requires-bmad-build-auto
-    title: bmad-loop's module record requires bmad-build-auto, a skill the estate dropped
+  - id: bmad-loop-module-record-requires-an-uninstalled-build-skill
+    title: bmad-loop's module record requires a build skill the estate does not install
     source: finding:bmad-install-all-trials-2026-12-23
     evidence:
-      - bmad-loop's main, at commit 1bb0c431 as read on 2026-12-23, holds skills/bmod-bmad-loop/bmod.toml, whose required_skills names bmad-build-auto at version 6.13.0
+      - bmad-loop's main, at commit 1bb0c431 as read on 2026-12-23, holds skills/bmod-bmad-loop/bmod.toml, whose required_skills names, at version 6.13.0, a BMAD-METHOD build skill the estate does not install
       - that record gives its own version as 0.13.2; the last release tag is v0.13.2 (2026-10-10), which has no top-level skills/ folder and no module record
-      - BMAD-METHOD v7.3.0 deprecates bmad-build-auto in favour of bmad-agent-dev, and the operator dropped it from the estate on 2026-12-23 (STEWRD-CAP-211)
+      - bmad-agent-dev is the build skill of BMAD-METHOD v7.3.0, which deprecates the one that record requires, and the only build skill the estate installs (operator, 2026-12-23, STEWRD-CAP-211)
       - docs/governance/bmad-module-set.toml holds bmad-loop as three skills at v0.13.2 with no module record (operator, 2026-12-23, "Wait for upstream (Recommended)")
-      - marshal's loop verbs are parked (MARSHL-CAP-309) for two reasons the park names, and this item is the second; the first is that the released bmad-loop reads a story feed the ticket tree no longer writes, its ticket mode unreleased
-      - clears when a bmad-loop release builds through bmad-agent-dev and its record no longer requires bmad-build-auto; the module set's row then moves to the module form at that tag. Un-parking the loop verbs asks more, as the park says
+      - marshal's loop verbs are parked (MARSHL-CAP-309) for two reasons the park names, and this item is the second; the first is that the released bmad-loop reads a story feed the ticket tree does not write, its ticket mode unreleased
+      - clears when a bmad-loop release builds through bmad-agent-dev and its record requires that skill; the module set's row then moves to the module form at that tag. Un-parking the loop verbs asks more, as the park says
     target:
       tracker: github
       repo: bmad-code-org/bmad-loop

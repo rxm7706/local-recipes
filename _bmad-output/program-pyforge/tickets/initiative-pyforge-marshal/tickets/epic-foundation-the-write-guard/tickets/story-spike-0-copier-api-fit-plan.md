@@ -9,9 +9,6 @@ followup_review_recommended: false # judged in Review Triage Log / Auto Run Resu
 baseline_revision: '5b91c62bebb3a115ac9207350dad2a6622540e86'
 final_revision: 'e236da6b9b7114e89068a9f532e7a95e13a4c45c'
 context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '{project-root}/_bmad-output/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md'
-  - '{project-root}/_bmad-output/planning-artifacts/epics.md'
   - '{project-root}/_bmad-output/implementation-artifacts/epic-7-context.md'
 warnings: ['oversized']
 ---
@@ -25,10 +22,6 @@ public API (AD-52, A-04, FR-120) that have never been exercised against the pinn
 architecture risk AR-2. A wrong assumption discovered after seven stories depend on it is far
 more expensive than one discovered now.
 
-**Approach:** Against a throwaway, git-backed template (outside the repo, never committed),
-exercise `copier.run_copy`/`run_update` (public API only, `copier==9.17.0`) to prove or refute
-each of Spike-0's five behaviors, record the findings in a report under
-`planning-artifacts/` and in this spec, and discard every line of spike code.
 
 ## Boundaries & Constraints
 
@@ -41,9 +34,9 @@ each of Spike-0's five behaviors, record the findings in a report under
   reproducible pass/fail with evidence, not an inference from reading source alone.
 - Findings — including mechanism details discovered incidentally, whether or not they change
   the pass/fail verdict — are written into this spec's Design Notes/Auto Run Result and into
-  `planning-artifacts/spike-0-copier-api-fit-report.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/spike-0-copier-api-fit-report/spike-0-copier-api-fit-report.md`.
 - If any behavior fails, mark it failed here rather than rationalizing it away, and append a
-  `deferred-work.md` entry naming the AD-52 fallback trigger for a `bmad-correct-course` pass
+  `deferred-work.md` entry naming the AD-52 fallback trigger for a `bmad-agent-po` pass
   before Epic 10 starts — do not silently absorb it.
 
 **Block If:** none identified — a real behavioral failure (not a mechanism nuance) is a
@@ -74,8 +67,6 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
 
 ## Code Map
 
-- `_bmad-output/planning-artifacts/spike-0-copier-api-fit-report.md` -- NEW: the spike report
-  (epics.md Surface: "spike report in marshal planning-artifacts").
 - `_bmad-output/implementation-artifacts/spec-7-6-spike-0-copier-api-fit.md` -- this file; the
   story record the findings are written into.
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- APPEND: one entry naming the
@@ -88,9 +79,6 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
 - [x] Build a throwaway git-backed Copier template + destination repos under the OS scratch
   directory; exercise `copier.run_copy`/`run_update` (public API only) against pinned
   `copier==9.17.0` -- the investigation itself, proving/refuting all five ACs with evidence
-- [x] `_bmad-output/planning-artifacts/spike-0-copier-api-fit-report.md` -- author the report:
-  per-AC pass/fail + evidence, the two incidental mechanism findings, the pass-criterion
-  verdict -- realizes "spike report in marshal planning-artifacts"
 - [x] This spec's Design Notes / Auto Run Result -- record the same findings -- realizes "the
   spike's findings are written into the story record"
 - [x] `deferred-work.md` -- append the S-10.1-facing finding -- new information a later story
@@ -107,7 +95,7 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
   AD-52's fallback triggers and the finding is recorded in the story's dev notes)
 - And `run_update` with `vcs_ref` orders correctly against PEP 440 tags
 - And the spike's findings are written into the story record; any failure raises a
-  `bmad-correct-course` before Epic 10 begins
+  `bmad-agent-po` before Epic 10 begins
 - And the spike code is discarded — it is not shipped (`git status`/`git diff --stat` shows no
   `src/` changes from this story)
 
@@ -121,7 +109,7 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
 - reject: 3: (high 0, medium 0, low 3)
 - addressed_findings:
   - `[high]` `[patch]` Blind Hunter: the report's status line and Recommendation both claimed
-    "Epic 10 is unblocked," but epics.md:1925 lists Story 10.1's `Deps:` as `S-7.6, S-7.3`, and
+    "Epic 10 is unblocked," but tickets.toml:1925 lists Story 10.1's `Deps:` as `S-7.6, S-7.3`, and
     the tracked sprint status shows `S-7.3` still `blocked` (forward dep on S-14.2) — this
     spike clears only its own half of that pair. VERIFIED against both sources. Corrected the
     report's status line, Purpose framing, and Recommendation, and added a matching Design
@@ -139,7 +127,7 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
     Edge Case Hunter surfaced.
   - `[medium]` `[patch]` Blind Hunter: AD-52's own text ("it stays at the repo root and the rule
     is otherwise unchanged", architecture.md:975-976) was paraphrased as pseudo-quoted text
-    ("if unsupported, record the fallback") that is actually epics.md's AC language, not AD-52's.
+    ("if unsupported, record the fallback") that is actually tickets.toml's AC language, not AD-52's.
     VERIFIED against architecture.md directly. Corrected the AC4 sections of both the report and
     this spec's Design Notes to cite AD-52's actual fallback text and attribute the "record the
     finding" instruction to the epics AC separately.
@@ -159,9 +147,9 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
   - `[low]` `[patch]` Blind Hunter: the Purpose section's added parenthetical ("seven stories
     depend on it (build order: `engine/copier` is component 6 of 14)") implied the two numbers
     corroborate each other, but 14 minus 6 is eight, not seven — the "seven stories" phrase is
-    epics.md's own AC prose, unrelated to the build-order position. VERIFIED the arithmetic
+    tickets.toml's own AC prose, unrelated to the build-order position. VERIFIED the arithmetic
     mismatch. Removed the misleading parenthetical from the report's Purpose section.
-  - `[low]` `[patch]` Blind Hunter: epics.md tags this story `AD-52, AD-54, A-04, FR-120`, but
+  - `[low]` `[patch]` Blind Hunter: tickets.toml tags this story `AD-52, AD-54, A-04, FR-120`, but
     AD-54 was never mentioned in either deliverable with no note on why it's inapplicable.
     VERIFIED AD-54 (`marshal seed check` vs. `bmad_drift_check.py`) is unrelated to Copier's API.
     Added a one-sentence scope note to both the report's Purpose section and this spec's Design
@@ -178,7 +166,7 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
     against the investigation's own steps. Added matching "confirmed by reproduction, both
     directions" language to Finding 1 in both the report and this spec's Design Notes.
   - `[low]` `[patch]` Edge Case Hunter: this spec's frontmatter `context:` list named only
-    `architecture.md` and `prd.md`, omitting `epics.md` and `epic-7-context.md`, which the body
+    `architecture.md` and `prd.md`, omitting `tickets.toml` and `epic-7-context.md`, which the body
     cites repeatedly as authority (Story 10.1's Deps line, the epic's Technical Decisions).
     Added both paths to `context:`.
   - `[low]` `[patch]` Blind Hunter (rejected as filed, fixed differently): AC5's citation of
@@ -219,7 +207,7 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
 ## Design Notes
 
 - **All five Spike-0 behaviors PASS on `copier==9.17.0`.** No AD-52 amendment and no
-  `bmad-correct-course` are triggered — the pass criterion ("all five hold") is met outright.
+  `bmad-agent-po` are triggered — the pass criterion ("all five hold") is met outright.
   Full per-AC evidence lives in `spike-0-copier-api-fit-report.md`; summary:
   1. `run_copy(..., pretend=True)` on an empty destination performed zero writes and returned a
      `Worker` with populated `.answers`.
@@ -238,11 +226,11 @@ recorded outcome per the epics AC, not a mid-execution ambiguity.
      — verified present under that exact name in the pinned `copier==9.17.0` install itself, not
      inferred from a different installed version — which sorts tags via
      `packaging.version.parse(...)`, `reverse=True`.
-  - **Scope note:** epics.md tags this story `AD-52, AD-54, A-04, FR-120`; AD-54 (`marshal seed
+  - **Scope note:** tickets.toml tags this story `AD-52, AD-54, A-04, FR-120`; AD-54 (`marshal seed
     check` vs. `bmad_drift_check.py`) is unrelated to Copier's API and none of the five criteria
     exercise it — not addressed here.
   - **Epic 10 is only partly unblocked by this story.** Story 10.1's own `Deps:` are `S-7.6,
-    S-7.3` (epics.md:1925); S-7.3 (`the fs write primitive and the never-write guard`) remains
+    S-7.3` (tickets.toml:1925); S-7.3 (`the fs write primitive and the never-write guard`) remains
     `blocked` in the tracked sprint status (forward dep on S-14.2). This spike clears only its
     own half of that dependency pair.
 - **Incidental finding #1 (for S-10.1, the Copier engine wrapper): the answers file is not
@@ -299,16 +287,15 @@ this repo's working tree. All five architecturally-mandated behaviors (dry-run z
 `skip_if_exists` preserve-and-create, `data=`+`defaults=True` prompt suppression, the
 template-configurable answers-file path, and PEP-440-correct `run_update` tag ordering) PASS on
 the pinned version, with reproducible evidence for each. No AD-52 amendment and no
-`bmad-correct-course` are triggered. Two incidental mechanism findings — the answers file
+`bmad-agent-po` are triggered. Two incidental mechanism findings — the answers file
 requires a literal `{{ _copier_conf.answers_file }}.jinja` template file, and `run_update` needs
 `answers_file=` passed explicitly — were captured for Story 10.1 to inherit. Per this spec's own
 Never clause, no code was added anywhere under `src/`, no `copier` dependency was added to any
 manifest, and the throwaway investigation artifacts were discarded from the OS scratch directory.
 
 **Files changed**
-- `_bmad-output/planning-artifacts/spike-0-copier-api-fit-report.md` — NEW, git-tracked. The
-  standalone spike report: method, per-AC pass/fail evidence, the two incidental mechanism
-  findings, known test-coverage gaps, and a recommendation for Story 10.1.
+- The standalone spike report: method, per-AC pass/fail evidence, the two incidental
+  mechanism findings, known test-coverage gaps, and a recommendation for Story 10.1.
 - `_bmad-output/implementation-artifacts/spec-7-6-spike-0-copier-api-fit.md` — this file (NEW,
   gitignored runtime scratch per the project's Tier-3 convention).
 - `_bmad-output/implementation-artifacts/deferred-work.md` — two entries appended (gitignored):
@@ -344,7 +331,7 @@ prose/citation correction confined to two brand-new, non-code deliverables (a re
 spec) — zero behavior, API, security, or data impact, and low implementation complexity (wording
 only). The single high-severity finding was substantive in consequence (a misleading headline
 claim) but singular, narrowly scoped, and fully corrected with a direct citation
-(`epics.md:1925` + the tracked sprint status). Both disputed empirical claims raised by the
+(`tickets.toml:1925` + the tracked sprint status). Both disputed empirical claims raised by the
 reviewers were independently re-verified against live, reproducible evidence rather than taken
 on faith. The five Spike-0 ACs themselves were not challenged by either reviewer — no defect was
 found in what was actually proven, only in the narrative/citation layer wrapped around it.
@@ -356,14 +343,12 @@ The `run_recopy` half of Finding 2 is explicitly flagged (both in the report and
 direct check of `run_recopy` before or during S-10.1 would close that gap cheaply. Epic 10's
 actual build-start remains gated on S-7.3 (`blocked`) independently of this story.
 
-## Criteria from v6 epics.md (Story 7.6)
+## Criteria (Story 7.6)
 
 As the Genesis architect,
 I want the five load-bearing Copier behaviors proven on 9.17 before E10 is built,
 So that a wrong assumption changes the design now rather than after seven stories depend on it.
 
-**Type:** spike • **Effort:** S • **Deps:** S-7.1 • **FR/AD:** AD-52, AD-54, A-04, FR-120
-**Surface:** `seed/engine/copier.py` under `src/pyforge/marshal/`; spike report in marshal planning-artifacts
 
 **Acceptance Criteria:**
 
@@ -381,6 +366,6 @@ So that a wrong assumption changes the design now rather than after seven storie
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-142` (FR-120). Restored: `MARSHL-REQ-142` from `archive-v6/epics.md` line 2024 (Story 7.6's `**FR/AD:**` line: `FR-120`).
+The entry covers `MARSHL-REQ-142` (FR-120).

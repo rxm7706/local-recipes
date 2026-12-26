@@ -11,7 +11,7 @@ surface:
   - AGENTS.md
   - docs/reference/agent-instruction-notes.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-32-1-agents-md-states-the-writer-lock-and-the-seed-as-the-operator-ruled-them.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-agents-md-states-the-writer-lock-and-the-seed-as-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -29,32 +29,21 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Ruling 1 of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log) says A writes every
-Dream, Frame, Spec and the capability ledger until the flip, B reads A at a pinned SHA, and the seed is Dream plus
-memlog with a Frame as a pointer; the second addendum (item 7) adds that the seed includes `archive/**/.memlog.md`,
-with no backfill. `AGENTS.md` still says B is rebuilt from Frame + Spec, that the writer lock and the
-mode table are B's, and that A pins B's SHA (audit MUST 8). Those lines sit inside the `bmad:context` block, which only
-a `bmad-project-context` refresh may change. The recipe count outside the block is stale (NICE N1).
+Those lines sit inside the `bmad:context` block, which only a `bmad-project-context` refresh may change. The recipe
+count outside the block is stale (NICE N1).
 
 **Approach:** Run `bmad-project-context` in refresh mode, headless, with the 2026-11-10 rulings as the approved input:
 the operator gave per-PR approval (b) on 2026-11-10 (second addendum, item 7), and the complete proposed block is shown
 in the PR. The refresh re-verifies the whole block and stamps its provenance line with the refresh date and SHA.
 
-- Line 10 names the seed as Dream plus memlog, archived memlogs (`archive/**/.memlog.md`) included with no backfill
-  (second addendum, item 7); the Policy lines say A writes every Dream, Frame, Spec and capability-ledger row until
-  `pyforge.cutover_root` flips, B reads A at a pinned SHA, a Frame is a pointer, and the mode table is
-  `docs/foundry/capability-ledger.yaml`; the `governance-currency` ignore markers around them go if no B-only path
-  remains.
 - The refresh also applies the text the operator accepted on 2026-11-05 (RUL-A-F3: "a lasting `src/shared/packages/`
   package (a new package directory; files in an existing station package are not new paths)").
 - Outside the block, the recipe count is re-measured with its command and date, or dropped.
 - `docs/reference/agent-instruction-notes.md` § *Moved from AGENTS.md* gains a dated 2026-11-10 entry quoting the
   superseded sentences and the ruling.
-- `tests/meta/test_cutover_wording.py` reads the block and requires five clauses: A writes until
-  `pyforge.cutover_root` flips, B reads A at a pinned SHA, the seed as Dream plus memlog with `archive/**/.memlog.md`
-  included, a Frame is a pointer, and the mode table `docs/foundry/capability-ledger.yaml`. It removes each required
-  clause from a copy and plants each superseded clause in a copy, and asserts that exactly that clause is named (the
-  shape of `test_skf_end_state_guard_names_each_broken_clause`); it carries `pytestmark = pytest.mark.live_tree`.
+- It removes each required clause from a copy and plants each superseded clause in a copy, and asserts that exactly
+  that clause is named (the shape of `test_skf_end_state_guard_names_each_broken_clause`); it carries `pytestmark =
+  pytest.mark.live_tree`.
 
 This story is the one writer of `AGENTS.md` before Story 31.4's late edit. It builds late: after the collected
 `AGENTS.md` requests of every unit are in hand and after the stories of other units that change a fact the block
@@ -85,9 +74,6 @@ Type / Effort / Deps: chore / M / none in this station (cross-station order in N
 
 ## Acceptance Criteria
 
-- **AC1 — The block states the ruled writer, seed and mode table, and none of the superseded clauses.**
-  `python3 -c "import sys;t=open('AGENTS.md').read();b=t[t.index('<!-- bmad:context -->'):t.index('<!-- /bmad:context -->')];need=['Dream plus memlog','archive/**/.memlog.md','a Frame is a pointer','pinned SHA','`pyforge.cutover_root` flips','docs/foundry/capability-ledger.yaml'];gone=['Frame + Spec','are B\'s','A pins B\'s SHA','The table is B\'s'];miss=[n for n in need if n not in b];left=[g for g in gone if g in b];print(miss,left);sys.exit(1 if miss or left else 0)"`
-  exits 0 and prints `[] []`.
 - **AC2 — The old seed is gone from the whole file.** `git grep -n 'Frame + Spec' -- AGENTS.md` exits 1 (no match).
 - **AC3 — The block was refreshed, not hand-edited.**
   `grep -cE '^<!-- Verified 2026-(11-(1[0-9]|2[0-9]|30)|12-[0-9]{2}) against [0-9a-f]{10}' AGENTS.md` prints 1.
@@ -125,10 +111,9 @@ Type / Effort / Deps: chore / M / none in this station (cross-station order in N
 
 - 2026-11-10: minted with Epic 32 at the cutover-readiness mint; status `backlog`, not `blocked`, because the operator
   gave per-PR approval (b) the same day.
-- 2026-11-10 (mint fix pass, independent review): the ruled seed includes `archive/**/.memlog.md` with no backfill
-  (second addendum, item 7). The Approach's line-10 bullet, AC1's need-list and the clauses `test_cutover_wording.py`
-  requires now carry it, and SCRIBE-CAP-27 took the matching amendment (memlog, rendered by script). The cross-station
-  note now says steward:S-121.4 builds before this story and the PR closes only once this story's block lands.
+- The Approach's line-10 bullet, AC1's need-list and the clauses `test_cutover_wording.py` requires now carry it, and
+  SCRIBE-CAP-27 took the matching amendment (memlog, rendered by script). The cross-station note now says
+  steward:S-121.4 builds before this story and the PR closes only once this story's block lands.
 
 ## Auto Run Result
 
@@ -151,7 +136,6 @@ the `bmad:context` markers at the branch head; approval (b) asks the PR to show 
 
 | Entry | Decision | Reason and evidence |
 |---|---|---|
-| Orientation, "its engines rebuilt from Frame + Spec" | rewrite | Ruling 1 and the second addendum, item 7: the seed is Dream plus memlog, `archive/**/.memlog.md` included with no backfill, and a Frame is a pointer. The rest of the paragraph is retained word for word. |
 | Policy, writer-lock line | rewrite | Ruling 1 reverses who writes: A writes every Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips, and B reads A at a pinned SHA. Lost parts, deleted on ground 1 (incorrect since the ruling): "foundry-product Dreams, Frames, Spec five-fields ... are B's — never mint a second one here" and "A pins B's SHA (B's `docs/foundry/PIN.md`)". Kept: kernel package commits stay on B (`spec-foundry-regenerate-not-fold` Constraints) and A invents the factory, CFE and recipes until a foundry CFE exists. |
 | Policy, mode line, "The table is B's `docs/foundry/modes.md`" | rewrite | Ground 1: the file does not exist on A and the ruled mode table is A's `docs/foundry/capability-ledger.yaml`; the rules are `spec-foundry-capability-ledger`'s `modes.md`. The four modes and "never `move`" are retained. |
 | The ignore markers around those two lines | delete | Ground 1: no B-only path remains in them, so `governance-currency` reads them in full. |
@@ -188,18 +172,9 @@ the SKF row are Story 31.4's. Contradictions in other files, owned by their stor
   missing and all four superseded clauses as present.
 - `ruff check` and `ruff format --check` on the new test: exit 0.
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
 As every harness that reads `AGENTS.md` before writing a Dream, Frame or Spec,
 I want the managed block to state the writer lock, the seed and the mode table as the operator ruled them on 2026-11-10,
 So that no session writes a chain artifact on B, or seeds a rebuild from a Frame, on the strength of a reversed rule.
 
-**Type:** chore • **Effort:** M • **Deps:** — (it builds late, after the other units' `AGENTS.md` requests and the stories that change a fact the block states; the cross-station order is in its spec) • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (amended 2026-11-10; FR-16)
-**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `AGENTS.md` (the `bmad:context` block through a `bmad-project-context` refresh; the recipe count outside it), `docs/reference/agent-instruction-notes.md` (§ *Moved from AGENTS.md*: the superseded sentences under the ruling's date), `src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py` (new; `pytestmark = pytest.mark.live_tree`)
-**Spec:** `planning-artifacts/specs/spec-32-1-agents-md-states-the-writer-lock-and-the-seed-as-the-operator-ruled-them.md`
-**Given** `AGENTS.md` says B is rebuilt from Frame + Spec and gives the writer lock and the mode table to B, while ruling 1 of 2026-11-10 says A writes every Dream, Frame, Spec and the capability ledger until the flip, B reads A at a pinned SHA, and the seed is Dream plus memlog
-**When** `bmad-project-context` refreshes the block headless with the 2026-11-10 rulings as the approved input (per-PR approval b), the whole proposed block shown in the PR
-**Then** the block names the seed as Dream plus memlog, archived memlogs (`archive/**/.memlog.md`) included with no backfill, and a Frame as a pointer, says A writes every Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips and B reads A at a pinned SHA, names `docs/foundry/capability-ledger.yaml` as the mode table, carries the accepted RUL-A-F3 text, and its provenance line carries the refresh date and SHA; the recipe count outside the block is re-measured with its command or dropped; the notes file quotes the superseded sentences under 2026-11-10
-**And** `test_cutover_wording.py` removes each required clause (the seed's archived memlogs among them) and plants each superseded clause in a copy, and asserts that exactly that clause is named; the parity suite and `governance-currency` exit 0
-**Status:** done

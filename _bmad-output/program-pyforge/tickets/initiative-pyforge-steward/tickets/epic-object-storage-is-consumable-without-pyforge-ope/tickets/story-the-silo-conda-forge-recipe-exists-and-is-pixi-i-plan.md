@@ -6,8 +6,7 @@ created: '2026-09-10'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - sprint-change-proposal-2026-09-10-ad-1-object-storage-exception.md
+context: []
 declared_low_risk: false
 ---
 
@@ -105,21 +104,21 @@ follow-up, not part of this story's own scope.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `42dbaea6e0` (2026-09-10, "chore(steward): promote Story 50.1 to done in sprint ledger"); also `0187ec00b5` (2026-09-10, "feat(recipes): add Silo conda-forge recipe (pyforge-steward Story 50.1)"). Ledger row `50-1-the-silo-conda-forge-recipe-exists-and-is-pixi-installable: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-object-storage-is-consumable-without-pyforge-ope/tickets/story-the-silo-conda-forge-recipe-exists-and-is-pixi-i-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `42dbaea6e0` (2026-09-10, "chore(steward):
+promote Story 50.1 to done in sprint ledger"); also `0187ec00b5` (2026-09-10, "feat(recipes): add Silo conda-forge
+recipe (pyforge-steward Story 50.1)"). Ledger row `50-1-the-silo-conda-forge-recipe-exists-and-is-pixi-installable:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 50.1)
+## Criteria (Story 50.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward
-STEWRD-CAP-95 (`SPEC.md` success)
+STEWRD-CAP-95 (the initiative ticket success)
 **Note:** `pgsty/silo` has no conda-forge feedstock today (live-verified 2026-09-10). Recipe work
 under `recipes/` is governed by `.claude/skills/conda-forge-expert/` per this repo's Rule 1 —
 this story invokes that skill for the recipe lifecycle itself; this entry only tracks the story.

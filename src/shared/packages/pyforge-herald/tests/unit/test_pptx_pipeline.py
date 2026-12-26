@@ -135,7 +135,7 @@ _THREE_REAL_SLIDES_PLAN = {
                 "0": "The Design–Code bridge — realized",
                 "1": [
                     "seed a Design project from the repo — Modernist-bound, runtime included",
-                    "design visually in Claude Design",
+                    "design visually in the prototype",
                     "pull the prototype back — extract → build → export, zero downloads",
                     "etags catch conflicts; the loop is specced as the herald CLI (5 CAPs)",
                 ],
@@ -1292,7 +1292,7 @@ def test_round_trip_three_real_slides_produce_genuinely_editable_text(template_p
         "Invisible engineering is failed engineering",
         "The Design–Code bridge — realized",
         "seed a Design project from the repo",
-        "design visually in Claude Design",
+        "design visually in the prototype",
         "pull the prototype back",
         "etags catch conflicts",
     ]

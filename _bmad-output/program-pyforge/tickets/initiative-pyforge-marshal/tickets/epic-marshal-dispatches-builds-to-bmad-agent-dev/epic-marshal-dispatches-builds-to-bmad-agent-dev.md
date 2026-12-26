@@ -15,7 +15,7 @@ refined: true
 
 ## Description
 
-Minted 2026-12-22 from the station Dream's entry of that date, "Marshal dispatches a Story's build to `bmad-agent-dev` in auto mode". BMAD v7.3.0 deprecates `bmad-build` and `bmad-build-auto`. This epic moves marshal's dispatch to `bmad-agent-dev` in auto mode, whose factory contract writes the status marshal reads, and retires the `.cursor/rules/*.mdc` pilot (MARSHL-CAP-47) whose only subjects were those two skills. It also moves marshal's capability text, tests and policy off the two skills' files, and names the skill bmad-loop needs in the park's finding (MARSHL-CAP-309).
+Minted 2026-12-22 from the station Dream's entry of that date, "Marshal dispatches a Story's build to `bmad-agent-dev` in auto mode". This epic moves marshal's dispatch to `bmad-agent-dev` in auto mode, whose factory contract writes the status marshal reads, and retires the `.cursor/rules/*.mdc` pilot (MARSHL-CAP-47) whose only subjects were those two skills. It also moves marshal's capability text, tests and policy off the two skills' files, and names the skill bmad-loop needs in the park's finding (MARSHL-CAP-309).
 
 ## Outcome
 

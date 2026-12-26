@@ -2,8 +2,7 @@
 backing store from a JSON file to the shared SQLite database in
 ``db.py``).
 
-Per the 2026-08-08 scope decision recorded in
-``archive/docs/dreams/herald-moments-2-4-live-backend.md``, this module persists
+This module persists
 ``Claim`` records as rows in ``db.py``'s shared ``.herald/herald.db``
 (table ``claims``) rather than reaching a live PostgreSQL/SQLAlchemy stack
 the original Epic 9 spec assumed. ``evidence``/``edit_history`` stay JSON
@@ -19,7 +18,7 @@ history with a ``current: true`` marker. This module instead appends a
 prior (non-``None``) thesis -- the *old* thesis is preserved in
 ``edit_history``, the *new* one becomes ``Claim.thesis``. This is a
 reasonable scoped-down interpretation: there is exactly one "current"
-value (the field itself) and a flat list of what it used to be, without
+value (the field itself) and a flat list of its prior values, without
 inventing a version-number sequence no caller yet needs.
 
 **Evidence staleness is computed, never stored.** ``Evidence`` carries
@@ -200,9 +199,9 @@ def _default_now() -> datetime:
 
 
 def _reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    """``object_pairs_hook`` refusing a duplicated key in any JSON object in
-    a legacy document -- mirrors ``state._reject_duplicate_keys``. Only
-    relevant to ``_read_legacy_json`` now."""
+    """``object_pairs_hook`` refusing a duplicated key in any JSON object of
+    a ``claims.json`` document; ``_load_legacy_document`` is its one
+    caller."""
     document: dict[str, object] = {}
     for key, value in pairs:
         if key in document:
@@ -293,11 +292,10 @@ def _claim_from_dict(claims_path: Path, entry: object) -> Claim:
 
 
 def _read_legacy_json(claims_path: Path) -> list[Claim]:
-    """The pre-Story-13.3 JSON-file reader, preserved verbatim (this was
-    ``read_all``'s entire body) for the one-time legacy import
-    (``db.py``'s ``_import_legacy_v1``) -- so a legacy ``claims.json`` that
-    fails this exact validation still raises the identical
-    ``errors.HeraldError`` at migration time (Boundaries & Constraints)."""
+    """The ``claims.json`` reader of the one-time JSON import (``db.py``'s
+    ``_import_legacy_v1``): a ``claims.json`` that fails this validation
+    raises ``errors.HeraldError`` at migration time (Boundaries &
+    Constraints)."""
     return [_claim_from_dict(claims_path, entry) for entry in _load_legacy_document(claims_path)]
 
 
@@ -584,7 +582,7 @@ def publish(
     not the pre-validation one: falling back to the pre-lock
     ``claim.thesis`` would publish a stale thesis over one a concurrent
     writer set during the unlocked HTTP window, and file that writer's
-    NEWER text into ``edit_history`` as though it were the superseded
+    NEWER text into ``edit_history`` as though it were the prior
     version."""
     if validate is None:
         validate = evidence_mod.validate_for_publish
@@ -673,7 +671,7 @@ def publish(
         # snapshot from before the unlocked validation window, so publishing
         # it would silently revert a thesis a concurrent writer set during
         # that window -- and push the newer text into `edit_history` as the
-        # superseded one, inverting the two.
+        # prior one, inverting the two.
         final_thesis = thesis if thesis is not None else fresh_claim.thesis
         if not final_thesis:
             # The pre-lock check passed, so a concurrent writer cleared the

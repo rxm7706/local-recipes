@@ -26,14 +26,13 @@ from pyforge.core import planning_store, ticket_tree
 from pyforge.core.process import ProcessResult
 
 from pyforge.marshal.adapters.fs_local import FsError
-from pyforge.marshal.adapters.harness_bmadloop import HarnessError
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
 from pyforge.marshal.cli import dispatch as cli_dispatch
 from pyforge.marshal.cli.dispatch import (
     execute_fleet_cycle,
     run_fleet_drain,
 )
-from pyforge.marshal.core import deferred_work, dispatch_fleet, dispatch_prelaunch
+from pyforge.marshal.core import deferred_work, dispatch_fleet
 from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core.dispatch_fleet import (
     ALREADY_LANDED_ADVANCE_PREFIX,
@@ -553,21 +552,27 @@ class FakeProcess:
 
 
 class FakeHarness:
-    """``HarnessPort.ledger_story_statuses`` over an in-memory fleet ledger."""
+    """The fleet's ticket rows in memory: ``ticket_feed_from`` hands each station's to the drain."""
 
     def __init__(self, ledgers: dict[str, tuple[tuple[str, str], ...]]) -> None:
         self.ledgers = ledgers
-        # Story 22.11: which stations' ledgers were actually READ -- the
+        # Story 22.11: which stations' rows were actually READ -- the
         # "provably untouched" assertion needs this, not just "not
         # dispatched" (a station could be read and still skipped).
         self.read_slugs: list[str] = []
 
-    def ledger_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
-        slug = path.parent.parent.name
-        self.read_slugs.append(slug)
-        if slug not in self.ledgers:
-            raise HarnessError(f"cannot read ledger: no such file {path}")
-        return self.ledgers[slug]
+
+#: The file a test gives a station's ticket entries in, beside its story specs: ``{"44.4": {"after": ["44.3"],
+#: "description": "..."}}``, what ``tickets.toml`` holds of each.
+TICKET_ENTRIES = "ticket-entries.json"
+
+
+def ticket_entries(repo_root: Path, slug: str) -> dict[StoryKey, dict[str, object]]:
+    """The entries of the station's ``TICKET_ENTRIES`` file by story key; none when the test wrote no file."""
+    path = dispatch_core.planning_specs_dir(repo_root, slug).parent / TICKET_ENTRIES
+    if not path.is_file():
+        return {}
+    return {normalize(ref): entry for ref, entry in json.loads(path.read_text(encoding="utf-8")).items()}
 
 
 def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, str]]) -> dispatch_fleet.TicketFeed:
@@ -575,26 +580,20 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
 
     The drain reads one feed, the ticket tree, and a package-half test cannot run its script; the drain's own tests
     hand the cycle the feed ``read_station_ticket_feed`` would build. Each pair is a script row whose reference and
-    ``v6_key`` are the key, and its ``after`` the ``Deps:`` the test's epics doc declares for it (the conversion carried them
-    there); a row the feed does not close is ready to start, in story-key order. Each ready row
+    ``ledger_key`` are the key, and its ``after`` the one the test's ``TICKET_ENTRIES`` file gives it; a row the feed does not close is ready to start, in story-key order. Each ready row
     declares what the test's tracked story spec for it declares, as a ticket's story file would, or the station's
     own surface when the test wrote no spec (so the dispatch's own refusal of the missing spec is what runs); a
     closed row with a spec declares it too, so a follow-up review's surface reaches the wave (the real reader
     declares ready tickets only: the plan's deferral on follow-up waves). A pair whose key is no story key (an
     ``epic-N`` row) is no ticket and is left out."""
-    planning = dispatch_core.planning_specs_dir(repo_root, slug).parent
-    declared_deps: dict[StoryKey, dispatch_fleet.ParsedStoryDeps] = {}
-    for epics in sorted(planning.glob("epics*.md")) if planning.is_dir() else ():
-        declared_deps.update(dispatch_fleet.parse_epics_dependencies(epics.read_text(encoding="utf-8"), station=slug))
+    entries = ticket_entries(repo_root, slug)
     rows: list[dict[str, object]] = []
     for key, status in pairs:
         try:
             story_key = normalize(key)
         except MalformedStoryKeyError:
             continue
-        deps = declared_deps.get(story_key)
-        after = [f"{dep.epic}.{dep.seq}{dep.suffix}" for dep in deps.story_keys] if deps is not None else []
-        rows.append({"ref": key, "status": status, "after": after})
+        rows.append({"ref": key, "status": status, "after": entries.get(story_key, {}).get("after", [])})
     ready = sorted(
         (row for row in rows if str(row["status"]).strip().lower() not in dispatch_fleet.TICKET_CLOSED_STATUSES),
         key=lambda row: normalize(str(row["ref"])),
@@ -621,7 +620,7 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
         status_payload={"tickets": rows},
         next_payload={"ready_to_start": ready},
         reader_refs=tuple(str(row["ref"]) for row in rows),
-        v6_keys={str(row["ref"]): str(row["ref"]) for row in rows},
+        ledger_keys={str(row["ref"]): str(row["ref"]) for row in rows},
         declarations=declarations,
     )
 
@@ -630,15 +629,15 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
 def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
     """Hand the drain ``harness.ledgers`` as each station's ticket feed (``ledger_ticket_feed``) while the block
     runs: each read is recorded in ``harness.read_slugs``, and a station absent from ``harness.ledgers`` has an
-    unreadable feed, as ``FakeHarness`` raises for an absent ledger. ``tickets.py find``, which ``drain --plan``
+    unreadable feed. ``tickets.py find``, which ``drain --plan``
     runs for each ticket it evaluates, answers from the test's tracked story spec, which stands for the ticket's
-    plan and story file, and from the story's block of the station's epics doc, which stands for the entry's
-    description (the conversion carried it there). ``read_statuses``, which the prose-park scan reads since marshal
+    plan and story file, and from the story's entry of the station's ``TICKET_ENTRIES`` file, which gives the
+    description. ``read_statuses``, which the prose-park scan reads since marshal
     Story 139.27, answers each of the station's rows from the same two sources, under the reference the reader gives
-    (the key's canonical ``<epic>.<story>``, the key itself its ``v6_key``), as the script reads a ticket: a story
-    with a tracked spec has a story file, which holds the ticket's text (the spec's, then its epics block, written to
+    (the key's canonical ``<epic>.<story>``, the key itself its ``ledger_key``), as the script reads a ticket: a story
+    with a tracked spec has a story file, which holds the ticket's text (the spec's, then its description, written to
     a folder of the harness's own outside the checkout), and the entry's description is not read; a story with none
-    has no story file, and its epics block is the entry's description. Only the drain's feed reads, ``find`` and
+    has no story file, and the entry's description is read. Only the drain's feed reads, ``find`` and
     ``read_statuses`` are replaced; ``dispatch_once`` reads what it always read."""
     real_path, real_read, real_find, real_statuses = (
         cli_dispatch.station_feed_path,
@@ -665,14 +664,9 @@ def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
         spec = dispatch_core.resolve_story_spec_path(repo_root, station, ref)
         if spec is not None:
             found.update(plan=str(spec), story_file=str(spec))
-        planning = dispatch_core.planning_specs_dir(repo_root, station).parent
-        blocks: list[str] = []
-        for epics in sorted(planning.glob("epics*.md")) if planning.is_dir() else ():
-            block = dispatch_prelaunch.story_epics_blocks(epics.read_text(encoding="utf-8")).get(normalize(ref))
-            if block is not None:
-                blocks.append(block)
-        if blocks:
-            found["description"] = "\n".join(blocks)
+        description = ticket_entries(repo_root, station).get(normalize(ref), {}).get("description")
+        if description:
+            found["description"] = description
         return found
 
     story_files = Path(tempfile.mkdtemp(prefix="ticket-feed-from-"))
@@ -698,7 +692,7 @@ def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
                     ref=ref,
                     title=key,
                     type="story",
-                    v6_key=key,
+                    ledger_key=key,
                     status=status,
                     story=story,
                     plan=Path(str(plan)) if plan else None,
@@ -830,8 +824,6 @@ def _cycle(
     """
     import os
 
-    from scope_triangle import point_scope_triangle
-
     from pyforge.marshal.cli import dispatch as dispatch_cli
 
     resolved_policy: dict[str, object] | None
@@ -843,7 +835,6 @@ def _cycle(
     real_dispatch_once = dispatch_cli.dispatch_once
 
     def _scoped_dispatch_once(*, slug: str, story: str, **kwargs):
-        point_scope_triangle(tmp_path, slug)
         os.environ["BMAD_ACTIVE_PROJECT"] = slug
         return real_dispatch_once(slug=slug, story=story, **kwargs)
 
@@ -951,16 +942,14 @@ def test_execute_fleet_cycle_dispatches_despite_primary_triangle_naming_another_
     ``execute_fleet_cycle`` itself, not just ``dispatch_once``, reaches the
     launch for a non-steward station while the primary checkout's triangle
     still names pyforge-steward and no ``BMAD_ACTIVE_PROJECT`` is set --
-    called directly, without ``_cycle``'s own ``point_scope_triangle`` +
+    called directly, without ``_cycle``'s own
     env-agreement monkeypatch (that fixture exists to keep pre-64.1 tests
     passing under the retired primary-checkout guard; it would silently
     mask this exact scenario if used here)."""
-    from scope_triangle import point_scope_triangle
 
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": ["64-1-drain-cycle"]})
-    point_scope_triangle(tmp_path, "pyforge-steward")
     monkeypatch.chdir(tmp_path)
     harness = FakeBuildHarness()
     ledger_harness = FakeHarness({"pyforge-marshal": (("64-1-drain-cycle", "backlog"),)})
@@ -1043,7 +1032,6 @@ def test_queued_story_without_a_tracked_spec_is_refused_naming_mrs_disp_005(
 ) -> None:
     _init_git_repo(tmp_path)
     # Project dir exists, but no spec file is written for the queued story.
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     harness = FakeBuildHarness()
@@ -1064,7 +1052,6 @@ def test_a_non_liveness_refusal_is_not_retried_in_the_next_cycle(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _init_git_repo(tmp_path)
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     campaign_blocked: dict[str, dict[str, str]] = {}
@@ -1095,7 +1082,6 @@ def test_missing_spec_refuse_re_preflights_when_spec_lands(
 ) -> None:
     """Story 28.18: a refused MRS-DISP-005 head dispatches once spec appears."""
     _init_git_repo(tmp_path)
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     specs = dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal")
     specs.mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
@@ -1128,7 +1114,6 @@ def test_unchanged_refuse_predicate_is_rate_limited_across_campaign_cycles(
 ) -> None:
     """Story 28.18: identical refuse predicate journals rate-limited skip."""
     _init_git_repo(tmp_path)
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     ledgers = {"pyforge-marshal": (("22-7-fleet", "backlog"),)}
@@ -1173,7 +1158,6 @@ def test_flag_gate_refuse_re_preflights_when_the_spec_is_edited(
             )
 
     _init_git_repo(tmp_path)
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     specs = dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal")
     specs.mkdir(parents=True)
     (tmp_path / "scripts").mkdir()
@@ -1232,7 +1216,6 @@ def test_unbound_spec_refuse_re_preflights_when_the_spec_gains_verification(
     """Story 65.2 (CAP-274): a drain cycle that met ``MRS-DISP-050`` leaves a campaign block; an unchanged spec stays
     rate-limited, and once the spec binds the next cycle clears the block and dispatches."""
     _init_git_repo(tmp_path)
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     specs = dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal")
     specs.mkdir(parents=True)
     spec = specs / "spec-22-7-fleet.md"
@@ -1280,15 +1263,9 @@ def test_skip_on_blocked_moves_to_the_next_story_and_reports_the_skip(
 ) -> None:
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-steward": ["12-7-live-ocp", "12-8-projects"]})
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(parents=True)
-    (
-        tmp_path
-        / "_bmad-output"
-        / "projects"
-        / "pyforge-marshal"
-        / "planning-artifacts"
-        / dispatch_fleet.QUEUE_CONFIG_FILENAME
-    ).write_text(
+    queue = dispatch_fleet.queue_config_path(tmp_path)
+    queue.parent.mkdir(parents=True)
+    queue.write_text(
         "skip_policies:\n  - station: steward\n    story: 12-7-live-ocp\n    reason: Requires a live OCP cluster.\n",
         encoding="utf-8",
     )
@@ -1857,9 +1834,9 @@ def test_overlapping_declared_surfaces_advise_loudly_but_never_block(
 
 
 def test_merge_through_finalize_chains_the_stations_next_story(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The chain step: the ledger advancing (CAP-4's scoped
-    ``sprint-ledger-sync``) plus the freed station slot is what hands the
-    station its next story on the following cycle -- no second landing path."""
+    """The chain step: the story leaving the backlog (CAP-4's finalize marks
+    its plan) plus the freed station slot is what hands the station its next
+    story on the following cycle -- no second landing path."""
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": ["22-7-fleet", "22-8-next"]})
     monkeypatch.chdir(tmp_path)
@@ -1931,9 +1908,7 @@ def test_unreadable_station_ledger_is_reported_never_read_as_drained(
 def test_order_overrides_decide_which_story_a_station_gets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": ["22-7-fleet", "22-8-next"]})
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(
-        parents=True, exist_ok=True
-    )
+    dispatch_fleet.queue_config_path(tmp_path).parent.mkdir(parents=True, exist_ok=True)
     dispatch_fleet.queue_config_path(tmp_path).write_text(
         "order_overrides:\n  marshal:\n    - 22-8-next\n", encoding="utf-8"
     )
@@ -1953,9 +1928,7 @@ def test_malformed_queue_override_file_is_reported_not_silently_ignored(
 ) -> None:
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": []})
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(
-        parents=True, exist_ok=True
-    )
+    dispatch_fleet.queue_config_path(tmp_path).parent.mkdir(parents=True, exist_ok=True)
     dispatch_fleet.queue_config_path(tmp_path).write_text("order_overrides: [unbalanced\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     report = _cycle(
@@ -1990,14 +1963,11 @@ def _drain_args(**overrides) -> argparse.Namespace:
 def _run_drain(tmp_path: Path, args: argparse.Namespace, **kwargs) -> int:
     import os
 
-    from scope_triangle import point_scope_triangle
-
     from pyforge.marshal.cli import dispatch as dispatch_cli
 
     real_dispatch_once = dispatch_cli.dispatch_once
 
     def _scoped_dispatch_once(*, slug: str, story: str, **kwargs):
-        point_scope_triangle(tmp_path, slug)
         os.environ["BMAD_ACTIVE_PROJECT"] = slug
         return real_dispatch_once(slug=slug, story=story, **kwargs)
 
@@ -2127,7 +2097,6 @@ def test_a_refused_station_is_remembered_across_supervised_cycles(
     subprocess, so "this station is blocked" must come back from the campaign
     journal, not from a driver's memory."""
     _init_git_repo(tmp_path)
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     ledgers = {"pyforge-marshal": (("22-7-fleet", "backlog"),)}
@@ -2212,9 +2181,7 @@ def _campaign_fixture(tmp_path: Path) -> dict[str, tuple[tuple[str, str], ...]]:
             ],
         },
     )
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(
-        parents=True, exist_ok=True
-    )
+    dispatch_fleet.queue_config_path(tmp_path).parent.mkdir(parents=True, exist_ok=True)
     dispatch_fleet.queue_config_path(tmp_path).write_text(
         # The in-repo analog of queues.yaml's two hand-edited blocks. The
         # `stations:` block it also carried is deliberately absent: that was
@@ -2295,9 +2262,8 @@ def test_eight_station_campaign_replays_without_session_discipline(
     assert held.complete is False
 
     # --- Cycle 3: merge-through-finalize chains each station's next story --
-    # CAP-4's composition (CI-green merge + scoped `sprint-ledger-sync
-    # --project <station>` + spec promotion) is what advances these two
-    # facts; the fleet mode adds no landing path of its own.
+    # CAP-4's composition (CI-green merge, then the plan marked done) is what
+    # advances these two facts; the fleet mode adds no landing path of its own.
     vcs.merged_branches.add(dispatch_core.dispatch_worktree_branch("pyforge-marshal", "22.8"))
     vcs.merged_branches.add(dispatch_core.dispatch_worktree_branch("pyforge-steward", "12.8"))
     process.alive = False
@@ -2669,11 +2635,8 @@ def test_one_stations_raising_dispatch_never_starves_the_rest(tmp_path: Path, mo
     def exploding(*, slug: str, story: str, **kwargs):
         import os
 
-        from scope_triangle import point_scope_triangle
-
         if slug == "pyforge-doctor":  # sorts BEFORE pyforge-marshal
             raise VcsCommandError("worktree vanished under a live session")
-        point_scope_triangle(tmp_path, slug)
         os.environ["BMAD_ACTIVE_PROJECT"] = slug
         return real_dispatch_once(slug=slug, story=story, **kwargs)
 
@@ -4489,25 +4452,11 @@ def test_once_the_ledger_promotes_the_next_story_dispatches(tmp_path: Path, monk
     assert report.complete is False
 
 
-class _LedgerReadRecorder(FakeHarness):
-    """A ``HarnessPort`` double that records, then refuses, every v6 ledger read (marshal Story 139.26)."""
-
-    def __init__(self) -> None:
-        super().__init__({})
-        self.ledger_reads: list[Path] = []
-
-    def ledger_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
-        self.ledger_reads.append(path)
-        raise HarnessError(f"the drain opened the v6 ledger at {path}")
-
-
-def _v6_checkout_with_no_breakdown(tmp_path: Path, slug: str) -> tuple[_LedgerReadRecorder, FakeVcs, list[str]]:
-    """A checkout from before the move: a tracked v6 ledger and story spec, and no initiative breakdown. The
-    harness double and the version-control double record each ledger read and refuse it."""
+def _checkout_with_no_breakdown(tmp_path: Path, slug: str) -> tuple[FakeHarness, FakeVcs, list[str]]:
+    """A checkout whose initiative holds no breakdown, with a story file of the station. The version-control double
+    records each read of ``origin/main`` and refuses it."""
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={slug: ["23-7-next-implementable"]})
-    ledger = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "sprint-status-ledger.yaml"
-    ledger.write_text("development_status:\n  23-7-next-implementable: backlog\n", encoding="utf-8")
     vcs = FakeVcs(tmp_path)
     vcs.dirty = True
     remote_reads: list[str] = []
@@ -4517,18 +4466,17 @@ def _v6_checkout_with_no_breakdown(tmp_path: Path, slug: str) -> tuple[_LedgerRe
         raise VcsCommandError(f"the drain read {path} at {ref}")
 
     vcs.file_text_at_ref = _record_remote_read  # type: ignore[method-assign]
-    return _LedgerReadRecorder(), vcs, remote_reads
+    return FakeHarness({}), vcs, remote_reads
 
 
-def test_a_station_with_no_ticket_breakdown_is_reported_and_its_v6_ledger_is_never_opened(
+def test_a_station_with_no_ticket_breakdown_is_reported_and_nothing_else_is_read(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Marshal Story 139.26 (MARSHL-CAP-307): the drain reads one feed, the ticket tree. A station whose initiative
-    holds no breakdown is a cycle plan whose ``ledger_error`` names the missing breakdown; neither the local v6
-    ledger (``HarnessPort.ledger_story_statuses``) nor ``origin/main``'s copy (``VcsPort.file_text_at_ref``) is
-    read, even with the tracked ledger on disk."""
+    holds no breakdown is a cycle plan whose ``ledger_error`` names the missing breakdown; ``origin/main``
+    (``VcsPort.file_text_at_ref``) is not read in its place."""
     slug = "pyforge-herald"
-    harness, vcs, remote_reads = _v6_checkout_with_no_breakdown(tmp_path, slug)
+    harness, vcs, remote_reads = _checkout_with_no_breakdown(tmp_path, slug)
     monkeypatch.chdir(tmp_path)
     plan = cli_dispatch.plan_station_cycle(
         repo_root=tmp_path,
@@ -4548,7 +4496,6 @@ def test_a_station_with_no_ticket_breakdown_is_reported_and_its_v6_ledger_is_nev
         harness=harness,
         mint_wave_id=lambda: "w-139-26",
     )
-    assert harness.ledger_reads == []
     assert remote_reads == []
     assert plan.ledger_error is not None
     assert "holds no ticket breakdown" in plan.ledger_error
@@ -4557,14 +4504,14 @@ def test_a_station_with_no_ticket_breakdown_is_reported_and_its_v6_ledger_is_nev
     assert plan.backlog == ()
 
 
-def test_the_drain_names_the_missing_breakdown_for_stories_on_a_station_and_opens_no_v6_ledger(
+def test_the_drain_names_the_missing_breakdown_for_stories_on_a_station(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Marshal Story 139.26: ``--station`` with ``--stories`` on a station whose initiative holds no breakdown is
-    refused with the drain's feed finding, ``MRS-DRAIN-015``, naming the missing breakdown; no ledger is read and
-    nothing is provisioned."""
+    refused with the drain's feed finding, ``MRS-DRAIN-015``, naming the missing breakdown; nothing is
+    provisioned."""
     slug = "pyforge-herald"
-    harness, vcs, remote_reads = _v6_checkout_with_no_breakdown(tmp_path, slug)
+    harness, vcs, remote_reads = _checkout_with_no_breakdown(tmp_path, slug)
     monkeypatch.chdir(tmp_path)
     build_harness = FakeBuildHarness()
     code = run_fleet_drain(
@@ -4577,7 +4524,6 @@ def test_the_drain_names_the_missing_breakdown_for_stories_on_a_station_and_open
     )
     out = capsys.readouterr().out
     assert code != EXIT_OK
-    assert harness.ledger_reads == []
     assert remote_reads == []
     assert build_harness.dispatched == []
     finding = next(f for f in json.loads(out)["findings"] if f["code"] == "MRS-DRAIN-015")
@@ -4758,7 +4704,7 @@ def _fu_row(slug: str, story: str, *, status: str = "open") -> str:
     candidate = deferred_work.followup_review_candidate(
         _fu_spec(),
         normalize(story),
-        f"_bmad-output/projects/{slug}/planning-artifacts/specs/spec-{story}.md",
+        f"_bmad-output/projects/{slug}/specs/spec-{story}.md",
     )
     assert candidate is not None
     return deferred_work.render_followup_review_entry(candidate, promoted_date="2026-09-28").replace(
@@ -5328,11 +5274,12 @@ def test_the_harness_done_re_plan_judges_the_next_follow_up_by_its_own_runs_only
 def test_the_sprint_ledger_twin_reads_done_before_during_and_after(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """No ledger key is added, flipped or re-queued: the tracked twin is byte-identical across a launch."""
+    """No status is added, flipped or re-queued: a project `sprint-status-ledger.yaml` is byte-identical across a
+    launch, since nothing reads or writes it."""
     _fu_env(tmp_path, monkeypatch)
     vcs = _FollowupVcs(tmp_path)
     statuses = _fu_seed_station(tmp_path, vcs, _FU_SLUG, [(_FU_STORY, _fu_spec(), "open")])
-    twin = tmp_path / "_bmad-output" / "projects" / _FU_SLUG / "planning-artifacts" / "sprint-status-ledger.yaml"
+    twin = tmp_path / "_bmad-output" / "projects" / _FU_SLUG / "sprint-status-ledger.yaml"
     twin.write_text(f"development_status:\n  {_FU_STORY}: done\n", encoding="utf-8")
     before = twin.read_bytes()
     ledgers = {_FU_SLUG: statuses}

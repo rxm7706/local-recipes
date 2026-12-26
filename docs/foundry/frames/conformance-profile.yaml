@@ -8,7 +8,7 @@
 #
 # When a loader that puts a Frame into an agent's context lands (marshal-token-economy
 # `[context.wire]`), THIS FILE CHANGES FIRST: Section 9 requires the trust posture to
-# be declared here, never inferred (spec-pyforge-steward Constraint STEWRD-CAP-6).
+# be declared here, never inferred (steward's constraint STEWRD-CAP-6).
 implementation: PyForge in-repo Frame preflight (pyforge.steward.frames)
 version: "2026.9.16"
 specification: draft-mcandrew-frame-spec-00

@@ -12,7 +12,7 @@ warnings: []
 deferred: []
 ---
 
-<!-- Note: this spec was written directly to the tracked `planning-artifacts/specs/` home
+<!-- Note: this spec was written directly to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` home
      (rather than staged first in the gitignored Tier-3 `implementation-artifacts/`) because
      this dev session runs in a worktree whose `implementation-artifacts` symlink resolves
      outside the worktree; the sandbox's worktree-isolation guard correctly refuses a write
@@ -91,10 +91,8 @@ producer's live artifact" this story's own acceptance criteria require.
   --what --why --migration --deadline --reason-link --publish` (`NOTICE_TYPES =
   ("deprecation","fix","eol")`, line ~615), `success create <project_name> --evidence-notice
   <component> ...` (line ~484).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/
   adoption-register.md` § 2 (row: `bmad-os-changelog, bmad-os-changelog-social | utility-skills
   | herald | ...`) -- read-only reference; already correct, not edited.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/
   release-cadence.md` step 7 ("Mason — suite refresh") -- read-only cross-reference: the trigger
   event the new procedure responds to; file itself is steward-owned (AD-11), not edited.
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` -- read-only
@@ -153,15 +151,15 @@ producer's live artifact" this story's own acceptance criteria require.
 - findings:
   - `[false]` `[reject]` Blind Hunter: spec frontmatter `status: 'in-review'` conflicts with the same-pass ledger flip to `done` — refuted: this step's own Finalize section writes `status: done` into the spec before HALT; the reviewed diff was staged mid-pass, between the "set in-review" instruction and Finalize, so the mismatch is resolved by this same workflow step, not a residual defect.
   - `[low]` `[reject]` Blind Hunter: spec frontmatter has no `updated:` field, unlike sibling done specs (`spec-17-1-...`, `spec-17-2-...`) — true, but the fix is to edit this build's spec (frontmatter hygiene only, no code/behavior consequence); rejected per the "fix is to edit this build's spec" rule.
-  - `[low]` `[reject]` Blind Hunter: spec frontmatter `context: []` despite relying on `epics.md`/`SPEC.md`/`adoption-register.md` — true, same rejection ground as above (spec-only fix).
+  - `[low]` `[reject]` Blind Hunter: spec frontmatter `context: []` despite relying on `tickets.toml`/the initiative ticket/`adoption-register.md` — true, same rejection ground as above (spec-only fix).
   - `[low]` `[reject]` Blind Hunter: Code Map cites `NOTICE_TYPES` at cli.py:615, but it's defined in `notices.py:106` (cli.py:615 is a use site) — verified true; spec-only citation-accuracy fix, rejected per the "fix is to edit this build's spec" rule.
   - `[low]` `[reject]` Blind Hunter: Code Map cites "line ~484" for `--evidence-notice`, but the flag itself is added at cli.py:519 (484 is the subparser's own instantiation) — verified true; same rejection ground (spec-only).
-  - `[false]` `[reject]` Blind Hunter: the Never section's quoted phrase "a routing-note change only" does not appear in `epics.md`/`epics-with-stories.md` — refuted: the spec attributes the quote to "the compiled epic context" (`epic-18-context.md`), not `epics.md`; that file contains the phrase verbatim (soft-wrapped across two lines) at its own lines 34-35. The reviewer checked the wrong source.
+  - `[false]` `[reject]` Blind Hunter: the Never section's quoted phrase "a routing-note change only" does not appear in `tickets.toml`/`epics-with-stories.md` — refuted: the spec attributes the quote to "the compiled epic context" (`epic-18-context.md`), not `tickets.toml`; that file contains the phrase verbatim (soft-wrapped across two lines) at its own lines 34-35. The reviewer checked the wrong source.
   - `[low]` `[patch]` Blind Hunter: the numbered release-comms procedure in `SKILL.md`'s AD-2 section starts at "0." folding a framing caveat into the same sequence as steps 1-4, risking a reader mistaking "0." for an executable step — fixed: moved the caveat into a lead-in sentence before the list; the list now starts at 1 and still names both skills, `herald notice`, `herald success`, and `AD-10` (all pinned tokens preserved; `pyforge-herald-test` reconfirmed green, 1248 passed).
   - `[low]` `[patch]` Blind Hunter: no tracked artifact records why this story stops at documentation rather than a live release run, for a future reader — fixed via a shipped-code path instead of editing the spec: added a paragraph to `test_release_comms_routing.py`'s module docstring citing the durable sources (`spec-bmad-suite-lifecycle` CAP-3 Success criteria, AD-2) instead of relying solely on the ephemeral, gitignored `epic-18-context.md` cache.
   - `[low]` `[patch]` Edge Case Hunter: `test_producer_check_would_fail_and_name_a_missing_producer_dir`'s `present_dir, absent_dir = PRODUCER_SKILL_DIRS` 2-tuple unpack would raise `ValueError` (masking the intended AD-10 assertion) if `PRODUCER_SKILL_DIRS` ever grows past two entries — fixed: rewritten as `*present_dirs, absent_dir = PRODUCER_SKILL_DIRS` with an explicit `len(...) >= 2` precondition assertion, so the test degrades gracefully instead of crashing on an arity change.
   - `[low]` `[reject]` Edge Case Hunter: the spec's Acceptance Criteria says "no file outside herald's own surface... is touched," but the diff also touches the new spec file and the ledger flip — true as a reading of that AC bullet, but the fix is to reword spec prose (no shipped-code consequence); rejected per the "fix is to edit this build's spec" rule.
-  - `[false]` `[reject]` Intent Alignment Auditor: reported the diff implements a documentation-only reading (B/C) while the story's recoverable intent language ("one release... has its note produced through them") points to live execution (Reading A), and that the resolution rests on an out-of-diff artifact — refuted on the merits: `spec-bmad-suite-lifecycle/SPEC.md`'s own HERALD-CAP-3 "Success" criterion (routing table + persona citation + meta-test) does not require a live-fire run, and `ARCHITECTURE-SPINE.md` AD-2 defines the routing note's durable home as the persona skill, not a live release execution — both are durable, tracked, independently-checkable sources (not the ephemeral compiled-context cache alone), so Reading B/C is the intended, evidenced scope rather than an under-delivery.
+  - `[false]` `[reject]` Intent Alignment Auditor: reported the diff implements a documentation-only reading (B/C) while the story's recoverable intent language ("one release... has its note produced through them") points to live execution (Reading A), and that the resolution rests on an out-of-diff artifact — refuted on the merits: `spec-bmad-suite-lifecycle`'s own HERALD-CAP-3 "Success" criterion (routing table + persona citation + meta-test) does not require a live-fire run, and `ARCHITECTURE-SPINE.md` AD-2 defines the routing note's durable home as the persona skill, not a live release execution — both are durable, tracked, independently-checkable sources (not the ephemeral compiled-context cache alone), so Reading B/C is the intended, evidenced scope rather than an under-delivery.
 
 ## Design Notes
 
@@ -190,7 +188,7 @@ check → changelog draft → social draft → `herald notice`/`herald success` 
 herald-local meta-test proving that procedure and the AD-10 producer check. Both the register's
 naming of herald as sole wielder and `CLAUDE.md`'s silence on the two skills were verified
 unchanged. Flipped `18-2-release-comms-go-through-bmad-os-changelog-and-social` from `blocked`
-to `done` in `sprint-status-ledger.yaml` (same-commit convention per steward Story 46.2's own
+to `done` (same-commit convention per steward Story 46.2's own
 precedent).
 
 **Files changed:**
@@ -198,8 +196,6 @@ precedent).
 - `src/shared/packages/pyforge-herald/tests/meta/test_release_comms_routing.py` (new) -- 7 tests
   machine-checking the routing text, the AD-10 producer check (live + synthetic negative case),
   the register row, and `CLAUDE.md`'s silence.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml` -- `18-2-...`
-  flipped `blocked` → `done`.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-18-2-....md` (this file, new).
 
 **Review findings breakdown:** 11 findings across 4 layers (Blind Hunter 8, Edge Case Hunter 2,
@@ -225,7 +221,7 @@ are covered by a passing test, not just the happy path).
 `updated:` field, empty `context:` list, two imprecise Code Map line citations) remain true of
 this spec file but carry no functional consequence -- noted here rather than silently dropped.
 
-## Criteria from v6 epics.md (Story 18.2)
+## Criteria (Story 18.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — (after steward 46.2 — cross-station: ledger `blocked`, AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-3 • AD-2
 **Surface:** `.claude/skills/bmad-agent-herald/SKILL.md` (routing), the register § 2 row (one AGENTS.md pointer line only, AD-2/AD-11), `herald notice` / `success` inputs, `adoption-register.md` § 2 rows

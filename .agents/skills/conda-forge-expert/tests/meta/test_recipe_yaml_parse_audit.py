@@ -266,7 +266,7 @@ def test_no_crm_sentinel_keys_in_recipe_yaml() -> None:
         "key (G121); repair by hand against the sibling meta.yaml:\n" + "\n".join(unexpected)
     )
     assert not stale, (
-        "allowlisted leak(s) no longer present; remove the entry:\n" + "\n".join(stale)
+        "allowlisted leak(s) not present; remove the entry:\n" + "\n".join(stale)
     )
 
 

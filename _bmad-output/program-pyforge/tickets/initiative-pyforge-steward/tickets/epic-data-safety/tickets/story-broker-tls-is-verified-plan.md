@@ -10,7 +10,6 @@ baseline_commit: "58ee07a0"
 baseline_revision: "7841e5c84e9b348737f2de84cc0f66fcb2a442f2"
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -228,9 +227,8 @@ production settings check refuses it.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `41-4-broker-tls-is-verified`. Host never imports `pyforge.*`. Truststore first; explicit bundle path second; never `verify=False` semantics in a deployed profile.
+Ledger key `41-4-broker-tls-is-verified`. Host never imports `pyforge.*`. Truststore first; explicit bundle path
+second; never `verify=False` semantics in a deployed profile.
 
 **Block If:** Implementation would add a flag that re-enables `CERT_NONE` in production.
 
@@ -242,7 +240,7 @@ Ledger key `41-4-broker-tls-is-verified`. Host never imports `pyforge.*`. Trusts
 
 - [x] Settings change + stage-1 check
 - [x] Tests: production/local matrix
-- [x] Ledger `41-4-broker-tls-is-verified` → `review`; **`done` is the landing step's** (the Tier-3 feed `sprint-ledger-sync` promotes from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
+- [x] Ledger `41-4-broker-tls-is-verified` → `review`; **`done` is the landing step's** (the Tier-3 feed a status is promoted from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
 
 ## Verification
 
@@ -433,7 +431,7 @@ OS trust store — is deferred separately, not patched here.
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 41.4). Sprint change proposal:
+`tickets.toml` Story 41.4). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
 Governing contract: `spec-pyforge-unifying-strategy` UNIFY-CAP-21 (a broker link is authenticated, not only encrypted), beside
@@ -644,7 +642,6 @@ entrypoint demoted stage-1 refusals to a debug log and booted with empty default
   `CELERY_BROKER_URL` on the real production leaf.
 - `src/platform/tests/test_startup_required_settings.py` — autouse fixture clears
   the broker env keys, so the second stage-1 condition cannot decide its cases.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
   — `41-4-broker-tls-is-verified: backlog → review`.
 
 ### Review findings breakdown
@@ -773,7 +770,7 @@ Follow-up pass, all from `src/platform` in the `platform-ci-test` env:
   ledger value survives. `scripts/.spec-surface-baseline.json` will report
   `surface-changed` until the fleet reconciliation pass stamps it (deferred above).
 
-## Criteria from v6 epics.md (Story 41.4)
+## Criteria (Story 41.4)
 
 As a platform operator,
 I want `rediss://` brokers verified against the corporate CA with `CERT_NONE` confined to the laptop,
@@ -783,6 +780,6 @@ So that an encrypted-looking broker link is actually authenticated.
 **Given** the story spec `spec-41-4-broker-tls-is-verified.md` **When** its acceptance criteria run **Then** they pass
 **And** Given production settings and a `rediss://` broker, when loaded, then `ssl_cert_reqs` is `CERT_REQUIRED` and `ssl_ca_certs` points at the configured bundle.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-21`. Restored on the evidence of `archive-v6/epics.md` line 2585, the archived Story 41.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-21 (a broker link is authenticated, not only encrypted; minted 2026-11-25 by Story 141.1 from the 2026-0
+The entry covers `UNIFY-CAP-21`.

@@ -132,17 +132,15 @@ _RENDER_SCREENSHOT_TIMEOUT_MS = 20_000
 
 class _DeckQuietHandler(http.server.SimpleHTTPRequestHandler):
     """``SimpleHTTPRequestHandler`` logs every GET to stderr, which buries
-    whatever this gate is supposed to report. Ported from board.py's own
-    ``_LayoutQuietHandler``; renamed only for this module's naming
-    convention."""
+    whatever this gate is supposed to report."""
 
     def log_message(self, *_args):  # noqa: D102
         pass
 
 
 def _serve_dist_dir(directory: Path) -> tuple[socketserver.TCPServer, int]:
-    """Serve a built deck's ``dist/`` over an ephemeral loopback port --
-    ported from board.py's own ``_serve_layout_dir``. Chromium needs a real
+    """Serve a built deck's ``dist/`` over an ephemeral loopback port.
+    Chromium needs a real
     HTTP origin, not ``file://``: the deck is a Vite bundle with
     dynamically-imported JS chunks, and Chromium blocks cross-origin
     fetch/module-import under ``file://`` (this story's spec: Boundaries &
@@ -154,8 +152,8 @@ def _serve_dist_dir(directory: Path) -> tuple[socketserver.TCPServer, int]:
 
 
 def _suppress_close(close: Callable[[], None]) -> None:
-    """Run a cleanup callable, swallowing anything it raises -- ported from
-    board.py's own ``_suppress_close``: a browser/socket that fails to shut
+    """Run a cleanup callable, swallowing anything it raises: a
+    browser/socket that fails to shut
     down is not a render verdict, and letting it propagate would replace
     every already-captured slide with one vacuous error. Catches
     ``SystemExit`` too, not just ``Exception``: this module's own per-slide

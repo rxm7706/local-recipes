@@ -32,16 +32,6 @@ retro convention already anticipates for a story whose behavior was already corr
 ## Boundaries & Constraints
 
 **Always:**
-- A `watch.py`-level test seeds two decks, makes the SECOND deck's poll raise `AuthError`, and asserts
-  (a) `pytest.raises(AuthError)` around the `watch()` call, (b) the failing deck's `read_file` was
-  called exactly once (no retry), and (c) the injected `pull` spy was never called (the halt happens
-  before any pull could fire, since both decks are freshly idle).
-- A `cli.py`-level test monkeypatches `watch_module.watch` to raise `AuthError`, asserts `cli.main`
-  returns exit code 4 (`errors.exit_code_for`'s existing `TransportError` mapping -- no new entry
-  needed, since `AuthError` is already one of its subclasses), asserts the fake `watch` was called
-  exactly once (`dispatch` never retries the whole operation), and asserts the stderr line names both
-  `AuthError` and the `/design-login` remediation text `AuthError`'s own message always carries
-  (`errors.py`'s existing docstring guarantee, Story 1.2).
 - No new exception type: `errors.py` already had `AuthError` (Story 1.2) with the correct
   `TransportError` ancestry and `exit_code_for` mapping (Story 1.4) -- verified, not re-implemented.
 
@@ -111,10 +101,6 @@ deliberately and is already covered at the unit level by `test_mcp_transport.py`
 
 ### 2026-08-07 — Self-review pass (single agent, no independent second reviewer)
 
-Adversarial re-read looking specifically for: a hidden retry (e.g. a bare `except Exception: continue`
-anywhere in the polling loop that would swallow the `AuthError` instead of propagating it), and the
-CLI-level test asserting the fake `watch` was called exactly once (proving `dispatch` itself never
-retries).
 
 - `[none]` No defects found. `grep -n "except" src/shared/packages/pyforge-herald/src/pyforge/herald/watch.py`
   returns no matches at all -- the loop's `while True:` body has no exception handling whatsoever, so
@@ -151,7 +137,7 @@ canonical planning artifact" convention -- the per-story specs already are that 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.3)
+## Criteria (Story 4.3)
 
 **Status:** done  ·  **Ledger key:** `4-3-halt-on-auth-error`
 

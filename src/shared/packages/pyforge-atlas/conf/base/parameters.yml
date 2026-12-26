@@ -13,7 +13,7 @@
 #   - atlas_phase._TTL_GATED (the F/G/G'/H/K/L gate-column map)
 #   - guides/atlas-operations.md cadence table
 #   - cve_manager CVE_TTL_DAYS=7, mapping_manager MAPPING_TTL_DAYS=7
-#   - archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § FR-3 named values (EPSS 1 d, CWE 90 d, eol 7 d,
+#   - FR-3's named values (EPSS 1 d, CWE 90 d, eol 7 d,
 #     Phase P 30 d)
 
 ttls:
@@ -58,10 +58,10 @@ ttls:
   vcs_registry_versions: 604800                 # 7 d (PHASE_L_TTL_DAYS; legacy tracks per-registry *_fetched_at — a B-wave story may split per source)
   vcs_live_health: 86400                        # 1 d (PHASE_N_TTL_DAYS; live signals change fast)
   # -- upstream_discovery
-  trending_candidates: 86400                    # 1 d (daily discovery cadence, no legacy equivalent) [future_consumer: 13.1]
+  trending_candidates: 86400                    # 1 d (daily discovery cadence; no conda-forge-expert TTL to cite) [future_consumer: 13.1]
   # Story 21.4 Tier 1 external-refresh cadences: WEEKLY, matching the sibling
   # vcs_registry_versions / vcs_upstream_versions default for slow-moving
-  # package-catalog sources (no legacy equivalent to cite — documented as such).
+  # package-catalog sources (no conda-forge-expert TTL to cite — documented as such).
   # Keyed by the CATALOG ENTRY name (kedro-catalog-check rejects a ttls key that
   # is not a catalog entry — the trending_candidates precedent). Consumed by the
   # three refresh_* trigger nodes in pipelines/upstream_discovery/nodes.py.
@@ -92,12 +92,12 @@ freshness:
 
 # `refresh_cadences:` — the SCHEDULE cadence (seconds) for the three § 3.4
 # external-refresh assets (Story B5; spine AD-6). DECLARATIVE only: C1 consumes this
-# to emit the Dagster Schedules (DW-B5-2); B5 asserts it == the legacy TTLs as a
+# to emit the Dagster Schedules (DW-B5-2); B5 asserts it == the conda-forge-expert tasks' TTLs as a
 # fixture (pyforge.atlas.datasets.LEGACY_REFRESH_TTLS; schedule-as-fixture, AC-1).
 # `dagster` is NEVER imported in package code (AD-1). Keyed by the catalog store
 # dataset name. NEVER conflate with `ttls:` (row-level fetch TTL) or `freshness:`
-# (AD-15 consumer gate). All three are WEEKLY (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4:
-# vdb-refresh / update-cve-db / update-mapping-cache weekly).
+# (AD-15 consumer gate). All three are WEEKLY (vdb-refresh /
+# update-cve-db / update-mapping-cache).
 refresh_cadences:
   vulnerability_vdb_store: 604800          # 7 d (vdb-refresh weekly bootstrap; vuln-db env)
   vulnerability_osv_offline_store: 604800  # 7 d (update-cve-db; cve_manager CVE_TTL_DAYS=7)
@@ -107,7 +107,7 @@ refresh_cadences:
 # git-tracked, hand-curated list of `{repo_full_name}` entries — config-only, edited
 # by hand for a future audit batch with NO code change (`load_org_audit_candidates`
 # reads it verbatim; `ttls:` above is the sibling declared-config precedent this
-# mirrors). NOT committed current scope per SPEC.md's own non-goal ("Treating the
+# mirrors). NOT committed current scope per the Spec's own non-goal ("Treating the
 # June-2026 org-audit package list as committed current scope") — the list below is
 # seeded from org-audit-precedent.md's June-2026 Microsoft "material gaps" candidates
 # purely as illustrative starting data. Every run RE-VERIFIES each entry fresh against

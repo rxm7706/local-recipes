@@ -1,6 +1,6 @@
 """External-refresh assets for the three § 3.4 separately-built stores (Story B5).
 
-The migration's boundary (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.4 / §5.2 / §5.4) brings three
+The dataflow's boundary brings three
 out-of-pipeline stores into scope as **scheduled external-refresh assets** in their domain pipelines:
 
 - AppThreat vdb (``vulnerability_vdb_store``, FLIP(B5)) — refreshed by the ``vdb-refresh``
@@ -38,7 +38,7 @@ out-of-pipeline stores into scope as **scheduled external-refresh assets** in th
    keeps it fresh). ``load()`` surfaces the marker (``is_stale()`` / ``staleness()``).
 
 4. **Schedule is DECLARATIVE only; Dagster wiring is C1 (AD-1/AD-6).** The cadence lives in
-   ``params:refresh_cadences`` (== the legacy TTLs, :data:`LEGACY_REFRESH_TTLS`, and
+   ``params:refresh_cadences`` (== the conda-forge-expert tasks' TTLs, :data:`LEGACY_REFRESH_TTLS`, and
    cross-checked against the independent ``ttls`` block) and is fixture-tested here;
    ``dagster`` is NEVER imported (AD-1 denylist). The ``dagster-dryrun`` gate + the concrete
    refresher injection both land at C1 (DW-B5-2).
@@ -78,12 +78,11 @@ from .vdb_boundary import coerce_cvss_score
 logger = logging.getLogger(__name__)
 
 # One week in seconds — the cadence all three refresh assets share
-# (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4:
-# "vdb-refresh / update-cve-db / update-mapping-cache weekly").
+# (vdb-refresh, update-cve-db and update-mapping-cache, weekly).
 WEEKLY_SECONDS = 604_800
 
 # One day in seconds — the discovery cadence added by Story 13.1 (``trending_candidates``
-# has no legacy weekly equivalent to inherit). Shared here rather than duplicated as a
+# has no weekly conda-forge-expert task to take a cadence from). Shared here rather than duplicated as a
 # local literal in both the dataset and its trigger node (review finding, Story 13.1).
 DAILY_SECONDS = 86_400
 
@@ -93,21 +92,18 @@ DAILY_SECONDS = 86_400
 DEFAULT_REFRESH_TIMEOUT_SECONDS = 900
 DEFAULT_REFRESH_MAX_RETRIES = 3
 
-# The legacy tasks' TTLs the declarative cadence MUST match (schedule-as-fixture,
-# AC-1). Keyed by the catalog store dataset name; values in seconds with the legacy
-# source cited. ``params:refresh_cadences`` is asserted == this table AND (for the two
+# The conda-forge-expert tasks' TTLs the declarative cadence MUST match (schedule-as-fixture,
+# AC-1). Keyed by the catalog store dataset name; values in seconds with each
+# task cited. ``params:refresh_cadences`` is asserted == this table AND (for the two
 # stores that also carry a `ttls` entry) cross-checked against the independent `ttls`
 # block by tests/unit/pipelines/test_refresh_schedule_fixtures.py.
 LEGACY_REFRESH_TTLS: dict[str, int] = {
     # vdb-refresh: the AppThreat vdb is rebuilt on the weekly bootstrap cadence
-    # (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4; conda-forge-expert `vdb-refresh` pixi task,
-    # vuln-db env).
+    # (conda-forge-expert `vdb-refresh` pixi task, vuln-db env).
     "vulnerability_vdb_store": WEEKLY_SECONDS,
-    # update-cve-db: cve_manager.CVE_TTL_DAYS = 7 (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4;
-    # conf `ttls` mirror).
+    # update-cve-db: cve_manager.CVE_TTL_DAYS = 7 (conf `ttls` mirror).
     "vulnerability_osv_offline_store": WEEKLY_SECONDS,
     # update-mapping-cache: mapping_manager.MAPPING_TTL_DAYS = 7
-    # (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §5.4).
     "pypi_conda_map_store": WEEKLY_SECONDS,
 }
 
@@ -763,11 +759,11 @@ class MappingCacheDataset(ExternalRefreshDataset):
     **Q6 semantics (deviation recorded, AD-10):** under consolidation Phase C is the
     AUTHORITATIVE mapping source, so ``g10_spelling`` provenance + no-clobber are honored
     WITHIN the Phase C export (the node's rank-based collapse) — NOT against an independent
-    higher-provenance flat-cache entry (that model is superseded by consolidation). To keep
+    higher-provenance flat-cache entry (consolidation does not use that model). To keep
     the compatibility shim byte-continuous for the authoring readers (DW-B5-1 deferred), the
     dataset **MERGES** the export onto the last-good cache: Phase C wins on conflict, and a
-    ``pypi_name`` present only in the old cache is RETAINED (never silently dropped — the
-    fix for the legacy full-overwrite regression).
+    ``pypi_name`` present only in the old cache is RETAINED (never silently dropped, as
+    a full overwrite would drop it).
 
     **AD-13:** an EMPTY export (a degenerate/empty Phase C run) is NOT written over a good
     cache — keep last-good + mark stale. The mapping refresh never fetches remotely (it

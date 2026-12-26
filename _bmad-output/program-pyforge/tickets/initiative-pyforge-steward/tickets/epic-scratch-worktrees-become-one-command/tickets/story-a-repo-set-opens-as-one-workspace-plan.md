@@ -29,7 +29,7 @@ baseline_revision: 69298271500222597047416a4edbf7104280ceb7
 
 ## Boundaries & Constraints
 
-**Never:** Implement 13.4 teardown/reporting. Own-worktrees-only HARD rule still holds. Never `scripts/bmad-switch`.
+**Never:** Implement 13.4 teardown/reporting. Own-worktrees-only HARD rule still holds.
 
 </intent-contract>
 
@@ -39,7 +39,7 @@ baseline_revision: 69298271500222597047416a4edbf7104280ceb7
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — start help text
 - `src/shared/packages/pyforge-steward/tests/unit/test_workspace_repo_set.py` — multi-repo start + missing-member naming
 - `.steward/repo-sets.example.yaml` — tracked example registry
-- [spec-multi-repo-workspaces/SPEC.md](./spec-multi-repo-workspaces/SPEC.md) — registry-location Spec Change Log
+- `spec-multi-repo-workspaces` — registry-location Spec Change Log
 
 ## Spec Change Log
 
@@ -67,11 +67,11 @@ baseline_revision: 69298271500222597047416a4edbf7104280ceb7
 ## Auto Run Result
 
 - **Summary:** `steward workspace start <feature>` detects a `projects.<feature>` entry in `.steward/repo-sets.yaml`, creates one worktree per registered repo on branch `f-<feature>`, writes `.steward/workspaces/f-<feature>.code-workspace`, and fails with named missing members (no partial start, no path guessing). Single-repo 13.1 start unchanged when the slug is not a registered project.
-- **Files changed:** `workspace.py`, `cli.py`, `test_workspace_repo_set.py`, `.steward/repo-sets.example.yaml`, `spec-multi-repo-workspaces/SPEC.md`, this spec.
+- **Files changed:** `workspace.py`, `cli.py`, `test_workspace_repo_set.py`, `.steward/repo-sets.example.yaml`, `spec-multi-repo-workspaces`, this spec.
 - **Review findings:** none requiring patch.
 - **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 13.3)
+## Criteria (Story 13.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-13.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-76
 **Given** a declarative `[projects.<slug>]` repo set **Then** `steward workspace start

@@ -366,7 +366,7 @@ def add_config_subparser(subparsers: argparse._SubParsersAction) -> None:
         help=(
             "Render the composed policy into LOOP_HOME/.bmad-loop/policy.toml "
             "(the file bmad-loop hard-codes). Overwrites it whole. Refused "
-            "(MRS-SPIN-019) while the loop homes are parked."
+            "(MRS-LOOP-019) while the loop homes are parked."
         ),
     )
     parser.add_argument(
@@ -475,10 +475,8 @@ def _policy_fields_payload(effective: policy.EffectivePolicy) -> dict[str, objec
 PROJECT_POLICY_FILENAME = "marshal-policy.toml"
 
 #: Where the policy of a project slug that names no station lives, relative to
-#: the repo root: the place every project's policy had before the move to the
-#: ticket tree. Only the eight stations have an initiative, so only their
-#: policies moved (Story 139.8).
-PROJECT_POLICY_RELPATH = "_bmad-output/projects/{slug}/planning-artifacts/marshal-policy.toml"
+#: the repo root: only the eight stations have an initiative (Story 139.8).
+PROJECT_POLICY_RELPATH = "_bmad-output/projects/{slug}/marshal-policy.toml"
 
 #: The repo-defaults policy layer (AD-16 layer 2 of 4) -- tracked, repo-wide
 #: decisions every station inherits. Documented since Story 1.10; read here
@@ -569,33 +567,6 @@ def _editable_checkout_root() -> Path | None:
     return candidate if is_repo else None
 
 
-def checkout_root() -> Path:
-    """The source checkout this module runs from: the `__file__`-anchored half
-    of `repo_root()` under its own name (Story 115.1, CAP-229).
-
-    For the scripts this package loads install-free from the checkout it ships
-    in (`scripts/promote_sprint_status.py`, `scripts/fleet_scan.py`): they are
-    source code beside this package, never project data, so they are never
-    looked up under `repo_root()` -- which tests redirect into a sandbox
-    (`monkeypatch.setattr(deploy, "repo_root", ...)`) and which, under an
-    installed package, falls back to the invocation directory's repository.
-    Returns the ancestor only when it carries `_PACKAGE_SOURCE_RELPATH`; under
-    an installed layout there is no checkout above `__file__`, and this raises
-    `RepoRootUnresolvedError` -- never an `IndexError`, never a guessed root.
-    The callers degrade on it: `cli/land.py`'s two loaders return `None`
-    (`MRS-LAND-011`), and `cli/deploy.py::_repair_tier3_feed` folds it into
-    `MRS-DEPLOY-027`.
-    """
-    editable = _editable_checkout_root()
-    if editable is None:
-        raise RepoRootUnresolvedError(
-            f"no source checkout above {str(Path(__file__))!r}: the scripts this "
-            f"package loads from {str(_PACKAGE_SOURCE_RELPATH)!r}'s checkout are absent "
-            "under an installed layout"
-        )
-    return editable
-
-
 def conventional_project_policy_path(slug: str) -> Path:
     """The conventional project-policy path for ``slug`` (Story 139.8): ``marshal-policy.toml`` in a station's
     initiative folder, ``pyforge.core.planning_store.initiative_dir``, the station named in its short or its
@@ -609,8 +580,7 @@ def conventional_project_policy_path(slug: str) -> Path:
 
 def project_policy_fence(root: Path, slug: str) -> Path:
     """The folder a project policy must resolve inside before the gate runs what it declares (Story 139.8): a
-    station's initiative folder; for a slug that names no station, its own folder under ``_bmad-output/projects/``,
-    as before the move."""
+    station's initiative folder; for a slug that names no station, its own folder under ``_bmad-output/projects/``."""
     try:
         return initiative_dir(root, slug)
     except PlanningStoreError:
@@ -643,12 +613,7 @@ class RepoRootUnresolvedError(PyforgeError, Exception):
     consumer reports it could not evaluate rather than composing bare
     defaults. ``cli/gate.py::evaluate_gate`` turns it into its one
     could-not-evaluate finding; ``cli/main.py::main`` relays it from any
-    other consumer as one stderr line plus the UNEVALUABLE exit.
-
-    Also raised by ``checkout_root()`` (Story 115.1) when no source checkout
-    sits above this module; its callers never relay it: ``cli/land.py``'s
-    loaders return ``None`` and ``cli/deploy.py`` folds it into
-    ``MRS-DEPLOY-027``."""
+    other consumer as one stderr line plus the UNEVALUABLE exit."""
 
     def __init__(self, message: str) -> None:
         super().__init__(message)
@@ -803,9 +768,8 @@ def run_config(args: argparse.Namespace) -> int:
         # passed by hand every time, so the common invocation silently returns
         # Marshal's bare defaults -- `verify_commands = ()`, i.e. NO gate, which
         # is worse than the wrong gate. AD-16 fixes the precedence but not where
-        # the middle layer lives; this fixes that at
-        # `<project>/planning-artifacts/marshal-policy.toml`, tracked so a fresh
-        # clone has it. An explicit --project-policy still wins.
+        # the middle layer lives; `conventional_project_policy_path` does, at a
+        # tracked file, so a fresh clone has it. An explicit --project-policy still wins.
         candidate = conventional_project_policy_path(project_slug)
         if candidate.is_file():
             policy_source = candidate

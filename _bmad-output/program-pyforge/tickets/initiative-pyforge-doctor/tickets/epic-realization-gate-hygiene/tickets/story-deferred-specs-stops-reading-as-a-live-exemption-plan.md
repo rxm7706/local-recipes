@@ -47,9 +47,9 @@ silently accumulating.
   terminal Spec and a finding).
 - Content corrections (the `spec-golden-path-conda-blind-spot` open-question list, the
   `spec-intelligence-hub` rationale clause) are corrected to match what the named
-  Spec's own `SPEC.md` says today, not restated from memory.
+  Spec's own initiative ticket says today, not restated from memory.
 - The new unit test resolves each entry's Spec status live (reads the tracked
-  `SPEC.md`), not against a frozen fixture, so it catches the next inert entry rather
+  the initiative ticket), not against a frozen fixture, so it catches the next inert entry rather
   than only today's three.
 
 **Never:**
@@ -66,7 +66,7 @@ silently accumulating.
 |----------|--------------|---------------------------|----------------|
 | Entry naming an already-terminal Spec, no further condition | `spec-agentic-sdlc-autonomy`, `spec-artifact-chain-reconciliation` in `DEFERRED_SPECS` | Both entries deleted | n/a |
 | Entry naming a Spec pending a status flip this same pass | `spec-chain-currency-sweep`, flipping to `shipped` this pass | Deleted **iff** the Spec reads a terminal status at implementation time; otherwise left as-is | n/a |
-| Entry with a stale open-question list | `spec-golden-path-conda-blind-spot` entry lists 4 questions, only 2 of which match the Spec's actual 5 (`SPEC.md:13-17`) | List corrected to the Spec's actual five (selector grammar, provisioning, coverage floor, warn-promotability, unscoped-union default); de-registration criterion kept verbatim | n/a |
+| Entry with a stale open-question list | `spec-golden-path-conda-blind-spot` entry lists 4 questions, only 2 of which match the Spec's actual 5 (`the initiative ticket:13-17`) | List corrected to the Spec's actual five (selector grammar, provisioning, coverage floor, warn-promotability, unscoped-union default); de-registration criterion kept verbatim | n/a |
 | Entry with a factually wrong rationale clause | `spec-intelligence-hub` entry's rationale says "only nebari-infrastructure-core is absent" (false since `recipes/nebari-infrastructure-core/recipe.yaml` landed 2026-09-07) | Clause dropped; entry de-registered **iff** the Spec reads `ready` at implementation time | n/a |
 | Constitutive Spec with no entry today | `spec-pyforge-charter`, `in-progress`, eight capabilities, zero epics/ledger keys, registered nowhere | Registered with reason "a constitutive Spec whose DOCTOR-CAP-20/4/5/6/8 are document-integrity properties no story can pick up" | n/a |
 | A future inert entry | Any `DEFERRED_SPECS` entry whose named Spec later reaches a terminal status | New unit test fails the suite | Test failure, not silent |
@@ -109,7 +109,7 @@ silently accumulating.
   - `[low]` `[reject]` Unit test only checks open status, not narrative de-registration criteria — out of story scope; open-status guard is the stated deliverable.
   - `[medium]` `[patch]` `spec-intelligence-hub` de-registration not pinned — added `test_deferred_specs_story_21_1_reconciliation` negative membership assertions.
   - `[low]` `[patch]` `spec-pyforge-charter` registration not test-adopted — same test asserts key presence and exact reason string.
-  - `[false]` `[defer]` Charter SPEC.md still says unregistered — pre-existing doc drift in steward/governance prose; no chain-completeness consumer.
+  - `[false]` `[defer]` Charter the initiative ticket still says unregistered — pre-existing doc drift in steward/governance prose; no chain-completeness consumer.
   - `[false]` `[defer]` Code Map line refs stale (`:716`, `:87-135`) — cosmetic spec doc only.
   - `[false]` `[patch]` Test used `_frontmatter_from_text` instead of `_frontmatter` — switched to public path reader.
   - `[maybe-false]` `[defer]` Glob could return ambiguous slug matches — sorted first match; no duplicate slug paths exist today.
@@ -122,7 +122,7 @@ silently accumulating.
 
 Status: done
 
-**Summary:** Reconciled `DEFERRED_SPECS` in `board.py` against live Spec statuses: removed three inert/ready-to-de-register entries (`spec-artifact-chain-reconciliation`, `spec-chain-currency-sweep`, `spec-intelligence-hub`), corrected drifted rationale for `spec-golden-path-conda-blind-spot` and `spec-bmad-cursor-interactive-routing`, registered `spec-pyforge-charter`, rewrote the invariant comment, and added unit tests that read live `SPEC.md` files plus pin Story 21.1 membership changes.
+**Summary:** Reconciled `DEFERRED_SPECS` in `board.py` against live Spec statuses: removed three inert/ready-to-de-register entries (`spec-artifact-chain-reconciliation`, `spec-chain-currency-sweep`, `spec-intelligence-hub`), corrected drifted rationale for `spec-golden-path-conda-blind-spot` and `spec-bmad-cursor-interactive-routing`, registered `spec-pyforge-charter`, rewrote the invariant comment, and added unit tests that read live the initiative ticket files plus pin Story 21.1 membership changes.
 
 **Files changed:**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` — dict reconciliation and invariant comment
@@ -137,8 +137,8 @@ Status: done
 
 **Residual risks:** `spec-agentic-sdlc-autonomy` retained because live status is `ready` (contradicts static AC slug list from the 2026-09-09 audit snapshot). `spec-golden-path-conda-blind-spot` remains registered while its narrative de-registration criteria appear satisfied — operator-confirmed removal still pending.
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor (owns `sources/board.py`) • batch § 2.3 C8 • doctor-B1 • guild-E2 • warden-E1 • mars-A-E2
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` (the `DEFERRED_SPECS` dict at `:87-135` and its exit-rule comment at `:84-86`), `tests/unit/test_sources_board.py`
-**Given** the guard at `board.py:716` is `if status not in OPEN_SPEC_STATUSES or slug in DEFERRED_SPECS: continue`, so an entry naming a Spec outside `{draft,ready,in-progress}` suppresses nothing while still reading as a live exemption to every human and agent who greps it (audited 2026-09-09: **3 of 7** entries in that state) **When** the dict is reconciled against live Spec statuses and given a stated invariant **Then** `spec-agentic-sdlc-autonomy` and `spec-artifact-chain-reconciliation` are deleted; `spec-chain-currency-sweep` is deleted **iff** its Spec reads a terminal status at implementation time (it flips to `shipped` this same pass); the `spec-golden-path-conda-blind-spot` entry's open-question list is corrected to the Spec's actual five (**selector grammar, provisioning, coverage floor, warn-promotability, unscoped-union default** — `spec-golden-path-conda-blind-spot/SPEC.md:13-17`; only the first two of the four currently listed match), its de-registration criterion kept verbatim; the `spec-intelligence-hub` entry's rationale drops the factually wrong "only nebari-infrastructure-core is absent" clause (`recipes/nebari-infrastructure-core/recipe.yaml` landed 2026-09-07) and the entry is de-registered **iff** that Spec reads `ready` at implementation time; `spec-pyforge-charter` is **registered** with the reason "a constitutive Spec whose DOCTOR-CAP-20/4/5/6/8 are document-integrity properties no story can pick up" (`in-progress`, eight capabilities, zero epics, zero ledger keys, registered nowhere today); the comment above the dict carries the invariant *every slug in this dict names a Spec whose `status:` is in `OPEN_SPEC_STATUSES`* plus the second exit condition the rule lacks (*or its Spec reaches a terminal status, at which point `:716` exempts it anyway*); and a unit test asserts every entry's named Spec resolves to an open status, so the next inert entry fails the suite instead of accumulating
+**Given** the guard at `board.py:716` is `if status not in OPEN_SPEC_STATUSES or slug in DEFERRED_SPECS: continue`, so an entry naming a Spec outside `{draft,ready,in-progress}` suppresses nothing while still reading as a live exemption to every human and agent who greps it (audited 2026-09-09: **3 of 7** entries in that state) **When** the dict is reconciled against live Spec statuses and given a stated invariant **Then** `spec-agentic-sdlc-autonomy` and `spec-artifact-chain-reconciliation` are deleted; `spec-chain-currency-sweep` is deleted **iff** its Spec reads a terminal status at implementation time (it flips to `shipped` this same pass); the `spec-golden-path-conda-blind-spot` entry's open-question list is corrected to the Spec's actual five (**selector grammar, provisioning, coverage floor, warn-promotability, unscoped-union default** — the `spec-golden-path-conda-blind-spot` Spec, lines 13-17; only the first two of the four currently listed match), its de-registration criterion kept verbatim; the `spec-intelligence-hub` entry's rationale drops the factually wrong "only nebari-infrastructure-core is absent" clause (`recipes/nebari-infrastructure-core/recipe.yaml` landed 2026-09-07) and the entry is de-registered **iff** that Spec reads `ready` at implementation time; `spec-pyforge-charter` is **registered** with the reason "a constitutive Spec whose DOCTOR-CAP-20/4/5/6/8 are document-integrity properties no story can pick up" (`in-progress`, eight capabilities, zero epics, zero ledger keys, registered nowhere today); the comment above the dict carries the invariant *every slug in this dict names a Spec whose `status:` is in `OPEN_SPEC_STATUSES`* plus the second exit condition the rule lacks (*or its Spec reaches a terminal status, at which point `:716` exempts it anyway*); and a unit test asserts every entry's named Spec resolves to an open status, so the next inert entry fails the suite instead of accumulating

@@ -7,10 +7,8 @@ status: done
 authored: "spec-first, ahead of implementation (operator instruction 2026-08-09: seed -> Dream -> Spec -> code)"
 owner-dream: docs/dreams/pyforge-doctor.md
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md'
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md'
   - '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py'
-  - '{project-root}/src/shared/packages/pyforge-doctor/tests/unit/test_sources_deps_independence.py'
 ---
 
 ## Intent
@@ -115,7 +113,7 @@ dependency is tidiness, not correctness.
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `6-10-independence-is-structural-for-every-source: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.10)
+## Criteria (Story 6.10)
 
 **Type:** feature • **Effort:** S • **Deps:** S-6.9 • **FR/AD:** FR-15; AD-11, AD-12
 **Surface:** `tests/meta/test_source_independence.py`
@@ -131,6 +129,6 @@ artifact)
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 793: Story 6.10's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

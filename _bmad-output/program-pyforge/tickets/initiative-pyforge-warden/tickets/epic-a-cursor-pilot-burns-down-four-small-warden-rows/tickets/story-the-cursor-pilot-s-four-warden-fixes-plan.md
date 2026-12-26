@@ -8,9 +8,9 @@ difficulty: 'easy'
 story: 38-1-the-cursor-pilot-s-four-warden-fixes
 spec: spec-pyforge-warden
 surface:
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/report.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py
@@ -25,7 +25,7 @@ surface:
   - src/shared/packages/pyforge-warden/tests/unit/test_config_currency_policy_share.py
   - src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py
   - src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-cursor-pilot-burns-down-four-small-warden-rows/tickets/story-the-cursor-pilot-s-four-warden-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -105,10 +105,9 @@ Ledger key: `38-1-the-cursor-pilot-s-four-warden-fixes`. Type / Effort / Deps: f
 - Commit messages carry no `Co-Authored-By` line and no AI attribution, and a subject never starts with `Story N.M: `.
 
 **Never:**
-- Hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; edit or add a row's `location:` or `summary:` line; change
+- Hand-edit the initiative ticket; edit or add a row's `location:` or `summary:` line; change
   `data/report-schema.json`.
 - Push with `PYFORGE_PREFLIGHT_SKIP=1`, merge, open the pull request, or use `--admin`.
-- `pixi add`, `pixi update`, `scripts/bmad-switch`, or a bare `spec_surface_check.py --write-baseline`.
 - Take on a fix that grows past about 30 lines of production code, or needs a ruling, a governance file, a Spec text
   change or an outward act. Leave that row `open` and name it in the Spec Change Log.
 
@@ -218,7 +217,7 @@ operator's choice of 2026-11-30 ("Cursor fixes them"), Cursor closes W1 and W2 o
   test exit 1 on its assertion with its production line reverted, exit 0 restored) and re-ran `prove-row` for the four
   rows (exit 0 each). The independent audit's PASS stands; the merge follows a green full preflight and CI.
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As an operator who needs the burn-down gates to hold for a harness other than Claude,
 I want Cursor to fix four small warden rows under those gates,
@@ -227,13 +226,12 @@ So that each closure carries its own proof and the audit can say what the gates 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-warden` WARDEN-CAP-5, WARDEN-CAP-6 and WARDEN-CAP-8 (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, `src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/report.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/currency.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/config.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py`, `src/shared/packages/pyforge-warden/tests/unit/test_waiver.py`, `src/shared/packages/pyforge-warden/tests/unit/test_report.py`, `src/shared/packages/pyforge-warden/tests/unit/test_config.py`, `src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py`
-**Spec:** `planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
 **Given** four open warden rows, DW-6-8-5, DW-6-5-2, DW-6-3-4 and DW-5-1-5, each re-read against main `44cf4ac1f8`
 **When** Cursor writes each row's test first, sees it fail on the unchanged code, makes the smallest fix, and proves the row with `pyforge steward preflight prove-row <DW-id> --station warden`
 **Then** each row is `resolved` with a resolution line that cites a path:line or a commit SHA and a test node, `deferred-work-check` and `hunk-survival-check` exit 0, and `pyforge-warden-test`, `pyforge-warden-live-test` and `lint-types` exit 0
 **And** a full `pr-preflight` exits 0 on HEAD and posts the `pyforge/preflight-full` receipt, and the audit's verdict for each § 2 failure class (caught, prevented or missed) is written in the story spec
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-5` and `WARDEN-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 2076, the archived Story's `**FR/AD:**` field: `spec-pyforge-warden` CAP-5, CAP-6 and CAP-8 (realized, no text change).
+The entry covers `WARDEN-CAP-5` and `WARDEN-CAP-6`.

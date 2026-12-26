@@ -68,7 +68,6 @@ Status: done
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py` — cursor-specific `wire.reason` branch
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml` — annotating comment
 - `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py` — 1 new test
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — 28-29 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix; no separate review-loop pass for this docs-scoped fix.
 
@@ -81,7 +80,7 @@ Status: done
 **Commands:**
 - `pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py -v` — expected: 89 passed
 
-## Criteria from v6 epics.md (Story 28.29)
+## Criteria (Story 28.29)
 
 As a marshal operator,
 I want the `wire` layer's dispatch-time reason to name the real, permanent cause for cursor, and a recorded, evidence-based verdict on whether switching to copilot is worth it,
@@ -94,6 +93,6 @@ So that a future operator does not re-discover either finding from scratch, and 
 **And** the copilot alternative is recorded as an operator decision point, not silently pursued or silently dropped — a real go/no-go given the quota history and the wrap-composition rework cost, not this story's own call to make
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-175`. Restored: `MARSHL-CAP-175` from `archive-v6/epics.md` line 4861 (Story 28.29's `**FR/AD:**` line: `token-economy CAP-2`).
+The entry covers `MARSHL-CAP-175`.

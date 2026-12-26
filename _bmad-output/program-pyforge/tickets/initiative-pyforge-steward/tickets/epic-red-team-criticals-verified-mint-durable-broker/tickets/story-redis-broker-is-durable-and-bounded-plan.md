@@ -10,11 +10,9 @@ baseline_revision: d6cae4759395dd0293ac0a89fc607f9205950900
 followup_review_recommended: false
 severity: CRITICAL
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-local-ocp-hybrid-environment/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-bmad-suite-channel-is-a-governed-product/tickets/story-redis-is-hardened-still-ephemeral-plan.md
   - src/platform/deploy/charts/platform/templates/redis-deployment.yaml
   - src/platform/deploy/charts/platform/values.yaml
@@ -120,12 +118,10 @@ a declared trim policy, DLQ retention is declared. Prove it with a real
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `40-2-redis-broker-is-durable-and-bounded`. Broker and cache URLs
-stay distinct (canopy:AD-10; `connect_event_broker` refuses a shared URL). Official
-`redis:7` image under `restricted-v2` with overlay-nulled UID (12.7 evidence).
-No new pixi dependency (`django-celery-results` is not pinned; not needed).
+Ledger key `40-2-redis-broker-is-durable-and-bounded`. Broker and cache URLs stay distinct
+(canopy:AD-10; `connect_event_broker` refuses a shared URL). Official `redis:7` image
+under `restricted-v2` with overlay-nulled UID (12.7 evidence). No new pixi dependency
+(`django-celery-results` is not pinned; not needed).
 
 **Block If:** Implementation would give the **cache** a PVC; move Celery or
 Channels onto redis-cache; add a Redis operator, Sentinel or a third Redis
@@ -167,7 +163,7 @@ broker and cache. Deleting the DLQ on restart.
       (Story 40.2)"; `spec-local-ocp-hybrid-environment` CAP-3: note the
       broker supersession; Dream sizing table storage row.
 - [x] Ledger `40-2-redis-broker-is-durable-and-bounded` → `review` then
-      `done` via `sprint-ledger-sync`.
+      `done`.
 
 ## Design notes
 
@@ -251,7 +247,7 @@ Verification: `pixi run -e platform-dev -- python -m pytest -o addopts= tests/te
 
 Residual risks: broker PVC sizing remains operator responsibility; R-9/R-10 deferred bus/Celery ack semantics unchanged.
 
-## Criteria from v6 epics.md (Story 40.2)
+## Criteria (Story 40.2)
 
 As a platform operator,
 I want `redis-broker` on a PVC with AOF, a required `maxmemory` below a required memory limit, no stored Celery results, and TTL on applied-id keys,
@@ -265,6 +261,6 @@ So that a broker restart loses no queued task, stream entry, pending entry, DLQ 
 **And** a real `redis-server` kill/restart preserves the stream entry, the PEL entry, the DLQ and the applied key — and the test fails with `--appendonly no`
 **And** the two 12.6 `emptyDir` invariants are re-scoped to the cache role
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-11` and `UNIFY-CAP-8`. Restored on the evidence of `archive-v6/epics.md` line 2535, the archived Story 40.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-8, CAP-11, canopy:FR-30 • canopy:AD-8, canopy:AD-10, canopy:AD-12, canopy:AD-15 • RFC-2, RFC-4 • red-tea
+The entry covers `UNIFY-CAP-11` and `UNIFY-CAP-8`.

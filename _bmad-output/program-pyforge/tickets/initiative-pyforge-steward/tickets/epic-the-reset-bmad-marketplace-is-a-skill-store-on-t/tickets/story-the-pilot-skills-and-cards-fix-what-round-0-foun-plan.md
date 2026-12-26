@@ -144,13 +144,13 @@ mutant was killed; 243 tests passed; a scratch re-render `diff -r` empty twice; 
 |---|---|---|---|---|
 | 1 | yes | `_validate_skill_name`, the BOM refusal | Does not name the expected name, so AC4 and loop-1 § Fixes overstate | Name it; extend the needle |
 | 2 | yes | the name-rule tests | The non-UTF-8 and no-frontmatter suffixes are unpinned; no test writes a non-UTF-8 `SKILL.md` | A bytes case; suffixes in the needles |
-| 3 | yes | `epics.md` Story 109.7; this spec's Boundaries | Still say the story "takes the cards' Sources block" from a DW row whose `partial:` line keeps the placement open | Name only the contradiction |
+| 3 | yes | `tickets.toml` Story 109.7; this spec's Boundaries | Still say the story "takes the cards' Sources block" from a DW row whose `partial:` line keeps the placement open | Name only the contradiction |
 | 4 | no | `_load_yaml` | Its `RecursionError` catch survives removal | A nested index case |
 | 5 | no | test names and comments | Still say "tagged release" | "Versioned" |
 | 6 | no | card Install vs Sources; README | "Release" in Install, "pre-release" in Sources | One word |
 | 7 | no | warden `steps.md`; AC2; the pin | "A newer `osv-scanner`" overstates: 2.4.x is newer and inside the range | "2.5 or later" |
 | 8 | no | AC2, Approach 2 | Pip and conda forms for both; `osv-scanner` has conda and the release binary | Say which |
-| 9 | no | `epics.md` Surface | Omits the PR template, the workflow and the new `pixi.toml` read | Name them |
+| 9 | no | `tickets.toml` Surface | Omits the PR template, the workflow and the new `pixi.toml` read | Name them |
 | 10 | no | the Dream entry | Quotes text no file says | Paraphrase |
 | 11 | no | `_sources_html` fallback | Unpinned | A no-sources case |
 | 12 | no | the estate-procedure pin | A reworded sentence survives | Refuse "does not replace" too |
@@ -161,7 +161,7 @@ All twelve rows landed the same day, in the reviewer's wording where one was giv
 name; the no-frontmatter needles carry the suffix; a non-UTF-8 `SKILL.md` and a deeply nested `index.yaml` are refused
 cases; the fallback text has a case; test names say "versioned". The card's Install section and the README say "the
 rolling `pages-site` pre-release", as Sources does. Warden's step 0 says "`osv-scanner` 2.5 or later … is outside that
-range", and AC2 and Approach 2 name the install forms per engine. `epics.md` and the Boundaries name only the Sources
+range", and AC2 and Approach 2 name the install forms per engine. `tickets.toml` and the Boundaries name only the Sources
 block's contradiction; the Surface names the PR template, the README, the workflow and the `pixi.toml` read; the Dream
 entry paraphrases. 366 tests pass with ruff, format and mypy clean. A last verification pass follows.
 
@@ -173,21 +173,21 @@ deleted first is `diff -r` empty; every requested mutant was killed; the Boundar
 
 | Row | Location | Finding |
 |---|---|---|
-| 1 | `epics.md` Epic 109 paragraph | Still says "the cards' Sources block", the claim loop-2 row 3 narrowed |
+| 1 | `tickets.toml` Epic 109 paragraph | Still says "the cards' Sources block", the claim loop-2 row 3 narrowed |
 | 2 | `_sources_html`, the empty-mapping fallback | Unpinned |
 | 3 | README § Install | The "pre-release" wording is unpinned |
-| 4 | the how-to, the DW `partial:` line, `epics.md`, this spec | Still call `pages-site` a "release" |
+| 4 | the how-to, the DW `partial:` line, `tickets.toml`, this spec | Still call `pages-site` a "release" |
 | 5 | README § Not built yet | Names the source "GitHub release", the ambiguity the cards fixed |
-| 6 | `epics.md` Surface | Omits the regenerated `.claude-plugin/marketplace.json` |
+| 6 | `tickets.toml` Surface | Omits the regenerated `.claude-plugin/marketplace.json` |
 
 ## Fixes (loop 3)
 
 All six landed the same day: the epic paragraph names the contradiction only; an empty `sources` mapping and the README's
-two sentences are pinned; the how-to, the DW line, `epics.md` and this spec say "pre-release"; README § Not built yet
+two sentences are pinned; the how-to, the DW line, `tickets.toml` and this spec say "pre-release"; README § Not built yet
 names "a versioned GitHub release of the listing"; the Surface names the Claude manifest. No further loop. 109.7 is
 `done`.
 
-## Criteria from v6 epics.md (Story 109.7)
+## Criteria (Story 109.7)
 
 As a teammate following a pilot skill in my own repository,
 I want the card, the runbook and the skill text to agree with each other and with what Round 0 found,
@@ -196,15 +196,14 @@ So that I install the engine versions warden accepts, am not told about a reposi
 **Type:** fix • **Effort:** S • **Deps:** 109.2, 109.3, 109.6 • **FR/AD:** FR-44 ← STEWRD-CAP-171; FR-43 ← STEWRD-CAP-170 (the pilot skills' text) • Dream 2026-10-29 (Round 0's teammate-facing findings) • closes `DW-steward-109-6-1`; takes the Sources block's contradiction with the `pages-site` pre-release from `DW-steward-109-3-4` (its placement and the other items stay open)
 **Flag:** none — `type: fix` (`spec-feature-flag-governance` Q1)
 **Surface:** `src/pyforge/steward/marketplace_pages.py` (`_sources_html`, `validate_listing`); `docs/foundry/marketplace/skills/{mason/environment,mason/package,warden/scan}/{SKILL.md,listing.yaml}`; `docs/foundry/marketplace/skills/warden/scan/steps.md`; `docs/foundry/marketplace/index.yaml`; `docs/foundry/marketplace/templates/SKILL.md`; `docs/foundry/marketplace/site/` and `docs/foundry/marketplace/.claude-plugin/marketplace.json` (regenerated); `tests/unit/test_marketplace_pages.py`; `tests/unit/test_pilot_skills.py` (it reads `src/shared/packages/pyforge-warden/pixi.toml`); `docs/foundry/marketplace/README.md`; `.github/PULL_REQUEST_TEMPLATE/marketplace-skill.md`; `.github/workflows/pyforge-station-tests.yml` (`steward_live_paths`)
-**Spec:** `planning-artifacts/specs/spec-109-7-the-pilot-skills-and-cards-fix-what-round-0-found.md`
 **Given** Round 0's Claude Code leg and Story 109.6's review
 **When** a teammate reads a pilot card and follows its skill
 **Then** the Sources block names a versioned GitHub release of the listing and says the rolling `pages-site` pre-release under Install is not one; warden's step 0 installs `deptry` and `osv-scanner` in `pyforge-warden`'s pinned ranges; no pilot `SKILL.md` names local-recipes
 **And** `validate_listing` refuses a skill whose `SKILL.md` frontmatter `name` is not `<scope>-<slug>`, by name; the committed `site/` matches a fresh render
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-44` (FR-44). Restored on the evidence of `archive-v6/epics.md` line 7491, the archived Story 109.7's `**FR/AD:**` field: FR-44 ← CAP-171; FR-43 ← CAP-170 (the pilot skills' text) • Dream 2026-10-29 (Round 0's teammate-facing findings) • closes `DW-steward-109-
+The entry covers `STEWRD-REQ-44` (FR-44).
 
-Also added 2026-12-19 by steward Story 166.2: the entry covers `STEWRD-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 7491, the archived Story 109.7's `**FR/AD:**` field: FR-44 ← CAP-171; FR-43 ← CAP-170 (the pilot skills' text) • Dream 2026-10-29 (Round 0's teammate-facing findings) • closes `DW-steward-109-
+Also added 2026-12-19 by steward Story 166.2: the entry covers `STEWRD-REQ-43` (FR-43).

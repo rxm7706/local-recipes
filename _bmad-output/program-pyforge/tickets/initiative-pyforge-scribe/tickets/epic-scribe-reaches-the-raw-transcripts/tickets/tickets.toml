@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-1-the-scanner-surfaces-what-sessions-said-but-memory-missed"
+ledger_key = "3-1-the-scanner-surfaces-what-sessions-said-but-memory-missed"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-CAP-18"]
 after = ["3.1"]
 hitl = false
 risk = "low"
-v6_key = "3-2-transcripts-join-the-compile-sources"
+ledger_key = "3-2-transcripts-join-the-compile-sources"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["3.2"]
 hitl = false
 risk = "low"
-v6_key = "3-3-the-nightly-compile-gets-a-schedule-and-a-cost-ceiling"
+ledger_key = "3-3-the-nightly-compile-gets-a-schedule-and-a-cost-ceiling"

@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: [oversized]
 deferred: []
 declared_low_risk: false
@@ -38,11 +37,11 @@ Type / Effort / Deps: feature / M / S-46.4.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -168,7 +167,7 @@ The join is READ-ONLY and single-pass per file: nothing in `cli/dispatch.py`, `s
 **Follow-up review recommendation: `true`.** This is a first pass by the workflow's own definition (never entered from a prior `done` spec) and a `high`-verdict finding was patched this pass, which alone triggers the "true" branch. Specific unverified risk: the new `except ValueError: continue` around `classify_layer_kind` silently drops any unrecognized `layer_savings` key with no operator-visible signal (no `Finding`/WARN emitted) -- a genuine future schema-drift bug (e.g. a typo'd or renamed `LayerSavings` field) would vanish from the rollup rather than surfacing anywhere a maintainer would notice. A follow-up pass should assess whether an unrecognized key ought to raise a `WARN`-level `Finding` instead of a silent skip. Secondary, lower-priority gap: the subagent that applied the pass-2 patches did not add a unit test for the new glob-level `OSError` guard, citing that reliably simulating a permission-denied directory in this sandboxed/possibly-root environment is flaky; the fix itself was code-reviewed directly (mirrors the existing directory-missing branch's shape) but is not independently regression-tested.
 
 **Verification performed:**
-- `pixi run -e pyforge-marshal pyforge-marshal-test` -- 7994 passed, 1 skipped, 12 deselected, 1 failed (`test_spin_writes_compression_ladder_sidecar_when_wire_is_enabled`, a pre-existing failure unrelated to this story's files -- it depends on the `headroom` wire-compression binary resolving on `PATH`, which this sandboxed environment does not provide; confirmed unrelated by inspection, it touches `cli/spin.py`'s wire-wrap path, never `core/layer_savings_sources.py` or `cli/status.py`).
+- `pixi run -e pyforge-marshal pyforge-marshal-test` -- 7994 passed, 1 skipped, 12 deselected, 1 failed (`test_loop_writes_compression_ladder_sidecar_when_wire_is_enabled`, a pre-existing failure unrelated to this story's files -- it depends on the `headroom` wire-compression binary resolving on `PATH`, which this sandboxed environment does not provide; confirmed unrelated by inspection, it touches `cli/loop_run.py`'s wire-wrap path, never `core/layer_savings_sources.py` or `cli/status.py`).
 - `pixi run -e pyforge-marshal marshal status --project pyforge-marshal --format json` -- exit 0, valid envelope, `data.savings_rollup_by_harness == {"status": "no-savings-samples", "harnesses": {}}` (this worktree's own `dispatch-runs/` lacks a run with both signals -- the documented "no data yet" state, not a failure).
 - Manual sanity check: `marshal status --project pyforge-marshal --format text` -- exit 0, no crash (rollup line correctly omitted since status is `no-savings-samples`).
 - Direct code read (not just the subagent's self-report) of every patched call site in both `core/layer_savings_sources.py` and `cli/status.py`, confirming each of the 7 patch entries was applied as specified before re-running verification.
@@ -177,13 +176,13 @@ The join is READ-ONLY and single-pass per file: nothing in `cli/dispatch.py`, `s
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.5 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.5 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Status reconcile 2026-09-20
 
 - "Ledger status" line `backlog` → `done`.
 
-## Criteria from v6 epics.md (Story 46.5)
+## Criteria (Story 46.5)
 
 As an operator reading savings,
 I want the journal taxonomy to distinguish silent saves (repo default) from

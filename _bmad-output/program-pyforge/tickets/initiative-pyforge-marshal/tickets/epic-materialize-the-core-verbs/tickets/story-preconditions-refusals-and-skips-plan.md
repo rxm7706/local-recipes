@@ -236,9 +236,6 @@ Paths under `src/shared/packages/pyforge-marshal/` unless noted; module prefix
 - [x] `.../tests/unit/test_seed_plan_types.py` — add `SkippedArtifact` construction/round-trip/
   validation cases and extend the `Plan` cases for `skipped` (round-trip, sorted/unique/disjoint
   rejection, and `skipped=()` default). — the untrusted boundary must reject a corrupt plan.
-- [x] `.../planning-artifacts/specs/spec-pyforge-marshal/.memlog.md` — append a `(change)` entry
-  naming every changed path with test counts, then an `(event)` reconciliation entry. —
-  `spec_surface_reconcile.py`'s drift contract.
 
 **Acceptance Criteria:**
 - Given a clean git repo, a coherent plan, and managed records whose hashes all match, when
@@ -488,7 +485,6 @@ the common refusal fast and its message deterministic, which the AC pins directl
   `pyforge-mason/spec-django-accelerator-framework` (`drift-blind` + `no-baseline`) — are reconciled
   **in this change**, because this gate is deterministic and admits no "pre-existing, not ours"
   outcome. Remedy, both halves: create the missing
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-django-accelerator-framework/.memlog.md`,
   then run the SCOPED first stamp `python scripts/spec_surface_check.py --write-baseline --spec
   pyforge-mason/spec-django-accelerator-framework` (stage the memlog first — `--write-baseline`
   reads `git ls-files`). Not self-laundering: mason governs `src/platform/**` + the steward
@@ -524,13 +520,11 @@ accepts no pending drift. A bare `--write-baseline` (which would accept all 83 s
 drift) was never run.
 
 **Files changed in this pass.**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-django-accelerator-framework/.memlog.md`
   — **created**; closes `drift-blind` by giving the spec a contract hash that can move.
 - `scripts/.spec-surface-baseline.json` — one key added (verified: 1 added, 0 changed, 0 removed).
 - `.../seed/verbs/preconditions.py` — rung 5 fail-closed via `lstat()`; new `_link_target`; stale
   docstring reference corrected.
 - `.../tests/unit/test_seed_verbs_preconditions.py` — 3 tests pinning the above.
-- `.../planning-artifacts/specs/spec-pyforge-marshal/.memlog.md` — reconciliation + patch entries.
 - This spec — `## Verification` bullet corrected, Spec Change Log and Review Triage Log entries.
 
 **Review findings.** 23 unique findings after dedup across Blind Hunter and Edge Case Hunter.
@@ -566,7 +560,7 @@ mechanism confirmed by execution before fixing.
   automated pass rather than the human-invoked operation the tooling's docstring anticipates. The
   reasoning is recorded in both memlogs so it can be audited or reverted.
 
-## Criteria from v6 epics.md (Story 10.4)
+## Criteria (Story 10.4)
 
 As a repo owner,
 I want Genesis to refuse loudly in the situations where it could do harm,
@@ -591,6 +585,6 @@ named, so a skip is visible rather than invisible
 **And** dry-run invocations bypass the clean-worktree requirement (reading is always safe)
 **And** each refusal message states the remedy (P-10)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-107` (FR-85), `MARSHL-REQ-108` (FR-86) and `MARSHL-REQ-109` (FR-87). Restored: `MARSHL-REQ-107` from `archive-v6/epics.md` line 2416 (Story 10.4's `**FR/AD:**` line: `FR-85`); `MARSHL-REQ-108` from `archive-v6/epics.md` line 2416 (Story 10.4's `**FR/AD:**` line: `FR-86`); `MARSHL-REQ-109` from `archive-v6/epics.md` line 2416 (Story 10.4's `**FR/AD:**` line: `FR-87`).
+The entry covers `MARSHL-REQ-107` (FR-85), `MARSHL-REQ-108` (FR-86) and `MARSHL-REQ-109` (FR-87).

@@ -30,4 +30,3 @@ Capabilities reach `rxm7706/python-foundry` (B) one at a time, each by the mode 
 
 ## Notes
 
-- Converted from v6 `## Epic 44` (ledger key `epic-44`: in-progress).

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-43", "HERALD-CAP-44", "HERALD-CAP-45", "HERALD-CAP-46", "H
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-1-the-dossier-is-the-source-and-pages-is-a-render"
+ledger_key = "22-1-the-dossier-is-the-source-and-pages-is-a-render"

@@ -24,7 +24,7 @@ class TestSkillMdConsistency:
         """Fix #1 retired `rattler-build lint` — SKILL.md should not
         prescribe it as a workflow step (the description in passing is OK)."""
         content = SKILL_MD.read_text()
-        # The script no longer uses `rattler-build lint`. SKILL.md may still
+        # The script does not use `rattler-build lint`. SKILL.md may still
         # describe what validate_recipe does conceptually — that's fine.
         # We only fail if SKILL.md instructs to *call* the dead command.
         forbidden = "Run `rattler-build lint`"
@@ -131,7 +131,7 @@ class TestSkillMdConsistency:
             # 2026-08-25 and `dashboard-drift` now lists docs/dashboard/check_render.js
             # in its _RETIRED_CONSOLE_FILES reintroduction gate — so the two gates had
             # become direct contradictions (this test demanded the file exist; the
-            # detector demands it stay gone). Test retired in v8.84.2; the v8.81.0
+            # detector demands it stay gone). The suite holds no such test; the v8.81.0
             # entry's mention of it stays as accurate history.
             "test_dashboard_renders.py",
         }
@@ -157,7 +157,7 @@ class TestSkillMdConsistency:
         import re
         # Match either layout:
         #   .agents/skills/conda-forge-expert/scripts/<name>.py   (canonical; .claude/skills/ links to it)
-        #   .agents/scripts/conda-forge-expert/<name>.py          (entrypoint wrapper, v6.0.0+)
+        #   .agents/scripts/conda-forge-expert/<name>.py          (entrypoint wrapper)
         referenced = set(re.findall(
             r"(?:skills/conda-forge-expert/scripts|scripts/conda-forge-expert)/([A-Za-z_][A-Za-z0-9_-]*\.py)",
             content,

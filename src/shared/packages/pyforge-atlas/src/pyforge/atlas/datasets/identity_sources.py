@@ -1,6 +1,6 @@
-"""Story 21.6 (CAP-3, Phase D identity join) — the four NEW dataset-owned source
-classes that replace the legacy ``scripts/conda-forge-packaging-inventory-
-operations_ot_identity.py``'s live-fetch/parse surfaces: the PURL
+"""Story 21.6 (CAP-3, Phase D identity join) — the four dataset-owned source
+classes that fetch and parse what the identity script (``scripts/conda-forge-
+packaging-inventory-operations_ot_identity.py``) reads as an export: the PURL
 Associator mappings index, the OT project 1 GraphQL board, the
 conda-forge/staged-recipes PR REST API, and a local ``recipes/`` filesystem scan.
 
@@ -14,11 +14,11 @@ classes persist.
   ``ExternalRefreshDataset`` shape: fetches ``mappings-index.json`` once (the
   "index required at bootstrap" half of identity-contract.md's two-tier
   contract) and persists ONE row per associator package, with
-  ``alternative_purls``/``cpes`` already ``; ``-joined the same way the legacy
-  script's own ``from_assoc``/``alt_purls`` emit them onto the output row — the
-  live ``mappings-index.json`` payload embeds these fields inline per record
-  (verified against the legacy script's own working ``lookup_assoc``/
-  ``from_assoc`` call sites, which never perform a second fetch either).
+  ``alternative_purls``/``cpes`` already ``; ``-joined, the form the identity
+  export's columns of the same names carry (``_alt_purls``, ``_join_list``) — the
+  live ``mappings-index.json`` payload embeds these fields inline per record,
+  so one fetch of the index serves every package and no second fetch
+  per package runs.
   :meth:`PurlAssociatorMappingsDataset.fetch_shard` is exposed as a
   forward-compatible per-package enrichment seam for the "shards fetched on
   demand" half of identity-contract.md's contract, callable by a future attended
@@ -28,20 +28,20 @@ classes persist.
   v1 scope decision, not a defect.
 - :class:`OTBoardDataset` (``ot_project_1_board_raw``) —
   cursor-paginated GraphQL fetch of ``organization(login: "OT-FT-CDO")
-  { projectV2(number: 1) { items } }`` (mirrors the legacy
-  ``fetch_project_issues``), credentialed (``github_token``, Story 36.2). A
+  { projectV2(number: 1) { items } }`` (:data:`OT_BOARD_QUERY`),
+  credentialed (``github_token``, Story 36.2). A
   pagination a failure stops part-way never hides (:class:`_HonestPagination`):
   with a store it keeps last-good; with none it writes the pages read; either
   way the marker names the page and the status, and the next run tries again.
 - :class:`StagedRecipesPRDataset` (``discovery_staged_recipes_prs_raw``) — REST
-  fetch of ``conda-forge/staged-recipes`` PRs (paginated, mirrors the legacy
-  ``STAGED_PR_API``) plus a bounded per-open-PR ``files()`` fan-out (mirrors the
-  legacy ``load_staged_prs``'s file-path ranking tier), credentialed
+  fetch of ``conda-forge/staged-recipes`` PRs (paginated, every state)
+  plus a bounded per-open-PR ``files()`` fan-out (the input of the
+  staged-PR map's file-path ranking tier), credentialed
   (``github_token``).
 - :class:`LocalRecipesOverlayDataset` (``discovery_local_recipes_raw``) — a
   plain, uncredentialed filesystem walk over ``${globals:paths.local_recipes_dir}``
   (no cadence/staleness — a local repo-tree walk is cheap and always current),
-  combining the legacy ``load_local_recipes`` + ``load_local_build_status`` into
+  combining the identity script's ``load_local_recipes`` + ``load_local_build_status`` into
   one row-per-recipe-dir frame.
 
 Every class NEVER raises on a fetch/parse failure — AD-13 last-good +
@@ -80,7 +80,7 @@ logger = logging.getLogger(__name__)
 
 
 def _join_list(values) -> str:
-    """``; ``-join non-empty string values (mirrors the legacy script's
+    """``; ``-join non-empty string values (as the identity script's
     ``join_list``)."""
     if not isinstance(values, (list, tuple)):
         return ""
@@ -103,7 +103,7 @@ _PURL_ASSOC_COLUMNS: tuple[str, ...] = (
 
 
 def _alt_purls(rec: dict) -> list[str]:
-    """Mirrors the legacy script's ``alt_purls``: each entry is either a bare
+    """The alternative PURLs of one associator record: each entry is either a bare
     PURL string or a ``{"purl": ...}`` dict. ``rec["alternative_purls"]`` must
     itself be a ``list`` — a malformed payload where it is instead a non-empty
     STRING would otherwise iterate its individual characters (each passing the
@@ -302,7 +302,7 @@ _BOARD_COLUMNS: tuple[str, ...] = ("number", "title", "url", "state", "milestone
 # (e.g. PyPIJsonFanOutDataset's PYPI_JSON_FANOUT_LIMIT).
 _OT_BOARD_MAX_PAGES = 500
 
-# Mirrors the legacy script's fetch_project_issues query verbatim (org
+# The board query, one page per cursor (org
 # "OT-FT-CDO", project number 1, page size 100).
 OT_BOARD_QUERY = """
 query($cursor: String) {
@@ -519,8 +519,8 @@ def parse_ot_board_nodes(nodes: Any) -> list[dict]:
 
 class OTBoardDataset(_HonestPagination, ExternalRefreshDataset):
     """The ``ot_project_1_board_raw`` cursor-paginated GraphQL board fetch
-    (identity-contract.md Source datasets; mirrors the legacy
-    ``fetch_project_issues``). Credentialed: ``credentials: github_token`` (the
+    (identity-contract.md Source datasets; the query is
+    :data:`OT_BOARD_QUERY`). Credentialed: ``credentials: github_token`` (the
     ONE existing per-host GitHub credential, ``vcs_github_api_raw``'s own —
     Kedro resolves the catalog's ``credentials: github_token`` key into the
     ``credentials`` kwarg below at catalog-load time).
@@ -741,18 +741,18 @@ def parse_pr_files_response(payload: Any) -> list[str]:
 
 class StagedRecipesPRDataset(_HonestPagination, ExternalRefreshDataset):
     """The ``discovery_staged_recipes_prs_raw`` REST source (identity-contract.md
-    Source datasets; mirrors the legacy ``load_staged_prs``). Credentialed:
+    Source datasets: every PR, and each open PR's files). Credentialed:
     ``credentials: github_token`` (same host/key as ``vcs_github_api_raw`` /
     ``ot_project_1_board_raw`` — no second GitHub credential key).
 
     ``fetcher`` is the standard 1-arg ``Callable[[str], Any]`` GET convention
     (a full URL in, a parsed JSON list or JSON text out). :meth:`_do_refresh`
-    paginates ``GET /repos/conda-forge/staged-recipes/pulls?state=all`` (mirrors
-    the legacy ``STAGED_PR_API``), then does a BOUNDED per-open-PR
-    ``GET /pulls/{number}/files`` fan-out (mirrors the legacy
-    ``load_staged_prs``'s file-path ranking tier, restricted to open PRs only —
-    the same scope the legacy script's own ``gh pr list --state open --json
-    ...,files`` call covered). A list stopped part-way is :class:`_HonestPagination`'s
+    paginates ``GET /repos/conda-forge/staged-recipes/pulls?state=all``
+    (every state, page by page), then does a BOUNDED per-open-PR
+    ``GET /pulls/{number}/files`` fan-out (the input of the staged-PR
+    map's file-path ranking tier, restricted to open PRs only —
+    a file-path match ranks only on an open PR, so no closed PR's
+    files are read). A list stopped part-way is :class:`_HonestPagination`'s
     (Story 36.2); a PR whose files are not read keeps its last-good file paths, and a refusal
     stops every later request.
     """
@@ -938,16 +938,16 @@ class StagedRecipesPRDataset(_HonestPagination, ExternalRefreshDataset):
 _LOCAL_RECIPES_COLUMNS: tuple[str, ...] = ("dir_name", "names", "url", "build_status")
 
 
-# Hardcoded to THIS repo's own local-recipes tree (mirrors the legacy script's
+# Defaults to THIS repo's own local-recipes tree (as the identity script's
 # own LOCAL_RECIPES_URL / ISSUE_CREATE_REPO / PROJECT_OWNER constants, all of
-# which are similarly this-repo-specific — this story ports the legacy
-# semantics exactly, not a generalized multi-repo overlay).
+# which are this-repo-specific — the overlay is this repo's,
+# not a generalized multi-repo overlay).
 def _local_recipes_tree_url_template() -> str:
     slug = os.environ.get("PYFORGE_ATLAS_LOCAL_RECIPES_REPO_SLUG", "rxm7706/local-recipes")
     return f"https://github.com/{slug}/tree/main/recipes/{{dir}}"
 
 
-# Mirrors the legacy script's CFE_BUILD_STATUS_RE / RECIPE_NAME_RE / TITLE_STOP
+# The identity script's CFE_BUILD_STATUS_RE / RECIPE_NAME_RE / TITLE_STOP,
 # verbatim.
 _CFE_BUILD_STATUS_RE = re.compile(r"(?m)^  cfe-local-build-status:\s*(\S+)")
 _RECIPE_NAME_RE = re.compile(
@@ -986,7 +986,7 @@ _TITLE_STOP = {
 
 
 def _pep503(value: Any) -> str | None:
-    """Mirrors the legacy script's ``pep503_name`` (incl. the trailing
+    """As the identity script's ``pep503_name`` (incl. the trailing
     ``.strip("-")``)."""
     if not isinstance(value, str):
         return None

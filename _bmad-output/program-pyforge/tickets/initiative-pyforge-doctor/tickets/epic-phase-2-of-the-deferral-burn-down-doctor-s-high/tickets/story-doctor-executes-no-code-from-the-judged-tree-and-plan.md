@@ -103,7 +103,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not copy `scripts/fleet_scan.py` or `scripts/pixi_env_matrix.py` into the package.
 - Do not change which ledger transitions count as regressions when both refs resolve.
 - Do not delete or weaken an existing test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 
@@ -172,7 +172,7 @@ Minted 2026-10-02 by operator ruling: start Phase 2 of the deferral burn-down af
 ### 2026-10-02 — Review pass
 - verdicts: 30 findings — high 0, medium 8, low 13, false 8, maybe-false 1
 - findings (Blind Hunter BH1-10, Edge Case Hunter EH1-7, Verification Gap VG1-3, Intent Alignment IA-a..j, in the order the layers reported):
-  - `[medium]` `[patch]` BH1 `_load_dashboard_generate` re-points `REPO_ROOT`/`DREAMS_DIR`/`_PIXI_TASKS` but not `ARCHIVE_DREAMS_DIR` (`scripts/fleet_scan.py:953`) — verified: it is fixed at import from the checkout's root and `_dream_files()` (`:956-971`, reached through `scan_fleet` -> `_fleet_chains`) reads it, so auditing another tree reads the Doctor checkout's archived Dreams; before this change the target's own script computed it from the target. Fix applied: `board._load_dashboard_generate` re-points `ARCHIVE_DREAMS_DIR` to `target.resolve() / "archive" / "docs" / "dreams"` beside the other re-points (`hasattr`-guarded), the block comment names it, and `test_the_loader_points_every_data_path_at_the_target_not_the_checkout` pins it (re-run with the re-point removed: it fails on the checkout's `archive/docs/dreams`).
+  - `[medium]` `[patch]` BH1 `_load_dashboard_generate` re-points `REPO_ROOT`/`DREAMS_DIR`/`_PIXI_TASKS` but not `ARCHIVE_DREAMS_DIR` (`scripts/fleet_scan.py:953`) — verified: it is fixed at import from the checkout's root and `_dream_files()` (`:956-971`, reached through `scan_fleet` -> `_fleet_chains`) reads it, so auditing another tree reads the Doctor checkout's archived Dreams; before this change the target's own script computed it from the target.
   - `[low]` `[patch]` BH2 the env-matrix loader's docstring claims "the same guards" as `board._load_foreign_module` but has no `SystemExit` conversion — the docstring overclaims (the code has the two guards the intent names: `sys.path` restore, `sys.modules` pop). Fix applied: the docstring now names exactly those two guards and says the third is not applied. The suggested dedupe into one shared loader and a `SystemExit` guard are not taken: the checkout's `pixi_env_matrix.py` raises `SystemExit` only inside `update_dream` and under `__main__`, never at import, so the escape is not reachable, and a shared loader is more than a direct correction (factory importing board would couple two independent sources).
   - `[low]` `[reject]` BH3 `locate_checkout_script` is an unanchored walk (a stray `~/scripts/...`, or Doctor installed inside a judged tree) — the intent's Approach specifies exactly this walk, mirroring `keys.locate_http_module`; reaching the judged tree needs it to be an ancestor of Doctor's own install, i.e. the tree whose environment Doctor already runs from, so no new privilege is shown; the anchor would add a marker rule the intent did not ask for. Residual risk recorded in Auto Run Result.
   - `[medium]` `[defer]` BH4 `_is_gather_failure` matches only the `degrade_on_exception` shape, so `chain-layers-audit-unevaluable`, `bmad-drift-unevaluable` and the new head WARN still grade C — verified live by the Intent Alignment layer (each grades C); not caused by this story (they graded C before) and the intent's Approach and ACs pin the exception shape; the head WARN's evidence keys are pinned to `base`/`head`/`target`, so a shared marker needs a contract decision across sources. Latent: `score.grade` is fed only atlas and warden today.
@@ -250,7 +250,7 @@ Status: done
 - `scripts/fleet_scan.py` prints `[fleet] ...` lines to stdout, which pollutes `--json` output of the layers command; unrelated, not recorded as a row.
 - The two deferred entries above stay open.
 
-## Criteria from v6 epics.md (Story 40.1)
+## Criteria (Story 40.1)
 
 As an operator or CI lane reading Doctor's detector verdicts,
 I want Doctor to run only its own code, to read an unresolvable `head` as "cannot evaluate", and to grade a gather that

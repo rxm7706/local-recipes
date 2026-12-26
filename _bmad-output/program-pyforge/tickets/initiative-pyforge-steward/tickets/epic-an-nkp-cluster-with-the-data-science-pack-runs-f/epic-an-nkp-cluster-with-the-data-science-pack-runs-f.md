@@ -14,7 +14,7 @@ risk: low
 
 ## Description
 
-Minted 2026-10-31 from the station Dream's section of the same date (Nebari hosted: NKP on kind, then Hetzner, with the data-science pack) and the operator's four rulings of 2026-10-31: local kind first and Hetzner second; nebi-pack in from day one; the chain on this Dream; the monorepo as the GitOps source on a `nic`-written branch, never `main`. STEWRD-CAP-176..STEWRD-CAP-178 on `spec-pyforge-steward`, FR-50..FR-52 on the PRD, no AD moves (AD-1, AD-8, AD-9 and pap:AD-16 as written). Keys `118-1`..`118-3`, `epic-118` (backlog) and `epic-118-retrospective` (optional) through a worktree-local Tier-3 feed seeded from the tracked twin and `sprint-ledger-sync --project steward`; `marshal-policy.toml` `[epic_surfaces]."118"` added with the mint. No existing story, key or status changed; no blocked key flipped. The Hetzner story stays `backlog` until its operator-owned inputs exist; only the operator flips it `blocked`.
+Minted 2026-10-31 from the station Dream's section of the same date (Nebari hosted: NKP on kind, then Hetzner, with the data-science pack) and the operator's four rulings of 2026-10-31: local kind first and Hetzner second; nebi-pack in from day one; the chain on this Dream; the monorepo as the GitOps source on a `nic`-written branch, never `main`. STEWRD-CAP-176..STEWRD-CAP-178 on `spec-pyforge-steward`, FR-50..FR-52 on the PRD, no AD moves (AD-1, AD-8, AD-9 and pap:AD-16 as written). Keys `118-1`..`118-3`, `epic-118` (backlog) and `epic-118-retrospective` (optional) through a worktree-local Tier-3 feed seeded from the tracked twin; `marshal-policy.toml` `[epic_surfaces]."118"` added with the mint. No existing story, key or status changed; no blocked key flipped. The Hetzner story stays `backlog` until its operator-owned inputs exist; only the operator flips it `blocked`.
 
 ## Outcome
 
@@ -45,4 +45,3 @@ Minted 2026-10-31 from the station Dream's section of the same date (Nebari host
 
 ## Notes
 
-- Converted from v6 `## Epic 118` (ledger key `epic-118`: in-progress).

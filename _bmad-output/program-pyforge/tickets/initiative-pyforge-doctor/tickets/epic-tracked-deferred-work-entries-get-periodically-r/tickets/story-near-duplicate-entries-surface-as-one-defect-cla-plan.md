@@ -51,7 +51,7 @@ comparison.
   (`summary:`, falling back to `reason:` for the flat shape) — matching that module's own
   documented cross-boundary convention.
 
-**Block If:** none identified. The Spec (`SPEC.md` DOCTOR-CAP-6) gives no clustering algorithm or
+**Block If:** none identified. The Spec (the initiative ticket DOCTOR-CAP-6) gives no clustering algorithm or
 similarity threshold, but this is a normal implementation-scoping gap, not a genuine ambiguity:
 `apply_verification_verdicts.py`'s own `_normalize` (casefold + whitespace-collapse, EXACT
 equality only, explicitly never fuzzy — see its own docstring) is direct, on-point, already-shipped
@@ -260,7 +260,7 @@ package.
 but not fully positionally correct — documented explicitly in `_correlate_due_for_verification`'s
 own docstring as an accepted, narrow gap for an already-malformed, advisory-only data state.
 
-## Criteria from v6 epics.md (Story 11.6)
+## Criteria (Story 11.6)
 
 **Given** two or more tracked entries across different projects naming the same file/symbol
 or near-identical summary text **When** the sweep reports **Then** they are grouped as a

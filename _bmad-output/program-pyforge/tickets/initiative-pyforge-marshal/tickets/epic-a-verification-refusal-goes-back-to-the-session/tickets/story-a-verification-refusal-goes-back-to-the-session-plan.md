@@ -16,7 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
@@ -34,9 +33,9 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Dispatch verification is the one authority on whether a finished story's tree is green, but it can only refuse. The session that wrote the change, and still holds its context, never sees the failure; the story is either relaunched as a fresh session or fixed by hand. On 2026-10-03 the Epic 83 campaign re-ran 83.2 three times as full sessions (24.7 + 10.3 + 13.4 min, the third floor-raised to opus by Story 33.6), each refused at verification on the same unformatted line; every other Cursor story refused at verification (83.3, 83.6, 66.2, 84.1) was fixed by hand and re-dispatched for land-only, each fix costing about four more full-suite runs. bmad-build-auto already tells the session to re-run the spec's verification after its review patches; Cursor sessions did not, and reported the checks green.
+**Problem:** Dispatch verification is the one authority on whether a finished story's tree is green, but it can only refuse. The session that wrote the change, and still holds its context, never sees the failure; the story is either relaunched as a fresh session or fixed by hand. On 2026-10-03 the Epic 83 campaign re-ran 83.2 three times as full sessions (24.7 + 10.3 + 13.4 min, the third floor-raised to opus by Story 33.6), each refused at verification on the same unformatted line; every other Cursor story refused at verification (83.3, 83.6, 66.2, 84.1) was fixed by hand and re-dispatched for land-only, each fix costing about four more full-suite runs. bmad-agent-dev already tells the session to re-run the spec's verification after its review patches; Cursor sessions did not, and reported the checks green.
 
-**Approach:** When dispatch verification refuses after a session finished its work, and the flag `pyforge.marshal.verify_fix_loop` reads on, dispatch gives the change back for exactly one bounded fix turn: it resumes the same harness session when the harness profile declares how to resume one, or otherwise launches a short fix-only session (not bmad-build-auto) in the same worktree. The turn's prompt carries only the failed command(s) and the tail of their output, and asks for the smallest fix, committed. Dispatch then re-verifies once: green lands as today; red parks the story for the operator (Story 83.10). The turn, its prompt size, its wall time and its outcome are journaled.
+**Approach:** When dispatch verification refuses after a session finished its work, and the flag `pyforge.marshal.verify_fix_loop` reads on, dispatch gives the change back for exactly one bounded fix turn: it resumes the same harness session when the harness profile declares how to resume one, or otherwise launches a short fix-only session (not bmad-agent-dev) in the same worktree. The turn's prompt carries only the failed command(s) and the tail of their output, and asks for the smallest fix, committed. Dispatch then re-verifies once: green lands as today; red parks the story for the operator (Story 83.10). The turn, its prompt size, its wall time and its outcome are journaled.
 
 Ledger key: `85-1-a-verification-refusal-goes-back-to-the-session-that-wrote-the-change-for-one-fix-turn`.
 Type / Effort / Deps: feature / M / —.
@@ -47,7 +46,7 @@ Type / Effort / Deps: feature / M / —.
 
 ## Acceptance Criteria
 
-**Narrowed 2026-10-03 (operator split ruling; epics.md Story 85.1):** 85.1 lands the fix-turn machinery dormant and is accepted on these criteria only. The criteria after this block describe MARSHL-CAP-286 as a whole; Story 85.2 makes the turn work end to end and Story 85.3 makes it safe and switches it on in dev and staging.
+**Narrowed 2026-10-03 (operator split ruling; tickets.toml Story 85.1):** 85.1 lands the fix-turn machinery dormant and is accepted on these criteria only. The criteria after this block describe MARSHL-CAP-286 as a whole; Story 85.2 makes the turn work end to end and Story 85.3 makes it safe and switches it on in dev and staging.
 - Given `src/platform/config/flags.json` and `flag-overlays.json` When the flag is read in dev, staging and production Then it is OFF in every environment, and pyforge-core `tests/unit/test_flags.py` and `src/platform/tests/test_openfeature_file_flags.py` pin exactly that
 - Given the flag off and a finished session refused at dispatch verification When dispatch handles the refusal Then it behaves exactly as `main` does (Story 83.10): no fix turn, and the verification OUTCOME keeps `verdict`, `failed_gate` and `failed_message` on the journal line (no output tail inline; any tail is offloaded as a named field or written only when the flag is on)
 - Given an unreadable or invalid flag tree, or an unknown environment When verification refuses Then the supervisor does not crash: it journals a warning and parks with no fix turn
@@ -73,7 +72,7 @@ Type / Effort / Deps: feature / M / —.
 
 **Always:** Declare the resume form per harness in its profile (AD-19). Add the flag to the flagd tree (`src/platform/config/flags.json` and `flag-overlays.json`) with its owner, story and cleanup clock (steward Story 76.2's metadata). Keep the decision and the prompt rendering in `core/` with no I/O. Journal every fix turn.
 
-**Never:** Never run more than one fix turn per refusal. Never relax, reorder or skip a verification command. Never put a credential or the full diff into the fix prompt. Never branch on a harness name. Never edit `.claude/skills/bmad-build-auto/` (installer-owned).
+**Never:** Never run more than one fix turn per refusal. Never relax, reorder or skip a verification command. Never put a credential or the full diff into the fix prompt. Never branch on a harness name. Never edit `.claude/skills/bmad-agent-dev/` (installer-owned).
 
 </intent-contract>
 
@@ -113,7 +112,7 @@ Minted 2026-10-03 at the operator's request, from the verification cost analysis
 
 ### 2026-10-03 (night) — Landing review (independent reviewer); fixed by the operator's fixer
 The independent landing review of draft PR #1800 (head f77e106cc3) found detectors-ci red and three narrowed criteria not proven. Fixed on this branch:
-- **H1 detectors-ci (3 findings new vs `main`).** (a) flag-gate `flag-verification-names-no-test`: `## Verification` now names `tests/unit/test_dispatch_supervisor_verify_fix.py`, a supervisor-level two-state test (two flagd trees, `"on"` and `"off"`). (b) cap-citation: the branch-only `spec-pyforge-unifying-strategy/.memlog.md` line now cites `spec-pyforge-marshal:MARSHL-CAP-286`, not a bare CAP. (c) chain-currency `chain-audit-checkpoint-staleness` (code newer than retro): the three fix-turn I/O helpers (`verify_fix_loop_enabled`, `wait_for_process`, `terminate_process_group`, with `ProcessWaitResult`) moved from the new module `pyforge/marshal/dispatch_verify_fix.py` into the existing `pyforge/marshal/dispatch_verify.py`; the new module is deleted, and `pyproject.toml`'s AD-3 `source_modules` and `tests/meta/test_ad3_ad4_import_linter.py` are back to `main`. Stories 85.2 and 85.3 (`context:`) and their epics.md Surface lines now point at `dispatch_verify.py`. **Still open (operator):** `chain-currency` stays red after the revert. `scripts/fleet_scan.py` dates marshal's code stage by the git last-touch of `src/shared/packages/pyforge-marshal/pyproject.toml`, and this branch's history touches it twice on 2026-10-03 (auto-checkpoint `fb0106aa6c` added the entry, `d0f88ab152` reverted it), so code (2026-10-03) is still more than two days newer than the last marshal retro (2026-09-26). Clearing it needs either the runbook's remedy, a marshal retro dated 2026-10-01 or later in `planning-artifacts/retros/`, or an operator-authorized history rewrite of this branch; neither is this fix's to make.
+- **H1 detectors-ci (3 findings new vs `main`).** (a) flag-gate `flag-verification-names-no-test`: `## Verification` now names `tests/unit/test_dispatch_supervisor_verify_fix.py`, a supervisor-level two-state test (two flagd trees, `"on"` and `"off"`). (b) cap-citation: the branch-only `spec-pyforge-unifying-strategy/.memlog.md` line now cites `spec-pyforge-marshal:MARSHL-CAP-286`, not a bare CAP. (c) chain-currency `chain-audit-checkpoint-staleness` (code newer than retro): the three fix-turn I/O helpers (`verify_fix_loop_enabled`, `wait_for_process`, `terminate_process_group`, with `ProcessWaitResult`) moved from the new module `pyforge/marshal/dispatch_verify_fix.py` into the existing `pyforge/marshal/dispatch_verify.py`; the new module is deleted, and `pyproject.toml`'s AD-3 `source_modules` and `tests/meta/test_ad3_ad4_import_linter.py` are back to `main`. Stories 85.2 and 85.3 (`context:`) and their tickets.toml Surface lines now point at `dispatch_verify.py`. **Still open (operator):** `chain-currency` stays red after the revert. `scripts/fleet_scan.py` dates marshal's code stage by the git last-touch of `src/shared/packages/pyforge-marshal/pyproject.toml`, and this branch's history touches it twice on 2026-10-03 (auto-checkpoint `fb0106aa6c` added the entry, `d0f88ab152` reverted it), so code (2026-10-03) is still more than two days newer than the last marshal retro (2026-09-26). Clearing it needs either the runbook's remedy, a marshal retro dated 2026-10-01 or later in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/`, or an operator-authorized history rewrite of this branch; neither is this fix's to make.
 - **H2 (narrowed AC 2).** `_run_and_journal_verification` reads the flag on a refusal and builds and emits `failed_commands` (with `output_tail`), and offloads that field, only when the flag reads on; with it off the OUTCOME and its offload set equal `main`'s. Tested for a short and a >4 KB tail.
 - **M1 (narrowed AC 2 and 3).** The supervisor's flag-off decision and its broken-tree warning are now reached by tests: the two-state test, plus `PYFORGE_ENVIRONMENT=qa`, an overlay naming an unknown key and an overlay that is not JSON (each on a fresh and on an already-journaled refusal), each asserting one `dispatch-verify-fix` warning observation, `verified: false` on the finalize entry and no call to `binary_present`, `dispatch_verify_fix` or `wait_for_process`. Mutant MC2 (`flag_enabled = True` right after the read) now fails four tests. The autouse fixture in `test_dispatch_supervisor_main_loop.py` no longer stubs the flag read (it only pins `PYFORGE_ENVIRONMENT`), and its docstring no longer claims dev overlays default ON.
 - **L1 (narrowed AC 5).** `test_harness_bmadbuild.py` pins `launch_argv` with `project_slug=""` and an inherited `BMAD_ACTIVE_PROJECT`: the child env holds `""`. Mutant MD2 (set it only for a non-empty slug) fails it.
@@ -208,7 +207,7 @@ Governed paths reconciled in memlogs:
 
 Residual risks: End-to-end fix turn with flag on (Stories 85.2–85.3), live Cursor resume session id, and MRS-DISP-060 park wire remain out of scope for 85.1.
 
-## Criteria from v6 epics.md (Story 85.1)
+## Criteria (Story 85.1)
 
 As the operator whose stories were refused on errors the writing session could have fixed,
 I want dispatch to hand a verification refusal back to that session once before it parks the story,
@@ -233,6 +232,6 @@ parks the story on red
 turn ever runs; removing the rule fails its new test (mutation); `pixi run --frozen -e pyforge-marshal
 pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9222 (Story 85.1's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

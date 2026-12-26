@@ -10,8 +10,8 @@ every initiative ``planning_store.initiatives()`` names, the guild's among them 
 (Recommended)').
 
 The stores are built with the testing kit (``pyforge.testing_kit.ticket_store``) under ``tmp_path``, the scan pointed
-at them the way Doctor's chain-layers audit points it (``REPO_ROOT`` and the two Dream folders); one test reads the
-converted tree itself. The script is loaded the way ``test_fleet_scan_archive.py`` loads it.
+at them the way Doctor's chain-layers audit points it (``REPO_ROOT`` and the Dream folder); one test reads the
+repository's own tree. The script is loaded the way ``test_fleet_scan_consumers.py`` loads it.
 """
 
 from __future__ import annotations
@@ -65,7 +65,6 @@ def _rows(monkeypatch: pytest.MonkeyPatch, root: Path) -> dict[str, dict]:
     fs = _load(monkeypatch)
     monkeypatch.setattr(fs, "REPO_ROOT", root)
     monkeypatch.setattr(fs, "DREAMS_DIR", root / "docs" / "dreams")
-    monkeypatch.setattr(fs, "ARCHIVE_DREAMS_DIR", root / "archive" / "docs" / "dreams")
     return {row["slug"]: row for row in fs.scan_fleet({}, None)["rows"]}
 
 
@@ -79,7 +78,7 @@ def _epic(*statuses: str) -> kit.Epic:
     return kit.Epic(1, "First", entries=entries, frontmatter={"created": created, "updated": updated})
 
 
-def _station(*, spec_folder: bool = True, prd: bool = True, requirements: bool = True) -> kit.Initiative:
+def _station(*, prd: bool = True, requirements: bool = True) -> kit.Initiative:
     """Atlas's initiative with each store stage but the gates dated as ``_PLANTED`` says."""
     files = {
         "domain-x-research-2026-01-05/domain-x-research-2026-01-05.md": "# research\n",
@@ -89,15 +88,13 @@ def _station(*, spec_folder: bool = True, prd: bool = True, requirements: bool =
     }
     if prd:
         files["prd-pyforge-atlas-2026-01-20/prd-pyforge-atlas-2026-01-20.md"] = "# prd\n"
-    if spec_folder:
-        files["spec-pyforge-atlas/SPEC.md"] = _dated(*_PLANTED["spec"])
-        files["spec-pyforge-atlas/.memlog.md"] = _dated(*_PLANTED["spec"], "- (decision) a contract line\n")
     created, updated = _PLANTED["spec"]
     return kit.Initiative(
         "atlas",
         epics=[_epic("done", "built", "in-progress")],
         frontmatter={"created": created, "updated": updated},
         body=_REQUIREMENTS if requirements else "",
+        memlog=_dated(*_PLANTED["spec"], "- (decision) a contract line\n"),
         files=files,
     )
 
@@ -111,7 +108,7 @@ def test_each_stage_of_the_store_is_dated_and_a_stage_with_no_file_is_named(
     # No readiness report or PRD validation in the fixture: the gates stage has no file and is a gap.
     assert row["stages"]["gates"] == ""
     assert "gates" in row["gaps"]
-    # The sprint ledger is gone: the ticket tree's own breakdowns hold the statuses, one stage with the epics.
+    # The ticket tree's own breakdowns hold the statuses, one stage with the epics.
     assert row.get("merged") == {"sprint": "epics"}
     assert "sprint" not in row["gaps"]
     assert (row["stages"]["sprint"], row["updatedAt"]["sprint"]) == _PLANTED["epics"]
@@ -130,8 +127,8 @@ def test_a_built_story_is_counted_as_built_and_in_no_done_count(
 def test_one_ticket_holding_the_spec_and_the_prd_is_one_stage_reported_merged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """After the fold the Spec is the initiative ticket; with no PRD file of its own, the ticket holds the PRD too."""
-    kit.build_store(tmp_path, [_station(spec_folder=False, prd=False)])
+    """The Spec is the initiative ticket; with no PRD file of its own, the ticket holds the PRD too."""
+    kit.build_store(tmp_path, [_station(prd=False)])
     row = _rows(monkeypatch, tmp_path)["pyforge-atlas"]
     assert row.get("merged") == {"prd": "spec", "sprint": "epics"}
     assert "prd" not in row["gaps"]
@@ -141,7 +138,7 @@ def test_one_ticket_holding_the_spec_and_the_prd_is_one_stage_reported_merged(
 def test_a_ticket_with_no_requirement_lines_leaves_the_prd_a_gap(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    kit.build_store(tmp_path, [_station(spec_folder=False, prd=False, requirements=False)])
+    kit.build_store(tmp_path, [_station(prd=False, requirements=False)])
     row = _rows(monkeypatch, tmp_path)["pyforge-atlas"]
     assert "prd" in row["gaps"]
     assert row.get("merged") == {"sprint": "epics"}
@@ -165,7 +162,7 @@ def test_every_initiative_the_store_names_is_a_row_the_guild_with_what_it_holds(
     assert row["progress"] == ""
 
 
-def test_the_converted_tree_dates_every_stage_with_files_for_each_initiative(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_tree_dates_every_stage_with_files_for_each_initiative(monkeypatch: pytest.MonkeyPatch) -> None:
     """The real store: a row for each of the eight stations and the guild, each stage that has files dated."""
     fs = _load(monkeypatch)
     rows = {row["slug"]: row for row in fs.scan_fleet({}, None)["rows"]}

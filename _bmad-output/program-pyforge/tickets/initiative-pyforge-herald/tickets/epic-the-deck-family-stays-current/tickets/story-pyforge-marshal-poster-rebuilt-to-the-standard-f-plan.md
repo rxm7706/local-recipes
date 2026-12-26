@@ -20,7 +20,7 @@ verdict_mode: advisory
 
 **Problem:** `presentations/pyforge-marshal/project/PyForge Marshal Infographic standalone.html`
 was the family's first six-act poster (91,340 B / 19 sections / 6 acts / 3 SVG, rebuilt
-2026-07-31) but every stat it printed was a July claim — `bmad-method 6.10.0`, `bmad-loop 0.9.0`,
+2026-07-31) but every stat it printed was a July claim — an earlier `bmad-method` build, `bmad-loop 0.9.0`,
 "128/333 fleet-wide", "Marshal Epic 1 · 10/10", per-station chips `4/27 · 4/48 · 5/18 · 2/13 ·
 3/26 · 57/57 · 43/43`, "785 fast tests", and a stack table of eight module versions with no
 source. `deck-facts pyforge-marshal --check` reported 18 unmarked tokens and `facts 3/21`.
@@ -48,7 +48,6 @@ and review the PNG, record the README ledger entry.
 - Dates print only from `dream_log_*`, `tree_commit_date`, `poster_last_commit_date`.
 - Other stations' progress prints only from `<station>_stories_done_total` /
   `<station>_epics_done_total`.
-- Only this deck's folder plus this story spec change; physical paths; no `bmad-switch`.
 
 **Never:**
 - Never hand-edit `facts.yaml`; never restrict size at authoring time; never edit the Spec
@@ -114,7 +113,7 @@ eight-slice visual review (defects fixed: `.tag` `inline-flex` → `inline-block
 whitespace around marked spans; two SVG captions shortened to fit their boxes);
 `spec-surface-check` run before commit (verdict recorded in the PR body).
 
-## Criteria from v6 epics.md (Story 20.6)
+## Criteria (Story 20.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-marshal/project/PyForge Marshal Infographic standalone.html`, `presentations/pyforge-marshal/facts.yaml`, `presentations/pyforge-marshal/README.md` • Design project `ad84d4f6-c292-42c8-98bf-ede78a567773`

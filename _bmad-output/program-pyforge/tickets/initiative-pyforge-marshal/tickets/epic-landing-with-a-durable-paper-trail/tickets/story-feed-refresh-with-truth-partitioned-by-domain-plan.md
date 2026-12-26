@@ -68,7 +68,7 @@ baseline_revision: '7ce11b7fb508867eeb30876e6368e029d577a181'
 - [x] `deferred-work.md` — log any scope narrowed during implementation.
 
 **Acceptance Criteria:**
-*(Story 4.5's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 4.5's ACs from `tickets.toml`, preserved as the contract of record.)*
 - Given a landed wave, when feed refresh runs, then git is the sole authority for repository facts (merged/not, tree revision, branch existence, commit subject) and the journal is the sole authority for process facts (transitions, verdicts, escalations, consumption) (AD-33)
 - And no derived artifact sources a repository fact from the journal or a process fact from git; each derived field declares its canonical domain
 - And a journal claim about a repository fact is stored as `claimed_*` and is only ever an input to a reconciliation finding, never a rendered value
@@ -91,7 +91,7 @@ baseline_revision: '7ce11b7fb508867eeb30876e6368e029d577a181'
 
 ## Spec Change Log
 
-- **Journal-facts gathering resolves `HarnessPort.run_status_snapshot` via `cli/spin.py`'s existing "most recent run" machinery, not `core.journal.fold`.** The Approach paragraph names `core.journal.fold` as a journal-facts source, but Marshal's own journal fold accumulates Marshal's OWN journal entries (run intents/outcomes/observations) — it has no notion of bmad-loop's own `state.json`/`TaskPhaseSnapshot.commit_sha`, which only `HarnessPort.run_status_snapshot` reads (exactly what the Design Notes section already names as this story's own worked `claimed_*` example, and what the Code Map's own `cli/deploy.py` bullet says to call). `run_status_snapshot` needs a HARNESS run id, which Marshal resolves from ITS OWN journal via `cli/spin.py::_resolve_harness_run_id_for_resume` (the same lookup `marshal factory resume` already uses) against `cli/spin.py::_latest_run_dir`'s own most-recent-run-for-this-slug primitive — reused rather than reimplemented, per this project's own "no second implementation of the same fact" convention. No new CLI flag: `refresh-feed` always reconciles against the current state (the most recent run), not a specific historical one — logged as a scope decision in `deferred-work.md` (no `--run` override).
+- **Journal-facts gathering resolves `HarnessPort.run_status_snapshot` via `cli/loop_run.py`'s existing "most recent run" machinery, not `core.journal.fold`.** The Approach paragraph names `core.journal.fold` as a journal-facts source, but Marshal's own journal fold accumulates Marshal's OWN journal entries (run intents/outcomes/observations) — it has no notion of bmad-loop's own `state.json`/`TaskPhaseSnapshot.commit_sha`, which only `HarnessPort.run_status_snapshot` reads (exactly what the Design Notes section already names as this story's own worked `claimed_*` example, and what the Code Map's own `cli/deploy.py` bullet says to call). `run_status_snapshot` needs a HARNESS run id, which Marshal resolves from ITS OWN journal via `cli/loop_run.py::_resolve_harness_run_id_for_resume` (the same lookup `marshal factory resume` already uses) against `cli/loop_run.py::_latest_run_dir`'s own most-recent-run-for-this-slug primitive — reused rather than reimplemented, per this project's own "no second implementation of the same fact" convention. No new CLI flag: `refresh-feed` always reconciles against the current state (the most recent run), not a specific historical one — logged as a scope decision in `deferred-work.md` (no `--run` override).
 - **`landing_resync_commands` failures mint two new codes (`MRS-DEPLOY-019`/`020`) rather than reusing `core.gate.classify_outcome`'s `MRS-GATE-*` codes.** The Code Map's own bullet offered "reuse `verify_commands`' own failure-classification pattern if directly applicable" as an alternative — it is not directly applicable: `core.gate.classify_outcome` hardcodes `MRS-GATE-001` for a non-zero exit, a different policy key's own area (AD-15 codes are stable per caller/scenario). `core/status.py::classify_resync_outcome` mirrors that function's SHAPE exactly (the `result is None` convention, the signal-vs-exit-code framing) with this story's own codes instead; the CLI-boundary execution recipe (`shlex.split`, `.gate._bare_shell_metacharacters`'s bare-shell-syntax guard, `ProcessPort.run`) is reused verbatim from `cli/gate.py::run_evaluate`, per the story's own Always bullet ("the same allowlist-only execution discipline AD-17 already requires for `verify_commands`").
 - **No `claimed_*` field for "in-progress-phase-implying-not-yet-merged."** The Approach paragraph's first sentence names two harness-derived assertions ("`commit_sha`, in-progress-phase-implying-not-yet-merged"), but every other section (Boundaries' own Always bullet, the I/O matrix, the Design Notes, and the Acceptance Criteria) names only `commit_sha`/`claimed_commit_sha` as this story's concrete worked example. `TaskPhaseSnapshot.phase` is reported alongside `commit_sha` in `RunStatusSnapshot.tasks` but is not itself a claim ABOUT a repository fact the way `commit_sha` is (AD-33's own named failure mode is a commit CLAIM disagreeing with git, not a phase label) — so a second `claimed_phase` field was not added; `phase` was simply out of scope for the one worked reconciliation case this story implements.
 
@@ -115,7 +115,7 @@ baseline_revision: '7ce11b7fb508867eeb30876e6368e029d577a181'
   - `[low]` `[patch]` **The `MRS-STATUS-001` finding message hardcoded the internal implementation detail "`RunStatusSnapshot`'s own per-task `commit_sha`" into user-facing text.** Rephrased in plain domain terms: "the run harness recorded commit {sha!r} for this story, but git does not confirm it as merged". No test asserted the old exact wording, so no test change was required beyond the existing substring checks (`"2.1" in finding.message`, `"cafebabe" in finding.message`), which still hold.
 - deferred (not fixed in this pass, appended to `deferred-work.md` as a NEW entry):
   - `[low]` (D1) Zero test coverage for the default `--format text` output path (`_render_text_refresh_feed`) — every existing test explicitly requests `--format json`. Low risk (a straightforward pure projection of the same already-tested envelope data, mirroring this module's other under-tested `_render_text*` siblings), but genuinely zero direct coverage. Should be covered in a future pass.
-  - `[low]` (D2) `_run_resync_commands`'s own docstring cross-references `_gather_claimed_commits`'s comment for its local-import rationale, but that comment actually explains a different, unrelated import cycle (`cli.spin <-> cli.init`, not `cli.deploy -> cli.gate -> cli.init`). Purely cosmetic doc-comment misattribution; low-value fix, not urgent.
+  - `[low]` (D2) `_run_resync_commands`'s own docstring cross-references `_gather_claimed_commits`'s comment for its local-import rationale, but that comment actually explains a different, unrelated import cycle (`cli.loop_run <-> cli.init`, not `cli.deploy -> cli.gate -> cli.init`). Purely cosmetic doc-comment misattribution; low-value fix, not urgent.
 - rejected (noise, already-deliberate, or already captured): none this pass.
 
 </intent-contract>
@@ -148,18 +148,18 @@ baseline_revision: '7ce11b7fb508867eeb30876e6368e029d577a181'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `565bd99fbe` (2026-08-06, "Merge pull request #278 from rxm7706/marshal/4-5-feed-refresh-truth-partitioned-by-domain"). Ledger row `4-5-feed-refresh-with-truth-partitioned-by-domain: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py` (+1 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `565bd99fbe` (2026-08-06, "Merge pull
+request #278 from rxm7706/marshal/4-5-feed-refresh-truth-partitioned-by-domain"). Ledger row
+`4-5-feed-refresh-with-truth-partitioned-by-domain: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.5)
+## Criteria (Story 4.5)
 
 As the operator,
 I want derived status surfaces refreshed from the right authority,
@@ -179,6 +179,6 @@ So that deploy does not write something status immediately flags as wrong.
 **And** discrepancies are **reported, never silently resolved**
 **And** regenerating a derived artifact when nothing changed is a **provable no-op** (AD-12)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-57` (FR-33). Restored: `MARSHL-REQ-57` from `archive-v6/epics.md` line 1104 (Story 4.5's `**FR/AD:**` line: `FR-33`).
+The entry covers `MARSHL-REQ-57` (FR-33).

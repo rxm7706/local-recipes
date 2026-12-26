@@ -83,13 +83,9 @@ _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the
 .bmad-loop/
 !.bmad-loop/bmad_loop_hook.py
 
-# Build-host BMAD identity -- which project the marker/symlink point at is a
-# property of the machine that built the image, not of the image. Baking it
-# in makes two hosts produce two different images from one commit. The move
-# to BMAD v7 retired both (marshal Story 139.17); a parked checkout may still
-# hold them, so they stay out.
-_bmad-output/planning-artifacts
-_bmad/custom/.active-project
+# Build-host BMAD identity -- the operator's own settings and memory are a
+# property of the machine that built the image, not of the image. Baking them
+# in makes two hosts produce two different images from one commit.
 _bmad/config.user.toml
 _bmad/_memory/
 
@@ -111,7 +107,7 @@ presentations/
 # spend ceilings; neither belongs to whoever pulls the image. `/.herald/` is
 # its exact analogue (AD-5's repo-local bridge/etag store, root-anchored in
 # .gitignore for the same reason). `.claude/data/` is the gitignored mutable
-# runtime cache (cf_atlas.db, vdb/, cve/, mapping caches) that Story 7.4
+# runtime cache (conda_forge_atlas.db, vdb/, cve/, mapping caches) that Story 7.4
 # mounts as a volume -- baking today's snapshot in would both leak whatever
 # is locally cached and freeze stale state; `.agents/skills/data/` is its
 # skill-scoped sibling (the real skill tree since steward Story 164.9).
@@ -274,7 +270,7 @@ src/platform/.dev-keys/
 # three-pass collectstatic runs over (never `--clear`s) them -- making image
 # content depend on which machine built it. The image generates both
 # directories itself; neither is ever an input.
-# NOTE, because an earlier revision of this comment got it wrong: only
+# NOTE: only
 # `staticfiles/` is also gitignored. `src/platform/.gitignore` carries a
 # stale cookiecutter `platform/media/` pattern, and this app's package is
 # `platformapp`, so `platformapp/media/` is NOT gitignored -- verified with

@@ -110,7 +110,7 @@ export default defineConfig({
 
 /**
  * The herald side of the artifact, assembled by the build itself (Stories 43.3 and 43.7, CAP-61): `public/` written
- * from scratch before the build (twins, downloads, dashboard exports, font licences); after it, the legacy root
+ * from scratch before the build (twins, downloads, dashboard exports, font licences); after it, the frozen root
  * redirects, refusing any path the build already holds (AD-21 rule 1) -- a route whose output is a file `public/` serves
  * fails the build too (Astro itself only warns) -- then the artifact build of the dossier and every page's CSP
  * (`src/lib/artifact.ts`).
@@ -129,7 +129,7 @@ function heraldArtifact() {
         refusePublicCollisions(outDir, served, assets);
         writeLegacyRedirects(outDir, siteRedirects.legacy);
         writeArtifactDossier(outDir, basePath);
-        // Story 53.1 (CAP-63; AD-23 amended 2026-11-22): the pages other stations mount get the one header here.
+        // Story 53.1 (CAP-63; AD-23): the pages other stations mount get the one header here.
         if (siteShell()) {
           addShell(outDir, siteNav().sections);
         }

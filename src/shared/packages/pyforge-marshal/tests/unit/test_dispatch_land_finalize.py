@@ -1,7 +1,6 @@
 """dispatch_land_finalize: the mark, the primary's resync, the deferred-work intake and the follow-up review row.
 
-Marshal Story 139.6 retired the ledger promotion, the landed-key ledger readback, the Tier-3 feed row, the tracked
-spec and ``epics.md`` promotion and the Tier-3 spec scan with their 52 tests; the mark itself is proved in
+The mark itself is proved in
 ``test_dispatch_land_marks_the_plan_live_tree.py`` and ``test_dispatch_land_finalize_marks_the_plan_live_tree.py``,
 and every test here stubs it (``_no_mark``) unless it says otherwise."""
 
@@ -569,44 +568,27 @@ def test_a_contended_deferred_work_lock_is_a_warn_finding_not_a_crash(tmp_path: 
 
 
 # --- Story 79.1 fixtures, kept for the follow-up review tests below: a fake git whose `origin/main` history shows the
-# landing's merge subject only AFTER `fetch`, as a real GitHub merge does. (Marshal Story 139.6 retired the feed row,
-# tracked-spec and epics promotions these fixtures were first written for.)
+# landing's merge subject only AFTER `fetch`, as a real GitHub merge does.
 
 _SLUG_79 = "pyforge-marshal"
-_FEED_KEY_79 = "79-1-a-landing-promotes-the-feed-row"
-_FEED_HEADER_79 = "generated: 2026-10-01T00:00:00Z\nproject: pyforge-marshal\n"
-_FEED_BACKLOG_79 = (
-    f"{_FEED_HEADER_79}development_status:\n  epic-79: in-progress\n  {_FEED_KEY_79}: backlog\n"
-    "  79-2-another-story: backlog\n"
-)
-_DONE_LEDGER_79 = (
-    f"development_status:\n  epic-79: in-progress\n  {_FEED_KEY_79}: done\n  79-2-another-story: backlog\n"
-)
 #: A `dispatch/<slug>/<key>` merge is trusted outright; a station-branch merge needs the spec `done` on origin/main.
 _DISPATCH_MERGE_79 = "Merge pull request #1705 from rxm7706/dispatch/pyforge-marshal/79.1"
 _SPEC_NAME_79 = "spec-79-1-a-landing-promotes-the-feed-row.md"
-_SPEC_REL_79 = f"_bmad-output/projects/{_SLUG_79}/planning-artifacts/specs/{_SPEC_NAME_79}"
-# Default fake origin epics: the landed story's section carries no **Status:** line (Story 22.13 no-op).
-_DEFAULT_FAKE_EPICS_79 = "### Story 79.1: x\n\nSection without a status line.\n"
+_SPEC_REL_79 = f"_bmad-output/projects/{_SLUG_79}/specs/{_SPEC_NAME_79}"
 _TRACKED_SPEC_79 = (
     "---\ntitle: \"79.1: x\"\nstatus: 'backlog'\n---\n\n## Review Triage Log\n\n- No independent review has run yet.\n"
 )
 _FINALIZE_MOD_79 = "pyforge.marshal.dispatch_land_finalize.__main__"
 
 
-def _feed_path_79(root: Path) -> Path:
-    return root / "_bmad-output" / "projects" / _SLUG_79 / "implementation-artifacts" / "sprint-status.yaml"
-
-
-def _write_feed_79(root: Path, text: str = _FEED_BACKLOG_79) -> Path:
-    path = _feed_path_79(root)
+def _dirty_tier3_79(root: Path) -> None:
+    path = root / "_bmad-output" / "projects" / _SLUG_79 / "implementation-artifacts" / "run.log"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
-    return path
+    path.write_text("x\n", encoding="utf-8")
 
 
 def _write_tracked_spec_79(root: Path, text: str = _TRACKED_SPEC_79, name: str = _SPEC_NAME_79) -> Path:
-    path = root / "_bmad-output" / "projects" / _SLUG_79 / "planning-artifacts" / "specs" / name
+    path = root / "_bmad-output" / "projects" / _SLUG_79 / "specs" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -636,9 +618,7 @@ class _PublishVcs(_StubVcs):
         self,
         *,
         spec_text: str | None = None,
-        epics_text: str | None = _DEFAULT_FAKE_EPICS_79,
         spec_read_raises: bool = False,
-        epics_read_raises: bool = False,
         publish_raises: bool = False,
         merge_subjects: tuple[str, ...] = (_DISPATCH_MERGE_79,),
         history_raises: bool = False,
@@ -648,9 +628,7 @@ class _PublishVcs(_StubVcs):
         super().__init__(**kwargs)
         self.fail_fetch_from = fail_fetch_from
         self.spec_text = spec_text
-        self.epics_text = epics_text
         self.spec_read_raises = spec_read_raises
-        self.epics_read_raises = epics_read_raises
         self.publish_raises = publish_raises
         self.merge_subjects = merge_subjects
         self.history_raises = history_raises
@@ -673,15 +651,9 @@ class _PublishVcs(_StubVcs):
         return ("base",)
 
     def file_text_at_ref(self, repo_root: Path, ref: str, path: str) -> str | None:
-        if path.endswith("sprint-status-ledger.yaml"):
-            return super().file_text_at_ref(repo_root, ref, path)
         self.read_calls.append((repo_root, ref, path))
-        if path.endswith("planning-artifacts/epics.md") and self.epics_read_raises:
+        if self.spec_read_raises:
             raise VcsCommandError(f"git show {ref}:{path} failed: bad object")
-        if self.spec_read_raises and not path.endswith("planning-artifacts/epics.md"):
-            raise VcsCommandError(f"git show {ref}:{path} failed: bad object")
-        if path.endswith("planning-artifacts/epics.md"):
-            return self.epics_text
         return self.spec_text
 
     def commit_paths_onto_remote_tip(self, repo_root, *, remote, ref, writes, message, preflight_skip_reason=None):
@@ -741,7 +713,7 @@ def _configure_git_79(repo: Path) -> None:
 
 _FRR_KEY = "51.2"
 _FRR_NAME = "spec-51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory.md"
-_FRR_SPEC_REL = f"_bmad-output/projects/{_SLUG_79}/planning-artifacts/specs/{_FRR_NAME}"
+_FRR_SPEC_REL = f"_bmad-output/projects/{_SLUG_79}/specs/{_FRR_NAME}"
 # Marshal Story 139.6: the tracked ledger is the initiative's.
 _FRR_LEDGER_REL = (initiative_dir(Path("."), _SLUG_79) / "deferred-work-ledger.md").as_posix()
 _FRR_ID = "DW-FRR-51-2"
@@ -923,7 +895,7 @@ def test_finalize_publishes_one_followup_review_row_for_a_flagged_landing(tmp_pa
     assert published.startswith(_FRR_BASE_LEDGER)
     assert published.count(f"### {_FRR_ID}:") == 1
     row = published[len(_FRR_BASE_LEDGER) :]
-    assert f"- source_spec: `planning-artifacts/specs/{_FRR_NAME}`" in row
+    assert f"- source_spec: `{_FRR_SPEC_REL}`" in row
     assert f"  location: {_FRR_SPEC_REL}" in row
     assert "  origin: dispatch-followup-review" in row
     assert "  severity: low" in row
@@ -1414,12 +1386,11 @@ def test_against_real_git_the_row_is_published_onto_origin_mains_ledger_while_th
     tmp_path: Path, monkeypatch
 ) -> None:
     """The base-text rule against REAL git, finalize end to end: a bare `origin`, the primary clone (a dirty tree,
-    so no resync) and a second clone that "lands" story 79.1 -- its flagged `done` spec, its `done` ledger twin
+    so no resync) and a second clone that "lands" story 79.1 -- its flagged `done` spec
     and a ledger row a concurrent finalize published -- while the primary has not fetched. The row is published
     through the real `commit_paths_onto_remote_tip` onto origin/main's ledger text (the concurrent row survives),
     the primary's tracked copy is left stale exactly as it was, and a second finalize adds nothing."""
     ledger_rel = _FRR_LEDGER_REL
-    twin_rel = f"_bmad-output/projects/{_SLUG_79}/planning-artifacts/sprint-status-ledger.yaml"
     stale = "# Deferred Work Ledger\n\n### DW-FU-1-1: old\n\n- source_spec: `x`\n  status: open\n"
     flagged = _TRACKED_SPEC_79.replace("'backlog'", "'done'").replace(
         "---\n\n", "followup_review_recommended: true\n---\n\n", 1
@@ -1442,7 +1413,7 @@ def test_against_real_git_the_row_is_published_onto_origin_mains_ledger_while_th
     _git_79(tmp_path, "clone", str(origin), str(landing))
     _configure_git_79(landing)
     remote_ledger = stale + _FRR_CONCURRENT_ROW
-    for rel, text in ((_SPEC_REL_79, flagged), (twin_rel, _DONE_LEDGER_79), (ledger_rel, remote_ledger)):
+    for rel, text in ((_SPEC_REL_79, flagged), (ledger_rel, remote_ledger)):
         (landing / rel).parent.mkdir(parents=True, exist_ok=True)
         (landing / rel).write_text(text, encoding="utf-8")
         _git_79(landing, "add", rel)
@@ -1450,10 +1421,10 @@ def test_against_real_git_the_row_is_published_onto_origin_mains_ledger_while_th
     landing_sha = _git_79(landing, "rev-parse", "HEAD").strip()
     _git_79(landing, "push", "origin", "main")
 
-    # The dispatch worktree holds the spec; the primary's tree does not, and its tree is dirty (a Tier-3 feed).
+    # The dispatch worktree holds the spec; the primary's tree does not, and its tree is dirty (an untracked Tier-3 file).
     worktree = tmp_path / "dispatch-worktree"
     _write_tracked_spec_79(worktree, text=flagged)
-    _write_feed_79(primary)
+    _dirty_tier3_79(primary)
     monkeypatch.setattr(f"{_FINALIZE_MOD_79}.repo_root", lambda: primary)
     monkeypatch.setattr(f"{_FINALIZE_MOD_79}._resync_home_branch", lambda *a, **k: True)
     head_before = _git_79(primary, "rev-parse", "HEAD").strip()
@@ -1493,7 +1464,7 @@ def test_against_real_git_the_row_is_published_onto_origin_mains_ledger_while_th
 # -- Story 73.1 (MARSHL-CAP-281): the landed follow-up review run closes the row it served -----
 #
 # Same fixtures as the carry above. After a follow-up review lands, its spec reads `done` with the flag
-# `false` (`bmad-build-auto` step 04), so the carry has nothing to add; the open `DW-FRR-51-2` row the review
+# `false` (the build's review step), so the carry has nothing to add; the open `DW-FRR-51-2` row the review
 # served is rendered closed in the intake step's own locked publish.
 
 _FRR_REVIEWED_SPEC = _FRR_SPEC.replace("followup_review_recommended: true", "followup_review_recommended: false")
@@ -1827,11 +1798,10 @@ def test_main_forwards_the_follow_up_flags_and_only_them(monkeypatch, tmp_path: 
 
 def test_against_real_git_the_closure_is_published_onto_origin_mains_ledger(tmp_path: Path, monkeypatch) -> None:
     """The closure against REAL git, finalize end to end: a bare `origin`, a primary clone with a stale ledger and
-    a second clone that lands the follow-up review of story 79.1 (its reviewed `done` spec, `done` twin and a
+    a second clone that lands the follow-up review of story 79.1 (its reviewed `done` spec and a
     ledger holding the open `DW-FRR-79-1` row beside a row a concurrent finalize published). The closure is
     published through the real `commit_paths_onto_remote_tip` onto origin/main's text; a second finalize is a no-op."""
     ledger_rel = _FRR_LEDGER_REL
-    twin_rel = f"_bmad-output/projects/{_SLUG_79}/planning-artifacts/sprint-status-ledger.yaml"
     stale = "# Deferred Work Ledger\n\n### DW-FU-1-1: old\n\n- source_spec: `x`\n  status: open\n"
     reviewed = _TRACKED_SPEC_79.replace("'backlog'", "'done'").replace(
         "---\n\n", "followup_review_recommended: false\n---\n\n", 1
@@ -1862,7 +1832,7 @@ def test_against_real_git_the_closure_is_published_onto_origin_mains_ledger(tmp_
     landing = tmp_path / "landing"
     _git_79(tmp_path, "clone", str(origin), str(landing))
     _configure_git_79(landing)
-    for rel, text in ((_SPEC_REL_79, reviewed), (twin_rel, _DONE_LEDGER_79), (ledger_rel, remote_ledger)):
+    for rel, text in ((_SPEC_REL_79, reviewed), (ledger_rel, remote_ledger)):
         (landing / rel).parent.mkdir(parents=True, exist_ok=True)
         (landing / rel).write_text(text, encoding="utf-8")
         _git_79(landing, "add", rel)
@@ -1872,7 +1842,7 @@ def test_against_real_git_the_closure_is_published_onto_origin_mains_ledger(tmp_
 
     worktree = tmp_path / "dispatch-worktree"
     _write_tracked_spec_79(worktree, text=reviewed)
-    _write_feed_79(primary)
+    _dirty_tier3_79(primary)
     monkeypatch.setattr(f"{_FINALIZE_MOD_79}.repo_root", lambda: primary)
     monkeypatch.setattr(f"{_FINALIZE_MOD_79}._resync_home_branch", lambda *a, **k: True)
     head_before = _git_79(primary, "rev-parse", "HEAD").strip()
@@ -1899,8 +1869,6 @@ def test_against_real_git_the_closure_is_published_onto_origin_mains_ledger(tmp_
     assert "### DW-CONCURRENT-1:" in published
     assert _git_79(origin, "rev-parse", "main~1").strip() == landing_sha
     assert _git_79(origin, "diff", "--name-only", "main~1", "main").split() == [ledger_rel]
-    # The story's key reads `done` in the tracked ledger throughout: the closure never touches it.
-    assert _git_79(origin, "show", f"main:{twin_rel}") == _DONE_LEDGER_79
     assert _observation_79(primary)["followup_review_closed_id"] == "DW-FRR-79-1"
     assert (primary / ledger_rel).read_text(encoding="utf-8") == stale
     assert _git_79(primary, "status", "--porcelain", "--", ledger_rel) == ""

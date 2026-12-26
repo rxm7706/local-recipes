@@ -25,7 +25,6 @@ deferred:
       src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py
     severity: medium (unverified)
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -47,7 +46,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/` literally. `BMAD_ACTIVE_PROJECT=pyforge-scribe` only — never `scripts/bmad-switch`. Ledger key `5-2-first-portal-slice-recall-query`.
+Ledger key `5-2-first-portal-slice-recall-query`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -63,17 +62,17 @@ warnings: []
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `planning-artifacts/specs/`.
+- [x] Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 5.2 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 5.2 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 - 2026-08-26: implemented first recall POST via PortalClient; station tests landed
 
 ## Review Triage Log
@@ -142,7 +141,7 @@ Bind to epics.md Story 5.2 and the 2026-08-25 station-skill-portal SCP. Follow s
 - Verification: `pixi run -e pyforge-scribe pytest src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py -q` → 5 passed; `git diff origin/main -- src/platform` → no `import pyforge` / `from pyforge`
 - Residual risks: default runner shells public grammar in process cwd; assertion PEMs required; chrome `base.html` has no HTMX JS (plain POST still works)
 
-### 2026-10-08 — Follow-up auto run (`bmad-build-auto`, dispatch/pyforge-scribe/5.2)
+### 2026-10-08 — Follow-up auto run (`bmad-agent-dev`, dispatch/pyforge-scribe/5.2)
 - Summary: Independent follow-up review on landed portal slice; closed verification gap on `chrome_home` POST + HTMX results template rendering.
 - Files changed:
   - `src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py` — `test_chrome_home_post_renders_cited_recall_results` (role gate, POST, HX-Request, Django template engine)
@@ -159,7 +158,7 @@ Bind to epics.md Story 5.2 and the 2026-08-25 station-skill-portal SCP. Follow s
 - station test suite for `pyforge-scribe` — expected: new tests pass
 - `git diff origin/main -- src/platform` — expected: no `import pyforge` / `from pyforge`
 
-## Criteria from v6 epics.md (Story 5.2)
+## Criteria (Story 5.2)
 
 As a scribe operator,
 I want `/stations/scribe/` to submit one recall query and show cited results,

@@ -6,7 +6,7 @@ created: '2026-09-14'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['spec-deck-family-lockstep/SPEC.md']
+context: []
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -65,7 +65,7 @@ during dev/review. For the actual landing record, see `spec-deck-family-lockstep
 ## Auto Run Result
 
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `1113e6eceb` (2026-09-17, "herald: recover Epic 21 story specs 21.1-21.4 from a stale loop home"); also `a6bccc1b1c` (2026-09-10, "Reconcile DEFERRED_SPECS against live Spec statuses (Story 21.1)"); also `19090c81ca` (2026-08-29, "atlas: sync sprint-status-ledger -- Story 21.1 done"). Ledger row `21-1-deck-trio-derives-the-infographic-head-from-the-standalone: done`.
+**Summary:** landed on `main` as `1113e6eceb` (2026-09-17, "herald: recover Epic 21 story specs 21.1-21.4 from a stale loop home"); also `a6bccc1b1c` (2026-09-10, "Reconcile DEFERRED_SPECS against live Spec statuses (Story 21.1)"); also `19090c81ca` (2026-08-29, an atlas commit that marked Story 21.1 done). Ledger row `21-1-deck-trio-derives-the-infographic-head-from-the-standalone: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-deck-trio-derives-the-infographic-head-from-the-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-deck-trio-derives-the-infographic-deck-from-the-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-deck-facts-refreshes-every-marked-surface-not-ju-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-the-ten-decks-trios-re-derived-refreshed-and-pus-plan.md`
 **Residual risks:** none recorded — no run record survived to carry them.
@@ -75,7 +75,7 @@ during dev/review. For the actual landing record, see `spec-deck-family-lockstep
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `spec-deck-family-lockstep` CAP-1
 **Surface:** `scripts/deck_trio.py` (new), `pixi.toml` (a `deck-trio` task), `tests/scripts/test_deck_trio.py`, `docs/how-to/presentation-deck.md` (§ *Artifact dependency tree* — the head becomes derived)

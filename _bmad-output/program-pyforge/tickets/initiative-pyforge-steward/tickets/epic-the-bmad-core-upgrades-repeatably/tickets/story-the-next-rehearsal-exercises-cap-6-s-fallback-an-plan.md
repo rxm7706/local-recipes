@@ -9,9 +9,7 @@ followup_review_recommended: false
 declared_low_risk: true
 baseline_revision: 'e866da4ed6f94facde6ceb37975113d6eed142fa'
 context:
-  - ../../../../../../src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py
-  - spec-bmad-method-core-upgrade/SPEC.md
-  - spec-bmad-suite-lifecycle/release-cadence.md
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py
 warnings: []
 deferred: []
 ---
@@ -73,7 +71,6 @@ worktree.
   Story 14.10 rehearsal test + `NEXT_REHEARSAL_ARGV` recipe constant for 46.10 cross-check.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` — extend `_VERSION_RE` to
   accept npm prerelease suffixes (``6.12.1-next.0``) so `@next` rehearsal targets load catalogs.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`
   — append one `(event)` line after green test run.
 
 ## Tasks & Acceptance
@@ -85,7 +82,6 @@ worktree.
   + `test_next_rehearsal_cap6_cap8_cap7_report_only` exercising preflight and apply with PATH
   stripped of `node`, one conflict, skf module -- proves the `@next` rehearsal shape without
   network.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`
   -- append dated `(event)` recording CAP-6/CAP-7/CAP-8 rehearsal signals from the green test.
 
 **Acceptance Criteria:**
@@ -112,7 +108,7 @@ worktree.
   - `[false]` `[reject]` CAP-6 env not captured in rehearsal test — isolated test `test_apply_passes_env_to_keyword_aware_runner_and_prepends_pixi_bin` still covers env; rehearsal asserts the same `env_note` path.
   - `[false]` `[reject]` No packaged `6.12.1-next.0.yaml` catalog — rehearsal uses fixture `catalog_directory`; stable catalogs unchanged.
   - `[false]` `[reject]` No `_VERSION_RE` unit tests — prerelease acceptance proven by rehearsal integration test calling `load_release_catalog`.
-  - `[low]` `[reject]` Ledger not updated — fixed: Tier-3 feed flipped 14-10 to `done`, `sprint-ledger-sync` promoted.
+  - `[low]` `[reject]` Ledger not updated — fixed: Tier-3 feed flipped 14-10 to `done`, and the ledger key promoted.
   - `[low]` `[patch]` Spec verification used `--keyword` but pytest expects `-k` — fixed in spec and AC.
   - `[low]` `[patch]` Unused `import os` in new test module — removed.
   - `[low]` `[patch]` `NEXT_REHEARSAL_ARGV` omitted `--catalog-dir` — added placeholder matching CLI flag.
@@ -131,7 +127,7 @@ Status: done
 - `tests/unit/test_upgrade_next_rehearsal.py` — new rehearsal test + `NEXT_REHEARSAL_ARGV` recipe constant
 - `upgrade.py` — `_VERSION_RE` accepts `6.12.1-next.0`-style targets
 - `spec-bmad-method-core-upgrade/.memlog.md` — dated rehearsal `(event)` line
-- `sprint-status-ledger.yaml` — 14-10 promoted to `done`
+- Story status — 14-10 promoted to `done`
 - Story spec (this file) — contract + review record
 
 **Review:** 3 low patches applied (pytest `-k`, dead import, argv constant); 8 false/reject; 2 defer pre-existing.
@@ -142,7 +138,7 @@ Status: done
 
 **Residual risks:** Live `npx bmad-method@next` rehearsal still operator-owned; Story 46.10 verifies runbook verbatim. Rehearsal does not flip `spec-bmad-method-core-upgrade` to `shipped`.
 
-## Criteria from v6 epics.md (Story 14.10)
+## Criteria (Story 14.10)
 
 **Type:** chore • **Effort:** S • **Deps:** S-14.9 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-14, STEWRD-CAP-16 (+ answered Q2) • spec-pyforge-steward STEWRD-CAP-37 • lifecycle spine AD-7
 **Surface:** a throwaway worktree (never merged), the core-upgrade memlog (findings), `release-cadence.md` § The `@next` rehearsal (the recipe, verified verbatim by 46.10)

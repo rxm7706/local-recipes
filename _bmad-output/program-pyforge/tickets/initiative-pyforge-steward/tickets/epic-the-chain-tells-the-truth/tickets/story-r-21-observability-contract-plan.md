@@ -33,7 +33,7 @@ declared_low_risk: false
 
 **Always:** AD-11 vanilla-K8s core chart — alert rules land in a ConfigMap consumed by cluster Prometheus, never as a PrometheusRule CRD in the core chart. Metric names in the SLO contract must match the Prometheus series the app exports and the chart rules reference. The `/metrics` scrape path is unauthenticated like `/ht/` (kubelet/internal scrape only). Doctor's kill-switch is opt-in via explicit CLI (`doctor flags kill-switch --flag KEY --reason TEXT`); it never runs during ordinary `check`/`monitor`. Flag writes patch the local FILE tree only; production ConfigMap patch is documented, not automated in-cluster.
 
-**Never:** Do not add Redis-backed flag resolver (deferred). Do not implement full auto-rollback evaluator (needs R-21 metrics first; semantic breaker stays deferred per spec-42-2). Do not change network policies (48.3) or sizing (48.2). Do not hand-edit `sprint-status-ledger.yaml`.
+**Never:** Do not add Redis-backed flag resolver (deferred). Do not implement full auto-rollback evaluator (needs R-21 metrics first; semantic breaker stays deferred per spec-42-2). Do not change network policies (48.3) or sizing (48.2). Do not change a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -141,7 +141,7 @@ Verification:
 
 Follow-up review recommended: false
 
-## Criteria from v6 epics.md (Story 48.5)
+## Criteria (Story 48.5)
 
 **Type:** feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-5` • red-team A-7, B-5
 **Surface:** `src/platform/config/observability/`, chart alert rules, `pyforge-doctor` flag kill-switch write path

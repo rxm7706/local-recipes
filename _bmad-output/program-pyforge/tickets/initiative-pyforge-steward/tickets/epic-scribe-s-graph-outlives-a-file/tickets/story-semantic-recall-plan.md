@@ -133,7 +133,7 @@ Verification: `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` — 183 
 
 Residual risks: default embedder is a small synonym table, not a neural model; swapping the embedder later does not change the port.
 
-## Criteria from v6 epics.md (Story 28.2)
+## Criteria (Story 28.2)
 
 As an agent,
 I want recall that matches meaning, not only tokens,
@@ -143,8 +143,8 @@ So that I find nodes lexical overlap misses.
 **Given** a target with no lexical overlap **When** semantic recall runs **Then** it returns that target
 **And** the lexical path does not
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-14`. Restored on the evidence of `archive-v6/epics.md` line 2066, the archived Story 28.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-14 / canopy:FR-36
+The entry covers `UNIFY-CAP-14`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-36` (FR-36), which its entry covers. The entry's `covers` carries it since the conversion.

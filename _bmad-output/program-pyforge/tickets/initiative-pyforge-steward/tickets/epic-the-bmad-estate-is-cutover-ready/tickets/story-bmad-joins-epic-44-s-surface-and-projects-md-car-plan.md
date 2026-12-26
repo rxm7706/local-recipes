@@ -5,7 +5,6 @@ ticket: 3
 created: 2026-09-07
 baseline_revision: 8d056151f8
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
@@ -46,20 +45,6 @@ just re-rooted, rather than being replaced or left behind.
 - **`_bmad/**` is added ONLY to epic "44"'s surface list** in
   `marshal-policy.toml` — no other epic's surface list is touched (verified
   live: no other epic's own move/relocation story needs this glob today).
-- **The new PROJECTS.md subsection is descriptive of a FUTURE state gated
-  on the fnd:AD-17 flip**, never phrased as already true — it must not read as
-  if the marker/symlinks already point at a foundry root today (they do
-  not; `bmad-switch`'s own behavior is completely unchanged by this
-  story).
-- **"Never copied" is the load-bearing phrase from fnd:AD-12 itself** (verified
-  by reading the architecture spine directly): the marker and both
-  planning symlinks are per-working-tree state, RECREATED by
-  `bmad-switch` / `bmad-loop-worktree` in whatever root is active — this
-  story's new subsection states this explicitly, mirroring fnd:AD-19's own
-  "generated per-machine links, gitignored" convention for
-  `.claude/skills`/`.cursor/skills` (the cutover's target-tree diagram,
-  read directly) so a reader sees the SAME principle applied to both
-  mechanisms rather than two independently-invented explanations.
 - **No code change.** The Surface line names only
   `marshal-policy.toml`, `PROJECTS.md`, and a memlog entry — `dispatch_verify.py`
   (the file that actually reads `[epic_surfaces]`) is read for
@@ -77,7 +62,7 @@ just re-rooted, rather than being replaced or left behind.
 | `cutover-readiness.md` G1 | State cell: `_bmad/**` added, dated |
 | `cutover-readiness.md` G8 | State cell: PROJECTS.md subsection added, dated, naming the two sections no longer left silently un-cross-referenced |
 | `.memlog.md` (spec-bmad-suite-lifecycle) | One new event |
-| `sprint-status-ledger.yaml` | `47-3-...: backlog` → `done` |
+| Story status | `47-3-...: backlog` → `done` |
 
 </intent-contract>
 
@@ -91,20 +76,8 @@ just re-rooted, rather than being replaced or left behind.
     matter).
 - `_bmad-output/PROJECTS.md`
   - New subsection, "## Cutover target (foundry, fnd:AD-12)", inserted after
-    § Adding a new project (line ~85) and before § Reading another
-    project's artifacts (line ~87). Content: states that `_bmad/`,
-    `_bmad-output/projects/`, and `docs/dreams/` move whole into
-    `python-foundry` as one unit at Story 44.5 (cited, not restated in
-    depth — points at the architecture spine's own fnd:AD-12); the marker
-    file and BOTH planning symlinks are per-working-tree state, recreated
-    fresh by `bmad-switch`/`bmad-loop-worktree` in whichever root is
-    active, NEVER copied as static content — mirroring fnd:AD-19's own
-    generated-per-machine-links principle for `.claude/skills`/
-    `.cursor/skills`; `bmad-switch`'s own command surface and semantics
-    (§ Active project switching, above) are completely unchanged by the
-    move — only the root it operates against changes, and only at the
-    fnd:AD-17 flip, not before.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/cutover-readiness.md`
+    § Adding a new project (line ~85) and before § Reading another project's
+    artifacts (line ~87).
   - G1 row: state cell dated, records the glob addition.
   - G8 row: state cell dated, records the new subsection and that the two
     cited PROJECTS.md sections no longer contradict fnd:AD-12/fnd:AD-19 (they were
@@ -112,7 +85,7 @@ just re-rooted, rather than being replaced or left behind.
     missing cross-reference, it does not correct an error in the existing
     two sections).
 - `.memlog.md` for `spec-bmad-suite-lifecycle`: one event.
-- `sprint-status-ledger.yaml`: `47-3-...: backlog` → `done`.
+- Story status: `47-3-...: backlog` → `done`.
 
 ## Tasks & Acceptance
 
@@ -166,7 +139,7 @@ that predates this story.
   the new subsection's "Story 44.5, blocked pending solutioning review"
   phrasing doesn't literally match the ledger's own `backlog` status for
   that key — but this is INHERITED terminology already used identically
-  by `epics.md`'s own Epic 44 banner and `marshal-policy.toml`'s
+  by `tickets.toml`'s own Epic 44 banner and `marshal-policy.toml`'s
   pre-existing comment on the same "44" array, not something this story
   introduced. Not patched: fixing a repo-wide terminology convention this
   story didn't create is out of scope for a two-line surface addition and
@@ -211,8 +184,5 @@ inherited, pre-existing "blocked" terminology in Epic 44's own convention,
 correctly left unpatched as out of this story's narrow scope. Final suite:
 1180 passed (unchanged, zero source-code changes).
 
-## Criteria from v6 epics.md (Story 47.3)
+## Criteria (Story 47.3)
 
-**Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-38 (G1, G8) • `fnd:AD-12`
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml` (`[epic_surfaces] "44"`), `_bmad-output/PROJECTS.md` (§ config layers, § Adding a new project), cutover memlog
-**Given** fnd:AD-12 moves `_bmad/` in Story 44.5 but `[epic_surfaces] "44"` omits `_bmad/**` (MRS-GATE-007 would fire) **When** the glob is added and `PROJECTS.md` gains a "cutover target" subsection (marker + planning links generated per machine — symlink on POSIX, junction on Windows — never copied; `bmad-switch` semantics unchanged until the flip) **Then** `marshal factory drain` accepts a 44.5-shaped change and the two PROJECTS.md sections cited by `cutover-readiness.md` G8 no longer contradict `fnd:AD-12` / `fnd:AD-19`

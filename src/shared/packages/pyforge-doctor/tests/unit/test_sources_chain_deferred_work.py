@@ -262,7 +262,7 @@ def test_tier3_only_plain_entry_with_truncated_title_matching_tracked_prefix_rep
     fingerprint ``81ca01b1f565``): an ``IDENTIFIED_PLAIN`` entry with NO
     ``summary:`` field of its own -- the heading holds the only summary
     text there is, truncated to a fixed character budget -- and whose
-    ``origin:`` fingerprint no longer matches (the underlying spec was
+    ``origin:`` fingerprint does not match (the underlying spec was
     edited after harvest, changing the hash). The LATER promotion
     (``deferred_work_intake.py``, re-reading the spec's current frontmatter)
     carries the full, untruncated text under a fresh fingerprint the old
@@ -674,9 +674,9 @@ def test_unreadable_tier3_directory_is_a_warn_not_a_confident_ok(
 def test_unreadable_tracked_ledger_directory_does_not_claim_the_ledger_is_absent(
     tmp_path: Path,
 ) -> None:
-    """The mirror image: an unreadable initiative folder used to read as
-    "the tracked ledger does not exist", asserting the WHOLE record was
-    gitignored -- and re-flagging every already-promoted id as Tier-3-only --
+    """The mirror image: an unreadable initiative folder must not read as
+    "the tracked ledger does not exist", which asserts the WHOLE record is
+    gitignored -- and re-flags every already-promoted id as Tier-3-only --
     about a project whose ledger is right there."""
     _write_baseline(tmp_path, {})
     _write_tier3(tmp_path, "proj", "## DW-1\nx\n" + "y" * 3000)
@@ -945,7 +945,7 @@ def test_legacy_flat_shape_from_atlas_real_excerpt(tmp_path: Path) -> None:
     path.write_text(
         """# Deferred Work Ledger — pyforge-atlas
 
-<!-- Appended by bmad-dev-auto review passes (step-04 defer category). One entry
+<!-- Appended by a build's review passes (defer category). One entry
      per finding; do not modify existing entries. Triage via bmad-loop-sweep or
      at wave boundaries. -->
 
@@ -955,7 +955,7 @@ def test_legacy_flat_shape_from_atlas_real_excerpt(tmp_path: Path) -> None:
 
 - source_spec: `a1-scaffold-the-kedro-pixi-project-via-nebi.md`
   summary: `.bmad-loop/policy.toml [scm] worktree_seed` still lists only pyforge-warden's implementation-artifacts path — an atlas loop story's worktree (first: A3) would reproduce the documented missing-artifacts-dir crash until the seed adds `_bmad-output/projects/pyforge-atlas/implementation-artifacts`.
-  evidence: policy.toml `worktree_seed = ["_bmad-output/projects/pyforge-warden/implementation-artifacts", "_bmad/custom/.active-project"]` with the adjacent comment citing crash run 20260712-164312; A3 is the designated first loop story (sprint story_meta). A1's scope note: "the worktree bootstrap is A3's to validate, not A1's" (AD-18).
+  evidence: policy.toml `worktree_seed = ["_bmad-output/projects/pyforge-warden/implementation-artifacts", "_bmad/custom/config.toml"]` with the adjacent comment citing crash run 20260712-164312; A3 is the designated first loop story (sprint story_meta). A1's scope note: "the worktree bootstrap is A3's to validate, not A1's" (AD-18).
 
 - source_spec: `a1-scaffold-the-kedro-pixi-project-via-nebi.md`
   summary: `[verify].commands` is a flat list — every loop story in either package now materializes BOTH the pyforge-warden and pyforge-atlas envs and runs both suites; a red test in one package blocks the other package's loop, and A3's worktree env-materialization cost measurement will include warden's env. Consider per-project/conditional gating when A3 measures.
@@ -990,8 +990,8 @@ def test_legacy_flat_and_legacy_header_freeform_skip_from_warden_real_excerpt(
   evidence: Reproduced at baseline (before this story's changes) and re-confirmed after — the unfrozen solve dies with "the build backend (pixi-build-python) exited prematurely" during the `python-deptry-osv-scanner` env solve, while `pixi run --frozen -e python-deptry-osv-scanner python-deptry-osv-scanner-test` passes the identical suite (111 passed at implementation, all green at review patch close); a controlled experiment showed the same package solves at a 149-char root and panics at 162 (path-length-driven), and the `detached-environments = true` + `build_artifacts` symlink workaround made the exact unfrozen command pass 111/111 before both tracked files were reverted to keep the story diff clean.
 
 - source_spec: `docs/specs/bmad-loop-adoption.md`
-  summary: "`scm.isolation = \"worktree\"` + `cleanup.trim_artifacts = true` silently lose any dev/review-session update to a gitignored `implementation-artifacts/` file (`sprint-status.yaml`, `deferred-work.md`, a newly-authored `spec-{story-key}.md`) once the run's worktree is torn down after a successful merge. `scm.worktree_seed` copies these files INTO a fresh worktree at start, but nothing copies the worktree's updated copies back OUT before cleanup deletes it — only git-tracked source changes survive the squash-merge, because `implementation-artifacts/` is gitignored by design (CLAUDE.md Tier 3). Net effect: the code ships correctly, but the BMAD paper trail (the sprint-status flip to `done`, the story's own `spec-*.md`, any `deferred-work.md` append the session made) silently vanishes unless a human happens to have a copy in hand and manually reconstructs it. Not story-scoped — will recur for every future bmad-loop-driven story until fixed at the orchestrator level. Fix candidates: (a) sync the worktree's `implementation-artifacts/` back to the main checkout before merge/cleanup (the `worktree_seed` copy, in reverse); (b) don't trim/delete a run's worktree until its gitignored-artifact delta is reconciled; (c) have the merge step in `bmad-loop resume` explicitly copy `implementation-artifacts/` back regardless of git-tracked status."
-  evidence: Run `20260716-043830-a9bb` (story `1-5-osv-scanner-as-the-second-engine`, 2026-07-16) — after `bmad-loop resume` completed the merge (`ce2ed97bc4`) and the worktree was torn down, the main checkout's `sprint-status.yaml` still read `1-5-osv-scanner-as-the-second-engine: backlog`, and the worktree's updated `deferred-work.md` (8682 bytes, one new section appended by the review session) plus the newly-authored `spec-1-5-osv-scanner-as-the-second-engine.md` (25308 bytes) were both gone — `.bmad-loop/archive/` had no copy for this run, and `trim_artifacts=true` had already removed `worktrees/`. All three were manually reconstructed from conversation context (the spec had been read in full during the pre-merge spec-approval review) rather than recovered from disk.
+  summary: "`scm.isolation = \"worktree\"` + `cleanup.trim_artifacts = true` silently lose any dev/review-session update to a gitignored `implementation-artifacts/` file (`deferred-work.md`, a newly-authored `spec-{story-key}.md`) once the run's worktree is torn down after a successful merge. `scm.worktree_seed` copies these files INTO a fresh worktree at start, but nothing copies the worktree's updated copies back OUT before cleanup deletes it — only git-tracked source changes survive the squash-merge, because `implementation-artifacts/` is gitignored by design (CLAUDE.md Tier 3). Net effect: the code ships correctly, but the BMAD paper trail (the sprint-status flip to `done`, the story's own `spec-*.md`, any `deferred-work.md` append the session made) silently vanishes unless a human happens to have a copy in hand and manually reconstructs it. Not story-scoped — will recur for every future bmad-loop-driven story until fixed at the orchestrator level. Fix candidates: (a) sync the worktree's `implementation-artifacts/` back to the main checkout before merge/cleanup (the `worktree_seed` copy, in reverse); (b) don't trim/delete a run's worktree until its gitignored-artifact delta is reconciled; (c) have the merge step in `bmad-loop resume` explicitly copy `implementation-artifacts/` back regardless of git-tracked status."
+  evidence: Run `20260716-043830-a9bb` (story `1-5-osv-scanner-as-the-second-engine`, 2026-07-16) — after `bmad-loop resume` completed the merge (`ce2ed97bc4`) and the worktree was torn down, the main checkout's feed still read `1-5-osv-scanner-as-the-second-engine: backlog`, and the worktree's updated `deferred-work.md` (8682 bytes, one new section appended by the review session) plus the newly-authored `spec-1-5-osv-scanner-as-the-second-engine.md` (25308 bytes) were both gone — `.bmad-loop/archive/` had no copy for this run, and `trim_artifacts=true` had already removed `worktrees/`. All three were manually reconstructed from conversation context (the spec had been read in full during the pre-merge spec-approval review) rather than recovered from disk.
 
 ## Deferred from: code review of spec-1-1-frozen-contract-verdict-lattice-projection-safety (2026-07-13)
 
@@ -1056,8 +1056,7 @@ def test_legacy_header_shape_from_warden_real_excerpt(tmp_path: Path) -> None:
 def test_identified_bulleted_shape_from_doctor_tracked_ledger_real_excerpt(
     tmp_path: Path,
 ) -> None:
-    """``_bmad-output/projects/pyforge-doctor/planning-artifacts/
-    deferred-work-ledger.md`` lines 120-127 (verbatim) -- CAP-1's current
+    """Doctor's tracked deferred-work ledger, one real entry -- CAP-1's current
     shape, a ``### DW-FU-7-1: ...`` header with an immediate bulleted
     ``- source_spec:`` field, classifies ``IDENTIFIED_BULLETED`` and
     carries its real id."""
@@ -1170,7 +1169,7 @@ def test_identified_bulleted_all_dashed_fields_does_not_swallow_a_real_trailing_
 - status: open
 - relayed: 2026-08-21 — re-appended to the shared checkout at landing (story-worktree Tier-3 is ephemeral).
 
-- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-34-1-read-only-live-attach.md`
+- source_spec: `tickets/epic-x/tickets/spec-34-1-read-only-live-attach.md`
   summary: Federated-read and write-refused tests skip when the DuckDB `postgres` extension is not already in the local cache, so a CI image without that cache can stay green without proving FR-46 live ATTACH.
   evidence: `requires_postgres_ext` skipif in `test_read_only_live_attach.py`. Spec allowed AST/string gates for INSTALL; live ATTACH still needs a provisioned cache. Not a 34.1 product-path change.
 """,
@@ -1258,7 +1257,7 @@ status: open
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-1-2-story-identity-merge-subject-rendering-and-feed-completeness.md`
   summary: `architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md`'s AD-23 rule text still literally says the canonical story key is "purely numeric on both parts," directly contradicting AD-38 (added the same day), which requires an optional ordered suffix to be preserved on read.
-  evidence: Confirmed live by reading the architecture file during Story 1.2's implementation: AD-23's rule sentence is unamended even though the 2026-07-25 adversarial review (`architecture-pyforge-marshal-2026-07-25/reviews/review-ad25-39-adversarial-2026-07-25.md`, finding F-12) already flagged this exact contradiction as HIGH and noted the harness's own `bmad-loop run --story` documents accepting a split suffix (`2-6a`). Story 1.2's `core/identity.py` implements the epics.md-and-AD-38-correct behavior (suffix preserved, lowercased) per its own Design Notes, but the architecture document itself was left self-contradictory for the next reader who trusts AD-23's rule text without also reading identity.py's docstring. Pre-existing in already-final planning artifacts, outside this story's declared surface (`core/identity.py`, `core/findings.py`, `core/verdict.py`, their tests).
+  evidence: Confirmed live by reading the architecture file during Story 1.2's implementation: AD-23's rule sentence is unamended even though the 2026-07-25 adversarial review (`architecture-pyforge-marshal-2026-07-25/reviews/review-ad25-39-adversarial-2026-07-25.md`, finding F-12) already flagged this exact contradiction as HIGH and noted the harness's own `bmad-loop run --story` documents accepting a split suffix (`2-6a`). Story 1.2's `core/identity.py` implements the AD-38-correct behavior (suffix preserved, lowercased) per its own Design Notes, but the architecture document itself was left self-contradictory for the next reader who trusts AD-23's rule text without also reading identity.py's docstring. Pre-existing in already-final planning artifacts, outside this story's declared surface (`core/identity.py`, `core/findings.py`, `core/verdict.py`, their tests).
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-1-3-layered-policy-composition-with-provenance-and-validation.md`
 """,
@@ -1458,10 +1457,8 @@ def test_derive_story_key_two_digit_groups() -> None:
 
 
 def test_derive_story_key_multi_digit_groups_both_multi_digit_real_excerpt() -> None:
-    """step-04-review.md's own worked example: both numeric groups can be
-    multi-digit (`6-10`, not `6-1`). Real `source_spec` value, from
-    `_bmad-output/projects/pyforge-marshal/planning-artifacts/
-    deferred-work-ledger.md`."""
+    """Both numeric groups can be multi-digit (`6-10`, not `6-1`). A real
+    `source_spec` value of marshal's deferred-work ledger."""
     real = (
         "`_bmad-output/projects/pyforge-marshal/implementation-artifacts/"
         "spec-1-10-render-the-harness-policy-from-the-canonical-effectivepolicy.md`"
@@ -1470,35 +1467,25 @@ def test_derive_story_key_multi_digit_groups_both_multi_digit_real_excerpt() -> 
 
 
 def test_derive_story_key_stops_at_second_numeric_group() -> None:
-    """step-04-review.md's own worked example: `spec-2-1-3-way-merge-....md`
-    -> `2-1`, never `2-1-3` -- matching stops at the second numeric group."""
+    """`spec-2-1-3-way-merge-....md` -> `2-1`, never `2-1-3` -- matching stops
+    at the second numeric group."""
     assert chain._derive_story_key("`spec-2-1-3-way-merge-of-something.md`") == "2-1"
 
 
 def test_derive_story_key_keeps_a_letter_suffix() -> None:
     """I/O matrix row 6. No letter-suffixed spec file exists live in the
-    fleet today -- step-04-review.md's own step 2 admits this is "a latent
-    shape, not a live one" -- so this is necessarily synthetic. A letter
+    fleet today, so this is necessarily synthetic. A letter
     suffix must be kept, and must mint under a base distinct from the
     unsuffixed story."""
     assert chain._derive_story_key("`spec-6-1a-something.md`") == "6-1a"
     assert chain._derive_story_key("`spec-6-1a-something.md`") != chain._derive_story_key("`spec-6-1-something.md`")
 
 
-def test_derive_story_key_falls_back_to_parent_dir_for_generic_stem_real_excerpt() -> None:
-    """Real excerpt: `_bmad-output/projects/pyforge-doctor/planning-artifacts/
-    deferred-work-ledger.md`'s `DW-CHAIN-COMPLETENESS-1` entry cites a
-    durable story spec at `planning-artifacts/specs/
-    spec-deferred-work-visibility/SPEC.md` -- stem `SPEC` is one of the
-    generic container names step-04-review.md step 2 names by name, so the
-    PARENT directory name (`spec-` stripped) is used instead, exactly its
-    own worked fallback-slug example ("a fallback slug
-    (`deferred-work-visibility`, whose trailing segment is not an
-    integer)")."""
-    real = (
-        "`archive/_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-deferred-work-visibility/SPEC.md`"
-    )
-    assert chain._derive_story_key(real) == "deferred-work-visibility"
+def test_derive_story_key_falls_back_to_parent_dir_for_generic_stem() -> None:
+    """A document named for its container (`README.md`) has a generic stem, so
+    the PARENT directory name (`spec-` stripped) is used instead:
+    `deferred-work-visibility`, whose trailing segment is not an integer."""
+    assert chain._derive_story_key("`specs/spec-deferred-work-visibility/README.md`") == "deferred-work-visibility"
 
 
 def test_derive_story_key_bare_filename_with_no_directory_uses_whole_stem_real_excerpt() -> None:
@@ -1650,11 +1637,10 @@ def test_mint_id_for_entry_non_mason_no_collision(tmp_path: Path) -> None:
 def test_mint_id_for_entry_non_mason_bare_already_taken(tmp_path: Path) -> None:
     """I/O matrix row 2, new-grammar shape (Ruling 14): a `DW-doctor-10-1`
     sibling already collected for the same story (`10-1`) must be suffixed
-    past: `DW-doctor-10-1-2`. `_bmad-output/projects/pyforge-steward/
-    planning-artifacts/deferred-work-ledger.md` line 222 carries the
+    past: `DW-doctor-10-1-2`. Steward's deferred-work ledger carries the
     pre-ruling `DW-FU-10-1` shape for this same story (proof the "harvest
     prose, not just headings" rule still applies) -- that id is untouched
-    on disk (no retro-rename) and, by construction, no longer shares a
+    on disk (no retro-rename) and, by construction, shares no
     prefix with any new-grammar base, so it cannot suffix-collide with a
     fresh mint; this test's fixture uses the new shape instead to prove the
     suffix-continuation logic still holds under it."""
@@ -1671,8 +1657,8 @@ def test_mint_id_for_entry_non_mason_bare_already_taken(tmp_path: Path) -> None:
 
 
 def test_mint_id_for_entry_non_mason_suffix_continuation(tmp_path: Path) -> None:
-    """I/O matrix row 3, new-grammar shape (Ruling 14). `_bmad-output/
-    projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md`
+    """I/O matrix row 3, new-grammar shape (Ruling 14). Steward's
+    deferred-work ledger
     carries the pre-ruling shape for story `9-3` (`DW-FU-9-3` bare plus
     `DW-FU-9-3-2` through `DW-FU-9-3-10`, untouched on disk); this fixture
     mirrors that same suffix run under the new `DW-doctor-9-3...` shape to
@@ -1740,8 +1726,7 @@ def test_mint_id_for_entry_mason_dw_1_10_1_does_not_count_toward_1_1_real_excerp
     tmp_path: Path,
 ) -> None:
     """I/O matrix row 5 and this story's Acceptance Criteria row 2, against
-    a VERBATIM excerpt of `_bmad-output/projects/pyforge-mason/
-    planning-artifacts/deferred-work-ledger.md` lines 57-64 -- mason's real
+    a VERBATIM excerpt of mason's deferred-work ledger -- mason's real
     pre-ruling `DW-1-10-1` entry (untouched on disk; no retro-rename).
     Minting for a NEW orphan whose derived story is `1-1` must not be
     skipped past it: under the new grammar the mint is `DW-mason-1-1`,
@@ -2169,9 +2154,8 @@ def test_derive_story_key_single_trailing_backtick_immediately_after_md() -> Non
 
 
 def test_derive_story_key_trailing_parenthetical_prose_after_backtick_span_real_excerpt() -> None:
-    """Item 5c, VERBATIM real excerpt: `_bmad-output/projects/pyforge-atlas/
-    planning-artifacts/deferred-work-ledger.md` line 398's `source_spec`
-    value -- a backtick-quoted filename followed by trailing parenthetical
+    """Item 5c, a real `source_spec` value of atlas's deferred-work ledger
+    -- a backtick-quoted filename followed by trailing parenthetical
     prose OUTSIDE the backticks (19 lines fleet-wide carry this exact
     shape). Only the backtick-quoted span must be isolated; the trailing
     prose must never reach the derivation."""
@@ -2183,28 +2167,13 @@ def test_derive_story_key_trailing_parenthetical_prose_after_backtick_span_real_
 
 
 def test_derive_story_key_generic_stems_are_case_insensitive() -> None:
-    """`Spec.md`/`Readme.md`/`INDEX.md` are the same generic container as
-    `SPEC.md`/`README.md`/`index.md` under a different casing -- all must
-    fall back to the parent directory name, not be treated as a distinct
-    (wrong) story key."""
-    assert (
-        chain._derive_story_key(
-            "`archive/_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-deferred-work-visibility/Spec.md`"
+    """`Spec.md`/`Readme.md`/`INDEX.md` are generic containers whatever their
+    casing -- all must fall back to the parent directory name, not be treated
+    as a distinct (wrong) story key."""
+    for name in ("Spec.md", "Readme.md", "INDEX.md"):
+        assert chain._derive_story_key(f"`specs/spec-deferred-work-visibility/{name}`") == "deferred-work-visibility", (
+            name
         )
-        == "deferred-work-visibility"
-    )
-    assert (
-        chain._derive_story_key(
-            "`archive/_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-deferred-work-visibility/Readme.md`"
-        )
-        == "deferred-work-visibility"
-    )
-    assert (
-        chain._derive_story_key(
-            "`archive/_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-deferred-work-visibility/INDEX.md`"
-        )
-        == "deferred-work-visibility"
-    )
 
 
 # Review Triage Log 2026-08-15, item 2 (HIGH): batch-minting accumulator ----------
@@ -2218,8 +2187,7 @@ def test_derive_story_key_generic_stems_are_case_insensitive() -> None:
 # `6-4`) -- this IS the SAME live scenario Blind Hunter used, live-verified
 # again in this review pass (24 real entries, all 8 real fleet ledgers hold
 # 76 total). The tracked-ledger heading line is the identical real
-# `### DW-FU-6-4: ...` heading from `_bmad-output/projects/pyforge-doctor/
-# planning-artifacts/deferred-work-ledger.md`.
+# `### DW-FU-6-4: ...` heading from doctor's deferred-work ledger.
 
 _REAL_6_4_ORPHAN_BULLET = (
     "- source_spec: `_bmad-output/implementation-artifacts/spec-6-4-the-ledger-verdicts-come-home.md`\n"
@@ -2323,7 +2291,7 @@ def _plan_store(
     plan: bool = True,
     before: dict[str, object] | None = None,
 ) -> Path:
-    """A store whose doctor initiative holds one entry, ``Canary`` (ref 14.1, v6 key ``14-1-canary``), whose plan's
+    """A store whose doctor initiative holds one entry, ``Canary`` (ref 14.1), whose plan's
     ``deferred:`` list is ``deferred`` (with ``plan`` False, the story file holds it and there is no plan);
     ``ledger`` is the initiative's ledger, and ``before`` holds frontmatter keys written above ``deferred:``. Returns
     the file that holds the list."""
@@ -2331,7 +2299,7 @@ def _plan_store(
     entry = kit.Entry(
         id=1,
         title="Canary",
-        v6_key="14-1-canary",
+        ledger_key="14-1-canary",
         plan=kit.Plan(status="done", frontmatter=frontmatter) if plan else None,
         story=None if plan else frontmatter,
     )
@@ -2387,19 +2355,18 @@ def test_a_plans_deferral_passes_once_intake_has_run(tmp_path: Path) -> None:
     assert not any(f.check == "spec-frontmatter-only-deferral" for f in findings), findings
 
 
-def test_a_ledger_row_naming_the_v6_story_spec_is_the_plans_twin(tmp_path: Path) -> None:
-    """A row the v6 intake wrote names the story spec the entry was converted from; the conversion left the
-    ledger's lines as they were, so that row is still the plan's twin."""
+def test_a_ledger_row_naming_another_file_is_not_the_plans_twin(tmp_path: Path) -> None:
+    """A row is the plan's twin when its ``source_spec:`` names the plan's file; the same finding under another file's
+    name leaves the plan's deferral with no twin."""
     _write_baseline(tmp_path, {})
     _plan_store(tmp_path, [_CANARY_DEFERRAL])
     (finding,) = chain.discover_plan_deferrals(tmp_path, "doctor")
-    assert finding.aliases == ("spec-14-1-canary.md",)
-    legacy = chain.replace(finding, spec_rel="_bmad-output/projects/pyforge-doctor/x/spec-14-1-canary.md")
-    _write_tracked(tmp_path, "proj", chain.format_frontmatter_intake_entry("DW-doctor-14-1", legacy) + "\n")
+    other = chain.replace(finding, spec_rel="tickets/epic-x/tickets/spec-14-1-canary.md")
+    _write_tracked(tmp_path, "proj", chain.format_frontmatter_intake_entry("DW-doctor-14-1", other) + "\n")
 
     findings = chain.gather_deferred_work(tmp_path)
 
-    assert not any(f.check == "spec-frontmatter-only-deferral" for f in findings), findings
+    assert [f.check for f in findings if f.status is DoctorStatus.FAIL] == ["spec-frontmatter-only-deferral"]
 
 
 def test_a_story_files_deferral_with_no_plan_is_read_too(tmp_path: Path) -> None:
@@ -2428,8 +2395,8 @@ def test_a_deferred_list_after_a_long_surface_is_still_read(tmp_path: Path) -> N
 
 
 def test_flatten_deferred_scalar_marks_truncation_and_records_original_length() -> None:
-    # DW-FU-21-8-6: a scalar longer than the limit used to be hard-sliced with no
-    # marker (silent, mid-sentence/mid-word data loss). It must now say so, and the
+    # DW-FU-21-8-6: a scalar longer than the limit, hard-sliced with no marker, is
+    # silent mid-sentence/mid-word data loss. The truncation must say so, and the
     # original (untruncated) length must be recoverable from the marker itself.
     long_text = "word " * 200  # 1000 chars, well past the 500-char summary limit
     flat = " ".join(long_text.split())
@@ -2480,9 +2447,8 @@ _CHAIN_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "chain"
 
 
 def test_marshal_50_5_fixture_parses_both_deferrals() -> None:
-    """The bug that motivated Story 28.1: marshal's tracked
-    ``spec-50-5-the-promoter-reads-a-spec-through-its-banner.md`` declares
-    TWO ``deferred:`` frontmatter items, but the first item's own
+    """The bug that motivated Story 28.1: the frontmatter of a real marshal
+    plan declares TWO ``deferred:`` items, but the first item's own
     ``evidence:`` block quotes the literal text ``lines[0] == "---"`` --
     a ``"---"`` substring embedded mid-block. The old
     ``_frontmatter_parse`` (``text.split("---", 2)``) truncated the YAML at
@@ -2493,12 +2459,9 @@ def test_marshal_50_5_fixture_parses_both_deferrals() -> None:
     ``fdd6bce25c09``; reverting ``_frontmatter_parse`` to the old
     split-based form and re-running this test reproduces that failure).
 
-    Reads a byte-verbatim SNAPSHOT under ``tests/fixtures/chain/`` -- NOT
-    marshal's live planning tree. Provenance: copied from
-    ``_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/
-    spec-50-5-the-promoter-reads-a-spec-through-its-banner.md`` as landed
-    on ``main`` at ``62c09c2e27`` (24,222 bytes), 2026-09-19. A live read
-    would let a marshal-only edit to that spec's ``deferred:`` red doctor's
+    Reads a fixture under ``tests/fixtures/chain/`` that holds that
+    frontmatter verbatim, never marshal's live planning tree. A live read
+    would let a marshal-only edit of the plan's ``deferred:`` red doctor's
     suite on the next unrelated doctor PR, and CI's ``src/shared/packages/**``
     paths filter cannot fire this lane on the marshal edit (the
     MRS-GATE-001 live-baseline class that blocked this story at pass 0).
@@ -2552,8 +2515,8 @@ def _finding(summary: str, evidence: str, location: str = "") -> chain.SpecDefer
         location=location,
         severity="",
         fingerprint="fp1",
-        spec_path=Path("specs/spec-x/SPEC.md"),
-        spec_rel="_bmad-output/projects/p/planning-artifacts/specs/spec-x/SPEC.md",
+        spec_path=Path("tickets/story-x-plan.md"),
+        spec_rel="tickets/epic-x/tickets/story-x-plan.md",
     )
 
 
@@ -2998,11 +2961,10 @@ def test_a_baseline_matching_the_live_count_is_not_warned_about(tmp_path: Path) 
 # --- Story 33.1 / CAP-86: follow-up review carry on every PR -------------------
 #
 # Doctor Story 83.6 moved the check to the ticket tree: a ``done`` plan (or, with no plan, the story file) flagged for
-# a follow-up review is carried by a row of its initiative's ledger naming the plan's file, or the v6 story spec its
-# entry was converted from. Each tree is a program store built by the testing kit.
+# a follow-up review is carried by a row of its initiative's ledger naming the plan's file. Each tree is a program
+# store built by the testing kit.
 
 _PLAN = "story-demo-plan.md"
-_V6_SPEC = "spec-1-1-demo.md"
 
 
 def _followup_store(
@@ -3013,7 +2975,7 @@ def _followup_store(
     story: dict[str, object] | None = None,
     initiative: str = "doctor",
 ) -> kit.BuiltStore:
-    """A store whose ``initiative`` holds one entry, ``Demo`` (v6 key ``1-1-demo``), with a plan whose frontmatter is
+    """A store whose ``initiative`` holds one entry, ``Demo``, with a plan whose frontmatter is
     ``plan`` (``status: done`` and the follow-up flag by default) or, with ``plan`` None and ``story`` given, a
     story file holding ``story``; ``ledgers`` maps an initiative to its deferred-work ledger's text."""
     ledgers = ledgers or {}
@@ -3022,7 +2984,7 @@ def _followup_store(
     entry = kit.Entry(
         id=1,
         title="Demo",
-        v6_key="1-1-demo",
+        ledger_key="1-1-demo",
         plan=kit.Plan(status=str(plan.pop("status", "done")), frontmatter=plan) if plan is not None else None,
         story=story,
     )
@@ -3077,9 +3039,6 @@ def test_followup_review_uncarried_orphan_reports_fail(tmp_path: Path) -> None:
         ("dispatch-followup-review", _PLAN),
         ("review-budget-followup", _PLAN),
         ("dispatch-followup-review", "tickets/epic-follow-up-fixture/tickets/" + _PLAN),
-        # A row written before the move names the v6 story spec the entry was converted from.
-        ("dispatch-followup-review", _V6_SPEC),
-        ("review-budget-followup", _V6_SPEC),
     ],
 )
 def test_followup_review_carried_by_dispatch_or_loop_origin_reports_nothing(
@@ -3094,9 +3053,10 @@ def test_followup_review_carried_by_dispatch_or_loop_origin_reports_nothing(
     assert not any(f.check == "followup-review-uncarried" for f in findings), findings
 
 
-def test_followup_review_a_v6_name_carries_only_the_entry_it_was_converted_from(tmp_path: Path) -> None:
+@pytest.mark.parametrize("source_spec", ["spec-1-1-demo.md", "story-another-plan.md"])
+def test_followup_review_a_row_naming_another_file_does_not_carry_the_plan(tmp_path: Path, source_spec: str) -> None:
     _write_baseline(tmp_path, {})
-    _followup_store(tmp_path, ledgers={"doctor": _followup_carry_row("spec-1-2-another.md")})
+    _followup_store(tmp_path, ledgers={"doctor": _followup_carry_row(source_spec)})
 
     _assert_one_followup_review_uncarried(chain.gather_deferred_work(tmp_path))
 
@@ -3290,7 +3250,7 @@ def test_parse_followup_review_carried_source_specs_matches_marshal_fixture_shap
 
 # --- Story 77.1: a `resolution:` line written from now on carries its verdict's evidence --------
 #
-# CAP-29, amended 2026-11-29. The burn-down of PR #2460 wrote 486 resolution lines dated 2026-11-29;
+# CAP-29. The burn-down of PR #2460 wrote 486 resolution lines dated 2026-11-29;
 # 365 cite neither a path:line nor a commit. The deferred-work source now FAILs a `resolution:` line
 # dated on or after `chain.RESOLUTION_CITATION_CUTOFF` that lacks the evidence its verdict needs, as
 # `resolution-line-uncited`; earlier lines are grandfathered and counted on the OK finding.

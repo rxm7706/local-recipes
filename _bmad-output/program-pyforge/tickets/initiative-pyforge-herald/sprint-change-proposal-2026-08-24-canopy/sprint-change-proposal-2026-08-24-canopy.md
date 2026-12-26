@@ -4,13 +4,13 @@ type: sprint-change-proposal
 project: pyforge-herald
 status: approved
 created: '2026-08-24'
-via: bmad-correct-course
+via: bmad-agent-po
 mode: headless-express
 approach: Direct Adjustment
 scope: minor
 trigger: Phase 5 — pyforge-unifying-strategy Canopy obligations (station 6/8)
 artifacts_modified:
-  - epics.md
+  - tickets.toml
   - deferred-work-ledger.md
 title: "Sprint Change Proposal — Canopy obligations (2026-08-24)"
 ---
@@ -19,7 +19,7 @@ title: "Sprint Change Proposal — Canopy obligations (2026-08-24)"
 
 ## 1. Issue Summary
 
-**Trigger:** Phase 5 of `docs/dreams/pyforge-unifying-strategy.md` — one `bmad-correct-course`
+**Trigger:** Phase 5 of `docs/dreams/pyforge-unifying-strategy.md` — one `bmad-agent-po`
 run per spoke station so every station planning artifact records its **Canopy obligations**
 under steward-owned Epics 18–30, without duplicating that implementation chain locally.
 
@@ -33,9 +33,9 @@ owns vs which tiers steward delivers through the platform host.
 
 **Evidence:**
 
-- `sprint-status-ledger.yaml`: Epics 1–15 all `done`.
+- Story statuses: Epics 1–15 all `done`.
 - `initiative-pyforge-herald.md:137`: Herald explicitly **does not** own the Guildhall console.
-- `spec-herald-moments-2-4-live-backend/SPEC.md`: Herald adopts `spec-secure-live-dashboards`
+- `spec-herald-moments-2-4-live-backend`: Herald adopts `spec-secure-live-dashboards`
   (framework-neutral static dashboard) — second named adopter after atlas; operational hosting
   is steward-owned.
 - Unifying-strategy realization log (2026-08-24): Phase-5 scope is all eight stations; steward
@@ -58,7 +58,7 @@ owns vs which tiers steward delivers through the platform host.
 
 | Artifact | Action |
 |---|---|
-| `epics.md` | Append `## Canopy obligations (2026-08-24)` |
+| `tickets.toml` | Append `## Canopy obligations (2026-08-24)` |
 | `deferred-work-ledger.md` | Append `DW-CANOPY-2026-08-24` |
 | `initiative-pyforge-herald.md` | **Unchanged** — non-goals already align (no console, no Lane 1 CMS) |
 | `ARCHITECTURE-SPINE.md` | **Unchanged** — deck-bridge ADs stand; Canopy integration is steward-side mount |
@@ -92,13 +92,13 @@ implementation. **Timeline:** No dispatch impact on herald; steward Epics 18–3
 
 ## 4. Detailed Change Proposals
 
-### epics.md — append section
+### tickets.toml — append section
 
 ```markdown
 ## Canopy obligations (2026-08-24)
 ```
 
-(Full text applied in repo — see `epics.md` tail.)
+(Full text applied in repo — see `tickets.toml` tail.)
 
 **Rationale:** Makes steward-owned tiers visible at the canonical epic source without inventing
 herald Epics 16+.
@@ -132,7 +132,7 @@ consumes at integration hooks when those epics land.
 
 **Success criteria:**
 
-- `epics.md` carries `## Canopy obligations (2026-08-24)`.
+- `tickets.toml` carries `## Canopy obligations (2026-08-24)`.
 - `deferred-work-ledger.md` ends with `DW-CANOPY-2026-08-24`.
 - No herald Epic 16+ appears in planning artifacts.
 - Herald PRs that add second chrome, extra public ports, or `services/` FastAPI are review-blocked

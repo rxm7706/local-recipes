@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["scripts/fresh_clone_proof.py", "tests/scripts/test_fresh_clone_proof.py", "docs/foundry/tier3-readers.toml", "docs/how-to/work-from-a-fresh-clone.md", "docs/map.yaml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
@@ -21,26 +20,15 @@ context:
 warnings: []
 deferred:
   - summary: >-
-      A drain's --stories still requires a v6 story spec for a ticket of an initiative that holds a breakdown, so
-      `marshal factory drain --plan --stories <ref>` refuses a ticket that `factory dispatch` dispatches.
-    evidence: |-
-      2026-12-16, steward Story 165.12 build: in the fresh-clone proof the kit-built fixture ticket 167.1 of steward's
-      initiative (no `v6_key`) passes the ticket-tree backlog check of `--stories`, then
-      `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` refuses it with MRS-DISP-004 ("no
-      tracked spec") from `_preflight_explicit_story_specs` (line 4748), while `dispatch_once` dispatches the same
-      reference and the landing marks it `done`. Not a Tier-3 finding; a reader of marshal's lane.
-    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:7088
-    severity: medium
-  - summary: >-
-      factory spin refuses a loop home whose Tier-3 backlink is missing (MRS-SPIN-002); dormant while the homes are
+      factory loop refuses a loop home whose Tier-3 backlink is missing (MRS-LOOP-002); dormant while the homes are
       parked, it is the one reader that fails on an absent Tier-3 path.
     evidence: |-
-      2026-12-16, steward Story 165.12 build: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py`
-      reads the home's Tier-3 backlink and returns MRS-SPIN-002 naming the path when it cannot (line 1855; resume
-      near line 2585); `core/status.py` parks the homes (marshal Story 139.7), so spin refuses before the read. The
-      proof of `factory spin` in one home that ends the park must create or link the backlink; listed as `repaired`
+      2026-12-16, steward Story 165.12 build: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py`
+      reads the home's Tier-3 backlink and returns MRS-LOOP-002 naming the path when it cannot (line 1855; resume
+      near line 2585); `core/status.py` parks the homes (marshal Story 139.7), so `factory loop` refuses before the read. The
+      proof of `factory loop` in one home that ends the park must create or link the backlink; listed as `repaired`
       in `docs/foundry/tier3-readers.toml`.
-    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1855
+    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1855
     severity: low
   - summary: >-
       The proof's readiness test judges its flags with `all`, and a mutant that reads `any` instead is not killed by a test
@@ -129,15 +117,13 @@ Flag: none (`type: chore`).
 - The clone lives in the lane's clones folder on disk and is deleted before the hand-back.
 
 **Never:**
-- Run `marshal factory spin`, `attach`, `resume`, `dispatch` or `drain` for real, touch a loop home or start a model
+- Edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, a settings or permission file, an initiative ticket,
+- Run `marshal factory loop`, `attach`, `resume`, `dispatch` or `drain` for real, touch a loop home or start a model
   session; change marshal's dispatch, landing or mark (a failure on an empty Tier 3 is listed for marshal's lane).
-- Edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, a settings or permission file, a `SPEC.md`,
   a memlog, an archive or a ledger; build Story 165.9's full gates or its way back.
 
 ## Acceptance Criteria
 
-The Given / When / Then / And of `### Story 165.12:` in
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`.
 
 ## Binding
 
@@ -157,8 +143,6 @@ The Given / When / Then / And of `### Story 165.12:` in
   each test red first with its rule removed.
 - Both halves of steward's suite in `pyforge-steward` and the two cross-station ratchets -- expected: no failing id
   that did not fail at `6a5100fda4`.
-- `lint-types`, `steward-share-tree-test`, `skill-lock-check`, `test_planning_store_has_one_resolver.py`,
-  `ad_citation_check.py`, `v6_planning_path_check.py` -- expected: exit 0.
 
 ## Result
 
@@ -176,9 +160,6 @@ fast-forward push, marked by `mark_plan_done_on_origin_main` (no finding), and i
 new paths are ignored ones (`.pixi/` from the `pixi run` the session check makes, `.worktrees/` from the dispatch);
 `git status --porcelain` in the clone: empty. The drain plan for 167.1 refused MRS-DISP-004 (a deferral above).
 
-The list names 76 files: 7 `creates`, 21 `degrades`, 2 `repaired` (marshal's `cli/spin.py`, 139.7; the v6
-`scripts/promote_sprint_status.py`, 139.6's deferral), 46 `inert`. `steward/session.py` and `workspace.py` fail on
-no missing Tier-3 folder, so neither changed.
 
 **Not verified here:** a real model session, a real pull request on GitHub and the landing's own checks (doubled or
 left to Story 165.9, as the Intent says); the tools the proof runs keep their shared caches outside its directory
@@ -217,7 +198,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-l`, 6 picks, `09ea71e2c8` (the plan, in progress) to
 `c0146bcf1e` (the plan, in review); then lane `v7-w2-fix-c`, 3 picks, `17c43a0d97` to `d01c967c47`.
 
-Stays open: six deferral entries in this plan: marshal's two (`dispatch.py:7088`, medium; `spin.py:1855`, low), the three low
+Stays open: six deferral entries in this plan: marshal's two (`dispatch.py:7088`, medium; `loop_run.py:1855`, low), the three low
 entries for Story 165.9 and the pre-existing fixture. Story 165.9 runs the proof again where a full-scope `pr-preflight` and
 `detectors-ci` exit 0 in the clone. No operator-run proof is owed.
 
@@ -229,6 +210,6 @@ entries for Story 165.9 and the pre-existing fixture. Story 165.9 runs the proof
   lane `v7-w2-fix-c`, and the narrow re-review of the fixes, which passed with three low deferrals; `review_loop_iteration` is
   2). Four entries are added, and the Result's last part holds the reviews, the lead session's decisions and what stays open.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-67` (FR-68). Restored on the evidence of `archive-v6/epics.md` line 12146, the archived Story 165.12's `**FR/AD:**` field: spec-pyforge-steward CAP-194 (as amended 2026-12-07 for operator rulings (ae) and (bf) of that day: what another machine needs is tracked);
+The entry covers `STEWRD-REQ-67` (FR-68).

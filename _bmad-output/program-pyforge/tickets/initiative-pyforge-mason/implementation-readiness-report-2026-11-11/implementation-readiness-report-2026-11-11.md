@@ -6,7 +6,7 @@ updated: '2026-11-11'
 status: final
 type: implementation-readiness
 gate: PASS
-scope: 'The readiness gate of bmad-sprint-planning (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger written) over mason''s planning chain after Story 37.1 re-derived spec-pyforge-mason and Story 37.2 reviewed the brief, PRD, spine and epics in feed order. Written by Story 37.2; the previous gate report is implementation-readiness-report-2026-08-10.md.'
+scope: 'The readiness gate of bmad-agent-po (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger written) over mason''s planning chain after Story 37.1 re-derived spec-pyforge-mason and Story 37.2 reviewed the brief, PRD, spine and epics in feed order. Written by Story 37.2; the previous gate report is implementation-readiness-report-2026-08-10.md.'
 ---
 
 # Mason — implementation readiness, 2026-11-11
@@ -19,7 +19,7 @@ block any of them.
 
 ## Inventory (what planning exists)
 
-| Artifact | Path (under `planning-artifacts/` unless rooted) | Date |
+| Artifact | Path (under the initiative's folder unless rooted) | Date |
 |---|---|---|
 | Dream | `docs/dreams/pyforge-mason.md` (`status: specified`) | Realization log through 2026-11-10 (the cutover readiness audit) |
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's research) | 2026-11-10 |
@@ -27,7 +27,7 @@ block any of them.
 | Spec | `../initiative-pyforge-mason.md` (MASON-CAP-1 to MASON-CAP-37, each defined once) with `contract.md`, `glossary.md`, `feedstock-refresh.md`, `campaign-state.yaml` | 2026-11-11 |
 | PRD | `../prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md` (FR-1 to FR-64, NFR-1 to NFR-16, D-1 to D-13) | 2026-11-11 (reviewed) |
 | Architecture | `../architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md` (AD-1 to AD-16, AD-25 to AD-28; the retired Presenton AD-17 to AD-24) | 2026-11-11 (reviewed) |
-| Epics | `epics.md` (39 Epic headings, 138 Story headings; every heading has its ledger key) | 2026-11-11 |
+| Epics | `tickets.toml` (39 Epic headings, 138 Story headings; every heading has its ledger key) | 2026-11-11 |
 | Story specs | `specs/spec-<epic>-<story>-*.md`, one per story of Epics 37 to 39, and one per other open story | 2026-10-09 to 2026-11-11 |
 | Test design | `test-architecture.md`, `test-design-architecture.md`, `test-design-qa.md`, `test-design-progress-system.md`, `../test-design/pyforge-mason-handoff.md` | earlier; no open story depends on a new test-design decision |
 | Deferred work | `deferred-work-ledger.md` (`DW-mason-*` rows) | live |
@@ -71,7 +71,7 @@ this review; their ledger keys move at the change's close (the CLOSE-LEDGERS job
 
 | Concern | Where it lives | Why it does not block |
 |---|---|---|
-| `SPEC.md`'s `companions:` comments still read `FR-1..FR-50` for the PRD and `AD-1..AD-16 + AD-25/AD-26` for the spine | Story 37.2's story spec, § Planned deferral (written at build); Story 37.4 writes the ledger row | Comments only; no capability text, surface or acceptance criterion depends on them, and `SPEC.md` moves only through a memlog entry and a render |
+| the initiative ticket's `companions:` comments still read `FR-1..FR-50` for the PRD and `AD-1..AD-16 + AD-25/AD-26` for the spine | Story 37.2's story spec, § Planned deferral (written at build); Story 37.4 writes the ledger row | Comments only; no capability text, surface or acceptance criterion depends on them, and the initiative ticket moves only through a memlog entry and a render |
 | The sixteen NFRs carry no capability arrow | Story 33.2; `docs/governance/fr-baseline.json` (baselined) | The rule's pre-rule population, baselined until Story 33.2 lands in its own sequence |
 | The Docker build of a factory-island recipe reports a directory the script does not write; the ship and submit root does not follow the root of record | Story 39.1's `deferred:` rows; MASON-CAP-36; AD-27 | Recorded deferrals by operator ruling 2026-11-10; native build is the capability |
 | Nine of ten wrapped CFE scripts have no real-CFE fidelity run | Story 38.3's `deferred:` row | FR-62's static argv check covers each script's existence and options |

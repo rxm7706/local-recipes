@@ -11,4 +11,3 @@ The local preflight runs every suite unsharded, so only CI sees a missing plugin
 
 **How to apply:** Grep the station's feature for pytest-split when adding a shard matrix.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (4)

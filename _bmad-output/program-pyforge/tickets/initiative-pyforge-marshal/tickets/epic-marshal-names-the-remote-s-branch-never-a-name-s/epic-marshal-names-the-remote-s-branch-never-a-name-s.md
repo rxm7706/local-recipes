@@ -37,4 +37,3 @@ Minted 2026-09-27 (night) from the station Dream's entry of the same name: Stori
 
 ## Notes
 
-- Converted from v6 `## Epic 60` (ledger key `epic-60`: done).

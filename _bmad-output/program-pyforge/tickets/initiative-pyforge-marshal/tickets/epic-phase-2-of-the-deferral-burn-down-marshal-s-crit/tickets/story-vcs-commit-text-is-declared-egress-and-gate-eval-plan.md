@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
 warnings:
@@ -30,8 +29,8 @@ deferred:
   - summary: >-
       The governed spec, architecture spine and PRD still name VcsPort for the three moved commit methods and do not list CommitPort among the AD-34 egress ports.
     evidence: |-
-      SPEC.md, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; a SPEC.md is re-derived with bmad-spec, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
-    location: _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md
+      the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; an initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
     severity: low
 declared_low_risk: false
 ---
@@ -108,7 +107,7 @@ Package root `P` = `src/shared/packages/pyforge-marshal/src/pyforge/marshal`; te
 - `P/ports/forge.py` -- `ForgeRef` `:63`: the typed-reference precedent (frozen dataclass, non-empty `value`); `create_pr(title: Redacted, body: Redacted)`. `P/ports/record.py:25` `RecordPort.write_redacted_atomic`.
 - `P/adapters/vcs_git.py` -- `GitVcs` `:211`; `commit_paths` `:840`, `merge_ref_resolving` `:1185`, `commit_paths_onto_remote_tip` `:1354` (calls `self.commit_paths` `:1432`); `worktree_head_sha` `:1081`.
 - `P/adapters/fs_local.py` -- `LocalFs` `:118` serves `FsPort.write_text_atomic` `:140` and `RecordPort.write_redacted_atomic` `:265` on one sink (DW-FU-2-6-4); its `TypeError` guards are the runtime precedent for the adapter's `Redacted` check.
-- `P/cli/gate.py` -- `evaluate_gate` `:713` (the `--run` fold `:859-889`, `run_dir` `:868`, scope check `:1009`, verdict `:1083`), `run_evaluate` `:1087`, `_render_text` `:1135`; the `--run` branch reports `data["commands"] = []`. Helpers to reuse: `cli/init.py` `_loop_home_root` `:359`, `_home_path` `:373`; `cli/spin.py` `_run_dir` `:1008`, `_format_utc_compact` `:981`, `_random_token`; `core/journal.py` `mint_run_id` `:180`; `ports/clock.py` `ClockPort.now`; `adapters/clock_system.py`.
+- `P/cli/gate.py` -- `evaluate_gate` `:713` (the `--run` fold `:859-889`, `run_dir` `:868`, scope check `:1009`, verdict `:1083`), `run_evaluate` `:1087`, `_render_text` `:1135`; the `--run` branch reports `data["commands"] = []`. Helpers to reuse: `cli/init.py` `_loop_home_root` `:359`, `_home_path` `:373`; `cli/loop_run.py` `_run_dir` `:1008`, `_format_utc_compact` `:981`, `_random_token`; `core/journal.py` `mint_run_id` `:180`; `ports/clock.py` `ClockPort.now`; `adapters/clock_system.py`.
 - `P/schemas/gate-record.json` -- `additionalProperties: false`, five required keys, no `run_id`. `T/unit/test_egress.py` pins the schema and `build_gate_record` together.
 - `P/core/findings.py` `REGISTERED_CODES` (`MRS-GATE-016` at `:1947`), `P/core/verdict.py` `_CLASSIFY_TABLE` (`:1253`), `T/unit/test_findings.py` `:419`, `T/unit/test_verdict.py`: the four places a new code lands (the 82.1 landing, `6d4de8e4845`, is the template).
 - `P/cli/deploy.py:2115` -- `land-story`'s in-process gate re-run, `evaluate_gate(gate_args, process=process, vcs=vcs, fs=fs)` with `gate_args = Namespace(project=slug, run_id=None, scope_check=True, story=str(story_key))`: the one other caller of `evaluate_gate`; F-25 names it the sole gate evidence for hand landings. `T/unit/test_deploy.py:1243` `_fake_evaluate_gate(args, *, process, vcs, fs)` stands in for it in about ten tests.
@@ -199,9 +198,9 @@ Closes: DW-FU-2-6-4, DW-FU-2-6-2.
   - `[low]` `[reject]` Blind Hunter: the Code Map says 15 call sites and lists 14, and the meta-test asserts `>= 14` — the count was a planning miscount; the fix edits the spec's own count, which this loopback corrects anyway.
   - `[false]` `[reject]` Blind Hunter: the Spec Change Log is empty — it is populated by a `bad_spec` loopback, and this one just wrote its entry.
   - `[false]` `[reject]` Blind Hunter: the `MRS-CHK-001/002/003` fix has no DW row or Story note — the defect is fixed in this diff (healed tissue), so a deferred row would record nothing open; the memlog names it and the amended Tasks list it.
-  - `[low]` `[defer]` Blind Hunter: the governed `SPEC.md`, the architecture spine and the PRD still name `VcsPort` for the moved methods — real, but the fix is a spine amendment plus a `bmad-spec` re-derive (a `SPEC.md` is never hand-edited), not part of this code story. Deferred (governed-docs entry).
+  - `[low]` `[defer]` Blind Hunter: the governed the initiative ticket, the architecture spine and the PRD still name `VcsPort` for the moved methods — real, but the fix is a spine amendment plus a `bmad-agent-po` re-derive (an initiative ticket is never hand-edited), not part of this code story. Deferred (governed-docs entry).
   - `[low]` `[reject]` Blind Hunter: a naive `clock.now()` is stamped `Z` unconverted — `ClockPort.now` is documented timezone-aware UTC and only a test double breaks it.
-  - `[low]` `[reject]` Blind Hunter: `cli/gate.py` imports three private helpers from `cli/spin.py` and the session id is random — `_run_dir` was already imported from `cli/spin.py` the same way, and the tests pin the prefix.
+  - `[low]` `[reject]` Blind Hunter: `cli/gate.py` imports three private helpers from `cli/loop_run.py` and the session id is random — `_run_dir` was already imported from `cli/loop_run.py` the same way, and the tests pin the prefix.
   - `[low]` `[reject]` Blind Hunter: `_unwrap_vcs_ref` handles only the positional `VcsRef(<expr>)` — a test-scan helper no caller or test spells with `value=`.
   - `[low]` `[patch]` Blind Hunter: `commit_text` holds a `Redacted` in `commit_paths_onto_remote_tip` — misleading beside the `.text` unwraps; the amended Tasks name the rename, folded into the re-derivation.
   - `[false]` `[reject]` Edge Case Hunter: `_home_path`/`mint_run_id` can raise outside any `try`, replacing the exit code with a traceback — `_home_path(project_slug)` is already called unguarded on the same `--story` path by `_gather_review_depth` (`cli/gate.py:714`) before any record work, `fs.is_dir` is guarded, and `mint_run_id` cannot fail for a slug already validated.
@@ -246,7 +245,7 @@ Closes: DW-FU-2-6-4, DW-FU-2-6-2.
   - `[low]` `[reject]` Blind Hunter: `gate evaluate --story` now writes under the loop home or the run directory with no opt-out flag — the intent's Approach says it writes; an opt-out flag is new public surface.
   - `[low]` `[reject]` Blind Hunter: the new data key, `MRS-GATE-017` and the side effect appear in no CLI reference or skill — checked: no document or skill names `MRS-GATE-015`/`016` or the gate `data` keys, so there is nothing to keep in step; the `--story` help string carries the behaviour.
   - `[low]` `[patch]` Blind Hunter: the schema's root `description` lists what a record holds but not the optional `run_id` — real; fixed (one clause added to that description, nothing else in the schema).
-  - `[low]` `[reject]` Edge Case Hunter: the loop home's Tier-3 path is only checked with `fs.is_dir`, so a real directory there (not the canonical backlink) would receive a record that `init` later refuses — a real non-empty directory there is already the `MRS-INIT-005` refusal state, and `cli/spin.py` writes run journals beneath the same path the same way.
+  - `[low]` `[reject]` Edge Case Hunter: the loop home's Tier-3 path is only checked with `fs.is_dir`, so a real directory there (not the canonical backlink) would receive a record that `init` later refuses — a real non-empty directory there is already the `MRS-INIT-005` refusal state, and `cli/loop_run.py` writes run journals beneath the same path the same way.
   - `[false]` `[reject]` `carried` Edge Case Hunter: `clock.now`, `_home_path`, `mint_run_id` or `worktree_head_sha` raising outside the caught types escapes with a traceback — `_home_path` is already called unguarded on this path by `_gather_review_depth`, `ClockPort.now` never raises, `mint_run_id` cannot fail for a slug already validated, and `GitVcs` wraps git failures in `VcsCommandError`.
   - `[low]` `[reject]` `carried` Edge Case Hunter: a `--run` value with path separators or `..` is joined into the run directory, which is now a write destination — the value is the operator's own command-line argument and the read-side traversal is Story 2.3's; a write needs a directory that already holds a readable `journal.jsonl`.
   - `[medium]` `[defer]` `carried` Edge Case Hunter: the tree revision is read after the verify commands and from HEAD only — same root cause as the first row; deferred with it.
@@ -301,7 +300,7 @@ Planning: `deferred-work-ledger.md` (two closures, three new rows), the `.memlog
 
 - **Pass 1 (39 findings):** 1 `bad_spec` (the `land-story` caller), 7 patches, 8 deferred, 23 rejected. The `bad_spec` and the verified patches were folded into the spec, the code was reverted and re-derived.
 - **Pass 2 (36 findings, 22 carried from pass 1):** 3 patch rows for 2 fixes (a stale `str | None` annotation on a test fake, reported twice, and the schema's root `description` missing `run_id`), both low and both applied; 6 deferred (all already covered by the three `deferred:` entries); 27 rejected, each with its reason in the Review Triage Log. No `high`, no `intent_gap`, no second `bad_spec`.
-- **Deferred (frontmatter and ledger):** the gate record's missing verdict and finding codes, HEAD-only revision and loop-home versus repository-root mismatch; `merge_branch`'s policy-rendered `subject` still a bare `str` on `VcsPort`; the governed `SPEC.md`, spine and PRD prose that still name `VcsPort` for the moved methods.
+- **Deferred (frontmatter and ledger):** the gate record's missing verdict and finding codes, HEAD-only revision and loop-home versus repository-root mismatch; `merge_branch`'s policy-rendered `subject` still a bare `str` on `VcsPort`; the governed the initiative ticket, spine and PRD prose that still name `VcsPort` for the moved methods.
 
 ### Follow-up review recommendation
 
@@ -324,7 +323,7 @@ All exit codes read directly, never through a pipe:
 - Two `-m slow` tests (`test_init_worktree.py::test_preflight_end_to_end_converges_seeds_and_acknowledges` and `test_local_recipes_empty_plan.py::test_local_recipes_adopt_dry_run_yields_empty_plan_excluding_deferred`) failed in the first derivation on a `bmad-loop` version string and a seed-symlink precondition; they look environmental but were not confirmed on a clean baseline.
 - The harness auto-checkpoints the worktree, so the `wip:` history on this branch contains transient mutated states from the mutation checks; the final tree is correct.
 
-## Criteria from v6 epics.md (Story 82.9)
+## Criteria (Story 82.9)
 
 As the operator who must prove what a gate checked and that no secret left in a commit,
 I want commit text treated as egress and every story-scoped gate evaluation to leave a redacted record,
@@ -353,6 +352,6 @@ meta-test; reverting either fix fails its new test (mutation); the story closes 
 `deferred-work-ledger.md` (status `closed`, a `resolved:` line naming this story);
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-48` (FR-25). Restored: `MARSHL-REQ-48` from `archive-v6/epics.md` line 8643 (Story 82.9's `**FR/AD:**` line: `FR-25`).
+The entry covers `MARSHL-REQ-48` (FR-25).

@@ -22,7 +22,7 @@ deferred:
     evidence: |-
       docs/how-to/host-nebari.md documents the open question; a `(decision)` memlog entry waits on the attended pack run.
     location: >-
-      _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
     severity: medium (unverified)
 flag:
   key: pyforge.steward.nkp_packs
@@ -33,7 +33,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4); the owning station files the removal story"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
@@ -77,7 +76,7 @@ Type / Effort / Deps: feature / L / S-118.1.
 - Render the Applications from the config; never hand-apply a manifest to the cluster.
 
 **Never:**
-- Never add a pack other than nebi-pack and the data-science pack in this story; never pin a chart by `latest`; never hand-edit `SPEC.md`.
+- Never add a pack other than nebi-pack and the data-science pack in this story; never pin a chart by `latest`; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -162,7 +161,7 @@ Host: rootless Docker 29.9.1, NIC 0.14.0 (SelfExplainML), kind node `kindest/nod
   - `[low]` `[reject]` Duplicate managedNamespaceMetadata vs manual label — manual label satisfies AC1; both kept.
   - `[low]` `[defer]` Partial `packs:` map allowed — operator config is the full kind profile with both packs.
 
-## Criteria from v6 epics.md (Story 118.2)
+## Criteria (Story 118.2)
 
 As the operator who wants a Nebari platform the estate runs itself,
 I want nebi-pack and then the data-science pack installed from the same config as ArgoCD Applications on the kind cluster,
@@ -171,13 +170,12 @@ So that JupyterHub, jhub-apps and Nebi are one tracked config away, signed in th
 **Type:** feature • **Effort:** L • **Deps:** S-118.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-177 / FR-51 (extends STEWRD-CAP-176; works with STEWRD-CAP-178, spec-pyforge-warden); lands on AD-1 and AD-8; no AD moves. (amended 2026-11-01 in place: STEWRD-CAP-177 now works with STEWRD-CAP-178 only; spec-pyforge-warden named no capability and no Warden policy reads steward's digest journal, EGM audit STW-D-R3)
 **Flag:** `pyforge.steward.nkp_packs` (default ON in dev, staging and production: a kill switch; OFF leaves `deploy nic up` at the NKP core with no pack)
 **Surface:** `src/shared/packages/pyforge-steward/**` (the pack Applications rendered from the config, the namespace label, the `Healthy` wait), `src/platform/deploy/nic/my-nebari-local.yaml` (`packs:` nebi-pack and data-science-pack with their values), `src/platform/config/flags.json` and the three shipped-flag tables, `docs/how-to/host-nebari.md`.
-**Spec:** `planning-artifacts/specs/spec-118-2-nebi-pack-and-the-data-science-pack-reach-healthy-on-kind-and-a-notebook-spawns.md`
 **Given** Story 118.1's cluster is up with no pack, the charts `nebari-nebi-pack` and `nebari-data-science-pack` 0.1.7 publish on `quay.io/nebari/charts`, and the pack docs show no ArgoCD Application and list nebi-pack as the data-science pack's prerequisite (amended 2026-11-01 in place: `nebari-nebi-pack` is published and pinned at 0.1.0 and `nebari-data-science-pack` at 0.1.7, as `src/platform/deploy/nic/my-nebari-local.yaml` records, EGM audit STW-D-C2)
 **When** `deploy nic up` writes one ArgoCD Application per pack into the GitOps source, nebi-pack first in namespace `nebi`, then the data-science pack with `keycloak.hostname: keycloak.nebari.local`, `sharedStorage.nfsServer.enabled: true` and `nebi.remote.enabled: true`, labels both namespaces `nebari.dev/managed=true`, and waits for `Healthy` (amended 2026-11-01 in place: on rootless-Docker kind the tracked config sets `sharedStorage.enabled: false`, the waiver the operator ratified on 2026-11-01; `sharedStorage.nfsServer.enabled` serves `/shared` on rootful-Docker kind and an RWX `sharedStorage.storageClass` on Hetzner, EGM audit STW-D-R2)
 **Then** `https://hub.nebari.local` signs in through Keycloak, a `small-instance` server spawns with `/shared` mounted, the landing page shows the JupyterHub and Nebi cards, the Keycloak bootstrap job completes, and both Applications read `Healthy`; the Keycloak-on-kind question (NIC issue #613) is answered on the memlog from this run (amended 2026-11-01 in place: `/shared` is waived on rootless kind by the operator's 2026-11-01 ruling, and the spawn there reaches ready without it; `/shared` is proven on Hetzner by Story 118.3 AC3; STEWRD-CAP-177's success now runs through `pyforge-steward-nkp-probes` (Story 118.6). The story stays done and no ledger key moves, EGM audit STW-M-Z1, STW-D-C1, STW-D-R2)
 **And** the flag's two states are tested; `flag-gate-check`, `detectors-ci` and `pyforge-steward-test` exit 0; Warden's digest policy names the pulled charts and images (amended 2026-11-01 in place: no Warden digest policy exists; steward journals each pulled chart's ref and digest to `.steward/nkp-pack-deploy.jsonl`, collects no image digest, and no Warden code reads the journal; STEWRD-CAP-177 is narrowed to that by the operator's 2026-11-01 ruling, EGM audit STW-D-C3, STW-D-R3)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-50` (FR-51). Restored on the evidence of `archive-v6/epics.md` line 9019, the archived Story 118.2's `**FR/AD:**` field: spec-pyforge-steward CAP-177 / FR-51 (extends CAP-176; works with CAP-178, spec-pyforge-warden); lands on AD-1 and AD-8; no AD moves. (amen
+The entry covers `STEWRD-REQ-50` (FR-51).

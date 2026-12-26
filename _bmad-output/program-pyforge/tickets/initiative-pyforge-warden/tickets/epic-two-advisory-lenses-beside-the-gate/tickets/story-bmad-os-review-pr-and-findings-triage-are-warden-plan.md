@@ -66,17 +66,14 @@ the routing text.
 - `src/shared/packages/pyforge-warden/tests/unit/test_default_warden_without_checkmarx.py` -- Story 9.3's "no-competing-verdict" / green-without-a-named-plugin test -- precedent for how this story's invariant test should read.
 - `src/shared/packages/pyforge-warden/tests/unit/test_advisory_lenses.py` (NEW) -- the Story 11.1 hook-book test the Surface line requires.
 - `.claude/skills/bmad-agent-warden/SKILL.md` -- "Utility skill routing (suite:AD-2)" section (steward 46.2 landed a generic one-line pointer here); refine to map each lens to its specific role.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md` § 2 -- already names warden sole wielder for both skills (verify only).
 - `AGENTS.md` (~line 41) -- already carries the one pointer line to the register (verify only).
 - `CLAUDE.md` -- verify untouched.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` -- flip `11-1-bmad-os-review-pr-and-findings-triage-are-warden-wielded-advisory-lenses` from `blocked` to `done` once implementation lands (steward 46.2, the blocking dependency, is confirmed landed on this branch).
 
 ## Tasks & Acceptance
 
 **Execution:**
 - `src/shared/packages/pyforge-warden/tests/unit/test_advisory_lenses.py` -- add a hook-book test proving the two advisory-lens plugins can contribute an advisory note without ever reaching `plugin_findings`/`compose()`, and cannot publish the PR-gate verdict -- satisfies the story's "one hook-book test asserting the lens cannot alter the composed status" surface requirement.
 - `.claude/skills/bmad-agent-warden/SKILL.md` -- refine the "Utility skill routing (suite:AD-2)" line to explicitly map `bmad-os-review-pr` to PR-review depth and `bmad-os-findings-triage` to finding consolidation -- matches the story's Given/When/Then wording precisely.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` -- flip the story's row from `blocked` to `done`.
 
 **Acceptance Criteria:**
 - Given the two skills installed (`bmad-os-review-pr`, `bmad-os-findings-triage` present under `.claude/skills/`), when the warden persona routes PR-review depth to `bmad-os-review-pr` and finding consolidation to `bmad-os-findings-triage`, then their outputs surface as non-`Finding` advisory notes with no schema bump to the frozen five families.
@@ -92,7 +89,7 @@ the routing text.
 ### 2026-09-07 -- Review pass
 - verdicts: 12 findings -- high 0, medium 1, low 5, false 6, maybe-false 0
 - findings:
-  - `[medium]` `[patch]` Tier-3 `sprint-status.yaml` feed still read `blocked` for 11-1 while the tracked ledger twin was hand-flipped to `done`, which would make `sprint-ledger-sync`'s per-key monotonic guard refuse promotion for the whole pyforge-warden project -- flipped the Tier-3 feed's `11-1-...` row to `done` to match.
+  - `[medium]` `[patch]` Tier-3 `tickets.toml` feed still read `blocked` for 11-1 while the tracked ledger twin was hand-flipped to `done`, which would make the ledger sync's per-key monotonic guard refuse promotion for the whole pyforge-warden project -- flipped the Tier-3 feed's `11-1-...` row to `done` to match.
   - `[false]` `[reject]` "new verdict-theft test duplicates existing `SecondVerdictError` coverage" -- refuted: `_AdvisoryLensVerdictClaim.owner = "bmad-os-findings-triage"` is specific to this story's named lens, unlike the pre-existing generic `checkmarx`-owned tests; it binds the general guarantee to the two named advisory lenses the Surface line requires.
   - `[low]` `[patch]` `_rungs_fed_from`'s docstring claimed production feeds `compose()` "one rung per plugin-contributed Finding," but `cli.py` never converts a plugin finding into a rung at all (`rungs` is built by `DefaultPolicy.evaluate()` before the plugin-findings merge, and that merge never touches `rungs`) -- reworded the comment to state the correct (stronger) invariant.
   - `[low]` `[patch]` `_BASE_RUNGS` used `StatusDriver(axis="security", ...)`, not one of the real axis constants (`AXIS_HYGIENE`/`AXIS_VULNERABILITY`/`AXIS_INGESTION`/`AXIS_LICENSE`/`AXIS_CURRENCY`) -- replaced with `AXIS_VULNERABILITY` from `pyforge.warden.models`.
@@ -102,7 +99,6 @@ the routing text.
   - `[false]` `[reject]` "diff never touches `adoption-register.md` despite Surface naming it in-scope" -- refuted: per suite:AD-2, routing detail lives solely in the persona skill and is never restated in the register (confirmed by `AGENTS.md`'s own pointer text); the register already carries the correct row from the planning-authoring commit, so leaving it untouched is the correct, suite:AD-2-compliant behavior, not an omission.
   - `[false]` `[reject]` "before/after hook points are unexercised in `_AdvisoryLensPlugin.call()`" -- refuted: this mirrors `EngineScanPlugin`/`OptionalScanPlugin`'s identical pre-existing pattern (only `"around"` is handled); the edge-case-hunter layer independently traced this exact point and confirmed it is handled, not a gap.
   - `[false]` `[reject]` "neither `bmad-os-review-pr` nor `bmad-os-findings-triage` exists anywhere in the repository" -- refuted: both directories exist under `.claude/skills/`, committed at the current revision (steward's Story 46.2 commit), confirmed via a direct filesystem check plus a clean version-control status for those paths.
-  - `[false]` `[reject]` "steward's ledger shows `46-2-...: backlog`, so the cross-station dependency is not landed" -- refuted: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` line 170 reads `done` at the current revision with a clean working tree, verified independently and corroborated by the verification-gap layer's own check of the same line.
   - `[false]` `[reject]` "the adoption register's authority precedes the code that's supposed to make it true, so register and implementation are not shown to be in lockstep" -- refuted: this is the designed Dream-to-code order (planning declares intent, implementation fulfills it), not a defect; same substance as the adoption-register finding above, settled the same way by suite:AD-2.
 
 ## Design Notes
@@ -140,8 +136,6 @@ the planning-authoring pass.
 **Files changed:**
 - `.claude/skills/bmad-agent-warden/SKILL.md` -- refined the "Utility skill routing (suite:AD-2)" section to map each of the two lenses to its specific role and state the non-`Finding`/never-`compose()`/never-verdict boundary explicitly.
 - `src/shared/packages/pyforge-warden/tests/unit/test_advisory_lenses.py` (new) -- three hook-book tests: an advisory note never becomes a `Finding`; `compose()` is identical with and without the lens registered; an advisory-lens-owned plugin cannot publish `PR_GATE_VERDICT`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` -- flipped `11-1-...` from `blocked` to `done`.
-- `_bmad-output/projects/pyforge-warden/implementation-artifacts/sprint-status.yaml` (Tier-3, gitignored) -- flipped the same row to `done` so the tracked twin and its source feed agree (review-pass patch).
 
 **Review findings breakdown** (full evidence in `## Review Triage Log` above):
 - Patched (4): Tier-3/tracked-ledger drift (medium); a misleading "one rung per Finding" comment (low); an invented `"security"` axis in the test's stand-in rung (low); a vestigial unused `is_default` attribute (low).
@@ -158,7 +152,7 @@ the planning-authoring pass.
 
 **Residual risks:** None identified. The two vendored `bmad-os-review-pr`/`bmad-os-findings-triage` skills' own upstream content was out of scope for this story (steward 46.2 already logged nine content-level findings against them separately).
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — (after steward 46.2 — cross-station: ledger `blocked`, suite:AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-3 • suite:AD-2, suite:AD-4
 **Surface:** `.claude/skills/bmad-agent-warden/SKILL.md` (routing), the register § 2 row (AGENTS.md carries one pointer line to the register, placed once by `bmad-project-context` — never per-skill lines, suite:AD-2/suite:AD-11), `adoption-register.md` § 2 rows, one hook-book test asserting the lens cannot alter the composed status

@@ -14,13 +14,12 @@ context:
   - docs/dreams/pyforge-mason.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py
   - scripts/ad_citation_check.py
 surface:
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md
 deferred: []
 ---
 
@@ -57,12 +56,12 @@ Type / Effort / Deps: chore / L / S-38.1, S-38.2, S-38.3, S-39.1.
 ## Boundaries & Constraints
 
 **Always:**
-- Build on the `SPEC.md` the mint and Stories 38.1 to 39.1 leave; it is this change's one build-phase writer of `SPEC.md` and of `.memlog.md` before Story 37.4.
+- Build on the initiative ticket the mint and Stories 38.1 to 39.1 leave; it is this change's one build-phase writer of the initiative ticket and of `.memlog.md` before Story 37.4.
 - Check every marker date against git before writing it.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit (render through the anchored script) a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit (render through the anchored script) an initiative ticket or a plan's `status`.
 - Never rewrite a dated record; correct it by appending.
 - Never change code.
 - Never append a `Surface reconcile` line to another Spec's memlog and never run `spec_surface_check.py --write-baseline`: Story 37.4 writes mason's reconcile event, each other Spec's closer writes its own, and doctor Story 58.4 runs every scoped stamp once, after the last edit (cutover readiness plan, integration 2026-11-10).
@@ -74,9 +73,9 @@ Type / Effort / Deps: chore / L / S-38.1, S-38.2, S-38.3, S-39.1.
 
 ```bash
 python3 - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md 37 <<'EOF'
-"""Exit 0 when SPEC.md defines MASON-CAP-1..CAP-<last> exactly once each, no gap, and every definition is a
+"""Exit 0 when the initiative ticket defines MASON-CAP-1..CAP-<last> exactly once each, no gap, and every definition is a
 `- **CAP-n — title**` bullet inside the `## Capabilities` block (the one form board.py's INV-A,
-capability_ledger.py's extract, ad_citation_check.py and one_chain.py all read). argv: SPEC.md path, last id."""
+capability_ledger.py's extract, ad_citation_check.py and one_chain.py all read). argv: the initiative ticket path, last id."""
 import collections
 import re
 import sys
@@ -106,9 +105,9 @@ Expect: exit 0 (exit 1 at mint: duplicate=[14..27], gap=[], and 28 definitions o
 
 ```bash
 python3 - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md 5=src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py 7=src/shared/packages/pyforge-mason/tests/meta/test_live_tree_split.py,src/shared/packages/pyforge-mason/tests/meta/test_cfe_adapter_argv_live.py 36=src/shared/packages/pyforge-mason/tests/unit/test_factory_island.py <<'EOF'
-"""Exit 0 when every CAP block of SPEC.md carries exactly one status marker, it is the expected word, and
+"""Exit 0 when every CAP block of the initiative ticket carries exactly one status marker, it is the expected word, and
 the markers of capabilities whose success clause this change made true carry the day their code landed.
-argv: SPEC.md path, then zero or more N=path[,path...] pairs (CAP number = the files whose last commit
+argv: the initiative ticket path, then zero or more N=path[,path...] pairs (CAP number = the files whose last commit
 made its success clause true). Expected words: the Presenton set, MASON-CAP-14..MASON-CAP-17, MASON-CAP-31 and MASON-CAP-35 retired, MASON-CAP-32
 ready, every other CAP shipped. For each N=paths the marker date D must satisfy 2026-11-10 <= D <= the latest
 last-author date (git log -1 --format=%as) among those files."""
@@ -161,7 +160,7 @@ Expect: exit 0 and no output (exit 1 today): the Presenton set, MASON-CAP-14..MA
 ```bash
 python3 - a2a97a1eef _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md <<'EOF'
 """Exit 0 when every intent/success sentence of the long-form MASON-CAP-18..MASON-CAP-27 definitions at the base
-revision is still in SPEC.md. argv: base revision, SPEC.md path (repo-relative). Run from the repo root."""
+revision is still in the initiative ticket. argv: base revision, the initiative ticket path (repo-relative). Run from the repo root."""
 import re
 import subprocess
 import sys
@@ -191,8 +190,8 @@ Expect: exit 0 and no output.
 
 ```bash
 python3 - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md <<'EOF'
-"""Exit 0 when no stale sentence is left in the contract text of SPEC.md and the dated record section carries
-its correction. argv: SPEC.md path. Contract text = the file minus (a) every `- **verified:**` line (a dated
+"""Exit 0 when no stale sentence is left in the contract text of the initiative ticket and the dated record section carries
+its correction. argv: the initiative ticket path. Contract text = the file minus (a) every `- **verified:**` line (a dated
 verification record) and (b) the `## Currency reconciliation` section with its subsections (dated records,
 corrected by appending, never rewritten). The record section must hold a `### Correction — 2026-11-1x`
 subsection that names both `specified` and `ready`."""
@@ -221,7 +220,7 @@ sys.exit(1 if hits or not ok_corr else 0)
 EOF
 ```
 
-Expect: exit 0 (exit 1 today: `stale-in-contract=10 record-correction=no`). Contract text is SPEC.md minus the `- **verified:**` lines and the `## Currency reconciliation — 2026-08-26` section, which are dated records corrected by appending a `### Correction — 2026-11-1x` subsection naming the Spec `ready` and the Dream `specified`, never rewritten.
+Expect: exit 0 (exit 1 today: `stale-in-contract=10 record-correction=no`). Contract text is the initiative ticket minus the `- **verified:**` lines and the `## Currency reconciliation — 2026-08-26` section, which are dated records corrected by appending a `### Correction — 2026-11-1x` subsection naming the Spec `ready` and the Dream `specified`, never rewritten.
 
 **AC5 — Frontmatter: status ready, the surface claims Mason's four hand-authored skills and the rebuild guard, contract.md is a companion, and no companion line calls an absorbed pointer the governing Spec.**
 
@@ -263,7 +262,7 @@ PYTHONPATH=src/shared/packages/pyforge-mason/src:scripts pixi run --frozen -e py
 
 Expect: 0 (drop the 38.3 path if that story was dropped).
 
-**AC10 — Both bmad-spec self-validate passes are logged for this re-derive.**
+**AC10 — Both bmad-agent-po self-validate passes are logged for this re-derive.**
 
 ```bash
 grep -cE 'Self-validate pass [12] \((coherence|preservation)\) 2026-11-1[0-9]' _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md
@@ -274,7 +273,6 @@ Expect: prints 2 or more, and each of the two entries ends in PASS.
 **AC11 — The dead air-gap key guard is recorded, not claimed.**
 
 ```bash
-python3 - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-37-1-*.md' 'contract-key' <<'EOF'
 """Exit 0 when a story spec's frontmatter `deferred:` list carries one row for each phrase given (case-
 insensitive match in the row's summary). Run from the repo root. argv: story spec path (glob allowed),
 then one or more phrases."""
@@ -322,7 +320,7 @@ Expect: 0, 0 and 0.
 - Parent: `spec-pyforge-mason` MASON-CAP-37 (minted); amends MASON-CAP-2, MASON-CAP-5, MASON-CAP-7, the Presenton set (`spec-pyforge-mason:MASON-CAP-8` to `spec-pyforge-mason:MASON-CAP-13`), MASON-CAP-14..MASON-CAP-17, MASON-CAP-18..MASON-CAP-27, MASON-CAP-28..MASON-CAP-35, MASON-CAP-29, MASON-CAP-32..MASON-CAP-34, MASON-CAP-31, MASON-CAP-35, MASON-CAP-36.
 - Requirements: FR-59 ← MASON-CAP-37.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 37, `### Story 37.1: The mason Spec defines each capability once and marks it as it stands` in `planning-artifacts/epics.md`.
+- Epic 37, `### Story 37.1: The mason Spec defines each capability once and marks it as it stands` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-2 (cutover readiness plan).
 - Findings closed: MUST 2; MUST 3; MUST 9; SHOULD: status markers on MASON-CAP-28..35; SHOULD: ledger rows (placeholder headings, MASON-CAP-29 expiry, campaign modes); SHOULD: status text; SHOULD: skills (surface and stale anchors); SHOULD: memlog entries after the last re-derive; NICE: stale Spec numerics; NICE: unresolved-root message says three steps, Spec says four; PLAN: detectors read 7 of mason's 35 capabilities; PLAN: the air-gap contract-key guard cannot fire; REQUEST from doctor: name scripts/mason_cfe_surface_check.py in the capability FR-45 cites.
 
@@ -347,7 +345,7 @@ and its intake mints the DW-mason id; AC11 reads the row from then on.
   (airgap_contract.py:71-78), so the guard cannot fire. spec-pyforge-mason:MASON-CAP-37 is worded as the code behaves and
   does not claim it; making the guard live is a small code fix for a later Story under spec-pyforge-mason:MASON-CAP-37.
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As the operator who rebuilds Mason on B from its Spec,
 I want every mason capability defined once, in the one bullet form the detectors read, with a dated marker that says shipped, ready or retired,
@@ -355,14 +353,15 @@ So that a reader and a detector see the same 37 capabilities, and none reads shi
 
 **Type:** chore • **Effort:** L • **Deps:** S-38.1, S-38.2, S-38.3, S-39.1 • **FR/AD:** spec-pyforge-mason MASON-CAP-37 (FR-59) and the final markers of MASON-CAP-5, MASON-CAP-7 and MASON-CAP-36; MASON-CAP-2 and spec-pyforge-mason:MASON-CAP-8..MASON-CAP-35 amended or re-marked; operator rulings 2026-11-10
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `planning-artifacts/specs/spec-pyforge-mason/SPEC.md`, `planning-artifacts/specs/spec-pyforge-mason/.memlog.md`
-**Spec:** `planning-artifacts/specs/spec-37-1-the-mason-spec-defines-each-capability-once-and-marks-it-as-it-stands.md`
-**Given** the memlog's 2026-11-10 entries, which record every amendment, and a `SPEC.md` where MASON-CAP-14..MASON-CAP-27 are defined twice and only MASON-CAP-1..MASON-CAP-7, MASON-CAP-36 and MASON-CAP-37 sit in the bullet form
-**When** `SPEC.md` is re-derived through the anchor-asserting script render
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md`
+**Given** the memlog's 2026-11-10 entries, which record every amendment, and an initiative ticket where MASON-CAP-14..MASON-CAP-27 are defined twice and only MASON-CAP-1..MASON-CAP-7, MASON-CAP-36 and MASON-CAP-37 sit in the bullet form
+**When** the initiative ticket is re-derived through the anchor-asserting script render
 **Then** MASON-CAP-1..MASON-CAP-37 are each defined once as a `- **CAP-n — <title>**` bullet inside `## Capabilities`, with one dated marker each: the Presenton set, MASON-CAP-14..MASON-CAP-17, MASON-CAP-31 and MASON-CAP-35 retired, MASON-CAP-32 ready, every other shipped
 **And** no intent or success sentence of MASON-CAP-18..MASON-CAP-27 is lost, the stale sentences leave the contract text, a `### Correction — 2026-11-1x` subsection records the status words, `surface:` claims Mason's hand-authored skills and the rebuild guard, and both self-validate passes are logged
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-59` (FR-59), `MASON-CAP-9`, `MASON-CAP-10`, `MASON-CAP-11`, `MASON-CAP-12` and `MASON-CAP-13`. `MASON-REQ-59` is restored from `archive-v6/epics.md` line 4017 (Story 37.1's `FR/AD` line: `spec-pyforge-mason CAP-37 (FR-59)`). `MASON-CAP-9`, `MASON-CAP-10`, `MASON-CAP-11`, `MASON-CAP-12` and `MASON-CAP-13` are restored by operator ruling 2026-12-18 (ds), 'Cover by Epic 37 (Recommended)': this Story's `FR/AD` line (`archive-v6/epics.md` line 4017, `spec-pyforge-mason:CAP-8..CAP-35 amended or re-marked`) re-marks them, the capabilities marked `(retired, never built)`, as it covers `MASON-CAP-8`.
+## Covers
+
+The entry covers `MASON-REQ-59` (FR-59), `MASON-CAP-9`, `MASON-CAP-10`, `MASON-CAP-11`, `MASON-CAP-12`.

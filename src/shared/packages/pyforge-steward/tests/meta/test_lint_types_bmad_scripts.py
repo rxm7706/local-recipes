@@ -2,9 +2,8 @@
 
 Since steward Story 164.2 (STEWRD-CAP-192), ``scripts/lint_types.py``'s ruff verbs check the scripts
 ``docs/governance/bmad-estate-scripts.toml`` lists (today the TEA generator, ``bmad_tea_playwright.py``), with
-``pyforge-marshal``'s ``[tool.ruff]``. v7 setup's own scripts stay out: each carries the name of a file in the
-``bmad`` skill's ``scripts/``, which setup copies in and rewrites. Until then the 6.x installer's
-installer's manifest told them apart; the v7 cleanup removed it. The Lint and types workflow fires on a change to
+``pyforge-marshal``'s ``[tool.ruff]``. Setup's own scripts stay out: each carries the name of a file in the ``bmad``
+skill's ``scripts/``, which setup copies in and rewrites. The Lint and types workflow fires on a change to
 ``_bmad/scripts`` and to the estate's list (steward Story 165.11).
 """
 
@@ -109,12 +108,12 @@ def test_the_scripts_are_checked_with_the_shared_pyforge_rules() -> None:
 
     marshal = rules(tables["pyforge-marshal"])
     assert marshal == ("py314", 120, ["E", "F", "W", "I"], ["E501"])
-    assert all(rules(table) == marshal for table in tables.values()), "the pyforge-* packages no longer share rules"
+    assert all(rules(table) == marshal for table in tables.values()), "the pyforge-* packages do not share rules"
 
 
 def test_the_lint_and_types_workflow_fires_on_the_scripts_and_the_estate_list() -> None:
-    """Steward Story 165.11: the workflow fires on the estate-owned list Story 164.2 gives lint-types, never on the
-    installer manifest the v7 cleanup removed."""
+    """Steward Story 165.11: the workflow fires on the estate-owned list Story 164.2 gives lint-types, never on an
+    installer's manifest."""
     pathspecs = _lint_types_changes_pathspecs(ROOT)
     assert "_bmad/scripts" in pathspecs
     assert ESTATE_LIST in pathspecs

@@ -62,14 +62,14 @@ no status: in frontmatter`).
 | Spec with a declared terminal status | `status: shipped` (or archived/absorbed/superseded/extension-point) | Stays exempt exactly as today — no finding | n/a |
 | Spec with a declared open status | `status: draft/ready/in-progress` | Normal open-Spec handling, unchanged | n/a |
 | `spec-pixi-candidate-currency` today | Missing `status:`, 5/5 CAPs uncovered, `chain-completeness` reports `ok` | Now fires `spec-status-missing`; live tree count is measured at ship time (0 after this pass's own Class-B flips) | n/a |
-| Fixture with a status-less `SPEC.md` | Planted fixture, no `status:` frontmatter key | Fires `spec-status-missing` | n/a |
+| Fixture with a status-less the initiative ticket | Planted fixture, no `status:` frontmatter key | Fires `spec-status-missing` | n/a |
 
 </intent-contract>
 
 ## Code Map
 
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` — a new branch before `:716` separating missing-key from declared-terminal handling.
-- `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py` — new fixture/test for a status-less `SPEC.md`.
+- `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py` — new fixture/test for a status-less the initiative ticket.
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json` — if the check name is enumerated there, add `spec-status-missing`.
 
 ## Tasks & Acceptance
@@ -78,14 +78,14 @@ no status: in frontmatter`).
 - `feature` — add a branch in `board.py` before `:716` that distinguishes "no `status:` key" from "status present but not open."
 - `feature` — emit a `spec-status-missing` finding for the missing-key case, naming the Spec and the two-option remedy.
 - `docs`/`feature` — enumerate `spec-status-missing` in `report-schema.json` if check names are enumerated there.
-- `feature` — add a fixture carrying a status-less `SPEC.md` and a test proving it fires while today's (post-Class-B-flip) tree reports zero.
+- `feature` — add a fixture carrying a status-less the initiative ticket and a test proving it fires while today's (post-Class-B-flip) tree reports zero.
 
 **Acceptance Criteria:**
 - Given `board.py:715-716`'s membership test against `OPEN_SPEC_STATUSES`, when the absence of the `status:` key is separated from a declared-terminal status, then a `spec-status-missing` finding names the Spec with the remedy "add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason."
 - Every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today.
 - No implied status is guessed for a Spec missing `status:` — absence is never treated as `draft`.
 - The branch mirrors the Dream-side check that already exists at `chain.py:993` ("Dream {slug!r} has no status: in frontmatter").
-- A fixture carrying a status-less `SPEC.md` fires the new finding, while today's tree — after the Class-B flips of this same pass — reports zero.
+- A fixture carrying a status-less the initiative ticket fires the new finding, while today's tree — after the Class-B flips of this same pass — reports zero.
 
 ## Verification
 
@@ -126,7 +126,7 @@ Status: done
 - `board.py` — missing-key branch + reordered DEFERRED_SPECS guard
 - `test_sources_board_chain_completeness.py` — fixture tests + unreadable-spec expectation update
 - `test_sources_board.py` — live-tree zero-missing guard
-- `spec-sprint-status-promotion-regression-guard/SPEC.md` — Class-B `status: shipped` flip
+- the `spec-sprint-status-promotion-regression-guard` Spec — Class-B `status: shipped` flip
 - This story spec — dispatch metadata
 
 **Review:** 0 patches applied, 0 deferred, 14 findings rejected (6 false, 1 low, 7 out-of-scope/doc). Edge-case hunter: none. Verification-gap: none.
@@ -135,14 +135,14 @@ Status: done
 
 **Verification:** `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — 1549 passed, 1 skipped.
 
-**Residual risks:** Unreadable/non-UTF-8 SPEC.md degrades to `{}` and now fires `spec-status-missing` (stricter than prior silent exemption). Present-but-empty `status` value (key in dict, empty after strip) remains exempt — intentionally out of scope per intent.
+**Residual risks:** Unreadable/non-UTF-8 the initiative ticket degrades to `{}` and now fires `spec-status-missing` (stricter than prior silent exemption). Present-but-empty `status` value (key in dict, empty after strip) remains exempt — intentionally out of scope per intent.
 
-## Criteria from v6 epics.md (Story 21.2)
+## Criteria (Story 21.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-fleet-hygiene-verification-exemplar-program CAP-3 (the same defect class, third route) • batch § 2.3 C8 • doctor-B5
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` (a new branch before `:716`), `tests/unit/test_sources_board.py`, doctor's `report-schema.json` if the check name is enumerated there
-**Given** `board.py:715` reads `status = str(_frontmatter_from_text(spec_text).get("status", "")).strip()` and `:716` `continue`s when it is not in `OPEN_SPEC_STATUSES`, so a **missing** `status:` key fails the membership test and silently exempts the Spec — **8 fleet-wide, 4 of them doctor's own**, and one (`spec-pixi-candidate-currency`) has 5 of 5 declared CAPs uncovered by any epic or FR while `chain-completeness` reports `ok` **When** the absence of the key is separated from a declared-terminal status **Then** a `spec-status-missing` finding names the Spec with the remedy "add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; **no implied status is guessed** (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectively-shipped station flagships, for a bookkeeping omission); the branch mirrors the Dream-side check that already exists (`chain.py:993`, `Dream {slug!r} has no status: in frontmatter`); and a fixture carrying a status-less SPEC.md fires while today's tree — after the Class-B flips of this same pass — reports zero
+**Given** `board.py:715` reads `status = str(_frontmatter_from_text(spec_text).get("status", "")).strip()` and `:716` `continue`s when it is not in `OPEN_SPEC_STATUSES`, so a **missing** `status:` key fails the membership test and silently exempts the Spec — **8 fleet-wide, 4 of them doctor's own**, and one (`spec-pixi-candidate-currency`) has 5 of 5 declared CAPs uncovered by any epic or FR while `chain-completeness` reports `ok` **When** the absence of the key is separated from a declared-terminal status **Then** a `spec-status-missing` finding names the Spec with the remedy "add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; **no implied status is guessed** (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectively-shipped station flagships, for a bookkeeping omission); the branch mirrors the Dream-side check that already exists (`chain.py:993`, `Dream {slug!r} has no status: in frontmatter`); and a fixture carrying a status-less the initiative ticket fires while today's tree — after the Class-B flips of this same pass — reports zero
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-57`. Restored `DOCTOR-CAP-57` on `archive-v6/epics.md` line 1676: Story 21.2's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-57`).
+The entry covers `DOCTOR-CAP-57`.

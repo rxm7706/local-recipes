@@ -1,11 +1,9 @@
 # Team override for the BMAD Product Manager (John) — local-recipes / conda-forge packaging factory.
 # Personal overrides go in bmad-agent-pm.user.toml (gitignored).
 #
-# Steward Story 164.2 (STEWRD-CAP-192): v7 removed `bmad-prd`, and the
-# Product Manager writes the PRD. The requirement-arrow rule the 6.x `bmad-prd.toml`
-# carried (marshal Story 108.1, CHNSTN-CAP-5 as amended
-# 2026-10-26) moves here verbatim as the agent's persistent fact. Each row is in
-# docs/governance/bmad-override-dispositions.toml.
+# The Product Manager writes the PRD, so the requirement-arrow rule (marshal Story 108.1,
+# CHNSTN-CAP-5) is the agent's persistent fact (STEWRD-CAP-192).
+# Each row is in docs/governance/bmad-override-dispositions.toml.
 
 [agent]
 
@@ -16,5 +14,5 @@ principles = [
 ]
 
 persistent_facts = [
-  "Requirement arrows (PRD author): every requirement this PRD mints or re-derives — `FR-n`, `NFR-n`, or a lettered NFR family such as `NFR-C2` — names the capability that realizes or bounds it as `← CAP-m` (or `← spec-<x> CAP-m` for another Spec's capability), and nothing else. Trace the arrow from that CAP's intent and success in the station Spec (`spec-pyforge-<s>/SPEC.md`); never number arrows in sequence, never cite a Spec Constraint, a Charter clause, an AD or a decision id. A Constraint that promises something a user or operator can see is first minted as a CAP through `bmad-spec`; a line that only says how something is built is not a requirement and goes in the PRD's Constraints and Guardrails section naming its AD. Ids are hyphenated (`FR-33`, never `FR33`) and defined once per PRD. Doctor `fr-without-cap` fails a non-CAP arrow, an unresolved cite, an unhyphenated or duplicate id and a counted run (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 12).",
+  "Requirement arrows (PRD author): every requirement this PRD mints or re-derives — `FR-n`, `NFR-n`, or a lettered NFR family such as `NFR-C2` — names the capability that realizes or bounds it as `← CAP-m` (or `← spec-<x> CAP-m` for another Spec's capability), and nothing else. Trace the arrow from that CAP's intent and success in the station's initiative ticket (`initiative-pyforge-<s>.md`); never number arrows in sequence, never cite a Spec Constraint, a Charter clause, an AD or a decision id. A Constraint that promises something a user or operator can see is first minted as a CAP through `bmad-agent-po`; a line that only says how something is built is not a requirement and goes in the PRD's Constraints and Guardrails section naming its AD. Ids are hyphenated (`FR-33`, never `FR33`) and defined once per PRD. Doctor `fr-without-cap` fails a non-CAP arrow, an unresolved cite, an unhyphenated or duplicate id and a counted run (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 12).",
 ]

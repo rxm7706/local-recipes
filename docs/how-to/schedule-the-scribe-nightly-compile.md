@@ -5,7 +5,7 @@ sources:
   - scripts/scribe_graph_freshness_check.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/transcripts.py
   - src/shared/packages/pyforge-scribe/ops/systemd
-verified: 2026-11-18
+verified: 2026-12-26
 ---
 
 # How to schedule the Scribe nightly compile
@@ -42,8 +42,8 @@ backend: two stations, two schedules, two databases.
 `scribe graph compile --nightly` rebuilds the compiled knowledge graph
 from scratch on every run — every named surface in (`.agents/memory/`,
 `.memlog.md` files, git history, retros, CHANGELOGs, raw session
-transcripts, and the later additions the `compile.py` module docstring lists:
-Herald deck fact ledgers, the planning store read as the BMAD v7 ticket tree
+transcripts, and the others the `compile.py` module docstring lists:
+Herald deck fact ledgers, the planning store read as the ticket tree
 (open initiative tickets and their capability sections, in-flight plans,
 epic retrospectives and planning pointers) and named docs extras), one atomic
 store write out. It never prompts (FR-11),
@@ -100,8 +100,7 @@ derived store are pure waste):
 
 ## Install the nightly trigger
 
-Story 8.1 replaced the former hand-typed `crontab -e` line with a
-**checked-in, reviewable trigger definition**, installed by one documented,
+The trigger is a **checked-in, reviewable definition**, installed by one documented,
 repeatable pixi task rather than an operator hand-editing their own
 crontab. The installer is **pluggable across four backends**, chosen via
 `--backend NAME` or `PYFORGE_SCRIBE_TRIGGER_BACKEND` (default: `crontab`):
@@ -156,8 +155,7 @@ To disable/uninstall the `crontab` backend's entry, edit it out by hand:
 This installation act is still **opt-in** — nothing forces an operator to
 run it, and a checkout without it simply has a staler compiled graph
 (every `scribe recall` answer still cites whatever the last compile saw)
-— but it is no longer a hand-typed, undocumented line living only in one
-operator's own crontab: the trigger's definition is checked into git,
+— and the trigger's definition is checked into git,
 reviewable in a PR, and installed by running one named command. PRD SM-4
 ("completes unattended across at least 4 consecutive scheduled runs") is
 validated against the log above, or against `graph.json`'s own mtime
@@ -260,7 +258,7 @@ The transcript surface outgrew the file-count or byte budget; the newest
 files were scanned, the oldest skipped. Old sessions' decisions that were
 never curated are the content at risk — run `scribe capture --transcripts`
 interactively to review what the older files hold, or prune ancient
-`*.jsonl` files you no longer care about from
+`*.jsonl` files you do not need from
 `~/.claude/projects/<encoded-repo-path>/`.
 
 ### `warning: transcript scan timed out after 30s in <file> ...`
@@ -279,10 +277,9 @@ other surfaces still compile.
 ### `.agents/memory does not exist -- run `scribe graph compile` from the repo root`
 
 Exit 2. The installed trigger (the crontab line's `cd`, or the rendered
-unit's `WorkingDirectory=`) points at the wrong directory, or the checkout
-was moved. Re-run `pixi run -e pyforge-scribe
-scribe-install-nightly-trigger` from the checkout's new location to
-re-render it.
+unit's `WorkingDirectory=`) points at a directory that is not the checkout.
+Re-run `pixi run -e pyforge-scribe scribe-install-nightly-trigger` from the
+checkout to re-render it.
 
 ### `scribe-graph-freshness-check` reports a missing or stale graph store
 

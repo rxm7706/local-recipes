@@ -34,14 +34,14 @@ baseline_revision: 66b551be10
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-160)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-160)
 - `src/shared/packages/pyforge-marshal/` — detached supervisor, `core/status.py` dispatch completion overlay
 - Tests: git-fact completion, process-fact liveness, no-busy-wait, zombie-redispatch refusal fixtures
 
 ## Verification
 
 - `pixi run -e pyforge-marshal pyforge-marshal-test` green
-- Regression tests pin both motivating traps from epics.md
+- Regression tests pin both motivating traps from tickets.toml
 
 ## Auto Run Result
 
@@ -60,7 +60,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6106 passed**, 12 deselected.
 Out of scope (Stories 22.3–22.6): verification gate, landing, overlap guard, attach/resume.
 
-## Criteria from v6 epics.md (Story 22.2)
+## Criteria (Story 22.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-160)
 **Surface:** the detached supervisor (Story 3.4 shape), `core/status.py`
@@ -73,6 +73,6 @@ that emitted a killed/failed notification while git facts show live progress is 
 live — a redispatch of the same story is refused naming the evidence (the observed
 "dead" agent that landed two stories after its failure notification cannot be duplicated).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3577 (Story 22.2's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

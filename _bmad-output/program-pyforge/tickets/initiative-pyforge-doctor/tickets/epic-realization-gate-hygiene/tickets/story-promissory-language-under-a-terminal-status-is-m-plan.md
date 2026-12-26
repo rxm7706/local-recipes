@@ -99,18 +99,18 @@ declared_low_risk: false
   - `test_sources_status_body_promissory.py` — unit + live-tier tests
   - `tests/fixtures/status_body/*` — herald and quiet fixtures
   - `spec-21-14*.md` / `.memlog.md` — measurement record and story status
-  - `sprint-status-ledger.yaml` — story 21.14 → `done`
+  - the sprint ledger — story 21.14 → `done`
 - **Review:** 2 medium patches applied; 8 false; 2 deferred (maybe-false).
 - **Follow-up review recommended:** false (0 high patches; 2 medium patches only).
 - **Verification:** `pytest test_sources_status_body_promissory.py` — 9 passed.
 - **Residual risks:** Patterns are herald-calibrated; rephrased promissory prose under terminal status may miss until re-measured. `detectors` registration deferred to Story 21.16.
 
-## Criteria from v6 epics.md (Story 21.14)
+## Criteria (Story 21.14)
 
 **Type:** feature • **Effort:** S • **Deps:** S-21.12 • **FR/AD:** spec-status-body-consistency CAP-3 • batch § 2.4 D1
 **Surface:** the same new source module, `tests/unit/`, and — if the signal is rejected — the Spec's memlog carrying the measured number
 **Given** the herald Dream and `spec-pyforge-herald` both describe a mid-build station under `realized`/`shipped`, which no count- or vocabulary-based signal can catch, and that a loose narrative signal that cries wolf gets muted — and a muted detector is worse than none **When** a bounded forward-looking-language pattern is measured over the whole live tier **Then** it must both fire on the herald pair **and** stay quiet elsewhere before it joins `detectors`; if it cannot do both, the honest outcome is to ship it **measured-and-rejected** with the precision number recorded in the Spec's memlog rather than to widen the threshold until it looks clean; and either way the signal's measured precision at ship time is recorded beside it
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-74`. Restored `DOCTOR-CAP-74` on `archive-v6/epics.md` line 1736: Story 21.14's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-74`).
+The entry covers `DOCTOR-CAP-74`.

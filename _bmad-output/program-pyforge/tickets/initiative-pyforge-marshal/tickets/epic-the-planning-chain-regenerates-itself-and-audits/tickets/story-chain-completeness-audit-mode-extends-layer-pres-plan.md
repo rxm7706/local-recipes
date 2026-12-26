@@ -28,13 +28,13 @@ baseline_revision: a9ed21a903
 
 ## Boundaries & Constraints
 
-**Never:** Cached per-station hardcoded tables. Never orchestrate bmad-spec/prd chain (21.2). Finalize marshal ledger only. Do not touch steward 17-2.
+**Never:** Cached per-station hardcoded tables. Never orchestrate bmad-agent-po/prd chain (21.2). Finalize marshal ledger only. Do not touch steward 17-2.
 
 </intent-contract>
 
 ## Code Map
 
-- Parent: `spec-fleet-chain-completeness/SPEC.md` (MARSHL-CAP-104)
+- Parent: `spec-fleet-chain-completeness` (MARSHL-CAP-104)
 - Extends: 17.3 chain-completeness audit (`pyforge-doctor` / fleet dashboard surface)
 - Dashboard: fleet chain-status / chain-completeness verdict surface
 
@@ -59,7 +59,7 @@ Files:
 Verification: `pytest` chain_layers_audit + dispatch (48) + board_chain_completeness + meta (120) PASS; `generate.py --source git` OK.
 Next marshal story: 21-2 blocked on spec-fleet-chain-completeness Q1/Q2 (orchestrated regeneration); Epic 21 clears only 21.1 until operator resolves open questions.
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 **Type:** feature • **Effort:** S • **Deps:** S-17.3 • **FR/AD:** FR-192 (spec-fleet-chain-completeness, MARSHL-CAP-104)
 **Surface:** extends S-17.3's own read-only mode; the fleet dashboard's own per-station chain-status surface
@@ -78,6 +78,6 @@ rule) — matching what a manual read plus `dream_chain_check` would find — an
 surfaces on the fleet dashboard, not only in the operator's terminal. Generates or changes
 nothing.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-192` (FR-192). Restored: `MARSHL-REQ-192` from `archive-v6/epics.md` line 3476 (Story 21.1's `**FR/AD:**` line: `FR-192`).
+The entry covers `MARSHL-REQ-192` (FR-192).

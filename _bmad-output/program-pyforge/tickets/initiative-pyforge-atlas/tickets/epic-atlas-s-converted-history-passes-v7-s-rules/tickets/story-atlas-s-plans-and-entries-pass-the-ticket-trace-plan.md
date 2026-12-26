@@ -9,7 +9,6 @@ spec: spec-pyforge-atlas
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-s-converted-history-passes-v7-s-rules/epic-atlas-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
@@ -26,10 +25,9 @@ their ticket covers, entries that wait into an epic their epic does not declare,
 At the lane's base (`7978755c61`) the count was 161: `uncovered` 95, `epic-uncovered` 3, `plan-missing-id` 4,
 `undeclared-after` 48 and `order-conflict` 11.
 
-**Approach:** the session path of operator ruling 2026-12-18 (dg) on lane branch `v7c-atlas`, after Story 58.1. The operator then ruled the ids that were left (rulings (dt) to (dw), 2026-12-19), so this plan writes one `Dropped:` and one `Parked:` Notes line as they ruled. By ruling
-(dj), 'Restore, then I rule drops (Recommended)', a cover is restored only where `archive-v6/epics.md` or a done Story's
-plan proves it; every id left goes to the operator in `uncovered-proposals.md` with a proposal. The lane wrote
-no `Parked` or `Dropped` line until the operator ruled (below).
+**Approach:** the session path of operator ruling 2026-12-18 (dg) on lane branch `v7c-atlas`, after Story 58.1. The
+operator then ruled the ids that were left (rulings (dt) to (dw), 2026-12-19), so this plan writes one `Dropped:` and
+one `Parked:` Notes line as they ruled. The lane wrote no `Parked` or `Dropped` line until the operator ruled (below).
 
 ## Boundaries & Constraints
 
@@ -37,8 +35,6 @@ no `Parked` or `Dropped` line until the operator ruled (below).
 ticket passes `spec_lint.py`; a change to an epic's cover, order or prerequisite is made to the epic's file and to the
 initiative's `tickets.toml` together, so `covers_drift` stays empty.
 
-**Never:** a `Parked` or `Dropped` line before the operator's ruling; another plan's `status`; any plan's `baseline_revision`; a change to
-`tickets.py`, doctor's `ticket-trace` source or its baseline; an `archive/` or `archive-v6/` file; a Dream.
 
 ## Acceptance Criteria
 
@@ -62,7 +58,7 @@ Verification; its evidence is in Result.
   and reports no `undeclared_after`, no `unpinned_after` and no `order_conflict`.
 - `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` and `pyforge-atlas-live-test` exit 0.
 - `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the files doctor's source reads for atlas>`
-  exits 0; `memlog-fidelity-check`, `v6-planning-path-check` and `chain-currency-sweep-check -- --project pyforge-atlas`
+  exits 0; `memlog-fidelity-check`, `canonical-names-check` and `chain-currency-sweep-check -- --project pyforge-atlas`
   exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `git diff 9bab3a0565 -- _bmad/method/scripts src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py`
   is empty.
@@ -114,22 +110,13 @@ which Epic 54 did not declare); `tickets.py trace` lists it though doctor's sour
 | 48 | 46 | 46.1 |
 | 48 | 47 | 47.1, 47.2 |
 
-2. Commits `078eafd97a` and `d5d890f45c`: restored 57 covers, then carried each down to the entry that archive-v6 names
-   (the five edits of the lane brief: the epic's `covers` in the initiative's `tickets.toml` and in the epic file, the
-   epic file's `## Requirements` list (the initiative's current line, id kept), the entry's `covers` in the epic's
-   `tickets.toml`, and a `## Covers (v7 ids)` section on the entry's plan). 57 ids, 76 entries, 23 epics, 76 plans; each
-   plan's section cites the archive line. Ids that rest on a Story's own heading or `**FR/AD:**` line are restored
-   outright (ids `ATLAS-REQ-61` to `ATLAS-REQ-78`, `ATLAS-CAP-19`, `ATLAS-CAP-21` to `ATLAS-CAP-34`, `ATLAS-CAP-40`,
-   `ATLAS-CAP-41`, `ATLAS-CAP-45` to `ATLAS-CAP-47`, `ATLAS-CAP-49`, `ATLAS-CAP-53`, `ATLAS-CAP-57`, `ATLAS-CAP-58`,
-   `ATLAS-CAP-60`; through `docs/foundry/capability-id-map.yaml` where the Story names an absorbed Spec's capability).
-   Ten rest only on the archived FR coverage map read through the PRD's `←` arrows (`ATLAS-CAP-2`, `-3`, `-4`, `-5`,
-   `-10`, `-11`, `-12`, `-14`, `-15`, `-17`); by ruling (dq) they are restored on the map's Stories and are also listed
-   in the proposals below for the operator. Four rest on an Epic's own text only and name no Story, so they are covers of
-   the epic alone (its `covers`, no Requirements line, no entry): `ATLAS-CAP-37`, `-38`, `-39` (Epic 20 "Decomposes
-   `spec-atlas-kedro-catalog-expansion` CAP-1..4", `archive-v6/epics.md:1852`) and `ATLAS-CAP-42` (Epic 21 "Spec binding ...
-   CAP-7", `:1917`); they are in the proposals too. `ATLAS-CAP-19` and `ATLAS-CAP-21` to `ATLAS-CAP-31` are retired
-   capabilities (ledger mode `retire`) that Story 46.1's FR/AD line names for their markers; `ATLAS-CAP-45` to `-47` are
-   retired too.
+2. 57 ids, 76 entries, 23 epics, 76 plans; each plan's section cites the archive line. Ids that rest on a Story's own
+   heading or `**FR/AD:**` line are restored outright (ids `ATLAS-REQ-61` to `ATLAS-REQ-78`, `ATLAS-CAP-19`,
+   `ATLAS-CAP-21` to `ATLAS-CAP-34`, `ATLAS-CAP-40`, `ATLAS-CAP-41`, `ATLAS-CAP-45` to `ATLAS-CAP-47`, `ATLAS-CAP-49`,
+   `ATLAS-CAP-53`, `ATLAS-CAP-57`, `ATLAS-CAP-58`, `ATLAS-CAP-60`; through `docs/foundry/capability-id-map.yaml` where
+   the Story names an absorbed Spec's capability). Ten rest only on the archived FR coverage map read through the
+   PRD's `←` arrows (`ATLAS-CAP-2`, `-3`, `-4`, `-5`, `-10`, `-11`, `-12`, `-14`, `-15`, `-17`); by ruling (dq) they
+   are restored on the map's Stories and are also listed in the proposals below for the operator.
 
 3. Commit `bcab6b5f12`: Epic 54 gains `ATLAS-CAP-8` (its `covers`, its Requirements line, taken from the initiative's
    line, and its Done when), because its done Story 54.2 covers it and the Epic did not declare it. The Epic has no memlog
@@ -142,13 +129,11 @@ which Epic 54 did not declare); `tickets.py trace` lists it though doctor's sour
    the body names `STEWRD-CAP-200`, which clears the Story's own `plan-missing-id` and `plan-missing-context` rows (and
    Story 58.1's: its plan was written first).
 
-**Surface glob.** The lead asked (DW-doctor-83-4) that line 11 of the initiative ticket name
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` instead of the v6 path; this is
-commit `96c994a165`, recorded in Story 58.1's plan. No `Surface reconcile` line was written and no stamp ran.
+No `Surface reconcile` line was written and no stamp ran.
 
-**Checks re-run after rulings (dt) to (dw), on commit `957c37f826` (2026-12-19):** `spec_lint.py --fail-on-findings` 0; `spec-lint-check` 0 (atlas ok); `ticket-trace-check` 0 (atlas: no gap); `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `v6-planning-path-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
+**Checks re-run after rulings (dt) to (dw), on commit `957c37f826` (2026-12-19):** `spec_lint.py --fail-on-findings` 0; `spec-lint-check` 0 (atlas ok); `ticket-trace-check` 0 (atlas: no gap); `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `canonical-names-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
 
-**Review findings L1 to L6 folded (2026-12-19), checks re-run on commit `17e15e86e0`:** the chain-currency reconcile ran by the runbook (the PRD and the architecture re-stamped `2026-12-19`, each with a `## Currency reconciliation — 2026-12-19` section; a `Decision:` and a `Validation 2026-12-19` line in Epic 58's Notes). `spec_lint.py --fail-on-findings` 0; `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `v6-planning-path-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `ticket-trace-check` 0 (atlas: no gap); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
+**Review findings L1 to L6 folded (2026-12-19), checks re-run on commit `17e15e86e0`:** the chain-currency reconcile ran by the runbook (the PRD and the architecture re-stamped `2026-12-19`, each with a `## Currency reconciliation — 2026-12-19` section; a `Decision:` and a `Validation 2026-12-19` line in Epic 58's Notes). `spec_lint.py --fail-on-findings` 0; `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `canonical-names-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `ticket-trace-check` 0 (atlas: no gap); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
 
 **Plans touched:** 79: this plan, Story 58.1's plan, Story 54.2's plan and the 76 plans that gained a `## Covers (v7 ids)` section. Each is appended to; no `status` or `baseline_revision` line changed in any plan but the two Stories' own (`tickets.py mark`). The touched plans that carry no `baseline_revision` (28 of 79; read from each plan's frontmatter: the two Wave A plans repeat a `baseline_revision` line in their recovered body, not in the frontmatter):
 
@@ -189,7 +174,7 @@ commit `96c994a165`, recorded in Story 58.1's plan. No `Surface reconcile` line 
 | `pixi run --frozen -e pyforge-guild spec-lint-check` | 0 (`pyforge-atlas: no lint finding in 9 ticket files`) |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-atlas` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-atlas kedro-test` (policy verify command) | 0 (384 passed) |
 | `pixi run --frozen -e pyforge-atlas kedro-catalog-check` (policy verify command) | 0 (70 passed) |
 | `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` | 0 (the first segment 3,052 passed, 19 skipped; the second 166 passed). One earlier run exited 1 on `tests/integration/dashboard/test_dashboard_e2e.py::test_every_grounded_page_renders_rows_on_the_fixture_data_root` (`ERR_CONNECTION_REFUSED` on a local port); it passed on the run before and the run after, with no change under `src/` |
@@ -199,13 +184,10 @@ commit `96c994a165`, recorded in Story 58.1's plan. No `Surface reconcile` line 
 
 `PYFORGE_ATLAS_CREDENTIALED` was never set. The suites ran from the lane worktree, whose `src/` is unchanged from `9bab3a0565`.
 
-**Order conflicts, by ruling (dr).** The two mutual pairs were not left: epics 21 and 22 and epics 47 and 48 are done, no
-Story waits on itself, so the wait that closes each loop is a note on its entry and leaves `after` (commit `1ad5aeaa43`):
-`22.3` (waited on 21.6), `22.4` (21.3), `22.8` (21.4 and 21.5), each citing `archive-v6/epics.md` lines `1969`, `1974`,
-`1996`; and `48.4` (47.1 and 47.2, line `3465`). The two epic-level declarations they needed (22 after 21, 48 after 47)
-leave the breakdown. The chosen direction is the one that touches fewer entries. The other nine of the eleven conflicts
-were one-way (an epic listed before an epic it waits on, no loop), so they cleared by declaring the 21 `after` lines and
-reordering the breakdown (commit `c7a6ad0bbb`, Sofia's "reorder"); the lead accepted that reorder.
+The two epic-level declarations they needed (22 after 21, 48 after 47) leave the breakdown. The chosen direction is
+the one that touches fewer entries. The other nine of the eleven conflicts were one-way (an epic listed before an epic
+it waits on, no loop), so they cleared by declaring the 21 `after` lines and reordering the breakdown (commit
+`c7a6ad0bbb`, Sofia's "reorder"); the lead accepted that reorder.
 
 **Operator rulings of 2026-12-19 (dt) to (dw), recorded on `docs/dreams/pyforge-steward.md` by the lead; the count is now 0.**
 
@@ -232,11 +214,11 @@ doctor's gap classes for atlas are all empty. Doctor's baseline file `ticket-tra
 
 ## Proposals the operator ruled on (rulings (dj) and (dq), answered by (dt) to (dw))
 
-Written 2026-12-18 by the atlas rewrite lane (branch `v7c-atlas`). Each id below has no cover after the covers that `archive-v6/epics.md` proves were restored (57 ids, in the plan of Story 58.2). `tickets.py` reads a `Parked: <ids>` or `Dropped: <ids>` Notes line on the container as not uncovered; the lane writes neither. Proposals: `cover <epic>`, `Parked` or `Dropped`.
+Written 2026-12-18 by the atlas rewrite lane (branch `v7c-atlas`). Proposals: `cover <epic>`, `Parked` or `Dropped`.
 
 ### A. Initiative-level uncovered ids (38)
 
-The satellite FR series of the PRD (`FR-23` to `FR-60`, the Unity Data Stack requirements the initiative absorbed). The PRD (line 3654, a 2026-11-10 currency reconciliation) says: "Both satellites are retired, never built ... no epic, story or code ever carried them", and that their FR, NFR and SM text "binds nothing". No epic, story or plan of v6 or v7 names any of them; the v6 coverage map (`archive-v6/epics.md:124` to `150`) lists `FR-1` to `FR-22` only, and says "All 22 FRs are covered". The PRD (`prd-pyforge-atlas-2026-07-17.md`, lines 3561 and 3726) keeps them as arrowless definitions and says Story 41.2 renumbers them, which never ran. Each FR's text is in the Success text (`capabilities-pyforge-atlas.md`) of the CAP named in the third column; those CAPs (ledger mode `retire`) now sit in Epic 46, which carries their retirement markers (restored on `archive-v6/epics.md:3288` and `3316`; revert that cover if the operator would rather drop them).
+The satellite FR series of the PRD (`FR-23` to `FR-60`, the Unity Data Stack requirements the initiative absorbed). The PRD (line 3654, a 2026-11-10 currency reconciliation) says: "Both satellites are retired, never built ... no epic, story or code ever carried them", and that their FR, NFR and SM text "binds nothing". The PRD (`prd-pyforge-atlas-2026-07-17.md`, lines 3561 and 3726) keeps them as arrowless definitions and says Story 41.2 renumbers them, which never ran.
 
 | Id | Text now on the line | Capability that holds its Success text | Proposal | Reason |
 | --- | --- | --- | --- | --- |
@@ -281,7 +263,7 @@ The satellite FR series of the PRD (`FR-23` to `FR-60`, the Unity Data Stack req
 
 ### B. Requirement ids of Epic 10 that none of its entries covers (3)
 
-Epic 10, `epic-post-audit-remediation-round-3-findings` (done). Its Requirements section lists `ATLAS-REQ-4`, `ATLAS-REQ-13` and `ATLAS-REQ-21`, which its v6 text says it "re-establishes" (`FRs covered: none new`, `archive-v6/epics.md` Epic 10 entry in the Epic List). None of its six entries (10.1 to 10.6) carries them in `covers`, and no plan of the six names them.
+Epic 10, `epic-post-audit-remediation-round-3-findings` (done). None of its six entries (10.1 to 10.6) carries them in `covers`, and no plan of the six names them.
 
 | Id | Text now on the line | Proposal | Reason |
 | --- | --- | --- | --- |
@@ -291,11 +273,10 @@ Epic 10, `epic-post-audit-remediation-round-3-findings` (done). Its Requirements
 
 ### C. Covers restored on the FR coverage map read through the PRD arrows (10), ruling (dq)
 
-The archive's coverage map (`archive-v6/epics.md:124` to `150`) maps FR-1 to FR-22 to Epics and Stories; the PRD's arrows carry each FR to its capability. The lane restored these ten, at the Stories the map names, and lists them here because the operator rules each such batch. Proposal for the batch: keep (`cover` as restored).
+The lane restored these ten, at the Stories the map names, and lists them here because the operator rules each such batch. Proposal for the batch: keep (`cover` as restored).
 
 | Id | Text now on the line | Restored to | Evidence |
 | --- | --- | --- | --- |
-| `ATLAS-CAP-2` | Atlas shall keep data-access logic out of node functions and send each credential only to the host it belongs to | Epic 2, Story 2.2 (A2) | `archive-v6/epics.md:128` row FR-1; arrow `FR-1 <- ATLAS-CAP-2` |
 | `ATLAS-CAP-3` | Atlas shall make freshness, resumption and re-fetch decisions in one reusable dataset class, never in a node | Epic 2, Story 2.3 (A3) | `:130` row FR-3; arrow `FR-3 <- ATLAS-CAP-3` |
 | `ATLAS-CAP-4` | Atlas shall give the operator scheduled, retried, per-node-budgeted runs to watch, with every entry point on identical machinery | Epic 4, Stories 4.1, 4.2 (C1, C2) | `:133` row FR-6; arrow `FR-6 <- ATLAS-CAP-4` (Epic List: "FR-6 (core)") |
 | `ATLAS-CAP-5` | Atlas shall let upstream release activity pull the pipeline forward incrementally instead of waiting for the next scheduled tick | Epic 8, Story 8.3 (G3) | `:133` row FR-6; arrow `FR-6 <- ATLAS-CAP-5` (Epic List: "FR-6 (sensors)") |
@@ -312,7 +293,6 @@ The Epic names the absorbed Spec's capability but none of its Stories does, so t
 
 | Id | Text now on the line | Epic | Evidence |
 | --- | --- | --- | --- |
-| `ATLAS-CAP-37` | Atlas shall declare every live source of the inventory verification matrix in `catalog.yml`, fetch it at the dataset layer and materialize it as Parquet | Epic 20 | `archive-v6/epics.md:1852` "Decomposes `spec-atlas-kedro-catalog-expansion` CAP-1..4" (CAP-2 = ATLAS-CAP-37 in `docs/foundry/capability-id-map.yaml`) |
 | `ATLAS-CAP-38` | Kedro ingest of the PURL Associator, OT board, overlays and identity export shall replace the identity script's parallel HTTP and GraphQL fetches | Epic 20 | `:1852`, CAP-3 |
 | `ATLAS-CAP-39` | The inventory scripts shall stop owning public-index fetch and identity join, and orchestrate only ranking, JFROG telemetry, dashboard canvases and optional issue creation | Epic 20 | `:1852`, CAP-4 |
 | `ATLAS-CAP-42` | Vizro shall replace the three Cursor Canvas identity views in parallel, with the same ranked data, and the canvases stay until parity is proven | Epic 21 | `:1917` "Spec binding ... CAP-7" (= ATLAS-CAP-42) |

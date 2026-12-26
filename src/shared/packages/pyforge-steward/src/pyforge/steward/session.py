@@ -15,7 +15,7 @@ prose:
 5. the codegraph structure-graph index is present — the same ``seed check --json``
    call that answers (3) also answers this.
 6. the planning store reads for the active project, if any: its initiative's tickets, read through
-   ``pyforge.core.ticket_tree`` (Story 165.3; the v6 Tier-3 sprint-status feed is gone on v7).
+   ``pyforge.core.ticket_tree`` (Story 165.3).
 7. scribe recall is reachable — reported, never gates the exit code (AC #8).
 8. the git hooks (pre-commit, commit-msg, pre-push) are installed — ``steward init``'s own probe
    (Story 155.3): a cloud session's fresh clone has none until its bootstrap runs ``steward setup``.
@@ -122,7 +122,7 @@ def _run_drift_check(argv: Sequence[str], cwd: Path) -> subprocess.CompletedProc
     a lock that disagrees with ``pixi.toml`` under a session-start check; the seed check's argv
     above is frozen for the same reason. A launch error reads as exit 2, the task's own
     could-not-run code, and a timeout as 124, so the detail names the drift check and not a
-    doctor import this finding no longer makes (Story 123.3, review round 1).
+    doctor import, which this finding does not make (Story 123.3, review round 1).
     """
     try:
         return subprocess.run(
@@ -207,7 +207,7 @@ def _seed_check_kit(payload: object) -> tuple[list[Any] | None, str]:
 #: silent outcomes"; a layer read as off is "declared-off, not missing"), and findings (3)
 #: and (5) reuse that verdict rather than re-derive it. Any other status -- ``missing``,
 #: ``stale``, ``instrument-unavailable``, one this module does not know, or a value that
-#: is not a string -- is non-ok (Story 81.1, STEWRD-CAP-162 amended 2026-10-01).
+#: is not a string -- is non-ok (Story 81.1, STEWRD-CAP-162).
 _SILENT_KIT_STATUSES = frozenset({"ok", "layer-off"})
 
 
@@ -398,8 +398,8 @@ def _ticket_store_finding(*, root: Path, project: str | None) -> SessionFinding:
             name=_TICKET_STORE_FINDING,
             ok=False,
             detail=f"{folder} is not a folder: the planning store holds no initiative for active project {slug!r}",
-            remedy=f"check that this checkout holds the converted planning store ({store}, which the BMAD v7 conversion "
-            f"writes) and that {slug!r} is the station you mean",
+            remedy=f"check that this checkout holds the planning store ({store}) "
+            f"and that {slug!r} is the station you mean",
         )
     status = (
         f"uv run {planning_store.tickets_script(root).relative_to(root).as_posix()} --project-root . status {folder}"

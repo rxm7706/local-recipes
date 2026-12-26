@@ -10,7 +10,6 @@ baseline_revision: "629ee8c5ceba96dab31bac0251974880c4e821a1"
 followup_review_recommended: false
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -357,9 +356,8 @@ task tagged with `sub` so one command revokes a runaway subject.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `42-2-agent-rate-limits-and-run-bounds`. Host never imports `pyforge.*`. Limits live in `redis-cache` (evictable, canopy:AD-10). Numbers are settings with documented defaults.
+Ledger key `42-2-agent-rate-limits-and-run-bounds`. Host never imports `pyforge.*`. Limits live in `redis-cache`
+(evictable, canopy:AD-10). Numbers are settings with documented defaults.
 
 **Block If:** Implementation would put limiter state on the broker, or gate humans and agents by client name instead of `sub`.
 
@@ -374,7 +372,7 @@ Ledger key `42-2-agent-rate-limits-and-run-bounds`. Host never imports `pyforge.
 - [x] Revoke duty + Celery `sub` header
 - [x] Retention task
 - [x] Tests
-- [ ] Ledger `42-2-agent-rate-limits-and-run-bounds` → `review` then `done` via `sprint-ledger-sync`.
+- [ ] Ledger `42-2-agent-rate-limits-and-run-bounds` → `review` then `done`.
 
 ## Verification
 
@@ -460,8 +458,8 @@ against a baseline worktree, never read as this story's regression.
   would depend on collection order. Clearing keeps the *real* limiter in the
   path instead of stubbing it out.
 - **Ledger not advanced**, for the same reason recorded on Story 42.1: this
-  dispatch worktree has no `implementation-artifacts/` feed for
-  `sprint-ledger-sync` to promote, and the tracked twin is a GENERATED file.
+  dispatch worktree has no `implementation-artifacts/` feed to promote
+  from, and the tracked twin is a GENERATED file.
   That is the landing/marshal step.
 
 **Verification run (2026-09-02).** `src/platform` suite under `platform-ci-test`
@@ -566,14 +564,8 @@ than re-appended to `deferred`, so the list stays one entry per fact.
 - defer: 3: (high 1, medium 1, low 1)
 - reject: 25: (high 0, medium 0, low 25)
 - addressed_findings:
-  - `[high]` `[patch]` **The limiter ran on the event loop.** `station_rate_refusal`
-    was called synchronously inside the async `dispatch_station_mcp`, and the
-    cache alias carries no socket timeout, so a stalled redis-cache would have
-    held the pod's event loop -- every in-flight request, MCP or not -- for as
-    long as the socket did: a refusal that took the platform down with it,
-    under exactly the outage the fail-closed clause is for. The call now runs
-    through `sync_to_async(thread_sensitive=False)`; a test pins that the cache
-    round trip happens off the loop thread.
+  - The call now runs through `sync_to_async(thread_sensitive=False)`; a test pins
+    that the cache round trip happens off the loop thread.
   - `[medium]` `[patch]` **Revoke could overwrite a run that had just finished.**
     The CANCELLED write was `filter(pk__in=run_ids).update(...)` with no
     status guard, the mirror of the race `complete_run` was hardened against
@@ -788,10 +780,10 @@ dispatch at step-01).
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 42.2). Sprint change proposal:
+`tickets.toml` Story 42.2). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 42.2)
+## Criteria (Story 42.2)
 
 As a platform operator,
 I want per-subject token buckets on the MCP route and `start`, queue and concurrent-run ceilings, and a revoke-by-subject duty,

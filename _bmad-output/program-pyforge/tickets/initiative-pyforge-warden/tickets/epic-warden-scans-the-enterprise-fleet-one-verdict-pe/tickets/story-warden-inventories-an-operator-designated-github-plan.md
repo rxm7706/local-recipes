@@ -82,8 +82,7 @@ clauses still hold (below). Three rulings:
 **History (kept for the record; superseded where the re-scope above says so).**
 - *Minted `blocked` 2026-09-28* on steward Story 75.1 (the GHE host credentials).
 - *Gate cleared 2026-10-10.* 75.1 is `done` on main (PR #1664, merge `b106386842`, an ancestor of `origin/main`). The
-  operator ruled "yes flip the six cleared stories and dispatch them"; the key moved `blocked -> backlog` through a
-  worktree-local Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`.
+  operator ruled "yes flip the six cleared stories and dispatch them"; the key moved `blocked -> backlog`.
 - *Since minting (re-read 2026-10-10; Story 16.2 landed first, PR #1974, merge `868eb82717`).* These notes still hold:
   - **`FleetRepo` already exists** at `django_warden_fabric/models.py:54`, with this story's fields (organisation,
     full name, default branch, clone URL, archived, last-seen) and the unique (organisation, full name) constraint. It
@@ -131,10 +130,10 @@ Type / Effort / Deps: feature / M / — (steward Story 75.1 no longer required, 
 
 ### Living CAP citations
 
-- `spec-pyforge-warden` WARDEN-CAP-26 (FR-43) and WARDEN-CAP-16 (the service skeleton, keys-not-blobs). WARDEN-CAP-26's `SPEC.md` text
+- `spec-pyforge-warden` WARDEN-CAP-26 (FR-43) and WARDEN-CAP-16 (the service skeleton, keys-not-blobs). WARDEN-CAP-26's the initiative ticket text
   still says "a GitHub Enterprise organisation" and "GHE credentials come from Steward (steward Story 75.1)". For this
-  story and Story 16.5 the 2026-10-11 decision entries in the Spec memlog govern where the two differ, until `bmad-spec`
-  re-derives `SPEC.md`.
+  story and Story 16.5 the 2026-10-11 decision entries in the Spec memlog govern where the two differ, until `bmad-agent-po`
+  re-derives the initiative ticket.
 - `spec-pyforge-atlas:ATLAS-CAP-61` (reads the export); `spec-feature-flag-governance:FTFLAG-CAP-1`.
 
 ## Acceptance Criteria
@@ -220,7 +219,7 @@ Parent Spec capability: `spec-pyforge-warden` WARDEN-CAP-26 (FR-43); the 2026-10
 credential wording for this story.
 Dream: `docs/dreams/pyforge-warden.md` § Realization log → *2026-09-28 (night) — Proposed: the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the enterprise fleet* and *2026-10-11 — Ruled: the fleet is an operator-designated github.com organisation, read through the operator's `gh` login, and never named in a tracked file*.
 Ledger key: `16-1-warden-inventories-a-ghe-organisation-s-repos`.
-Ledger status at mint: `blocked` — until steward Story 75.1 (GHE host credentials) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (75.1 `done`), through the Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`. Re-scoped 2026-10-11 by the operator's rulings; key and status unchanged.
+Ledger status at mint: `blocked` — until steward Story 75.1 (GHE host credentials) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (75.1 `done`). Re-scoped 2026-10-11 by the operator's rulings; key and status unchanged.
 Deps: — (steward Story 75.1 no longer required, 2026-10-11).
 
 ## Verification
@@ -292,7 +291,7 @@ Deps: — (steward Story 75.1 no longer required, 2026-10-11).
     is too short for a whole organisation's pagination; 240 s covers well over 100 pages (10,000+ repos at 100 a
     page, 1-2 s a page). A request timeout of 30 s, below the soft limit, makes a stalled response fail as a typed
     `TimeoutError` instead of `SoftTimeLimitExceeded` raised inside urllib. `gh auth token` keeps its own 30 s.
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 16.1 Surface line now also names `django_warden_fabric/fleet_inventory.py` and `pyforge/warden/fleet_github_rest.py`, where the listing client, the credential provider and the export landed (this spec's 2026-10-11 placement entry), in full paths (EGM audit WAR-D-C3). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 16.1 Surface line now also names `django_warden_fabric/fleet_inventory.py` and `pyforge/warden/fleet_github_rest.py`, where the listing client, the credential provider and the export landed (this spec's 2026-10-11 placement entry), in full paths (EGM audit WAR-D-C3). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
 ## Review Triage Log
 
@@ -666,12 +665,11 @@ Send-back: F1-F5 required; M1-M9 in the same pass. A fresh independent review (i
   - The task does not re-check the flag (the portal and the command do).
   - A live run needs the operator's config and github.com `gh` login.
 
-## Criteria from v6 epics.md (Story 16.1)
+## Criteria (Story 16.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — (steward Story 75.1 no longer required, 2026-10-11) • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43) • spine Decision 2 • re-scoped 2026-10-11 (operator rulings)
 **Flag:** `pyforge.warden.fleet_inventory` (OFF: the inventory action is listed as disabled and refuses)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/` (`fleet.py` the github.com listing over an injectable GET-only client and the `gh`-login credential provider, `tasks.py` a keys-not-blobs Celery task, `management/commands/warden_fleet_inventory.py`, the portal action, the JSON inventory export; `models.py` and a `0004` migration only if `FleetRepo` changes), `src/platform/db/changelog/changes/` and `src/platform/db/sqlmigrate-map.yaml` (a covering changeset only with a migration), `src/platform/tests/` (the warden fabric tests, the gitignore and leak-guard tests), `src/platform/config/flags.json` and `flag-overlays.json`, `.gitignore` (`.warden/`), `src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py` (the config reader, the `gh`-login credential provider, the export and its atomic writer), `src/shared/packages/pyforge-warden/src/pyforge/warden/fleet_github_rest.py` (the `GET`-only org-repos client), `src/platform/tests/test_warden_fleet_inventory.py`, `src/shared/packages/pyforge-warden/tests/unit/test_fleet_github_rest.py` (amended 2026-11-01 in place: the listing client, the credential provider and the export landed in `fleet_github_rest.py` and `fleet_inventory.py`, not `fleet.py`, which keeps the flag key and the clone helpers; the modules are named in full, EGM audit WAR-D-C3)
-**Spec:** `planning-artifacts/specs/spec-16-1-warden-inventories-a-ghe-organisation-s-repos.md`
 **Given** the operator's `gh` login on github.com and the gitignored `.warden/fleet-target.toml` naming the organisation
 **When** the operator starts an inventory
 **Then** every repo the organisation lists (`GET /orgs/{org}/repos`, every page) is one `FleetRepo` row (full name, default branch, clone URL, archived flag), refreshed idempotently, and the client issues `GET` only
@@ -679,6 +677,6 @@ Send-back: F1-F5 required; M1-M9 in the same pass. A fresh independent review (i
 **And** the token is taken at run time and held in memory only (never in a file, a log, the Celery message, the export or error text); a missing `gh`, login or config is a typed error with no partial export
 **And** a fictional fixture organisation (`example-org`) of three repos yields three rows and a three-entry export, with no real network in the suite; a leak-guard test finds no target name from the local config in the fleet's tracked paths
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1002, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43).
+The entry covers `WARDEN-REQ-43` (FR-43).

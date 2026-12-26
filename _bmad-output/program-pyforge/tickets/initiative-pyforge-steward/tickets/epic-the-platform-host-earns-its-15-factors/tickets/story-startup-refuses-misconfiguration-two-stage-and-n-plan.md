@@ -51,7 +51,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** AD-4/pap:AD-17 topology or chart 12.1 rewrites (factors as seams only). Never `scripts/bmad-switch`. Never auto-merge. Finalize steward ledger only. Do not touch marshal. Skip 12-7 forever.
+**Never:** AD-4/pap:AD-17 topology or chart 12.1 rewrites (factors as seams only). Never auto-merge. Finalize steward ledger only. Do not touch marshal. Skip 12-7 forever.
 
 </intent-contract>
 
@@ -124,7 +124,7 @@ cd src/platform && pixi run -e platform-ci-test -- python -m pytest \
 - Live production-leaf import still not subprocess-tested (source wiring asserted only).
 - Real OCP installs must leave `COMPONENT_RUNTIME` unset and set a non-placeholder `DJANGO_ADMIN_URL` (chart default now `platform-admin/`).
 
-## Criteria from v6 epics.md (Story 16.2)
+## Criteria (Story 16.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-88
 **Given** a missing/invalid required setting **Then** boot fails fast in a validation

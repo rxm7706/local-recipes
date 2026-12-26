@@ -21,7 +21,7 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the rulings 
 - The `bmad:context` block moves only through `bmad-project-context`, never by hand.
 - Capture hygiene: no secrets, decision-grade facts only, one reusable rule per record, every record with `--description`.
 - A row written for another station lands in that station's own ledger.
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 
@@ -44,4 +44,3 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the rulings 
 
 ## Notes
 
-- Converted from v6 `## Epic 42` (ledger key `epic-42`: done).

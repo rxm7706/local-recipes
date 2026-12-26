@@ -30,7 +30,7 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "Nothing runs
 - The operator's `~/.claude.json` is theirs to change; no agent writes it, and no Story edits it.
 - Done is the repository's own bar on the real change: a full-scope `pr-preflight` and `detectors-ci` both at exit 0. `lint-types`, the Platform CI suite, the coverage gates and the docs-site and Pages build were not run in the trial and each passes on the real change.
 - Epic 159's number is re-checked against origin/main's highest steward Epic before this block merges and before each merge of main into its branch; renumber only the lines the branch added.
-- Only the operator flips a `blocked` key, decides a ledger row's mode, installs a CLI or changes repository settings. No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- Only the operator flips a `blocked` key, decides a ledger row's mode, installs a CLI or changes repository settings. No hand edit of the initiative ticket or of a plan's `status`.
 - The operator released all six Stories on 2026-12-03 ("Release all six"): each is `backlog`. The `**Deps:**` chain 159.1, 159.2, 159.3, 159.4, 159.5, 159.6 is strict. `backlog` makes the six drain-queueable, and none can launch until its story spec exists (`MRS-DISP-005`: no `spec-159-*` is tracked on 2026-12-03). Steward drains serially (`max_parallel = 1`); serial mode only orders by Deps and never gates on them. Until marshal Story 138.1 (2026-12-03) the queue's Deps parser read only `S-`-prefixed ids and so read none of this Epic's; it now reads the chain, so a serial drain orders 159.1 to 159.6 by it and still never holds one back. Author the story specs in Deps order and start each run only after its predecessor is `done`; only a parallel wave holds a Story whose declared Deps are not all done.
 - Ledger modes (operator ruling "Follow the rules", 2026-12-03, `modes.md` rules 6 and 7, first match wins): the rows of STEWRD-CAP-187 and STEWRD-CAP-189 are `B-only` while their Stories are live (`blocked` or `backlog`, `modes.md` rule 7), and those of STEWRD-CAP-188 and STEWRD-CAP-190 are `A-only` with expiry `"mason:39.2"` because they run through conda-forge-expert (doctor fails the row when that Story is done, which forces its re-decision). The check never revisits a `B-only` row, so the Story that ships its capability last re-modes it to `rebuild` (state `planned`, rule 10) in the same change: Story 159.6 for STEWRD-CAP-187, Story 159.5 for STEWRD-CAP-189.
 
@@ -73,4 +73,3 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "Nothing runs
 
 ## Notes
 
-- Converted from v6 `## Epic 159` (ledger key `epic-159`: done).

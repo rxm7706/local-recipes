@@ -9,13 +9,11 @@ review_loop_iteration: 4
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - docs/dreams/bmad-drift-new-artifact-shape.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py
   - src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py
   - scripts/bmad_drift_check.py
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/recall_feedback.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
 deferred: []
@@ -44,7 +42,7 @@ declared_low_risk: false
   files below gives one `uncovered` FAIL each. A control file under `dispatch-runs/<run>/` stays covered.
 
 **Every Tier-3 shape marshal writes, measured at `70975ae790`.** The source was read without importing marshal. The
-`bmad-build-auto` row comes from the skill marshal dispatch launches.
+`bmad-agent-dev` row comes from the skill marshal dispatch launches.
 
 | Shape under `implementation-artifacts/` | Writer | bmad-drift today |
 |---|---|---|
@@ -54,7 +52,7 @@ declared_low_risk: false
 | `session-advisories/<run>/…` | marshal `cli/context.py::_session_advisory_runs_dir` (`marshal context advisory`, the session-close ritual) | `uncovered` |
 | `dispatch-runs-quarantine/<run>/…`, `dispatch-runs-quarantine/README*` | the location marshal's stale-run remedy names (`core/dispatch_stale.py`); the operator moves a run there | `uncovered` (145 files on the primary checkout) |
 | `token-economy-benchmark-<stamp>.json`, `token-economy-benchmark-per-layer-<stamp>.json` | marshal `cli/benchmark.py::default_artifact_path`, `_default_per_layer_artifact_path` | `uncovered` |
-| `bmad-build-auto-result-<slug>.md` | the `bmad-build-auto` session marshal dispatch launches (`.claude/skills/bmad-build-auto/workflow.md`, when there is no spec file to write to) | `uncovered` |
+| `bmad-build-auto-result-<slug>.md` | the `bmad-agent-dev` session marshal dispatch launches (`.claude/skills/bmad-agent-dev/workflow.md`, when there is no spec file to write to) | `uncovered` |
 | `<…>attempted-change<…>.patch` at the Tier-3 root | the dispatched session's blocked-halt patch. Marshal's supervisor leaves the Tier-3 copy in place (`dispatch_supervisor/__main__.py::_attempted_change_patch_paths`) | `stray-file` HARD, with the remedy "already in git history — remove". That is untrue: it is the only copy. `scripts/bmad_drift_check.py --fix` deletes it |
 | `sessions/<id>/gate-records/<story>/gate-record.json` (added by review iteration 2) | marshal `cli/gate.py::_write_gate_record` (`marshal gate evaluate` without `--run-id`), through the twice-defined `_tier3_path` | `uncovered` |
 | `dispatch-runs/<run>/failed/<story>/changes.patch` (added by review iteration 2) | the dispatch supervisor's `dispatch_supervisor/__main__.py::_journal_dispatch_preserve`, at the path `core/dispatch_preserve.py::failed_patch_path` builds: a failed dispatch's only copy of its uncommitted work | `stray-file` HARD, with the same untrue remedy (57 files on the primary checkout) |
@@ -100,7 +98,7 @@ declared_low_risk: false
     fails the test; it does not leave a dead row behind.
   - A prototype of the scan at `70975ae790` collects `deferred-work.md`, `dispatch-runs`, `dispatch-runs-quarantine`,
     `epic-{}-context.md`, `epic-{}-continuity.md`, `fleet-drain-runs`, the recall-feedback stem, `runs`,
-    `session-advisories`, `sprint-status.yaml`, `token-economy-benchmark-{}.json` and
+    `session-advisories`, `tickets.toml`, `token-economy-benchmark-{}.json` and
     `token-economy-benchmark-per-layer-{}.json`.
   - Doctor's station-tests job triggers on any `src/` change (`.github/workflows/pyforge-station-tests.yml`
     `doctor_paths`), so a marshal PR that adds a shape runs this test.
@@ -115,7 +113,7 @@ Type / Effort / Deps: fix / S / —.
 - **Capability.** `spec-pyforge-doctor` DOCTOR-CAP-12: the fix ships as classification rules in `classify()`, and
   `check_coverage`'s fail-closed default holds for any file no rule names. With DOCTOR-CAP-11 (`classify()` recognizes a
   legitimate, writer-mandated artifact shape). FR-15 (Story 6.8, the port) and FR-16 (Story 6.11). A defect of shipped
-  behaviour, so no CAP is minted and no `SPEC.md` text changes.
+  behaviour, so no CAP is minted and no initiative ticket text changes.
 - **No flag.** `type: fix` (`spec-feature-flag-governance` Q1): a fix restores intended behaviour.
 - **Origin.** `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (bmad-drift knows dispatch run
   artifacts) entry. Operator ask 2026-10-12, verbatim: "Do this task here: Teach bmad-drift about dispatch
@@ -191,7 +189,7 @@ gives one OK row. Planted Tier-3 files stay uncommitted, as that helper's docstr
 - Never skip gitignored Tier-3 files wholesale in `check_coverage`, and never add a catch-all rule. Each shape gets its
   own row.
 - Never change marshal's writers. This story teaches the classifier; marshal's paths stay as they are.
-- Never hand-edit a `SPEC.md` or a `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket.
 
 **Residual risk:**
 - The meta-test sees a path marshal builds in a form it recognizes: a `/` join, an f-string tail, or a literal under
@@ -229,7 +227,7 @@ gives one OK row. Planted Tier-3 files stay uncommitted, as that helper's docstr
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-12, with DOCTOR-CAP-11; FR-15 (Story 6.8), FR-16 (Story 6.11). No CAP is
-  minted, and no `SPEC.md` text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (bmad-drift knows dispatch run
   artifacts) entry.
 - Epic: Epic 43 (new), on the operator's numbering. Epic 6, which shipped the classifier, is `done`. Under the
@@ -314,7 +312,7 @@ Separate implementer session on `dispatch/pyforge-doctor/43.1` at `691611ffd0`, 
 - F2 — appended to `DW-doctor-43-1-2`, with fresh cited `verified:` lines. The cheap cases are fixed now:
   - the `sessions/` token is `/ "sessions" / session_id` (1 symbol, was `"sessions"` in 2). Mutation: pointing the row at `core/layer_savings_sources.py::read_dispatch_idle_timing`, which also holds `"sessions"`, → red;
   - the failed-attempt pair (F1) is the other.
-  - Still generic and deferred: `"runs"` (30 symbols) and `"sprint-status.yaml"` (6). No single literal pins their writers, and the tuple form now makes a second literal possible.
+  - Still generic and deferred: `"runs"` (30 symbols) and `"tickets.toml"` (6). No single literal pins their writers, and the tuple form now makes a second literal possible.
   - `DW-doctor-43-1-1`'s location and `verified:` line are refreshed for the moved rows.
 - Nit — the Auto Run Result now says the iteration-2 pass is committed (`9554d68795`) and this pass is uncommitted.
 
@@ -345,7 +343,7 @@ Fresh separate agent, review at 9554d68795. N1, N2, N5, N6 closed and N3 partly 
 - `[medium]` `[patch]` F1 `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:328`, meta-test `tests/meta/test_bmad_drift_tier3_marshal_shapes.py:217` cite `supervisor/intent_gap_preserve.py::_write_failed_patch`, which writes the loop home's `.bmad-loop/runs/<id>/failed/<story>/changes.patch`, not Tier-3; the Tier-3 `dispatch-runs/<run>/failed/<story>/changes.patch` is written by `core/dispatch_preserve.py::failed_patch_path` (`:47-49`, called from `dispatch_supervisor/__main__.py::_journal_dispatch_preserve` `:349`). Renaming `"changes.patch"` in the real writer leaves every test green. Fix: cite `core/dispatch_preserve.py::failed_patch_path` (token `"changes.patch"`) in both places; correct the record with a memlog entry (the iteration-2 entry and `../../../.memlog.md:715` name the wrong writer).
 - `[low]` `[patch]` F3 `fleet-drain-runs/campaign.lock` (marshal `cli/dispatch.py:6427` via `core/dispatch_fleet.py::fleet_cycle_lock_path` `:442-450`, `.lock` from `adapters/fs_local.py:469`) is `uncovered`: the moved row needs a subdirectory. Fix: a `^implementation-artifacts/fleet-drain-runs/campaign\.lock$` → `local:run-journal` row (writer `fleet_cycle_lock_path`) in both copies, with a look-alike test.
 - `[low]` `[patch]` F4 the spec's Intent table, Approach and I/O matrix do not record the two iteration-2 shapes (`sessions/<id>/…`, the failed-attempt patch and its new class `local:failed-attempt`). Fix: a Spec Change Log entry (and the table/matrix rows).
-- `[low]` `[defer]` F2 three writer tokens are generic (`'"runs"'` in 30 marshal symbols, `'"sprint-status.yaml"'` in 6, `'"sessions"'` in 2), so a wrong symbol holding the same literal passes; append to DW-doctor-43-1-2.
+- `[low]` `[defer]` F2 three writer tokens are generic (`'"runs"'` in 30 marshal symbols, `'"tickets.toml"'` in 6, `'"sessions"'` in 2), so a wrong symbol holding the same literal passes; append to DW-doctor-43-1-2.
 - Nit: the Auto Run Result still calls the iteration-2 pass uncommitted (refreshed at landing).
 
 Send-back: F1, F3, F4 in one pass; F2 appended to DW-doctor-43-1-2. The iteration-3 reviewer named the decisive check: renaming `"changes.patch"` in `core/dispatch_preserve.py::failed_patch_path` must go red — the orchestrator re-runs it on the delta before landing.
@@ -357,7 +355,7 @@ Separate implementer session on `dispatch/pyforge-doctor/43.1` at `a17efcc91e`, 
 - N1 — meta-test `test_bmad_drift_tier3_marshal_shapes.py`:
   - The index records each module's `from … import` (relative, or absolute under `pyforge.marshal`; `_import_base` `:322`, `_build_index` `:340`) and its top-level functions.
   - A call resolves to its definition in this order: the calling module's own function; then the function its import names, followed through re-exports (`_function` `:463`); then `module.helper(...)` through an imported submodule (`_resolve_call` `:486`).
-  - Failing those, it accepts several same-named definitions only when they all render the same template (`:509`); `_tier3_path` is duplicated verbatim in `cli/spin.py:1039` and `supervisor/__main__.py:722`.
+  - Failing those, it accepts several same-named definitions only when they all render the same template (`:509`); `_tier3_path` is duplicated verbatim in `cli/loop_run.py:1039` and `supervisor/__main__.py:722`.
   - Imported module constants resolve too (`_resolve_name` `:449`).
   - Live marshal now gives 16 segments: the 15 from iteration 1 plus `sessions` (`cli/gate.py:1222`). `"sessions"` is in `_EXPECTED_MARSHAL_SEGMENTS` (`:43`), with a `_SHAPE_TABLE` row (`:205`).
   - `factory.py:412` and `scripts/bmad_drift_check.py:150` carry `^implementation-artifacts/sessions/[A-Za-z0-9._-]+/.*` → `local:run-journal`. Its writer is `cli/gate.py::_write_gate_record` (verified at `cli/gate.py:1162`); the class is the same as `runs/<run>/gate-records/`.
@@ -394,7 +392,7 @@ Separate implementer session on `dispatch/pyforge-doctor/43.1` at `a17efcc91e`, 
   - Mutations: tighten factory's attempted-change row with the derivation untouched → AC3 red (the patch is `stray-file`); tighten the script's row → `test_do_fix_keeps_attempted_change_patch` red, plus the equality and agreement tests.
 - N6 — the Auto Run Result block now reads `Status: in-progress` and states the send-back history, the open iteration-3 review and the current change. The stale iteration-1 line is marked superseded. Frontmatter `status: 'in-progress'` and `review_loop_iteration` are untouched.
 - Nit — the `# noqa: E402` at `tests/scripts/test_bmad_drift_check_tier3_classify.py:34` is removed (`ruff check --isolated` clean).
-- N4 — appended to `DW-doctor-43-1-2` (`planning-artifacts/deferred-work-ledger.md:2989`), with a fresh cited `verified:` line. Since N3, a code-only rename of the glob already reds the factory-side writer test; what remains is the meta table's file-wide token. `DW-doctor-43-1-1`'s location and verified line are refreshed for the moved rows.
+- N4 — appended to `DW-doctor-43-1-2` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:2989`), with a fresh cited `verified:` line. Since N3, a code-only rename of the glob already reds the factory-side writer test; what remains is the meta table's file-wide token. `DW-doctor-43-1-1`'s location and verified line are refreshed for the moved rows.
 - Also updated: `SYNC-RUNBOOK.md:83` (`stray-file` / `--fix`) now names `TIER3_KEPT_CLASSES` and both kept shapes. A comment on the `TIER3_RUN_ARTIFACTS` docstring now records first-match ordering.
 
 AC8 note: the 57 `dispatch-runs/<run>/failed/<story>/changes.patch` files on the primary checkout move from `local:run-journal` to `local:failed-attempt`, and their `stray-file` findings go away; this is the N2 fix. No other existing file changes class.
@@ -409,7 +407,7 @@ Gates, exit codes read from files: `pixi run --frozen -e pyforge-doctor pyforge-
 
 Fresh separate agent, review at c7759791e9. AC1-AC8 hold and R1-R9/R12 are closed (38 mutations caught: the script's reference classify, every factory row, the five marshal idioms naming path:lineno, nine blinding mutations). AC7 by hand: every AC1/AC3 shape gives `bmad-drift-check` 0 and `detectors-ci` 46/46; a `review-diff.patch` or `randomfile.txt` control reds it. AC8: classifying all 3727 files of the primary and worktree `pyforge-marshal` trees with main's factory and HEAD's differs only in 145 quarantine files moving UNKNOWN -> `local:run-journal`. Gates all 0 (`pyforge-doctor-test` 3588 passed, scripts 1482, lint-types, spec-surface, bmad-drift, deferred-work, frontmatter-duplicate-keys, detectors-ci 46/46, coverage-gate).
 
-- `[medium]` `[patch]` N1 `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py:378-388` `_resolve_call` gives up on a helper defined in more than one module: `_tier3_path` (`cli/spin.py:1039`, `supervisor/__main__.py:722`) never resolves at `cli/gate.py:1222`, which writes `implementation-artifacts/sessions/<id>/gate-records/<story>/gate-record.json` (`marshal gate evaluate` without `--run-id`); neither the scan nor `TIER3_RUN_ARTIFACTS` knows `sessions/` (planting it makes `bmad-drift-check` exit 2 `uncovered`). In scope under the operator's "keep the wider scope" (every dispatch-written kind). Fix: follow the module's `from .spin import _tier3_path` (or accept several definitions that render the same); a `^implementation-artifacts/sessions/[A-Za-z0-9._-]+/.*` row in `factory.py` and `scripts/bmad_drift_check.py` (writer `cli/gate.py::_write_gate_record`); a `_SHAPE_TABLE` row; `"sessions"` in `_EXPECTED_MARSHAL_SEGMENTS`; a fixture case for a twice-defined helper.
+- `[medium]` `[patch]` N1 `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py:378-388` `_resolve_call` gives up on a helper defined in more than one module: `_tier3_path` (`cli/loop_run.py:1039`, `supervisor/__main__.py:722`) never resolves at `cli/gate.py:1222`, which writes `implementation-artifacts/sessions/<id>/gate-records/<story>/gate-record.json` (`marshal gate evaluate` without `--run-id`); neither the scan nor `TIER3_RUN_ARTIFACTS` knows `sessions/` (planting it makes `bmad-drift-check` exit 2 `uncovered`). In scope under the operator's "keep the wider scope" (every dispatch-written kind). Fix: follow the module's `from .loop_run import _tier3_path` (or accept several definitions that render the same); a `^implementation-artifacts/sessions/[A-Za-z0-9._-]+/.*` row in `factory.py` and `scripts/bmad_drift_check.py` (writer `cli/gate.py::_write_gate_record`); a `_SHAPE_TABLE` row; `"sessions"` in `_EXPECTED_MARSHAL_SEGMENTS`; a fixture case for a twice-defined helper.
 - `[medium]` `[patch]` N2 `factory.py` `check_archive_hygiene` reports `dispatch-runs/<run>/failed/<story>/changes.patch` — the preserved failed attempt written by `supervisor/intent_gap_preserve.py:178` — as `stray-file` HARD with the false remedy "already in git history — remove" (57 on the primary checkout). Same defect class as the attempted-change patch, so in scope. Fix: extend the keep-exemption (and `--fix`) to it, with a test and a writer reference.
 - `[low]` `[patch]` N3 meta-test `:536` `test_every_tier3_rule_names_a_real_writer` only checks the cited symbol exists; a wrong but existing symbol or file passes. Fix: require a row-specific token inside that symbol's source.
 - `[low]` `[patch]` N5 `factory.py` `_is_attempted_change_patch_rel` and its script copy hand-code the shape a second time. Fix: derive the exemption from the table class (`_classify_tier3_run_artifact(rel)` in the exempt set).
@@ -425,7 +423,7 @@ Separate implementer session on `dispatch/pyforge-doctor/43.1` at `69d61f9386`, 
 
 - R1 — `tests/scripts/test_bmad_drift_check_tier3_classify.py:47-105`: every sample is planted under `factory._impl(repo_root)` (the test asserts `factory._rel(...)` equals the sample). The samples are the meta-test's `_SHAPE_TABLE`, read from that file (`:47`), plus the real recall-feedback pair, the quarantine README, a dotted mixed-case result slug, a `sprint-status-<x>.yaml` control, the AC2 look-alikes and two stray suffixes. Each asserts that both classifiers return the declared class, so an `UNKNOWN`-for-everything pair cannot pass. Mutations: drop the script's session-advisories row → 2 failed; make its `_classify_tier3_run_artifact` return `None` → 23 failed.
 - R2 — meta-test `test_bmad_drift_tier3_marshal_shapes.py:206-469` renders an expression to a path template, with `{}` for anything unresolved. `/` chains are flattened (`_flatten` `:321`). A `Name` resolves through the enclosing function's single binding, then the module's single top-level binding (`_resolve_name` `:361`): `_SESSION_ADVISORIES_DIRNAME`, `_DISPATCH_RUNS_DIRNAME`, `_FLEET_RUNS_DIRNAME`, `_SMOKE_SPEC_FILENAME`. A call resolves through a top-level function's single `return` anywhere in the scanned tree, with `implementation_artifacts_relpath` as the named fallback (`_resolve_call` `:371`). `<placeholder>` text becomes `{}`; docstrings and f-string or `+` fragments are skipped (`_fragment_ids` `:401`). The final assertion is `_EXPECTED_MARSHAL_SEGMENTS <= collected` (`:558`), with no union.
-  - Live marshal, this HEAD: 15 segments. The prototype's 12 — `deferred-work.md`, `dispatch-runs`, `dispatch-runs-quarantine`, `epic-{}-context.md`, `epic-{}-continuity.md`, `fleet-drain-runs`, `recall-feedback__{}__{}.md`, `runs`, `session-advisories`, `sprint-status.yaml`, `token-economy-benchmark-{}.json`, `token-economy-benchmark-per-layer-{}.json` — plus three story-spec names: `spec-{}-{}{}.md` (`cli/spin.py:532`), `spec-{}-{}{}-recovered.md` (`cli/deploy.py:1421`) and `spec-1-1-marshal-conformance-smoke.md` (`cli/adapters.py:1534`). All three classify `tracked:spec` and share one table row.
+  - Live marshal, this HEAD: 15 segments. The prototype's 12 — `deferred-work.md`, `dispatch-runs`, `dispatch-runs-quarantine`, `epic-{}-context.md`, `epic-{}-continuity.md`, `fleet-drain-runs`, `recall-feedback__{}__{}.md`, `runs`, `session-advisories`, `tickets.toml`, `token-economy-benchmark-{}.json`, `token-economy-benchmark-per-layer-{}.json` — plus three story-spec names: `spec-{}-{}{}.md` (`cli/loop_run.py:532`), `spec-{}-{}{}-recovered.md` (`cli/deploy.py:1421`) and `spec-1-1-marshal-conformance-smoke.md` (`cli/adapters.py:1534`). All three classify `tracked:spec` and share one table row.
   - Mutations in scratch marshal copies, each red naming the added line: the real idiom `run_dir = root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "new-kind"` in `core/dispatch.py` → `core/dispatch.py:686`; the multi-line `canonical_repo_root(...) / ... / "new-kind"` form in `core/dispatch_fleet.py` → `:1230`; a module constant `_NEW_KIND_DIRNAME` in `cli/context.py` → `:1025`; an f-string tail on the imported `implementation_artifacts_relpath(...)` in `core/recall_feedback.py` → `:120`; the same through a local `stem` in `core/derived_context.py` → `:469`.
   - Blinding, each red: skip `cli/context.py` and `cli/benchmark.py` → "scan no longer sees" 3 segments; `_scan` returns `[]` → all 12; no call resolution → 3 missing plus a spec template with no row; no module-name resolution → `fleet-drain-runs`, `session-advisories`; no `/` flattening → 4 missing; one extra expected segment → red, proving there is no union.
 - R3 — `_Hit(segment, path, lineno)` (`:220`); `where` is `path:lineno` (`:226`). Each `_assert_scan_covered` (`:480`) message leads with every `path:lineno` that builds the segment, both for a segment with no row and for a row whose sample, or the collected template instantiated (`_instantiate` `:472`), classifies other than the row's declared class. AC6's fourth bullet now holds: removing factory's session-advisories row reds the meta-test naming `cli/context.py:899`, and AC3.
@@ -436,7 +434,7 @@ Separate implementer session on `dispatch/pyforge-doctor/43.1` at `69d61f9386`, 
 - R8 — the incident comments sit beside the moved rows (`factory.py:311-363`; the sweep-verdicts text whole at `:351`). `classify()` keeps a pointer where sweep-verdicts sat (`:1486`) and a section comment at the lookup (`:1462`); the stray blank line is gone.
 - R9 — `bmad-build-auto-result-[A-Za-z0-9._-]+\.md` in `factory.py:414` and `scripts/bmad_drift_check.py:149`. `test_bmad_build_auto_result_takes_the_writers_slug_or_timestamp` (`test_sources_factory.py:1888`) covers `...-2026-10-12T103206Z.md` and `...-97.2-Some_Story.md`. Mutations: narrow either copy back → red.
 - R12 — `SYNC-RUNBOOK.md:94`, the `uncovered` row: the script keeps an unused reference copy of `classify()` only; a new Tier-3 row is mirrored into `_TIER3_RUN_ARTIFACT_PATTERNS`; the row names the meta-test and the agreement test. `scripts/bmad_drift_check.py:39`'s docstring no longer says nothing enforces agreement.
-- R10, R11 — deferred as `DW-doctor-43-1-1` and `DW-doctor-43-1-2` (`planning-artifacts/deferred-work-ledger.md:2976`, `:2988`).
+- R10, R11 — deferred as `DW-doctor-43-1-1` and `DW-doctor-43-1-2` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:2976`, `:2988`).
 
 AC6, re-run in scratch: remove the recall rows → AC1 red; remove the hygiene exemption → AC3 red; let `do_fix` delete the patch → AC3's `do_fix` test red; remove the session-advisories row → AC3 and the meta-test red, naming `cli/context.py:899`; widen the recall pattern → AC2 red on 3 look-alikes. 24 mutations in all this pass; 24 red.
 
@@ -456,7 +454,7 @@ Separate agent, review of `git diff origin/main...HEAD` (merge-base 6bbfff6dd6, 
 - `[medium]` `[patch]` R6 meta-test `:242-250` the AC4 fixture test never runs the coverage assertion. Fix: factor scan-and-assert into a helper, run it on the fixture under `pytest.raises` matching `fake_marshal_module.py:1`.
 - `[low]` `[patch]` R7 `factory.py:305-375` several `writer` values are prose, not `file::symbol`/skill paths; the attempted-change and worktree-verdicts rows have no writer-token row in the meta-test. Fix: real `file::symbol` values and the two missing rows.
 - `[low]` `[patch]` R8 `factory.py:1431-1442` an orphaned sweep-verdicts comment; a stray blank line inside the benchmark comment; the moved rules' incident comments deleted although `classify()`'s docstring calls them load-bearing. Fix: restore them beside the rows.
-- `[low]` `[patch]` R9 `factory.py:369`, `scripts/bmad_drift_check.py:135` `bmad-build-auto-result-[a-z0-9-]+` misses the writer's `<slug-or-timestamp>` form (uppercase T/Z, dots; `.claude/skills/bmad-build-auto/workflow.md:32`). Fix: `[A-Za-z0-9._-]+`.
+- `[low]` `[patch]` R9 `factory.py:369`, `scripts/bmad_drift_check.py:135` `bmad-build-auto-result-[a-z0-9-]+` misses the writer's `<slug-or-timestamp>` form (uppercase T/Z, dots; `.claude/skills/bmad-agent-dev/workflow.md:32`). Fix: `[A-Za-z0-9._-]+`.
 - `[low]` `[patch]` R12 `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` the `uncovered` row lost that the script holds only an unused reference copy of `classify()`. Fix: reword.
 - `[low]` `[defer]` R10 the plain benchmark row shadows the per-layer row and accepts any suffix; `dispatch-runs-quarantine/.*` accepts any depth (neither hides a stray-suffix file) — optional tightening.
 - `[low]` `[defer]` R11 some writer tokens are formatting-fragile or name a reader (`cli/status.py`'s literal token; `dispatch-runs` cited from `layer_savings_sources.py`, writer `core/dispatch.py`).
@@ -483,7 +481,7 @@ The independent review sent the story back three times (iteration 1: R1-R12; ite
 
 Verification: `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`; `pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test`; `pixi run -e pyforge-guild lint-types`; `pixi run -e pyforge-guild spec-surface-check` after memlog reconciles and scoped stamps on `pyforge-doctor/spec-pyforge-doctor` and `pyforge-marshal/spec-pyforge-core` (never a bare global stamp); `bmad-drift-check` and `detectors-ci` with the AC7 Tier-3 tree planted; `deferred-work-check`; `frontmatter-duplicate-keys-check`. Exit codes per pass are in the Review Triage Log's fix-pass entries.
 
-## Criteria from v6 epics.md (Story 43.1)
+## Criteria (Story 43.1)
 
 As the operator whose dispatch worktrees fail `detectors-ci` on files marshal itself wrote,
 I want bmad-drift to classify every Tier-3 shape marshal, or the session it dispatches, writes, from one declared list that a test keeps in step with marshal's source,
@@ -492,13 +490,12 @@ So that a dispatch worktree reads as clean as CI's fresh clone, and a new marsha
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-15 (Story 6.8), FR-16 (Story 6.11); spec-pyforge-doctor DOCTOR-CAP-12 (one classification rule set, fail-closed for anything else), with DOCTOR-CAP-11 • Dream 2026-10-12 (bmad-drift knows dispatch run artifacts) • operator ask 2026-10-12 "Do this task here: Teach bmad-drift about dispatch recall-feedback files"
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py` (`classify()`, `check_archive_hygiene`, a declared Tier-3 list) and its tests, a new doctor meta-test; `scripts/bmad_drift_check.py` (the reference `classify()` copy and `do_fix`) and its tests under `tests/scripts/`; `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` (the `stray-file` and `uncovered` rows)
-**Spec:** `planning-artifacts/specs/spec-43-1-bmad-drift-knows-every-file-marshal-dispatch-writes-into-tier-3.md`
 **Given** `70975ae790`, where marshal's dispatch worktree for Story 97.2 holds `recall-feedback__97.2__<run>.md` and its `.md.query-ran` marker, and the factory tests' clean fixture with those files planted gives one `uncovered` FAIL each; marshal also writes `epic-<N>-continuity.md`, `session-advisories/<run>/`, `dispatch-runs-quarantine/` (145 files fail on the primary checkout), both `token-economy-benchmark-*.json` defaults, and the dispatched session's `bmad-build-auto-result-<slug>.md`, none classified; and a blocked session's `*attempted-change*.patch` is a `stray-file` that `--fix` deletes
 **When** bmad-drift runs on a `pyforge-marshal` tree holding one file of each shape
 **Then** none is `uncovered` and the attempted-change patch is not a `stray-file`; a file no rule names, and each look-alike, still fails `uncovered`; `detectors-ci` exits 0 in a worktree holding them
 **And** a meta-test that reads marshal's `src/` with `ast`, never importing it, fails naming `file:line` when marshal builds a Tier-3 path segment the list lacks; the script's reference `classify()` agrees on every sample; removing the recall-feedback row, the patch exemption, or a row the scan needs each fails a test (mutation)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-11`. Restored `DOCTOR-CAP-11` on `archive-v6/epics.md` line 3224: Story 43.1's `FR/AD` line names `CAP-11`.
+The entry covers `DOCTOR-CAP-11`.

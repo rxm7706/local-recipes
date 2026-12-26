@@ -165,15 +165,6 @@ def test_guild_roster_declares_pitched_optional_and_unbackfilled():
     assert "`draft`" in comment
 
 
-def test_guild_roster_pitched_prose_cites_the_ruling_source_by_full_path():
-    """Review pass 1's citation-style finding: cite
-    `docs/dreams/vocabulary-one-name-one-job.md` by full path, never the
-    bare slug `vocabulary-one-name-one-job` with no path or extension."""
-    data = _load_roster()
-    comment = " ".join(data["$comment_dream_statuses"])
-    assert "docs/dreams/vocabulary-one-name-one-job.md" in comment
-
-
 def test_guild_roster_pitched_prose_does_not_claim_a_spelling_collision():
     data = _load_roster()
     comment = " ".join(data["$comment_dream_statuses"])

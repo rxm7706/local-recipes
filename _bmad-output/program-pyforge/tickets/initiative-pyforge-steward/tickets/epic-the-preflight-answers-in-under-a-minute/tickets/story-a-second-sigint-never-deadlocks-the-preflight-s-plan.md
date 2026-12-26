@@ -10,7 +10,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-stopped-lane-is-journaled-cancelled-and-the-la-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-no-lane-process-outlives-a-stop-and-a-reduced-la-plan.md
@@ -98,7 +97,7 @@ process.
 - Never make `proc_lock` or the `cancel` event reentrant, or replace either.
 - Never change what one SIGINT does, the exit codes, the journal or the scheduler.
 - Never ignore a SIGINT that arrives after the handler has returned.
-- Never hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `test_preflight_concurrency.py` in `spec-pyforge-steward`'s. Append the reconcile to each Spec `spec-surface-check`
@@ -125,7 +124,7 @@ names, then one scoped stamp each (AGENTS.md § Pre-PR item 5). Promote the stor
 - Ledger key: `71-13-a-second-sigint-never-deadlocks-the-preflight-s-interrupt-handler`.
 - Ledger status at mint: `backlog`.
 - Deps: S-71.12 (`done`).
-- Spec: `../../../.memlog.md` records the decision; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the decision; the initiative ticket untouched.
 - Surface: `preflight.py` and its unit tests. Epic 71 declares no `[epic_surfaces]` entry in steward's
   `marshal-policy.toml`, so marshal's derived default (`src/shared/packages/pyforge-steward/**` among it) applies.
 
@@ -166,7 +165,7 @@ The reviewer re-ran the never-clear mutant (now red at the later call's assertio
 red at their joins) and a third mutant that clears the guard before `terminate_children` (red at the `proc_lock`
 test); `-k preflight` 387 passed.
 
-1. **nit, fixed.** Story 71.13's "So that" in `epics.md` still promised an end "without a SIGKILL"; it now says one
+1. **nit, fixed.** Story 71.13's "So that" in `tickets.toml` still promised an end "without a SIGKILL"; it now says one
    more Ctrl-C never leaves the run hung.
 2. **nit, fixed.** `stop_lock`'s comment said the handler "may re-enter itself"; since the guard, no thread re-enters
    it. The lock stays an `RLock` (the Never clause), and the comment says why it is still reentrant.
@@ -176,7 +175,7 @@ The round-1 reviewer confirmed the guard closes every reentry point (each lock t
 that the main thread never holds `proc_lock` or `cancel`'s lock outside the handler while it is installed, and that
 both tests fail on `884d7f1106` at their joins.
 
-## Criteria from v6 epics.md (Story 71.13)
+## Criteria (Story 71.13)
 
 As the operator who pressed Ctrl-C twice to stop a preflight,
 I want the second Ctrl-C never to hang the run,
@@ -186,7 +185,6 @@ So that one more Ctrl-C never leaves an interrupted preflight hung.
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`run_preflight`'s `_on_sigint` `:1316`-`:1323`),
 its unit tests under `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-71-13-a-second-sigint-never-deadlocks-the-preflight-s-interrupt-handler.md`
 **Given** `884d7f1106`, where `_on_sigint` calls `coord.cancel.set()` (`:1320`), which holds `threading.Event`'s own `Lock`, and
 `coord.terminate_children()` (`:1321`), which takes the plain `proc_lock` (`:586`, `:646`, `:651`), so a SIGINT handled on the main thread
 while the first call holds either lock re-enters the handler and blocks forever on that lock

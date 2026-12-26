@@ -8,7 +8,7 @@ review_loop_iteration: 1
 followup_review_recommended: false
 final_revision: ''
 context:
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
 warnings: []
 deferred: []
@@ -82,7 +82,7 @@ Status: done
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` — fixture + matrix tests updated
 - `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` — derived-pin reconciler row
 - `spec-33-10-…md` — story contract
-- `sprint-status-ledger.yaml` — 33-10 → done
+- Story status — 33-10 → done
 
 **Review:** 0 patches from review layers; implementation verified directly.
 
@@ -96,7 +96,7 @@ Status: done
 - `pixi run -e pyforge-marshal pyforge-doctor-test -- tests/unit/test_sources_factory.py -q` — expected: all pass
 - `pixi run -e local-recipes bmad-drift-check 2>&1 | rg 'pin-behind.*warn'` — expected: no living/plan pin-behind warn lines (empty or snapshot-only)
 
-## Criteria from v6 epics.md (Story 33.10)
+## Criteria (Story 33.10)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** batch row **D6** • SYNC-RUNBOOK row 84 • `spec-fleet-consistency-standard` CAP-6 precedent
 **Surface:** `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` (row 84), `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py` (the `pin-behind` verdict), `scripts/bmad_drift_check.py` (the mutation-only residual), the seventeen pin-carrying marshal artifacts (fourteen at `conda-forge-expert v8.86.1`, one at `v8.86.4`, two at `v8.79.0`)

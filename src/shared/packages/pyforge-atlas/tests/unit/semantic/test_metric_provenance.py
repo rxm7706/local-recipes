@@ -43,7 +43,7 @@ def test_provenance_records_are_well_formed():
 
 
 def test_migrated_derived_metrics_are_flagged_for_recapture():
-    # A shape-port metric must NOT masquerade as a legacy-formula anchor. All three
+    # A shape-port metric must NOT masquerade as a ``legacy-formula`` anchor. All three
     # core_feedstock_health filters read migrated columns whose rename/collapse from the
     # legacy Phase M/N signal is unverified — they must be explicitly flagged (mirrors
     # the B2 shape-only-seed flag).

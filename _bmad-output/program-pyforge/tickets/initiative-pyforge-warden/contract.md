@@ -1,6 +1,6 @@
 # Public contract — Warden
 
-Companion to `SPEC.md` (WARDEN-CAP-28, FR-45; decision D1 of the 2026-11-10 cutover readiness plan). It lists every
+Companion to the initiative ticket (WARDEN-CAP-28, FR-45; decision D1 of the 2026-11-10 cutover readiness plan). It lists every
 surface a caller of warden reaches, so a second root can rebuild that surface from the Spec folder alone: the CLI
 verb and every flag, the `[tool.pyforge-warden]` keys, the exit codes, status rungs, error kinds and finding-id
 families, the feature flags with their value in each environment, the environment variables warden reads and the ones
@@ -15,7 +15,7 @@ the code (the parser `cli._build_parser()` builds, `config._RECOGNIZED_KEYS` and
 schema, an AST scan of the kernel and of `django-warden` for flag constants and environment reads and sets, the
 `@server.tool()` functions of `mcp_asgi.py` and the files under `management/commands/`) and compares it both ways with
 the tables below: an item the code has and this file does not list fails as unlisted, and a row naming something the
-code no longer has fails as a stale row. A change that adds a flag, key, rung, error kind, feature flag, variable, tool
+code does not have fails as a stale row. A change that adds a flag, key, rung, error kind, feature flag, variable, tool
 or command adds its row here in the same change.
 
 How the test reads this file: only the table rows under the eleven headings of sections 1 to 7, which must stay
@@ -148,7 +148,7 @@ reserved `error:<kind>:<subject>` id, outside the finding-id families.
 
 Every finding id is one of these families; ids are stable, deterministic and single-line, and every family is
 waivable with an expiry. The grammar and its verdict encoding are in `verdict-contract.md` and
-`_bmad-output/projects/pyforge-warden/planning-artifacts/finding-id-verdict-encoding-decision.md`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/finding-id-verdict-encoding-decision.md`.
 
 | Family | Id grammar |
 |---|---|
@@ -416,7 +416,7 @@ module imported whole (`import pyforge.warden.cli`) lists its importer with no n
 
 ## Where each capability lives
 
-The twelfth section. One row per capability of `SPEC.md`: the package or path its code lives in, and the Spec whose
+The twelfth section. One row per capability of the initiative ticket: the package or path its code lives in, and the Spec whose
 `surface:` governs that code (what `spec-surface-check` reads; `none` when no Spec's `surface:` covers a path the row
 names). The kernel is `src/shared/packages/pyforge-warden/` (module paths as `pyforge/warden/...`), on this Spec's
 surface; `spec-pyforge-core` co-governs its `src/` (every station's `src/` is on core's surface) and is not repeated

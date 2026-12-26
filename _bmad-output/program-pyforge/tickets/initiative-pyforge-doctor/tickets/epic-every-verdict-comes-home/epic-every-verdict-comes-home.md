@@ -21,7 +21,7 @@ station produces**, and not one of those 10 is Doctor's. Marshal owns the ledger
 the Dream→Spec chain and the spec surface — and owns the detectors that grade all four.
 
 **The rule, stated once.** *Marshal may own the operational guard; Doctor must own the
-verdict.* Two layers, not a transfer. `promote_sprint_status.py` keeps refusing bad writes
+verdict.* Two layers, not a transfer. Marshal's ledger promote script keeps refusing bad writes
 and `--project` scoping stays; what moves is the authority to be the final word.
 
 **Why this epic is sequenced, not parallel.** Every story lands a gather on `doctor check`,
@@ -67,4 +67,3 @@ Value delivered.
 
 ## Notes
 
-- Converted from v6 `## Epic 6` (ledger key `epic-6`: done).

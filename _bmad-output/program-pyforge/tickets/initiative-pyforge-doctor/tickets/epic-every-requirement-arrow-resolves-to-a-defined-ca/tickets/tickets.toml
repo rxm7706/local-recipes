@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-92", "DOCTOR-CAP-93"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "50-1-fr-without-cap-resolves-every-arrow-against-a-defined-capability-and-names-a-counted-run"
+ledger_key = "50-1-fr-without-cap-resolves-every-arrow-against-a-defined-capability-and-names-a-counted-run"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["DOCTOR-CAP-92"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "50-2-fr-baseline-json-grows-only-through-its-script"
+ledger_key = "50-2-fr-baseline-json-grows-only-through-its-script"

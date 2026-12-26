@@ -183,21 +183,21 @@ def test_a_skill_the_lock_installs_resolves_wherever_the_lock_places_it(tmp_path
     assert not mod._resolves_as_identifier("bmad-unlocked")
 
 
-def test_a_removed_skill_name_is_a_finding(tmp_path, monkeypatch):
-    """A v6 name the move removed resolves nowhere: not in `.agents/skills/`, not in the lock, and a folder left in
+def test_a_name_no_installed_skill_has_is_a_finding(tmp_path, monkeypatch):
+    """Such a name resolves nowhere: not in `.agents/skills/`, not in the lock, and a folder left in
     `.claude/skills/` is no resolution root."""
     mod = _load_detector()
     root = _skill_root(tmp_path, monkeypatch, mod)
-    (root / ".claude" / "skills" / "bmad-create-story").mkdir(parents=True)
-    (root / ".claude" / "skills" / "bmad-create-story" / "SKILL.md").write_text("old\n", encoding="utf-8")
-    (root / "skills-lock.json").write_text(json.dumps({"skills": {"bmad-spec": {}}}), encoding="utf-8")
-    (root / "AGENTS.md").write_text("Run `bmad-spec`, never `bmad-create-story`.\n", encoding="utf-8")
+    (root / ".claude" / "skills" / "bmad-left-behind").mkdir(parents=True)
+    (root / ".claude" / "skills" / "bmad-left-behind" / "SKILL.md").write_text("old\n", encoding="utf-8")
+    (root / "skills-lock.json").write_text(json.dumps({"skills": {"bmad-locked": {}}}), encoding="utf-8")
+    (root / "AGENTS.md").write_text("Run `bmad-locked`, never `bmad-left-behind`.\n", encoding="utf-8")
     findings = mod._check_document("AGENTS.md")
-    assert [(f["kind"], f["reference"]) for f in findings] == [("skill-not-found", "bmad-create-story")]
+    assert [(f["kind"], f["reference"]) for f in findings] == [("skill-not-found", "bmad-left-behind")]
 
 
 def test_the_sync_runbook_is_governed_in_marshal_s_initiative(tmp_path, monkeypatch, capsys):
-    """Marshal Story 139.15 moved `SYNC-RUNBOOK.md` into marshal's initiative folder; a dead reference there fails."""
+    """Marshal's `SYNC-RUNBOOK.md` is governed in its initiative folder: a dead reference there fails."""
     mod = _load_detector()
     root = _skill_root(tmp_path, monkeypatch, mod)
     runbook = mod._sync_runbook(root)

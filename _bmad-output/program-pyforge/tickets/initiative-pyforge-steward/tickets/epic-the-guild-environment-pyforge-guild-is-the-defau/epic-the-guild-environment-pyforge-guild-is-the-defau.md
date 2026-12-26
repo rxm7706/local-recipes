@@ -44,4 +44,3 @@ Minted 2026-09-16 Dream-append-first from `docs/dreams/pyforge-steward.md` § *2
 
 ## Notes
 
-- Converted from v6 `## Epic 63` (ledger key `epic-63`: done).

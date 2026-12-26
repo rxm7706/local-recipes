@@ -17,7 +17,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -53,7 +52,7 @@ Type / Effort / Deps: fix / M / —; cross-station: steward:S-120.2.
 
 **Never:**
 - Never read a header key for the frozen set, never keep the `moving` state, never freeze a `cells:` entry.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -132,7 +131,7 @@ Type / Effort / Deps: fix / M / —; cross-station: steward:S-120.2.
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
 
-## Criteria from v6 epics.md (Story 56.1)
+## Criteria (Story 56.1)
 
 As the operator who will judge a rebuild by its freeze,
 I want `frozen-path-changed` to read `docs/foundry/capability-ledger.yaml`'s rebuilding rows and their `frozen_paths`,
@@ -141,13 +140,12 @@ So that a change under a frozen path is a named FAIL and a missing ledger is can
 **Type:** fix • **Effort:** M • **Deps:** — • **Cross-station deps:** steward:S-120.2 (in the story spec) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-94 (minted 2026-11-10); FR-25 ← DOCTOR-CAP-94; AD-1, AD-3, AD-5, AD-15; fnd:AD-22 (the freeze, as steward Story 120.3 amends it)
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/frozen_path.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_frozen_path.py`
-**Spec:** `planning-artifacts/specs/spec-56-1-frozen-path-changed-reads-the-ledger-s-rebuilding-rows-not-a-manifest-that-never-existed.md`
 **Given** at `82a2b18828` the source probes `docs/foundry/manifest.{yaml,yml,json}`, a file that never existed, freezes `rebuilding` and `moving`, and every run answers OK `no capability ledger found (pre-cutover)`
 **When** it reads the v1 ledger, freezes the rows whose `state` is `rebuilding` (the constant `{rebuilding}`), and matches each path changed between `refs/remotes/origin/main` and HEAD equal to or under a row's `frozen_paths`
 **Then** a change under a frozen path is a FAIL naming the row id and the path, a rebuilding row with no `frozen_paths` is a FAIL, zero rebuilding rows is one OK `0 frozen of <N> rows`, and a missing or unparseable ledger, a ledger with no `capabilities` list or an unresolvable origin/main is one WARN with `unevaluable: true`
 **And** the rewritten suite (20 or more tests) builds its ledgers under `tmp_path` and runs in the package half with no `live_tree` mark; the source names no manifest and no `moving` state; `frozen-path-changed-check` exits 0 on this tree with `0 frozen of <N> rows`; `lint-types`, `pyforge-doctor-test` and the flag gate stay green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-25` (FR-25). Restored `DOCTOR-REQ-25` on `archive-v6/epics.md` line 3697: Story 56.1's `FR/AD` line names `FR-25`.
+The entry covers `DOCTOR-REQ-25` (FR-25).

@@ -23,7 +23,7 @@ baseline_revision: '565bd99fbe478be01dd435002e11d4124644e669'
 
 **Always:**
 - **Every irreversible step in `promote`/`land-story`/`batch-pr` gains an `intent`→`outcome` pair**, mirroring AD-6's own literal examples: `promote`'s `VcsPort.commit_paths` call, `land-story`'s `VcsPort.merge_branch` call, `batch-pr`'s `ForgePort.create_pr`/`update_pr` calls (label application is NOT independently irreversible in the same sense — a mis-applied label is trivially reversible, so it does not need its own intent/outcome pair; only the PR create/update itself does). The `intent` entry's payload names enough to reconcile later: the story key(s) involved, and what specifically is about to happen (e.g. `{"action": "commit_paths", "story_keys": [...]}`).
-- **Reconciliation precondition, before any of these three actions re-attempts its own irreversible step**: fold the journal, check `open_intents` for an unclosed intent of the SAME kind targeting the SAME story key(s)/branch/PR from an EARLIER run. If found: attempt to close it via external evidence — for `promote`, does `planning-artifacts/specs/spec-<key>*.md` already exist and is it committed (reuse Story 4.1's own `_already_promoted_keys`/`path_has_uncommitted_changes`); for `land-story`, does the story now appear in `merged_story_keys` (reuse Story 4.1's own machinery); for `batch-pr`, does `ForgePort.find_open_pr` now show a PR already reflecting this content. Evidence found → journal a `reconciliation` outcome (AD-28's own literal shape: `intent_id` referencing the open intent, evidence named) and DO NOT re-perform the action — proceed as if it already succeeded. No evidence found → the intent stays open, reported as a `WARN`-classified finding (never `ERROR`, per AD-21's F-17 amendment — an open intent must never make every subsequent `deploy` invocation non-zero), and the action proceeds normally (since there's no proof the prior attempt did anything, it is safe and necessary to attempt it now).
+- **Reconciliation precondition, before any of these three actions re-attempts its own irreversible step**: fold the journal, check `open_intents` for an unclosed intent of the SAME kind targeting the SAME story key(s)/branch/PR from an EARLIER run. Evidence found → journal a `reconciliation` outcome (AD-28's own literal shape: `intent_id` referencing the open intent, evidence named) and DO NOT re-perform the action — proceed as if it already succeeded. No evidence found → the intent stays open, reported as a `WARN`-classified finding (never `ERROR`, per AD-21's F-17 amendment — an open intent must never make every subsequent `deploy` invocation non-zero), and the action proceeds normally (since there's no proof the prior attempt did anything, it is safe and necessary to attempt it now).
 - **Idempotence, the general property (AD-21)**: each of the three actions already has (from Stories 4.1/4.3/4.4) some form of "is this already done" check (`_already_promoted_keys`, the already-merged short-circuit in `land-story`, `find_open_pr`'s existing-PR detection in `batch-pr`) — this story's job is to make sure EVERY step, not just the headline action, reports `done | skipped | failed` per AD-21's own text, and that a re-run against a fully converged system (nothing to promote, nothing to land, PR already reflects the wave) produces zero changes and exit 0 (NFR-7). Audit each of the three commands' full step sequence and confirm every step already has this shape; where one doesn't, add it.
 - **`core/journal.py` gains the reconciliation-evidence classification as a pure function** (if one doesn't already exist to build on) — taking the open intent's payload and the caller-gathered external evidence (already fetched via `VcsPort`/`ForgePort` by the CLI layer, never re-fetched inside `core/**` per AD-4) and returning whether it reconciles, so the "what counts as evidence" DECISION is pure/testable even though gathering the evidence itself is impure.
 
@@ -65,7 +65,7 @@ baseline_revision: '565bd99fbe478be01dd435002e11d4124644e669'
 - [x] `deferred-work.md` — log any scope narrowed during implementation.
 
 **Acceptance Criteria:**
-*(Story 4.6's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 4.6's ACs from `tickets.toml`, preserved as the contract of record.)*
 - Given a deploy that failed partway, when it is re-run, then each step reports `done | skipped | failed` and already-promoted specs are neither re-promoted nor duplicated
 - And a re-run against a fully converged system produces zero changes and exit 0 (NFR-7)
 - Given a lone `intent` entry from a crash, when reconciliation runs, then it is closed only by a `reconciliation` outcome carrying observed external evidence — commit sha, worktree absence, PR number — plus the reconciling command (AD-28)
@@ -93,7 +93,7 @@ baseline_revision: '565bd99fbe478be01dd435002e11d4124644e669'
 
 **2. Reconciliation-evidence classification function name and location -- `core.journal.intent_reconciles`, not specified by name in the Code Map.** The Always bullet describes the function's shape ("taking the open intent's payload and the caller-gathered external evidence... returning whether it reconciles") without naming it. Implemented as `intent_reconciles(intent_payload: Mapping, evidence: Mapping) -> bool` in `core/journal.py` (confirmed live, per the story's own instruction, that no suitable reconciliation helper already existed -- `FoldResult.open_intents`/`orphaned_outcomes` are query views, not a classification). All-or-nothing semantics: reconciles only when EVERY story key an intent named appears in the evidence's own `confirmed_story_keys` -- a deliberate reading of "a batched action either fully happened or Marshal cannot positively say it did" from the story's own Always bullet (`promote` commits several specs in ONE commit).
 
-**3. `MRS-DEPLOY-021` registered for the open-intent-WARN code -- confirmed live that none already existed.** Checked `core/verdict.py`'s `_CLASSIFY_TABLE` and `core/findings.py`'s `REGISTERED_CODES` before adding: no existing code names "an open intent with no confirming evidence" specifically (the codebase's OTHER "unclosed intent" precedent this story's Design Notes reference, `MRS-SPIN-006`, names a DIFFERENT condition -- a launch's own outcome entry failing to journal -- not a cross-invocation open-intent reconciliation gap). `MRS-DEPLOY-021` classifies `Verdict.WARN`, per AD-21's own F-17 amendment, and is shared across all three commands (`promote`/`land-story`/`batch-pr`) rather than split per-command, since the shape and severity are identical in every case: an open intent, no evidence, non-blocking.
+**3. `MRS-DEPLOY-021` registered for the open-intent-WARN code -- confirmed live that none already existed.** Checked `core/verdict.py`'s `_CLASSIFY_TABLE` and `core/findings.py`'s `REGISTERED_CODES` before adding: no existing code names "an open intent with no confirming evidence" specifically (the codebase's OTHER "unclosed intent" precedent this story's Design Notes reference, `MRS-LOOP-006`, names a DIFFERENT condition -- a launch's own outcome entry failing to journal -- not a cross-invocation open-intent reconciliation gap). `MRS-DEPLOY-021` classifies `Verdict.WARN`, per AD-21's own F-17 amendment, and is shared across all three commands (`promote`/`land-story`/`batch-pr`) rather than split per-command, since the shape and severity are identical in every case: an open intent, no evidence, non-blocking.
 
 **4. Two pre-existing Story 4.3 tests asserted the exact AD-6 gap this story closes -- updated, not weakened.** `test_land_story_merge_failure_is_a_hard_stop_with_no_journal_entry` (renamed `..._leaves_an_open_intent_with_no_outcome`) and the journal-line-count assertions in `test_land_story_merges_with_a_rendered_subject_and_journals_on_green`/`test_land_story_redaction_failure_warns_but_still_lands` asserted "no journal entry on merge failure" and "exactly one journal entry" respectively -- both true only because `land-story` wrote NO paper trail before its own `merge_branch` call (the precise gap AD-6 names and this story exists to close). Per this story's own Always bullet ("an `intent` entry BEFORE the action... an `outcome` entry after"), a merge failure now correctly leaves one open intent (not zero), and a successful landing now correctly journals three lines (the merge's own intent+outcome pair, plus the pre-existing manual-landing observation) instead of one. Updated to assert the new, AD-6-compliant behavior; no assertion was removed, only expanded (see the story's own Verification section for the full green run).
 
@@ -147,18 +147,18 @@ baseline_revision: '565bd99fbe478be01dd435002e11d4124644e669'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `93061c9511` (2026-08-06, "Merge pull request #279 from rxm7706/marshal/4-6-deploy-idempotence-reconciliation"). Ledger row `4-6-deploy-idempotence-and-reconciliation-of-open-intents: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/journal.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_journal.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `93061c9511` (2026-08-06, "Merge pull
+request #279 from rxm7706/marshal/4-6-deploy-idempotence-reconciliation"). Ledger row
+`4-6-deploy-idempotence-and-reconciliation-of-open-intents: done`. **Verification:** the station's `verify_commands`
+ran in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.6)
+## Criteria (Story 4.6)
 
 As the operator,
 I want to re-run deploy after a partial failure and have it finish the job,
@@ -181,6 +181,6 @@ So that a crash mid-landing is recoverable without guesswork.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-58` (FR-34). Restored: `MARSHL-REQ-58` from `archive-v6/epics.md` line 1124 (Story 4.6's `**FR/AD:**` line: `FR-34`).
+The entry covers `MARSHL-REQ-58` (FR-34).

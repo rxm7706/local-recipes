@@ -29,7 +29,7 @@ declared_low_risk: true
 
 **Never:**
 - Do not edit the managed `bmad:context` block.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -75,7 +75,7 @@ Done 2026-09-26, in an interactive session.
 - 21.1's story spec carries a dated correction; scribe memlog entry 115 records it.
 - `pixi run -e pyforge-guild governance-currency`: exit 0. `pixi run --frozen -e pyforge-scribe pyforge-scribe-test`: 398 passed, 11 skipped.
 
-## Criteria from v6 epics.md (Story 21.2)
+## Criteria (Story 21.2)
 
 As an agent reading the instruction-file checklist before a PR,
 I want the line about `governance-currency` to say which lanes run it,

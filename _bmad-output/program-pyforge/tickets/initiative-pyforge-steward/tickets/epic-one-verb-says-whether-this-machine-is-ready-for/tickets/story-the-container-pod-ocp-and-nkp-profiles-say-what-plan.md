@@ -17,11 +17,10 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_machine.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-verb-says-whether-this-machine-is-ready-for/tickets/story-steward-init-reads-its-checks-from-a-tracked-fil-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -154,7 +153,7 @@ Ledger key: `135-2-the-container-pod-ocp-and-nkp-profiles-say-what-each-needs`.
 - 2026-11-25: review findings closed: `kubectl-helm` and `nic` now carry `needs: [pixi]` (so `chart-renders` and `cluster-reachable` reach pixi through `kubectl-helm`), and a BLOCKED `env-container-stages` or `kubectl-helm` prints its own environments as exact commands. Container, pod, ocp and nkp re-run on this laptop: unchanged from the line above (exit 1 each; nkp unsupported off linux-64); the container `--json` profile entry now also carries `classes` (all four).
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied and re-reviewed; the full local `pr-preflight` gates the PR that lands it (branch `open-rows-and-onboarding-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 135.2)
+## Criteria (Story 135.2)
 
 As a developer who wants to build the platform image, run it under compose, or put the chart on a cluster,
 I want `steward init --profile container`, `pod`, `ocp` or `nkp` to tell me what that kind of work needs on this machine,
@@ -163,7 +162,6 @@ So that I install an engine, a cluster tool or a pull secret once, from one list
 **Type:** feature • **Effort:** M • **Deps:** S-135.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-183 (minted 2026-11-25), FR-57 ← STEWRD-CAP-183; composes spec-pyforge-steward STEWRD-CAP-175 and STEWRD-CAP-176 (no text change); pap:AD-16 (which tools pixi provisions and which stay on the system); AD-1, AD-8
 **Flag:** `flag-exempt: detector-or-gate` (a readiness check is a detector: it reads the machine and reports, and a gated check is a silent green (roster list))
 **Surface:** `docs/governance/machine-readiness.yaml`, `docs/governance/machine-readiness.schema.json`, `src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py`, `src/shared/packages/pyforge-steward/tests/unit/test_machine.py`, `src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`
-**Spec:** `planning-artifacts/specs/spec-135-2-the-container-pod-ocp-and-nkp-profiles-say-what-each-needs.md`
 **Given** Story 135.1's data file, loader and desktop profile, and nothing that checks a container engine and its daemon, a compose front end, the compose secret, kind, kubectl and helm, the chart's render, crc, oc and the pull secret, or what `steward deploy nic` needs
 **When** the data file gains the rows of the `container`, `pod`, `ocp` and `nkp` profiles and `machine.py` gains the probe kinds only they use (a tool that is any one of several, a variable or a file key by presence, a file by presence, a sysctl floor), with `needs` giving `blocked`, a profile's `platforms` giving `unsupported`, and rows marked deep running only with `--deep`
 **Then** `steward init --profile container` exits 1 with an operator remedy when neither docker nor podman is on `PATH` and names the engine it found and the `--engine` value for `platform-ci-local` when one is; a profile is ready only when every required row of it and of the profiles it requires is ok; `--profile nkp` exits 1 and reports `unsupported` off linux-64; and a deep row reports `skipped` without `--deep` and never blocks
@@ -171,6 +169,6 @@ So that I install an engine, a cluster tool or a pull secret once, from one list
 **And** the meta-test fails when the kind floor differs from the pin in `.github/workflows/platform-ci.yml`, the crc floor from `docs/how-to/ocp-cluster-bringup.md`, or the container-stage environments from `scripts/platform-ci-local.sh`; and the story spec records one attended `init --profile container` run on this laptop with its real verdict
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-56` (FR-57). Restored on the evidence of `archive-v6/epics.md` line 10238, the archived Story 135.2's `**FR/AD:**` field: spec-pyforge-steward CAP-183 (minted 2026-11-25), FR-57 ← CAP-183; composes spec-pyforge-steward CAP-175 and CAP-176 (no text change); pap:
+The entry covers `STEWRD-REQ-56` (FR-57).

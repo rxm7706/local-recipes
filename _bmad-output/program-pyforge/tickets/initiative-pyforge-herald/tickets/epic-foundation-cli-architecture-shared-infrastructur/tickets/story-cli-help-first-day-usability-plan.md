@@ -129,7 +129,7 @@ mechanism for this one AC would duplicate that machinery for no behavioral gain.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.5)
+## Criteria (Story 6.5)
 
 **Status:** done  ·  **Ledger key:** `6-5-cli-help-first-day-usability-inline`
 

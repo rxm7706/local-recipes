@@ -11,15 +11,15 @@ deferred:
   - summary: >-
       initiative-pyforge-doctor.md's `surface:` list does not yet list the five
       new docs-* generator scripts + shared helper (Story 30.2 precedent:
-      scripts/docs_map_render.py was added there directly). SPEC.md is
+      scripts/docs_map_render.py was added there directly). the initiative ticket is
       hook-blocked from a hand-edit in this session (AGENTS.md: re-derive via
-      `bmad-spec`, never hand-edit) and a station-Spec `bmad-spec`
+      `bmad-agent-po`, never hand-edit) and a station-Spec `bmad-agent-po`
       re-derivation is out of scope for this one story's dispatch.
     evidence: |-
       spec-pyforge-doctor/.memlog.md's 2026-09-24 entry already names the six
       new script paths under "Surface gains (surface: list): ...". Interim
       fix: allowlisted in scripts/spec_surface_allowlist.txt with a reason
-      citing this story and the pending SPEC.md re-derivation.
+      citing this story and the pending the initiative ticket re-derivation.
       `python scripts/spec_surface_reconcile.py` reports OK with the
       allowlist entries in place.
     location: >-
@@ -58,7 +58,7 @@ Parent Spec capability: `spec-pyforge-doctor DOCTOR-CAP-84`.
 Surface: generator tasks `docs-pixi-tasks`, `docs-station-cli`, `docs-detectors`, `docs-skills-catalog`, `docs-environments` (`scripts/docs_*.py` or station duties), `docs/how-to/pixi-tasks.md`, `docs/reference/station-cheat-sheet.md`, `docs/reference/detectors.md` (new), `docs/reference/skills-catalog.md` (new), `docs/reference/environments.md` (new), `docs/map.yaml` rows, `docs_currency.py`'s generated-page check + tests.
 Ledger key: `30-3-the-reference-pages-are-generated-pixi-tasks-station-clis-detectors-skills-and-stamped`.
 Ledger status at mint (unchanged): `backlog`.
-Minted 2026-09-19 (night) from `epics.md` so `marshal factory dispatch` can resolve this file.
+Minted 2026-09-19 (night) from `tickets.toml` so `marshal factory dispatch` can resolve this file.
 
 ## Verification
 
@@ -118,7 +118,7 @@ Minted 2026-09-19 (night) from `epics.md` so `marshal factory dispatch` can reso
   - The regenerated `pixi-tasks.md` silently dropped the hand-written "`bmad-preflight` is broken" warning with no replacement — the generator now flags any task whose `cmd` references a nonexistent `scripts/*.sh`/`scripts/*.py` path; verified live the annotation appears for `bmad-preflight` and not for a working task.
   - `docs_station_cli.py`'s check-time PATH-environment dependency was undocumented — one docstring sentence added.
   - `pixi.toml`'s "Eighth leg" vs the memlog's "ninth leg" for the identical `docs-gen-test` addition — memlog corrected to match.
-- **Deferred (1 entry, low, already tracked before this review pass):** `../../../initiative-pyforge-doctor.md`'s `surface:` list doesn't yet list the six new script paths (SPEC.md hand-edits are hook-blocked; a full `bmad-spec` re-derivation is out of scope for this dispatch) — recorded in this spec's own `deferred:` frontmatter and promoted to `DW-FU-30-3` in the tracked ledger, citing the interim `scripts/spec_surface_allowlist.txt` fix.
+- **Deferred (1 entry, low, already tracked before this review pass):** `../../../initiative-pyforge-doctor.md`'s `surface:` list doesn't yet list the six new script paths (the initiative ticket hand-edits are hook-blocked; a full `bmad-agent-po` re-derivation is out of scope for this dispatch) — recorded in this spec's own `deferred:` frontmatter and promoted to `DW-FU-30-3` in the tracked ledger, citing the interim `scripts/spec_surface_allowlist.txt` fix.
 - **Rejected — low (3 entries):** `docs-map-schema.json` lacks an `if`/`then` conditional for `kind: generated` requiring `generator:` (the runtime WARN already covers it; scope creep beyond this story). Inconsistent `owner:` values (`fleet`/`steward`/`doctor`) across the five sibling generated pages (no documented ownership rule to correct against; the field drives no behavior). `docs_currency.py` reports a generator crash with the same message as ordinary staleness (the finding's own `evidence["output"]` already carries the distinguishing detail; a clean fix needs a new exit-code convention across all 5 generators).
 - **Rejected — false (5 entries):** an unguarded git subprocess call (git/repo/history absence is unreachable for a pixi task in this repo); a `"(top-level)"` pixi-feature mis-render (no top-level `[tasks]` table exists in this repo's `pixi.toml`); a `KeyError` risk on a `features`-less environment entry (verified: all 35 real environments declare `features`); a claim that the generator's identity should live under `sources:` (it correctly lives under its own `generator:` key, alongside `sources:`); and a claim that the station-duty-vs-script boundary was "resolved silently" (both alternatives were explicitly permitted; the diff consistently chose one of them).
 
@@ -135,9 +135,9 @@ Minted 2026-09-19 (night) from `epics.md` so `marshal factory dispatch` can reso
 - Live-confirmed all three user-visible bugs fixed: `skills-catalog.md` shows real descriptions for the 4 previously-blank skills; `station-cheat-sheet.md` shows a "not resolvable" note instead of a `marshal-mcp` traceback; `pixi-tasks.md` flags `bmad-preflight`'s missing script.
 - I/O & Edge-Case Matrix audit: all 5 rows covered by a passing, actually-run test (idempotence: `test_render_is_deterministic`/`test_write_generated_page_writes_and_is_idempotent`/`test_head_stamp_is_idempotent_on_an_unchanged_tree`; pixi-task-added: `test_main_writes_then_check_agrees_then_a_pixi_toml_edit_reds_check`; CLI-verb-gained: `test_docs_station_cli.py::test_main_write_then_check_roundtrip`; SKILL.md-edited: `test_docs_skills_catalog.py::test_main_write_then_check_roundtrip`; hand-edit: `test_generated_page_stale_emits_warn` + live manual verification).
 
-**Residual risks:** the follow-up-review risk named above (independent re-check of the stamp-stripping fix). `DW-FU-30-3` (SPEC.md surface not yet formally reconciled) remains open in the tracked ledger, not a residual risk of this pass's code. The three `owner:` inconsistencies and the schema's missing conditional are recorded as rejected-low in the triage log above, not carried as risk.
+**Residual risks:** the follow-up-review risk named above (independent re-check of the stamp-stripping fix). `DW-FU-30-3` (the initiative ticket surface not yet formally reconciled) remains open in the tracked ledger, not a residual risk of this pass's code. The three `owner:` inconsistencies and the schema's missing conditional are recorded as rejected-low in the triage log above, not carried as risk.
 
-## Criteria from v6 epics.md (Story 30.3)
+## Criteria (Story 30.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-30.2 • **FR/AD:** FR-17, spec-pyforge-doctor DOCTOR-CAP-84
 **difficulty:** medium

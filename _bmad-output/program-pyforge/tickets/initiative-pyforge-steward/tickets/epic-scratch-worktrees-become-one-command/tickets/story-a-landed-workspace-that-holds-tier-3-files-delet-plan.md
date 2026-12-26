@@ -9,7 +9,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-scratch-worktrees-become-one-command/tickets/story-workspace-clean-delete-removes-a-gone-or-landed-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-scratch-worktrees-become-one-command/tickets/story-a-workspace-started-from-another-branch-is-lande-plan.md
@@ -150,9 +149,9 @@ the listing-warning rule above, which only refuses); add a flag.
   `_bmad-output/` refuses, quoted in the reason); the `_landed_note_text` docstring names the warning rule; a FIFO or
   socket is not moved. Tests: `test_workspace_delete_tier3.py` (18); each round-2 fix caught by a mutation.
 - 2026-10-25: promoted to `done` in the landing PR after its review round 2 fixes, with its ledger key (a worktree-local
-  feed and `sprint-ledger-sync`), so the merged story never sits at `backlog` on `main`.
+  feed), so the merged story never sits at `backlog` on `main`.
 
-## Criteria from v6 epics.md (Story 13.7)
+## Criteria (Story 13.7)
 
 As the operator cleaning up a workspace after its PR merged and `dispatch_land_finalize` ran,
 I want `steward workspace clean --delete` to drop a workspace `status` reads as merged when only Tier-3 files stand in the way, keeping those files in the main checkout's shared store, and to name the real reason whenever it refuses,
@@ -161,7 +160,6 @@ So that a landed workspace is removed by the tool, never by hand, and a refusal 
 **Type:** fix • **Effort:** S • **Deps:** S-13.6 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-107, STEWRD-CAP-157 (no CAP, no amendment); spec-pyforge-steward STEWRD-CAP-106, STEWRD-CAP-108, STEWRD-CAP-155 and STEWRD-CAP-158 unchanged • reopens Epic 13 (doctor Story 41.5) • Dream 2026-10-25 (a landed workspace that holds a run journal never deletes)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py` (`_landed_note_body` `:1257`-`:1325`, `_delete_eligibility` `:1446`-`:1475`, `_execute_delete` `:1478`-`:1496`, the deleted row in `clean_workspaces` and `format_clean`), `src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete_tier3.py` (new)
-**Spec:** `planning-artifacts/specs/spec-13-7-a-landed-workspace-that-holds-tier-3-files-deletes-and-keeps-the-files.md`
 **Given** `fd06415e4d`, where `_delete_eligibility` reports every failure of STEWRD-CAP-157's proof as `not-merged`, and the proof refuses a worktree holding a real git-ignored path under `_bmad-output/`, such as the run journal `dispatch_land_finalize` writes into a steward workspace (no `implementation-artifacts` backlink)
 **When** `steward workspace clean <slug> --delete` runs over a clean, landed workspace whose worktree holds `_bmad-output/projects/<p>/implementation-artifacts/runs/<id>/journal.jsonl`
 **Then** the file is moved to the same path in the main checkout (the first worktree `git worktree list` names, when it is a checkout), unchanged, and the worktree, branch and record are deleted with no tarball, note or tag; the deleted row names the main checkout the files went to; when any such file already exists in the main checkout, there is no main checkout, or the worktree is locked, nothing moves, the workspace is skipped with a reason that names the file, and its worktree, branch and record stay

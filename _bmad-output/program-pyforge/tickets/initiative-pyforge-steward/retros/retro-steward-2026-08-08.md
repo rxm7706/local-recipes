@@ -8,7 +8,7 @@ Steward carried none).
 **Facilitator:** Amelia (Developer, adapted) · **Project Lead:** rxm7706
 
 > Format note: solo / AI-driven bmad-loop effort — substance run faithfully, no fabricated team
-> dialogue. Grounded in `epics.md`, all 18 story specs' Review Triage Logs, and the actual merge
+> dialogue. Grounded in `tickets.toml`, all 18 story specs' Review Triage Logs, and the actual merge
 > commits on `main` (PRs #157, #291, #297, #302, #305 + the standalone scaffold commits).
 
 ## Delivery snapshot
@@ -111,7 +111,7 @@ regen commit — the paper trail is consistent and traceable end to end.
   rules (Rule 1/Rule 2) do not apply to this station's own work. No CFE-skill retro is owed for this
   effort. (Recorded explicitly per this repo's rule that an effort's retro must state this rather than
   silently omit it.)
-- The recurring `--json`-error-path bug is a **bmad-quick-dev / spec-authoring** lesson, not a
+- The recurring `--json`-error-path bug is a **bmad-agent-dev / spec-authoring** lesson, not a
   conda-forge-expert one: a duty-module template (established once, in Story 1.1, alongside the
   `Duty` protocol and the exit-code dispatcher) should have included an error-rendering contract that
   every subsequent duty module's spec inherits by reference, the same way the exit-code-ownership rule

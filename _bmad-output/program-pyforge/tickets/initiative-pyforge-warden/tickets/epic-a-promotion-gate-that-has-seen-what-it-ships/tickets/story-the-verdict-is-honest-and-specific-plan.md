@@ -7,10 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '24580b5420ed04b36aaa32d14cd229d264113196'
-context:
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-12-3-the-promotion-scans-the-shipped-closure.md
-  - spec-12-4-the-offline-osv-database-is-provisioned-in-ci.md
+context: []
 warnings: []
 ---
 
@@ -72,7 +69,6 @@ denominator.
 - `src/shared/packages/pyforge-warden/tests/fixtures/osv_db_builder.py` — offline DB builder (read-only).
 - `src/shared/packages/pyforge-warden/tests/fixtures/projects/vuln_critical/` — vulnerable pin fixture for failing-rung proof.
 - `src/shared/packages/pyforge-warden/tests/fixtures/projects/clean/` — clean end-to-end oracle.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flip 12-5 to `done` after verification.
 
 ## Tasks & Acceptance
 
@@ -80,7 +76,6 @@ denominator.
 - `src/platform/tests/test_golden_path_promotion_verdict.py` — WARDEN-CAP-21 verdict honesty tests (provisioned/missing/stale DB, vulnerable pin, clean invariant, no coverage floor).
 - `scripts/platform-golden-path-promotion.sh` — refresh outdated verdict comment.
 - `scripts/platform-ci-local.sh` — refresh outdated deploy-verifier info message.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — promote story 12-5 to `done`.
 
 **Acceptance Criteria:**
 - Given a provisioned offline OSV DB, when the promotion-scoped scan runs on the shipped closure, then vulnerability `deps_assessed > 0` and the verdict is not `clean` with zero assessed components.
@@ -141,7 +136,6 @@ goes green on first land.
 - `scripts/platform-golden-path-promotion.sh` — comment refresh (verdict recorded; deploy refuses non-clean).
 - `scripts/platform-ci-local.sh` — deploy-verifier info message refresh.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-the-verdict-is-honest-and-specific-plan.md` (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — story 12.5 → `done`.
 
 **Review findings breakdown:** 3 patches applied (tautological assertion, promotion-record test, shared osv builder import); 11 rejected as false/out-of-scope/low; 1 medium rejected (full shell script blocked by docker dependency).
 
@@ -153,7 +147,7 @@ goes green on first land.
 
 **Residual risks:** The live `python-agent-platform` closure may stay `indeterminate` until conda→pypi mapping improves (329 unmapped withholds observed); Story 12.6 preserves the clean-only deploy gate under whatever verdict lands.
 
-## Criteria from v6 epics.md (Story 12.5)
+## Criteria (Story 12.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-12.3, S-12.4 • **FR/AD:** spec-golden-path-conda-blind-spot CAP-4
 **Surface:** the promotion record's assembly path; warden report/coverage surfaces already frozen by Epic 6's 6.1 amendment
@@ -162,8 +156,8 @@ goes green on first land.
 **And** there is **no coverage floor**: `--fail-under-coverage` is not added and `clean` alone is the gate — the Spec's first Constraint already forbids dropping an unresolvable component from the denominator, so a floor would be a second expression of the same rule and a second number to tune
 **And** no component whose identity cannot be resolved is dropped to improve the percentage (the standing C0 guardrail)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-21`. Restored on the evidence of `archive-v6/epics.md` line 839, the archived Story's `**FR/AD:**` field: spec-golden-path-conda-blind-spot CAP-4. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-21` (`cited_as`).
+The entry covers `WARDEN-CAP-21`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-49` (FR-49). Restored: `WARDEN-REQ-49` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-49 (`prd-pyforge-warden-2026-07-14.md` line 1361) says it shipped by Epic 12; this entry realizes `WARDEN-CAP-21`.

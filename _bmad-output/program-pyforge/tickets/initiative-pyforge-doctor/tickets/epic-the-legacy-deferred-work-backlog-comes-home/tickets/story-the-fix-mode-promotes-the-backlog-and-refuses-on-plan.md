@@ -56,7 +56,7 @@ followed by a `- source_spec:` block whose 2-space-indented continuation
 lines are `summary:`, `evidence:`, `promoted: {date} — promoted from
 Tier-3 {relative tier3_path} (legacy {shape} entry, no prior id)`, and
 `status: open` — same shape every real promoted entry already uses, no new
-syntax. Scope per `--project` the same way `sprint-ledger-sync` does
+syntax. Scope per `--project` the same way the ledger sync does
 (default: every project with a Tier-3 file; narrow with repeatable
 `--project`) — a collision in one project's batch must not block another
 project's clean batch.
@@ -99,7 +99,7 @@ fleet-wide rule Story 8.1/8.2 already honor).
 - [x] `tests/scripts/test_deferred_work_promote.py` -- clean-batch test against a real excerpt (a small slice of one project's real orphan backlog); manufactured duplicate-id and duplicate-summary fixtures, each asserting non-zero exit and the tracked ledger file byte-identical to its pre-run snapshot (or absent, if it didn't exist before); multi-project independence test (one project collides, a sibling project's clean batch still writes); Tier-3 file provably untouched (byte-identical) after every run, success or failure.
 
 **Acceptance Criteria:**
-- Given the real 72-entry legacy backlog (marshal/steward/mason/herald), when `--fix` runs, then every genuine orphan is promoted with zero content duplication (no already-`IDENTIFIED_*` entry is ever re-promoted, structurally guaranteed by sourcing only `entry.id is None` results from Story 8.1's classifier) and `tier3-only-deferral` clears for every newly-promoted id (each now has a tracked twin). `tier3-entry-unidentified` does NOT fully clear from this story alone -- see Design Notes; that finding is baseline-count-driven and needs Story 8.4's re-stamp too, correcting the epics.md AC's own imprecise wording on this point.
+- Given the real 72-entry legacy backlog (marshal/steward/mason/herald), when `--fix` runs, then every genuine orphan is promoted with zero content duplication (no already-`IDENTIFIED_*` entry is ever re-promoted, structurally guaranteed by sourcing only `entry.id is None` results from Story 8.1's classifier) and `tier3-only-deferral` clears for every newly-promoted id (each now has a tracked twin). `tier3-entry-unidentified` does NOT fully clear from this story alone -- see Design Notes; that finding is baseline-count-driven and needs Story 8.4's re-stamp too, correcting the tickets.toml AC's own imprecise wording on this point.
 - Given a manufactured fixture with two orphans sharing byte-identical `summary` text, when `--fix` runs, then the write aborts for that project and the tracked ledger is byte-identical to its state before the run.
 - Given a multi-project `--fix` run where one project's batch collides, when it runs, then every OTHER project's clean batch still writes successfully.
 
@@ -130,7 +130,7 @@ fleet-wide rule Story 8.1/8.2 already honor).
 
 ## Design Notes
 
-**Correcting the epics.md AC and SPEC.md DOCTOR-CAP-6's "tier3-entry-unidentified
+**Correcting the tickets.toml AC and the initiative ticket DOCTOR-CAP-6's "tier3-entry-unidentified
 clears" claim.** `tier3-entry-unidentified` findings come from
 `_anonymous(t3_path)[count:]` -- a POSITIONAL slice past the grandfather
 baseline's stamped count, entirely a function of Tier-3 file content and
@@ -138,7 +138,7 @@ the baseline count. This story deliberately never touches either (Tier-3
 is append-only; the baseline is Story 8.4's). Promoting an entry into the
 tracked ledger clears `tier3-only-deferral` (an id-set-difference check
 between Tier-3 and tracked) but cannot mathematically move
-`tier3-entry-unidentified`'s baseline-relative count. The epics.md/DOCTOR-CAP-6
+`tier3-entry-unidentified`'s baseline-relative count. The tickets.toml/DOCTOR-CAP-6
 text describes the EPIC-level outcome (8.3 + 8.4 together, both required
 to fully clear the fleet's finding set) using Story-8.3-only language --
 matches the same class of imprecision Story 8.1 already found and
@@ -234,7 +234,7 @@ error).
 
 **Residual risks:** Full fuzzy/near-duplicate summary matching (beyond exact + casefold/whitespace-normalized) was explicitly out of scope -- a reworded duplicate could still slip through. The re-read-before-write race guard narrows but does not eliminate the concurrent-write window to zero (true elimination needs OS-level file locking, with no precedent anywhere in this repo); the guard converts the demonstrated failure mode from silent data loss to a loud, safe abort, which is the load-bearing property. This script has never been run against the real, full fleet-wide backlog (only tmp copies) -- that first real run is deliberately not part of this story's own scope.
 
-## Criteria from v6 epics.md (Story 8.3)
+## Criteria (Story 8.3)
 
 **Given** the live 72-entry legacy backlog **When** `--fix` runs (mirroring
 `scripts/spec_surface_check.py --write-baseline`'s established pattern) **Then** every entry
@@ -260,7 +260,7 @@ whole multi-project run instead of isolating one project's failure. **Correction
 story's own AC:** `tier3-entry-unidentified` does not fully clear from `--fix` alone -- that
 finding is baseline-count-driven and needs Story 8.4's re-stamp too (see the spec's Design
 Notes); `tier3-only-deferral` is what clears per newly-promoted id. Live backlog counts were
-also stale in the epics.md text (72 total quoted vs. 300+ found live via `classify_tier3_entries`
+also stale in the tickets.toml text (72 total quoted vs. 300+ found live via `classify_tier3_entries`
 today) -- noted, not corrected here, since re-measuring the fleet-wide count is not this
 story's job. The script has not yet been run for real against the live fleet backlog (only
 tmp copies during development) -- that first real run is deliberately out of this story's own

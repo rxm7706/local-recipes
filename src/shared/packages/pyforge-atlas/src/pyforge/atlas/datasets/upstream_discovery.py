@@ -1,8 +1,7 @@
 """GitHub-trending discovery ingest — CAP-1's dataset (Story 13.1, FR-64).
 
 Epic 13 (Upstream discovery) starts with CAP-1: nothing today ingests GitHub-trending
-Python repos into the shipped Kedro/Dagster/DuckDB dataflow — the legacy
-``archive/docs/specs/trendshift-conda-forge.md`` "Phase T" never shipped. This module owns the
+Python repos into the Kedro/Dagster/DuckDB dataflow. This module owns the
 whole IO/degradation contract for the ``trending_candidates`` catalog entry:
 
 - :class:`TrendingSnapshotDataset` — subclasses :class:`ExternalRefreshDataset` (the same
@@ -901,8 +900,8 @@ _ABOUT_MAINTAINERS_SOURCE = "about_readme"
 
 # The two numbered-list section headers rxm7706/about's README.md carries (live
 # snapshot 2026-07-11 — Block If: re-confirm against the live file before trusting
-# this regex if the shape has since drifted). Matched by ``str.startswith`` (mirrors
-# the legacy ``parse_feedstocks_from_about``) so a trailing anchor/punctuation change
+# this regex if the shape has since drifted). Matched by ``str.startswith``,
+# never by equality, so a trailing anchor/punctuation change
 # doesn't break the match.
 _ABOUT_SECTION_HEADERS: tuple[tuple[str, str], ...] = (
     ("List Of FeedStocks - As Maintainer", "Maintainer"),
@@ -931,8 +930,8 @@ def parse_about_readme(markdown: str) -> list[dict]:
     AFFECTED list to zero rows for that role — NEVER raises.
 
     A non-blank line that is neither a recognized section header nor a matching
-    numbered feedstock line ENDS the current section (mirrors the legacy
-    ``parse_feedstocks_from_about``'s "line and not digit -> reset" rule) so a
+    numbered feedstock line ENDS the current section (the
+    "line and not digit -> reset" rule) so a
     trailing note/paragraph after a list doesn't get misread as belonging to it.
     """
     if not markdown:

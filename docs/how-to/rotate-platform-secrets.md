@@ -5,7 +5,7 @@ sources:
   - src/platform/deploy/overlays/eso/externalsecret-platform-secrets.example.yaml
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/schema.py
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/verify.py
-verified: 2026-12-17
+verified: 2026-12-26
 ---
 
 # How to rotate platform secrets and age identities
@@ -127,7 +127,7 @@ There is no dual-key overlap. Each verifier holds one public PEM and checks ever
 
    Export `PYFORGE_ASSERTION_PUBLIC_KEY_FILE` pointing at the **new** public PEM file. The audience is `mcp:<station>` (`audience_for` in `django_pyforge.assertion.schema`).
 
-5. **Confirm** an assertion signed with the old private key no longer verifies: the same call with `$OLD_TOKEN` and the new public PEM raises `BadSignatureError`.
+5. **Confirm** an assertion signed with the old private key does not verify: the same call with `$OLD_TOKEN` and the new public PEM raises `BadSignatureError`.
 
 ## ESO / Vault operators
 

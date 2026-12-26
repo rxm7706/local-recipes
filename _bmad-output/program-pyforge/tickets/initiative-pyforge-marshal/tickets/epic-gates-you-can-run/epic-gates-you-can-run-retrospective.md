@@ -3,8 +3,6 @@ epic: epic-gates-you-can-run
 date: '2026-08-06'
 ---
 
-<!-- from v6 retros/epic-2-retro-2026-08-06.md -->
-
 # Epic 2 Retrospective: Verify commands are gated, honestly
 
 **Date:** 2026-08-06
@@ -13,12 +11,12 @@ date: '2026-08-06'
 
 ## Summary
 
-The operator can run `marshal gate evaluate` and trust the verdict: commands are classified through a closed, never-false-green lattice (2.1/2.2), scope changes are checked against declared and frozen surfaces with narrowing-only semantics (2.3), doc-only stories don't trip false failures (2.4), gate mode carries an explicit autonomy label (2.5), evidence is redacted at the egress boundary (2.6), and — closing the epic — a gate now confirms it's still running the commands a story's own tracked spec promised (2.7). All 7 specs are durably archived in `planning-artifacts/specs/`.
+The operator can run `marshal gate evaluate` and trust the verdict: commands are classified through a closed, never-false-green lattice (2.1/2.2), scope changes are checked against declared and frozen surfaces with narrowing-only semantics (2.3), doc-only stories don't trip false failures (2.4), gate mode carries an explicit autonomy label (2.5), evidence is redacted at the egress boundary (2.6), and — closing the epic — a gate now confirms it's still running the commands a story's own tracked spec promised (2.7). All 7 specs are durably archived in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 ## What went well
 
 - **Zero `intent_gap`/`bad_spec` findings across the epic's own review rounds** — every review finding stayed at `patch`/`defer`, matching Epic 3's own record. The specs were consistently implementable as written.
-- **2.3 and 2.7 — the two stories done via manual `bmad-quick-dev`, not `bmad-loop` — were the only ones in the epic with zero `oversized` warnings.** Direct replication of Epic 3's own finding (3.8 was the one `bmad-loop`-free story there, also unflagged). Two epics now show the same pattern.
+- Two epics now show the same pattern.
 - **The epic's last story doubled as a live systems test.** Story 2.7 depended on Story 4.1 (Epic 4) actually having promoted specs to bind against — running `marshal deploy promote` for real to close out the epic immediately surfaced two genuine bugs (a filename regression, and a real cross-project key collision affecting every other BMAD project sharing this repo's git history) that the unit-test suite alone hadn't caught. Both fixed and verified live before landing.
 
 ## What was rough

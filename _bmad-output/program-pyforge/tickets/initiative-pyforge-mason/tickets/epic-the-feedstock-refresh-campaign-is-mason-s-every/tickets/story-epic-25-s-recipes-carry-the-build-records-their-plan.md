@@ -11,7 +11,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md
   - .claude/skills/conda-forge-expert/SKILL.md
@@ -118,7 +117,7 @@ Type / Effort / Deps: fix / L / —.
 - Rebuild a recipe outside Epic 25's.
 - Change `.claude/skills/conda-forge-expert/scripts/refresh_wave.py` except in a `retro(cfe):` commit, and only if a
   record field turns out not to be written by the build.
-- Hand-edit any `SPEC.md` or `sprint-status-ledger.yaml`, or move a done story's status.
+- Hand-edit any initiative ticket or a plan's `status`, or move a done story's status.
 
 ## I/O & Edge-Case Matrix
 
@@ -320,7 +319,7 @@ Summary (2026-11-01, landed in one PR with marshal 113.14, mason 25.18 and stewa
 - 2026-11-01 — independent review 1 (separate agent, read-only): AC1–AC6 verified; blocker: AC7 (the retro) not yet done — done in the landing's `retro(cfe):` commit. Minors, all fixed: langflow misfiled as external skew (a G36/G77 cap fixed it), five stale `meta.yaml` mirrors and a `meta.yaml` beside a v1 feedstock, a wrong zxing-cpp attribution and a stale `conda-forge.yml`/CBC, a report datetime recorded even when nothing was stamped (`build.stamped`), csvimport and wagtail drift from their feedstocks, AC3 evidence only in this spec, two stale comments.
 - 2026-11-01 — re-review 2: every fix verified (records equal their reports, blob shas equal the feedstocks', langflow-base carries the cap); nits taken: langflow's `cfe-forge-recipe-updates-needed` names the cap its feedstock will need, and the driver now stamps all four keys or none.
 
-## Criteria from v6 epics.md (Story 25.17)
+## Criteria (Story 25.17)
 
 As the maintainer who reads a done Epic 25 story's run table,
 I want each recipe it names to carry `cfe-local-build-*` fields its own build wrote,
@@ -348,7 +347,6 @@ and
 the CFE retro surface (`.claude/skills/conda-forge-expert/{SKILL.md,CHANGELOG.md}` and its version carriers, and
 `.claude/skills/conda-forge-expert/scripts/refresh_wave.py` only if a record field is not written by the build),
 committed alone as `retro(cfe): …`.
-**Spec:** `planning-artifacts/specs/spec-25-17-epic-25-s-recipes-carry-the-build-records-their-stories-claim.md`
 **Given** done Stories 25.4, 25.6, 25.7, 25.8, 25.9 and 25.14 report their recipes built, while the recipes' own
 records say `failed`, `not-attempted` with no reason, a stale `success`, or one hand stamp shared by 14 recipes (EGM
 audit MAS-D-C1; Major, since the records are local and no gate reads them)
@@ -365,6 +363,8 @@ to read a run table back against the recipe's own record; `pixi run --frozen -e 
 **Note 2026-11-05 (EGM audit MAS-D-F2):** landed 2026-11-04 (`c806b74707`); the Parked paragraph above is history.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3374 (Story 25.17's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

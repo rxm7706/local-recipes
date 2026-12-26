@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 - Do not edit `rxm7706/python-foundry`.
 - Do not hand-edit the managed `bmad:context` block.
 - Do not delete a pitfall without a pointer target that exists.
@@ -53,7 +53,6 @@ Parent Spec capability: `spec-python-foundry-cutover fnd:CUTOVR-CAP-15`.
 Dream: `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*.
 Ledger key: `21-1-agents-md-opens-with-what-this-repository-is`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-21-1-agents-md-opens-with-what-this-repository-is.md`.
 
 ## Epic excerpt
 
@@ -79,7 +78,7 @@ Implemented 2026-09-26 in an interactive session, through `bmad-project-context`
 
 **Operator decisions during the run:**
 - `CLAUDE.md` stays as the import plus Claude-only notes. It is not retired: Claude Code 2.1.283 already runs `instructionFiles=claude-md-and-agents-md` (verified with `scripts/claude_instruction_mode_check.py`), so both files load every session and the `@AGENTS.md` import is the floor for older runtimes and Bedrock / Vertex.
-- `CLAUDE.md` and the three Cursor pointer files (`.cursorrules`, `.cursor/rules/specs.mdc`, `.cursor/rules/trunk-worktree-pr.mdc`) join `spec-pyforge-scribe`'s surface. Before this they were allowlisted and ungoverned, while `GEMINI.md` and `.github/copilot-instructions.md` were scribe's. The change is in memlog entry 111 and a scripted `SPEC.md` render the operator approved. `.cursor/**` stays allowlisted for the files other stations write: the generated `bmad-build*.mdc` adapters, `hooks.json`, `environment.json` and `pyforge-fleet-drain/`.
+- `CLAUDE.md` and the three Cursor pointer files (`.cursorrules`, `.cursor/rules/specs.mdc`, `.cursor/rules/trunk-worktree-pr.mdc`) join `spec-pyforge-scribe`'s surface. Before this they were allowlisted and ungoverned, while `GEMINI.md` and `.github/copilot-instructions.md` were scribe's. The change is in memlog entry 111 and a scripted the initiative ticket render the operator approved. `.cursor/**` stays allowlisted for the files other stations write: the generated `bmad-agent-dev*.mdc` adapters, `hooks.json`, `environment.json` and `pyforge-fleet-drain/`.
 
 **Constraints found before writing:**
 - Doctor's `bmad-drift` `check_spec_indexed` needs every `docs/specs/*.md` filename in `CLAUDE.md`, so a five-row index stays there.
@@ -87,14 +86,14 @@ Implemented 2026-09-26 in an interactive session, through `bmad-project-context`
 - Inbound links name `CLAUDE.md` sections. `CLAUDE.md` § *Where moved sections went* and the map at the top of the notes file resolve them in two hops: `docs/how-to/feedstock-platform-expansion.md`, `.claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md`, `docs/reference/github-workflows.md`, `.github/workflows/detectors.yml`, `docs/how-to/driving-a-pyforge-station-backlog.md`, `README.md`, the seven station `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/README.md` files, `_bmad/scripts/resolve_config.py`, and comments in steward `deploy.py` and marshal `core/landing.py`. None was edited, which keeps station code out of this story.
 - The two Cursor pointers this story made stale or contradictory were fixed:
   - `.cursorrules` told Cursor to read `CLAUDE.md` for detail it no longer carries.
-  - `specs.mdc` offered the planning chain as an alternative to `bmad-spec`.
+  - `specs.mdc` offered the planning chain as an alternative to `bmad-agent-po`.
 
 **Adversarial review:** a separate read-only reviewer (general-purpose subagent) reviewed the staged diff against this contract. It found 0 HIGH, 5 MEDIUM and 9 LOW. Dispositions:
 
 1. MEDIUM, fixed. The orientation misstated Epic 44: 44.4–44.6 are parked and never dispatched, and 44.10 is retired. Its "A is the oracle until the flip" disagreed with the per-capability oracle. It now follows the Spec and the dossier.
 2. MEDIUM, fixed. The writer-lock and modes lines are now the first two Policy bullets, and the preamble shrank to one line, so the file opens with A's identity.
-3. MEDIUM, fixed. Principle 7 now names a harness run's own ledgers. Dream-first item 5 writes the ledger through the Tier-3 feed and `sprint-ledger-sync`, not by hand.
-4. MEDIUM, fixed. Dream-first item 6 now matches the pre-shell hook: from a worktree, never switch; use `BMAD_ACTIVE_PROJECT` and physical paths. `bmad-switch` is for the primary checkout only.
+3. MEDIUM, fixed. Principle 7 now names a harness run's own ledgers. Dream-first item 5 writes the ledger through the Tier-3 feed and a hand sync, not by hand.
+4. MEDIUM, fixed.
 5. MEDIUM, fixed. Always-on rules the move had put out of view are back:
    - in the block: Rule 1's CFE-tree trigger and "the skill wins over a conflicting story", and Rule 2's gating (not deferrable, semver bump, a no-findings retro still writes its CHANGELOG entry);
    - in Dream-first item 6: "know which project before a BMAD write";
@@ -139,18 +138,15 @@ Verified 2026-09-26:
 | AGENTS.md § Pre-PR item 6 | PR #1507 live incident | `docs/reference/agent-instruction-notes.md` | Live incident (PR #1507, 2026-09-19) | yes |
 | AGENTS.md § Dream-first item 5 | 2026-09-12 Story-before-code incident | `docs/reference/agent-instruction-notes.md` | `spec-library-catalog-manifest-sync` CAP-1/CAP-2 were hand-i | yes |
 | AGENTS.md § Dream-driven: where work starts | whole section | `docs/reference/agent-instruction-notes.md` | Dream-driven: where work starts | yes |
-| AGENTS.md § Dream-driven: where work starts | its rules | `AGENTS.md` | the planning chain (`bmad-product-brief` → `bmad-prd` | yes |
+| AGENTS.md § Dream-driven: where work starts | its rules | `AGENTS.md` | the planning chain (`bmad-agent-analyst` → `bmad-agent-pm` | yes |
 | AGENTS.md § Dream-first item 6 | writer lock | `AGENTS.md` | (the writer lock) | yes |
 | AGENTS.md § Dream-first item 6 | modes, never move | `AGENTS.md` | never `move`, never a package fold | yes |
 | AGENTS.md § Dream-first item 6 | campaign verbs | `AGENTS.md` | Launch the Foundry, Adopt Frames | yes |
-| AGENTS.md § Claude Design ↔ repo bridge | whole section | `docs/how-to/presentation-deck.md` | ### The MCP bridge | yes |
-| AGENTS.md § Claude Design ↔ repo bridge | whole section (verbatim) | `docs/reference/agent-instruction-notes.md` | Claude Design ↔ repo bridge (decks, prototypes) | yes |
 | AGENTS.md § Library catalog | whole section (verbatim) | `docs/reference/agent-instruction-notes.md` | Library catalog (what's available to import/run) | yes |
 | AGENTS.md § Library catalog | its rules | `AGENTS.md` | Recipe-factory work is the one exception to the line above | yes |
 | AGENTS.md § How each tool discovers this | whole section (verbatim) | `docs/reference/agent-instruction-notes.md` | How each tool discovers this | yes |
 | AGENTS.md § Keeping the BMAD planning docs accurate | 2026-09-07 correction | `docs/reference/agent-instruction-notes.md` | Corrected 2026-09-07 by the SCRIBE-CAP-6 | yes |
 | AGENTS.md § Pre-PR item 2 | pointer to CLAUDE.md PR CI gates rule 4 | `docs/reference/agent-instruction-notes.md` | Before pushing ANY non-recipe branch | yes |
-| AGENTS.md § Trunk, worktrees, PRs | bmad-switch / gh pr create / merge duplicate | `AGENTS.md` | Never run `scripts/bmad-switch` from a parallel agent | yes |
 | AGENTS.md § Pre-PR item 7 | environment.yaml / merge-form duplicates | `AGENTS.md` | pixi project export conda-environment -e build > environment | yes |
 | CLAUDE.md § Project Overview | whole section | `docs/reference/agent-instruction-notes.md` | AI-assisted, semi-autonomous packaging factory | yes |
 | CLAUDE.md § Critical Rule — PR CI gates | rules 1–4 | `docs/reference/agent-instruction-notes.md` | Critical Rule — PR CI gates (ALWAYS-ON | yes |
@@ -180,7 +176,6 @@ Verified 2026-09-26:
 | CLAUDE.md § BMAD ↔ conda-forge-expert integration | Rule 2: the retro gates done | `AGENTS.md` | not deferrable; the effort is not done until it lands | yes |
 | CLAUDE.md § conda-forge-expert v7.0.0 layout | three-place rule trigger | `AGENTS.md` | the three-place rule: script, CLI wrapper, pixi task | yes |
 | CLAUDE.md § Common Commands | fleet-picture stdout verbatim | `AGENTS.md` | paste `fleet-picture` stdout verbatim | yes |
-| CLAUDE.md § Multi-Project Pattern | ask which project at session start | `AGENTS.md` | project it targets (ask, or `scripts/bmad-switch --current` | yes |
 
 46 rows, 0 missing
 
@@ -192,7 +187,7 @@ The triage log's "Found while fixing" paragraph, and its first follow-up, are wr
 - The claim came from a subagent's survey and was "confirmed" by a name grep of `scripts/detectors.py`, which cannot see glob discovery.
 - Story 21.2 restores a true checklist line, proven with `python scripts/detectors.py --scope repo --list`. The "wire it into `detectors-ci`" follow-up is withdrawn: there was nothing to wire.
 
-## Criteria from v6 epics.md (Story 21.1)
+## Criteria (Story 21.1)
 
 As an agent in any harness opening this repository cold,
 I want `AGENTS.md` to tell me first that this is A — the PyForge control plane and BMAD Agentic-SDLC host, with the recipe factory as one cell — and how A and B divide work, then a short behavioural core,

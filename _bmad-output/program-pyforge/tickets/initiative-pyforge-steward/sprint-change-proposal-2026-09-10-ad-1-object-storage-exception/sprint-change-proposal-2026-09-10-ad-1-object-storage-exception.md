@@ -4,7 +4,7 @@ date: 2026-09-10
 project: pyforge-steward
 chain: pyforge-unifying-strategy
 status: approved — Option B, applied 2026-09-10 in the same PR
-trigger: docs/dreams/platform-object-storage-kind.md (seed Dream, 2026-09-10) — the exact scenario the 2026-09-05 proposal named and deferred ("Explicitly not in this proposal: ... any object-storage work (Option B, not chosen)")
+trigger: "docs/dreams/platform-object-storage-kind.md (seed Dream, 2026-09-10) — the exact scenario the 2026-09-05 proposal named and deferred (\"Explicitly not in this proposal: ... any object-storage work (Option B, not chosen)\")"
 mode: batch
 scope: moderate — one dated exception paragraph, one new Epic (three stories), no ledger regression
 operator: Rxm7706
@@ -105,7 +105,7 @@ Timeline: no dependency on anything currently in flight.
 
 ### 4.2 — `docs/dreams/platform-object-storage-kind.md`, Realization log
 
-Append: *"2026-09-10 — processed via `bmad-correct-course`
+Append: *"2026-09-10 — processed via `bmad-agent-po`
 (`sprint-change-proposal-2026-09-10-ad-1-object-storage-exception.md`). AD-1 gained
 the dated consumed-not-self-hosted exception; decomposed into steward Epic 50
 (Stories 50.1-50.3): the Silo conda-forge recipe, local-dev pixi tooling
@@ -126,7 +126,7 @@ check`'s INV-1).
 ### Story 50.3: A minimal S3-client seam proves the exception end-to-end
 ```
 
-Full story bodies land in `epics.md` directly (Section 5); summarized here for the
+Full story bodies land in `tickets.toml` directly (Section 5); summarized here for the
 proposal record:
 
 - **50.1** (conda-forge-expert-invoking, per Rule 1): author `recipes/silo/recipe.yaml`
@@ -175,6 +175,6 @@ default local-dev backend, Garage the pluggable alternative.
 - `initiative-pyforge-steward.md`: dated exception bullet under AD-1 (§4.1).
 - Dream `docs/dreams/platform-object-storage-kind.md`: Realization-log entry,
   `status: pitched` → `specified` (§4.2).
-- `epics.md`: Epic 50 minted, Stories 50.1-50.3 (§4.3).
-- `sprint-status-ledger.yaml`: `50-1-...`, `50-2-...`, `50-3-...` minted `backlog`.
+- `tickets.toml`: Epic 50 minted, Stories 50.1-50.3 (§4.3).
+- Ledger: `50-1-...`, `50-2-...`, `50-3-...` minted `backlog`.
 - Spec-surface baseline re-stamped scoped to the specs whose sources changed.

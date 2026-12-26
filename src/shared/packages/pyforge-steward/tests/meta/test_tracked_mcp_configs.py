@@ -1,4 +1,4 @@
-"""steward Story 158.1 (STEWRD-CAP-165, amended 2026-11-30; rulings D10, D29 and D40): every tracked MCP
+"""steward Story 158.1 (STEWRD-CAP-165; rulings D10, D29 and D40): every tracked MCP
 config holds to one rule, from one table.
 
 A tracked MCP config stays off a harness until that harness's MCP deny hook is live-verified (D10). No harness's config
@@ -45,7 +45,7 @@ from pyforge.core import planning_store
 pytestmark = pytest.mark.live_tree
 
 PROFILES = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles"
-# Steward Story 165.11: Story 158.5's record is its plan in the steward initiative since the conversion.
+# Steward Story 165.11: Story 158.5's record is its plan in the steward initiative.
 DEVIN_SPEC = (
     planning_store.initiative_dir(Path(), "steward")
     / "tickets"
@@ -66,7 +66,7 @@ CURSOR_FIELDS = frozenset({"type", "command", "args", "env", "envFile", "url", "
 #: Claude Code's documented .mcp.json server fields (https://docs.claude.com/en/docs/claude-code/mcp).
 CLAUDE_FIELDS = frozenset({"type", "command", "args", "env", "url", "headers"})
 #: Antigravity's documented mcp_config.json server fields (agy 1.5.22's bundled agy-customizations/docs/mcp_servers.md:
-#: a stdio command with args and env, or a Streamable HTTP url, `serverUrl` its legacy key; steward Story 158.2).
+#: a stdio command with args and env, or a Streamable HTTP url, under `url` or `serverUrl`; steward Story 158.2).
 ANTIGRAVITY_FIELDS = frozenset({"command", "args", "env", "url", "serverUrl"})
 #: Story 158.5's answer line (its AC5b): `- <date>: Devin CLI <version> imports the root .mcp.json: yes|no, output ...`.
 _DEVIN_ANSWER_RE = re.compile(
@@ -445,7 +445,7 @@ def test_live_tree_the_manifest_is_tracked_and_the_gemini_server_is_named_by_no_
 
 def test_the_devin_record_is_story_158_5s_plan_in_the_store() -> None:
     """Steward Story 165.11 (STEWRD-CAP-197): Devin's recorded answer is read from Story 158.5's plan in the steward
-    initiative, a tracked file, never from the v6 story spec the conversion moved."""
+    initiative, a tracked file."""
     root = Path(__file__).resolve().parents[6]
     assert (root / DEVIN_SPEC).is_file()
     assert _show(root, DEVIN_SPEC) is not None

@@ -40,7 +40,7 @@ from library_futures import load_lts_registry  # noqa: E402
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 PRODUCTS_CACHE_PATH = data_dir_or_cwd() / "eol_products.json"   # runtime, gitignored
 
 

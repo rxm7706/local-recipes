@@ -7,10 +7,10 @@ updated: "2026-09-10"
 
 # Resilience invariants
 
-Companion to `SPEC.md`. The Dream states thirteen directives — five RFCs and eight blind spots.
+Companion to the initiative ticket. The Dream states thirteen directives — five RFCs and eight blind spots.
 Four did not survive Phase-2 research against the live pins. This companion is the **authoritative
 form of each**: what the Dream asked for, what research found, and what the SPEC actually binds.
-Where a row says *revised*, the Dream's own text is superseded and the revision is recorded in its
+Where a row says *revised*, the revision stands in place of the Dream's own text and is recorded in its
 Realization log dated 2026-08-24.
 
 Each invariant names the capability that carries it. An invariant with no test that fails in its
@@ -25,7 +25,7 @@ UNIFY-CAP-4/7/11/12/14/17).
 | **RFC-1** | Split each station's runtime into a low-latency REST pool (500ms ceiling, for HTMX portals) and a dedicated async pool for streaming agent connections. | **REVISED** | Two HTTP *process* pools would add a public server process and violate parent AD-4. Bound by canopy:AD-10: one ASGI Deployment; HTMX and MCP share it; long work is `start`/`get` + Celery workers (the independently scaling pool). gunicorn/uvicorn worker count is replica capacity, not a second pool kind. The FastAPI seam at `src/platform/config/fastapi_app.py` stays in-host; it is not a second process. |  |
 | **RFC-2** | Two Redis services: `redis-broker` (`noeviction`, for Celery and Streams) and `redis-cache` (`allkeys-lru`, for sessions, HTMX partials, rate limiting). | **as written** | Unchanged, and cheap — the platform already runs Redis for both roles on one instance, so this is a split, not a new dependency. Success: filling the cache to eviction provably loses no queued task. **2026-09-02:** broker durable + bounded (AOF on PVC, required `maxmemory` < limit) — Story 40.2; cache stays ephemeral. |  |
 | **RFC-3** | Standardize `pyforge.core.client` on signed internal JWTs (HMAC-SHA256) carrying `idp_subject`, roles, and `delegated_by: "pyforge-host"`; Celery tasks capture `idp_subject` at invocation to mint scoped execution tokens. | **REVISED** | HMAC-SHA256 is rejected (laptop shared secret). canopy:AD-7: RS256 JWT; `sub` = RFC-3 `idp_subject`; `roles`; `aud=mcp:<station>`; `delegated_by=pyforge-host`; `exp` ≤ 5 minutes. Keycloak Token Exchange / resource indicators remain Deferred (BS-3). **2026-09-02:** mint verifies the IdP bearer against `OIDC_JWKS_URL` / `OIDC_ISSUER` / `OIDC_AUDIENCE` — Story 40.1 (red-team X-1); Token Exchange still deferred. |  |
-| **RFC-4** | DLQ at `pyforge:events:dlq` harvested by an `XAUTOCLAIM` consumer; loop-depth ceiling `X-PyForge-Loop-Depth <= 5` on inter-station payloads. | **REVISED** | Stream `pyforge.events`, DLQ `pyforge.events.dlq` (colon form superseded), harvest `XAUTOCLAIM`, loop-depth CloudEvents extension `pyforgeloopdepth` ceiling 8 (not an HTTP header, not ceiling 5). Bound by canopy:AD-8. |  |
+| **RFC-4** | DLQ at `pyforge:events:dlq` harvested by an `XAUTOCLAIM` consumer; loop-depth ceiling `X-PyForge-Loop-Depth <= 5` on inter-station payloads. | **REVISED** | Stream `pyforge.events`, DLQ `pyforge.events.dlq` (not the colon form), harvest `XAUTOCLAIM`, loop-depth CloudEvents extension `pyforgeloopdepth` ceiling 8 (not an HTTP header, not ceiling 5). Bound by canopy:AD-8. |  |
 | **RFC-5** | **All** PostgreSQL DDL estate-wide via Liquibase changelogs; application frameworks "strictly prohibited from generating runtime DDL alterations." | **REVISED** | See below — the literal form is not implementable. |  |
 
 ### RFC-5, revised

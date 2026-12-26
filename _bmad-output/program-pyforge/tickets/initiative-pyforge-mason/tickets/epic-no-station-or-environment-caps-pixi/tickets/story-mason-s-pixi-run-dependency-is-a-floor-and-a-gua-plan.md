@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not change the root `pixi.toml` or regenerate `environment.yaml` (its pins are already floors).
 - Do not run `pixi add` or `pixi update`.
 - Do not touch conda-lock's upstream `virtualenv <21` cap, steward Story 72.1 or its planning files, or the CFE surface.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -149,7 +149,7 @@ co-governor: `engines/__init__.py` (`spec-pyforge-core`) and `pixi.lock` (`spec-
 `spec-platform-image-one-pixi-env`) are cleared by co-governor memlogs that have moved since their last stamps and already
 name those paths, so no other station's memlog was written.
 
-## Criteria from v6 epics.md (Story 20.1)
+## Criteria (Story 20.1)
 
 As a maintainer composing an environment that carries `pyforge-mason`,
 I want Mason's pixi run-dependency to be a floor, and a check that fails on any capped pixi spec,
@@ -171,6 +171,8 @@ So that no station or environment holds pixi below what the rest of the workspac
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-52` (FR-52). `MASON-REQ-52` is restored from `archive-v6/epics.md` line 2235 (Story 20.1's `FR/AD` line: `spec-pyforge-mason CAP-30 (FR-52)`).
+## Covers
+
+The entry covers `MASON-REQ-52` (FR-52).

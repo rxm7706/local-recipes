@@ -13,8 +13,8 @@ module string-formats a story key inline.
 ``StoryKey``'s canonical key is ``<epic>.<seq>`` with an optional ordered
 suffix, preserved and lowercased on read (AD-38) -- **not** "purely numeric
 on both parts" as AD-23's own rule text still literally says: that sentence
-predates AD-38 (added the same day) and is superseded here, per epics.md's
-own already-correct Story 1.2 AC ("preserved and normalized") and the
+predates AD-38 (added the same day) and is superseded here, per Story 1.2's own
+AC ("preserved and normalized") and the
 harness's live ``--story`` flag, which documents accepting a split suffix
 (``2-6a``). Rejecting a suffix would make ``normalize()`` reject input the
 very harness Marshal wraps accepts.
@@ -31,8 +31,8 @@ the RAW pre-parse count (``len(raw_keys)``), never the post-parse count --
 the latter would let a silently-dropped suffix report a false "N of N",
 reproducing the exact incident AD-38 exists to prevent.
 
-``TicketKey`` (marshal Story 139.4, MARSHL-CAP-307) is a story
-after the move: its station and its reference in that station's initiative,
+``TicketKey`` (marshal Story 139.4, MARSHL-CAP-307) is a story:
+its station and its reference in that station's initiative,
 written ``<station>:<epic>.<entry>`` where one string carries both. Every
 initiative holds its own ``1.1``, so ``parse_ticket_key`` refuses a bare
 reference and every other function takes the station.
@@ -365,7 +365,7 @@ def resolve_feed(raw_keys: Sequence[str]) -> FeedResolution:
                 # Quoted in the MESSAGE (but not in `display`, which is
                 # structured data the caller renders itself). Review finding
                 # (Edge Case Hunter, reproduced live via `marshal factory
-                # spin`, this function's only caller in the tree): a feed key
+                # loop`, this function's only caller in the tree): a feed key
                 # carrying `\nrun_id: ...\npid: 1` forged whole lines of that
                 # command's text report -- printing a run id and a pid for a
                 # launch that was REFUSED. `cli/gate.py`'s `_render_text`
@@ -418,7 +418,7 @@ def _short_station(raw: object) -> str | None:
 
 @dataclass(frozen=True, order=True)
 class TicketKey:
-    """A story after the move: its station (short form) and its reference in that station's initiative.
+    """A story: its station (short form) and its reference in that station's initiative.
 
     Two initiatives that both hold ``1.1`` hold two stories: ``TicketKey("marshal", 1.1)`` and
     ``TicketKey("steward", 1.1)`` differ. ``str()`` is the one-string form ``<station>:<epic>.<entry>``."""

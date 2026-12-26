@@ -1199,7 +1199,7 @@ def test_a_torn_holder_record_is_rolled_back_too(monkeypatch, tmp_path):
     """``written`` is appended to BEFORE the write, not after: a sidecar write that fails
     part-way must still be unlinked by the rollback, or the failed run leaves a self-named
     corpse on a lock nobody holds — the same false-reclaim noise the rollback was added to
-    remove. (Review pass 4 also made ``_write_holder`` itself atomic, so it no longer AUTHORS
+    remove. (``_write_holder`` itself is atomic, Review pass 4, so it never AUTHORS
     a torn record; this test injects the failure at that boundary, so it pins the rollback's
     ordering independently of how the write is implemented.)"""
     real_write = admission._write_holder
@@ -1424,7 +1424,7 @@ def test_the_ticket_registry_does_not_grow_one_dead_key_per_run(tmp_path):
 
 
 def test_locks_never_silently_downgrade_to_a_soft_lock(tmp_path):
-    """D5, the spine and SPEC.md all rest on one sentence: *the kernel drops the flock when
+    """D5, the spine and the Spec all rest on one sentence: *the kernel drops the flock when
     its owner dies*. On a filesystem whose ``flock`` returns ``ENOSYS`` (9p, some FUSE/bind
     mounts) filelock 3.32 REWRITES ITS OWN CLASS to ``SoftFileLock`` behind a
     ``UserWarning``, moving mutual exclusion onto ``O_CREAT|O_EXCL`` and holder liveness onto

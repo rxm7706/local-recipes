@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-names-the-ci-surfaces-that-drifted-stuck/tickets/story-doctor-names-every-ci-surface-that-drifted-stuck-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-names-the-ci-surfaces-that-drifted-stuck/tickets/story-the-fleet-picture-meta-test-names-every-probe-ma-plan.md
@@ -104,7 +103,7 @@ recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/rese
   its reason and its owner; steward's partial report is read from stdout (steward 103.7) with stderr as the older
   fallback; the source has no `scripts/detectors.py` row and never runs in `detectors-ci` (DOCTOR-CAP-91's clause,
   mirrored). The per-finding events are already on that memlog (DOC-M-Z3 at line 878, DOC-D-C5 at line 899,
-  DOC-M-D4 at line 885). `SPEC.md` is not hand-edited.
+  DOC-M-D4 at line 885). the initiative ticket is not hand-edited.
 - **AC9 — Surface reconciled.** Each governed path this story changes is named in a reconcile event on every Spec
   `spec-surface-check` names for it (`spec-pyforge-doctor`; `spec-pyforge-core`, which co-governs station `src/`; the
   Specs that govern `scripts/fleet_picture.py`), then stamped scoped, one `--spec` each, from a clean tree after
@@ -122,7 +121,7 @@ recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/rese
 - Never change steward's report, schema or registry: a `detail` on `stuck` rows is steward's change, on steward's
   chain.
 - Never widen `fleet-picture`'s 110-character cut to make the reason fit; the message order carries it.
-- Never hand-edit `SPEC.md`; never stamp a Spec this story's diff does not touch.
+- Never hand-edit the initiative ticket; never stamp a Spec this story's diff does not touch.
 
 ## I/O & Edge-Case Matrix
 
@@ -140,7 +139,7 @@ recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/rese
 ## Binding
 
 - Parent capability: `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1, the ci-pause-drift source and its `fleet-picture`
-  probe). No CAP is minted, and `SPEC.md` changes only through the DOC-CL-1 re-derive.
+  probe). No CAP is minted, and the initiative ticket changes only through the DOC-CL-1 re-derive.
 
 Parent: spec-pyforge-doctor DOCTOR-CAP-89
 
@@ -200,7 +199,7 @@ committed, not stamped — the session owner commits, reconciles co-governors an
   source file by `ast`, no `pyforge.doctor` import in that lane) and `test_main_names_a_hung_steward_as_unobserved`
   (the source's timeout WARN reaches ATTENTION as `ci-pause-unobserved: …`, never `could not check CI pauses`).
 - Chain: `../../../.memlog.md` gains one `(event)` surface reconcile naming the four paths and one
-  `(decision)` amending DOCTOR-CAP-89's success (AC8). `SPEC.md` not edited.
+  `(decision)` amending DOCTOR-CAP-89's success (AC8). the initiative ticket not edited.
 
 **Commands (exit codes)**
 - `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_ci_pause_drift.py -q -p no:cacheprovider` — 0 (51 passed).
@@ -268,18 +267,17 @@ committed, not stamped — the session owner commits, reconciles co-governors an
   - Left to the session owner (this workflow reserves them; not judged here): AC9's `spec-pyforge-core`
     co-governor reconcile and the scoped stamps after `git add`; `detectors-ci` and the full `pr-preflight`.
 
-## Criteria from v6 epics.md (Story 45.4)
+## Criteria (Story 45.4)
 
 As the operator who reads `fleet-picture`'s ATTENTION block to learn why a CI surface needs me,
 I want each ci-pause finding to carry steward's reason ahead of the switch and the owner, on every rule whose row carries one, and a hung steward read to reach me as its own warning,
 So that the one line I read names the surface, the reason and the owner, inside the 110-character cut.
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-89 (FR-22); a fix, no new CAP • EGM audit 2026-11-01 findings DOC-M-Z3 and DOC-D-C5 (cluster DOC-CL-4), with DOC-M-D4's code residue (marshal Story 113.7; residue `planning-artifacts/research/egm-audit-2026-11-01.md`) • Dream 2026-11-01 (the EGM fleet audit) • operator ruling 2026-11-01 (every recommendation accepted)
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-89 (FR-22); a fix, no new CAP • EGM audit 2026-11-01 findings DOC-M-Z3 and DOC-D-C5 (cluster DOC-CL-4), with DOC-M-D4's code residue (marshal Story 113.7; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/egm-audit-2026-11-01.md`) • Dream 2026-11-01 (the EGM fleet audit) • operator ruling 2026-11-01 (every recommendation accepted)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py` (the drift, stuck and overdue messages), `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ci_pause_drift.py`, `scripts/fleet_picture.py` (the ci-pause probe's outer timeout), `tests/scripts/test_fleet_picture_ci_pauses.py`
-**Spec:** `planning-artifacts/specs/spec-45-4-the-ci-pause-relay-keeps-steward-s-reason.md`
 **Given** `03a7aff5d9`, where `ci_pause_drift.py` appends steward's `detail` last and only to a `drift` finding, the `overdue` finding drops it (`row_drift_and_overdue.json` carries one), `fleet-picture` cuts each ATTENTION message at 110 characters (`scripts/fleet_picture.py:1310`) so a drift row's reason falls past the cut, no test asserts the detail, the probe's outer timeout (120 s, `scripts/fleet_picture.py:529`) equals the source's inner dispatch bound (`_DISPATCH_TIMEOUT`, 120 s), and the refusal test's exit-127 case says a missing steward
 **When** `python -m pyforge.doctor.sources ci-pause-drift` or `fleet-picture` runs on a recorded fixture
 **Then** each `ci-pause-drift`, `ci-pause-stuck` and `ci-pause-overdue` finding whose row carries a non-empty `detail` names it right after the surface and the rule, before the switch and the owner (`CI surface '<id>' drifted: <detail> (switch …, owner …)`), and a row without one reads as today; a `stuck` row shows a `detail` as soon as steward sends one (latent today, the Spec's open question); on every fixture whose row carries a `detail` the detail starts within the message's first 50 characters, and on `row_drift.json` the whole detail sits inside the first 110; the probe's default timeout is above `_DISPATCH_TIMEOUT`, so a hung steward reads as the `ci-pause-unobserved` line, not `could not check CI pauses`
-**And** the tests assert the detail on every fixture that carries one (`row_drift.json`, `partial_with_drift.json`, both findings of `row_drift_and_overdue.json`, `row_unregistered_drift.json`); the refusal cases say what each exit means (2: the dispatcher found no steward; 127: the mapped console script failed to launch); each of these fails a named test (mutation): the detail dropped from any one rule, the detail moved back after the owner, the outer timeout set back to the inner bound; the Story 45.3 fleet-picture meta-test and `tests/scripts/test_fleet_picture_ci_pauses.py` pass; a decision line on the station Spec's memlog restates the capability's success for the re-derive (the ATTENTION line names the row, its reason and its owner; the partial report is read from stdout; no `scripts/detectors.py` row), and `SPEC.md` is not hand-edited
+**And** the tests assert the detail on every fixture that carries one (`row_drift.json`, `partial_with_drift.json`, both findings of `row_drift_and_overdue.json`, `row_unregistered_drift.json`); the refusal cases say what each exit means (2: the dispatcher found no steward; 127: the mapped console script failed to launch); each of these fails a named test (mutation): the detail dropped from any one rule, the detail moved back after the owner, the outer timeout set back to the inner bound; the Story 45.3 fleet-picture meta-test and `tests/scripts/test_fleet_picture_ci_pauses.py` pass; a decision line on the station Spec's memlog restates the capability's success for the re-derive (the ATTENTION line names the row, its reason and its owner; the partial report is read from stdout; no `scripts/detectors.py` row), and the initiative ticket is not hand-edited
 **Status:** done

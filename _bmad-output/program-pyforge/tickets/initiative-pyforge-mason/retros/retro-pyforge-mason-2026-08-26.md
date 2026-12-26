@@ -5,7 +5,7 @@ project: pyforge-mason
 created: "2026-08-26"
 updated: "2026-08-26"
 scope: "Epics 1-11 completion arc, 2026-08-02 through 2026-08-26 (station complete per fleet ledger 2026-08-21)"
-evidence: "git log --oneline --since=2026-08-02 -- src/shared/packages/pyforge-mason (54 commits, 2026-08-09..2026-08-26); sprint-status-ledger.yaml (50/50 stories done); as-built tree src/shared/packages/pyforge-mason/"
+evidence: "git log --oneline --since=2026-08-02 -- src/shared/packages/pyforge-mason (54 commits, 2026-08-09..2026-08-26); the Story statuses (50/50 stories done); as-built tree src/shared/packages/pyforge-mason/"
 ---
 
 # Retrospective — pyforge-mason close-out (2026-08-26)
@@ -77,7 +77,7 @@ separately as part of Epic 5 — this document does not substitute for it.
    the `package` module import in `main()`, breaking `package build` — caught and fixed between
    loop landings; the kind of cross-verb interaction a single-story review scope misses.
 6. **Duplicate story-spec files** (`spec-2-5-…` ×2, `spec-5-4-…` ×2) survive in
-   `planning-artifacts/specs/` from parallel-worktree reconciliation — cosmetic debt, left in
+   `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` from parallel-worktree reconciliation — cosmetic debt, left in
    place by this sweep (no ledger key ambiguity: the ledger holds exactly 50 story keys).
 7. **The persona SKILL's "No Wave B" guard aged out the day 11.2 landed** —
    `.claude/skills/bmad-agent-mason/SKILL.md` still forbids *implementing* Story 11.2, which now

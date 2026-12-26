@@ -19,10 +19,9 @@ surface:
   - presentations/pyforge-unifying-strategy/published.json
   - presentations/pyforge-warden/published.json
   - docs/dreams/pyforge-herald.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-68-1-the-posters-are-published-and-a-weekly-check-keeps-watch.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-posters-are-published-and-a-weekly-check-kee/tickets/story-the-posters-are-published-and-a-weekly-check-kee-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -74,7 +73,7 @@ Ledger key: `68-1-the-posters-are-published-and-a-weekly-check-keeps-watch`. Typ
 - 2026-11-29: the ten posters, derived again from the branch's committed tree, republished to their same artifact urls (each now at version 2) and recorded with `herald deck record-publish`; every `published.json` sha256 matches its poster, and a second `herald deck sync-all --dry-run` reports every deck unchanged.
 - 2026-11-29: the routine's first run, recorded (the herald retrospective of 2026-11-29, finding 3). The routine is "Herald deck currency (weekly)" on the operator's account (claude.ai/code/routines, id `trig_01RCW1FVke9hfvKYVgN8UUpD`); its status page is https://claude.ai/artifact/LDkNjMKqXotKADjhvUz2DC (private). Its first run (session `cse_01DKfnw2KcVTgzYXRKu7Tz7k`) was started by hand on 2026-11-29 at 07:23 UTC, right after it was created, against the default branch at 6591bea0c0; it ran `python scripts/deck_currency.py --root . --json`, read verdict `current` with 0 findings, matched the status page's recorded verdict and ended `unchanged`, changing nothing in the repository. The first scheduled run is 2026-11-30 02:00 UTC.
 
-## Criteria from v6 epics.md (Story 68.1)
+## Criteria (Story 68.1)
 
 As the operator,
 I want the ten station posters published where people can view and comment on them, and a weekly check that says when a deck drifts,
@@ -82,8 +81,7 @@ So that the refreshed decks are seen, and the next refresh starts from a named d
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-66 (realized, no text change); no FR or AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `presentations/<slug>/published.json` for the ten station decks, the station Dream, the Spec's `.memlog.md`, `epics.md`, the ledger (through the feed), the story spec
-**Spec:** `planning-artifacts/specs/spec-68-1-the-posters-are-published-and-a-weekly-check-keeps-watch.md`
+**Surface:** `presentations/<slug>/published.json` for the ten station decks, the station Dream, the Spec's `.memlog.md`, `tickets.toml`, the ledger (through the feed), the story spec
 **Given** the ten station posters state the present and no deck carries a `published.json`
 **When** each poster is published as a private Claude Artifact and recorded with `herald deck record-publish <slug> --artifact poster`, and a weekly cloud routine runs `scripts/deck_currency.py --root . --json` and republishes one private status artifact only when the verdict or the drifted decks change
 **Then** every station deck's `published.json` names its poster's url and version id and passes `test_published_record_live.py`'s tracked-record check, and `herald deck hand-merge <slug>` lists the poster

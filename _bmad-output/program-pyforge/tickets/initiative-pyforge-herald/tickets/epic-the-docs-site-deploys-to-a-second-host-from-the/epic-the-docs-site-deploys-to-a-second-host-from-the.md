@@ -52,4 +52,3 @@ Minted 2026-09-28 (night) from the same Dream entry.
 
 ## Notes
 
-- Converted from v6 `## Epic 31` (ledger key `epic-31`: done).

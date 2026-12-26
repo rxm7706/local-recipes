@@ -21,7 +21,7 @@ deferred:
     evidence: |-
       Wave A co_maint discovery: genuinely_missing_names in .cursor/track_b_baseline.json (20 packages).
     location: >-
-      _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/feedstock-refresh.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
     severity: medium
   - summary: >-
       Wave 0 repair left 14 recipes in needs-review or failed; manual CFE fixes before re-run
@@ -149,7 +149,7 @@ Type / Effort / Deps: feature / L / —.
 - Do not drop a co-maintainer from any `recipe-maintainers` list.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
 - Do not touch a sole-maintainer recipe: that set is Story 25.1's.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -211,7 +211,7 @@ Story 25.1); recipe batches did not start — blocked on bulk driver (see `defer
 | other-non-pep440 | 2 |
 | no-local-recipe (upper bound) | 20 |
 
-**Atlas:** `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.claude/data/conda-forge-expert/cf_atlas.db`
+**Atlas:** `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.claude/data/conda-forge-expert/conda_forge_atlas.db`
 built ~0.09 days before Wave A (under the 3-day gate). Maintainer lists snapshotted per feedstock in
 `track_b_baseline.json` (`deployed_maintainers` on each detail row).
 
@@ -257,9 +257,9 @@ gates exit 0; linux-64 build success (`build_artifacts/assemblyai`). B1 five-rec
 **Landed under the re-scope (operator ruling 2026-10-09: land 25.2 now, split the rest).** Story 25.2 now
 covers Wave A discovery, Wave 0 (78-recipe repair of Story 25.1's landing: 62 repaired, 2 already-clean, 10
 needs-review, 4 failed, every leftover recorded with its reason), the four Track B pilots (assemblyai 1.0.0->1.3.0,
-bmad-method 6.12.0->6.12.1, cron-descriptor 2.1.0->2.1.1, cssselect2 0.9.0->0.10.1) and its closing
+bmad-method by one patch release, cron-descriptor 2.1.0->2.1.1, cssselect2 0.9.0->0.10.1) and its closing
 `retro(cfe):` commit (CFE v8.99.1). The 14 Wave 0 leftovers move to Story 25.4 and the remaining 92 Track B
-recipes to Stories 25.5-25.12 (`epics.md` § Story 25.2, re-scope note). Landing fixes: `recipes/mem0ai` test
+recipes to Stories 25.5-25.12 (`tickets.toml` § Story 25.2, re-scope note). Landing fixes: `recipes/mem0ai` test
 comments moved back to their key's column (the Wave 0 re-indent had broken conda-smithy lint; `validate`
 passes), and the CFE retro's surface reconciled on spec-packaging-factory and spec-conda-forge-expert-rebuild.
 
@@ -318,7 +318,7 @@ mirrors deferred; G53 not complete across processed set.
 
 - 2026-11-05: dated note added (EGM audit MAS-D-F3, marshal Story 113.18): CFE diff-apply and platform expansion left MASON-CAP-35 on 2026-11-01 and were never run.
 
-## Criteria from v6 epics.md (Story 25.2)
+## Criteria (Story 25.2)
 
 As a co-maintainer of 232 conda-forge feedstocks,
 I want each co-maintained local recipe at its feedstock's published version, with a mirror where none exists,
@@ -328,7 +328,7 @@ So that the local tree covers every feedstock I can modify without overriding an
 Rule 2 + Rule 3; CFE G53 • `flag-exempt: recipe-build`
 **Deps note (2026-10-09):** Story 25.2 stopped `blocked` after Wave A. It queued 96 v1-refresh recipes, and its pilot
 through CFE's autotick failed on `recipes/billiard` (no `context.name`). Its waves now run through Story 25.3's driver.
-This line is set on `main`'s `epics.md`. The 25.2 story spec on `dispatch/pyforge-mason/25.2` is not edited: it takes
+This line is set on `main`'s `tickets.toml`. The 25.2 story spec on `dispatch/pyforge-mason/25.2` is not edited: it takes
 the dependency when it next merges `main`. As for 25.3, all of 25.2's recipe work stays local. No `git push`,
 `gh pr create`, `gh repo fork` or `gh api` write, no `mason recipe submit` or `mason package ship`, and no CFE
 `submit_pr` or `prepare_submission_branch` reaches conda-forge, a feedstock or staged-recipes.
@@ -399,6 +399,8 @@ comments block rather than overridden; the live count and the per-bucket results
 **Note 2026-11-05 (EGM audit MAS-D-F3):** CFE diff-apply and platform expansion left MASON-CAP-35 by the operator's ruling of 2026-11-01 and were never run; the When above is history.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 2793 (Story 25.2's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

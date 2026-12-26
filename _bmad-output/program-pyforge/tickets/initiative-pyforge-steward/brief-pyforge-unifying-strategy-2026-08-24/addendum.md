@@ -20,7 +20,7 @@ architecture, epics) read this; the brief does not repeat it.
 
 ## Corrections carried forward from the pre-audit draft
 
-The 2026-08-23 draft is superseded, but it is worth recording *what* it got wrong, because several
+The 2026-08-23 draft does not stand, but it is worth recording *what* it got wrong, because several
 errors are the kind a downstream pass would reintroduce from the Dream's own prose.
 
 | Draft claimed | Actual | Consequence |
@@ -81,7 +81,7 @@ These are facts about the work, not preferences, and each one dictates ordering.
    operating-model obligations (`DW-CANOPY-2026-08-24`, `DW-OM-2026-08-24`) are on every station.
    Marshal's Canopy run retires `spec-factory-console`. Each run pinned `BMAD_ACTIVE_PROJECT` and
    wrote a physical `projects/<slug>/` path. Ledger shape for reopening 11.1/11.2 remains
-   `bmad-correct-course`, not a new Canopy epic.
+   `bmad-agent-po`, not a new Canopy epic.
 7. **Django 5.2.16/5.2.17 are security releases; every affected path is unreachable here.** The
    claim that no `5.x` branch exists was wrong. Catch-up is a feedstock PR, not Canopy scope.
 

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -37,11 +36,11 @@ Type / Effort / Deps: feature / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Do not mint a new story key or change a plan's `status` by hand.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -55,7 +54,7 @@ Type / Effort / Deps: feature / M / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.10 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.10 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Verification
 
@@ -73,14 +72,12 @@ Status: done
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/copilot.toml`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/gemini.toml`
 - `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/multi-harness-matrix.md`
 
 **Verification:** `pyforge-marshal-test` (11718 passed after fix), `pyforge-deps-test` (130 passed), `python scripts/spec_surface_reconcile.py` (exit 0), `pixi run -e pyforge-guild spec-surface-check` (exit 0). Live: `headroom wrap copilot --help` and `headroom wrap gemini` probe on this host (2026-10-05); wrapped copilot launch not smoke-tested (quota — recorded in profile notes).
 
 **Residual risks:** Copilot wrapped dispatch still consumes premium-request quota; no live end-to-end wrapped session on this machine. Gemini wire remains unavailable until headroom adds a target.
 
-## Criteria from v6 epics.md (Story 46.10)
+## Criteria (Story 46.10)
 
 As an operator reading the multi-harness matrix,
 I want the output layer recorded as multi-harness (caveman's 21 targets), a
@@ -102,6 +99,6 @@ layer — or the profile carries a dated finding and `auto` skips honestly
 **And** Devin stays the deliberate unverified stub (loud absence)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-197`. Restored: `MARSHL-CAP-197` from `archive-v6/epics.md` line 6380 (Story 46.10's `**FR/AD:**` line: `spec-marshal-token-economy CAP-24`).
+The entry covers `MARSHL-CAP-197`.

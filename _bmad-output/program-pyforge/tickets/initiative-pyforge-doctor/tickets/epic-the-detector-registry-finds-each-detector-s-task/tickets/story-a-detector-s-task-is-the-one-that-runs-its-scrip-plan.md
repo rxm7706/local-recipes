@@ -9,7 +9,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-pyforge-ci-is-stdlib-only-as-its-tasks-say-plan.md
   - docs/dreams/pyforge-doctor.md
@@ -86,7 +85,7 @@ and the review filed `DW-doctor-103-3-1` with Doctor, which owns the registry's 
   detector"): Story 6.2 built the registry Doctor owns, with its "declares scope but has no pixi task" gap, and Story
   6.9 its run path. No CAP of `spec-pyforge-doctor` names `scripts/detectors.py`; the same binding closed the
   registry's declared half (`DW-FU-6-9-3`, Story 41.2: "FR-15 (Stories 6.2, 6.4, 6.9, 20.3)") and Story 6.12 ("FR-15
-  (Story 6.8)"). No CAP is minted, and no `SPEC.md` text changes.
+  (Story 6.8)"). No CAP is minted, and no initiative ticket text changes.
 - **No flag.** A `fix` (`spec-feature-flag-governance` Q1): it restores the registry's intended mapping. Q2's closed
   exemption list binds only `type: feature`, so no `flag-exempt:` value is needed.
 - **Origin.** `docs/dreams/pyforge-doctor.md` § Realization log, 2026-10-17 (the detector registry finds a detector's
@@ -193,7 +192,7 @@ and the review filed `DW-doctor-103-3-1` with Doctor, which owns the registry's 
 ## Binding
 
 - Parent: `spec-pyforge-doctor` FR-15 (Stories 6.2 and 6.9). No CAP of the Spec names `scripts/detectors.py`; no CAP
-  is minted, and no `SPEC.md` text changes.
+  is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-17 entry (the detector registry finds a
   detector's task by its path).
 - Epic: Epic 49 (new), minted with this story. Epic 6, which built the registry, is `done`.
@@ -261,7 +260,7 @@ detectors were re-run on the final tree, each exit 0, and `spec-surface-check` r
   next story that touches `pixi.toml` rewords the comment.
 - **`scripts/detectors.py` is governed by no Spec surface.** The allowlist line says "§6 re-home decides its home".
   Doctor owns its task mapping under FR-15, and `spec-pyforge-doctor`'s surface already claims four `scripts/`
-  files. Claiming `scripts/detectors.py` there is a `bmad-spec` re-derive, a surface baseline and an allowlist edit. It
+  files. Claiming `scripts/detectors.py` there is a `bmad-agent-po` re-derive, a surface baseline and an allowlist edit. It
   is left to the coordinator.
 
 ## Spec Change Log
@@ -346,7 +345,7 @@ Each finding, and what changed:
   as above. The reviewer's open item on `scripts/detectors.py`'s missing Spec governor stays named under *Named, not
   fixed here* for the coordinator.
 
-## Criteria from v6 epics.md (Story 49.1)
+## Criteria (Story 49.1)
 
 As the operator who reads `detectors --list` and `docs/reference/detectors.md` to know which task runs each detector,
 I want the registry to give a detector the first task whose `cmd` runs the detector's own path, never one that only names its test file,
@@ -354,8 +353,7 @@ So that a task listing test files cannot take a detector, and a detector that lo
 
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-doctor FR-15 (Story 6.2, the registry Doctor owns, and its "declares scope but has no pixi task" gap; Story 6.9's run path); DOCTOR-CAP-93 (minted 2026-10-26) now carries this registry *(dated note 2026-11-01, EGM fleet audit DOC-D-C1: replaces the mint-time clause about which CAPs named `scripts/detectors.py`)* • closes `DW-doctor-103-3-1`, and `DW-doctor-47-1-1` at review (its condition, steward 103.3's landing, was met) • Dream 2026-10-17 (the detector registry finds a detector's task by its path) • origin: steward Story 103.3's independent review, 2026-10-17 (out-of-surface defect b)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `scripts/detectors.py` (`discover`, a new `_runs_detector`); `tests/scripts/test_detectors_task_match.py` (new); `tests/scripts/test_pyforge_ci_is_stdlib_only.py` (`detectors_run_by_a_library_task`; `test_a_library_task_listing_a_detectors_test_inline_is_named`, renamed `test_a_library_task_is_named_when_it_runs_a_detector_not_when_it_lists_its_test`); `planning-artifacts/deferred-work-ledger.md` (`DW-doctor-103-3-1`; `DW-doctor-47-1-1`, closed at review); steward's `planning-artifacts/deferred-work-ledger.md` (`DW-steward-49-1-1`, opened at review for the stale `pixi.toml` comment)
-**Spec:** `planning-artifacts/specs/spec-49-1-a-detector-s-task-is-the-one-that-runs-its-script.md`
+**Surface:** `scripts/detectors.py` (`discover`, a new `_runs_detector`); `tests/scripts/test_detectors_task_match.py` (new); `tests/scripts/test_pyforge_ci_is_stdlib_only.py` (`detectors_run_by_a_library_task`; `test_a_library_task_listing_a_detectors_test_inline_is_named`, renamed `test_a_library_task_is_named_when_it_runs_a_detector_not_when_it_lists_its_test`); `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` (`DW-doctor-103-3-1`; `DW-doctor-47-1-1`, closed at review); steward's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` (`DW-steward-49-1-1`, opened at review for the stale `pixi.toml` comment)
 **Given** `discover()` at `scripts/detectors.py:166`-`:167` picks `next((t for t, c in tasks.items() if path.name in c and "--json" not in c), None)`, and every live detector's task runs `python scripts/<name>.py`
 **When** a task ahead of a detector's own task lists `tests/scripts/test_<detector>.py` in its `cmd`, or a detector's own task is removed while such a task remains
 **Then** the detector maps to the first task whose `cmd` holds its repo-relative path, optionally `./`-prefixed, as one shell word (before it the start of the `cmd`, whitespace, a quote, a backtick or `(`; after it the end, whitespace, a quote, a backtick or `;` `&` `|` `)` `<` `>`), skipping a `--json` task as today; a test file, a same-named file in another directory and a longer name never match; a detector whose only mention is another task's test list reads as a registry gap

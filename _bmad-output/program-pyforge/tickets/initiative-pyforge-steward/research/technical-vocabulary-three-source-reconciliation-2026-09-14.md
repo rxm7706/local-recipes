@@ -16,10 +16,6 @@ terms we began adopting 2026-09-13 (steward Epic 53). Nobody has ever compared a
 pass. This document records what each actually says — measured, not remembered — so a Dream can
 decide what to standardize. **It takes no decision itself.**
 
-**Method.** Three parallel read-only passes on 2026-09-14 against `main` `445976e5be`:
-(1) a live inventory of this repo's own vocabulary, measured with the real parsers, not regex;
-(2) upstream BMAD-METHOD at tag **v6.12.0**, shallow-cloned and grepped exhaustively;
-(3) OT' `inthub-whitepaper` (tag `v9`), `frame-spec`, and `ownyourintelligence.ai`.
 Every claim below cites where it was read. Where our own records turned out to be **wrong**,
 that is called out explicitly — those corrections are the most load-bearing findings here.
 
@@ -75,7 +71,7 @@ Accountability Plane (Guards/Gates/Tracks)* — explicitly "never 'four layers'"
 | File | Line | Reads |
 |---|---|---|
 | `docs/dreams/pyforge-charter.md` | 606 | seven names, incl. Organizational Memory |
-| `spec-intelligence-hub/SPEC.md` | 48, 68 | same seven, in § Why and CAP-1 intent |
+| `spec-intelligence-hub` | 48, 68 | same seven, in § Why and CAP-1 intent |
 | `spec-intelligence-hub/vocabulary-map.md` | table | Organizational Memory as a peer row |
 
 The Charter is Tier 0 and changes *only by recorded amendment*, so this is an amendment, not an
@@ -87,7 +83,7 @@ is wrong.
 Whitepaper §5.5 "Seven Categories of Guards", canonical order and Title Case:
 **1 Algorithmic · 2 Source-Grounding · 3 Consensus · 4 Expert · 5 Policy & Safety ·
 6 Regression & Drift · 7 Outcome.** We recorded Source-Grounding sixth
-(`spec-intelligence-hub/SPEC.md:192-199`). Our *substantive* B7 finding — that Source-Grounding
+(`spec-intelligence-hub`). Our *substantive* B7 finding — that Source-Grounding
 exists at exactly one site and Outcome is absent — stands; only the ordinal was wrong. That
 matters because "Source-Grounding goes first" is upstream's own ranking, not just our preference.
 
@@ -95,13 +91,13 @@ matters because "Source-Grounding goes first" is upstream's own ranking, not jus
 
 ## 3. BMAD-METHOD's vocabulary — what is actually prescribed
 
-Upstream at **v6.12.0**. Caution recorded for future readers: our installed copy under
-`.claude/skills/bmad-*` is **not pristine** — `sprint_plan.py` carries local patches
-(`f527e526f0`, `6ba6bd9eb6`). Everything here is upstream.
+Caution recorded for future readers: our installed copy under `.claude/skills/bmad-*`
+is **not pristine** — `sprint_plan.py` carries local patches (`f527e526f0`,
+`6ba6bd9eb6`). Everything here is upstream.
 
 ### 3.1 Four status vocabularies, exact literals
 
-`src/bmm-skills/plan/bmad-sprint-planning/scripts/sprint_plan.py` L59-65:
+`src/bmm-skills/plan/bmad-agent-po/scripts/sprint_plan.py` L59-65:
 
 ```python
 STORY_RANK  = {"backlog": 0, "ready-for-dev": 1, "in-progress": 2, "review": 3, "done": 4}
@@ -111,25 +107,23 @@ ACTION_STATUSES = ("open", "in-progress", "done")
 ```
 
 Story-spec frontmatter is a fifth, separate lattice
-(`bmad-build/spec-template.md` L5): `draft | ready-for-dev | in-progress | in-review | done`,
-plus `blocked` in `bmad-build-auto`. **Upstream carries its own inconsistency**: the sprint file
+(`bmad-agent-dev/spec-template.md` L5): `draft | ready-for-dev | in-progress | in-review | done`,
+plus `blocked` in `bmad-agent-dev`. **Upstream carries its own inconsistency**: the sprint file
 says `review`, the story spec says `in-review` — same concept, two spellings.
 
 ### 3.2 The decisive negatives
 
-- **`SPEC.md` has no `status` field upstream, at all.** Its frontmatter is only `id`,
-  `companions`, `sources` (`bmad-spec/assets/spec-template.md`). Our eight Spec statuses are
+- **the initiative ticket has no `status` field upstream, at all.** Its frontmatter is only `id`,
+  `companions`, `sources` (`bmad-agent-po/assets/spec-template.md`). Our eight Spec statuses are
   **100% local invention**.
 - **`stories.yaml` bans status outright** — `stories-schema.md` § Validity rules, rule 3,
   verbatim: *"No `status` field, ever."*
-- **Epic files carry no status**; status lives only in `sprint-status.yaml`.
+- **Epic files carry no status**; status lives only in `tickets.toml`.
 - **`shipped` is upstream's canonical *illegal* value.** `test_sprint_plan.py::
   test_illegal_existing_status_warns_and_resets` asserts a `shipped` value is warned on and
   **reset to `backlog`**. It is our single most-used Spec status (67 of 163).
 - **`blocked` is not upstream** in sprint-status; our copy added it (`f527e526f0`).
-- **"Dream" does not exist in BMAD-METHOD.** Grepped all of `src/`, `docs/`, `README.md` at
-  v6.12.0 — only the brainstorming technique "Dream Fusion Laboratory" and incidental prose.
-  Dream is entirely ours.
+- Dream is entirely ours.
 - **There is no extension point for status vocabulary.** `customize-bmad` exposes activation
   steps, persistent facts, lenses, review layers — never statuses. `sprint_plan.py` hard-codes
   the ranks and **silently resets** unrecognized values to the computed one. That fail-open
@@ -137,14 +131,14 @@ says `review`, the story spec says `in-review` — same concept, two spellings.
 
 ### 3.3 Our ledger is more conformant than it looked
 
-Measured fleet-wide, our `sprint-status-ledger.yaml` uses five values:
+Measured fleet-wide, our ledger uses five values:
 `done` 1122 · `optional` 183 · `backlog` 16 · `blocked` 13 · `in-progress` 5.
 
 Read against upstream's *two* lattices this is mostly correct, not sprawl: `done`/`backlog`/
 `in-progress` are the story lattice, and `optional` is the **retrospective** lattice applied
 exactly where it belongs (`epic-N-retrospective` rows). Only **`blocked` is net-new local**, and
-we never use upstream's `ready-for-dev` or `review` at all. Our filename also differs —
-`sprint-status-ledger.yaml` vs upstream `sprint-status.yaml`.
+we never use upstream's `ready-for-dev` or `review` at all. Our filename also differs
+from upstream's `tickets.toml`.
 
 ---
 
@@ -202,11 +196,10 @@ vocabulary-shaped):
 
 ## 5. Frame Spec — what we built on, and the risk we carry
 
-- **Released version is v0.2.0 (2026-08-18).** Required frontmatter is exactly
-  `type`, `name`, `description`, `visibility` — our record of this is **correct** and is
-  enforced by upstream's `tools/validate_frames.py`. Recommended optional: `version`, `scope`,
-  `maintainer`, `inherits`. **`owner` never existed** (it is `maintainer`, renamed from `author`
-  by merged PR #20); **`identifier` and `license` exist only in the v0.3 draft.**
+- **Released version is v0.2.0 (2026-08-18).** Required frontmatter is exactly `type`, `name`,
+  `description`, `visibility` — our record of this is **correct** and is enforced by upstream's
+  `tools/validate_frames.py`. Recommended optional: `version`, `scope`, `maintainer`,
+  `inherits`.
 - **`frame-spec` has no LICENSE on `main` today.** `GET /repos/ot-ai/frame-spec/license`
   → 404; the repo's `license` field is `null`. **PR #28**, which adds Apache-2.0 and the v0.3
   data model, is **still OPEN** (created 2026-09-07). PR #29 (reference validator) is open and
@@ -257,12 +250,6 @@ Spec's 2026-07-25 addition. The drift is in everything *around* the Lexicon.
 
 ### 5b.2 The deck teaches four names BMAD retired
 
-Measured against upstream v6.12.0 (§3): the deck still names **`bmad-quick-dev`**,
-**`bmad-dev-auto`**, **`bmad-create-story`**, **`bmad-dev-story`** — all renamed or deprecated in
-6.11 (→ `bmad-build`, `bmad-build-auto`; the story pair to shims) — and **Paige**, the Tech
-Writer persona, three times; Paige went on hiatus in 6.11 and the agent roster is now five.
-`CLAUDE.md` already records these renames correctly, so the repo knows; the *public-facing deck*
-does not.
 
 ### 5b.3 The Design→repo pull is stale again
 
@@ -290,7 +277,7 @@ This is the same drift class the Charter named in 2026-08-01 — recurring, not 
 4. **Two disjoint sets with a coupling rule and no shared home.** Dream statuses and Spec
    statuses share no value, yet `specified`-requires-`ready` and `extension-point`→`dreamt`
    couple them — and both rules live in the *Dream* README.
-5. **`Spec` itself is overloaded**: the Lexicon's unit-of-contract, BMAD's `SPEC.md` artifact,
+5. **`Spec` itself is overloaded**: the Lexicon's unit-of-contract, BMAD's initiative ticket artifact,
    and the legacy Tier-1 `docs/specs/*.md` files, which CLAUDE.md already marks superseded.
 6. **`Guard`/`Gate` arrive with Hub meanings** next to our existing "verdict"/"gate_mode"/
    detector vocabulary. The Charter named the Cogs/Smith collision; Guard/Gate was not examined.
@@ -315,7 +302,7 @@ This is the same drift class the Charter named in 2026-08-01 — recurring, not 
 
 Deliberately left to the Dream and its Spec: whether the Spec ladder should be declared as-is or
 reduced; whether `in-progress` survives on Specs given the Dream side rejected "what is
-happening" states; whether our ledger should rename toward upstream `sprint-status.yaml`; whether
+happening" states; whether our ledger should rename toward upstream `tickets.toml`; whether
 a BMAD↔Lexicon cross-walk belongs in the Charter beside the Hub one; and how far to follow
 Frame v0.3's recommended-not-required + must-preserve pattern. **No decision is taken here.**
 
@@ -326,10 +313,7 @@ Frame v0.3's recommended-not-required + must-preserve pattern. **No decision is 
 - Design project `f58c0f17-087b-417e-9cfa-c410de6169dc` — `Lexicon Poster.dc.html`,
   `Lexicon to PyForge.dc.html`
 - `docs/dreams/README.md`, `docs/dreams/pyforge-charter.md`, `docs/governance/guild-roster.json`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-intelligence-hub/`
-  (`SPEC.md`, `vocabulary-map.md`)
-- BMAD-METHOD v6.12.0 — `sprint_plan.py`, `spec-template.md`, `stories-schema.md`,
-  `epics-template.md`, `removals.txt`, CHANGELOG; https://docs.bmad-method.org/
+  (the initiative ticket, `vocabulary-map.md`)
 - `ot-ai/inthub-whitepaper` tag `v9` (README, `GLOSSARY.md`, §5.3/§5.5/§5.6);
   `ot-ai/frame-spec` (`spec/v0.2.md`, `tools/validate_frames.py`, PRs #20/#25/#28/#29);
   https://ownyourintelligence.ai/guide/ (§13, glossary, field map)

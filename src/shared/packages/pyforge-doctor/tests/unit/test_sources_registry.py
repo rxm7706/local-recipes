@@ -376,7 +376,7 @@ _DEGRADE_CALL_SITES = {
     "frontmatter_duplicate_keys": 1,
     "general_docs_consistency": 1,
     "live_proof_surfaces": 1,
-    "one_chain": 3,
+    "one_chain": 2,
     "sibling_dreams": 1,
     "ci_pause_drift": 1,
     "pages_liveness": 1,

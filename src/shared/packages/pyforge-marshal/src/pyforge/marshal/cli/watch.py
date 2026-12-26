@@ -4,7 +4,7 @@ ritual into a real CLI verb.
 Read-only: gathers the SAME ground truth ``bmad-loop status``/``list`` and
 ``marshal status`` already expose, diffs it against a local cache under
 ``.claude/data/marshal-run-watch/``, and recommends a next-check delay.
-Never writes a sprint ledger, never calls resolve/resume/dispatch.
+Never writes a plan's status, never calls resolve/resume/dispatch.
 
 Tests inject every I/O port -- no live ``bmad-loop`` process or network.
 """
@@ -42,8 +42,8 @@ _MRS_WATCH_002 = "MRS-WATCH-002"
 _MRS_WATCH_003 = "MRS-WATCH-003"
 _MRS_WATCH_004 = "MRS-WATCH-004"
 
-#: The ``pattern`` value of a one-story dispatch run: the skill the dispatch launches. It was ``bmad-build-auto``
-#: until marshal Story 141.1 (MARSHL-CAP-313); a loop run's is ``bmad-loop``.
+#: The ``pattern`` value of a one-story dispatch run: the skill the dispatch launches
+#: (MARSHL-CAP-313); a loop run's is ``bmad-loop``.
 _DISPATCH_PATTERN = "bmad-agent-dev"
 _LIVE_STATUSES = frozenset({"running", "paused"})
 _ACTIVE_PHASES = frozenset({"dev-running", "review-running"})
@@ -562,7 +562,7 @@ def _user_action(
 
 def _ticket_queue(board: Mapping[str, Any] | None) -> list[str]:
     """The refs of the board's tickets not yet built -- not started or in flight -- in the board's build order
-    (marshal Story 139.18: the ticket tree replaces ``epics.md`` headings minus the ledger's ``done``)."""
+    (marshal Story 139.18)."""
     if not board:
         return []
     unfinished = {ticket_status.Count.NOT_STARTED.value, ticket_status.Count.IN_FLIGHT.value}

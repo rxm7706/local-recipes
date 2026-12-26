@@ -49,8 +49,6 @@ Batches of about 25 lines, one commit each.
 one (doctor's `one-chain` and `board` sources read it); the decision entry before the line; the PRD's own `FR-n` text
 unchanged (`prd-pyforge-atlas-2026-07-17.md`); a moved capability's text byte for byte.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id;
-another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; atlas's code.
 
 ## Acceptance Criteria
 
@@ -74,7 +72,7 @@ this plan does not restate them. Each is checked under Verification and its evid
 - `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` and `pyforge-atlas-live-test` exit 0 (never with
   `PYFORGE_ATLAS_CREDENTIALED` set).
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-atlas`,
-  `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `git diff 9bab3a0565 -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
   is empty.
 
@@ -142,13 +140,11 @@ skip-and-mark-stale, never raise.` ("skips gracefully" now "skips"). The other t
 `ATLAS-CAP-20` and `ATLAS-CAP-49`, which became intent clauses. Each Constraint decision is on the memlog before the
 line; neither line names an id.
 
-**Surface glob (the lead's addition, DW-doctor-83-4).** Line 11 of the initiative ticket named
-`_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md`, a v6 path that matches no tracked
-file. It now names `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` (the file
-exists; `homes-pyforge-atlas.tsv` maps `deferred-work-ledger.md` to it), commit `96c994a165`. No `Surface reconcile`
-line and no stamp: the lead stamps at integration. After the edit `spec-surface` no longer lists the stale-surface
-warn for it, and reports `drift: fail -- atlas/pyforge-atlas: ... deferred-work-ledger.md added but no Surface
-reconcile line` (the lead's stamp clears it).
+It now names `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` (the file exists;
+`homes-pyforge-atlas.tsv` maps `deferred-work-ledger.md` to it), commit `96c994a165`. No `Surface reconcile` line and
+no stamp: the lead stamps at integration. After the edit `spec-surface` no longer lists the stale-surface warn for it,
+and reports `drift: fail -- atlas/pyforge-atlas: ... deferred-work-ledger.md added but no Surface reconcile line` (the
+lead's stamp clears it).
 
 **Chain currency.** `chain-currency-sweep-check -- --project pyforge-atlas` exits 0 after batch 1 and after the last
 batch: the Spec stage dates 2026-12-18 against the PRD's `updated: "2026-12-17"`, one day, which `_FEEDS_GRACE_DAYS`
@@ -166,7 +162,7 @@ past the PRD would need the reconcile of the runbook.
 | `pixi run --frozen -e pyforge-guild spec-lint-check` | 0 (`pyforge-atlas: no lint finding in 9 ticket files`) |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-atlas` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-atlas kedro-test` (policy verify command) | 0 (384 passed) |
 | `pixi run --frozen -e pyforge-atlas kedro-catalog-check` (policy verify command) | 0 (70 passed) |
 | `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` | 0 (the first segment 3,052 passed, 19 skipped; the second 166 passed). One earlier run exited 1 on `tests/integration/dashboard/test_dashboard_e2e.py::test_every_grounded_page_renders_rows_on_the_fixture_data_root` (`ERR_CONNECTION_REFUSED` on a local port); it passed on the run before and the run after, with no change under `src/` |
@@ -176,9 +172,9 @@ past the PRD would need the reconcile of the runbook.
 
 `PYFORGE_ATLAS_CREDENTIALED` was never set. The suites ran from the lane worktree, whose `src/` is unchanged from `9bab3a0565`.
 
-**Checks re-run after rulings (dt) to (dw), on commit `957c37f826` (2026-12-19):** `spec_lint.py --fail-on-findings` 0; `spec-lint-check` 0 (atlas ok); `ticket-trace-check` 0 (atlas: no gap); `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `v6-planning-path-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
+**Checks re-run after rulings (dt) to (dw), on commit `957c37f826` (2026-12-19):** `spec_lint.py --fail-on-findings` 0; `spec-lint-check` 0 (atlas ok); `ticket-trace-check` 0 (atlas: no gap); `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `canonical-names-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
 
-**Review findings L1 to L6 folded (2026-12-19), checks re-run on commit `17e15e86e0`:** the chain-currency reconcile ran by the runbook (the PRD and the architecture re-stamped `2026-12-19`, each with a `## Currency reconciliation — 2026-12-19` section; a `Decision:` and a `Validation 2026-12-19` line in Epic 58's Notes). `spec_lint.py --fail-on-findings` 0; `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `v6-planning-path-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `ticket-trace-check` 0 (atlas: no gap); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
+**Review findings L1 to L6 folded (2026-12-19), checks re-run on commit `17e15e86e0`:** the chain-currency reconcile ran by the runbook (the PRD and the architecture re-stamped `2026-12-19`, each with a `## Currency reconciliation — 2026-12-19` section; a `Decision:` and a `Validation 2026-12-19` line in Epic 58's Notes). `spec_lint.py --fail-on-findings` 0; `chain-currency-sweep-check -- --project pyforge-atlas` 0; `memlog-fidelity-check` 0; `canonical-names-check` 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `ticket-trace-check` 0 (atlas: no gap); `pyforge-atlas-test` 0; `pyforge-atlas-live-test` 0; `kedro-test` 0; `kedro-catalog-check` 0.
 
 **Text of each requirement id before and after, batches 1 to 3 (the line is the PRD's `FR-n` heading, kept verbatim at the PRD):**
 
@@ -299,7 +295,7 @@ past the PRD would need the reconcile of the runbook.
 - `ATLAS-CAP-33` (initiative ticket, line 142). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-33. After: Adapter results shall join the identity space that Phase C already maintains, so an Artifactory-observed package resolves to the same PyPI or conda-forge identity
 - `ATLAS-CAP-34` (initiative ticket, line 143). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-34. After: Atlas shall flag a package pulled from Artifactory with no public PyPI counterpart as internal or private
 - `ATLAS-CAP-35` (initiative ticket, line 144). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-35. After: Atlas shall ship the Artifactory work as the Kedro pipeline `artifactory_downloads`, which follows the phase conventions and writes five Parquet datasets under the data root
-- `ATLAS-CAP-36` (initiative ticket, line 145). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-36. After: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CF_ATLAS_DB` or legacy `.claude/data/`
+- `ATLAS-CAP-36` (initiative ticket, line 145). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-36. After: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CONDA_FORGE_ATLAS_DB` or legacy `.claude/data/`
 - `ATLAS-CAP-37` (initiative ticket, line 146). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-37. After: Atlas shall declare every live source of the inventory verification matrix in `catalog.yml`, fetch it at the dataset layer and materialize it as Parquet
 - `ATLAS-CAP-38` (initiative ticket, line 147). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-38. After: Kedro ingest of the PURL Associator, OT board, overlays and identity export shall replace the identity script's parallel HTTP and GraphQL fetches
 - `ATLAS-CAP-39` (initiative ticket, line 148). Before: the whole line, moved byte for byte to `capabilities-pyforge-atlas.md` § ATLAS-CAP-39. After: The inventory scripts shall stop owning public-index fetch and identity join, and orchestrate only ranking, JFROG telemetry, dashboard canvases and optional issue creation

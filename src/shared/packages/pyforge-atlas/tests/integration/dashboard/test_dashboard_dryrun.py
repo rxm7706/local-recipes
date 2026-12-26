@@ -798,7 +798,7 @@ def test_release_cadence_trend_label_is_bsl_driven(write_parquet):
 
 def test_distribution_breakdown_bump_status_is_bsl_driven(write_parquet):
     """`distribution-breakdown`'s python-version facet bump-safety classifier
-    (metrics.python_min_bump_status, ported from pyver_breakdown.py::policy_check_status)
+    (metrics.python_min_bump_status, the port of pyver_breakdown.py::policy_check_status)
     is genuinely BSL-driven, proven against an independent model query."""
     path = write_parquet(
         pd.DataFrame(

@@ -41,4 +41,3 @@ Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-
 
 ## Notes
 
-- Converted from v6 `## Epic 76` (ledger key `epic-76`: done).

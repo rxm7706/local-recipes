@@ -5,11 +5,11 @@ ticket: 1
 created: "2026-07-???"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md:109-131"
+recovery_source: "tickets.toml:109-131"
 recovery_date: "2026-08-04"
 ---
 
-<!-- RECOVERED 2026-08-04 Tier 3 (epics.md-derived Intent + ACs). Tier 1/2 recovery failed; promote to full narrative after development context known. -->
+<!-- RECOVERED 2026-08-04 Tier 3 (tickets.toml-derived Intent + ACs). Tier 1/2 recovery failed; promote to full narrative after development context known. -->
 
 ## Intent
 
@@ -35,7 +35,7 @@ As the repo maintainer, I want `pyforge-steward` to install and run as a real pa
 
 ## Notes
 
-This spec was recovered from epics.md-derived Intent + ACs only. Promote to full narrative spec + I/O matrix once story development context is available.
+This spec was recovered from tickets.toml-derived Intent + ACs only. Promote to full narrative spec + I/O matrix once story development context is available.
 
 ## Verification
 
@@ -55,7 +55,7 @@ This spec was recovered from epics.md-derived Intent + ACs only. Promote to full
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.1)
+## Criteria (Story 1.1)
 
 As the repo maintainer,
 I want `pyforge-steward` to install and run as a real package (`steward --version` works) the same way `pyforge-warden` does today,

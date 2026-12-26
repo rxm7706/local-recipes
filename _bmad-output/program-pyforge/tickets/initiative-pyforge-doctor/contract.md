@@ -12,7 +12,7 @@ key, variable, exit code, Source, check code, computed site or import adds its r
 
 The guard is `src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py`, a live-tree module (it reads this
 Spec folder and django-doctor). It derives the code side and compares it both ways with the tables below: an item the
-code has and this file lacks fails as *missing*, and a row naming something the code no longer has fails as *stale*.
+code has and this file lacks fails as *missing*, and a row naming something the code does not have fails as *stale*.
 The code side, family by family:
 
 - **Verbs and options:** the parsers `pyforge.doctor.__main__._build_parser()` and
@@ -87,7 +87,7 @@ the current working directory (it takes no target), which the `*-check` pixi tas
 |---|---|
 | `doctor` | the program; `--version` only, every other option belongs to a verb |
 | `doctor check` | pre-flight: warden's engine self-check, env hygiene, and the opt-in categories (DOCTOR-CAP-1, DOCTOR-CAP-4) |
-| `doctor monitor` | fleet pulse over cf_atlas's Watch axes (DOCTOR-CAP-2, DOCTOR-CAP-6, DOCTOR-CAP-7) |
+| `doctor monitor` | fleet pulse over conda_forge_atlas's Watch axes (DOCTOR-CAP-2, DOCTOR-CAP-6, DOCTOR-CAP-7) |
 | `doctor diagnose` | one target: gather, grade, and with `--prescribe` partition, rank and name a root cause (DOCTOR-CAP-3, DOCTOR-CAP-5, DOCTOR-CAP-8) |
 | `doctor backlog-intake` | tracked deferred-work entries that name one epic or story, fleet wide (DOCTOR-CAP-10) |
 | `doctor flags` | the feature-flag actuator group; its one verb is below |
@@ -261,7 +261,6 @@ qualified outcome it mechanizes. Capability ids without a prefix are spec-pyforg
 | `capability-ledger` | repo | steward | yes | DOCTOR-CAP-95 and DOCTOR-CAP-87 | `sources/capability_ledger.py` | `capability-ledger-check` |
 | `chain-sprawl` | repo | fleet | yes | spec-one-chain-per-station:CHNSTN-CAP-2 | `sources/one_chain.py` | `chain-sprawl-check` |
 | `fr-without-cap` | repo | fleet | yes | DOCTOR-CAP-92 | `sources/one_chain.py` | `fr-without-cap-check` |
-| `fold-complete` | repo | fleet | yes | spec-one-chain-per-station:CHNSTN-CAP-11 | `sources/one_chain.py` | `fold-complete-check` |
 | `docs-map-hygiene` | repo | fleet | yes | DOCTOR-CAP-83 (DOCTOR-CAP-90) | `sources/docs_map_hygiene.py` | `docs-map-hygiene-check` |
 | `live-proof-surface` | repo | fleet | yes | DOCTOR-CAP-77 | `sources/live_proof_surfaces.py` | `live-proof-surface-check` |
 | `docs-currency` | repo | fleet | yes | DOCTOR-CAP-84 (DOCTOR-CAP-90), DOCTOR-CAP-113 | `sources/docs_currency.py` | `docs-currency-check` |
@@ -278,7 +277,7 @@ qualified outcome it mechanizes. Capability ids without a prefix are spec-pyforg
 
 A source that measured nothing reads `unmeasured` on the aggregate: every finding a gather failure (a WARN with
 evidence `unevaluable: true`, a `degrade_on_exception` WARN, the atlas sentinel `doctor.sources.atlas`). A source whose
-subject is absent reports one `<source>-unevaluable` WARN, never an OK or nothing (DOCTOR-CAP-93 as amended 2026-11-10).
+subject is absent reports one `<source>-unevaluable` WARN, never an OK or nothing (DOCTOR-CAP-93).
 
 ## Check codes
 
@@ -299,7 +298,7 @@ warden's DoctorCheck names, which warden's contract lists.
 | `env-hygiene` | `checks/env_hygiene.py` | `unconditional-credential-injection`, `env-hygiene` |
 | `marshal-durability` | `sources/marshal.py` | `marshal-durability-git`, `marshal-durability-regression`, `marshal-durability-total`, `ledger-inventory`, `ledger-unreadable`, `ledger-untracked` |
 | `story-status` | `sources/marshal.py` | `story-status`, `story-status-unevaluable`, `bare-merge-diff-unreadable` |
-| `ledger-regression` | `sources/ledger.py` | `ledger-regression`, `ledger-inventory`, `ledger-key-moved`, `ledger-unreadable`, `ledger-deleted`, `done-key-regressed`, `rekey-map-dangling`, `rekey-map-malformed`, `rekey-map-unreadable` |
+| `ledger-regression` | `sources/ledger.py` | `ledger-regression`, `ledger-inventory`, `ledger-key-moved`, `ledger-unreadable`, `ledger-deleted`, `done-key-regressed`, `done-key-retired`, `rekey-map-dangling`, `rekey-map-malformed`, `rekey-map-unreadable`, `retire-map-dangling`, `retire-map-malformed`, `retire-map-unreadable` |
 | `ledger-direction` | `sources/ledger.py` | `ledger-direction`, `ledger-direction-unevaluable`, `bare-merge-diff-unreadable`, `rekey-map-unreadable` |
 | `chain-completeness` | `sources/board.py` | `chain-completeness`, `chain-completeness-unevaluable`, `spec-not-decomposed`, `unparseable-ledger-key`, `canonical-epics-declares-no-stories`, `story-without-ledger-key`, `ledger-key-without-story`, `epic-heading-without-ledger-key`, `ledger-epic-key-without-heading`, `board-diverges-from-ledger` |
 | `chain-layers-audit` | `sources/board.py` | `chain-layers-audit`, `chain-layers-audit-unevaluable`, `chain-audit-verdict`, `chain-audit-checkpoint-layers`, `chain-audit-checkpoint-coherence`, `chain-audit-checkpoint-staleness`, `chain-audit-checkpoint-orphans` |
@@ -312,7 +311,7 @@ warden's DoctorCheck names, which warden's contract lists.
 | `due-for-verification` | `sources/chain.py` | `due-for-verification`, `due-for-verification-unevaluable`, `due-for-verification-cluster`, `verification-coverage` |
 | `forward-dependency` | `sources/deps.py` | `forward-dep`, `coverage`, `partial`, `no-dispatch`, `unmeasured` |
 | `bmad-drift` | `sources/factory.py` | `bmad-drift`, `bmad-drift-unevaluable`, `pin-missing`, `pin-behind`, `stale-rule`, `surface-changed`, `baseline-corrupt`, `no-baseline`, `count-stale`, `count-source-unreadable`, `phase-list-stale`, `spec-status-stale`, `deferred-stale`, `archive-misplaced`, `stray-file`, `tracked-impl-artifact`, `uncovered`, `coverage-summary`, `dream-vocab`, `dream-unowned`, `pixi-env-matrix-stale` |
-| `bmad-output-hygiene` | `sources/hygiene.py` | `bmad-output-hygiene`, `bmad-output-hygiene-unevaluable`, `dead-test-scaffolding`, `hollow-sprint-status`, `orphan-file`, `orphan-file-unevaluable`, `readme-placeholder`, `stale-dream-status`, `hygiene-check-unevaluable`, `station-unevaluable` |
+| `bmad-output-hygiene` | `sources/hygiene.py` | `bmad-output-hygiene`, `bmad-output-hygiene-unevaluable`, `dead-test-scaffolding`, `hollow-plan-status`, `orphan-file`, `orphan-file-unevaluable`, `readme-placeholder`, `stale-dream-status`, `hygiene-check-unevaluable`, `station-unevaluable` |
 | `bmad-method-version-drift` | `sources/bmad_method.py` | `bmad-method-version-drift`, `bmad-method-version-drift-unevaluable`, `bmad-method-floor-unparseable`, `bmad-method-manifest-divergence`, `bmad-method-upstream-drift`, `bmad-suite-floor-drift`, `bmad-suite-upstream-drift`, `bmad-recipe-upstream-drift`, `bmad-channel-drift` |
 | `backlog-intake` | `sources/backlog_intake.py` | `backlog-intake` |
 | `sibling-dreams-drift` | `sources/sibling_dreams.py` | `sibling-dreams-drift`, `sibling-dreams-unreachable` |
@@ -324,11 +323,10 @@ warden's DoctorCheck names, which warden's contract lists.
 | `capability-effect` | `sources/capability_effect.py` | `capability-effect`, `capability-effect-unevaluable`, `capability-effect-no-caller`, `capability-effect-no-surface-line`, `capability-effect-absent-surface-path`, `capability-effect-document-surface`, `capability-effect-unreadable-epics`, `capability-effect-verified` |
 | `status-body-consistency` | `sources/status_body_consistency.py` | `status-body-consistency`, `status-body-consistency-unevaluable`, `status-body-progress-phrase`, `status-body-open-questions`, `status-body-promissory-language`, `status-body-status-comment`, `status-body-status-comment-unresolvable`, `status-body-unparseable`, `spec-status-roster-degraded` |
 | `general-docs-consistency` | `sources/general_docs_consistency.py` | `general-docs-consistency`, `general-docs-consistency-unevaluable`, `general-docs-agents-herald-marshal`, `general-docs-station-gate-advisory`, `general-docs-unreadable` |
-| `docs-shelf-occupancy` | `sources/docs_shelf.py` | `docs-shelf-occupancy`, `docs-shelf-occupancy-unevaluable`, `docs-shelf-airgap-cluster`, `docs-shelf-bmad-output-root`, `docs-shelf-stale-archive-citation` |
+| `docs-shelf-occupancy` | `sources/docs_shelf.py` | `docs-shelf-occupancy`, `docs-shelf-occupancy-unevaluable`, `docs-shelf-airgap-cluster`, `docs-shelf-bmad-output-root` |
 | `capability-ledger` | `sources/capability_ledger.py` | `capability-ledger`, `capability-ledger-unevaluable` (each row rule, orphan-row to a-only-expiry-unquoted, is the evidence kind of a capability-ledger finding, not a code) |
 | `chain-sprawl` | `sources/one_chain.py` | `chain-sprawl`, `chain-sprawl-unexempted`, `chain-sprawl-exempt`, `chain-sprawl-no-baseline`, `chain-sprawl-no-vocabulary` |
 | `fr-without-cap` | `sources/one_chain.py` | `fr-without-cap`, `fr-without-cap-no-baseline`, `fr-cites-non-capability`, `fr-cap-unresolved`, `fr-id-unhyphenated`, `fr-id-malformed`, `fr-duplicate-id`, `fr-counted-run`, `fr-arrow-no-title-overlap`, `fr-baselined`, `fr-baseline-stale`, `fr-baseline-grown`, `fr-baseline-base-unread`, `fr-prd-unreadable` |
-| `fold-complete` | `sources/one_chain.py` | `fold-complete`, `fold-complete-ok`, `fold-complete-incomplete`, `fold-complete-no-owner`, `fold-complete-no-station-dream`, `fold-complete-archived-in-live-tree`, `fold-complete-baselined`, `fold-complete-no-baseline` |
 | `docs-map-hygiene` | `sources/docs_map_hygiene.py` | `docs-map-hygiene` |
 | `live-proof-surface` | `sources/live_proof_surfaces.py` | `live-proof-surface` |
 | `docs-currency` | `sources/docs_currency.py` | `docs-currency-ok`, `docs-currency-generated-stale`, `docs-currency-authored-stale`, `docs-currency-authored-unstamped`, `docs-currency-map-render`, `docs-currency-map-unreadable`, `docs-currency-skill-dir-hygiene` |
@@ -363,7 +361,7 @@ without refactoring these call sites. Two sites in one function with one express
 | `sources/chain.py` | `unevaluable` | `finding.check` | `deferred-work-unevaluable`: the store adapter's `unevaluable` Finding for `deferred-work`'s follow-up-review check, carried as an item's `"kind"` (doctor Story 83.6) |
 | `sources/chain.py` | `_wrap_as_findings` | `item['kind']` | chain.py's `"kind"` literals (the `due-for-verification` row) |
 | `sources/hygiene.py` | `_check_dead_test_scaffolding` | `HygieneFindingKind.DEAD_TEST_SCAFFOLDING.value` | `dead-test-scaffolding` |
-| `sources/hygiene.py` | `_check_hollow_plan_status` | `HygieneFindingKind.HOLLOW_SPRINT_STATUS.value` | `hollow-sprint-status` (a build plan whose `status:` is empty or unreadable; the code keeps its v6 name, doctor Story 83.8) |
+| `sources/hygiene.py` | `_check_hollow_plan_status` | `HygieneFindingKind.HOLLOW_PLAN_STATUS.value` | `hollow-plan-status` (a build plan whose `status:` is empty or unreadable) |
 | `sources/hygiene.py` | `_check_orphan_files` | `HygieneFindingKind.ORPHAN_FILE.value` | `orphan-file` |
 | `sources/hygiene.py` | `_check_readme_placeholder` | `HygieneFindingKind.README_PLACEHOLDER.value` | `readme-placeholder` |
 | `sources/hygiene.py` | `_check_stale_dream_status` | `HygieneFindingKind.STALE_DREAM_STATUS.value` | `stale-dream-status` |
@@ -412,7 +410,7 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.warden.engines` | optional (`gate` extra), function-local | `sources/warden.py` | `run_doctor_checks` and its `DoctorCheck` rows; absent, one FAIL `pyforge-warden` |
 | `django_pyforge.flags` | optional, function-local | `__main__.py` | `resolve_tree_path` for `doctor flags kill-switch` without `--flags-path` |
 | `prometheus_client` | optional, guarded | `actuators/flag_kill_switch.py` | the `pyforge_doctor_flag_kill_switch_total{flag, reason}` counter |
-| `mcp` | required, function-local | `sources/atlas.py` | `ClientSession`: cf_atlas over MCP first (AD-6) |
+| `mcp` | required, function-local | `sources/atlas.py` | `ClientSession`: conda_forge_atlas over MCP first (AD-6) |
 | `mcp.client.stdio` | required, function-local | `sources/atlas.py` | `stdio_client` to `.agents/mcp/conda_forge_server.py` |
 | `jsonschema` | required | `__main__.py`, `sources/docs_currency.py`, `sources/docs_map_hygiene.py` | `data/report-schema.json` and `data/docs-map-schema.json` |
 | `yaml` | required | `sources/bmad_method.py`, `sources/capability_ledger.py`, `sources/chain.py`, `sources/docs_currency.py`, `sources/factory.py`, `sources/frontmatter_duplicate_keys.py`, `sources/frozen_path.py`, `sources/hygiene.py` | frontmatter, ledgers and manifests |
@@ -440,15 +438,15 @@ paths; the planning store is read through the store adapter, `sources/store.py`)
 | Source | Reads |
 |---|---|
 | `warden-doctor` | `pyforge.warden.engines.run_doctor_checks(target)`: the engines installed in the environment |
-| `staleness-report` | cf_atlas over MCP or `staleness_report.py --json` |
-| `cve-watcher` | cf_atlas over MCP or `cve_watcher.py --json --severity C` |
-| `behind-upstream` | cf_atlas over MCP or `behind_upstream.py --json` |
-| `feedstock-health` | cf_atlas over MCP or `feedstock_health.py --json --filter stuck` and `--filter bad` |
-| `release-cadence` | cf_atlas over MCP or `release_cadence.py --json` |
+| `staleness-report` | conda_forge_atlas over MCP or `staleness_report.py --json` |
+| `cve-watcher` | conda_forge_atlas over MCP or `cve_watcher.py --json --severity C` |
+| `behind-upstream` | conda_forge_atlas over MCP or `behind_upstream.py --json` |
+| `feedstock-health` | conda_forge_atlas over MCP or `feedstock_health.py --json --filter stuck` and `--filter bad` |
+| `release-cadence` | conda_forge_atlas over MCP or `release_cadence.py --json` |
 | `env-hygiene` | every `*.py` under the target, parsed (never executed), less git-ignored and test paths |
 | `marshal-durability` | each plan's frontmatter `status` at `HEAD` and in the working tree, one `git grep` each, and the initiatives and epic ids through the store adapter (doctor Story 83.5) |
-| `adoption` | cf_atlas over MCP or `adoption_stage.py --json` and `version_downloads.py --json` |
-| `ledger-regression` | each plan's frontmatter `status` and `story` at the base and head refs, one `git grep` each; the rekey maps `rekey-*.md` beside each initiative's ticket; the initiatives and epic ids through the store adapter (doctor Story 83.5) |
+| `adoption` | conda_forge_atlas over MCP or `adoption_stage.py --json` and `version_downloads.py --json` |
+| `ledger-regression` | each plan's frontmatter `status` and `story` at the base and head refs, one `git grep` each; the rekey maps `rekey-*.md` and the retirement maps `retired-*.md` beside each initiative's ticket; the plans git records under another path between the two refs, one `git diff`; the initiatives and epic ids through the store adapter (doctor Story 83.5) |
 | `ledger-direction` | each initiative's entries and their plans' statuses through the store adapter against the git history of `refs/remotes/origin/main` (bare and templated merges); the plans at the base ref; each initiative's `marshal-policy.toml`; the rekey maps at the base ref and `HEAD` (doctor Story 83.5) |
 | `story-status` | the entries whose plan reads `done`, and each initiative's entries for bare-merge corroboration, through the store adapter (doctor Story 83.5); each initiative's `marshal-policy.toml`; loop run state (`.bmad-loop/runs/*/state.json`, the published loop) and merge history |
 | `chain-completeness` | the nine initiatives through the store adapter (`sources/store.py`): each initiative ticket's requirement lines, every `[[epic]]` and `[[entry]]` table's `covers`, each entry's story file and plan as `pyforge.core.ticket_tree` joins them, the plans it joins to no entry, the epic folders no `[[epic]]` lists (doctor Story 83.2); `docs/dashboard/data.js` where one exists (INV-C) |
@@ -458,16 +456,16 @@ paths; the planning store is read through the store adapter, `sources/store.py`)
 | `spec-surface` | `scripts/.spec-surface-baseline.json`; every Spec's `surface:` and `surface-drift-exclude:` globs; `scripts/spec_surface_allowlist.txt`; `git ls-files` and `refs/remotes/origin/main` |
 | `deferred-work` | each initiative's `deferred-work-ledger.md` through the store adapter; each station's Tier-3 `deferred-work.md` (`store.tier3_deferred_work`); `scripts/.deferred-work-baseline.json`; each plan's and story file's `deferred:` list (doctor Story 83.7); each entry's plan, else story file, frontmatter (`status:`, `followup_review_recommended`) through the store adapter, against its initiative's `deferred-work-ledger.md` (doctor Story 83.6); each ledger entry's `verified:` and resolution lines |
 | `forward-dependency` | the nine initiatives through the store adapter (`sources/store.py`): each `[[entry]]`'s `after` in build order and each entry's status as `pyforge.core.ticket_tree` reads it, a prerequisite met only at `done` (doctor Story 83.2) |
-| `bmad-drift` | marshal's initiative folder (its living documents and ticket tree, `SYNC-RUNBOOK.md` once it moves there), the project folder beside its Tier-3 folder (`.sync-baseline.json`, `SYNC-RUNBOOK.md` until then) and the Tier-3 folder it classifies; the capability id map (a Spec's companion folder); `pixi.toml`, `pixi.lock`; `scripts/pixi_env_matrix.py` (Doctor's checkout); `.agents/skills/`; `docs/dreams/`; `docs/governance/guild-roster.json` |
-| `bmad-output-hygiene` | every initiative of the planning store, and each station's project folder beside its Tier-3 folder (tests, each entry's plan status, `README.md`, files outside `hygiene_definitions`' allow-list, `archive-v6/` excepted); `docs/dreams/` |
+| `bmad-drift` | marshal's initiative folder (its living documents and ticket tree, `SYNC-RUNBOOK.md` among them), the project folder beside its Tier-3 folder (`.sync-baseline.json`) and the Tier-3 folder it classifies; the capability id map (a Spec's companion folder); `pixi.toml`, `pixi.lock`; `scripts/pixi_env_matrix.py` (Doctor's checkout); `.agents/skills/`; `docs/dreams/`; `docs/governance/guild-roster.json` |
+| `bmad-output-hygiene` | every initiative of the planning store, and each station's project folder beside its Tier-3 folder (tests, each entry's plan status, `README.md`, files outside `hygiene_definitions`' allow-list); `docs/dreams/` |
 | `due-for-verification` | each initiative's `deferred-work-ledger.md` through the store adapter, and the git churn of the paths its entries name |
 | `bmad-method-version-drift` | `skills-lock.json`; the `[bmod]` module records in `.agents/skills/*/bmod.toml`; `pixi.toml`'s declared floors; `pixi.lock`'s pins and, for a package neither lock names, the `.pixi/envs/*/conda-meta/` file names; `recipes/bmad-suite/suite-members.yaml`, the `recipes/*/recipe.yaml` it names and every `recipes/bmad-*/recipe.yaml`; upstream registries over HTTP (skipped under `--scope repo`) |
 | `backlog-intake` | each initiative's `deferred-work-ledger.md` through the store adapter; a tree with no store is one `backlog-intake-unevaluable` WARN |
-| `sibling-dreams-drift` | `docs/dreams/*.md` and `archive/docs/dreams/*.md`; the sibling repository's `docs/dreams` over the GitHub Contents API with `GH_TOKEN` or `GITHUB_TOKEN` |
+| `sibling-dreams-drift` | `docs/dreams/*.md`; the sibling repository's `docs/dreams` over the GitHub Contents API with `GH_TOKEN` or `GITHUB_TOKEN` |
 | `ci-pause-drift` | steward's `ci status --json` report |
 | `pages-liveness` | the Pages root's `Last-Modified` (`PAGES_ROOT_URL`); `git log` of the published inputs (`docs/index.md`, `docs/404.md`, the four quadrants, `docs/dashboard`, `docs/foundry/marketplace`, `docs-site`, `docs/map.yaml`) |
 | `dreams-hygiene` | `docs/dreams/*.md` frontmatter and bodies; the `docs/dreams/README.md` table; `docs/governance/guild-roster.json`; Spec statuses |
-| `chain-layers-audit` | one station's initiative, its folder from the store adapter (`sources/store.py`), and the stages `scripts/fleet_scan.py` (Doctor's checkout) reads in it: the initiative ticket, its `.memlog.md` and the archived `archive-v6/specs/<spec>/SPEC.md` of a Spec folded into it, which dates the Spec, the brief, PRD and architecture companion folders, the ticket tree's `tickets.toml` files and epic tickets, the retrospectives; a feeds edge is judged only where both of its ends are files of their own (doctor Story 83.10); `dream-chain`'s orphan index |
+| `chain-layers-audit` | one station's initiative, its folder from the store adapter (`sources/store.py`), and the stages `scripts/fleet_scan.py` (Doctor's checkout) reads in it: the initiative ticket and its `.memlog.md`, the brief, PRD and architecture companion folders, the ticket tree's `tickets.toml` files and epic tickets, the retrospectives; a feeds edge is judged only where both of its ends are files of their own (doctor Story 83.10); `dream-chain`'s orphan index |
 | `platform-policy-suite` | `src/platform/tests/policy`; the `platform-ci-test` environment's interpreter |
 | `bmad-render-config-ambiguity` | `_bmad/config.toml`, `_bmad/custom/config.toml`, `_bmad/custom/config.user.toml` (the layers BMAD v7 merges) |
 | `frozen-path-changed` | `docs/foundry/capability-ledger.yaml` (schema `pyforge.capability-ledger/v1`); the paths changed between `refs/remotes/origin/main` and `HEAD` |
@@ -478,7 +476,6 @@ paths; the planning store is read through the store adapter, `sources/store.py`)
 | `capability-ledger` | `docs/foundry/capability-ledger.yaml`; each initiative ticket's capability lines, the id map `docs/foundry/capability-id-map.yaml` (prefix table and headings), the case list in its Spec's companions folder and each entry's status, through the store adapter (doctor Story 83.3); the flag tree through `root_of_record`; an injected clock |
 | `chain-sprawl` | `docs/dreams/*.md`; the Specs each initiative ticket names, with their `fold-exemption` by Spec slug, through the store adapter (doctor Story 83.3); `docs/governance/chain-sprawl-baseline.json`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`; `docs/governance/guild-roster.json` |
 | `fr-without-cap` | each initiative's PRD (the document of each `prd-*` companion folder) and its ticket's PRD-derived requirement lines; every initiative ticket's capability lines and the id map's headings and prefix table, through the store adapter (doctor Story 83.3); `docs/governance/fr-baseline.json` at `HEAD` and at the merge base |
-| `fold-complete` | `archive/docs/dreams/`; the station Dreams `docs/dreams/pyforge-*.md`; `docs/governance/fold-complete-baseline.json` |
 | `docs-map-hygiene` | `docs/MAP.md`; `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/`; `docs/map.yaml` against `data/docs-map-schema.json` |
 | `live-proof-surface` | the `live-proof-surfaces.md` beside doctor's initiative ticket (DOCTOR-CAP-77's catalog); the paths the change touched |
 | `docs-currency` | `docs/map.yaml`, `docs/MAP.md`; each mapped `kind: authored` page's frontmatter (`sources:`, `verified:`, or `checked_by:` naming a pixi task) and body, and the `git log` of each path its `sources:` names, dated by the real path where a link runs along it (after `git rev-parse --is-shallow-repository`: a shallow clone is could-not-measure), a path whose last touching commit is a root commit being read as current (DOCTOR-CAP-113; `ROOT_COMMIT_TOUCH`); `pixi.toml` (its task names, and the identifiers a backticked token may resolve to); the `scripts/docs_*.py` generators (Doctor's checkout); `.agents/skills/` |
@@ -489,7 +486,7 @@ paths; the planning store is read through the store adapter, `sources/store.py`)
 | `burn-down-audit` | every plan and story file of the planning store (`store.ticket_files`, `frontmatter-duplicate-keys`' own lister; doctor Story 83.6; an initiative the adapter cannot list is one `burn-down-audit-unevaluable` WARN): its frontmatter (`chain._frontmatter_parse_text`: `context:` and `status:`), and, for a burn-down story that reads `done`, its `## Audit` section's Markdown tables; the text of a spec whose frontmatter cannot be read, for the burn-down how-to's path |
 | `ticket-trace` | the nine initiatives through the store adapter; for each, the JSON reports of `tickets.py trace` and `tickets.py status` run from Doctor's checkout (`store.checkout_tickets_script`) with the judged tree as `--project-root`; each initiative ticket's requirement lines (`store.initiative_ticket`) |
 | `spec-lint` | the nine initiatives through the store adapter; for each, the ticket files `store.lint_tickets` hands (the initiative ticket and every epic and story ticket under it), passed to the `spec_lint.py` Doctor's package carries (`store.packaged_spec_lint_script`, `bmad_spec_lint/`; doctor Story 87.1, DOCTOR-CAP-114) and its JSON report |
-| `home-path-citations` | the git index (`git ls-files -s`: each tracked path with its mode; a symbolic link and a submodule are not read) and, as UTF-8 text, each tracked `.md`, `.mdc`, `.toml`, `.yaml`, `.yml` and `.json` file under the skill tree (`skill_tree.SKILLS_ROOT`), the planning store (`store.store_rel()`), `docs/`, `.agents/memory/`, `.cursor/rules/`, `archive/` and the root instruction files; the `skills` keys of `skills-lock.json`, which name the vendored skill folders that are skipped |
+| `home-path-citations` | the git index (`git ls-files -s`: each tracked path with its mode; a symbolic link and a submodule are not read) and, as UTF-8 text, each tracked `.md`, `.mdc`, `.toml`, `.yaml`, `.yml` and `.json` file under the skill tree (`skill_tree.SKILLS_ROOT`), the planning store (`store.store_rel()`), `docs/`, `.agents/memory/`, `.cursor/rules/` and the root instruction files; the `skills` keys of `skills-lock.json`, which name the vendored skill folders that are skipped |
 | `id-mint-collision` | `refs/remotes/origin/main` and `HEAD` (`git merge-base`, `git rev-parse`, `git symbolic-ref`); for each other tip, its merge base with `HEAD` and whether that is behind the merge base with `origin/main` (`git merge-base`, `git merge-base --is-ancestor`), and the ids this branch mints that the merge base already holds, read as below; every local branch and remote-tracking ref (`git for-each-ref --no-merged`, twice: not contained in `origin/main`, not contained in `HEAD`; each tip's committer date against the window and its commit), and this branch's own upstream (`git for-each-ref --format=%(upstream)` and the refs of its own name under each remote), which is skipped; the files that hold ids, as the store adapter names them (`store.initiative_ticket_rel`, `store.breakdown_rel`, `store.epic_breakdown_rel`, picked from `git diff --name-status` of the store folder: this branch against the merge base, each other tip against its own merge base with `origin/main`) read as blobs with `git show <commit>:<path>` (an initiative ticket's requirement lines, an initiative's `[[epic]]` tables, an epic's `[[entry]]` tables); no working tree and no ref write |
 | `policy-enforcers` | `AGENTS.md` (the lines of its `## Policy` section), `docs/governance/policy-enforcers.toml` (the map), `docs/governance/guild-roster.json` (the `session_denials` ids), `scripts/detectors.py` (parsed, never imported: its `_DOCTOR_SOURCE_TASKS` names) and the `scripts/*_check.py`, `docs/dashboard/check_*.py` and `scripts/ci_surface_gates.py` files that declare `DETECTOR = {...}` (its `scope` is read: only `repo` runs at the merge bar), and each test file a `test` enforcer names (parsed, never run); plain file reads, offline |
 

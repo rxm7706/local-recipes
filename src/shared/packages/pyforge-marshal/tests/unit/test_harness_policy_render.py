@@ -114,7 +114,7 @@ def test_full_composition_maps_all_twelve_keys_and_keeps_template_baseline_elsew
     assert doc["gates"]["retrospective"] == "notify"
     assert doc["review"]["enabled"] is True
     assert doc["sweep"]["auto"] == "never"
-    assert doc["dev"]["skill"] == "bmad-dev-auto"
+    assert "dev" not in doc
     assert doc["stories"]["source"] == "sprint-status"
     assert doc["mux"] == {}
 

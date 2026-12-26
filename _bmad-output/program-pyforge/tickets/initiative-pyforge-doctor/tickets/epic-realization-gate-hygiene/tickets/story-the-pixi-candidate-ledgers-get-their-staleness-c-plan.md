@@ -119,8 +119,8 @@ content rather than by code.
 - verdicts: 0 findings — high 0, medium 0, low 0, false 0, maybe-false 0
 - findings: (none — self-review after green test suite)
 
-## Criteria from v6 epics.md (Story 21.7)
+## Criteria (Story 21.7)
 
-**Type:** feature • **Effort:** S • **Deps:** — (precondition: `spec-pixi-candidate-currency` carries `status: ready` (added by `bmad-spec` from its memlog this same pass)) • **FR/AD:** spec-pixi-candidate-currency CAP-4 • batch § 2.2 doctor-B6
+**Type:** feature • **Effort:** S • **Deps:** — (precondition: `spec-pixi-candidate-currency` carries `status: ready` (added by `bmad-agent-po` from its memlog this same pass)) • **FR/AD:** spec-pixi-candidate-currency CAP-4 • batch § 2.2 doctor-B6
 **Surface:** a new `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/pixi_currency.py`, its entry in `sources/__main__.py`'s `DISPATCH`, `pixi.toml` (one `detectors` row + the task), `tests/unit/`, `.claude/skills/conda-forge-expert/tests/meta/test_all_scripts_runnable.py` if a wrapper is added
 **Given** all five of `spec-pixi-candidate-currency`'s CAPs are uncovered by any doctor epic or FR, and DOCTOR-CAP-69 — the advisory ledger-staleness check, the Spec's own linchpin (*"that answer is demonstrably still current … because DOCTOR-CAP-69's staleness check would have flagged it otherwise"*) — has no module in `sources/` and no dispatch entry, while the drift it exists to catch is already live (the Dream audited 44 candidates over 64 commented dependency lines; `pixi.toml` has moved, with **45 commits** to it since the last currency pass) **When** the check ships as one small source **Then** it reports how far each of the Dream's four ledgers has fallen behind `pixi.toml`'s own commit history, the staleness threshold is a **declared policy value** rather than a literal buried in the module, the finding is `warn` at most and never gates (the fleet's one fail-closed gate is not doctor's), it degrades to a named finding when a ledger or `pixi.toml` cannot be read, and DOCTOR-CAP-66/2/3/5 are left alone — they are descriptions of ledgers the Dream already contains, satisfied by its own content, not by code

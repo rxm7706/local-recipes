@@ -9,14 +9,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py
   - scripts/failure_catalog_check.py
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
 deferred: []
 declared_low_risk: false
 ---
@@ -27,7 +24,7 @@ declared_low_risk: false
 
 **Problem:** 25 open rows (8 medium, 17 low) sit on conda-forge-expert, the failure catalog it generates and the script that checks it, the db-gpt recipe, and the records of the CFE-rebuild campaign Story 15.1 closed. In CFE, the failure catalog's symptom signatures carry tokens that cannot diagnose, its fenced-block and enforced-by heuristics are narrow, and the YAML has no schema version. Its check matches one spelling of a check code and tells drift by a stderr string. The commands cheatsheet misses `test-ci`, strip-on-push was never re-checked against a real published feedstock, the SM-4 free-inheritance record waits on a re-run, and marshal's sync baseline lags CFE's version. In the records, the resume header points a session at one slice, the slice map and `spec-12-5` carry stale or unsourced text, and the rebuild Spec's ruling cites an unqualified MASON-CAP-19. Seven rows name surfaces Story 15.1 retired or a fix already on main.
 
-**Approach:** Go through `conda-forge-expert` (Rule 1). Fix each CFE row in code with a test that fails without it, and land every CFE-surface edit in one commit whose subject starts `retro(cfe):` and whose CFE `CHANGELOG.md` gets a semver entry (AD-15, FR-47). Correct the campaign records in place with dated notes; the rebuild Spec's `SPEC.md` changes only through its `.memlog.md` and a `bmad-spec` re-derive. Close a row whose surface Story 15.1 retired, or whose fix is already on main, on the cited line that records it.
+**Approach:** Go through `conda-forge-expert` (Rule 1). Fix each CFE row in code with a test that fails without it, and land every CFE-surface edit in one commit whose subject starts `retro(cfe):` and whose CFE `CHANGELOG.md` gets a semver entry (AD-15, FR-47). Close a row whose surface Story 15.1 retired, or whose fix is already on main, on the cited line that records it.
 
 Ledger key: `27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals`.
 Type / Effort / Deps: fix / L / —.
@@ -44,9 +41,8 @@ Type / Effort / Deps: fix / L / —.
 - Given a check code written `code = "X"` or `"code": "X"` When the pointers lint runs Then the pointer resolves; given the generator failing for a reason other than drift When `check_drift` runs Then it reports a broken generator by the generator's exit code 2, without reading stderr text
 - Given the commands cheatsheet When the CFE meta suite runs Then it reds a CFE test task the cheatsheet does not name, and `test-ci` is named
 - Given a fixture copy of a real published feedstock recipe When the strip-on-push path runs on a local recipe carrying `cfe-*` keys Then none survives
-- Given `mason recipe optimize` re-run When the SM-4 record in `epics.md` § Story 5.4 is read Then it carries the observed verb-level delta and its date
+- Given `mason recipe optimize` re-run When the SM-4 record in `tickets.toml` § Story 5.4 is read Then it carries the observed verb-level delta and its date
 - Given this story's CFE bump When `_bmad-output/projects/pyforge-marshal/.sync-baseline.json` is re-stamped Then its `skill_version` equals the CFE version this story lands
-- Given the campaign records When a session resumes Then `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`'s header says the campaign is closed; and `slice-map.md`, `spec-12-5` and the rebuild Spec carry the corrections DW-12-6-2, DW-12-4-1 and DW-12-5-1 to DW-12-5-5 name, with dated notes and the ruling's own words kept
 - Given `DW-12-1-2`, `DW-12-3-2`, `DW-12-6-3`, `DW-12-6-4`, `DW-12-7-1`, `DW-12-7-2`, `DW-13-2-3` When this story closes them Then each `verified:` line cites the live line that records the retirement or the fix
 - Given this story lands When its CFE-surface commit is read Then its subject starts `retro(cfe):`, it moves `.claude/skills/conda-forge-expert/CHANGELOG.md` with a semver entry and the version carriers, and it touches no `src/shared/packages/pyforge-mason/` path; CFE's own suite (`test-ci`) stays green
 - Given this story lands When its deferred-work rows are read Then each of `DW-7-1-1`, `DW-7-1-2`, `DW-7-1-3`, `DW-7-1-4`, `DW-7-2-1`, `DW-7-2-2`, `DW-12-2-3`, `DW-17-2-1`, `DW-5-4-1`, `DW-15-1-1`, `DW-13-2-3`, `DW-12-1-2`, `DW-12-6-1`, `DW-12-6-4`, `DW-12-6-3`, `DW-12-6-2`, `DW-12-4-1`, `DW-12-5-1`, `DW-12-5-2`, `DW-12-5-3`, `DW-12-5-4`, `DW-12-5-5`, `DW-12-7-1`, `DW-12-7-2`, `DW-12-3-2` is closed with a `resolution:` naming this story and a `verified:` line citing the `path:line` it fixed
@@ -54,9 +50,9 @@ Type / Effort / Deps: fix / L / —.
 
 ## Boundaries & Constraints
 
-**Always:** Invoke `conda-forge-expert` before any CFE edit (Rule 1); where this spec conflicts with the skill, the skill wins and this spec records the deviation. Land every CFE-surface edit (`.claude/skills/conda-forge-expert/**`) in one commit whose subject starts `retro(cfe):` and which moves the CFE `CHANGELOG.md` with a semver entry and its version carriers (`SKILL.md`, `config/skill-config.yaml`, `MANIFEST.yaml`); four station guards red a CFE touch without both (AD-15, FR-47). `scripts/failure_catalog_check.py` and its test may ride in that commit; the campaign records and ledger edits go in a separate commit, and no commit of this story touches Mason's package. Change the rebuild Spec's `SPEC.md` only through its `.memlog.md` (`uv run _bmad/scripts/memlog.py append`) and a `bmad-spec` re-derive; if the pre-shell hook refuses the render, stop and ask the operator. Keep each operator ruling's own words: corrections are dated notes or bracketed readings. Name every governed path you change on the owning Spec's `.memlog.md` and on each co-governor `spec-surface` names (`spec-packaging-factory` governs the CFE surface), then run `python scripts/spec_surface_reconcile.py`.
+**Always:** Invoke `conda-forge-expert` before any CFE edit (Rule 1); where this spec conflicts with the skill, the skill wins and this spec records the deviation. Land every CFE-surface edit (`.claude/skills/conda-forge-expert/**`) in one commit whose subject starts `retro(cfe):` and which moves the CFE `CHANGELOG.md` with a semver entry and its version carriers (`SKILL.md`, `config/skill-config.yaml`, `MANIFEST.yaml`); four station guards red a CFE touch without both (AD-15, FR-47). `scripts/failure_catalog_check.py` and its test may ride in that commit; the campaign records and ledger edits go in a separate commit, and no commit of this story touches Mason's package. Change the rebuild Spec's initiative ticket only through its `.memlog.md` (`uv run _bmad/scripts/memlog.py append`) and a `bmad-agent-po` re-derive; if the pre-shell hook refuses the render, stop and ask the operator. Keep each operator ruling's own words: corrections are dated notes or bracketed readings. Name every governed path you change on the owning Spec's `.memlog.md` and on each co-governor `spec-surface` names (`spec-packaging-factory` governs the CFE surface), then run `python scripts/spec_surface_reconcile.py`.
 
-**Never:** Never touch `src/shared/packages/pyforge-mason/**`: those rows are Story 27.1's, and no commit may touch both Mason's package and the CFE surface (`mason-cfe-surface-check`). Never push to a feedstock or open a feedstock, staged-recipes or upstream PR. Never re-open the CFE-rebuild campaign or restore a retired mirror. Never hand-edit a `SPEC.md`. Never close a row without a cited `verified:` line.
+**Never:** Never touch `src/shared/packages/pyforge-mason/**`: those rows are Story 27.1's, and no commit may touch both Mason's package and the CFE surface (`mason-cfe-surface-check`). Never push to a feedstock or open a feedstock, staged-recipes or upstream PR. Never re-open the CFE-rebuild campaign or restore a retired mirror. Never hand-edit an initiative ticket. Never close a row without a cited `verified:` line.
 
 </intent-contract>
 
@@ -78,7 +74,7 @@ code before editing.
 
 - `DW-12-2-3` (low) — `.claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md` lists `test-ci` beside test / test-all / test-coverage / test-recipes, and a CFE meta-test reds a CFE test task the cheatsheet does not name.
 - `DW-17-2-1` (medium) — Re-check the strip-on-push path (`SKILL.md` step 8b, G60, G62) against a real published feedstock recipe, by read-only fetch with no push: no `cfe-*` key survives; pin it with a test over a fixture copy of that recipe.
-- `DW-5-4-1` (low) — CFE MINORs from efforts outside Mason's chain have landed since v8.82.0: re-run `mason recipe optimize` on a recipe and append the observed verb-level delta to the SM-4 record in `epics.md` § Story 5.4.
+- `DW-5-4-1` (low) — CFE MINORs from efforts outside Mason's chain have landed since v8.82.0: re-run `mason recipe optimize` on a recipe and append the observed verb-level delta to the SM-4 record in `tickets.toml` § Story 5.4.
 - `DW-15-1-1` (low) — `_bmad-output/projects/pyforge-marshal/.sync-baseline.json` reads `skill_version` 8.90.5 against CFE 8.91.3: re-stamp it with `python scripts/bmad_drift_check.py --write-baseline` after this story's CFE bump (AGENTS.md § Keeping the BMAD planning docs accurate).
 
 ### The db-gpt recipe (1)
@@ -87,20 +83,14 @@ code before editing.
 
 ### The closed CFE-rebuild campaign's records (14)
 
-- `DW-12-1-2` (medium) — Both compiled slices are `retired` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:547`, `:679`) and clause (a) does not gate `retired`: close on those lines. The guard still refuses a gated status whose equivalence is not green.
-- `DW-12-6-1` (medium) — The HOW TO RESUME header (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:11`) says the campaign is closed and that every slice's `next_action` is history, instead of sending a session to `current_focus` alone.
-- `DW-12-6-4` (low) — Slice 1's `brief_path` is null since Story 15.1 retired the slice (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:657`): close on that line.
-- `DW-12-6-3` (low) — Slice 2's Tier-3 brief went with the retirement and its `brief_path` is null (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:830`): close on that line.
+- The guard still refuses a gated status whose equivalence is not green.
 - `DW-12-6-2` (low) — `slice-map.md` gains a dated correction: `test-skill.py` is an ad-hoc script outside Slice 2's canonical set, and `failure_catalog_generator.py` (added after the map) is named.
 - `DW-12-4-1` (medium) — `spec-12-5`'s Code Map names the nested `campaign.re_scope_gate.pre_conditions.d_ownership_decision` field Story 12.4 landed, as a dated Spec Change Log entry.
-- `DW-12-5-1` (low) — The operator ruling's "authored on and its stories carried by" gets a bracketed reading in `spec-12-5` and `campaign-state.yaml`, and the rebuild Spec's memlog records the reading for its `SPEC.md` copy; the ruling's own words stay.
-- `DW-12-5-2` (low) — The ruling's "MASON-CAP-19" is qualified as `spec-pyforge-steward` STEWRD-CAP-19 in `spec-12-5` and, through the rebuild Spec's memlog and a `bmad-spec` re-derive, in its `SPEC.md`.
-- `DW-12-5-3` (low) — The rebuild Spec's Open Questions item 1 and Non-goals §3 cross-reference each other (memlog entry, then a `bmad-spec` re-derive).
+- `DW-12-5-1` (low) — The operator ruling's "authored on and its stories carried by" gets a bracketed reading in `spec-12-5` and `campaign-state.yaml`, and the rebuild Spec's memlog records the reading for its initiative ticket copy; the ruling's own words stay.
+- `DW-12-5-2` (low) — The ruling's "MASON-CAP-19" is qualified as `spec-pyforge-steward` STEWRD-CAP-19 in `spec-12-5` and, through the rebuild Spec's memlog and a `bmad-agent-po` re-derive, in its initiative ticket.
+- `DW-12-5-3` (low) — The rebuild Spec's Open Questions item 1 and Non-goals §3 cross-reference each other (memlog entry, then a `bmad-agent-po` re-derive).
 - `DW-12-5-4` (low) — `spec-12-5`'s Code Map (`:80`) describes the in-place annotation the story used instead of citing Story 5.4's resolution-record pattern.
 - `DW-12-5-5` (low) — `spec-12-5`'s `context:` lists the sources the ruling's rationale rests on (steward's MASON-CAP-19 material, the Phase-T / Epic-13 claim).
-- `DW-12-7-1` (medium) — The compiled `cfe-recipe-lifecycle` package is retired (absent from `.claude/skills/`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:679`), and the live CFE scripts resolve the repo root through `_paths.get_repo_root()`'s marker walk: close on those lines.
-- `DW-12-7-2` (low) — The retired package's Design Notes went with it: close on `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:679`.
-- `DW-12-3-2` (medium) — The compiled `cfe-recipe-generation` package and its `metadata.json` are retired (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:547`): close on that line.
 
 ## Binding
 
@@ -149,15 +139,14 @@ Follow-up review recommendation: false (one low patch only).
 Verification: `python scripts/spec_surface_reconcile.py` exit 0; `pixi run --frozen -e pyforge-mason pyforge-mason-test` exit 0 (1609+12); `pixi run --frozen -e pyforge-guild lint-types` exit 0; CFE `test_cfe_push_strip.py` 4/4.
 Residual risks: squash `wip:` commits before merge; optional follow-up to automate conda-forge.yml strip in tests.
 
-## Criteria from v6 epics.md (Story 27.2)
+## Criteria (Story 27.2)
 
 As the operator burning down mason's deferred-work ledger,
 I want every open medium and low row on conda-forge-expert, its failure catalog and the closed CFE-rebuild campaign's records fixed where it sits,
 So that each row closes on the line that fixed it and the ledger keeps only what is still open.
 
 **Type:** fix • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-14, MASON-CAP-17, MASON-CAP-19, MASON-CAP-21, MASON-CAP-22, MASON-CAP-23, MASON-CAP-34 (no new CAP; a fix carries no flag, `spec-feature-flag-governance` Q1); AD-1; AD-15; CFE Rule 1 + Rule 2
-**Surface:** `.claude/skills/conda-forge-expert/` (`scripts/failure_catalog_generator.py`, `config/failure-catalog.yaml`, `quickref/commands-cheatsheet.md`, tests, the version carriers) in one `retro(cfe): …` commit; `scripts/failure_catalog_check.py` and its test; `_bmad-output/projects/pyforge-marshal/.sync-baseline.json` (re-stamped); `epics.md` § Story 5.4's SM-4 record; the campaign records under `specs/spec-conda-forge-expert-rebuild/` (`campaign-state.yaml`, `slice-map.md`, its `.memlog.md`, `SPEC.md` by `bmad-spec` only) and `specs/spec-12-5-…`; and the deferred-work rows it closes. No `src/shared/packages/pyforge-mason/` path.
-**Spec:** `planning-artifacts/specs/spec-27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals.md` (the row-by-row fixes)
+**Surface:** `.claude/skills/conda-forge-expert/` (`scripts/failure_catalog_generator.py`, `config/failure-catalog.yaml`, `quickref/commands-cheatsheet.md`, tests, the version carriers) in one `retro(cfe): …` commit; `scripts/failure_catalog_check.py` and its test; `_bmad-output/projects/pyforge-marshal/.sync-baseline.json` (re-stamped); `tickets.toml` § Story 5.4's SM-4 record; the campaign records under `specs/spec-conda-forge-expert-rebuild/` (`campaign-state.yaml`, `slice-map.md`, its `.memlog.md`, the initiative ticket by `bmad-agent-po` only) and `specs/spec-12-5-…`; and the deferred-work rows it closes. No `src/shared/packages/pyforge-mason/` path.
 **Closes (25; 8 medium, 17 low):** DW-7-1-1, DW-7-1-2, DW-7-1-3, DW-7-1-4, DW-7-2-1, DW-7-2-2, DW-12-2-3, DW-17-2-1, DW-5-4-1, DW-15-1-1, DW-13-2-3, DW-12-1-2, DW-12-6-1, DW-12-6-4, DW-12-6-3, DW-12-6-2, DW-12-4-1, DW-12-5-1, DW-12-5-2, DW-12-5-3, DW-12-5-4, DW-12-5-5, DW-12-7-1, DW-12-7-2, DW-12-3-2
 **Given** the rows above, each read against the live tree first, and `conda-forge-expert` invoked before any CFE edit (Rule 1)
 **When** each CFE row is fixed with a test and the campaign records are corrected with dated notes

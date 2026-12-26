@@ -11,4 +11,3 @@ Removing one `[[tool.mypy.overrides]]` entry shows only that module's errors; re
 
 **How to apply:** Measure with all overrides off in a scratch copy, then restore and tighten one module at a time.
 
-**Source:** archive/.claude/memory/feedback/traps-met-renaming-and-then-removing-a-cli-spelling-2026-11.md item (5)

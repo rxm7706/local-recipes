@@ -53,7 +53,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not import marshal's (or any station's) internals.
 - Do not change a verdict when no stray ref exists.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -86,7 +86,7 @@ Ledger status at mint: `backlog`.
 
 Verified clean: every `run_git` / `_git` / subprocess path in the package — the five sites were the only branch reads, no source takes a base from env, policy or feed, and nothing introspects the signatures; with no stray ref the new defaults' findings are byte-identical to the short-name call in a PR-style detached clone, push-to-main, no `origin` remote, default branch `trunk` and a shallow clone; `detectors.yml` checks out with `fetch-depth: 0`, so `refs/remotes/origin/main` exists in CI and the PR shape degrades exactly as before; a tag `main` AHEAD of the branch now correctly reads `done-but-unmerged`; the new tests show trap and fix, and the route-3 test fails on the old short name.
 
-- `[medium]` `[patch]` **`detectors-ci` red on six new cap-citation findings** — marshal's two CAP ids cited unqualified in `epics.md`, this spec and the memlog read as Doctor's own ids. **Fix:** `marshal:CAP-270` / `marshal:CAP-271` throughout (the Dream and DOCTOR-CAP-85 too).
+- `[medium]` `[patch]` **`detectors-ci` red on six new cap-citation findings** — marshal's two CAP ids cited unqualified in `tickets.toml`, this spec and the memlog read as Doctor's own ids. **Fix:** `marshal:CAP-270` / `marshal:CAP-271` throughout (the Dream and DOCTOR-CAP-85 too).
 - `[low]` `[note]` `spec-surface` red until the landing reconcile (`pyforge/doctor/refs.py` on the co-governor `spec-pyforge-core`; the new tests on `spec-pyforge-doctor`) — done at landing, naming the paths.
 - `[low]` `[patch]` **The FAIL remedy handed git the short name** — with a local `origin/main` shadow, `git checkout origin/main -- <ledger>` restored the shadow's blob. **Fix:** the remedy names the full ref; AC-4 amended (the one field that changes without a stray ref) — pinned only after review 2 (see there).
 - `[low]` `[patch]` **The meta scan missed the spellings marshal's reviews hardened** (function-local bindings, `or` / conditionals, `+` / `%` / `format`, imported constants, `main^`, `args=`, argv variables, starred args, call-site keywords, `base_branch` / `since` defaults). **Fix:** ported marshal 61.1's rendering and scoping, plus git-argv and call-site keyword collection; a second self-test pins every spelling; the live tree stays clean and the pre-change tree flags all five sites and the calls that consume them.
@@ -105,7 +105,7 @@ Verified clean: the remedy names `refs/remotes/origin/main` with no substitution
 - `[nit]` `[patch]` `pyforge/doctor/refs.py` cited marshal's ids unqualified — now `marshal:CAP-270` / `marshal:CAP-271`.
 - `[low]` `[note]` `spec-surface` red until the landing reconcile — done at landing.
 
-## Criteria from v6 epics.md (Story 31.1)
+## Criteria (Story 31.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-18, spec-pyforge-doctor DOCTOR-CAP-85 • marshal:CAP-270, marshal:CAP-271
 **difficulty:** low
@@ -119,6 +119,6 @@ Verified clean: the remedy names `refs/remotes/origin/main` with no substitution
 **Status:** done
 **Outcome (2026-09-27):** landed with two independent reviews (FAIL, PASS with lows, both fixed); tracked spec `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-names-the-refs-it-judges-by-their-full-re/tickets/story-every-doctor-source-names-the-branch-it-reads-by-plan.md`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-18` (FR-18). Restored `DOCTOR-REQ-18` on `archive-v6/epics.md` line 2539: Story 31.1's `FR/AD` line names `FR-18`.
+The entry covers `DOCTOR-REQ-18` (FR-18).

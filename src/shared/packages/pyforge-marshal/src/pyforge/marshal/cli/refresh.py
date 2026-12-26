@@ -8,15 +8,7 @@ home is reported, never silently omitted); fast-forward ONLY a clean tree
 (dirty homes refused by name; never force-push; never a switch of the checkout's active project);
 push the updated branch targeting ``loop/<slug>`` only; re-render
 ``.bmad-loop/policy.toml`` via the SAME ``write_policy_toml`` path
-``marshal config --write-harness-policy`` uses; sync the station's Tier-3
-``sprint-status.yaml`` from its tracked ``sprint-status-ledger.yaml``
-through ``scripts/promote_sprint_status.py --feed-only`` (found live
-2026-09-10 that nothing kept the feed in sync with the tracked ledger, so
-``marshal factory spin``/``bmad-loop`` silently saw a stale story set while
-``marshal factory dispatch``/``bmad-build-auto`` correctly read the ledger;
-Story 107.1 replaced the ``sprint_plan.py generate`` run that did this from
-``epics.md``, whose 60-character slugs put a second key for every long title
-into every feed, 550 of them on 2026-10-25). Each step reports
+``marshal config --write-harness-policy`` uses. Each step reports
 ``done | skipped | failed``. A home whose fast-forward succeeded but whose
 policy re-render did not is marked ``incomplete`` (FR-135).
 
@@ -26,20 +18,15 @@ Finding codes:
 - ``MRS-REFRESH-003`` -- dirty-tree refusal / FF failure / push failure
 - ``MRS-REFRESH-006`` -- harness-policy re-render failure
 - ``MRS-REFRESH-007`` -- FF succeeded without successful re-render (incomplete)
-- ``MRS-REFRESH-008`` -- sprint-status.yaml regeneration failure
-
-No Story 15.2 ledger-promotion scope.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 from pyforge.core.flags import kill_switch_on
-from pyforge.core.process import PosixProcess, ProcessError
 
 from ..adapters.harness_bmadloop import HarnessPolicyWriteError, write_policy_toml
 from ..adapters.vcs_git import GitVcs, VcsCommandError
@@ -51,7 +38,6 @@ from ..core.refresh import (
     STEP_FAST_FORWARD,
     STEP_PUSH,
     STEP_RENDER_POLICY,
-    STEP_SYNC_STATUS,
     HomeRefreshResult,
     RefreshStep,
     home_result_to_dict,
@@ -73,12 +59,7 @@ _MRS_REFRESH_002 = "MRS-REFRESH-002"
 _MRS_REFRESH_003 = "MRS-REFRESH-003"
 _MRS_REFRESH_006 = "MRS-REFRESH-006"
 _MRS_REFRESH_007 = "MRS-REFRESH-007"
-_MRS_REFRESH_008 = "MRS-REFRESH-008"
-
 _DEFAULT_BASE = "main"
-_SYNC_STATUS_TIMEOUT_S = 60
-
-
 # Story 110.25 (FTFLAG-CAP-7): the kill switch for CAP-267, spelled literally.
 REFRESH_PROVEN_PUSH_FLAG_KEY = "pyforge.marshal.refresh_proven_push"
 
@@ -164,71 +145,6 @@ def _render_policy_step(slug: str, home: Path, findings: list[Finding]) -> Refre
         return RefreshStep(STEP_RENDER_POLICY, "failed", str(exc))
 
 
-def _sync_status_step(slug: str, git_repo_root: Path, findings: list[Finding]) -> RefreshStep:
-    """Sync ``slug``'s Tier-3 ``sprint-status.yaml`` from its tracked
-    ``sprint-status-ledger.yaml`` with ``scripts/promote_sprint_status.py
-    --feed-only`` (Story 107.1): stale-slug copies of ledger stories are
-    dropped, the ledger's ``done``/``blocked`` values and missing keys are
-    pulled forward, a value the feed has advanced is kept, and the tracked
-    ledger is never written. Writes to the SHARED physical
-    ``_bmad-output/projects/<slug>/`` location every worktree symlinks to --
-    independent of any loop home's own git state, so this runs on every call
-    regardless of the fast-forward outcome above."""
-    project_dir = git_repo_root / "_bmad-output" / "projects" / slug
-    ledger = project_dir / "planning-artifacts" / "sprint-status-ledger.yaml"
-    if not ledger.is_file():
-        return RefreshStep(STEP_SYNC_STATUS, "skipped", "no sprint-status-ledger.yaml")
-    script = git_repo_root / "scripts" / "promote_sprint_status.py"
-    if not script.is_file():
-        return RefreshStep(STEP_SYNC_STATUS, "skipped", "promote_sprint_status.py not found")
-    argv = [sys.executable, str(script), "--project", slug.removeprefix("pyforge-"), "--feed-only"]
-    # Story 52.1 (SPEC-pyforge-core CAP-6): routed through the ONE sanctioned
-    # subprocess seam. `PosixProcess.run` never raises for a non-zero exit
-    # (that case is classified below) and raises `ProcessError` for the
-    # launch/timeout failures the raw `(OSError, subprocess.TimeoutExpired)`
-    # clause used to catch. Two seam deltas are intentional: `stdin=DEVNULL`
-    # (a child that prompts reads EOF instead of hanging) and
-    # `encoding="utf-8", errors="replace"` (undecodable output is replaced,
-    # never raised as a decode error).
-    try:
-        result = PosixProcess().run(argv, cwd=git_repo_root, timeout_s=_SYNC_STATUS_TIMEOUT_S)
-    except ProcessError as exc:
-        findings.append(
-            Finding(
-                code=_MRS_REFRESH_008,
-                severity=Severity.WARN,
-                message=f"home {slug!r}: sprint-status sync failed to launch: {exc}",
-                path=str(project_dir),
-            )
-        )
-        return RefreshStep(STEP_SYNC_STATUS, "failed", str(exc))
-    try:
-        report = json.loads(result.stdout) if result.stdout else {}
-    except json.JSONDecodeError:
-        report = {}
-    if result.returncode != 0 or not report.get("ok"):
-        detail = report.get("error") or result.stderr.strip() or result.stdout.strip()
-        findings.append(
-            Finding(
-                code=_MRS_REFRESH_008,
-                severity=Severity.WARN,
-                message=f"home {slug!r}: sprint-status sync failed: {detail}",
-                path=str(project_dir),
-            )
-        )
-        return RefreshStep(STEP_SYNC_STATUS, "failed", detail)
-    if report.get("skipped"):
-        return RefreshStep(STEP_SYNC_STATUS, "skipped", str(report["skipped"]))
-    dropped = report.get("dropped") or []
-    kept = report.get("kept") or []
-    repaired = report.get("repaired") or []
-    parts = [f"{len(repaired)} repaired, {len(dropped)} stale-slug dropped"] if dropped or repaired else []
-    if kept:
-        # A stale key further along than the ledger's key is kept for a `--rekey` (Story 107.1).
-        parts.append(f"{len(kept)} stale-slug kept (ahead of the ledger; re-key with --rekey)")
-    return RefreshStep(STEP_SYNC_STATUS, "done", ", ".join(parts) or "in sync")
-
-
 def _refresh_one_home(
     *,
     vcs: VcsPort,
@@ -261,7 +177,6 @@ def _refresh_one_home(
             fast_forward=RefreshStep(STEP_FAST_FORWARD, "skipped", "home unreadable"),
             push=RefreshStep(STEP_PUSH, "skipped", "home unreadable"),
             render_policy=RefreshStep(STEP_RENDER_POLICY, "skipped", "home unreadable"),
-            sync_status=_sync_status_step(slug, git_repo_root, findings),
         )
         return HomeRefreshResult(
             slug=slug,
@@ -290,7 +205,6 @@ def _refresh_one_home(
             fast_forward=RefreshStep(STEP_FAST_FORWARD, "failed", f"dirt probe failed: {exc}"),
             push=RefreshStep(STEP_PUSH, "skipped", "fast-forward did not succeed"),
             render_policy=RefreshStep(STEP_RENDER_POLICY, "skipped", "dirt probe failed"),
-            sync_status=_sync_status_step(slug, git_repo_root, findings),
         )
         return HomeRefreshResult(
             slug=slug,
@@ -321,7 +235,6 @@ def _refresh_one_home(
             fast_forward=RefreshStep(STEP_FAST_FORWARD, "failed", "dirty working tree"),
             push=RefreshStep(STEP_PUSH, "skipped", "fast-forward refused"),
             render_policy=render_step,
-            sync_status=_sync_status_step(slug, git_repo_root, findings),
         )
         return HomeRefreshResult(
             slug=slug,
@@ -360,7 +273,6 @@ def _refresh_one_home(
                 fast_forward=RefreshStep(STEP_FAST_FORWARD, "failed", str(exc)),
                 push=RefreshStep(STEP_PUSH, "skipped", "fast-forward did not succeed"),
                 render_policy=render_step,
-                sync_status=_sync_status_step(slug, git_repo_root, findings),
             )
             return HomeRefreshResult(
                 slug=slug,
@@ -409,7 +321,6 @@ def _refresh_one_home(
         fast_forward=ff_step,
         push=push_step,
         render_policy=render_step,
-        sync_status=_sync_status_step(slug, git_repo_root, findings),
     )
     incomplete = is_incomplete_refresh(steps)
     if incomplete:

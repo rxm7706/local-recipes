@@ -9,21 +9,20 @@ baseline_revision: '8519bd3a835fad95a455b4b9e7eb198910693bb0'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-read-only-live-attach-plan.md
 warnings: []
 deferred:
   - summary: >-
-      epics.md still shows Story 20.2 (and 20.1) as "Status: backlog" even though the
+      tickets.toml still shows Story 20.2 (and 20.1) as "Status: backlog" even though the
       spec/ledger have progressed past that.
     evidence: |-
-      Confirmed by grep: epics.md:1801 reads "Status: backlog" for Story 20.2, and 20.1's
-      entry (epics.md:1791) shows the same staleness despite 20.1 being fully done
-      (sprint-status-ledger.yaml + its spec file both say done). This story's own commits
-      don't touch epics.md's Status field either -- that field is evidently synced on a
+      Confirmed by grep: tickets.toml:1801 reads "Status: backlog" for Story 20.2, and 20.1's
+      entry (tickets.toml:1791) shows the same staleness despite 20.1 being fully done
+      (the tracked ledger + its spec file both say done). This story's own commits
+      don't touch tickets.toml's Status field either -- that field is evidently synced on a
       separate, coarser cadence than per-story implementation work.
-    location: _bmad-output/projects/pyforge-atlas/planning-artifacts/epics.md:1791,1801
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml:1791,1801
     severity: low
   - summary: >-
       The parity fixture only exercises INTEGER/VARCHAR/DOUBLE columns, not the data
@@ -71,12 +70,12 @@ against (a) the library face (a `connect_reader`/`connect_writer` handle) and (b
 seeded-divergence negative test (mutate one face's fixture row; the gate must fail and name the
 divergence). This is a NEW, narrowly-scoped test suite — it must not be confused with, or added
 into, the pre-existing `tests/parity/` package, which covers a different kind of parity
-(legacy-`cf_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19) entirely unrelated to the
+(legacy-`conda_forge_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19) entirely unrelated to the
 ATLAS-CAP-19 query plane's two faces.
 
 ## Acceptance Criteria
 
-Lifted verbatim from `epics.md` (Story 20.2):
+Lifted verbatim from `tickets.toml` (Story 20.2):
 
 > **Given** both faces up on fixture data **When** the parity gate runs an identical query set
 > against the library face and the HTTP/Arrow face **Then** results agree row-for-row **And** a
@@ -127,7 +126,7 @@ B1/B4), a different concept the reviewer must not conflate with face parity; imp
   mirror (a single focused test module proving one named property, not a general framework).
 - `src/shared/packages/pyforge-atlas/tests/parity/` (`harness.py`, `parity_runner.py`,
   `PARITY_NOTES.md`, `fixtures/`) — EXISTING but a DIFFERENT kind of "parity"
-  (legacy-`cf_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19). Cited here ONLY as a
+  (legacy-`conda_forge_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19). Cited here ONLY as a
   naming-collision warning: this story's face-parity gate must NOT live in, or be confused
   with, this directory. A new test home is needed — no existing `tests/query_plane/` or similar
   directory exists yet (confirmed by directory listing); create one, e.g.
@@ -161,7 +160,7 @@ Reject rationale (representative, not exhaustive): duplicated protocol-helper co
 no shared comparison framework); the `tests/query_plane/` subdirectory is spec-mandated (Code
 Map explicitly calls for it), not a convention fragmentation; the AC's "filesystem-less
 consumers bind to the HTTP face" clause is ATLAS-CAP-19 background rationale restated in the AC
-prose, not an operationalized matrix row for this story to test; the sprint-status-ledger
+prose, not an operationalized matrix row for this story to test; the ledger
 key not being updated in this diff matches the established pattern (Story 20.1's ledger entry
 was updated in a separate follow-up docs commit, not its implementation commit); the
 sequential-vs-concurrent comparison approach is the only physically possible one given
@@ -192,7 +191,7 @@ pre-existing, unrelated `tests/parity/` package per the story's Never clause.
 exception-masking risk in `_shutdown_boot`, and a writer-connection leak-on-failure in the
 seeded-divergence test); 3 items deferred (1 medium — fixture lacks NULL/DATE/DECIMAL
 coverage for the exact divergence class this gate exists to catch; 2 low — stale
-`epics.md` status field, a pre-existing TOCTOU port-check race mirrored from Story 20.1's own
+`tickets.toml` status field, a pre-existing TOCTOU port-check race mirrored from Story 20.1's own
 tests); 16 items rejected as non-issues (spec-endorsed design choices, ATLAS-CAP-19 background
 rationale misread as a testable AC, physically-necessitated sequential-comparison approach,
 and patterns established/accepted by sibling Story 20.1).
@@ -231,7 +230,7 @@ Story 20.1's own established pattern for this dependency.
 - `pixi run -e pyforge-atlas kedro-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 - `pixi run -e pyforge-atlas kedro-catalog-check` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 19.2)
+## Criteria (Story 19.2)
 
 **Effort:** S • **Deps:** S-20.1 • **Status:** done
 **Given** both faces up on fixture data **When** the parity gate runs an identical query set

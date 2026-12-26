@@ -29,7 +29,7 @@ it: `read_spec_statuses` globs `docs/specs/*.md` and emits one `source="docs/spe
 `dashboard/app.py` (~line 519) names `docs/specs/*.md`. An empty directory is a silent no-op. However,
 `tests/integration/dashboard/test_dashboard_dryrun.py` (~line 297) asserts `(frame["source"] == "docs/specs").sum() >= 1`,
 so it fails on any local checkout once the directory empties. It is skipped on a fresh clone and in CI, where the
-gitignored `sprint-status.yaml` is missing. CHAIN-STANDARD §11 requires every reader to follow before the PR that empties
+gitignored `tickets.toml` is missing. CHAIN-STANDARD §11 requires every reader to follow before the PR that empties
 the directory.
 
 **Approach:** remove the `docs/specs` source from the frame: `read_spec_statuses`, the `specs_dir` default and parameter,
@@ -50,8 +50,8 @@ Type / Effort / Deps: chore / S / —.
 
 ## Acceptance Criteria
 
-- Given today's tree When the factory-status frame is built Then it has the build-stamp row, the `sprint-status.yaml` rows
-  and the `epics.md` row, and no `docs/specs` row
+- Given today's tree When the factory-status frame is built Then it has the build-stamp row, the `tickets.toml` rows
+  and the `tickets.toml` row, and no `docs/specs` row
 - Given `build_factory_status_frame` When it is called Then it takes no `specs_dir` argument
 - Given the factory-status page When it renders Then its text names no `docs/specs/` path
 - Given `test_dashboard_dryrun.py` When it runs with `docs/specs/` present or absent Then it passes
@@ -78,7 +78,7 @@ Type / Effort / Deps: chore / S / —.
 **Never:**
 - Do not move or edit anything under `docs/specs/` in this story.
 - Do not add a catalog dataset.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -141,7 +141,7 @@ Status: done
 
 **Residual risk:** None for this relay; doctor Story 37.1 still owns emptying `docs/specs/` on disk.
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** `spec-one-chain-per-station:CHNSTN-CAP-11` (CHAIN-STANDARD §11: readers follow the move)
 **Surface:**
@@ -154,7 +154,7 @@ Status: done
 **Given** the factory-status frame emits one `source="docs/specs"` row per legacy intake spec, and
 `test_dashboard_dryrun.py` asserts at least one such row
 **When** the `docs/specs` source is removed
-**Then** the frame carries the build-stamp, `sprint-status.yaml` and `epics.md` rows only, and the page text no longer names
+**Then** the frame carries the build-stamp, `tickets.toml` and `tickets.toml` rows only, and the page text no longer names
 `docs/specs/`
 **And** the dry-run test asserts no `docs/specs` row where it asserted at least one, so it passes before and after
 `docs/specs/` empties; `pixi run -e pyforge-atlas kedro-test` and `pixi run -e pyforge-atlas kedro-catalog-check` green

@@ -5,17 +5,14 @@ ticket: 8
 created: '2026-08-30'
 status: done
 baseline_revision: '1e1eb736c70e4909d23f49454d0d947c04ea3f5f'
-surface: [".claude/skills/bmad-build-auto/compile-epic-context.md", ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md", "src/shared/packages/pyforge-marshal/**", "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/**", "_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md", "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-marshal-single-story-dispatch/.memlog.md", "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md", ".gitignore", "pixi.toml", "pixi.lock", "environment.yaml", "scripts/.spec-surface-baseline.json"]
+surface: [".claude/skills/bmad-agent-dev/compile-epic-context.md", ".claude/skills/bmad-agent-dev/step-01-clarify-and-route.md", "src/shared/packages/pyforge-marshal/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", ".gitignore", "pixi.toml", "pixi.lock", "environment.yaml", "scripts/.spec-surface-baseline.json"]
 review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: heavy
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/integration-layers.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings:
-  - This story's surface includes the bmad-build-auto skill's epic-context compile flow
-    (`.claude/skills/bmad-build-auto/`), which is repo-level, not station-package-level —
+  - This story's surface includes the bmad-agent-dev skill's epic-context compile flow
+    (`.claude/skills/bmad-agent-dev/`), which is repo-level, not station-package-level —
     keep the skill's semantics identical and change only the freshness mechanism.
 deferred:
   - summary: >-
@@ -45,7 +42,7 @@ deferred:
       An enabled `derived-context` layer invokes the scribe CLI once per routing, with no
       journalled record of what it cost or whether it engaged.
     evidence: |-
-      `marshal context refresh` is invoked by the bmad-build-auto skill during step-01
+      `marshal context refresh` is invoked by the bmad-agent-dev skill during step-01
       routing, and its degradation reason is printed into that session's transcript only.
       CAP-7 (Story 28.4, savings telemetry) is the seam that puts per-layer engagement and
       savings into the run journal and `marshal status`; until it lands, an operator whose
@@ -62,8 +59,8 @@ deferred:
 ## Intent
 
 **Problem:** The epic-context distill (800–1500-token target) is recompiled on a
-cache-validity hunch inside bmad-build-auto: a stale cache silently misleads, an
-over-eager recompile re-reads the 65k-token `epics.md` / 46k-token `prd.md` for nothing.
+cache-validity hunch inside bmad-agent-dev: a stale cache silently misleads, an
+over-eager recompile re-reads the 65k-token `tickets.toml` / 46k-token `prd.md` for nothing.
 
 **Approach:** Make epic-context and continuity distills incrementally-maintained derived
 artifacts: recompute exactly when their declared planning sources change, never otherwise.
@@ -88,15 +85,13 @@ grammar, never a marshal-private cocoindex flow. Marshal renders the layer flag
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-8-derived-context-recomputes-only-on-source-change`.
+Ledger key `28-8-derived-context-recomputes-only-on-source-change`.
 
 **Block If:** A change would alter the epic-context content contract, compress the story
 spec, or import cocoindex anywhere in `pyforge.marshal` (the engine lives behind Scribe's
 `compile_surface` extra; marshal consumes by grammar only).
 
-**Never:** A background daemon the supervisor doesn't own. Rewriting bmad-build-auto's
+**Never:** A background daemon the supervisor doesn't own. Rewriting bmad-agent-dev's
 routing semantics. A marshal-private cocoindex flow — if scribe Story 6.2's extra is not
 yet shipped when this dispatches, implement the consumer side against its declared grammar
 with the layer-off fallback proven, and record the dependency in the story record.
@@ -105,7 +100,7 @@ with the layer-off fallback proven, and record the dependency in the story recor
 
 ## Code Map
 
-- `.claude/skills/bmad-build-auto/compile-epic-context.md` + `step-01-clarify-and-route.md` (freshness consumers)
+- `.claude/skills/bmad-agent-dev/compile-epic-context.md` + `step-01-clarify-and-route.md` (freshness consumers)
 - Scribe `compile_surface` cocoindex extra (producer — scribe Story 6.2; consumer side only here, grammar per pyforge-scribe SKILL.md)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (layer flag from Story 28.1)
 
@@ -113,13 +108,13 @@ with the layer-off fallback proven, and record the dependency in the story recor
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (zero-recompute, exactly-one-refresh, off-means-unchanged). Land this spec in
-`planning-artifacts/specs/`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.8 and spec-marshal-token-economy CAP-5. cocoindex is the
+Bind to tickets.toml Story 28.8 and spec-marshal-token-economy CAP-5. cocoindex is the
 incremental-derivation engine (keeps derived indexes fresh with minimal recomputation) —
 use its flow model rather than hand-rolled hash checks, but only through the scribe extra:
 the same extra also serves the foundry-cutover move-list refresh (unifying-strategy
@@ -135,7 +130,7 @@ pipeline surface.
 
 ## Spec Change Log
 
-- 2026-08-30: drafted from epics.md Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
+- 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-08-30: bound the incremental engine to Scribe's `compile_surface` cocoindex extra (scribe Story 6.2) per the unifying-strategy Grounding 2026-08-30 ruling — no marshal-private cocoindex flow; one binding shared with the cutover move-list consumer
 - 2026-08-31: implemented. Recorded two `deferred:` entries — the load-bearing one is that scribe's shipped `index refresh` grammar has no caller-declaration surface, so the consumer binding is built against the declared grammar with the layer-off fallback proven (the Never bullet's own instruction), and lights up unchanged when scribe exposes it.
 
@@ -151,7 +146,7 @@ every failure shape into a named degradation rather than an exception. `cli/cont
 adds `marshal context refresh --project <slug> --epic <N>`: layer off → `compile-on-hunch`,
 nothing invoked and nothing written; layer on → one `fresh`/`stale` row per artifact;
 layer on but degraded → `compile-on-hunch` plus a WARN `MRS-CTX-002`, never a blocked
-iteration. `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md` items 1.A.2 and
+iteration. `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md` items 1.A.2 and
 1.A.5 now consult that verdict and fall back to the previous mtime rule verbatim; the
 epic-context distill's headings, 800–1500 token target, provenance comment, and location
 are untouched, pinned by a meta test.
@@ -166,7 +161,7 @@ are untouched, pinned by a meta test.
   never-blocking tier and reasoning of Story 28.2's `MRS-DISP-033` and Story 28.3's
   `MRS-PREFLIGHT-015`.
 
-## Criteria from v6 epics.md (Story 28.8)
+## Criteria (Story 28.8)
 
 As a marshal operator,
 I want epic-context and continuity distills maintained as incrementally-derived artifacts,

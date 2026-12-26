@@ -87,7 +87,7 @@ def test_gather_golden_fixture_finds_no_injection_in_the_real_cfe_scripts():
     # test must red rather than pass vacuously.
     scanned = {p.name for p in http_py_dir.glob("*.py")}
     assert {"_http.py", "inventory_channel.py"} <= scanned, (
-        f"golden-fixture directory {http_py_dir} no longer holds the files "
+        f"golden-fixture directory {http_py_dir} does not hold the files "
         f"this guard is about -- got {sorted(scanned)[:10]}"
     )
 

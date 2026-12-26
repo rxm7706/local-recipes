@@ -25,7 +25,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -58,7 +57,7 @@ Type / Effort / Deps: chore / M / —.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill or an initiative ticket.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
@@ -116,7 +115,7 @@ Type / Effort / Deps: chore / M / —.
 - 2026-11-17 (Story 59.8): doctor's detector incident log stays in its package (`DW-doctor-59-4-1`); twelve pages folded into eleven.
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.4)
+## Criteria (Story 59.4)
 
 As the operator who looks for a runbook in one place,
 I want the pages under `src/shared/packages/pyforge-*/docs/` folded into `docs/` and registered,
@@ -125,7 +124,6 @@ So that a fact useful to an operator has one home, and the registry sees it.
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
 **Flag:** `flag-exempt: docs-only` (documentation pages only; no runtime path (roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/docs/**`, `src/shared/packages/pyforge-herald/docs/**`, `src/shared/packages/pyforge-marshal/docs/**`, `src/shared/packages/pyforge-scribe/docs/**`, `src/shared/packages/pyforge-steward/docs/**`, `src/shared/packages/pyforge-*/README.md`, `docs/how-to/**`, `docs/reference/**`, `docs/explanation/**`, `docs/map.yaml`
-**Spec:** `planning-artifacts/specs/spec-59-4-the-package-level-pages-fold-into-the-four-quadrants.md`
 **Given** thirteen pages sit under five packages' `docs/` directories, outside `docs/map.yaml` (herald's `web-ux-guide.md` last edited 2026-08-13, steward's `keys-runbook.md` 2026-09-18), and the operator ruled 2026-11-17 that they fold into `docs/`
 **When** each page is verified, written as a new stamped page in its quadrant, and its original removed, with every inbound reference in package files and workflows repointed
 **Then** no `.md` remains under `src/shared/packages/pyforge-*/docs/` except doctor's `detector-incident-log.md`, which a marshal capability names and a package-half test reads (`DW-doctor-59-4-1`; test fixtures are not documentation and stay); each new page is a `docs/map.yaml` row owned by its station; a duplicate of an existing page folds only what is unique

@@ -100,7 +100,7 @@ Reporting the cycle upstream (a rattler-build issue) is outward work and waits f
 - Do not build ctng-compilers (heavyweight).
 - Do not open a feedstock, staged-recipes, upstream or rattler-build PR or issue without an explicit ask.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 
@@ -143,7 +143,7 @@ Flag: `flag-exempt: recipe-build` (a recipe repair ships no runtime capability b
 
 - No independent review has run yet (implementation and review stay separate).
 
-## Criteria from v6 epics.md (Story 22.3)
+## Criteria (Story 22.3)
 
 As the fleet steward who reads `recipes/` as the local mirror of each feedstock,
 I want `recipes/ctng-compilers/recipe.yaml` to say in v1 what its `meta.yaml` says, as the ten Story 22.1 landed do,
@@ -169,6 +169,8 @@ test says what `meta.yaml` says
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** blocked
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-54` (FR-54). `MASON-REQ-54` is restored from `archive-v6/epics.md` line 2465 (Story 22.3's `FR/AD` line: `spec-pyforge-mason CAP-32 (FR-54)`).
+## Covers
+
+The entry covers `MASON-REQ-54` (FR-54).

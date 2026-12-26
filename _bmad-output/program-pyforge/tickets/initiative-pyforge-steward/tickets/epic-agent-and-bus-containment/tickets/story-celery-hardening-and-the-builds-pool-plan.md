@@ -11,7 +11,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 severity: "HIGH"
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -69,9 +68,8 @@ task is gone as FAILED (BS-8 partial).
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `42-4-celery-hardening-and-the-builds-pool`. Host never imports `pyforge.*`. Celery + redis-broker (canopy:AD-10). One image, entrypoint args differ.
+Ledger key `42-4-celery-hardening-and-the-builds-pool`. Host never imports `pyforge.*`. Celery + redis-broker
+(canopy:AD-10). One image, entrypoint args differ.
 
 **Block If:** Implementation would move to RQ or django-tasks, or raise the default queue limit to hours.
 
@@ -86,7 +84,7 @@ Ledger key `42-4-celery-hardening-and-the-builds-pool`. Host never imports `pyfo
 - [x] Chart: second worker Deployment + values
 - [x] Supervisor sweep task
 - [x] Tests
-- [x] Ledger `42-4-celery-hardening-and-the-builds-pool` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `42-4-celery-hardening-and-the-builds-pool` → `review` then `done`.
 
 ## Verification
 
@@ -95,7 +93,7 @@ Ledger key `42-4-celery-hardening-and-the-builds-pool`. Host never imports `pyfo
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 42.4). Sprint change proposal:
+`tickets.toml` Story 42.4). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
 ## Review Triage Log
@@ -136,7 +134,7 @@ Status: done
 
 **Residual risks:** AC1/AC4 proven at settings/supervisor unit seams with simulated redelivery, not live SIGKILL integration; compose laptop stack still single-worker; helm render tests skip when helm absent in CI (pre-existing pattern).
 
-## Criteria from v6 epics.md (Story 42.4)
+## Criteria (Story 42.4)
 
 As a platform operator,
 I want `acks_late`, per-station queues, and a dedicated `builds` pool with an hours-scale limit,

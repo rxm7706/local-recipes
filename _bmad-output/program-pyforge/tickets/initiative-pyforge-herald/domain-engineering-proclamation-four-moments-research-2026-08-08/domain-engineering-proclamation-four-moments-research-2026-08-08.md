@@ -289,7 +289,7 @@ is the domain-correct integration.
   hosting, channels, triggers), not data-model work — the model is done and proven.
 - The "illustrate the telemetry" verb remains only half-honored: progress records
   *carry* cost figures but are not *derived from* the telemetry the factory already
-  emits (`sprint-status-ledger.yaml`, loop journals, gate reports). Closing that
+  emits (Story statuses, loop journals, gate reports). Closing that
   gap — CLI defaults read from telemetry, operator confirms rather than types —
   would reconcile the shipped attested model with the 2026-07-25 research's
   telemetry-native differentiator without waiting for a live backend.

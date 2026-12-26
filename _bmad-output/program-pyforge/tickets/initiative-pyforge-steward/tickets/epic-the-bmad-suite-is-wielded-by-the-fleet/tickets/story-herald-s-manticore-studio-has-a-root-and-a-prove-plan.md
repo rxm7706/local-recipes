@@ -5,7 +5,6 @@ ticket: 6
 created: 2026-09-07
 baseline_revision: 317228f3a3
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
@@ -95,7 +94,7 @@ it produces video output.
   fallback branch (`_module_census_hit` — a THIS-REPO `.claude/skills/mc-*`
   census), which is the WRONG signal per AD-3 ("studio-only tooling is never
   provisioned into the repo tree") — the correct signal is "the AD-3
-  declaration + the studio's own `mc-*` census," which epics.md's own Story
+  declaration + the studio's own `mc-*` census," which tickets.toml's own Story
   46.9 acceptance text explicitly assigns to that story ("each class probe
   observes the provisioning path the register names ... manticore: the AD-3
   declaration + `mc-*` census"). Because this repo's `.claude/skills/`
@@ -143,7 +142,7 @@ it produces video output.
   `--dry-run` flag is added to `steward provision --module manticore`
   (Surface line names no `provision.py` change at all) — minting one is the
   spec's own named Deferred item, explicitly gated on "if this native path
-  proves clumsy" per epics.md, and this story's live run does not surface
+  proves clumsy" per tickets.toml, and this story's live run does not surface
   that need.
 - **Stale gitignored roster residue: verified absent in this worktree, out
   of reach elsewhere.** The AC calls for removing a stale `[modules.manticore]`
@@ -199,7 +198,6 @@ it produces video output.
   pointer to herald 18.1 for the first actual render. Styled like the
   existing `docs/reference/*.md` files (H1 title, no frontmatter, prose
   sections).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/install-class-playbook.md`
   - Title: "the six that are not CAP-3 modules" → corrected count (manticore
     joins the table; the pre-existing, unrelated `bmad-eval-quality` gap in
     the numbered list is NOT backfilled — out of scope, named above).
@@ -220,13 +218,10 @@ it produces video output.
   - New numbered "Fresh-clone class-path" bullet (item 7, after
     `bmad-module-template`) citing the studio root, the native command, and
     `docs/reference/manticore-studio.md`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   - Row 9: verify existing cells stay accurate (no textual change expected
     unless the live run surfaces a correction); Wired cell stays `unwired`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`
   - One new `(event)` line recording the live proof, the digest match, the
     playbook correction, and the ffmpeg-absence finding.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
   - `46-6-...: backlog` → `done`.
 
 ## Tasks & Acceptance
@@ -267,13 +262,13 @@ it produces video output.
    - AC: `test -f _bmad/custom/config.user.toml` fails in this worktree
      (file absent) — recorded as the reason nothing was removed here.
 7. **Record the memlog event and flip the ledger.**
-   - AC: `.memlog.md` gains one `(event)` line; `sprint-status-ledger.yaml`'s
+   - AC: `.memlog.md` gains one `(event)` line; the ledger's
      `46-6-...` key reads `done`.
 
 ## Spec Change Log
 
 - 2026-09-07: initial draft, written directly (no fork) after reading
-  `epics.md`'s Story 46.6/46.9 text and Epic 46's Cross-Story Dependencies,
+  `tickets.toml`'s Story 46.6/46.9 text and Epic 46's Cross-Story Dependencies,
   `adoption-register.md` row 9 + § 3, `install-class-playbook.md` in full
   (discovering the stale "CAP-3 five" framing), the real `recipes/bmad-manticore/recipe.yaml`
   (confirming a real, already-built conda package with its own `mc-*` share
@@ -470,8 +465,8 @@ this environment cannot answer it; the story is left incomplete, not done.**
   not written (writing "what `mc-setup` writes and where" or naming real
   `mc-*` skill locations would be fabrication — nothing was ever installed
   to observe). `install-class-playbook.md`, `adoption-register.md`,
-  `.memlog.md`, and `sprint-status-ledger.yaml` were left untouched;
-  `sprint-status-ledger.yaml`'s `46-6-...` key remains `backlog`, per the
+  `.memlog.md`, and the station's ledger were left untouched;
+  the ledger's `46-6-...` key remains `backlog`, per the
   explicit "do not mark the story done if this happens" instruction. This
   spec's own `status:` frontmatter field is likewise untouched (still
   `ready-for-dev`), per this agent's own boundaries.
@@ -572,7 +567,7 @@ Matrix originally showed.
   touched. `_bmad/custom/config.user.toml` absence in this worktree (Task 6)
   was independently re-confirmed (`test -f ...` → exit 1, file absent) since
   that check does not depend on the install succeeding.
-  `sprint-status-ledger.yaml`'s `46-6-...` key remains `backlog`; no
+  The ledger's `46-6-...` key remains `backlog`; no
   `.memlog.md` event line was added (there is no completed proof to record,
   and adding an event line implying progress would misstate the story's
   actual state); this spec's `status:` frontmatter remains untouched
@@ -613,11 +608,6 @@ npx bmad-method install --directory /home/rxm7706/pyforge-studio --custom-source
   after the one command, with no other edit to this repo in between.
   - Snapshot A: `d6619ecbb6b081f9b4ad2e5cd06fe02df525730e547700e10ca377aa762cecea`
   - Snapshot B: `d6619ecbb6b081f9b4ad2e5cd06fe02df525730e547700e10ca377aa762cecea`
-  - **Identical.** Unlike both prior attempts, this is not a trivial pass —
-    the install genuinely wrote a large tree (2 modules × 48 tool
-    integrations × 23 skills each, plus `_bmad/_config/*`) entirely under
-    the studio root, and none of it touched this repo's `_bmad/` or
-    `_bmad-output/`.
 - **The install completed successfully, non-interactively, on the first
   real execution of this fully-specified command.** No prompt appeared. It
   printed the BMad banner, `✅ Python UV check pass (uv 0.12.10 detected)`,
@@ -651,20 +641,15 @@ npx bmad-method install --directory /home/rxm7706/pyforge-studio --custom-source
     `mc-retro`, `mc-script`, `mc-setup`, `mc-stream-pack` — alongside 8
     shared BMad Core skills (`bmad-advanced-elicitation`,
     `bmad-brainstorming`, `bmad-customize`, `bmad-deep-recon`,
-    `bmad-forge-idea`, `bmad-help`, `bmad-party-mode`, `bmad-review`), 23
+    `bmad-forge-idea`, `bmad`, `bmad-party-mode`, `bmad-review`), 23
     total per tool, mirrored into all 48 tool-specific directories.
   - **Divergence from the epic's literal phrasing, confirmed by direct
     inspection:** there is **no `[modules.manticore]` TOML table anywhere**
     in the studio's `_bmad/` tree. `grep -rn "\[modules" _bmad/` returns
     nothing. `_bmad/custom/config.toml` (the file the epic named) exists
     but is the untouched, empty team-override template — its own header
-    states "Those files are never touched by the installer," confirmed
-    true here. The actual "module installed" record lives in
-    `_bmad/_config/manifest.yaml`'s `modules:` array: `{name: manticore,
-    version: main, source: custom, repoUrl:
-    https://github.com/bmad-code-org/bmad-manticore, channel: next}`
-    (alongside `{name: core, ...}` and an `ides:` list of all 48 tool
-    IDs). Two supporting files also carry manticore-specific state:
+    states "Those files are never touched by the installer," confirmed true
+    here. Two supporting files also carry manticore-specific state:
     `_bmad/manticore/config.yaml` (per-module answers: user_name,
     project_name, communication_language, document_output_language,
     output_folder) and `_bmad/config.toml`'s new `[agents.mc-agent]`
@@ -727,7 +712,7 @@ npx bmad-method install --directory /home/rxm7706/pyforge-studio --custom-source
     `spec-bmad-suite-lifecycle/.memlog.md` recording the live proof, the
     digest match, the flag-discovery history, the observed shape
     divergence, and the register correction;
-    `sprint-status-ledger.yaml`'s `46-6-...` key flipped `backlog` →
+    the ledger's `46-6-...` key flipped `backlog` →
     `done`. This spec's own `status:` frontmatter is left untouched
     (`ready-for-dev`) per this resumption's own boundary #4 — the
     coordinator owns that flip.
@@ -781,20 +766,7 @@ Blocking condition: none
 
 Third attempt succeeded: `--directory $PYFORGE_STUDIO_ROOT` was the missing
 piece both prior blocked attempts lacked (`--yes --tools <ids>` alone still
-hit the interactive `Installation directory:` prompt). The real install
-completed non-interactively into `/home/rxm7706/pyforge-studio`, writing 2
-modules x 48 tool integrations x 23 skills (including all 15 named `mc-*`
-skills) entirely outside this repo -- a checksum bracket around the one
-subprocess call confirmed byte-identical before/after for this repo's own
-`_bmad/`/`_bmad-output/` trees, meaningfully this time since real files now
-exist to leak. `adoption-register.md` row 9 correctly flipped to `wired`
-(live-verified against Story 46.9's already-landed probe) with the
-Provisioning-path cell corrected to name both required flags.
-`docs/reference/manticore-studio.md` written with the full working
-procedure, the real observed on-disk shape (diverging from the epic's
-literal `[modules.manticore]` assumption -- the real record lives in
-`_bmad/_config/manifest.yaml`), and the flag-discovery history across all
-three attempts.
+hit the interactive `Installation directory:` prompt).
 
 Independent 4-reviewer pass found 4 findings (2 high, 1 medium, 1
 low-medium), 3 patched, 1 accepted without a retroactive fix: the register's
@@ -809,7 +781,7 @@ unpinned `main`/`next` tracking as an open reproducibility risk. Final
 suite: 1180 passed (unchanged count -- fixes replaced existing assertions
 rather than adding new ones).
 
-## Criteria from v6 epics.md (Story 46.6)
+## Criteria (Story 46.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-46.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-34 • AD-3 • PRD suite:FR-5 • Spec open question 1 (studio root)
 **Surface:** `install-class-playbook.md` (manticore row → studio path), `.gitignore` (studio artifacts if in-repo), `adoption-register.md` row 9 (studio path cell), a steward doc `docs/reference/manticore-studio.md` (or the playbook section) with the exact `--custom-source` procedure

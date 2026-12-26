@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-26", "UNIFY-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-circuits-trip-on-async-too"
+ledger_key = "25-1-circuits-trip-on-async-too"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-27", "UNIFY-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-2-one-duckdb-writer"
+ledger_key = "25-2-one-duckdb-writer"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-28", "UNIFY-CAP-10"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "25-3-validation-errors-render-inline"
+ledger_key = "25-3-validation-errors-render-inline"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-REQ-29", "UNIFY-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-4-restarts-reconcile"
+ledger_key = "25-4-restarts-reconcile"

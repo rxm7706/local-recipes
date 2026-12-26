@@ -1,5 +1,5 @@
 ---
-title: 'Research: the docs site matches BMAD-METHOD's pattern'
+title: "Research: the docs site matches BMAD-METHOD's pattern"
 chain: pyforge-herald
 created: 2026-09-20
 updated: 2026-09-20
@@ -11,7 +11,7 @@ status: input-for-bmad-spec
 Operator ask 09:55Z: *"lets design our docs and docs deployment to github pages to match what
 BMAD-METHOD itself does, so that we can reuse their patterns, skills and workflows."* This note
 records what upstream does (verified 2026-09-20 against `bmad-code-org/BMAD-METHOD@main` via the
-GitHub API and raw files), what this repo has, and the decisions `bmad-spec` needs.
+GitHub API and raw files), what this repo has, and the decisions `bmad-agent-po` needs.
 
 ## 1. What BMAD-METHOD does (verified)
 
@@ -29,7 +29,7 @@ GitHub API and raw files), what this repo has, and the decisions `bmad-spec` nee
 - The published Pages site is **herald's `docsite/`** (Jinja2 + YAML: `content/dossier.yml`, `content/site.yml`, `tools/verify_claims.py`, `build.py --out docs/dashboard --check`), deployed by `.github/workflows/dashboard.yml` (`upload-pages-artifact@v5`) together with the Kedro-Viz dashboard; `docsite-check.yml` gates PRs. It publishes the dossier + infographics, **not** the Diátaxis shelf — the shelf is readable only in the repo.
 - No Node toolchain, no Starlight, no sidebar ordering, no link validator for `docs/`; `docs-map-hygiene` (doctor) is the closest thing to `validate-links`.
 
-## 3. The gap, and the decisions `bmad-spec` must take
+## 3. The gap, and the decisions `bmad-agent-po` must take
 
 1. **Owner.** The site is herald's (docsite, Pages deploy); the shelf's registry is doctor's (`map.yaml`). Proposal: herald owns the site + deploy (this chain); doctor's `map.yaml` becomes the sidebar's source (`sidebar.order` ↔ `map.yaml` order, one generator), so the two registries never diverge — Kinship to doctor 30.x.
 2. **One Pages site or two.** Pages serves one artifact per repo. Upstream serves the docs at the site root. Here the dossier/infographics and the Kedro-Viz dashboard already share the artifact under `docs/dashboard/`. Proposal: Starlight builds to `build/site/`, the existing `docsite/build.py` and dashboard outputs are copied under it (`/dossier/`, `/dashboard/`), one `upload-pages-artifact`; `dashboard.yml` merges into a single `docs.yaml` shaped like upstream's. The `deploy-pages` race note in `dashboard.yml` is the reason a second workflow is not acceptable.

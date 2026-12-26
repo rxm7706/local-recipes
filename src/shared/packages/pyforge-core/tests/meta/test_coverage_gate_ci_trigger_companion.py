@@ -1,5 +1,5 @@
 """CI-trigger companion to doctor's GATCOV-CAP-3 structural contract (Story 24.2,
-``docs/governance/spec-coverage-gate-independence/SPEC.md``).
+``initiative-pyforge-guild``).
 
 The canonical, fully-documented, exhaustively-tested contract lives at
 ``pyforge-doctor/tests/meta/test_coverage_gate_stays_outside_every_station.py``

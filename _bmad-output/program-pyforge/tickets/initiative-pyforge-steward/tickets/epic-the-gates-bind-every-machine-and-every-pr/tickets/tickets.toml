@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 155.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-102", "DOCTOR-CAP-29", "MARSHL-CAP-97"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts"
+ledger_key = "155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts"
 notes = ["needs: doctor:77.1", "needs: doctor:77.2"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-183"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter"
+ledger_key = "155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter"
 
 [[entry]]
 id = 3
@@ -35,7 +35,7 @@ covers = ["STEWRD-CAP-154"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one"
+ledger_key = "155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one"
 
 [[entry]]
 id = 4
@@ -47,7 +47,7 @@ covers = ["STEWRD-CAP-186", "DOCTOR-CAP-102", "DOCTOR-CAP-29", "DOCTOR-CAP-84"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs"
+ledger_key = "155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs"
 notes = ["needs: doctor:77.1"]
 
 [[entry]]
@@ -60,4 +60,4 @@ covers = ["STEWRD-CAP-165", "SCRIBE-CAP-27"]
 after = ["155.1"]
 hitl = false
 risk = "low"
-v6_key = "155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind"
+ledger_key = "155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind"

@@ -10,7 +10,7 @@
     "date": "2026-12-16",
     "commit_short": "cd348541da",
     "station": "warden",
-    "spec": "_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-33-3-the-warden-station-skill-documents-self-check.md",
+    "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-self-check-is-not-called-doctor/tickets/story-the-warden-station-skill-documents-self-check-plan.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
   },
   "entries": [

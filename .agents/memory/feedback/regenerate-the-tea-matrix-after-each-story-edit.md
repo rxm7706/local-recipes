@@ -11,4 +11,3 @@ Every Story id must appear in its station's generated Story Coverage Matrix (tes
 
 **How to apply:** Run the generator as the last step before committing the story specs; commit every matrix it rewrites.
 
-**Source:** archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (5), archive/.claude/memory/feedback/traps-met-landing-a-documentation-fix-with-two-code-stories.md item (2), archive/.claude/memory/feedback/traps-met-making-the-chain-currency-sweep-scan-the-fleet-onc.md item (10), archive/.claude/memory/feedback/traps-met-bringing-bmad-scripts-under-the-lint-gate-2026-11.md item (4)

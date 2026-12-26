@@ -22,12 +22,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-49-13-index-scribe-realization-gate-effect-stories.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not mint a new story or change `tickets.toml` numbering.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 - Do not flip ledger key `49-13-index-scribe-realization-gate-effect-stories` off `blocked` (operator confirmation required). The operator flipped it to `done` on 2026-10-10 (below).
 
@@ -36,17 +36,16 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | scribe's scheduled compile is `done` and not in effect — the store was last written 2026-08-27 and the "nightly" schedule is a hand-installed crontab line, not… | scribe lands the effect story (a declared schedule the estate can see and a recorded run) **Then** this row flips `done` | this row flips `done` | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | steward records the placement question only: a scheduled compile that must survive the cutover is a Foundry-side surface, not a workstation crontab | n/a |
+| And-clause from tickets.toml | when the story lands | steward records the placement question only: a scheduled compile that must survive the cutover is a Foundry-side surface, not a workstation crontab | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: this file only (the index row). Scribe's own artifacts are **named, never edited** by steward
 Ledger key: `49-13-index-scribe-realization-gate-effect-stories`.
-Ledger status at mint: `blocked`. Flipped `blocked` → `done` 2026-10-10 by the operator's ruling, through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression` (one run with the day's three `blocked` → `backlog` flips; this key's move to `done` is not a regression).
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-49-13-index-scribe-realization-gate-effect-stories.md`.
+Ledger status at mint: `blocked`. Flipped `blocked` → `done` 2026-10-10 by the operator's ruling, through the Tier-3 feed (one run with the day's three `blocked` → `backlog` flips; this key's move to `done` is not a regression).
 
 ## Epic excerpt
 
@@ -71,7 +70,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 The And-clause stands as recorded: the unit is a workstation surface, and a compile that must survive the cutover is a
 Foundry-side surface. This row closes nothing on scribe's side; scribe's artifacts are named, never edited.
 
-## Criteria from v6 epics.md (Story 49.13)
+## Criteria (Story 49.13)
 
 **Type:** index • **Effort:** S • **Deps:** S-49.2; cross-station: scribe's effect epic (ledger `blocked` until it closes) • **FR/AD:** fleet readiness 2026-09-09 § 2.3 C6
 **Surface:** this file only (the index row). Scribe's own artifacts are **named, never edited** by steward

@@ -18,7 +18,7 @@ fold-exemption: governance   # first live use of the vocabulary this Dream mints
 A station's plan is one chain, readable end to end from one starting point:
 the station Dream says *why*, the station Spec holds every capability in one
 namespace, the PRD decomposes those capabilities into requirements, the
-architecture spine holds the decisions, and one `epics.md` with one ledger
+architecture spine holds the decisions, and one `tickets.toml` with one ledger
 holds the work. Eight such chains, plus the Guild's — Charter and unifying
 strategy — for what judges all eight. An operator, an agent, or a
 whitepaper opens one file per tier and has the whole station.
@@ -26,7 +26,7 @@ whitepaper opens one file per tier and has the whole station.
 Today the fleet has **171 Dreams and 172 Specs** for eight stations. Three of
 the five tiers are already one-per-station (PRD, architecture spine,
 epics/ledger). The two that sprawl — Dream and Spec — sprawl **by rule**:
-Dream-first with no exemption for gap-closure, `bmad-spec`'s one-folder-
+Dream-first with no exemption for gap-closure, `bmad-agent-po`'s one-folder-
 per-slug, and Spec → Story before code compose into a new Dream + Spec pair
 for every effort. Sixty-one Dreams were folded on 2026-08-08; five weeks
 later the count was back at 171, with 30 Dreams and 33 Specs minted in
@@ -60,7 +60,7 @@ treadmill.** This Dream is the rule first, the fold second.
   Dream seed; it is not a new file.
 - **Eight station chains plus the Guild's.** Per station:
   `docs/dreams/pyforge-<s>.md` (living) → `spec-pyforge-<s>` (living, one
-  CAP namespace) → the existing PRD, `ARCHITECTURE-SPINE.md`, `epics.md`
+  CAP namespace) → the existing PRD, `ARCHITECTURE-SPINE.md`, `tickets.toml`
   and ledger. Guild: Charter + `spec-pyforge-unifying-strategy`. Not one
   fleet chain — the Charter's ownership grammar (a Spec lives in its owner's
   project; the station dispatches its stories) is what made the token-
@@ -85,7 +85,7 @@ treadmill.** This Dream is the rule first, the fold second.
 - **The memlog is sharded before it eats the token economy.** A station
   memlog per CAP range (or a compiled summary the derive reads first) — at
   marshal scale the single log would pass 1,100 entries and every re-derive
-  would re-read it whole, the `epics.md` problem in a new coat.
+  would re-read it whole, the `tickets.toml` problem in a new coat.
 - **The fold is the foundry on-ramp.** The eight folded station Specs are
   B's starting five-fields (`spec-foundry-regenerate-not-fold` CAP-5's
   "one starting contract across two git roots"); recorded in that Spec's
@@ -93,11 +93,10 @@ treadmill.** This Dream is the rule first, the fold second.
 
 ## Constraints
 
-- No new machinery beyond one detector and one FR check. Every fold
-  mechanism already exists with precedent: archive-in-place banners (14),
-  `covers-dreams:` (chain.py:348), `absorbed` + `absorbed-into:` (5),
-  `superseded` + `superseded_by:` (2), `bmad-spec` ID preservation and
-  next-N minting, INV-A range citations, surface-overlap tolerance (Epic 42).
+- No new machinery beyond one detector and one FR check. Every fold mechanism already exists with precedent:
+  in-place banners (14), `covers-dreams:` (chain.py:348), `absorbed` + `absorbed-into:` (5), `superseded` +
+  `superseded_by:` (2), `bmad-agent-po` ID preservation and next-N minting, INV-A range citations, surface-overlap
+  tolerance (Epic 42).
 - **Precedence (operator, 2026-09-16): evergreen standard > historical
   accuracy > current implementation** — here, and in pyforge-foundry on
   cutover. CAPs renumber freely into the station namespace; absorbed folders
@@ -111,7 +110,7 @@ treadmill.** This Dream is the rule first, the fold second.
 - **Eventual consistency.** One station PR at a time; folded and unfolded
   stations both pass every detector throughout; the sprawl check baselines
   from a dated snapshot. No flag day.
-- Never hand-edit a `SPEC.md`; every fold is memlog appends + re-derive.
+- Never hand-edit an initiative ticket; every fold is memlog appends + re-derive.
 - The decision *record* is never deleted — memlogs and git survive every
   fold. Folders archive and point; their bodies are disposable.
 - The PRD stays a BMAD artifact. It is derived, not retired.
@@ -135,18 +134,18 @@ treadmill.** This Dream is the rule first, the fold second.
 - [[pyforge-charter]] — this amends the Lexicon's reading of Dream-first
   (Dream-append-first) and mints the `fold-exemption` vocabulary.
 - [[coverage-gate-independence]] — the shape precedent: Guild-owned Spec,
-  mechanism stories in doctor's `epics.md`.
-- [[marshal-token-economy]] — the proof on one chain (2026-09-16: five
+  mechanism stories in doctor's `tickets.toml`.
+- marshal-token-economy — the proof on one chain (2026-09-16: five
   Dreams and one Spec folded; `spec-marshal-token-economy` CAP-19..24;
   Epic 46).
 - [[foundry-regenerate-not-fold]] · [[foundry-capability-ledger]] — the
   folded station Specs are B's starting contract (never `move`;
   `spec-python-foundry-cutover` is the cutover's own Spec); the ledger
   indexes what each station Spec absorbed.
-- [[fleet-chain-completeness]] — the detector family (`chain-completeness`,
+- fleet-chain-completeness — the detector family (`chain-completeness`,
   `dream-chain`, `dreams-hygiene`) this Dream's `chain-sprawl-check` and
   `fr-without-cap` sit beside.
-- [[vocabulary-one-name-one-job]] — the naming discipline the station
+- vocabulary-one-name-one-job — the naming discipline the station
   namespace inherits.
 - [[pyforge-unifying-strategy]] — the Guild chain's second member; already
   the de-facto fleet Spec (19 CAPs, 999 governed files, five Specs absorbed).
@@ -164,7 +163,7 @@ treadmill.** This Dream is the rule first, the fold second.
   deleted; (4) the PRD stays and derives from the Spec (operator: "isn't
   the PRD a required and critical artifact of the BMAD-METHOD" — yes; the
   retire option was withdrawn); (5) the fold is the foundry on-ramp; (6)
-  marshal is the pilot. Next act: `bmad-spec` derives the Guild Spec under
+  marshal is the pilot. Next act: `bmad-agent-po` derives the Guild Spec under
   `docs/governance/spec-one-chain-per-station/`.
 - **2026-09-16 (same day) — Spec `ready`; Dream `specified`.** The three open
   questions were ruled by delegated research (Spec memlog 26–28): **no fifth
@@ -226,7 +225,7 @@ so the fleet stays one chain per station. It lives here and in Spec
 Spec per station is kept by Dream-append-first plus `chain-sprawl-check`.
 Do not schedule another fleet-wide fold. Do not mint a new
 `docs/dreams/*.md` for this rule (that would break 1:1); append this
-Guild Dream, then memlog + `bmad-spec` on
+Guild Dream, then memlog + `bmad-agent-po` on
 `docs/governance/spec-one-chain-per-station/`.
 
 **A new satellite on a PR is a rewrite, not a second chain.** If a PR
@@ -242,7 +241,7 @@ Three verbs, one job each:
 
 | Verb | When | What the agent does |
 |---|---|---|
-| **lock** | Every new effort | Dated section on the station Dream → memlog → `bmad-spec` CAP → FR ← CAP → Story (`CHAIN-STANDARD` §3). `chain-sprawl-check` fails an unexempted new folder. |
+| **lock** | Every new effort | Dated section on the station Dream → memlog → `bmad-agent-po` CAP → FR ← CAP → Story (`CHAIN-STANDARD` §3). `chain-sprawl-check` fails an unexempted new folder. |
 | **exemption** | The work cannot live on the station chain | `fold-exemption:` from that closed roster list only. Adding a fifth reason is a governance act on the roster, not an ad-hoc string. |
 | **mop** | Unexempted satellites already reached `main` | One station, one PR, branch `fold/<s>`, `CHAIN-STANDARD` §7 checklist. Cleanup of what leaked past the lock — not a reset of the chain. |
 
@@ -257,9 +256,8 @@ stay `specified`; station Specs stay `ready`. Done ledger rows stay
 
 **Parallel work, shared files serialized.** One worktree per station
 (prefer `pyforge steward workspace start <slug>` from `origin/main`;
-hand-cut the tree if the default dest is unwritable). Never
-`scripts/bmad-switch` from a parallel agent — `BMAD_ACTIVE_PROJECT=<slug>`
-and physical `_bmad-output/projects/<slug>/` paths. Serialize writes to
+hand-cut the tree if the default dest is unwritable). A parallel agent sets
+`BMAD_ACTIVE_PROJECT=<slug>` and writes by physical path. Serialize writes to
 shared memlogs, `docs/governance/fr-baseline.json`, and
 `docs/foundry/capability-ledger.yaml`. Land with `gh pr merge --merge`,
 one PR at a time.
@@ -268,8 +266,8 @@ one PR at a time.
 sync, surface stamps, and this Spec's derive path. Do not load
 `local-recipes` unless the change actually needs Mason's recipe factory.
 `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` when rendering BMAD
-skills. `uv run _bmad/scripts/memlog.py` then `bmad-spec` — never
-hand-edit a `SPEC.md`.
+skills. `uv run _bmad/scripts/memlog.py` then `bmad-agent-po` — never
+hand-edit an initiative ticket.
 
 ## 2026-09-29 — One archive home
 
@@ -287,15 +285,13 @@ console and reader had to filter them apart.
 
 **The rulings (operator, 2026-09-29).**
 
-1. **One archive home:** `archive/<original path>`, the rule
-   `archive/docs/README.md` already states. `docs/dreams/archive/` and
-   atlas's `spec-archive/` fold into it. Nothing is deleted: every move is a
-   `git mv`.
+1. **A retired artifact is removed, and git keeps it** (as amended by the
+   operator's ruling of 2026-12-26 on the archive: "Delete it
+   (Recommended)").
 2. **A fold is complete, and carries no banner.** A satellite's whole body
    goes, verbatim, into a dated section of its station Dream, with its
-   headings demoted one level. Only then does the file move to
-   `archive/docs/dreams/`. A Dream is live in `docs/dreams/` or archived
-   under `archive/`, never both.
+   headings demoted one level. The satellite's file is then removed: a
+   Dream is live in `docs/dreams/` or it is gone.
 3. **Scope and order.** Dreams first. Then the absorbed and archived Spec
    folders, each moving with its memlog and every companion. Then
    `docs/intake/`, which keeps only its README (the inbox rule stays), and
@@ -303,11 +299,8 @@ console and reader had to filter them apart.
    is unfinished, so it is carried into Mason's chain before its file
    moves.
 
-These amend two lines of the 2026-09-17 section above. "Absorbed Spec
-folders stay pointers plus memlog plus companions" now means they stay
-that way under `archive/`. CHAIN-STANDARD §7 item 4 (the banner) and §10
-lesson 44 are superseded. "Do not reset or un-archive" stands: a moved
-Dream is still archived.
+These amend the 2026-09-17 section above: an absorbed Spec folder goes
+with its fold, and no banner stands in its place.
 
 **How it lands.** This Dream entry and Spec CAP-11 state the rule, and
 CHAIN-STANDARD §7 and §11 carry it. The mechanism comes next, as Stories:
@@ -357,9 +350,9 @@ the exception. It is enforced, not asserted: doctor CAP-92 upgrades
 non-CAP arrow, read dotted and lettered ids, flag an unhyphenated or
 duplicate id and a counted run, on new findings only against a baseline
 that only shrinks. It is carried into every harness the way the feature-flag
-mandate is (marshal Story 74.3): `persistent_facts` for `bmad-prd`,
-`bmad-spec` and `bmad-architecture`, an `fr-arrow` review lens in
-`bmad-build`, two Pre-PR checklist bullets in `AGENTS.md`, the incident in
+mandate is (marshal Story 74.3): `persistent_facts` for `bmad-agent-pm`,
+`bmad-agent-po` and `bmad-agent-architect`, an `fr-arrow` review lens in
+`bmad-agent-dev`, two Pre-PR checklist bullets in `AGENTS.md`, the incident in
 `docs/reference/agent-instruction-notes.md`, and two team-memory captures.
 
 **One PR, one story per station.** As #2240 and #2319 did: each station's
@@ -373,7 +366,6 @@ FR-16's heading), herald 47.1, steward 111.1, warden 20.1 and mason 33.1
 backfills (atlas 41.3, marshal 108.2, mason 33.2, warden 20.2) and the
 satellite renumber (atlas 41.2) minted `backlog` so the baseline has a named
 owner for every row it still carries.
-
 
 ## 2026-10-26 — The archived Dreams leave the live tree
 
@@ -398,40 +390,24 @@ shape; stories atlas 44.1, doctor 53.1, herald 48.1, marshal 111.1, mason
 whole body — verbatim, headings demoted one level, the one-chain banner
 left out, never trimmed — is a dated `## 2026-10-26 — <title> (folded from
 <slug>)` section of its station Dream; a body already partly there was
-pasted whole, because §11 asks for the body, not the difference. Then every
-one of the 158 lost its banner (an older `Superseded` or `Absorbed` note is
-body, and stayed) and moved with `git mv` to `archive/docs/dreams/<same
-name>`, frontmatter unchanged. `docs/dreams/` holds 15 live Dreams;
-`archive/docs/dreams/` holds 165; `fold-complete` reads 159 complete
-folds, 6 baselined, none archived in the live tree. The README's 158
-interim rows left with their files (its Practices and folded-rows tables,
-now empty, with them), and `chain-sprawl`'s baseline shrank from 164 Dream
-entries to 6 by its own `--prune`.
+pasted whole, because §11 asks for the body, not the difference. `docs/dreams/`
+holds 15 live Dreams; `fold-complete` reads 159 complete folds, 6 baselined,
+none archived in the live tree. The README's 158 interim rows left with their
+files (its Practices and folded-rows tables, now empty, with them), and
+`chain-sprawl`'s baseline shrank from 164 Dream entries to 6 by its own
+`--prune`.
 
-**Readers that still had to follow the move.** Doctor's `dreams-hygiene`
-resolved a Kinship wikilink against `docs/dreams/` alone, and 605 wikilinks
-in the live Dreams name a moved slug (126 distinct); it now reads
-`archive/docs/dreams/` as well, for the wikilink check only, so the links
-stay as written. `deck_facts` reads a deck's own Dream under the archive
-when the live tree lacks it (the per-deck half of herald 33.1). Doctor's
-`pixi-currency` reads its ledger sections from the archive copy of
+Doctor's `pixi-currency` reads its ledger sections from the archive copy of
 `pixi-candidate-currency`.
 
-**Pointers follow, records do not.** Every live pointer that named a moved
-file names `archive/docs/dreams/` now: `AGENTS.md`'s run-state link,
-`pixi.toml` and its how-to, `_bmad-output/PROJECTS.md`, the marshal
-policy's path lists, two PRD frontmatter fields, the three archived decks'
-fact sources, `guild-roster.json`'s comment, `fleet_picture`'s recovery
-hint, steward's `outcome` guard, and the docstrings, comments and package
-docs in atlas, core, doctor, herald, marshal, mason, steward and the
-platform that cited a satellite by path. The station Specs' `surface:` and
-`covers-dreams:` entries and the absorbed pointer Specs' `owner-dream:`
-(the 93 folders §11's step 2 will move) are re-pointed by the memlog-first
-script render this Spec's CAP-3 fold procedure already uses. Memlogs, story
-specs, epic bodies, PRD prose, ledgers, research and the Dreams' own logs
-keep the path they were written with: a dated record names what was true
-when it was written, and `archive/<original path>` is structure-preserving
-so the old path still reads.
+The station Specs' `surface:` and `covers-dreams:` entries and the absorbed
+pointer Specs' `owner-dream:` (the 93 folders §11's step 2 will move) are
+re-pointed by the memlog-first script render this Spec's CAP-3 fold
+procedure already uses. Memlogs, story specs, epic bodies, PRD prose,
+ledgers, research and the Dreams' own logs keep the path they were written
+with: a dated record names what was true when it was written, and
+`archive/<original path>` is structure-preserving so the old path still
+reads.
 
 **What is left of CAP-11.** Step 2 of §11's order, the absorbed and
 archived Spec folders (each moving with its memlog and companions);
@@ -449,7 +425,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
   under the station `specs/` directories: marshal 56, steward 35, scribe
   16, doctor 14, mason 11, atlas 10, herald 9 and warden 3. No folder reads
   `archived` any more, because steward 113.1 and warden 21.1 moved theirs.
-  The 154 folders hold 379 files: each pointer `SPEC.md`, its `.memlog.md`,
+  The 154 folders hold 379 files: each pointer, its `.memlog.md`,
   and 71 companions.
 - **Live companions.** Twelve of the 71 companions are not records.
   Either a program, a test or a workflow opens the file, or an instruction
@@ -492,7 +468,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
    its readers follow it there. The archive holds retired things only.
    This is a recorded deviation from §11 step 2's "every companion": a
    live companion leaves its absorbed folder before the folder moves.
-3. **The `SPEC.md` lines are script-rendered.** Lines that name a moved
+3. **The initiative ticket lines are script-rendered.** Lines that name a moved
    folder or a carried companion are rendered by the memlog-first,
    anchor-asserting script this Spec's CAP-3 fold procedure uses, with
    both self-validate passes logged.
@@ -501,14 +477,10 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
 
 - **Absorbed folders.** No station `specs/` directory holds a
   `status: absorbed` folder. Each of the 154 sits at `archive/<original
-  path>` with its pointer `SPEC.md`, its memlog and its record companions.
+  path>` with its pointer, its memlog and its record companions.
   Each memlog whose folder gave up a companion says where it went.
-- **Intake and side archives.** `docs/intake/` holds only its README, and
-  its two drops sit under `archive/docs/intake/`. `docs/dreams/archive/`
-  and atlas's `spec-archive/` are gone. Atlas's files sit under `archive/`
-  at their original paths. The topology snapshot folds into the Dream
-  archive at `archive/docs/dreams/<same name>`, the path doctor's
-  `fold-complete` baseline already names.
+- **Intake.** `docs/intake/` holds only its README.
+- Atlas's files sit under `archive/` at their original paths.
 - **Pointers follow, records do not.** Every live pointer follows its
   file: the code, the tests, the workflows, `AGENTS.md`, the how-tos, the
   deck fact headers, the capability ledger's source paths and the station
@@ -527,7 +499,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
   station whose folders move gets one relay story: atlas 45.1, doctor
   54.1, herald 49.1, marshal 112.1, mason 36.1, scribe 30.1, steward 116.1
   and warden 24.1.
-- `SPEC.md` is never hand-edited.
+- The initiative ticket is never hand-edited.
 
 **After the independent review (2026-10-27).** An independent review of
 the diff found four gaps. They are fixed in the same PR.
@@ -562,7 +534,7 @@ the diff found four gaps. They are fixed in the same PR.
   links. It also mechanically re-pointed three marshal `index.md` rows into
   the wrong station. These now resolve.
 - **Wrong claims.** The carried spine is the pap host spine, not the canopy
-  spine. A dated note in the spine says its `SPEC.md` is the archived
+  spine. A dated note in the spine says its initiative ticket is the archived
   python-agent-platform Spec. Three edits break the "moved text is
   unchanged" claim:
   - A carried companion's relative links and paths were re-pointed inside
@@ -579,7 +551,13 @@ the diff found four gaps. They are fixed in the same PR.
 
 ## 2026-12-24 — The chain standard still draws the tree BMAD v7 replaced
 
-The closure check of guild Epic 4 on 2026-12-24 found two covered lines that do not describe the tree. CHNSTN-CAP-6 says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there; under v7 those Specs exist only as archive copies, and their successors, the station initiatives, read `in-progress`. CHNSTN-CAP-9 asks that `CHAIN-STANDARD.md` hold the fleet's terms; the page still draws the v6 tree, tells its reader to run `bmad-spec`, and names `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`, none of which exists, while saying it wins over any artifact that disagrees. CHNSTN-CAP-8 still says "sharding live", whose mechanism was dropped by ruling (dy). The companion of CHNSTN-CAP-9 promises no `DW-` family named by a topic word after the last fold; the ledgers hold 33.
+The closure check of guild Epic 4 on 2026-12-24 found two covered lines that do not describe the tree. CHNSTN-CAP-6
+says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there; under v7 those Specs exist only as
+archive copies, and their successors, the station initiatives, read `in-progress`. CHNSTN-CAP-9 asks that
+`CHAIN-STANDARD.md` hold the fleet's terms; the page draws a tree and names tools that do not exist, while saying it
+wins over any artifact that disagrees. CHNSTN-CAP-8 still says "sharding live", whose mechanism was dropped by
+ruling (dy). The companion of CHNSTN-CAP-9 promises no `DW-` family named by a topic word after the last fold; the
+ledgers hold 33.
 
 The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
 

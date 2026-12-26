@@ -1,4 +1,4 @@
-"""Dagster ``Definitions`` for the migrated cf_atlas orchestrator (Story C1, FR-6).
+"""Dagster ``Definitions`` for the migrated conda_forge_atlas orchestrator (Story C1, FR-6).
 
 This module (``pyforge.atlas.orchestration.definitions``) is the **replaceable
 orchestration glue** (AD-1 / AD-6): it is the only module in ``pyforge.atlas``
@@ -16,8 +16,8 @@ kedro-dagster does not provide natively but Story C1 requires:
    profile defaults (:func:`resolve_profile_config`).
 3. **Retry policy + observability tags** so runs/retries surface in the UI.
 4. **Per-node timeouts** — every op carries its OWN ``dagster/max_runtime``
-   budget (:data:`NODE_TIMEOUTS`), structurally retiring the legacy single
-   ``1800s`` ``cf_atlas_core`` monolithic timeout that silently dropped phases.
+   budget (:data:`NODE_TIMEOUTS`), where conda-forge-expert's ``bootstrap_data.py`` puts one
+   ``1800s`` ``conda_forge_atlas_core`` monolithic timeout over its core phases.
 
 AD-23 — ONE execution plane: the ops are kedro-dagster's translated ops, which run
 each Kedro node through the ``kedro_run`` resource and fire the project's
@@ -228,7 +228,7 @@ BOOTSTRAP_CRON = "0 2 * * 0"  # weekly, Sunday 02:00
 # --------------------------------------------------------------------------- #
 # Per-node timeouts (seconds) — each op's OWN budget (AC-4).
 #
-# This DICT is the structural retirement of the legacy 1800s ``cf_atlas_core``
+# This DICT stands where conda-forge-expert's ``bootstrap_data.py`` has one 1800s ``conda_forge_atlas_core``
 # monolithic timeout. Two things replace the monolith, and it matters which does
 # what (Reviewer-A F2 — do not overclaim runtime enforcement):
 #
@@ -371,7 +371,7 @@ DEFAULT_TIMEOUT = 600
 DEFAULT_RETRY = dg.RetryPolicy(max_retries=2, delay=5, backoff=dg.Backoff.EXPONENTIAL)
 
 # Job-level observability tags (AC-3 — phase state observable in the UI).
-JOB_TAGS = {"pyforge/orchestrator": "cf_atlas", "pyforge/phase_state": "observable"}
+JOB_TAGS = {"pyforge/orchestrator": "conda_forge_atlas", "pyforge/phase_state": "observable"}
 
 # --------------------------------------------------------------------------- #
 # Event-driven sensors (Story G3, FR-6, § 5.9).

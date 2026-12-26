@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 63.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "63-1-the-pyforge-guild-feature-and-environment-exist-and-the-guild-tasks-live-in-it"
+ledger_key = "63-1-the-pyforge-guild-feature-and-environment-exist-and-the-guild-tasks-live-in-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-5"]
 after = ["63.1"]
 hitl = false
 risk = "low"
-v6_key = "63-2-every-agent-surface-names-pyforge-guild-as-the-session-default"
+ledger_key = "63-2-every-agent-surface-names-pyforge-guild-as-the-session-default"
 
 [[entry]]
 id = 3
@@ -34,19 +34,19 @@ covers = ["STEWRD-CAP-5"]
 after = ["63.1"]
 hitl = false
 risk = "low"
-v6_key = "63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted"
+ledger_key = "63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted"
 
 [[entry]]
 id = 4
 type = "story"
 title = "`steward session check` — one verdict for the session preconditions, run from every entry point"
-description = "it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated session is a finding, because drift probes fail open); the codegraph index present (absent in every fresh clone); the Tier-3 feed present for the project in hand — and when absent, the one sanctioned remedy: seed it by copying the tracked twin (`cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml`; verified 2026-09-16 in a fresh clone: `sprint-ledger-sync` then reports `unchanged`, tree clean); scribe recall reachability (absent by design in `pyforge-guild` — reported, not failed)"
+description = "it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated session is a finding, because drift probes fail open); the codegraph index present (absent in every fresh clone); scribe recall reachability (absent by design in `pyforge-guild` — reported, not failed)"
 verify = "it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated se"
 covers = ["STEWRD-CAP-5"]
 after = ["63.1", "63.3"]
 hitl = false
 risk = "low"
-v6_key = "63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point"
+ledger_key = "63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["63.1"]
 hitl = false
 risk = "low"
-v6_key = "63-5-pyforge-foundry-full-the-fleet-s-whole-dependency-closure-is-one-locked-artifact"
+ledger_key = "63-5-pyforge-foundry-full-the-fleet-s-whole-dependency-closure-is-one-locked-artifact"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["63.5"]
 hitl = false
 risk = "low"
-v6_key = "63-6-no-station-code-assumes-the-local-recipes-environment-at-runtime"
+ledger_key = "63-6-no-station-code-assumes-the-local-recipes-environment-at-runtime"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-152"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir"
+ledger_key = "63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir"
 
 [[entry]]
 id = 8
@@ -94,4 +94,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "63-8-marp-resolves-in-the-guild-env-so-deck-export-runs-where-every-agent-runs"
+ledger_key = "63-8-marp-resolves-in-the-guild-env-so-deck-export-runs-where-every-agent-runs"

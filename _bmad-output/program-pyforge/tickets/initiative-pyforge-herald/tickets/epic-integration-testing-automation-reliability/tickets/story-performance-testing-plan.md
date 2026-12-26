@@ -144,7 +144,7 @@ static site's real load time), so the investment would not even answer the quest
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 11.4)
+## Criteria (Story 11.4)
 
 **Status:** done  ·  **Ledger key:** `11-4-performance-testing`
 

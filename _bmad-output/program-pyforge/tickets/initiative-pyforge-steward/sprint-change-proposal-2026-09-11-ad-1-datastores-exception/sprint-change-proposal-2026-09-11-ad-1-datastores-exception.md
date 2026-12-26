@@ -143,7 +143,7 @@ immediately followed by the new one):
 
 ### 4.2 — `docs/dreams/platform-datastores-consumed-not-self-hosted.md`, Realization log
 
-Append: *"2026-09-11 — processed via `bmad-correct-course`
+Append: *"2026-09-11 — processed via `bmad-agent-po`
 (`sprint-change-proposal-2026-09-11-ad-1-datastores-exception.md`). AD-1 gained a
 second dated exception (PostgreSQL + Redis, consumed not self-hosted, mirroring
 the object-storage precedent); decomposed into steward Epic 51 (Stories
@@ -163,7 +163,7 @@ Frontmatter `status` moves `dreamt` → `specified`.
 ### Story 51.3: The backup/PITR handoff is explicit when the BYO-PostgreSQL overlay is active
 ```
 
-Full story bodies land in `epics.md` directly (Section 5); summarized here for
+Full story bodies land in `tickets.toml` directly (Section 5); summarized here for
 the proposal record:
 
 - **51.1**: a new Helm values overlay (mirroring the OCP overlay's own additive
@@ -222,7 +222,7 @@ today.
   AD-1 (§4.1).
 - Dream `docs/dreams/platform-datastores-consumed-not-self-hosted.md`:
   Realization-log entry, `status: dreamt` → `specified` (§4.2).
-- `epics.md`: Epic 51 minted, Stories 51.1-51.3 (§4.3).
-- `sprint-status-ledger.yaml`: `51-1-...`, `51-2-...`, `51-3-...` minted
+- `tickets.toml`: Epic 51 minted, Stories 51.1-51.3 (§4.3).
+- Ledger: `51-1-...`, `51-2-...`, `51-3-...` minted
   `backlog`.
 - Spec-surface baseline re-stamped scoped to the specs whose sources changed.

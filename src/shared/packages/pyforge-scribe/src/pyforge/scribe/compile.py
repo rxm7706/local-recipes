@@ -153,9 +153,9 @@ _EXCLUDED_DIR_NAMES = frozenset(
         "__pycache__",
         ".venv",
         "venv",
-        # Stories 8.4 and 44.1: archived trees, the v6 archive the store conversion leaves, Tier 3, fixtures.
+        # Stories 8.4 and 44.1: an `archive` folder holds what is out of use; Tier 3 is gitignored
+        # execution output; a `tests` folder holds fixtures.
         "archive",
-        "archive-v6",
         "implementation-artifacts",
         "tests",
     }
@@ -423,7 +423,7 @@ def _read_memlog_surface(repo_root: Path) -> list[GraphNode]:
 
 
 def _memlogs_under(folder: Path) -> list[Path]:
-    """The `.memlog.md` files under one initiative folder, outside every excluded tree (`archive-v6` among them)."""
+    """The `.memlog.md` files under one initiative folder, outside every excluded tree (`archive` among them)."""
     return _rglob_excluding(folder, "**/.memlog.md")
 
 

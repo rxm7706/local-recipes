@@ -19,7 +19,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -52,7 +51,7 @@ Type / Effort / Deps: chore / M / —.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill or an initiative ticket.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
@@ -109,7 +108,7 @@ Type / Effort / Deps: chore / M / —.
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.2)
+## Criteria (Story 59.2)
 
 As the reader who trusts a stamped page,
 I want each stamped page whose source moved after `verified:` re-read against that source and corrected,
@@ -118,7 +117,6 @@ So that a `verified:` date means the page was checked against the tree of that d
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
 **Flag:** `flag-exempt: docs-only` (documentation pages only; no runtime path (roster list))
 **Surface:** `docs/tutorials/local-platform-development.md`, `docs/how-to/**`, `docs/reference/agent-memory-lifecycle.md`, `docs/explanation/**`
-**Spec:** `planning-artifacts/specs/spec-59-2-the-stale-authored-pages-are-re-read-against-the-sources-that-moved.md`
 **Given** 17 of the 19 stamped authored pages warn `docs-currency-authored-stale` (16 verified 2026-10-24, one 2026-10-25; `pixi.toml` is a moved source on 7), and `docs/how-to/pause-ci.md` cites a path that no longer exists
 **When** each page is re-read against the diff of every moved source since its `verified:` date, every command, path, flag and count in it is checked against the tree, its `sources:` list is narrowed to the files it restates, and `verified:` reads 2026-11-17
 **Then** `docs-currency` names none of the 19 pages; no page cites a hub file (`pixi.toml`, `AGENTS.md`) it does not restate; the dead reference in `pause-ci.md` resolves or is reworded

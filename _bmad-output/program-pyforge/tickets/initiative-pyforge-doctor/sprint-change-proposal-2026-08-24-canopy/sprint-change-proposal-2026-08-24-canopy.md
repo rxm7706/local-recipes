@@ -61,7 +61,7 @@ steward cross-station epics — without reopening shipped CLI semantics.
 - **`architecture/.../ARCHITECTURE-SPINE.md`:** AD-6 (MCP-first client for atlas Watch axes)
   remains valid for CLI/in-process paths. Host MCP **server** face is a steward mount concern
   (Epic 21), not a rewrite of AD-6's client semantics.
-- **`epics.md`:** append `## Canopy obligations (2026-08-24)`; do not append Epics 17+.
+- **`tickets.toml`:** append `## Canopy obligations (2026-08-24)`; do not append Epics 17+.
 - **`initiative-pyforge-doctor.md`:** unchanged — CAP-1..9 and non-goals (read-only, no new
   scanning engines) stand; Canopy web/agent tiers are out of v1 CLI scope by design.
 
@@ -74,7 +74,7 @@ steward cross-station epics — without reopening shipped CLI semantics.
 
 ## Recommended Approach
 
-**Direct Adjustment (selected).** Record Canopy obligations in `epics.md` and
+**Direct Adjustment (selected).** Record Canopy obligations in `tickets.toml` and
 `deferred-work-ledger.md`. Keep Epics 1–16 as the doctor build surface. Bind missing tiers to
 steward epics by reference. Supersede pre-audit standalone-service prose without code rollback.
 
@@ -86,7 +86,7 @@ steward epics by reference. Supersede pre-audit standalone-service prose without
 
 ## Detailed Change Proposals
 
-**`epics.md` — append Canopy obligations block (2026-08-24):**
+**`tickets.toml` — append Canopy obligations block (2026-08-24):**
 ```
 NEW: ## Canopy obligations (2026-08-24) — doctor spoke obligations; Epics 1–16 unchanged;
      no Epics 17+; portal/MCP-dispatch/events/skill/persona deferred to steward Epics 18–30.
@@ -134,7 +134,7 @@ station continues Epics 13–16 (and any remaining backlog) under existing specs
 
 **Action items (approved 2026-08-24):**
 1. ✅ This sprint-change-proposal (approved).
-2. ✅ Append `## Canopy obligations (2026-08-24)` to `epics.md`.
+2. ✅ Append `## Canopy obligations (2026-08-24)` to `tickets.toml`.
 3. ✅ Append `DW-CANOPY-2026-08-24` to `deferred-work-ledger.md`.
 4. Continue doctor Epics 1–16 per existing decomposition — **no Epics 17+**.
 5. When steward lands Epic 19/21/22/24/29, doctor package supplies domain MCP tools and HTTP

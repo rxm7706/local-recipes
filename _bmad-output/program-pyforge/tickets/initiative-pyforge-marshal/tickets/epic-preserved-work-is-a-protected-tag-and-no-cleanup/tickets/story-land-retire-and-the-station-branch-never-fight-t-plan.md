@@ -138,7 +138,7 @@ Minted 2026-10-04 under the operator's ruling of the same day.
 - **Verification:** `pyforge-marshal-test` pass; `pyforge-ci pyforge-deps-test` 130 passed; `pyforge-guild lint-types` exit 0 after ruff-format-fix; `python scripts/spec_surface_reconcile.py` OK.
 - **Residual risks:** Provenance not printed; orphan “held elsewhere” narrowed to main + preserve/archive tags per M5; roster I/O errors still silent beyond code floor.
 
-## Criteria from v6 epics.md (Story 87.6)
+## Criteria (Story 87.6)
 
 As the operator whose landing default deletes the `loop/*` head the ruleset now protects,
 I want landing to leave `loop/*` alone, record retirement from a remote fact, and retire to exclude every tag and protected ref structurally,
@@ -146,12 +146,11 @@ So that no marshal path deletes what the protected list keeps or records a delet
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-59, FR-63; AD-40, AD-47 (as amended) • **Flag:** none (operator ruling 2026-10-04)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py`, `adapters/forge_gh.py`, `core/retire.py`, `cli/retire.py`, `core/policy.py`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-87-6-land-retire-and-the-station-branch-never-fight-the-protected-list.md`
 **Given** `landing_branch_retirement = true` and a `loop/<slug>` head
 **When** `marshal land` merges
 **Then** `gh pr merge` runs without `--delete-branch`, a WARN names AD-47, and `branch_retired` comes only from a post-merge `ls-remote` fact
 **And** `marshal retire` excludes `refs/tags/**` and every protected ref (code floor ∪ policy additions) before evidence-gathering, and refuses a candidate whose deletion would orphan commits, naming the archive-twin route; removing each rule fails a test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-60` (FR-59) and `MARSHL-REQ-62` (FR-63). Restored: `MARSHL-REQ-60` from `archive-v6/epics.md` line 9496 (Story 87.6's `**FR/AD:**` line: `FR-59`); `MARSHL-REQ-62` from `archive-v6/epics.md` line 9496 (Story 87.6's `**FR/AD:**` line: `FR-63`).
+The entry covers `MARSHL-REQ-60` (FR-59) and `MARSHL-REQ-62` (FR-63).

@@ -12,11 +12,10 @@ followup_review_recommended: false
 declared_low_risk: false
 surface:
   - 'tests/scripts/test_worktree_sweep.py'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-the-delete-refusing-test-hook-ignores-the-machin-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-the-sweep-s-delete-is-tested-against-a-real-orig-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -52,7 +51,7 @@ Ledger key: `87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-c
 - Keep every ref and every config file the tests touch under `tmp_path`.
 
 **Never:**
-- Never change `scripts/worktree_sweep.py`, `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, `SPEC.md` or `sprint-status-ledger.yaml` by hand.
+- Never change `scripts/worktree_sweep.py`, `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or the tracked ledger by hand.
 
 ## Acceptance Criteria
 
@@ -92,7 +91,7 @@ The test is `test_the_refusing_hook_holds_under_a_hostile_global_git_config`, wi
 - 2026-12-04: minted from the station Dream's entry "2026-12-04, after closing", on the operator's "Yes, fix it".
 - 2026-12-04: status done. Both cases of the new test were red on the Story 87.23 helper (`origin/main` `ec9c45b4d9`) and pass on the new one. The whole file passes under each hostile config and under none (92 passed, 2 skipped).
 
-## Criteria from v6 epics.md (Story 87.24)
+## Criteria (Story 87.24)
 
 As a developer who runs the sweep's tests on a machine with its own git config,
 I want the delete-refusing hook to run whatever my global `core.hooksPath` or `init.templateDir` says,
@@ -100,13 +99,12 @@ So that a healthy script never reads red on my machine.
 
 **Type:** fix • **Effort:** XS • **Deps:** S-87.23 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234; realized, no text change); AD-81 and AD-47 unchanged • Dream 2026-12-04, after closing (the delete-refusing test hook ignores the machine's own git config) • the operator's "Yes, fix it" of 2026-12-04 • **Flag:** none (tests) • **Operator-gated:** none (tests run against a bare `origin`; no real ref moves)
 **Surface:** `tests/scripts/test_worktree_sweep.py` (`_refuse_deletes_on`)
-**Spec:** `planning-artifacts/specs/spec-87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config.md`
 **Given** the review of PR #2484 (N1): with a global `core.hooksPath`, the delete went through the bare `origin`; with an `init.templateDir` that has no `hooks/`, writing the hook raised `FileNotFoundError`. Either one turned two of Story 87.23's tests red on a healthy script
 **When** `_refuse_deletes_on` makes the hooks directory and sets a repo-local `core.hooksPath` on the bare `origin`
 **Then** the hook refuses the delete under either hostile global config, and `delete_remote_branch` reports `DELETE_REFUSED`
 **And** a new test, parametrized over the two hostile configs, fails on the Story 87.23 helper and passes on the new one; the whole file passes under each hostile config and under none (92 passed, 2 skipped); `scripts/worktree_sweep.py` does not change
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9791 (Story 87.24's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

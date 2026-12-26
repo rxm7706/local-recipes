@@ -13,8 +13,8 @@ scope: "Epics 13-17 (14 stories), 2026-08-10 through 2026-08-26; everything sinc
 **Date:** 2026-08-26 · **Facilitator:** chain-currency sweep agent (headless) · **Project Lead:** rxm7706
 **Scope:** the 14 stories landed since the 2026-08-08 whole-build retro — Epic 13 (live
 backend, 6), Epic 14 (deck visual QA, 3), Epic 15 (PPTX-native pipeline, 2), Epic 16
-(exporter hook spec, 1), Epic 17 (skill/persona + portal slice, 2). All `done` in
-`sprint-status-ledger.yaml`; Herald now stands at 61/61 stories across 17 epics.
+(exporter hook spec, 1), Epic 17 (skill/persona + portal slice, 2). All `done`;
+Herald now stands at 61/61 stories across 17 epics.
 
 **Evidence base:** `git log --since=2026-08-08 -- src/shared/packages/pyforge-herald`
 (landings `cfc951aac9`/`488105bdc1`/`828a89fadd`/`8ba853c78a` for Epic 13;
@@ -102,7 +102,7 @@ executed against.
   trust boundary instead of Herald-owned auth. All three deviations are recorded decisions
   in the story specs and reconciled into the PRD/arch on this date.
 - **Epic minting stopped at the Canopy boundary.** The 2026-08-24 obligations in
-  `epics.md` bind Herald to *not* duplicate steward Epics 18–30; Epics 16–17 were scoped
+  `tickets.toml` bind Herald to *not* duplicate steward Epics 18–30; Epics 16–17 were scoped
   as exactly the two station-local jobs (exporter hooks; skill/persona + one portal
   slice) and nothing more.
 

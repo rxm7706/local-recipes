@@ -774,7 +774,7 @@ def test_the_locale_is_read_from_its_variables(tmp_path: Path, environ: dict[str
     assert "LANG=" in result.detail
 
 
-# Story 155.2 (STEWRD-CAP-183, amended 2026-11-29): the temporary directory a preflight's scratch would
+# Story 155.2 (STEWRD-CAP-183): the temporary directory a preflight's scratch would
 # use is on disk. A tmpfs /tmp was the root of the 2026-11-29 skip cascade, and no row named it.
 _MOUNTS = (
     "proc /proc proc rw,nosuid 0 0\n"
@@ -1014,8 +1014,8 @@ def _rows_158_6() -> list[dict[str, Any]]:
         _advisory(
             "cfe-data",
             [
-                {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas.db"},
-                {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas_meta.json"},
+                {"kind": "file", "path": ".claude/data/conda-forge-expert/conda_forge_atlas.db"},
+                {"kind": "file", "path": ".claude/data/conda-forge-expert/conda_forge_atlas_meta.json"},
             ],
             "usable",
             "pixi run -e cfe bootstrap-data --profile maintainer",
@@ -1136,14 +1136,14 @@ def test_cfe_data_row_reads_presence_only(tmp_path: Path) -> None:
     _checkout(tmp_path, doc)
     absent = _payload_check(_one(tmp_path, doc, _deps(tmp_path)), "cfe-data")
     assert absent["status"] == "fail"
-    assert ".claude/data/conda-forge-expert/cf_atlas.db does not exist" in absent["detail"]
+    assert ".claude/data/conda-forge-expert/conda_forge_atlas.db does not exist" in absent["detail"]
     assert absent["remedy"]["command"] == "pixi run -e cfe bootstrap-data --profile maintainer"
     assert absent["remedy"]["who"] == "operator"
 
     data = tmp_path / ".claude" / "data" / "conda-forge-expert"
     data.mkdir(parents=True)
-    (data / "cf_atlas.db").write_text(SECRET, encoding="utf-8")
-    (data / "cf_atlas_meta.json").write_text(json.dumps({"x": SECRET}), encoding="utf-8")
+    (data / "conda_forge_atlas.db").write_text(SECRET, encoding="utf-8")
+    (data / "conda_forge_atlas_meta.json").write_text(json.dumps({"x": SECRET}), encoding="utf-8")
     report = _one(tmp_path, doc, _deps(tmp_path))
     assert _status(report, "cfe-data").status == OK
     for rendered in (machine.format_report(report), json.dumps(machine.report_payload(report))):
@@ -1814,7 +1814,7 @@ def test_the_pixi_floor_seam_reads_requires_pixi(tmp_path: Path) -> None:
     assert machine._pixi_floor(tmp_path) == "0.80.0"
 
 
-# ── bootstrap: validate-fast and initrepo no longer need a container engine ─────────────────────────────────────
+# ── bootstrap: validate-fast and initrepo need no container engine ──────────────────────────────────────────────
 
 
 def test_prereq_names_come_from_the_data_file_and_fall_back_without_one(tmp_path: Path) -> None:

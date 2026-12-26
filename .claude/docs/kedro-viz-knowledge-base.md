@@ -44,8 +44,8 @@ few files, the `kedro-viz-standalone` example repository, the VS Code extension'
 - No mark: a reading of source or documentation, cited beside the statement.
 - **[run]**: observed on 2026-12-24 with the versions above, on a small toy project in a scratch folder or in memory:
   package functions, `kedro viz build`, commands that end before a server starts, and the web applications called in
-  process without a socket. No server was started, and no node was executed: where a run was needed, the runner's `run`
-  method was replaced.
+  process without a socket. No server was started, and no node was executed: where a run was needed, a stand-in took the
+  place of the runner's `run` method.
 - **[inferred]**: a conclusion from the source that nobody observed here.
 - **[main]**: true on upstream's `main` branch only; not in 12.6.0.
 
@@ -180,11 +180,11 @@ upstream's `README.md` is out of date: it says that Python 3.9 works with the la
 | Issue 2841, pull request 2844 | Keep an embedded component from changing the host page's address |
 | Issues 2303, 1857 and 2828 | Building without the project's credentials; a `kedro viz export` command without a server; Python 3.15 |
 
-### 2.5 What was removed, and what to use instead
+### 2.5 What is gone, and what to use instead
 
 | Gone | Since | Instead |
 |---|---|---|
-| Experiment tracking, `kedro_viz.integrations.kedro.sqlite_store.SQLiteStore`, `tracking.*` datasets, the runs page | 11.0.0 | `kedro-mlflow` (`docs/migrate_experiment_tracking.md`). Delete the `SESSION_STORE_CLASS` and `SESSION_STORE_ARGS` lines from `settings.py`, or the project no longer loads |
+| Experiment tracking, `kedro_viz.integrations.kedro.sqlite_store.SQLiteStore`, `tracking.*` datasets, the runs page | 11.0.0 | `kedro-mlflow` (`docs/migrate_experiment_tracking.md`). Delete the `SESSION_STORE_CLASS` and `SESSION_STORE_ARGS` lines from `settings.py`, or the project does not load |
 | Any GraphQL endpoint | The 12.6.0 package declares no GraphQL dependency and has no such route | The REST routes in section 5 |
 | `--ignore-plugins` | 9.0.0 | Hooks are off by default; `--include-hooks` turns them on |
 | `layer:` at the top level of a catalog entry | Kedro 0.19 | `metadata: kedro-viz: layer:` |
@@ -1293,9 +1293,9 @@ Reading the difference:
 
 | You see | It means |
 |---|---|
-| A dataset changes from a real type to `MemoryDataset` | Its catalog entry was removed, or no longer works. Stop and look |
-| A new free input | A producer was removed or renamed, or a name has a typing error. The most common break |
-| A new final output | A consumer was removed or renamed |
+| A dataset changes from a real type to `MemoryDataset` | Its catalog entry is gone, or does not work. Stop and look |
+| A new free input | A producer is gone or has a new name, or a name has a typing error. The most common break |
+| A new final output | A consumer is gone or has a new name |
 | Many tasks removed and added with the same function | A rename or a new namespace. Confirm that it was asked for |
 | No difference, but the task was to change the graph | The new pipeline is not registered, or another environment is loaded |
 
@@ -1318,7 +1318,7 @@ This repository writes them to a `manifest.json` beside the build.
 - The next step is `kedro viz deploy`, or publishing a build outside the organisation: it hands out source code,
   parameters and paths.
 - Someone asks for previews in a shared build: it copies real data rows.
-- A load needs real credentials, or connects to a live system when a dataset is created: the check is no longer
+- A load needs real credentials, or connects to a live system when a dataset is created: the check is not
   read-only.
 - The graph difference holds a change that the task does not explain, or changes the free inputs of a pipeline that
   other teams feed.

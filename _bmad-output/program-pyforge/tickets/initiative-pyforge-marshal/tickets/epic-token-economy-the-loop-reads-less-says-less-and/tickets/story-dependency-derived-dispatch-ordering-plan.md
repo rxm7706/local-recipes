@@ -7,10 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
-context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - docs/dreams/marshal-dependency-aware-dispatch.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
+context: []
 warnings: []
 ---
 
@@ -18,7 +15,7 @@ warnings: []
 
 ## Intent
 
-**Problem:** `factory drain` (no `--stories`) walks `sprint-status-ledger.yaml` in raw
+**Problem:** `factory drain` (no `--stories`) walks the tracked ledger in raw
 ledger order, which has no relationship to each story's declared `Deps:` graph — including
 cross-epic edges. Operators hand-derive topological order or risk dispatching a story
 ahead of an unmet dependency.
@@ -45,9 +42,7 @@ remains an explicit caller override unchanged.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-12-dependency-derived-dispatch-ordering`.
+Ledger key `28-12-dependency-derived-dispatch-ordering`.
 
 **Block If:** A change would silently skip `--stories`, invent dependency edges not declared
 in epics/spec frontmatter, or reorder in-flight campaigns retroactively.
@@ -66,13 +61,13 @@ in epics/spec frontmatter, or reorder in-flight campaigns retroactively.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (cross-epic topo order, ledger tie-break, `--stories` unchanged, empty/single backlog).
-Land this spec in `planning-artifacts/specs/`.
+Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.12 and spec-marshal-token-economy CAP-14. Deps: — (depends on
+Bind to tickets.toml Story 28.12 and spec-marshal-token-economy CAP-14. Deps: — (depends on
 existing `factory drain`/`dispatch` machinery only). Motivating incident:
 `docs/dreams/marshal-dependency-aware-dispatch.md` and sprint-change-proposal-2026-08-31.
 
@@ -84,24 +79,24 @@ existing `factory drain`/`dispatch` machinery only). Motivating incident:
 
 ## Spec Change Log
 
-- 2026-08-31: drafted from marshal-dependency-aware-dispatch fold-in (MARSHL-CAP-187; bmad-correct-course sprint-change-proposal-2026-08-31)
+- 2026-08-31: drafted from marshal-dependency-aware-dispatch fold-in (MARSHL-CAP-187; bmad-agent-po sprint-change-proposal-2026-08-31)
 - 2026-09-01: shipped — `dependency_ordered_backlog` + epics `Deps:` parse in `dispatch_fleet.py`; `execute_fleet_cycle` loads deps when no `--stories`/`order_override`
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `bbb208bbf7` (2026-08-31, "marshal: add ready-for-dev specs for Epic 28 stories 28.12–28.15"); also `5c947eebec` (2026-08-31, "marshal: fold dependency-aware dispatch into Epic 28 (Stories 28.12/28.13)"). Ledger row `28-12-dependency-derived-dispatch-ordering: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-dependency-derived-dispatch-ordering-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-sanctioned-retry-after-an-operator-initiated-sto-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-auto-derived-effective-surface-no-manual-per-sto-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-28-15-scope-violation-enforcement-mode-policy-declared-default-unchanged.md`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `bbb208bbf7` (2026-08-31, "marshal: add
+ready-for-dev specs for Epic 28 stories 28.12–28.15"); also `5c947eebec` (2026-08-31, "marshal: fold dependency-aware
+dispatch into Epic 28 (Stories 28.12/28.13)"). Ledger row `28-12-dependency-derived-dispatch-ordering: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `shipped` → `done` (ledger row `28-12-dependency-derived-dispatch-ordering: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 28.12)
+## Criteria (Story 28.12)
 
 As a marshal operator,
 I want `factory drain` to compute dispatch order from each story's declared `Deps:` instead of raw ledger order,

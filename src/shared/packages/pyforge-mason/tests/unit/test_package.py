@@ -1261,7 +1261,7 @@ def test_ship_channel_returns_failed_when_build_produces_no_conda_artifact():
 
 def test_ship_channel_returns_failed_when_upload_returns_nonzero():
     """Proves the channel-rejection path returns data, not a raised
-    exception (spec Always boundary) -- `pixi.upload` WAS called, so a
+    exception (spec Always boundary) -- `pixi.upload` ran, so a
     second call for a different target in the same invocation would be
     unaffected."""
     upload_result = PixiUploadResult(

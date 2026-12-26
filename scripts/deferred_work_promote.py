@@ -180,17 +180,14 @@ def _homes() -> dict[str, DeferredWorkHome]:
     """{short station name: its deferred work} for every initiative the
     planning store holds (doctor Story 83.7: the ledger and the Tier-3 file
     come from the store adapter) -- `--project` is scoped by the SHORT name
-    (e.g. `--project doctor`, not `--project pyforge-doctor`), mirroring
-    `sprint-ledger-sync`'s own `--project KEY` convention. Raises
+    (e.g. `--project doctor`, not `--project pyforge-doctor`). Raises
     `StoreUnavailable` when there is no planning store."""
     return {home.initiative: home for home in deferred_work_homes(REPO_ROOT)}
 
 
 def _discover_projects(homes: dict[str, DeferredWorkHome]) -> list[str]:
     """Default `--fix` scope (no `--project` given): every short station
-    name that actually has a Tier-3 file -- mirrors `sprint-ledger-sync`'s
-    own default-everything-with-the-relevant-file convention, per
-    Boundaries. A station with no Tier-3 file is simply excluded from the
+    name that actually has a Tier-3 file. A station with no Tier-3 file is simply excluded from the
     default scope (not an error -- see the I/O matrix's "Missing Tier-3
     file" row); the guild's initiative has no Tier 3."""
     return [short for short, home in sorted(homes.items()) if home.tier3 is not None and home.tier3.is_file()]

@@ -357,7 +357,7 @@ def test_rollback_grandfather_list_still_names_live_changesets() -> None:
     present = set(_changeset_files())
     missing = GRANDFATHERED_WITHOUT_ROLLBACK - present
     assert not missing, (
-        f"grandfathered changeset ids no longer in the changelog: {sorted(missing)}"
+        f"grandfathered changeset ids absent from the changelog: {sorted(missing)}"
     )
     assert not any(
         changeset_id.startswith("pyforge-scribe:")

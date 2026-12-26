@@ -23,7 +23,6 @@ context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -430,7 +429,7 @@ already on the branch; none adds behaviour.
 6. `pyforge-core-test`'s one red in round 2 (`test_no_unreparented_exception_root[...herald/local_ship.py]`) is
    fixed by the integrator in herald (`ForgeSlugError(PyforgeError, ValueError)`), recorded on herald Story 52.2.
 
-## Criteria from v6 epics.md (Story 124.1)
+## Criteria (Story 124.1)
 
 As a station whose suite marked its live-tree readers,
 I want `pyforge-<s>-test` and `pyforge-<s>-live-test` in `pixi.toml` for atlas, herald, marshal, mason, scribe, warden, pyforge-core and the testing kit, as steward and doctor have,
@@ -439,7 +438,6 @@ So that each package half runs on its package alone and every live-tree reader s
 **Type:** feature • **Effort:** M • **Deps:** S-121.4 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 • a fix under the existing capability; no new CAP, no AD moves
 **Flag:** none (`type: feature`, `flag-exempt: detector-or-gate`: test tasks)
 **Surface:** `pixi.toml`, `environment.yaml` (only through `pyforge steward estate reconcile`), `docs/how-to/pixi-tasks.md` (regenerated), `docs/reference/environments.md` (regenerated), `docs/map.yaml` (the `stamp:` mappings of how-to/pixi-tasks.md and reference/environments.md only)
-**Spec:** `planning-artifacts/specs/spec-124-1-every-suite-that-marked-its-live-tree-readers-has-its-two-task-halves.md`
 **Given** steward and doctor have two task halves; atlas, herald, marshal, mason, scribe, warden, pyforge-core and the testing kit have one task, and three `pixi.toml` comments and two detector descriptions are wrong
 **When** each station whose marking story landed gets `pyforge-<s>-test` (`-m "not slow and not live_tree"`, `<s>-unit.json`), `pyforge-<s>-live-test` (`-m "live_tree and not slow"`, `<s>-live.json`) and a coverage gate reading both, every new task joins `pyforge-station-tests`, the `writer-lock-check` task joins `[feature.guild-tasks.tasks]` (`cmd = "python -m pyforge.doctor.sources writer-lock"`, a description citing spec-pyforge-doctor:DOCTOR-CAP-100 and doctor Story 56.5, the shape of `capability-ledger-check` and `frozen-path-changed-check`; doctor Story 56.5 hands it here), and the comments and descriptions are corrected
 **Then** each landed station has both halves selecting by the marker, no half is empty and both pass, the aggregate names every new task, the kit's package half runs without django-pyforge on its path, the three wrong comments and the two stale detector descriptions are gone, and `writer-lock-check` runs doctor's `writer-lock` source, so doctor's registry test (every `_DOCTOR_SOURCE_TASKS` row has its pixi task) passes again

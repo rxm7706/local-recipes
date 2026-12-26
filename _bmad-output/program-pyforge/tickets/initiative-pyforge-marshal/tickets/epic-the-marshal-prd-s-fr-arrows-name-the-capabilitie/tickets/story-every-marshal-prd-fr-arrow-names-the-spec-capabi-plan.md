@@ -11,19 +11,11 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/governance/fr-baseline.json
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
-deferred:
-  - summary: >-
-      Marshal PRD FR-144..FR-147 (section 16.5, detector self-verification) have no realizing capability: they keep the fold's counted arrows CAP-102..CAP-105 until the operator picks their source.
-    evidence: |-
-      Story 105.1 (2026-10-25) re-mapped the fold's counted FR arrows from evidence, and the operator ruled to leave these four unchanged pending a source-capability decision. Their PRD section names spec-dream-to-code-model-self-verification. Before the 2026-09-16 fold (1e845b55fc^) that Spec's "Scope (capabilities)" list held exactly these four: fixture meta-tests for dream_chain_check.py, fixture meta-tests for bmad_drift_check.py, a detector-incident log and the --dreams hygiene mode. The fold minted no spec-pyforge-marshal CAP from them (no CAP carries that provenance, and the Spec is now an absorbed stub), so the capabilities were dropped while their stories (marshal 17.1, 17.2) stayed done. Their current arrows point at CAP-102..CAP-105, which are fleet-chain-completeness capabilities. Options: restore the four capabilities the fold dropped as spec-pyforge-marshal CAPs (through bmad-spec) and point the FRs at them; or re-point them at the station that now owns detector self-verification; or retire the FRs.
-    location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md (FR-144..FR-147)
-    severity: low
+deferred: []
 ---
 
 <intent-contract>
@@ -70,7 +62,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes marshal's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-8** (the marshal pilot): the fold this story corrects.
-- No `spec-pyforge-marshal` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-marshal` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the PRD's FR arrows were numbered, not
   traced) entry; the operator's ruling of 2026-10-25.
 
@@ -91,7 +83,7 @@ Type / Effort / Deps: chore / S / —.
 - Change only the arrow text of the 71 headings, and re-stamp what chain currency requires in the same commit.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 - Never re-point FR-144..FR-147 without an operator decision.
 
 ## I/O & Edge-Case Matrix
@@ -107,7 +99,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were numbered, not
   traced) entry.
 - Epic: Epic 105 (new), minted with this story. `epic-105` and `epic-105-retrospective` are minted with it.
@@ -157,7 +149,7 @@ Implementation: the 71 PRD FR heading arrows rewritten from the memlog table (`#
   FR-60 (+MARSHL-CAP-206, MARSHL-CAP-210, MARSHL-CAP-211); nits FR-139 (+MARSHL-CAP-234), FR-172/173 (+MARSHL-CAP-9), FR-179 (+MARSHL-CAP-5). All 13 applied
   on the operator's 2026-10-25 ruling, with a memlog amendment entry.
 
-## Criteria from v6 epics.md (Story 105.1)
+## Criteria (Story 105.1)
 
 As the operator reading the marshal PRD to learn which capability a requirement serves,
 I want every `FR-n ← CAP-m` arrow to name the capability the Spec actually carries,
@@ -165,8 +157,7 @@ So that a requirement traces to its contract instead of to a number the fold cou
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-8 (the marshal pilot) • Dream 2026-10-25 (the PRD's FR arrows were numbered, not traced) • operator ruling 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md` (71 FR headings and a currency-reconciliation section); the spine and epics `updated:` re-stamps; the deferred-work ledger row for FR-144..FR-147
-**Spec:** `planning-artifacts/specs/spec-105-1-every-marshal-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` (71 FR headings and a currency-reconciliation section); the spine and epics `updated:` re-stamps; the deferred-work ledger row for FR-144..FR-147
 **Given** `d287eceb0a`, where the fold commit `1e845b55fc` numbered FR-59..FR-65 and FR-128..FR-195's arrows by counting
 **When** the story lands
 **Then** each of the 71 headings carries the arrow in the spec-pyforge-marshal memlog's 2026-10-25 re-map table, every cited CAP exists, and FR-144..FR-147 are named as awaiting a source-capability decision

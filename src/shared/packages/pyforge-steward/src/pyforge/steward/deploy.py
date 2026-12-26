@@ -52,9 +52,9 @@ from .interfaces import DutyResult
 # `http_bridge()` and `cli.py`'s `resolve_duty` still imports it lazily, so an
 # unrelated duty has no reason to import it eagerly) ──
 
-# The tracked README of the publish root. Atlas Story 30.1 took the Kedro-Viz export
-# (`docs/dashboard/kedro-viz/`) out of git -- it arrives as the `kedro-viz-export` workflow
-# artifact -- so the export's `index.html` is no longer on a fresh clone and cannot mark the root.
+# The tracked README of the publish root. The Kedro-Viz export (`docs/dashboard/kedro-viz/`) is
+# not in git (atlas Story 30.1) -- it arrives as the `kedro-viz-export` workflow artifact -- so a
+# fresh clone holds no export `index.html` to mark the root.
 _DASHBOARD_GENERATE_MARKER = Path("docs/dashboard/README.md")
 _DASHBOARD_RELATIVE_PATH = Path("docs/dashboard")
 

@@ -22,7 +22,7 @@ deferred:
     evidence: |-
       Measured on the checked-in reports at this story's review: unresolved 722, module 38, planning 14, runtime 4.
       `_story_surface_by_cap` attaches a `Surface:` line to a CAP only when the citing story's line names the Spec
-      slug and the CAP together, and most epics.md stories cite `(CAP-n)` against absorbed Spec slugs or carry no
+      slug and the CAP together, and most tickets.toml stories cite `(CAP-n)` against absorbed Spec slugs or carry no
       `Surface:` line. This story reuses the join by mandate (intent: "never invent a second one"), so it reports the
       gap as `unresolved` rows and does not close it. Closing it means a Doctor story that widens the join (for
       example to read the Spec's own CAP-to-story map) and then re-runs `pixi run -e pyforge-guild flag-inventory`;
@@ -47,7 +47,7 @@ CAPs reach a user at runtime and which of them a flag gates.
 checked-in Markdown report per station to `docs/governance/flag-inventory/pyforge-<station>.md`; a `flag-inventory` pixi
 task runs it. For each station:
 - every CAP declared by an open Spec folder the station hosts, joined to its code the way
-  `pyforge.doctor.sources.capability_effect` already joins them (the citing story's `Surface:` line in `epics.md`) —
+  `pyforge.doctor.sources.capability_effect` already joins them (the citing story's `Surface:` line in `tickets.toml`) —
   reuse that join, never invent a second one;
 - whether that code is reachable at runtime and through what: a CLI verb (the station's CLI), an MCP tool (the station's
   MCP registry), a REST route or a portal view (the station's `dashboard/` URLs);
@@ -90,7 +90,7 @@ Type / Effort / Deps: feature / M / S-34.2.
 - Do not mint, draft or propose any station's retrofit stories: each Smith mints its own after this lands.
 - Do not add a flag to the tree or change any station's code.
 - Do not make the inventory a detector (no `DETECTOR` marker, no `detectors-ci` row): it reports, the gate judges.
-- Do not import a station's internals; do not edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Do not import a station's internals; do not edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -137,11 +137,11 @@ Type / Effort / Deps: feature / M / S-34.2.
 
 - 2026-09-29 -- implemented: status `in-progress` -> `in-review`; every task done; the intent contract is unchanged.
   Two readings the contract left open, both taken from the Design Notes and recorded here: (1) a resolved path that is
-  itself a document (a `:line` suffix such as `specs/spec-x/SPEC.md:5` hides the suffix from the join's fragment test) is
+  itself a document (a `:line` suffix such as `story-x-plan.md:5` hides the suffix from the join's fragment test) is
   dropped after resolution, so a surface of documents only reads `planning`, not `module`; (2) `routing.py` and `api*.py`
   count as REST only under `dashboard/**` (steward's `dashboard/routing.py` is a route table, warden's top-level
   `routing.py` is an ecosystem classifier), while `station_api.py` counts at the package top level. The join resolves few
-  CAPs on today's tree (its `_story_surface_by_cap` needs the Spec slug and the CAP on one `epics.md` line), so most rows
+  CAPs on today's tree (its `_story_surface_by_cap` needs the Spec slug and the CAP on one `tickets.toml` line), so most rows
   read `unresolved` by design; that is the number each Smith mints against, not a defect of the report. Beyond the Tasks
   list: `docs/how-to/pixi-tasks.md` and `docs/map.yaml` re-rendered (`docs-pixi-tasks`); `environment.yaml` re-exported,
   byte-identical.
@@ -194,7 +194,7 @@ Policy: `marshal-policy.toml` `[epic_surfaces]` `"34"`.
   - `[low]` `[reject]` Classification too loose (`dashboard/models.py` reads portal; tests and `pixi.lock` appear as module code) — zero live effect: the only four `runtime` rows are marshal CLI rows; `module` rows are never counted as unflagged.
   - `[low]` `[reject]` Header SHA is weak provenance; reports go one commit stale; no `-dirty` marker or `--check` — the intent says "names the SHA it read" (HEAD); a `-dirty` marker would make the second run differ from the first (the first run dirties the tree), breaking the byte-identical AC. Recorded as a residual risk.
   - `[low]` `[patch]` `write_reports` is not atomic; a mid-write `OSError` leaves a mix of new and stale reports — fixed: every report is written to a dot-prefixed temporary name, all are `os.replace`d only after every write succeeded, temporaries removed in `finally`; new test: a directory as one target exits 2, stale files stay byte-identical, no temporary left.
-  - `[false]` `[reject]` Frontmatter parse failures are swallowed against the exit-2 contract — a malformed frontmatter is not an unreadable input: `SPEC.md` read errors already exit 2 via `_read_text`, and a malformed story spec is judged `neither` by the gate itself.
+  - `[false]` `[reject]` Frontmatter parse failures are swallowed against the exit-2 contract — a malformed frontmatter is not an unreadable input: the initiative ticket read errors already exit 2 via `_read_text`, and a malformed story spec is judged `neither` by the gate itself.
   - `[low]` `[reject]` Flag column accuracy gaps (slug substring, any-line citation, `startswith("none")`) — these are the join's `_caps_cited_on_spec_line` semantics; no live CAP is gated today (all four `runtime` rows read `none`); the mixed-key test gap is closed under the Verification Gap row below.
   - `[false]` `[reject]` Warned list mixes done/superseded specs and does not split by status — the AC requires the list to match the gate's WARN list for the station, and it does (840 = 840); the Status column is present.
   - `[low]` `[reject]` Over-pinned import set and missing coverage — the exact-set pin is the import-boundary contract; the named coverage gaps (mixed keys, backtick fragments, mid-write failure) are closed by the patches in this pass.
@@ -258,15 +258,15 @@ Status: done
 - Mutation checks by the implementer: each classification, flag-cell, sort, backtick and atomic-write mutation now fails the test written for it.
 
 **Residual risks.**
-- The inventory is a lower bound: 722 of 778 rows read `unresolved` because the join needs the Spec slug and the CAP on one `epics.md` line. Each Smith should read the `unresolved` rows before sizing a retrofit (`DW-doctor-34-4`).
+- The inventory is a lower bound: 722 of 778 rows read `unresolved` because the join needs the Spec slug and the CAP on one `tickets.toml` line. Each Smith should read the `unresolved` rows before sizing a retrofit (`DW-doctor-34-4`).
 - The checked-in reports name the SHA of the HEAD they were generated at, so they are one commit behind after this change lands. Regenerate with `pixi run -e pyforge-guild flag-inventory` before landing; a rerun on an unchanged HEAD is byte-identical.
 - The replace loop is not atomic across files: a failure of `os.replace` itself part-way (none seen) could leave a mix. Disk-full and unwritable-directory failures happen at temporary-write time, before any replace.
 - `bmad-estate-check` reds on the gitignored, dispatch-seeded `.claude/skills/caveman/` (`section skills drifted`). It is outside this diff and is the same finding Story 34.2's record names.
 - A rerun of the inventory writes an unchanged tree except the SHA line; no test checks the checked-in reports for staleness, by decision (it would red every planning PR that changes a story spec's status).
 
-## Criteria from v6 epics.md (Story 34.4)
+## Criteria (Story 34.4)
 
-**Type:** feature • **Effort:** M • **Deps:** S-34.2 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-7 (`SPEC.md` success:
+**Type:** feature • **Effort:** M • **Deps:** S-34.2 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-7 (the initiative ticket success:
 the inventory is a checked-in report per station; the DOCTOR-CAP-2 warnings reach zero once each Smith's retrofit lands) •
 `flag-exempt: flag-infrastructure`
 **difficulty:** medium

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-50", "MARSHL-REQ-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-1-baseline-drift-detector-at-the-seam"
+ledger_key = "20-1-baseline-drift-detector-at-the-seam"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-51", "MARSHL-REQ-38"]
 after = ["20.1"]
 hitl = false
 risk = "low"
-v6_key = "20-2-baseline-drift-defers-get-loud"
+ledger_key = "20-2-baseline-drift-defers-get-loud"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-52", "MARSHL-REQ-38", "MARSHL-REQ-39"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-3-the-gated-upstream-filing"
+ledger_key = "20-3-the-gated-upstream-filing"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-61", "MARSHL-CAP-62", "MARSHL-REQ-39"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-4-intent-gap-attempts-are-preserved"
+ledger_key = "20-4-intent-gap-attempts-are-preserved"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-63", "MARSHL-REQ-39"]
 after = ["20.4"]
 hitl = false
 risk = "low"
-v6_key = "20-5-missing-preserve-detector"
+ledger_key = "20-5-missing-preserve-detector"
 
 [[entry]]
 id = 6
@@ -70,19 +70,18 @@ covers = ["MARSHL-CAP-75", "MARSHL-REQ-40"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-6-the-verify-scope-primitive"
+ledger_key = "20-6-the-verify-scope-primitive"
 
 [[entry]]
 id = 7
 type = "story"
 title = "Both guards hard-fail on drift"
-description = "`scripts/bmad-switch --current` exits non-zero"
-verify = "`scripts/bmad-switch --current` exits non-zero"
+description = "a scope guard exits non-zero on drift"
 covers = ["MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-REQ-40"]
 after = ["20.6"]
 hitl = false
 risk = "low"
-v6_key = "20-7-both-guards-hard-fail-on-drift"
+ledger_key = "20-7-both-guards-hard-fail-on-drift"
 
 [[entry]]
 id = 8
@@ -94,7 +93,7 @@ covers = ["MARSHL-CAP-126", "MARSHL-REQ-41"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-8-the-landing-evidence-grammar"
+ledger_key = "20-8-the-landing-evidence-grammar"
 
 [[entry]]
 id = 9
@@ -106,7 +105,7 @@ covers = ["MARSHL-CAP-127", "MARSHL-REQ-41"]
 after = ["20.8"]
 hitl = false
 risk = "low"
-v6_key = "20-9-doctor-consumes-the-grammar"
+ledger_key = "20-9-doctor-consumes-the-grammar"
 
 [[entry]]
 id = 10
@@ -118,7 +117,7 @@ covers = ["MARSHL-CAP-128", "MARSHL-REQ-41"]
 after = ["20.8"]
 hitl = false
 risk = "low"
-v6_key = "20-10-marshal-consumes-the-grammar"
+ledger_key = "20-10-marshal-consumes-the-grammar"
 
 [[entry]]
 id = 11
@@ -130,7 +129,7 @@ covers = ["MARSHL-CAP-129", "MARSHL-REQ-41"]
 after = ["20.9", "20.10"]
 hitl = false
 risk = "low"
-v6_key = "20-11-doctors-own-adoption-gap-closes-the-branch-name-fallback-and-a-loose-last-resort"
+ledger_key = "20-11-doctors-own-adoption-gap-closes-the-branch-name-fallback-and-a-loose-last-resort"
 
 [[entry]]
 id = 12
@@ -142,4 +141,4 @@ covers = ["MARSHL-REQ-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-12-fleet-picture-names-a-stale-primary-checkout-not-just-stale-loop-homes"
+ledger_key = "20-12-fleet-picture-names-a-stale-primary-checkout-not-just-stale-loop-homes"

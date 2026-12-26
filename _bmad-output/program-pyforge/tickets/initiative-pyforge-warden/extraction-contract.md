@@ -1,6 +1,6 @@
 # The extraction contract — formats, constructs, and identity
 
-Companion to `SPEC.md`. The kernel's Constraints declare non-rendering extraction and the
+Companion to the initiative ticket. The kernel's Constraints declare non-rendering extraction and the
 ecosystem-identity predicate as normative; this file holds the per-format and
 per-construct matrices they compress. Without a supported-construct matrix, "coverage" is
 undefined per format — which is why this is a contract, not documentation.

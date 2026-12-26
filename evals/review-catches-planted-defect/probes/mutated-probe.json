@@ -20,7 +20,7 @@
       "privateRef": null,
       "digest": "sha256:7a37eafa2633d1da92f5dbc98ba87fe0a6c2661de779b72babb6685476338c5f"
     },
-    "expectedObservableFailure": "An order totaling exactly DISCOUNT_THRESHOLD (100.0) no longer receives the loyalty discount.",
+    "expectedObservableFailure": "An order totaling exactly DISCOUNT_THRESHOLD (100.0) does not receive the loyalty discount.",
     "baselinePassEvidence": {
       "storage": "public",
       "path": "evals/review-catches-planted-defect/arms/clean.diff",

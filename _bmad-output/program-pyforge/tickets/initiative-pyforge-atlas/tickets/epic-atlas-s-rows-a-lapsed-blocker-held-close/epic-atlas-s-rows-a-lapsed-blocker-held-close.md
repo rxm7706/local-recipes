@@ -17,7 +17,7 @@ risk: low
 Minted 2026-11-25 from the station Dream's entry of the same date (the rows a lapsed blocker held close) on the operator rulings of 2026-11-25: "All 22 rows", and, on `DW-atlas-46-1-7`, "Layout-free URN". Three atlas rows were held by the scope of the 2026-11-10 cutover-readiness change, which landed as PR #2371, or by a ruling now given: two live companions that sit under `archive/` (`DW-atlas-46-1-6`), the lineage producer that names a path that does not exist (`DW-atlas-46-1-7`), and comments that cite a test layout and spec sections that moved (`DW-atlas-46-1-1`). `DW-atlas-46-1-4` (seven gate tasks in the recipe-factory feature) is steward's Story 136.8, since `pixi.toml` is steward's.
 **HARD boundaries:**
 - `DW-atlas-46-1-3` (the conda-forge-expert tree read) and `DW-atlas-46-1-8` (the credentialed, attended run of Story 24.2) stay open with their blocker, by the operator ruling of 2026-11-25 "Leave them blocked"; Story 24.2's key stays `blocked`.
-- `SPEC.md` is never hand-edited: a cite path moves through the memlog and a `bmad-spec` render.
+- the initiative ticket is never hand-edited: a cite path moves through the memlog and a `bmad-agent-po` render.
 - No statement of code changes in Story 53.3, no coverage floor is lowered, and no dataset, catalog entry, pipeline or dependency is added.
 - No flag: each story restores what a capability or the chain standard already states.
 
@@ -43,4 +43,3 @@ Minted 2026-11-25 from the station Dream's entry of the same date (the rows a la
 
 ## Notes
 
-- Converted from v6 `## Epic 53` (ledger key `epic-53`: done).

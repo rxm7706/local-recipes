@@ -23,7 +23,7 @@ created: '2026-08-01'
 ### Documents Found
 
 **Epics & Stories:**
-- ✅ `epics.md` — Story breakdown and wave structure
+- ✅ `tickets.toml` — Story breakdown and wave structure
 
 **Missing (Expected for in-progress phase):**
 - ⏳ `PRD` — Not yet available
@@ -59,7 +59,7 @@ Once architecture is complete, this section will assess:
 ## Epic & Story Coverage
 
 **Epics:** 9/9 (in design phase)  
-**Structure:** Defined in `epics.md`  
+**Structure:** Defined in `tickets.toml`  
 **Readiness for Implementation:** Awaiting PRD/Architecture alignment
 
 **Current Readiness Assessment:**

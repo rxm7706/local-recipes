@@ -42,7 +42,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-docs-shelf-alignment CAP-1`.
 Surface: docs/MAP.md, README.md, CLAUDE.md, AGENTS.md..
 Ledger key: `23-1-entry-points-are-indexes-one-owner-per-fact`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-1-entry-points-are-indexes-one-owner-per-fact.md`.
 
 ## Auto Run Result
 
@@ -58,7 +57,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - frontmatter `status` `ready` → `done` (ledger row `23-1-entry-points-are-indexes-one-owner-per-fact: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-docs-shelf-alignment CAP-1
 **Surface:** `docs/MAP.md`, `README.md`, `CLAUDE.md`, `AGENTS.md`.

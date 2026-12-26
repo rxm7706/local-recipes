@@ -2,28 +2,27 @@
 type: initiative
 title: "pyforge-scribe"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md, ../../../../../../docs/dreams/pyforge-scribe.md, ../../briefs/brief-pyforge-scribe-2026-07-25/brief.md, ../../prds/prd-pyforge-scribe-2026-07-25/prd.md, ../../prds/prd-pyforge-scribe-2026-07-25/addendum.md, ../../epics.md]
-companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, ../../architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md, ../../prds/prd-pyforge-scribe-2026-07-25/prd.md, ../../epics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md, docs/dreams/pyforge-scribe.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/addendum.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md]
 after: []
 status: in-progress
 risk: low
 surface:
-  pyforge-scribe: [src/shared/packages/pyforge-scribe/**, scripts/scribe_pg.py, scripts/scribe_nightly_trigger.py, scripts/scribe_install_nightly_trigger.py, scripts/scribe_graph_freshness_check.py, scripts/bmad_estate_check.py, scripts/claude_instruction_mode_check.py, AGENTS.md, CLAUDE.md, GEMINI.md, .gemini/settings.json, .github/copilot-instructions.md, src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py, src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py, src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py, .cursor/rules/scribe-recall.mdc, .cursorrules, .cursor/rules/specs.mdc, .cursor/rules/trunk-worktree-pr.mdc, src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py, src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py, src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py, src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py, .claude/settings.json, .vscode/settings.json, docs/reference/agent-instruction-notes.md, .agents/memory/README.md, archive/docs/intake/sentinel/**, docs/reference/agents-md-on-trigger.md, scripts/harness_projection.py, .agents/skills/**, .agents/rules/**, .cursor/rules/invariants-card.mdc, .claude/skills/pyforge-*/SKILL.md]
-  knowledge-packs: []
+  pyforge-scribe: [src/shared/packages/pyforge-scribe/**, scripts/scribe_pg.py, scripts/scribe_nightly_trigger.py, scripts/scribe_install_nightly_trigger.py, scripts/scribe_graph_freshness_check.py, scripts/bmad_estate_check.py, scripts/claude_instruction_mode_check.py, AGENTS.md, CLAUDE.md, GEMINI.md, .gemini/settings.json, .github/copilot-instructions.md, src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py, src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py, src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py, .cursor/rules/scribe-recall.mdc, .cursorrules, .cursor/rules/specs.mdc, .cursor/rules/trunk-worktree-pr.mdc, src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py, src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py, src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py, src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py, .claude/settings.json, .vscode/settings.json, docs/reference/agent-instruction-notes.md, .agents/memory/README.md, docs/reference/agents-md-on-trigger.md, scripts/harness_projection.py, .agents/skills/**, .agents/rules/**, .cursor/rules/invariants-card.mdc, .claude/skills/pyforge-*/SKILL.md]
+  pyforge-knowledge-packs: []
 owner-dream:
   pyforge-scribe: docs/dreams/pyforge-scribe.md
-  knowledge-packs: docs/dreams/knowledge-packs.md
+  pyforge-knowledge-packs: docs/dreams/pyforge-knowledge-packs.md
 covers-dreams:
-  pyforge-scribe: [docs/dreams/pyforge-scribe.md, archive/docs/dreams/pyforge-scribe-team-memory.md, archive/docs/dreams/scribe-code-navigation-owner.md, archive/docs/dreams/scribe-graphify-nightly-currency.md, archive/docs/dreams/scribe-graphify-target-list.md, archive/docs/dreams/scribe-in-flight-story-specs.md, archive/docs/dreams/scribe-knowledge-layers.md, archive/docs/dreams/scribe-marshal-fact-visibility.md, archive/docs/dreams/scribe-mines-raw-session-transcripts.md, archive/docs/dreams/scribe-named-docs.md, archive/docs/dreams/scribe-planning-pointers.md, archive/docs/dreams/scribe-portal-recall-defaults.md, archive/docs/dreams/scribe-recall-mode-wiring.md, archive/docs/dreams/scribe-recall-modes.md, archive/docs/dreams/scribe-recall-stale-between-nightlies.md, archive/docs/dreams/sentinel.md, archive/docs/dreams/team-memory.md]
+  pyforge-scribe: [docs/dreams/pyforge-scribe.md]
 fold-exemption:
-  knowledge-packs: different-lifecycle
+  pyforge-knowledge-packs: different-lifecycle
 ---
 
 # pyforge-scribe
 
 ## Description
 
-pyforge-scribe, converted from its v6 planning folder.
 
 ## Outcome
 
@@ -53,13 +52,13 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-20 (FR-53): Scribe's suite shall fail when an initiative ticket is behind its memlog ← SCRIBE-CAP-35
 - SCRIBE-REQ-21 (FR-54): Scribe shall record the station's public contract in one companion that cannot fall behind the code ← SCRIBE-CAP-4
 - SCRIBE-REQ-22 (FR-55): Scribe shall give a session a short index of hubs and keep landing receipts out of team memory ← SCRIBE-CAP-36
-- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes ← SCRIBE-CAP-37
+- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes (retired 2026-12-26) ← SCRIBE-CAP-37
 - SCRIBE-REQ-24 (FR-57): Team memory shall hold no live rule that teaches a retired planning artifact ← SCRIBE-CAP-38
 - SCRIBE-REQ-25 (FR-58): A planning recall shall answer from the ticket tree ← SCRIBE-CAP-2, SCRIBE-CAP-10, SCRIBE-CAP-12, SCRIBE-CAP-13, SCRIBE-CAP-16, SCRIBE-CAP-20
 - SCRIBE-REQ-26 (FR-59): Scribe shall derive the estate catalog from what the v7 install records ← SCRIBE-CAP-32
 - SCRIBE-REQ-27 (FR-60): Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces ← SCRIBE-CAP-44
 - SCRIBE-REQ-28 (FR-61): Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check ← SCRIBE-CAP-45
-- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `spin` as parked ← SCRIBE-CAP-27
+- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `marshal factory loop` as parked ← SCRIBE-CAP-27
 - SCRIBE-REQ-30 (FR-63): Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions ← SCRIBE-CAP-46
 - SCRIBE-REQ-31 (FR-64): Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook ← SCRIBE-CAP-47
 - SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48
@@ -80,7 +79,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-9: WHEN `ingest_repo()` runs with no `target`, it shall ingest each existing directory among `src/shared/packages`, `src/platform` and `scripts`.
 - SCRIBE-CAP-10: The compile shall write each in-flight story, one whose plan's `status` is `ready-for-dev`, `in-progress`, `in-review` or `built`, as one `kind=doc` node.
 - SCRIBE-CAP-11: After a full rebuild, the compile shall mark a node stale only when its source file's latest git commit is authored after the compile started.
-- SCRIBE-CAP-12: The compile walks shall exclude archive trees, `archive-v6/` trees, `implementation-artifacts/` and `tests/`, and read only the ticket tree's epic retrospectives as retros.
+- SCRIBE-CAP-12: The compile walks shall exclude `archive`, `implementation-artifacts` and `tests` folders, and read only the ticket tree's epic retrospectives as retros.
 - SCRIBE-CAP-13: The compile shall add each active Dream, each initiative ticket whose `status` is not `done` or `dropped`, and each Herald `presentations/*/facts.yaml` as one `kind=doc` node.
 - SCRIBE-CAP-14: `scribe recall` and `answer()` shall exclude `kind=code` by default, leaving `--kind` to select kinds explicitly and Marshal `--scope` unchanged.
 - SCRIBE-CAP-15: The session instructions shall tell agents to use `scribe recall` for decisions and not to treat graphify AST or `codegraph` as the same product.
@@ -105,8 +104,8 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-34: `scribe index move-list` (retired 2026-11-10) shall scan every `*.py` under the compile exclusion walk for four signals and write a sorted, gitignored artifact.
 - SCRIBE-CAP-35: Scribe's suite shall fail, naming the ticket and the entry, when an initiative ticket's memlog holds a decision its requirement lines have not followed.
 - SCRIBE-CAP-36: Team memory shall hold a two-tier index, one `MEMORY.md` line per hub and one hub line per record, never a landing receipt.
-- SCRIBE-CAP-37: The repository shall hold the text of the ancestor Sentinel effort under `archive/docs/intake/sentinel/`, so the archived Sentinel Dream needs no closing service.
-- SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or archive, each live team-memory rule that names a retired planning artifact, keeping dated rulings as written.
+- SCRIBE-CAP-37: The repository shall hold the text of the ancestor Sentinel effort in its intake folder (retired 2026-12-26).
+- SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or remove, each live team-memory rule that names a planning artifact the tree does not hold.
 - SCRIBE-CAP-39: Scribe shall promote each live reusable rule held only in private memory into its topic hub, naming the rule's enforcement tier.
 - SCRIBE-CAP-40: Scribe's promotion shall file each private rule in its topic hub from any worktree and report each unpromoted rule's age.
 - SCRIBE-CAP-41: A scribe check shall fail a team-memory record that cites a missing path or a retired name, or names no enforcement tier.
@@ -148,15 +147,15 @@ pyforge-scribe, converted from its v6 planning folder.
 - **Versioning:** semver; CLI subcommand additions are MINOR, breaking flag/output-format changes are MAJOR.
 - **Managed block and per-tool files (SCRIBE-CAP-27):** `AGENTS.md`'s `bmad:context` block stays `bmad-project-context`'s — never hand-edited, refreshed by the skill; SCRIBE-CAP-27 edits only the prose outside the markers. No instruction content that belongs in `AGENTS.md` is authored into a per-tool file — the meta-test's duplication guard is the gate, not a review. One carve-out (Fable review of 2026-11-30, C15; ruling D42): the invariants card, `.agents/rules/invariants-card.md` and the `.cursor/rules/invariants-card.mdc` generated from it, restates in at most 2,048 bytes rules `AGENTS.md` states and adds none; the parity module maps each card clause (the text between `; ` separators of a card item) to the `AGENTS.md` section that states it and reds a clause with no anchor (re-review of 2026-11-30, M2; ruling D47).
 - **Guild-env composition is steward's (SCRIBE-CAP-28):** Story 63.1 / `spec-pyforge-steward` STEWRD-CAP-5 owns `pyforge-guild`; SCRIBE-CAP-28 adds one path dependency and no extra. A future scribe dependency that is heavy or network-touching goes to `-e pyforge-scribe`, never to the Guild default.
-- **The catalog derives, never decides (SCRIBE-CAP-32):** a wiring verdict, a provisioning path or a hazard appears only as read from `adoption-register.md`; a version that disagrees between the register (`_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md`), the `pixi.toml` `bmad-*` pins and the member's `recipes/<member>/recipe.yaml` (`find_disagreements` in `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py`) is rendered as a disagreement with its sources and relayed to steward as a deferred-work row, never resolved by the generator. The 2026-09-12 cases that motivated the rule (TEA 1.24.0 / 1.25.0 / 1.26.0, eval-quality's retired commit pin, `bmad-suite` 2026.9.5 vs 2026.9.11) stay its dated motivation. The 2026-09-29 text named "a Spec header" as a source; no code reads one (amended 2026-11-01, EGM fleet audit).
+- **The catalog derives, never decides (SCRIBE-CAP-32):** a wiring verdict, a provisioning path or a hazard appears only as read from `adoption-register.md`; a version that disagrees between the register (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md`), the `pixi.toml` `bmad-*` pins and the member's `recipes/<member>/recipe.yaml` (`find_disagreements` in `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py`) is rendered as a disagreement with its sources and relayed to steward as a deferred-work row, never resolved by the generator. The 2026-09-12 cases that motivated the rule (TEA 1.24.0 / 1.25.0 / 1.26.0, eval-quality's retired commit pin, `bmad-suite` 2026.9.5 vs 2026.9.11) stay its dated motivation.
 - **No station internals for a constant (SCRIBE-CAP-32):** the marshal harness range and steward's roster are read as text (regex over `HARNESS_VERSION_RANGE_TEXT`, YAML over `suite-members.yaml`); the generator is a scribe CLI verb, the detector a thin `scripts/*_check.py` wrapper with `DETECTOR = {"scope": "repo"}` so `detectors-ci` discovers it — `scripts/bmad_estate_check.py` joins this Spec's surface, the same shape as `scripts/scribe_graph_freshness_check.py` (INV-4).
 - **`AGENTS.md` under SCRIBE-CAP-27's rules (SCRIBE-CAP-32):** the `bmad:context` block is refreshed only through `bmad-project-context`; the Read-on-trigger row is prose outside the markers; every edit reconciles this Spec's surface (memlog entry, `git add`, scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`).
-- `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `knowledge-packs:AD-n`.
-- The PRD's invariants, INV-1 to INV-18, bind every epic of the `knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
+- `pyforge-knowledge-packs` (Dream `docs/dreams/pyforge-knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `pyforge-knowledge-packs:AD-n`.
+- The PRD's invariants, INV-1 to INV-18, bind every epic of the `pyforge-knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `pyforge-knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
 
 ## Boundaries
 
-- Non-goal: **~~No ambient/automatic capture — Scribe never passively mines chat logs, Slack, or session transcripts for decisions~~ — AMENDED 2026-09-09.** The clause as written became a standing veto on this station's own satellite Dream: Stories 3.1/3.2 are `done` and `scribe capture --transcripts` does mine session transcripts for promotion candidates (`spec-scribe-mines-raw-session-transcripts` CAP-1). The distinction it was reaching for survives intact and is restated, not deleted: **passive is forbidden; retrospective is not.** The scan is deliberate (an operator runs it), read-only against its inputs (`transcripts.py:14-18`), and never auto-promotes — every candidate goes through `promote.py`'s proposal-then-confirm gate. Chat logs and Slack remain out of scope entirely. Capture is always a deliberate, authored action, permanently.
+- Non-goal: **No passive capture: passive is forbidden; retrospective is not.** `scribe capture --transcripts` mines session transcripts for promotion candidates (`spec-scribe-mines-raw-session-transcripts` CAP-1). The scan is deliberate (an operator runs it), read-only against its inputs (`transcripts.py:14-18`), and never auto-promotes — every candidate goes through `promote.py`'s proposal-then-confirm gate. Chat logs and Slack remain out of scope entirely. Capture is always a deliberate, authored action, permanently.
 - Non-goal: No `Stop`/`SessionEnd`/`PreCompact` hook automation in Wave 1 or Wave 2.
 - Non-goal: No cross-repo synchronization — each repo's Scribe instance is self-contained.
 - Non-goal: No plugin/marketplace packaging until a second consumer repo exists.
@@ -171,25 +170,23 @@ pyforge-scribe, converted from its v6 planning folder.
 
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/
-- companion — ../../architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md
-- companion — ../../prds/prd-pyforge-scribe-2026-07-25/prd.md
-- companion — ../../epics.md
+- companion — architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md
+- companion — prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md
 - companion — glossary.md
 - companion — contract.md
 - companion — capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, each capability's former line text, intent and Success
-- dream — docs/dreams/knowledge-packs.md, the Dream of the unit `knowledge-packs`: its operator rulings, its constraints and its open questions
+- dream — docs/dreams/pyforge-knowledge-packs.md, the Dream of the unit `pyforge-knowledge-packs`: its operator rulings, its constraints and its open questions
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Assumption: Wave 1 and Wave 2 are sequential, not parallel tracks — Wave 2's compile step depends on Wave 1's `.agents/memory/` layer existing as one of its inputs.
 - Assumption: `scribe recall`'s output format (plain text vs. structured JSON vs. both) is left unspecified at the product level — an architecture/API-contract decision, not a product one.
 - Assumption: The two existing BMAD↔CFE feedback rules are Wave 1's seed-promotion proof; no new seed content was invented.
 - Assumption: If Anthropic ships native team-shared memory (`anthropics/claude-code#38536`) during Scribe's build, `.agents/memory/`'s file layer may be absorbed into that native surface, leaving Scribe's differentiated value in graph-compile + recall — a watch-item, not currently a blocker or a scope change.
 - Assumption: The estate catalog mirrors `docs/reference/library-llms-full.md`'s shape (generation date, regeneration command and detector name in the header, then sections), so the docs map, the reference README and the llms-full convention need no new category; it is repo-scope reference, not a governance kernel (SCRIBE-CAP-32).
 - Assumption: The oracle's prerequisites: scribe's suite, run as a rebuild's check, needs PostgreSQL 17 with pgvector 0.8.1 on 127.0.0.1:5433 or at `SCRIBE_GRAPH_DSN` (pgvector has no win-64 build, so the server lives in `-e pyforge-scribe-pg`), which the postgres-marked tests provision from the four changesets `src/platform/db/changelog/changes/pyforge-scribe-1..4*.sql` (the grants changeset skipped where `platform_app` does not exist); psycopg capped below 3.2.11 with libpq 17; a `git` binary; and a trigger backend (python-crontab, apscheduler or a systemd user unit). graphifyy and cocoindex are optional; duckdb and `pyforge.atlas` are needed only for the plane driver's round trip.
-- Open question (`knowledge-packs`): Is the name `pyforge-knowledge-packs` clear to use, and who owns the PyPI project and its publisher? The operator; blocks release Keep's publication (Story 70.3).
-- Open question (`knowledge-packs`): How does the estate's local gate learn of the product's test lanes, which a workflow of the product's own starts? Steward; blocks no Story, and until then the local gate runs none of them.
-- Open question (`knowledge-packs`): Is a third rule for a pin needed? The architect, after three months of the estate's use; blocks release Show.
-- Open question (`knowledge-packs`): Is there a measure for the upstream watch? The product manager, with the operator; blocks release Prove.
-- Open question (`knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.
+- Open question (`pyforge-knowledge-packs`): Is the name `pyforge-knowledge-packs` clear to use, and who owns the PyPI project and its publisher? The operator; blocks release Keep's publication (Story 70.3).
+- Open question (`pyforge-knowledge-packs`): How does the estate's local gate learn of the product's test lanes, which a workflow of the product's own starts? Steward; blocks no Story, and until then the local gate runs none of them.
+- Open question (`pyforge-knowledge-packs`): Is a third rule for a pin needed? The architect, after three months of the estate's use; blocks release Show.
+- Open question (`pyforge-knowledge-packs`): Is there a measure for the upstream watch? The product manager, with the operator; blocks release Prove.
+- Open question (`pyforge-knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.

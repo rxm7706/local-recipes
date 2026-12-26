@@ -46,5 +46,4 @@ The spec's four-axis v1 with its gates, delivered after E4 and before E5.
 
 ## Notes
 
-- Converted from v6 `## Epic 6` (ledger key `epic-6`: done).
 - Retrospective: epic-multi-axis-expansion-license-currency-kev-epss-a-retrospective.md

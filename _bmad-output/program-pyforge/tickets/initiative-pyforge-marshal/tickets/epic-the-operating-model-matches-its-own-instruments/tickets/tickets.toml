@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-107"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-1-the-operating-model-standard-is-6-12-accurate-and-derives-what-it-can"
+ledger_key = "32-1-the-operating-model-standard-is-6-12-accurate-and-derives-what-it-can"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-111"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-2-declared-python-floor-equals-the-tested-floor"
+ledger_key = "32-2-declared-python-floor-equals-the-tested-floor"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-110"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-3-dated-planning-artifacts-are-machine-classifiable"
+ledger_key = "32-3-dated-planning-artifacts-are-machine-classifiable"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-109"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-4-no-artifact-survives-that-the-toolchain-no-longer-produces"
+ledger_key = "32-4-no-artifact-survives-that-the-toolchain-no-longer-produces"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-108"]
 after = ["32.1"]
 hitl = false
 risk = "low"
-v6_key = "32-5-one-test-suite-vocabulary-across-the-fleet"
+ledger_key = "32-5-one-test-suite-vocabulary-across-the-fleet"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["32.1"]
 hitl = false
 risk = "low"
-v6_key = "32-6-governance-documents-cannot-go-stale-silently"
+ledger_key = "32-6-governance-documents-cannot-go-stale-silently"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["TEST-CAP-4"]
 after = ["32.5"]
 hitl = false
 risk = "low"
-v6_key = "32-7-coverage-is-measured-on-all-eight-stations-before-any-floor-is-enforced"
+ledger_key = "32-7-coverage-is-measured-on-all-eight-stations-before-any-floor-is-enforced"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-108", "MARSHL-CAP-111", "TEST-CAP-4"]
 after = ["32.5", "32.7"]
 hitl = false
 risk = "low"
-v6_key = "32-8-every-caller-and-ci-lane-follows-the-convergence"
+ledger_key = "32-8-every-caller-and-ci-lane-follows-the-convergence"
 
 [[entry]]
 id = 9

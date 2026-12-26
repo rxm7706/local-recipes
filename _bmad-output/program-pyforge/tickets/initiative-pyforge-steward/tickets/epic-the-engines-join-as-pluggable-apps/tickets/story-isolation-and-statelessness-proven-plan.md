@@ -8,7 +8,7 @@ baseline_revision: '150a8057b9076f768f59eaa9f61266de1f401fca'
 final_revision: '17f0d9b95f36aafb872c1d500bda4b6252e66f4f'
 review_loop_iteration: 0
 followup_review_recommended: true
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/ARCHITECTURE-SPINE.md', '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/SPEC.md']
+context: []
 warnings: []
 ---
 
@@ -130,7 +130,7 @@ All commands below assume the pap:AD-16 Tier-1 environment the Dev Notes describ
 
 **Residual risks:** the docker-compose proof is opt-in (`PLATFORM_DOCKER_COMPOSE_TESTS=1`) by design and runs in no CI job — it was proven live on this host, and the skip reason names the capability; the Tier-1 Postgres was 18.6 (conda) vs CI's 17 — noted honestly in Tasks/Dev Notes; the langflow-dependent proofs still run only where langflow is installed (the `platform-dev`/`python-agent-platform` envs), same as the rest of the langflow test surface.
 
-## Criteria from v6 epics.md (Story 11.4)
+## Criteria (Story 11.4)
 
 **Type:** test • **Effort:** L • **Deps:** S-11.1, S-11.2 • **FR/AD:** pap:PLTFRM-CAP-2, pap:PLTFRM-CAP-3 (success clauses), pap:AD-17
 **Surface:** `src/platform/tests/`
@@ -141,6 +141,6 @@ in its schema; a container-replacement simulation covers BOTH the in-process Pat
 the suite fails loudly if isolation or statelessness is removed, under either pattern — a
 suite that cannot fail is a failing suite (the 9.6 discipline).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-2` and `PLTFRM-CAP-3`. Restored on the evidence of `archive-v6/epics.md` line 982, the archived Story 11.4's `**FR/AD:**` field: pap:CAP-2, pap:CAP-3 (success clauses), pap:AD-17
+The entry covers `PLTFRM-CAP-2` and `PLTFRM-CAP-3`.

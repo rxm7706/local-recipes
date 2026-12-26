@@ -80,11 +80,9 @@ outside it).
   `main()` CLI; the one script both this rehearsal and the later attended session run.
 - `src/shared/packages/pyforge-atlas/tests/factory/test_lasuite_live_rehearsal.py` (NEW) -- the
   loopback stub server + the rehearsal test.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/SPEC.md`
   -- resolve open question 3 (verification home); add the two new files to `surface:`.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` -- DW-H3 gets a
   short annotation pointing at this story's spec (status stays open/DEFERRED/ATTENDED).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/.memlog.md`
   -- reconcile the ledger touch (S-13.7 surface-drift gate), same convention Story 16.1 used.
 - `_bmad-output/implementation-artifacts/spec-16-2-httpx-opener-and-rehearsal.md` (this file) --
   houses the attended-session acceptance checklist in Design Notes.
@@ -170,25 +168,15 @@ outside it).
   `do_HEAD`/`do_OPTIONS` -> `_route`) so a stray-verb call is counted by `state.requests` rather
   than answered by stdlib's 501 before the stub's own oracle sees it, and raise rather than
   silently continue if the stub thread is still alive after `thread.join(timeout=5)`.
-- [ ] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/SPEC.md`
-  -- remove open question 3 from the `open_questions` frontmatter list (leave items 1-2 untouched —
-  Story 16.1 owns those, on its own unmerged branch), add a YAML comment above the list summarizing
-  the resolution (matches the documented convention `pyforge.doctor.sources.fleet_scan::_spec_open_questions`
-  depends on: resolved items are removed, never left as a "RESOLVED:"-prefixed entry), and in the
-  `## Open Questions` prose section replace the third bullet with a small `**Resolved:**` sub-block
-  (not just an unheaded paragraph sitting among the two still-open items -- a reader scanning this
-  section for outstanding work should not have to read past a resolved one to find them), and
-  append the two new files to `surface:`. Add ONE sentence to the `**Resolved:**` block
-  reconciling DW-H3's own "Do NOT weaken the gate to import httpx into package code or bind a
-  socket (AC-2 / NFR-12)" clause: that clause bars making the offline gate depend on a real
+- Add ONE sentence to the `**Resolved:**` block reconciling DW-H3's own "Do NOT weaken the gate to import httpx into
+  package code or bind a socket (AC-2 / NFR-12)" clause: that clause bars making the offline gate depend on a real
   network/live CMS, and this repo already binds loopback stub servers inside the same default gate
-  (`tests/publish/test_emit_range.py`, `tests/wasm/test_wasm_smoke.py`) -- record it so a future
-  reader does not re-litigate the apparent contradiction. Cite the attended checklist at its
-  DURABLE promoted path (below), never the Tier-3 one.
+  (`tests/publish/test_emit_range.py`, `tests/wasm/test_wasm_smoke.py`) -- record it so a future reader does not
+  re-litigate the apparent contradiction. Cite the attended checklist at its DURABLE promoted path (below), never the
+  Tier-3 one.
 - [ ] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` -- append a
   short annotation to DW-H3 noting the rehearsal + bring-up script + attended checklist now exist,
   without changing `status` (stays open/DEFERRED/ATTENDED). **Cite the durable path**
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-16-2-httpx-opener-and-rehearsal.md`
   (where CLAUDE.md's promote-after-merge convention puts this spec), NOT
   `_bmad-output/implementation-artifacts/...`: that tree is gitignored Tier-3 AND resolves through
   the per-worktree symlink CLAUDE.md forbids for addressing a project, so a tracked artifact citing
@@ -196,20 +184,10 @@ outside it).
   this annotation defers to, would be exactly the content lost. Separate the annotation from the
   following `## DW-H4` heading with a blank line (every other entry boundary in the file has one)
   and wrap it to the file's ~100-col width rather than leaving one ~700-char line.
-- [ ] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-wagtail-corporate-brain/.memlog.md`
-  -- add a dated entry reconciling the ledger touch; after committing, re-stamp that spec's baseline
-  in isolation (`python scripts/spec_surface_check.py --write-baseline --spec pyforge-atlas/spec-wagtail-corporate-brain`,
-  files `git add`-ed first).
-- [ ] `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-16-2-httpx-opener-and-rehearsal.md`
-  (NEW) -- **promote this spec into the tracked tree as part of this story, not after it.** Three
-  citations in two permanently-tracked artifacts (the DW-H3 annotation, SPEC.md's frontmatter
-  comment, SPEC.md's `**Resolved:**` block) point at this path, and the ATTENDED bring-up checklist
-  -- the entire reason it is safe to leave DW-H3 `open` -- exists ONLY in this spec's Design Notes.
-  Left in gitignored Tier-3 it dies with the run worktree and all three citations dangle in every
-  clone; CLAUDE.md names pyforge-atlas as the cautionary counter-case for exactly this loss (30 of
-  32 story specs unrecoverable). Copy the file verbatim (it is its own record -- intent contract,
-  change log, triage log, checklist) and `git add` it so it lands with this branch's merge, which
-  is precisely when the promote-after-merge convention wants it.
+- Left in gitignored Tier-3 it dies with the run worktree and all three citations dangle in every clone; CLAUDE.md
+  names pyforge-atlas as the cautionary counter-case for exactly this loss (30 of 32 story specs unrecoverable). Copy
+  the file verbatim (it is its own record -- intent contract, change log, triage log, checklist) and `git add` it so
+  it lands with this branch's merge, which is precisely when the promote-after-merge convention wants it.
 - [ ] `pixi.toml` -- update the `[feature.pyforge-atlas.dependencies]` `httpx` COMMENT only (no
   dependency change, so `environment.yaml` needs no regeneration): it currently justifies `httpx`
   as TEST-ONLY via `tests/views/test_live.py`'s starlette `TestClient`, three lines below its own
@@ -229,7 +207,7 @@ outside it).
 - Given `pixi run -e pyforge-atlas kedro-catalog-check`, when it runs after this story's changes,
   then `test_no_inline_io_in_package_code` still passes (no `httpx` import anywhere under
   `src/pyforge/atlas/**`).
-- Given the parent SPEC's third open question, when this story's SPEC.md edit lands, then
+- Given the parent SPEC's third open question, when this story's initiative ticket edit lands, then
   `open_questions` in frontmatter drops to 2 items (items 1-2 unchanged, verbatim) and the prose
   states the rehearsal lives in the default offline gate (no network marker), not a separate
   attended-only checklist alone.
@@ -272,7 +250,7 @@ outside it).
   `follow_redirects=True` alone converts a create into a list and yields a different misleading
   error. Route the stub's remaining verbs through `_route` so stray-verb calls are counted rather
   than answered by stdlib's 501; raise if the stub thread outlives `join(timeout=5)`. Promote this
-  spec into the tracked `planning-artifacts/specs/` tree **in this story** -- three citations in
+  spec into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` tree **in this story** -- three citations in
   two permanently-tracked artifacts point at that path and the attended checklist lives only here.
   Prefix the documented invocation with `pixi run -e pyforge-atlas` (bare `python <path>` cannot
   work -- `tools/` is unpackaged). Name `tools/lasuite_bringup.py` as a second consumer in
@@ -283,7 +261,7 @@ outside it).
   `(httpx.HTTPError, httpx.InvalidURL, UnicodeError)` except-tuple, the proxy-neutralizing fixture
   (`delenv` of `HTTP_PROXY`/`http_proxy`/`ALL_PROXY`/`all_proxy` + `NO_PROXY=127.0.0.1`, verified
   load-bearing), `follow_redirects=True`, the `"HTTP 401"`+detail-body assertion, `report.total`,
-  the `_StubHandle.shutdown` handle, the durable-path citations in SPEC.md/ledger, and the
+  the `_StubHandle.shutdown` handle, the durable-path citations in the initiative ticket/ledger, and the
   isolated per-spec baseline stamp. Exit codes 0/1/2/3/4 keep their pass-2 meanings; guard (c)
   returns the EXISTING code 2 (it is a `LaSuiteError`), not a new one.
 
@@ -324,7 +302,7 @@ outside it).
   must assert `"HTTP 401"` + the body detail, not a bare `"401"` the ephemeral port can satisfy
   spuriously; two small `main()` tests (zero-pages guard, transport error) since `main()` -- the
   half the attended session actually runs -- had no coverage at all; and both tracked artifacts
-  must cite this spec at its durable promoted `planning-artifacts/specs/` path rather than the
+  must cite this spec at its durable promoted `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` path rather than the
   gitignored Tier-3 one, which dangles in every fresh clone and would take the attended checklist
   with it.
 - **KEEP (unaffected by this amendment, must survive re-derivation unchanged):** everything pass 1
@@ -334,7 +312,7 @@ outside it).
   assertion sequence reproducing `test_lasuite.py`'s proven counts plus the wrong-token/401 test,
   the `importlib.util.spec_from_file_location` loading pattern, the inlined `_resolve_wiki_root()`
   (NOT imported from `orchestration/definitions.py`), the one-client-per-opener reuse, the
-  `WikiSyncer`-construction-inside-the-try widening, and the SPEC.md/ledger/`.memlog.md` edit set
+  `WikiSyncer`-construction-inside-the-try widening, and the initiative ticket/ledger/`.memlog.md` edit set
   (open question 3 removed from frontmatter with items 1-2 verbatim, the `**Resolved:**`
   sub-block, DW-H3 `status` untouched at `open`, baseline re-stamped for this spec alone). Exit
   codes 0/1/2 keep their pass-1 meanings; 3 and 4 are additions, not renumberings.
@@ -362,14 +340,14 @@ outside it).
   `main()`'s `try/except LaSuiteError` to also cover `WikiSyncer(...)` construction (a corrupt
   `.lasuite_sync.json` raises from `__init__`, not just `sync_all()`); reuse one `httpx.Client` per
   opener instead of opening/closing a fresh one per request; the wrong-token rehearsal test now also
-  asserts `state.requests == 1`; SPEC.md's resolved third open question gets its own `**Resolved:**`
+  asserts `state.requests == 1`; the initiative ticket's resolved third open question gets its own `**Resolved:**`
   sub-block rather than sitting as a bare paragraph inside the still-open list.
 - **KEEP (unaffected by this amendment, must survive re-derivation unchanged):** the overall
   `tools/lasuite_bringup.py` shape (`build_httpx_opener()` factory + `main()` CLI, exit codes
   0/1/2), the rehearsal test's loopback `http.server` stub design (4 routes + Bearer check, per-test
   fresh `_WagtailState`, fixture-based start/yield/shutdown lifecycle), the exact 4-step assertion
   sequence reproducing `test_lasuite.py`'s proven counts plus the wrong-token/401 test, the
-  `importlib.util.spec_from_file_location` loading pattern, and the SPEC.md/ledger/`.memlog.md`/
+  `importlib.util.spec_from_file_location` loading pattern, and the initiative ticket/ledger/`.memlog.md`/
   baseline edits already made in the reverted pass (all correct, none touched by this amendment
   except the one `**Resolved:**` sub-block wording change above).
 
@@ -392,16 +370,13 @@ outside it).
   - `[medium]` `[patch]` `main()`'s happy path (exit 0) and exit 1/exit 4 had no test at all —
     pass 2 covered only 2 and 3, which is how the bad_spec above survived a full review. Folded in:
     every documented exit code gets a test, plus a dedicated regression test for guard (c).
-  - `[medium]` `[patch]` `build_httpx_opener()` was called outside `main()`'s `try`, so an ambient
-    `HTTP_PROXY` with an unsupported scheme made the `httpx.Client` constructor raise `ValueError`
-    straight out of `main()`, exiting 1 and colliding with "unconfigured" — folded in.
   - `[medium]` `[patch]` `follow_redirects=True` does not deliver its stated rationale for writes:
     httpx rewrites POST->GET on 301/302/303, turning a create into a list and surfacing a
     different misleading error — folded in: raise a clear `LaSuiteError` naming the chain when a
     non-GET request is redirected.
   - `[low]` `[patch]` three citations in two permanently-tracked artifacts point at this spec's
     gitignored Tier-3 path, where the ATTENDED checklist solely lives — folded in: promote the
-    spec into `planning-artifacts/specs/` within this story.
+    spec into `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` within this story.
   - `[low]` `[patch]` the documented invocation `python src/.../lasuite_bringup.py` cannot work
     outside the pixi env (`tools/` is unpackaged) — folded in: `pixi run -e pyforge-atlas` prefix.
   - `[low]` `[patch]` `pixi.toml` still justifies `httpx` as TEST-ONLY while shipped operator
@@ -450,9 +425,9 @@ outside it).
     tree or a non-UTF-8 `.md` raised uncaught -- folded in as exit 4.
   - `[medium]` `[patch]` `follow_redirects` defaults `False` and `lasuite.Response` drops headers,
     so a real 3xx reaches the operator as `HTTP 301: ''` with no `Location` -- folded in.
-  - `[medium]` `[patch]` both tracked artifacts (SPEC.md comment, DW-H3 annotation) cited this
+  - `[medium]` `[patch]` both tracked artifacts (the initiative ticket comment, DW-H3 annotation) cited this
     spec at its gitignored Tier-3 path, which dangles in a fresh clone and would take the attended
-    checklist with it -- folded in: cite the durable promoted `planning-artifacts/specs/` path.
+    checklist with it -- folded in: cite the durable promoted `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` path.
   - `[low]` `[patch]` `assert "401" in str(exc.value)` can pass spuriously on ephemeral ports
     containing `401` -- folded in: assert `"HTTP 401"` plus the stub's detail body.
   - `[low]` `[patch]` `main()` -- the half the attended session actually runs -- had zero test
@@ -463,8 +438,8 @@ outside it).
     socket (AC-2 / NFR-12)" -- that clause bars making the offline gate depend on a real
     network/live CMS; this repo already binds loopback stub servers inside the same default gate
     (`tests/publish/test_emit_range.py`, `tests/wasm/test_wasm_smoke.py`), which settles the
-    reading. Recorded in SPEC.md so it is not re-litigated, rather than treated as a defect.
-  - `[low]` `[reject]` "SPEC.md `status:` should have advanced past `ready`" -- SPEC.md's own line
+    reading. Recorded in the initiative ticket so it is not re-litigated, rather than treated as a defect.
+  - `[low]` `[reject]` "the initiative ticket `status:` should have advanced past `ready`" -- the initiative ticket's own line
     113 mandates the opposite: it "holds at `draft`/`ready` — never `shipped` on paper alone"
     until the attended session passes. The reviewer's rule was real; this spec is the exception
     that states itself.
@@ -518,7 +493,7 @@ outside it).
     the opener's lifetime -- folded into the same re-derivation.
   - `[low]` `[patch]` the wrong-Bearer-token rehearsal test didn't assert the attempted-call count
     -- folded in: now asserts `state.requests == 1`.
-  - `[low]` `[patch]` SPEC.md's resolved third open question sat as a bare paragraph inside the
+  - `[low]` `[patch]` the initiative ticket's resolved third open question sat as a bare paragraph inside the
     still-open `## Open Questions` list -- folded in: gets its own `**Resolved:**` sub-block.
   - `[low]` `[reject]` edge-case-hunter's claim that `test_wrong_bearer_token_...`'s signature omits
     the `wagtail_stub` fixture parameter -- verified against the diff text and the live file; the
@@ -604,7 +579,6 @@ same logic locally instead (it's genuinely this small):
 
 ```python
 _WIKI_ROOT_ENV = "ATLAS_WIKI_ROOT"
-_PROJECT_PATH = Path(__file__).resolve().parents[1]  # ../../../archive-v6/specs/ == the pyforge-atlas project root,
                                                       # identical to orchestration/definitions.py's
                                                       # PROJECT_PATH (parents[4] from that deeper file).
 
@@ -675,25 +649,26 @@ by this story):
 - `pixi run -e pyforge-atlas kedro-catalog-check` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
 **Manual checks (if no CLI):**
-- Confirm `spec-wagtail-corporate-brain/SPEC.md`'s `open_questions` now has 2 items (items 1-2
+- Confirm the `spec-wagtail-corporate-brain` Spec's `open_questions` now has 2 items (items 1-2
   verbatim, unchanged) and the prose resolves item 3 as described above.
 - Confirm the DW-H3 ledger entry's `status` field still reads `open`.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `7a698babbb` (2026-09-11, "pyforge-mason Story 15.2: advance brief_mirrored_through to 90537c2391"); also `ea75f98fb1` (2026-09-11, "pyforge-mason Story 15.2: append review triage log and finalize spec"); also `4a69168555` (2026-09-11, "pyforge-mason Story 15.2: advance brief_mirrored_through to 2fca30c6b0"). Ledger row `15-2-httpx-opener-and-rehearsal-cap-2-cap-3: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `7a698babbb` (2026-09-11, "pyforge-mason
+Story 15.2: advance brief_mirrored_through to 90537c2391"); also `ea75f98fb1` (2026-09-11, "pyforge-mason Story 15.2:
+append review triage log and finalize spec"); also `4a69168555` (2026-09-11, "pyforge-mason Story 15.2: advance
+brief_mirrored_through to 2fca30c6b0"). Ledger row `15-2-httpx-opener-and-rehearsal-cap-2-cap-3: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `in-progress` → `done` (ledger row `15-2-httpx-opener-and-rehearsal-cap-2-cap-3: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 **Effort:** M • **Deps:** S-16.1 • **Status:** done
 **Given** a locally-stood-up instance per the S-16.1 definition **When** a real
@@ -706,6 +681,6 @@ edits to `factory/lasuite.py` and the no-inline-IO gate green **And** that same 
 is recorded as the attended session's acceptance checklist (per the spec's verification-
 home open question) — executing the ATTENDED live bring-up stays out of scope.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-60`. Restored on the evidence of `archive-v6/epics.md` line 1633: Story 15.2 heading names CAP-2 and CAP-3 of `spec-wagtail-corporate-brain` (= ATLAS-CAP-59, ATLAS-CAP-60).
+The entry covers `ATLAS-CAP-60`.

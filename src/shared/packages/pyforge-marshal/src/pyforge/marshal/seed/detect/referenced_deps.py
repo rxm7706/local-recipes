@@ -16,10 +16,9 @@ check.
 
 **Local probe (no network).** Per entry id:
 * ``bmad-method`` / ``bmad-installed-skills`` / ``bmad-skill-forge`` --
-  read ``_bmad/_config/manifest.yaml`` ``installation.version``; a v7 tree
-  holds no such file (DW-marshal-139-17-5), so there the first two read the
-  method module's record ``.agents/skills/bmod-method/bmod.toml``
-  ``[bmod].version`` and Skill Forge reads its own, ``bmod-skf/bmod.toml``;
+  the first two read the method module's record
+  ``.agents/skills/bmod-method/bmod.toml`` ``[bmod].version`` and Skill Forge
+  reads its own, ``bmod-skf/bmod.toml``;
 * ``copier`` / ``pixi`` / ``tmux`` / ``bmad-loop`` -- ``shutil.which`` +
   one ``--version``/``-V`` subprocess;
 * every other referenced id -- treat ``id`` as the conda package name and
@@ -38,7 +37,6 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
 from packaging.specifiers import SpecifierSet
 from packaging.version import InvalidVersion, Version
 from pyforge.core.process import PosixProcess, ProcessError
@@ -86,28 +84,8 @@ def _first_version_token(text: str) -> str | None:
     return match.group(1) if match else None
 
 
-def _read_bmad_core_version(repo_root: Path) -> str | None:
-    manifest_path = repo_root / "_bmad" / "_config" / "manifest.yaml"
-    if not manifest_path.is_file():
-        return None
-    try:
-        payload = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
-    except OSError, yaml.YAMLError, UnicodeDecodeError:
-        return None
-    if not isinstance(payload, dict):
-        return None
-    installation = payload.get("installation")
-    if not isinstance(installation, dict):
-        return None
-    version = installation.get("version")
-    if version is None:
-        return None
-    text = str(version).strip()
-    return text or None
-
-
-def _read_v7_module_version(repo_root: Path, entry_id: str) -> str | None:
-    """The installed version a v7 tree records (DW-marshal-139-17-5): ``bmod.toml`` of Skill Forge's record folder
+def _read_module_version(repo_root: Path, entry_id: str) -> str | None:
+    """The installed version the tree records (DW-marshal-139-17-5): ``bmod.toml`` of Skill Forge's record folder
     for ``bmad-skill-forge`` (a module of the lock since steward Story 173.1), of the method module's for the other
     two ids."""
     import tomllib
@@ -177,9 +155,7 @@ def _conda_installed_version(repo_root: Path, package: str) -> str | None:
 
 def _probe_entry(repo_root: Path, entry: ManifestEntry) -> _ProbeResult:
     if entry.id in _BMAD_MANIFEST_VERSION_IDS:
-        version = _read_bmad_core_version(repo_root)
-        if version is None and not (repo_root / "_bmad" / "_config" / "manifest.yaml").is_file():
-            version = _read_v7_module_version(repo_root, entry.id)
+        version = _read_module_version(repo_root, entry.id)
         return _ProbeResult(version, delegated=False)
     cli_args = _CLI_PROBES.get(entry.id)
     if cli_args is not None:

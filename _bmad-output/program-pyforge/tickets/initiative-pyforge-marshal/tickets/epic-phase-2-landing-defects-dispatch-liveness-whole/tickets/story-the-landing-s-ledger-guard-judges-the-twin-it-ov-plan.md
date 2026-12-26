@@ -9,12 +9,10 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-landing-finalize-writes-the-epic-roll-ups-the-sy-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
-  - scripts/promote_sprint_status.py
   - scripts/fleet_scan.py
 deferred: []
 declared_low_risk: false
@@ -116,7 +114,7 @@ Status: done
 
 **Residual risks:** None identified beyond ordinary dynamic import of `fleet_scan.py` at promotion time (same class of install-free load as `promote_sprint_status.py`).
 
-## Criteria from v6 epics.md (Story 83.22)
+## Criteria (Story 83.22)
 
 As the operator whose 2026-10-03 landings dropped done epics past the feed-sync guard,
 I want the guard to judge the ledger text the landing publishes over, read with the sync's own parser,
@@ -125,7 +123,6 @@ So that a stale primary checkout can never let a feed drop or un-finish a key on
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** Stories 28.24, 48.1, 79.1, 83.21 •
 **Closes:** Story 83.21's landing review (#1828): MEDIUM (guard source); LOW (land's parser, the unscoped rewrite, `deploy reconcile-completions` without the roll-up, the missing-module WARN)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`; their unit tests
-**Spec:** `planning-artifacts/specs/spec-83-22-the-landing-s-ledger-guard-judges-the-twin-it-overwrites.md`
 **Given** a primary checkout whose local ledger lags `origin/main`'s, and a feed that drops or un-finishes a key only `origin/main` holds
 **When** the landing finalize promotes the ledger
 **Then** the guard judges `origin/main`'s text and refuses, and a real-git test pins that the guard reads the text it publishes over

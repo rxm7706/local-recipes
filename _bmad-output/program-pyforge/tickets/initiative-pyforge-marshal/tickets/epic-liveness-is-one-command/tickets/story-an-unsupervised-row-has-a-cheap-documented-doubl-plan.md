@@ -33,7 +33,7 @@ baseline_revision: 39cee7530c
 
 ## Code Map
 
-- Parent: `spec-bmad-loop-liveness-footgun/SPEC.md` (MARSHL-CAP-66)
+- Parent: `spec-bmad-loop-liveness-footgun` (MARSHL-CAP-66)
 - Surfaces: fleet-picture docs/help, marshal status docs, `.claude/memory/` carriers, any UNSUPERVISED user-facing strings
 - Follow-up: `.claude/memory/reference/fleet-landing-pass-liveness.md` (24.2)
 
@@ -57,7 +57,7 @@ Finalize SHA: `122b1299a3b16ae5f7daadc013d66440ab92706e`
 - frontmatter `status` `shipped` → `done` (ledger row `24-3-an-unsupervised-row-has-a-cheap-documented-double-check: done`).
 - Auto Run Result `Status: shipped` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 24.3)
+## Criteria (Story 24.3)
 
 **Type:** docs+feature • **Effort:** XS • **Deps:** S-24.1 • **FR/AD:** FR-195 (spec-bmad-loop-liveness-footgun, MARSHL-CAP-66)
 **Given** a run Marshal did not spawn (correctly reported `UNSUPERVISED`) **Then** the
@@ -69,6 +69,6 @@ territory per `convergence.md`).
 **Epic 24 clears to dispatch sequentially from Story 24.1.** The unknown-verdict-at-resume
 policy stays with spec-3-7's own deferred fix (this epic's Non-goal), matching the Spec.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-66` and `MARSHL-REQ-195` (FR-195). Restored: `MARSHL-CAP-66` from `archive-v6/epics.md` line 3991 (Story 24.3's `**FR/AD:**` line: `spec-bmad-loop-liveness-footgun, CAP-3`); `MARSHL-REQ-195` from `archive-v6/epics.md` line 3991 (Story 24.3's `**FR/AD:**` line: `FR-195`).
+The entry covers `MARSHL-CAP-66` and `MARSHL-REQ-195` (FR-195).

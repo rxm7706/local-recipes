@@ -9,8 +9,7 @@ final_revision: '2c3a04771c6f17515527a129db0ddaf2ef852716'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md'
-  - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized']
 ---
 
@@ -154,7 +153,7 @@ warnings: ['oversized']
 
 **Residual risks:** `DW-FU-9-2` / `DW-FU-9-2-2` (carried over from pass 1, see ledger) -- the `dashboard_role` scope-key duplication between `middleware.py`/`views.py`, and the duplicate-path guard's byte-identical-only comparison. `DW-FU-9-2-3` (new, see ledger) -- a whitespace-padded role (stored verbatim by Story 9.1's middleware whenever non-blank) is refused loudly by `filter_by_role` but silently emptied by `build_navigation` for the same request; root cause is Story 9.1's already-deferred role-normalization decision, out of this story's scope to resolve.
 
-## Criteria from v6 epics.md (Story 9.2)
+## Criteria (Story 9.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-9.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-111; AD-6
 **Surface:** navigation builder, API surface

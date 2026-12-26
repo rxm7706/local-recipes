@@ -30,7 +30,6 @@ surface:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/gate.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/teardown_preserve.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/engine_preserve.py
@@ -38,7 +37,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
@@ -154,7 +152,6 @@ Ledger key: `115-1-marshal-finds-the-checkout-and-the-loop-home-through-its-guar
 
 Parent: `spec-pyforge-marshal` MARSHL-CAP-229 and MARSHL-CAP-227 (amended 2026-11-10). FR-136 body sentence and FR-249 (written by Story 114.1).
 
-- Epic: Epic 115 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 115.1: Marshal finds the checkout and the loop home through its guarded roots, and the guard that says so can fire`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -165,13 +162,13 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-229 and MARSHL-CAP-227 (amended 2026-1
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
 ## Gate findings (build, BUILD-1)
 
-- 2026-11-11, `pixi run -e pyforge-guild deferred-work-check` (exit 2): `spec-frontmatter-only-deferral` for this spec's frontmatter `deferred:` row (`marshal watch` reads a loop run's last-fact time from the loop home's own bmad-loop journal), which has no twin in `pyforge-marshal/planning-artifacts/deferred-work-ledger.md`. Not fixed here, by plan: this story never edits that ledger; Story 116.5 (BUILD-17) owns it and runs the intake. The finding stays red at each wave gate until 116.5 lands the twin, unless the orchestrator moves the intake earlier.
+- Not fixed here, by plan: this story never edits that ledger; Story 116.5 (BUILD-17) owns it and runs the intake. The finding stays red at each wave gate until 116.5 lands the twin, unless the orchestrator moves the intake earlier.
 
-## Criteria from v6 epics.md (Story 115.1)
+## Criteria (Story 115.1)
 
 As the operator landing from an installed marshal or a scratch checkout,
 I want the landing loaders and `marshal watch` to find the checkout and the loop home through marshal's guarded roots, and the loop-home guard to be able to fire,
@@ -179,14 +176,13 @@ So that a landing never reads an environment prefix or raises `IndexError` after
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** a fix under MARSHL-CAP-229 and MARSHL-CAP-227 (the FR-136 body sentence and FR-249, written by Story 114.1); no new CAP; AD-4, AD-11, AD-20
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; no kill switch by ruling 5 of 2026-11-10)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` (`checkout_root`), `cli/land.py`, `cli/deploy.py`, `cli/watch.py`, `cli/status.py`, `cli/benchmark.py`, `cli/challenge.py`, `cli/context.py`, `cli/dispatch.py`, `cli/gate.py`, `cli/init.py`, `cli/retire.py`, `cli/spin.py`, `core/layer_savings_sources.py`, `core/teardown_preserve.py`, `adapters/harness_bmadloop.py`, `supervisor/__main__.py`, `supervisor/engine_preserve.py`, `supervisor/intent_gap_preserve.py`, `dispatch_supervisor/__main__.py` (each under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`), `src/shared/packages/pyforge-marshal/tests/unit/test_checkout_root.py` (new), `tests/unit/test_watch.py`, `tests/meta/test_no_loop_home_run_state_read.py`, `tests/meta/test_no_loop_home_run_state_read_doctor_live_tree.py` (new)
-**Spec:** `planning-artifacts/specs/spec-115-1-marshal-finds-the-checkout-and-the-loop-home-through-its-guarded-roots-and-the-guard-that-says-so-can-fire.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` (`checkout_root`), `cli/land.py`, `cli/deploy.py`, `cli/watch.py`, `cli/status.py`, `cli/benchmark.py`, `cli/challenge.py`, `cli/context.py`, `cli/dispatch.py`, `cli/gate.py`, `cli/init.py`, `cli/retire.py`, `cli/loop_run.py`, `core/layer_savings_sources.py`, `core/teardown_preserve.py`, `adapters/harness_bmadloop.py`, `supervisor/__main__.py`, `supervisor/engine_preserve.py`, `supervisor/intent_gap_preserve.py`, `dispatch_supervisor/__main__.py` (each under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`), `src/shared/packages/pyforge-marshal/tests/unit/test_checkout_root.py` (new), `tests/unit/test_watch.py`, `tests/meta/test_no_loop_home_run_state_read.py`, `tests/meta/test_no_loop_home_run_state_read_doctor_live_tree.py` (new)
 **Given** at `82a2b18828` `cli/land.py:1377` and `:1448` and `cli/deploy.py:3598` index `Path(__file__).resolve().parents[8]`, the form Story 82.1 replaced in `repo_root()`; `tests/meta/test_no_loop_home_run_state_read.py` exempts every line holding a string constant, so it names 0 lines where a docstring-only rule names 29 in 18 files; `cli/watch.py` reads `~/.bmad-loops` at three sites and ignores `BMAD_LOOP_HOME_ROOT`
 **When** `cli/config.py` gains `checkout_root()` (the `__file__`-anchored half of `repo_root()`, raising `RepoRootUnresolvedError` outside a source checkout), the guard reads real docstring positions, and `watch` reuses `cli/init.py`'s `_loop_home_root()`
 **Then** no bare parent index remains in the two landing modules; outside a checkout the land loaders are absent (MRS-LAND-011) and the deploy loader's error folds into MRS-DEPLOY-027; the guard rejects its untagged fixture and passes the tagged, docstring and `help=` forms; `watch` honours the override
 **And** each remaining loop-home read carries its `MARSHL-CAP-4: loop-home FILE read` tag with a reason or a `deferred:` entry in the story spec, the Doctor-file test moves to its own `live_tree` module, the existing landing and root tests pass unchanged, and `lint-types` exits 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-158` (FR-136) and `MARSHL-REQ-249` (FR-249). Restored: `MARSHL-REQ-158` from `archive-v6/epics.md` line 11591 (Story 115.1's `**FR/AD:**` line: `FR-136`); `MARSHL-REQ-249` from `archive-v6/epics.md` line 11591 (Story 115.1's `**FR/AD:**` line: `FR-249`).
+The entry covers `MARSHL-REQ-158` (FR-136) and `MARSHL-REQ-249` (FR-249).

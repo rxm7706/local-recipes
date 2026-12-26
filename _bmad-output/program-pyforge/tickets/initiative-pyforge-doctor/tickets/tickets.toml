@@ -1,4 +1,3 @@
-# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
 
 [[epic]]
 id = 1
@@ -153,7 +152,7 @@ covers = ["DOCTOR-CAP-69", "DOCTOR-CAP-57", "DOCTOR-CAP-71", "DOCTOR-CAP-28", "D
 id = 22
 slug = "epic-general-documentation-stops-contradicting-itself"
 title = "General documentation stops contradicting itself, and stays that way (spec-general-docs-consistency CAP-1..6)"
-description = "Minted 2026-09-11 from `spec-general-docs-consistency` (owner Dream `docs/dreams/general-docs-consistency.md`, `bmad-spec`-derived, self-validate PASS on both passes)."
+description = "Minted 2026-09-11 from `spec-general-docs-consistency` (owner Dream `docs/dreams/general-docs-consistency.md`, `bmad-agent-po`-derived, self-validate PASS on both passes)."
 covers = []
 
 [[epic]]
@@ -336,7 +335,7 @@ covers = ["DOCTOR-CAP-42", "DOCTOR-CAP-43"]
 id = 48
 slug = "epic-one-registry-orders-the-whole-pages-site-and-a-s"
 title = "One registry orders the whole Pages site, and a stale site tells on itself (spec-pyforge-doctor CAP-90, CAP-91)"
-description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (one registry orders the whole site, and a stale site tells on itself), via `bmad-spec` (CAP-90 / FR-23, CAP-91 / FR-24; AD-14 added), after herald's chain for the Pages redesign (CAP-60 / CAP-61, Epics 42 and 43) was minted the same day from the herald Dream's lead entry *the Pages deployment, redesigned* and the operator rulings of 2026-10-13 (`brainstorm-intent.md`)."
+description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (one registry orders the whole site, and a stale site tells on itself), via `bmad-agent-po` (CAP-90 / FR-23, CAP-91 / FR-24; AD-14 added), after herald's chain for the Pages redesign (CAP-60 / CAP-61, Epics 42 and 43) was minted the same day from the herald Dream's lead entry *the Pages deployment, redesigned* and the operator rulings of 2026-10-13 (`brainstorm-intent.md`)."
 covers = ["DOCTOR-CAP-90", "DOCTOR-CAP-91", "DOCTOR-REQ-23", "DOCTOR-REQ-24"]
 
 [[epic]]
@@ -359,20 +358,6 @@ slug = "epic-the-flag-inventory-and-the-gate-measure-the-cap"
 title = "The flag inventory and the gate measure the CAP-7 retrofit as ruled (a fix under spec-pyforge-doctor CAP-20; the Guild flag rule's rulings R4, R6, R8 of 2026-10-26)"
 description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8)."
 covers = ["DOCTOR-CAP-20"]
-
-[[epic]]
-id = 53
-slug = "epic-the-archived-doctor-dreams-live-in-one-archive-h"
-title = "The archived doctor Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
-covers = []
-
-[[epic]]
-id = 54
-slug = "epic-the-absorbed-doctor-spec-folders-live-in-one-arc"
-title = "The absorbed doctor Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
-covers = []
 
 [[epic]]
 id = 55

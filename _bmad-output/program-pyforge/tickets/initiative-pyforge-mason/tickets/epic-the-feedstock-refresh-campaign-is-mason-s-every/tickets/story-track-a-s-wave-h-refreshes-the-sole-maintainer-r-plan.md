@@ -111,7 +111,7 @@ Type / Effort / Deps: feature / L / —.
   local build ends each recipe).
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
 - Do not touch a co-maintained recipe: that set is Story 25.2's.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -161,7 +161,7 @@ as scope approval (unattended build-auto); recipe batches follow.
 
 | Metric | Count (post–Phase H refresh) |
 |--------|------:|
-| Sole-maintainer feedstocks (cf_atlas) | 584 |
+| Sole-maintainer feedstocks (conda_forge_atlas) | 584 |
 | **Wave H remainder** (H1 C1 + H1 C2 + H2 + v1-refresh) | **90** |
 | H1 C1 (v0 feedstock, meta-only, version-current) | 0 |
 | H1 C2 (v1 feedstock, meta-only, version-current) | 0 |
@@ -172,7 +172,7 @@ as scope approval (unattended build-auto); recipe batches follow.
 
 **Atlas:** `pixi run -e local-recipes bootstrap-data -- --profile maintainer --no-vdb
 --no-cve-db --no-mapping -y` started 2026-10-09; Phase H (pypi-json) completed (~734s).
-`cf_atlas.db` age **&lt;1 day** after refresh (meets 3-day gate). Phase F (downloads) may
+`conda_forge_atlas.db` age **&lt;1 day** after refresh (meets 3-day gate). Phase F (downloads) may
 still be running in background; version legs used for rebaseline are post–Phase H.
 
 **Pre-refresh snapshot (stale atlas):** remainder was 33 v1-refresh — counts below are
@@ -227,7 +227,7 @@ build-clean-test-blocked; `html-to-markdown` needs manual GH-numbering verificat
 
 - 2026-11-05: dated note added (EGM audit MAS-D-F3, marshal Story 113.18): CFE diff-apply and platform expansion left MASON-CAP-35 on 2026-11-01 and were never run.
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 As the maintainer of the sole-maintainer feedstocks,
 I want every local recipe behind one of them at its feedstock's published version,
@@ -249,6 +249,8 @@ pyforge-mason-test` green
 **Note 2026-11-05 (EGM audit MAS-D-F3):** CFE diff-apply and platform expansion left MASON-CAP-35 by the operator's ruling of 2026-11-01 and were never run; the When above is history.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 2771 (Story 25.1's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

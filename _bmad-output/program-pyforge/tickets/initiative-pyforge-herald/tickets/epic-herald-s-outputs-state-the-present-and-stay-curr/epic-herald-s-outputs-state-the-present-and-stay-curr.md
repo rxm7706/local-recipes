@@ -2,7 +2,7 @@
 type: epic
 title: "Herald's outputs state the present and stay current (spec-pyforge-herald CAP-65, CAP-66; CAP-1, CAP-8, CAP-9, CAP-14, CAP-15, CAP-20..CAP-23, CAP-30, CAP-32, CAP-33, CAP-35, CAP-36, CAP-51, CAP-55 amended; CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48, CAP-50 retired)"
 parent: initiative-pyforge-herald
-covers: [HERALD-CAP-1, HERALD-CAP-4, HERALD-CAP-15, HERALD-CAP-17, HERALD-CAP-23, HERALD-CAP-24, HERALD-CAP-25, HERALD-CAP-29, HERALD-CAP-30, HERALD-CAP-31, HERALD-CAP-34, HERALD-CAP-48, HERALD-CAP-50, HERALD-CAP-65, HERALD-CAP-66, HERALD-REQ-54, HERALD-CAP-14, HERALD-REQ-55, HERALD-REQ-56, HERALD-REQ-57, HERALD-CAP-9, HERALD-CAP-21, HERALD-CAP-22, HERALD-CAP-32, HERALD-CAP-33, HERALD-CAP-36, HERALD-REQ-58, HERALD-REQ-59]
+covers: [HERALD-CAP-1, HERALD-CAP-4, HERALD-CAP-15, HERALD-CAP-17, HERALD-CAP-24, HERALD-CAP-25, HERALD-CAP-29, HERALD-CAP-30, HERALD-CAP-31, HERALD-CAP-34, HERALD-CAP-48, HERALD-CAP-50, HERALD-CAP-65, HERALD-CAP-66, HERALD-REQ-54, HERALD-CAP-14, HERALD-REQ-55, HERALD-REQ-56, HERALD-REQ-57, HERALD-CAP-9, HERALD-CAP-21, HERALD-CAP-22, HERALD-CAP-32, HERALD-CAP-33, HERALD-CAP-36, HERALD-REQ-58, HERALD-REQ-59]
 sources: []
 companions: []
 after: []
@@ -14,8 +14,14 @@ risk: low
 
 ## Description
 
-Minted 2026-11-28 from the station Dream's entry of the same date on the operator rulings of 2026-11-28: "we want to update all the inforgraphics and powerpoint decks to match the latest code - you can remove historical referances make it current state"; "all of heralds work needs refresh = and this should became a repeatable task"; "include the herald docs pages too"; the repository is the source ("Repo-first"); "retire the four never-built decks" and, of deckcraft, "Retire it too"; "a raoadmap is needed to show progression and plan", from "repo data only"; "laptop plus cloud routine for check"; artifacts viewed, commented on and edited, "merge by hand - most flexibility"; and "Everything in one PR". Standalone Claude Design closes on 2026-12-14. The epic lands in one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic 132.
-**HARD boundaries:**
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator rulings of 2026-11-28: "we want to
+update all the inforgraphics and powerpoint decks to match the latest code - you can remove historical referances make
+it current state"; "all of heralds work needs refresh = and this should became a repeatable task"; "include the herald
+docs pages too"; the repository is the source ("Repo-first"); "retire the four never-built decks" and, of deckcraft,
+"Retire it too"; "a raoadmap is needed to show progression and plan", from "repo data only"; "laptop plus cloud
+routine for check"; artifacts viewed, commented on and edited, "merge by hand - most flexibility"; and "Everything in
+one PR". The epic lands in one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic
+132. **HARD boundaries:**
 - Publishing to the operator's claude.ai account is the operator's act; nothing in the repository installs a schedule (HERALD-CAP-47's rule).
 - The currency check is advisory and never a pull-request gate; doctor, not herald, judges it (Charter §5).
 - Deck sources stay tracked so B regenerates any deck from them; the infographic pptx and Marp pair stay; a pptx is re-exported only when its inputs change.
@@ -32,7 +38,6 @@ Minted 2026-11-28 from the station Dream's entry of the same date on the operato
 - HERALD-CAP-4: Design-Code-Bridge Framework.
 - HERALD-CAP-15: `facts.yaml`: every value a poster shows is re-derived, never remembered
 - HERALD-CAP-17: the Design mirror matches git byte-for-byte, and the bridge knows
-- HERALD-CAP-23: the deck family is counted, not typed
 - HERALD-CAP-24: the Design side is used as a design surface
 - HERALD-CAP-25: the transport speaks the mcp SDK it actually has pinned
 - HERALD-CAP-29: The account is enumerated and reconciled.
@@ -60,7 +65,7 @@ Minted 2026-11-28 from the station Dream's entry of the same date on the operato
 
 ## Done when
 
-- Every story of this epic is done and requirements HERALD-CAP-1, HERALD-CAP-4, HERALD-CAP-15, HERALD-CAP-17, HERALD-CAP-23, HERALD-CAP-24, HERALD-CAP-25, HERALD-CAP-29, HERALD-CAP-30, HERALD-CAP-31, HERALD-CAP-34, HERALD-CAP-48, HERALD-CAP-50, HERALD-CAP-65, HERALD-CAP-66 hold.
+- Every story of this epic is done and requirements HERALD-CAP-1, HERALD-CAP-4, HERALD-CAP-15, HERALD-CAP-17, HERALD-CAP-24, HERALD-CAP-25, HERALD-CAP-29, HERALD-CAP-30, HERALD-CAP-31, HERALD-CAP-34, HERALD-CAP-48, HERALD-CAP-50, HERALD-CAP-65, HERALD-CAP-66 hold.
 
 ## References
 
@@ -68,4 +73,3 @@ Minted 2026-11-28 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 67` (ledger key `epic-67`: done).

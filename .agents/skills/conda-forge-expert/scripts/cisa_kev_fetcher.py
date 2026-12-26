@@ -2,7 +2,7 @@
 """CISA Known Exploited Vulnerabilities catalog fetcher (DW13 / Path C).
 
 Pulls the CISA KEV JSON feed and upserts it into the `cisa_kev` table of
-cf_atlas.db. Phase G / G' overlay this table on vdb's per-CVE `kev` field
+conda_forge_atlas.db. Phase G / G' overlay this table on vdb's per-CVE `kev` field
 so `vuln_kev_affecting_current` reflects the live CISA catalogue.
 
 Background: appthreat-vulnerability-db's aqua.py hardcodes the `kevc`
@@ -197,7 +197,7 @@ def _build_argparser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="fetch-cisa-kev",
         description="Refresh the CISA Known Exploited Vulnerabilities table "
-                    "in cf_atlas.db. ~2 MB pull from cisa.gov; runs in seconds.",
+                    "in conda_forge_atlas.db. ~2 MB pull from cisa.gov; runs in seconds.",
     )
     p.add_argument(
         "--db",

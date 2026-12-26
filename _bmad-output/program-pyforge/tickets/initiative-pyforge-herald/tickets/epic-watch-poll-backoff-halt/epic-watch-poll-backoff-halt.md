@@ -26,4 +26,3 @@ Watch — poll, backoff, halt
 
 ## Notes
 
-- Converted from v6 `## Epic 4` (ledger key `epic-4`: done).

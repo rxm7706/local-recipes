@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-the-preflight-keys-each-lane-by-its-task-and-its-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-passes-mypy-in-pyforge-foundry-full-and-a/tickets/story-atlas-passes-mypy-in-pyforge-foundry-full-and-a-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
@@ -102,7 +101,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.6-71.8, 71.10, 99.5, 103.5, 103.6,
   104.1): concurrent lanes that share no mutable state. Story 71.3 gave each lane its own temp dir, pytest basetemp
   and cache dir, and coverage file, and Story 71.8 moved them out of the checkout. This story extends that property to
-  mypy's cache. It mints no CAP and changes no `SPEC.md`.
+  mypy's cache. It mints no CAP and changes no initiative ticket.
 - **Why STEWRD-CAP-159, not STEWRD-CAP-153.** The change sits in STEWRD-CAP-153's task script, but STEWRD-CAP-153's intent and success (the tasks,
   one CI lane and one preflight leg that run them, a planted violation red in both) hold before and after. The rule
   the shared cache breaks is STEWRD-CAP-159's, and it arises because STEWRD-CAP-159 runs the two lanes at once.
@@ -193,7 +192,7 @@ live `pixi.toml`, workflow and `.gitignore`. None runs pixi or mypy.
 ## Binding
 
 - Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159 (concurrent lanes share no mutable state), in
-  STEWRD-CAP-153's task script. No CAP is minted, and no `SPEC.md` text changes.
+  STEWRD-CAP-153's task script. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-16 (the two mypy lanes share one cache)
   entry.
 - Epic: Epic 106 (new), Story 106.1; `epic-106` and `epic-106-retrospective` are minted with it. Epic 106, not 105:
@@ -209,7 +208,7 @@ live `pixi.toml`, workflow and `.gitignore`. None runs pixi or mypy.
 
 ## Epic excerpt
 
-Story 106.1 in `epics.md` § Epic 106: the two `mypy` lanes keep separate caches.
+Story 106.1 in `tickets.toml` § Epic 106: the two `mypy` lanes keep separate caches.
 
 ## Verification
 
@@ -281,7 +280,7 @@ merge of `origin/main` at `94a77d724d` (steward 105.1).
 - **1 (should-fix) — Residual risk left out the disk cost.** **Resolution:** the Disk bullet under Residual risk
   (about 259 MB to 376-382 MB per checkout that runs both lanes, the `workspace clean` tarballs, the dead `3.14/`).
 - **2 (should-fix) — Five merge conflicts with `origin/main`, three of them traps.** **Resolution:** as the review
-  set out. `epics.md` keeps one `updated:` key (106.1's amendment, then ` Prior: ` and 105.1's) and orders Epic 105
+  set out. `tickets.toml` keeps one `updated:` key (106.1's amendment, then ` Prior: ` and 105.1's) and orders Epic 105
   before Epic 106; `marshal-policy.toml` closes the `"105"` array before `"106"` (checked with `tomllib`); the
   memlog keeps one `updated:` key, 105.1's entries first; the ledger is main's, re-synced from a worktree-local feed
   (`# stories: 598`); `test-architecture.md` is regenerated (386 stories, 138 test files, 106 epics).
@@ -301,7 +300,7 @@ merge of `origin/main` at `94a77d724d` (steward 105.1).
   `pyforge-station-tests.yml` (Story 98.1's rule, as atlas, herald and marshal already have it); the trigger-map and
   path-filter tests then passed (46). The alternative, dropping the `.gitignore` assertion, would leave AC5 short.
 - **6 (nit) — Wording that goes stale once 105.1 merges.** **Resolution:** this spec, the Epic 106 intro, the
-  `epics.md` amendment and the two 106.1 memlog entries now say Epic 105 is Story 105.1's (#2242, merged
+  `tickets.toml` amendment and the two 106.1 memlog entries now say Epic 105 is Story 105.1's (#2242, merged
   `94a77d724d`).
 
 ## Verification run (2026-10-16)
@@ -349,7 +348,7 @@ directly.
   `steward_paths`, exit 0, 2856 passed, 2 skipped, 1 warning, in 535 s.
 - `pixi run --frozen -e pyforge-guild python scripts/ci_surface_gates.py --check`: exit 0.
 - `marshal-policy.toml` read with `tomllib`: `"105"` and `"106"` both whole.
-- `sprint-ledger-sync -- --project steward` from a worktree-local feed (deleted after): exit 0, `# stories: 598`,
+- the status sync for steward, from a worktree-local feed (deleted after): exit 0, `# stories: 598`,
   `106-1-…: done`, `epic-106: done`; `story-status-check` exit 0 (373 audited) before and after the feed was removed.
 - `bmad_tea_playwright.py --project pyforge-steward`: exit 0, 386 stories, 138 test files, 106 epics.
 - Planning detectors, each `pixi run --frozen -e pyforge-guild <task>`: chain-completeness, dream-chain,
@@ -359,7 +358,7 @@ directly.
 - No baseline stamped: `spec-pyforge-steward` and `spec-pyforge-atlas` are left for the scoped stamps after the merge
   commit.
 
-## Criteria from v6 epics.md (Story 106.1)
+## Criteria (Story 106.1)
 
 As a contributor whose push runs both `mypy` lanes,
 I want each environment's mypy run to read and write a cache of its own,
@@ -368,7 +367,6 @@ So that the two lanes run in parallel without rewriting each other's cache, and 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fix under spec-pyforge-steward STEWRD-CAP-159 (concurrent lanes share no mutable state; Story 71.3's per-lane state), in STEWRD-CAP-153's task script • Dream 2026-10-16 (the two mypy lanes share one cache) • closes `DW-atlas-retro-2026-10-15-2`
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1); the story spec records `flag-exempt: detector-or-gate`
 **Surface:** `scripts/lint_types.py`; `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_mypy_cache.py` (new); `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_mypy_cache_per_environment.py` (new); `.github/workflows/pyforge-station-tests.yml` (`steward_paths` gains `.gitignore`, Story 98.1's rule); `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` (the DW row, closed at landing)
-**Spec:** `planning-artifacts/specs/spec-106-1-the-two-mypy-lanes-keep-separate-caches.md`
 **Given** `pr-preflight-lanes` naming the `mypy` task in `pyforge-guild` (through `lint-types`) and in `pyforge-foundry-full`, and `scripts/lint_types.py mypy` running `mypy -p pyforge.<station>` from each package with no cache dir
 **When** either lane runs
 **Then** each package's mypy run gets `--cache-dir <package>/.mypy_cache/<environment>`, the environment read from `PIXI_ENVIRONMENT_NAME`, else the basename of `CONDA_PREFIX`, else that of `sys.prefix`

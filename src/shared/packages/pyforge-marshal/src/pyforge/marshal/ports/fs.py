@@ -61,19 +61,16 @@ by definition, so a run-directory collision is a hard finding, never an
 append.
 
 Story 4.9 (AD-42's second half -- an advisory lock serializes concurrent
-writes to the shared, git-tracked ``planning-artifacts/specs/`` store) adds
+writes to a shared, git-tracked store) adds
 ``acquire_advisory_lock``/``release_advisory_lock``: a plain acquire/release
 pair, not a ``contextlib`` context manager (no context manager exists
 anywhere else in ``ports/``/``adapters/``, and this story does not introduce
 the first one) -- a caller wraps the guarded section in its own
 ``try``/``finally``. Deliberately NOT a general-purpose distributed lock or
 lock registry: a single POSIX ``fcntl.flock`` on a sibling ``.lock`` file.
-Story 4.9 built it for ``run_promote``'s tracked ``specs/``; every marshal
-lock now rides it -- the deferred-work writes, the machine-scoped probe and
-smoke records, the fleet drain's cycle lock and the seed kit (marshal Story
-139.6 retired its ledger writers: land and ``deploy reconcile-completions``
-mark a ticket's plan through the ticket tree's own script) -- so Story
-136.7 makes it admit one holder at a time: release unlinks the sidecar while
+Every marshal lock rides it -- the deferred-work writes, the machine-scoped
+probe and smoke records, the fleet drain's cycle lock and the seed kit -- so
+Story 136.7 makes it admit one holder at a time: release unlinks the sidecar while
 it still holds the lock, and acquire re-checks the path and reopens the
 sidecar on a retry. The journal's own two-writer case (``append_line``
 above) is a DIFFERENT, already-shipped concurrency answer (per-run-directory

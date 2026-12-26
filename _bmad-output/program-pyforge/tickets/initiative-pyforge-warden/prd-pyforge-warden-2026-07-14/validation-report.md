@@ -1,8 +1,8 @@
 # Validation Report — pyforge-warden PRD
 
 - **PRD:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md`
-- **Rubric:** `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`
-- **Run at:** 2026-07-16T02:45:00Z (bmad-prd update intent, headless; Reviewer Gate = rubric walker + adversarial-general, both Fable subagents)
+- **Rubric:** `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`
+- **Run at:** 2026-07-16T02:45:00Z (bmad-agent-pm update intent, headless; Reviewer Gate = rubric walker + adversarial-general, both Fable subagents)
 - **Grade:** **Poor at review → Good after same-pass triage** (2 critical + 3 high adversarial findings existed at review time; all critical/high/medium findings were autofixed in this pass — see Disposition)
 
 ## Overall verdict
@@ -49,7 +49,7 @@ Fix applied: register re-stamped post-architecture — Gaps A/B/C + multi-manife
 J1's bolded "`clean at 60% coverage`" (outlawed by FR16) → coverage-qualified `indeterminate`; J1 Reveals `warn`-not-`clean` → `indeterminate`-not-`clean` · `--require-full-coverage` behaviorless post-triad → residual role defined (re-escalation under `--warn-only`) · exit-matrix outcome missing `indeterminate → 1` → full projection enumerated (incl. 130) · FR22 absolutes vs `--allow-empty`/`--warn-only` → restated in status-vs-exit channel terms · FR40 "typed warning" unplaceable → post-verdict `actuation` report section + stderr, outside status/exit composition · MVP framing not re-argued post-D12 → bounding paragraph added (zero-config path unchanged; actuator inert) · no glossary + axis/dimension drift → 8-term glossary added, dimension declared a synonym to normalize · EPSS-in-deferred (rubric duplicate of H3) · unowned coverage-defining artifacts → left recorded in "Owners still to assign" (deliberate, visible).
 
 ### Low (8 across both reviewers) — 6 fixed, 2 deferred with rationale
-Fixed: `stdlib-only` in three binding statements → `stdlib-lean (NFR-S1)` · DEP002/3/4 vs DEP002–005 drift → aligned · cf_atlas promotion mis-tiered in Growth → moved to backlog framing · two-axis phrasing in User Success + Core insight → four-axis (D12) · frontmatter v1_must KEV pointer → marked REVERSED · byte-identical determinism unqualified → opt-in `--deterministic` qualifier added.
+Fixed: `stdlib-only` in three binding statements → `stdlib-lean (NFR-S1)` · DEP002/3/4 vs DEP002–005 drift → aligned · conda_forge_atlas promotion mis-tiered in Growth → moved to backlog framing · two-axis phrasing in User Success + Core insight → four-axis (D12) · frontmatter v1_must KEV pointer → marked REVERSED · byte-identical determinism unqualified → opt-in `--deterministic` qualifier added.
 Deferred: narrative FR-label rewrite to canonical IDs (crosswalk + inline clarifiers judged sufficient; a mechanical rewrite risks new drift) · `[ASSUMPTION]`-index roundtrip (function served by the Resolved-assumptions register; noted for downstream tooling).
 
 ## Mechanical notes (rubric)
@@ -60,9 +60,7 @@ Deferred: narrative FR-label rewrite to canonical IDs (crosswalk + inline clarif
 
 ## Disposition
 
-All critical, high, and medium findings were fixed in-place during this pass (bmad-prd update
-intent, headless — each change memlogged); two lows deferred with recorded rationale. The
-adversarial register-vs-FR18 catch and the tri-spec stale-DB conflict are the pass's
+The adversarial register-vs-FR18 catch and the tri-spec stale-DB conflict are the pass's
 highest-value outcomes: both were invisible to the earlier direct-authoring sweeps and to the
 first gap-extraction subagent.
 

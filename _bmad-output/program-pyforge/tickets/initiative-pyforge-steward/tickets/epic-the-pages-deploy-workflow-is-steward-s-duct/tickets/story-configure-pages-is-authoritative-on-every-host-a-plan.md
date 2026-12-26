@@ -16,15 +16,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-pages-deploy-workflow-is-steward-s-duct/tickets/story-one-pages-workflow-in-upstream-shape-builds-on-e-plan.md
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - .github/workflows/pages.yml
-  - docsite/tools/export_pages_host_env.py
-  - docsite/tools/pages_second_host.py
-  - docsite/tools/export_ci_surfaces_tile_env.py
   - docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md
   - docs/how-to/air-gapped-mirror-setup.md
   - docs/governance/rulesets/protected-refs.json
@@ -71,16 +67,14 @@ a release asset so the air-gapped host pulls reviewed bytes instead of rebuildin
   herald's inventory, `test_pages_second_host.py`) is herald Story 42.3 (STEWRD-CAP-60, the second host needs no flag) and is not done here; this
   story depends on it, since dropping the step before the reader stops expecting the flag would leave the GHE build
   on the default URL.
-- **The release asset.** After `deploy-pages` succeeds, the `deploy` job (now `permissions: contents: write`, the
-  one job that gets it) downloads the build job's `pages-site` artifact (Story 102.2 uploads it on `pull_request`;
-  this story uploads it on every event), zips it as `pages-site.zip` with `build.json` inside, and publishes it on a
+- **The release asset.** After `deploy-pages` succeeds, the `deploy` job (now `permissions: contents: write`, the one
+  job that gets it) downloads the build job's `pages-site` artifact (Story 102.2 uploads it on `pull_request`; this
+  story uploads it on every event), zips it as `pages-site.zip` with `build.json` inside, and publishes it on a
   rolling pre-release tagged `pages-site` on the deploying commit: `gh release view pages-site` then either `gh
   release create pages-site --prerelease --target $GITHUB_SHA --title "Pages site (rolling)" --notes "<built_from>,
   run <id>"` or `gh release delete pages-site --cleanup-tag --yes` followed by the create, then `gh release upload
-  pages-site pages-site.zip --clobber`. The tag `pages-site` is outside the protected-refs rulesets
-  (`archive/**`, `preserve/**`, `rescue/**`) and moving it forward along `main` orphans no commit; it is not a version
-  (CalVer tags are), so no recipe reads it. The step is gated on Story 102.2's exported flag state: off, no asset.
-  The `pull_request` build never reaches this step.
+  pages-site pages-site.zip --clobber`. The step is gated on Story 102.2's exported flag state: off, no asset. The
+  `pull_request` build never reaches this step.
 - **The how-to.** `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md` loses § 4 (the flag flip) and the
   sentence in § 1 that the enterprise copy "must contain the Story 31.1 flag and `export_pages_host_env.py`
   wiring"; § 2 says `configure-pages` supplies the host's URL and base path with nothing to flip; a new section
@@ -131,9 +125,6 @@ Type / Effort / Deps: feature / S / S-102.2; herald Story 42.3 (STEWRD-CAP-60, t
   `pages_second_host`, no `export_pages_host_env.py`, no "Story 31.1 flag" sentence; it has a *Pull the zip* section
   naming `gh release download pages-site -p pages-site.zip` and `build.json`; its sections are renumbered;
   `pixi run --frozen -e site docs-site-validate` exits 0 (doctor's `map.yaml` entry for the page is unchanged).
-- **AC6 — Protected refs.** `python scripts/protected_refs_ruleset_check.py` exits 0 unchanged; `pages-site` matches
-  none of `refs/tags/archive/**`, `refs/tags/preserve/**`, `refs/tags/rescue/**` (asserted by a test over
-  `docs/governance/rulesets/protected-refs.json`).
 - **AC7 — The gates.** `pixi run --frozen -e pyforge-steward pyforge-steward-test`, `flag-gate-check`, `python
   scripts/ci_surface_gates.py --check`, `detectors-ci` and `spec-surface-check` exit 0; `spec-pyforge-doctor`'s memlog
   carries the how-to reconcile and is stamped scoped.
@@ -153,7 +144,7 @@ Type / Effort / Deps: feature / S / S-102.2; herald Story 42.3 (STEWRD-CAP-60, t
 - Do not create a release per deploy, a tag under a protected pattern, or a tag shaped like a version.
 - Do not grant `contents: write` to the `build` job or add a personal token.
 - Do not rebuild the site in the `deploy` job: the asset is the build job's artifact.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -305,7 +296,7 @@ deploy's release is recorded with its asset
   release view`; then it edits the kept release or creates the first one, and uploads with `--clobber`.
   `test_ac2_the_rolling_release_is_kept_and_its_tag_moved` pins the order.
 
-## Criteria from v6 epics.md (Story 102.5)
+## Criteria (Story 102.5)
 
 As the operator of the enterprise and air-gapped copies who today flips a herald flag and rebuilds behind a mirror,
 I want the build to take its host from `actions/configure-pages` with no flag step, and each deploy from `main` to
@@ -316,7 +307,6 @@ a download.
 **Type:** feature • **Effort:** S • **Deps:** S-102.2; herald Story 42.3 (STEWRD-CAP-60, the second host needs no flag) (the reader of `pyforge.herald.pages_second_host` retires; the coordinator fills the key) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-168 (FR-41); AD-1, AD-8, AD-9; herald herald:AD-21 (one artifact, N hosts); STEWRD-CAP-165 (protected refs, untouched) • Dream 2026-10-13 (the Pages duct) • operator ruling 2026-10-13 (`configure-pages` authoritative; the zip for the air-gapped host)
 **Flag:** `pyforge.steward.pages_duty` (Story 102.2's; off, no release asset; the host-env drop is not gated — it removes a step)
 **Surface:** `.github/workflows/pages.yml` (the `export_pages_host_env.py` line leaves the flags step; `SITE_URL` from `steps.pages.outputs.base_url`; the `deploy` job's `contents: write` and the asset step), `src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py` (the step's gating helper), `tests/unit/test_pages_release.py` and `test_pages_release_flag_states.py` (new), `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md` (§ 4 and the Story 31.1 sentence go; *Pull the zip* added — a co-governor reconcile on `spec-pyforge-doctor`)
-**Spec:** `planning-artifacts/specs/spec-102-5-configure-pages-is-authoritative-on-every-host-and-the-artifact-ships-as-a-release-asset.md`
 **Given** a `Resolve Pages host env` step that hands `SITE_URL` to the build only when herald's flag is on, a how-to whose § 4 flips that flag on the enterprise copy, and an air-gapped host that rebuilds behind a mirror
 **When** the `export_pages_host_env.py` line leaves the step, the `build` job sets `SITE_URL` from `configure-pages` on every event, the `deploy` job (`contents: write`, the only job with it) zips the build job's `pages-site` artifact with `build.json` inside and publishes it as `pages-site.zip` on a rolling `pages-site` pre-release re-pointed at the deploying commit after each `deploy-pages` success (gated on the flag and on non-PR events), and the how-to loses its flag section and gains *Pull the zip*
 **Then** a workflow test finds no `export_pages_host_env.py` step, `SITE_URL` from `steps.pages.outputs.base_url`, `contents: write` on `deploy` only, and the asset step after `deploy-pages` with its two gates; the how-to has no `pages_second_host`, names `gh release download pages-site -p pages-site.zip` and `build.json`, and `docs-site-validate` exits 0; `pages-site` matches no protected-refs pattern and `protected_refs_ruleset_check.py` exits 0

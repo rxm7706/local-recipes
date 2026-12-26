@@ -9,10 +9,6 @@ baseline_revision: ffcdcce7163b05efb701bb0bb11c4e8bfd74dca5
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-pilot-slice-recipe-generation-built-and-parallel-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-landed-retros-are-mirrored-into-the-pilot-brief-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-real-audit-tool-backs-the-pilot-zero-drift-c-plan.md
@@ -100,9 +96,7 @@ clause (b) is green immediately, without needing a future 12.1-style cleanup for
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-7-slice-2-compiled-and-equivalence-validated`.
+- Ledger key `12-7-slice-2-compiled-and-equivalence-validated`.
 - Block until Story 12.6's brief exists (`campaign-state.yaml` slice 2 `status: briefed`,
   `brief_path` set) — this story's sole Dep.
 - Follow Story 6.3's own pattern for slice 1 (compile → unmodified regression pass →
@@ -127,7 +121,7 @@ BLOCKED-then-retry precedent.
   or `.claude/tools/conda_forge_server.py` (CFE surface) as part of *compiling the
   replacement* — `skf-create-skill` writes to a new, sibling skill directory (e.g. alongside
   `.claude/skills/cfe-recipe-generation/`), never back into the live CFE tree; mason consults
-  CFE, never edits it (mason-cfe-surface-check gate). Per SPEC.md's own **Open Question 5**
+  CFE, never edits it (mason-cfe-surface-check gate). Per initiative ticket's own **Open Question 5**
   ("does a mid-campaign Rule-2 retro edit the legacy SKILL.md, the successor slice's skill, or
   both during the overlap window? — the first slice's retro sets the precedent"), where this
   story's closing retro actually lands is genuinely undecided by this spec; if it requires an
@@ -138,7 +132,7 @@ BLOCKED-then-retry precedent.
   campaign-end only; this story's compiled replacement runs in parallel, unused by any real
   caller yet.
 - Never weaken or delete slice 2's existing tests to make them pass against the replacement.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -224,7 +218,6 @@ BLOCKED-then-retry precedent.
   cfe-recipe-lifecycle` after compile; real verdict only, never a substitute (Story 12.3's own
   provenance-map-reconstruction workaround should not be needed here since this compile
   produces a real provenance map from the start).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — slice-2 entry: `status: "briefed" → "compiled"` (stays `compiled`, not `parallel`/
   `audited` — no caller has flipped, matching slice 1's own precedent that a clean audit
   alone does not advance status past `compiled`); `equivalence` set to the real audit's
@@ -506,7 +499,6 @@ covered in Tasks above):**
 - `.claude/skills/cfe-recipe-lifecycle/1.0.0/cfe-recipe-lifecycle/SKILL.md` -- review patches
   P4/P5/P6/P9 (line-count reconciliation, `ErrorPattern`'s real shape, two missing CLI
   entries, the path-depth fix template).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   -- P1 (equivalence `green` -> `stale`, honest note, `next_action` rewritten) and P2 (the
   237-vs-265 export-count reconciliation note).
 - `forge-data/cfe-recipe-lifecycle/1.0.0/drift-report-20260828-122448.md` -- P2's
@@ -563,7 +555,7 @@ covered in Tasks above):**
 **Commands:**
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 12.7)
+## Criteria (Story 12.7)
 
 **Type:** feature • **Effort:** L • **Deps:** S-12.6 • **FR/AD:** spec-conda-forge-expert-rebuild CAP-2
 **Given** the brief **Then** MASON-CAP-15's bar holds for slice 2: compiled replacement; the

@@ -388,7 +388,7 @@ def test_pyproject_that_does_not_parse_yields_no_dependencies():
 
 
 def test_environment_yml_strips_a_channel_prefix():
-    """Story 52.1 (defect 3): ``conda-forge::numpy`` used to read as a package named
+    """Story 52.1 (defect 3): ``conda-forge::numpy`` must not read as a package named
     ``conda-forge``."""
     text = "dependencies:\n  - conda-forge::numpy=1.26.0\n  - bioconda::samtools\n  - scipy\n"
     deps = parse_environment_yml(text)

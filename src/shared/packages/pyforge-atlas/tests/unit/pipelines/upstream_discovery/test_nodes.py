@@ -1043,9 +1043,9 @@ def test_identity_join_triggers_read_the_shipped_parameters_yml_ttls():
 
 # -- build_identity_packages_primary / build_identity_export_parquet ---------
 # One test per I/O & Edge-Case Matrix row (spec-21-6-upstream-discovery-identity-
-# join-and-export-parquet.md), hand-derived by tracing the legacy script's
-# lookup_assoc/from_assoc/from_inventory/from_board_only/attach_packaging_urls/
-# overlay_live_local against the fixed fixture corpus below (identity-contract.md
+# join-and-export-parquet.md), each expected row hand-derived from the join's
+# rules (associator match, inventory fallback, board-only extras, packaging URLs)
+# for the fixed fixture corpus below (identity-contract.md
 # Parity test corpus).
 
 _ASSOC_COLS = ["assoc_key", "purl", "type", "status", "alternative_purls", "cpes", "fetched_at"]

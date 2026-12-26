@@ -284,9 +284,9 @@ def _point(frames: Path, line: str) -> None:
     station.write_text(station.read_text(encoding="utf-8") + f"\n{line}\n", encoding="utf-8")
 
 
-@pytest.mark.parametrize("label", ["Seed", "Derived", "History"])
+@pytest.mark.parametrize("label", ["Seed", "Derived"])
 def test_a_pointer_path_that_does_not_exist_fails(tmp_path: Path, label: str) -> None:
-    """Story 165.7 (STEWRD-CAP-198): every path a Frame's Seed, Derived or History line names exists."""
+    """Story 165.7 (STEWRD-CAP-198): every path a Frame's Seed or Derived line names exists."""
     frames = _seed_valid_tree(tmp_path)
     (tmp_path / "docs" / "dreams").mkdir(parents=True)
     (tmp_path / "docs" / "dreams" / "pyforge-atlas.md").write_text("a Dream\n", encoding="utf-8")

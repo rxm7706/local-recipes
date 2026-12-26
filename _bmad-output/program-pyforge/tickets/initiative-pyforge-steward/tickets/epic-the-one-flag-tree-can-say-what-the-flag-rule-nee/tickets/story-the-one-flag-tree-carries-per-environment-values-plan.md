@@ -107,7 +107,7 @@ Type / Effort / Deps: feature / M / S-75.1 (the reader this story extends).
 - No flagd daemon, no sidecar, no hosted service, no environment variable as a provider, no targeting rule (Q5).
 - Do not add OpenFeature to a station CLI environment here (Story 76.3 does).
 - Do not edit the Guild Spec or its memlog.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -368,7 +368,7 @@ Residual risks:
 - `flip_root` still writes the tree and the overlay as two atomic writes, not one; a failure between them leaves the tree flipped and the overlay pinning the old root. The flip stories 44.4–44.6 are parked, so no live flow exercises it.
 - The helm-gated chart tests' CI coverage is unverified (the frontmatter `deferred` entry).
 
-## Criteria from v6 epics.md (Story 76.1)
+## Criteria (Story 76.1)
 
 As the operator who ruled that every capability ships behind a flag,
 I want each flag's value per environment written beside the one tree, rendered into the tree each environment mounts, and

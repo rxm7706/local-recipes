@@ -9,9 +9,7 @@ followup_review_recommended: true
 baseline_revision: '184aec727e0939ece618d47f691c1ef4c6493a8e'
 final_revision: '633d95d259'
 context:
-  - '{project-root}/.claude/skills/bmad-dev-auto/step-04-review.md'
   - '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py'
-  - '{project-root}/_bmad-output/planning-artifacts/deferred-work-ledger.md'
   - '{project-root}/_bmad-output/implementation-artifacts/deferred-work.md'
   - '{project-root}/_bmad/scripts/resolve_config.py'
 warnings: ['oversized']
@@ -21,7 +19,7 @@ warnings: ['oversized']
 
 ## Intent
 
-**Problem:** `bmad-dev-auto`'s "defer" triage path (`step-04-review.md`) appends bare
+**Problem:** `bmad-agent-dev`'s "defer" triage path (`step-04-review.md`) appends bare
 `- source_spec:` bullets to the Tier-3 `deferred-work.md` with no id — every one of doctor's
 76 current bullets is anonymous this way. An anonymous entry can't be matched against the
 tracked ledger, so it's already invisible to whatever later promotes it, even before the
@@ -81,23 +79,20 @@ human decision mid-run.
 
 ## Code Map
 
-- `.claude/skills/bmad-dev-auto/step-04-review.md` -- the only file this story edits: the
+- `.claude/skills/bmad-agent-dev/step-04-review.md` -- the only file this story edits: the
   "defer" triage bullet (currently the plain `- source_spec:` block) gains an id-minting
   procedure and a `### DW-...` heading.
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1323-1373` -- read-only
   reference. `_ENTRY_RE` is the exact shape a new heading must satisfy (`^#{2,4}\s+DW-...`) for
   Story 7.3's future `_anonymous()` call on Tier-3 to recognize these entries as identified.
   Not edited by this story.
-- `_bmad-output/planning-artifacts/deferred-work-ledger.md` -- reference for the existing
-  per-station id shapes this story's convention extends (`## DW-1-1-1`..`4` bare shape,
-  `### DW-FU-6-4`..`8` follow-up shape).
 - `_bmad/scripts/resolve_config.py` -- the existing CLI this story's mint procedure calls to
   resolve the active station; not edited.
 
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] `.claude/skills/bmad-dev-auto/step-04-review.md` -- add a "Minting the id" procedure
+- [x] `.claude/skills/bmad-agent-dev/step-04-review.md` -- add a "Minting the id" procedure
   ahead of the defer-entry template (station lookup via `resolve_config.py --key project`,
   mason vs. every-other-station branch, collision-suffix scan) and head the appended entry
   with `### {id}: <summary>` -- so a new Tier-3 defer entry carries a unique,
@@ -105,9 +100,9 @@ human decision mid-run.
   "an entry reaching promotion without an id is already invisible to the promoter."
 
 **Acceptance Criteria:**
-- Given a bmad-dev-auto review pass on a non-mason station that defers one finding, when the
+- Given a bmad-agent-dev review pass on a non-mason station that defers one finding, when the
   entry is appended to `{deferred_work_file}`, then it is headed `### DW-FU-{story}: <summary>`.
-- Given a bmad-dev-auto review pass on mason that defers one finding, when the entry is
+- Given a bmad-agent-dev review pass on mason that defers one finding, when the entry is
   appended, then it is headed `### DW-{story}-<n>: <summary>` with `<n>` one past the highest
   existing suffix for that story.
 - Given a second defer whose base id already exists in `{deferred_work_file}`, when the new
@@ -129,7 +124,7 @@ human decision mid-run.
 - addressed_findings:
   - `high` `patch` No re-scan instruction between multiple `defer` findings in one pass (or across concurrent worktrees for the same station) could mint the same id twice. Fixed: the id-scan now happens fresh, immediately before minting each id, including entries appended earlier in the same pass; documented the residual concurrent-worktree race as an accepted, narrowed-not-eliminated risk.
   - `medium` `patch` `{story}` extraction ("leading `<epic>-<story>` numeric prefix") was ambiguous for multi-digit story numbers — this repo already has `spec-6-10-....md`, which a naive single-digit read would misparse as `6-1`. Fixed: instructions now say to match the full leading `\d+-\d+` run, both groups multi-digit-capable, with that exact counter-example spelled out.
-  - `low` `patch` Station resolution read the ambient `.active-project` marker with no note distinguishing it from the parallel-write footgun this repo's CLAUDE.md warns about. Fixed: clarified the read is of the current worktree's already-established active project (set once, at worktree setup), not shared mutable state.
+  - Fixed: clarified the read is of the current worktree's already-established active project (set once, at worktree setup), not shared mutable state.
   - `low` `patch` "If the command fails, or returns no slug" could be read narrowly as covering only a non-zero exit, not a successful-but-empty `{}` result. Fixed: reworded to "no non-empty `.project.slug` (including an empty `{}`)".
   - `low` `patch` "Do not modify existing entries or look for duplicates" sat immediately before the new id-collision scan, inviting a reader to skip the scan as another kind of forbidden "duplicate check." Fixed: clarified the content-dedup rule and the id-uniqueness scan are separate concerns.
   - `low` `patch` "use the full slug instead" didn't say which slug. Fixed: specified `{spec_file}`'s own filename-derived slug (after `spec-`, before `.md`).
@@ -149,9 +144,9 @@ human decision mid-run.
   - `medium` `patch` The id-uniqueness scan looked only for `### DW-...`, but the ledger parser's `_ENTRY_RE` accepts `^#{2,4}\s+DW-`. Measured: atlas's Tier-3 file carries 9 `##`-level DW headings alongside 3 `###`, so on that station the scan would have missed real collisions outright. Fixed: the scan now matches two-to-four `#`, the same shape the parser recognizes.
   - `medium` `patch` The `DW-FU-{story}` existence test had no delimiter guard (unlike the mason branch, which names one), so a bare prefix match reads `DW-FU-4-14` as an occurrence of `DW-FU-4-1` — and `DW-FU-4-14` exists in marshal's ledger today. Fixed: ids are compared as complete tokens, never as bare string prefixes, with that exact counter-example given.
   - `medium` `patch` Step 3 made reading `{deferred_work_file}` an unconditional prerequisite, but the file is gitignored Tier-3 and a station's first-ever defer has none — an undefined read failure inside a branch whose spec declares "Block If: None". Fixed: a missing file is defined as an empty heading set that the append creates.
-  - `medium` `patch` Step 1 asserted the resolved station is "set once, at worktree setup — not a globally-mutable value another process could be changing concurrently". The command passes no `--project`, so resolution falls through to `BMAD_ACTIVE_PROJECT` and then the per-working-tree `.active-project` marker. Demonstrated live during this pass: the identical command returned `pyforge-doctor` from this worktree and `pyforge-mason` from the main checkout at the same instant. Fixed: the claim now states the real resolution order, calls the answer best-effort rather than an invariant, and requires resolving against this run's `{project-root}`.
+  - `medium` `patch` Step 1 asserted the resolved station is "set once, at worktree setup — not a globally-mutable value another process could be changing concurrently". Demonstrated live during this pass: the identical command returned `pyforge-doctor` from this worktree and `pyforge-mason` from the main checkout at the same instant. Fixed: the claim now states the real resolution order, calls the answer best-effort rather than an invariant, and requires resolving against this run's `{project-root}`.
   - `medium` `patch` Found by dogfooding the procedure during this pass, missed by both reviewers: `_ids()` harvests every `DW-…` token **anywhere in the file**, not just headings, so illustrative shape placeholders written into an entry's own prose mint phantom deferrals. Reproduced live — writing `` `DW-B<n>-<n>` ``-style shapes into a new entry created five phantom ids (`DW-B`, `DW-D`, `DW-F`, `DW-G`, `DW-H`) and turned a green deferred-work check into 7 FAILs. Fixed: the offending prose was rewritten (detector back to only the 2 genuine unpromoted ids), and the procedure now forbids writing `DW-` followed by a letter or digit in `summary:`/`evidence:` unless it names a real id.
-  - `low` `patch` `{story}` derivation was undefined for a spec filename with no `spec-` prefix — real, not hypothetical: durable story specs live at `planning-artifacts/specs/spec-<slug>/SPEC.md`, whose filename is `SPEC.md`, so both the numeric branch and the stated "part after `spec-`" fallback fail. Fixed: the fallback is now the whole filename stem (with `spec-` stripped only if present), and every character outside `[A-Za-z0-9-]` is replaced so the id stays one parseable token.
+  - Fixed: the fallback is now the whole filename stem (with `spec-` stripped only if present), and every character outside `[A-Za-z0-9-]` is replaced so the id stays one parseable token.
   - `low` `patch` "match the full leading run of `\d+-\d+`" was self-contradictory — `\d+-\d+` is exactly two groups, but "full leading run" invites extending through further `-<digits>` segments, so `spec-2-1-3-way-merge-….md` reads as either `2-1` or `2-1-3`. Fixed: exactly two groups, matching stops at the second, with that counter-example added alongside the existing multi-digit one.
   - `low` `patch` "one past the highest suffix already used, compared numerically" was undefined when an existing heading carries a non-integer trailing segment. Fixed: such headings are ignored for the suffix computation and take no number out of circulation.
   - `low` `patch` "read `.project.slug` from its JSON output" did not say which stream, so a warning line on stderr could break the JSON parse and silently degrade a mason run to the unknown-station fallback. Fixed: stdout only, stated explicitly.
@@ -168,7 +163,7 @@ human decision mid-run.
 - reject: 8 (low 8)
 - addressed_findings:
   - `medium` `patch` The id-uniqueness scan was heading-scoped (`^#{2,4}\s+DW-…`) while every consumer is file-scoped. Measured: doctor's own Tier-3 file cites four follow-up ids (`DW-FU-6-4`, `-6-5`, `-6-6`, `-6-8`) in `evidence:` prose with **no matching heading**, so a heading-only scan would re-mint one of them and silently conflate a generic defer with an unrelated follow-up promotion — passing the gate while being a different item. Fixed: the scan now collects every `DW-` token anywhere in the text, matching `chain.py::_ids`, and applies the same `rstrip("-")` when comparing. Also extended to the station's **tracked** ledger, since an id already there belongs to a recorded item and reusing it makes the new entry masquerade as that one.
-  - `medium` `patch` Pass 2's `SPEC.md` fallback (use the filename stem) is provenance-destroying: durable story specs live at `planning-artifacts/specs/spec-<slug>/SPEC.md`, whose stem is the constant `SPEC`. Measured 57 such specs across the fleet — every one would collapse onto the same id, destroying exactly the property the id exists to carry, and deviating from the spec's own I/O matrix row ("`{story}` = the full slug"). Fixed: when the stem is empty or a generic container name (`SPEC`/`spec`/`README`/`index`), the **parent directory** name is used instead. Hyphen runs are now collapsed and leading/trailing hyphens trimmed, closing a related collision where `…-foo-` and `…-foo` are one id to every consumer's `rstrip("-")` but two distinct strings to the scan.
+  - Measured 57 such specs across the fleet — every one would collapse onto the same id, destroying exactly the property the id exists to carry, and deviating from the spec's own I/O matrix row ("`{story}` = the full slug"). Fixed: when the stem is empty or a generic container name (`SPEC`/`spec`/`README`/`index`), the **parent directory** name is used instead. Hyphen runs are now collapsed and leading/trailing hyphens trimmed, closing a related collision where `…-foo-` and `…-foo` are one id to every consumer's `rstrip("-")` but two distinct strings to the scan.
   - `medium` `patch` The station name and the destination file resolve through two independently-mutable pieces of per-worktree state — the active-project marker vs. the `_bmad-output/implementation-artifacts` **symlink** — which CLAUDE.md records desyncing in production (2026-07-14). On desync the id carries station A's convention and lands in station B's ledger, silently and undetectably. Fixed: a `readlink -f` cross-check now requires the resolved path's `projects/<slug>/` component to equal the resolved slug; a mismatch degrades to unknown-station and is recorded in `evidence:`. Verified live this pass — slug and realpath agree in this worktree.
   - `low` `patch` Step 3 defined only "file does not exist → treat as empty", conflating that with an **unreadable but present** file (permissions, dangling symlink target) — the wrong answer there, since it mints a duplicate over an id that simply could not be read. `chain.py::_is_file` deliberately distinguishes these two after a live false-green in this repo. Fixed: a read failure other than non-existence is now explicitly not an empty set.
   - `low` `patch` "the same shape the ledger parser recognizes" never said which parser, and two exist with different shapes (`chain.py::_ENTRY_RE` = `^#{2,4}\s+DW-…`; marshal's `core/deferred_work.py::_HEADING_RE` = `^### (DW-\d+): `). The stated shape is correct for the detector the Code Map cites, but a future editor reconciling them could pick the wrong one. Fixed: the detector is named explicitly. Also added the concrete phantom case the prose rule most invites — writing the non-mason shape with a literal `FU` in prose yields the phantom `DW-FU`.
@@ -184,7 +179,7 @@ human decision mid-run.
 - reject: 9 (low 9)
 - addressed_findings:
   - `high` `patch` Pass 3's station cross-check compared the **`pyforge-`-stripped** slug against the destination path's `projects/<slug>/` component, which is always the **unstripped** directory name — so the check could never pass on any station. Reproduced live: slug `pyforge-doctor` → stripped `doctor`; path component `pyforge-doctor`. Every run would declare the station unknown, making the mason branch (the entire reason step 1 exists) unreachable and stamping a false "station could not be resolved" note into every entry. Fixed: the cross-check compares the raw slug; stripping is now explicitly scoped to the mason-vs-other branch test alone, stated at both the point of resolution and the point of comparison. Verified live after the fix — the cross-check passes in this worktree and was used to mint this pass's own deferral.
-  - `medium` `patch` The tracked-ledger path added in pass 3 was given unrooted (`planning-artifacts/deferred-work-ledger.md`), and the natural worktree-relative reading resolves to the **wrong file**. Measured in this run's worktree: `implementation-artifacts` symlinks out to the shared checkout, but `planning-artifacts` is a worktree-local git checkout frozen at the branch point — 16,149 B vs the shared copy's 28,329 B, missing all six of this story's own ids. The cross-file collision scan would have read a ledger that predates every id it was added to catch. Fixed: the tracked ledger is now resolved as the sibling of the **resolved** Tier-3 path, with the measurement recorded as the reason.
+  - `medium` `patch` The tracked-ledger path added in pass 3 was given unrooted (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`), and the natural worktree-relative reading resolves to the **wrong file**. The cross-file collision scan would have read a ledger that predates every id it was added to catch. Fixed: the tracked ledger is now resolved as the sibling of the **resolved** Tier-3 path, with the measurement recorded as the reason.
   - `medium` `patch` The suffix rule said to ignore ids "whose trailing segment is not a plain integer", which judges the wrong substring: mason's ledger carries `DW-1-10-1`, whose trailing segment *is* the integer `1`, so story `1-1` would count it as its own suffix and skip a number — the same class of prefix-vs-token confusion the bullet's own `DW-FU-4-14` example warns about. Fixed: an id counts only when the whole remainder after the base id is one plain integer and nothing else, with the live `DW-1-10-1` counter-example given.
   - `medium` `patch` Two rules in the same paragraph contradicted each other for slug-shaped stories: "the bare id counts as suffix `1`" vs. "ignore any id whose trailing segment is not a plain integer". For a fallback slug the bare id's trailing segment is a word, so the branch trigger fired while the counting rule discarded the only id in play — and the non-mason branch, unlike mason's, had no "start at" floor, leaving "one past the highest" undefined. The most literal resolution re-mints the bare id: the exact duplicate the procedure exists to prevent. Fixed: the bare-base-id rule is stated once, shared by both branches, explicitly independent of `{story}`'s shape, with the resulting `-2` floor named.
   - `medium` `patch` `readlink -f` was made load-bearing for the cross-check, but it prints **nothing** and exits non-zero when a parent directory is missing (verified: missing final component → prints path, exit 0; missing parent dir → empty, exit 1). That is exactly the state the same bullet blesses — "the append creates `{deferred_work_file}`", a station's first-ever defer — so an empty result compared against the slug reads as a desync and silently degrades a brand-new station to unknown permanently. Fixed: the empty-result case is defined as not-yet-created, resolved via the nearest existing ancestor.
@@ -195,7 +190,7 @@ human decision mid-run.
   - `low` `patch` The sanitization rule (`replace → collapse → trim`) had no non-empty postcondition, and an empty `{story}` mints an id with nothing after the prefix — which the harvest reads as a bare phantom, the precise failure the same bullet ends by warning about. Fixed: `{story}` must be non-empty, falling back to the parent directory name.
   - `low` `patch` Pass 3 made `evidence:` the channel for the unresolved-station note, but in free prose with no fixed wording, so the degradation it was added to expose still could not be found mechanically — and pass 4 added a second such note (unreadable ledger) to the same field. Fixed: both notes now open with a fixed literal token (`station-unresolved:`, `ledger-unread:`), which keeps the frozen three-field schema intact while making the entries greppable.
   - `medium` `defer` marshal's promoter mints the follow-up id with **no numeric counter** and skips any candidate whose id is already a complete token in the tracked ledger, so unlike the emitter it cannot suffix around a collision — once an emitter-minted entry for a story is promoted, a genuine `review-budget-followup` deferral for that same story is dropped by `marshal land` silently, and its Tier-3 id then reds the gate uncloseably. Live already: `DW-FU-7-1` sits in doctor's tracked ledger. Scoped out by the story's Never clause (promotion mechanism), and it falsifies the "collision-safe by suffix" premise recorded in `DW-FU-7-1-2` — which this pass must not edit. Recorded as `DW-FU-7-1-7`.
-  - Rejected (9, all low): Blind Hunter's claim that the `SPEC.md` parent-directory fallback "collapses every story under one Spec onto a single id" — measured false: durable per-story specs are flat `spec-<epic>-<seq>-….md` files (doctor alone has 20+, all hitting the numeric branch), while `specs/spec-<topic>/SPEC.md` is one file per topic, so the fallback yields exactly one distinct id per file. Its claim that the single-append rationale is "inverted because `_anonymous` never runs on Tier-3" — the sentence makes no claim about the detector, and the story's own Intent grounds anonymity in promoter-invisibility, not a gate red; heading-without-fields is also not worse under any live check. Both reviewers' "every mint is an immediate `tier3-only-deferral` FAIL" and "the entry carries no `status:`" — already carried as `DW-FU-7-1-5`/`-7-1-6`, and now stale besides: measured live, doctor's tier3-only set is **empty**, all six ids having been promoted. The live phantom `DW-FU` present in both of doctor's files — real, but fixing it means editing existing entries, which both this step and this invocation forbid; carried as a residual risk since pass 3. Section length / bullet depth / instruction ordering (cosmetic). The triage log's missing `defer` itemization, the `bmad-loop-sweep` format-and-dedupe conflict, and the station-to-shape mapping gaps for scribe/steward/herald/atlas — already `DW-FU-7-1`, `-7-1-3`, `-7-1-4`.
+  - Rejected (9, all low): Blind Hunter's claim that the initiative ticket parent-directory fallback "collapses every story under one Spec onto a single id" — measured false: durable per-story specs are flat `spec-<epic>-<seq>-….md` files (doctor alone has 20+, all hitting the numeric branch), while a topic Spec (`specs/spec-<topic>/`) is one file per topic, so the fallback yields exactly one distinct id per file. Its claim that the single-append rationale is "inverted because `_anonymous` never runs on Tier-3" — the sentence makes no claim about the detector, and the story's own Intent grounds anonymity in promoter-invisibility, not a gate red; heading-without-fields is also not worse under any live check. Both reviewers' "every mint is an immediate `tier3-only-deferral` FAIL" and "the entry carries no `status:`" — already carried as `DW-FU-7-1-5`/`-7-1-6`, and now stale besides: measured live, doctor's tier3-only set is **empty**, all six ids having been promoted. The live phantom `DW-FU` present in both of doctor's files — real, but fixing it means editing existing entries, which both this step and this invocation forbid; carried as a residual risk since pass 3. Section length / bullet depth / instruction ordering (cosmetic). The triage log's missing `defer` itemization, the `bmad-loop-sweep` format-and-dedupe conflict, and the station-to-shape mapping gaps for scribe/steward/herald/atlas — already `DW-FU-7-1`, `-7-1-3`, `-7-1-4`.
 
 ## Design Notes
 
@@ -236,7 +231,7 @@ minting instructions fully mechanical -- copy the one sentence already being com
 **Manual checks (if no CLI):**
 - Trace the new "Minting the id" procedure by hand against each row of the I/O & Edge-Case
   Matrix and confirm the id it produces matches the stated expectation.
-- `git diff .claude/skills/bmad-dev-auto/step-04-review.md` touches only the "defer" bullet
+- `git diff .claude/skills/bmad-agent-dev/step-04-review.md` touches only the "defer" bullet
   block -- no other instruction in the file changes.
 - Visually confirm the edited file's markdown is well-formed: the fenced ```markdown``` block
   still opens and closes correctly, and the numbered/bulleted list nesting under step 5 is
@@ -246,13 +241,13 @@ minting instructions fully mechanical -- copy the one sentence already being com
 
 Status: `done` (review pass 4 — follow-up review of a `done` spec).
 
-**Implemented change.** `bmad-dev-auto`'s "defer" triage path now mints a unique,
+**Implemented change.** `bmad-agent-dev`'s "defer" triage path now mints a unique,
 station-appropriate id and heads each new Tier-3 entry with `### DW-...`, instead of appending an
 anonymous `- source_spec:` bullet. Pass 4 made no new feature changes; it repaired defects in the
 minting procedure itself.
 
 **Files changed** (since `184aec727e`, 34 insertions / 1 deletion, one file):
-- `.claude/skills/bmad-dev-auto/step-04-review.md` — the "defer" triage bullet gains the id-minting
+- `.claude/skills/bmad-agent-dev/step-04-review.md` — the "defer" triage bullet gains the id-minting
   procedure (station resolution + path cross-check, `{story}` derivation, id-collision scan across
   both ledgers, mason vs. every-other-station shapes) and the `### {id}:` heading. All three diff
   hunks are confined to that bullet; no other instruction in the file changed.
@@ -293,10 +288,5 @@ which falsifies the "collision-safe by suffix" premise held by the existing `DW-
 - Six of the eight stations still resolve to the non-mason shape by default; whether that mapping is
   right is carried by `DW-FU-7-1-4`, and its collision behaviour by `DW-FU-7-1-7`.
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
-**Given** a `bmad-dev-auto` (the retired 6.x name of `bmad-build-auto`) review pass that defers work **When** the deferral is written
-**Then** the entry carries an id under the station's own convention (`DW-FU-<story>` for
-doctor/atlas/marshal/warden, `DW-<story>-<n>` for mason) from birth — an entry reaching
-promotion without an id is already invisible to the promoter (DOCTOR-CAP-1; edits
-`.claude/skills/bmad-dev-auto/step-04-review.md` — the pre-6.11 path of the skill since renamed `bmad-build-auto` — allowlisted not governed).

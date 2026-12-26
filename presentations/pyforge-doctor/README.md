@@ -57,4 +57,4 @@ decks in the same change.
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Doctor Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 8 tables · 70 marks over 41 facts rows · 250,403 B | as of the tree `facts.yaml` records; page 19,003 px at 1240 px, no remote request; Infographic Deck derived from it (32 slides) |
+| `PyForge Doctor Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 8 tables · 70 marks over 41 facts rows · 250,494 B | as of the tree `facts.yaml` records; page 18,968 px at 1240 px, no remote request; Infographic Deck derived from it (32 slides) |

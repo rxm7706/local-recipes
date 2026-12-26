@@ -15,7 +15,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-one-resolver-and-one-reader-for-the-planning-sto-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - .agents/skills/bmad-agent-po/assets/tickets-template.toml
   - docs/dreams/pyforge-marshal.md
@@ -42,8 +41,7 @@ deferred:
 
 **Problem:** after the move each station's tests need a planning store to read, and the layout `tickets.py` accepts
 (a program file, a `tickets.toml` at each level, `story-<slug>.md` and `story-<slug>-plan.md` under an epic's
-`tickets/`) is written by hand nowhere in the estate's tests yet. Marshal's tests alone name `planning-artifacts` in
-99 files; if each station writes its own `tickets.toml`, a change of the layout is a change of every station's tests.
+`tickets/`) is written by hand nowhere in the estate's tests yet.
 
 **Approach:** a sixth kit family, `pyforge.testing_kit.ticket_store`. A test describes the store with four frozen
 dataclasses (`Initiative`, `Epic`, `Entry`, `Plan`) and `build_store` writes it under the directory the test gives,
@@ -106,7 +104,7 @@ Ledger key: `139-3-the-testing-kit-builds-a-ticket-tree-a-test-can-read`. Type /
 
 **Never:**
 - Never re-point a station's tests to the builder (each station's own Story does).
-- Never edit `SPEC.md`, a memlog, `epics.md`, a ledger or a Dream.
+- Never edit the initiative ticket, a memlog, `tickets.toml`, a ledger or a Dream.
 
 ## Acceptance Criteria
 
@@ -114,7 +112,7 @@ Ledger key: `139-3-the-testing-kit-builds-a-ticket-tree-a-test-can-read`. Type /
 written by hand nowhere in the estate's tests
 **When** `pyforge.testing_kit.ticket_store` writes, under a directory the test gives, the program file and its
 `tickets.toml`, one initiative for each name given (a station's or the guild's), epics, entries with a chosen
-`after`, `risk`, `notes` and `v6_key`, story files with a chosen frontmatter (`surface`, `difficulty` and a flag
+`after`, `risk`, `notes` and `ledger_key`, story files with a chosen frontmatter (`surface`, `difficulty` and a flag
 block among its keys), and plans with a chosen `status` and frontmatter
 **Then** package-half unit tests hold the written layout by shape and import nothing but the kit and `pyforge-core`;
 a `live_tree` test runs the installed `tickets.py` on a built store through `pyforge.core.ticket_tree` and holds that
@@ -143,7 +141,7 @@ a plan carrying `surface`, `difficulty` and a flag block do not make `status` fa
 - Epic: Epic 139 of `spec-pyforge-marshal`'s epics, wave 2 of the execution branch; branch `v7-w2-marshal-a`, the
   second of Stories 139.1, 139.3 and 139.7 built in one session.
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)'.
-- Spec surface, ledger key, `epics.md` Status line and `done`: the lead session's.
+- Spec surface, ledger key, `tickets.toml` Status line and `done`: the lead session's.
 
 ## Verification
 
@@ -240,25 +238,17 @@ proof.
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-marshal-a` from the Story's text in `epics.md`, released by ruling (cb), 'Release all 75 (Recommended)', built after Story 139.1 in one session under ruling (ce), 'Group by station (Recommended)'. Status `draft`, then `ready-for-dev`, then `in-progress` as the tests were written red.
+- 2026-12-12: minted on branch `v7-w2-marshal-a` from the Story's text in `tickets.toml`, released by ruling (cb), 'Release all 75 (Recommended)', built after Story 139.1 in one session under ruling (ce), 'Group by station (Recommended)'. Status `draft`, then `ready-for-dev`, then `in-progress` as the tests were written red.
 - 2026-12-12: *Result* filled in; one deferral (the CI `changes` step). Stays `in-progress` while steward's trigger-map case is red.
 - 2026-12-12: the fix lane `v7-w2-marshal-a2` merged and the separate re-review passed (second review round); the kit lane's commit for the review's two findings (three untested behaviours and a namespace import) passed its review; the surface gained the station-tests workflow and `docs/reference/github-workflows.md`, and the charter contract path names the converted contract; the deferral of the CI `changes` step is closed, since the review found its finding fixed, and a deferral for `uv` in the kit's environment is added; closed `done` by the lead session's bookkeeping.
 
-## Criteria from v6 epics.md (Story 139.3)
+## Criteria (Story 139.3)
 
 As a station author whose tests need a planning store,
 I want the testing kit to write a small v7 store with the statuses, prerequisites and keys I name,
 So that no station's test hand-writes a `tickets.toml` and a layout change is one change of the kit.
 
-**Type:** chore • **Effort:** M • **Deps:** S-139.1 • **FR/AD:** spec-pyforge-testing-charter:TEST-CAP-8 (minted 2026-12-06; re-derived 2026-12-07); FR-265; spec-pyforge-testing-charter:TEST-CAP-3, TEST-CAP-6 and TEST-CAP-7 (realized); no AD moves
-**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
-**Surface:** `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py` (new), `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/__init__.py`, `src/shared/packages/pyforge-testing-kit/tests/unit/`, `src/shared/packages/pyforge-testing-kit/tests/meta/`, `src/shared/packages/pyforge-testing-kit/README.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md`
-**Given** the kit has five fixture families and none for a planning store; marshal's tests alone name `planning-artifacts` in 99 files and the sprint status in 38; and the layout `tickets.py` accepts (a program file, `tickets/tickets.toml` at each level, `story-<slug>.md` and `story-<slug>-plan.md` under an epic's `tickets/`) is written by hand nowhere in the estate's tests yet
-**When** `pyforge.testing_kit.ticket_store` writes, under a directory the test gives, the program file and its `tickets.toml`, one initiative for each name given, a station's or the guild's (operator ruling 2026-12-07 (ai): 'A ninth initiative (Recommended)'), epics, entries with a chosen `after`, `risk`, `notes` and `v6_key`, story files with a chosen frontmatter, `surface`, `difficulty` and a flag block among its keys, and plans with a chosen `status` and frontmatter
-**Then** package-half unit tests hold the written layout by shape and import nothing but the kit and `pyforge-core`; a `live_tree` test runs the installed `tickets.py` on a built store through `pyforge.core.ticket_tree` and holds that `status` exits 0 for the program and each initiative, that `find` resolves each reference, and that a story file carrying `surface`, `difficulty` and a flag block in its frontmatter, and a plan carrying them, do not make `status` fail (the home is ruled, operator ruling 2026-12-07 (ag): 'Story file frontmatter (Recommended)'; that the installed script tolerates the keys there is the assumption Story 139.2 reads its declared inputs on)
-**And** `contract.md` lists the builder and `test_public_contract.py` exits 0; `pixi run --frozen -e pyforge-testing-kit pyforge-testing-kit-test` exits 0; if the script refuses the extra frontmatter keys, the Story stops and reports it to the operator: the home is ruled by (ag), so this Story does not move it; this builder is the estate's one ticket-tree fixture: doctor's Story 83.1 and scribe's Story 44.1 build their fixture stores with it (each waits on `marshal:S-139.3`), so a change to its public names after this Story lands is a change to those Stories too
-**Status:** backlog (released by the operator on 2026-12-11)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-265` (FR-265), `TEST-CAP-3`, `TEST-CAP-6`, `TEST-CAP-7` and `TEST-CAP-8`. Restored: `MARSHL-REQ-265` from `archive-v6/epics.md` line 12841 (Story 139.3's `**FR/AD:**` line: `FR-265`); `TEST-CAP-3` from `archive-v6/epics.md` line 12841 (Story 139.3's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-3`); `TEST-CAP-6` from `archive-v6/epics.md` line 12841 (Story 139.3's `**FR/AD:**` line: `CAP-6`); `TEST-CAP-7` from `archive-v6/epics.md` line 12841 (Story 139.3's `**FR/AD:**` line: `CAP-7`); `TEST-CAP-8` from `archive-v6/epics.md` line 12841 (Story 139.3's `**FR/AD:**` line: `spec-pyforge-testing-charter:CAP-8`).
+The entry covers `MARSHL-REQ-265` (FR-265), `TEST-CAP-3`, `TEST-CAP-6`, `TEST-CAP-7` and `TEST-CAP-8`.

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 134.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "134-1-the-ledger-closes-the-rows-the-burn-down-found-done"
+ledger_key = "134-1-the-ledger-closes-the-rows-the-burn-down-found-done"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "134-2-the-burn-down-s-quick-fixes"
+ledger_key = "134-2-the-burn-down-s-quick-fixes"

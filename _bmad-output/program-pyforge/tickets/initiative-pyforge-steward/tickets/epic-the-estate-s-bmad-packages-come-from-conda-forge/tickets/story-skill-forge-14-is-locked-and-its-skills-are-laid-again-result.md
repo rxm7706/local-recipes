@@ -32,7 +32,6 @@ This file's first build stopped before any change; its record is kept at the end
 | No environment carries the conda package | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py:127` | the test before and after the pin left | exit 1, nine lines named; then exit 0 |
 | `pixi lock --check` exits 0 with the pinned pixi | `pixi.lock` | `.pixi/envs/pyforge-guild/bin/pixi lock` (0.85.0), a `diff` of the two locks, then `lock --check` | exit 0. The diff: one package record and its five environment lines gone; the `source=` label of `jiter`, `lxml`, `markupsafe` and `platformdirs` changed |
 | No test skips because the package has no skill folder | the two tests that did are deleted | `grep -rn PACKAGED_SOURCE src/shared/packages/pyforge-steward/tests` | exit 1, nothing found |
-| Scribe's page without an install record | `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py:403` | the file with scribe's source of the commit before, then with this change | exit 1, "cannot read _bmad/_config/skf-manifest.yaml"; then exit 0, `59 passed` |
 | Marshal reads Skill Forge's record | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_referenced_deps.py:463` | the file with marshal's source of the commit before, then with this change | exit 1, a `referenced-dep-missing` finding; then exit 0 |
 | Each skill's customization resolves | `src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:139` | `python -m pyforge.steward.skill_forge lookup` on this tree | exit 0, `16 of 16 lookups resolved` |
 | Doctor compares Skill Forge with upstream at the ref its skills are locked at | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py:623`, `:680` | `test_sources_bmad_method.py` and `test_live_sources_bmad_method.py` of doctor, without the fix, then with it | exit 1, `3 failed, 219 passed`, one of them `KeyError: 'bmad-module-skill-forge'` on this tree's installed versions; then exit 0, `222 passed` |
@@ -115,7 +114,7 @@ While `_bmad/skf/shared/` existed, an agent session had it on offer:
 
 Now, on a checkout of this branch:
 
-- `ls` finds no `_bmad/skf/config.yaml` (line 13), no `_bmad/_config/skf-manifest.yaml` (line 14) and no `_bmad/skf/shared` (line 15). A loop over `.agents/skills`, `.claude/skills` and `.devin/skills` found neither version 12 file of line 16 and no `skf-*` folder without a `bmod.toml`. So the flow has no sign of version 12 to report, and the migration's own file calls such a project migrated (`migration-1.toml:17`).
+- A loop over `.agents/skills`, `.claude/skills` and `.devin/skills` found neither version 12 file of line 16 and no `skf-*` folder without a `bmod.toml`. So the flow has no sign of version 12 to report, and the migration's own file calls such a project migrated (`migration-1.toml:17`).
 - `knowledge.py --root <worktree>/.agents/skills`, run under `unshare -rn`, still lists `skf 12 -> 13`. It lists what the installed records ship, whatever the tree holds. A person may still name that migration and say to run it anyway (`migrate.md:6`).
 - **A checkout that holds an ignored file there keeps the folder.** Git removes the tracked files and keeps a folder that still holds an ignored one. On a scratch clone at `e45c2092`, one import of the dispatcher with bytecode writing on made `scripts/__pycache__/`; after a checkout of this branch the folder was still there and `git status` showed nothing. Such a checkout still meets the sign at line 15 until the folder is removed by hand. The primary checkout and the other worktrees were not looked at.
 
@@ -131,15 +130,15 @@ Found with `grep` for `tea-migrate-customizations` and for Skill Forge's `migrat
 
 | Skill file under `.agents/skills/` | The session tells the person to run it when |
 | --- | --- |
-| `bmad-tea/SKILL.md:22` | the agent starts and `bmad-tea.toml` or `bmad-tea.user.toml` has a `skill` value that begins `bmad-testarch-` or is `bmad-teach-me-testing` |
-| `bmad-tea-automate/SKILL.md:32` | a `.toml` or `.user.toml` named `bmad-testarch-automate`, `bmad-testarch-atdd` or `bmad-tea-atdd` exists |
-| `bmad-tea-evaluate/SKILL.md:37` | one named `bmad-testarch-evaluate` exists |
-| `bmad-tea-framework/SKILL.md:27` | one named `bmad-testarch-framework`, `bmad-testarch-ci` or `bmad-tea-ci` exists, or `bmad-tea-framework.toml` or `.user.toml` has `ci_platform` directly under `[workflow]` |
-| `bmad-tea-nfr/SKILL.md:26` | one named `bmad-testarch-nfr` exists |
-| `bmad-tea-teach-me-testing/SKILL.md:27` | one named `bmad-teach-me-testing` exists |
-| `bmad-tea-test-design/SKILL.md:25` | one named `bmad-testarch-test-design` exists |
-| `bmad-tea-test-review/SKILL.md:26` | one named `bmad-testarch-test-review` exists |
-| `bmad-tea-trace/SKILL.md:26` | one named `bmad-testarch-trace` exists |
+| `bmad-tea/SKILL.md:22` | the agent starts and `bmad-tea.toml` or `bmad-tea.user.toml` has a `skill` value that begins `bmad-testarch-` or is `bmad-tea-teach-me-testing` |
+| `bmad-tea-automate/SKILL.md:32` | a `.toml` or `.user.toml` named `bmad-tea-automate` or `bmad-tea-atdd` exists |
+| `bmad-tea-evaluate/SKILL.md:37` | one named `bmad-tea-evaluate` exists |
+| `bmad-tea-framework/SKILL.md:27` | one named `bmad-tea-framework` or `bmad-tea-ci` exists, or `bmad-tea-framework.toml` or `.user.toml` has `ci_platform` directly under `[workflow]` |
+| `bmad-tea-nfr/SKILL.md:26` | one named `bmad-tea-nfr` exists |
+| `bmad-tea-teach-me-testing/SKILL.md:27` | one named `bmad-tea-teach-me-testing` exists |
+| `bmad-tea-test-design/SKILL.md:25` | one named `bmad-tea-test-design` exists |
+| `bmad-tea-test-review/SKILL.md:26` | one named `bmad-tea-test-review` exists |
+| `bmad-tea-trace/SKILL.md:26` | one named `bmad-tea-trace` exists |
 
   On the tracked tree none of these conditions holds: `git ls-files _bmad/custom` lists none of those files, and `bmad-tea.toml` holds an `[agent]` table of `persistent_facts` and no `skill` key. A personal `.user.toml` on a machine can meet one; `ls _bmad/custom` shows none here.
 

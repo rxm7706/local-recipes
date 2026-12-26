@@ -11,4 +11,3 @@ The repo-root scripts lane runs in pyforge-guild, which does not install atlas o
 
 **How to apply:** Grep `tests/scripts/` for importorskip of pyforge.<station> when adding a case.
 
-**Source:** archive/.claude/memory/feedback/traps-met-adding-one-option-spelling-across-six-station-clis.md item (4)

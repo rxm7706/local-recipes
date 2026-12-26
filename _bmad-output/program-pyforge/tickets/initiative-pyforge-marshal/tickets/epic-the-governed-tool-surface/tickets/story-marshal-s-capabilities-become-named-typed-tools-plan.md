@@ -27,7 +27,7 @@ baseline_revision: 0c9c17ecb5
 
 ## Boundaries & Constraints
 
-**Never:** Implement Story 18.2 parity/coverage gates. Never hand-edit absolute paths into `.mcp.json`. Never `scripts/bmad-switch`. Finalize marshal ledger only.
+**Never:** Implement Story 18.2 parity/coverage gates. Never hand-edit absolute paths into `.mcp.json`. Finalize marshal ledger only.
 
 </intent-contract>
 
@@ -50,7 +50,7 @@ PR: old PR 668
 Merge SHA: 657c6bbe1ea80539805633808057a67b48d62968
 Tests: `pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests -q -m "not slow"` — 5840 passed, 12 deselected
 
-## Criteria from v6 epics.md (Story 18.1)
+## Criteria (Story 18.1)
 
 **Type:** feature • **Effort:** L • **Deps:** none • **FR/AD:** FR-153, FR-154 (mechanism already covered — marshal init's rendered .mcp.json) — realizes spec-agent-tool-surface CAP-1, CAP-2
 **Surface:** new `pyforge/marshal/mcp/` (or tools module), rendered per-home registration
@@ -58,6 +58,6 @@ Tests: `pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-
 typed arguments and structured answers, registered per-home via the existing rendered
 `.mcp.json` pattern — never a machine-absolute hand edit.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-21`, `MARSHL-CAP-22`, `MARSHL-REQ-175` (FR-153) and `MARSHL-REQ-176` (FR-154). Restored: `MARSHL-CAP-21` from `archive-v6/epics.md` line 3254 (Story 18.1's `**FR/AD:**` line: `spec-agent-tool-surface CAP-1`); `MARSHL-CAP-22` from `archive-v6/epics.md` line 3254 (Story 18.1's `**FR/AD:**` line: `CAP-2`); `MARSHL-REQ-175` from `archive-v6/epics.md` line 3254 (Story 18.1's `**FR/AD:**` line: `FR-153`); `MARSHL-REQ-176` from `archive-v6/epics.md` line 3254 (Story 18.1's `**FR/AD:**` line: `FR-154`).
+The entry covers `MARSHL-CAP-21`, `MARSHL-CAP-22`, `MARSHL-REQ-175` (FR-153) and `MARSHL-REQ-176` (FR-154).

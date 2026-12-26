@@ -10,7 +10,7 @@ baseline_revision: '4526db1028fc8ad2e10e71d3e780def56efb66c0'
 context: []
 warnings: []
 deferred:
-  - "sprint-status-ledger.yaml still lists 46-7 as backlog — deferred to step 11 (PR-landing ledger sync)."
+  - "the station's ledger still lists 46-7 as backlog — deferred to step 11 (PR-landing ledger sync)."
   - "No test proves the real 6.12.0.yaml catalog's skf pin actually reaches apply_bmad_core_upgrade's real installer argv end-to-end (target_version=\"6.12.0\"); every existing test uses either a synthetic fixture catalog or the real catalog with a fake installer. Deferred to Story 14.9, which already owns the injected-runner argv-assertion tests for the --no-shims apply and explicitly names the CAP-7/skf-pin interaction."
 ---
 
@@ -74,7 +74,6 @@ sets one). Record the pin decision in the core-upgrade memlog.
   module already uses elsewhere for the real catalog — check `load_custom_modules` /
   `load_release_catalog`-style helpers already imported in this test file) and asserts the
   `skf` entry's `pin` equals `"v2.1.0"`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`
   — append a dated note recording the pin decision (mirroring the catalog's own comment).
 
 ## Tasks & Acceptance
@@ -105,10 +104,10 @@ sets one). Record the pin decision in the core-upgrade memlog.
   - `[low]` `[patch]` Blind Hunter + Edge Case Hunter (independent, same finding): `6.12.0.yaml`'s comment directly above `custom_modules[skf].pin` still read "The `--pin skf=v2.1.0` question stays open (customization-inventory.md § 4: is the conda-packaged 2.1.0 == cached `main` == tag v2.1.0?)" even after the pin flip landed — verified true. Fixed: reworded the comment to record the resolution and its evidence (npm 2.1.0 tarball `src/` == GitHub tag `v2.1.0`, 337 files, `diff -rq` empty).
   - `[low]` `[patch]` Blind Hunter: `customization-inventory.md` rows C6 and C19 and § 3 step 4 and § 4's open-question bullet all still described the skf pin as unresolved ("verify before pinning" / "stays open" / "whether the tag matches the packaged source is unverified") — verified true across all four locations. Fixed: all four reworded to close the question with the same evidence, cross-referencing Story 46.7.
   - `[low]` `[patch]` Blind Hunter: `spec-bmad-method-core-upgrade`'s own spec-surface baseline was stale (its `customization-inventory.md` companion's hash had drifted since an earlier edit was never re-stamped) — verified true via direct sha1 comparison (`da6a33f5...` current vs. `b5629f66...` baseline). Fixed: added a memlog note and re-stamped scoped (`--write-baseline --spec pyforge-steward/spec-bmad-method-core-upgrade`); this story's own two follow-up edits (the YAML comment + customization-inventory.md's four spots) then re-drifted `spec-pyforge-steward`'s own hash for `6.12.0.yaml`, which is re-stamped in the same pass (see Auto Run Result).
-  - `[low]` `[defer]` Blind Hunter: `sprint-status-ledger.yaml` still lists `46-7-...` as `backlog` — verified true; deferred to step 11 (PR-landing), which syncs all touched stories' ledger rows together.
-  - `[low]` `[defer]` Blind Hunter: `epics.md`'s Story 46.7 block has no `**Status:** done` / Outcome block yet — verified true; deferred to step 11, which adds each story's Outcome note as part of PR landing.
+  - `[low]` `[defer]` Blind Hunter: the station's ledger still lists `46-7-...` as `backlog` — verified true; deferred to step 11 (PR-landing), which syncs all touched stories' ledger rows together.
+  - `[low]` `[defer]` Blind Hunter: `tickets.toml`'s Story 46.7 block has no `**Status:** done` / Outcome block yet — verified true; deferred to step 11, which adds each story's Outcome note as part of PR landing.
   - `[false]` `[reject]` Blind Hunter: the new `test_real_catalog_pins_skf_v2_1_0` is largely redundant with `test_catalog_ships_612_custom_modules` (both assert the same pin field on the same file) — refuted: the two tests assert against different code paths (`load_release_catalog`/`load_custom_modules`, the STEWRD-CAP-15 apply-time loader, vs. the pre-flight's own raw-dict + dataclass parse), so they guard against different regressions (a break in either loader path) even though today they'd fail together. Kept both, no change.
-  - `[medium via combined VG+IA]` `[defer]` Verification Gap Reviewer + Intent Alignment Auditor (combined, same underlying gap): no test proves the REAL `6.12.0.yaml` catalog's `skf` pin actually reaches `apply_bmad_core_upgrade`'s real installer argv end-to-end with `target_version="6.12.0"` — every existing test (including this story's new one) either loads the real catalog and stops at the dataclass, or drives `apply_bmad_core_upgrade` with a synthetic fixture catalog. Confirmed via grep: no existing test passes `target_version="6.12.0"` to `apply_bmad_core_upgrade`. Deferred to Story 14.9 (the `--no-shims` apply implementation), whose own epics.md text already requires "the argv assertion... each have a unit test with an injected runner" and explicitly names the STEWRD-CAP-15/skf-pin interaction — the natural, non-duplicative home for this exact real-catalog + target-6.12.0 + fake-installer integration test, rather than adding a one-off here that Story 14.9 would likely have to touch again anyway.
+  - `[medium via combined VG+IA]` `[defer]` Verification Gap Reviewer + Intent Alignment Auditor (combined, same underlying gap): no test proves the REAL `6.12.0.yaml` catalog's `skf` pin actually reaches `apply_bmad_core_upgrade`'s real installer argv end-to-end with `target_version="6.12.0"` — every existing test (including this story's new one) either loads the real catalog and stops at the dataclass, or drives `apply_bmad_core_upgrade` with a synthetic fixture catalog. Confirmed via grep: no existing test passes `target_version="6.12.0"` to `apply_bmad_core_upgrade`. Deferred to Story 14.9 (the `--no-shims` apply implementation), whose own tickets.toml text already requires "the argv assertion... each have a unit test with an injected runner" and explicitly names the STEWRD-CAP-15/skf-pin interaction — the natural, non-duplicative home for this exact real-catalog + target-6.12.0 + fake-installer integration test, rather than adding a one-off here that Story 14.9 would likely have to touch again anyway.
 
 ## Design Notes
 
@@ -136,12 +135,7 @@ empty). Added `test_real_catalog_pins_skf_v2_1_0`, which loads the real packaged
 `load_release_catalog("6.12.0")` and asserts the `skf` entry's pin — closing the gap the
 pre-existing synthetic-fixture mechanism test leaves. Updated `test_upgrade_preflight.py`'s
 `test_catalog_ships_612_custom_modules` to match the new pin value (a necessary consequence of
-the catalog change, not a new assertion). Review pass found and fixed 3 low-severity
-documentation-currency gaps (a stale "question stays open" comment in the catalog itself, 4
-stale open-question mentions across `customization-inventory.md`, and one genuinely stale
-spec-surface baseline on the sibling `spec-bmad-method-core-upgrade` spec); deferred 2 low items
-to step 11 (ledger/epics.md sync) and 1 combined finding to Story 14.9 (the real-catalog +
-target-6.12.0 + fake-installer argv integration test, which that story already owns).
+the catalog change, not a new assertion).
 
 **Files changed:**
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.0.yaml`
@@ -150,9 +144,7 @@ target-6.12.0 + fake-installer argv integration test, which that story already o
   `test_real_catalog_pins_skf_v2_1_0`.
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py` —
   `test_catalog_ships_612_custom_modules` updated to assert `pin == "v2.1.0"`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`
   — pin-decision note.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/customization-inventory.md`
   — rows C6/C19, § 3 step 4, § 4 open-question bullet reworded to close the question.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`
   — two notes (surface reconcile + review-fix follow-up).
@@ -178,12 +170,12 @@ patch threshold.
 actually exercises this pin against a real STEWRD-CAP-15 own-installer run is Session 2 step 9 / Story
 14.9, not this story, per this story's own stated boundary.
 
-## Criteria from v6 epics.md (Story 46.7)
+## Criteria (Story 46.7)
 
 **Type:** chore • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-15 (+ answered Q3/Q5) • spec-pyforge-steward STEWRD-CAP-31
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.0.yaml` (`custom_modules[skf].pin`), `tests/unit/test_upgrade_apply.py` (pin argv), core-upgrade memlog
 **Given** the 2026-09-06 verification (npm 2.1.0 tarball `src/` == GitHub tag `v2.1.0`, 337 files, `diff -rq` empty) **When** the catalog's `custom_modules` entry for skf reads `pin: v2.1.0` **Then** the apply argv carries `--pin skf=v2.1.0`, the unit test asserts it, and the next live apply (Session 2 step 9, the `--no-shims` retirement) exercises suite:CAP-7's restore → own-installer → verify path against the pinned source
-**And** skf stays registered as a bmad-method custom module (`bmad-help` routing for fifteen skills); the install-class playbook row is unchanged (own-installer)
+**And** skf stays registered as a bmad-method custom module (`bmad` routing for fifteen skills); the install-class playbook row is unchanged (own-installer)
 **Status:** done
 **Outcome (2026-09-06):** catalog pin flipped `null` -> `v2.1.0`; `test_real_catalog_pins_skf_v2_1_0`
 added (loads the real catalog, not a fixture). Session 2 step 9's live `--no-shims` apply the

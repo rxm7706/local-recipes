@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-each-fleet-fix-waits-in-a-proposal-queue-for-ope-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-fix-pr-actuator-finishes-the-fix-on-the-esta/tickets/story-the-actuator-opens-the-fix-as-a-draft-pr-on-an-e-plan.md
   - src/shared/packages/django-warden/src/django_warden_fabric/tasks.py
@@ -78,7 +77,7 @@ Type / Effort / Deps: fix / M / S-14.4 (the approve re-solve runs the default so
 - **AC4 — One helper.** Given the new public helper, When `warden scan` builds its actuator inputs, Then it calls the
   helper and its output is unchanged (the existing CLI tests stay green).
 - **AC5 — The contract follows.** A memlog decision on `spec-pyforge-warden` records the queue-then-re-solve handoff; no
-  `SPEC.md` hand edit.
+  the initiative ticket hand edit.
 - **AC6 — Green.** `pixi run --frozen -e pyforge-warden pyforge-warden-test` and
   `pixi run -e pyforge-guild platform-ci-local -- --test` pass.
 
@@ -89,7 +88,7 @@ repository is admitted only through `authorized_fleet_repo`; the scanned clone i
 copy; failures are `failed` actuation outcomes, never a rung or an exit code.
 
 **Never:** run a live approve against the designated organisation: the credential for a live fleet write is not ruled (`../../../.memlog.md`, the 2026-10-11 decision, item 9), so the code path is tested against a fake
-forge client only; store a diff at queue time; edit Story 16.3's text or ledger row; hand-edit `SPEC.md`.
+forge client only; store a diff at queue time; edit Story 16.3's text or ledger row; hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -161,7 +160,7 @@ What changed:
   over three cases (no candidate accepted, no declaring manifest, removal) that asserts `failed` with the reason and
   zero forge calls.
 - AC5: a decision entry on `../../../.memlog.md` records the queue-then-re-solve handoff and the WARDEN-CAP-26
-  approve success it now promises. A surface-reconcile event names every changed path. `SPEC.md` was not edited.
+  approve success it now promises. A surface-reconcile event names every changed path. the initiative ticket was not edited.
 
 Deviation, recorded: AC2 and the Approach say "a fake forge client passed through its `client` parameter".
 `src/platform/` never imports `pyforge.*` (AGENTS.md § Policy), and three warden meta guards fail on any such import
@@ -207,11 +206,11 @@ Commands run (exit codes read from `$?`):
   - The four warden platform test files alone, against a private PostgreSQL: 106 passed, 1 skipped (the designated-organisation leak guard, which needs an operator-local `.warden/fleet-target.toml`).
   - Mutations: dropping `fixed_version_candidates=` turns 4 red, including the AC2 delivery test; dropping `require_manifest_fix=True` turns the AC3 removal case red; dropping `manifest_locations=` turns 3 red; storing the subject as the target turns the AC1 and AC2 tests red.
   - Deviation accepted: the fake forge sits at the `urllib` seam instead of `run_actuator`'s `client` parameter, because `src/platform` must not import `pyforge.*`; it records the real client's Git Data sequence (one blob, tree, commit, `warden/fix/` ref, draft pull).
-  - AC5: the memlog decision records the queue-then-re-solve handoff; no `SPEC.md` edit.
+  - AC5: the memlog decision records the queue-then-re-solve handoff; no initiative ticket edit.
   - Observations for the session owner, not failures: the queue still creates removal (`hygiene:DEP002`) proposals that no approve can now deliver (each records `failed`, 'a removal fix has no manifest edit'); the approve can open at a higher floor than `FixProposal.target` shows when the re-solve rejects the stored lowest candidate.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 16.6)
+## Criteria (Story 16.6)
 
 As the operator who approves a fleet fix proposal,
 I want the approve to re-solve the fix on a fresh clone with the candidates and manifest locations the scan recorded, and to open the edit it produces,
@@ -220,7 +219,6 @@ So that an approved proposal delivers the fix it queued instead of an empty or a
 **Type:** fix • **Effort:** M • **Deps:** S-14.4 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43), WARDEN-CAP-24 (FR-41); a fix, no new CAP • EGM audit 2026-11-01 (WAR-D-C1, the one Blocker that survived triage; WAR-D-R3; cluster WAR-CL-1) • operator ruling 2026-11-01
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py` (the `manifest_locations` builder, about :1296-1307 at `03a7aff5d9`, factored out to a public helper), `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py` (`run_actuator`'s `client`, `fixed_version_candidates` and `manifest_locations` inputs), `src/shared/packages/django-warden/src/django_warden_fabric/tasks.py` (`_run_fix_actuator`, about :350-366), `src/shared/packages/django-warden/src/django_warden_fabric/proposals.py` (the queued target, about :64-74), `src/platform/tests/test_warden_fleet_proposals.py` (the `_run_fix_actuator` patch at about :236-241 goes)
-**Spec:** `planning-artifacts/specs/spec-16-6-fleet-approve-re-solves-and-delivers-the-fix-it-queued.md`
 **Given** a fleet run whose dry-run actuation planned a `vuln:` fix, with the `fix_resolution` target and candidates in the scan's stored `report_json`
 **When** the run completes and the operator approves the proposal
 **Then** the queued `FixProposal.target` is the resolved version, not the package name; the approve re-clones, builds `manifest_locations` on the clone through the public helper, passes the stored `fixed_version_candidates`, and the real `run_actuator`, driven through its `client` parameter with a fake forge client, opens one draft PR on a `warden/fix/` branch whose one commit carries the manifest edit
@@ -230,6 +228,6 @@ So that an approved proposal delivers the fix it queued instead of an empty or a
 **Note 2026-11-05 (EGM audit WAR-D-F3):** Story 16.9 supersedes the Then above for license and currency; hygiene stays not-applicable.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43) and `WARDEN-REQ-41` (FR-41). Restored on the evidence of `archive-v6/epics.md` line 1068, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43), CAP-24 (FR-41).
+The entry covers `WARDEN-REQ-43` (FR-43) and `WARDEN-REQ-41` (FR-41).

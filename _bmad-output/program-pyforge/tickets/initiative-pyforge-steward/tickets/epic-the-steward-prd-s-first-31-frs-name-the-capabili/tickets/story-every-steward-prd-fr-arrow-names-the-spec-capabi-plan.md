@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
@@ -52,7 +51,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes steward's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-steward` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-steward` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, the 2026-10-25 (FR-1..FR-31 never got their arrows) entry; the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR".
 
 ## Acceptance Criteria
@@ -69,7 +68,7 @@ Type / Effort / Deps: chore / S / —.
 - Change only the arrow text of the lines in the table, and re-stamp what chain currency requires in the same commit.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 
 ## I/O & Edge-Case Matrix
 
@@ -88,7 +87,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-25 (FR-1..FR-31 never got their arrows) entry.
 - Epic: Epic 110 (new), minted with this story. `epic-110` and `epic-110-retrospective` are minted with it. Epic 109
   is claimed by the open draft PR #2274.
@@ -120,7 +119,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
 - 2026-10-25: implemented in the chain PR; moved to `in-review`.
 - 2026-10-25: round-1 review amendment applied on the operator's ruling "Apply all (Recommended)": FR-8..FR-11 read
   STEWRD-CAP-2, STEWRD-CAP-168.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -130,7 +129,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
   the `pages` duty replaces; Story 102.3 cites STEWRD-CAP-168 extending STEWRD-CAP-2). Applied on the operator's ruling "Apply
   all (Recommended)"; still 31 headings.
 
-## Criteria from v6 epics.md (Story 110.1)
+## Criteria (Story 110.1)
 
 As the operator reading the steward PRD to learn which capability a requirement serves,
 I want every `FR-n` heading to carry an arrow naming the capability the Spec carries,
@@ -138,14 +137,13 @@ So that a requirement traces to its contract, as FR-32..FR-41 already do.
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-3 (the station fold procedure) • Dream 2026-10-25 (FR-1..FR-31 never got their arrows) • operator ruling 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-steward-2026-07-25/prd.md` (31 FR headings and a currency-reconciliation section); the spine and epics `updated:` re-stamps
-**Spec:** `planning-artifacts/specs/spec-110-1-every-steward-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md` (31 FR headings and a currency-reconciliation section); the spine and epics `updated:` re-stamps
 **Given** `fd06415e4d`, where FR-1..FR-31 carry no arrow because the fold commit `97e0816ad2` wrote none
 **When** the story lands
 **Then** each of the 31 headings carries the arrow in the spec-pyforge-steward memlog's 2026-10-25 table, and every cited CAP exists
 **And** doctor's `fr-without-cap` and the planning detectors stay green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-1` (FR-1), `STEWRD-REQ-10` (FR-10), `STEWRD-REQ-12` (FR-12), `STEWRD-REQ-13` (FR-13), `STEWRD-REQ-14` (FR-14), `STEWRD-REQ-15` (FR-15), `STEWRD-REQ-16` (FR-16), `STEWRD-REQ-17` (FR-17), `STEWRD-REQ-18` (FR-18), `STEWRD-REQ-2` (FR-2), `STEWRD-REQ-4` (FR-4), `STEWRD-REQ-5` (FR-5), `STEWRD-REQ-6` (FR-6) and `STEWRD-REQ-8` (FR-8). Restored on the evidence of `archive-v6/epics.md` line 7534, the archived Story 110.1's `**FR/AD:**` field: spec-one-chain-per-station CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure) • Dream 2026-10-25 (FR-1..FR-31 never got th
+The entry covers `STEWRD-REQ-1` (FR-1), `STEWRD-REQ-10` (FR-10), `STEWRD-REQ-12` (FR-12), `STEWRD-REQ-13` (FR-13), `STEWRD-REQ-14` (FR-14), `STEWRD-REQ-15` (FR-15), `STEWRD-REQ-16` (FR-16), `STEWRD-REQ-17` (FR-17), `STEWRD-REQ-18` (FR-18), `STEWRD-REQ-2` (FR-2), `STEWRD-REQ-4` (FR-4), `STEWRD-REQ-5` (FR-5), `STEWRD-REQ-6` (FR-6) and `STEWRD-REQ-8` (FR-8).

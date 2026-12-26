@@ -18,7 +18,6 @@ This replaces the retrospective of 2026-12-23, written while Story 87.1 read `in
 - Criteria: declared, the epic file's `## Requirements` (DOCTOR-CAP-114, DOCTOR-REQ-43) and `## Done when`.
 - Commits: `6b1a9241` (the Story), merged by `506a2822` (pull request 12); `fca047e5` marks it `done`.
 - Review: the plan's `## Review` records an independent session's pass on 2026-12-23.
-- Read against the tree: `sources/spec_lint.py:85` takes the packaged linter; `bmad_spec_lint/` holds `spec_lint.py`, `frontmatter.py` and upstream's `LICENSE`; `tests/unit/test_sources_store.py` holds both files to their v7.2.1 digests; `_bmad/method/scripts/spec_lint.py` is absent; no ticket's `context:` names the old path (`archive-v6/` not read).
 - Sources checked: the epic file; the Story file and plan; the companion's DOCTOR-CAP-114 section; the Dream entry of 2026-12-22; the initiative memlog lines; the files above. No suite and no detector was run.
 
 ## Environment improvements

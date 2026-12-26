@@ -638,7 +638,7 @@ class BasiliskDetailDataset(_StaleAwareBasiliskSource):
 BASILISK_PACKAGES_PAGE_SIZE = 200
 BASILISK_PACKAGES_MAX_PAGES = 1000
 
-# The catalog columns projected from each ``/v1/packages`` item. ``name`` is renamed to
+# The catalog columns projected from each ``/v1/packages`` item. ``name`` becomes
 # ``conda_name`` (the identity column every other conda-side dataset carries);
 # ``browse_ecosystem`` (e.g. ``conda-forge``) is the channel the package was matched in.
 _BASILISK_PACKAGE_FIELDS: tuple[tuple[str, str], ...] = (

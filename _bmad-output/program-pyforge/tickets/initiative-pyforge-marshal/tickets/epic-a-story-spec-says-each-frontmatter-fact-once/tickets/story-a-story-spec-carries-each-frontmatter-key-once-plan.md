@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-derived-file-lands-only-as-its-generator-wrote/tickets/story-a-corrupt-environment-yaml-never-lands-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-review-entry-is-as-new-as-the-commit-that-wrot/tickets/story-the-review-gate-orders-review-entries-by-their-r-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-repeated-frontmatter-key-in-a-story-spec-turns/tickets/story-a-repeated-frontmatter-key-in-a-story-spec-turns-plan.md
@@ -19,15 +18,15 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py
   - src/shared/packages/pyforge-marshal/tests/meta/test_flag_mandate_overrides.py
-  - _bmad/custom/bmad-build-auto.toml
-  - _bmad/custom/bmad-build.toml
+  - _bmad/custom/bmad-agent-dev.toml
+  - _bmad/custom/bmad-agent-dev.toml
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** a dispatched `bmad-build-auto` session writes a story spec's frontmatter key a second time instead of
+**Problem:** a dispatched `bmad-agent-dev` session writes a story spec's frontmatter key a second time instead of
 replacing the line that holds it. The repeats reach `main`, where readers disagree about them: PyYAML keeps the last
 occurrence (bmad-loop, doctor's `deferred-work`), and marshal's `_frontmatter_scalar`
 (`core/dispatch_harness_done.py:83`, its loop at `:99`) keeps the first. Line numbers below are at `a21524e9d6`.
@@ -61,27 +60,21 @@ occurrence (bmad-loop, doctor's `deferred-work`), and marshal's `_frontmatter_sc
 - **It is still happening.** Herald 37.1's repeat was removed by hand on 2026-10-11, and steward 91.1's spec on
   `dispatch/pyforge-steward/91.1` already repeats `review_loop_iteration` (`0`, then `1`).
 
-**Approach.** Three parts, all in marshal's lane. Marshal wields `bmad-build-auto` through `marshal factory dispatch`,
+**Approach.** Three parts, all in marshal's lane. Marshal wields `bmad-agent-dev` through `marshal factory dispatch`,
 and the installed step files are never edited (Stories 74.3 and 87.11 put marshal's instructions to the build skills in
 `_bmad/custom/`).
-1. **Tell the writer.** One persistent fact in `_bmad/custom/bmad-build-auto.toml` and one in
-   `_bmad/custom/bmad-build.toml`: a story spec's frontmatter carries each key once; to set a key, replace the line
-   that holds it, and add a line only when the key is absent; after every frontmatter write, parse the block and
-   confirm no key appears twice, as step-04 already does for `deferred`. Both facts cite this story.
+1. Both facts cite this story.
 2. **Collapse before verification.** A new pre-verify step, beside Stories 83.9/83.15's ruff step and Story 91.1's
    `environment.yaml` step, wherever those run: the supervisor's `_run_and_journal_verification`
    (`dispatch_supervisor/__main__.py:2452`, the two calls at `:2469` and `:2481`) and the land-only verify
-   (`cli/dispatch.py:1195`-`:1206`). For each tracked story spec the story changed against `origin/main`
-   (`_bmad-output/projects/*/planning-artifacts/specs/spec-*.md`), it finds every top-level frontmatter key that
-   appears more than once and keeps the occurrence git wrote last, read through `VcsPort.line_blame_facts` (Story
-   89.1's per-line committer times, fixed by Story 94.1; an uncommitted line, the all-zero sha, counts as newest).
-   Occurrences that all hold one value collapse to the newest one. Two occurrences with different values and the same newest time are
-   ambiguous, so the step changes nothing in that spec and verification refuses, naming the spec and the key. The
-   kept line stays in place, the others are removed, and the body below the fence is byte-identical. The edit is
-   accepted only if the new block parses as a mapping with no repeated key, every key that was not repeated keeps its
-   value, and each repeated key holds the value of the occurrence that was kept. Otherwise the step refuses. It
-   commits the changed specs as `marshal: collapse repeated story-spec frontmatter keys (Story 96.1)` and journals a
-   `dispatch-spec-frontmatter` INTENT/OUTCOME pair naming each spec and key.
+   (`cli/dispatch.py:1195`-`:1206`). Occurrences that all hold one value collapse to the newest one. Two occurrences
+   with different values and the same newest time are ambiguous, so the step changes nothing in that spec and
+   verification refuses, naming the spec and the key. The kept line stays in place, the others are removed, and the
+   body below the fence is byte-identical. The edit is accepted only if the new block parses as a mapping with no
+   repeated key, every key that was not repeated keeps its value, and each repeated key holds the value of the
+   occurrence that was kept. Otherwise the step refuses. It commits the changed specs as `marshal: collapse repeated
+   story-spec frontmatter keys (Story 96.1)` and journals a `dispatch-spec-frontmatter` INTENT/OUTCOME pair naming
+   each spec and key.
 3. **Clean what is on `main`.** Every tracked story spec that repeats a key at the story's base (the 37 above, plus
    any landed since, steward 91.1 among them if it lands first) is collapsed by the same rule, with history read
    from `main`: herald 29.2 keeps `true`, doctor 21.7 and 41.6 keep `1`. Where both occurrences arrived in one commit
@@ -99,7 +92,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3): verification
   is marshal's, and Stories 83.9, 83.15 and 91.1 run their pre-verify steps under it. MARSHL-CAP-169 (← CAP-11) and CAP-275
-  read `followup_review_recommended` from the spec this step collapses. No CAP is minted and no `SPEC.md` text
+  read `followup_review_recommended` from the spec this step collapses. No CAP is minted and no initiative ticket text
   changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: a spec whose keys mean two things is
   the defect, and a flag would keep it reachable.
@@ -108,12 +101,12 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 
 ## Acceptance Criteria
 
-- **AC1 — The writer is told.** `_bmad/custom/bmad-build-auto.toml` and `_bmad/custom/bmad-build.toml` each carry one
+- **AC1 — The writer is told.** `_bmad/custom/bmad-agent-dev.toml` and `_bmad/custom/bmad-agent-dev.toml` each carry one
   `[workflow].persistent_facts` entry that says a story spec's frontmatter key is replaced in place, never added a
   second time, and that the block is parsed for repeated keys after every write. A meta-test beside
   `tests/meta/test_flag_mandate_overrides.py` pins the fact in both files under the table each skill's
   `customize.toml` declares. `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH" python _bmad/scripts/render_skill.py
-  --project-root "$PWD" --skill .claude/skills/bmad-build-auto` (and `bmad-build`) prints a render path, not a HALT,
+  --project-root "$PWD" --skill .claude/skills/bmad-agent-dev` (and `bmad-agent-dev`) prints a render path, not a HALT,
   and the rendered facts contain the text. No file under `.claude/skills/` changes.
 - **AC2 — A repeat is collapsed to the newer write.** In a real git repository with a bare `origin`, a story spec
   whose base reads `followup_review_recommended: false` gains a commit that inserts `followup_review_recommended: true`
@@ -130,7 +123,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
   (AD-8). The same holds when the trial edit fails the YAML check.
 - **AC5 — Nothing to do, nothing done.** A story that changes no story spec, or whose changed specs repeat no key,
   runs the step without a commit or a journal pair, as Story 91.1's step does for an unchanged file. A story spec
-  under another project's `planning-artifacts/specs/` is handled the same way as one under its own.
+  under another project's `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` is handled the same way as one under its own.
 - **AC6 — The step runs wherever verification runs.** The supervisor's `_run_and_journal_verification` and the
   land-only verify in `cli/dispatch.py` both call it, after the ruff and `environment.yaml` steps and before any
   verify command. A test for each caller mirrors Story 91.1's.
@@ -163,8 +156,8 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 **Never:**
 - Never edit a file under `.claude/skills/` (installer-owned; `bmad-method install --action update` overwrites it).
 - Never round-trip a spec through a YAML serializer; the edit is line removal checked by a parse.
-- Never change a `status:`, `landing_review:` or ledger key to get past a gate, and never hand-edit a `SPEC.md` or a
-  `sprint-status-ledger.yaml`.
+- Never change a `status:`, `landing_review:` or ledger key to get past a gate, and never hand-edit an initiative ticket or a
+  the tracked ledger.
 - Never change `_frontmatter_scalar`, the harness-done gate, `MRS-GATE-015` or the ruff and `environment.yaml` steps
   here.
 
@@ -192,7 +185,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3), with
-  MARSHL-CAP-169 (← CAP-11) and CAP-275. No CAP is minted, and no `SPEC.md` text changes.
+  MARSHL-CAP-169 (← CAP-11) and CAP-275. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-11 (duplicate frontmatter keys in story
   specs) entry.
 - Architecture: AD-4, AD-8 and AD-33, unchanged.
@@ -203,9 +196,6 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 - Deps: — . Doctor Story 42.1 (`42-1-a-repeated-frontmatter-key-in-a-story-spec-turns-detectors-red`) is minted
   `blocked` on this story, a cross-station gate the operator flips once this story is `done` on `main` (marshal's
   `Deps:` parser is station-local).
-- Surface: `marshal-policy.toml` `[epic_surfaces]."96"`, added with this mint: the default surface, every tracked
-  story spec under `_bmad-output/projects/*/planning-artifacts/specs/`, both build-skill customization files and
-  every Spec memlog.
 - Spec: the `spec-pyforge-marshal` memlog records the ask verbatim, the design decisions and this mint.
 - Minted 2026-10-11 in one chain commit.
 
@@ -218,7 +208,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 **Run before the push (not dispatch gates):**
 - `pixi run --frozen -e pyforge-guild lint-types` — expected: exit 0.
 - `python scripts/spec_surface_reconcile.py` and `pixi run --frozen -e pyforge-guild spec-surface-check` — expected: exit 0 after the memlogs and scoped stamps.
-- `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH" python _bmad/scripts/render_skill.py --project-root "$PWD" --skill .claude/skills/bmad-build-auto` and the same for `.claude/skills/bmad-build` — expected: a render path, and the rendered facts include this story's fact.
+- `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH" python _bmad/scripts/render_skill.py --project-root "$PWD" --skill .claude/skills/bmad-agent-dev` and the same for `.claude/skills/bmad-agent-dev` — expected: a render path, and the rendered facts include this story's fact.
 - `pixi run --frozen -e pyforge-guild deferred-work-check` and `pixi run --frozen -e pyforge-guild story-status-check` — expected: exit 0.
 - The five mutations of AC8 — expected: each fails its named test. Restore each.
 - `git diff origin/main...HEAD -- .claude/skills` — expected: empty.
@@ -230,7 +220,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
   the reader is unchanged.
 - **The repeat inside a nested block.** The step collapses top-level keys only. None exists today (the loader scans
   every depth); doctor's detector reports one if it appears.
-- **Other frontmatter families.** No Dream, `SPEC.md`, PRD, spine, `epics.md` or memlog repeats a key today, and no
+- **Other frontmatter families.** No Dream, the initiative ticket, PRD, spine, `tickets.toml` or memlog repeats a key today, and no
   harness writes their keys, so the step reads story specs only.
 
 ## Spec Change Log
@@ -245,7 +235,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 
 - No review has run yet.
 
-## Criteria from v6 epics.md (Story 96.1)
+## Criteria (Story 96.1)
 
 As the operator who found 37 tracked story specs repeating `followup_review_recommended` or `review_loop_iteration`, with marshal reading the first copy and every other reader the last,
 I want a dispatched story's spec to reach verification with each frontmatter key once, the build skills told to replace a key rather than add one, and the repeats already on `main` cleaned,
@@ -253,9 +243,8 @@ So that every reader of a story spec reads the value its writer meant.
 
 **Type:** fix • **Effort:** M • **Deps:** — (doctor Story 42.1 waits on this story through its own `blocked` ledger row) • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-161 (← spec-marshal-single-story-dispatch CAP-3; Story 22.3's verification, under which Stories 83.9, 83.15 and 91.1 run their pre-verify steps), with MARSHL-CAP-169 (← CAP-11) and CAP-275 (the readers of `followup_review_recommended`); AD-4, AD-8, AD-33 • Dream 2026-10-11 (duplicate frontmatter keys in story specs) • operator ask 2026-10-11 "Do this task here: Stop story specs gaining duplicate frontmatter keys"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `_bmad/custom/bmad-build-auto.toml`, `_bmad/custom/bmad-build.toml` (one persistent fact each; installed step files are never edited), a new pure `core/` module for the collapse decision, `dispatch_supervisor/__main__.py` (`_run_and_journal_verification` :2452, beside the ruff and `environment.yaml` steps at :2469 and :2481), `cli/dispatch.py` (the land-only pre-verify :1195-:1206), `core/dispatch.py` (a `dispatch-spec-frontmatter` journal kind), `core/findings.py` (one new `MRS-GATE-0nn`); their tests, including a meta-test beside `tests/meta/test_flag_mandate_overrides.py`; the 37 tracked story specs that repeat a key on `main` (marshal, steward, herald, doctor, mason, warden) and the memlogs of the Specs that govern them
-**Spec:** `planning-artifacts/specs/spec-96-1-a-story-spec-carries-each-frontmatter-key-once.md`
-**Given** `a21524e9d6`, where 37 of the 1,407 tracked story specs with frontmatter repeat a key 40 times (`followup_review_recommended` 29, `review_loop_iteration` 11), every repeat first committed on a `dispatch/pyforge-*` branch by the `bmad-build-auto` session (through `marshal: supervisor finalize` 18 times, `wip: <key> (auto-checkpoint)` 16 times and the session's own commit 6 times), which follows `step-01-clarify-and-route.md:31` and `step-04-review.md:70` and `:107` by adding a line where one exists, while the same file guards `deferred` (`:84`, `:95`) and no spec repeats it; marshal's `_frontmatter_scalar` (`core/dispatch_harness_done.py:83`) reads the first occurrence and PyYAML the last, and `git blame` shows the session's write is the first occurrence in 32 of the 40 repeats, so herald 29.2's `followup_review_recommended: true` (the review pass's write) reads `false` to bmad-loop and doctor; steward 91.1's dispatch branch repeats `review_loop_iteration` again
+**Surface:** `_bmad/custom/bmad-agent-dev.toml`, `_bmad/custom/bmad-agent-dev.toml` (one persistent fact each; installed step files are never edited), a new pure `core/` module for the collapse decision, `dispatch_supervisor/__main__.py` (`_run_and_journal_verification` :2452, beside the ruff and `environment.yaml` steps at :2469 and :2481), `cli/dispatch.py` (the land-only pre-verify :1195-:1206), `core/dispatch.py` (a `dispatch-spec-frontmatter` journal kind), `core/findings.py` (one new `MRS-GATE-0nn`); their tests, including a meta-test beside `tests/meta/test_flag_mandate_overrides.py`; the 37 tracked story specs that repeat a key on `main` (marshal, steward, herald, doctor, mason, warden) and the memlogs of the Specs that govern them
+**Given** `a21524e9d6`, where 37 of the 1,407 tracked story specs with frontmatter repeat a key 40 times (`followup_review_recommended` 29, `review_loop_iteration` 11), every repeat first committed on a `dispatch/pyforge-*` branch by the `bmad-agent-dev` session (through `marshal: supervisor finalize` 18 times, `wip: <key> (auto-checkpoint)` 16 times and the session's own commit 6 times), which follows `step-01-clarify-and-route.md:31` and `step-04-review.md:70` and `:107` by adding a line where one exists, while the same file guards `deferred` (`:84`, `:95`) and no spec repeats it; marshal's `_frontmatter_scalar` (`core/dispatch_harness_done.py:83`) reads the first occurrence and PyYAML the last, and `git blame` shows the session's write is the first occurrence in 32 of the 40 repeats, so herald 29.2's `followup_review_recommended: true` (the review pass's write) reads `false` to bmad-loop and doctor; steward 91.1's dispatch branch repeats `review_loop_iteration` again
 **When** dispatch verifies a story whose tracked story spec repeats a frontmatter key, or a build skill sets a frontmatter key
 **Then** before any verify command runs, marshal keeps the occurrence git wrote last, removes the others in place, checks the result with a YAML parse, commits the changed specs and journals a `dispatch-spec-frontmatter` pair; a repeat whose values differ but share the newest commit time, or an edit the parse rejects, leaves the spec unchanged and refuses under a new `MRS-GATE-0nn` naming the spec and the key; both build-skill customizations tell the session to replace a key in place and parse the block afterwards; and the 37 specs on `main` are collapsed by the same rule (herald 29.2 keeps `true`, doctor 21.7 and 41.6 keep `1`, steward 43.7, whose two lines arrived in one commit, keeps its last line), each recorded on its governing Spec's memlog
 **And** a real-repository test reproduces herald 29.2's and doctor 21.7's shapes and a three-write repeat, the ambiguous shape refuses, a story with no repeat commits nothing, both callers run the step, the meta-test pins both facts, and after the story marshal's `followup_review_recommended()` and `yaml.safe_load` agree on every tracked story spec; removing the step, keeping the last line instead of the newest write, dropping a fact, or collapsing an ambiguous repeat each fails a test (mutation)

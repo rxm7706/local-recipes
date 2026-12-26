@@ -83,7 +83,7 @@ def _record_of(tickets: Path, entry_id: object) -> str | None:
 
 
 def _minted_key(epic: Path, entry: dict) -> str:
-    """``<N>-<M>-`` for an entry with no ``v6_key``, as one minted under BMAD v7 has none: ``N`` is the ``id`` that the
+    """``<N>-<M>-`` for an entry with no ``ledger_key``, as one minted under BMAD v7 has none: ``N`` is the ``id`` that the
     station's ``tickets/tickets.toml`` gives the ``epic`` folder, ``M`` the entry's own ``id``. ``""`` when there is no
     such listing or it does not list the folder."""
     listing = epic.parent / "tickets.toml"
@@ -96,7 +96,7 @@ def _minted_key(epic: Path, entry: dict) -> str:
 
 def _station_entry_key(record: Path) -> str | None:
     """The key, starting ``<N>-<M>-``, of the Story that ``record`` belongs to, read from the ``tickets.toml`` beside
-    it: the entry's ``v6_key``, or for an entry that has none its ``_minted_key``. ``""`` when neither gives one,
+    it: the entry's ``ledger_key``, or for an entry that has none its ``_minted_key``. ``""`` when neither gives one,
     ``None`` when no entry of that folder is the record's ticket."""
     ticket = TICKET.search(_head(record))
     breakdown = record.parent / "tickets.toml"
@@ -104,7 +104,7 @@ def _station_entry_key(record: Path) -> str | None:
         return None
     for entry in tomllib.loads(breakdown.read_text(encoding="utf-8")).get("entry", []):
         if str(entry.get("id")) == ticket.group(1):
-            return str(entry.get("v6_key", "")) or _minted_key(record.parents[1], entry)
+            return str(entry.get("ledger_key", "")) or _minted_key(record.parents[1], entry)
     return None
 
 
@@ -168,7 +168,7 @@ def cover_problems(root: Path) -> list[str]:
                     )
                 elif not key:
                     problems.append(
-                        f"{who}: the cited plan's entry carries no v6_key and no listed epic number "
+                        f"{who}: the cited plan's entry carries no ledger_key and no listed epic number "
                         f"to tie it to {station} Story {story}"
                     )
                 elif not key.startswith(f"{number}-{position}-"):
@@ -207,7 +207,7 @@ def _plant(
 ) -> None:
     """A guild with one epic holding one entry that covers ``GATCOV-CAP-1``, and the doctor plan its text may cite.
 
-    ``station_key`` is the ``v6_key`` of the doctor entry that plan belongs to (``None``: the entry has none)."""
+    ``station_key`` is the ``ledger_key`` of the doctor entry that plan belongs to (``None``: the entry has none)."""
     epic = "epic-the-coverage-gate-rule-is-enforced"
     _write(root / GUILD / "tickets/tickets.toml", f'[[epic]]\nid = 1\nslug = "{epic}"\ncovers = ["GATCOV-CAP-1"]\n')
     folder = root / GUILD / "tickets" / epic
@@ -220,7 +220,7 @@ def _plant(
     if cited_plan is not None:
         station_plan = root / PROGRAM / "initiative-pyforge-doctor/tickets/epic-x/tickets/story-the-evaluator-plan.md"
         _write(station_plan, f"---\nticket: 1\nstatus: {cited_plan}\n---\n\nThe doctor plan.\n")
-        key = f'v6_key = "{station_key}"\n' if station_key is not None else ""
+        key = f'ledger_key = "{station_key}"\n' if station_key is not None else ""
         _write(
             station_plan.parent / "tickets.toml", f'[[entry]]\nid = 1\ntype = "story"\ntitle = "the evaluator"\n{key}'
         )
@@ -306,7 +306,7 @@ def test_a_cover_that_names_no_enforcing_work_is_a_problem(
     ("station_key", "needle"),
     [
         ("24-2-an-import-linter-contract", "is the plan of another Story"),
-        (None, "carries no v6_key"),
+        (None, "carries no ledger_key"),
     ],
     ids=["cited-plan-of-another-story", "cited-plan-entry-has-no-key"],
 )
@@ -339,12 +339,12 @@ def _plant_v7(
     cites: tuple[str, ...] = (READER,),
     status: str = "done",
     listed: str = "epic-x",
-    v6_key: str | None = None,
+    ledger_key: str | None = None,
     ticket: str = "1",
     story_type: str = "story",
 ) -> None:
     """A guild entry, and a doctor epic as BMAD v7 mints one. Doctor's listing gives the folder ``listed`` the id 89.
-    The epic's entries 1, 2 and 3 carry no ``v6_key`` (``v6_key`` gives entry 1 one); their records, which read
+    The epic's entries 1, 2 and 3 carry no ``ledger_key`` (``ledger_key`` gives entry 1 one); their records, which read
     ``status``, are a result file, a plan and a result file; the first one's ``ticket`` line reads ``ticket``. The guild
     entry names ``named``, and its own record, a ``record`` file, cites ``cites``. ``STORY_FILE`` is a ticket file of
     type ``story_type``."""
@@ -357,7 +357,7 @@ def _plant_v7(
         f"---\nticket: 1\nstatus: done\n---\n\nBuilt by {named}. Its record: {' '.join(cites)}\n",
     )
     _write(root / DOCTOR / "tickets.toml", f'[[epic]]\nid = 89\nslug = "{listed}"\n')
-    key = f'v6_key = "{v6_key}"\n' if v6_key is not None else ""
+    key = f'ledger_key = "{ledger_key}"\n' if ledger_key is not None else ""
     breakdown = f"[[entry]]\nid = 1\n{key}\n[[entry]]\nid = 2\n\n[[entry]]\nid = 3\n"
     _write(root / DOCTOR / "epic-x/tickets/tickets.toml", breakdown)
     for path, of in ((READER, ticket), (GATE_PLAN, 2), (STANDARD, 3)):
@@ -374,7 +374,7 @@ def _plant_v7(
         {"cites": (STORY_FILE, READER)},
         {"cites": (STORY_FILE, READER), "story_type": "spike"},
         {"cites": (STORY_FILE, READER), "story_type": "bug"},
-        {"named": "doctor Story 24.1", "v6_key": "24-1-the-evaluator"},
+        {"named": "doctor Story 24.1", "ledger_key": "24-1-the-evaluator"},
     ],
     ids=[
         "result-file-cites-result-file",
@@ -383,7 +383,7 @@ def _plant_v7(
         "a-story-file-beside-the-result-file",
         "a-spike-file-beside-the-result-file",
         "a-bug-file-beside-the-result-file",
-        "a-v6-key-gives-the-number",
+        "a-ledger-key-gives-the-number",
     ],
 )
 def test_a_cover_may_rest_on_a_result_file(tmp_path: Path, plant: dict) -> None:
@@ -400,12 +400,12 @@ def test_a_cover_may_rest_on_a_result_file(tmp_path: Path, plant: dict) -> None:
         ({"cites": (STANDARD,)}, "is the plan of another Story (89-3-)"),
         ({"named": "doctor Story 90.1"}, "is the plan of another Story (89-1-)"),
         ({"named": "the reader"}, "names no station Story"),
-        ({"listed": "epic-y"}, "carries no v6_key"),
+        ({"listed": "epic-y"}, "carries no ledger_key"),
         ({"ticket": '"1"'}, "no entry beside the cited plan is its ticket"),
         ({"ticket": "89.1"}, "no entry beside the cited plan is its ticket"),
         ({"ticket": "a-reader"}, "no entry beside the cited plan is its ticket"),
         ({"cites": (STORY_FILE,)}, "cites no plan of the station"),
-        ({"v6_key": "24-1-the-evaluator"}, "is the plan of another Story (24-1-the-evaluator)"),
+        ({"ledger_key": "24-1-the-evaluator"}, "is the plan of another Story (24-1-the-evaluator)"),
     ],
     ids=[
         "result-file-not-done",
@@ -418,7 +418,7 @@ def test_a_cover_may_rest_on_a_result_file(tmp_path: Path, plant: dict) -> None:
         "a-dotted-ticket",
         "a-slug-for-a-ticket",
         "a-story-file-is-not-a-record",
-        "a-v6-key-outranks-the-epic-number",
+        "a-ledger-key-outranks-the-epic-number",
     ],
 )
 def test_a_cover_that_rests_on_the_wrong_result_file_is_a_problem(tmp_path: Path, plant: dict, needle: str) -> None:

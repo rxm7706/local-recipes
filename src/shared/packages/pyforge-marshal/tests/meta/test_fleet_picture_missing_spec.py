@@ -42,9 +42,7 @@ def _load_fleet_picture():
 def test_missing_spec_awaiting_operator_uses_the_spec_path_remedy():
     """Story 28.19: MRS-DISP-005 refuse names the expected spec glob."""
     mod = _load_fleet_picture()
-    remedy = (
-        "missing tracked spec: author _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-39-4-*.md"
-    )
+    remedy = "missing tracked spec: author _bmad-output/projects/pyforge-steward/specs/spec-39-4-*.md"
     cell = mod.station_state(
         running=False,
         story="39.4",
@@ -63,9 +61,9 @@ def test_main_attention_names_a_missing_tracked_spec(monkeypatch, capsys, tmp_pa
     """DW-FU-28-19: main()'s ATTENTION line names the glob on a live awaiting-operator row."""
     fleet = _load_fleet_picture()
     story = "28-19-missing-tracked-spec"
-    spec_glob = "planning-artifacts/specs/spec-28-19-*.md"
+    spec_glob = "specs/spec-28-19-*.md"
     repo = tmp_path / "repo"
-    # Marshal Story 139.18: the station's row comes from its initiative in the ticket tree (the v6 ledger twin before).
+    # Marshal Story 139.18: the station's row comes from its initiative in the ticket tree.
     kit.build_store(repo, [kit.Initiative("marshal", [kit.Epic(28, "Epic 28", [kit.Entry(19, "x", story={})])])])
     monkeypatch.setattr(fleet, "REPO", repo)
     for name in (

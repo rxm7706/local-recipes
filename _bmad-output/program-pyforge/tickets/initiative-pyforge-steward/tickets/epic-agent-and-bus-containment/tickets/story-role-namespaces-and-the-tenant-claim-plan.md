@@ -11,7 +11,6 @@ severity: "HIGH"
 followup_review_recommended: false
 review_loop_iteration: 0
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -53,9 +52,8 @@ reads the tenant prefix, not a bare group.
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `42-5-role-namespaces-and-the-tenant-claim`. Host never imports `pyforge.*`. Roles are re-read from the token per request (canopy:AD-15). Mint (40.1) reads the same parser.
+Ledger key `42-5-role-namespaces-and-the-tenant-claim`. Host never imports `pyforge.*`. Roles are re-read from the
+token per request (canopy:AD-15). Mint (40.1) reads the same parser.
 
 **Block If:** Implementation would store roles in Django groups as the authority, or leave bare names accepted silently.
 
@@ -70,7 +68,7 @@ Ledger key `42-5-role-namespaces-and-the-tenant-claim`. Host never imports `pyfo
 - [x] `RunState.tenant` migration via changelog
 - [x] CloudEvents extension
 - [x] Tests + Dream matrix
-- [x] Ledger `42-5-role-namespaces-and-the-tenant-claim` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `42-5-role-namespaces-and-the-tenant-claim` → `review` then `done`.
 
 ## Verification
 
@@ -114,10 +112,10 @@ Implemented prefixed role namespaces in `django_pyforge.roles` (`pyforge:station
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 42.5). Sprint change proposal:
+`tickets.toml` Story 42.5). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
-## Criteria from v6 epics.md (Story 42.5)
+## Criteria (Story 42.5)
 
 As a platform operator,
 I want prefixed capability, tenant and admin roles with bare station names refused, and `tenant` on runs and events,

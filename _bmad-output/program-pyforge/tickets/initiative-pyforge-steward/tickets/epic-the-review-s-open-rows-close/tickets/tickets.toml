@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 134.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "134-1-the-promotion-records-the-registry-digest-after-a-push-and-the-image-id-when-nothing-is-pushed"
+ledger_key = "134-1-the-promotion-records-the-registry-digest-after-a-push-and-the-image-id-when-nothing-is-pushed"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-165"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "134-2-the-session-hook-reads-every-form-of-a-command-its-rules-name"
+ledger_key = "134-2-the-session-hook-reads-every-form-of-a-command-its-rules-name"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["DOCTOR-CAP-96", "HERALD-CAP-1", "SCRIBE-CAP-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "134-3-the-doctor-herald-and-scribe-station-skills-describe-the-code-as-it-is"
+ledger_key = "134-3-the-doctor-herald-and-scribe-station-skills-describe-the-code-as-it-is"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-CAP-175", "SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "134-4-the-atlas-package-s-agent-instructions-name-kedro-test-as-the-whole-suite"
+ledger_key = "134-4-the-atlas-package-s-agent-instructions-name-kedro-test-as-the-whole-suite"

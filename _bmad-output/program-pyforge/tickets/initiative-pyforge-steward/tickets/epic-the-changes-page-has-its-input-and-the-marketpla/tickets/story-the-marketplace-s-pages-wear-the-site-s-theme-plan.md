@@ -16,7 +16,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -74,7 +73,7 @@ Ledger key: `130-2-the-marketplace-s-pages-wear-the-site-s-theme`.
 
 **Commands:** the Acceptance Criteria above, each read from its exit code.
 
-## Criteria from v6 epics.md (Story 130.2)
+## Criteria (Story 130.2)
 
 As a reader who opens Marketplace from the site's menu,
 I want its pages to follow the theme I chose and say in plain words what each listing is,
@@ -83,13 +82,12 @@ So that the marketplace reads as part of the site.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-171 (amended 2026-11-22); FR-44 ← STEWRD-CAP-171; no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/marketplace_pages.py`, `docs/foundry/marketplace/site/**`, `src/shared/packages/pyforge-steward/tests/**`
-**Spec:** `planning-artifacts/specs/spec-130-2-the-marketplace-s-pages-wear-the-site-s-theme.md`
 **Given** the marketplace's rendered pages are a serif light page whatever theme the reader chose, and print "skill · unverified · code-backed · never verified"
 **When** `write_site` renders the tree
 **Then** every colour a rendered page sets is a site theme variable with a fallback, in light and dark, each listing's kind, trust and verification read as words an outside reader follows, and the committed `site/` byte-matches the render
 **And** steward's package half passes, with a test that fails by name on a colour outside the fallback block
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-44` (FR-44). Restored on the evidence of `archive-v6/epics.md` line 9995, the archived Story 130.2's `**FR/AD:**` field: spec-pyforge-steward CAP-171 (amended 2026-11-22); FR-44 ← CAP-171; no AD moves
+The entry covers `STEWRD-REQ-44` (FR-44).

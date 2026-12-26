@@ -10,7 +10,6 @@ spec: spec-pyforge-doctor
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/epic-doctor-s-converted-history-passes-v7-s-rules-and.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_spec_lint.py
@@ -73,9 +72,9 @@ Each is checked under Verification and its evidence is in Result.
 - `python -m pyforge.doctor.sources spec-lint --json` exits 2 on a scratch copy of the tree with one planted vague qualifier and, with `--fail-unevaluable`, 2 on a linter that prints no JSON.
 - `git diff 8c2c7e857b -- _bmad/method/scripts` shows no change to `spec_lint.py`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.4 (spec-pyforge-steward:STEWRD-CAP-200, the trace rows the doctor rewrite lane left): the entry covers `DOCTOR-CAP-107` and `DOCTOR-REQ-40` (FR-40). Restored `DOCTOR-REQ-40` on `archive-v6/epics.md` line 5139: Story 84.4's `FR/AD` line names `spec-pyforge-doctor CAP-107 (minted 2026-12-07; FR-40)`.
+The entry covers `DOCTOR-CAP-107` and `DOCTOR-REQ-40` (FR-40).
 
 ## Result
 
@@ -130,7 +129,7 @@ builds the gate first (Story Notes, Decision of 2026-12-19); the branch is held 
 | `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test` | 0 (1630 passed, then 4 passed; the speed-budget test green) |
 | `pixi run --frozen -e pyforge-guild lint-types` | 0 |
 | `pixi run --frozen -e pyforge-guild pytest tests/scripts/test_detectors_doctor_sources.py tests/scripts/test_detectors_blocking_steps.py tests/scripts/test_fleet_picture_ticket_trace.py -k "two_gates or gate_step or planted or fleet or test_doctor_source"` | 0 (28 passed) |
-| `chain-currency-sweep-check -- --project pyforge-doctor`, `memlog-fidelity-check`, `v6-planning-path-check`, `capability-ledger-check`, `fr-without-cap-check` | 0 each |
+| `chain-currency-sweep-check -- --project pyforge-doctor`, `memlog-fidelity-check`, `canonical-names-check`, `capability-ledger-check`, `fr-without-cap-check` | 0 each |
 | scribe `test_spec_not_behind_memlog.py` | 0 (26 passed) |
 | `spec_lint.py --fail-on-findings` over doctor's ticket files and the two story files | 0 |
 | `python -m pyforge.doctor.sources ticket-trace --json --fail-unevaluable` and `spec-lint --json --fail-unevaluable` on the real tree | 2 and 2 (expected until every lane has merged; counts above) |

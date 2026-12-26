@@ -4,8 +4,7 @@ type: story
 parent: epic-an-nkp-cluster-with-the-data-science-pack-runs-f
 after: ['118.1', '118.2', '118.8', '118.9']
 hitl: false
-v6_type: feature
-v6_status: backlog
+build_type: feature
 created: '2026-10-31'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -21,7 +20,6 @@ flag:
   cleanup: "Story 118.9's clock: 90 days after ON in every environment (Q4, due 2027-02-25); the owning station files the removal story"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
@@ -33,7 +31,7 @@ id: 3
 
 ## Intent
 
-**Problem:** A cloud cluster needs a GitOps repository that ArgoCD can reach, and `nic deploy` commits generated manifests on every run. The operator ruled on 2026-10-31 that the source is the monorepo on a branch of its own, never `main`: a `nic` commit on `main` would bypass PRs, `detectors-ci` and the commit-msg hook, and no server rule protects such a branch today (`protected-refs.json` covers `attempt-preserve/**`, `loop/**`, `preserve/**`, `archive/**` and three tag families).
+**Problem:** A cloud cluster needs a GitOps repository that ArgoCD can reach, and `nic deploy` commits generated manifests on every run.
 
 **Approach (amended 2026-11-01 by Story 118.8):** `nic` alone writes `gitops/<project_name>`, under its own deploy key (`GITOPS_DEPLOY_KEY`, an SSH key the config names through `repository.existing.auth.ssh.env`; it replaces the `GIT_TOKEN` PAT, which acted as the operator). `refs/heads/gitops/` joins `docs/governance/guild-roster.json` `protected_refs` as an `operational-branch` (STEWRD-CAP-165), so the session hook denies its deletion; force-push and every other write are refused by the `gitops/**` server ruleset (`creation`, `update`, `deletion`, `non_fast_forward`; the deploy key its only bypass), which the live-ruleset proof covers. `run_nic` refuses, before `nic` starts and for every action (`up` included), a `repository.existing` config whose branch is `main` or outside `gitops/`. A non-local `up` runs only under the operator's `--yes` (the session hook already denies an agent's `deploy nic up --yes`, `session_denials` `steward-deploy-nic-up-yes`, Story 118.8). The pack step, on a `repository.existing` config, applies the pack Application objects to the cluster with `kubectl apply -n argocd` after `nic deploy` and never commits to or pushes any branch: nic 0.17.0's cloud clone is a temporary directory that exists only inside `nic deploy` (the source read and operator ruling of 2026-11-01 on the `spec-pyforge-steward` memlog), so `gitops_root_for` stops aliasing `repository.existing` to the local `~/.nic/gitops/<project_name>` directory. The Hetzner config (`cluster.hetzner`: one master and two `cpx31` workers, `longhorn` for `/shared`, Let's Encrypt, `repository.existing` on `rxm7706/local-recipes`, `branch: gitops/<project_name>`, `path: gitops/<project_name>`) runs `up --yes` with `opentofu` resolved through `NIC_TOFU_PATH` and the deploy key through `keys`. Behind `pyforge.steward.nkp_gitops_branch`. The operator-owned inputs — the deploy key and its `.steward/keys-inventory.yaml` row, `HETZNER_TOKEN`, the domain and DNS, the live `gitops/**` ruleset — exist outside git before `up`; without them the story stays `backlog`, and only the operator flips it `blocked`.
 
@@ -74,7 +72,7 @@ Type / Effort / Deps: feature / L / S-118.1, S-118.2, S-118.8 (amended 2026-11-0
 - Name the operator-owned inputs in this spec and the how-to; wait for them.
 
 **Never:**
-- Never create a repository, a ruleset, a token, a deploy key or a Hetzner resource from an agent session (outward work); never point `repository.existing` at `main`; never commit a kubeconfig, `.env` or any generated manifest to `main`; never hand-edit `SPEC.md`.
+- Never create a repository, a ruleset, a token, a deploy key or a Hetzner resource from an agent session (outward work); never point `repository.existing` at `main`; never commit a kubeconfig, `.env` or any generated manifest to `main`; never hand-edit the initiative ticket.
 
 </intent-contract>
 

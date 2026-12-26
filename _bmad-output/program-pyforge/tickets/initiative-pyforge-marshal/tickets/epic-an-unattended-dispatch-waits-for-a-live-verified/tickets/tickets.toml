@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 135.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-306"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified"
+ledger_key = "135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified"

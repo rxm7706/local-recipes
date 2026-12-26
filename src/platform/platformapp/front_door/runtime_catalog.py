@@ -32,7 +32,7 @@ def _repo_root() -> Path:
 
 REPO_ROOT = _repo_root()
 
-# The BMAD v7 planning store's layout, held here as data (steward Story 165.11,
+# The planning store's layout, held here as data (steward Story 165.11,
 # STEWRD-CAP-197). ``src/platform/`` imports no ``pyforge.*`` (the import-linter
 # contract in ``pyproject.toml``), so it cannot ask ``pyforge.core.planning_store``
 # where the store is; ``tests/scripts/test_runtime_catalog_store_layout.py`` builds
@@ -41,8 +41,6 @@ REPO_ROOT = _repo_root()
 STORE_TICKETS = ("_bmad-output", "program-pyforge", "tickets")
 INITIATIVE_PREFIX = "initiative-pyforge-"
 INITIATIVE_GLOB = f"{INITIATIVE_PREFIX}*"
-#: Where the fold (steward Story 164.4) keeps each Spec's text byte for byte.
-ARCHIVED_SPECS = ("archive-v6", "specs")
 DEFERRED_LEDGER = "deferred-work-ledger.md"
 #: A Story's ticket and its plan, in an epic's folder of an initiative.
 STORY_TICKETS = "tickets/epic-*/tickets/story-*.md"
@@ -62,7 +60,7 @@ def catalog_entries(surface_id: str, root: Path | None = None) -> list[str]:
     base = root or REPO_ROOT
     mapping = {
         "dreams": _stems(base / "docs" / "dreams", "*.md"),
-        "specs": _spec_folders(base),
+        "specs": _specs(base),
         "story_specs": _story_specs(base),
         "guild": _stems(base / "docs" / "dreams", "*.md"),
         "backlog": _ledger_titles(base),
@@ -80,24 +78,20 @@ def _stems(directory: Path, pattern: str) -> list[str]:
     return sorted(path.stem for path in directory.glob(pattern) if path.is_file())
 
 
-def _spec_folders(root: Path) -> list[str]:
-    """The Specs folded into the initiatives, the guild's four governance Specs
-    among them, by folder name: each one the fold archived with its ``SPEC.md``."""
-    archive = "/".join(ARCHIVED_SPECS)
-    folders = initiatives_dir(root).glob(f"{INITIATIVE_GLOB}/{archive}/spec-*")
-    return sorted({path.name for path in folders if (path / "SPEC.md").is_file()})
+def _specs(root: Path) -> list[str]:
+    """The Specs: each initiative's ticket, ``<folder>/<folder>.md``, by name."""
+    folders = initiatives_dir(root).glob(INITIATIVE_GLOB)
+    return sorted(path.name for path in folders if (path / f"{path.name}.md").is_file())
 
 
 def _archived_dreams(root: Path) -> list[str]:
-    """Archived Dreams: the archive home plus any live file still marked archived."""
+    """The Dreams whose frontmatter marks them ``archived``."""
     dreams = root / "docs" / "dreams"
-    marked = (
+    return sorted(
         path.stem
         for path in dreams.glob("*.md")
         if path.is_file() and _frontmatter_status(path) == "archived"
     )
-    archived = _stems(root / "archive" / "docs" / "dreams", "*.md")
-    return sorted({*archived, *marked})
 
 
 def _frontmatter_status(path: Path) -> str | None:

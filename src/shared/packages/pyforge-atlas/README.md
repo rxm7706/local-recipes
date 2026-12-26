@@ -4,7 +4,7 @@ General documentation (architecture, operations, how-tos): docs/MAP.md at the re
 
 [![Powered by Kedro](https://img.shields.io/badge/powered_by-kedro-ffc900?logo=kedro)](https://kedro.org)
 
-Kedro/Dagster/DuckDB data-pipeline migration of the `cf_atlas` orchestrator — the
+Kedro/Dagster/DuckDB data-pipeline migration of the `conda_forge_atlas` orchestrator — the
 `pyforge.atlas` PEP 420 namespace package living beside `pyforge.warden`. Atlas
 **provides data** (feedstock/upstream intelligence produced by its pipelines);
 Warden **uses that data** (as one input to its compliance axes) — the only code
@@ -121,7 +121,7 @@ Materializes nine pipelines (`core`, `pypi_intelligence`, `vulnerability`,
 --pipelines <list>` sums them into a single DAG and lets Kedro's own
 topological sort order every node — no hand-guessed sequence) under
 `PYFORGE_ATLAS_DATA_ROOT`, with no prior `bootstrap-data` run and no
-`CF_ATLAS_DB` required on this path. `semantic_packages` joined with Story
+`CONDA_FORGE_ATLAS_DB` required on this path. `semantic_packages` joined with Story
 38.1: it and `derived_artifacts` read each other's outputs (the release cadence
 in, find-alternative's scorer out), so they build in this one DAG, never one
 after the other. `artifactory_downloads` joined the
@@ -170,7 +170,7 @@ every variable touched by the full bootstrap + `--live-catalog` chain,
 | `PYFORGE_ATLAS_CREDENTIALED` | No (unset: no credentialed request is sent) | Story 35.1 (CAP-65): the one opt-in for a credentialed run. Only the exact value `1` turns it on; it is read when a dataset would fetch, never at import. With `pyforge.atlas.live_vcs_universe` on (dev), `vcs_github_api_raw` sends its GraphQL POST with `Authorization: Bearer <github_token>` to `api.github.com` only when this is `1`; otherwise it sends nothing and keeps last-good under a `stale` marker that names the switch. The bootstrap's `conf/local/credentials.yml` is a placeholder: for a credentialed run put a real token there, for example `github_token: {token: ${oc.env:GITHUB_TOKEN}}`. Unit tests and CI never set it. |
 | `GITHUB_TOKEN` / `GH_TOKEN` (via `credentials.yml`'s `github_token`) | No | Reused by every GitHub-authenticated entry (Story 21.6 CAP-3): the default `vcs_health` run's refresh-trigger node hands `GitHubRequestDataset` an empty repo-identifier batch, so `save()` makes zero network calls without it (Story 21.2); `ot_project_1_board_raw` and `discovery_staged_recipes_prs_raw` (the identity join's board + staged-PR overlays) share the same credential and likewise degrade to empty/last-good rather than raising |
 | `GOOGLE_APPLICATION_CREDENTIALS` (via `credentials.yml`'s `bigquery_adc`) | No | Only an attended BigQuery run needs it (`PHASE_P_ENABLED=1` with `PHASE_P_SOURCE=bigquery`, through `BigQueryDownloadsDataset.run_gated()`); the catalog load never reads it. The default `pypi_intelligence` run returns an empty BigQuery-downloads frame, and so does `PHASE_P_ENABLED=1` alone (the ClickHouse rows stand); with both set the catalog load raises and names the attended run |
-| `--live-catalog PATH` (CLI flag, not an env var) | N/A | Passed to `scripts/conda-forge-packaging-inventory-operations_metrics.py` (Story 21.3) — point it at the SAME `PYFORGE_ATLAS_DATA_ROOT` a bootstrap run populated to read Tier 0–2 verification fields from Parquet instead of live HTTP/the legacy workbook; add `--live-catalog-only` to fail loudly (non-zero exit) instead of degrading when a required dataset is missing/stale |
+| `--live-catalog PATH` (CLI flag, not an env var) | N/A | Passed to `scripts/conda-forge-packaging-inventory-operations_metrics.py` (Story 23.9), which requires it — point it at the SAME `PYFORGE_ATLAS_DATA_ROOT` a bootstrap run populated: the script reads the two Story 23.4 exports there (`derived/inventory_verified_packages/inventory_verified_packages.parquet` and `derived/inventory_aoss_free_queue/inventory_aoss_free_queue.parquet`), with no workbook and no live HTTP, and exits 2 before writing anything when either is missing, unreadable or lacks a column |
 | `identity_complete_export.parquet` (derived output path) | No (materialized by bootstrap) | Story 23.5 canonical 63-column complete export — lands at `${PYFORGE_ATLAS_DATA_ROOT}/derived/identity_complete_export/identity_complete_export.parquet` after the `derived_artifacts` pipeline runs; supersedes the quartet's gist-time four-way merge |
 | `OT_IDENTITY_GIST_ID` | No (only for `--gist-only` publish) | Secret gist id for `scripts/conda-forge-packaging-inventory-operations_ot_identity.py --gist-only`; also readable from `.env.local` at the repo root. Never commit the id. |
 | `--gist-only` (CLI flag, not an env var) | N/A | Passed to `scripts/conda-forge-packaging-inventory-operations_ot_identity.py` (Story 23.6) — reads `${PYFORGE_ATLAS_DATA_ROOT}/derived/identity_complete_export/identity_complete_export.parquet` and republishes the identity gist markdown + canvas dashboards via `pyforge.atlas.dashboard.identity_gist`; add `--skip-gist` for offline tests |
@@ -180,7 +180,7 @@ every variable touched by the full bootstrap + `--live-catalog` chain,
 ```bash
 # 1. Materialize the full Kedro data plane (Tier 0–3 + enterprise + complete export)
 export PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-bootstrap-out   # optional; defaults to member data/
-unset CF_ATLAS_DB                                         # must stay unset on this path
+unset CONDA_FORGE_ATLAS_DB                                         # must stay unset on this path
 pixi run -e pyforge-atlas pyforge-atlas-bootstrap
 
 # 2. Regenerate the inventory metrics CSV/Markdown from Atlas Parquet (no workbook)
@@ -251,9 +251,9 @@ override surface.
 
 ### 3. Credential layer — per-host keys in `conf/local/credentials.yml` (Story A2)
 
-Credentials attach **per destination host only** (FR-1/AD-2 — this fixes,
-never ports, the legacy `_http.py` global JFrog-header injection; the
-interim legacy workaround was `unset JFROG_API_KEY`). The gitignored
+Credentials attach **per destination host only** (FR-1/AD-2 — no global
+credential injection exists: a JFrog key reaches only a dataset whose
+endpoint base resolves to an Artifactory host). The gitignored
 `conf/local/credentials.yml` holds per-host keys, each referenced by
 exactly the dataset(s) whose host needs it:
 

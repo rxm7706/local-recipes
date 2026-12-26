@@ -20,10 +20,9 @@ pytestmark = pytest.mark.live_tree
 
 
 def test_gather_live_dream_and_spec_progress_phrases():
-    """Re-measured 2026-09-18: the live fleet no longer carries a
-    progress-phrase contradiction (herald Dream cleaned; scribe already
-    clean). Fixture tests above still prove the detector fires; this live
-    pin only asserts the fleet stays silent."""
+    """The live fleet carries no progress-phrase contradiction. The fixture
+    tests in ``test_sources_status_body_consistency.py`` prove the detector
+    fires; this live pin only asserts the fleet stays silent."""
     repo_root = Path(__file__).resolve().parents[6]
     findings = sbc.gather_progress_phrase(repo_root)
     progress = [f for f in findings if f.check == sbc._CHECK_PROGRESS]

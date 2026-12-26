@@ -1,4 +1,4 @@
-"""Doctor Story 78.1 (DOCTOR-CAP-29 and DOCTOR-CAP-102, amended 2026-11-30; row
+"""Doctor Story 78.1 (DOCTOR-CAP-29 and DOCTOR-CAP-102; row
 DW-doctor-cursor-pilot-2026-11-30-1): a resolution line a branch writes cites only what exists.
 
 ``hunk-survival`` resolves each citation of each ``resolution:`` line its range wrote that still stands on a row
@@ -111,7 +111,6 @@ class _Repo:
         self.path.mkdir(parents=True)
         self.rows = rows
         self.ledger = ledger
-        self.preface = ""
         self.version = 0
         for args in (
             ("init", "-q", "--initial-branch=main"),
@@ -135,7 +134,7 @@ class _Repo:
         if code:
             self.version += 1
             _write(self.path, _CODE, _code(f"v{self.version}"))
-        _write(self.path, self.ledger, self.preface + _ledger(self.rows))
+        _write(self.path, self.ledger, _ledger(self.rows))
         _git(self.path, "add", "-A")
         _git(self.path, "commit", "-q", "--allow-empty", "-m", message, day=day)
         return _git(self.path, "rev-parse", "HEAD").strip()
@@ -148,16 +147,11 @@ class _Repo:
         _git(self.path, "merge", "-q", "--no-ff", "-m", "merge the side", "side", day=day)
         return _git(self.path, "rev-parse", "HEAD").strip()
 
-    def move_ledger(self, to: str, day: str, *, preface: str = "") -> str:
-        """Move the ledger to ``to`` as the v7 conversion did: a rename, no line changed. With ``preface`` the same
-        commit also puts that text above the rows, so the file is rewritten as well as moved. The commit's SHA."""
+    def move_ledger(self, to: str, day: str) -> str:
+        """Move the ledger to ``to``: a rename, no line changed. The commit's SHA."""
         (self.path / to).parent.mkdir(parents=True, exist_ok=True)
         _git(self.path, "mv", self.ledger, to)
         self.ledger = to
-        if preface:
-            self.preface = preface
-            _write(self.path, to, preface + _ledger(self.rows))
-            _git(self.path, "add", to)
         _git(self.path, "commit", "-q", "-m", "move the ledger", day=day)
         return _git(self.path, "rev-parse", "HEAD").strip()
 
@@ -297,6 +291,26 @@ def test_row_a_line_the_branch_corrected_is_judged_as_corrected(tmp_path: Path) 
         _CITATION
     ]
     assert "correct the line this branch wrote" in failed["DW-c-2"]["message"]
+
+
+def test_row_a_line_of_main_taken_out_and_put_back_word_for_word_is_not_judged(tmp_path: Path) -> None:
+    """A line that stood on the row at the merge base was judged when it was written. A branch that takes it out and
+    puts it back word for word writes no new claim, so a citation that has gone since fails nothing; the same line in
+    new words is judged."""
+    line = f"{_ON_CUTOFF} — fixed: `src/app/gone.py:3` returns the value"
+    rows = {"DW-m-1": _Row("resolved", [line]), "DW-m-2": _Row("resolved", [line])}
+    repo = _Repo(tmp_path, rows)
+    rows["DW-m-1"].resolutions, rows["DW-m-2"].resolutions = [], []
+    repo.commit("the lines are lost", _ON_CUTOFF)
+    rows["DW-m-1"].resolutions = [line]
+    rows["DW-m-2"].resolutions = [line.replace("returns the value", "gives the value")]
+    repo.commit("the lines come back", _ON_CUTOFF)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    assert set(_failed(findings, _CITATION)) == {"DW-m-2"}, findings
+    assert set(_failed(findings, _UNBACKED)) == {"DW-m-2"}, findings
 
 
 def test_row_a_citation_of_a_file_that_is_not_text_fails_only_its_line(tmp_path: Path) -> None:
@@ -613,22 +627,22 @@ def test_the_ast_check_catches_a_direct_child() -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Doctor Story 83.7: the ledger moved to its initiative's folder; a row closed before the move is history.
+# Doctor Story 83.7: a ledger a commit moves carries its lines; a row closed before the move is history.
 # ---------------------------------------------------------------------------------------------------------------
 
-#: The ledger's path before the v7 conversion, and a story spec beside it the conversion retired.
-_V6_LEDGER = "/".join(("_bmad-output", "projects", "pyforge-doctor", "planning-artifacts", "deferred-work-ledger.md"))
-_V6_SPEC = "/".join(("_bmad-output", "projects", "pyforge-doctor", "planning-artifacts", "specs", "spec-1-1-x.md"))
+#: The ledger's path before a commit moves it, and a file beside it that is in no tree.
+_OLD_LEDGER = "/".join(("_bmad-output", "projects", "pyforge-doctor", "elsewhere", "deferred-work-ledger.md"))
+_GONE_SPEC = "/".join(("_bmad-output", "projects", "pyforge-doctor", "elsewhere", "specs", "spec-1-1-x.md"))
 
 
 def test_a_moved_ledgers_carried_lines_pass_and_its_new_line_is_judged(tmp_path: Path) -> None:
-    """Then (doctor Story 83.7): a ledger the conversion moved carries its ``resolution:`` lines over unchanged, and
-    CAP-102 judges a line once, when it is written; a line that cites a path under the old ``planning-artifacts/``
+    """Then (doctor Story 83.7): a ledger a commit moved carries its ``resolution:`` lines over unchanged, and
+    CAP-102 judges a line once, when it is written; a line that cites a path the old folder held
     passes, and a line written after the move, at the new home, is judged."""
     rows = {"DW-p-1": _Row(), "DW-p-2": _Row()}
     rows["DW-p-1"].status = "resolved"
-    rows["DW-p-1"].resolutions.append(f"{_ON_CUTOFF} — fixed: `{_V6_SPEC}:3`; `tests/test_core.py::test_alpha`")
-    repo = _Repo(tmp_path, rows, ledger=_V6_LEDGER)
+    rows["DW-p-1"].resolutions.append(f"{_ON_CUTOFF} — fixed: `{_GONE_SPEC}:3`; `tests/test_core.py::test_alpha`")
+    repo = _Repo(tmp_path, rows, ledger=_OLD_LEDGER)
     repo.move_ledger(_LEDGER, _ON_CUTOFF)
     repo.resolve("DW-p-2", f"{_ON_CUTOFF} — fixed: {_GOOD}")
     repo.commit("fix and close", _ON_CUTOFF, code=True)
@@ -642,12 +656,12 @@ def test_a_moved_ledgers_carried_lines_pass_and_its_new_line_is_judged(tmp_path:
     assert code == 0
 
 
-def test_a_line_written_after_the_move_that_cites_the_old_planning_folder_fails(tmp_path: Path) -> None:
+def test_a_line_written_after_the_move_that_cites_the_old_folder_fails(tmp_path: Path) -> None:
     """Then (doctor Story 83.7): a ``resolution:`` line added after the move that cites a path under the old
-    ``planning-artifacts/`` FAILs ``hunk-survival-citation``."""
-    repo = _Repo(tmp_path, {"DW-p-1": _Row()}, ledger=_V6_LEDGER)
+    folder FAILs ``hunk-survival-citation``."""
+    repo = _Repo(tmp_path, {"DW-p-1": _Row()}, ledger=_OLD_LEDGER)
     repo.move_ledger(_LEDGER, _ON_CUTOFF)
-    repo.resolve("DW-p-1", f"{_ON_CUTOFF} — fixed: `{_V6_SPEC}:3`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-p-1", f"{_ON_CUTOFF} — fixed: `{_GONE_SPEC}:3`; `tests/test_core.py::test_alpha`")
     repo.commit("fix and close", _ON_CUTOFF, code=True)
 
     code, findings = _row_findings(repo)
@@ -655,7 +669,7 @@ def test_a_line_written_after_the_move_that_cites_the_old_planning_folder_fails(
     assert code == 2
     failed = _failed(findings, _CITATION)
     assert set(failed) == {"DW-p-1"}
-    assert [c["citation"] for c in failed["DW-p-1"]["evidence"]["citations"]] == [f"{_V6_SPEC}:3"]
+    assert [c["citation"] for c in failed["DW-p-1"]["evidence"]["citations"]] == [f"{_GONE_SPEC}:3"]
 
 
 def test_a_closure_touching_only_the_initiative_folder_is_planning_only(tmp_path: Path) -> None:
@@ -673,54 +687,3 @@ def test_a_closure_touching_only_the_initiative_folder_is_planning_only(tmp_path
     unbacked = _failed(findings, _UNBACKED)
     assert set(unbacked) == {"DW-p-1"}
     assert unbacked["DW-p-1"]["evidence"]["commit"] == closing
-
-
-#: Text enough, put above a small ledger, to take the moved file under git's 50% similarity: the commit is read as
-#: a deletion and an addition, not a rename.
-_PREFACE = "".join(
-    f"- note {n}: the conversion rewrote this ledger as it moved it, line {n} of a long preface\n" for n in range(300)
-)
-
-
-def test_a_ledger_moved_and_rewritten_past_git_rename_detection_still_carries_its_lines(tmp_path: Path) -> None:
-    """Fix after the review of doctor Story 83.7 (DEFER 1): a commit that moves the ledger and rewrites more than
-    half of it is no git rename, yet its rows are read against the v6 ledger at the parent, not as new rows: a row
-    closed before the move passes, and a row closed after it that cites the old planning folder still FAILs."""
-    rows = {"DW-p-1": _Row(), "DW-p-2": _Row()}
-    rows["DW-p-1"].status = "resolved"
-    rows["DW-p-1"].resolutions.append(f"{_ON_CUTOFF} — fixed: `{_V6_SPEC}:3`; `tests/test_core.py::test_alpha`")
-    repo = _Repo(tmp_path, rows, ledger=_V6_LEDGER)
-    moved = repo.move_ledger(_LEDGER, _ON_CUTOFF, preface=_PREFACE)
-    listed = _git(repo.path, "diff-tree", "--no-commit-id", "-r", "--name-status", "-M", moved)
-    assert not any(line.startswith("R") for line in listed.splitlines()), listed  # the plant: git sees no rename
-    repo.resolve("DW-p-2", f"{_ON_CUTOFF} — fixed: `{_V6_SPEC}:3`; `tests/test_core.py::test_alpha`")
-    repo.commit("fix and close", _ON_CUTOFF, code=True)
-
-    code, findings = _row_findings(repo)
-
-    failed = _failed(findings, _CITATION)
-    assert set(failed) == {"DW-p-2"}, findings
-    assert [c["citation"] for c in failed["DW-p-2"]["evidence"]["citations"]] == [f"{_V6_SPEC}:3"]
-    assert code == 2
-
-
-def test_a_project_folder_holding_several_ledgers_yields_no_v6_home(tmp_path: Path) -> None:
-    """Doctor Story 84.5 (DW-doctor-83-7-7): the fallback names a v6 ledger only when the project's folder held exactly
-    one ``deferred-work-ledger.md`` at the parent. With a second one there, the moved ledger has no v6 home, so its
-    rows read as new rows: the one closed before the move is judged too, and FAILs on the old planning folder."""
-    rows = {"DW-p-1": _Row(), "DW-p-2": _Row()}
-    rows["DW-p-1"].status = "resolved"
-    rows["DW-p-1"].resolutions.append(f"{_ON_CUTOFF} — fixed: `{_V6_SPEC}:3`; `tests/test_core.py::test_alpha`")
-    repo = _Repo(tmp_path, rows, ledger=_V6_LEDGER)
-    # Sorted after the real ledger, so a fallback that took the first of several would take the real one.
-    second = "/".join(("_bmad-output", "projects", "pyforge-doctor", "x-copy", "deferred-work-ledger.md"))
-    _write(repo.path, second, "# an archived copy\n")
-    repo.commit("an archived copy beside the ledger", _ON_CUTOFF)
-    repo.move_ledger(_LEDGER, _ON_CUTOFF, preface=_PREFACE)
-    repo.resolve("DW-p-2", f"{_ON_CUTOFF} — fixed: `{_V6_SPEC}:3`; `tests/test_core.py::test_alpha`")
-    repo.commit("fix and close", _ON_CUTOFF, code=True)
-
-    code, findings = _row_findings(repo)
-
-    assert set(_failed(findings, _CITATION)) == {"DW-p-1", "DW-p-2"}, findings
-    assert code == 2

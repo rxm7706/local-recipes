@@ -32,7 +32,7 @@ _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -385,8 +385,7 @@ def test_merge_commit_for_a_different_key_does_not_suppress(tmp_path: Path) -> N
 
 def test_own_scoped_template_merge_suppresses_the_false_green(tmp_path: Path) -> None:
     """A station's own ``merge_subject_template`` (read from its tracked
-    policy file) is valid Route 2 landing evidence, exactly like the bare
-    legacy default used to be for every project unconditionally."""
+    policy file) is valid Route 2 landing evidence."""
     target = tmp_path / "target"
     target.mkdir()
     _init_repo(target)
@@ -443,10 +442,10 @@ def test_sibling_bare_default_merge_does_not_suppress_once_scoped(
 def test_no_override_scoped_default_merge_suppresses_own_station(
     tmp_path: Path,
 ) -> None:
-    """Story 50.4: a station with NO ``marshal-policy.toml`` override still
-    gets credit for a landing rendered from the (now ``{slug}``-scoped) repo
-    default -- the templated route no longer needs an explicit per-project
-    override to self-scope."""
+    """Story 50.4: a station with NO ``marshal-policy.toml`` override
+    gets credit for a landing rendered from the ``{slug}``-scoped repo
+    default -- the templated route self-scopes without an explicit
+    per-project override."""
     target = tmp_path / "target"
     target.mkdir()
     _init_repo(target)
@@ -755,8 +754,8 @@ def test_bare_story_subject_on_main_no_longer_suppresses_the_false_green(
 ) -> None:
     """Story 50.4/FR-191 CAP-247: a bare ``Story <epic>.<seq>: …`` commit
     subject carries no station token, so on its own (no branch, no
-    co-occurring station name) Route 3 can no longer treat it as this
-    station's landing evidence -- exactly the shape that let one station's
+    co-occurring station name) Route 3 does not treat it as this
+    station's landing evidence -- exactly the shape that lets one station's
     bare direct commit poison a same-numbered key on another station's
     ledger (the steward ``Story 48.2:``/``Story 48.4:`` incident that
     poisoned marshal's own 48.2/48.4). A real hand-landed commit still
@@ -1071,15 +1070,15 @@ def test_a_missing_main_branch_does_not_convict_a_hand_landed_story(
 ) -> None:
     """Route 3 queries the literal ref ``main``. On a PR checkout, a shallow
     clone, or a repo whose default branch is named otherwise, that query FAILS
-    -- and a failed query used to be indistinguishable from "queried `main`,
-    found nothing", so a genuinely hand-landed story fell through to the
-    harness verdict and was accused of being a false green.
+    -- and a failed query read as "queried `main`, found nothing" lets a
+    genuinely hand-landed story fall through to the harness verdict and be
+    accused of being a false green.
 
     The repo-level ``rev-parse --git-dir`` probe does not cover this: the repo
     is perfectly valid, it just has no ``main``.
 
     The commit subject names the station (Story 50.4/FR-191 CAP-247: a bare
-    ``Story <epic>.<seq>:`` subject alone no longer suppresses via Route 3 --
+    ``Story <epic>.<seq>:`` subject alone does not suppress via Route 3 --
     see ``test_bare_story_subject_on_main_no_longer_suppresses_the_false_green``
     -- so the control assertion below relies on Route 4's loose station+key
     co-occurrence, which reads ``git log --all`` and is unaffected by the

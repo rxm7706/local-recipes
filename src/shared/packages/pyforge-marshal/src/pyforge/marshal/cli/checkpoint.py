@@ -35,7 +35,7 @@ def _run_factory_checkpoint(
     vcs: CommittingVcs | None = None,
     process: ProcessPort | None = None,
 ) -> int:
-    """Checkpoint the in-flight dispatch or spin worktree for ``slug``."""
+    """Checkpoint the in-flight dispatch worktree or loop home for ``slug``."""
     fs = fs if fs is not None else LocalFs()
     vcs = vcs if vcs is not None else GitVcs()
     process = process if process is not None else PosixProcess()
@@ -81,7 +81,7 @@ def _run_factory_checkpoint(
             Finding(
                 code="MRS-CHK-003",
                 severity=Severity.ERROR,
-                message=(f"no in-flight dispatch or spin worktree to checkpoint for station {slug!r}"),
+                message=(f"no in-flight dispatch worktree or loop home to checkpoint for station {slug!r}"),
             )
         )
         return exit_code_for(compute_verdict(tuple(findings)))

@@ -31,7 +31,7 @@ Scribe is the **inward voice** of the factory — where Herald tells the world, 
 
 | Role | Motto | Grammar | Ancestor |
 | --- | --- | --- | --- |
-| The inward voice | "Capture the decision. Keep the graph. Answer from memory." | <span data-fact="scribe_verbs">capture, recall, graph, index, catalog</span> | Sentinel |
+| The inward voice | "Capture the decision. Keep the graph. Answer from memory." | <span data-fact="scribe_verbs">capture, promotion-lag, recall, graph, index, catalog</span> | Sentinel |
 
 ---
 
@@ -57,7 +57,7 @@ Every handoff drops context. **An agent without the record makes it up — hallu
 
 The cure is a loop, run for a whole team: **capture → curate → compile → answer.**
 
-Each decision lands in the record as it happens; stale nodes are withheld, and a superseded record ends without being deleted (built into the compile; the capture flag is next); every named surface is rebuilt into one graph each night — no LLM, no network, no hand edits; and recall answers with a citation, or says plainly there is none.
+Each decision lands in the record as it happens; stale nodes are withheld, and a record a later one supersedes ends without being deleted (built into the compile; the capture flag is next); every named surface is rebuilt into one graph each night — no LLM, no network, no hand edits; and recall answers with a citation, or says plainly there is none.
 
 ---
 
@@ -73,7 +73,7 @@ What Scribe does, and the CLI that does it.
 
 ## What Scribe owns
 
-**Team memory** — checked-in records under `.claude/memory/`, filed under topic hubs, with an index of hubs every session imports.
+**Team memory** — checked-in records under `.agents/memory/`, filed under topic hubs, with an index of hubs every session imports.
 
 **The knowledge graph** — Sentinel's core, built: compiled nightly from the team's real tools, through one storage port.
 
@@ -111,7 +111,7 @@ Read at every start. **Rebuilt every night.**
 
 The differentiator: **curation**. A memory that only accumulates becomes a landfill that misleads.
 
-Scribe **never deletes**: the compile ends a superseded record's validity and keeps it queryable — the capture flag that declares one is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory is corrected at the source, on the record.
+Scribe **never deletes**: the compile ends the validity of a record a later one supersedes and keeps it queryable — the capture flag that names the earlier record is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory is corrected at the source, on the record.
 
 ---
 
@@ -131,4 +131,4 @@ Scribe · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>

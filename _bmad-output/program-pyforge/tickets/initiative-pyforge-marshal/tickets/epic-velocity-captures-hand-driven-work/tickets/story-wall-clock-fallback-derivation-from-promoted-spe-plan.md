@@ -72,8 +72,6 @@ deferred:
 ## Code Map
 
 - `pyforge.doctor.sources.fleet_scan` `scan_timing` (~L2776) — journal-only derivation today; early-`continue` when `not spans` blocks wall-clock-only lines; must merge wall-clock for done stories with zero journal coverage without putting those minutes on `velocity.bars`.
-- `pyforge.doctor.sources.fleet_scan` `LOOP_HOMES` / `resolve_project` — journal home lookup; project dir for `planning-artifacts/specs/spec-{e}-{n}-*.md`.
-- Parent contract: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-dashboard-velocity-captures-hand-driven-work/SPEC.md` MARSHL-CAP-84 + `signal-inventory.md` §1.
 - Live fixtures: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-8-{1,2,3,4}-*.md` (both revision fields; zero journal coverage — confirmed).
 - Test pattern: `.claude/skills/conda-forge-expert/tests/meta/test_dashboard_resolve_project.py` — dynamic-load `generate.py` via `importlib`.
 
@@ -142,7 +140,7 @@ Verification:
 Follow-up review recommendation: true (patched high=1; score 3×4 medium + 3 low = 15 ≥ 5)
 Finalize: ledger key 23-1-wall-clock-fallback-derivation-from-promoted-spec-revision-fields → done (PR #712, merge fb62f3a42343088f4dc7b3de7afcfae6a4694477).
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-194 (spec-dashboard-velocity-captures-hand-driven-work, MARSHL-CAP-84)
 **Surface:** `pyforge.doctor.sources.fleet_scan` (`scan_timing`)
@@ -156,6 +154,6 @@ timestamps only; doctor's 8.1–8.4 carry timing marks; a re-run refreshes (neve
 derived values per the existing `derived: true` discipline; and a story with no resolvable
 signal stays absent.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-194` (FR-194). Restored: `MARSHL-REQ-194` from `archive-v6/epics.md` line 3925 (Story 23.1's `**FR/AD:**` line: `FR-194`).
+The entry covers `MARSHL-REQ-194` (FR-194).

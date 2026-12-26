@@ -15,10 +15,9 @@ surface:
   - '.cursor/mcp.json'
   - 'src/shared/packages/pyforge-steward/tests/meta/'
   - 'docs/how-to/configure-your-coding-agent.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cursor-pilot-runs-under-the-same-gates/tickets/story-a-tracked-cursor-mcp-config-lists-no-submission-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -50,7 +49,7 @@ Ledger key: `156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool`. Type /
 - Never track the file before Cursor's profile records a live-verified MCP submission denial (D10, D29).
 - Never change `.claude/tools/conda_forge_server.py` in this Story (D29).
 - Never copy the operator's `~/.claude.json`.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
@@ -115,9 +114,9 @@ Ledger key: `156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool`. Type /
   - **The meta-test** (`tests/meta/test_cursor_mcp_config.py`, live-tree) reds the file when it is untracked, names a submission tool, carries an absolute or home path or an undocumented field, or when marshal's packaged Cursor profile has no `hook_live_verified` with evidence naming a denied `conda_forge_server` submission call (`outward-mcp-submission`); its two pure checkers have fixture cases for each.
   - **The how-to.** `docs/how-to/configure-your-coding-agent.md` names the file, why it lists the full tool set, and that the first launch materializes the large `local-recipes` environment; re-verified 2026-11-30 with `cursor.toml` and `.cursor/hooks.json` among its sources. `docs/how-to/launch-a-cost-saving-interactive-session.md` is re-verified against `claude.toml`, which Story 156.5 changed.
   - **CI trigger.** The meta-test reads `.cursor/mcp.json` and the server script at the root, so `.github/workflows/pyforge-station-tests.yml`'s `steward_live` paths gain both, and steward's `test_station_tests_trigger_map.py` declares the test in `ROOT_HANDOFF_INPUTS` (its `git ls-files` runs there); `docs/reference/github-workflows.md` is regenerated; the STEWRD-CAP-165 oracle row names the test. AC5 `pyforge-steward-live-test` exit 1 on the two causes this PR closes later (the ledger keys not yet `done`; the steward skill's moved citations).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 156.6)
+## Criteria (Story 156.6)
 
 As an agent in Cursor,
 I want the conda-forge MCP server available without its submission tools,
@@ -126,13 +125,12 @@ So that Cursor can read the recipe factory but cannot submit outward before its 
 **Type:** feature • **Effort:** S • **Deps:** 156.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (amended 2026-11-29); spec-pyforge-mason:MASON-CAP-25 (the MCP surface, realized); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green)
 **Surface:** `.cursor/mcp.json`, `src/shared/packages/pyforge-steward/tests/meta/`, `docs/how-to/configure-your-coding-agent.md`
-**Spec:** `planning-artifacts/specs/spec-156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool.md`
 **Given** `conda_forge_server` is registered only in the operator's `~/.claude.json`, with absolute `.pixi` paths, and nothing is tracked
 **When** a tracked `.cursor/mcp.json` (force-added under the ignored `.cursor/`) registers `conda_forge_server` with repo-relative paths and its full tool set, written only after Story 156.5 has recorded a live-verified Cursor denial of a `conda_forge_server` submission call (rulings D10 and D29)
 **Then** a meta-test reds the file when it names a submission tool or carries an absolute or home-directory path, and when it is tracked while marshal's packaged Cursor profile has no `hook_live_verified` evidence naming an MCP submission denial
 **And** the agent-configuration how-to names the file, and steward's suites pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 11256, the archived Story 156.6's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (amended 2026-11-29); spec-pyforge-mason:CAP-25 (the MCP surface, realized); no AD moves
+The entry covers `STEWRD-CAP-165`.

@@ -14,7 +14,7 @@
   {
     "id": "03-the-problem",
     "label": "The problem",
-    "notes": "The legacy cf_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.",
+    "notes": "The conda_forge_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.",
     "bg": "#f3f2f2"
   },
   {
@@ -134,7 +134,7 @@
   {
     "id": "23-now-next-later",
     "label": "Now · next · later",
-    "notes": "Now: the plane, the faces and the boards run, and the kill switches on the older runtime capabilities retire on their cleanup date. Next: nothing is queued; the one recorded run, the estate source producer and the NFR citations are blocked until the operator moves them, and the attended events wait on an operator. Later: the legacy retires on signed parity, B rebuilds Atlas from its foundry seed with A as oracle, and a new ecosystem arrives as a pipeline plus a module.",
+    "notes": "Now: the plane, the faces and the boards run, and the kill switches on the older runtime capabilities retire on their cleanup date. Next: nothing is queued; the one recorded run, the estate source producer and the NFR citations are blocked until the operator moves them, and the attended events wait on an operator. Later: the conda_forge_atlas orchestrator retires on signed parity, B rebuilds Atlas from its foundry seed with A as oracle, and a new ecosystem arrives as a pipeline plus a module.",
     "bg": "#f3f2f2"
   },
   {

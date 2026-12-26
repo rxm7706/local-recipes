@@ -3,30 +3,23 @@ title: "Herald Pitch Expansion — Moment 1 Orchestration"
 slug: brief-herald-pitch-2026-08-01
 status: ready
 created: 2026-08-01
-updated: "2026-12-07"   # RE-STAMPED 2026-12-07 (the operator's answers on the move to BMAD v7, herald's part): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-12-06: RE-STAMPED 2026-12-06 (herald's part of the move to BMAD v7): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-26: RE-STAMPED 2026-11-26 (the dossier states the present): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-22: RE-STAMPED 2026-11-22 (the Pages site reads as one product): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): the chain closes on what landed; vision, problem, scope and success criteria unchanged. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (research -> brief) for _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md; the product scope does not change. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"
+updated: '2026-12-26'
 context: pyforge-herald
 type: brief
 ---
 
 > **Consolidated 2026-08-02.** This brief is now the single canonical Brief for the
-> `pyforge-herald` station (per an explicit, same-day user override of the
-> keep-chains-separate convention this repo otherwise follows). Content below is
-> unchanged from its original 2026-08-01 authoring at
-> `planning-artifacts/briefs/brief-herald-pitch-2026-08-01/brief.md`. No other live Brief
-> existed to fold in: Herald's Moments 2–4 chain (`spec-herald-moments-2-4` →
-> `prd-herald-moments-2-4-2026-08-02` → `architecture-herald-moments-2-4-2026-08-02`) went
-> straight from Dream to Spec to PRD with no separate Brief tier of its own — its PRD is
-> now folded into `prd-pyforge-herald-2026-08-01/prd.md` as a satellite section instead. A
-> second candidate, `product-brief-deckcraft.md` (+ its distillate), was investigated and
-> found to be orphaned debris from an *already-completed, separate* 2026-08-01
-> consolidation (`spec-deckcraft` → `spec-herald-pitch` CAP-2 "Deckcraft Framework"; see
-> commit `409b3357bd`) whose PRD/Architecture/Spec were archived at that time — the brief
-> itself was left behind by oversight. It has now been moved to
-> `archive/_bmad-output/projects/pyforge-herald/planning-artifacts/briefs/` alongside its
-> already-archived siblings, not folded in here, since folding it in would resurrect scope
-> (a full AI-generation PPTX pipeline) that this station's chain deliberately narrowed away
-> from in that prior pass — only the "render markdown to PPTX" slice survived, as HERALD-CAP-2 /
-> HER-5 below.
+> `pyforge-herald` station (per an explicit, same-day user override of the keep-chains-separate
+> convention this repo otherwise follows). No other live Brief existed to fold in: Herald's
+> Moments 2–4 chain (`spec-herald-moments-2-4` → `prd-herald-moments-2-4-2026-08-02` →
+> `architecture-herald-moments-2-4-2026-08-02`) went straight from Dream to Spec to PRD with no
+> separate Brief tier of its own — its PRD is now folded into
+> `prd-pyforge-herald-2026-08-01/prd.md` as a satellite section instead. A second candidate,
+> `product-brief-deckcraft.md` (+ its distillate), was investigated and found to be orphaned
+> debris from an *already-completed, separate* 2026-08-01 consolidation (`spec-deckcraft` →
+> `spec-herald-pitch` CAP-2 "Deckcraft Framework"; see commit `409b3357bd`) whose
+> PRD/Architecture/Spec were archived at that time — the brief itself was left behind by
+> oversight.
 
 # Herald Pitch Expansion — Moment 1 Orchestration
 
@@ -117,7 +110,7 @@ Herald's **Four Moments of Proclamation** reframe deck work as a continuous prac
 - ✓ Build outputs (fragments.json, dist/, assets/, .mp4) gitignored and regenerable in <30s
 
 ### Quality & Rendering (Phase 3–4)
-- ✓ All 9 HTML decks render without error; `retired-console-check` passes for all (the `dashboard-check` task named at authoring time was deleted with the Guildhall generator, steward story 30.2, 2026-08-25)
+- ✓ All 9 HTML decks render without error; `retired-console-check` passes for all
 - ✓ All 9 PPTX files open and edit in Microsoft PowerPoint
 - ✓ All infographics render as inline SVG (zero PNG/JPG raster)
 
@@ -158,13 +151,13 @@ Herald's **Four Moments of Proclamation** reframe deck work as a continuous prac
 
 ## Next Steps
 
-Feed this brief into **`bmad-prd`** → **`bmad-architecture`** → **`bmad-create-epics-and-stories`** to decompose into product requirements, technical architecture, and implementation stories.
+Feed this brief into **`bmad-agent-pm`** → **`bmad-agent-architect`** → **`bmad-agent-po`** to decompose into product requirements, technical architecture, and implementation stories.
 
 **Moment 1 estimated timeline:** 6–9 business days (seeding 1 day, design authoring 3–5 days asynchronous, code-side export 1 day, QA 1–2 days).
 
 ---
 
-*Brief synthesized from Dream (herald-pitch.md) + Spec (spec-herald-pitch/SPEC.md) + Research (market-and-requirements-analysis.md). Created 2026-08-01.*
+*Brief synthesized from Dream (herald-pitch.md) + Spec (spec-herald-pitch) + Research (market-and-requirements-analysis.md). Created 2026-08-01.*
 
 ---
 
@@ -173,7 +166,7 @@ Feed this brief into **`bmad-prd`** → **`bmad-architecture`** → **`bmad-crea
 Reconciled against the 2026-08-08 research wave (three reports this brief predates), the
 2026-08-25 re-cut of `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`, and the as-built code under
 `src/shared/packages/pyforge-herald/`. The body above is the historical 2026-08-01/02
-intake record; these deltas correct what a reader must no longer take at face value:
+intake record; these deltas correct what a reader must not take at face value:
 
 1. **The effort this brief pitched is shipped — and the station has moved well past it.**
    Moment 1 (Epics 1–5, the `herald deck` bridge CLI) and Moments 2–4 (Epics 6–12) landed
@@ -182,8 +175,8 @@ intake record; these deltas correct what a reader must no longer take at face va
    scheduler — the automation this brief deferred to "Moment 2 or beyond"), deck visual-QA
    gates, the PowerPoint-native editable-deck pipeline, exporter hook plugins, and the
    station SKF skill + `/stations/herald/` portal slice. Status lives in
-   `epics.md` + `sprint-status-ledger.yaml`, not in this brief's success-criteria checklists.
-2. **Market framing superseded** (per
+   each Story's plan under `tickets/` (its `status:`), not in this brief's success-criteria checklists.
+2. **Market framing** (per
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/market-herald-post-ship-landscape-research-2026-08-08/market-herald-post-ship-landscape-research-2026-08-08.md`): what shipped is a
    records-with-lifecycles + dashboard system, so Herald's nearest analogue category moved
    from changelog automation (release-please/towncrier/LaunchNotes) to the internal
@@ -201,9 +194,7 @@ intake record; these deltas correct what a reader must no longer take at face va
 4. **Video pipeline status unchanged**: narration extraction shipped as specced (HER-6);
    bmad-manticore rendering remains downstream and unexercised — the "Out (deferred to
    Moment 2)" line above is still accurate.
-5. **Tooling rename**: the `dashboard-check` verification task no longer exists (Guildhall
-   generator deleted 2026-08-25, steward 30.2); the surviving check is
-   `retired-console-check` (corrected in place above, matching the SPEC's own 08-25 re-cut).
+5. **Tooling**: the verification task is `retired-console-check`; no `dashboard-check` task exists.
 6. **"Next Steps" above is historical** — the PRD → architecture → epics chain it calls for
    was run in full (2026-08-01/02 artifacts, since reconciled on this same date); do not
    re-run planning from this brief.
@@ -212,7 +203,7 @@ intake record; these deltas correct what a reader must no longer take at face va
 
 *Chain-currency sweep: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md` (an operator-asked
 seed, 09:55Z: the docs site matches BMAD-METHOD's Astro + Starlight + Pages pattern so upstream's
-skills and workflows apply unchanged) post-dated this document. It is input for `bmad-spec`, not yet
+skills and workflows apply unchanged) post-dated this document. It is input for `bmad-agent-po`, not yet
 a capability: no requirement, decision or story changes here until that pass mints the CAP.
 `updated:` bumped to record that the check ran; the six decisions the research asks for are listed
 in its § 3 and on the Dream's 2026-09-20 entry.*
@@ -277,22 +268,22 @@ vision already asks for; its vision, problem, scope and success criteria do not 
 `spec-pyforge-herald` minted HERALD-CAP-64 and amended HERALD-CAP-46, the PRD added FR-12.6 and amended FR-12.5, and Epic 55 holds
 the work. **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-06 (herald's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-06 (herald reads the ticket tree)
 
 *Chain-currency cascade (spec → brief read).* 2026-12-06: the operator ruled the shape of the estate's move to BMAD
-v7 (`docs/dreams/pyforge-steward.md`, the entry of that date), and the station Dream's entry "herald's part of the
-move to BMAD v7" plans herald's part: the roadmap, the dossier's figures, the fleet board, the deck facts and the
+v7 (`docs/dreams/pyforge-steward.md`, the entry of that date), and the station Dream's entry of that day
+plans herald's part: the roadmap, the dossier's figures, the fleet board, the deck facts and the
 currency check read the planning store as the v7 ticket tree. That is about where herald's outputs take their numbers
 from, which this brief's vision already asks to be the tree as it stands; its vision, problem, scope and success
 criteria do not change. It is carried downstream: `spec-pyforge-herald` amended six capabilities with clauses tagged
 unbuilt, the PRD registered FR-17.1 to FR-17.4, and Epic 74 holds the work, every Story blocked. **Content changed:**
 this section and `updated:`.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers on the move to BMAD v7, herald's part)
+## Currency reconciliation — 2026-12-07 (the operator's answers on the ticket tree, herald's part)
 
-*Chain-currency cascade (spec → brief read).* 2026-12-07: the operator answered what the plan of the move to BMAD v7
+*Chain-currency cascade (spec → brief read).* 2026-12-07: the operator answered what the plan of 2026-12-06
 had left open (`docs/dreams/pyforge-steward.md`, the entry of that date, rulings (s) to (bf)), and the station
-Dream's entry "herald's part of the operator's answers on the move to BMAD v7" takes herald's part. Three answers
+Dream's entry of that date takes herald's part. Three answers
 bear on what this brief asks of a published page. A story that a build has finished and nobody has accepted yet is
 shown in a count of its own and never as done, on the fleet board, in the dossier and on the roadmap. The refresh of
 the dossier, the decks and herald's docs pages runs after the move has merged, as a run of its own; this plan reads
