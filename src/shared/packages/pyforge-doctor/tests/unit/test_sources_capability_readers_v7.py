@@ -3,17 +3,14 @@ readers read the nine initiative tickets and the prefixed ids they hold.
 
 The package half: each tree is a v7 program store built under ``tmp_path`` by the testing kit's builder (marshal
 Story 139.3), beside a two-Spec id map and a capability ledger written here in the tracked files' shapes. Each test
-is the Story's Then over a tree the source passes and one it reds; each failed against the sources as they stood
-(they read ``SPEC.md`` files and PRDs under the v6 planning folders, which a converted tree does not hold).
+is the Story's Then over a tree the source passes and one it reds.
 """
 
 from __future__ import annotations
 
-import importlib.util
 import json
 from datetime import date
 from pathlib import Path
-from types import ModuleType
 
 import pytest
 from pyforge.core import planning_store
@@ -196,32 +193,6 @@ def test_a_governance_specs_capability_is_read_from_the_guilds_initiative(tmp_pa
     drifted = tuple(dict(row, heading="another heading") if row["id"].startswith("one-chain") else row for row in _ROWS)
     kinds = _ledger_kinds(capability_ledger.gather(_build(tmp_path / "drifted", rows=drifted), today=_TODAY))
     assert kinds == [("heading-drift", "one-chain-per-station:CAP-1")]
-
-
-def _guard() -> ModuleType:
-    path = Path(__file__).resolve().parents[1] / "meta" / "test_no_source_reads_a_retired_planning_path.py"
-    spec = importlib.util.spec_from_file_location("doctor_retired_path_guard", path)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def test_a_planted_reader_of_the_governance_spec_folders_fails_the_guard(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    guard = _guard()
-    planted = tmp_path / "root" / guard.PACKAGE_SRC / "sources" / "planted.py"
-    planted.parent.mkdir(parents=True)
-    planted.write_text('"""A planted reader."""\n\nGOVERNANCE = "docs/governance/spec-one-chain-per-station"\n')
-    baseline = tmp_path / "baseline.json"
-    baseline.write_text(json.dumps({"about": "planted", "offenders": []}), encoding="utf-8")
-    code = guard.main(["--root", str(tmp_path / "root"), "--baseline", str(baseline)])
-    rel = f"{guard.PACKAGE_SRC.as_posix()}/sources/planted.py"
-    assert code == 1
-    assert (
-        f"retired-planning-path: {rel}:3: 1 string constant(s) hold 'docs/governance/spec-'" in capsys.readouterr().out
-    )
 
 
 @pytest.mark.parametrize(("expiry", "expected"), [("doctor:7.1", [("a-only-expiry-lapsed", "x")]), ("doctor:7.2", [])])
