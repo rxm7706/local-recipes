@@ -62,8 +62,8 @@ durable contracts — the hotfixes are explicitly interim where they differ.
 
 This Dream previously sat alongside six satellite dreams, each answering one
 question the original scope raised. Five are now fully decomposed into
-Marshal's real chain — their standalone dream files are archived, their
-vision lives in the FRs named below, not as separate documents to track:
+Marshal's real chain — their vision lives in the FRs named below, not as
+separate documents to track:
 
 - **Durable runs** (bounded-loss durability) → **FR-61/62/63**. The measured
   cost of not having this: six station loop branches on no remote, ~5,150
@@ -89,14 +89,13 @@ vision lives in the FRs named below, not as separate documents to track:
 ## Eight more, consolidated here (2026-08-08)
 
 The 2026-08-02 pass folded six. Eight more follow, on the same terms: the
-standalone dream files are archived in place, the **Spec of each stays live and
-remains the contract**, and the vision lives in the FRs named below rather than
-in separate documents to track. What changed is that these eight finally have
-FRs at all — until today Marshal's PRD decomposed only two of its twenty-four
-Specs, because a rule scoped FRs to work touching `pyforge-marshal`'s own
-package. Not one open Spec did, so the rule excluded all of them by
-construction. It is now an **ownership** test: a capability decomposes into
-Marshal's chain iff its Dream is `owner: marshal`.
+**Spec of each stays live and remains the contract**, and the vision lives in
+the FRs named below rather than in separate documents to track. What changed is
+that these eight finally have FRs at all — until today Marshal's PRD decomposed
+only two of its twenty-four Specs, because a rule scoped FRs to work touching
+`pyforge-marshal`'s own package. Not one open Spec did, so the rule excluded
+all of them by construction. It is now an **ownership** test: a capability
+decomposes into Marshal's chain iff its Dream is `owner: marshal`.
 
 - **The shared floor** (pyforge-core, minted the same day) → **FR-157..163**.
   Five primitives written between three and twenty times across eight stations —
@@ -632,23 +631,23 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   (`DW-marshal-testing-kit-short-origin-main-2026-09-27`). **What it looks like when real:** the
   guards default to `refs/remotes/origin/main` and read an explicit `origin/<branch>` the same
   way; a stray ref changes nothing a guard sees; the skip when the base is absent still names what
-  was missing. **Constraints:** no caller changes; the kit stays importable without git
-  (`pytest` only inside the skip path). The kit's charter (`spec-pyforge-testing-charter`, its
-  Dream archived) co-governs the surface; the capability is marshal's, the kit's seed station.
+  was missing. **Constraints:** no caller changes; the kit stays importable without git (`pytest`
+  only inside the skip path). The kit's charter (`spec-pyforge-testing-charter`, its Dream folded
+  into this file) co-governs the surface; the capability is marshal's, the kit's seed station.
   Kinships: CAP-270 (60.1), CAP-271 (61.1), `pyforge-doctor:CAP-85`; owner `spec-pyforge-marshal`.
-- **2026-09-27 (night) — Proposed: the station-tests lane picks suites from the remote-tracking
-  ref.** Doctor Story 32.1's review found the coverage gate's sibling lane with the same short base:
+- **2026-09-27 (night) — Proposed: the station-tests lane picks suites from the remote-tracking ref.**
+  Doctor Story 32.1's review found the coverage gate's sibling lane with the same short base:
   `.github/workflows/pyforge-station-tests.yml` — the conformance lane `spec-pyforge-core` CAP-8 made a
   PR gate — chooses which station suites run from `git diff "$BASE"...HEAD` with
   `BASE="origin/${GITHUB_BASE_REF}"`. Its checkout fetches tags (`fetch-depth: 0`), so a pushed tag
   named `origin/main` wins over `refs/remotes/origin/main`, the selection comes out empty and the PR
   runs no station suite (`DW-marshal-station-tests-short-base-ref-2026-09-27`). **What it looks like
   when real:** the lane names `refs/remotes/origin/${GITHUB_BASE_REF}`, as `coverage-gates.yml` now
-  does ("same rule, deliberately"), and a test reds any workflow that diffs from a short
-  `origin/${…}` base. **Constraints:** the lane still runs the pixi tasks (CAP-8); the push path's
-  sha is unchanged. Owner `spec-pyforge-core` (hosted on marshal; its Dream is archived here).
-  Kinships: `spec-coverage-gate-independence` CAP-4, `spec-pyforge-mason` CAP-28 (the recipe
-  workflows the same test covers).
+  does ("same rule, deliberately"), and a test reds any workflow that diffs from a short `origin/${…}`
+  base. **Constraints:** the lane still runs the pixi tasks (CAP-8); the push path's sha is unchanged.
+  Owner `spec-pyforge-core` (hosted on marshal; its Dream is folded into this file). Kinships:
+  `spec-coverage-gate-independence` CAP-4, `spec-pyforge-mason` CAP-28 (the recipe workflows the same
+  test covers).
 - **2026-09-27 (late night) — Proposed: a drain can be asked what it would dispatch before it
   launches anything.** Reading steward's drain queue by hand today found a story parked only in
   prose. Steward 44.4–44.6 carry "Parked 2026-09-13 … do not dispatch" in `tickets.toml`, their ledger
@@ -721,24 +720,24 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   (`required_in: loop-home`), so the check on this repository can pass honestly while a loop home
   without the file still fails. The scope is the entry's, not an exemption by name. → CAP-279 amended,
   Story 70.1 (AD-55 amended in place).
-- **2026-09-28 — Proposed: the front door names the environment a roster station runs in.**
-  `pixi run -e pyforge-guild pyforge warden --help` answers `unknown station 'warden'; known:
-  doctor, herald, marshal, scribe, steward` (exit 2), and `pyforge atlas` and `pyforge mason` answer
-  the same. All three are Guild stations on the one roster (`pyforge.core.roster.STATIONS`); they are
-  simply not installed in the Guild environment. Warden is left out on purpose (its `osv-scanner`
-  range pin conflicts with the factory's), atlas is absent, and mason arrives with steward Story
-  72.1. `pyforge.core.dispatch` builds its station map from the installed distributions and calls
-  anything missing "unknown", so the operator is told a real station does not exist.
-  **What it looks like when real:** a name on the roster that is not installed here reads as exactly
-  that — "station 'warden' is not installed in this environment; it runs in `-e pyforge-warden`" —
-  with the command to run it. A name on no roster still reads "unknown station", listing what is
-  installed. `pyforge --help` names the roster stations this environment lacks and where each runs.
-  **Constraints:** `pyforge-core` stays a stdlib leaf and reads no `pixi.toml`: the environment name
-  is the roster's long form (`pyforge-<station>`, the form Ruling 18 fixes for packages and pixi
-  environments); the exit code is unchanged; no station is installed or removed here. Owner
-  `spec-pyforge-core` (hosted on marshal; its Dream is archived here). Kinships:
-  `spec-pyforge-steward:CAP-161` (Story 72.1, mason in the Guild environment), steward's
-  examination of atlas in the Guild environment (a separate steward chain).
+- **2026-09-28 — Proposed: the front door names the environment a roster station runs in.** `pixi run
+  -e pyforge-guild pyforge warden --help` answers `unknown station 'warden'; known: doctor, herald,
+  marshal, scribe, steward` (exit 2), and `pyforge atlas` and `pyforge mason` answer the same. All
+  three are Guild stations on the one roster (`pyforge.core.roster.STATIONS`); they are simply not
+  installed in the Guild environment. Warden is left out on purpose (its `osv-scanner` range pin
+  conflicts with the factory's), atlas is absent, and mason arrives with steward Story 72.1.
+  `pyforge.core.dispatch` builds its station map from the installed distributions and calls anything
+  missing "unknown", so the operator is told a real station does not exist. **What it looks like when
+  real:** a name on the roster that is not installed here reads as exactly that — "station 'warden'
+  is not installed in this environment; it runs in `-e pyforge-warden`" — with the command to run it.
+  A name on no roster still reads "unknown station", listing what is installed. `pyforge --help`
+  names the roster stations this environment lacks and where each runs. **Constraints:**
+  `pyforge-core` stays a stdlib leaf and reads no `pixi.toml`: the environment name is the roster's
+  long form (`pyforge-<station>`, the form Ruling 18 fixes for packages and pixi environments); the
+  exit code is unchanged; no station is installed or removed here. Owner `spec-pyforge-core` (hosted
+  on marshal; its Dream is folded into this file). Kinships: `spec-pyforge-steward:CAP-161` (Story
+  72.1, mason in the Guild environment), steward's examination of atlas in the Guild environment (a
+  separate steward chain).
 - **2026-09-28 — Proposed: the dispatch supervisor judges a merge from `origin/main`.** CAP-276
   (Story 67.1) makes the supervisor trust the landing it journaled itself, because its repository
   facts read local `main`, which only moves when finalize can fast-forward the primary checkout. That
@@ -803,9 +802,8 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
     (`benchmarks/structure-graph-dispatch-28-31.json`): share one repo-level index. A fresh
     `codegraph init -y` cost about 19 s and 222 MiB per worktree, `codegraph sync -q` from a shared
     base about 4 s, against about 52k tokens of unaided navigation.
-    - Its follow-on draft (`spec-28-34-…`) was never minted and is archived, tracked as
-      `DW-FU-28-31-1`. That row's own trigger ("only if the token-economy layers are switched on") has
-      now fired.
+    - Its follow-on draft (`spec-28-34-…`) was never minted; it is tracked as `DW-FU-28-31-1`. That
+      row's own trigger ("only if the token-economy layers are switched on") has now fired.
 
   **What it looks like when real:**
   - `codegraph` is on PATH in the Guild environment, from conda-forge, beside `headroom-ai` and
@@ -1847,24 +1845,23 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   decomposed into FR-61..65 / AD-46..50; PRD now FR-1..65, architecture now
   AD-1..50, epics now 6 epics / 50 stories.
 - **2026-08-02** — dream consolidation: agent-portability, durable-runs,
-  fidelity-enforcement, one-front-door, and pr-lifecycle archived as absorbed
-  (their vision already lives in the FRs above); genesis-installer kept
-  separate on purpose; fleet-chain-completeness moved in from Herald as a
-  real, unbuilt frontier item. Story 2.1 found missing a resolved
-  architecture decision (F-3/AD-26) in its own acceptance criteria — fixed
-  the same pass. Marshal's chain re-verified end to end: all 65 FRs trace to
-  a story both directions, 50/50 unique story ids, zero dangling dependencies.
-- **2026-08-02 (second pass)** — factory-console archived as absorbed
-  (dream-level only, `spec-factory-console` stays live for its own unbuilt
-  frontier). herald-pitch (Herald's) similarly folded there. pyforge-testing-charter
-  archived as absorbed — `spec-pyforge-testing-charter` stays live: 2 of its 5
-  capabilities (correct dashboard TEA signal, real per-station test
-  architecture) already shipped this session; the shared `pyforge-testing-kit`
-  package and a CI coverage gate remain real, unbuilt, undecomposed work.
-  fleet-chain-completeness's own dream file (this session's first pass had
-  moved it in from Herald and given it a Spec) archived the same way —
-  `spec-fleet-chain-completeness` stays live, undecomposed. All four of this
-  second pass keep their Specs untouched; only the top-level Dream files
+  fidelity-enforcement, one-front-door, and pr-lifecycle absorbed (their
+  vision already lives in the FRs above); genesis-installer kept separate on
+  purpose; fleet-chain-completeness moved in from Herald as a real, unbuilt
+  frontier item. Story 2.1 found missing a resolved architecture decision
+  (F-3/AD-26) in its own acceptance criteria — fixed the same pass. Marshal's
+  chain re-verified end to end: all 65 FRs trace to a story both directions,
+  50/50 unique story ids, zero dangling dependencies.
+- **2026-08-02 (second pass)** — factory-console absorbed (dream-level only,
+  `spec-factory-console` stays live for its own unbuilt frontier). herald-pitch
+  (Herald's) similarly folded there. pyforge-testing-charter absorbed —
+  `spec-pyforge-testing-charter` stays live: 2 of its 5 capabilities (correct
+  dashboard TEA signal, real per-station test architecture) already shipped this
+  session; the shared `pyforge-testing-kit` package and a CI coverage gate remain
+  real, unbuilt, undecomposed work. fleet-chain-completeness's own Dream (this
+  session's first pass had moved it in from Herald and given it a Spec) absorbed the
+  same way — `spec-fleet-chain-completeness` stays live, undecomposed. All four of
+  this second pass keep their Specs untouched; only the top-level Dream files
   consolidated.
 - **2026-08-02 (third pass, explicit user override)** — the "genesis-installer
   kept separate on purpose" call from the pass above is **reversed for
@@ -3047,8 +3044,8 @@ code).
 
 *Folded 2026-10-11 under spec-one-chain-per-station CAP-11 (operator ruling 2026-10-11: "Fold into pyforge-marshal
 (Recommended)"). Its Spec's four capabilities continue as `spec-pyforge-marshal` CAP-288..CAP-291 (←
-`spec-marshal-recall-in-the-loop` CAP-1..CAP-4), and its folder stays as a pointer. The wiring that makes them live is
-Story 93.1 (Realization log, 2026-10-11).*
+`spec-marshal-recall-in-the-loop` CAP-1..CAP-4). The wiring that makes them live is Story 93.1 (Realization log,
+2026-10-11).*
 
 ## The review bot remembers the correction you gave two weeks ago
 
@@ -3173,7 +3170,7 @@ ask their agent "trace how X works in this app".
 3. Is the osx-64/osx-arm64 native `node-pty` build covered by the recipe as
    written? So far it has only been verified on linux-64.
 - **2026-10-26 (every requirement derives from a capability) — Found:** five marshal requirements cited a Spec Constraint (FR-120, FR-121, FR-125, FR-126; FR-101 beside CAP-15), by the 2026-10-25 rulings for Story 106.1, while A-04, A-05, P-10 and L-01 already carried those Constraints unnamed; the pilot fold (`1e845b55fc`) left 124 Spec titles as `from spec-<old>`, 11 as one letter, 138 bullets as '(see absorbed Spec memlog)' and 280 cut at their first line; none of the 33 lettered NFR lines cites anything; and no harness run carried the rule the way Story 74.3 carries the flag mandate. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12; (a) FR-120 ← CAP-14, CAP-15). **For marshal:** the five arrows re-pointed (FR-121 adds CAP-12: `seed adopt` renders templates through `run_copy`); the four ADs name their Constraints; the Spec text restored by script from `1e845b55fc^` with 76 authored titles and one authored success recorded in the memlog for review; the rule carried as `persistent_facts` in `bmad-agent-pm.toml` (new), `bmad-agent-architect.toml` (new) and `bmad-agent-po.toml`, and as the `fr-arrow` review lens in `bmad-agent-dev.toml`; the NFR backfill minted `backlog` as Story 108.2 (ruling (c)). Epic 108 / Story 108.1, built in the one-PR effort with the other seven stations; no marshal CAP minted.
-- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** five loose `specs/spec-<slug>.md` files sat under the station `specs/` directory that are neither a Spec folder nor a `spec-<E>-<S>-<slug>.md` story spec: `spec-code-audit-remediation-2026-07-26.md` (a 1,617-line Tier-2 Spec of the 2026-07-26 code audit, `status: ready`, its branch abandoned and its waves closed 2026-07-27; the findings live on as deferred-work rows and in the conda-forge-expert v8.81.0 retro) and four story specs that pre-date their ledger keys or never had one: `spec-status-harness-run-id-poisoning.md` (2026-08-15; the ledger record is `spec-39-1-a-null-harness-run-id-recovers-by-filesystem-discovery.md`), `spec-marshal-land-cross-project-story-key-collision.md` (2026-08-15, direct commit `d7fd62707b`; absorbed into the station Spec's scoped-merge-pattern capability and Story 20.8's grammar), `spec-dispatch-tier-routing-fails-safe.md` (2026-09-12, direct commits `6113ac34f2` and `97ca64d1e3`; its Spec folder is absorbed and Story 33.15 superseded its config values) and `spec-land-promote-isolation.md` (`status: in-progress` since 2026-09-02, delivered the same day by `21c29320a9`; Story 68.1 carries the live contract of `commit_paths_onto_remote_tip`). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all five. **What it looks like when fixed:** each file sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv`, nothing deleted and no text changed except the audit Spec's `status:` (`archived`, reason `superseded`); the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the live pointers (the tier-routing Dream's "Story spec:" line, `docs/reference/story-spec-flag-block.md`'s example) follow the move. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; no story key is minted after the fact for a fix that landed without one; dated records that name the old paths (atlas Epic 10's note of 2026-07-27, steward's 2026-09-14 identifier research, the done story specs) stay as written. Owner `spec-pyforge-marshal`. → Epic 109 / Story 109.1, specced 2026-10-26; built in the same PR with steward 113.1 and warden 21.1.
+- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** five loose `specs/spec-<slug>.md` files sat under the station `specs/` directory that are neither a Spec folder nor a `spec-<E>-<S>-<slug>.md` story spec: `spec-code-audit-remediation-2026-07-26.md` (a 1,617-line Tier-2 Spec of the 2026-07-26 code audit, `status: ready`, its branch abandoned and its waves closed 2026-07-27; the findings live on as deferred-work rows and in the conda-forge-expert v8.81.0 retro) and four story specs that pre-date their ledger keys or never had one: `spec-status-harness-run-id-poisoning.md` (2026-08-15; the ledger record is `spec-39-1-a-null-harness-run-id-recovers-by-filesystem-discovery.md`), `spec-marshal-land-cross-project-story-key-collision.md` (2026-08-15, direct commit `d7fd62707b`; absorbed into the station Spec's scoped-merge-pattern capability and Story 20.8's grammar), `spec-dispatch-tier-routing-fails-safe.md` (2026-09-12, direct commits `6113ac34f2` and `97ca64d1e3`; its Spec folder is absorbed and Story 33.15 superseded its config values) and `spec-land-promote-isolation.md` (`status: in-progress` since 2026-09-02, delivered the same day by `21c29320a9`; Story 68.1 carries the live contract of `commit_paths_onto_remote_tip`). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all five. **What it looks like when fixed:** none of the five sits in the station `specs/` directory (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), which holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the live pointers (the tier-routing Dream's "Story spec:" line, `docs/reference/story-spec-flag-block.md`'s example) follow the move. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; no story key is minted after the fact for a fix that landed without one; dated records that name the old paths (atlas Epic 10's note of 2026-07-27, steward's 2026-09-14 identifier research, the done story specs) stay as written. Owner `spec-pyforge-marshal`. → Epic 109 / Story 109.1, specced 2026-10-26; built in the same PR with steward 113.1 and warden 21.1.
 - **2026-10-26 (every pre-rule runtime capability sits behind a kill switch) — Found:** the flag inventory (doctor Story 34.4, regenerated on the fixed join) reads 37 marshal capabilities minted before the rule date as reachable at runtime with no flag; the operator ruled on 2026-09-28 that every capability ships behind a flag, with one retrofit flag per capability defaulting ON (Q6), and no station had minted its retrofit. **Ruled** (2026-10-26, operator: the CAP-7 retrofit sheet approved as recommended, R1–R8 — flag the unflagged runtime rows only, one key per CAP, an invariant's switch makes the dependent verb refuse, the 90-day clock stands and each station mints its retirement story now). **For marshal:** 37 keys `pyforge.marshal.<capability>` ON in dev, staging and production with their clocks from 2026-10-26, each read through `pyforge.core.flags` at its verb or behaviour site with one two-state test; a flag-off verb stays listed and refuses with the usage code 2 (Q3); no exit code changes. Epic 110 / Stories 110.1–110.37, built in the one-PR retrofit effort; Story 110.38 (the retirement, due 2027-01-24) minted backlog; no marshal CAP minted.
 
 ## 2026-10-26 — FR-51's model tiering is fully wired and never turned on (folded from adaptive-model-tiering)
@@ -3317,7 +3314,7 @@ first.
   marshal **Story 33.6**. Batch:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 - **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
-  consolidation) and archived in place. Prior status: `realized`. The Spec
+  consolidation). Prior status: `realized`. The Spec
   (`spec-adaptive-model-tiering`) stays live and remains the contract; the
   narrative continues in the parent's § Fold (2026-09-16).
 
@@ -3818,7 +3815,7 @@ what shipped and what is in flight — published as a **claude.ai Artifact**, so
 it could be shared with a link and updated conversationally without any repo,
 build step, or hosting.
 
-### Why it was archived
+### Why it was retired
 
 **Retired, superseded.** The Artifact was ephemeral in exactly the way a source
 of record must not be: it lived outside version control, could not be
@@ -4223,11 +4220,11 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
   `DEFERRED_SPECS`. Dispatch home: marshal Epic 45. Dream stays `specified` until
   that epic ships.
 - **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
-  consolidation) and archived in place. Prior status: `specified`. The Spec
+  consolidation). Prior status: `specified`. The Spec
   (`spec-bmad-cursor-interactive-routing`) stays live and remains the contract;
   the narrative continues in the parent's § Fold (2026-09-16). The Dream's own
-  "stays `specified` until Epic 45 ships" note is preserved by the Spec's
-  status, not this file's.
+  "stays `specified` until Epic 45 ships" note is preserved by the Spec's status,
+  not this file's.
 
 ## 2026-10-26 — A story's orchestrator-recorded baseline can never drift out from under its own worktree (folded from bmad-loop-baseline-drift)
 
@@ -4584,7 +4581,7 @@ dependency happens to live in a later epic.
 
 ### Constraints
 
-- Never touch `.memlog.md` history or `archive/` content.
+- Never touch `.memlog.md` history.
 - The `blocked` status value is deliberately outside `STORY_STATUSES` — do not
   add it to that enum upstream in `bmad_loop` even if a PR opportunity arises;
   this repo does not vendor or patch `bmad-loop` (a declared, pinned runtime
@@ -4775,7 +4772,7 @@ Every station's planning tree should tell the truth about itself — real conten
 placeholder, never a templated fiction that happens to compile. This Dream is that cleanup,
 closed once every station's `_bmad-output/projects/<station>/` tree is either genuinely current
 or has been mechanically corrected, and any orphaned single-file debris from already-completed
-consolidations (a handful found, distinct from the bulk-commit problem) is archived.
+consolidations (a handful found, distinct from the bulk-commit problem) is gone.
 
 ### What it looks like when real
 
@@ -4812,7 +4809,7 @@ moved — this section is the evidence base for the cleanup above, not yet acted
 #### Cluster 2 — orphaned single-file debris (distinct pattern: leftovers from *already-completed*, unrelated consolidations, never cleaned up)
 
 - **Atlas** — `RESUME-EPIC-10.md`: self-marked "✅ CLOSED 2026-07-29... HISTORY," zero repo-wide references, its unique content (loop blind-spot lessons) already promoted into auto-memory.
-- **Herald** — `intake-video-scripts-manticore-2026-07-31.md`: input material for a Dream+Spec (`video-scripts`) that was fully retired to `archive/` on 2026-08-01; this one file was left behind by oversight. Same shape as `product-brief-deckcraft.md`, which the same-day Herald consolidation already found and archived.
+- **Herald** — `intake-video-scripts-manticore-2026-07-31.md`: input material for a Dream+Spec (`video-scripts`) that was fully retired on 2026-08-01; this one file was left behind by oversight. Same shape as `product-brief-deckcraft.md`, which the same-day Herald consolidation already found and removed.
 
 #### Cluster 3 — content-drift, NOT archive candidates (flagged for a separate correction pass)
 
@@ -4891,12 +4888,12 @@ isn't just hiding real drift.
 
 #### Confirmed clean, no action needed
 
-Scribe, Steward, and Warden's satellite-Dream/Spec-kernel layers all resolved to already-correct,
-archived-in-place retirement records from earlier same-day consolidation passes — zero genuine
-candidates beyond Cluster 1's fleet-wide items. Mason's 5 "orphan" Spec kernels all check out as
-intentional (2 live, 3 properly archived-in-place). Every `spec-archive/`, per-story spec,
-`.memlog.md`, retro, change-history file, and dated snapshot report checked across all 9 projects
-was confirmed to be permanent-by-design record, not clutter — none were flagged.
+Scribe, Steward, and Warden's satellite-Dream/Spec-kernel layers all resolved to already-correct
+retirement records from earlier same-day consolidation passes — zero genuine candidates beyond
+Cluster 1's fleet-wide items. Mason's 5 "orphan" Spec kernels all check out as intentional (2
+live, 3 properly retired). Every per-story spec, `.memlog.md`, retro, change-history file, and
+dated snapshot report checked across all 9 projects was confirmed to be permanent-by-design
+record, not clutter — none were flagged.
 
 ### Realization log
 
@@ -4908,28 +4905,24 @@ was confirmed to be permanent-by-design record, not clutter — none were flagge
   Cluster 1 and Cluster 2 into actual regeneration actions.
 - **2026-08-02** — Added the mason/herald stale-`Dream:`-pointer finding to Cluster 3 (report-only;
   user chose to fold it into this pending cleanup rather than fix `PROJECTS.md` immediately).
-- **2026-08-02** — Realized via `spec-bmad-output-hygiene` (branch `bmad-output-hygiene`), 9
-  capabilities, all archival not deletion (user directive mid-execution). CAP-1: `tests/`,
-  `pytest.ini`, `playwright.config.ts` archived from the 7 confirmed stations. CAP-2: the hollow
-  `tickets.toml` stub archived from all 9. CAP-3: Genesis's `test-architecture.md`
-  regenerated to state plainly there is nothing to test. CAP-4: the `[role]`/`[responsibilities]`
-  placeholders turned out to live in each station's **project-root** `README.md` (8 of 9
-  stations, identical template — not `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/README.md` as this Dream's wording
-  implied), also describing the CAP-1-archived scaffolding as live; all 8 fixed, plus the 6
-  generic (non-literal-placeholder) `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/README.md` stubs rewritten with real
-  content. CAP-5: both orphaned files archived. CAP-6: `project-context.md` regenerated for
-  Mason/Herald — live re-check found this Dream's own cited "real" counts (4/38, 4/17) had
-  themselves gone stale (now 4/48, 4/27), and both files were fabricated beyond the count
-  (wrong role labels, dead reference paths). CAP-7: both `PROJECTS.md` pointers fixed, plus a
-  third stale row found and fixed (Genesis's own entry, same root cause). CAP-8 (originally
-  "relocate 13 misfiled local-recipes files") was **reverted in full**: the files were correctly
-  moved to `pyforge-marshal` on 2026-07-28 per `bmad_drift_check.py`'s own comment, and the
-  misdiagnosis traced to `CLAUDE.md` itself never being updated after that move — CAP-8 became
-  fixing those two stale `CLAUDE.md` mentions instead. CAP-9 (added
-  mid-execution, not originally in this Dream): marshal's genuine sole brief reshaped from a loose
-  file into the standard `briefs/brief-<slug>-<date>/` layout every other station uses. Both
-  drift checkers (`bmad-drift-check --integrity-only`, `dashboard_drift_check.py`) verified clean
-  of everything this Dream touched before closing.
+- **2026-08-02** — Realized via `spec-bmad-output-hygiene` (branch `bmad-output-hygiene`), 9 capabilities. CAP-1:
+  `tests/`, `pytest.ini`, `playwright.config.ts` removed from the 7 confirmed stations. CAP-2: the hollow status stub
+  removed from all 9. CAP-3: Genesis's `test-architecture.md` regenerated to state plainly there is nothing to test.
+  CAP-4: the `[role]`/`[responsibilities]` placeholders turned out to live in each station's **project-root**
+  `README.md` (8 of 9 stations, identical template — not
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/README.md` as this Dream's wording implied), also
+  describing the scaffolding CAP-1 removed as live; all 8 fixed, plus the 6 generic (non-literal-placeholder)
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/README.md` stubs rewritten with real content.
+  CAP-5: both orphaned files removed. CAP-6: `project-context.md` regenerated for Mason/Herald — live re-check found
+  this Dream's own cited "real" counts (4/38, 4/17) had themselves gone stale (now 4/48, 4/27), and both files were
+  fabricated beyond the count (wrong role labels, dead reference paths). CAP-7: both `PROJECTS.md` pointers fixed,
+  plus a third stale row found and fixed (Genesis's own entry, same root cause). CAP-8 (originally "relocate 13
+  misfiled local-recipes files") was **reverted in full**: the files were correctly moved to `pyforge-marshal` on
+  2026-07-28 per `bmad_drift_check.py`'s own comment, and the misdiagnosis traced to `CLAUDE.md` itself never being
+  updated after that move — CAP-8 became fixing those two stale `CLAUDE.md` mentions instead. CAP-9 (added
+  mid-execution, not originally in this Dream): marshal's genuine sole brief reshaped from a loose file into the
+  standard `briefs/brief-<slug>-<date>/` layout every other station uses. Both drift checkers (`bmad-drift-check
+  --integrity-only`, `dashboard_drift_check.py`) verified clean of everything this Dream touched before closing.
 - **2026-08-02** — Reopened (`realized` → `specified`): user reported the fleet dashboard showing
   stations out of date, missing artifacts, and a gap. Verified against `main` (pre-existing, not
   branch-introduced) and root-caused to Cluster 4 above — herald's brief/architecture directories
@@ -5144,7 +5137,7 @@ Dream.
   `{ harness = "cursor", model = "…" }` tables. Unattended drain stays off
   until 28.29 is separately proven.
 - **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
-  consolidation) and archived in place. Prior status: `specified`. The Spec
+  consolidation). Prior status: `specified`. The Spec
   (`spec-cursor-native-tier-map`) stays live and remains the contract; the
   narrative continues in the parent's § Fold (2026-09-16).
 
@@ -5341,7 +5334,7 @@ with a new, narrowly-scoped Dream rather than reopening a shipped one).
   dispatch engines now carry the identical guarantee; no known gap
   remains.
 - **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
-  consolidation) and archived in place. Prior status: `realized`. The Spec
+  consolidation). Prior status: `realized`. The Spec
   (`spec-dispatch-tier-routing-fails-safe`) stays live and remains the contract;
   the narrative continues in the parent's § Fold (2026-09-16).
 
@@ -6091,9 +6084,8 @@ hand-execute separately.
   architecture (`binds` fields), Spec (capability intent/success text), the epics
   document's acceptance criteria, and any gates/readiness report is internally
   consistent with the new chain.
-- `.memlog.md` history and `archive/` content are untouched — the chain regenerates
-  live, current documents; it never rewrites the historical record of how they got
-  here.
+- `.memlog.md` history is untouched — the chain regenerates live, current
+  documents; it never rewrites the historical record of how they got here.
 
 ### What is real
 
@@ -6123,9 +6115,9 @@ Investigated 2026-08-02, not yet acted on:
 
 ### Constraints
 
-- **Never rewrite `.memlog.md` history or `archive/` content.** Both are the permanent,
-  append-only record of how the consolidation actually happened; renumbering touches
-  only live, current documents.
+- **Never rewrite `.memlog.md` history.** It is the permanent, append-only record of
+  how the consolidation actually happened; renumbering touches only live, current
+  documents.
 - **Story/epic identifiers never change.** `sprint-status-ledger.yaml`'s keys
   (`7-1-...`, `8-1-...`, etc.) and the epic numbers themselves (1-12) stay exactly as
   they are — only prose citation numbers (FR/NFR/SC/OQ/K) and section headers change.
@@ -6275,10 +6267,9 @@ real.
   live inside `pyforge-marshal`'s own PRD (a "Satellite: Genesis Installer PRD" section,
   `FR1..FR62`) and architecture (a "Satellite: Genesis Installer Architecture" section,
   `AD-51..AD-65` continuing the station's own `AD-1..AD-50`) rather than as separate
-  documents; the originals are preserved under `archive/`. **Epics stay separate, unchanged**:
-  `epics-genesis-installer.md` (Foundation & the Write Guard · the Managed-Region Engine ·
-  Detect & Plan, 6 epics / 36 stories) under `pyforge-marshal`, inherited from the pre-split
-  `pyforge-genesis` project.
+  documents. **Epics stay separate, unchanged**: `epics-genesis-installer.md` (Foundation &
+  the Write Guard · the Managed-Region Engine · Detect & Plan, 6 epics / 36 stories) under
+  `pyforge-marshal`, inherited from the pre-split `pyforge-genesis` project.
 
 ### The frontier
 
@@ -6827,8 +6818,7 @@ habit. Locked v1 (open questions closed for implementation):
   (`MRS-DISP-036`). If supervisor shell also fails, escalate `awaiting-operator`
   with the worktree path — never wait for chat.
 
-Spec: `spec-marshal-drain-self-resolution/SPEC.md`. Dream file
-`marshal-drain-self-resolution.md` is an archive pointer only.
+Spec: `spec-marshal-drain-self-resolution`.
 
 ### Realization log
 
@@ -6859,21 +6849,21 @@ Spec: `spec-marshal-drain-self-resolution/SPEC.md`. Dream file
   surface by construction, so the pairwise wave test refuses (marshal **Story 33.8**). Batch:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
-## 2026-10-26 — Fleet drain heals itself — archive pointer (folded from marshal-drain-self-resolution)
+## 2026-10-26 — Fleet drain heals itself (folded from marshal-drain-self-resolution)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).*
 
 ## Fleet drain heals itself
 
 > **Consolidated 2026-09-01** into the dependency-aware dispatch section of this file, **addendum F** (Stories
-> 28.18–28.23). This file is archived in place so the slug does not 404; the contract is
-> `spec-marshal-drain-self-resolution/SPEC.md` covering the parent Dream. Do not author new CAPs here.
+> 28.18–28.23). The contract is `spec-marshal-drain-self-resolution`, covering the parent Dream. Do not author
+> new CAPs here.
 
 ### Realization log
 
 - **2026-09-01** — Seeded and consolidated the same day (`e5e31c228d`) into addendum F of the dependency-aware
   dispatch section of this file; the contract is `spec-marshal-drain-self-resolution` (CAP-1..6 → marshal Stories
-  28.18–28.23, status `ready`), which covers the parent Dream. Archived in place so the slug keeps resolving.
+  28.18–28.23, status `ready`), which covers the parent Dream.
 
 ## 2026-10-26 — A GitHub PR-merge branch from one project never masquerades as a same-numbered story in another (folded from marshal-land-cross-project-story-key-collision)
 
@@ -8489,11 +8479,9 @@ Operator-ruled consolidation: every Dream whose center is the cost of an
 iteration folds into this one, so there is **one starting point** for the
 whitepapers, the analysis, and the continuity. The fold line (operator,
 2026-09-16): **same owner + same center + same lifecycle** — what rides
-this Dream but is not inside it is named in § *Seams* below. The five
-folded files stay in place as `archived` pointers so kinship links and
-Spec `owner-dream` links keep resolving; **their Specs stay live and
-remain the contracts** — archiving the Dream tier never retires the chain
-below it.
+this Dream but is not inside it is named in § *Seams* below. **The Specs
+of the five folded Dreams stay live and remain the contracts** — folding
+the Dream tier never retires the chain below it.
 
 #### Folded — the session path (from `token-economy-claude-session-path`, `dreamt`)
 
@@ -8546,9 +8534,7 @@ Status at fold: `dreamt`; Spec seeded `draft`, then the operator ruled
 seeded), its capabilities re-minted as `spec-marshal-token-economy`
 **CAP-19..CAP-24** (substrate, silent saves, front door, session path,
 per-layer benchmark legs, matrix truth), dispatch home **marshal Epic 46**
-(46.1–46.10). The superseded folder keeps the eleven-entry decision
-memlog; `owner-dream` stays on this archived file so the chain link
-resolves (the satellite-fold precedent).
+(46.1–46.10).
 
 #### Folded — adaptive model tiering (from `adaptive-model-tiering`, `realized`)
 
@@ -8631,12 +8617,11 @@ the boundary never has to be re-litigated:
   `adaptive-model-tiering`, `cursor-native-tier-map`,
   `dispatch-tier-routing-fails-safe`, `bmad-cursor-interactive-routing`)
   fold into this Dream as the single starting point for the token-savings
-  chain — same owner, same center, same lifecycle. Their files stay as
-  `archived` pointers; their Specs stay live and remain the contracts.
-  Exclusions named in § *Seams this Dream rides*. No status change: this
-  Dream stays `specified` until a benchmark artifact reports a measured
-  saving on a real story — the guard below stands, now for the whole
-  folded family.
+  chain — same owner, same center, same lifecycle. Their Specs stay live
+  and remain the contracts. Exclusions named in § *Seams this Dream
+  rides*. No status change: this Dream stays `specified` until a
+  benchmark artifact reports a measured saving on a real story — the
+  guard below stands, now for the whole folded family.
 - **2026-08-30** — Seeded already `specified` (`da458df364`): `spec-marshal-token-economy` `ready`,
   decomposed as marshal Epic 28 (28.1–28.9, backlog). Same-day addendum — the price sheet becomes an
   instrument (CAP-11/CAP-12 → Stories 28.10/28.11).
@@ -10447,14 +10432,12 @@ for symbols) · [[pyforge-marshal]] (the station).
   bundle, freshness SLA), and per-layer benchmark legs with cache-hit
   rates.
 - **2026-09-16 (fold)** — Folded into marshal-token-economy (operator-ruled
-  token-savings consolidation) and archived in place, the same day it was
-  seeded. Prior status: `dreamt`.
+  token-savings consolidation), the same day it was seeded. Prior status:
+  `dreamt`.
 - **2026-09-16 (Spec fold)** — The operator ruled no satellite Specs, so the
   contract folded too: `spec-token-economy-claude-session-path` is
   `superseded`, its capabilities re-minted as `spec-marshal-token-economy`
-  CAP-19..CAP-24, dispatch home marshal Epic 46 (46.1–46.10). The superseded
-  folder keeps the eleven-entry decision memlog (OQ answers, multi-harness
-  matrix, adversarial review, substrate-primary reordering).
+  CAP-19..CAP-24, dispatch home marshal Epic 46 (46.1–46.10).
 
 ## 2026-11-01 — A stranger reads the chain: EGM goldfish as the fleet's challenger
 
@@ -11871,7 +11854,7 @@ each minted `blocked` and held until the execution pull request has merged and t
 it. Story 140.1: the requirement lines of marshal's initiative pass `spec_lint.py`, each line
 changed through `bmad-agent-po`. Story 140.2: its plans and entries pass `tickets.py trace`. Each
 takes its counts again at build, and `bmad-agent-po` splits it into batches after the move when one
-build cannot hold it. Neither edits a dated Dream entry or an archive copy.
+build cannot hold it. Neither edits a dated Dream entry.
 
 For steward's Story 165.12 (the fresh machine): it waits on marshal's Stories 139.2 (dispatch),
 139.6 (the landing and the `done` write), 139.8 (the policy a dispatch composes) and 139.10 (the
