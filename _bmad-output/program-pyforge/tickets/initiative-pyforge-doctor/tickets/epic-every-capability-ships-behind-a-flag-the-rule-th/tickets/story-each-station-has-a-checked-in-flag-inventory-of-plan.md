@@ -90,7 +90,7 @@ Type / Effort / Deps: feature / M / S-34.2.
 - Do not mint, draft or propose any station's retrofit stories: each Smith mints its own after this lands.
 - Do not add a flag to the tree or change any station's code.
 - Do not make the inventory a detector (no `DETECTOR` marker, no `detectors-ci` row): it reports, the gate judges.
-- Do not import a station's internals; do not edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Do not import a station's internals; do not edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -137,7 +137,7 @@ Type / Effort / Deps: feature / M / S-34.2.
 
 - 2026-09-29 -- implemented: status `in-progress` -> `in-review`; every task done; the intent contract is unchanged.
   Two readings the contract left open, both taken from the Design Notes and recorded here: (1) a resolved path that is
-  itself a document (a `:line` suffix such as `specs/spec-x/SPEC.md:5` hides the suffix from the join's fragment test) is
+  itself a document (a `:line` suffix such as `story-x-plan.md:5` hides the suffix from the join's fragment test) is
   dropped after resolution, so a surface of documents only reads `planning`, not `module`; (2) `routing.py` and `api*.py`
   count as REST only under `dashboard/**` (steward's `dashboard/routing.py` is a route table, warden's top-level
   `routing.py` is an ecosystem classifier), while `station_api.py` counts at the package top level. The join resolves few

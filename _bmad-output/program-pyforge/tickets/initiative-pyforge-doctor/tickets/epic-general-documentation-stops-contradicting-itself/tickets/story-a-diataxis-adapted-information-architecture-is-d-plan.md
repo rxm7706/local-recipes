@@ -86,7 +86,7 @@ spec-and-build pipeline), not general documentation.
 - `docs/reference/` — Reference quadrant home; true reference retained, redirect stubs for moved
   files, mixed files flagged for 22.5 split.
 - `README.md` — read-only; Common Commands / Quick start accounted in MAP as 22.5 targets.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-general-docs-consistency/SPEC.md`
+- The `spec-general-docs-consistency` Spec
   — DOCTOR-CAP-63 success criteria this story satisfies.
 
 ## Tasks & Acceptance

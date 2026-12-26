@@ -129,7 +129,7 @@ Type / Effort / Deps: chore / M / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
   grep -c '^### DW-doctor-cutover-2026-11-10-' _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   ```
 
-- **AC11 — The doctor story statuses agree with the ledger.** Expected: exit 0; every `**Status:**` line of doctor's `tickets.toml` matches its key in `sprint-status-ledger.yaml` (the meta-test's live-tree case; `story-status-check` is a different, repo-wide question, did a `done` feed key land, and stays in the push checks below).
+- **AC11 — The doctor story statuses agree with the ledger.** Expected: exit 0; every `**Status:**` line of doctor's `tickets.toml` matches its key in the sprint ledger (the meta-test's live-tree case; `story-status-check` is a different, repo-wide question, did a `done` feed key land, and stays in the push checks below).
 
   ```bash
   pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py -q -m live_tree -p no:cacheprovider

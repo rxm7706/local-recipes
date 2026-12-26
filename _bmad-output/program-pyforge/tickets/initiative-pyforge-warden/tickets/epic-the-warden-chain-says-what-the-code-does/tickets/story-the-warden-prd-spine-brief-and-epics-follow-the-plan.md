@@ -72,7 +72,7 @@ Type / Effort / Deps: docs / M / S-25.1, S-25.3, S-25.4, S-26.1, S-26.2, S-26.3,
 - Read every verdict from the exit code, never through a pipe.
 
 **Never:**
-- Do not hand-edit `test-architecture.md`, `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit `test-architecture.md` or the initiative ticket.
 - Do not touch `docs/governance/fr-baseline.json`.
 - Do not re-word a capability clause.
 - Do not stamp the spec-surface baseline yourself (doctor Story 58.4 does, once).

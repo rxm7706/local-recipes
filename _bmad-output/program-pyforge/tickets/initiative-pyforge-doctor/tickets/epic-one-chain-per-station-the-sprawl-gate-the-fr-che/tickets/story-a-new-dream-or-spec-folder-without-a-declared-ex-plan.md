@@ -38,7 +38,7 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
 | new Dream, no exemption | docs/dreams/new.md, no frontmatter key | chain-sprawl-unexempted FAIL naming the eight station Dreams | fail |
-| new Spec folder, listed value | specs/spec-x/SPEC.md fold-exemption: cross-station-seam | chain-sprawl-exempt info | none |
+| new Spec folder, listed value | a Spec file under specs/spec-x/ with fold-exemption: cross-station-seam | chain-sprawl-exempt info | none |
 | new folder, unlisted value | fold-exemption: because | chain-sprawl-unexempted FAIL | fail |
 | baseline entry | any pre-ruling path | no finding | none |
 | story spec file | specs/spec-25-1-….md | excluded, no finding | none |

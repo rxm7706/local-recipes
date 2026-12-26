@@ -114,7 +114,7 @@ returns `None` there for real).
 - `models.py` + `report.py` + `data/report-schema.json` -- add the additive `advisory` slot end-to-end -- mirrors the `actuation` precedent, no schema bump.
 - `cli.py` -- thread `advisory_notes` through `plugin_context` into the report/render calls -- the note actually reaches output.
 - `tests/unit/test_tea_advisory.py` + `tests/unit/test_cli_doctor.py` -- cover the I/O matrix -- proves fail-open and no-verdict-influence.
-- both `sprint-status-ledger.yaml` / `tickets.toml` -- flip `11-2-...` to `done`.
+- both the sprint ledger and `tickets.toml` -- flip `11-2-...` to `done`.
 
 **Acceptance Criteria:**
 - Given the `tea-test-review` binary absent from PATH (true in the `pyforge-warden` pixi env), when `--doctor` runs, then a `tea` check appears with `ok=True` and a message naming the absence.

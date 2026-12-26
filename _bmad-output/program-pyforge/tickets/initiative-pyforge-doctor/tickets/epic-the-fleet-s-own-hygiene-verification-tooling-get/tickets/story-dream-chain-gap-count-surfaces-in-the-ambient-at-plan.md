@@ -279,7 +279,7 @@ ruff-clean against the file's 12-finding pre-existing baseline.
     Fixed: one docstring sentence recording the intent (a future FAIL-status unevaluable item
     must not silently vanish).
   - `[low]` `[defer -> DW-FU-12-4]` Blind Hunter: pre-existing foreign defect surfaced
-    incidentally — `spec-dream-to-code-model-self-verification/SPEC.md:13`'s glob-less,
+    incidentally — the `spec-dream-to-code-model-self-verification` Spec's glob-less,
     trailing-slash surface entry (`.claude/skills/conda-forge-expert/tests/meta/`) matches
     nothing under `chain.py::_glob_to_re`'s exact-match rule; the directory is actually
     governed by pyforge-mason's `spec-packaging-factory` blanket glob. Minted into doctor's

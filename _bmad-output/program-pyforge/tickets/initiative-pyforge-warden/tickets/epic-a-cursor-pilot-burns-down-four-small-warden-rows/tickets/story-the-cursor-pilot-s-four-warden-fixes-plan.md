@@ -105,7 +105,7 @@ Ledger key: `38-1-the-cursor-pilot-s-four-warden-fixes`. Type / Effort / Deps: f
 - Commit messages carry no `Co-Authored-By` line and no AI attribution, and a subject never starts with `Story N.M: `.
 
 **Never:**
-- Hand-edit the initiative ticket or `sprint-status-ledger.yaml`; edit or add a row's `location:` or `summary:` line; change
+- Hand-edit the initiative ticket; edit or add a row's `location:` or `summary:` line; change
   `data/report-schema.json`.
 - Push with `PYFORGE_PREFLIGHT_SKIP=1`, merge, open the pull request, or use `--admin`.
 - Take on a fix that grows past about 30 lines of production code, or needs a ruling, a governance file, a Spec text

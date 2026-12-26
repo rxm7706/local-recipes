@@ -48,7 +48,7 @@ Both new `Source` members register in `sources.REGISTRY` with
 (matching each script's own current `DETECTOR` declaration — reclassifying
 `story_status`'s scope, despite it touching `~/.bmad-loops`, is out of this
 story's surface; preserve, don't redesign). Marshal's existing pre-write
-guards (`promote_sprint_status.py`, `--project` scoping) are untouched.
+guards (the ledger promote script, `--project` scoping) are untouched.
 
 **Block If:** nothing identified — both scripts' logic is fully read-only and
 already proven live in CI/pixi tasks.

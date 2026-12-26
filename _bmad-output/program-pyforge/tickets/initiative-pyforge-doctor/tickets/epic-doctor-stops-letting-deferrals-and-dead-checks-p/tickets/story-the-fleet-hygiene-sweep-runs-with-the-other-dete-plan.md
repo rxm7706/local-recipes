@@ -201,7 +201,7 @@ Status: done
 - The sweep adds about 17-21 s to the repo-scope detectors run (one `git grep` per candidate).
 - DW-FU-9-2 stands: an unreadable `_bmad-output/projects` crashes `hygiene.gather`, which `detectors.py` reads as `unknown`, never green.
 - Five orphan-file WARNs are now standing output; judging each file belongs to herald, marshal and steward.
-- The aggregate's current exit 1 (marshal 79.1 `ledger-direction`) needs marshal's `sprint-ledger-sync`, not this story.
+- The aggregate's current exit 1 (marshal 79.1 `ledger-direction`) needs marshal's ledger sync, not this story.
 - The regenerated `docs/` stamps read `-dirty` (as the previous ones did); `--check` does not depend on the stamp.
 
 ## Criteria (Story 38.3)

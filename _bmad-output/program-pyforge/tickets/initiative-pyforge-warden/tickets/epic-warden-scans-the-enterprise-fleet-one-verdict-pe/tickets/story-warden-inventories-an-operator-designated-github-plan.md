@@ -82,8 +82,7 @@ clauses still hold (below). Three rulings:
 **History (kept for the record; superseded where the re-scope above says so).**
 - *Minted `blocked` 2026-09-28* on steward Story 75.1 (the GHE host credentials).
 - *Gate cleared 2026-10-10.* 75.1 is `done` on main (PR #1664, merge `b106386842`, an ancestor of `origin/main`). The
-  operator ruled "yes flip the six cleared stories and dispatch them"; the key moved `blocked -> backlog` through a
-  worktree-local Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`.
+  operator ruled "yes flip the six cleared stories and dispatch them"; the key moved `blocked -> backlog`.
 - *Since minting (re-read 2026-10-10; Story 16.2 landed first, PR #1974, merge `868eb82717`).* These notes still hold:
   - **`FleetRepo` already exists** at `django_warden_fabric/models.py:54`, with this story's fields (organisation,
     full name, default branch, clone URL, archived, last-seen) and the unique (organisation, full name) constraint. It
@@ -220,7 +219,7 @@ Parent Spec capability: `spec-pyforge-warden` WARDEN-CAP-26 (FR-43); the 2026-10
 credential wording for this story.
 Dream: `docs/dreams/pyforge-warden.md` § Realization log → *2026-09-28 (night) — Proposed: the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the enterprise fleet* and *2026-10-11 — Ruled: the fleet is an operator-designated github.com organisation, read through the operator's `gh` login, and never named in a tracked file*.
 Ledger key: `16-1-warden-inventories-a-ghe-organisation-s-repos`.
-Ledger status at mint: `blocked` — until steward Story 75.1 (GHE host credentials) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (75.1 `done`), through the Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`. Re-scoped 2026-10-11 by the operator's rulings; key and status unchanged.
+Ledger status at mint: `blocked` — until steward Story 75.1 (GHE host credentials) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (75.1 `done`). Re-scoped 2026-10-11 by the operator's rulings; key and status unchanged.
 Deps: — (steward Story 75.1 no longer required, 2026-10-11).
 
 ## Verification

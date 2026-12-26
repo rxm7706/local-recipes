@@ -192,7 +192,7 @@ collision-abort redesign), not something this story silently leaves incomplete.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_deferred_work.py` — 5 new
   tests: summary-match positive/negative, fingerprint-match positive/negative, and the anonymous
   (position-based) path sharing the same exemption.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-deferred-work-visibility/SPEC.md`
+- The `spec-deferred-work-visibility` Spec
   — new DOCTOR-CAP-45.
 - This spec file (new).
 

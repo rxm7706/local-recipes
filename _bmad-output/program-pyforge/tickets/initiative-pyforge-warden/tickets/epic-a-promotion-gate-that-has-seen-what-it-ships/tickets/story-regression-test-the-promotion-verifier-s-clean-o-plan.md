@@ -84,7 +84,7 @@ pyforge-warden.
   - `[low]` `[patch]` Refusal tests did not assert the `::error::` GitHub Actions prefix required by the I/O matrix — added `_assert_refused` helper and prefix checks on all refusal paths.
   - `[low]` `[patch]` Nested-status refusal test omitted the `"does not promote"` suffix assertion present on the top-level test — unified via `_assert_refused`.
   - `[low]` `[patch]` No case for conflicting top-level vs nested status or for a present `warden` object with no resolvable status — added `test_top_level_status_wins_over_conflicting_nested_clean` and `test_missing_resolved_status_is_refused`.
-  - `[false]` `[reject]` Ledger flip missing from diff — refuted: `sprint-status-ledger.yaml` was updated in the same run before finalize.
+  - `[false]` `[reject]` Ledger flip missing from diff — refuted: the sprint ledger was updated in the same run before finalize.
   - `[false]` `[reject]` `"fail"` refusal untested leaves real rungs unexercised — partially refuted by patch; remaining lattice tokens now covered; epic wording used colloquial "fail" but verifier is string-compare only.
   - `[false]` `[reject]` Subprocess calls need a timeout — rejected: no hung-verifier incident; other platform tests are inconsistent on this; adding timeout is speculative complexity.
   - `[false]` `[reject]` Edge strings like `""` or whitespace-padded `"clean"` must be fixture-tested — rejected: story requires behavioral proof of the `!= "clean"` gate, not exhaustive string normalization; empty string is still non-clean and covered indirectly.

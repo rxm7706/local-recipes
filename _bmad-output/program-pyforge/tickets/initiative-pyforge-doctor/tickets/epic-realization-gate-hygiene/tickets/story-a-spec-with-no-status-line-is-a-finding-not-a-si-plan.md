@@ -126,7 +126,7 @@ Status: done
 - `board.py` — missing-key branch + reordered DEFERRED_SPECS guard
 - `test_sources_board_chain_completeness.py` — fixture tests + unreadable-spec expectation update
 - `test_sources_board.py` — live-tree zero-missing guard
-- `spec-sprint-status-promotion-regression-guard/SPEC.md` — Class-B `status: shipped` flip
+- the `spec-sprint-status-promotion-regression-guard` Spec — Class-B `status: shipped` flip
 - This story spec — dispatch metadata
 
 **Review:** 0 patches applied, 0 deferred, 14 findings rejected (6 false, 1 low, 7 out-of-scope/doc). Edge-case hunter: none. Verification-gap: none.

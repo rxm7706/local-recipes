@@ -20,7 +20,7 @@ declared_low_risk: false
 
 **Problem:** the operator expects a done epic to reopen when a story is added to it. The two ledger tools disagree on that.
 
-- **The sync reopens it.** `sprint-ledger-sync` (`scripts/promote_sprint_status.py` `apply_epic_rollups`, since marshal Story 28.24, 2026-09-10) recomputes every `epic-N` row from its stories. A new `backlog` story under `epic-85: done` therefore writes `epic-85: in-progress`.
+- **The sync reopens it.** The ledger sync (the ledger promote script's `apply_epic_rollups`, since marshal Story 28.24, 2026-09-10) recomputes every `epic-N` row from its stories. A new `backlog` story under `epic-85: done` therefore writes `epic-85: in-progress`.
 - **The guard refuses it.** `ledger-regression` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` `_check`, `TERMINAL = {"done"}`; blocking in Detectors since the 2026-09-14 ruling) parses epic keys like story keys. It reports the reopen as `done-key-regressed: 1 story key(s) moved out of done`, which it is not. Measured on 2026-10-04: chaining marshal Story 85.4 under Epic 85 exited 2, with key `epic-85`, `done -> in-progress`.
 - **The sibling has the same gap.** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` (`MARSHAL_DURABILITY`, working tree against `HEAD`, around :510) would flag the same reopen before the commit.
 - **Epic keys still need guarding.** On 2026-10-03, three landing promotions on `main` (`1be676d263`, `fd328844d6`, `cc137c9faa`) dropped `epic-66`, `epic-35` and `epic-17` from `done` to `backlog` while every story in them stayed `done`. Main's Detectors went red on each push. Those were bad roll-ups, and the guard was right.
@@ -52,7 +52,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Never exempt epic keys wholesale. Never weaken the check for a story key, a deleted key or a re-key.
-- Never change `promote_sprint_status.py`'s roll-up. It already does what the operator expects.
+- Never change the ledger promote script's roll-up. It already does what the operator expects.
 
 **Overlap:** Story 41.2 also edits `sources/ledger.py` and `sources/marshal.py` (one status parser, one terminal test). Whichever lands second keeps this rule.
 

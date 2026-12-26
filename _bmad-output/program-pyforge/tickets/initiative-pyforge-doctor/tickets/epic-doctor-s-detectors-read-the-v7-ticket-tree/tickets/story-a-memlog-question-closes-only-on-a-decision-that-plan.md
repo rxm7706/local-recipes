@@ -126,7 +126,7 @@ reaches around the store adapter.
   naming the first). The check code and the WARN do not change. The adapter is not extended. The three unit tests of the
   old function are restated to the new one, and the fixture `spec-charter-closed/.memlog.md` now closes its question the
   way the rule asks (its old decision, `KEEP guild`, named nothing).
-- `82eb6ac866`: the live test `test_gather_live_charter_case` asserted over a path that ended `spec-pyforge-charter/SPEC.md`
+- `82eb6ac866`: the live test `test_gather_live_charter_case` asserted over the path of the charter Spec's own file under `spec-pyforge-charter/`
   (no finding can carry it since the fold) and so held nothing; it now holds, over the nine real memlogs, that the finding
   is there exactly when a ticket lists fewer questions than its memlog leaves open and that it names every one.
 

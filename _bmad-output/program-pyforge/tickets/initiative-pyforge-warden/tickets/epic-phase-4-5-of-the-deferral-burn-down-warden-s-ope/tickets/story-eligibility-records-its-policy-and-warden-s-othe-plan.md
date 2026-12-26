@@ -41,7 +41,7 @@ Type / Effort / Deps: fix / L / —.
 
 **Always:** Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. Keep `warden scan` the sole PR verdict and the frozen report schema additive-only. Reconcile every Spec `spec-surface` names for a governed path (a memlog entry naming the path, then a scoped stamp; AGENTS.md pre-PR item 5).
 
-**Never:** Never add a second verdict or change the exit-code lattice. Never change what an adapter emits per observation (reconciliation belongs to the union). Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** Never add a second verdict or change the exit-code lattice. Never change what an adapter emits per observation (reconciliation belongs to the union). Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket.
 
 </intent-contract>
 

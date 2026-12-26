@@ -93,7 +93,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not change `_LIVE_STATUSES`, the HARD checks, the per-CAP WARN, or the finding's message or kind.
 - Do not write or edit `docs/foundry/capability-ledger.yaml` to make a finding go away.
 - Do not import `pyforge.steward` or `pyforge.scribe` (the module's independence note).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket, and do not edit `spec-foundry-capability-ledger`.
+- Do not hand-edit any initiative ticket, and do not edit `spec-foundry-capability-ledger`.
 
 ## I/O & Edge-Case Matrix
 
@@ -124,8 +124,8 @@ Type / Effort / Deps: fix / S / —.
   committed after the PIN and then deleted in the working tree without a commit. That is the fixture for the gone-path test.
 - `gather` wraps `_gather` in `degrade_on_exception`, so an unguarded `FileNotFoundError` would surface as a degraded
   finding, not a raise. The gone-path test therefore asserts no non-OK finding at all, not only "no exception".
-- Read-only: `docs/foundry/capability-ledger.yaml`, `spec-foundry-capability-ledger`, `sprint-status-ledger.yaml`, every
-  the initiative ticket.
+- Read-only: `docs/foundry/capability-ledger.yaml`, `spec-foundry-capability-ledger`, every
+  initiative ticket.
 
 ## Tasks & Acceptance
 
@@ -170,7 +170,7 @@ Flag: `flag-exempt: detector-or-gate` (a detector's own logic; a flag-OFF detect
 ### 2026-09-29 — Review pass
 - verdicts: 18 findings — high 0, medium 1, low 12, false 5, maybe-false 0
 - findings:
-  - `[low]` `[patch]` Blind Hunter: `except OSError` skips any unreadable Spec, not only a gone one — the intent says a *gone* path is skipped. Normal `specs/*/SPEC.md` paths already degrade earlier (`iter_live_specs` reads them unguarded: measured IsADirectoryError -> one degraded WARN), so only an off-glob nested path was silently skipped (measured: `ok`). Fixed: the guard is now `except FileNotFoundError, NotADirectoryError`; test `test_post_pin_spec_present_but_unreadable_degrades_not_skips` added, and the widened-guard mutant fails it. The Code Map and Tasks wording said "unreadable" and now says "gone".
+  - `[low]` `[patch]` Blind Hunter: `except OSError` skips any unreadable Spec, not only a gone one — the intent says a *gone* path is skipped. Normal Spec paths under `specs/*/` already degrade earlier (`iter_live_specs` reads them unguarded: measured IsADirectoryError -> one degraded WARN), so only an off-glob nested path was silently skipped (measured: `ok`). Fixed: the guard is now `except FileNotFoundError, NotADirectoryError`; test `test_post_pin_spec_present_but_unreadable_degrades_not_skips` added, and the widened-guard mutant fails it. The Code Map and Tasks wording said "unreadable" and now says "gone".
   - `[low]` `[reject]` Blind Hunter: the file is read before the `classified_paths` / extracted checks — at most a few dozen post-PIN Specs are read, and no result changes; the intent puts the read right after the two path tests.
   - `[low]` `[reject]` Blind Hunter: whole-file read for a frontmatter test, and no shared `_is_live` helper — negligible I/O, and a helper for two call sites is speculative; "live means the same" holds because both sites use `_frontmatter` + `_LIVE_STATUSES`.
   - `[low]` `[reject]` Blind Hunter: quoted status, trailing comment and BOM are untested — a quoted status is a false claim (measured: `_frontmatter` parses `'ready'` and `"in-progress"` as live); a trailing comment or BOM would equally hide a Spec from `iter_live_specs`, and none of the 171 the initiative ticket files uses either (statuses: absorbed 153, ready 14, archived 3, draft 1). A fix would add parsing to a shared helper.

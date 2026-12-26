@@ -19,7 +19,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the review's
 **HARD boundaries:**
 - The catalog's exit 0 (current) and 1 (stale), its `--root` option and the page do not move; only a failed git listing gains exit 2 (could not run), the code `docs-currency` already reads as could-not-run.
 - `DW-doctor-80-1-1` stays `open`; only its `evidence:` line moves, never its `location:`.
-- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of the initiative ticket.
 
 ## Outcome
 
