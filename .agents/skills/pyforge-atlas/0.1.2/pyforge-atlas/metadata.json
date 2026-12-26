@@ -11,7 +11,7 @@
   "confidence_tier": "Forge",
   "spec_version": "1.3",
   "generation_date": "2026-12-17T03:18:36Z",
-  "description": "Kedro/Dagster/DuckDB factory intelligence for conda-forge (pyforge.atlas). Use when running atlas pipelines, listing catalog datasets, or reading the station MCP surface. Invoke via `pyforge atlas \u2026` (canopy:FR-13) \u2014 do not import pyforge.atlas internals. Do not use for conda-forge recipe authoring (conda-forge-expert) or the legacy orchestrator skill (cf-atlas-legacy). Do not use to author station personas; the persona (bmad-agent-atlas) consults this skill.",
+  "description": "Kedro/Dagster/DuckDB factory intelligence for conda-forge (pyforge.atlas). Use when running atlas pipelines, listing catalog datasets, or reading the station MCP surface. Invoke via `pyforge atlas \u2026` (canopy:FR-13) \u2014 do not import pyforge.atlas internals. Do not use for conda-forge recipe authoring (conda-forge-expert). Do not use to author station personas; the persona (bmad-agent-atlas) consults this skill.",
   "language": "python",
   "exports": [
     "main",

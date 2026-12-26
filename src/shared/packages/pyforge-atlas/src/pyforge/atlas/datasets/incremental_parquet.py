@@ -2,8 +2,8 @@
 
 Story A3 (FR-3 per-dataset TTLs; FR-4 the dataset is
 the resumability primitive; AD-5 incremental state is a dataset concern). This class encapsulates
-the legacy ``*_fetched_at`` row-level TTL gate (cf-atlas-legacy
-``atlas_phase._TTL_GATED`` — ``F→downloads_fetched_at``, ``H→pypi_version_fetched_at``,
+the legacy ``*_fetched_at`` row-level TTL gate (conda-forge-expert's
+``scripts/atlas_phase.py``, ``_TTL_GATED`` — ``F→downloads_fetched_at``, ``H→pypi_version_fetched_at``,
 ``K→github_version_fetched_at``, …; reset = timestamps NULLed, nothing deleted)
 into a single Kedro dataset so that **no node ever re-implements checkpoint / TTL /
 backoff** and resumability is Kedro-native (runner + persisted Parquet — there is
