@@ -7,7 +7,7 @@ scope: 'spec-python-agent-platform — the invariant set shared by the 12 storie
 status: final
 created: '2026-08-14'
 binds: [CAP-1, CAP-2, CAP-3, CAP-4, CAP-5, CAP-6]
-companion-of: ../../../../../../../archive/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+companion-of: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
 sources: []
 ---
 > **Qualified `pap:` 2026-09-08.** These ids are now written `pap:AD-n`, matching how every cross-Spec

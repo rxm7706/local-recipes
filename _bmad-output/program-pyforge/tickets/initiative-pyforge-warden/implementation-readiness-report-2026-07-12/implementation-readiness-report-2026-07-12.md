@@ -7,8 +7,8 @@ stepsCompleted:
   - step-05-epic-quality-review
   - step-06-final-assessment
 documentsIncluded:
-  prd: planning-artifacts/prd.md
-  architecture: planning-artifacts/architecture.md
+  prd: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
+  architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md
   epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
 assessmentScope: full go/no-go (PRD + architecture + epics; re-run of the 2026-07-11 PRD-only pass)

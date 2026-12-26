@@ -94,7 +94,7 @@ the epic file's `covers:`), and in the entry's plan (`## Covers (v7 ids)`, citin
 lists its ids under `## Requirements` (Epics 14, 15, 16, 18, 25 and 26), the new id's line is added, rendered from the
 initiative ticket.
 
-| Id | Entries | Evidence (`archive-v6/epics.md`, the Story's `**FR/AD:**` line) |
+| Id | Entries | Evidence (the Story's `**FR/AD:**` line) |
 | --- | --- | --- |
 | `WARDEN-REQ-41` (FR-41) | 14.1 to 14.4, 16.3, 16.6 | lines 897, 908, 919, 935 (`CAP-24 (FR-41)`), 1025, 1068 (`CAP-26 (FR-43), CAP-24 (FR-41)`) |
 | `WARDEN-REQ-42` (FR-42) | 15.1, 15.2 | lines 955, 971 (`CAP-25 (FR-42)`) |

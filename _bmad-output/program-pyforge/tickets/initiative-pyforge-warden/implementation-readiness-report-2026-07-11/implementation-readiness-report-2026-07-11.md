@@ -7,7 +7,7 @@ stepsCompleted:
   - step-05-epic-quality-review
   - step-06-final-assessment
 documentsIncluded:
-  prd: planning-artifacts/prd.md
+  prd: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
   architecture: null
   epics: null
   ux: null

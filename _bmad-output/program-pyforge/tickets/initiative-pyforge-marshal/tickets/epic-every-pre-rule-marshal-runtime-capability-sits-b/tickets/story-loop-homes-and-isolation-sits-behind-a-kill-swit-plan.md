@@ -12,7 +12,7 @@ flag:
   provider: openfeature-file
   default: {production: on, staging: on, dev: on}
   scope: global
-  fallback: "`marshal factory spin` is listed disabled and refuses with usage code 2"
+  fallback: "`marshal homes` is listed disabled and refuses with usage code 2"
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 110.38"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md

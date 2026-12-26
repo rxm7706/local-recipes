@@ -3,8 +3,6 @@ epic: epic-supervised-unattended-runs
 date: '2026-08-06'
 ---
 
-<!-- from v6 retros/epic-3-retro-2026-08-06.md -->
-
 # Epic 3 Retrospective: Supervised unattended runs
 
 **Date:** 2026-08-06

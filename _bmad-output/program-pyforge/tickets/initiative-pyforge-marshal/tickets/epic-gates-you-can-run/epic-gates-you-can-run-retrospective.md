@@ -3,8 +3,6 @@ epic: epic-gates-you-can-run
 date: '2026-08-06'
 ---
 
-<!-- from v6 retros/epic-2-retro-2026-08-06.md -->
-
 # Epic 2 Retrospective: Verify commands are gated, honestly
 
 **Date:** 2026-08-06

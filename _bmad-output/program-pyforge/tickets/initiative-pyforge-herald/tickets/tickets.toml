@@ -201,7 +201,7 @@ covers = ["HERALD-CAP-53", "HERALD-REQ-36", "HERALD-REQ-37"]
 id = 29
 slug = "epic-each-current-export-is-also-kept-in-object-stora"
 title = "Each current export is also kept in object storage (spec-pyforge-herald CAP-54)"
-description = "Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the airgapped-decks intake (`archive/docs/intake/airgapped_pptx_architecture_specification.md`)."
+description = "Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the airgapped-decks intake."
 covers = ["HERALD-CAP-54", "HERALD-REQ-38", "HERALD-REQ-39"]
 after = [{ epic = 28, needs = "28.1" }]
 

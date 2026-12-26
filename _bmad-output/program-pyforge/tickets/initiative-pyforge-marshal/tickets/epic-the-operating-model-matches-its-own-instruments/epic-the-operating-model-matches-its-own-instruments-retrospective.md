@@ -3,8 +3,6 @@ epic: epic-the-operating-model-matches-its-own-instruments
 date: '2026-09-07'
 ---
 
-<!-- from v6 retros/epic-32-retro-2026-09-07.md -->
-
 # Epic 32 — fleet consistency standard
 
 Hand-authored from the session's own record (commits, detector runs, suite output) rather

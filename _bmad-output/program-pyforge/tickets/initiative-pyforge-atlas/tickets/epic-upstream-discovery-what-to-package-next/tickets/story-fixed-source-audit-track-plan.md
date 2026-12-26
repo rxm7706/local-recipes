@@ -10,9 +10,8 @@ review_loop_iteration: 0
 followup_review_recommended: false # confirmed after review — 1 medium + 2 low patches, all localized to one new function + its tests; not significant enough to warrant an independent follow-up pass
 context: [
   '{project-root}/_bmad-output/implementation-artifacts/epic-13-context.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/SPEC.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/org-audit-precedent.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md',
 ]
 warnings: [oversized]
 ---

@@ -8,7 +8,7 @@ updated: "2026-10-15"
 scope: "everything atlas landed since retro-pyforge-atlas-2026-09-20 — Epics 25, 26, 27, 28, 29 and 31 (all done), the Story 20.4 and 27.1 follow-up reviews, the four 2026-10-04 hotfixes, and Epic 30 (minted 2026-10-14, backlog, not reviewed here)"
 basis: "git log --first-parent --since=2026-09-20 origin/main -- src/shared/packages/pyforge-atlas _bmad-output/projects/pyforge-atlas, at 17ca13adaa;
   gh pr list (merged atlas PRs since 2026-09-20);
-  planning-artifacts/sprint-status-ledger.yaml (tracked twin); _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml (Epics 24-31);
+  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml (Epics 24-31);
   the tracked story specs spec-25-1 through spec-31-1 (Review Triage Log, Spec Change Log, Auto Run Result);
   _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md;
   steward spec-103-5 (its review, nit 5); steward spec-98-1;

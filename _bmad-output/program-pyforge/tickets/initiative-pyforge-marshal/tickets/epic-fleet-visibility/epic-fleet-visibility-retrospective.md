@@ -3,8 +3,6 @@ epic: epic-fleet-visibility
 date: '2026-08-07'
 ---
 
-<!-- from v6 retros/epic-5-retro-2026-08-07.md -->
-
 # Epic 5 Retrospective: Fleet visibility
 
 **Date:** 2026-08-07

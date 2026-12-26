@@ -440,7 +440,7 @@ covers = ["CORE-CAP-10"]
 id = 64
 slug = "epic-a-dispatch-carries-its-own-scope-never-the-share"
 title = "A dispatch carries its own scope, never the shared marker (spec-pyforge-marshal CAP-273)"
-description = "Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed under the bmad-switch-scope-enforcement fold: `marshal factory dispatch pyforge-marshal 46.9` was refused `MRS-DISP-041` while pyforge-steward held the primary checkout's shared marker and both links, and on 2026-09-27 the marker still names pyforge-steward — only one station is dispatchable at a time."
+description = "Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed: a dispatch reads its scope from the station the command names, so stations are dispatched side by side."
 covers = ["MARSHL-CAP-273", "MARSHL-REQ-219", "MARSHL-REQ-40"]
 
 [[epic]]

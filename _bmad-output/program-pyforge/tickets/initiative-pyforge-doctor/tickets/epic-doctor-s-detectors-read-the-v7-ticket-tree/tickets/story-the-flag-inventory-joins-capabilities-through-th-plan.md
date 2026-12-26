@@ -105,7 +105,7 @@ guard names the eleven constants of the six rows against the new baseline).
 DW-doctor-83-12 closes: its six baseline rows left. DW-doctor-83-6 (every capability unresolved on the converted
 tree) is satisfied by this regeneration.
 
-| Station | v6 | start | after | Unflagged runtime v6 → after |
+| Station | before the move | start | after | Unflagged runtime, before → after |
 |---|---|---|---|---|
 | atlas | 42 / 73 | 0 / 0 | 47 / 73 | 5 → 5 |
 | doctor | 16 / 101 | 0 / 0 | 72 / 107 | 1 → 2 |

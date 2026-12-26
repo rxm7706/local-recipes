@@ -7,8 +7,6 @@
   "shipped_spec_history": [
     {
       "version_target": "v8.6.0",
-      "spec_path": "archive/docs/specs/cfe-shipped-releases.md",
-      "spec_path_note": "The original `docs/specs/atlas-appthreat-deep-signals.md` no longer exists — it was folded into the consolidated shipped-releases archive by commit 1aeaf12cee ('consolidate shipped releases into archive', 23→13 specs). Verified 2026-07-25: the old path is absent from the working tree; `cfe-shipped-releases.md` carries the AppThreat entry.",
       "mirror_path": null,
       "mirror_path_note": "Was `implementation-artifacts/spec-appthreat-deep-signals.md`. Verified MISSING 2026-07-25 — implementation-artifacts is Tier 3 (gitignored, local-only), so this mirror did not survive. Ground truth is the shipped commits below plus the skill CHANGELOG v8.6.0 entry.",
       "scope": "AppThreat deep signals — EPSS scores (FIRST.org CSV) + CWE category rollup (MITRE Research Concepts catalog) shipped via Waves A + B; Phase T blint hardening + Phase U EPSS overlay phase + withdrawn-advisory filter CANCELLED at Wave C verify-don't-assume verification (low signal / redundant / vdb pre-filters at ingest); the atlas schema round-tripped 23 → 24 → 25 (v24 provisioned for Waves B/C, v25 dropped the Wave-C-cancelled surface).",
@@ -22,9 +20,7 @@
         "592b18089a"
       ],
       "retro_path": null,
-      "retro_path_note": "Was `implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md`. Verified MISSING 2026-07-25 — Tier-3 (gitignored) artifact, not durable. Referenced by CHANGELOG v8.6.0 line 457.",
-      "proposal_path": "_bmad-output/projects/local-recipes/planning-artifacts/change-history/sprint-change-proposal-2026-05-24-v8.6.0.md",
-      "proposal_path_note": "CORRECTED 2026-07-25: previously pointed at `planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md`. The file lives under `planning-artifacts/change-history/` — bmad_drift_check.check_archive_hygiene() raises a HARD `archive-misplaced` finding for any sprint-change-proposal left at the planning-artifacts top level, so the archived path is the only valid one."
+      "retro_path_note": "Was `implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md`. Verified MISSING 2026-07-25 — Tier-3 (gitignored) artifact, not durable. Referenced by CHANGELOG v8.6.0 line 457."
     }
   ],
   "repository_type": "monorepo",
@@ -187,16 +183,15 @@
       "part_id": "bmad-infra",
       "display_name": "BMAD infrastructure",
       "project_type_id": "infra",
-      "description": "BMAD-METHOD v6.10.0 installer + multi-project planning layout, with a separately-managed SKF module v2.0.1 layered on (`_bmad/_config/skf-manifest.yaml`). Six-layer config merge; 93 directories under .claude/skills/ = 89 real skills + 4 non-skill support dirs. Hosts 14 BMAD projects in a single repo. Active-project resolution is `--project <slug>` > `BMAD_ACTIVE_PROJECT` > `_bmad/custom/.active-project` marker > none. CRITICAL: the marker is only HALF the switch — two gitignored symlinks, `_bmad-output/planning-artifacts -> projects/<slug>/planning-artifacts` and `_bmad-output/implementation-artifacts -> projects/<slug>/implementation-artifacts`, are the other half, because `_bmad/bmm/config.yaml` hard-codes `planning_artifacts: {project-root}/_bmad-output/planning-artifacts` and that key does NOT compose with a project's `output_folder` override. Marker and symlinks must always agree; `scripts/bmad-switch` re-points the symlinks atomically and writes the marker last. HARD RULE (2026-07-25): parallel agents MUST address projects by physical path and MUST NOT call `scripts/bmad-switch` — it mutates per-working-tree global state that no agent holds a lock on. Execution is driven by `bmad-loop`, an external deterministic orchestrator.",
+      "description": "BMAD-METHOD installer and the program tree: one program, `_bmad-output/program-pyforge/`, with an initiative for each station and one for the guild. Each initiative holds its ticket, its memlog and a ticket tree of epics, Stories and plans. The active project is named per call, with `--project <slug>` or `BMAD_ACTIVE_PROJECT`; a parallel agent addresses an initiative by its path. The Skill Forge module is installed beside it. Every skill is a real folder under `.agents/skills/`, and each harness folder holds only links.",
       "root_paths": [
         "_bmad/",
         "_bmad-output/",
-        "scripts/bmad-switch",
         ".bmad-loop/"
       ],
       "key_tech": [
-        "BMAD-METHOD v6.10.0",
-        "SKF module v2.0.1",
+        "BMAD-METHOD",
+        "Skill Forge",
         "bmad-loop >=0.9.0 (external deterministic orchestrator)",
         "Python 3.12",
         "TOML (config layers)",
@@ -238,21 +233,7 @@
       "active_project_resolution_priority": [
         "--project <slug> CLI flag",
         "BMAD_ACTIVE_PROJECT env var",
-        "_bmad/custom/.active-project marker file",
         "fallback: global config only"
-      ],
-      "active_project_symlinks": [
-        "_bmad-output/planning-artifacts -> projects/<slug>/planning-artifacts",
-        "_bmad-output/implementation-artifacts -> projects/<slug>/implementation-artifacts"
-      ],
-      "installed_skills_dirs": 93,
-      "installed_skills": 89,
-      "installed_skills_note": "CORRECTED 2026-07-25. `.claude/skills/` holds 93 directories, of which 4 have no SKILL.md and are support directories, not skills: `cf-atlas-legacy`, `data`, `knowledge`, `shared`. Real skill count is 89. The prior entry (65 dirs / 64 real / one stray `data/`) was superseded on every number. Rebuild target = 89 real skills; the 4 support dirs are content, not skills.",
-      "installed_skills_non_skill_dirs": [
-        "cf-atlas-legacy",
-        "data",
-        "knowledge",
-        "shared"
       ],
       "installed_skills_breakdown": {
         "bmad": 51,
@@ -278,7 +259,7 @@
       ],
       "specs": {
         "total": 22,
-        "path_pattern": "_bmad-output/projects/<slug>/planning-artifacts/specs/spec-*/SPEC.md",
+        "path_pattern": "_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/initiative-pyforge-<station>.md",
         "local_recipes_owned": [
           "spec-enterprise-airgap",
           "spec-factory-console",
@@ -295,8 +276,7 @@
       },
       "tier_model": {
         "tier_0_dream": "docs/dreams/*.md — tracked, permanent",
-        "tier_1_legacy_intake_spec": "archive/docs/specs/*.md — the legacy tier, retired 2026-10-10 (doctor Story 37.1); `docs/specs/` no longer exists",
-        "tier_2_spec_and_planning": "_bmad-output/projects/<slug>/planning-artifacts/ — tracked; THE ACTIVE CONTRACT",
+        "tier_2_spec_and_planning": "_bmad-output/program-pyforge/ — tracked; THE ACTIVE CONTRACT",
         "tier_3_execution_output": "_bmad-output/projects/<slug>/implementation-artifacts/ — gitignored; nothing there may be git-tracked (HARD `tracked-impl-artifact` finding)"
       },
       "orchestrator": {
@@ -318,7 +298,6 @@
         "scripts/bmad_drift_check.py": "this sync loop's mutation residual — `--fix` (archive moves, stray removal), `--write-baseline` and `--json` ground truth; the verdict (pin drift, count/phase-list staleness, stale rules, archive hygiene, coverage completeness, baseline-vs-live surface change) is `python -m pyforge.doctor.sources bmad-drift` since Story 6.9. Since 2026-12-12 (marshal Story 139.15) it finds marshal's initiative folder and Tier-3 folder through `pyforge.core.planning_store` and reads the conda-forge-expert skill under `.agents/skills/`",
         "scripts/spec_surface_check.py": "asserts every tracked file is governed by a spec `surface:` glob or explicitly allowlisted; keys specs as `<project>/<spec>` (a bare-name key once silently dropped a surface). Live: 22 specs / 7,888 tracked files / 6,323 governed / 1,567 allowlisted.",
         "scripts/llms_full_check.py": "docs/reference/library-llms-full.md staleness",
-        "scripts/bmad-switch": "active-project switcher (marker + both symlinks); NOT safe for parallel agents",
         "scripts/bmad-loop-worktree": "loop worktree helper",
         "scripts/deck_export.py": "presentation deck export"
       },

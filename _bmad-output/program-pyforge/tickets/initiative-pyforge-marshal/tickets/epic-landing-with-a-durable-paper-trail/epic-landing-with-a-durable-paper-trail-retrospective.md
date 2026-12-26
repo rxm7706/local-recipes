@@ -3,8 +3,6 @@ epic: epic-landing-with-a-durable-paper-trail
 date: '2026-08-06'
 ---
 
-<!-- from v6 retros/epic-4-retro-2026-08-06.md -->
-
 # Epic 4 Retrospective: Landing with a durable paper trail
 
 **Date:** 2026-08-06

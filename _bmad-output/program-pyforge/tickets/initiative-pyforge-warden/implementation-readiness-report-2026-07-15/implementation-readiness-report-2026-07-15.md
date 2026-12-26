@@ -8,8 +8,8 @@ stepsCompleted:
   - step-06-final-assessment
 documentsIncluded:
   spec: docs/specs/pyforge-warden.md (upstream source of truth — spec-first since 2026-07-15)
-  prd: planning-artifacts/prd.md
-  architecture: planning-artifacts/architecture.md
+  prd: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
+  architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md
   epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
 assessmentScope: full go/no-go re-run after the story-0.1 spec-first replan (multi-axis v1; FR32–FR38 + NFR-S9 + Epic 6)

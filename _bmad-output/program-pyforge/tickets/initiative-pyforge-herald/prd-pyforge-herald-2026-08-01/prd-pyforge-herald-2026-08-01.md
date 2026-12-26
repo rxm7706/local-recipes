@@ -9,7 +9,7 @@ updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (chain-currency cascade (spec ->
 # 2026-09-27  # RE-STAMPED: chain-currency cascade (spec -> PRD) for CAP-52 (Epic 27): Feature Group 8, FR-8.1..FR-8.5 registered (FR-8.2 amended and FR-8.5 added the same day for the operator rulings D7/D8). See § Currency reconciliation — 2026-09-27. Prior 2026-09-25
 # 2026-09-25  # RE-STAMPED 2026-09-25: chain-currency (spec->prd) — spec-pyforge-herald memlog moved 2026-09-25T04:02 (steward 59.6 surface reconcile); no FR change. Prior 2026-09-20
 project: pyforge-herald
-spec_source: initiative-pyforge-herald.md (formerly spec-herald-pitch/SPEC.md, folded in 2026-08-02)
+spec_source: initiative-pyforge-herald.md
 dream_source: docs/dreams/pyforge-herald.md
 type: prd
 ---

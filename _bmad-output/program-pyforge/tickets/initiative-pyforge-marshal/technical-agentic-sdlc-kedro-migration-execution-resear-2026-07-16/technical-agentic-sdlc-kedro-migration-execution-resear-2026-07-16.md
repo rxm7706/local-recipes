@@ -8,7 +8,7 @@ inputDocuments:
 workflowType: 'research'
 lastStep: 1
 research_type: 'technical'
-research_topic: 'Executing the cfe-atlas-datapipeline Kedro migration (v5.2) as an autonomous agentic SDLC — bmad-method 6.10 + bmad-loop + bmad-dev-auto + bmad-ui/dashboards used to the fullest, within the repo tech stack and operating conventions'
+research_topic: 'Executing the cfe-atlas-datapipeline Kedro migration (v5.2) as an autonomous agentic SDLC — bmad-method + bmad-loop + bmad-agent-dev + bmad-ui/dashboards used to the fullest, within the repo tech stack and operating conventions'
 research_goals: 'Deliver an execution-architecture recommendation ready to encode in the spec § 2.5/§ 14 and the Tier-2 planning intake.'
 user_name: 'Rxm7706'
 date: '2026-07-16'

@@ -2,6 +2,11 @@
 title: "164.4: Each station's Specs fold into its initiative, the citations are repaired, and one map joins the ids"
 ticket: 4
 status: done
+context:
+  - docs/dreams/pyforge-steward.md
+  - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
+  - _bmad/method/scripts/tickets.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
 ---
 
 ## Covers
