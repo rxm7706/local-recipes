@@ -1,10 +1,7 @@
 # Tier taxonomy, skip reasons, and operator-surface parameters
 
-Reference detail for ATLAS-CAP-2 (tier classification) and ATLAS-CAP-3 (operator surface).
-Carried over from the legacy `docs/specs/trendshift-conda-forge.md` Tier
-Definitions / classifier sections — the taxonomy and the operator contract
-survive the Kedro reframe unchanged; only the storage/registration mechanics
-(§ dropped in the initiative ticket) do not.
+Reference detail for ATLAS-CAP-2 (tier classification) and ATLAS-CAP-3 (operator surface):
+the taxonomy and the operator contract.
 
 ## Tiers
 

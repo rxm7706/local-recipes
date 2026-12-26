@@ -103,7 +103,7 @@ questions is answered by exactly one of the 19 pages below; none is dropped.
 
 Each of the 19 pages below is specified with:
 
-- **Ports** — the legacy CLI(s) it replaces.
+- **Ports** — the conda-forge-expert CLI(s) it replaces.
 - **BSL model (NEW)** — the semantic model this page needs; none of these exist yet in
   `semantic/models.py` today (only `build_feedstock_health_model`,
   `build_package_maintainers_model`, `build_packages_model`, `build_estate_cache_model` ship).

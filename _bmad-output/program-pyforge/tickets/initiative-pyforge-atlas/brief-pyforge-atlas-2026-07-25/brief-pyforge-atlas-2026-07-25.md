@@ -45,7 +45,7 @@ grounds *why the bet was worth making*, not whether to make it.
 
 ## The Problem (as it stood before the migration)
 
-The legacy `conda_forge_atlas` orchestrator worked — it shipped real signal for years — but its
+The `CFA` orchestrator worked — it shipped real signal for years — but its
 cost was **chronic, not acute**: every new phase hand-rolled its own checkpointing, TTL
 gating, and backoff; data lineage lived in one developer's head; execution was
 observable only via stdout; and ad-hoc questions required hand-written SQL against a
@@ -66,7 +66,7 @@ validated against comparable dependency-intelligence platforms (domain research,
 - **Seven domain pipelines, one producer per dataset** (Core; PyPI Intelligence;
   Vulnerability; VCS & Health; Universal SBOM; Seed-Gaps; Read-Surface/Derived-
   Artifacts) — every source and output is a `conf/base/catalog.yml` entry, credentials
-  scoped per destination host (fixing, not porting, the legacy `_http.py` global JFrog-
+  scoped per destination host (fixing, not porting, conda-forge-expert's `_http.py` global JFrog-
   header-injection defect). This decomposition independently matches how ecosyste.ms
   and deps.dev structure their own much-larger cross-ecosystem graphs (typed,
   independently-versioned data services rather than one monolith) — convergent
@@ -78,7 +78,7 @@ validated against comparable dependency-intelligence platforms (domain research,
   30d, EPSS 1d, CWE 90d, …) in one reusable class, deleting the bespoke `phase_state`
   checkpoint table entirely.
 - **Dagster (via `kedro-dagster`) orchestrates; the Boring Semantic Layer (Ibis →
-  DuckDB) is the one read-surface translation interface** — the legacy CLI read
+  DuckDB) is the one read-surface translation interface** — the conda-forge-expert CLI read
   surface became BSL-driven Vizro pages (**8 pages + factory-status shipped; the
   full 28-CLI page inventory is deliberately deferred, `DW-D2-1`** — corrected here
   2026-08-26 to match the PRD's 2026-08-01 ATLAS-CAP-8 / AUD-ATLAS-041 correction) plus a
@@ -137,7 +137,7 @@ facing surface, not a growth vector.
 
 - **SM-1 (Parity before retirement):** the B4 parity **harness** was delivered
   fixture-green and loop-callable — but the credentialed full parity run, the human
-  sign-off, and the legacy retirement itself are attended boundary events that
+  sign-off, and the `CFA` retirement itself are attended boundary events that
   **have not yet occurred** (`DW-B4-1`/`DW-B4-2`; `may_retire_legacy` correctly
   returns `allowed=False`, and `conda_forge_atlas.py` remains live). *(Corrected
   2026-08-26: this bullet previously claimed the gate had reported zero drift and

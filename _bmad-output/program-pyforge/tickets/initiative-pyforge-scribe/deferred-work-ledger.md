@@ -1194,7 +1194,8 @@ sibling ledgers and the detector both use.
   origin: spec-deferred 8211ae9f8a73 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-26 — obsolete: the feed's sync task and its promote script are not in the tree, so nothing holds these records as written; three of the four are not tracked, and the fourth, .agents/memory/feedback/feed-reports-intent-run-reports-fact.md:1, holds no name the names file rules out (docs/governance/canonical-names.toml:248)
   verified: 2026-12-19 — still-open — the Tier-3 feed has not retired: its sync task is still in pixi.toml and its promote script still exists, so the four records stay as written (.claude/memory/feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key.md:8) until marshal Stories 139.24 and 139.26 land; `.claude/**` is a shared path this lane may not edit
 
 ### DW-scribe-44-9-3: The record `spec-md-renders-need-operator-approval-in-session` was archived on one observation, a render of two status tags into a ticket's requirement line that met no refusal; a write to a ticket's requirement lines under the permission classifier was not measured, so the rule may need recapturing for tickets.

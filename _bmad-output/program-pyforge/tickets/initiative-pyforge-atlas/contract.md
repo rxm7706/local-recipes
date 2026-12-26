@@ -365,7 +365,7 @@ planned deferral, DW-atlas-47-1-1).
 | `PYFORGE_ATLAS_PHASE_N` | same | the profile's `phase_n` |
 | `PYFORGE_ATLAS_PHASE_P` | same | the profile's `phase_p` |
 | `PYFORGE_ATLAS_READ_ONLY` | same | the profile's `read_only` |
-| `INVENTORY_MATCH_LEGACY_EXIT` | `pipelines/universal_sbom/gate.py` | the frozen exit codes; `1` restores the legacy inverted codes for one release |
+| `INVENTORY_MATCH_LEGACY_EXIT` | `pipelines/universal_sbom/gate.py` | the frozen exit codes; `1` restores the inverted codes (0 pass, 2 policy violation, 1 error) for one release |
 
 Atlas also hands child processes a curated environment: `datasets/dependency_history.py` drops `GIT_DIR`,
 `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`, `GIT_OBJECT_DIRECTORY` and `GIT_ALTERNATE_OBJECT_DIRECTORIES`
@@ -463,7 +463,7 @@ query plane's default file, `data/plane/atlas.duckdb` under the member, does not
 | The conda-forge-expert seeds | `conf/base/catalog.yml` `seed_lts_registry`, `seed_cwe_categories`, `seed_spdx_schema` | `${globals:paths.seed_root}`: `PYFORGE_ATLAS_SEED_ROOT`, default the repository's `.claude/skills/conda-forge-expert/data` |
 | The conda-forge-expert scripts | `dashboard/scan_submit.py` | `pixi run -e pyforge-guild python .agents/scripts/conda-forge-expert/env_inspect.py …` for the `env-inspect` page, and the `scan-project` task in the `vuln-db` env for the `scan-project` page, both through `pyforge.core.process.PosixProcess` |
 | The `vuln-db` env | `datasets/refresh.py` (the vdb store, with live public sources on) | `pixi run --frozen -e vuln-db env VDB_HOME=… VDB_CACHE=… …` from the nearest directory above the package holding a `pixi.toml` (an injected project root overrides it): the vdb refresh and `python -I datasets/vdb_extract.py` (`age`, `extract`) |
-| The legacy `conda_forge_atlas.db` | no package module after Story 48.3 | read only by the credentialed parity comparator under `tests/unit/parity/` (`parity_runner.py`, `capture_fixtures.py`); `live-sources.md`'s parity floors are taken against it, on A only |
+| `CFA`'s `conda_forge_atlas.db` | no package module after Story 48.3 | read only by the credentialed parity comparator under `tests/unit/parity/` (`parity_runner.py`, `capture_fixtures.py`); `live-sources.md`'s parity floors are taken against it, on A only |
 | The `recipes/` tree | `conf/base/catalog.yml` `discovery_local_recipes_raw`, `discovery_recipe_extras_raw` | `${globals:paths.local_recipes_dir}`: `PYFORGE_ATLAS_LOCAL_RECIPES_DIR`, default the repository's `recipes/` |
 | The planning tree | `dashboard/factory_status.py` | walks up from the module to the first directory holding `.git` or `_bmad-output` (or takes the `planning_root` it is given), then reads atlas's ticket tree under it with `pyforge.core.ticket_tree.read_statuses` (one row for each ticket, `source` `ticket-tree`) and the `status` in the frontmatter of atlas's initiative ticket (`source` the file's name), both in the folder `pyforge.core.planning_store.initiative_dir` names |
 | The flag tree | every flag read | `src/platform/config/flags.json` and `src/platform/config/flag-overlays.json`, through `pyforge.core.flags` |

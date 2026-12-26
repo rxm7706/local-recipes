@@ -34,7 +34,7 @@ ends with the success metric Story 20.5's implementation should be judged agains
 - **Honest-empty is a UX contract, not just a data contract.** A page with no backing dataset
   yet shows a Card stating the gap plainly (mirrors `behind-upstream`/`whodepends` today) —
   never a spinner that never resolves, never a silently-blank grid.
-- **No page requires memorizing a CLI flag.** Every filter the legacy CLI took as a flag
+- **No page requires memorizing a CLI flag.** Every filter the conda-forge-expert CLI took as a flag
   (`--maintainer`, `--severity`, `--by-risk`, …) becomes a visible `Filter` control. The
   dashboard is the CLI's flag surface made discoverable, not a black box needing docs.
 - **A write-path CLI still gets a read-only view.** For the FR-9 exceptions (and

@@ -73,20 +73,20 @@ graph TD
 ### AD-2 — Catalog-owned IO with per-host credential scoping (FR-1)
 
 - **Binds:** all nodes, all datasets
-- **Prevents:** inline HTTP/SQL in nodes; the legacy `_http.py` defect of injecting the JFrog credential on every outbound request (the loop-bypass-permissions leak scenario)
+- **Prevents:** inline HTTP/SQL in nodes; conda-forge-expert's `_http.py` defect of injecting the JFrog credential on every outbound request (the loop-bypass-permissions leak scenario)
 - **Rule:** no data-access logic in node functions — every source/output is a `catalog.yml` dataset. Credentials attach to a dataset's destination host only; a non-JFrog host never receives `X-JFrog-Art-Api`. All 20 `resolve_*_urls`-style override points (incl. `BASILISK_BASE_URL`) survive as dataset-level endpoint config. Gate: `kedro-catalog-check`.
 
 ### AD-3 — Seven sealed domain pipelines, five governed additions; producer owns the dataset (FR-2)
 
 - **Binds:** FR-2, FR-13, FR-16..21, all node ports
-- **Prevents:** two pipelines writing one dataset; hidden cross-pipeline coupling (the legacy "dependencies in the developer's head")
+- **Prevents:** two pipelines writing one dataset; hidden cross-pipeline coupling (the `CFA` "dependencies in the developer's head")
 - **Rule:** the sealed migration set is exactly spec § 5.2 (Core · PyPI Intelligence · Vulnerability · VCS & Health · Universal SBOM · Seed-Gaps · Read-Surface/Derived-Artifacts); twelve pipelines are registered (see the amendment below). Each dataset has exactly one producing pipeline; consumers reference it by catalog name (e.g. Phase H: PyPI Intelligence produces, VCS & Health consumes). Phase I becomes an explicit node. New signals join their assigned pipeline, never a new ad-hoc one. "Fixed" binds the migration surface — the closed seven stay sealed and no migration signal leaves its pipeline. Five additional pipeline packages exist as-built, each added through a governed chain, never ad-hoc: `upstream_discovery` (spec-upstream-discovery / Epic 12), `artifactory_downloads` (spec-artifactory-download-intelligence / Epic 14), `query_plane_cache` (spec-pyforge-unifying-strategy:UNIFY-CAP-19, story 34.2 — the operator-answered "named new pipeline" sitting strictly downstream of the seven, reading their outputs without modifying them), `semantic_packages` (ATLAS-CAP-49, Story 19.3 — the composed semantic store the dashboard pages read, downstream of `core`, `vcs_health` and, since Story 38.1, `derived_artifacts`), and `catalog_index` (ATLAS-CAP-69, Story 37.10 — the catalog index's freshness report, which reads what the others wrote). The producer-owns-dataset invariant is unchanged and holds across all twelve registered pipelines: nine make up `__default__`, `catalog_index` runs after a build (`AFTER_RUN_PIPELINES`), and `query_plane_cache` and the entry-scoped `universal_sbom` run by name only (`NAMED_RUN_ONLY_PIPELINES`). Epic numbers here follow `rekey-2026-09-17.md`.
 
 ### AD-4 — Parquet + DuckDB singularity (FR-5)
 
 - **Binds:** all persistence and query paths
 - **Prevents:** engine fragmentation (Neo4j/Kùzu/LanceDB/Polars rejected) and a lingering dual SQLite/Parquet store
-- **Rule:** partitioned Parquet is the canonical persistence format from Wave A; DuckDB is the only compute/graph (recursive CTE)/vector (`vss`) engine. After B4 retires the legacy write path, no `sqlite3` import exists outside the retired legacy tree (grep-gated at F1). Performance claims follow AC-7's honest scoping: incremental re-materialization is the headline, never cold-start.
+- **Rule:** partitioned Parquet is the canonical persistence format from Wave A; DuckDB is the only compute/graph (recursive CTE)/vector (`vss`) engine. After B4 retires the `CFA` write path, no `sqlite3` import exists outside the retired `CFA` tree (grep-gated at F1). Performance claims follow AC-7's honest scoping: incremental re-materialization is the headline, never cold-start.
 
 ### AD-5 — Incremental state is a dataset concern: `IncrementalParquetDataset`, per-dataset TTL (FR-3/FR-4)
 
@@ -104,7 +104,7 @@ graph TD
 
 - **Binds:** the 23 atlas-relevant MCP tools; pipeline-trigger + dataset-read surface
 - **Prevents:** dependence on a 0.1.x guidance-scoped plugin; scope creep into the recipe-authoring tools
-- **Rule:** atlas MCP tools call Kedro session/catalog APIs directly (FastMCP patterns); the surface must work with `kedro-mcp` absent. MCP tool bodies carry **no metric/business logic** — they are dataset passthrough + pipeline triggers only (metric semantics live in exactly one place per era: the legacy CLIs/views until D1 lands, BSL after — `bsl-metric-check` anchors the handover). Audit scope is `conda_forge_server.py` only; non-atlas recipe-authoring tools stay on the legacy FastMCP server; `library-futures`, `add-handoff`, and the 4 seed-gap suggesters stay CLI-only — no new MCP tools for them.
+- **Rule:** atlas MCP tools call Kedro session/catalog APIs directly (FastMCP patterns); the surface must work with `kedro-mcp` absent. MCP tool bodies carry **no metric/business logic** — they are dataset passthrough + pipeline triggers only (metric semantics live in exactly one place per era: the conda-forge-expert CLIs/views until D1 lands, BSL after — `bsl-metric-check` anchors the handover). Audit scope is `conda_forge_server.py` only; non-atlas recipe-authoring tools stay on conda-forge-expert's FastMCP server; `library-futures`, `add-handoff`, and the 4 seed-gap suggesters stay CLI-only — no new MCP tools for them.
 
 ### AD-8 — BSL is the single semantic translation interface (FR-8/FR-9)
 
@@ -152,7 +152,7 @@ graph TD
 
 - **Binds:** `export-purls`, `universe-sbom`, seed-gap reports, `ComplianceReport`, their consumers
 - **Prevents:** stale derived artifacts silently consumed; report nodes mutating the atlas
-- **Rule:** derived-layer datasets are downstream nodes of the rebuild and re-run after every rebuild; consumers enforce the `STALE_AFTER_DAYS = 14` dataset-level freshness contract (refuse-stale exactly as the legacy gate). The four seed-gap suggesters are strictly read-only report nodes (byte-identical-seed guarantee survives as a pipeline test); `mapping-gap`'s writeback lives in the PyPI Intelligence pipeline, never in Seed-Gaps.
+- **Rule:** derived-layer datasets are downstream nodes of the rebuild and re-run after every rebuild; consumers enforce the `STALE_AFTER_DAYS = 14` dataset-level freshness contract (refuse-stale exactly as the `CFA` gate). The four seed-gap suggesters are strictly read-only report nodes (byte-identical-seed guarantee survives as a pipeline test); `mapping-gap`'s writeback lives in the PyPI Intelligence pipeline, never in Seed-Gaps.
 
 ### AD-16 — Pixi-first, conda-forge-only, lean-env provisioning `[ADOPTED]` (FR-15)
 
@@ -178,7 +178,7 @@ graph TD
 
 - **Binds:** B4, F1, everything claiming migration scope
 - **Prevents:** premature legacy retirement; scope creep past § 3.3/§ 3.4
-- **Rule:** the legacy orchestrator runs in parallel until B4 proves parity — Q1 default: exact row-count + value parity on the `v_actionable_packages`-family views, timestamp/ordering-only diffs documented benign — with recorded evidence and attended sign-off; `phase_state` and `bootstrap-data` retire with it. B4 is the abort ramp bounding sunk cost at Waves 0–B; if parity proves economically unreachable, the D/G read-surface value survives via the Ibis-over-SQLite severability ramp (fallback, not plan — spec § 4.6). Scope is fixed by § 3.3 + § 3.4: the three external-refresh assets are in; static seeds, template trees, live authoring-time fetches, and user-supplied inputs are declared inputs, never pipeline products. Anything not listed there is outside the migration's universe (no new external sources beyond the committed set).
+- **Rule:** the `CFA` orchestrator runs in parallel until B4 proves parity — Q1 default: exact row-count + value parity on the `v_actionable_packages`-family views, timestamp/ordering-only diffs documented benign — with recorded evidence and attended sign-off; `phase_state` and `bootstrap-data` retire with it. B4 is the abort ramp bounding sunk cost at Waves 0–B; if parity proves economically unreachable, the D/G read-surface value survives via the Ibis-over-SQLite severability ramp (fallback, not plan — spec § 4.6). Scope is fixed by § 3.3 + § 3.4: the three external-refresh assets are in; static seeds, template trees, live authoring-time fetches, and user-supplied inputs are declared inputs, never pipeline products. Anything not listed there is outside the migration's universe (no new external sources beyond the committed set).
 
 ### AD-20 — Observability and inter-agent channels are singular (FR-11/FR-12)
 
@@ -287,7 +287,7 @@ Kedro project scaffold (Story A1, nebi-generated — the code owns this once it 
   tests/                              # fixtures + contract tests + the six verify gates (AD-11)
 ```
 
-Domain-pipeline DAG with the legacy phase → pipeline mapping (spec § 5.2; § 3.3 is the phase registry):
+Domain-pipeline DAG with the `CFA` phase → pipeline mapping (spec § 5.2; § 3.3 is the phase registry):
 
 ```mermaid
 graph LR

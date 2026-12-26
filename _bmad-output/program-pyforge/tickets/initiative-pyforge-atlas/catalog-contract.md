@@ -4,7 +4,7 @@ Companion to the initiative ticket. The kernel's Constraints declare the seven s
 their five governed additions, the producer-owns-the-dataset rule, per-dataset TTLs, the fixed
 join keys, and additive-first schema evolution as normative. This file holds the tables those
 constraints compress: the pipeline-to-dataset allocation (every catalog dataset, named once under
-its pipeline), every declared TTL with its legacy origin, the two distinct freshness clocks, and
+its pipeline), every declared TTL with its `CFA` origin, the two distinct freshness clocks, and
 the identity conventions that make a join legal.
 
 Without the allocation table, "each dataset has exactly one producing pipeline" is
@@ -315,7 +315,7 @@ filesystem read.
 | `ot_project_1_board_raw` | 7 d | 604800 | None; identity-join source, weekly (Story 21.6) |
 | `discovery_staged_recipes_prs_raw` | 7 d | 604800 | None; identity-join source, weekly (Story 21.6) |
 
-The last column says where the legacy tool took the value from. A gate column named there gated that tool's fetch; it
+The last column says where the `CFA` tool took the value from. A gate column named there gated that tool's fetch; it
 gates none here.
 
 The four distinct tiers — 1 d, 7 d, 30 d, 90 d — track how fast the *upstream* moves, not how
@@ -327,7 +327,7 @@ fast we would like to re-run.
 `stale_mask` / `fresh_mask`, which say which rows are older than their TTL. No node calls the mask,
 and no fetch is gated by it: the gate is the source store's (atlas Story 2.5 measured it). The stamp
 is the time the row was saved, not the time its source was fetched. A node implements **no**
-checkpoint, **no** backoff, and **no** retry. The legacy `phase_state` checkpoint table is deleted and does not return;
+checkpoint, **no** backoff, and **no** retry. The `CFA` `phase_state` checkpoint table is deleted and does not return;
 resumability comes from the runner plus persisted intermediate datasets.
 
 ## Identity and join keys
@@ -360,7 +360,7 @@ DB and subprocess clients in every module of `src/pyforge/atlas/` except the fiv
 framework files its conftest's `NO_INLINE_IO_EXEMPT` names.
 
 The one real tension — Phase K's 3-RPS token bucket and Phase F's HTTP fetches are imperative
-code inside the legacy phase function — resolves the same way every time: **fetching and rate
+code inside the `CFA` phase function — resolves the same way every time: **fetching and rate
 limiting are dataset or resource concerns.** The request, the token bucket, `Retry-After` plus
 jittered backoff, per-registry concurrency caps, and the 403 → `last_error` → TTL-bypass
 re-pick all live in the catalog dataset or in an injected client passed to the node as a
@@ -372,10 +372,10 @@ body — stop. That is the exact failure the migration exists to remove.
 ## Credential scoping
 
 Credentials attach to a dataset's destination **host**, never globally. A non-JFrog host
-provably never receives the JFrog API header — this closes the legacy global-injection defect
+provably never receives the JFrog API header — this closes the `CFA` global-injection defect
 rather than porting it. The `<HOST>_BASE_URL` override points survive as dataset-level
 endpoint config, so an enterprise mirror substitutes with no code change: 27 endpoint bases in
-`conf/base/globals.yml` (19 carried from the legacy `resolve_*_urls` helpers, 2 from Story 21.4,
+`conf/base/globals.yml` (19 carried from the `CFA` `resolve_*_urls` helpers, 2 from Story 21.4,
 5 from Story 23.1, and 1 reserved), inside a 43-wide environment-override surface. Both
 properties are asserted under `kedro-catalog-check`, by
 `tests/unit/catalog/test_override_points.py` and `tests/unit/catalog/test_credential_scoping.py`.
