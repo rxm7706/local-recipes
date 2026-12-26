@@ -1,9 +1,9 @@
 """Steward Story 165.9 (STEWRD-CAP-199): the move's merge removes the dated planning-freeze line of ruling (r).
 
-From 2026-12-11 until the move to BMAD v7 merged, ``AGENTS.md`` § Policy carried a dated line freezing planning on
-``main`` (operator ruling 2026-12-07 (r): 'Notice PR at branch open (Recommended)'), and its full wording stood on the
-on-trigger page, ``docs/reference/agents-md-on-trigger.md`` § Policy detail. The line said the move's merge removes it.
-This test holds that no instruction file a harness loads states the freeze any more, and fails on a planted one. Text
+``AGENTS.md`` § Policy holds no line that freezes planning on ``main``. Operator ruling 2026-12-07 (r), 'Notice PR at
+branch open (Recommended)', put a dated freeze line there and on the on-trigger page,
+``docs/reference/agents-md-on-trigger.md`` § Policy detail, and said one merge removes it.
+This test holds that no instruction file a harness loads states the freeze, and fails on a planted one. Text
 fenced by ``governance-currency:ignore-start`` and ``-end`` is kept because it is historical, the estate's one marker
 for such text, and is not read.
 

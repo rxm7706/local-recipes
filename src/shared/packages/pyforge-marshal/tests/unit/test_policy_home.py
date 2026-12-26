@@ -228,7 +228,7 @@ def test_the_default_epic_surface_leaves_a_station_governance_files_outside():
         f"{init}/marshal-policy.toml",
         f"{init}/tickets.toml",
         f"{init}/tickets/epic-x/tickets/tickets.toml",
-        f"{init}/spec-pyforge-scribe/SPEC.md",
+        f"{init}/spec-pyforge-scribe/notes.md",
         f"{init}/tickets/epic-x/tickets/story-a.md",
     )
     assert any(fnmatch.fnmatch(inside, glob) for glob in surface)

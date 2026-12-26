@@ -914,7 +914,7 @@ def build_pipeline_truth_report(
 # ── 2026-08-22 research matrix (recorded baseline shape) ───────────────────
 
 # Values recorded on that day, with install-matrix.md beside them
-# (channel bmad-method 6.3.0 relic; TEA tag-unreleased 1.23.3; npm-stale
+# (a stale channel build of bmad-method; TEA tag-unreleased 1.23.3; npm-stale
 # builder/CIS/WDS; wired vs unwired census from the Dream).
 BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
     "bmad-method": {

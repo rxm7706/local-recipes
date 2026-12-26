@@ -5272,12 +5272,12 @@ def test_the_harness_done_re_plan_judges_the_next_follow_up_by_its_own_runs_only
 def test_the_sprint_ledger_twin_reads_done_before_during_and_after(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """No status is added, flipped or re-queued: a project `sprint-status-ledger.yaml` is byte-identical across a
+    """No status is added, flipped or re-queued: a project's `story-status.yaml` is byte-identical across a
     launch, since nothing reads or writes it."""
     _fu_env(tmp_path, monkeypatch)
     vcs = _FollowupVcs(tmp_path)
     statuses = _fu_seed_station(tmp_path, vcs, _FU_SLUG, [(_FU_STORY, _fu_spec(), "open")])
-    twin = tmp_path / "_bmad-output" / "projects" / _FU_SLUG / "sprint-status-ledger.yaml"
+    twin = tmp_path / "_bmad-output" / "projects" / _FU_SLUG / "story-status.yaml"
     twin.write_text(f"development_status:\n  {_FU_STORY}: done\n", encoding="utf-8")
     before = twin.read_bytes()
     ledgers = {_FU_SLUG: statuses}

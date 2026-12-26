@@ -4005,7 +4005,7 @@ in § 18.2, this section and `updated:`.
 ## Marshal runs on the ticket tree — FR-257..FR-265 (2026-12-06)
 
 The station Dream's entry of 2026-12-06, "Marshal runs on the ticket tree", and the operator's rulings (a) to (k) of that
-day (`docs/dreams/pyforge-steward.md`, the entry "The operator rules the shape of the move to BMAD v7") give
+day (`docs/dreams/pyforge-steward.md`, the operator's entry of that day) give
 `spec-pyforge-marshal` six capabilities, `spec-pyforge-core` two and `spec-pyforge-testing-charter` one. The two
 hosted Specs live in this project, and their requirements take this PRD's next free ids in the cross-Spec colon
 form. Each requirement is traced from its capability's intent and success. Epic 139 carries all nine; on 2026-12-12 every Story

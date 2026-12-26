@@ -902,7 +902,7 @@ def test_journal_dispatch_preserve_reports_a_journal_failure(
 
 
 def _ledger_path(repo_root: Path) -> Path:
-    path = repo_root / "_bmad-output" / "projects" / _SLUG / "sprint-status-ledger.yaml"
+    path = repo_root / "_bmad-output" / "projects" / _SLUG / "story-status.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 

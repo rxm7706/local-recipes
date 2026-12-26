@@ -1109,7 +1109,7 @@ def test_identified_bulleted_shape_with_every_field_as_its_own_dashed_bullet_rea
 
 - origin: review-deferred (Story 12.4 pass 2, Blind Hunter, low)
 - source_spec: `spec-12-4-dream-chain-gap-count-surfaces-in-the-ambient-attention-block.md`
-- summary: `spec-dream-to-code-model-self-verification/SPEC.md:13` declares the glob-less, trailing-slash surface entry `.claude/skills/conda-forge-expert/tests/meta/`, which `chain.py::_glob_to_re`'s exact-match rule can never match — the directory is actually governed by pyforge-mason's `spec-packaging-factory` blanket glob. Pre-existing foreign defect (that spec is marshal-owned), surfaced incidentally; not this story's fix to make.
+- summary: `spec-dream-to-code-model-self-verification:13` declares the glob-less, trailing-slash surface entry `.claude/skills/conda-forge-expert/tests/meta/`, which `chain.py::_glob_to_re`'s exact-match rule can never match — the directory is actually governed by pyforge-mason's `spec-packaging-factory` blanket glob. Pre-existing foreign defect (that spec is marshal-owned), surfaced incidentally; not this story's fix to make.
 - status: open
 - relayed: 2026-08-21 — minted in the story worktree's ephemeral Tier-3 file, re-appended to the shared checkout at landing per the spec's Auto Run Result instruction.
 

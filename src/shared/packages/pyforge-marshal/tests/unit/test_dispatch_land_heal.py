@@ -599,7 +599,7 @@ def test_is_memlog_path_reads_the_basename_in_any_project() -> None:
     assert is_memlog_path("a\\b\\.memlog.md")
     assert not is_memlog_path("specs/spec-x/memlog.md")
     assert not is_memlog_path("specs/spec-x/.memlog.md.bak")
-    assert not is_memlog_path("specs/spec-x/SPEC.md")
+    assert not is_memlog_path("specs/spec-x/ticket.md")
 
 
 def test_a_memlog_is_mechanical_beside_the_landing_ledger_only() -> None:
@@ -1102,10 +1102,10 @@ def test_is_deferred_work_path_recognizes_deferred_work_ledger() -> None:
 
 def test_mechanical_conflict_path_recognizes_deferred_work_ledger() -> None:
     dw_path = _LEDGER
-    ledger_path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "sprint-status-ledger.yaml"))
+    ledger_path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "story-status.yaml"))
 
     assert is_mechanical_conflict_path(dw_path, deferred_work_rel=dw_path)
-    assert not is_mechanical_conflict_path(ledger_path)  # marshal Story 139.6: no sprint ledger is mechanical
+    assert not is_mechanical_conflict_path(ledger_path)  # marshal Story 139.6: no status ledger is mechanical
     assert not is_mechanical_conflict_path(dw_path, deferred_work_rel=_FOREIGN_LEDGER)  # another station's
     assert not is_mechanical_conflict_path("src/pyforge/marshal/foo.py", deferred_work_rel=dw_path)
 
@@ -1292,7 +1292,7 @@ def test_mutation_union_deferred_work_texts_stub_none_refuses_append() -> None:
 def test_unknown_conflict_paths_filters_deferred_work() -> None:
     """Test that unknown_conflict_paths properly filters deferred work ledgers."""
     dw_path = _LEDGER
-    ledger_path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "sprint-status-ledger.yaml"))
+    ledger_path = "/".join(("_bmad-output", "projects", "pyforge-marshal", "story-status.yaml"))
     unknown_path = "src/pyforge/marshal/foo.py"
 
     unknown = unknown_conflict_paths((dw_path, ledger_path, unknown_path), deferred_work_rel=dw_path)

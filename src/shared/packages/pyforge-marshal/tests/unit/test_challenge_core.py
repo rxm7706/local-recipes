@@ -183,7 +183,7 @@ def test_render_refuses_an_alias_of_a_station_model() -> None:
 
 def _context(**overrides: object) -> core.ChallengeContext:
     values: dict[str, object] = {
-        "target": "/repo/SPEC.md",
+        "target": "/repo/ticket.md",
         "glossary": "/repo/glossary.md",
         "dream": "/repo/docs/dreams/pyforge-marshal.md",
         "standards": ("/repo/CHAIN-STANDARD.md",),
@@ -201,7 +201,7 @@ def test_context_rule_allows_agents_md_only_as_a_target() -> None:
 
 def test_context_rule_refuses_urls_and_relative_paths() -> None:
     assert core.context_violations(_context(standards=("https://example.com/x.md",)))
-    assert core.context_violations(_context(target="relative/SPEC.md"))
+    assert core.context_violations(_context(target="relative/ticket.md"))
 
 
 def test_prompt_names_agents_and_paths_and_no_skill_tool() -> None:
@@ -226,7 +226,7 @@ def _report(findings: list[dict[str, object]] | None = None) -> str:
     return json.dumps(
         {
             "stage": "mint",
-            "target": "/repo/SPEC.md",
+            "target": "/repo/ticket.md",
             "reviewers": ["egm:egm-zoom-out"],
             "findings": findings
             if findings is not None

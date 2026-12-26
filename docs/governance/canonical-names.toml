@@ -116,6 +116,11 @@ text = "Nothing it no longer needs"
 reason = "steward's creed, in the words of its Dream: a rule of least privilege, not a story"
 
 [[check.quote]]
+path = "tests/scripts/test_agents_md_holds_no_planning_freeze_line.py"
+text = "until the BMAD v7 move merges"
+reason = "the freeze line the test plants to prove that an instruction file which states it is refused"
+
+[[check.quote]]
 path = "src/platform/compose/dbgpt/Containerfile"
 text = "falls back to the legacy behavior of splitting"
 reason = "a line of DB-GPT's own alembic.ini, written out as its publisher ships it"
