@@ -390,7 +390,7 @@ def _http_eol_fetcher(slug: str) -> list | None:
 
 
 # 18 months, the horizon family's dated recency constant (2026-07-06): an
-# old-line patch older than this no longer evidences ACTIVE parallel
+# old-line patch older than this does not evidence ACTIVE parallel
 # maintenance for the 2027–2030 window.
 LTS_LIKE_RECENT_DAYS = 547
 

@@ -35,7 +35,7 @@ THREE PROPERTIES THIS TEST MUST KEEP
 
 2. **It asserts SET EQUALITY, not membership.** A subset/superset check passes
    when upstream ADDS a status, which is precisely the drift worth catching:
-   Doctor would keep asserting a rule the engine no longer follows.
+   Doctor would keep asserting a rule the engine does not follow.
 
 3. **It reads Doctor's constant as an AST literal, never by importing
    ``pyforge.doctor``** -- so the comparison never depends on which station packages the running env carries.
@@ -152,6 +152,6 @@ def test_restated_matches_installed_harness_exactly() -> None:
         f"  only in harness        : {sorted(harness - restated)}\n"
         "This is the exact failure AD-13 accepted the restatement risk for. "
         "Doctor's forward-dependency verdict is now reasoning about a rule the "
-        "engine no longer follows. Update deps.py's literal to match, and check "
+        "engine does not follow. Update deps.py's literal to match, and check "
         "whether the new status changes which stories count as dispatchable."
     )

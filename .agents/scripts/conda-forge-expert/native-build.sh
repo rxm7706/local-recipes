@@ -2,8 +2,8 @@
 # Native rattler-build wrapper for local recipe verification.
 #
 # Why this exists:
-#   .ci_support/linux64.yaml (and the other platform variant configs) no longer
-#   declare `python` / `python_min` since the May 2026 upstream sync — those
+#   .ci_support/linux64.yaml (and the other platform variant configs) do not
+#   declare `python` / `python_min` — those
 #   defaults come from `conda-forge-pinning`. For local rattler-build to render
 #   recipes that reference ${{ python_min }} (the CFEP-25 default pattern),
 #   we need to pass conda-forge-pinning's conda_build_config.yaml as a second

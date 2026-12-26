@@ -526,7 +526,7 @@ def analyze_selectors(data: Dict, recipe_path: Path | None = None) -> List[Optim
 
     # --- SEL-002: CFEP-25 python_min for noarch:python ---
     # Checks all three required locations: context, host, run, and tests python block.
-    # Note: SEL-001 early-return was removed so this check runs even when skip is absent.
+    # Note: SEL-001 does not return early, so this check runs even when skip is absent.
     if build_section.get("noarch") == "python":
         context = data.get("context", {}) or {}
         reqs = data.get("requirements", {}) or {}

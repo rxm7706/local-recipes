@@ -265,7 +265,7 @@ def _strip_belt_and_suspenders_host(recipe_path: Path) -> bool:
     a PEP-517 backend (poetry-core / hatchling / flit-core / pdm-backend / ...)
     is also declared. Grayskull's defaults emit them as belt-and-suspenders.
 
-    Returns True if any host line was removed.
+    Returns True if it removed any host line.
     """
     try:
         lines = recipe_path.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -331,7 +331,7 @@ def _clamp_run_python_floor(recipe_path: Path) -> bool:
 
     The floor is read from the pinning (``_read_conda_forge_python_floor``): a
     bound below it invites the solver to consider Python versions the build matrix
-    no longer ships. Grayskull echoes upstream's ``python_requires`` verbatim;
+    does not ship. Grayskull echoes upstream's ``python_requires`` verbatim;
     this clamps it.
 
     Returns True if any line was rewritten.

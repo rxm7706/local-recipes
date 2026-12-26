@@ -1,8 +1,8 @@
 """v8.22.0 wrapper-split structural fix for `_step_conda_forge_atlas`.
 
-The legacy single-subprocess `conda-forge-atlas-build` invocation surfaced a
-false-negative when the wrapper timed out before the Python subprocess
-finished. v8.22.0 splits the step into 4 sub-steps (core / F / K / N),
+A single-subprocess `conda-forge-atlas-build` invocation surfaces a
+false-negative when the wrapper times out before the Python subprocess
+finishes. v8.22.0 splits the step into 4 sub-steps (core / F / K / N),
 each with its own timeout + independent ✓/✗ reporting:
 
   * conda-forge-atlas-core — all phases EXCEPT F/K/N. HARD failure aborts the
@@ -11,8 +11,8 @@ each with its own timeout + independent ✓/✗ reporting:
   * conda-forge-atlas-K — Phase K only. SOFT failure.
   * conda-forge-atlas-N — Phase N only. SOFT failure; runs only when gh enabled.
 
-The legacy escape hatch is preserved: setting
-`BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT` explicitly restores the single-subprocess
+The escape hatch: setting
+`BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT` explicitly selects the single-subprocess
 invocation.
 """
 from __future__ import annotations
@@ -45,7 +45,7 @@ def bootstrap_mod():
 
 
 def _scrub(monkeypatch):
-    """Clear the v8.22.0 per-step timeout env vars + the legacy escape
+    """Clear the v8.22.0 per-step timeout env vars + the escape
     hatch so each test starts from a known state."""
     for k in (
         "BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT",
@@ -89,7 +89,7 @@ class TestPerStepTimeoutDefaults:
 
     def test_legacy_conda_forge_atlas_timeout_unchanged(self, monkeypatch, bootstrap_mod):
         _scrub(monkeypatch)
-        # The legacy single-subprocess wrapper timeout default is preserved
+        # The single-subprocess wrapper timeout default is 14400 s,
         # so explicit BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT operators are unaffected.
         assert bootstrap_mod._DEFAULT_TIMEOUTS["conda_forge_atlas"] == 14400
 
@@ -293,7 +293,7 @@ class TestLegacyEscapeHatch:
         monkeypatch.setattr(bootstrap_mod, "_run", fake_run)
 
         # Stub the split helper too — it must NOT be called under the
-        # legacy escape hatch. If it is, the test fails loudly.
+        # escape hatch. If it is, the test fails loudly.
         split_called = False
 
         def fake_split(**_kw):
@@ -316,14 +316,14 @@ class TestLegacyEscapeHatch:
         # Split helper was NOT called.
         assert split_called is False
         # The conda_forge_atlas step was invoked as a single monolithic call
-        # with the legacy timeout.
+        # with the single-subprocess timeout.
         conda_forge_atlas_calls = [
             r for r in recorded
             if "conda_forge_atlas" in r["label"] or "conda-forge-atlas" in r["label"]
         ]
         assert len(conda_forge_atlas_calls) == 1
         assert conda_forge_atlas_calls[0]["timeout"] == 14400
-        # No `--skip` / `--only` appended to the legacy invocation.
+        # No `--skip` / `--only` appended to the single-subprocess invocation.
         assert "--skip" not in conda_forge_atlas_calls[0]["cmd"]
         assert "--only" not in conda_forge_atlas_calls[0]["cmd"]
         _ = capsys.readouterr()  # drain banner output

@@ -30,8 +30,8 @@ installed, via a `tmp_path`-based fixture: two small synthetic directory
 trees, never the real skill dirs, with a planted one-line divergence that the
 guard must report.
 
-BMAD v7 move (steward Story 164.1, DW-steward-164-1-6): the three skill dirs
-are no longer hand-copied from the installed package. The Skills CLI lays them
+The three skill dirs are not hand-copied from the installed package (steward
+Story 164.1, DW-steward-164-1-6). The Skills CLI lays them
 from the release the estate locks, bmad-loop v0.13.2 (operator ruling
 2026-12-07 (z), 'Lock at released tag'), and the estate records that release
 in `docs/governance/bmad-module-set.toml` and each skill's `computedHash` in
@@ -163,7 +163,7 @@ def diff_dirs(dir_a: Path, dir_b: Path) -> list[str]:
 def test_repo_bmad_loop_skills_match_installed_package():
     """Each repo bmad-loop-* skill dir matches the installed canon at the locked release.
 
-    Restated for the BMAD v7 move: the dirs are the lock's release, not a copy of whatever is
+    The dirs are the lock's release, not a copy of whatever is
     installed, so the comparison follows `installed_vs_lock` (see the module docstring)."""
     pkg_dir = find_installed_package_dir()
     if pkg_dir is None:

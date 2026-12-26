@@ -111,7 +111,7 @@ def materialize_wrappers(scripts_dir: Path, target_dir: Path,
 def copy_mcp_server(repo_root: Path, dry_run: bool = False) -> bool:
     """Copy conda_forge_server.py into <repo>/.agents/mcp/."""
     if not MCP_SOURCE.exists():
-        # Skill bundle was moved without the MCP server; that's fine
+        # A skill bundle without the MCP server beside it; that's fine
         print(f"  ⚠  MCP server source not found at {MCP_SOURCE}; "
               f"copy it manually if needed.")
         return False

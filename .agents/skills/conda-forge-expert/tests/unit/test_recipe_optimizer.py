@@ -289,7 +289,7 @@ class TestDep002SpeculativePython4:
 
     def test_a_cap_that_exempts_a_one_python_test_is_left_in_run(self, load_module):
         """conda-smithy's R1-004 lets a `noarch: python` recipe test one Python only while `run`
-        caps Python with `<`. Moved to `run_constraints`, the cap no longer exempts the recipe and
+        caps Python with `<`. Moved to `run_constraints`, the cap does not exempt the recipe and
         the lint turns red; and the one-Python test under that cap is the form the lint allows."""
         optimizer = load_module("recipe_optimizer.py")
         data = {

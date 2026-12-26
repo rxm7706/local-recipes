@@ -39,8 +39,8 @@ outputs:
 
   # C/C++ library output — files come from the staging output above; no per-output
   # script needed. (rattler-build v0.63+: per-output scripts, when used, must
-  # be declared explicitly via `script: <name>` — auto-discovery of build.sh
-  # was removed.)
+  # be declared explicitly via `script: <name>` — an output's build.sh is
+  # not discovered.)
   - package:
       name: lib${{ name }}
     inherit: build-cache
@@ -64,8 +64,8 @@ outputs:
       name: ${{ name }}
     inherit: build-cache
     build:
-      # Inline script — discovery of build.sh/build.bat is no longer automatic
-      # for outputs as of rattler-build v0.63. Declare scripts explicitly.
+      # Inline script — rattler-build v0.63+ does not discover build.sh/build.bat
+      # for outputs. Declare scripts explicitly.
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
     requirements:
       build:

@@ -1,13 +1,12 @@
 """Canonical path resolution for conda-forge-expert scripts (Rule-2 retro, Story 5.5; steward Story 164.12).
 
 Every script takes the repository root, the skill root and the data directory from this module alone, and
-nothing in ``scripts/`` counts parents from its own file. The Rule-2 retro found ~30 hand-rolled
-``Path(__file__)`` parent-walks in three shapes, two of them at the wrong depth (``feedstock_context.py`` and
-``feedstock_lookup.py`` computed ``.claude/skills/data/conda-forge-expert``). Since steward Story 164.9 the
+nothing in ``scripts/`` counts parents from its own file. A hand-rolled ``Path(__file__)`` parent-walk goes
+wrong in two ways. It can count to the wrong depth (``.claude/skills/data/conda-forge-expert``). And the
 skill is a real folder under ``.agents/skills/`` and ``.claude/skills/conda-forge-expert`` is a link to it, so a
-four-parent walk from a script's own file named ``.claude/data/conda-forge-expert`` when the script was reached
-through the link and ``.agents/data/conda-forge-expert`` when it was reached by its real path: 33 scripts walked,
-and they no longer agreed. Steward Story 164.12 moved every one of them here.
+four-parent walk from a script's own file names ``.claude/data/conda-forge-expert`` when the script is reached
+through the link and ``.agents/data/conda-forge-expert`` when it is reached by its real path: two answers for
+one directory.
 
 This module resolves its own file, finds the repository root by a marker walk, and names the data directory from
 that root. The data directory is ``.claude/data/conda-forge-expert/`` (it is not a skill, so it did not move with

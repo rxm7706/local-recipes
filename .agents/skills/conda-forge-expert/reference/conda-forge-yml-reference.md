@@ -633,7 +633,7 @@ comments for keys you remove.
 | `channel_sources` / `channel_targets` | Which channels the build reads from and uploads to. Keys of `recipe/conda_build_config.yaml`, **not** of `conda-forge.yml`. | Add a private channel for deps not yet on conda-forge; the upload channel is rarely changed. |
 | `conda_forge_output_validation` | Validates the built `.conda`. | The schema default is `false`; every conda-forge feedstock sets `true`. Leave it on. |
 | `recipe_dir` | Directory containing `recipe.yaml`. | Default `recipe`; multi-recipe feedstocks override. |
-| `linter.skip` | conda-smithy message class names (e.g. `NoarchPythonTestLatest`), not codes; the legacy `lint_*` / `hint_*` values are deprecated and hinted. | Sparingly, with a written justification. |
+| `linter.skip` | conda-smithy message class names (e.g. `NoarchPythonTestLatest`), not codes; the `lint_*` / `hint_*` values are deprecated and hinted. | Sparingly, with a written justification. |
 | `build_platform` | `<target>: <build platform>` map; add a `linux_aarch64: linux_64` entry to cross-build. | To ship an architecture by cross-compiling. |
 | `trusted_publishers` | CI jobs (GitHub/GitLab) that may ask conda-forge for a version update with no stored secret. | Upstream's release workflow should publish the feedstock's version bump. |
 
@@ -675,7 +675,7 @@ comments for keys you remove.
 ### Crucial mechanism — a staged-recipes per-recipe `conda-forge.yml` is almost entirely INERT in the PR
 
 `build_all.py` reads **exactly one key** from `recipes/<name>/conda-forge.yml`:
-`conda_build_tool` (and only to toggle the legacy mambabuild path). The build
+`conda_build_tool` (and only to toggle the mambabuild path). The build
 **matrix is repo-fixed** (`.ci_support/{linux64,osx64,win64,linux64_cuda12x}.yaml`
 + the Azure pipeline `--arch` arg — there is **no osx_arm64 / linux_aarch64 /
 ppc64le leg pre-merge**, see [G82](../SKILL.md)); the rattler-vs-conda-build choice
@@ -715,8 +715,8 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 |---|---|---|---|---|
 | `conda_build_tool: rattler-build` | `conda-build` | **all v1** recipe.yaml types · no-op on v0 | **the one key read** (mambabuild toggle; rattler path actually picked by `recipe.yaml` presence) | LOAD-BEARING (v1 parser) |
 | `conda_install_tool: pixi` | `micromamba` | all v1 (feedstock provisioning) | NO-OP (forwarded) | LOAD-BEARING (rattler companion) |
-| `conda_forge_output_validation: true` | `False` | **all types** (mandatory org override) | NO-OP (re-stamped at feedstock creation) | **MANDATORY — never delete** |
-| `github.branch_name` / `tooling_branch_name` | `main` | none type-specific | NO-OP (re-stamped) | REDUNDANT-DEFAULT (auto-managed) |
+| `conda_forge_output_validation: true` | `False` | **all types** (mandatory org override) | NO-OP (written again at feedstock creation) | **MANDATORY — never delete** |
+| `github.branch_name` / `tooling_branch_name` | `main` | none type-specific | NO-OP (written again) | REDUNDANT-DEFAULT (auto-managed) |
 | `build_platform.<arch>` | native (`x: x`) | **compiled + cross-arch** only · no-op on noarch / native-x86 | NO-OP (matrix is repo-fixed; forwarded) | LOAD-BEARING (the cross-compile map) |
 | `provider.<build platform>: default` | `linux_64` / `osx_64` / `win_64` set; **every other platform `None` (disabled)** | **compiled + cross-arch** (the *enable switch* for a native leg of a disabled platform; a cross leg needs only `build_platform`) · on noarch only beside `noarch_platforms` | NO-OP (forwarded) | LOAD-BEARING |
 | `test: native_and_emulated` | `None` | **compiled cross-arch w/ an emulated leg** (linux_aarch64/ppc64le QEMU tests) · **not** osx_arm64 (no x86→arm-mac emulator → tests skip regardless) · no-op on noarch | NO-OP (no emulated legs in PR) | LOAD-BEARING |

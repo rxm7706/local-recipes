@@ -505,8 +505,8 @@ def test_a_corrupt_baseline_is_a_diagnostic_refusal_not_an_empty_dict(tmp_path: 
 
 
 def test_a_full_stamp_that_discovers_nothing_refuses(tmp_path: Path):
-    """A full `--write-baseline` with zero discovered Specs used to write
-    `{}` over a non-empty committed baseline -- every spec's drift
+    """A full `--write-baseline` with zero discovered Specs must not write
+    `{}` over a non-empty committed baseline: that is every spec's drift
     protection erased in one command, and nothing to say it happened. Zero
     discovered Specs against a non-empty baseline is a sign of standing in
     the wrong tree, not of a repo that governs nothing. On the ticket tree the

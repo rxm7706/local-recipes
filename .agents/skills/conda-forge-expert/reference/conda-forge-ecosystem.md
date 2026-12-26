@@ -49,7 +49,7 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 
 | Pattern | What It Is |
 |---------|-----------|
-| `<package>-feedstock` | The standalone repo created automatically when a staged-recipes PR is merged. All future updates, builds, and releases happen here — `staged-recipes` is no longer involved for that package. New v1 feedstocks are configured to use rattler-build as the default build tool in CI. |
+| `<package>-feedstock` | The standalone repo created automatically when a staged-recipes PR is merged. All future updates, builds, and releases happen here — `staged-recipes` is not involved for that package. New v1 feedstocks are configured to use rattler-build as the default build tool in CI. |
 | `repodata-patches` | When a published package needs a small fix (yank a bad build, tighten an upper bound, correct metadata), file a PR to `conda-forge-repodata-patches-feedstock` to amend the published metadata in-place — no rebuild required |
 
 ## Documentation & Knowledge Bases

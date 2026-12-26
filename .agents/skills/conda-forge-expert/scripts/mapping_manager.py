@@ -6,11 +6,10 @@ Fetches the canonical PyPI→conda name mapping from
 ``conda_forge_metadata.autotick_bot.get_pypi_name_mapping()`` and maintains a
 local JSON cache for fast lookups by ``name_resolver.py``.
 
-Historically this script pulled a YAML file from the conda/grayskull repo
-(``src/grayskull/pypi/pypi_name_mapping.yaml``). That file was removed when
-the mapping data moved to ``regro/cf-graph-countyfair`` / ``parselmouth`` and
-is now exposed through the ``conda-forge-metadata`` Python package — which is
-already pinned in this project's pixi env.
+The mapping data lives in ``regro/cf-graph-countyfair`` / ``parselmouth`` and
+is exposed through the ``conda-forge-metadata`` Python package, which is
+pinned in this project's pixi env. The conda/grayskull repo holds no mapping
+file (``src/grayskull/pypi/pypi_name_mapping.yaml``).
 """
 from __future__ import annotations
 

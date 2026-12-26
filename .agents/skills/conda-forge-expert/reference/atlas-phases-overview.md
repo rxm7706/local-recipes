@@ -301,7 +301,7 @@ For cron cadence, TTL reset, and recovery playbooks, see
 
 - **Data source.** `github.com/conda-forge/feedstock-outputs` (master
   tarball, JSON-per-output). Resolves the canonical feedstock for every
-  output, including outputs no longer present in repodata (yanked,
+  output, including outputs absent from repodata (yanked,
   deprecated, or never built).
 - **Purpose.** Populate `feedstock_name` for the maintainer/health joins
   and insert placeholder rows for outputs that exist in the registry but
@@ -321,7 +321,7 @@ For cron cadence, TTL reset, and recovery playbooks, see
   - Canonical feedstock per conda name — backs every maintainer-scoped
     CLI (`staleness-report --maintainer`, `feedstock-health`,
     `behind-upstream`, `cve-watcher`).
-  - Yanked-output detection ("was once shipped, no longer present in
+  - Yanked-output detection ("was once shipped, absent from
     repodata") — backs the "archived but used" composite (Phase E.5 + F + I).
 
 ### Phase B.6 — Yanked detection (lite)
@@ -966,8 +966,8 @@ cost below $1/run.
   archived/inactive feedstocks skipped.
 - **Actionable intelligence.**
   - `whodepends <pkg> --reverse` — blast-radius / dependent list before
-    a recipe change (✅ shipped); now noise-free post-v7.9.0 since
-    archived feedstocks no longer contribute edges.
+    a recipe change (✅ shipped); noise-free, because
+    archived feedstocks contribute no edges.
   - Dependent counts per package — backs bus-factor + adoption +
     archive composites.
   - 📋 Open: CVE cascade alert (G + J join); multi-output per-output
