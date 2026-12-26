@@ -92,17 +92,26 @@ def test_setup_runs_from_the_tracked_answers_and_the_listed_script_comes_back(tm
     assert Path(seen["python"]).resolve() == Path(sys.executable).resolve()
 
 
-@pytest.mark.parametrize(
-    ("skill_root", "link_from"),
-    [(".claude/skills", None), (".agents/skills", ".claude/skills"), (".claude/skills", ".agents/skills"),
-     ("elsewhere", ".devin/skills")],
-)
-def test_the_bmad_skill_is_found_by_name_through_a_link(tmp_path: Path, skill_root: str, link_from: str | None) -> None:
-    root = _tree(tmp_path, skill_root=skill_root, link_from=link_from)
+def test_the_bmad_skill_is_read_from_the_real_tree_with_a_harness_link_beside_it(tmp_path: Path) -> None:
+    root = _tree(tmp_path, link_from=".claude/skills")
     result = _run(root)
     assert result.returncode == 0, result.stderr
     assert (root / "_bmad" / "scripts" / "ours.py").is_file()
     assert "[bmad-setup] restored _bmad/scripts/ours.py" in result.stdout
+    assert (root / ".agents" / "skills" / "bmad").as_posix() in _argv(root)["argv"]
+
+
+@pytest.mark.parametrize(
+    ("skill_root", "link_from"),
+    [(".claude/skills", None), ("elsewhere", ".claude/skills"), ("elsewhere", ".devin/skills")],
+)
+def test_a_bmad_skill_only_a_harness_folder_holds_is_could_not_run(tmp_path: Path, skill_root: str,
+                                                                   link_from: str | None) -> None:
+    root = _tree(tmp_path, skill_root=skill_root, link_from=link_from)
+    result = _run(root)
+    assert result.returncode == 2
+    assert "[bmad-setup] could-not-run -- no `bmad` skill under .agents/skills" in result.stdout
+    assert not (root / "setup-argv.json").exists()
 
 
 def test_a_listed_script_missing_from_the_tree_comes_back_from_head(tmp_path: Path) -> None:

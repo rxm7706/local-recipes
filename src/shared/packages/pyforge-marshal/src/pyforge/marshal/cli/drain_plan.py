@@ -463,7 +463,7 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
     if story not in reads.cycle.followup_stories and key in reads.merged_keys():
         refuse(
             CODE_ALREADY_LANDED,
-            f"{feed!r} is corroborated merged on {dispatch_cli._BASE_REF} while its tracked ledger row is not done "
+            f"{feed!r} is corroborated merged on {dispatch_cli._BASE_REF} while its plan is not marked done "
             "-- a session would re-implement landed work",
         )
 

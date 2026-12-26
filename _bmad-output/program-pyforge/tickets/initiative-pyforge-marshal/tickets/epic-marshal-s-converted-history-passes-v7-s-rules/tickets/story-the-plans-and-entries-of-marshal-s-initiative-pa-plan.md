@@ -657,11 +657,11 @@ Entry waits kept as notes by ruling (dr), Story 6.5's by ruling (ec) (entry, `af
 - `story-one-resolver-and-one-reader-for-the-planning-sto-plan.md`
 - `story-one-table-maps-every-ticket-status-built-among-t-plan.md`
 - `story-the-challenge-stages-read-the-ticket-tree-plan.md`
-- `story-the-drain-drops-its-v6-sprint-ledger-fallback-an-plan.md`
+- `story-the-drain-reads-the-ticket-tree-only-and-a-stati-plan.md`
 - `story-the-fleet-scan-reads-the-ticket-tree-and-dates-t-plan.md`
 - `story-the-kit-s-ticket-tree-builder-writes-what-a-read-plan.md`
 - `story-the-overlap-guard-and-the-cross-station-advisory-plan.md`
-- `story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- `story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
 - `story-the-station-policy-lives-in-the-initiative-folde-plan.md`
 - `story-the-story-feed-and-the-story-key-come-from-the-t-plan.md`
 - `story-the-test-matrix-reads-the-initiative-and-runs-fr-plan.md`

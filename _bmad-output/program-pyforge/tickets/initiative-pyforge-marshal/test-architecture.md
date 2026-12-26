@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: dc17a8b33c98584f
-story_count: 621
-test_file_count: 340
+source_fingerprint: 37eb2b0e76a505f2
+story_count: 628
+test_file_count: 342
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 621
+- **Stories parsed:** 628
 - **Epics parsed:** 136
-- **Test files inventoried:** 340 under `src/shared/packages/pyforge-marshal/tests/`
+- **Test files inventoried:** 342 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `dc17a8b33c98584f`
+- **Source fingerprint:** `37eb2b0e76a505f2`
 
 ## Risk Assessment
 
@@ -224,6 +224,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py` | meta | 137.1 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_kit_artifacts_ignored_not_the_tracked_skills.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_local_branch_refs_are_full_refnames.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_loop_state_contract.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_manifest_sync.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_mcp_server_registers_every_tool_spec.py` | meta | 115.3 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_no_doctor_internals_import.py` | meta | 115.2 |
@@ -255,12 +256,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` | meta | 114.2, 126.1, 140.1 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_surface_stamp.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_sprintstatus_stays_in_the_harness_seam.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py` | meta | 139.20 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_supervisor_run_path_agreement.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py` | meta | 139.16 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py` | meta | 127.1, 139.16 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_mark_done_has_one_caller.py` | meta | none observed |
-| `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py` | meta | 139.22, 139.25 |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py` | meta | 139.22, 139.25, 139.26 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_tool_surface_coverage.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_tree_read_guard.py` | meta | 116.4 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_verdict_reads_the_exit_declaration.py` | meta | 122.1 |
@@ -289,7 +291,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py` | unit | 136.7, 139.25 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_renderers.py` | unit | 139.25 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_derived_context.py` | unit | 139.13 |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` | unit | 116.1, 136.2, 140.3 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` | unit | 116.1, 136.2, 139.26, 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_cap4_verification_reporting.py` | unit | none observed |
@@ -298,7 +300,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_completion.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_environment_yaml.py` | unit | 120.1 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_flag_gate.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py` | unit | 139.26 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py` | unit | 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_hotfix.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py` | unit | none observed |
@@ -318,7 +320,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_preserve_tag.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py` | unit | 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_push.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py` | unit | 139.28 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_a_blocked_reason_by_its_file_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_recall.py` | unit | none observed |
@@ -332,7 +334,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_session_alive.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_spec_frontmatter.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_stale_worktree.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_station_guard.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_station_guard.py` | unit | 139.28 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_stop_retry.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_structure_graph.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_supervisor_blocked_halt.py` | unit | none observed |
@@ -350,8 +352,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verify_merge_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_wave_status.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_doctor_cli_adapter.py` | unit | 115.2 |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py` | unit | 139.27 |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py` | unit | 139.26, 139.27, 139.28 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py` | unit | 139.28 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_durability.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_egress.py` | unit | 139.22 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_engine_preserve.py` | unit | none observed |
@@ -365,8 +367,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_gate.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_gate_record.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadbuild.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_launch.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_engine_liveness.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_launch.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_preflight.py` | unit | 1.13, 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_probe.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_recall.py` | unit | none observed |
@@ -401,8 +403,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_local_branch_refs.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_login.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_loop_homes_parked.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py` | unit | 116.1 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py` | unit | 116.1 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_loop_runner_hook.py` | unit | 125.1 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_marshal_recall_plugin.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py` | unit | none observed |
@@ -447,7 +449,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_cli_seed_init.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_cli_seed_update.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_derive_adapters.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_seed_derive_projects_index.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_seed_derive_projects_index.py` | unit | 139.17 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_findings.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_hashes.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_inventory.py` | unit | none observed |
@@ -502,7 +504,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_supervisor.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_teardown_preserve.py` | unit | 121.1 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_testing_kit_reexport.py` | unit | none observed |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py` | unit | 140.3 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py` | unit | 139.28, 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_feed.py` | unit | 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_status.py` | unit | 139.11 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_tier_routing.py` | unit | none observed |
@@ -510,7 +512,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_upstream.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli.py` | unit | 116.1 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py` | unit | 116.1 |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py` | unit | 139.26 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git_commit_onto_remote_tip.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git_merged_check_objects.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_verdict.py` | unit | 126.1 |
@@ -776,8 +778,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 33.14 | CAP-5's deployed profile — a real device-code/PKCE `pyforge login` | none observed |
 | 33.15 | The tier map names Cursor models before any unattended drain | none observed |
 | 33.16 | A tier stage bmad-loop cannot launch keeps the baseline | none observed |
-| 34.2 | A dispatch or loop session's worktree is checkpointed before it can be lost t... | none observed |
 | 34.1 | `factory loop` refuses a second launch against a live loop home | none observed |
+| 34.2 | A dispatch or loop session's worktree is checkpointed before it can be lost t... | none observed |
 | 34.3 | `factory drain` tells a crashed session apart from a genuinely failed one | none observed |
 | 34.4 | The ATTENTION-block's own refused-verdict check gets the same test coverage i... | none observed |
 | 35.1 | A templated-form merge subject is corroborated against the querying project's... | none observed |
@@ -1059,7 +1061,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 115.2 | A landing reaches the spec-surface verdict through Doctor's command, never an... | `src/shared/packages/pyforge-marshal/tests/meta/test_no_doctor_internals_import.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_landing.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_supervisor_verify_fix.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_doctor_cli_adapter.py` |
 | 115.3 | marshal-mcp registers every tool it lists, and a seed failure exits with the ... | `src/shared/packages/pyforge-marshal/tests/meta/test_ad7_verdict_sole_ownership.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_mcp_server_registers_every_tool_spec.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_mcp_story_103.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_mcp_tools.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_exit_codes_at_main.py` |
 | 115.4 | Marshal's forge repository is the root of record's | `src/shared/packages/pyforge-marshal/tests/meta/test_no_hardcoded_forge_repo.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_forge_root.py` |
-| 116.1 | A marshal test fails, never skips, when the tree it reads is absent | `src/shared/packages/pyforge-marshal/tests/integration/test_local_recipes_empty_plan.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_derived_context_skill_contract.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_planning_graph_skill_contract.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_bmad_loop_status_vocabulary.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_cost.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_cost_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py` |
+| 116.1 | A marshal test fails, never skips, when the tree it reads is absent | `src/shared/packages/pyforge-marshal/tests/integration/test_local_recipes_empty_plan.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_derived_context_skill_contract.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_planning_graph_skill_contract.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_bmad_loop_status_vocabulary.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_cost.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_cost_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy_live_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py` |
 | 116.2 | Marshal's suite runs as a package-local half and a live-tree half | none observed |
 | 116.3 | The four largest landing and challenge test modules keep their package-local ... | none observed |
 | 116.4 | A package-half test that opens a repository file outside the package fails, w... | `src/shared/packages/pyforge-marshal/tests/meta/test_tree_read_guard.py` |
@@ -1122,6 +1124,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 139.14 | the fleet scan reads the ticket tree and dates the chain's stages from it | none observed |
 | 139.15 | the drift check and the sync runbook follow the store | none observed |
 | 139.16 | the test matrix reads the initiative and runs from scripts | `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py` |
+| 139.17 | the seed model names the program store, and a dispatch writes no marker and n... | `src/shared/packages/pyforge-marshal/tests/unit/test_seed_derive_projects_index.py` |
 | 139.18 | fleet-picture, watch and status read the ticket tree | `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py` |
 | 139.19 | the citation check and the governance check resolve ids and names after the fold | none observed |
 | 139.20 | marshal's skill and persona read v7 | `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_skill_follows_the_v7_store.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py` |
@@ -1130,9 +1133,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 139.23 | the kit's ticket-tree builder writes what a reader's fixture needs | none observed |
 | 139.24 | marshal adapters smoke stops writing a sprint feed and the feed-only sync and... | none observed |
 | 139.25 | deploy's spec promotion, recover-spec, refresh-feed and reconcile's promotion... | `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deferral_batch_2026_11_29.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_renderers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_land.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promotion.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py` |
+| 139.26 | the drain reads the ticket tree only, and a station with no ticket breakdown ... | `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py` |
 | 139.27 | TicketRow carries notes, after and the description so three readers stop pars... | `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py` |
+| 139.28 | the overlap guard and the cross-station advisory read an in-flight ticket's d... | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_station_guard.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py` |
 | 139.29 | marshal gate evaluate --story reads the ticket's plan | `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py` |
 | 139.30 | A Story is minted from a short spec by one command that adds the entry and ap... | `src/shared/packages/pyforge-marshal/tests/unit/test_mint_story.py` |
+| 139.31 | adapters matrix and adapters models write in the initiative folder | none observed |
 | 140.1 | the requirement lines of marshal's initiative pass spec_lint | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` |
 | 140.2 | the plans and entries of marshal's initiative pass the ticket trace | none observed |
 | 140.3 | marshal's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_fleet_picture_attention_dispatch_refused.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_referenced_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_update.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spec_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_feed.py` |

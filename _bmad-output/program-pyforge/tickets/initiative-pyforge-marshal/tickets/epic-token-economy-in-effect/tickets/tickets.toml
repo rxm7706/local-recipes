@@ -34,7 +34,7 @@ covers = []
 after = ["33.2"]
 hitl = false
 risk = "low"
-ledger_key = "33-3-the-layers-are-enabled-on-factory-spin-or-spin-is-declared-a-two-layer-engine"
+ledger_key = "33-3-the-layers-are-enabled-on-factory-loop-or-loop-is-declared-a-two-layer-engine"
 
 [[entry]]
 id = 4

@@ -49,10 +49,9 @@ is not ``backlog``/``ready-for-dev``.
 
 WHY THIS MODULE RESTATES THE HARNESS ENUM (AD-13)
 --------------------------------------------------
-``scripts/forward_dependency_check.py`` imported
-``bmad_loop.sprintstatus.ACTIONABLE_STATUSES`` -- *derived, never restated*, so
-the check could not drift from real engine behaviour. Re-homing the detector
-into Doctor made that import a liability rather than a virtue:
+Importing ``bmad_loop.sprintstatus.ACTIONABLE_STATUSES`` -- *derived, never
+restated* -- would keep the check from drifting from real engine behaviour, but
+here that import is a liability rather than a virtue:
 
 * Doctor is a deliberately lean package (7 conda dependencies) whose contract
   is a five-second pre-flight (NFR-4, counter-metric SM-C1). ``bmad_loop`` is
@@ -65,11 +64,9 @@ into Doctor made that import a liability rather than a virtue:
   resolution failure would take ``check``, ``monitor`` and ``diagnose`` down
   with it.
 
-So the set is restated below, and the *invariant* moved from runtime import to
-test-time equality -- see ``ACTIONABLE_STATUSES``' own comment. The practical
-gain is measurable, not theoretical: CI runs detectors on plain ``setup-python``
-with no pixi and no ``bmad_loop``, so the original script reports UNKNOWN
-(``exit 2``) there. Dropping the import is what lets this check run in CI at all.
+So the set is restated below, and the *invariant* is held by a test-time
+equality instead of a runtime import -- see ``ACTIONABLE_STATUSES``' own comment.
+With no such import, the check runs where no ``bmad_loop`` is installed.
 
 INDEPENDENCE
 ------------

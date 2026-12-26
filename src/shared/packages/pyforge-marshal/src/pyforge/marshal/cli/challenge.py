@@ -1325,7 +1325,7 @@ def readiness_for_dispatch(
 ) -> ReadinessResult:
     """Run the readiness stage before a dispatch's harness launches, when the
     switch is on and the station's block names the stage. Report only: never a
-    status move, never a ledger write, never a refusal of the dispatch. The
+    status move, never a refusal of the dispatch. The
     challenger is never ``launch_model``, the run's resolved launch model (Story 113.9).
     The wait is bounded by the block's ``timeout_s.readiness`` (default 600 s, Story 113.14):
     a session past it is killed and reported as an unevaluable result, and the dispatch proceeds.
