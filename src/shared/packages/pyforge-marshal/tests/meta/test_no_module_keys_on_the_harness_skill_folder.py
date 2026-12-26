@@ -1,4 +1,4 @@
-"""Meta test -- Story 139.21 (MARSHL-CAP-6 amended 2026-12-07, operator ruling (bd): 'One real tree for everything').
+"""Meta test -- Story 139.21 (MARSHL-CAP-6, operator ruling (bd): 'One real tree for everything').
 
 Since steward Story 164.9 every skill is a real folder under ``.agents/skills/``, and ``.claude/skills/`` holds only
 one tracked link for each skill. git names no path below a link, so a matcher, a default or a write keyed on the old
@@ -8,7 +8,7 @@ the package holds the literal ``.claude/skills`` outside a dated comment. This t
 package's own source and names each match that is not one.
 
 A dated comment is a ``#`` comment (a Python comment token; in any other file, text after a ``#`` on the line) that
-carries a ``YYYY-MM-DD`` date: history may say where a skill used to live, nothing else may.
+carries a ``YYYY-MM-DD`` date: a dated comment may name the folder, nothing else may.
 """
 
 from __future__ import annotations

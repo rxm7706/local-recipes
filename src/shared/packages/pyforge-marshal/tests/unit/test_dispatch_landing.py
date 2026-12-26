@@ -69,7 +69,7 @@ def test_only_an_error_severity_finding_is_a_refusal() -> None:
 
 def test_a_refusal_is_superseded_only_once_its_story_is_on_main() -> None:
     """Story 56.1 (CAP-266): both a refusal and the merge are required; a
-    WARN-only landing is never superseded, whatever `main` says."""
+    WARN-only landing never reads ``True``, whatever `main` says."""
     assert landing_refusal_superseded(_REFUSAL, story_merged_on_main=True)
     assert not landing_refusal_superseded(_REFUSAL, story_merged_on_main=False)
     assert not landing_refusal_superseded(_WARN_ONLY, story_merged_on_main=True)
@@ -2744,7 +2744,7 @@ def test_execute_dispatch_land_lands_an_in_flight_legacy_branch(tmp_path: Path) 
 def test_execute_dispatch_land_refuses_another_stations_legacy_branch(
     tmp_path: Path,
 ) -> None:
-    """A legacy branch checked out somewhere that is NOT this run's worktree
+    """A station-less branch checked out somewhere that is NOT this run's worktree
     is never pushed and merged under this station's story key."""
     worktree = tmp_path / "wt"
     worktree.mkdir()

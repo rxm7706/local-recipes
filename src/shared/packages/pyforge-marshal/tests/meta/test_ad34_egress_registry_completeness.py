@@ -501,7 +501,7 @@ def test_guard_does_not_fire_on_the_real_observer_mux():
 
     module_path = Path(observer_mux_module.__file__)
     methods = _pane_content_methods(_parse(module_path))
-    assert methods, "observer_mux.py no longer defines pane_content"
+    assert methods, "observer_mux.py does not define pane_content"
     assert all(_calls_to_redacted(method) for method in methods)
 
 

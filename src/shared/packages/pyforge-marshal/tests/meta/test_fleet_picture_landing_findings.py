@@ -296,7 +296,7 @@ def test_main_keeps_an_unsuperseded_refusal_in_attention(fleet, monkeypatch, cap
 
 def test_running_stations_maps_the_marker_and_the_dispatch_story(fleet, monkeypatch):
     """The live-row mapping trusts only a literal `true` from marshal
-    status -- an absent key, or any other value, is not superseded -- and
+    status -- an absent `dispatch_landing_superseded` key, or any other value, reads as false -- and
     takes the landing's story from `dispatch_story`, never `current_story`."""
     rows = [
         {

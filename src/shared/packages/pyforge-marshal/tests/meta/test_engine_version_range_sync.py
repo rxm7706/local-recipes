@@ -1,5 +1,5 @@
 """Meta test -- the pixi.toml / engine/copier.py version-range sync guard
-(Story 12.1, NFR-C2), ported from ``pyforge-warden``'s identical guard
+(Story 12.1, NFR-C2), the twin of ``pyforge-warden``'s identical guard
 (``tests/meta/test_engine_version_range_sync.py`` there).
 
 ``pixi.toml``'s ``copier`` run-dependency pin and ``engine/copier.py``'s

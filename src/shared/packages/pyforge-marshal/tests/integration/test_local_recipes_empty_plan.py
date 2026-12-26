@@ -100,8 +100,7 @@ def _local_recipes_root() -> Path | None:
 
 
 def _resolve_project_slug(repo_root: Path) -> str:
-    """``BMAD_ACTIVE_PROJECT``, else marshal: the active-project marker retired with the move to BMAD v7 (marshal
-    Story 139.17), so it is not read."""
+    """``BMAD_ACTIVE_PROJECT``, else marshal: no marker file is read (marshal Story 139.17)."""
     del repo_root
     from_env = __import__("os").environ.get("BMAD_ACTIVE_PROJECT", "").strip()
     if from_env:
@@ -128,7 +127,7 @@ def assertable_adopt_actions(
     }
     if unknown_deferred:
         raise AssertionError(
-            "UNCLASSIFIED_DEFERRED_ARTIFACT_IDS lists ids no longer "
+            "UNCLASSIFIED_DEFERRED_ARTIFACT_IDS lists ids that are not "
             f"unclassified-deferred in the packaged manifest: {sorted(unknown_deferred)}"
         )
     return tuple(action for action in actions if action.artifact_id not in deferred_ids)

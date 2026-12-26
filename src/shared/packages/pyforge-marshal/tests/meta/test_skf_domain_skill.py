@@ -217,12 +217,11 @@ def test_context_files_not_hand_edited():
         if result["has_managed_section"]:
             assert result["markers_valid"], f"{name}: malformed SKF managed section"
         # A second managed marker, `bmad:context`, is the sanctioned surface for
-        # content moved by `bmad-project-context adopt`/`audit` (Story 30.2,
-        # 2026-09-06, D1 -- the project-context surface migration off the retired
-        # per-station rulebooks). A well-formed bmad:context block is legitimate,
+        # content `bmad-project-context adopt`/`audit` writes (Story 30.2,
+        # D1). A well-formed bmad:context block is legitimate,
         # tool-mediated content the same way an SKF managed section is; the
-        # zero-diff assertion this test used to carry unconditionally is retired
-        # in favor of checking both markers stay well-formed, matching the
+        # test checks both markers stay well-formed, never a zero diff,
+        # matching the
         # docstring's own stated invariant ("not hand-edited", not "never
         # touched"). CLAUDE.md carries no bmad:context marker (only AGENTS.md
         # does) and has no other managed-block mechanism, so this second check

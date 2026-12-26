@@ -123,7 +123,7 @@ def test_a_planted_second_caller_is_named():
 
 def test_the_landing_is_the_one_caller_and_it_calls():
     sources = _package_sources()
-    assert mark_done_calls(sources[THE_CALLER]), f"{THE_CALLER} no longer marks a plan done -- the scan is hollow"
+    assert mark_done_calls(sources[THE_CALLER]), f"{THE_CALLER} does not mark a plan done -- the scan is hollow"
     found = callers(sources)
     assert found == [], (
         f"marshal module(s) {found} call pyforge.core.ticket_tree.mark with done; only {THE_CALLER} "

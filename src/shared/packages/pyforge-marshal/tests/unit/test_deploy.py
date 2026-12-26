@@ -1505,7 +1505,7 @@ def test_batch_pr_never_auto_reconciles_on_bare_pr_existence_alone(tmp_path, cap
     story keys (a stale PR from an earlier, differently-scoped wave, or a
     manually-opened PR, would satisfy the old check identically). `PrInfo`
     carries no content field this port can verify per-key coverage
-    against, so this evidence is no longer treated as confirming --
+    against, so this evidence is not treated as confirming --
     reconciliation never auto-closes a `batch-pr` intent on it alone: the
     intent stays open and is reported via MRS-DEPLOY-021, requiring the
     operator's own confirmation. This does not change which of

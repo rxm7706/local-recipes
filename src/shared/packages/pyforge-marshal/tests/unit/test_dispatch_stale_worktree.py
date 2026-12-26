@@ -295,7 +295,7 @@ def test_without_the_vanished_worktree_rule_the_same_run_refuses_the_station(
 
 
 def test_a_broken_worktree_that_still_exists_is_reported_in_the_evidence_never_raised(tmp_path: Path) -> None:
-    """Review M9b/m3: a live run whose worktree directory exists but is no longer a git worktree. The guard refuses
+    """Review M9b/m3: a live run whose worktree directory exists but is not a git worktree. The guard refuses
     the same story as live (MRS-DISP-011) and names the git failure in its evidence; the failure never escapes."""
     repo, base = _repo(tmp_path)
     broken = tmp_path / "not-a-worktree"

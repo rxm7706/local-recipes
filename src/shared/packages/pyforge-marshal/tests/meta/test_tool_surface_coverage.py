@@ -28,9 +28,9 @@ pytestmark = pytest.mark.live_tree
 
 
 def test_dream_stations_is_the_one_guild_roster():
-    """Story 59.6 / CAP-137: ``DREAM_STATIONS`` is no longer a hand-kept
-    six-station subset (it silently omitted doctor and scribe) -- it is
-    ``pyforge.core.roster.STATIONS``, the one declared roster of eight."""
+    """Story 59.6 / CAP-137: ``DREAM_STATIONS`` is
+    ``pyforge.core.roster.STATIONS``, the one declared roster of eight,
+    never a hand-kept subset of it."""
     from pyforge.core.roster import STATIONS
 
     assert DREAM_STATIONS == STATIONS

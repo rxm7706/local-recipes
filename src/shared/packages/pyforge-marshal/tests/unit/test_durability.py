@@ -114,7 +114,7 @@ def test_review_verify_and_commit_landing_together():
 def test_a_story_regressing_off_done_produces_no_trigger_for_done_again():
     """bmad-loop's own engine never regresses a task's phase, but the
     classifier must not crash on synthetic input that does -- and must not
-    re-fire `story-merged` for a phase that is no longer `done`."""
+    re-fire `story-merged` for a phase that is not `done`."""
     previous = {"1.1": _task("1.1", "done")}
     current = {"1.1": _task("1.1", "dev-running")}
     assert classify_push_triggers(previous, current) == ()

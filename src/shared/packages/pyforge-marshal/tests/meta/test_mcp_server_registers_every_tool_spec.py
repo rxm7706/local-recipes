@@ -1,4 +1,4 @@
-"""Story 115.3 (CAP-23 amended 2026-11-10): ``marshal-mcp`` registers exactly the tools it lists.
+"""Story 115.3 (CAP-23): ``marshal-mcp`` registers exactly the tools it lists.
 
 ``list_marshal_tools`` reports every ``TOOL_SPECS`` entry, so a spec the server does not register is a tool a
 client is told about and cannot call (the three preserve tools, at ``82a2b18828``). The live server's registered

@@ -22,8 +22,8 @@ def test_compose_policy_on_real_repo_enables_all_context_layers_for_dispatch() -
     """Story 33.2 (CAP-1): factory dispatch reads the tracked marshal-policy.toml
     and resolves all six context layers enabled via the single composition site.
 
-    Story 46.4: pyforge-marshal's own marshal-policy.toml no longer declares a
-    `[context]` block at all -- the 4 harness-agnostic layers now come from
+    Story 46.4: pyforge-marshal's own marshal-policy.toml declares no
+    `[context]` block at all -- the 4 harness-agnostic layers come from
     the repo-default `_bmad-output/policy-defaults.toml`, and `wire`'s value
     passes through `resolve_context_layers` as the raw `"auto"` tri-state
     (unresolved at this composition-time call site -- no harness profile is

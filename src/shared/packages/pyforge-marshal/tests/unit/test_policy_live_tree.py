@@ -37,9 +37,9 @@ def test_dispatch_max_parallel_two_on_real_marshal_policy_does_not_fire_scm_clam
 
 
 def test_the_real_pyforge_marshal_policy_declares_no_context_block():
-    """Story 46.4 regression: the tracked marshal-policy.toml no longer
-    force-declares `[context]` at all -- Story 33.2's five-layer enablement
-    is superseded by the repo-default `_bmad-output/policy-defaults.toml`
+    """Story 46.4 regression: the tracked marshal-policy.toml declares no
+    `[context]` at all -- the layers' enablement
+    is the repo-default `_bmad-output/policy-defaults.toml`
     block (all 5 layers on, `wire` on the `"auto"` tri-state). Per
     `_merge_field`'s wholesale-per-field (not deep-merge) composition, a
     station file declaring ANY part of `[context]` would replace the repo

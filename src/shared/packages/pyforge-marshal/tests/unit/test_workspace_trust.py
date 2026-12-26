@@ -1,4 +1,4 @@
-"""marshal Story 136.2 (MARSHL-CAP-306 as amended 2026-11-30; AD-11 target (e); rulings D34, D38, D47
+"""marshal Story 136.2 (MARSHL-CAP-306; AD-11 target (e); rulings D34, D38, D47
 and Story 136.7's lock): marshal writes a harness's workspace trust only for exactly the path
 ``dispatch_worktree_path()`` returns for the run, under the settings file's advisory lock, and fails closed.
 

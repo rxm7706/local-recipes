@@ -2,7 +2,7 @@
 covers every classification and finding row of the spec's I/O & Edge-Case
 Matrix, led by the AC's two contrasting tests:
 
-* markers deleted (a ``managed[]`` claim recorded, the region no longer in
+* markers deleted (a ``managed[]`` claim recorded, the region not in
   the file) -> ``OPTED_OUT`` + one INFO ``opted-out`` finding;
 * never installed (no claim, no recorded opt-out, ``state`` possibly
   ``None``) -> ``MISSING`` + one DRIFT ``managed-region-missing`` finding;
@@ -152,7 +152,7 @@ def _regions_claim(entry_id: str, path: str, *regions: str) -> ManagedArtifact:
 
 def test_markers_deleted_from_a_previously_installed_region_classify_opted_out():
     """The AC's first test: state records that Genesis installed this
-    region, and the file no longer carries it. That deletion IS the opt-out
+    region, and the file does not carry it. That deletion IS the opt-out
     (FR-112) -- never ``managed-region-missing``."""
     entry = _hybrid("agents-md", "AGENTS.md", "tiers")
     text = _doc("intro", "outro")
@@ -206,8 +206,8 @@ def test_a_never_adopted_repo_classifies_every_declared_region_missing():
 
 
 def test_a_recorded_opt_out_is_sticky_once_the_managed_claim_is_gone():
-    """``record_opt_out`` drops the ``managed[]`` claim, so rung 3 can no
-    longer fire -- rung 2 (the recorded key) is what keeps the opt-out
+    """``record_opt_out`` drops the ``managed[]`` claim, so rung 3 cannot
+    fire -- rung 2 (the recorded key) is what keeps the opt-out
     permanent, which is the whole reason the ladder has both.
 
     Driven through the REAL ``record_opt_out`` (review finding): this used
@@ -615,7 +615,7 @@ def _hybrid_bypassing_the_id_grammar(entry_id: str, path: str, *region_names: st
     """A hybrid entry whose ``id`` the manifest would refuse (Story 82.13: no
     whitespace, no ``#``), built by overwriting a legal one -- the same
     ``object.__setattr__`` bypass this package's tests use elsewhere. The
-    manifest can no longer produce such an entry; rung 3's own gate is what
+    manifest cannot produce such an entry; rung 3's own gate is what
     these tests keep honest for a hand-built value."""
     entry = _hybrid("placeholder", path, *region_names)
     object.__setattr__(entry, "id", entry_id)
@@ -847,14 +847,14 @@ def test_a_derived_opt_out_is_reinstated_by_clear_opt_out_alone():
 
 
 def test_opt_outs_to_record_returns_the_derived_pairs_and_not_the_recorded_ones():
-    """Review finding, confirmed by execution: an earlier revision returned
-    EVERY ``OPTED_OUT`` pair, rung 2's included, on the argument that
-    ``record_opt_out`` is idempotent so re-recording one costs nothing.
+    """Confirmed by execution: returning
+    EVERY ``OPTED_OUT`` pair, rung 2's included, is wrong even though
+    ``record_opt_out`` looks idempotent.
 
     It is idempotent in the ``opted_out`` KEY and unconditional in the
     ``managed[]`` claim it drops, so re-recording an already-recorded pair
     is not free at all -- see the two tests below for the claims it
-    discarded. A pair rung 2 answered needs no recording by definition: it
+    would discard. A pair rung 2 answered needs no recording by definition: it
     is already in ``state.opted_out``, and so already in the key set the
     verb hands ``build_plan``."""
     entry = _hybrid("agents-md", "AGENTS.md", "tiers", "model-badge", "portability")

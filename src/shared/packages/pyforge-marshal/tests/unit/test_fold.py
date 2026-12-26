@@ -489,19 +489,14 @@ def test_small_inline_payload_without_a_sidecar_ref_key_is_untouched():
 
 
 def test_small_payload_shaped_exactly_like_the_placeholder_round_trips():
-    """Review finding, verified live: the read side can only tell a
+    """The read side can only tell a
     placeholder from real data by SHAPE, so a small payload that is itself
-    exactly ``{"sidecar_ref": <str>}`` used to be inlined by
-    `prepare_for_write` and then read back as a placeholder -- `fold` found
-    no blob for it and quarantined a perfectly well-written entry as
+    exactly ``{"sidecar_ref": <str>}``, if inlined by
+    `prepare_for_write`, would read back as a placeholder -- `fold` would find
+    no blob for it and quarantine a perfectly well-written entry as
     MRS-JOURNAL-002, making its whole (story, kind) domain unevaluable.
 
-    The predecessor of this test claimed to cover exactly this case in its
-    name and docstring while constructing `payload={"a": 1}` -- a payload
-    with no `sidecar_ref` key at all -- so it asserted a proposition nothing
-    in its body exercised and green-lit the broken behavior.
-
-    `prepare_for_write` now routes the collision to a real sidecar however
+    `prepare_for_write` routes the collision to a real sidecar however
     small it is, which makes the shape test true by construction.
 
     The `sidecar_ref` VALUE here is deliberately not this entry's own

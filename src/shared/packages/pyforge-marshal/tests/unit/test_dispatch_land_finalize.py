@@ -1097,7 +1097,7 @@ def test_a_refused_intake_still_publishes_the_followup_row_and_restores_what_it_
 def test_a_refused_intake_with_nothing_to_carry_still_restores_the_half_written_copy(
     tmp_path: Path, monkeypatch
 ) -> None:
-    """No follow-up row at all (the flag is false): a refusing script that wrote first no longer leaves the
+    """No follow-up row at all (the flag is false): a refusing script that wrote first does not leave the
     primary's ledger dirty -- the pre-script text is put back and nothing is published."""
     ledger = _frr_setup(tmp_path)
     vcs = _FrrVcs(spec_text=_FRR_SPEC.replace("recommended: true", "recommended: false"))

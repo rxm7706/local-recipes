@@ -1,10 +1,10 @@
 """Story 82.1 (DW-FU-2-1-7): ``cli/config.py::repo_root()`` finds the real repository
 under an installed package, and ``gate evaluate`` never passes having run nothing.
 
-``repo_root()`` used to be ``Path(__file__).resolve().parents[8]``: right only for the editable
+A fixed ``Path(__file__).resolve().parents[8]`` is right only for the editable
 source layout. Under an installed package (the wheel, sdist or conda artifact the build tasks
-produce) ``__file__`` sits in an environment prefix, the index lands inside the prefix, every
-policy lookup missed, ``verify_commands`` composed to ``()`` and ``gate evaluate`` reported
+produce) ``__file__`` sits in an environment prefix, so that index would land inside the prefix, every
+policy lookup would miss, ``verify_commands`` would compose to ``()`` and ``gate evaluate`` would report
 ``MRS-GATE-004`` (warn, exit 0) having run no gate. The one guard,
 ``test_conventional_project_policy_path_lands_on_the_repo_root``, can only ever run against the
 editable tree -- so these tests build the installed layout by pointing the module's ``__file__`` anchor

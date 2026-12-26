@@ -2014,9 +2014,7 @@ def test_run_land_with_default_ports_does_not_crash(tmp_path, monkeypatch, capsy
 
 # =====================================================================
 # Story 4.9 proof tests (AD-42): the journal's own concurrency protocol
-# stays untouched by the new advisory lock. (The "regenerate on main, never
-# a loop home" proof of land's feed resync retired with the step itself in
-# marshal Story 139.25.)
+# stays untouched by the advisory lock.
 # =====================================================================
 
 

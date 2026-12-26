@@ -769,7 +769,7 @@ def test_worktree_conflict_at_a_different_path_reports_mrs_init_004(repo_root, t
 
 
 def test_stale_worktree_entry_reports_finding_instead_of_skipping(repo_root, tmp_path, capsys):
-    """Review finding: git can still register a worktree whose directory was
+    """git can still register a worktree whose directory has been
     deleted by hand rather than via `git worktree remove` (this repo's own
     history: a failed removal still de-registers). Trusting the git record
     alone would silently write links into a phantom path."""
@@ -851,7 +851,7 @@ def test_project_missing_from_home_tree_blocks_before_symlink(repo_root, capsys)
 
 
 def test_project_missing_from_a_preexisting_home_tree_blocks_too(repo_root, tmp_path, capsys):
-    """Attach path: a stale loop/<slug> branch whose tree no longer carries
+    """Attach path: a stale loop/<slug> branch whose tree does not carry
     the project must block the same way, not report all-skipped."""
     vcs = FakeVcs(repo_root=repo_root)
     home = tmp_path / "loop-homes" / "acme"
@@ -869,12 +869,12 @@ def test_project_missing_from_a_preexisting_home_tree_blocks_too(repo_root, tmp_
 
 
 def test_deleted_cwd_reports_mrs_init_004(repo_root, capsys, monkeypatch):
-    """Review finding: Path.cwd() raises OSError when the invocation
-    directory was deleted underneath the process (routine around concurrent
-    worktree teardown) -- previously escaped as a raw traceback."""
+    """Path.cwd() raises OSError when the invocation
+    directory is deleted underneath the process (routine around concurrent
+    worktree teardown) -- it must not escape as a raw traceback."""
 
     def _cwd_gone(cls):
-        raise FileNotFoundError("current working directory was deleted")
+        raise FileNotFoundError("current working directory is gone")
 
     monkeypatch.setattr("pathlib.Path.cwd", classmethod(_cwd_gone))
     vcs = FakeVcs(repo_root=repo_root)
@@ -1526,7 +1526,7 @@ def test_homes_reports_a_real_non_symlink_tier3_occupant(repo_root, tmp_path, ca
 
 
 def test_homes_reports_a_phantom_prunable_worktree(repo_root, tmp_path, capsys):
-    """git still registers a `loop/<slug>` worktree, but its directory was
+    """git still registers a `loop/<slug>` worktree, but its directory has been
     deleted by hand rather than via `git worktree remove` -- must be named
     as its own finding, never silently reported as a clean, unprovisioned
     home (review finding; mirrors run_init's own identical guard)."""
@@ -1748,9 +1748,9 @@ def test_homes_reports_a_plain_file_occupying_tier3(repo_root, tmp_path, capsys)
 
 
 def test_homes_reports_a_backlink_dangling_at_the_canonical_path(repo_root, tmp_path, capsys):
-    """A backlink that resolves to the RIGHT canonical path whose store was
-    deleted after provisioning previously reported clean (review finding),
-    though every write through it would fail and marshal init's own
+    """A backlink that resolves to the RIGHT canonical path whose store has been
+    deleted after provisioning must not report clean:
+    every write through it would fail and marshal init's own
     convergence check (is_dir(canonical)) rejects the same state."""
     fs = FakeFs()
     vcs = FakeVcs(repo_root=repo_root)
@@ -4051,7 +4051,7 @@ def test_teardown_remove_worktree_uses_the_git_registered_path_not_the_computed_
 
 
 def test_teardown_worktree_directory_missing_skips_dirty_check_and_removes(repo_root, tmp_path, capsys):
-    """git still registers the worktree, but its directory was deleted by
+    """git still registers the worktree, but its directory has been deleted by
     hand (mirrors run_init's/run_homes's own stale/prunable guard). Review
     finding: calling ``has_uncommitted_changes`` against the
     missing path, which raises rather than answering, permanently blocking
@@ -4208,8 +4208,8 @@ def test_teardown_ad29_unreachable_promotion_blocks_without_force(repo_root, tmp
     assert "1.2" in out and "1.3" in out
     assert vcs.remove_worktree_calls == []
 
-    # --force ALONE is no longer sufficient (Story 4.2's own Never bullet):
-    # no --abandon means the refusal still holds, now WITH a distinct
+    # --force ALONE is not sufficient (Story 4.2's own Never bullet):
+    # no --abandon means the refusal still holds, WITH a distinct
     # MRS-TEARDOWN-004 naming exactly what --abandon must list.
     exit_code = run_teardown(_teardown_namespace("acme", force=True), vcs=vcs, fs=fs)
     assert exit_code != EXIT_OK
@@ -4237,8 +4237,8 @@ def test_teardown_ad29_unreachable_promotion_blocks_without_force(repo_root, tmp
     assert all(p["kind"] == "promotion-abandoned" for p in payloads)
     assert all(p["phase"] == "observation" for p in payloads)
     # P6 (code review, 2026-08-06, Edge Case Hunter): AD-27's own durability
-    # guarantee for an operator-attributed widening -- fsync=True, not
-    # the False this entry used to be written with.
+    # guarantee for an operator-attributed widening -- fsync=True, never
+    # False.
     assert all(fsync is True for _, _, fsync in fs.appended_lines)
 
 
@@ -4309,7 +4309,7 @@ def test_teardown_ad29_undetermined_reachability_blocks_even_with_plain_force(re
 
 def test_teardown_deleted_cwd_reports_mrs_teardown_002(repo_root, capsys, monkeypatch):
     def _cwd_gone(cls):
-        raise FileNotFoundError("current working directory was deleted")
+        raise FileNotFoundError("current working directory is gone")
 
     monkeypatch.setattr("pathlib.Path.cwd", classmethod(_cwd_gone))
     vcs = FakeVcs(repo_root=repo_root)

@@ -8,8 +8,8 @@ unreadable store (header only), per-column escaping, and prose preservation thro
 ``regions.apply.insert_region``. Every store is built by the testing kit (``pyforge.testing_kit.ticket_store``) under
 ``tmp_path``; no test reads this checkout's store.
 
-The active-project marker, the two top-level artifact links and their resolver, writer and desync reader retired with
-the move to BMAD v7 (operator ruling 2026-12-07 (ao)); ``test_seed_model_follows_the_v7_store.py`` holds them absent.
+The seed model holds no active-project marker, no top-level artifact link and no resolver, writer or desync reader of
+either (operator ruling 2026-12-07 (ao)); ``test_seed_model_follows_the_v7_store.py`` holds them absent.
 """
 
 from __future__ import annotations

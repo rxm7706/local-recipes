@@ -31,7 +31,7 @@ a path suffix of one, or a glob matching one. A templated token (one carrying
 A name that is right by design -- a loop home's runtime file, bmad-loop's own
 module, an upstream file, a fixture name, a name kept as history, a file a
 later story writes -- sits on ``ALLOW`` with its reason; story spec 114.2
-copies the table. An entry whose capability no longer carries its token is
+copies the table. An entry whose capability does not carry its token is
 stale and fails ``test_every_allow_entry_is_still_carried``.
 
 The ticket and the id map sit outside this package, so the module is marked
@@ -113,7 +113,7 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-52", "engine.py:1707", "bmad-loop's own module, cited in the upstream issue"),
     ("MARSHL-CAP-52", "runs.py:872-908", "bmad-loop's own module, cited in the upstream issue"),
     ("MARSHL-CAP-59", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
-    ("MARSHL-CAP-69", "src/pyforge_genesis", "the pre-split installer tree, named as what was removed"),
+    ("MARSHL-CAP-69", "src/pyforge_genesis", "the pre-split installer tree, named as a tree that is gone"),
     ("MARSHL-CAP-72", "project-context.md", "the per-station rulebooks this capability regenerated, since retired"),
     ("MARSHL-CAP-74", "product-brief-pyforge-marshal.md", "the loose name of the brief this capability moved, history"),
     ("MARSHL-CAP-105", "orphans.json", "a consolidation run's output under its run folder"),
@@ -387,7 +387,7 @@ def test_every_allow_entry_is_still_carried(ticket_text: str, retired: frozenset
         for token in _carried_names(block, tree)
     }
     stale = [(capability, token) for capability, token, _reason in ALLOW if (capability, token) not in carried]
-    assert stale == [], f"ALLOW entries whose capability no longer carries the token: {stale}"
+    assert stale == [], f"ALLOW entries whose capability does not carry the token: {stale}"
     assert all(reason.strip() for _capability, _token, reason in ALLOW)
     assert len({(capability, token) for capability, token, _reason in ALLOW}) == len(ALLOW)
 
@@ -428,7 +428,7 @@ def test_the_id_map_retires_a_capability_by_its_marker_alone() -> None:
     id_map = (
         "capabilities:\n"
         '  - {id: "MARSHL-CAP-3", marker: "(retired 2026-08-25: gone with its console)"}\n'
-        '  - {id: "MARSHL-CAP-4", marker: "(shipped 2026-09-09; retired 2026-12-12 by a Story, superseded)"}\n'
+        '  - {id: "MARSHL-CAP-4", marker: "(shipped 2026-09-09; retired 2026-12-12 by a Story)"}\n'
         '  - {id: "MARSHL-CAP-5", marker: "(shipped 2026-01-01)"}\n'
         '  - {id: "MARSHL-CAP-6"}\n'
         '  - {id: "CORE-CAP-3", marker: "(retired 2026-08-25: another station\'s)"}\n'

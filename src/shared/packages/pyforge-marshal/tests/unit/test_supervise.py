@@ -703,7 +703,7 @@ def test_shows_fresh_output_reads_an_unobserved_channel_as_no_evidence_either_wa
 
 def test_two_unobservable_samples_hold_the_rung_instead_of_reading_as_idleness():
     """AC 6 (DW-FU-3-5-6). ``None`` read against ``None`` compares equal, so
-    two dark samples used to read as no fresh output -- maximal idleness."""
+    two dark samples must not read as no fresh output -- maximal idleness."""
     samples = [_dark_sample(0), _dark_sample(1_000_000)]
     assert evaluate_idle(samples, threshold_s=0.1) == LadderRung.NONE
     assert evaluate_idle(samples, threshold_s=0.1, held=LadderRung.NUDGE) == LadderRung.NUDGE

@@ -799,8 +799,8 @@ def test_fingerprint_drift_names_the_artifact_id_when_an_absent_artifact_has_app
 
 def test_fingerprint_drift_names_a_hashed_id_that_no_action_carries(tmp_path):
     # `build_plan` emits exactly one hash per action, so an orphan pair can
-    # only come from a corrupted or hand-edited plan.json -- a Plan that no
-    # longer holds its own construction invariant, which must be refused
+    # only come from a corrupted or hand-edited plan.json -- a Plan that does
+    # not hold its own construction invariant, which must be refused
     # rather than partially verified.
     plan = _sample_plan(tmp_path)
     tampered = dataclasses.replace(
@@ -1081,23 +1081,19 @@ def test_a_whole_file_entry_is_never_suppressed_by_an_empty_pending_set(tmp_path
 
 
 def test_a_manifest_id_the_opt_out_grammar_cannot_spell_still_plans(tmp_path):
-    """`ManifestEntry` used to require only a non-blank `id`, so an id
-    carrying an interior space was legal while `state.opted_out`'s grammar
-    cannot spell it (Story 82.13 closed that at the manifest and the schema:
-    such an id no longer loads). `build_plan` keeps its own answer for a
+    """An id carrying an interior space is one `state.opted_out`'s grammar
+    cannot spell, and the manifest and the schema refuse it (Story 82.13:
+    such an id does not load). `build_plan` keeps its own answer for a
     value built around the manifest -- the entry here has its `id` overwritten
-    after construction -- and such an entry must plan exactly as it did
-    before: never raise the `ValueError` `opt_out_key` reserves for a caller
+    after construction -- and such an entry must plan:
+    never raise the `ValueError` `opt_out_key` reserves for a caller
     minting a key.
 
-    The key set here holds an admissible key for an unrelated artifact. It
-    used to hold `"has a space#tiers"` -- the very key the grammar refuses
-    -- which made the test also assert that `build_plan` ACCEPTS an
-    inadmissible element, the silent-suppression failure the element guard
-    was later tightened to refuse (review finding). The property under test
+    The key set here holds an admissible key for an unrelated artifact, never
+    `"has a space#tiers"` -- the very key the grammar refuses, an
+    inadmissible element the element guard refuses. The property under test
     is about the ENTRY's id, not the set's contents: `_is_opted_out` must
-    answer "not opted out" for a pair it cannot spell rather than raise,
-    and it still does."""
+    answer "not opted out" for a pair it cannot spell rather than raise."""
     entry = _hybrid("placeholder", "CLAUDE.md", "tiers")
     object.__setattr__(entry, "id", "has a space")
     manifest = _manifest(entry)
@@ -1492,11 +1488,11 @@ def test_a_present_divergent_hybrid_that_gained_its_region_still_plans(tmp_path)
     `classify()` and `build_plan` read the file at two different moments,
     and this exercises that window: the entry classifies `PRESENT_DIVERGENT`
     with its region absent, and the region appears before the plan is built.
-    Pre-story, that produced an `Action` with `chosen_anchor == ()` and an
+    That produces an `Action` with `chosen_anchor == ()` and an
     `artifact_hashes` pair. A suppression rule keyed on "pending is empty"
-    alone deleted the entry from BOTH -- silently removing it from the
-    `RepoFingerprint`, so `fingerprint_drift` could no longer see any later
-    change to that file, for callers who had never heard of this story."""
+    alone would delete the entry from BOTH -- silently removing it from the
+    `RepoFingerprint`, so `fingerprint_drift` could not see any later
+    change to that file."""
     path = tmp_path / "CLAUDE.md"
     path.write_text(_doc("intro", "outro"), encoding="utf-8", newline="")
     manifest = _manifest(_hybrid("h", "CLAUDE.md", "tiers"))

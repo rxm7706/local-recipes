@@ -844,8 +844,8 @@ def test_a_malformed_verdict_refuses_in_each_review_section(heading: str) -> Non
     ids=["plain", "with-a-heading", "tildes", "longer", "never-closed"],
 )
 def test_a_line_inside_a_code_fence_is_not_read(fence: str) -> None:
-    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence no
-    longer ends the section (marshal Story 142.5)."""
+    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence does
+    not end the section (marshal Story 142.5)."""
     for quoted in (_PASS, _FAIL, _STATED):
         ends = f"ends with the line {fence.format(quoted).splitlines()[-1]!r}"
         for above in ("", _PASS, _FAIL):

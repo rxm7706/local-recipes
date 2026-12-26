@@ -356,7 +356,7 @@ def test_gather_fleet_finalize_escalations_superseded_by_success(tmp_path: Path)
 
 
 def test_gather_fleet_finalize_escalations_worktree_already_gone(tmp_path: Path) -> None:
-    """Story 28.25: a failed finalize whose worktree no longer exists is resolved."""
+    """Story 28.25: a failed finalize whose worktree does not exist is resolved."""
     slug = "pyforge-marshal"
     wt = tmp_path / "wt-removed"
     run_dir = tmp_path / "_bmad-output/projects/pyforge-marshal/implementation-artifacts/dispatch-runs/run-fail"

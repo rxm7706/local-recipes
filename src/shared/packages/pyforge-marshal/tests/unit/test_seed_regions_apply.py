@@ -447,8 +447,8 @@ def test_reusing_stale_offsets_across_two_regions_in_one_file_corrupts_the_secon
     byte offsets are only valid against the exact bytes they were parsed
     from. This proves the HAZARD is real -- substituting region "a" (with a
     different-length new body) shifts every byte after it, so region "b"'s
-    STALE offsets (from the same, now-outdated `parse_regions` pass) no
-    longer point at region "b" at all once naively reused."""
+    STALE offsets (from the same, outdated `parse_regions` pass) do
+    not point at region "b" at all once naively reused."""
     a_body = "a\n"
     b_body = "b\n"
     a_sha = region_sha(a_body)

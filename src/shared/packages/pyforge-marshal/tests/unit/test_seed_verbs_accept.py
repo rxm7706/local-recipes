@@ -10,11 +10,11 @@ committer identity), never mocked.
 
 Covers: the dry run (writes nothing, not even ``plan.json``); ``--apply``
 (one ``write_state`` call, a journal entry per file/region, ``seed-state.yml``
-the only changed path, and the next ``adopt`` no longer refusing); the whole
+the only changed path, and the next ``adopt`` not refusing); the whole
 I/O matrix of refusals; a hybrid file's per-region accept (and ``body_sha``
 following the first span); and the guard following the manifest's CURRENT
-class (AC7) -- a record written while an entry was ``copied-managed`` no longer
-refuses once the manifest says ``copied-seeded``, while ``copied-managed`` and
+class (AC7) -- a record written while an entry was ``copied-managed`` does not
+refuse once the manifest says ``copied-seeded``, while ``copied-managed`` and
 ``hybrid-managed-region`` stay guarded.
 """
 
@@ -555,7 +555,7 @@ def test_a_copied_seeded_whole_file_is_no_longer_hash_guarded(adopted):
     legacy = _manifest(registry_class=ArtifactClass.COPIED_MANAGED)
     seeded = _manifest(registry_class=ArtifactClass.COPIED_SEEDED)
 
-    # under the legacy class the same state still refuses (the guard reads the manifest, not the record)
+    # under the ``copied-managed`` class the same state still refuses (the guard reads the manifest, not the record)
     with pytest.raises(PreconditionFailure, match="managed-content-modified"):
         run_adopt(adopted, legacy, apply=True, yes=True, confirm=_unreachable_confirm, commit=_unreachable_commit)
     assert [f for f in run_check(adopted, legacy).findings if f.type.value == "managed-file-modified"]

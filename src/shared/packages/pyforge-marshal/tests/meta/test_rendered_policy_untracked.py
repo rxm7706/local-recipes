@@ -5,7 +5,7 @@ whole from the canonical ``EffectivePolicy`` by
 tracked copy is exactly what let one loop home's hand-edit ride
 ``git push origin HEAD:main`` onto every other project (the F-1 bleed this
 story's Design Notes describe). This asserts both halves of the fix:
-``git ls-files`` no longer lists the file, and ``.gitignore`` covers it.
+``git ls-files`` does not list the file, and ``.gitignore`` covers it.
 """
 
 from __future__ import annotations

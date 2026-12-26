@@ -119,8 +119,8 @@ def test_the_five_facts_keep_their_key_in_the_words_this_skill_needs() -> None:
     rule names the result file and the plan; and the front door is ``marshal factory dispatch``."""
     check = _support()
     facts = check.render_session(_repo_root()).section(check.FACTS)
-    for retired in ("bad_spec", "bad_plan", "intent_gap"):
-        assert retired not in facts, retired
+    for word in ("bad_spec", "bad_plan", "intent_gap"):
+        assert word not in facts, word
     assert "Before you revert or discard a change of this run" in facts
     assert "marshal preserve tag --producer build" in facts
     assert "each frontmatter key of the result file, or of the existing plan this run updates, appears once" in facts

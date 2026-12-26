@@ -35,8 +35,8 @@ HARNESS_LINK_FOLDERS = (".claude/skills/", ".devin/skills/")
 
 _TIER3 = "Tier 3 stays where it is and is gitignored, so no tracked file sits there (operator ruling 2026-12-07 (ae))"
 _RETIRED = (
-    "the per-project project-context.md rulebooks retired on 2026-09-06 (Story 30.2); the root AGENTS.md bmad:context "
-    "block replaced them and the v7 store holds none, so no tracked file answers the glob"
+    "no per-project project-context.md exists (Story 30.2): the root AGENTS.md bmad:context "
+    "block holds those rules and the v7 store holds no such file, so no tracked file answers the glob"
 )
 _GONE = "names no tracked file at b04c01cc82 and no path of the store, so re-pointing it is not Story 139.8's"
 _TRANSIENT = (
@@ -164,7 +164,7 @@ def stale_entries(
     skill_lines: Mapping[tuple[str, str], str],
     not_yet: Mapping[tuple[str, str], str],
 ) -> list[str]:
-    """Listed entries of ``station`` that no longer earn their place."""
+    """Listed entries of ``station`` that do not earn their place."""
     globs = policy_globs(text)
     stale = [
         f"{key!r} ({owner}) is listed but its glob left the file"

@@ -318,7 +318,7 @@ def test_a_plan_whose_fingerprint_lacks_the_repository_field_is_refused_with_a_r
 
 
 def test_a_fingerprint_missing_other_keys_besides_the_repository_field_stays_a_value_error():
-    """Only the exact legacy shape (all three legacy keys, no `repo_root`) is a
+    """Only the exact three-key shape (`git_head`, `dirty`, `artifact_hashes`, no `repo_root`) is a
     stale plan; a fingerprint missing anything else is still malformed."""
     data = _legacy_fingerprint_dict()
     del data["artifact_hashes"]

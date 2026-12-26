@@ -2,7 +2,7 @@
 joins to the ticket (marshal Story 142.6, MARSHL-CAP-314).
 
 ``tickets.py find`` names a ticket's file in the checkout, ``<stem>-result.md`` where it has none. A reused worktree may
-hold another: the ``-plan.md`` of an earlier build, or a file with the name a Story had before it was renamed. No session
+hold another: the ``-plan.md`` of an earlier build, or a file under a Story's earlier title. No session
 starts in a worktree whose tree cannot be read, two files for one ticket among the reasons. Live half: the store, the
 checkout's own ``tickets.py`` and the fakes are those of ``test_dispatch_runs_one_ticket.py``.
 """

@@ -1,7 +1,7 @@
 """Story 28.8 (SPEC-marshal-token-economy CAP-5) -- ``marshal context
 refresh`` -- and Story 46.2's ``marshal context bundle``.
 
-Marshal Story 139.13 (MARSHL-CAP-178 as amended 2026-12-06): v7's build reads the ticket's story file,
+Marshal Story 139.13 (MARSHL-CAP-178): v7's build reads the ticket's story file,
 its epic file and the plans of its prerequisites and compiles no epic-context or continuity distill, so ``refresh``
 declares no artifact: it reports ``none-declared``, writes no manifest, starts no scribe process and exits 0, and a
 policy that turns the ``derived-context`` layer on is one WARN finding, never an error. The tests of the incremental

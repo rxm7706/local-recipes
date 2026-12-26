@@ -70,7 +70,7 @@ _STEWARD_ENTRIES: dict[str, dict[str, object]] = {
     "44.4": {
         "after": ["44.3", "44.12"],
         "description": (
-            "**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch. File-move story superseded.\n"
+            "**Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch. File-move story dropped.\n"
             "Ledger stays `backlog`."
         ),
     },
@@ -702,8 +702,8 @@ def test_a_verify_command_with_bare_shell_syntax_is_gate_003(
 
 
 def _with_unvalidated_template(monkeypatch: pytest.MonkeyPatch, template: str) -> None:
-    """Hand a template to the plan WITHOUT composition's validation. Since Story 82.3 ``compose`` rejects a
-    template without exactly one ``{key}``, so a malformed one can no longer arrive through a policy layer;
+    """Hand a template to the plan WITHOUT composition's validation. ``compose`` rejects a
+    template without exactly one ``{key}`` (Story 82.3), so a malformed one cannot arrive through a policy layer;
     the plan's own render guard (``MRS-DISP-019``) stays as defense in depth for a policy built any other way."""
     real = dispatch_cli._compose_policy
 
