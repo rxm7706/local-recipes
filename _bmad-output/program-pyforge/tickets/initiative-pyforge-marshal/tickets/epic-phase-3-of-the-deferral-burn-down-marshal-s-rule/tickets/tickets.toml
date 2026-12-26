@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-ledger_key = "86-3-spin-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran"
+ledger_key = "86-3-loop-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran"
 
 [[entry]]
 id = 4

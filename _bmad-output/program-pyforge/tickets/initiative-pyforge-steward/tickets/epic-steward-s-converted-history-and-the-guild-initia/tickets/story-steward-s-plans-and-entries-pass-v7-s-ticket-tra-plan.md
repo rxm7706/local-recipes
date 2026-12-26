@@ -214,7 +214,7 @@ No requirement line, memlog entry or `baseline_revision` changed in this Story.
 - story-the-installed-bmad-skills-come-from-one-module-s-plan.md
 - story-the-suite-s-members-follow-the-v7-set-and-its-me-plan.md
 - story-uv-is-in-each-environment-that-runs-a-ticket-scr-plan.md
-- story-v7-setup-runs-from-tracked-answers-the-v6-leftov-plan.md
+- story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md
 - story-a-required-check-ruleset-and-an-admin-merge-deni-plan.md
 - story-the-preflight-scratch-lands-on-disk-and-the-sess-plan.md
 - story-a-full-preflight-proves-every-fixed-row-the-bran-plan.md

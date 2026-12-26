@@ -82,7 +82,7 @@ covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]
 after = []
 hitl = false
 risk = "low"
-ledger_key = "82-7-factory-spin-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts"
+ledger_key = "82-7-factory-loop-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts"
 
 [[entry]]
 id = 8

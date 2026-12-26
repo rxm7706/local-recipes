@@ -202,7 +202,7 @@ covers = ["MARSHL-CAP-301", "MARSHL-REQ-241", "MARSHL-REQ-243"]
 after = ["113.16"]
 hitl = false
 risk = "low"
-ledger_key = "113-17-drift-refuses-a-model-a-spin-session-can-run-on"
+ledger_key = "113-17-drift-refuses-a-model-a-loop-session-can-run-on"
 
 [[entry]]
 id = 18

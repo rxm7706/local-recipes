@@ -37,7 +37,7 @@ raises the adapter's launch error with the tail of `harness.log`, so `loop` repo
 `MRS-LOOP-003` class, "never launched, safe to retry") with a non-zero exit and an `outcome` entry that says the process
 exited. A slow but live child keeps today's `MRS-LOOP-004` WARN.
 
-Ledger key: `82-7-factory-spin-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts`.
+Ledger key: `82-7-factory-loop-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts`.
 Type / Effort / Deps: fix / S / —.
 
 ### Living CAP citations
@@ -139,7 +139,7 @@ later probe.
 
 Parent: Story 3.3, `spec-pyforge-marshal` MARSHL-CAP-2; a defect, no new CAP.
 Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-02 entry and the 2026-10-02 (later) ruling.
-Ledger key: `82-7-factory-spin-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts`.
+Ledger key: `82-7-factory-loop-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts`.
 Ledger status at mint: `backlog`.
 Deps: —.
 Closes: DW-FU-3-3-4 (DW-FU-3-3-2 closed by the 2026-10-02 ruling).

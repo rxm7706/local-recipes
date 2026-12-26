@@ -8994,10 +8994,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-2: Every station's test-architecture.md is stale at the branch point already: `tea-playwright-all` rewrites all eight (each source fingerprint, and steward's test-file count 191 to 192), so the last command of AC6 leaves eight modified files on 6d820d9063 and on this branch alike.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: Every station's test-architecture.md is stale at the branch point already: `tea-playwright-all` rewrites all eight (each source fingerprint, and steward's test-file count 191 to 192), so the last command of AC6 leaves eight modified files on 6d820d9063 and on this branch alike.
   evidence: 2026-12-12: `_bmad/scripts/bmad_tea_playwright.py --all` run on a `git archive` of 6d820d9063 and on this branch's head writes byte-identical pages for all eight stations, each different from its tracked copy. The fingerprint hashes `tickets.toml` and the station's test-file paths: atlas's `tickets.toml` moved in 359839ae74 after the page's last regeneration (124c3a47d0), and steward's inventory gained `tests/meta/test_bmad_method_pin.py` (Story 164.5). This Story changes no `tickets.toml` and adds or removes no station test file. The regenerated pages are other stations' files, so they were reverted.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md:8
-  origin: spec-deferred 4ddf74ff2f27 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 9ec7ee6e9d25 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -9005,11 +9006,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-3: `_bmad/custom/config.toml` `[modules.tea]` still holds five keys the installed TEA module does not read: `ci_platform`, `risk_threshold`, `test_design_output`, `test_review_output` and `trace_output`.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: `_bmad/custom/config.toml` `[modules.tea]` still holds five keys the installed TEA module does not read: `ci_platform`, `risk_threshold`, `test_design_output`, `test_review_output` and `trace_output`.
   evidence: The five are at `_bmad/custom/config.toml` lines 33, 34, 42, 44 and 46; TEA's `migration-1.toml` (`.agents/skills/bmod-tea/`) removes them, and stores three of the table's booleans as strings. Steward's provisioning writes the table (`provision.py` `_module_yaml_answers`), so an edit of the table alone would come back. Nothing fails today: no estate code reads the keys. Fix: change what provisioning writes, then the table.
   location: _bmad/custom/config.toml:33
-  origin: spec-deferred 077fb888a011 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 2931317c52fc — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -9018,6 +9019,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-4: Every `/bmad` session's startup check reads the shared scripts as stale and tells the agent to offer a bare `bmad setup`, which deletes the TEA generator from `_bmad/scripts/`.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: Every `/bmad` session's startup check reads the shared scripts as stale and tells the agent to offer a bare `bmad setup`, which deletes the TEA generator from `_bmad/scripts/`.
   evidence: The review ran the `bmad` skill's `startup_check.py` on a clone of c779e14895 with the network closed: `local_issues` holds `stale_shared_scripts`, because `_bmad/scripts/bmad_tea_playwright.py`, the one row of `docs/governance/bmad-estate-scripts.toml`, is not one of setup's shared scripts. The skill's `SKILL.md` then says to offer `bmad setup`. `pixi run -e pyforge-guild bmad-setup` or git restores the file. marshal Story 139.16 moves the generator to `scripts/` and removes the row; until then the answer to the offer is the estate's setup step.
   location: docs/governance/bmad-estate-scripts.toml:13
@@ -9029,6 +9031,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-5: The override check runs in no gate, and no test holds that it walks every override of the live tree.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: The override check runs in no gate, and no test holds that it walks every override of the live tree.
   evidence: `scripts/bmad_override_check.py` is called only by the pixi task `bmad-override-check`: no workflow and no detector runs it, and on a fresh checkout it exits 2 (could-not-run) until the estate's setup step has written `_bmad/render/.gitignore` (the lead session met this on a fresh worktree). The review dropped `bmad-tea.toml` from the walk by mutation: the 26 cases of `tests/scripts/test_bmad_override_check.py` stayed green and the live check exited 0 with "9 overrides checked". Smallest change: one live-tree case that holds the walk's count equal to the override files under `_bmad/custom/`, and the check run after the setup step in a lane. Story 165.11 takes the readers no other Story owned.
   location: tests/scripts/test_bmad_override_check.py:211
@@ -9040,6 +9043,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-6: The config keys the cleanup and the conversion removed have no row in the disposition table.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: The config keys the cleanup and the conversion removed have no row in the disposition table.
   evidence: A comment in `_bmad/custom/config.toml` records the pins; `docs/governance/bmad-override-dispositions.toml`, one row per rule, holds no row for them. Each key is the installer's or stale on v7, so no rule the estate wrote ends. Smallest change: one row with a reason and an owner. Story 165.11 takes it with the other readers.
   location: docs/governance/bmad-override-dispositions.toml:1
@@ -9051,6 +9055,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-7: The estate's copy of the multi-project resolver has no caller, and a v7 skill resolves no project layer.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: The estate's copy of the multi-project resolver has no caller, and a v7 skill resolves no project layer.
   evidence: With `BMAD_ACTIVE_PROJECT=pyforge-steward`, v7's `_bmad/scripts/resolve_config.py` returns only `core.output_folder = {project-root}/_bmad-output`; the estate's copy adds the project's `output_folder` and `active_project`. The 6.x resolver at 6d820d9063 returned the same unprefixed `core.output_folder`, so no reader lost a value. marshal Story 139.1 gives project addressing its v7 home, and steward Stories 164.3 and 164.4 convert the stores it addresses.
   location: scripts/bmad_resolve_config.py:1
@@ -9062,6 +9067,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-8: `lint-types` treats 17 script names as setup's where setup owns 11.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: `lint-types` treats 17 script names as setup's where setup owns 11.
   evidence: The review planted a lint-broken `startup_check.py` in `_bmad/scripts/` and `lint-types` exited 0. Setup deletes such a file on its next run, so nothing lasting escapes the lint. Smallest change: read the 11 names from setup's `SHARED_SCRIPTS`. Story 165.11 takes it with the workflow's change filter.
   location: scripts/lint_types.py:140
@@ -9074,6 +9080,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-9: The cases of the installer-tree probe do not tell the `bmad` skill's `SKILL.md` from a bare `bmad/` folder.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-bmad-setup-runs-from-tracked-answers-and-every-o-plan.md`
   summary: The cases of the installer-tree probe do not tell the `bmad` skill's `SKILL.md` from a bare `bmad/` folder.
   evidence: The review changed the fallback in `src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py` to test the folder where it tests `SKILL.md`: the eight new cases of `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` stayed green. Story 165.3 replaces the probe with the reading from the lock and the module records.
   location: src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py:625

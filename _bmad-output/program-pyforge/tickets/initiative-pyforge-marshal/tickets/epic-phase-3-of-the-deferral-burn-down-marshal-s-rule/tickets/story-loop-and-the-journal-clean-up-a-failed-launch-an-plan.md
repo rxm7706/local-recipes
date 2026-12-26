@@ -22,7 +22,7 @@ declared_low_risk: false
 
 **Approach:** Remove the run directory on a failed intent append (best effort, still MRS-LOOP-003); write `marshal_version` and `harness_version` into loop's and dispatch's launch intents; open reads O_NONBLOCK and refuse a non-regular file; surface a policy read failure under MRS-LOOP-008; give the fleet-drain cycle writer id deploy's random token.
 
-Ledger key: `86-3-spin-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran`.
+Ledger key: `86-3-loop-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran`.
 Type / Effort / Deps: fix / M / —.
 
 ### Living CAP citations
@@ -58,7 +58,7 @@ Type / Effort / Deps: fix / M / —.
 
 Parent: The capabilities that shipped each behaviour (see each row)
 Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-03 (Phase 3) entry.
-Ledger key: `86-3-spin-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran`.
+Ledger key: `86-3-loop-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran`.
 Ledger status at mint: `backlog`.
 Deps: —.
 Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` collection; "group them by module, as Phase 2 did").
