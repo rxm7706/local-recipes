@@ -65,6 +65,7 @@ The tracked living set is **12 documents** (the detector's `tracked:living` clas
 | 4 | [architecture-conda-forge-expert.md](./architecture-conda-forge-expert/architecture-conda-forge-expert.md) | Part 1: 3-tier canonical/wrapper/data architecture, 66 canonical scripts, 42 templates / 13 ecosystems, the autonomous loop's 12 gated stages, build-failure protocol, Recipe Authoring Gotchas G1–G107 |
 | 5 | [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) | Part 2: the **22-phase** pipeline (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/F/G/G'/H/J/K/L/M/N), schema v29, 5 SQL views, TTL gates, S3 + cf-graph offline backends, failure modes |
 | 6 | [architecture-mcp-server.md](./architecture-mcp-server/architecture-mcp-server.md) | Part 3: 46 MCP tools (21 recipe-authoring / 21 atlas / 2 project-scanning / 2 infra), the thin-subprocess-wrapper pattern, stdio transport, `~/.claude.json` registration |
+| 7 | [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) | Part 4: the BMAD installation, six-layer config merge, how a call names its project, the installed skills, the projects, the Spec + memlog model, bmad-loop, the governance detectors |
 | 8 | [integration-architecture.md](./integration-architecture.md) | 12 integration contracts across the five parts, the `_http.py` auth chain, the JFROG leak, vuln-db env separation, end-to-end flows |
 | 9 | [development-guide.md](./development-guide.md) | Prerequisites, the full 106-task `local-recipes` cheatsheet, manual recipe workflow, all three test suites, BMAD workflows, PR CI gates |
 | 10 | [deployment-guide.md](./deployment-guide.md) | What actually deploys, air-gap + JFrog setup, the 21 `<HOST>_BASE_URL` overrides, JFROG_API_KEY mitigation, CI/CD |
@@ -77,6 +78,7 @@ The tracked living set is **12 documents** (the detector's `tracked:living` clas
 |---|---|---|
 | [validation-report-PRD.md](./validation-report-PRD.md) | `bmad-agent-pm` (validate) | 13-dimension PRD validation. Dated snapshot — deliberately not pin-forwarded. |
 | [implementation-readiness-report.md](./implementation-readiness-report/implementation-readiness-report.md) | `bmad-agent-po` | Cross-artifact alignment across PRD + architecture + epics + project-context. Dated snapshot. |
+| [epics-regenerable-factory.md](./epics-regenerable-factory.md) | `bmad-agent-po` | **14 epics** (numbered 1–14; Epic 14 is filed between 9 and 10), story IDs in `E<n>.S<n>` form, 5 waves. |
 | [PRD.md](./PRD.md) | `bmad-agent-pm` | The rebuild PRD for the factory. |
 
 > **Note (2026-07-25):** `PRD.md` and `tickets.toml` are `tracked:plan` documents. This pass reconciled the *living* docs only; the plan pair re-syncs structurally via `bmad-agent-po` → `bmad-agent-pm` / `bmad-agent-po`, which has **not** been run here. Known plan-side staleness: Epic 10 is titled "Part 3 MCP Server + 42 Tools" (live: 46), and neither doc knows about Part 5.
@@ -98,11 +100,15 @@ The tracked living set is **12 documents** (the detector's `tracked:living` clas
 
 **Frozen archive** (never re-grounded by the sync loop): [`prfaq-cfe-atlas-kedro-migration.md`](./prfaq-cfe-atlas-kedro-migration/prfaq-cfe-atlas-kedro-migration.md) + [its distillate](./prfaq-cfe-atlas-kedro-migration/prfaq-cfe-atlas-kedro-migration-distillate.md), the 4 studies under [`research/`](./research/), and [`campaign-spec-completion-2026-07-25.md`](./campaign-spec-completion-2026-07-25.md).
 
-Each is a five-field contract (`## Why` · `## Capabilities` · `## Constraints` · `## Non-goals` · `## Success signal`) **derived from an append-only `.memlog.md`, never hand-patched**:
+**The Specs** — a station's Spec is its initiative ticket, one for each station and the guild's, under [`../`](../). Each is a five-field contract (`## Why` · `## Capabilities` · `## Constraints` · `## Non-goals` · `## Success signal`) **derived from an append-only `.memlog.md`, never hand-patched**:
 
 | Spec | Governs |
 |---|---|
 | [`spec-pyforge-marshal/`](./initiative-pyforge-marshal.md) | Marshal's governance surface in this repo (distinct from the `pyforge-marshal` project's product Spec — the collision `spec_surface_check.py` keys around) |
+| [marshal's initiative](./initiative-pyforge-marshal.md) | spec-surface governance itself (MARSHL-CAP-216 to -219) and concurrent bmad-loop homes (MARSHL-CAP-201 to -203) |
+| [mason's initiative](../initiative-pyforge-mason/initiative-pyforge-mason.md) | the conda-forge-expert skill surface, with the skill CHANGELOG as its drift sentinel (MASON-CAP-23 to -26), and the recipe/feedstock fleet, drift exempt (MASON-CAP-18 to -20) |
+| [herald's initiative](../initiative-pyforge-herald/initiative-pyforge-herald.md) | the PyForge identity + deck family |
+| [steward's initiative](../initiative-pyforge-steward/initiative-pyforge-steward.md) | the air-gap / JFrog routing layer (STEWRD-CAP-49 to -51) |
 
 ---
 
@@ -138,7 +144,8 @@ Each is a five-field contract (`## Why` · `## Capabilities` · `## Constraints`
 
 ### The spec tiers
 - **Tier 0 — Dreams:** [`docs/dreams/`](../../../../docs/dreams/) — **26** Dreams + a README. Every effort starts here.
-- 22 Specs across 14 projects; 63 tracked story specs.
+- **Tier 1 — hand-authored intake specs:** emptied 2026-10-10 (doctor Story 37.1; spec-one-chain-per-station:CHNSTN-CAP-11); author no new ones.
+- **Tier 2 — Specs & planning:** [`_bmad-output/program-pyforge/`](../../) — the active contract: one initiative for each station and the guild's, each with its ticket (the Spec), its memlog and its ticket tree.
 - **Tier 3 — execution output:** `implementation-artifacts/` — **gitignored; nothing there may ever be git-tracked** (HARD `tracked-impl-artifact`). Story specs are the exception to Tier 3: they are promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` and committed once their story merges.
 
 ---
@@ -158,7 +165,7 @@ Each is a five-field contract (`## Why` · `## Capabilities` · `## Constraints`
 
 Build order from `project-parts.json`:
 
-1. **Part 4 (BMAD infrastructure)** — install BMAD and its modules (`docs/reference/bmad-estate-llms-full.md` lists what is installed) and the program tree under `_bmad-output/program-pyforge/`. See [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) § Rebuild checklist.
+1. **Part 4 (BMAD infrastructure)** — install BMAD and its modules (`docs/reference/bmad-estate-llms-full.md` lists what is installed), the six-layer config, the multi-project layout and the program tree under `_bmad-output/program-pyforge/`. See [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) § Rebuild checklist.
 2. **Part 1 (conda-forge-expert skill)** — 66 canonical scripts, 57 wrappers, SKILL.md, reference/, guides/, templates/, tests/. See [architecture-conda-forge-expert.md](./architecture-conda-forge-expert/architecture-conda-forge-expert.md) § Rebuild checklist.
 3. **Part 2 (conda_forge_atlas)** — the 22-phase pipeline inside Part 1's `scripts/`. Schema v29 from the start. See [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) § Rebuild checklist.
 4. **Part 3 (MCP server)** — `conda_forge_server.py` with 46 `@mcp.tool()` subprocess wrappers, **plus the `~/.claude.json` registration** (a clone with no registration has zero working tools).
@@ -168,6 +175,7 @@ Build order from `project-parts.json`:
 
 ### Path C: I'm authoring a new recipe right now
 
+1. Name the project on each call (`BMAD_ACTIVE_PROJECT=<slug>` or `--project`), and address projects by physical path — also when you are one of several parallel agents.
 2. In Claude Code: invoke the `conda-forge-expert` skill
 3. Follow the autonomous loop; **step 8b (`prepare_submission_branch`) is the only human checkpoint** — `submit_pr` is ungated
 4. See [development-guide.md](./development-guide.md) § Authoring a New Recipe for the shell-driven version
@@ -198,6 +206,7 @@ Build order from `project-parts.json`:
 ### Path G: I'm working on one of the five `pyforge` distributions
 
 1. Read [architecture.md](./architecture-pyforge-marshal/architecture-pyforge-marshal.md) § 3 Part 5 and [source-tree-analysis.md](./source-tree-analysis.md) § Part 5
+2. Read that package's Spec in its own initiative (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<name>/`)
 3. Use its **isolated** env: `pixi run --frozen -e pyforge-<name> pyforge-<name>-test`. Never mix a product feature into a factory env — the `no-default-feature` isolation is what lets the Python floors diverge.
 
 ---
@@ -230,7 +239,7 @@ Surprising or non-obvious facts that AI agents and humans both get wrong.
 
 12. **Drift-detection contract**: a tracked doc re-syncs when the skill CHANGELOG **MINOR** exceeds its pin. PATCH bumps do not trigger re-sync.
 
-13. Address projects by physical path; pass `BMAD_ACTIVE_PROJECT=<slug>` per invocation; verify placement after writing, because the failure is silent.
+13. **Parallel agents must never change a checkout's project.** What a checkout holds about its project is per-working-tree global state — a mutex nobody holds. Address projects by physical path; pass `BMAD_ACTIVE_PROJECT=<slug>` per invocation; verify placement after writing, because the failure is silent.
 
 14. **`pyforge` is a PEP 420 implicit namespace.** No package may add `src/pyforge/__init__.py` — it would shadow the other four.
 
@@ -260,6 +269,8 @@ Not staleness — statements that were false when written or falsified by an eve
 - **"The atlas pipeline spans phases B → T … Phase T (in flight)"** — Phase T was cancelled pre-implementation, a fact `project-parts.json` recorded in the same doc set.
 - **"The MCP server is auto-discovered by path convention; `.mcp.json` registration is deferred work"** — a fabricated mechanism describing a non-goal as a task.
 - **A root `pyproject.toml`, a root `package.json`, an `output/` directory, and a `build.pid`** were all documented; none exists.
+- **Two BMAD skills**, one that distils documents and one that creates a UX design, were catalogued as installed; neither existed.
+- **Four phase directories under BMAD's method module** (analysis, planning, solutioning, implementation) were described as a real tree a rebuild must recreate; no such tree exists.
 - **`.gitignore` "> 13k lines"** — it is 738.
 - **`SDKs/` described as a committed binary** — nothing under it is tracked.
 - **"Strict AI provenance tracking (FX.8) guarantees an auditable trail"** — the tree holds no `.claude/hooks/post-tool-call.py` and **no `PostToolUse` hook is registered anywhere**.
@@ -311,6 +322,7 @@ This index and its 11 companion documents were reconciled against:
 ```
 # In Claude Code:
 "/bmad-agent-pm"
+# Then point at: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/index.md
 ```
 
 

@@ -76,6 +76,7 @@ See [`docs/tutorials/getting-started.md`](../../../../docs/tutorials/getting-sta
 (including why `bmad-preflight` is broken). For air-gapped / JFrog setups, see
 `deployment-guide.md` and [`docs/how-to/air-gapped-mirror-setup.md`](../../../../docs/how-to/air-gapped-mirror-setup.md).
 
+The parallel-agent rule on a checkout's project is covered below in § Multi-project addressing.
 
 ---
 
@@ -98,6 +99,7 @@ See `source-tree-analysis.md` for the full tree. Quick map:
 - **`_bmad-output/projects/<slug>/`** — 14 BMAD projects; `local-recipes/` holds this doc set
 - **`.bmad-loop/`** — external loop harness state: `policy.toml`, `bmad_loop_hook.py` (wired into `.claude/settings.json` on SessionStart / Stop / SessionEnd / PreCompact), and `runs/` (gitignored run scratch, incl. per-story worktrees)
 - **`docs/`** — `dreams/` (Tier 0, 26 Dreams), `specs/` (**legacy** Tier 1, 19 intake specs), `reference/` (mcp-server-architecture, enterprise-deployment, developer-guide, library-llms-full, pixi-config-jfrog.example.toml), `dashboard/` (the Guildhall console), `intake/`
+- **`scripts/`** — repo-level helpers: `bmad-loop-worktree`, `load-env.sh`, `bmad_drift_check.py`, `spec_surface_check.py`, `llms_full_check.py`, `deck_export.py`, `mirror-channels.py`, `offline-build.sh`, `submit_pr.sh`, `sync-upstream-conda-forge.sh`, `sync_pypi_mappings.py`
 - **Ancillary**: `SDKs/` (gitignored macOS SDK), `build_artifacts/` (gitignored, but a **real referenced conda channel** — see `deployment-guide.md`), `archive/`, `_skf-learn/`, `conf/`, `helm/`
 
 ---
@@ -432,6 +434,7 @@ Everything starts from a **Dream** — a raw human aspiration in `docs/dreams/<s
 ```
 docs/dreams/<slug>.md          Tier 0 — the Dream (tracked, permanent)
         ↓  bmad-agent-po
+_bmad-output/program-pyforge/tickets/initiative-<slug>/initiative-<slug>.md
                                Tier 2 — the Spec: five fields — ## Why, ## Capabilities,
                                ## Constraints, ## Non-goals, ## Success signal — rendered on
                                each run from an append-only .memlog.md, never hand-patched
@@ -458,16 +461,17 @@ teardown — pyforge-warden lost 13 of 31 that way before the convention existed
 | `bmad-agent-pm` | Create / update / **validate** a PRD (one skill, three intents) |
 | `bmad-agent-architect` | Create / update the architecture |
 | `bmad-agent-po` | Break the PRD into epics + stories |
+| `bmad-agent-dev` | Implement a story / feature / fix from its plan, attended or as one iteration of an unattended dev loop |
+| `bmad-project-context` | Maintain the verified `AGENTS.md` block (not brownfield doc regen) |
 | `bmad-agent-po` | Gate report over PRD + UX + architecture + epics |
 | `bmad-retrospective` | Closeout retro — **mandatory** for any effort that touched conda-forge work |
 
 
 ### Multi-project addressing
 
-```bash
-```
-
-Address projects by physical path and pass `BMAD_ACTIVE_PROJECT=<slug>` per invocation.
+**Never change a checkout's project from a parallel agent.** The gitignored symlink
+`_bmad-output/implementation-artifacts` is per-working-tree global state: a write through it lands in the project the link
+names, whatever project the call names. Address projects by physical path and pass `BMAD_ACTIVE_PROJECT=<slug>` per invocation.
 
 ### bmad-loop (the external deterministic harness)
 
@@ -663,6 +667,7 @@ For changes to **BMAD infra**:
    `_bmad-output/projects/<slug>/.bmad-config.toml` (layers 5 and 6 of the six-layer merge)
 
 For changes that span multiple parts:
+1. Plan with `bmad-agent-architect`, or go straight to `bmad-agent-dev`
 2. Use `bmad-walkthrough` to walk a reviewer through the diff
 3. Run `bmad-retrospective` at closeout if it touched conda-forge work
 

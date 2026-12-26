@@ -21,7 +21,7 @@ The five parts of `local-recipes` are conceptually separable but **operationally
 
 This document is the contract sheet: what each part expects from the others, where data flows, where coupling lives, where it is deliberately absent, and where the cross-cutting concerns (auth, env vars, security, governance) sit.
 
-A rebuild that gets the parts right individually but misses these contracts will produce a non-functional system.
+A rebuild that gets the parts right individually but misses these contracts will produce a non-functional system. Read this *after* the four architecture docs (`architecture-{conda-forge-expert,conda-forge-atlas,mcp-server,bmad-infra}`); Part 5 has no part-doc, so its detail lives here and in each product's initiative, `_bmad-output/program-pyforge/tickets/initiative-pyforge-*/`.
 
 ---
 
@@ -40,7 +40,7 @@ A rebuild that gets the parts right individually but misses these contracts will
               │  - 89 skills (93 dirs) │                       │  - 10-step loop     │
               │  - 6-layer config      │ ◀── Rule 2: retro ────│  - 5 critical       │
               │  - 14 projects         │    closeout updates   │    constraints      │
-              │  - marker + 2 symlinks │    SKILL.md +         │  - SKILL.md         │
+              │  - name + 1 symlink    │    SKILL.md +         │  - SKILL.md         │
               │    (BOTH; C11)         │    CHANGELOG          │  - 15 reference     │
               │  - bmad-loop harness   │                       │  - 9 guides         │
               └────────────────────────┘                       │  - 66 Tier 1 scripts│
@@ -334,24 +334,25 @@ For `pyforge-doctor` the extra is **declared but not yet wired** — Doctor's co
 
 **Rebuild implication**: never quote a combined tool count, and never route a `conda_forge_server.py` tool through the `pyforge-atlas` server or vice versa. The counts to state are "46 (`conda_forge_server.py`)" and "11 (pyforge-atlas)". Conflating them is the most likely documentation error in this area, which is why it is called out in three places.
 
-### Contract 11: Part 4 internal — the active-project switch is marker **plus** symlinks
+### Contract 11: Part 4 internal — the active project is the name on the call **plus** the project the symlink names
 
 **Description**: selecting the active BMAD project requires **two** things to agree:
 
-2. two **gitignored symlinks**:
+1. the name the call gives, resolved by `_bmad/scripts/resolve_config.py` in priority order CLI flag > `BMAD_ACTIVE_PROJECT` env var > none; and
+2. one **gitignored symlink**:
    ```
    _bmad-output/implementation-artifacts -> projects/<slug>/implementation-artifacts
    ```
 
-So **every BMAD skill that writes planning artifacts resolves through the symlinks**, not through the marker. The marker governs config layering; the symlinks govern where bytes land.
+**Why the symlink is the load-bearing half**: every skill that writes execution output through the link lands where the link points, not where the call's name says. The name governs config layering; the symlink governs where bytes land.
 
-**The failure mode** is silent and cross-project: when the two disagree, a write-skill targets the *other* project. Live near-miss 2026-07-14 — symlinks on `pyforge-warden`, marker on `local-recipes`; a routine local-recipes doc re-sync would have overwritten pyforge-warden's PRD, epics and architecture.
+**The failure mode** is silent and cross-project: when the two disagree, a write-skill targets the *other* project. Live near-miss 2026-07-14 — a checkout's symlinks stood on `pyforge-warden` while its config named `local-recipes`; a routine local-recipes doc re-sync would have overwritten pyforge-warden's PRD, epics and architecture.
 
 **Mitigations, in order of strength**:
-- Never hand-edit the marker.
-- Reading another project's artifacts never requires switching; read the path directly.
+- Let `marshal init` make the link in a loop home; it refuses a link that names another project and never repoints one (`MRS-INIT-003`). Heed the refusal before any write-skill.
+- **HARD rule (2026-07-25): parallel agents address projects by physical path and never change a checkout's project.** What a checkout holds about its project is per-working-tree global state — a mutex nobody holds. Reading another project's artifacts never requires switching; read the path directly.
 
-A rebuild that ships only the marker will appear to work for one project and corrupt the second.
+**Rebuild implication**: reproduce **both halves**. A rebuild that ships only the name on the call will appear to work for one project and corrupt the second.
 
 ### Contract 12: Part 5 ↔ Part 2 — parallel reimplementation bound by parity, *not* a replacement
 
@@ -466,7 +467,7 @@ Specs are keyed **`<project>/<spec>`**, never the bare directory name — the sa
 
 Live (2026-07-25): **22 specs · 7,888 tracked files · 6,323 governed · 1,567 allowlisted**.
 
-**Why it is a cross-cutting concern and not a part**: it governs *all five parts* uniformly, and it is the only mechanism in the system that notices a file nobody claimed.
+**Why it is a cross-cutting concern and not a part**: it governs *all five parts* uniformly, and it is the only mechanism in the system that notices a file nobody claimed. Note the direct consequence for this document's own tier: adding a new file to the planning store that no spec surface claims is a HARD `uncovered` finding — new planning artifacts must land inside an existing governed surface, which is why this doc grew Contracts 8–12 rather than spawning a `part-5-architecture.md`.
 
 ---
 
@@ -574,6 +575,7 @@ The doctrine "the hand that builds is never the gate that judges" is realized he
 | MCP server not registered in a fresh clone | Part 3 / Part 5 | **Correction**: this was recorded as "missing `.mcp.json` (deferred work)". Registration lives in `~/.claude.json` **by design** (Contract 7b); the failure mode is a clone with no server and no explanation. Fix by documenting operator setup, not by adding `.mcp.json` |
 | `conda_forge_atlas.db` schema older than **v29** | Parts reading the DB | `init_schema()` runs on every connection open and migrates additively; safe to call on stale DBs |
 | `pypi_conda_map.json` stale (>7d) | Part 1 name resolution | `update_mapping_cache` MCP tool refreshes; TTL is informational, not enforced |
+| Multiple BMAD projects writing to same artifacts | Part 4 multi-project | **Correction**: the name on the call alone does **not** resolve this — write-skills resolve through the symlink (Contract 11). A link on another project silently targets the *other* project (near-miss 2026-07-14). `marshal init` refuses such a link; parallel agents must use physical paths and never switch |
 | Build's `build.pid` leaks (orphan process) | Part 3 trigger_build | Manual cleanup; `_active_build` reference is per-server-process only |
 | Stray `src/pyforge/__init__.py` added to any dist | Part 5 internal (C8) | Silently shadows the other four dists' subpackages — missing modules, no import error. Assert the absence in a test |
 | `gate` extra promoted to a run-dep | Part 5 internal (C9) | Makes `pyforge-warden` mandatory for every external consumer of atlas/doctor, destroying the warden-optional install. Review manifest "simplifications" |
@@ -593,6 +595,7 @@ The doctrine "the hand that builds is never the gate that judges" is realized he
 | Part 1 (skill) | `CHANGELOG.md` TL;DR + `MANIFEST.yaml: version` (separate surfaces) | Semver: PATCH for fixes, MINOR for new gotchas/sections, MAJOR for breaking workflow changes. CHANGELOG bumps on every release; MANIFEST bumps only on portability protocol changes (currently **v7.0.0**; release is **v8.79.1**). |
 | Part 2 (conda_forge_atlas) | `SCHEMA_VERSION` constant in `conda_forge_atlas.py` (line 139) + CHANGELOG of skill | Schema version increments on every additive migration. Currently **v29**. |
 | Part 3 (MCP server) | No explicit version — implied by Part 1's CHANGELOG | If MCP tool signature changes, treat as Part 1 MINOR bump. |
+| Part 4 (BMAD) | the module set, `docs/governance/bmad-module-set.toml`, and `skills-lock.json` (`docs/reference/bmad-estate-llms-full.md` lists what is installed) | Set by the BMAD installer; bump via a `bmad-method` package upgrade. |
 | **Part 5 (products)** | **Five independent** `pyproject.toml: version` surfaces, one per dist | Product semver, decoupled from the skill release line. A skill release does **not** imply a product release, or vice versa. |
 | **Part 5 (report schemas)** | `$id`-carrying `report-schema.json` per product (`urn:local-recipes:pyforge-{warden,doctor}:report-schema`) | **Frozen contracts.** Any change is consumer-visible; the `$id` is the compatibility handle, so a breaking change needs a new one, not an edit. |
 | **Part 5 (parity fixtures)** | Frozen per-node JSON fixtures under `pyforge-atlas`' `parity/` scope | Re-captured only when the `conda_forge_atlas.py` pipeline's behaviour intentionally changes — otherwise a diff is a **finding**, not a refresh trigger (Contract 12). |
@@ -620,7 +623,7 @@ If any of these break, the system silently degrades:
 8. **The absent `src/pyforge/__init__.py`** (Contract 8) — a PEP 420 namespace defined by a file that must not exist. Assert it.
 9. **One-directional, extras-gated package edges** (Contract 9) — `gate = ["pyforge-warden"]` stays an extra, never a run-dep.
 10. **Two MCP surfaces, additive and separate** (Contract 10) — 46 legacy + 11 atlas. Never merged, never combined in a count.
-11. **Marker *and* symlinks for the active project** (Contract 11) — both halves, atomic ordering, and physical paths for parallel agents.
+11. **The name on the call *and* the symlink for the active project** (Contract 11) — both halves, and physical paths for parallel agents.
 12. **Parity, not cutover** (Contract 12) — `parity/` fixtures bind the reimplementation to the `conda_forge_atlas.py` pipeline; and the credential fix (`_http.py` global injection "FIXED, not ported") must survive the rebuild.
 
 Plus the cross-cutting items (36 pixi envs in two families as of 2026-12-06, env-var inheritance, permission gates, CI gates, spec-surface governance) are setup conditions, not contracts per se, but the rebuild must establish them before any part can function.

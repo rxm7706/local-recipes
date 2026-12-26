@@ -1,7 +1,8 @@
 # SYNC-RUNBOOK — keeping marshal's living factory documents accurate
 
 The sync baseline stays in `_bmad-output/projects/pyforge-marshal/`, beside the Tier-3 folder (operator ruling
-2026-12-07 (ae)), where Doctor's `check_baseline` reads it.
+2026-12-07 (ae)), where Doctor's `check_baseline` reads it. The skills named below are the ones the estate installs;
+a skill that BMAD removed is described, never named.
 
 **Goal:** everything BMAD Quick Dev / BMAD-Method reads from this project always accurately
 portrays the live `local-recipes` repo, and can be **caught up after _any_ out-of-band change**

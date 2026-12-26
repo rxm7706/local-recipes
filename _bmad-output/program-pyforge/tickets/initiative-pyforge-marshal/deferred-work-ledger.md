@@ -2656,7 +2656,7 @@ status: open
   origin: spec-deferred 87b6a06a5825 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  resolution: RESOLVED 2026-09-05 — the memory half was swept: `feedback_skill_disambiguation.md:17,40` now name the retired ids only as '6.11 retired …'/'is retired' glosses (no bare live routing), and `MEMORY.md` carries no bare id of the unattended build skill's 6.10 name (grep count 0, 2026-09-05). The guard's inability to scan per-user memory is a permanent property, not an open item.
+  resolution: RESOLVED 2026-09-05 — the memory half was swept: lines 17 and 40 of the auto-memory file on skill disambiguation now name the retired ids only as '6.11 retired …'/'is retired' glosses (no bare live routing), and `MEMORY.md` carries no bare id of the unattended build skill's 6.10 name (grep count 0, 2026-09-05). The guard's inability to scan per-user memory is a permanent property, not an open item.
   status: resolved
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -6975,7 +6975,7 @@ status: open
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  resolution: 2026-11-29 — obsolete: Same archived doc as DW-FU-31-5 (loop-home-cutover-readiness.md in the archive folder); rollback guidance for the attended procedure would attach to steward 44.12's cutover tooling, which is done (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — obsolete: Same archived doc as DW-FU-31-5 (loop-home-cutover-readiness.md in the archive folder); rollback guidance for the attended procedure would attach to steward 44.12's cutover tooling, which is done (checked at a commit this repository's history does not hold; deferral burn-down, Story 134.1)
   verified: 2026-10-01 — STANDS — Same file and grep as DW-FU-31-5 confirm no rollback/failure guidance present. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED unchanged: `loop-home-cutover-readiness.md` still carries no sign-off log, no failure/rollback guidance, and no test wiring its code-shape citations. All three are the same class -- a docs-only story's acknowledged edges -- and all three remain pending on steward 44.12, which owns the mechanism they would attach to. Recorded as pending-on-precondition in substance: the blocker is a story that has not run, not a missing decision.
@@ -11938,7 +11938,7 @@ status: open
   severity: medium
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by commits 2cdd6a6e90 (steward Story 165.9, lane M) and 9977d070f0 (lane R, after the review's send-back): every one of the 127 entries of marshal's table in the guard's baseline (its line 196) carries a written reason, none empty, held by the guard's own test that every baseline entry carries a written reason; the guard's task exited 0.
+  resolution: 2026-12-18 — already fixed by two commits of steward Story 165.9 (lane M, then lane R after the review's send-back), which this repository's history does not hold: every one of the 127 entries of marshal's table in the guard's baseline (its line 196) carries a written reason, none empty, held by the guard's own test that every baseline entry carries a written reason; the guard's task exited 0.
 
 ### DW-marshal-139-20-2: Skill Forge's config makes the managed section of `AGENTS.md` name every station skill's root through the harness link, so marshal's `root:` line reads `.claude/skills/pyforge-marshal/` after the export, not the real folder.
 

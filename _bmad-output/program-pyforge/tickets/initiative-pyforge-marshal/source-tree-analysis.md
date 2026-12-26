@@ -79,6 +79,8 @@ local-recipes/                               # pixi monorepo root, default-env=l
 ├── recipes/                                 # 1,664 recipe directories (OUTPUTS of the system, not part of it)
 │
 ├── docs/                                    # ★ Tier 0 dreams/ + legacy Tier 1 specs/ + reference/ + intake/ + dashboard/ (no top-level .md)
+├── presentations/                           # deck dirs + README.md — one per deck; 6-artifact family each
+├── scripts/                                 # tracked repo-level helpers (drift-check, spec-surface-check, deck-export, …)
 ├── tests/                                   # repo-level shell tests (still just test_load_env.sh)
 ├── conf/                                    # conf/base/knowledge.yml — config for the sentinel knowledge pipeline
 ├── helm/                                    # helm/lasuite-docs/values.yaml — La Suite Docs deployment values
@@ -403,8 +405,9 @@ _bmad-output/                                # ★★ BMAD per-project artifacts
 │
 ├── PROJECTS.md                              # multi-project index ("what's hosted here")
 │
+├── program-pyforge/                         # ★ the planning store: one initiative per station, tracked
 ├── implementation-artifacts -> projects/<active>/implementation-artifacts  # ★ gitignored symlink
-│                                            #   so every write-skill resolves through it — marker and symlinks must agree.
+│                                            #   a skill that writes through it writes to the project it names.
 │
 └── projects/                                # 14 projects
     ├── deckcraft/ · presenton-pixi-image/ · unity-data-stack/ · wasm-analytics-stack/
@@ -433,6 +436,7 @@ _bmad-output/                                # ★★ BMAD per-project artifacts
 |---|---|---|
 | 0 — Dream | `docs/dreams/*.md` | tracked, permanent |
 | 1 — Intake spec (LEGACY) | `docs/specs/*.md` | tracked, phasing out — author no new files here |
+| 2 — Spec & planning | `_bmad-output/program-pyforge/` | tracked, permanent |
 | 3 — Execution output | `_bmad-output/projects/<slug>/implementation-artifacts/` | **gitignored / local-only** |
 
 **Story specs are durable (tracked), NOT Tier-3** (convention since 2026-07-25): bmad-loop drafts a story spec into the run's gitignored `implementation-artifacts/`, and after the story merges it is promoted into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` subdir. Motivating incident: pyforge-warden lost 13 of 31 story specs to worktree teardown before this convention existed (fully recovered 2026-07-25).
@@ -440,7 +444,7 @@ _bmad-output/                                # ★★ BMAD per-project artifacts
 **Active-project resolution priority:**
 1. `--project <slug>` CLI flag (per-call)
 2. `BMAD_ACTIVE_PROJECT` env var
-4. Fallback: only layers 1-4 resolve (no project-scoped config)
+3. Fallback: only layers 1-4 resolve (no project-scoped config)
 
 ---
 
@@ -536,7 +540,7 @@ src/
 
 ## Repository support: `docs/` + `scripts/` + `presentations/`
 
-All 83 files are tracked.
+`docs/` is **subdirectories, with no top-level reference doc** — the reference docs live in `docs/reference/`. All 83 files are tracked.
 
 ```
 docs/                                        # 83 files, all tracked
@@ -601,6 +605,7 @@ presentations/                               # 14 deck dirs + README.md; 692 tra
 ├── agentic-sdlc/                            # Worked Example 1 of docs/how-to/presentation-deck.md (45 slides)
 ├── pyforge-{atlas,doctor,genesis,herald,marshal,mason,scribe,steward,warden}/
 ├── deckcraft/ · presenton-pixi-image/ · unity-data-stack/ · wasm-analytics-stack/
+└── <deck>/                                  # each deck carries the same
     ├── index.html · package.json · project/ # 6-artifact family: deck prototype, built React deck,
     ├── src/ · public/ · scripts/            # exec summary, infographic trio, marp sources, pptx exports
     └── dist/ · node_modules/                # (gitignored build output + deps)
@@ -671,8 +676,10 @@ Counts here are **churny and never gated** — they move with every packaging se
 | Atlas refresh / query | `.claude/skills/conda-forge-expert/guides/atlas-operations.md` | `scripts/conda_forge_atlas.py` PHASES registry |
 | Adding a new MCP tool | `.agents/mcp/conda_forge_server.py` | matching canonical script in `scripts/` |
 | Adding a new CLI | `.claude/skills/conda-forge-expert/scripts/<new>.py` (canonical) | `.agents/scripts/conda-forge-expert/<new>.py` (wrapper) + `pixi.toml` task + meta-test SCRIPTS list |
+| BMAD planning for a feature | `_bmad-output/PROJECTS.md` | name the project on the call → relevant skill |
 | Air-gap / JFrog setup | `docs/explanation/enterprise-deployment.md` | `.claude/skills/conda-forge-expert/scripts/_http.py` |
 | CI failure debugging | `.claude/skills/conda-forge-expert/guides/ci-troubleshooting.md` | `build_artifacts/<config>/bld/rattler-build_<name>_<id>/work/conda_build.log` |
+| Starting any new effort | `AGENTS.md` (tiers + Dream-first rule) | `docs/dreams/<slug>.md` → `bmad-agent-po` → the station's initiative |
 | Naming / wording anything | `docs/dreams/pyforge-charter.md` § Branding + § The Lexicon | PyForge in prose, `pyforge` in code; the eight Smiths; The Spec; the Guildhall |
 | Working on a `pyforge` dist | `src/shared/packages/<dist>/pyproject.toml` + its `pixi.toml` | `src/pyforge/<module>/` (PEP 420 — no namespace `__init__.py`) |
 | Adding a library / dependency | `docs/reference/library-llms-full.md` | `pixi run -e local-recipes llms-full-check` |
@@ -699,6 +706,7 @@ These files are load-bearing — changing them affects the whole system, not jus
 | `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py` | Part 2 | 22-executable-phase pipeline orchestrator + schema migrations (`SCHEMA_VERSION = 29`) |
 | `.agents/mcp/conda_forge_server.py` | Part 3 | 46 MCP tools — auto-started at Claude Code session boot |
 | `_bmad-output/projects/local-recipes/project-context.md` | Part 4 | Foundational rules every BMAD agent reads on spawn (CFE-version-pinned) |
+| `BMAD_ACTIVE_PROJECT` or `--project` + the `_bmad-output/implementation-artifacts` symlink | Part 4 | The call names the active project; the link sends a write to the project it names, so a link on another project silently writes into the wrong project |
 | `.claude/settings.json` | Part 4 | Wires the bmad-loop hook on SessionStart / Stop / SessionEnd / PreCompact |
 | `.bmad-loop/policy.toml` | Part 4 | 13.5 KB orchestrator policy — gates, escalation, run layout |
 | `scripts/spec_surface_check.py` + `.spec-surface-baseline.json` | all | Repo-wide Spec-coverage + surface-drift gate; every file must be classified by some Spec |
@@ -788,6 +796,7 @@ Every row below was re-measured against the live checkout on 2026-07-25 — none
 
 **Refresh notes (2026-07-25 vs. prior 2026-06-20 / 2026-07-06 syncs):**
 - **Structural: a fifth part.** `src/` (the `pyforge` family) did not exist in the prior revision's map at all. Also newly mapped: `presentations/`, `docs/dreams/`, `docs/dashboard/` (the Guildhall), `docs/intake/`, `.bmad-loop/`, `.agents/memory/`, `.claude/hooks/`, `conf/`, `helm/`, `archive/`, `_skf-learn/`, `.scripts/`, `AGENTS.md`, `GEMINI.md`.
+- **Corrections (previously *wrong*, not just stale):** root `pyproject.toml`, root `package.json`, `output/` and `build.pid` were all documented but do **not** exist; `.gitignore` is 738 lines, not ">13k"; the Counts table's schema version, MCP-tool count, reference-doc count and pixi-env count were all below live.
 - **Growth:** recipes 1,602 → 1,664 (`recipe.yaml` 718 → 933 as v0→v1 migration advances); CFE scripts 54 → 66; wrappers 46 → 60; skill tests 82 files → 100 files / 1,186 `def test_`; skills 65 dirs → 93; pixi envs 9 → 15, tasks ~80 → 152; BMAD projects 3 → 14; `docs/specs/` 12 → 19 (now **legacy** — Tier 2 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` holds the 8 active Specs).
 - **Re-verified UNCHANGED:** conda_forge_atlas schema **v29**; **46 MCP tools**; **22 executable / 23 cataloged** atlas phases; gotchas **G1–G107**; `reference/` 15, `guides/` 9, `quickref/` 2; templates 41 across 13 ecosystems.
 - **Sibling artifact in agreement:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-parts.json` was reconciled in the same 2026-07-25 pass — it now declares **5** parts (`conda-forge-expert`, `conda-forge-atlas`, `mcp-server`, `bmad-infra`, **`pyforge-packages`**) at `source_pin` v8.79.1, matching this document's frontmatter and § *Part 5*. It entered this pass declaring 4 parts at v8.79.0.
