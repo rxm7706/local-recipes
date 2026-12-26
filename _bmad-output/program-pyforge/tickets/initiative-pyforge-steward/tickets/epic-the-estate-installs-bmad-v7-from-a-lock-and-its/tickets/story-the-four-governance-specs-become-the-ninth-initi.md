@@ -15,7 +15,6 @@ surface: ["scripts/bmad_v7_fold_guild.py", "scripts/bmad_v7_fold.py", "scripts/b
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
-  - scripts/bmad_v7_fold.py
   - .agents/skills/bmad/scripts/migrate_v6.py
   - _bmad/method/scripts/tickets.py
 warnings: []

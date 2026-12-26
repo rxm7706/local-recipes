@@ -13,13 +13,16 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
-import canonical_names_check as m
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import canonical_names_check as m  # noqa: E402  (sys.path must be set up first)
 
 NAMES = """
 [check]

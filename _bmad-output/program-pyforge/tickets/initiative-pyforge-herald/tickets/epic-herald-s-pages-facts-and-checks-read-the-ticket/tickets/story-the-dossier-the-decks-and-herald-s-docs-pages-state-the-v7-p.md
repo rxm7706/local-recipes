@@ -16,7 +16,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - scripts/deck_currency.py
-  - scripts/v6_planning_path_baseline.toml
   - docs/how-to/presentation-deck.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md

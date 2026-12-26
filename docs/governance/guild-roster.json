@@ -533,7 +533,7 @@
       "applies_to": "edit_write",
       "trigger": "a direct write to the capability id map, to a file under an archive-v6/ folder of the planning store, to a container ticket's requirement or invariant lines with no decision appended first to the ticket's .memlog.md, or to a tracked path under implementation-artifacts/",
       "reason": {
-        "id_map": "Never hand-edit docs/foundry/capability-id-map.yaml -- the fold writes it; change what the fold reads and run `scripts/bmad_v7_fold.py`, as the lead session does after each landing.",
+        "id_map": "Never hand-edit docs/foundry/capability-id-map.yaml -- `scripts/capability_id_map.py` writes it: `--append-row` for a new capability, `--ship` for a marker.",
         "archive": "Never hand-edit a file under an archive-v6/ folder of the planning store -- it is the v6 record the conversion and the fold archived byte for byte; the live text is the initiative ticket and its tickets.",
         "container_ticket": "Never hand-edit a container ticket's requirement or invariant lines; change them through `bmad-agent-po` (Sofia), which records the decision in the ticket's `.memlog.md` first.",
         "implementation_artifacts": "Never track anything under implementation-artifacts/ -- it is Tier 3 and gitignored; this path is already tracked, which is the bug to fix, not to perpetuate by editing it further."
