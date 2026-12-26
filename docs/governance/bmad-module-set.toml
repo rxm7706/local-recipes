@@ -167,7 +167,7 @@ skills = [
 ]
 
 # The four labs skills, kept by ruling 2026-12-06 (h), at the commit `recipes/bmad-labs-skills` pins (upstream's
-# `main` no longer holds `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
+# `main` does not hold `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
 # Skills CLI runs directly with the four named: `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <four>`.
 [[source]]
 name = "labs"

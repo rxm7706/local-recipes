@@ -86,7 +86,7 @@ files or writes in a loop home), `probe`, and `test`.
 
 - **Add a row** when a new library must be re-applied or probed after its pin moves; keep
   `realization-register-check` green.
-- **Retire a row** when the library no longer needs a post-refresh realize/probe path.
+- **Retire a row** when the library needs no post-refresh realize/probe path.
 
 ## The six verbs (order)
 

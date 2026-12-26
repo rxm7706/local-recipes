@@ -1,10 +1,10 @@
 ## Title
 
-Close superseded staged-recipes PRs #33977 and #33978 (lfx-arxiv, lfx-docling bundles)
+Close staged-recipes PRs #33977 and #33978 (lfx-arxiv, lfx-docling bundles), which the langflow feedstock replaces
 
 ## Body
 
-`langflow-feedstock` now publishes the lfx-arxiv and lfx-docling bundles. The operator's staged-recipes PRs **#33977** (`lfx-arxiv`) and **#33978** (`lfx-docling`) are superseded and should be closed with a short comment pointing at the feedstock packages.
+`langflow-feedstock` publishes the lfx-arxiv and lfx-docling bundles. The operator's staged-recipes PRs **#33977** (`lfx-arxiv`) and **#33978** (`lfx-docling`) duplicate those packages: close each with a short comment pointing at the feedstock packages.
 
 ## Reproduce or evidence
 

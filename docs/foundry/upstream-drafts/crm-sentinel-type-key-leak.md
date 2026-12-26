@@ -18,4 +18,4 @@ Repair affected recipes by hand or avoid paths that trigger conversion until ups
 
 ## What resolution unblocks here
 
-Close or retire this registry item when upstream crm no longer leaks SentinelType keys (or estate pins a fixed release).
+Close or retire this registry item when upstream crm stops leaking SentinelType keys (or estate pins a fixed release).

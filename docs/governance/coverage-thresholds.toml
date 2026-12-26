@@ -34,10 +34,6 @@ integration = 70.0
 # shape as the per-module mypy baseline (steward Story 66.1). The gate's OK line names every
 # module held under an exception.
 #
-# NONE are held today. The last one — `pyforge.marshal.dispatch_supervisor.__main__` at 35%,
-# opened by marshal Story 53.2 on 2026-09-20 — was retired by Story 53.3 the same day: the
-# module is ports-driven unit-covered above the fleet floor
-# (`tests/unit/test_dispatch_supervisor_main_loop.py`), so marshal carries no named coverage
-# debt and the touched-module gate is whole again. That emptiness is pinned by
+# NONE are held today: no station carries named coverage debt. That emptiness is pinned by
 # `tests/scripts/test_coverage_gate_module_floors.py::test_the_live_file_holds_no_module_exception`
 # — adding an entry here reds it, so a new exception is always a reviewed act.

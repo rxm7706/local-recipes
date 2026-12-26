@@ -5,7 +5,7 @@ sources:
   - scripts/scribe_graph_freshness_check.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/transcripts.py
   - src/shared/packages/pyforge-scribe/ops/systemd
-verified: 2026-11-18
+verified: 2026-12-26
 ---
 
 # How to schedule the Scribe nightly compile
@@ -258,7 +258,7 @@ The transcript surface outgrew the file-count or byte budget; the newest
 files were scanned, the oldest skipped. Old sessions' decisions that were
 never curated are the content at risk — run `scribe capture --transcripts`
 interactively to review what the older files hold, or prune ancient
-`*.jsonl` files you no longer care about from
+`*.jsonl` files you do not need from
 `~/.claude/projects/<encoded-repo-path>/`.
 
 ### `warning: transcript scan timed out after 30s in <file> ...`
@@ -277,10 +277,9 @@ other surfaces still compile.
 ### `.agents/memory does not exist -- run `scribe graph compile` from the repo root`
 
 Exit 2. The installed trigger (the crontab line's `cd`, or the rendered
-unit's `WorkingDirectory=`) points at the wrong directory, or the checkout
-was moved. Re-run `pixi run -e pyforge-scribe
-scribe-install-nightly-trigger` from the checkout's new location to
-re-render it.
+unit's `WorkingDirectory=`) points at a directory that is not the checkout.
+Re-run `pixi run -e pyforge-scribe scribe-install-nightly-trigger` from the
+checkout to re-render it.
 
 ### `scribe-graph-freshness-check` reports a missing or stale graph store
 

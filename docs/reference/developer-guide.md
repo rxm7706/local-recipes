@@ -43,8 +43,8 @@ This repository provides a complete local development environment for conda-forg
 local-recipes/
 ├── recipes/                    # Recipe directories
 │   └── <package-name>/
-│       ├── meta.yaml          # Legacy format (conda-build)
-│       └── recipe.yaml        # Modern format (rattler-build)
+│       ├── meta.yaml          # v0 format (conda-build)
+│       └── recipe.yaml        # v1 format (rattler-build)
 ├── .ci_support/               # Build variant configurations
 │   ├── linux64.yaml
 │   ├── linux_aarch64.yaml

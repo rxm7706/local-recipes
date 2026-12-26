@@ -118,7 +118,7 @@ The Dream and the neutral Spec, the station's initiative ticket, stay framework-
 8. **New Dreams**: a row in `docs/dreams/README.md`.
 9. **Django stays in `dashboard/`**.
 10. **Instruction files**: other files point here; the `bmad:context` block is `bmad-project-context`'s: refresh it with the skill, never by hand.
-   - `governance-currency` reds a name here that no longer resolves. It is a repo-scope detector,
+   - `governance-currency` reds a name here that does not resolve. It is a repo-scope detector,
      so `detectors-ci` and a full-scope `pr-preflight` run it.
 
 ## Dates, tags and versions (one rule: is it a date or a version?)
@@ -131,7 +131,7 @@ After a CFE retro, run `pixi run -e pyforge-guild bmad-drift-check`.
 
 ## Read on trigger
 
-Each target below holds detail this file no longer carries; read it when its trigger fires.
+Each target below holds detail this file does not carry; read it when its trigger fires.
 
 | When | Read |
 |---|---|

@@ -125,8 +125,8 @@ placeholders. `herald deck exports <slug> --json` prints the export manifest for
 <slug>` writes the native PowerPoint for a deck whose sources are already in the repository.
 
 Each export kind keeps one current dated file; older ones live in git history.
-`pixi run -e pyforge-herald python -m pyforge.herald.deck_versions` lists any superseded file and exits 1 when it
-finds one.
+`pixi run -e pyforge-herald python -m pyforge.herald.deck_versions` lists every dated export that is not the newest of
+its kind and exits 1 when it finds one.
 
 ## Author a deck in the repository
 
@@ -286,7 +286,7 @@ a shallow one.
 | `history-marker` | running text names a story, epic or pull-request id, or shows an unmarked date |
 | `roster-drift`, `verbs-drift` | a deck's recorded station roster or verb list differs from the roster or the station's `contract.md` |
 | `mark-drift`, `facts-row` | a structural mark disagrees with its ledger row, or a station deck's `facts.yaml` lacks a structural row |
-| `input-hash` | a derived file's stamp records an input that no longer hashes the same, or is gone |
+| `input-hash` | a derived file's stamp records an input whose hash differs, or that is gone |
 
 A count that moves with every merge (stories, epics, capabilities) is reported under `volatile` and never changes the
 verdict. A stamp that records no input hash is listed under `unjudged`. The verdict is `current` or `drifted`; the
@@ -300,7 +300,7 @@ deck when it is `drifted`, and a `deck-currency-unavailable` warning when the sc
 the check weekly and keeps its last verdict in a private status artifact, republished when the verdict or its list
 of drifted decks changes; nothing in the repository installs that schedule. A `current` verdict does not mean nothing
 needs re-deriving: a tool version that moved, or a fact that changed since the last derive, shows only in
-`herald deck sync-all --dry-run`, and a published artifact whose recorded sha256 no longer matches its source shows
+`herald deck sync-all --dry-run`, and a published artifact whose recorded sha256 does not match its source shows
 only when the two are compared.
 
 ## The operator's publish

@@ -58,7 +58,7 @@ The mod's default mode, `claude-md-or-agents-md`, stays out of any project that 
 }
 ```
 
-Merge that into `~/.claude/settings.json`, or pick it interactively with `/config` under "Project instructions". The legacy key `projectInstructions: "both"` maps to the same mode.
+Merge that into `~/.claude/settings.json`, or pick it interactively with `/config` under "Project instructions". The key `projectInstructions: "both"` maps to the same mode.
 
 In `claude-md-and-agents-md` every `AGENTS.md` loads beside `CLAUDE.md`, deduplicated by path, so the root file is never loaded twice through the import. A nested `AGENTS.md` attaches the first time you `Read` a file beneath it, which is how the atlas subtree rules reach the agent.
 

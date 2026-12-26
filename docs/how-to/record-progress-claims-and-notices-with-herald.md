@@ -113,7 +113,7 @@ Draft, then publish:
 ```
 $ export HERALD_TOKEN=operator:<opaque-token>
 $ herald notice author --type deprecation --component auth-api-v1 \
-    --what "Old auth API" --why "Superseded by v2" \
+    --what "Old auth API" --why "Replaced by v2" \
     --migration "Switch to /v2/auth" --deadline 2026-09-01
 Continue? [Y/n] y
 authored notice 'auth-api-v1' (draft) -> notices/2026-08/deprecation/auth-api-v1.md
@@ -131,7 +131,7 @@ Read it back:
 $ herald notice get auth-api-v1
 [published] deprecation/auth-api-v1 (deadline 2026-09-01)
 what: Old auth API
-why: Superseded by v2
+why: Replaced by v2
 migration: Switch to /v2/auth
 path: notices/2026-08/deprecation/auth-api-v1.md
 
