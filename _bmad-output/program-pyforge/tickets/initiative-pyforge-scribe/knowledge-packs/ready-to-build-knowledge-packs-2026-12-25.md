@@ -15,8 +15,10 @@ Release Keep is nine epics and 34 Stories, listed in scribe's `tickets.toml` in 
 62, 70. Epic 69 holds the trials that could sink the product. Story 70.1 builds the gates, 70.2 is the rehearsal by
 hand and 70.3 is the publication. Something new goes to a later release unless the operator says otherwise.
 
-Building starts when the operator has approved the wording of the 34 Stories and the open questions below that stop a
-Story are answered. The approval is recorded in the product's Dream with the commit it approved.
+Building starts when the seven lines of the page's level 1 hold. Its line 6 asks the operator to approve every Story
+of the release, and the product's Dream records the commit approved. The questions below are answered first: an answer
+can change a Story's wording, and one of them can add Stories. The approval the plan already has, ruling 30, names no
+commit.
 
 ## The first Story
 
@@ -43,9 +45,10 @@ first.
 
 | Question | Stops | Who answers |
 |---|---|---|
-| Is `check` held to under 5 seconds on a lock of 5 MB? | 70.1 | The operator |
+| Where does someone report a security problem of the product? The repository tracks no security file and GitHub's private reporting was off on 2026-12-25 | 69.1 | The operator |
+| Is `check` held to under 5 seconds on a lock of 5 MB? A runner without PyYAML's C loader is at risk | 70.1 | The operator |
 | Who writes the config and packs of the rehearsal, compares the six kinds of source and signs? | 70.2 | The operator |
-| Do lines 1 and 3 of `E12`, the harness evidence, move from release Prove into Keep? | 70.3 | The operator |
+| Do lines 1 and 3 of `E12`, the harness evidence, move from release Prove into Keep? A yes adds Stories | 70.3, and the scope | The operator |
 | Is there a second maintainer, or does the product's first page say that one person carries it? | 70.3 | The operator |
 | Are five teams asked whether they want a red pull request, or is release Keep the first of them? | 70.3 | The operator |
 | Is the PyPI project registered with its publisher, and the name cleared? | 70.3 | The operator |
@@ -72,11 +75,23 @@ Each item is taken up at the revisit of its release, before that release's first
 | Prove | No research digest covers the release lists that `watch` reads | the same, 20 |
 | Prove | Is there a measure for the upstream watch? | PRD, decision table |
 | Share | Story 68.4 fails if the first repository's pack is a draft, and names no copy or `init` step | the same, 8 |
+| Show | The design system's refusal for `pages` with no `pages-folder` says the next step and not what happened | [Release Keep review](reviews/review-release-keep-2026-12-25.md) |
+| Prove | The same for `prove` with no `proofs-file` | the same |
 | All later | Design references in Stories name no section | [Ticket reviews](reviews/review-tickets-2026-12-25.md), first review, N4 |
 
 Outside the four releases: where the public source stands after the cutover (the operator, before the cutover); how the
 estate's local gate learns of the product's test lanes (steward, blocks no Story); and the ten held entries of the
 estate's first plan.
+
+## Exceptions to the shared page
+
+The page's level 1, line 7, asks each to be named.
+
+- Each capability line of the unit states its outcome in one sentence and names the PRD's epic, in place of the
+  words "as the PRD states it". The plan's approval covered them.
+- Stories 61.3, 62.3, 70.2 and 70.3 are a person's acts. They show no failing test first.
+- The gate holds release Keep's invariants alone: INV-3, INV-11 and the second half of INV-2 cannot hold before a
+  later release or before a release exists.
 
 ## Where this product waits on others
 

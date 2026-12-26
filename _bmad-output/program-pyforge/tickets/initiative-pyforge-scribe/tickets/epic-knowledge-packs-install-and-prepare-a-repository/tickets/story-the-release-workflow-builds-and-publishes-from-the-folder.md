@@ -21,7 +21,7 @@ One workflow builds from the folder on the product's two tag patterns, checks th
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The step that compares tag and version is a script in the folder with a test in which it exits 0 for equal values and 1, printing both, when they differ; a build from the folder gives the sdist and the wheel, and the result file lists the sdist's contents; the result file shows the workflow's tag filter, which is the two patterns and no other form; the release's install instructions name a built package only.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The step that compares tag and version is a script in the folder with a test in which it exits 0 for equal values and 1, printing both, when they differ; a build from the folder gives the sdist and the wheel, and the result file lists the sdist's contents; the result file shows the workflow's tag filter, which is the two patterns and no other form; the release's install instructions name a built package only. The workflow file names the product's own publisher environment, runs the folder's lanes before the publish job and sets the GitHub release not latest.
 
 ## References
 

@@ -535,10 +535,13 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   the link folders for packs, which the `links` command makes or repairs. No other file is overwritten by a command
   of Keep.
 - **Links.** An entry of a link folder is a relative symbolic link to the pack's folder. A link folder that itself
-  resolves to the skills root needs none, and none is written. Where the settings say `copy`, the entry is a copy of
-  the pack's folder. `links` never removes what it did not make: in `symlink` mode it replaces only a symbolic link
-  or a missing entry, and in `copy` mode only a folder whose card names the same pack and carries the pack mark, which
-  it removes and copies anew. Anything else it leaves, reports as `link-broken` and names. `new` writes the pack's
+  resolves to the skills root needs none: none is written, no command reports an entry for it and no pack folder
+  changes, in both modes. Where the settings say `copy`, the entry is a copy of the pack's folder. `links` never
+  removes a person's content. In both modes it makes a missing entry and replaces a plain file whose whole text is the
+  relative path to the pack's folder, which is what a checkout without symbolic links leaves. In `symlink` mode it
+  also replaces a symbolic link. In `copy` mode it also replaces a symbolic link at a pack's name, which it unlinks
+  and never follows, and a folder whose card names the same pack and carries the pack mark. Anything else it leaves,
+  reports as `link-broken` and names. `new` writes the pack's
   folder, then its block, then its entries; if an entry cannot be made the command says so, names the `copy` setting
   and exits 2, and `links` finishes the work later (PRD `E01`, line 5).
 - **What the standard holds of them:** an entry that is missing (`link-missing`), one that is neither a link to the
@@ -546,7 +549,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   copy that differs from its pack (`copy-stale`).
 - **Test:** a watch on the file system around each command on a fixture repository; a second run of `init` and of
   `new` changes nothing; a fixture checkout in which links arrive as plain files; a link folder that holds a folder
-  of the repository's own.
+  of the repository's own; a link folder that is itself a link to the skills root.
 
 ### knowledge-packs:AD-10 — The scaffold lays what the standard accepts as a draft
 
@@ -676,7 +679,7 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 - **Binds:** E12.
 - **Rule:** the table of knowledge-packs:AD-11 is one TOML file in the package: for each harness its name, folder,
   vendor page and the day it was read, and the evidence files of this release. An **evidence file** is a Markdown file
-  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by` and `level` (`seen` or
+  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by`, `level`, `commit` and `result` (`seen` or
   `measured`). A `measured` file also holds `proofs`: the rows of a run that the release's maintainers made, copied
   as written; without them the release build fails. A row in an adopter's `proofs-file` changes nothing in this
   table. A harness with no file stands at `documented`. A row's level is computed
@@ -820,7 +823,7 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 | python-build, to build in a lane | 1.6.1 | `pixi.lock` |
 | pytest, for the lanes | 9.2.0 | `pixi.lock` |
 | pixi, for the folder's own lock | 0.85.0 in the lock; 0.87.0 on the workstation | `pixi.lock`; the workstation |
-| The Agent Skills specification's reference validator, in one test lane only | Not pinned yet; it calls itself a demonstration (T1) | T1 |
+| The Agent Skills specification's reference validator, in one test lane only | `skills-ref` 0.1.1 on PyPI (read 2026-12-25); it calls itself a demonstration (T1) | T1 |
 
 Nothing else is needed at run time. No row of this table was compared with the newest release; each is read again
 before the Story that needs it.

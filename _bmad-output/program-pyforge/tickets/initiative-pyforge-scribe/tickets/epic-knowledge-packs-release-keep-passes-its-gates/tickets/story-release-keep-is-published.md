@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-1]
 invariants: [INV-2, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [2, "62.3", "61.3"]
-refined: true
+refined: false
 hitl: true
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ The first publication from the folder on the product's tag, by the operator.
 
 ## Requirements
 
-Verify: The tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version`; the GitHub release is not marked latest; the result file records both addresses.
+Verify: On the tagged commit `pixi run gate` exits 0 and the lanes are green, and the record of Story 70.2 stands in `gates/records/` with its `result` `pass`; the tag's workflow run is green; the package installs from PyPI into a clean environment and `--version` prints the tag's version; the GitHub release is not marked latest; the result file records both addresses.
 
 ## References
 

@@ -17,7 +17,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-A watched session in each, on the operator's ask. Each record is written as an evidence file of level `seen` (knowledge-packs:AD-18) in the folder's `gates/records/`, so that the harness table of Story 67.1 reads it.
+A watched session in each, on the operator's ask. Each record is written as an evidence file of level `seen` (knowledge-packs:AD-18) in the folder's `gates/records/`, with `commit`, `date`, `by`, `result`, `harness`, `version` and `level` in its frontmatter, so that the harness table of Story 67.1 reads it.
 
 ## Requirements
 

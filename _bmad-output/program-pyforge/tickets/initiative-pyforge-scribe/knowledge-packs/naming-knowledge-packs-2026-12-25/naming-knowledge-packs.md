@@ -313,7 +313,7 @@ proposal; nobody has ruled it.
 - **Which half leads.** "Kept current" gives Driftpin, Trueup or Gaugeblock. "Knowledge of your tools" gives Toolcrib.
 - **Whether the two products share a family rule,** and whether the first product's name is chosen first. Settled
   since: both names carry the prefix `pyforge-`, by the operator's ruling.
-- **Clearance.** Before any name is used, someone must search trademark registers in the intended markets, check
+- **Clearance.** Before any name is published, someone must search trademark registers in the intended markets, check
   domains, search the web, and say the word to speakers of other languages. None of that was done.
 - **PyPI's own rule.** A free name can still be refused for sitting too close to another. Only an attempt to register
   shows it, and that is the operator's act (the PRD's decision table, *The PyPI project and its publisher*).

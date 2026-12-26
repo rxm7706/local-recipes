@@ -106,17 +106,21 @@ space, so an item is always one line. The bracket of places is left out where a 
 versions makes one item for each version, ordered by version and then place, and lists the places that hold it, three by name
 and the rest as a count. The JSON lists them all.
 
-**The last line** says what the run means, in one of five forms:
+**The last line** says what the run means, in one of six forms:
 
 ```text
 check: 5 pins judged, all versions agree. 3 notes. Exit 0.
+check: 5 pins judged, 1 difference accepted as a known gap. 3 notes. Exit 0.
 check: no pin was judged (2 drafts). 3 notes. Exit 0.
 check: form only, no version judged. Exit 0.
 check: 2 findings, 1 note. Exit 1.
 check: 1 item could not be judged, so this run is incomplete; 2 findings. Exit 2.
 ```
 
-It never says "your packs are up to date" or "correct". Agreement of versions is all that green means.
+A run that judges versions and finds no pin to judge takes the third form, with the reason in brackets: drafts, no
+packs, or pins not held.
+A run that exits 0 while a known gap holds takes the second form and never says that all versions agree. It never
+says "your packs are up to date" or "correct". Agreement of versions is all that green means.
 
 **Colour** on a terminal only, and only on the level word: red for `FINDING`, yellow for `CANNOT`, dim for `note`.
 The word carries the meaning; colour adds nothing it lacks. `NO_COLOR` and `--no-color` turn it off.
@@ -188,7 +192,7 @@ table says `page refresh` and the config sets `refresh-page`, the line names tha
 | `retired-mark` | the snapshot uses `<mark>`, which this repository retired. | Use a current mark |
 | `pack-toml-invalid` | `pack.toml` cannot be read: `<why>`. | Correct `pack.toml` |
 | `link-missing` | `<link folder>` has no entry for this pack. | `links` |
-| `link-broken` | `<path>` is not this pack's link or copy. | `links`; if it is a folder of your own, move it |
+| `link-broken` | `<path>` is not a pack's link or copy. | `links`; if it is a folder of your own, move it |
 | `copy-stale` | the copy in `<folder>` differs from the pack. | `links` |
 
 ### Packs, config and repository
@@ -227,6 +231,11 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 | `init` and a config exists | a config exists at `<path>`; nothing was written. Edit it, or remove it and run `init` again. |
 | `new` and the pack exists | a pack named `<name>` exists; nothing was written. Pass `--name`, or edit that pack. |
 | The name cannot be formed or is too long | `<tool>` gives no usable name; pass `--name`. |
+| `--name` that the specification's name rule refuses | `<name>` cannot name a pack; nothing was written. Pass at most 64 lower-case letters, digits and hyphens. |
+| `--snapshot` that holds a folder or `..` | `<file>` is not a file name; nothing was written. Pass a name without a folder. |
+| `refresh` and a name that is no pack | `<name>` is no pack under the skills root. Give the name of a pack. |
+| `page` and a name that is no page | `<name>` is no page of this release; pass one of `<names>`. |
+| `skill` and a folder of its name that the product did not lay | `<path>` is not the product's skill; nothing was written. Move it, then run `skill` again. |
 | `prove` or `watch` without `--ask` | this step needs a person's ask; pass `--ask "..."`. |
 | `pages` and no `pages-folder` | set `pages-folder` in the config. |
 | `pages` and a `pages-folder` outside the root | `<path>` leaves the repository; nothing was written. Set `pages-folder` to a folder inside it. |
@@ -411,7 +420,7 @@ ruled, and one round finds problems rather than proves a share.*
 
 - Every code of the spine has a fixture that prints exactly one line of the form in [Output](#output), and the test
   compares the whole line.
-- The last line takes one of the five forms, and matches the exit code.
+- The last line takes one of the six forms, and matches the exit code.
 - No output of any command holds a byte outside ASCII that did not come from the repository's own files.
 - With `NO_COLOR` set, or with output to a file, no escape sequence appears.
 - The JSON of a run holds the same items, in the same order, as its text.
@@ -428,4 +437,4 @@ ruled, and one round finds problems rather than proves a share.*
 ## Assumptions
 
 Nobody has confirmed these: every command and flag name, every sentence, the line format, the order of items, the
-five forms of the last line, the colours, the JSON keys, the page layout, and the five tasks.
+six forms of the last line, the colours, the JSON keys, the page layout, and the five tasks.

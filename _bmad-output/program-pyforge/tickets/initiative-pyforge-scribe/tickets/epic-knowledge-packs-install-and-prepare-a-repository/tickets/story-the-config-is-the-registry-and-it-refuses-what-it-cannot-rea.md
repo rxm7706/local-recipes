@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-1]
 invariants: [INV-12, INV-18]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: ["69.5"]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ The config's schema 1 with its keys, the blocks of packs, snapshots, pins, known
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Every key of the table is read; an unknown key, a missing required key, a value outside its set and two packs of one name are `config-invalid`; an unknown schema is `contract-unknown` and names `page move`; `--root`, `--config`, the environment variable, the root file and `.agents/` are each tried in that order, and a named file that does not exist tries nothing else; a config with comments and another table order survives an added block; a pin block with no reader is read and marked; the schema has no field for a version outside a gap row.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Every key of the table is read; an unknown key, a missing required key, a value outside its set and two packs of one name each exit 2 with `config-invalid`; an unknown schema exits 2 with `contract-unknown` and names `page move`; `--root`, `--config`, the environment variable, the root file and `.agents/` are each tried in that order, and a named file that does not exist exits 2 with `config-missing` and tries nothing else; a config with comments and another table order survives an added block; a pin block with no reader is read and marked; the schema has no field for a version outside a gap row. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 

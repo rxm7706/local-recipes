@@ -56,7 +56,7 @@ Probability and impact 1 to 3; score is the product; 6 and above is high.
 | Id | Risk | Category | P | I | Score | Mitigation and test | Owner |
 |---|---|---|---|---|---|---|---|
 | R-01 | A pin is never judged and the run exits 0 | Data | 3 | 3 | **9** | For each way a pin can be skipped, a fixture that must not exit 0 (see [the false-green set](#the-false-green-set)) | E04, E05 |
-| R-02 | A reader gives wrong versions or places on a real lock | Data | 2 | 3 | **6** | Golden answers on fixtures of each format version; rehearsal on this repository's own lock | E04 |
+| R-02 | A reader gives wrong versions or places on a real lock | Data | 2 | 3 | **6** | Golden answers on fixtures of each format version; the rehearsal on this repository's own lock, checked at publication (Story 70.3) | E04 |
 | R-03 | An error exits 1 or 0, so a crash reads as a judgment | Technical | 2 | 3 | **6** | Fault injection for every module boundary; all must exit 2 (INV-7) | E02, E05 |
 | R-04 | A writing command destroys a person's file or folder | Data | 2 | 3 | **6** | File-system watch on every writing command; foreign folder in a link folder; refusal before first write | E01, E03 |
 | R-05 | Links break on a system or checkout | Technical | 3 | 2 | **6** | Plain-file links fixture; Windows lane; `copy` mode round trip | E01 |
@@ -141,7 +141,9 @@ is told so.
 |---|---|
 | Every pack is a draft | `check: no pin was judged (<n> drafts). <notes> Exit 0.` |
 | `--only standard` | `check: form only, no version judged. Exit 0.` |
-| The config lists no pack and there is no skills root | the note `no-packs`, and `check: no pin was judged` |
+| The config lists no pack and there is no skills root | the note `no-packs`, and `check: no pin was judged (no packs). <notes> Exit 0.` |
+| `--only currency` and every pin is `held = false` | `check: no pin was judged (<n> pins not held). <notes> Exit 0.` |
+| A known gap accepts a difference | `check: <n> pins judged, <m> difference accepted as a known gap. <notes> Exit 0.` |
 
 ### By epic
 
@@ -156,7 +158,7 @@ is told so.
 | E07 The skill | 4 | 3 | 2 | 1 | The laid skill passes the validator and names no harness; the three watched sessions |
 | **Total** | **110** | **73** | **33** | **11** | about 230 scenarios |
 
-Also in the epics' rows: text and JSON hold the same items (`E05`); `--help`, `NO_COLOR`, ASCII and the five last lines
+Also in the epics' rows: text and JSON hold the same items (`E05`); `--help`, `NO_COLOR`, ASCII and the six last lines
 (`E05`); the config search order and `--root` (`E01`); the package metadata names exactly PyYAML and `packaging`
 (`E01`); the name refusals (`E03`); a repository with no Python project and the proposed link folders (`E01`); a person
 goes from red to green with the refresh page alone (`E06`, a signed record).
@@ -235,6 +237,11 @@ a record with its commit, date, steps and result. These rules are the workbench 
   signed record, or the operator's waiver with an expiry.
 - The gate reads only files of the product's folder: `gates/lines.toml`, `gates/risks.toml`, `gates/waivers.toml`
   and the records under `gates/records/`.
+- A signed record is a Markdown file under `gates/records/` whose frontmatter holds `commit`, `date`, `by` and
+  `result` (`pass` or `fail`), with each step in its body. A harness record also holds `harness`, `version` and `level`
+  (knowledge-packs:AD-18).
+- Release Keep's invariants in scope are 1, the first half of 2, 4 to 10 and 12 to 18. INV-3 and INV-11 belong to
+  later releases, and the second half of INV-2 cannot hold before a release exists.
 - Every code of the spine has a fixture that raises it; a code with no fixture fails the build.
 - Branch coverage of `check`, `readers` and `versions` at 95 percent or more.
 - No test is skipped on a supported system without a written reason in the test. No test sleeps for a fixed time.
