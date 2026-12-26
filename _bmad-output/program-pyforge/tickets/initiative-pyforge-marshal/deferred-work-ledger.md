@@ -9336,7 +9336,7 @@ status: open
   severity: low
   promoted: 2026-11-13 — written by hand at the cutover-readiness close (marshal Story 116.5, branch cutover-readiness-2026-11-10)
   status: resolved
-  resolution: 2026-11-29 — already fixed: The named debt no longer reads that way: docs/governance/flag-inventory/pyforge-marshal.md (regenerated 2026-11-29, 3abe2957ae) classes spec-pyforge-marshal CAP-23, CAP-208 and CAP-227 as `planning` (lines 60, 245, 264), not runtime-without-flag. NOTE (separate): the same file lists three runtime CAPs with Flag `none`: CAP-79, CAP-87 (cli/challenge.py, cli/loop_run.py) and CAP-210 (cli/main.py) (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — already fixed: The named debt no longer reads that way: docs/governance/flag-inventory/pyforge-marshal.md (regenerated 2026-11-29) classes spec-pyforge-marshal CAP-23, CAP-208 and CAP-227 as `planning` (lines 60, 245, 264), not runtime-without-flag. NOTE (separate): the same file lists three runtime CAPs with Flag `none`: CAP-79, CAP-87 (cli/challenge.py, cli/loop_run.py) and CAP-210 (cli/main.py) (deferral burn-down, Story 134.1)
 
 ### DW-marshal-115-4-3: The forge slug follows pyforge.cutover_root but nothing compares it with the working repository's origin remote.
 
