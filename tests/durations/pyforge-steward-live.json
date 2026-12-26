@@ -490,7 +490,7 @@
     "tests/unit/test_catalog.py::test_load_config_null_plugin_is_an_empty_slot_only_while_off": 0.01,
     "tests/unit/test_catalog.py::test_load_config_other_named_failures[catalog: 3\\n-'catalog' section missing]": 0.0,
     "tests/unit/test_catalog.py::test_load_config_other_named_failures[catalog:\\n  name: x\\n  owner: ''\\n-'catalog.owner' is required]": 0.0,
-    "tests/unit/test_catalog.py::test_load_config_other_named_failures[catalog:\\n  name: x\\n  owner: o\\n  edit_store: {kind: git, repo: r, path: p, dedicated_repo: 7}\\n-dedicated_repo' was replaced by 'mirrors']": 0.0,
+    "tests/unit/test_catalog.py::test_load_config_other_named_failures[catalog:\\n  name: x\\n  owner: o\\n  edit_store: {kind: git, repo: r, path: p, dedicated_repo: 7}\\n-dedicated_repo' is not a key of the edit store]": 0.0,
     "tests/unit/test_catalog.py::test_load_config_other_named_failures[catalog:\\n  name: x\\n  owner: o\\n-'catalog.edit_store' section missing]": 0.0,
     "tests/unit/test_catalog.py::test_load_config_rejects_a_boolean_or_empty_declaration_key": 0.0,
     "tests/unit/test_catalog.py::test_load_config_rejects_a_misspelled_top_level_section": 0.0,

@@ -32,7 +32,7 @@ _DRIFT = {
     "status": "warn",
     "message": (
         "herald-docs: 12 currency findings, first docs-site/README.md:3 (history-marker) "
-        "(herald's outputs no longer match the tree; deck_currency.py --root /repo)"
+        "(herald's outputs do not match the tree; deck_currency.py --root /repo)"
     ),
     "evidence": {"deck": "herald-docs", "finding_count": 12},
 }
@@ -42,7 +42,7 @@ _DRIFT_SECOND_DECK = {
     "status": "warn",
     "message": (
         "pyforge-steward: 928 currency findings, first presentations/pyforge-steward/executive-summary.html:41 "
-        "(cited-verb) (herald's outputs no longer match the tree; deck_currency.py --root /repo)"
+        "(cited-verb) (herald's outputs do not match the tree; deck_currency.py --root /repo)"
     ),
     "evidence": {"deck": "pyforge-steward", "finding_count": 928},
 }
