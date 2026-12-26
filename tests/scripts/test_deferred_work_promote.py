@@ -149,7 +149,7 @@ _REAL_ORPHAN_WITH_RESOLUTION = """- source_spec: `_bmad-output/implementation-ar
 _REAL_ORPHAN_WITH_NON_OPEN_STATUS = """- source_spec: `_bmad-output/implementation-artifacts/spec-3-4-supervisor-process-lifecycle.md`
   summary: AD-34's structural egress guard cannot reach the one new secret-bearing surface this story adds -- `SessionObserverPort.pane_content` is the only port method in the package that RETURNS raw agent-terminal text, but the `EGRESS_PORTS` registry's boolean vocabulary models only "accepts a payload bound for a sink", so the port is classified `egress: False`.
   evidence: Read live: `core/egress.py`'s `EGRESS_PORTS` maps `"SessionObserverPort": False` with a documented rationale that is correct by AD-34's letter.
-  status: **LIVE as of Story 3.5** (idle-strand detection) -- no longer latent. `core/supervise.py::evaluate_idle`'s own `Sample.pane_content` field is now a REAL consumer of `pane_content`'s return value.
+  status: **LIVE as of Story 3.5** (idle-strand detection) -- not latent. `core/supervise.py::evaluate_idle`'s own `Sample.pane_content` field is now a REAL consumer of `pane_content`'s return value.
 """
 
 
@@ -361,9 +361,7 @@ def test_clean_batch_against_a_fresh_project_with_no_pre_existing_tracked_ledger
 
 def test_project_with_only_a_new_identified_entry_promotes_it_verbatim(tmp_path: Path):
     """Story 8.7: an entry that already carries a real `DW-*` id in Tier-3
-    but has no tracked twin is no longer treated as a no-op (pre-8.7
-    behavior, when this exact fixture was `test_project_with_only_
-    identified_entries_is_a_noop`) -- it promotes, using its own id
+    but has no tracked twin is not a no-op -- it promotes, using its own id
     verbatim, no minting involved."""
     repo = _fixture_repo(tmp_path)
     herald = repo / "_bmad-output" / "projects" / "pyforge-herald"
@@ -1002,10 +1000,10 @@ def test_validate_batch_routes_a_summary_match_to_already_tracked_not_problems()
 def test_race_condition_is_detected_and_aborts_without_losing_the_concurrent_write(
     tmp_path: Path,
 ):
-    """Reproduces the exact race Blind Hunter found: `_promote_project`
+    """Reproduces the race a write with no re-check loses: `_promote_project`
     reads the tracked ledger once (its snapshot), does all validation, and
-    used to write once at the bottom with no re-check -- a concurrent
-    writer's change landing in that window was silently destroyed.
+    writes once at the bottom -- with no re-check, a concurrent writer's
+    change landing in that window would be silently destroyed.
 
     Instrumented via monkeypatching `mint_id_for_entry` -- called strictly
     AFTER the initial snapshot and strictly BEFORE the terminal write -- to
@@ -1339,7 +1337,7 @@ def test_successful_promotion_restamps_baseline_and_clears_anonymous_backlog(
     tmp_path: Path,
 ):
     """The full CAP-6/CAP-7 loop this story closes: after a clean `--fix`
-    promotion, `pyforge-mason`'s grandfather baseline is re-stamped to its
+    promotion, `pyforge-mason`'s grandfather baseline is stamped afresh to its
     current `_anonymous()` count -- and, critically, `chain.py`'s own
     `_anonymous(t3_path)` sliced from that new count onward is empty, i.e.
     `tier3-entry-unidentified` would report ZERO findings for this project

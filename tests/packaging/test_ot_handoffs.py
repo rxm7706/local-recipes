@@ -366,8 +366,8 @@ def test_gh_binary_vanishing_mid_run_is_caught_not_fatal(monkeypatch):
 def test_project_item_add_failure_does_not_mark_row_as_tracked(monkeypatch):
     """If `gh issue create` succeeds but `gh project item-add` fails, the row
     must NOT be marked tracked (OT_Issue_URL / board), so a future
-    Atlas Phase D run's own board join (Story 21.7: this script no longer
-    performs that join itself) still sees it as missing and retries the
+    Atlas Phase D run's own board join (Story 21.7: this script does not
+    perform that join itself) still sees it as missing and retries the
     project-add step -- otherwise it is silently done forever."""
     issue_url = "OT-FT-CDO/mgmt-wf-python-modernization"
 

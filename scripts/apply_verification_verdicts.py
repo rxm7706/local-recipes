@@ -208,10 +208,10 @@ def _entry_spans(text: str) -> dict[str, tuple[int, int, dict[str, str]]]:
     anti-restatement proxy (Design Notes), not a full field parser.
 
     Raises ``DuplicateEntryId`` when two entries share one id, naming BOTH
-    line numbers (DW-FU-11-4). This used to be a plain dict assignment, so
-    the second entry silently overwrote the first: the verdict then landed
-    on whichever span happened to come last, and the other entry -- the one
-    the agent may well have read -- was never written to and stayed due. A
+    line numbers (DW-FU-11-4). A plain dict assignment would let the second
+    entry silently overwrite the first: the verdict would land on whichever
+    span happened to come last, and the other entry -- the one the agent may
+    well have read -- would never be written to and would stay due. A
     duplicate id is a defect in the ledger, and the only safe answer is to
     write nothing and say which two lines to reconcile."""
     marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]

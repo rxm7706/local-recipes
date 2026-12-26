@@ -90,10 +90,9 @@ RESEARCH_TYPES = ("domain", "market", "technical")
 DECK_FAMILY = ("prototype", "exec", "infographic", "marp", "standalone", "pptx")
 FLEET_SUBSCORE = {"research": RESEARCH_TYPES, "deck": DECK_FAMILY}
 # Stages a CHAIN legitimately does not have (depth chosen at planning time). Keyed by
-# CHAIN slug, matching the fleet row key — it used to be read with the PROJECT slug, so it
-# matched nothing and every row rendered `na: []`, which is why unity-data-stack and
-# wasm-analytics-stack both reported a complete 9/9 chain while owning neither epics nor
-# code. `ux` is n/a everywhere except chains that declare a UI surface.
+# CHAIN slug, matching the fleet row key: read with the PROJECT slug it matches nothing,
+# every row renders `na: []`, and a chain that owns neither epics nor code reports a
+# complete chain. `ux` is n/a everywhere except chains that declare a UI surface.
 FLEET_NA = {
     "pyforge-charter": {"research", "brief", "context"},  # constitutive (Charter §5), precedes stations
     "unity-data-stack": {"epics"},
@@ -233,7 +232,7 @@ def _merged_stages(files: dict[str, list[str]]) -> dict[str, str]:
 def _ticket_status():
     """Marshal's status table, `pyforge.marshal.core.ticket_status`, installed or else from this checkout's source.
 
-    The checkout's source is on `sys.path` for the import and no longer: the module stays imported, and the path
+    The checkout's source is on `sys.path` for the import only: the module stays imported, and the path
     a caller restored after loading this file (Doctor's loader does) is left as it restored it.
     """
     src = str(_MARSHAL_SRC)
@@ -331,11 +330,11 @@ _GIT_LAST: dict[str, str] = {}
 def _build_git_index() -> None:
     """First-seen and last-touched dates for every tracked path, in ONE git pass.
 
-    This used to be one `git log` per matched path. At 13 chains x 9 stages that was
-    tolerable; at 34 x 15, with two dates per artifact, it is ~500 subprocesses on every CI
-    deploy. One `--name-only` walk over the scoped paths indexes ~3,900 paths from ~480
-    commits in about a tenth of a second. `git log` is newest-first, so a path's FIRST
-    sighting is its last-touched and its LAST sighting is when it was added.
+    One `git log` per matched path is, at 34 chains x 15 stages with two dates per
+    artifact, ~500 subprocesses on every CI deploy. One `--name-only` walk over the
+    scoped paths indexes ~3,900 paths from ~480 commits in about a tenth of a second.
+    `git log` is newest-first, so a path's FIRST sighting is its last-touched and its
+    LAST sighting is when it was added.
     """
     if _GIT_FIRST:
         return
@@ -871,7 +870,7 @@ def _chain_audit_verdict(row: dict, orphan_kinds: list[str]) -> dict:
 def scan_fleet(projects: dict, pitch_cards: list[dict] | None = None) -> dict:
     """Per-CHAIN Dream-to-Code state: stages, sub-scores, currency, gaps, version.
 
-    `projects` is no longer read and stays for its callers: a station's story counts come
+    `projects` is not read and stays for its callers: a station's story counts come
     from its initiative's ticket tree (`_story_counts`, marshal Story 139.14). A stage that
     shares every file with an earlier one is in the row's `merged` map, carries that stage's
     dates and is never a gap (`_merged_stages`).

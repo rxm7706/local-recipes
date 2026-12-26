@@ -1,6 +1,6 @@
 """Story 85.6 — every backticked command in session_denials reasons resolves.
 
-The v7 move's reasons also name three things that are no command: a script to run bare, a skill and a file kind.
+The reasons also name three things that are no command: a script to run bare, a skill and a file kind.
 Each resolves too (a bare repo path exists, a ``bmad-*`` skill is a folder under ``.agents/skills/``, a dot-file name
 is a tracked file of that name somewhere), so a reason can name nothing that is gone.
 

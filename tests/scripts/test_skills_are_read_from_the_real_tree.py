@@ -268,7 +268,7 @@ def violations(
         for line in lines
     ]
     found += [
-        f"{rel}: stale pin, the file no longer spells a harness folder; remove it from PINS (pins only shrink)"
+        f"{rel}: stale pin, the file does not spell a harness folder; remove it from PINS (pins only shrink)"
         for rel in sorted(pins)
         if rel not in hits
     ]
@@ -325,7 +325,7 @@ def test_the_folders_are_the_ones_the_lock_check_holds_links_in():
     assert LINK_FOLDERS and REAL_TREE not in LINK_FOLDERS
     declared = (REPO_ROOT / DECLARED_IN).read_text(encoding="utf-8")
     assert python_read(declared), (
-        f"{DECLARED_IN} no longer spells the folders it declares"
+        f"{DECLARED_IN} does not spell the folders it declares"
     )
     assert not reads(DECLARED_IN, (), ())
 

@@ -136,9 +136,9 @@ def _probe(p: Path) -> os.stat_result | None:
     established "reuse the approach, not the private symbol" precedent.
     `Path.is_file()` swallows every
     `OSError` and answers `False` for an unreadable ANCESTOR directory,
-    indistinguishable from a genuinely absent file -- so a permission-denied
-    `tier3_path` used to read as "nothing to promote", a dangerous false
-    negative for a mutation script's own input probe."""
+    indistinguishable from a genuinely absent file -- so with it a
+    permission-denied `tier3_path` would read as "nothing to promote", a
+    dangerous false negative for a mutation script's own input probe."""
     try:
         return p.stat()
     except (FileNotFoundError, NotADirectoryError):
@@ -435,14 +435,13 @@ def _promote_project(slug: str, home: DeferredWorkHome) -> _Outcome:
 
     entries = classify_tier3_entries(tier3_path)
 
-    # Snapshot taken BEFORE minting/validation -- the window this story's
-    # own review found a real, confirmed data-loss race in (Review Triage
-    # Log 2026-08-15, item 1): a concurrent writer's change landing in this
-    # window used to be silently destroyed by the terminal write below with
-    # no symptom. Re-checked immediately before that write. Moved ahead of
-    # the orphans/identified split (Story 8.7): `tracked_header_ids` is now
-    # needed to even DETERMINE which already-identified entries are
-    # untracked, not just to validate the batch afterward.
+    # Snapshot taken BEFORE minting/validation -- the window of a real,
+    # confirmed data-loss race (Review Triage Log 2026-08-15, item 1): with no
+    # re-check, the terminal write below would silently destroy a concurrent
+    # writer's change landing in this window. Re-checked immediately before
+    # that write. It sits ahead of the orphans/identified split (Story 8.7):
+    # `tracked_header_ids` is needed to DETERMINE which already-identified
+    # entries are untracked, not just to validate the batch afterward.
     tracked_existed, tracked_text = _read_tracked(tracked_path)
     tracked_entries = classify_tier3_entries(tracked_path) if tracked_existed else ()
     # Real `### DW-*:` headers only -- see the `_validate_batch` call below

@@ -752,9 +752,9 @@ def test_advisory_softens_a_fail_only(monkeypatch, tmp_path: Path, capsys, gathe
 
 
 def test_no_source_is_advisory_now_that_chain_completeness_s_count_is_zero():
-    """Ruling (ci): chain-completeness was advisory until its count was zero, and doctor Story 84.7 brought it to
-    zero and emptied the set. A source goes back in only by a ruling that names it, and the
-    `chain-completeness-check` task's description no longer calls the source advisory."""
+    """Ruling (ci): chain-completeness is advisory only while its count is above zero; the count is zero (doctor
+    Story 84.7) and the set is empty. A source goes in only by a ruling that names it, and the
+    `chain-completeness-check` task's description does not call the source advisory."""
     import tomllib
 
     assert detectors._ADVISORY_SOURCES == {}

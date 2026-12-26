@@ -162,8 +162,8 @@ def test_do_fix_keeps_attempted_change_patch(drift_repo) -> None:
 
 
 def test_do_fix_keep_follows_the_reference_table(drift_repo) -> None:
-    """``do_fix``'s keep is derived from the reference table's class: a row that no longer
-    claims the attempted-change patch lets ``--fix`` remove it."""
+    """``do_fix``'s keep is derived from the reference table's class: a row that does not
+    claim the attempted-change patch lets ``--fix`` remove it."""
     tmp_path, mod = drift_repo
     patch = planning_store.execution_dir(tmp_path, "marshal") / "97-2-x-attempted-change.patch"
     patch.write_text("diff\n", encoding="utf-8")
@@ -189,7 +189,7 @@ def test_do_fix_never_reaches_a_failed_attempt_patch(drift_repo) -> None:
 
 
 def test_the_runbook_and_the_baseline_keep_their_classes_at_their_homes(tmp_path: Path) -> None:
-    """The runbook sits in marshal's initiative folder (CAP-39, amended 2026-12-06); the baseline,
+    """The runbook sits in marshal's initiative folder (CAP-39); the baseline,
     the config and the README sit in the station's project folder beside Tier 3. Each keeps
     the class the reference rows give it, read through the resolver's folders."""
     built = kit.build_store(tmp_path, [kit.Initiative("marshal", files={"SYNC-RUNBOOK.md": "# runbook\n"})])

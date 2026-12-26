@@ -3,13 +3,11 @@ repo. Shared by `scripts/pixi_version_check.py` (detector) and
 `scripts/bump_pixi_version.py` (mutator) so there is exactly one registry,
 never two that can drift apart from each other.
 
-WHY THIS EXISTS. `pixi.toml`'s own `requires-pixi` comment used to be that
-registry -- a hand-maintained enumeration, explicit that "NOTHING ENFORCES
-ANY OF THIS." It drifted three times before this file existed (wrong site
-COUNT twice, one whole site -- this repo's `dbgpt-sidecar` Containerfile --
-never registered at all, which is exactly how it silently sat at the OLD
-floor and broke `container-dbgpt` CI the first push after the 2026-08-21
-upgrade). This module is the promised "detector is the durable fix."
+WHY THIS EXISTS. A hand-maintained enumeration of pin sites that nothing
+enforces drifts: a wrong site COUNT, or a whole site never registered,
+which then silently sits at the OLD floor and breaks its CI job on the
+first push after an upgrade. This module is the enforced registry, and its
+detector is the durable fix.
 
 Each `Site` names a file and a regex with exactly one capture group around
 the version string. `expected_hits` guards against silent drift in the

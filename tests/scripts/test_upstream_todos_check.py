@@ -364,7 +364,7 @@ def test_operator_states_valid_pass(tmp_path: Path) -> None:
                 id="ok-retired",
                 state="retired",
                 draft=draft,
-                reason="superseded",
+                reason="replaced upstream",
                 decided_by="operator",
             ),
             _base_item(
@@ -423,7 +423,7 @@ def test_stale_sbom_source_row_fails(tmp_path: Path) -> None:
         "`feature:conda-smithy` | feature | promote",
     )
     findings = mod.check_registry(reg, gaps_text=gaps_mut, repo_root=tmp_path)
-    assert any("no longer upstream" in f for f in findings)
+    assert any("is not upstream" in f for f in findings)
 
 
 def test_retired_stale_source_passes(tmp_path: Path) -> None:

@@ -514,7 +514,7 @@ def test_two_project_batch_one_invalid_one_clean_writes_only_the_clean_one(tmp_p
     vfile = _write_verdicts(repo, [
         _verdict(project="pyforge-mason", entry_id="DW-1-1-1", verdict="not-a-real-verdict"),
         _verdict(project="pyforge-doctor", entry_id="DW-1-1-3", verdict="moot-superseded",
-                  evidence="Superseded by the shared fix at `pyproject.toml:14` (PR #999)."),
+                  evidence="Covered by the shared fix at `pyproject.toml:14` (PR #999)."),
     ])
 
     r = _run(script, repo, "--verdicts-file", str(vfile))
@@ -525,7 +525,7 @@ def test_two_project_batch_one_invalid_one_clean_writes_only_the_clean_one(tmp_p
     assert _tracked_text(repo, "pyforge-mason") == mason_before
     doctor_after = _tracked_text(repo, "pyforge-doctor")
     assert doctor_after is not None
-    assert " — moot-superseded — Superseded by the shared fix" in doctor_after
+    assert " — moot-superseded — Covered by the shared fix" in doctor_after
 
 
 # --- Additional coverage: malformed input, missing flags, unknown project ---

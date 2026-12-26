@@ -101,7 +101,7 @@ UNSUPERVISED_LIVENESS_FOLLOWUP = (
 )
 
 
-# Doctor Story 83.12: the queue sits in marshal's initiative folder since the v7 move; the resolver names it.
+# Doctor Story 83.12: the queue sits in marshal's initiative folder; the resolver names it.
 DRAIN_QUEUE_PATH = _planning_store.initiative_dir(REPO, "marshal") / "fleet-drain-queue.yaml"
 
 

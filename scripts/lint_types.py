@@ -44,7 +44,7 @@ rewrites those, so they are left alone. The estate's scripts are checked with ``
 list that cannot be read, a listed script that is missing, or a script that is neither listed nor setup's is a
 could-not-run (2), never a silent skip.
 
-The ruff verbs also cover ``src/platform`` (steward Story 153.1, CAP-153 amended 2026-11-29). They run
+The ruff verbs also cover ``src/platform`` (steward Story 153.1, CAP-153). They run
 Platform CI's own two steps, ``ruff check .`` and ``ruff format --check .``, from inside ``src/platform``, so ruff reads
 that tree's own ``[tool.ruff]`` (ruff's 88-column default, its rule set and per-file ignores), never the pyforge
 packages' rules. A ``src/platform/pyproject.toml`` with no ``[tool.ruff]`` table is a could-not-run (2): ruff would

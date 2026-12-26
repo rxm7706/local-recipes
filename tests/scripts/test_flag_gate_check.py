@@ -51,7 +51,7 @@ flag:
   provider: openfeature-file
   default: {{production: off, staging: on, dev: on}}
   scope: global
-  fallback: "the legacy behaviour"
+  fallback: "the behaviour with the flag off"
   cleanup: 90 days after ON in every environment (Q4)
 """
 
@@ -645,7 +645,7 @@ def _policy_rel(root: Path) -> str:
 
 
 def _retired_root(tmp_path: Path) -> tuple[Path, str]:
-    """The tree no longer holds ``RETIRED``; the `done` spec that introduced it still names it."""
+    """The tree does not hold ``RETIRED``; the `done` spec that introduced it still names it."""
     root = _fixture(tmp_path, tree_keys=["pyforge.test.other"])
     _write(root, "src/pkg/reader.py", 'flag("pyforge.test.other")\n')
     landed = _spec(
@@ -706,7 +706,7 @@ def test_a_reader_left_on_a_retired_key_is_one_fail_per_reader_file(
     )
     script = _write(root, "scripts/export_host.py", f"KEY = '{RETIRED}'\n")
     _write(root, "src/pkg/tests/test_host.py", f'read_boolean("{RETIRED}")\n')
-    _write(root, "src/pkg/README.md", f"`{RETIRED}` was retired\n")
+    _write(root, "src/pkg/README.md", f"`{RETIRED}` is retired\n")
     _write(root, "src/pkg/longer.py", f'read_boolean("{RETIRED}_two")\n')
     _write(root, "src/pkg/partition.py", f'_PARTITION_HEAD_KEY = b"{RETIRED}.head"\n')
 
@@ -755,7 +755,7 @@ def test_a_reader_left_on_a_retired_key_is_one_fail_per_reader_file(
         ("_bmad/custom/bmad-agent-dev.toml", 'persistent_facts = ["read {key} first"]\n'),
         ("src/pkg/docs/k.py", 'read_boolean("{key}")\n'),
         ("src/pkg/fixtures/k.py", 'read_boolean("{key}")\n'),
-        ("src/pkg/host.py", "# {key} was retired here\n"),
+        ("src/pkg/host.py", "# {key} is retired here\n"),
         ("docs-site/src/data/board.spec.json", '{{"flag": "{key}"}}\n'),
         (_POLICY, 'verify_commands = ["python -m reader --flag {key}"]\n'),
         (_POLICY, "broken = [\n# {key}\n"),
@@ -804,7 +804,7 @@ def test_a_reader_anywhere_that_can_act_on_a_flag_is_found(
         ("docs-site/src/components/board.test.jsx", 'expect("{key}")\n'),
         (
             _POLICY,
-            '# {key} was retired by Story 9.9\nverify_commands = ["pytest -q"]\n',
+            '# Story 9.9 retires {key}\nverify_commands = ["pytest -q"]\n',
         ),
     ],
 )
@@ -1030,7 +1030,7 @@ def test_a_key_with_no_station_segment_is_still_read_for_once_it_leaves_the_tree
     rc, payload = _tree_json(root, capsys)
     assert (
         rc == 1
-    )  # no owner is known now, so the foreign declaration is no longer judged; the reader is
+    )  # no owner is known, so the foreign declaration is not judged; the reader is
     assert [(f["kind"], f["path"]) for f in payload["findings"]] == [
         ("flag-retired-still-read", "src/pkg/reader.py")
     ]
@@ -2322,7 +2322,7 @@ def _env_flag_block(
   provider: openfeature-file
   default: {{production: {production}, staging: {staging}, dev: {dev}}}
   scope: global
-  fallback: "the legacy behaviour"
+  fallback: "the behaviour with the flag off"
   cleanup: 90 days after ON in every environment (Q4)
 """
 
@@ -2860,7 +2860,7 @@ def test_a_built_plan_is_the_latest_declaration_of_its_key_so_the_done_one_befor
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
     """Within a station only the latest landed declaration of a key is compared to the tree (Story 34.6), and a
-    `built` plan is landed as a `done` one is: the `done` plan before it, whose defaults the tree no longer renders,
+    `built` plan is landed as a `done` one is: the `done` plan before it, whose defaults the tree does not render,
     is not judged."""
     root = _shared_key_fixture(tmp_path)
     _write_overlays(
@@ -3149,7 +3149,7 @@ def test_a_v7_story_with_no_key_is_refused_in_both_modes(
                     "provider": "openfeature-file",
                     "default": "off",
                     "scope": "global",
-                    "fallback": "the legacy behaviour",
+                    "fallback": "the behaviour with the flag off",
                     "cleanup": "90 days after ON",
                 }
             },
@@ -3365,7 +3365,7 @@ def test_a_landed_v7_flagged_story_is_judged_by_the_status_and_the_proof_its_res
         "provider": "openfeature-file",
         "default": {"production": "off", "staging": "on", "dev": "on"},
         "scope": "global",
-        "fallback": "the legacy behaviour",
+        "fallback": "the behaviour with the flag off",
         "cleanup": "90 days after ON",
     }
     rel = _write_test(root, KEY, KIT_TEST)

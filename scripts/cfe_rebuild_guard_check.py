@@ -2,8 +2,8 @@
 """cfe-rebuild-guard-check — guard the CFE-rebuild campaign (Epic 6,
 pyforge-mason) against its two known failure modes: silent divergence
 between the live skill and a parallel replacement, and an endgame that
-never arrives (the fate of the ~29,000-line `pyforge-atlas` rebuild,
-stranded behind legacy code for months).
+never arrives (a rebuild stranded behind the code it was written to
+replace).
 
 Reads `campaign-state.yaml` (the real, tracked instance, a companion of the
 mason Spec in the mason initiative since the move: steward Story 165.11), every brief a slice's
@@ -430,7 +430,7 @@ def _required_mirror_shas(mirrored: str, retros: list[str]) -> list[str]:
     """The retro SHAs a brief mirrored through `mirrored` must name: every
     qualifying retro at or older than it (`retros` is newest first). When
     `mirrored` is not a qualifying retro in range (older than `--since`, or a
-    retro that no longer qualifies), the pointer itself is still owed."""
+    retro that does not qualify), the pointer itself is still owed."""
     for idx, sha in enumerate(retros):
         if _sha_matches(mirrored, sha):
             return retros[idx:]
@@ -775,8 +775,8 @@ def main() -> int:
               f"in {args.since[:10]}..HEAD\n")
     if not findings:
         print("  clean — no slice has a stale equivalence result, no briefed "
-              "slice is behind a landed retro, no legacy caller survives "
-              "a declared endgame, and no order>=2 slice's brief bypasses "
+              "slice is behind a landed retro, no caller resolves_to 'legacy' "
+              "after a declared endgame, and no order>=2 slice's brief bypasses "
               "the re-scope gate.")
         return 0
 

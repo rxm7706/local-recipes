@@ -206,7 +206,7 @@ def test_names_a_list_entry_whose_file_is_not_tracked(
     root = _repo(
         tmp_path,
         {PAGE: "STEWRD-CAP-7\n"},
-        kept={"docs/gone.md": "a file that was removed"},
+        kept={"docs/gone.md": "a file that is gone"},
     )
     code, out = _run(root, capsys)
     assert code == 1

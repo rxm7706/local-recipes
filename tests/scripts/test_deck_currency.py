@@ -50,7 +50,7 @@ CLEAN_POSTER = """<html><head><title>Atlas 2026-01-01</title>
 <p>Refresh with <span class="code">pixi run -e pyforge-guild deck-facts pyforge-atlas</span>,
 derived by <span class="code">scripts/deck_facts.py</span>
 into <span class="code">presentations/&lt;slug&gt;/facts.yaml</span>.</p>
-<p>CAP-1 ships the run; CAP-2 retired with the old seed. Spans CAP-1..CAP-3.</p>
+<p>CAP-1 ships the run; CAP-2 is retired. Spans CAP-1..CAP-3.</p>
 <p>Verbs: <span data-fact="atlas_verbs">run, show</span> · stations <span data-fact="guild_stations">2</span></p>
 <p>As of <span data-fact="tree_commit_date">2026-01-01</span>: 3 of 4 stories done.</p>
 <p>Built from <span class="code">src/slides/index.js</span> in this deck.</p>
@@ -556,7 +556,7 @@ def test_a_verb_list_that_moved_since_the_refresh_is_drifted(tree):
                         .replace("`atlas show item`", "`atlas list item`"))
     drift = _rules(_judge(tree))["verbs-drift"]
     assert [f["detail"] for f in drift] == [
-        "atlas_verbs was recorded at the last refresh; contract.md adds list; contract.md no longer lists show"]
+        "atlas_verbs was recorded at the last refresh; contract.md adds list; contract.md does not list show"]
     assert drift[0]["surface"] == "presentations/pyforge-atlas/facts.yaml"
     assert drift[0]["line"] == _line_of(tree, "presentations/pyforge-atlas/facts.yaml", "id: atlas_verbs")
 

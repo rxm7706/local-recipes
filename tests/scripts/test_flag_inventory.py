@@ -54,7 +54,7 @@ flag:
   provider: openfeature-file
   default: {{production: off, staging: on, dev: on}}
   scope: global
-  fallback: "the legacy behaviour"
+  fallback: "the behaviour with the flag off"
   cleanup: 90 days after ON in every environment (Q4)
 """
 
@@ -700,7 +700,7 @@ def test_a_v7_storys_key_gates_its_cap_from_the_story_file_a_result_file_stands_
         "provider": "openfeature-file",
         "default": "on",
         "scope": "global",
-        "fallback": "the legacy behaviour",
+        "fallback": "the behaviour with the flag off",
         "cleanup": "90 days after ON",
     }
     story_file = {"covers": [_cap(1)], "flag": block}  # `tickets.py pull` copies the entry's `covers`
@@ -746,7 +746,7 @@ def test_a_retired_key_reads_none_naming_the_retiring_story_never_the_key(
 
     report = _report(root, tmp_path, capsys)
 
-    assert "| none (retired by 1-2-retire-it) |" in _row(report, 1)
+    assert "| none (retiring story 1-2-retire-it) |" in _row(report, 1)
     assert KEY not in report
 
 
@@ -773,7 +773,7 @@ def test_another_stations_retirement_leaves_the_key_reading_not_in_tree(
 def test_flag_cell_keeps_naming_an_unretired_missing_key_beside_a_retired_one() -> None:
     retired = {"pyforge.test.gone": "_bmad-output/program-pyforge/tickets/x/spec-9-9-retire.md"}
     cell = flag_inventory.flag_cell(["pyforge.test.gone", "pyforge.test.typo"], {}, retired)
-    assert cell == "none (key pyforge.test.typo not in tree; retired by 9-9-retire)"
+    assert cell == "none (key pyforge.test.typo not in tree; retiring story 9-9-retire)"
     assert flag_inventory.flag_cell(["pyforge.test.gone"], {"pyforge.test.gone": {}}, retired) == "`pyforge.test.gone`"
 
 

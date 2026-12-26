@@ -8,11 +8,9 @@ the planning store's one resolver): the station and its top-level ``verify_comma
 verbatim and in order. Purely mechanical -- ``tomllib`` reads each file; no
 station name or command below is typed by hand.
 
-The page was hand-written until this story and cited all eight policy files
-as its sources, so it read stale every time any epic was minted: minting
-writes that epic's ``[epic_surfaces]`` block into the same file. A generated
-page is compared by content, and this one reads ``verify_commands`` only, so
-an ``[epic_surfaces]`` edit no longer moves it.
+Minting an epic writes that epic's ``[epic_surfaces]`` block into the same
+policy file. A generated page is compared by content, and this one reads
+``verify_commands`` only, so an ``[epic_surfaces]`` edit does not move it.
 
 Usage::
 
@@ -107,7 +105,7 @@ Every story spec for that station declares the old string, so in the same
 change:
 
 1. Regenerate this page: `pixi run -e pyforge-guild docs-station-verify`.
-   `docs-currency` reds a page that no longer matches its policy files.
+   `docs-currency` reds a page that differs from its policy files.
 2. Search that station's story specs for the old command string and
    replace it in each `**Commands:**` bullet, or `MRS-GATE-011` refuses the
    next dispatch of every spec that still names it.

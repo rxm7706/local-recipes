@@ -2,16 +2,14 @@
 """Mutation-only residual: ground-truth facts, `--fix`, and `--write-baseline`
 for the local-recipes BMAD project docs.
 
-Story 6.9 ("the `scripts/` shims retire") ported this script's own
-read-only VERDICT — the 18 finding kinds across pin currency, archive
+The read-only VERDICT — the 18 finding kinds across pin currency, archive
 hygiene, spec/deferred-work staleness, count/phase-list staleness, stale
 rule content, sync-baseline drift, project coverage, Tier-1/Tier-3
-alignment, spec indexing, and Dream vocabulary/ownership — into
+alignment, spec indexing, and Dream vocabulary/ownership — lives in
 `pyforge.doctor.sources.factory::gather`
-(`python -m pyforge.doctor.sources bmad-drift`). That port is the one
-place the verdict lives now; this file is NOT a detector any more (no
-`DETECTOR = {...}` marker, and `scripts/detectors.py`'s AST scan correctly
-no longer discovers it).
+(`python -m pyforge.doctor.sources bmad-drift`) and nowhere else (Story
+6.9). This file is NOT a detector: it carries no `DETECTOR = {...}` marker,
+so `scripts/detectors.py`'s AST scan does not discover it.
 
 What survives here, and why it could not simply move with the rest: Doctor
 sources are deliberately READ-ONLY gathers (Charter §6 — the producing
@@ -49,7 +47,7 @@ Verdict (the 18 finding kinds, unchanged behavior):
   pixi run -e pyforge-guild bmad-drift-check
   python -m pyforge.doctor.sources bmad-drift
 
-Where it reads (marshal Story 139.15, the move to BMAD v7): marshal's living factory documents
+Where it reads (marshal Story 139.15): marshal's living factory documents
 sit in its initiative folder, which `pyforge.core.planning_store.initiative_dir` names, and
 `SYNC-RUNBOOK.md`, the full re-sync procedure, sits beside them; the sync baseline stays in the
 station's project folder beside the Tier-3 folder `planning_store.execution_dir` names (operator
@@ -87,10 +85,9 @@ if str(_CORE_SRC) not in sys.path:
 
 from pyforge.core import planning_store  # noqa: E402  (sys.path must be set up first)
 
-# The factory document set moved local-recipes -> pyforge-marshal on 2026-07-28: the
-# placeholder project dissolved under Charter §5, and this doc set IS the factory rebuild
-# spec, owned by Marshal via the regenerable-factory practice. Since the move to BMAD v7 it
-# sits in marshal's initiative folder (marshal Story 139.15; see the module docstring).
+# The factory document set IS the factory rebuild spec, owned by Marshal via the
+# regenerable-factory practice. It sits in marshal's initiative folder (marshal Story
+# 139.15; see the module docstring).
 STATION = "marshal"
 BASELINE_NAME = ".sync-baseline.json"  # records the repo state artifacts were last reconciled against
 
@@ -666,10 +663,10 @@ def main(argv: list[str] | None = None) -> int:
         print("\nOK: no findings remain after fix.")
         return 0
     print(
-        "this script no longer computes the drift verdict -- run "
+        "this script does not compute the drift verdict -- run "
         "`python -m pyforge.doctor.sources bmad-drift` for that. Pass --json/"
         "--groundtruth, --fix, or --write-baseline for this script's "
-        "remaining mutation/reporting surface.",
+        "mutation/reporting surface.",
         file=sys.stderr,
     )
     return 2

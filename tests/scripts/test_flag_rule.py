@@ -49,7 +49,7 @@ flag:
   provider: openfeature-file
   default: {production: off, staging: on, dev: on}
   scope: global
-  fallback: "the legacy behaviour"
+  fallback: "the behaviour with the flag off"
   cleanup: 90 days after ON in every environment (Q4)
 """
 
@@ -128,7 +128,7 @@ def test_a_full_block_is_flag_with_no_reasons(tmp_path: Path):
 
 
 def test_the_live_atlas_block_is_flag():
-    # Doctor Story 83.6: atlas Story 25.1's build plan since the move to BMAD v7.
+    # Doctor Story 83.6: atlas Story 25.1's build plan.
     atlas = REPO_ROOT / (
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/"
         "epic-atlas-keeps-each-scanned-repo-s-dependency-histo/tickets/"

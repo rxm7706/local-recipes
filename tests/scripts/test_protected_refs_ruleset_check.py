@@ -484,7 +484,7 @@ def test_fetch_live_rulesets_follows_each_listed_id() -> None:
     assert live["protected-refs"]["conditions"]["ref_name"]["include"] == ["refs/heads/main"]
 
 
-# --- steward Story 155.5 (CAP-165 amended 2026-11-29, ruling D20): the required-checks ruleset --------------------
+# --- steward Story 155.5 (CAP-165, ruling D20): the required-checks ruleset --------------------
 #
 # A blocking step blocks a merge only when a ruleset requires its check. The document names the Detectors and lint-types
 # checks on main, with a bypass for the operator's repository role (marshal finalize's direct promote pushes). The

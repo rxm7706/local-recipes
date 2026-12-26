@@ -8,7 +8,7 @@ and ``scribe-plane-and-portal-test`` (``-e pyforge-foundry-full``).
 pytest exits 0 when every selected test skips, so a later import change would turn such a step into a
 silent pass. This script reads the run's JUnit report instead and exits:
 
-* pytest's own exit code, when pytest fails (a failing test, or a node id that no longer exists);
+* pytest's own exit code, when pytest fails (a failing test, or a node id that does not exist);
 * 1, when a named test skipped, or when a named node id has no case in the report (deselected, say);
 * 0, when every named test ran and passed.
 

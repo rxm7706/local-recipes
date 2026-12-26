@@ -57,18 +57,17 @@ Declarations are read with `ast`, never by importing: a detector's module body
 may open files, spawn a browser, or shell out, and discovery must be free of
 side effects.
 
-DOCTOR-PORTED SOURCES (Story 6.9). Ten detectors that used to be
-`scripts/*_check.py` files (`--list` still shows a diagnostic
-`_doctor_sources()` catalog of every `sources.REGISTRY` entry) are now
-`pyforge.doctor.sources` library gathers with no file left to AST-scan --
-`discover()` above is permanently blind to them. `main()`'s real run path
-threads them in separately (`_run_doctor_sources`), in-process, merged into
-the SAME `results` list and the SAME exit-code aggregation a scanned
-detector's row feeds. `pyforge.doctor` unimportable in the active
-environment is no longer an "expected, uncounted absence" the way it was
-while the origin scripts still existed as a fallback -- it is now the ONLY
-source of truth for those ten, so it degrades to ten **unknown, never
-green** rows here too, exactly like a detector `discover()` cannot run.
+DOCTOR SOURCES (Story 6.9). The detectors `_DOCTOR_SOURCE_TASKS` names are
+`pyforge.doctor.sources` library gathers with no `scripts/*_check.py` file
+to AST-scan (`--list` shows a diagnostic `_doctor_sources()` catalog of
+every `sources.REGISTRY` entry) -- `discover()` above is permanently blind
+to them. `main()`'s real run path threads them in separately
+(`_run_doctor_sources`), in-process, merged into the SAME `results` list and
+the SAME exit-code aggregation a scanned detector's row feeds.
+`pyforge.doctor` unimportable in the active environment is not an "expected,
+uncounted absence": the package is the ONLY source of truth for those
+detectors, so each degrades to an **unknown, never green** row here too,
+exactly like a detector `discover()` cannot run.
 """
 from __future__ import annotations
 
@@ -244,12 +243,12 @@ def _doctor_sources() -> tuple[bool, list[dict]]:
     never a crash -- but the caller still needs `available` to tell "the
     package is here and reports zero" apart from "the package isn't here."
 
-    Story 6.9: this relaxed discipline stays correct for THIS function
+    Story 6.9: this relaxed discipline is correct for THIS function
     because `--list` is a diagnostic catalog view, never a verdict -- but it
-    is no longer the whole story. `_run_doctor_sources` below is the real
+    is not the whole story. `_run_doctor_sources` below is the real
     run path's OWN, separate helper, and it deliberately does NOT relax:
-    post-retirement, the ten `scripts/*_check.py` origins are gone, so an
-    unimportable `pyforge.doctor` there means ten verdicts have no source of
+    its sources have no `scripts/*_check.py` file, so an
+    unimportable `pyforge.doctor` there means their verdicts have no source of
     truth at all, and that MUST read as "unknown," exactly like a scanned
     detector `discover()` cannot run -- never a silently empty registry.
     """

@@ -160,7 +160,7 @@ def test_bare_write_baseline_never_drops_a_previously_stamped_project_it_cannot_
     before = _baseline(repo)
     assert set(before) == {ALPHA, BETA}
 
-    # pyforge-atlas's Tier-3 scratch is no longer locally discoverable (e.g. an
+    # pyforge-atlas's Tier-3 scratch is not locally discoverable (e.g. an
     # un-backlinked worktree, or simply deleted on this machine).
     alpha_dir = _tier3(repo, ALPHA).parent
     (alpha_dir / "deferred-work.md").unlink()
@@ -266,10 +266,10 @@ def test_project_given_without_write_baseline_is_a_usage_error(tmp_path: Path):
 
 
 def test_bare_invocation_explains_purpose_and_names_the_detector_that_reads_it(tmp_path: Path):
-    """No flags at all must not silently do nothing -- and, since Story 7.3
-    landed (Review Triage Log 2026-08-15, item 10), must no longer claim no
-    detector reads this file (that claim is now false) nor stay silent
-    about `deferred_work_promote.py --fix` writing it automatically."""
+    """No flags at all must not silently do nothing: the message names the
+    Story whose detector reads this file (Story 7.3; Review Triage Log
+    2026-08-15, item 10) and says that `deferred_work_promote.py --fix`
+    writes it automatically."""
     repo = _fixture_repo(tmp_path)
     stamper = _patched_stamper(repo)
     r = subprocess.run([sys.executable, str(stamper)],
@@ -298,14 +298,14 @@ def test_project_with_zero_anonymous_entries_is_stamped_with_count_zero(tmp_path
 
 
 def test_stale_high_entry_for_a_gone_tier3_file_can_be_zeroed(tmp_path: Path):
-    """DW-FU-7-2-2: ``--project`` used to be validated against "projects
-    whose Tier-3 file exists", which made the one entry that MOST needs
-    lowering unfixable. A stale-high count grandfathers that many anonymous
-    Tier-3 entries, so leaving it high silently exempts new ones from ever
-    being named -- and the only way to lower it, stamping the project, was
-    refused as an "unknown project" precisely BECAUSE the Tier-3 file was
-    gone. A slug the committed baseline already grandfathers is stampable,
-    and a missing Tier-3 file is a live count of zero."""
+    """DW-FU-7-2-2: validating ``--project`` against "projects whose Tier-3
+    file exists" would make the one entry that MOST needs lowering unfixable.
+    A stale-high count grandfathers that many anonymous Tier-3 entries, so
+    leaving it high silently exempts new ones from ever being named -- and
+    the only way to lower it, stamping the project, would be refused as an
+    "unknown project" precisely BECAUSE the Tier-3 file is gone. A slug the
+    committed baseline already grandfathers is stampable, and a missing
+    Tier-3 file is a live count of zero."""
     repo = _fixture_repo(tmp_path)
     (repo / "scripts" / ".deferred-work-baseline.json").write_text(
         json.dumps({ALPHA: 1, "proj-ghost": 42}), encoding="utf-8",

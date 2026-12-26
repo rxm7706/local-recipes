@@ -146,10 +146,8 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR GIT_OBJECT_
 
 # What a push runs (steward Story 165.11, STEWRD-CAP-197): the full scope, the local gate AGENTS.md names before a push.
 # A scope the pusher set in PYFORGE_PREFLIGHT_SCOPE is kept; one below `full` is journaled like a skip, never silent.
-# Until the BMAD v7 move merged (abee5b826d, 2026-12-18) this hook had two cases for its execution branch: a push of it
-# ran the `touched` scope, and a push of a branch bound for it exported PYFORGE_PREFLIGHT_BASE (Story 71.15).
-# DW-steward-165-9-2 removed both. The hook neither sets nor drops PYFORGE_PREFLIGHT_BASE now: a base the pusher
-# sets is pr-preflight's to read, and it refuses one it cannot resolve (exit 2), never falling back to main.
+# Every branch is one case (DW-steward-165-9-2), and the hook neither sets nor drops PYFORGE_PREFLIGHT_BASE: a base
+# the pusher sets is pr-preflight's to read, and it refuses one it cannot resolve (exit 2), never falling back to main.
 if [ -z "${PYFORGE_PREFLIGHT_SCOPE:-}" ]; then
   export PYFORGE_PREFLIGHT_SCOPE=full
 elif [ "$PYFORGE_PREFLIGHT_SCOPE" != "full" ]; then

@@ -164,10 +164,10 @@ def _env_keys(rest: str) -> list[str]:
     everything after `ENV `). Docker allows two forms on one line:
       - `ENV KEY1=val1 KEY2=val2 ...` (equals form, any number of pairs) --
         every `KEY=` token contributes its key.
-      - `ENV KEY value with spaces` (legacy single-pair form, no `=`) --
+      - `ENV KEY value with spaces` (space-separated single-pair form, no `=`) --
         only the first token is the key.
     Detected by whether the equals-form regex finds anything at all; a line
-    with no `KEY=` token anywhere falls back to the legacy single-pair
+    with no `KEY=` token anywhere falls back to the single-pair
     reading.
     """
     keys = ENV_KEY_EQUALS_RE.findall(rest)
@@ -295,8 +295,8 @@ def test_discovery_is_not_vacuous():
     assert len(envs) >= MIN_EXPECTED_ENV_LINES, (
         f"expected at least {MIN_EXPECTED_ENV_LINES} ENV directives across "
         f"{[str(p.relative_to(REPO_ROOT)) for p in CONTAINERFILES]}, found "
-        f"{len(envs)}: {envs}. Either an ENV line was removed or the parsing "
-        "regex stopped matching -- both are regressions."
+        f"{len(envs)}: {envs}. Either an ENV line is gone or the parsing "
+        "regex does not match -- both are regressions."
     )
 
 

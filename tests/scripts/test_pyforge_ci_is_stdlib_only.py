@@ -172,7 +172,7 @@ _IN_REPO_SOURCES = (("pyforge", "core"), ("pyforge", "testing_kit"))
 
 #: The guards no library task's environment can satisfy, each pinned to its owner's deferred-work row:
 #: ``file -> (module, owning project, DW id)``. The definition in ``pixi.toml`` names each one. A guard on any other
-#: library, in a file no library task runs, reds this file, and so does a pin that no longer matches a guard.
+#: library, in a file no library task runs, reds this file, and so does a pin that matches no guard.
 PINNED_EXCEPTIONS: dict[str, tuple[str, str, str]] = {
     "test_scribe_install_nightly_trigger.py": ("apscheduler", "pyforge-scribe", "DW-scribe-103-3-1"),
 }
@@ -617,7 +617,7 @@ def test_every_pinned_exception_still_guards_its_library_and_has_its_row() -> No
     problems = []
     for name, (module, project, row) in sorted(PINNED_EXCEPTIONS.items()):
         if name not in sources or not any(_pinned(name, m) for m in _Guards(sources[name]).anywhere()):
-            problems.append(f"{name} no longer guards {module}: drop its pin")
+            problems.append(f"{name} does not guard {module}: drop its pin")
         ledger = planning_store.initiative_dir(REPO_ROOT, project) / "deferred-work-ledger.md"
         if f"### {row}:" not in (ledger.read_text(encoding="utf-8") if ledger.is_file() else ""):
             problems.append(f"{row} is not a row in {ledger.relative_to(REPO_ROOT)}")

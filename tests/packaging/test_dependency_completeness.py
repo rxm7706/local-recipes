@@ -439,7 +439,7 @@ def test_source_tree_is_scannable(package):
 def test_baseline_entries_are_still_violated():
     """Make the baseline a ratchet rather than an allowlist.
 
-    An entry that no longer describes a real violation is either already fixed
+    An entry that does not describe a real violation is either already fixed
     (delete the entry) or misspelled (it was never suppressing anything and the
     real violation is being reported elsewhere). Either way the list must not
     silently carry dead weight, or it becomes a permanent excuse.
@@ -451,11 +451,11 @@ def test_baseline_entries_are_still_violated():
         declared = set(_project_dependencies(package))
         for module in modules:
             if module not in hard:
-                stale.append(f"{package}:{module} — no longer imported at module level")
+                stale.append(f"{package}:{module} — not imported at module level")
             elif _candidate_distributions(module) & declared:
                 stale.append(f"{package}:{module} — now declared, remove from baseline")
     assert not stale, (
-        "BASELINE_UNDECLARED_IMPORTS entries are no longer violations:\n  "
+        "BASELINE_UNDECLARED_IMPORTS entries are not violations:\n  "
         + "\n  ".join(stale)
         + "\n\nDelete them — the baseline may only shrink."
     )
@@ -479,7 +479,7 @@ def test_conda_only_entries_are_still_conda_run_deps():
     rotting into permanent excuses (`test_baseline_entries_are_still_violated`,
     `test_alias_map_carries_no_redundant_entries`); this table was not, and it
     is the one that grants a package a standing exemption from parity. An entry
-    naming a run-dep the package no longer declares is either already fixed or
+    naming a run-dep the package does not declare is either already fixed or
     misspelled — either way it suppresses nothing and must not sit there
     implying it does.
 
@@ -497,7 +497,7 @@ def test_conda_only_entries_are_still_conda_run_deps():
                     f"{package}:{name} — not in pixi.toml [package.run-dependencies]"
                 )
     assert not stale, (
-        "CONDA_ONLY_RUN_DEPS entries no longer describe a real conda run-dep:\n  "
+        "CONDA_ONLY_RUN_DEPS entries do not describe a real conda run-dep:\n  "
         + "\n  ".join(stale)
         + "\n\nDelete them — an exemption for something that is not there suppresses nothing."
     )

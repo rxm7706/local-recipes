@@ -52,7 +52,7 @@ SCRIPT = REPO / "scripts" / "spec_surface_check.py"
 #: stamp would write it, but its ticket names the slug: its key is live.
 LIVE = ("doctor/alpha", "doctor/beta", "doctor/dark")
 #: Discovery finds none: an initiative the store does not hold, a slug the doctor
-#: ticket no longer names, and a key of another form (``<project>/spec-<slug>``).
+#: ticket does not name, and a key of another form (``<project>/spec-<slug>``).
 DEAD = ("atlas/folded", "doctor/retired", "pyforge-doctor/spec-alpha")
 
 

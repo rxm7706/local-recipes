@@ -272,7 +272,7 @@ def test_a_moved_row_rewrites_the_ledger_with_the_current_header(root, monkeypat
 
 
 def test_a_second_refresh_on_unchanged_inputs_rewrites_no_file(root, capsys):
-    """CAP-21's success clause (as amended 2026-11-28): after one ``--refresh``, a
+    """CAP-21's success clause: after one ``--refresh``, a
     second on unchanged inputs rewrites no file of the deck."""
     deck_facts.main(["pyforge-atlas", "--refresh"])
     deck_dir = root / "presentations/pyforge-atlas"
@@ -1317,7 +1317,7 @@ def test_collected_scan_is_reversed_so_a_later_summary_wins(tmp_path):
     assert deck_facts._PYTEST_COLLECTED.search(lines[summary_idx]).group(1) == "2"
 
 
-# --- Story 67.6 (HERALD-CAP-15 as amended 2026-11-28): structural rows ----
+# --- Story 67.6 (HERALD-CAP-15): structural rows ----
 #
 # Every deck's ledger carries the roster, a station deck its verb or duty list from the
 # station's own --help, a deck with its own Spec the capability counts by marker; no

@@ -1,9 +1,9 @@
 """The retired ``--specs`` mode of scripts/bmad_drift_check.py (marshal Story 76.1).
 
-``CHNSTN-CAP-11`` retires the legacy ``docs/specs/`` intake
-tier, so the drift script's ``--specs`` report (each intake spec's status and
-whether ``CLAUDE.md`` indexes it) goes with it. The flag must now be rejected
-as an unrecognised argument, and the modes that stay must keep working.
+``CHNSTN-CAP-11`` retires the ``docs/specs/`` intake tier, so the drift
+script has no ``--specs`` report (each intake spec's status and whether
+``CLAUDE.md`` indexes it). The flag is rejected as an unrecognised argument,
+and the script's modes keep working.
 
 Harness style matches test_bmad_loop_baseline_drift_check.py: importlib-load
 the script by path. Only the read-only modes are exercised in-process; ``--fix``

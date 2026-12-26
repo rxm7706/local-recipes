@@ -313,7 +313,7 @@ def deploy_key_findings(keys: list[dict[str, Any]]) -> list[str]:
     return []
 
 
-# --- steward Story 155.5 (STEWRD-CAP-165, amended 2026-11-29; ruling D20): required checks on main ----
+# --- steward Story 155.5 (STEWRD-CAP-165; ruling D20): required checks on main ----
 #
 # A blocking step blocks a merge only when a ruleset requires its check. ``required-checks.json`` names those checks
 # on ``refs/heads/main`` with a bypass for the operator's repository role (admin, id 5), which marshal finalize's

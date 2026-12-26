@@ -136,10 +136,10 @@ def test_intake_is_idempotent(tmp_path: Path) -> None:
 def test_intake_marks_long_summary_truncation_instead_of_silently_corrupting(
     tmp_path: Path,
 ) -> None:
-    # DW-FU-21-8-6: a `summary:` over 500 chars used to be hard-sliced with no
-    # marker -- silent, mid-sentence data loss in the promoted ledger heading AND
-    # `summary:` line. It must now say so (and the original length must be
-    # recoverable), not disappear.
+    # DW-FU-21-8-6: a `summary:` over 500 chars hard-sliced with no marker is
+    # silent, mid-sentence data loss in the promoted ledger heading AND
+    # `summary:` line. The truncation must say so (and the original length must
+    # be recoverable), not disappear.
     long_summary = "The widget subsystem silently drops every third request. " * 12
     assert len(long_summary) > 500
     long_summary_yaml = f"""\

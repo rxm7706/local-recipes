@@ -1,4 +1,4 @@
-"""steward Story 156.2 (STEWRD-CAP-159, amended 2026-11-29; ruling D3): the Detectors job's last step,
+"""steward Story 156.2 (STEWRD-CAP-159; ruling D3): the Detectors job's last step,
 ``scripts/preflight_receipt_check.py``, waits a bounded time for the ``pyforge/preflight-full`` receipt on the pull
 request's head and reds a pull request that changes a path outside ``recipes/`` when none arrives.
 

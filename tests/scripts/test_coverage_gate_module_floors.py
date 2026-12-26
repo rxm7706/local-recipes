@@ -2,15 +2,12 @@
 dated, story-bound exception for one module that can only lower the
 station floor, is never anonymous, and is named on the gate's OK line.
 
-The mechanism stays; the one exception it was built for does not. Story 53.3
-covered ``dispatch_supervisor.__main__`` to the fleet floor and deleted its
-entry, so the live file now holds none and the test that pinned that entry's
-presence is retired with it -- what is pinned here instead is the absence.
+The live file holds no entry: ``dispatch_supervisor.__main__`` is covered to
+the fleet floor (Story 53.3). What is pinned here is that absence.
 
-Moved from pyforge-marshal's own test suite 2026-09-20 (doctor Story 24.1,
-GATCOV-CAP-1): the module under test moved to
-scripts/coverage_gate.py, outside every pyforge.<station> package, and its
-thresholds file moved to docs/governance/coverage-thresholds.toml (CAP-2)."""
+The module under test is scripts/coverage_gate.py, outside every
+pyforge.<station> package (doctor Story 24.1, GATCOV-CAP-1), and its
+thresholds file is docs/governance/coverage-thresholds.toml (CAP-2)."""
 
 from __future__ import annotations
 
