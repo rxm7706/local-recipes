@@ -1735,9 +1735,8 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "markers), its contract.md and its ticket tree -- and git's tracked and ignored paths",
     ),
     "PLANNING_SPECS_TRACKED": (
-        ("archive/_bmad-output/projects/*/planning-artifacts/specs/**",),
-        "`git ls-files` at the root, then the tracked story specs' frontmatter; the conversion (Story 164.3) moved the "
-        "story specs under archive/",
+        ("_bmad-output/program-pyforge/tickets/*/tickets/**",),
+        "`git ls-files` at the root, then the frontmatter of every tracked plan of the ticket tree",
     ),
     "HARNESS_PROFILES": (
         ("_bmad-output/harness-profiles/*.toml",),

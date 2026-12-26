@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from pyforge.marshal.adapters.vcs_git import GitVcs
+from pyforge.marshal.core.dispatch_harness_done import is_plan_or_result_file
 from pyforge.marshal.core.dispatch_spec_frontmatter import (
     SPEC_FRONTMATTER_GATE_CODE,
     DispatchSpecFrontmatterResult,
@@ -96,13 +97,14 @@ def test_story_spec_paths_in_changed_scopes_to_story_specs() -> None:
     assert paths == ("_bmad-output/projects/pyforge-marshal/specs/spec-a.md",)
 
 
-def test_tracked_story_specs_carry_each_top_level_frontmatter_key_once() -> None:
+def test_tracked_plans_carry_each_top_level_frontmatter_key_once() -> None:
     repo_root = _repo_root()
     files = [
         p
         for p in subprocess.check_output(["git", "-C", str(repo_root), "ls-files"], text=True).splitlines()
-        if "/specs/spec-" in p and p.endswith(".md")
+        if is_plan_or_result_file(Path(p))
     ]
+    assert files, "the ticket tree tracks no plan to judge"
     offenders: list[tuple[str, list[str]]] = []
     for rel in files:
         text = (repo_root / rel).read_text(encoding="utf-8")

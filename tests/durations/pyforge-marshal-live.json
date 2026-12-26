@@ -255,7 +255,7 @@
     "tests/unit/test_dispatch_spec_frontmatter.py::test_repeat_recording_loader_records_duplicate_top_level_keys": 0.0,
     "tests/unit/test_dispatch_spec_frontmatter.py::test_split_story_spec_rejects_missing_fence": 0.0,
     "tests/unit/test_dispatch_spec_frontmatter.py::test_story_spec_paths_in_changed_scopes_to_story_specs": 0.0,
-    "tests/unit/test_dispatch_spec_frontmatter.py::test_tracked_story_specs_carry_each_top_level_frontmatter_key_once": 0.21,
+    "tests/unit/test_dispatch_spec_frontmatter.py::test_tracked_plans_carry_each_top_level_frontmatter_key_once": 0.21,
     "tests/unit/test_dispatch_spec_frontmatter.py::test_verification_journals_spec_frontmatter_when_collapsed": 0.01,
     "tests/unit/test_dispatch_verification_live_tree.py::test_check_branch_commit_attribution_passes_clean_commit": 0.04,
     "tests/unit/test_dispatch_verification_live_tree.py::test_check_branch_commit_attribution_refuses_co_authored_commit": 0.04,
