@@ -49,3 +49,4 @@ Minted 2026-09-28 (later) from marshal 64.1's landing, operator direction.
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

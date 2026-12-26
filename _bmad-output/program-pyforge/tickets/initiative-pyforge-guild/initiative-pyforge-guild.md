@@ -66,7 +66,7 @@ Each station reads its shared rules from one initiative of the program.
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, PRD re-derived.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 - CHNSTN-CAP-10: Any agent shall keep one chain per station by three verbs: lock, exemption and mop.
-- CHNSTN-CAP-11: Each fold shall prove that a folded Dream's whole body is in its station Dream before the Dream leaves `docs/dreams/` (retired 2026-12-26).
+- CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing (retired 2026-12-26: the folds are complete, no archive is kept).
 
 ## Constraints
 
@@ -92,7 +92,6 @@ Each station reads its shared rules from one initiative of the program.
 - **Precedence (operator, 2026-09-16): the evergreen standard > historical accuracy > current implementation.** CAPs, epics **and stories** renumber freely into one sequential station namespace — provenance is a memlog line and the fold PR's re-key map, not preserved numbering. An absorbed folder is reduced to a pointer header plus its memlog; derived bodies are disposable, git is the historical record. The PRD is re-derived *to* the standard, never reconciled to past FR numbering. Where a detector, doc, or README convention encodes the old shape, the standard wins and the artifact moves — never the reverse.
 - **Eventual consistency.** The fleet converges one station PR at a time; a folded station and an unfolded one both pass every detector throughout. `chain-sprawl-check` baselines from a dated snapshot — only *new* unexempted folders are findings. No flag day.
 - **Evergreen and portable.** Written once, applied to both roots — `rxm7706/local-recipes` (A) now, `rxm7706/python-foundry` (B) on cutover; A writes the chain until the flip. B inherits Dream-append- first, the exemption vocabulary, the seam rule, and FR ← CAP as its starting discipline (CHNSTN-CAP-7 records the standard, not just the eight Specs).
-- The earlier claim that mason was already one Spec is stale (lesson 30): mason had twelve Spec folders and took a full CHNSTN-CAP-3 rebase (`spec-pyforge-mason` MASON-CAP-1..27; PR #1411). CHNSTN-CAP-1/2 landed before marshal's fold so it did not refill while underway. The six-station wave landed as PRs #1409–#1414.
 - **Re-key, never regress.** `ledger-regression-check` and `story-status-check` must stay green through a renumbering; the re-key map is what makes that true. Merged-story proof stays `git merge-base`, never the key.
 - Never hand-edit an initiative ticket; a fold is memlog appends plus re-derive.
 - The decision **record** is never deleted — memlogs and git history survive every fold. Folders archive and point; their bodies need not.
@@ -138,3 +137,4 @@ Each station reads its shared rules from one initiative of the program.
 - Decision: 2026-12-19 — operator ruling (dx), 'Guild epics per Spec (Recommended)': the guild holds one epic for each Spec; each entry names the station Story that built a mechanism and its plan cites that Story's plan as evidence, so `tickets.py trace` shows each covered id resting on the work that enforces it (steward Story 166.4).
 - Parked: GLDCHR-CAP-1, GLDCHR-CAP-2, GLDCHR-CAP-4, GLDCHR-CAP-5, GLDCHR-CAP-6, GLDCHR-CAP-7, GLDCHR-CAP-8 — operator ruling 2026-12-19 (dx), 'Guild epics per Spec (Recommended)': no station Story enforces these document-integrity properties of the Charter, doctor Story 21.1 ruled "do not mint a Charter epic", and the Guildhall half of GLDCHR-CAP-7 waits on the Section 7 referent.
 - Dropped: CHNSTN-CAP-4 — operator ruling 2026-12-19 (dy), 'Dropped (Recommended)': `memlog.py` has `init`, `append` and `set` only, and no per-CAP-range shard set exists.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

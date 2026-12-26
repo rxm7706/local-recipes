@@ -105,3 +105,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: the operator, before release Hand over is revisited: who lends the machines for the screen-reader walks?
 - Open question: atlas, before release Hand over is revisited: how does the estate's Dagster come to call the client's `run` command?
 - Waits on atlas because: Story 202.9 needs the estate's Dagster to call the client's `run` command, which is a change of atlas's own, with a Dream entry, a requirement line and a Story in atlas's initiative. None is minted yet.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

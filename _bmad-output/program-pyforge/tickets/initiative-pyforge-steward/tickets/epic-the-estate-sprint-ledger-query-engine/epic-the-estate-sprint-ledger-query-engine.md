@@ -29,7 +29,7 @@ Minted 2026-09-19 at the review of PR #1507 (a parallel session): the session ha
 
 ## Requirements
 
-- STEWRD-CAP-146: one query engine over every station's tracked ledger
+- STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across each initiative's ticket tree, the guild's included.
 - STEWRD-CAP-147: pluggable, hookable, feature-flagged
 - STEWRD-CAP-148: every consumer gets its own shape from one engine
 - STEWRD-CAP-149: three front doors, one engine
@@ -45,3 +45,4 @@ Minted 2026-09-19 at the review of PR #1507 (a parallel session): the session ha
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

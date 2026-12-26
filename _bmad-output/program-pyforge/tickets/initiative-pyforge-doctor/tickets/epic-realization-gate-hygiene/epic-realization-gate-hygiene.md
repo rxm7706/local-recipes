@@ -45,8 +45,8 @@ Spec binding.
 - DOCTOR-CAP-72: Doctor shall report a body that states `N of M` stories or capabilities with N below M under `status: realized`, `shipped` or `done`.
 - DOCTOR-CAP-74: Doctor shall report a body under `realized` or `shipped` whose section headings or lead sentences are still forward-looking.
 - DOCTOR-CAP-76: Doctor shall add a `report-schema.json` entry and detectors membership, so the finding appears beside `dream-vocab`.
-- DOCTOR-CAP-109: Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim (retired 2026-12-26).
-- DOCTOR-REQ-41 (FR-41): Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim (retired 2026-12-26). ← DOCTOR-CAP-109
+- DOCTOR-CAP-109: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it (retired 2026-12-26: no archive is kept).
+- DOCTOR-REQ-41 (FR-41): Doctor's status-body-consistency source shall skip a paragraph under a dated `(folded from X)` heading that X's archive copy carries verbatim (retired 2026-12-26: no archive is kept). ← DOCTOR-CAP-109
 
 ## Done when
 
@@ -58,3 +58,4 @@ Spec binding.
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

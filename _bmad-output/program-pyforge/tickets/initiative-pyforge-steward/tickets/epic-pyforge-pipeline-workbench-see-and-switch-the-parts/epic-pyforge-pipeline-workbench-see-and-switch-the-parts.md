@@ -89,3 +89,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `pyforge-pipeline-workbench`, the product manager, before release Repeat is revisited: what happens to a run that is going on when a part that it uses is turned off?
 - Open question: `pyforge-pipeline-workbench`, steward and the operator, before release Repeat is revisited: who runs the second machine of the load test (spine, open questions)?
 - Parked: OKR-3 — no Story of this epic takes its figure; the release's revisit decides where it is counted.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

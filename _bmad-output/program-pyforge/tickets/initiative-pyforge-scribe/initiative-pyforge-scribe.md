@@ -52,7 +52,7 @@ fold-exemption:
 - SCRIBE-REQ-20 (FR-53): Scribe's suite shall fail when an initiative ticket is behind its memlog ← SCRIBE-CAP-35
 - SCRIBE-REQ-21 (FR-54): Scribe shall record the station's public contract in one companion that cannot fall behind the code ← SCRIBE-CAP-4
 - SCRIBE-REQ-22 (FR-55): Scribe shall give a session a short index of hubs and keep landing receipts out of team memory ← SCRIBE-CAP-36
-- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes (retired 2026-12-26) ← SCRIBE-CAP-37
+- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes (retired 2026-12-26: the intake folder that held the Sentinel text is gone) ← SCRIBE-CAP-37
 - SCRIBE-REQ-24 (FR-57): Team memory shall hold no live rule that teaches a retired planning artifact ← SCRIBE-CAP-38
 - SCRIBE-REQ-25 (FR-58): A planning recall shall answer from the ticket tree ← SCRIBE-CAP-2, SCRIBE-CAP-10, SCRIBE-CAP-12, SCRIBE-CAP-13, SCRIBE-CAP-16, SCRIBE-CAP-20
 - SCRIBE-REQ-26 (FR-59): Scribe shall derive the estate catalog from what the v7 install records ← SCRIBE-CAP-32
@@ -104,8 +104,8 @@ fold-exemption:
 - SCRIBE-CAP-34: `scribe index move-list` (retired 2026-11-10) shall scan every `*.py` under the compile exclusion walk for four signals and write a sorted, gitignored artifact.
 - SCRIBE-CAP-35: Scribe's suite shall fail, naming the ticket and the entry, when an initiative ticket's memlog holds a decision its requirement lines have not followed.
 - SCRIBE-CAP-36: Team memory shall hold a two-tier index, one `MEMORY.md` line per hub and one hub line per record, never a landing receipt.
-- SCRIBE-CAP-37: The repository shall hold the text of the ancestor Sentinel effort in its intake folder (retired 2026-12-26).
-- SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or remove, each live team-memory rule that names a planning artifact the tree does not hold.
+- SCRIBE-CAP-37: The repository shall hold the text of the ancestor Sentinel effort in its archive's intake folder (retired 2026-12-26: that folder is gone).
+- SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or remove, each live team-memory rule that names a retired planning artifact, keeping what each dated ruling tells.
 - SCRIBE-CAP-39: Scribe shall promote each live reusable rule held only in private memory into its topic hub, naming the rule's enforcement tier.
 - SCRIBE-CAP-40: Scribe's promotion shall file each private rule in its topic hub from any worktree and report each unpromoted rule's age.
 - SCRIBE-CAP-41: A scribe check shall fail a team-memory record that cites a missing path or a retired name, or names no enforcement tier.
@@ -190,3 +190,4 @@ fold-exemption:
 - Open question (`pyforge-knowledge-packs`): Is a third rule for a pin needed? The architect, after three months of the estate's use; blocks release Show.
 - Open question (`pyforge-knowledge-packs`): Is there a measure for the upstream watch? The product manager, with the operator; blocks release Prove.
 - Open question (`pyforge-knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

@@ -98,3 +98,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `pyforge-pipeline-workbench`, the test architect, before release Grow is revisited: which scenarios and which gates cover this epic? The test design of 2026-12-24 covers the first release alone (`test-design-qa.md`, *Not in Scope*), so no Story here names a scenario or a gate of it.
 - Decision: 2026-12-25 — no Story of this epic records OKR-2, which the PRD reads from an adopters file and an issue tracker, six months after the product is first offered outside.
 - Parked: OKR-2 — no Story of this epic takes its figure; the release's revisit decides where it is counted.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

@@ -60,7 +60,7 @@ fold-exemption:
 - MARSHL-REQ-22 (FR-172): `marshal land` shall refuse to land while a run is in flight ← MARSHL-CAP-9, MARSHL-CAP-210
 - MARSHL-REQ-23 (FR-173): `marshal land` shall leave the loop home's station branch current with `main` ← MARSHL-CAP-9, MARSHL-CAP-209
 - MARSHL-REQ-24 (FR-174): bmad-loop shall name the governed paths it changed in the owning Spec's memlog as part of the story ← MARSHL-CAP-239
-- MARSHL-REQ-25 (FR-175): Marshal shall carry a follow-up that the loop defers to the tracked ledger as a decision of record ← MARSHL-CAP-4
+- MARSHL-REQ-25 (FR-175): Marshal shall carry a follow-up that the loop defers into the initiative's deferred-work ledger as a decision of record ← MARSHL-CAP-4
 - MARSHL-REQ-26 (FR-176): Marshal shall surface a `changes.patch` left by a killed story, so a patch holding unlanded work does not sit unnoticed ← MARSHL-CAP-4, MARSHL-CAP-91
 - MARSHL-REQ-27 (FR-177): The supervisor shall subsume the role of `loop_push_watch.py`, so a run has one pusher and not two ← MARSHL-CAP-90
 - MARSHL-REQ-28 (FR-178): Marshal shall isolate a loop agent from the shared git directory, so it cannot mutate repo-wide git state ← MARSHL-CAP-1
@@ -75,7 +75,7 @@ fold-exemption:
 - MARSHL-REQ-37 (FR-187): `marshal land` shall render the same templated merge subject that `deploy land-story` renders ← MARSHL-CAP-143
 - MARSHL-REQ-38 (FR-188): Marshal shall detect `bmad_loop`'s baseline-drift defer at the adapter seam and surface it, naming the recovery inputs ← MARSHL-CAP-50, MARSHL-CAP-51, MARSHL-CAP-52
 - MARSHL-REQ-39 (FR-189): Marshal shall preserve the work an intent-gap revert discards, as a branch or a patch, at the adapter seam ← MARSHL-CAP-61, MARSHL-CAP-62, MARSHL-CAP-63
-- MARSHL-REQ-40 (FR-190): Marshal shall resolve each write to the slug the caller asked for, and refuse a link that names another ← MARSHL-CAP-77
+- MARSHL-REQ-40 (FR-190): Marshal shall resolve each write to the slug the caller asked for, and refuse a link that names another ← MARSHL-CAP-75, MARSHL-CAP-76, MARSHL-CAP-77
 - MARSHL-REQ-41 (FR-191): Marshal shall define one shared grammar of landing-evidence shapes, so a legitimate landing is recognizable on every path ← MARSHL-CAP-126, MARSHL-CAP-127, MARSHL-CAP-128, MARSHL-CAP-129
 - MARSHL-REQ-42 (FR-19): Marshal shall let the operator or CI evaluate a project's gates without a run in flight ← MARSHL-CAP-3
 - MARSHL-REQ-43 (FR-20): Marshal shall resolve verify commands from composed policy and scope them to the active project ← MARSHL-CAP-3
@@ -86,7 +86,7 @@ fold-exemption:
 - MARSHL-REQ-48 (FR-25): Marshal shall write a durable record of every gate evaluation ← MARSHL-CAP-3
 - MARSHL-REQ-49 (FR-26): Marshal shall merge no story without a green verify and a passing scope check ← MARSHL-CAP-3
 - MARSHL-REQ-50 (FR-27): Marshal shall let the operator land a sound story that did not converge in review, deliberately, under the same gates ← MARSHL-CAP-3
-- MARSHL-REQ-51 (FR-64): Gate evaluation shall check that the verify commands it runs still trace to the tracked story spec's declared Success signal ← MARSHL-CAP-99
+- MARSHL-REQ-51 (FR-64): Gate evaluation shall check that the verify commands it runs still trace to the Success signal that the Story's plan declares ← MARSHL-CAP-99
 - MARSHL-REQ-52 (FR-28): Marshal shall let the operator open one pull request for a wave of merged stories ← MARSHL-CAP-4
 - MARSHL-REQ-53 (FR-29): Marshal shall check mechanical repository gates before it opens or updates a pull request ← MARSHL-CAP-4
 - MARSHL-REQ-54 (FR-30): Marshal shall promote each merged story's spec from run scratch into tracked planning artifacts *(retired 2026-12-17 by marshal Story 139.25)* ← MARSHL-CAP-4
@@ -101,7 +101,7 @@ fold-exemption:
 - MARSHL-REQ-63 (FR-36): Marshal shall show the operator every loop home and its current state in one command ← MARSHL-CAP-5
 - MARSHL-REQ-64 (FR-37): Marshal shall let the operator drill into one run ← MARSHL-CAP-5
 - MARSHL-REQ-65 (FR-38): Marshal shall surface runs paused on escalations first ← MARSHL-CAP-5
-- MARSHL-REQ-66 (FR-39): Marshal shall report disagreements between the ledger and git history in status, and trust neither blindly ← MARSHL-CAP-5
+- MARSHL-REQ-66 (FR-39): Marshal shall report disagreements between plan statuses and git's merge history in status, and trust neither blindly ← MARSHL-CAP-5
 - MARSHL-REQ-67 (FR-40): Marshal shall give status output a versioned schema that downstream consumers can depend on ← MARSHL-CAP-5
 - MARSHL-REQ-68 (FR-62): `marshal status` shall report unpushed work as a finding on the owning row ← MARSHL-CAP-91
 - MARSHL-REQ-69 (FR-65): `marshal check` shall reach the repo's detector registry through the same front door as every other verb ← MARSHL-CAP-205, MARSHL-CAP-207
@@ -194,8 +194,8 @@ fold-exemption:
 - MARSHL-REQ-156 (FR-134): `refresh` shall fast-forward only and refuse on a dirty worktree ← MARSHL-CAP-133
 - MARSHL-REQ-157 (FR-135): `refresh` shall re-render the harness policy with `marshal config --write-harness-policy` as a checked step ← MARSHL-CAP-134
 - MARSHL-REQ-158 (FR-136): Marshal shall mark a landed ticket's plan `done` mechanically at landing ← MARSHL-CAP-229
-- MARSHL-REQ-159 (FR-137): A check shall answer whether the tracked ledger is behind git, independently of any run ← MARSHL-CAP-230
-- MARSHL-REQ-160 (FR-138): The ledger check shall read git and the ledger and never infer from the feed ← MARSHL-CAP-231
+- MARSHL-REQ-159 (FR-137): A check shall answer whether a plan's `status` is behind git, independently of any run ← MARSHL-CAP-230
+- MARSHL-REQ-160 (FR-138): The ledger check shall read git and each plan's `status`, and never approximate either ← MARSHL-CAP-231
 - MARSHL-REQ-161 (FR-139): Promotion shall run as the single writer, never racing the orchestrator and never downgrading a terminal state ← MARSHL-CAP-232, MARSHL-CAP-234
 - MARSHL-REQ-162 (FR-140): Marshal shall resolve slug to path in one function with one exception table ← MARSHL-CAP-80
 - MARSHL-REQ-163 (FR-141): The dashboard shall derive `PROJECT_SOURCES` by discovering projects, not by hard-coding them ← MARSHL-CAP-81
@@ -238,7 +238,7 @@ fold-exemption:
 - MARSHL-REQ-200 (FR-200): `is_valid_spec_text` and `parse_declared_surface` shall accept a leading `<!-- … -->` banner block ← MARSHL-CAP-248
 - MARSHL-REQ-201 (FR-201): `dispatch land` shall materialise the merge result with `git merge-tree --write-tree origin/main <head>`, so verification sees it ← MARSHL-CAP-249
 - MARSHL-REQ-202 (FR-202): `dispatch_land_finalize` shall read the dispatch worktree's `implementation-artifacts/` as a discovery source for the landing record ← MARSHL-CAP-250
-- MARSHL-REQ-203 (FR-203): The next campaign cycle shall read the tracked ledger that finalize promoted onto `origin/main` ← MARSHL-CAP-251
+- MARSHL-REQ-203 (FR-203): The next campaign cycle shall read the plan's `done` mark that finalize published onto `origin/main` ← MARSHL-CAP-251
 - MARSHL-REQ-204 (FR-204): A session that ends `blocked` shall produce no PR, no `done` promotion and a `dispatch-blocked` journal entry ← MARSHL-CAP-252
 - MARSHL-REQ-205 (FR-205): The fails-safe guard `MRS-DISP-043` shall fire for a model that is catalogued under no provider ← MARSHL-CAP-253
 - MARSHL-REQ-206 (FR-206): `marshal watch` shall follow the engine that is actually driving the station ← MARSHL-CAP-254
@@ -246,7 +246,7 @@ fold-exemption:
 - MARSHL-REQ-208 (FR-208): The banner-skip family, including both copies of `_skip_leading_banner`, shall tolerate leading whitespace and a BOM ← MARSHL-CAP-256
 - MARSHL-REQ-209 (FR-209): `pyforge-core-test` shall report 0 failed on `main`, with the six accumulated violations cleared ← spec-pyforge-core CORE-CAP-9
 - MARSHL-REQ-210 (FR-210): CI shall run the `pyforge-core-test` pixi task in a `core-test` job beside the eight station jobs on every PR ← spec-pyforge-core CORE-CAP-8
-- MARSHL-REQ-211 (FR-211): The hand ledger sync shall repair unrelated feed drift itself (retired 2026-12-26) ← MARSHL-CAP-265
+- MARSHL-REQ-211 (FR-211): The hand ledger sync shall repair unrelated feed drift itself (retired 2026-12-26: the sync, the Tier-3 feed and the ledger twin are gone) ← MARSHL-CAP-265
 - MARSHL-REQ-212 (FR-212): `marshal status` shall report a landing refusal whose story has since landed as superseded, keeping the newest dispatch run's findings verbatim ← MARSHL-CAP-266
 - MARSHL-REQ-213 (FR-213): `refresh` shall send its proven fast-forward of `loop/<slug>` past the pre-push preflight ← MARSHL-CAP-267
 - MARSHL-REQ-214 (FR-214): `merge_tree_conflict_paths` shall return git's own conflicted-file list, so the landing heal sees every merge conflict ← MARSHL-CAP-268
@@ -259,7 +259,7 @@ fold-exemption:
 - MARSHL-REQ-221 (FR-221): `dispatch_land_finalize` shall carry the follow-up review that a landed story recommends into the deferred-work ledger ← MARSHL-CAP-275
 - MARSHL-REQ-222 (FR-222): The dispatch supervisor shall report a landed dispatch as completed even when the primary checkout cannot be fast-forwarded ← MARSHL-CAP-276
 - MARSHL-REQ-223 (FR-223): The landing shall publish the plan's `done` mark to `origin/main` and never fail silently ← MARSHL-CAP-277
-- MARSHL-REQ-224 (FR-224): WHEN the scope primitive will not load, the project switch script shall re-execute itself once under the Guild environment (retired 2026-12-26) ← MARSHL-CAP-278
+- MARSHL-REQ-224 (FR-224): WHEN the scope primitive will not load, the project switch script shall re-execute itself once under the Guild environment (retired 2026-12-26: script gone) ← MARSHL-CAP-278
 - MARSHL-REQ-225 (FR-225): `seed check` shall render `{{ slug }}` with the project it already resolves, so it judges the paths the manifest means ← MARSHL-CAP-279
 - MARSHL-REQ-226 (FR-226): The front door shall refuse a roster token that is not installed as not installed here, naming its environment ← spec-pyforge-core CORE-CAP-11
 - MARSHL-REQ-227 (FR-227): `gather_dispatch_git_facts` shall read `branch_merged` and `story_merged_on_main` from `origin/main` ← MARSHL-CAP-280
@@ -277,7 +277,7 @@ fold-exemption:
 - MARSHL-REQ-239 (FR-239): WHEN `pyforge.marshal.landing_ci_pauses` is on, the dispatch landing shall read `pyforge steward ci status --json` once and record the paused CI surfaces ← MARSHL-CAP-292
 - MARSHL-REQ-240 (FR-240): `marshal factory challenge` shall run a fresh-context review of one chain artifact, for one stage of mint, decompose, readiness, drift or rules ← MARSHL-CAP-298
 - MARSHL-REQ-241 (FR-241): `marshal-policy.toml` shall accept a `[challenge]` block that configures the challenger, and an absent block means off ← MARSHL-CAP-299
-- MARSHL-REQ-242 (FR-242): WHEN `[challenge].stages` includes `readiness`, `marshal factory dispatch` shall run the `readiness` stage on a story spec before the dev session starts ← MARSHL-CAP-300
+- MARSHL-REQ-242 (FR-242): WHEN `[challenge].stages` includes `readiness`, `marshal factory dispatch` shall run the `readiness` stage on the Story's plan before the dev session starts ← MARSHL-CAP-300
 - MARSHL-REQ-243 (FR-243): `marshal factory challenge --stage drift --epic <n>` shall read an epic's code against its Spec at retro time ← MARSHL-CAP-301
 - MARSHL-REQ-244 (FR-244): `marshal factory challenge --audit` shall report in one sweep where the fleet stands ← MARSHL-CAP-302
 - MARSHL-REQ-245 (FR-245): `marshal factory challenge resolve` shall carry an accepted finding along the chain's only write path ← MARSHL-CAP-303
@@ -341,12 +341,12 @@ fold-exemption:
 - MARSHL-CAP-32: Marshal shall audit the non-station estate too, giving every Dream in `docs/dreams/` a verdict row
 - MARSHL-CAP-33: A meta-test shall red any reintroduction of a retired skill ID into live docs, seed templates, memory or code
 - MARSHL-CAP-34: `.claude/skills/bmad-loop-{setup,resolve,sweep}` shall match the installed package's canon in `bmad_loop/data/skills/`
-- MARSHL-CAP-35: Every Spec folder shall hold a memlog that takes an append (retired 2026-12-26)
+- MARSHL-CAP-35: Every Spec folder shall accept an update by the 6.11 release's spec skill (retired 2026-12-26: Spec folders are gone, and each initiative holds one memlog)
 - MARSHL-CAP-36: Marshal shall make the five bmad-loop 0.10 and 0.11 knobs governable through the AD-16 defaults-to-flags chain
 - MARSHL-CAP-37: Marshal shall show `awaiting-operator`, `confirm`, `preserve_ref` and `sweeps_refused` wherever an operator looks
-- MARSHL-CAP-38: Marshal shall carry a hand-driven build-auto run's spec-frontmatter `deferred:` list to the tracked ledger without a human relay
+- MARSHL-CAP-38: Marshal shall carry a hand-driven build's plan-frontmatter `deferred:` list to the initiative's deferred-work ledger without a human relay
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
-- MARSHL-CAP-40: The skill-name guard shall follow the installed era's list of skill names (retired 2026-12-26)
+- MARSHL-CAP-40: The skill-name guard shall follow the installed era's shim list, with the checkpoint-preview shim joining the tuple (retired 2026-12-26: the guard test is gone)
 - MARSHL-CAP-41: Marshal shall ship `persistent_facts` empty and retire the eight station `project-context.md` rulebooks after migrating every consumer
 - MARSHL-CAP-42: Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued
 - MARSHL-CAP-43: Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills`
@@ -373,16 +373,16 @@ fold-exemption:
 - MARSHL-CAP-64: A Marshal-side primitive shall answer whether run X's engine is alive by consuming `bmad-loop status <run_id> --json`, never parsing `engine.pid`
 - MARSHL-CAP-65: The operating instructions this repo hands out shall prescribe the supported one-command liveness check as the primary answer
 - MARSHL-CAP-66: Marshal shall answer whether the engine is alive for a run it did not spawn, a raw `bmad-loop run` with no supervisor sidecar
-- MARSHL-CAP-67: No station's planning root shall hold test scaffolding that runs no test (retired 2026-12-26)
-- MARSHL-CAP-68: No station's planning folder shall hold a status file without a row (retired 2026-12-26)
+- MARSHL-CAP-67: Marshal shall move `tests/`, `pytest.ini` and `playwright.config.ts` out of 7 station roots that hold no real tests, into the mirrored archive (retired 2026-12-26: roots gone)
+- MARSHL-CAP-68: Marshal shall move the dead planning status stub out of all 9 `pyforge-*` projects into the mirrored archive path (retired 2026-12-26: status files gone)
 - MARSHL-CAP-69: Marshal shall regenerate Genesis's `test-architecture.md` so that it describes Genesis's real, current scope
 - MARSHL-CAP-70: Marshal shall replace the literal `[role]` and `[responsibilities]` placeholders in each station's project-root `README.md`
-- MARSHL-CAP-71: No station's planning root shall hold a single file that nothing references (retired 2026-12-26)
+- MARSHL-CAP-71: Marshal shall move Atlas's `RESUME-EPIC-10.md` and Herald's `intake-video-scripts-manticore-2026-07-31.md` into the mirrored archive path (retired 2026-12-26: the planning roots it cleaned are gone)
 - MARSHL-CAP-72: Marshal shall regenerate Mason's and Herald's `project-context.md` in place, each being the sole copy at its path
 - MARSHL-CAP-73: Marshal shall repoint mason's and herald's `Dream:` in the Projects table of `_bmad-output/PROJECTS.md` to their own station Dreams
 - MARSHL-CAP-74: Marshal shall move `product-brief-pyforge-marshal.md`, marshal's sole brief, into its sharded `briefs/` folder
-- MARSHL-CAP-75: One shared primitive shall judge a checkout's project marker, its two links and the expected slug in a single pass (retired 2026-12-26)
-- MARSHL-CAP-76: Both scope guards shall consume the one primitive instead of keeping parallel copies (retired 2026-12-26)
+- MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the active-project marker, both symlink targets and the caller's expected slug in one pass (retired 2026-12-26: marker, links gone)
+- MARSHL-CAP-76: Both existing guards, the project switch script and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies (retired 2026-12-26: script and primitive gone)
 - MARSHL-CAP-77: `marshal init` shall refuse, as `MRS-INIT-003`, a loop home whose `implementation-artifacts` link names another project, and never repoint it
 - MARSHL-CAP-78: All eight stations' `model_tier_map` stages shall name Cursor-catalogued models as inline tables with `harness = "cursor"`
 - MARSHL-CAP-79: Marshal shall never write a Cursor model that names its harness onto a `claude` adapter, whether or not the station declares a `model_cost_catalog`
@@ -399,13 +399,13 @@ fold-exemption:
 - MARSHL-CAP-90: bmad-loop's supervisor, owned by Marshal, shall push after each stage boundary of a run: the dev commit, the review verdict and the merge
 - MARSHL-CAP-91: `marshal status` shall refuse to report a row clean when the run's work is not on a remote
 - MARSHL-CAP-92: Marshal shall derive which station and story branches may be released, judging content in `main` by patch-id
-- MARSHL-CAP-93: The generator shall refresh each project's per-story status in `data.js` from its ticket tree
-- MARSHL-CAP-94: The Pages deploy shall derive DONE-only story upgrades from `main`'s commit subjects, with the committed `data.js` as a floor that is never downgraded
-- MARSHL-CAP-95: The generator shall rescan `docs/dreams/*.md` frontmatter into the data on every run and warn on an unknown status or a missing owner
-- MARSHL-CAP-96: The generator shall mutate only story statuses, the dreams list and the snapshot timestamp of `data.js`
+- MARSHL-CAP-93: The generator shall refresh each project's per-story status in `data.js` from the project's Tier-3 status file (retired 2026-08-25: `data.js` and its generator gone)
+- MARSHL-CAP-94: The Pages deploy shall derive DONE-only story upgrades from `main`'s commit subjects, with the committed `data.js` as a floor that is never downgraded (retired 2026-08-25)
+- MARSHL-CAP-95: The generator shall rescan `docs/dreams/*.md` frontmatter into the data on every run and warn on an unknown status or a missing owner (retired 2026-08-25)
+- MARSHL-CAP-96: The generator shall mutate only story statuses, the dreams list and the snapshot timestamp of `data.js` (retired 2026-08-25: `data.js` and its generator gone)
 - MARSHL-CAP-97: Marshal shall run every repo-scope detector on every PR and push to main through a derived registry that fails on its own gaps
-- MARSHL-CAP-98: bmad-loop's completion path shall write a finished story's spec directly to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` location
-- MARSHL-CAP-99: Marshal shall bind a promoted story spec's stated Success criterion to the verify command that gated its story
+- MARSHL-CAP-98: bmad-loop's completion path shall write a finished Story's plan directly to its tracked location in the station's initiative folder, `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`, which `pyforge.core.planning_store` resolves
+- MARSHL-CAP-99: Marshal shall bind the Success criterion that a Story's plan states to the verify command that gated its story
 - MARSHL-CAP-100: Marshal shall record every act of an agent or a human with five fields: who, what, when, how and why
 - MARSHL-CAP-101: A check shall fire when a threshold, skip-list or disable flag in a Marshal-owned detector moves without a Doctor-side approval marker
 - MARSHL-CAP-102: `marshal planning chain-regenerate` shall run the full planning chain in sequence from a consolidated Dream, each phase feeding the next
@@ -468,7 +468,7 @@ fold-exemption:
 - MARSHL-CAP-159: Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-agent-dev` session under marshal governance
 - MARSHL-CAP-160: The driver shall judge a dispatched session's completion or failure from git facts plus running-process facts, never from harness notifications
 - MARSHL-CAP-161: The driver shall run the story's real verify commands via Epic 2's standalone gate objects and read the diff surface before any landing
-- MARSHL-CAP-162: A verified story shall land through the shipped Epic 4 machinery: `marshal land` semantics, the FR-187 merge subject and Epic 15's ledger promotion
+- MARSHL-CAP-162: A verified story shall land through the shipped Epic 4 machinery: `marshal land` semantics, the FR-187 merge subject and the landing's `done` mark of the plan
 - MARSHL-CAP-163: The driver shall refuse a second dispatch onto a station whose in-flight story has not completed, enforcing one story in flight per station
 - MARSHL-CAP-164: The dispatched run shall survive its operator, detached by default, with its own journal and an attach and resume path
 - MARSHL-CAP-165: The session-harness layer shall be adapter-plural and profile-driven, with an ordered `harness_preference` policy key
@@ -519,7 +519,7 @@ fold-exemption:
 - MARSHL-CAP-210: Landing shall refuse as story 1.8's teardown does: no merge on a red required check, past an unacknowledged advisory finding or by silent force
 - MARSHL-CAP-211: Every landing shall leave a journal verdict that records which checks were required, which passed, what merged and under whose authority
 - MARSHL-CAP-212: Marshal shall observe git and the existing spec and story-identity artifacts to recognize a backlog story landed by a path other than bmad-loop
-- MARSHL-CAP-213: Marshal shall record a detected non-loop completion on the story's plan in the ticket tree, with its completion path
+- MARSHL-CAP-213: Marshal shall mark the plan of a detected non-loop completion `done` on `origin/main`, through the landing's one status write
 - MARSHL-CAP-214: A quick-dev'd story's spec shall receive the same durability guarantee that Story 4.1 gives a loop-landed story's spec
 - MARSHL-CAP-215: Marshal shall let an operator hand-pick a backlog story for `bmad-agent-dev` while that station's `bmad-loop` run is between stories or on a different story
 - MARSHL-CAP-216: Every initiative ticket shall declare `surface:`, the repo paths and globs it governs
@@ -535,8 +535,8 @@ fold-exemption:
 - MARSHL-CAP-226: Marshal shall exercise and record the deployed proof, running MARSHL-CAP-17's success criterion in a deployed, egress-blocked namespace
 - MARSHL-CAP-227: No read of run state from a home directory shall remain in the fleet outside the publisher
 - MARSHL-CAP-228: The operator's bearer shall reach the publisher by reference, so an operator obtains an IdP bearer for the CLI without pasting a secret
-- MARSHL-CAP-229: A story landing shall mark the landed ticket's plan `done` through `tickets.py mark`, in one write that reaches `origin/main`
-- MARSHL-CAP-230: A detector shall compare each project's landed reality against its tracked ledger and fail loudly on a landed-but-unpromoted story
+- MARSHL-CAP-229: A story landing shall mechanically mark the landed ticket's plan `done` through `tickets.py mark`, in one write that reaches `origin/main`
+- MARSHL-CAP-230: A detector shall compare each project's landed reality against its plans' statuses and fail loudly on a landed-but-unpromoted story
 - MARSHL-CAP-231: No freshness heuristic shall substitute for actually running the promotion or comparison
 - MARSHL-CAP-232: Promotion for a story shall never run during an active bmad-loop session for that story
 - MARSHL-CAP-233: Promotion shall publish the tracked-twin commit onto `origin/<base>` from a throwaway detached worktree pinned to that remote tip after `fetch`
@@ -550,28 +550,28 @@ fold-exemption:
 - MARSHL-CAP-241: A Spec that declares a `surface:` but has no `.memlog.md` shall stop being silently drift-blind
 - MARSHL-CAP-242: A file governed by several specs shall be `drift-presumed` or `drift` only when none of its co-governing specs' memlogs account for the change
 - MARSHL-CAP-243: A genuinely unreconciled change shall still be caught exactly as today
-- MARSHL-CAP-244: The fleet campaign supervisor shall treat the window between a dispatch session exiting and `dispatch_land_finalize` promoting the ledger as still in flight
+- MARSHL-CAP-244: The fleet campaign supervisor shall treat the window between a dispatch session exiting and `dispatch_land_finalize` marking the plan `done` as still in flight
 - MARSHL-CAP-245: Marshal shall classify a session that dies on a harness quota or usage wall as `quota_exceeded`, from the harness's current wording
 - MARSHL-CAP-246: An explicit `--harness` flag shall beat the tier map's inline-table harness for that dispatch, without editing policy
 - MARSHL-CAP-247: No commit subject shape shall mark a story merged for a station it does not name
-- MARSHL-CAP-248: A tracked story spec whose frontmatter follows an HTML comment banner shall remain a valid, already-promoted spec
+- MARSHL-CAP-248: A Story's plan whose frontmatter follows an HTML comment banner shall remain a valid plan, and no promotion scan exists to overwrite it
 - MARSHL-CAP-249: A story shall land only after its verification ran against the tree that `main` will contain
 - MARSHL-CAP-250: Finalize shall promote whatever the dispatched session wrote into its worktree's Tier-3 twin into the tracked spec
-- MARSHL-CAP-251: The next campaign cycle shall read the promoted ledger state without an operator `git pull`
+- MARSHL-CAP-251: The next campaign cycle shall read the plan's `done` mark on `origin/main` without an operator `git pull`
 - MARSHL-CAP-252: A session that ends `blocked` or hollow shall produce no PR and no `done` promotion
 - MARSHL-CAP-253: The fails-safe guard shall fire when a tier-mapped model is catalogued under no provider at all
 - MARSHL-CAP-254: The watch shall resolve a station's current run from the engine whose journal moved last
 - MARSHL-CAP-255: A branch that merely mentions a story key in a station-prefixed name shall not count as that story's landing branch
 - MARSHL-CAP-256: Every marshal reader that skips a provenance banner shall tolerate leading whitespace or a BOM before the banner comment
 - MARSHL-CAP-257: `cli/watch.py`'s `marshal_home` probe shall invoke the marshal CLI by a module name this interpreter can execute
-- MARSHL-CAP-258: The supervisor shall write `dispatch-blocked` and complete with verdict `blocked` for a self-exited session whose working-tree story spec has `status: blocked` and an Auto Run Result
+- MARSHL-CAP-258: The supervisor shall write `dispatch-blocked` and complete with verdict `blocked` for a self-exited session whose working-tree plan or result file reads `status: blocked` with a reason
 - MARSHL-CAP-259: `marshal status` shall report a station whose Tier-3 under this checkout carries a dispatch run, even when no `loop/<slug>` worktree exists
 - MARSHL-CAP-260: `cli/watch.py`'s dispatch snapshot shall decide finished from the `DispatchSessionVerdict` of `core/dispatch_completion.py`
 - MARSHL-CAP-261: Marshal shall extend MARSHL-CAP-239 from bmad-loop to `marshal factory dispatch`, both ends
 - MARSHL-CAP-262: The claude harness profile's launch argv shall pass `--settings` with the `agents-md` mod's option inline
 - MARSHL-CAP-263: `cli/watch.py`'s bmad-loop probes, `core/gate.py`'s `platform-ci-local` verify line and `adapters/scribe_cli.py`'s fallback bin dirs shall reach their commands through `-e pyforge-guild`
 - MARSHL-CAP-264: Ports-driven tests shall cover `dispatch_supervisor/__main__.py` to the station floor of 80%
-- MARSHL-CAP-265: The hand ledger sync shall repair unrelated feed drift itself and name every key it repaired (retired 2026-12-26)
+- MARSHL-CAP-265: The hand ledger sync shall pull the twin's protected values and twin-only keys forward into the Tier-3 feed, then promote, instead of refusing (retired 2026-12-26)
 - MARSHL-CAP-266: `marshal status`'s dispatch overlay shall keep the newest run's `dispatch_landing_findings` verbatim
 - MARSHL-CAP-267: WHEN `marshal refresh` has itself fast-forwarded `loop/<slug>` to `origin/main`, it shall send that proven fast-forward past the pre-push preflight
 - MARSHL-CAP-268: `GitVcs.merge_tree_conflict_paths` shall read git's own conflicted-file list from `git merge-tree --write-tree --name-only -z --no-messages <base> <branch>`
@@ -583,8 +583,8 @@ fold-exemption:
 - MARSHL-CAP-274: `marshal factory drain --plan` shall compute each station's queue through the same read-only functions that a drain cycle uses
 - MARSHL-CAP-275: `dispatch_land_finalize` shall carry the follow-up review that a landed `done` spec recommends into the deferred-work ledger
 - MARSHL-CAP-276: After landing a story from its terminal branch, the dispatch supervisor shall resolve the session verdict from its own journal first
-- MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, the plan's `done` mark included
-- MARSHL-CAP-278: The project switch script shall re-execute itself once under the Guild interpreter when the scope primitive will not load (retired 2026-12-26)
+- MARSHL-CAP-277: `CommitPort` shall publish a landing's bookkeeping onto `origin/main`: the plan's `done` mark through `commit_onto_remote_tip`, and finalize's deferred-work ledger update through `commit_paths_onto_remote_tip`
+- MARSHL-CAP-278: The project switch script shall re-execute itself once under the Guild interpreter when the Story 20.6 primitive will not load (retired 2026-12-26: script gone)
 - MARSHL-CAP-279: `run_check` shall take the project slug and render every manifest entry's `{{ slug }}` path placeholder through the one renderer that `seed init` uses
 - MARSHL-CAP-280: `gather_dispatch_git_facts` shall read both merge facts from `refs/remotes/origin/main`, the ref that a landing writes
 - MARSHL-CAP-281: A dispatch whose story's tracked spec reads `done` with `followup_review_recommended` explicitly true at launch shall run as a follow-up review run
@@ -606,8 +606,8 @@ fold-exemption:
 - MARSHL-CAP-297: One verb shall tell an operator which two versions a repo is on: the CLI release and the operating model
 - MARSHL-CAP-298: Marshal shall let an operator or harness point one verb at one artifact and get a fresh-context, read-only review of it
 - MARSHL-CAP-299: A station shall turn the challenger on, and choose its stages, reviewers, model, standards and artifact folder, in its own policy file
-- MARSHL-CAP-300: One reviewer reading the story spec cold shall find the gap or contradiction that a dev session would escalate on, before the session exists
-- MARSHL-CAP-301: At epic close, a cold reader shall read the code against the story specs and the Spec's success lines and report where meaning drifted
+- MARSHL-CAP-300: One reviewer reading the Story's plan cold shall find the gap or contradiction that a dev session would escalate on, before the session exists
+- MARSHL-CAP-301: At epic close, a cold reader shall read the code against the epic's plans and the Spec's success lines and report where meaning drifted
 - MARSHL-CAP-302: A cold read shall tell the operator, before a chain is minted, which Specs miss their Dream entries and which stories miss their CAPs
 - MARSHL-CAP-303: An accepted finding shall become a memlog line on its owning Spec and a re-derive of that Spec
 - MARSHL-CAP-304: A reader holding only the initiative folder shall be able to name every way marshal is addressed and every signal it emits
@@ -658,13 +658,13 @@ fold-exemption:
 - **The supervisor observes from outside and never trusts self-report.** A separate OS process parented to neither the agent session nor the invoking shell, taking only externally observable inputs, that the session cannot disable, silence or starve. Every enforcement ceiling's stop condition must be reachable from externally-observed quantities alone — a wedged session must never be its own witness. Supervisor liveness is itself journaled; a dead supervisor is a reported condition, not silence.
 - **The journal is the single source of run truth, written before the act.** Every observable run fact is an entry; any irreversible or externally-visible action appends `intent` before and `outcome` after; appends are single atomic writes so a kill cannot lose the record of an action that happened. Self-owned by necessity — vendor retention runs 48 hours to 180 days and agent transcript formats change between versions.
 - **Truth is partitioned by domain.** Git is the sole authority for repository facts (merged, tree revision, branch existence, commit subject); the journal is the sole authority for process facts (transitions, verdicts as evaluated, escalations, consumption, supervisor actions). No derived artifact sources one from the other, and a disagreement is **reported**, never silently reconciled.
-- **Allowlists narrow only — the governed agent never authors the allowlist it is judged against.** The effective surface is the intersection of the policy-declared surface and the story-declared one; a declared path outside the policy surface is a hard finding, never an expansion. Story specs are machine-drafted, so freeze declarations, freeze removals and gate-mode changes never come from an agent-writable artifact. Allowlist always, never denylist — a permission file is not a security boundary. Under gate modes `none` and `per-epic` there is **no unattended mid-run freeze writer, by design** — the policy seed is the only unattended freeze source, and a mid-run freeze declaration or removal **requires per-story approval**. That a standalone gate evaluation cannot see a mid-run freeze (`cli/gate.py:831`) is therefore a correct scope statement, not a gap.
+- **Allowlists narrow only — the governed agent never authors the allowlist it is judged against.** The effective surface is the intersection of the policy-declared surface and the story-declared one; a declared path outside the policy surface is a hard finding, never an expansion. Story files and plans are machine-drafted, so freeze declarations, freeze removals and gate-mode changes never come from an agent-writable artifact. Allowlist always, never denylist — a permission file is not a security boundary. Under gate modes `none` and `per-epic` there is **no unattended mid-run freeze writer, by design** — the policy seed is the only unattended freeze source, and a mid-run freeze declaration or removal **requires per-story approval**. That a standalone gate evaluation cannot see a mid-run freeze (`cli/gate.py:831`) is therefore a correct scope statement, not a gap.
 - **The trust model is declared, and in v1 it is advisory.** *(Declared 2026-09-09, closing F-4.)* The escape hatch for privileged changes is an operator-attributed journal entry admitted at the **call surface only** (`core/journal.py:159`). No authentication primitive exists in the package, the worktree is not a sandbox, and process isolation is deferred — so **v1 trusts the governed agent and the attribution guarantee is advisory, stated as advisory rather than claimed as a boundary**. The contract: attribution becomes **unforgeable before the Track (`hub:CAP-3`, Story 33.4) serves a second principal**. Vessel Story 33.11 (Epic 33, deps S-33.4) is minted `blocked` on its trigger — a Foundry cutover flag, a shared Hub, or an external adopter — so it never jumps the throughput queue.
-- **Promote before teardown, and durable off the disposable ref.** A story spec counts as promoted only when its bytes exist at the canonical archive path in a commit reachable from a ref that survives the loop home; teardown's refusal predicate is reachability computed at teardown time, never a journal flag. Merely staged, or committed only on the disposable branch, is not promoted.
+- **Promote before teardown, and durable off the disposable ref.** A Story's paper trail is its plan, a tracked file of the ticket tree from its first write, so no plan waits for a promotion; teardown's refusal predicate is computed at teardown time, never a journal flag, and it refuses a dirty worktree and an unmerged branch. Merely staged, or committed only on the disposable branch, is not durable.
 - **The loop home is the unit of isolation and the write boundary.** Marshal writes only to the loop home, the canonical Tier-3 store reached through its backlink, explicitly-named promotion targets, and one enumerated machine-scoped path. It never edits another project's artifacts or a shared repo-level file, and `main` is never checked out in a second working tree — loop results publish by push or batch PR.
 - **Policy is composed once, materialized, immutable for the run, and carries per-key provenance.** Precedence is fixed — Marshal defaults → repo-wide defaults (`_bmad-output/policy-defaults.toml`) → project policy → invocation flags, last wins — with no fifth layer and no per-key reordering. A mid-run change requires a new composition landing as an explicit decision entry, never a silent swap under a live supervisor. Site-wide enterprise configuration is **materialized into the defaults layer at install time** — never a runtime layer — so composition stays four-layer and pure in air-gapped deployments; and the project's **tool surface (MCP servers) is policy-declared** and rendered into the loop home at init on the adapter-seed pattern, probed at preflight; the user-scoped registry is never touched.
 - **Marshal sequences on verdicts it never authors** *(ratified 2026-07-31)*. Inter-station gating consumes each station's durable, schema-validated verdict artifact, pinned to the tree revision it judged — Marshal never runs the judge and never alters a verdict. Verdict READS, not station invocations, are the gating mechanism; the composed route-verb surface belongs to the `spec-one-front-door` derivation, not this contract.
-- **Shared Tier-2 writes serialize at the integration boundary** *(ratified 2026-07-31, dissolving the "mutex engine" question)*. Tracked planning artifacts are per-worktree copies whose publication serializes through git's push/batch-PR boundary; **regenerated surfaces (sprint feed, console) are re-derived on `main` after landing, never merged from homes** — append-only inputs merge, derived outputs regenerate. Appends to the genuinely shared canonical Tier-3 store take an advisory file lock. The journal's two-writer protocol is Open Question F-6's remedy, unchanged.
+- **Shared Tier-2 writes serialize at the integration boundary** *(ratified 2026-07-31, dissolving the "mutex engine" question)*. Tracked planning artifacts are per-worktree copies whose publication serializes through git's push/batch-PR boundary; **regenerated surfaces are re-derived on `main` after landing, never merged from homes** — append-only inputs merge, derived outputs regenerate. Appends to the genuinely shared canonical Tier-3 store take an advisory file lock. The journal's two-writer protocol is Open Question F-6's remedy, unchanged.
 - **Escalation knowledge flows by pull, never cross-boundary write** *(ratified 2026-07-31)*. A resume against a resolved escalation records a reference to the resolving decision/artifact in the journal; knowledge-station ingestion reads journals from its own side of the boundary. No Marshal code path writes into another station's artifacts.
 - **Detached is the default execution mode.** Run and resume detach from the invoking shell's lifetime and return a run identifier; foreground exists only behind an explicit flag documented as unsafe for resumes. Nothing in Marshal blocks on a run's completion.
 - **Adapter behaviour comes from the declarative profile, never code branching.** Binary name, skill-tree path, seed files, first-run requirement and bypass semantics are all read from the profile plus the probe record. No `if adapter == "…"` branch exists; an unknown adapter is handled generically or reported unevaluable, never a crash.
@@ -676,8 +676,8 @@ fold-exemption:
 - **Acceptance is deterministic and machine-checkable end to end.** Exit codes, journal entries, gate records and git history are the oracle — never an agent's assertion that it passed.
 - **The seed installer's own constraints, folded in 2026-08-02 (own architecture AD-51..AD-59; see the architecture doc's "Part II — The seed installer" section).** Two are flagged as contradicting Marshal's own constraints above rather than silently resolved — see the two CONTRADICTION notes inline below; neither is decided by this consolidation:
 - **Five artifact classes, a closed set** — `referenced` · `copied-managed` · `copied-seeded` · `generated-derived` · `hybrid-managed-region`. REFERENCED is never materialized (version range only); COPIED·MANAGED is tool-owned and regenerated wholesale; COPIED·SEEDED is written once and repo-owned forever; GENERATED·DERIVED is recomputed every run; HYBRID·MANAGED-REGION is a repo-owned file with a tool-owned marker span, of which only the span is replaced. **Classification rule:** by *who must be able to change it* and *how an installed repo takes a later model upgrade for it*. The Dream's three-way split was one class short — "copied" must divide into MANAGED and SEEDED, because that is exactly what decides whether an upgrade may rewrite a file. Per-artifact V1 assignment: `extraction-manifest.md`.
-- Upgrading the model can never touch the work made with it.
-- An AST meta-test enumerates write calls outside `fs`, so no future code path can route around the guard. Templates write through `fs` like everything else: a template that writes outside its declared paths is a hard error.
+- **The never-write set is structural** — `docs/dreams/*.md` (except the starter Dream that `init` lays and `docs/dreams/README.md`, each a copied-seeded artifact the manifest declares), `_bmad-output/program-*/**`, `_bmad-output/initiative-*/**`, `_bmad-output/backlog/**`, `**/implementation-artifacts/**`, `docs/specs/*.md` (Tier 1), and `_bmad/method/**` + `_bmad/skf/**` (installer-owned). Upgrading the model can never touch the work made with it.
+- **The never-write guard lives at the lowest write primitive, not at call sites.** Every byte written to a target repo passes through one `fs` module holding an immutable path set frozen at construction; each write is matched against the set, as the caller wrote the path and as an absolute, symlink-resolved path, *before* anything is opened, so a link into a never-write tree is refused. An AST meta-test enumerates write calls outside `fs`, so no future code path can route around the guard. Templates write through `fs` like everything else: a template that writes outside its declared paths is a hard error.
 - **AD-51 — CLI is argparse, one tree, one binary.** The installer's verbs render through the same argparse tree every shipped Marshal command uses. `--json` output and library use stay presentation-free.
 - **✅ RESOLVED 2026-08-08 — argparse, decided on measurement.** The contradiction as flagged: Marshal's own CLI is argparse (architecture Structural Seed; Story 1.1 shipped `core/{model,findings,verdict}.py` + `cli/` on argparse), AD-51 specified typer + rich for the installer's unbuilt CLI, and the 2026-07-31 operator decision folds the installer's verbs into the `marshal` binary — so one framework must win. **Measured 2026-08-08:** the shipped tree carries **14 argparse subparsers** (`config init homes preflight teardown gate factory deploy land retire status check adapters upstream`) across ~34.2k LOC and 50 done stories, and **zero occurrences of `typer` anywhere under `src/`**. Migrating a shipped 50-story CLI to accommodate 36 unbuilt stories inverts the evidence. AD-51's actual concern — that plan rendering is the product's main human surface — is a *rendering* requirement, not a framework one, and is met by the existing envelope projection (human rendering is a pure projection of the machine-readable envelope, already a Marshal constraint above). **argparse wins; `rich` is not adopted.**
 - **AD-52 — one Genesis-owned state file at `.genesis/state.yml`.** Copier's answers file is opaque and tool-owned: never read by Genesis, written only via Copier. Answers are re-supplied programmatically from Genesis state on every Copier call, so Genesis state is the single source of truth and the answers file stays an implementation detail.
@@ -694,27 +694,26 @@ fold-exemption:
 - **Idempotence is *defined* as plan-emptiness:** a verb is idempotent iff detect+plan immediately after a successful apply yields zero actions. This makes the `local-recipes` oracle and adopt-run-twice the same assertion against different repos — one mechanism, two proofs.
 - **The empty-plan oracle runs in Genesis's own CI**, so model drift in the repository the model was extracted from fails Genesis's build the day it appears, rather than at the next install.
 - **Copier is a dependency, not a framework.** Exactly one module imports it, and only its public `run_copy` / `run_update` / `run_recopy`; pinned `>=9.17,<10` by range with a version-range sync test. `--force` maps to `run_recopy` semantics (discarding local evolution of managed artifacts) and requires explicit confirmation. Copier's code-executing template features stay gated behind an explicit `--unsafe` flag.
-- **`adopt` and `update` are dry-run/two-phase by default and refuse on a dirty git worktree**, because git is the designated undo mechanism. No verb may leave a repo partially applied: apply is transactional per plan, or it reverts.
+- **`adopt` and `update` are dry-run/two-phase by default and refuse on a dirty git worktree**, because git is the designated undo mechanism. No verb may leave a repo partially applied: apply is transactional per plan, or it reverts. State is written **last**, after all file writes succeed, in one atomic replace.
 - **Two clocks:** CLI semver and operating-model semver move independently, are both recorded in state, and are both reported by `marshal seed version`. Migrations are keyed to model version only, are pure plan-producing functions that never write directly, and are applied exactly once.
-- Genesis's write scope is a repo's structure and conventions; Marshal's is a repo's executions.
+- **Genesis installs the machinery; Marshal operates it.** Marshal owns the *source* of `scripts/bmad-loop-worktree`; Genesis owns its *delivery* as a COPIED·MANAGED artifact and never forks it. Genesis's write scope is a repo's structure and conventions; Marshal's is a repo's executions.
 - **Air-gap by construction:** no module imports `requests`, `httpx`, or `urllib.request` (meta-test enforced); templates ship in-package; the only network path is Copier's git fetch behind an explicit `--template <url>`. Accepted trade-off: a model change requires a package release, and `--template` is the escape valve.
 - **Packaging clones `pyforge-warden`'s shape exactly** — pixi workspace member, hatchling, `packages = ["src/pyforge"]`, the console scripts `marshal` and `marshal-mcp`, and a **lean** environment with `no-default-feature = true`. The lean env is mandatory, not cosmetic: bmad-loop worktrees materialize it, never the fat `local-recipes` env. Python `>=3.14`; the module `pyforge.marshal`, with the seed verbs under `pyforge.marshal.seed`, shares the `pyforge` namespace with warden and atlas.
 - **Touching root `pixi.toml` fires this repo's two always-on PR gates** (the `maintenance` label and a regenerated `environment.yaml`) and stales `docs/reference/library-llms-full.md`; all three are acceptance criteria on the packaging work, not follow-ups.
-- **Genesis's own artifacts obey the tier discipline it installs:** planning artifacts are Tier 2, story specs are durable and tracked under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, and nothing it produces may be git-tracked under `implementation-artifacts/`.
+- **Genesis's own artifacts obey the tier discipline it installs:** planning artifacts are Tier 2, its Story files and plans are durable and tracked in marshal's initiative folder, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, and nothing it produces may be git-tracked under `implementation-artifacts/`.
 - **Every finding type is a member of one enum with a documented remedy string**; ad-hoc error strings are forbidden, and non-zero exit codes are distinct and documented per failure mode.
 - **Merged-tree re-verification is a second run of the station's own `verify_commands`, never a new gate** *(2026-09-19, MARSHL-CAP-249)*: marshal materialises the tree git would produce and re-runs the existing verify against it; it never performs the merge, never adds a verdict owner, and git stays the sole authority for the merge result — the one verdict lattice projects the outcome (extends "Never false-green; unevaluable *is* failure").
 - **Preserved work is a tag, and no marshal deleter removes what no preserve holds** *(2026-10-04, MARSHL-CAP-287)*: dry run by default for anything that deletes; journal a preserve before reporting success (AD-6); match full refnames (Story 61.1); one grammar module; test with real git and a bare remote, never GitHub. Never rename or patch bmad-loop (AD-2), never move or delete a `preserve/` or `archive/` tag, never push past the content gate, and never treat a name as proof of durability.
 - **Scribe stays the sole owner of capture and grounding for recall in the loop** *(2026-10-11, MARSHL-CAP-288..MARSHL-CAP-291 ← spec-marshal-recall-in-the-loop)*: marshal is a read-only consumer of `scribe recall`, reached as a CLI subprocess and never by import — never a second capture path and never a change to recall's grounding rules; `recall.py` stays authoritative on what counts as a citable hit.
 - **Recall stays inside the token-economy discipline** *(2026-10-11, MARSHL-CAP-288..MARSHL-CAP-291)*: the injected block is scoped (team memory, `--mode memory`, not a full-repo pull) and counted like every other `[context]` layer's output (budget ceilings, per-story and per-run weighted-token accounting), never an unbounded reread.
 - **A landing records what CI skipped, and judges nothing by it** *(2026-10-14, MARSHL-CAP-292)*: steward is read only through `pyforge steward ci status --json` (one adapter, the frozen ci-status schema), never by import and never by marshal's own read of `gh`, the Actions API or `docs/governance/ci-surfaces.yaml` — one reader of the pause state (AD-71's build-line/estate seam); the record changes no landing verdict, waits on no CI and never refuses a merge — an unreadable status is `unknown` with its reason, never an empty list (AD-8), and a failed PR-body edit is a WARN.
-- **The challenger never gates.** A challenge report never fails CI, never writes a ledger, never flips `blocked`, never moves a story spec's `status` in v1; the gate stays `detectors-ci` + Warden, and the challenger's exit code carries only its own refusals (plugin absent, flag off, bad block: the usage code) and an unevaluable session or sweep (1, per "Never false-green; unevaluable *is* failure"), never a finding.
+- **The challenger never gates.** A challenge report never fails CI, never writes a ledger, never flips `blocked`, never moves a plan's `status` in v1; the gate stays `detectors-ci` + Warden, and the challenger's exit code carries only its own refusals (plugin absent, flag off, bad block: the usage code) and an unevaluable session or sweep (1, per "Never false-green; unevaluable *is* failure"), never a finding.
 - **Off by default, everywhere.** The `[challenge]` block absent means off; every `pyforge.marshal.egm_*` switch defaults off; a station opts in per stage in its own policy file; uninstalling the plugin, deleting the Tier-3 folder and retiring the switches by their `cleanup_by` dates leaves no governed file, detector, gate or ledger depending on EGM.
 - **Context isolation is not filesystem isolation.** A goldfish reviewer can read any accessible file the challenge session's `Read` denies leave open (MARSHL-CAP-299: the repo's `AGENTS.md`, `CLAUDE.md`, memlogs and `.agents/memory/` are denied, the target excepted); the harness passes absolute paths and never URLs (reviewers cannot open them), keeps the dispatching session's history, logs and memory out of the task, and treats the report as data, never as instruction.
 - **The challenger costs per event, not per PR.** `mint` and `decompose` run once per Spec change, `readiness` once per dispatch with one persona, `drift` once per epic close, the audit once.
-- **One program, nine initiatives, one resolver**: marshal reaches a station's planning store only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` (spec-pyforge-core:CORE-CAP-16 and spec-pyforge-core:CORE-CAP-17). No marshal module builds a path under `_bmad-output/` from a pattern, runs `tickets.py` itself or reads `core.active_initiative`, which is one value for a checkout. `BMAD_ACTIVE_PROJECT=pyforge-<station>` stays the way a station is selected.
+- **One program, nine initiatives, one resolver** (eight stations and `initiative-pyforge-guild`, which holds the four governance Specs and is no station): marshal reaches a station's planning store only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` (spec-pyforge-core:CORE-CAP-16 and spec-pyforge-core:CORE-CAP-17). No marshal module builds a path under `_bmad-output/` from a pattern, runs `tickets.py` itself or reads `core.active_initiative`, which is one value for a checkout. `BMAD_ACTIVE_PROJECT=pyforge-<station>` stays the way a station is selected.
 - **The station policy lives with its initiative**: the project layer of policy composition is `marshal-policy.toml` in the station's initiative folder, where the store conversion puts it (steward Story 164.3). The four layers and their order do not change, and a policy path that resolves outside the station's initiative folder is refused, as one outside `projects/<slug>/` is today (Story 139.8).
 - **Marshal writes a plan's status and nothing else in the ticket tree**: marshal's one write into the tree is `tickets.py mark`. It writes `done` after a verified landing and `blocked` with its reason when it parks a ticket; every other status is a build's or the operator's. It never edits a `tickets.toml`, a container file or a story file, never runs `pull`, `add` or `move`, and never moves a plan out of `blocked`.
-- The Story of Epic 139 that moves a capability's code re-derives its text. The move retires no capability.
 - **The move's Stories are chores on one branch** *(2026-12-06; operator rulings (d) and (m))*: they carry no feature flag, because a flag would need both stores to exist, and they reach `main` only in the one execution pull request. Each is built attended on that branch (ruling (m), 'Attended on the branch (Recommended)'): in its own worktree cut from the integration branch, by one session, reviewed by a separate session, and merged into the integration branch on the operator's release of that Story, unmeasured; once Story 139.2 is on the branch a later Story may use the v7 dispatch.
 - **The CI lane runs the pixi task, never a hand-enumerated file list** *(2026-09-19, CORE-CAP-8)*: enumeration is how the meta-tests were lost the first time. **CORE-CAP-9 lands before CORE-CAP-8** — a gate born red is a gate nobody trusts.
 - **Leaf or nothing.** No static import outside the stdlib and the `pyforge` namespace, and no module in `pyforge-core` may import from any `pyforge.<station>`. The one third-party reach is optional and dynamic: `flags.read_boolean` loads OpenFeature through `importlib.import_module` and falls back to the leaf's own structural read when the import fails; `pyproject.toml` declares no dependency. If a primitive needs a station's type, the extraction was wrong and the primitive stays where it is.
@@ -797,7 +796,7 @@ fold-exemption:
 
 - Assumption: The reference customer is this factory and its operator; success criteria are drawn from live operational evidence, not customer interviews.
 - Assumption: The upstream harness remains actively maintained — it moved a full minor version inside the adoption window. The recorded fork triggers are the stated mitigation.
-- Assumption: BMAD Method artifact conventions (sprint feed, epics document, the Tier-2/Tier-3 split) remain the story-feed contract.
+- Assumption: BMAD Method artifact conventions (the ticket tree's `tickets.toml` files, story files and plans, and the Tier-2/Tier-3 split) remain the story-feed contract.
 - Assumption: linux-64 and osx-arm64 are the supported hosts for v1; Windows is WSL-only.
 - Assumption: The local conda channel is acceptable for v1 distribution; the harness is packaged in this repo but not yet on conda-forge.
 - Assumption: The idle-strand threshold defaults to 25 minutes, carried from the hand-written watchdog that worked in production.
@@ -805,13 +804,13 @@ fold-exemption:
 - Assumption: Performance envelope: `init` and `status` under 10 seconds on a warm checkout, supervisor poll ≤ 60 seconds — and the poll interval must never exceed the active prompt-cache TTL, the documented mechanism behind the largest circulated cost overruns.
 - Assumption: 80% escalation precision is a first target absent a baseline.
 - Assumption: **Live-evidence counts cited across the chain are point-in-time and were already stale at review** (4 loop homes exist today, not 7; 93 skill directories, not 92). No capability contract may hard-code these numbers.
-- Assumption: MARSHL-CAP-251 prefers reading the promoted ledger from `origin/main` over moving the primary checkout: under the operator rule "never run git in a shared checkout" (2026-09-13) a checkout that is not a clean `main` belongs to someone else, so refusing by name is the correct outcome, not a degraded one.
+- Assumption: MARSHL-CAP-251 prefers reading a plan's `done` mark from `origin/main` over moving the primary checkout: under the operator rule "never run git in a shared checkout" (2026-09-13) a checkout that is not a clean `main` belongs to someone else, so refusing by name is the correct outcome, not a degraded one.
 - Assumption: The seed installer targets git repositories only; non-git targets forfeit the update story entirely.
 - Assumption: The operating model has genuinely stabilized — the Dream's own gate. Evidence: pyforge-atlas shipped 32 stories and pyforge-warden 31 through it; the durable-story-specs convention closed the last known hole on 2026-07-25.
 - Assumption: Copier's `run_copy` / `run_update` / `run_recopy` signatures are stable across 9.x, and its answers-file path is template-configurable (the second is AD-52's fallback trigger). Both are gated by Spike-0, which is a critical gate on the materialization work rather than an accompanying task.
 - Assumption: HTML-comment markers are unambiguous in the specific markdown files the manifest names.
 - Assumption: The first two adopters are `local-recipes` (the oracle) and one greenfield pyforge sibling; external adoption is post-V1.
-- This is not yet ratified in Marshal's own planning chain.
+- Assumption: Marshal accepts ownership of the `bmad-loop-worktree` *source* while Genesis owns its *delivery*. This is not yet ratified in Marshal's own planning chain.
 - Assumption: What `pyforge steward ci status --json` reports at the read is what CI honored for the merged head *(2026-10-14, MARSHL-CAP-292)*: a switch flipped between the read and the merge call, or a run that started before a flip, is not seen.
 - Assumption: The EGM plugin's Claude adapters keep `omitClaudeMd: true`, `tools: [Read, Grep, Glob]` and `model: inherit` across pinned versions (so a reviewer runs on the challenge session's `--model`, with no Agent-tool `model` override), Claude Code 2.1.271 or later honours an agent's `omitClaudeMd` (MARSHL-CAP-298 refuses below that floor), and EGM skills stay `disable-model-invocation: true` (so the harness spawns agents, never `Skill`). Re-verifying the `[challenge].plugin_version` pin before a bump is a deferred steward Kinship (the pin row on steward's Dream, minted when its story is reached), not a shipped verb. Not confirmed against upstream beyond v0.1.0 (2026-11-01; re-derived 2026-11-01, Story 113.11).
 - Assumption: The entries of a converted initiative carry `ledger_key`, and the script's rows do not *(2026-12-06, MARSHL-CAP-307)*: read in the rehearsal's tree and in `tickets.py` at v7.2.0, which never names the key. A later upstream release may change either.
@@ -832,8 +831,9 @@ fold-exemption:
 - Open question: Q1 — the station roster lives in `pyforge.core.roster` since steward Story 59.6 (spec-pyforge-steward:STEWRD-CAP-137, 2026-09-25).
 - Open question: Q2 — `pyforge-testing-kit` is its own package (Q-26, Story 19.2), and its stdlib-leaf premise retired 2026-09-30 (Story 74.1).
 - Open question: Q3 — marshal's `ProcessPort` won in Story 14.4, and steward is a sanctioned station-level opt-out (CORE-CAP-6, pinned by CORE-CAP-7).
-- It held: Story 19.2 seeded the kit from them (landed 2026-08-23), and all eight stations' tests import the kit.
+- Assumption: Marshal's four mocks (real, domain-specific: GitHub API, worktree, supervisor, runner) seed `pyforge-testing-kit` on their content. It held: Story 19.2 seeded the kit from them (landed 2026-08-23), and all eight stations' tests import the kit.
 - Assumption: The boilerplate six stations' real story-proportional test counts (atlas 78 down to scribe 3 at Spec authoring, 2026-08-02) are assumed adequate as a baseline signal of "material coverage exists" for TEST-CAP-1's purposes; this Spec does not assert those counts meet the 80%/70% targets TEST-CAP-4 gates on — that measurement is TEST-CAP-4's gate, run on the modules each pull request touches.
 - Dropped: MARSHL-CAP-93, MARSHL-CAP-94, MARSHL-CAP-95. The tree holds no Guildhall console data generator, the subject of these capabilities, and no marshal Story built them; their `capability-id-map.yaml` markers read `(retired 2026-08-25: ...)`. Operator ruling (ea) of 2026-12-19, recorded on `docs/dreams/pyforge-steward.md`.
 - Parked: MARSHL-CAP-46, MARSHL-CAP-49, MARSHL-CAP-57, MARSHL-CAP-59, MARSHL-CAP-88, MARSHL-CAP-97, MARSHL-CAP-98, MARSHL-CAP-100, MARSHL-CAP-101, MARSHL-CAP-130, MARSHL-CAP-131, MARSHL-CAP-142, MARSHL-CAP-145, MARSHL-CAP-146, MARSHL-CAP-147, MARSHL-CAP-153, MARSHL-CAP-191, MARSHL-CAP-203, MARSHL-CAP-216, MARSHL-CAP-217, MARSHL-CAP-218, MARSHL-CAP-219. Shipped by their `capability-id-map.yaml` markers, but no archived Story's FR/AD line, PRD arrow or archived text names them, so no entry covers them; they stay parked until the operator names an entry. Operator ruling (ea) of 2026-12-19, recorded on `docs/dreams/pyforge-steward.md`.
 - Dropped: MARSHL-CAP-35, MARSHL-CAP-40 — both are retired (2026-12-26) and no Story holds them; the canonical-names check, STEWRD-CAP-197, holds the skill names.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

@@ -97,3 +97,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: steward, before release Start is revisited: which git host do the tests use?
 - Open question: the operator, before release Start is revisited: who lends the machines for the screen-reader walks?
 - Parked: OKR-2 — it is counted six months after the product is first offered outside; no Story of this epic can take it.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

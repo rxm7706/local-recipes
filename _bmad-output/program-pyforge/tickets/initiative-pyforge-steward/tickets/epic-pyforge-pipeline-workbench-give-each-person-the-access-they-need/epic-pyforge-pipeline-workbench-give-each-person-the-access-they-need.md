@@ -109,3 +109,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `pyforge-pipeline-workbench`, the product manager, before release Repeat is revisited: who makes a project's token with more than the right to report, with which rights and where?
 - Open question: `pyforge-pipeline-workbench`, the product manager, before release Repeat is revisited: does a timer's request, or a refused request, count against the limit of line 12?
 - Open question: `pyforge-pipeline-workbench`, the architect, before release Repeat is revisited: which claim names a person's groups, and how does a group lost at the provider close an open live page?
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

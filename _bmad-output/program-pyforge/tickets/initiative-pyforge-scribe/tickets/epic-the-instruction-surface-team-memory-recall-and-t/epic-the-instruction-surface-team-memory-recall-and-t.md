@@ -102,3 +102,4 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "scribe's par
 ## Notes
 
 - Validated 2026-12-17 (the chain-currency sweep, arch -> epics) against the architecture of that day, which touches no AD: the PRD of that day restates FR-16, FR-53, FR-58, FR-59 and the registration note to what Stories 44.1 to 44.8, 44.10 and 44.12 built (each plan reads `done`); Stories 44.9 and 44.11 have no plan, and the Spec's tags for Stories 44.3, 44.7 and 44.11 stay unrendered until steward Story 164.11. The requirement lines of this epic hold as written. `tickets.py status` on `initiative-pyforge-scribe` exits 0 (104 tickets, 99 done).
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

@@ -100,3 +100,4 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 - Decision: 2026-12-25 — the part of `E05` line 11 on a timer, which Epic 176 left, is carried here as `E05-L11.2`.
 - Decision: 2026-12-25 — where a source is silent or two disagree, the entries follow the PRD, and a ruling where one speaks. Where the PRD is silent on a commit, Story 185.1 carries the spine's choice and its open question. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
 - Decision: 2026-12-25 — the sketches that the References name are redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

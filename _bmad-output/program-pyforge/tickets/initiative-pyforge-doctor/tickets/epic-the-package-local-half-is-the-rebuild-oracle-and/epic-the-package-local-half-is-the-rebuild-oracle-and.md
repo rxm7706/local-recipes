@@ -28,7 +28,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date.
 
 - DOCTOR-CAP-59: `spec_surface_check.py --write-baseline`'s read-modify-write race is closed
 - DOCTOR-CAP-97: Doctor's public contract is written once, and the package-local half is the oracle
-- DOCTOR-REQ-33 (FR-33): Doctor's `spec_surface_check.py --prune` shall remove a baseline entry of a Spec that no longer exists, accepting no live Spec's drift. ← DOCTOR-CAP-59
+- DOCTOR-REQ-33 (FR-33): Doctor's `spec_surface_check.py --prune` shall remove a baseline entry of a Spec that does not exist, accepting no live Spec's drift. ← DOCTOR-CAP-59
 
 ## Done when
 
@@ -41,3 +41,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date.
 ## Notes
 
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 58.1 waits on Story 56.4; Story 58.2 waits on Story 56.4; Story 58.4 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5, so this Epic waits on Epic 56 in the initiative's `tickets.toml`, with `needs` naming the Stories; Story 58.4 waits on Stories 57.1, 57.2, 57.3, so this Epic waits on Epic 57 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.
+- Decision: 2026-12-26 — canonical alignment: the requirement lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

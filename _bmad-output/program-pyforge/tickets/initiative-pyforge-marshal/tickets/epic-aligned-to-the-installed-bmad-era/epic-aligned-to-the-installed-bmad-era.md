@@ -30,7 +30,7 @@ Goal: decomposes `spec-bmad-611-era-alignment` CAP-1..7 (Spec landed 2026-08-22 
 - MARSHL-CAP-33: A meta-test shall red any reintroduction of a retired skill ID into live docs, seed templates, memory or code
 - MARSHL-CAP-34: `.claude/skills/bmad-loop-{setup,resolve,sweep}` shall match the installed package's canon in `bmad_loop/data/skills/`
 - MARSHL-CAP-36: Marshal shall make the five bmad-loop 0.10 and 0.11 knobs governable through the AD-16 defaults-to-flags chain
-- MARSHL-CAP-38: Marshal shall carry a hand-driven build-auto run's spec-frontmatter `deferred:` list to the tracked ledger without a human relay
+- MARSHL-CAP-38: Marshal shall carry a hand-driven build's plan-frontmatter `deferred:` list to the initiative's deferred-work ledger without a human relay
 - MARSHL-CAP-43: Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills`
 
 ## Done when
@@ -43,3 +43,4 @@ Goal: decomposes `spec-bmad-611-era-alignment` CAP-1..7 (Spec landed 2026-08-22 
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

@@ -44,3 +44,7 @@ Every harness reads, in the one file that carries the contract, where a Story's 
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
 - dream — docs/dreams/pyforge-scribe.md, the entry of 2026-12-24, "`AGENTS.md` names a Story's result file, and says `loop` is parked"
+
+## Notes
+
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

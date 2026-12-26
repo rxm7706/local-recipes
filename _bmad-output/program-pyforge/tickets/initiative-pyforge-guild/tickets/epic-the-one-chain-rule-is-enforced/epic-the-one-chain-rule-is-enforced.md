@@ -32,7 +32,7 @@ Each station keeps one chain: a new folder needs an exemption, a requirement cit
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, PRD re-derived.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 - CHNSTN-CAP-10: Any agent shall keep one chain per station by three verbs: lock, exemption and mop.
-- CHNSTN-CAP-11: Each fold shall prove that a folded Dream's whole body is in its station Dream before the Dream leaves `docs/dreams/` (retired 2026-12-26).
+- CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing (retired 2026-12-26: the folds are complete, no archive is kept).
 
 ## Done when
 
@@ -53,3 +53,4 @@ Each station keeps one chain: a new folder needs an exemption, a requirement cit
 
 - Decision: 2026-12-19 — operator ruling (dx), 'Guild epics per Spec (Recommended)': one epic for each guild Spec, each entry naming the station Story that built the mechanism, each entry's plan citing that Story's plan as evidence and moved to done through `tickets.py mark`.
 - Evidence: the 14 entries read the stations' `tickets.toml` `FR/AD:` lines (each names the guild capability its Story realizes) and the stations' done plans.
+- Decision: 2026-12-26 — canonical alignment: the requirement lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

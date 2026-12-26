@@ -159,7 +159,7 @@ covers-dreams:
 - ATLAS-CAP-47: Bokeh and Panel asset URLs shall resolve to locally served or mirrored assets, for static fragments and WebSocket apps alike (retired 2026-09-09)
 - ATLAS-CAP-48: The query plane shall serve its library face behind one pixi-sourced boot script and raise the HTTP face only when the platform stack is up
 - ATLAS-CAP-49: A named downstream plane pipeline shall derive the composed semantic stores that the dashboard pages bind to, leaving the seven closed pipelines sealed
-- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, every CLI page routed through the BSL
+- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, porting the remaining 19 of 28 CLI pages against the CIS two-spine specs, BSL-routed except report pages
 - ATLAS-CAP-51: Atlas shall regenerate the packaging inventory on a clean workspace from live indexes and curated feeds materialized as Parquet, with an inspectable ranking
 - ATLAS-CAP-52: Atlas shall give each OT-universe library that lacks an `OT_Issue_URL` one tracking issue, and each ranked row its Mason handoff
 - ATLAS-CAP-53: The dataflow shall ingest GitHub-trending Python repos by HTML scrape with a GitHub Search API fallback, and never fail the pipeline on scrape drift
@@ -306,3 +306,4 @@ covers-dreams:
 - Assumption: Python 3.12 is chosen as a conservative stability floor for host/pipeline processes, even though nothing in the pinned dependency set (`dlt`/`dbt-core`/`dbt-duckdb`/`duckdb` all support through 3.14) forces it — revisitable.
 - Assumption: Marquez's actual deployed image/version needs re-verification at implementation time; its last GitHub release tag (0.50.0, 2024-10-24) is stale relative to active repo development, and Marquez ships primarily via Docker/Maven rather than GitHub release tags.
 - Assumption: No cost ceiling, no air-gap-routing detail beyond the general `enterprise-airgap` posture, and no SLA/RTO/RPO commitment is stated in the founding Dream or brief; none should be assumed by downstream work until resolved.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

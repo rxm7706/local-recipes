@@ -31,7 +31,7 @@ Minted 2026-11-10 by the cutover-readiness mint (steward-station unit, after the
 - STEWRD-CAP-43: Channel publish + pixi feature (optional follow-on)
 - STEWRD-CAP-46: consumers cite `on` rows only
 - STEWRD-CAP-53: Frames as first-class
-- STEWRD-CAP-146: one query engine over every station's tracked ledger
+- STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across each initiative's ticket tree, the guild's included.
 - STEWRD-CAP-153: lint and types gate the ten `pyforge-*` packages, locally and on the runners alike
 - STEWRD-CAP-159: the preflight answers in under a minute
 - STEWRD-CAP-161: the Guild environment answers `pyforge mason`
@@ -61,3 +61,4 @@ Minted 2026-11-10 by the cutover-readiness mint (steward-station unit, after the
 ## Notes
 
 - Decision: 2026-12-19 (steward Story 166.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories of this Epic wait on Stories of Epics 29, 120, 121, 123, 124, so this Epic declares each wait in `after` in the initiative's `tickets.toml` and its table moves after theirs: the build order puts the Epics a Story waits on first. No id changes.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

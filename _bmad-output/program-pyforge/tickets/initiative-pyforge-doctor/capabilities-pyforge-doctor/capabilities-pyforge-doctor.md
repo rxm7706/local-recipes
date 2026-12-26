@@ -448,7 +448,7 @@ Doctor's `chain-completeness` source (INV-A, DOCTOR-CAP-57) does not report a ca
 
 ## DOCTOR-CAP-109
 
-Retired 2026-12-26: no folded Dream's copy is kept, so there is nothing to compare a paragraph with. `status-body-consistency` judges every paragraph of a Dream alike.
+Retired 2026-12-26. The capability: skip a paragraph under a dated `(folded from X)` heading when X's archive copy carries that paragraph verbatim; own text, a dated entry after a fold, and a whole Dream are never skipped (operator ruling 2026-12-19, "Exempt folded text (Recommended)"). What is gone: the archive copy of each folded Dream (operator ruling 2026-12-26, "Delete it (Recommended)", `docs/governance/canonical-names.toml` § rulings), so there is nothing to compare a paragraph with, and the fold filter that made the comparison: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/status_body_consistency.py` holds none, and `gather_progress_phrase` and `gather_promissory_language` judge every paragraph of a Dream alike. Success: not measured: no tree can meet or break it; this entry stays only so the id is never reused.
 
 ## DOCTOR-CAP-110
 

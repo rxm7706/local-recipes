@@ -105,3 +105,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `pyforge-pipeline-workbench`, steward and the operator, before release Prove is revisited: who runs the second machine of the load test?
 - Open question: `pyforge-pipeline-workbench`, the product manager, with the test architect, before release Prove is revisited: which line holds the load test of gate `QG-012`? Story 178.12 builds its load seeder (ruling 76).
 - Open question: `pyforge-pipeline-workbench`, the operator, before release Prove is revisited: who, that did not build the product, installs it from the guide?
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

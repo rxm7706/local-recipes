@@ -42,3 +42,4 @@ A capability minted after the fold gets its id-map row from the id-map script, s
 ## Notes
 
 - Minted 2026-12-19 with Story 167.1, which builds the writer; doctor's two capabilities minted after the fold (chain-completeness reading `Parked:` and `Dropped:` lines, and the folded-text exemption of status-body-consistency) needed it, and it has run for both: their rows, DOCTOR-CAP-108 and DOCTOR-CAP-109, were appended with `--append-row` (`3d9f1d5542`).
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

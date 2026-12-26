@@ -27,12 +27,12 @@ retired Design verbs (herald Epic 67, the same PR). **HARD boundaries:**
 ## Requirements
 
 - SCRIBE-CAP-27: The session contract reaches every harness from one file
-- SCRIBE-CAP-37: The repository holds the Sentinel evidence
-- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes (retired 2026-12-26) ← SCRIBE-CAP-37
+- SCRIBE-CAP-37: The repository holds the Sentinel evidence (retired 2026-12-26: the intake folder that held the Sentinel text is gone)
+- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes (retired 2026-12-26: the intake folder that held the Sentinel text is gone) ← SCRIBE-CAP-37
 
 ## Done when
 
-- Every story of this epic is done and requirements SCRIBE-CAP-27, SCRIBE-CAP-37 hold.
+- Every story of this epic is done and requirement SCRIBE-CAP-27 holds; SCRIBE-CAP-37 is retired (2026-12-26: the intake folder that held the Sentinel text is gone).
 
 ## References
 
@@ -40,3 +40,4 @@ retired Design verbs (herald Epic 67, the same PR). **HARD boundaries:**
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

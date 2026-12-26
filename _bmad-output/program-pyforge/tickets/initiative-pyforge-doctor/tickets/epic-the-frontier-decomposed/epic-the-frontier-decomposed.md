@@ -41,3 +41,4 @@ Four extensions to the walking skeleton, each a pure synthesis/wiring layer over
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

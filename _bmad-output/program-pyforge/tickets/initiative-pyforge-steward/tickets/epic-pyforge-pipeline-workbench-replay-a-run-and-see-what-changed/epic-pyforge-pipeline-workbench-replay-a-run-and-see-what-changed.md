@@ -101,3 +101,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `pyforge-pipeline-workbench`, the architect, before release Repeat is revisited: how does a replay asked through the API meet the ask of line 6, and where does an owner name the key columns that the comparison of rows uses (`pyforge-pipeline-workbench:AD-63`)?
 - Open question: `pyforge-pipeline-workbench`, the product manager, before release Repeat is revisited: may runs of two different projects be compared?
 - Parked: OKR-3 — no Story of this epic takes its figure; the release's revisit decides where it is counted.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

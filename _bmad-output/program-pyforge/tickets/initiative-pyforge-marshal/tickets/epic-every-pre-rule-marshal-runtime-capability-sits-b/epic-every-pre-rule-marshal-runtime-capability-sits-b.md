@@ -41,18 +41,18 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 - MARSHL-CAP-154: `marshal watch` shall report on one pinned run, one station's current run or the whole fleet, from gathered ground truth
 - MARSHL-CAP-160: The driver shall judge a dispatched session's completion or failure from git facts plus running-process facts, never from harness notifications
 - MARSHL-CAP-161: The driver shall run the story's real verify commands via Epic 2's standalone gate objects and read the diff surface before any landing
-- MARSHL-CAP-162: A verified story shall land through the shipped Epic 4 machinery: `marshal land` semantics, the FR-187 merge subject and Epic 15's ledger promotion
+- MARSHL-CAP-162: A verified story shall land through the shipped Epic 4 machinery: `marshal land` semantics, the FR-187 merge subject and the landing's `done` mark of the plan
 - MARSHL-CAP-163: The driver shall refuse a second dispatch onto a station whose in-flight story has not completed, enforcing one story in flight per station
 - MARSHL-CAP-167: The `branch_merged` git fact of MARSHL-CAP-2 shall never be true on ancestry alone
 - MARSHL-CAP-169: A story whose spec is `status: done` shall not enter another review pass unless `followup_review_recommended` is literally `true`, and then only once
 - MARSHL-CAP-174: `EffectivePolicy` shall carry a declared `[context]` block, rendered identically into every launch surface for both engines
-- MARSHL-CAP-229: A story landing shall mark the landed ticket's plan `done` through `tickets.py mark`, in one write that reaches `origin/main`
+- MARSHL-CAP-229: A story landing shall mechanically mark the landed ticket's plan `done` through `tickets.py mark`, in one write that reaches `origin/main`
 - MARSHL-CAP-259: `marshal status` shall report a station whose Tier-3 under this checkout carries a dispatch run, even when no `loop/<slug>` worktree exists
 - MARSHL-CAP-263: `cli/watch.py`'s bmad-loop probes, `core/gate.py`'s `platform-ci-local` verify line and `adapters/scribe_cli.py`'s fallback bin dirs shall reach their commands through `-e pyforge-guild`
 - MARSHL-CAP-267: WHEN `marshal refresh` has itself fast-forwarded `loop/<slug>` to `origin/main`, it shall send that proven fast-forward past the pre-push preflight
 - MARSHL-CAP-275: `dispatch_land_finalize` shall carry the follow-up review that a landed `done` spec recommends into the deferred-work ledger
-- MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, the plan's `done` mark included
-- MARSHL-CAP-278: The project switch script shall re-execute itself once under the Guild interpreter when the scope primitive will not load (retired 2026-12-26)
+- MARSHL-CAP-277: `CommitPort` shall publish a landing's bookkeeping onto `origin/main`: the plan's `done` mark through `commit_onto_remote_tip`, and finalize's deferred-work ledger update through `commit_paths_onto_remote_tip`
+- MARSHL-CAP-278: The project switch script shall re-execute itself once under the Guild interpreter when the Story 20.6 primitive will not load (retired 2026-12-26: script gone)
 - MARSHL-CAP-279: `run_check` shall take the project slug and render every manifest entry's `{{ slug }}` path placeholder through the one renderer that `seed init` uses
 - MARSHL-CAP-281: A dispatch whose story's tracked spec reads `done` with `followup_review_recommended` explicitly true at launch shall run as a follow-up review run
 - MARSHL-CAP-282: The dispatch path shall realize the `structure-graph` context layer that policy enables for every station
@@ -83,3 +83,4 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

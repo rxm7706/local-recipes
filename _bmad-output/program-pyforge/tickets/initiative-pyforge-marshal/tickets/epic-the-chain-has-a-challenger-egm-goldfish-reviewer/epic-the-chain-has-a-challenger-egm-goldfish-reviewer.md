@@ -45,7 +45,7 @@ Minted 2026-11-01 from `spec-pyforge-marshal` MARSHL-CAP-298..MARSHL-CAP-303 (it
 - MARSHL-CAP-303: an accepted finding travels the chain's only write path
 - MARSHL-REQ-240 (FR-240): `marshal factory challenge` shall run a fresh-context review of one chain artifact, for one stage of mint, decompose, readiness, drift or rules ← MARSHL-CAP-298
 - MARSHL-REQ-241 (FR-241): `marshal-policy.toml` shall accept a `[challenge]` block that configures the challenger, and an absent block means off ← MARSHL-CAP-299
-- MARSHL-REQ-242 (FR-242): WHEN `[challenge].stages` includes `readiness`, `marshal factory dispatch` shall run the `readiness` stage on a story spec before the dev session starts ← MARSHL-CAP-300
+- MARSHL-REQ-242 (FR-242): WHEN `[challenge].stages` includes `readiness`, `marshal factory dispatch` shall run the `readiness` stage on the Story's plan before the dev session starts ← MARSHL-CAP-300
 - MARSHL-REQ-243 (FR-243): `marshal factory challenge --stage drift --epic <n>` shall read an epic's code against its Spec at retro time ← MARSHL-CAP-301
 - MARSHL-REQ-244 (FR-244): `marshal factory challenge --audit` shall report in one sweep where the fleet stands ← MARSHL-CAP-302
 - MARSHL-REQ-245 (FR-245): `marshal factory challenge resolve` shall carry an accepted finding along the chain's only write path ← MARSHL-CAP-303
@@ -60,3 +60,4 @@ Minted 2026-11-01 from `spec-pyforge-marshal` MARSHL-CAP-298..MARSHL-CAP-303 (it
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

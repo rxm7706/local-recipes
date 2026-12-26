@@ -56,7 +56,7 @@ Minted 2026-09-28 from the station Dream's entry of the same date.
 
 - HERALD-CAP-53: each deck keeps one current version of each export
 - CORE-CAP-8: the floor is enforced where the build happens.
-- HERALD-REQ-36 (FR-9.1): Herald shall keep exactly one dated file, the newest, of each export kind under `presentations/` and delete the superseded versions ← HERALD-CAP-53
+- HERALD-REQ-36 (FR-9.1): Herald shall keep exactly one dated file, the newest, of each export kind under `presentations/` and delete the older versions ← HERALD-CAP-53
 - HERALD-REQ-37 (FR-9.2): Each writer of a dated export shall retire the older versions of its kind after a successful write, never deleting another kind ← HERALD-CAP-53
 
 ## Done when
@@ -69,3 +69,4 @@ Minted 2026-09-28 from the station Dream's entry of the same date.
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

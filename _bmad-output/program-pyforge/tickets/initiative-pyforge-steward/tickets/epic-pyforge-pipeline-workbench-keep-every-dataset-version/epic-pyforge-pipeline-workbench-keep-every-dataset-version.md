@@ -119,3 +119,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `pyforge-pipeline-workbench`, the product manager, before release Repeat is revisited: where does the warning of line 15 show?
 - Open question: `pyforge-pipeline-workbench`, the architect, before release Repeat is revisited: in which shape does a load of all versions reach a node, and how does the store trial try a replay (spine, open questions)?
 - Open question: `pyforge-pipeline-workbench`, the keeper of the reference project, before release Repeat is revisited: which small dataset moves to the store, so that `E04` has a real user (PRD, decision *Who uses the rows first*)?
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

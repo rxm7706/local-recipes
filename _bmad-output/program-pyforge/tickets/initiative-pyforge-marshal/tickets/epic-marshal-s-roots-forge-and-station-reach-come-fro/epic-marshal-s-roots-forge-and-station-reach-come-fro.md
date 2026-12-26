@@ -48,3 +48,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date and ruling 2 o
 ## Notes
 
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): Epic 114, 116, 117 wait on it in the initiative's `tickets.toml`, so the breakdown puts it before those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named; Story 115.4's wait on Story 117.2 stays as a note on its entry by ruling (dr).
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

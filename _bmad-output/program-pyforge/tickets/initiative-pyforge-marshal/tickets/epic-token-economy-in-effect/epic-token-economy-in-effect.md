@@ -64,8 +64,8 @@ Goal: turn on what Epic 28 built, and everything of the same shape beside it.
 - MARSHL-CAP-52: Marshal shall file the drafted upstream issue from the Dream against `bmad-code-org/bmad-loop`
 - MARSHL-CAP-61: Marshal-side compensation at the adapter seam shall park the attempt as the deferred-story path does, before an intent-gap revert discards tracked changes
 - MARSHL-CAP-62: The escalation text shall name the exact preserve ref or patch path as well as the recommended contract fix
-- MARSHL-CAP-75: One shared primitive shall judge a checkout's project marker, its two links and the expected slug in a single pass (retired 2026-12-26)
-- MARSHL-CAP-76: Both scope guards shall consume the one primitive instead of keeping parallel copies (retired 2026-12-26)
+- MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the active-project marker, both symlink targets and the caller's expected slug in one pass (retired 2026-12-26: marker, links gone)
+- MARSHL-CAP-76: Both existing guards, the project switch script and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies (retired 2026-12-26: script and primitive gone)
 - MARSHL-CAP-224: The supervisor store shall accept, keep alive and finish a run whose process is external to the platform
 - MARSHL-CAP-225: A published external run shall be attributable to a verified subject, by an assertion the host minted from the operator's IdP bearer
 - MARSHL-CAP-227: No read of run state from a home directory shall remain in the fleet outside the publisher
@@ -83,3 +83,4 @@ Goal: turn on what Epic 28 built, and everything of the same shape beside it.
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

@@ -51,7 +51,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date and the operat
 - DOCTOR-CAP-47: Doctor's promotion pipeline shall cover entries that carry a `DW-*` id in Tier-3 but have no tracked twin, using that id verbatim.
 - DOCTOR-CAP-48: The repository's documentation shall state each fact useful to an operator once under `docs/`, with `AGENTS.md`, `CLAUDE.md`, `README.md` and `SKILL.md` pointing at it.
 - DOCTOR-CAP-49: The docs consolidation shall move each unique operational step of the marshal and package guides into existing tutorial, how-to or explanation files (closed campaign).
-- DOCTOR-CAP-50: Doctor shall keep no intake-spec tier beside the ticket tree.
+- DOCTOR-CAP-50: Doctor shall keep no intake-spec tier (retired 2026-10-10: the tier is gone, with its index and its check).
 - DOCTOR-CAP-51: Intake shall route by `docs/intake/README.md` and mint no Dream YAML onto gist dumps (closed campaign).
 - DOCTOR-CAP-52: Each inbound link to the five planning files that moved shall resolve (retired, campaign closed).
 - DOCTOR-CAP-53: The repository shall track no `docs/dashboard/kedro-viz/`, the board being published as the workflow artifact `kedro-viz-export` (retired 2026-10-15).
@@ -84,3 +84,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date and the operat
 ## Notes
 
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 57.2 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5; Story 57.3 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5, so this Epic waits on Epic 56 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes. Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `order_conflict` and operator ruling (dr)): Epics 57 and 58 are done and wait on each other through single Stories (57.3 on 58.1 and 58.2; 58.4 on 57.1, 57.2 and 57.3), and no Story waits on itself. The wait that closes the loop, Story 57.3 on Stories 58.1 and 58.2, leaves the machine-read `after` and stays as a note on its entry; Epic 58 keeps its declared wait on Epic 57 and the archive copy keeps the Deps. No id changes.
+- Decision: 2026-12-26 — canonical alignment: the requirement lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.

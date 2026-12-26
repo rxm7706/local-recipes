@@ -73,3 +73,4 @@ Minted 2026-11-28 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); HERALD-CAP-23 leaves this epic with its retired Story and stays in the initiative ticket, every other id is kept, and the memlog holds the decision for each line.

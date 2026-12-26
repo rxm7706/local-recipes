@@ -73,7 +73,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 - HERALD-CAP-39: Herald shall compose weekly progress aggregation and 7-day evidence re-validation into one cron-shaped pass, `herald scheduler run`.
 - HERALD-CAP-40: Herald shall render `add_card`, `add_metric_box`, `add_table` and `add_section_label` calls into the 15.1 pipeline's decks, autofitted by Pillow font measurement.
 - HERALD-CAP-41: Herald shall parse a `.potx` or `.pptx` template once into a machine-readable `spec.json` contract, and fill placeholders mechanically from an agent-written `content_plan.json`.
-- HERALD-CAP-42: Herald shall render cards, metric boxes, tables and section labels beyond template placeholders, with Pillow real-font-measured autofit.
+- HERALD-CAP-42: Herald shall render cards, metric boxes, tables and section labels beyond template placeholders, with Pillow real-font-measured autofit, as HERALD-CAP-40 owns.
 - HERALD-CAP-43: The dossier YAML shall be the only source of truth: the Pages site, the infographic gallery and the Claude Artifact build are renders of it.
 - HERALD-CAP-44: Herald shall deploy the repository's one Pages artifact, built at `docs-site/build/site`, through `pages.yml`, the one `deploy-pages` caller.
 - HERALD-CAP-45: Operators shall run a local pixi loop of `pages-build` and `pages-check`, without growing the `build` environment export.
@@ -104,3 +104,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 ## Notes
 
 - Decision: 2026-12-19 (herald Story 75.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories 50.2, 50.3 and 50.4 wait on Stories 51.1, 51.2, 52.1 and 52.2, so this Epic waits on Epics 51 and 52 in the initiative's `tickets.toml`, and its table moves after theirs: the build order now puts the Epics a Story waits on first. No id changes.
+- Decision: 2026-12-26 — canonical alignment: the requirement and constraint lines take the canonical names and the present tense on the operator's rulings (docs/governance/canonical-names.toml § rulings); every id is kept, and the memlog holds the decision for each line.
