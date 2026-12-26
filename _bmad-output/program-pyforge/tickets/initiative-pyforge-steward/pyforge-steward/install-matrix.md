@@ -23,7 +23,7 @@ review branch; without `--source` it moves the five BMAD-METHOD rows together, a
 pre-flight report and moves nothing (`docs/how-to/upgrade-bmad-core.md`).
 
 **`bmad-method install` is for another project, not for this tree.** It lays whole modules, so here `method` would bring
-back `bmad-agent-dev`, which the module set leaves out. It adds modules to the ones it is given:
+back the two build skills the module set leaves out. It adds modules to the ones it is given:
 `core-tools` to each install, and `method` to `tea` and to `bmad-loop`. A module left without `#<ref>` comes from its
 default branch. So each form below names each module the installer would lay, with its ref (the plan code of the locked
 package, `src/commands/install-plan.js`, and its `modules.yaml`, read 2026-12-24). `<project>` is the other project's

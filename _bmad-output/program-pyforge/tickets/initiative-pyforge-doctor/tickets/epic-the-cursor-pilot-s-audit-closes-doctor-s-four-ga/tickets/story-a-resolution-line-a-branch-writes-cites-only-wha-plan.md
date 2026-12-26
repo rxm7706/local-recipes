@@ -298,7 +298,7 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
 - **`main` is merged in first (the seventh look at `a68f8a10f1`, M-g; the timing was stated only in the gitignored
   gap analysis).** Before this story's preparatory commit, merge `origin/main` into the branch, so no conflict
   resolution lands in a row's window. Resolve everything in the merge commit itself:
-  - an append-only file (a `.memlog.md`, a Dream, an `tickets.toml`, a deferred-work ledger, `docs/map.yaml`'s rows) keeps
+  - an append-only file (a `.memlog.md`, a Dream, a `tickets.toml`, a deferred-work ledger, `docs/map.yaml`'s rows) keeps
     both sides' entries, `main`'s first;
   - a generated file is regenerated, never merged by hand: each `sprint-status-ledger.yaml` by
     `pixi run --frozen -e pyforge-guild sprint-ledger-sync -- --project <station>`, each station's

@@ -55,7 +55,7 @@ deferred:
 
 **Block If:** None identified — self-contained governance action with a clear resolution path.
 
-**Never:** Do not touch the unrelated Wagtail "Epic 16" story files (`spec-16-1-instance-deploy-definition.md`, `spec-16-2-httpx-opener-and-rehearsal.md`) — a different epic that collides on the same number due to an `tickets.toml` authoring defect (two separate `## Epic 16:` headings). Do not modify the quartet's Python logic. Do not create a second toolchain. Do not execute a full live network run against real credentials/gist as part of this change — ATLAS-CAP-51's "clean run reproduces the inventory" claim is evidenced by the already-live `identity-2026-08-20` dated tab the Dream cites, not re-executed here.
+**Never:** Do not touch the unrelated Wagtail "Epic 16" story files (`spec-16-1-instance-deploy-definition.md`, `spec-16-2-httpx-opener-and-rehearsal.md`) — a different epic that collides on the same number due to a `tickets.toml` authoring defect (two separate `## Epic 16:` headings). Do not modify the quartet's Python logic. Do not create a second toolchain. Do not execute a full live network run against real credentials/gist as part of this change — ATLAS-CAP-51's "clean run reproduces the inventory" claim is evidenced by the already-live `identity-2026-08-20` dated tab the Dream cites, not re-executed here.
 
 </intent-contract>
 

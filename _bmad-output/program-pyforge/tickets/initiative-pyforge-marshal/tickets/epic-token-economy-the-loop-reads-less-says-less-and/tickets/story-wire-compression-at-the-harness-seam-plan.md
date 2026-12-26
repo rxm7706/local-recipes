@@ -150,6 +150,14 @@ deferred:
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
     severity: medium
+  - summary: "The bmad-loop engine (`marshal factory loop`) is never wrapped; an enabled wire layer only reports its own inapplicability there."
+    evidence: "Marshal launches `bmad-loop run` on that engine and bmad-loop, not marshal, launches the coding CLI, so this seam has no argv to prefix. Confirmed reachable rather than impossible: bmad-loop's `adapters/profile.py` exposes `binary` / `launch_args` / `env`, `.bmad-loop/profiles/*.toml` is an overlay marshal already reads, and marshal already writes into the loop home at launch time. The missing piece is a loop-home-provisioned launcher shim, which Story 28.3 holds (\"Genesis seeds the token-economy kit ... verifies caveman-skill deployment, CCR store dir\"). Mitigating: `factory dispatch --fleet` is the drain engine, and it IS wrapped."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
+    severity: medium
+  - summary: "`factory loop` composes policy without the repo-defaults layer, so a repo-wide `[context.wire]` is invisible AND unreported there while dispatch acts on it."
+    evidence: "`cli/dispatch.py::_compose_policy` folds in `read_repo_policy_defaults()`; `cli/loop_run.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does not. A `[context.wire] enabled = true` in `_bmad-output/policy-defaults.toml` therefore wraps a factory dispatch and produces neither a wrap nor an `MRS-LOOP-017` on `factory loop` — the silent no-op this story set out to eliminate. The asymmetry PRE-DATES this story (the same shape feeds Story 28.1's `render_policy_toml` block); this change is what makes it produce a wrong report. Fixing it properly changes resolution for all 30 policy keys on `factory loop`, which is out of proportion to this seam. No test covers the repo-defaults layer for `[context]` on either engine."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
+    severity: medium
 ---
 
 <intent-contract>

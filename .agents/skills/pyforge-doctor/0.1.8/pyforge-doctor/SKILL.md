@@ -115,7 +115,7 @@ On 2026-12-24 `source_commit` moved to `4947877b81`, the last commit that change
 repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
 no citation moved.
 On 2026-12-25 it moved to `831d4b80e8`, the commit of a later correction; again no export and no citation moved.
-Re-anchored in place at 0.1.8 on 2026-12-26, from the source at `f6e8add376` and the tree as it stands: 6 exports
+Re-anchored in place at 0.1.8 on 2026-12-26, from the source at `9d57a5a903` and the tree as it stands: 6 exports
 moved in `models.py` (by 4 lines) and `sources/__main__.py` (by 3), none added or removed, and every citation into
 those files follows them. The sources dispatcher holds no `fold-complete` Source; the hygiene sweep names a plan with
 no readable status `hollow-plan-status`.

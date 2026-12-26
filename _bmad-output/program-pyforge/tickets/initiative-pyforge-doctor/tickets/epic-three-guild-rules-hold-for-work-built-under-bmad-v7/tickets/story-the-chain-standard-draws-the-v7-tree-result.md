@@ -83,6 +83,10 @@ deferred:
       there.
     location: _bmad/custom/bmad-agent-architect.toml:13
     severity: low
+  - summary: "Three persona overrides still teach a requirement arrow with no capability prefix, `← CAP-m`, which doctor's resolver rejects."
+    evidence: "`_bmad/custom/bmad-agent-pm.toml` line 17 tells a PRD author to write `← CAP-m`, or `← spec-<x> CAP-m` for another Spec's capability; `_bmad/custom/bmad-agent-po.toml` line 13 writes `FR-n ← CAP-m`; `_bmad/custom/bmad-agent-dev.toml` line 55 asks a reviewer about an added `← CAP-m` arrow. Doctor's resolver answers `unprefixed` for a cite with no prefix (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` line 696), so an arrow written as they teach is a `fr-cap-unresolved` failure. Fix: write `← <PREFIX>-CAP-m` in the three."
+    location: "_bmad/custom/bmad-agent-pm.toml:17"
+    severity: low
 ---
 
 # 89.3 result: the chain standard draws the v7 tree

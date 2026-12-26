@@ -10,15 +10,9 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
 warnings: []
 deferred:
-  - summary: >-
-      An advisory (never gating) doctor detector that could flag a bare `bmad-agent-dev`
-      dispatch was named in the Approach line but left unimplemented.
-    evidence: >-
-      No AC requires it, `pyforge-doctor` has no existing "bare invocation" signal to extend
-      (verified by grep across `sources/`), and detecting a bare skill invocation from outside
-      that session's own transcript is a separate, non-trivial design problem, not a same-sized
-      docs edit. Belongs to a follow-on story with its own CAP.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
+  - summary: "No detector of doctor's flags a dev session started outside `marshal factory dispatch`. Story 46.7's approach line named one, advisory and never gating."
+    evidence: "No acceptance criterion asks for it, `pyforge-doctor` has no signal of a bare skill invocation to extend, and finding one from outside that session's own transcript is a design problem of its own. It belongs to a Story with its own capability."
+    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py"
     severity: low
 ---
 

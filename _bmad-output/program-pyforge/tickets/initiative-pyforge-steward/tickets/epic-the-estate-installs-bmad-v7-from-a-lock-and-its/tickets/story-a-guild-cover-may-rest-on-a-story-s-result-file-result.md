@@ -88,7 +88,7 @@ exit=0
 ## Follow-ups
 
 - The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`). `_bmad/method/scripts/tickets.py` refuses such a tree, so no live case exists. From the review of 2026-12-24. Severity: low.
-- The guild-cover test does not compare a minted key with the `ledger_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today. From the review of 2026-12-24. Severity: low.
+- The guild-cover test does not compare a minted key with the `ledger_key` of another entry of the epic, so two entries could share one key; none does today. `_minted_key` builds the key (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:85`). From the review of 2026-12-24. Severity: low.
 
 ## Review
 

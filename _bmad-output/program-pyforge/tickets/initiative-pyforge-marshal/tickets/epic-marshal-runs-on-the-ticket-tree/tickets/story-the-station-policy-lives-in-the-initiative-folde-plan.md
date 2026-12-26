@@ -48,6 +48,10 @@ deferred:
       end in `.memlog.md` (line 212). The review names marshal's tests as the owner.
     location: src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py:212
     severity: low
+  - summary: "A project slug that names no station keeps a policy path of its own, `_bmad-output/projects/<slug>/marshal-policy.toml`, which only fixture slugs such as `acme` use."
+    evidence: "`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` line 479 holds `PROJECT_POLICY_RELPATH` and line 578 returns it for a slug with no initiative; every station's policy is in its initiative folder. Making every slug go through `initiative_dir` turned 581 tests red against 8 when it was tried, 504 of them on `acme`. Fix: move the drain and policy fixtures to stores the testing kit builds, then drop the path."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:479"
+    severity: low
 ---
 
 <intent-contract>

@@ -76,7 +76,7 @@ Ledger key: `44-4-the-memlog-and-contract-tests-follow-the-store-and-the-ruled-r
 - Read every verdict from its exit code, never through a pipe; assert on the check's own finding line, never on a traceback.
 
 **Never:**
-- Never edit a ticket's requirement lines, a memlog, an archived the initiative ticket, the id map, a ledger, a Dream or the steward trigger map.
+- Never edit a ticket's requirement lines, a memlog, an archived initiative ticket, the id map, a ledger, a Dream or the steward trigger map.
 - Never change a hook (the session hook's denial of a hand-write of a ticket's lines is steward Story 165.8's).
 - Never add a known row.
 

@@ -79,14 +79,14 @@ deferred:
     location: scripts/planning_freeze_check.py:125
     severity: low
   - summary: >-
-      The page and the story spec say the check names "a new empty" the initiative ticket by its path alone, while the check
-      names an empty the initiative ticket added or deleted, and a mode change.
+      The page and the story spec say the check names "a new empty" initiative ticket by its path alone, while the check
+      names an empty initiative ticket added or deleted, and a mode change.
     evidence: |-
       2026-12-11. Found by the ninth review of Story 164.8 (operator ruling (bw)). The check's finding reads "no text
       line moved: an empty file added or deleted, or a mode change" (`scripts/planning_freeze_check.py:615`); the page
       at `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77` says "a new empty one or a mode change is
       named by its path alone", and the story spec's "What the check judges" says the same. Closes when the page and
-      the story spec say an empty the initiative ticket added or deleted.
+      the story spec say an empty initiative ticket added or deleted.
     location: docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77
     severity: low
 ---

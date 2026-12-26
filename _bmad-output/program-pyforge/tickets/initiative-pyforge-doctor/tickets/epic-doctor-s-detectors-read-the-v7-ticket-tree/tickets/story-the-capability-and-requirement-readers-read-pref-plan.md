@@ -82,6 +82,14 @@ deferred:
       No owner is named.
     location: src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_capability_effect_caller_reach.py:37
     severity: medium
+  - summary: "`capability-effect`'s caller reach gives 861 warnings on this store: 527 entries carry no surface line, 191 name a surface path that is not in the tree, and 143 name a document. Advisory."
+    evidence: "`python -m pyforge.doctor.sources capability-effect --json` on this tree gives 527 `capability-effect-no-surface-line`, 191 `capability-effect-absent-surface-path` and 143 `capability-effect-document-surface`, each a warning. The surface is read from an entry's plan, else its story file, else the `**Surface:**` field of its description. The counts fall only when the plans and descriptions of shipped entries name the surface their work has today."
+    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:1055"
+    severity: low
+  - summary: "`extract_caps` and `CapHeading` in doctor's capability-ledger source are called by tests alone."
+    evidence: "`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py` defines `CapHeading` at line 126 and `extract_caps` at line 177; the gather reads requirement lines through the store adapter and calls neither. `git grep 'extract_caps('` finds its callers in `tests/unit/test_capability_ledger.py` and `tests/unit/test_live_cutover_ledger.py` only. A Story drops both with their tests, and the two names leave the module's `__all__`."
+    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py:177"
+    severity: low
 ---
 
 <intent-contract>

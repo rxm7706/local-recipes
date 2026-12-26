@@ -63,6 +63,10 @@ deferred:
       variable the fresh-clone proof empties for its own children. No owner is named.
     location: src/shared/packages/pyforge-steward/tests/unit/test_cutover.py:404
     severity: low
+  - summary: "factory loop refuses a loop home whose Tier-3 backlink is missing (MRS-LOOP-002); dormant while the homes are parked, it is the one reader that fails on an absent Tier-3 path."
+    evidence: "2026-12-16, steward Story 165.12 build: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` reads the home's Tier-3 backlink and returns MRS-LOOP-002 naming the path when it cannot; `core/status.py` parks the homes (marshal Story 139.7), so `factory loop` refuses before the read. The proof of `factory loop` in one home that ends the park must create or link the backlink; listed as `repaired` in `docs/foundry/tier3-readers.toml`."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
+    severity: low
 ---
 
 # 165.12: a fresh clone with an empty Tier 3 passes the gates and can dispatch, land and mark a ticket

@@ -886,7 +886,7 @@ def test_real_roster_protected_refs_shape() -> None:
     data = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
     assert "protected_ref_prefixes" not in data
     refs = data["protected_refs"]
-    assert len(refs) == 7
+    assert len(refs) == 6
     by_ref = {entry["refname"]: entry for entry in refs}
     assert by_ref["refs/heads/loop/"]["kind"] == "operational-branch"
     # Story 118.9 (STEWRD-CAP-178): nic's GitOps branch, written by its deploy key alone.
@@ -897,14 +897,6 @@ def test_real_roster_protected_refs_shape() -> None:
     assert by_ref["refs/tags/preserve/"]["kind"] == "preserve-tag"
     assert by_ref["refs/tags/archive/"]["kind"] == "archive-tag"
     assert by_ref["refs/tags/rescue/"]["kind"] == "legacy"
-    # Story 165.9 (STEWRD-CAP-199; operator ruling 2026-12-07 (at)): the pre-bmad-v7 tag on main, one exact
-    # ref (no trailing slash), never moved or deleted.
-    assert by_ref["refs/tags/pre-bmad-v7"]["kind"] == "cutover-tag"
-    assert by_ref["refs/tags/pre-bmad-v7"]["rules"] == [
-        "deletion",
-        "update",
-        "non_fast_forward",
-    ]
     for entry in refs:
         assert entry["scope"] in ("origin", "local", "both")
         assert "rules" in entry and entry["rules"]
@@ -1158,34 +1150,6 @@ def test_unreachable_ref_deletion_allows_tag_on_main(fake_repo: Path) -> None:
     _git(["tag", "feature-tag", main_tip], fake_repo)
     result = _run(_claude_bash("git tag -d feature-tag", fake_repo), fake_repo)
     assert result.returncode == 0
-
-
-@pytest.mark.parametrize(
-    "command",
-    [
-        "git tag -d pre-bmad-v7",
-        "git push origin :refs/tags/pre-bmad-v7",
-        "gh api -X DELETE repos/o/r/git/refs/tags/pre-bmad-v7",
-    ],
-)
-def test_the_cutover_tag_cannot_be_deleted(fake_repo: Path, command: str) -> None:
-    """Story 165.9 (STEWRD-CAP-199; ruling (at)): `pre-bmad-v7` joins protected_refs, so the hook refuses its
-    deletion even where the tag sits on main, which the unreachable-ref rule alone would allow."""
-    main_tip = _ensure_origin_main(fake_repo)
-    _git(["tag", "pre-bmad-v7", main_tip], fake_repo)
-    reason = _claude_deny_reason(_run(_claude_bash(command, fake_repo), fake_repo))
-    assert reason == _real_protected_ref_deletion_reason()
-
-
-def test_a_tag_that_only_starts_with_the_cutover_tag_s_name_is_not_protected(
-    fake_repo: Path,
-) -> None:
-    """The entry is one exact ref, not a prefix: a sibling tag on main deletes as any tag on main does."""
-    main_tip = _ensure_origin_main(fake_repo)
-    _git(["tag", "pre-bmad-v7-scratch", main_tip], fake_repo)
-    result = _run(_claude_bash("git tag -d pre-bmad-v7-scratch", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert _claude_deny_reason(result) is None
 
 
 def test_unreachable_ref_deletion_fetch_remedy_without_remote_tracking(fake_repo: Path) -> None:

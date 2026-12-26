@@ -148,7 +148,6 @@ exit=0
 - The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm. Severity: low.
 - An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests. `scripts/cap_citation_rewrite.py:45` reads comments and docstrings only. Found by the second closure check of Epic 164. Severity: low.
 - The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only. The success line of STEWRD-CAP-199 names the tag. Severity: low.
-- Severity: low.
 
 ## Review
 

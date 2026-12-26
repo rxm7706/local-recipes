@@ -82,7 +82,6 @@
           "exclude": [],
           "include": [
             "refs/tags/archive/**",
-            "refs/tags/pre-bmad-v7",
             "refs/tags/preserve/**",
             "refs/tags/rescue/**"
           ]

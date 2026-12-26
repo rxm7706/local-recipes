@@ -1452,19 +1452,20 @@ status: open
 
 ### DW-3-12-1: A resumed run's retry-escalation ceilings are read from whatever policy.toml is on disk now, not the policy that governed while a story accumulated its attempt/review_cycle count
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-a-struggling-retry-runs-under-a-stronger-model-a-plan.md`
-  summary: `cli/spin.py::_apply_retry_escalation` reads `max_dev_attempts`/`max_review_cycles` off `.bmad-loop/policy.toml` as it exists AT RESUME TIME, and compares them against `DeferredStory.attempt`/`.review_cycle` -- counters that accumulated under whatever policy governed the ORIGINAL launch.
-  evidence: Confirmed via direct code reading during Story 3.12's review pass (Blind Hunter). `_apply_retry_escalation` (`cli/spin.py`) has no path back to the policy that was in effect when `run_spin` originally launched the run -- only the CURRENT on-disk file. This is a known, accepted trade-off of the story's own deliberate design choice (documented in the spec's Design Notes: "read the on-disk policy.toml rather than re-run policy.compose()... reflects exactly what THIS run was launched under, never a possibly-diverged current project policy" -- true only for the FIRST resume after any given render, not across an intervening re-render). Not fixed here: resolving this needs either persisting the launch-time ceilings alongside the run's own state (a new field on `RunState`/journal, `bmad_loop`-adjacent and out of this story's `cli/spin.py`-only surface) or accepting the drift as a documented limitation -- a design call for a follow-up story, not a mechanical patch to this one.
+  summary: `cli/loop_run.py::_apply_retry_escalation` reads `max_dev_attempts`/`max_review_cycles` off `.bmad-loop/policy.toml` as it exists AT RESUME TIME, and compares them against `DeferredStory.attempt`/`.review_cycle` -- counters that accumulated under whatever policy governed the ORIGINAL launch. If an operator re-renders the loop home's policy between a story's deferral and its resume (e.g. `marshal config --write-harness-policy`, or a later `factory loop` for a different story in the same home), raising either ceiling, a story that genuinely exhausted the LOWER, original ceiling can silently stop qualifying for escalation on its next resume -- the mechanism evaluates against a ceiling the story never actually operated under.
+  evidence: Confirmed via direct code reading during Story 3.12's review pass (Blind Hunter). `_apply_retry_escalation` (`cli/loop_run.py`) has no path back to the policy that was in effect when `run_loop` originally launched the run -- only the CURRENT on-disk file. This is a known, accepted trade-off of the story's own deliberate design choice (documented in the spec's Design Notes: "read the on-disk policy.toml rather than re-run policy.compose()... reflects exactly what THIS run was launched under, never a possibly-diverged current project policy" -- true only for the FIRST resume after any given render, not across an intervening re-render). Not fixed here: resolving this needs either persisting the launch-time ceilings alongside the run's own state (a new field on `RunState`/journal, `bmad_loop`-adjacent and out of this story's `cli/loop_run.py`-only surface) or accepting the drift as a documented limitation -- a design call for a follow-up story, not a mechanical patch to this one.
   status: closed
-  resolved: 2026-10-02 (marshal Story 82.6, spec-pyforge-marshal CAP-20, Story 3.12) `cli/spin.py::run_spin`'s launch intent now records the `[limits]` ceilings the run starts under (`limits: {max_dev_attempts, max_review_cycles}` -- the rendered policy's, else the on-disk file's, else absent), and `_plan_retry_escalation` judges a resumed run's deferred stories against the ceilings the run's OWN launch recorded (`_launch_limits_for_resume`: the `run-launch` outcome carrying the resumed `harness_run_id`, newest run directory first, an offloaded sidecar blob resolved), reading the on-disk `policy.toml` only for a launch that recorded none or a malformed record; a `policy.toml` re-rendered with a higher ceiling since the launch no longer cancels the escalation; pinned by `tests/unit/test_spin.py::test_resume_escalates_against_the_ceilings_the_launch_recorded_not_the_rerendered_policy`, `::test_resume_chained_off_a_resume_still_reads_the_launch_runs_ceilings`, `::test_resume_reads_the_ceilings_from_a_launch_intent_offloaded_to_a_sidecar`, `::test_resume_with_no_usable_recorded_ceilings_reads_the_on_disk_policy` and `::test_a_resume_reads_back_the_ceilings_a_spin_journaled` (the on-disk-only read fails the first, second, third and last).
+  resolved: 2026-10-02 (marshal Story 82.6, spec-pyforge-marshal CAP-20, Story 3.12) `cli/loop_run.py::run_loop`'s launch intent now records the `[limits]` ceilings the run starts under (`limits: {max_dev_attempts, max_review_cycles}` -- the rendered policy's, else the on-disk file's, else absent), and `_plan_retry_escalation` judges a resumed run's deferred stories against the ceilings the run's OWN launch recorded (`_launch_limits_for_resume`: the `run-launch` outcome carrying the resumed `harness_run_id`, newest run directory first, an offloaded sidecar blob resolved), reading the on-disk `policy.toml` only for a launch that recorded none or a malformed record; a `policy.toml` re-rendered with a higher ceiling since the launch no longer cancels the escalation; pinned by `tests/unit/test_loop_run.py::test_resume_escalates_against_the_ceilings_the_launch_recorded_not_the_rerendered_policy`, `::test_resume_chained_off_a_resume_still_reads_the_launch_runs_ceilings`, `::test_resume_reads_the_ceilings_from_a_launch_intent_offloaded_to_a_sidecar`, `::test_resume_with_no_usable_recorded_ceilings_reads_the_on_disk_policy` and `::test_a_resume_reads_back_the_ceilings_a_loop_journaled` (the on-disk-only read fails the first, second, third and last).
   severity: high
-  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1975-1991 `_apply_retry_escalation` reads `text = fs.read_text(policy_path)` -- the on-disk .bmad-loop/policy.toml AS IT EXISTS AT RESUME TIME -- and compares max_dev_attempts/max_review_cycles from that read against DeferredStory.attempt/.review_cycle, counters accumulated under whatever policy governed the original launch. No launch-time snapshot of these ceilings is persisted anywhere (grep for a persisted launch ceiling on RunState/journal is empty). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py `_apply_retry_escalation` reads `text = fs.read_text(policy_path)` -- the on-disk .bmad-loop/policy.toml AS IT EXISTS AT RESUME TIME -- and compares max_dev_attempts/max_review_cycles from that read against DeferredStory.attempt/.review_cycle, counters accumulated under whatever policy governed the original launch. No launch-time snapshot of these ceilings is persisted anywhere (grep for a persisted launch ceiling on RunState/journal is empty). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-3-12` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-3-12-a-struggling-retry-runs-under-a-stronger-model.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS — `cli/spin.py::_apply_retry_escalation` (`:1898`) still reads the on-disk policy at resume time; no launch-time ceilings are persisted (grep `launch.*ceiling` empty).
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py::_apply_retry_escalation` still reads the on-disk policy at resume time; no launch-time ceilings are persisted (grep `launch.*ceiling` empty).
+
 
 ### DW-3-12-2: A newly-struggling story is never named in the escalation journal once a resumed run's model is already floor-raised
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-a-struggling-retry-runs-under-a-stronger-model-a-plan.md`
@@ -1481,24 +1482,26 @@ status: open
 
   verified: 2026-09-05 — STANDS — `cli/spin.py:1997` `if from_model == to_model:` short-circuit still returns before naming newly-crossing stories.
 
-### DW-3-12-3: A model-tiering policy.toml write can land on disk before its own launch/resume intent is journaled, in both run_spin and run_resume
+### DW-3-12-3: A model-tiering policy.toml write can land on disk before its own launch/resume intent is journaled, in both run_loop and run_resume
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-a-struggling-retry-runs-under-a-stronger-model-a-plan.md`
-  summary: `cli/spin.py::run_resume` calls `_apply_retry_escalation` (which durably rewrites `.bmad-loop/policy.toml` when escalation fires) BEFORE `mint_run_id`/`create_dir_exclusive`/the intent `_append_entry` for the resume itself. If run-directory creation or the intent append then fails, the floor-raise has already taken effect on disk with zero journal record of it. This is not a new pattern introduced by Story 3.12: `run_spin`'s own pre-existing `_resolve_model_tiering` (Story 6.1/3.11-adjacent) has the IDENTICAL ordering -- its `write_policy_toml` call also lands before that launch's own intent entry.
-  evidence: Confirmed via direct diff comparison during Story 3.12's review pass (Blind Hunter). `_resolve_model_tiering` is called from `run_spin` before that function's own `mint_run_id`-and-intent-journal sequence, the same shape `_apply_retry_escalation` now mirrors in `run_resume`. The reviewer who raised it explicitly noted it "isn't a novel defect" but that Story 3.12 "extends the same unaudited-mutation risk to a second, more consequential write (one that changes which model the NEXT engine process uses)". Consequence is bounded in practice: a lost journal entry does not lose the escalation itself (the file is already written), only the evidentiary record of why -- and a later resume's own read-back would simply find the model already at its floor-raised value (idempotent, no re-fire). Not fixed here: reordering either call site to write-after-journal is a shared fix across BOTH `_resolve_model_tiering` (run_spin) and `_apply_retry_escalation` (run_resume), out of this story's own narrower Surface.
+  summary: `cli/loop_run.py::run_resume` calls `_apply_retry_escalation` (which durably rewrites `.bmad-loop/policy.toml` when escalation fires) BEFORE `mint_run_id`/`create_dir_exclusive`/the intent `_append_entry` for the resume itself. If run-directory creation or the intent append then fails, the floor-raise has already taken effect on disk with zero journal record of it. This is not a new pattern introduced by Story 3.12: `run_loop`'s own pre-existing `_resolve_model_tiering` (Story 6.1/3.11-adjacent) has the IDENTICAL ordering -- its `write_policy_toml` call also lands before that launch's own intent entry.
+  evidence: Confirmed via direct diff comparison during Story 3.12's review pass (Blind Hunter). `_resolve_model_tiering` is called from `run_loop` before that function's own `mint_run_id`-and-intent-journal sequence, the same shape `_apply_retry_escalation` now mirrors in `run_resume`. The reviewer who raised it explicitly noted it "isn't a novel defect" but that Story 3.12 "extends the same unaudited-mutation risk to a second, more consequential write (one that changes which model the NEXT engine process uses)". Consequence is bounded in practice: a lost journal entry does not lose the escalation itself (the file is already written), only the evidentiary record of why -- and a later resume's own read-back would simply find the model already at its floor-raised value (idempotent, no re-fire). Not fixed here: reordering either call site to write-after-journal is a shared fix across BOTH `_resolve_model_tiering` (run_loop) and `_apply_retry_escalation` (run_resume), out of this story's own narrower Surface.
   status: closed
+  resolved: 2026-10-02 (marshal Story 82.6, spec-pyforge-marshal CAP-19 and CAP-20, Story 3.12) neither `policy.toml` rewrite precedes its own intent any more: `cli/loop_run.py::_resolve_model_tiering` returns a `_TierPolicyWrite` plan instead of writing and `run_loop` applies it (`_write_tier_policy`, MRS-LOOP-015 degrade unchanged) after the launch intent -- which names it as `policy_change` (`from_model`, `to_model`, `governing_difficulty`, `stories`) -- is durable; `_plan_retry_escalation` likewise returns a plan and `run_resume` journals its intent (naming the attempted `escalated`/`escalated_stories`/`from_model`/`to_model`) before `_write_retry_escalation` (MRS-LOOP-016 degrade unchanged), with `escalation_applied` on both outcome payloads and `data["escalated"]` true only once the write took effect; a failed run-directory creation or intent append leaves the file byte-identical; pinned by `tests/unit/test_loop_run.py::test_loop_failing_before_its_intent_is_durable_leaves_policy_toml_byte_identical`, `::test_resume_failing_before_its_intent_is_durable_leaves_policy_toml_unchanged`, `::test_loop_journals_the_policy_change_before_it_writes_policy_toml` and `::test_resume_journals_the_floor_raise_before_it_writes_policy_toml` (the old write-first ordering fails all four).
   severity: high
-  verified: 2026-10-01 — STANDS — cli/spin.py:1643 `_resolve_model_tiering(...)` runs before `mint_run_id(...)` at line 1673 in run_spin; cli/spin.py:2283 `_apply_retry_escalation(fs, home, status_snapshot.deferred, findings)` runs before `mint_run_id(...)` at line 2296 in run_resume. Both durably rewrite policy.toml before the launch/resume's own intent is journaled, so a subsequent run-directory-creation or intent-append failure leaves the floor-raise on disk with no journal record of it. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — cli/loop_run.py `_resolve_model_tiering(...)` runs before `mint_run_id(...)` in run_loop; cli/loop_run.py `_apply_retry_escalation(fs, home, status_snapshot.deferred, findings)` runs before `mint_run_id(...)` in run_resume. Both durably rewrite policy.toml before the launch/resume's own intent is journaled, so a subsequent run-directory-creation or intent-append failure leaves the floor-raise on disk with no journal record of it. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-3-12-3` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-3-12-a-struggling-retry-runs-under-a-stronger-model.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS — ordering unchanged: `_resolve_model_tiering(` at `cli/spin.py:1636` precedes `mint_run_id(` at `:1642`; `_apply_retry_escalation(` at `:2277` precedes `:2290`.
+  verified: 2026-09-05 — STANDS — ordering unchanged: `_resolve_model_tiering(` at `cli/loop_run.py` precedes `mint_run_id(`; `_apply_retry_escalation(` precedes the resume's own `mint_run_id(`.
+
 
 ### DW-3-12-4: A TOML serialization failure ahead of the atomic policy.toml write is never wrapped in HarnessPolicyWriteError, in both write_policy_toml and its new sibling write_policy_document
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-a-struggling-retry-runs-under-a-stronger-model-a-plan.md`
-  summary: This mirrors a PRE-EXISTING shape: `write_policy_toml`'s own `render_policy_toml(...)` call (which itself calls `tomlkit.dumps` internally) is equally unwrapped, and predates this story.
+  summary: `adapters/harness_bmadloop.py::write_policy_document`'s `tomlkit.dumps(doc)` call runs OUTSIDE `_atomic_write_policy_text`'s own try/except, so a serialization failure there would propagate as a raw exception rather than the `HarnessPolicyWriteError` `cli/loop_run.py::_apply_retry_escalation` explicitly catches to degrade to `MRS-LOOP-016` (WARN). This mirrors a PRE-EXISTING shape: `write_policy_toml`'s own `render_policy_toml(...)` call (which itself calls `tomlkit.dumps` internally) is equally unwrapped, and predates this story.
   evidence: Confirmed via direct code reading during Story 3.12's review pass (Edge Case Hunter). `write_policy_document`'s body is `text = tomlkit.dumps(doc); return _atomic_write_policy_text(text, loop_home)` -- the `dumps` call is not inside the try. `write_policy_toml`'s own body has the identical shape (`text = render_policy_toml(...)` before the same `_atomic_write_policy_text` call), confirmed unchanged by this story's diff. Practical risk is low: `tomlkit.dumps` over a document already successfully round-tripped through `tomlkit.parse` plus one scalar-string key assignment is not a realistic failure mode in normal operation. Not fixed here: widening the try/except (or moving the dumps call inside it) is a shared fix across both functions, out of this story's own narrower Surface, and belongs with DW-FU-3-12-3's write-ordering fix as one coordinated hardening pass over `_atomic_write_policy_text`'s two callers.
   status: resolved
   resolution: 2026-11-29 — fixed: policy serialization failures raise HarnessPolicyWriteError, a rebase merge omits the subject, and top_level_verbs is the parser registry. (deferral burn-down, Story 134.2)
@@ -1511,6 +1514,7 @@ status: open
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-3-12-a-struggling-retry-runs-under-a-stronger-model.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `adapters/harness_bmadloop.py::write_policy_document` still runs `text = tomlkit.dumps(doc)` outside `_atomic_write_policy_text`'s try.
+
 
 ### DW-3-13-1: Policy-vocabulary key-count literals in cli/config.py's comments and two test names were already stale before this story added an 11th seed key adjacent to them, and are not self-correcting
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-the-parallel-fan-out-clamp-is-surfaced-not-silen-plan.md`
@@ -2244,7 +2248,7 @@ status: open
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
   severity: low
-  resolution: 2026-10-01 — obsolete: The cited artifact, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md, was folded/absorbed into spec-pyforge-marshal on 2026-09-16 (frontmatter `status: absorbed`, body disposed -- the file is now 13 lines pointing to its own .memlog.md). The absorbing spec's compact entry (specs/spec-pyforge-marshal/SPEC.md:386-388, CAP-52) makes no 'unfiled' status claim. The authoritative sources already correctly record the filing: docs/dreams/bmad-loop-baseline-drift.md:126 '### Filed issue (was DRAFT -- filed 2026-08-23)' and :229 'Filed coordinated issue https://github.com/bmad-code-org/bmad-loop/issues/701'; Story 20.3's own tracked spec (specs/spec-20-3-the-gated-upstream-filing.md:74,…
+  resolution: 2026-10-01 — obsolete: the Spec this row cites was absorbed into marshal's on 2026-09-16, and the capability's line in marshal's ticket makes no claim that the issue is unfiled (_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:357, MARSHL-CAP-52). The filing is on record: bmad-loop issue 701, filed 2026-08-23 (docs/dreams/pyforge-marshal.md, in the entry on the baseline drift).
   verified: 2026-10-01 — OBSOLETE — evidence in resolution. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -2399,7 +2403,7 @@ status: open
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  resolution: 2026-10-01 — obsolete: docs/dashboard/index.html and docs/dashboard/check_render.js no longer exist (ls docs/dashboard/ shows only kedro-viz/, __pycache__/, README.md). git log confirms deletion: commit e07834580d 'chore(steward): delete Guildhall generator and inbound refs (30.2)', and tickets.toml:2040 'Story 30.2: Delete the generator and its inbound refs'.
+  resolution: 2026-10-01 — obsolete: `docs/dashboard/index.html` and `docs/dashboard/check_render.js` do not exist; steward Story 30.2 deleted the generator and its inbound references.
   verified: 2026-10-01 — OBSOLETE — evidence in resolution. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -2746,7 +2750,7 @@ status: open
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  resolution: 2026-11-29 — obsolete: Polish on an archived SPEC body is moot (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — obsolete: the parent Spec left the live tree on 2026-10-27, so polish on its body is moot (deferral burn-down, Story 134.1)
   verified: 2026-10-01 — STANDS — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:347-349: CAP-39 ('Living factory docs re-grounded, with a named owner' <- spec-bmad-611-era-alignment CAP-7) still has only '(see absorbed Spec memlog)' for both intent and success -- no dated prose in the body itself. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -3167,14 +3171,15 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-run-identity-and-the-journal-writer-plan.md`
   summary: Story 3.1 shipped only the pure `core/journal.py` mechanism (`Phase`, `JournalEntryId`, `JournalEntry`/`build_entry`, `mint_run_id`, `PreparedWrite`/`prepare_for_write`) plus `FsPort.append_line`/`create_dir_exclusive` and their `LocalFs` implementations -- nothing in the codebase calls any of the three end-to-end. `marshal run`/`marshal launch` (Story 3.3, "Detached launch with scoped story selection", `backlog`) is the first real caller: it must mint a run id, `create_dir_exclusive` the run directory, and `append_line` the first `intent` entry before spawning the harness.
-  evidence: Confirmed live during Story 3.1's implementation: `find src -iname '*journal*'` returned nothing before this story; after it, `grep -rn "mint_run_id\|create_dir_exclusive\|append_line" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/` returns nothing -- zero CLI call sites. Proven live by `tests/unit/test_spin.py` (fake-port orchestration, incl. `test_spin_happy_path_mints_run_id_journals_and_spawns` and `test_spin_journals_the_intent_before_calling_harness_spin`) and `tests/unit/test_harness_bmadloop_spin.py` (the adapter's own `spin`/`attach`/`run_foreground` mechanics). `grep -rn "mint_run_id\|create_dir_exclusive\|append_line" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/` now returns real call sites in `cli/spin.py`.
+  evidence: Confirmed live during Story 3.1's implementation: `find src -iname '*journal*'` returned nothing before this story; after it, `grep -rn "mint_run_id\|create_dir_exclusive\|append_line" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/` returns nothing -- zero CLI call sites. Story 3.1's own spec Never clause explicitly scopes CLI wiring out ("no CLI command is wired: nothing in the codebase mints an invocation yet ... this story ships the buildable primitives a future launch command will call"), mirroring Stories 2.4/2.5/2.6's identical precedent. update (Story 3.3): CLOSED. `cli/loop_run.py::run_loop` (`marshal factory loop`) is now the first real end-to-end caller of all three primitives: it mints the run id via `core.journal.mint_run_id` (AD-25), `FsPort.create_dir_exclusive`s the run's own directory under the loop home's local Tier-3 store, `FsPort.append_line`s an `intent` entry (kind `"run-launch"`, `fsync=True`) BEFORE calling the new `HarnessPort.launch_loop` detached-launch primitive, and `append_line`s a matching `outcome` entry (`fsync=False`, `intent_id` set) after -- AD-6's write-before-act, satisfied end-to-end for the first time. Proven live by `tests/unit/test_loop_run.py` (fake-port orchestration, incl. `test_loop_happy_path_mints_run_id_journals_and_spawns` and `test_loop_journals_the_intent_before_calling_harness_loop`) and `tests/unit/test_harness_bmadloop_launch.py` (the adapter's own `factory loop`/`attach`/`run_foreground` mechanics). `grep -rn "mint_run_id\|create_dir_exclusive\|append_line" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/` now returns real call sites in `cli/loop_run.py`.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  resolution: RESOLVED 2026-09-05 — closed by Story 3.3, as the entry's own update already records: `cli/spin.py:34,293` mints via `core.journal.mint_run_id`, creates the run directory exclusively and appends the `intent` entry before `HarnessPort.spin`. Status flipped to match the body.
+  resolution: RESOLVED 2026-09-05 — closed by Story 3.3, as the entry's own update already records: `cli/loop_run.py` mints via `core.journal.mint_run_id`, creates the run directory exclusively and appends the `intent` entry before `HarnessPort.launch_loop`. Status flipped to match the body.
   status: resolved
 
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/3 present (absent: _bmad-output/implementation-artifacts/spec-3-1-run-identity-and-the-journal-writer.md, tests/unit/test_harness_bmadloop_spin.py, tests/unit/test_spin.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/3 present (absent: _bmad-output/implementation-artifacts/spec-3-1-run-identity-and-the-journal-writer.md, tests/unit/test_harness_bmadloop_launch.py, tests/unit/test_loop_run.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — RESOLVED — closed by Story 3.3, as the entry's own update already records: `cli/spin.py:34,293` mints via `core.journal.mint_run_id`, creates the run directory exclusively and appends the `intent` entry before `HarnessPort.spin`. Status flipped to match the body.
+  verified: 2026-09-05 — RESOLVED — closed by Story 3.3, as the entry's own update already records: `cli/loop_run.py` mints via `core.journal.mint_run_id`, creates the run directory exclusively and appends the `intent` entry before `HarnessPort.launch_loop`. Status flipped to match the body.
+
 
 ### DW-FU-3-1-3: `core.journal.prepare_for_write`'s 4 KiB sidecar decision measures only `entry.payload`'s own serialized byte length, so an inlined journal LINE (payload plus the `id`/`ts`/`run_id`/`kind`/`phase`/optional `story`/`intent_id` envelope) can land modestly over 4096 bytes even when the payload itself sits right at the threshold -- the architecture's own AD-30 text says "a LINE exceeding 4 KiB stores its payload in a sidecar blob", while this story's governing tickets.toml AC says "PAYLOADS over 4 KiB go to a sidecar blob"; the implementation follows the AC (the contract of record this story's spec preserved verbatim), not AD-30's looser prose.
 
@@ -3447,6 +3452,24 @@ status: open
   resolution: 2026-10-04 (marshal Story 86.3) `_journal_fleet_cycle` uses `cli/deploy.py::_deploy_writer_id("fleet-drain")`.
   verified: 2026-10-04 — RESOLVED — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5482-5484 `_journal_fleet_cycle` calls `cli/deploy.py::_deploy_writer_id("fleet-drain")`; pinned by src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py:3584 `test_two_fleet_drain_cycles_in_one_campaign_mint_distinct_writer_ids`.
 
+### DW-FU-3-3-2: `marshal factory loop` has no guard against launching a SECOND detached `bmad-loop run` for a project that already has one live -- nothing in `run_loop`'s precondition gates (nor any `MRS-LOOP-*` code) checks for an already-active run before minting a new run id and spawning another.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
+  summary: `marshal factory loop` has no guard against launching a SECOND detached `bmad-loop run` for a project that already has one live -- nothing in `run_loop`'s precondition gates (nor any `MRS-LOOP-*` code) checks for an already-active run before minting a new run id and spawning another.
+  evidence: Flagged during Story 3.3's review pass (Blind Hunter and Edge Case Hunter, independently). The story's own detach-and-return-promptly design removes the one thing that previously made an accidental concurrent `bmad-loop run` invocation hard to trigger -- a blocking foreground command occupying the terminal. `bmad-loop run` itself (the installed 0.9.0 `cmd_run`) also carries no such check (only `worktree_clean`/base-skills gates), so two concurrent engines could drive the same project's story feed, journal, and working tree simultaneously. Not fixed in this story: whether concurrent runs should even be disallowed, and at what granularity (per loop home? per story? per epic?), is a genuine product decision no AC in this story's spec makes -- Story 3.4's supervisor (which tracks process liveness) is the more natural home for an answer than a mechanical precondition patch here.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: closed
+  severity: high
+  resolution: 2026-10-02 — resolved by Stories 28.24 and 34.1 (operator ruling, Story 82.7 re-spec): `marshal factory loop` already refuses a second launch against a live loop home before minting a run id.
+  verified: 2026-10-02 — RESOLVED — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py (the "Story 34.1" block) calls src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1774 `loop_home_in_flight_conflict` and refuses with MRS-DISP-021, naming the run and its pids; src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py `test_loop_refuses_a_second_launch_when_prior_run_is_still_live` pins it with its twin. The 2026-10-01 STANDS line below grepped for 'already'/'live'/'concurrent' and missed the guard.
+
+  verified: 2026-10-01 — STANDS — cli/loop_run.py -- no already-live/concurrent-run guard anywhere in run_loop (grep for 'already'/'live'/'concurrent' hits only unrelated docstring prose); MRS-LOOP codes run 001 through 012 with none covering this precondition. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — no already-live guard in `cli/loop_run.py::run_loop` (grep for `already`/`live`/`concurrent` hits only post-launch comments); a second `marshal factory loop` still mints a second run. Matches the standing memory note that `factory loop` does not serialize.
+
+
 ### DW-FU-3-3-3: A `KeyboardInterrupt` landing during `spin`'s bounded `harness_run_id` poll (after the child process has already been spawned via `Popen`, and after the `intent` journal entry was already fsynced) escapes `run_spin` uncaught, so the matching `outcome` entry is never written -- the detached `bmad-loop run` process is alive and correctly running headless, but its launch's journal entry stays a permanently-open `intent`.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
@@ -3460,6 +3483,38 @@ status: open
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/spin.py` still has no `KeyboardInterrupt` handling around the spawn-through-outcome-write region (the only mentions, `:1419,1564`, are comments about `main()`'s catch set).
+
+### DW-FU-3-3-4: `factory loop`'s bounded `harness_run_id` poll never asks whether the spawned child is still alive, so a `bmad-loop run` that launches and then exits within milliseconds -- most commonly on `cmd_run`'s own `verify.worktree_clean()` refusal, which returns 1 BEFORE printing its "run ... starting" line -- is reported as a successful detached launch: `MRS-LOOP-004` at WARN, exit 0, the dead pid journaled in the `outcome` entry, and the full poll window burned waiting for a line that can never arrive.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
+  summary: `factory loop`'s bounded `harness_run_id` poll never asks whether the spawned child is still alive, so a `bmad-loop run` that launches and then exits within milliseconds -- most commonly on `cmd_run`'s own `verify.worktree_clean()` refusal, which returns 1 BEFORE printing its "run ... starting" line -- is reported as a successful detached launch: `MRS-LOOP-004` at WARN, exit 0, the dead pid journaled in the `outcome` entry, and the full poll window burned waiting for a line that can never arrive.
+  evidence: Flagged during Story 3.3's second review pass (Blind Hunter and Edge Case Hunter, independently, both verified live: a child exiting 1 after ~10 ms still costs the full 5.01 s window and yields `LoopLaunchResult(pid=..., harness_run_id=None)` -> exit 0). `_poll_for_harness_run_id(log_path)` never receives the `Popen` object, so a dead child is indistinguishable from a slow one, and the real error text sits unread in `harness.log`. A CI wrapper doing `marshal factory loop acme && echo launched` therefore reports success for a run that never began. NOT fixed in this pass because the story's contract covers this case and answers it deliberately the other way: its I/O matrix's `harness_run_id`-unconfirmed row (trigger: "the redirected log never shows the 'starting' line within the poll window") specifies exactly the current behaviour -- "spawn still counted a success (pid known)", exit 0, WARN -- consistent with `MRS-LOOP-003`'s own "raise only when the process could not be LAUNCHED at all", and the story's Never clause ("do not attach a supervisor -- `factory loop` launches and returns; nothing watches the process after this story") puts child-liveness inspection in Story 3.4's scope. Changing the verdict here would contradict the frozen contract; Story 3.4's supervisor, which already tracks process liveness, is the coherent owner -- alongside the two lifecycle items already logged above.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  resolution: RESOLVED 2026-10-02 — Story 82.7: `_poll_for_harness_run_id(self, log_path, pid)` now reads `_child_exited(pid)` (`os.waitpid(pid, WNOHANG)`, which reaps an unreaped zombie; `ChildProcessError` falls back to `PosixProcess.is_alive`) at each step BEFORE reading `harness.log`; a child that exited with no starting line ends the poll at once and raises `HarnessError` naming the pid and quoting the log's tail, which `cli/loop_run.py` already maps to `MRS-LOOP-003` (non-zero exit, FAILED `outcome` entry with `error` carrying "exited"). A live child at the deadline still returns `None` -> `MRS-LOOP-004` WARN, exit 0. Story 34.1's `MRS-DISP-021` guard is unchanged.
+  status: closed
+  severity: high
+  verified: 2026-10-02 — CLOSED — adapters/harness_bmadloop.py:1565-1605 `_poll_for_harness_run_id` takes the pid and reads `_child_exited` (:1208) before the log (:1584), redacting the log text before `_log_tail` (:1223) quotes it; tests/unit/test_harness_bmadloop_launch.py `test_loop_raises_harness_error_at_once_when_the_child_exits_before_its_starting_line` (real child, exit 1, 10 s window), :448 `test_poll_reads_the_exit_probe_before_the_log` and tests/unit/test_loop_run.py `test_loop_a_child_that_exits_before_its_starting_line_is_a_failed_launch` (MRS-LOOP-003, FAILED outcome entry) fail with the probe removed (mutation run of those two files: 8 failed, 243 passed) and pass with it: `pytest tests/unit/test_harness_bmadloop_launch.py tests/unit/test_loop_run.py -m "not slow"` exit 0 (251 passed, 1 deselected); full suite (earlier run, to be refreshed at landing): `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exit 0 (10813 passed, 1 skipped); `pixi run --frozen -e pyforge-ci pyforge-deps-test` exit 0.
+  verified: 2026-10-01 — STANDS — adapters/harness_bmadloop.py:1514 `_poll_for_harness_run_id(self, log_path: Path)` still receives only the log path, no Popen/poll()/returncode consultation. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `adapters/harness_bmadloop.py:1333` `_poll_for_harness_run_id(self, log_path)` still receives only the log path — no `Popen`/`poll()`/`returncode` consult, so a child that dies before printing still burns the full window.
+
+
+### DW-FU-3-3-5: The preview list journaled as "the resolved story list" ignores story STATUS, so under `--max-count` it can name stories the harness will provably not run: on a feed of `1-1 done, 1-2 done, 1-3 backlog`, `marshal factory loop acme --max-count 1` journals `payload.preview == ["1.1"]` while `bmad-loop run --max-stories 1` actually executes `1-3-third`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
+  summary: The preview list journaled as "the resolved story list" ignores story STATUS, so under `--max-count` it can name stories the harness will provably not run: on a feed of `1-1 done, 1-2 done, 1-3 backlog`, `marshal factory loop acme --max-count 1` journals `payload.preview == ["1.1"]` while `bmad-loop run --max-stories 1` actually executes `1-3-third`.
+  evidence: Flagged during Story 3.3's second review pass (Blind Hunter, verified live). `bmad_loop.sprintstatus.select_actionable` filters on `s.status in ACTIONABLE_STATUSES` before applying the count; `HarnessPort.story_feed_keys` returns bare key strings and discards the statuses, so `cli/loop_run.py::_filter_preview` cannot apply that filter even in principle. DISTINCT from the preview-grammar narrowness rejected in the first review pass: that one makes the preview merely NARROWER than the real selection (an unresolvable `--story` previews empty), which the spec's own Never clause and Design Notes sanction; this one makes it AFFIRMATIVELY WRONG about which stories will run, in the artifact the AC names ("the resolved story list is ... recorded in the journal"). Not fixed in this pass: the spec's Design Notes explicitly frame the preview as a best-effort, non-authoritative echo, and the only coherent fix widens `HarnessPort.story_feed_keys`'s return type to carry statuses -- a port-contract change touching the AD-3 seam and the AD-38 raw-population rule that reads on it, which no AC in this story asks for.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: open
+  severity: medium
+  verified: 2026-10-01 — STANDS — adapters/harness_bmadloop.py:1456-1489 `story_feed_keys` returns bare key strings with no status field; cli/loop_run.py's own `_filter_preview` docstring still says it is 'deliberately NOT select_actionable's full matching grammar'. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `adapters/harness_bmadloop.py:1301-1307` `story_feed_keys` still returns bare keys (`stories` then `unknown_keys`) and `cli/loop_run.py` `_filter_preview` is 'deliberately NOT `select_actionable`'s full matching grammar'; the preview is still status-blind.
+
 
 ### DW-FU-3-3-6: `--foreground` bypasses the AD-38 feed-completeness gate entirely -- it returns from `run_spin` before `story_feed_error`/`story_feed_keys`/`resolve_feed` are ever called -- so a story feed containing a key that fails `core.identity.normalize` refuses the detached launch with `MRS-IDENT-001` but launches perfectly happily behind the flag, and the resulting run produces no Marshal run id and no journal entries at all.
 
@@ -3491,6 +3546,21 @@ status: open
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — no `build_entry(... story=...)` call in `cli/spin.py` (grep empty); launch entries still default `story=None`.
+
+### DW-FU-3-3-8: `run_loop`'s launch gates assume the harness's story feed is ALWAYS `sprint-status`, but bmad-loop 0.9.0 supports a second story source (`[stories].source = "stories"`, folder+id dispatch off a typed `stories.yaml` beside the Spec file) -- so on a loop home configured that way, `marshal factory loop` reads a feed the harness will never consult: it refuses the launch outright with `MRS-LOOP-005` when no sprint-status file exists, and where a stale one does exist it journals an AD-38 `resolved N of M` and a preview derived from stories the run cannot dispatch.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
+  summary: `run_loop`'s launch gates assume the harness's story feed is ALWAYS `sprint-status`, but bmad-loop 0.9.0 supports a second story source (`[stories].source = "stories"`, folder+id dispatch off a typed `stories.yaml` beside the Spec file) -- so on a loop home configured that way, `marshal factory loop` reads a feed the harness will never consult: it refuses the launch outright with `MRS-LOOP-005` when no sprint-status file exists, and where a stale one does exist it journals an AD-38 `resolved N of M` and a preview derived from stories the run cannot dispatch.
+  evidence: Flagged during Story 3.3's third review pass (Edge Case Hunter). Verified against the installed bmad_loop 0.9.0: `policy.py` defines `STORIES_SOURCES = {"sprint-status", "stories"}` and validates `stories.source`, `cli.py:672` branches the whole run on `pol.stories.source == "stories"`, and `stories_engine.py:110` sets `state.source = "stories"` for that path. Marshal's side is sprint-status-only by construction -- `BmadLoopHarness.story_feed_error` ends in `sprintstatus.load(paths.sprint_status)` and `story_feed_keys` reads the same object's `stories`/`unknown_keys`. PRE-EXISTING, not caused by this story: both methods shipped earlier (Story 1.7's preflight has the identical blind spot); Story 3.3 is the first caller to make the assumption BLOCKING, which is what surfaced it. Not fixed in this pass: this story's Always bullet freezes the order of operations around `story_feed_error` -> `story_feed_keys` -> `resolve_feed`, so teaching Marshal the second source is a `HarnessPort` contract change (a source-aware feed reader behind the AD-3 seam, plus what AD-38's raw population and `--epic` even mean under folder+id dispatch) that no AC in this story asks for.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: open
+  severity: medium
+  verified: 2026-10-01 — STANDS — adapters/harness_bmadloop.py -- no `stories.source`/`"stories"` handling anywhere (grep empty); `story_feed_error`/`story_feed_keys` are unconditionally `sprintstatus.load(paths.sprint_status)`-based. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — no `stories.source`/`"stories"` handling in `adapters/harness_bmadloop.py` (grep empty); the feed reader is still sprint-status-only.
+
 
 ### DW-FU-3-3-9: FR-57's journal clause ("both versions appear in the journal for every run") still has no owner -- Story 3.3 is the story an earlier ledger entry designated as its trigger (the first to spawn a harness process and write a real `outcome` entry), and it shipped without writing `marshal_version`/`harness_version` into that payload.
 
@@ -3524,22 +3594,39 @@ status: open
 
   verified: 2026-09-05 — STANDS — `adapters/harness_bmadloop.py:1301-1307` still concatenates `stories` then `unknown_keys` (per-group, not file order) and returns bare strings.
 
-### DW-FU-3-3-11: When the `intent` journal write fails, `run_spin` returns without removing the run directory it created moments earlier, so repeated transient write failures accumulate empty `runs/<run-id>/` directories in the CANONICAL Tier-3 store (permanent, teardown-surviving), each indistinguishable under `core.journal.fold` from a run that legitimately produced no entries.
+### DW-FU-3-3-11: When the `intent` journal write fails, `run_loop` returns without removing the run directory it created moments earlier, so repeated transient write failures accumulate empty `runs/<run-id>/` directories in the CANONICAL Tier-3 store (permanent, teardown-surviving), each indistinguishable under `core.journal.fold` from a run that legitimately produced no entries.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
-  summary: When the `intent` journal write fails, `run_spin` returns without removing the run directory it created moments earlier, so repeated transient write failures accumulate empty `runs/<run-id>/` directories in the CANONICAL Tier-3 store (permanent, teardown-surviving), each indistinguishable under `core.journal.fold` from a run that legitimately produced no entries.
-  evidence: Flagged during Story 3.3's fourth review pass (Blind Hunter), reproduced with the module's own fakes: with `append_line` failing, `fs.created_dirs` is 1 and zero lines are appended; a retry mints a fresh run id and a fresh directory. Not fixed in this pass: removing a directory Marshal just created inside the canonical store is not obviously right -- an empty run directory is also evidence that a launch was attempted, which AD-6's ordering deliberately leaves behind, and `FsPort` exposes `remove_empty_dir` but using it on a failure path introduces a second, opposite write into the same store. Whether to clean up, leave the evidence, or have `fold` learn to report entry-less run directories is a journal-semantics decision no AC in this story makes.
+  summary: When the `intent` journal write fails, `run_loop` returns without removing the run directory it created moments earlier, so repeated transient write failures accumulate empty `runs/<run-id>/` directories in the CANONICAL Tier-3 store (permanent, teardown-surviving), each indistinguishable under `core.journal.fold` from a run that legitimately produced no entries.
+  evidence: Flagged during Story 3.3's fourth review pass (Blind Hunter), reproduced with the module's own fakes: with `append_line` failing, `fs.created_dirs` is 1 and zero lines are appended; a retry mints a fresh run id and a fresh directory. The AD-6 write-before-act invariant itself HOLDS (no process is spawned -- pinned by a new test this pass), and the failure is correctly reported as `MRS-LOOP-003`, so this is litter, not corruption or a false green. Not fixed in this pass: removing a directory Marshal just created inside the canonical store is not obviously right -- an empty run directory is also evidence that a launch was attempted, which AD-6's ordering deliberately leaves behind, and `FsPort` exposes `remove_empty_dir` but using it on a failure path introduces a second, opposite write into the same store. Whether to clean up, leave the evidence, or have `fold` learn to report entry-less run directories is a journal-semantics decision no AC in this story makes.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: closed
   severity: low
-  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
-  verified: 2026-10-04 — RESOLVED — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1962 `fs.remove_empty_dir(run_dir)` on intent-append `except FsError`; pinned by src/shared/packages/pyforge-marshal/tests/unit/test_spin.py:3899 `test_spin_failed_launch_intent_append_removes_the_run_directory`.
-  verified: 2026-10-01 — NEEDS-DECISION — cli/spin.py -- no `remove_empty_dir` call anywhere (grep empty); a failed intent-journal write still leaves the freshly-created run directory behind in the canonical Tier-3 store. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
-  decision: On an intent-write failure in run_spin, should the just-created (now-empty) run directory be removed, left as evidence a launch was attempted (AD-6's own write-before-act ordering), or should fold() instead learn to report an entry-less run distinctly from a corrupted one?
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
+  resolution: 2026-10-04 (marshal Story 86.3) best-effort `fs.remove_empty_dir(run_dir)` on failed launch-intent append; still MRS-LOOP-003.
+  verified: 2026-10-04 — RESOLVED — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py::run_loop calls `fs.remove_empty_dir(run_dir)` when the intent append raises `FsError`; pinned by src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py::test_loop_failed_launch_intent_append_removes_the_run_directory.
+  verified: 2026-10-01 — NEEDS-DECISION — cli/loop_run.py -- no `remove_empty_dir` call anywhere (grep empty); a failed intent-journal write still leaves the freshly-created run directory behind in the canonical Tier-3 store. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  decision: On an intent-write failure in run_loop, should the just-created (now-empty) run directory be removed, left as evidence a launch was attempted (AD-6's own write-before-act ordering), or should fold() instead learn to report an entry-less run distinctly from a corrupted one?
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS — no `remove_empty_dir` call in `cli/spin.py` (grep empty); a failed intent write still leaves the fresh run directory behind.
+  verified: 2026-09-05 — STANDS — no `remove_empty_dir` call in `cli/loop_run.py` (grep empty); a failed intent write still leaves the fresh run directory behind.
+
+
+### DW-FU-3-3-12: `factory loop`'s `harness_run_id` poll window is a hard-coded 5.0 s module constant with no policy knob, and the installed bmad-loop 0.9.0 does a config load, a policy load, a sprint-status load, a `git` worktree-clean check and a skills reconcile BEFORE printing the "run {id} starting" line the poll waits for -- so on a large or cold repo a perfectly healthy detached run reports `harness_run_id: null` plus an `MRS-LOOP-004` WARN telling the operator its run "could not be confirmed".
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-detached-launch-with-scoped-story-selection-plan.md`
+  summary: `factory loop`'s `harness_run_id` poll window is a hard-coded 5.0 s module constant with no policy knob, and the installed bmad-loop 0.9.0 does a config load, a policy load, a sprint-status load, a `git` worktree-clean check and a skills reconcile BEFORE printing the "run {id} starting" line the poll waits for -- so on a large or cold repo a perfectly healthy detached run reports `harness_run_id: null` plus an `MRS-LOOP-004` WARN telling the operator its run "could not be confirmed".
+  evidence: Flagged during Story 3.3's fourth review pass (Blind Hunter). The pre-print sequence was read live in the installed 0.9.0 `cli.py::cmd_run`; `_LOOP_LOG_POLL_TIMEOUT_S = 5.0` in `adapters/harness_bmadloop.py` is the only place the window is expressed. DISTINCT from the already-deferred dead-child false GREEN (a child that exits before printing): this is a false WARNING on a live, correct run, and its remedy is a knob rather than a liveness check. Bounded consequence -- the degrade path is contract-sanctioned ("degrading to `None` if the window elapses first"), the verdict is WARN not ERROR, and the fourth pass's predecessor already made the warning actionable by naming the log path. Not fixed in this pass: the spec's Always bullet specifies only "a bounded poll (a few seconds, never indefinite)", which 5.0 s satisfies, and making it configurable means deciding where it lives (a `core/policy.py` key? an env var? a `--wait` flag?) -- a policy-surface decision no AC asks for.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: open
+  severity: low
+  verified: 2026-10-01 — STANDS — adapters/harness_bmadloop.py:1174 `_LOOP_LOG_POLL_TIMEOUT_S = 5.0` is still a bare module constant; no matching key exists in core/policy.py. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-3-detached-launch-with-scoped-story-selection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `adapters/harness_bmadloop.py:992` `_LOOP_LOG_POLL_TIMEOUT_S = 5.0` is still a module constant with no policy key (`core/policy.py` has none).
+
 
 ### DW-FU-3-4-2: The supervisor's own tick samples `SessionObserverPort.pane_content(run_id)`/`.mtime(log_path)` with placeholder arguments -- Marshal's own run id (which no live tmux session is ever actually named after -- `bmad_loop` names its own session `f"bmad-loop-{harness_run_id}"`, keyed by the HARNESS's own self-minted id, not Marshal's) and the supervisor's own redirected log (not an adapter-written usage file, which does not exist anywhere in this codebase yet) -- so every real pane/mtime sample this story wires degrades to `None`/an unrelated file's timestamp in practice, never a value a future decision core could act on meaningfully.
 
@@ -3610,6 +3697,22 @@ status: open
 
   verified: 2026-09-05 — STANDS — narrowed: the detach `reason` vocabulary has widened (`idle-deferred`, `budget-*-exceeded`, `escalation-paused`), but there is still no `import signal` anywhere in `supervisor/__main__.py`, so SIGTERM/SIGHUP/`pkill` still leave an open `supervisor-attach` with no detach entry.
 
+### DW-FU-3-4-7: The supervisor spawn is the only externally-visible action `run_loop` takes that is never recorded in the journal on EITHER branch -- success reports `data["supervisor_pid"]` to stdout, failure reports `MRS-LOOP-007` to stdout, and neither reaches `journal.jsonl` -- so "this run was launched unsupervised" survives only as the transient stdout of a fire-and-forget command, invisible to every later reader of the run's own single source of truth.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-supervisor-process-lifecycle-plan.md`
+  summary: The supervisor spawn is the only externally-visible action `run_loop` takes that is never recorded in the journal on EITHER branch -- success reports `data["supervisor_pid"]` to stdout, failure reports `MRS-LOOP-007` to stdout, and neither reaches `journal.jsonl` -- so "this run was launched unsupervised" survives only as the transient stdout of a fire-and-forget command, invisible to every later reader of the run's own single source of truth.
+  evidence: Read live against `cli/loop_run.py::run_loop`: the harness launch gets BOTH a `phase: intent` entry (fsync=True, before the spawn) and a `phase: outcome` entry -- including a FAILED-launch outcome carrying `{"pid": None, ..., "error": ...}` -- while the supervisor spawn immediately below gets neither, only `findings.append(Finding(code="MRS-LOOP-007", ...))` and `data["supervisor_pid"]`. Compounding: a supervisor that spawns successfully and then dies before its own first write (an import failure, an unreadable journal) leaves the run journal byte-identical to one where supervision was never attempted, since `supervisor-attach` is the sidecar's own first write and the parent recorded nothing. Not fixed in this pass: the spec's Always bullet enumerates this command's journal writes exactly -- one `run-launch` intent/outcome pair -- and `_writer_id`'s own docstring pins the counter convention to it ("0 for the intent, 1 for the outcome -- this module never appends a third entry"), so a third entry (or a second intent/outcome pair for the spawn) is new journal-vocabulary surface no AC in this story asks for. The natural owner is whichever story first builds the `status` reader that would consume it -- this story's own Never clause already defers `status`-side "dead supervisor" reporting to a later epic's FR-36..40, and that reader is the only consumer such an entry would have.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: closed
+  resolved: 2026-10-02 (marshal Story 82.4, spec-pyforge-marshal CAP-2, Story 3.4) `cli/loop_run.py::_spawn_supervisor_sidecar` -- shared by `marshal factory loop` and `resume` -- now journals exactly one `supervisor-spawn` observation per attempt (counter 2 under the invocation's writer id), carrying `{supervisor_pid, watched_pid, launched_via}` on success or `supervisor_pid: None` plus `error` on `ProcessError`; a failure to journal it is `MRS-LOOP-018` (WARN) and never changes the launch outcome or exit code; `_writer_id`'s docstring no longer pins "never appends a third entry"; pinned by `tests/unit/test_loop_run.py::test_loop_journals_one_supervisor_spawn_observation_carrying_the_sidecar_pid`, `::test_loop_journals_one_supervisor_spawn_observation_carrying_the_spawn_error`, their `test_resume_*` twins and `::test_loop_a_failing_spawn_observation_append_is_mrs_loop_018_and_never_changes_the_outcome`.
+  severity: high
+  verified: 2026-10-01 — STANDS — cli/loop_run.py -- supervisor_pid = process.spawn_detached(...); the failure branch only appends Finding(code='MRS-LOOP-007') and the success branch only sets data['supervisor_pid']; neither reaches journal.jsonl (no _append/append_line call in that block, confirmed by grep of _LAUNCH_KIND/_RESUME_KIND usage which excludes this code path). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-4-supervisor-process-lifecycle.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` still journals only `_LAUNCH_KIND`/`_RESUME_KIND` entries; the supervisor spawn reaches only `data["supervisor_pid"]`/`MRS-LOOP-007`, never `journal.jsonl`.
+
+
 ### DW-FU-3-4-8: AC #2's "cannot be disabled, silenced, or reconfigured from inside the agent session" is enforced structurally only against IMPORT-shaped and IPC-shaped channels (the AD-9 import-linter contract plus the AST scans for `socket`/`multiprocessing`/`input()`/`sys.stdin`), but the run's own `journal.jsonl` is a shared file the agent session can write -- and every continuation decision the supervisor makes past its first read depends on that file, so the session can silence its own supervisor through it.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-supervisor-process-lifecycle-plan.md`
@@ -3653,22 +3756,24 @@ status: open
 
   verified: 2026-09-05 — STANDS — no `S_ISREG`/regular-file check or read timeout in `supervisor/__main__.py` or `adapters/fs_local.py` reads (grep empty).
 
-### DW-FU-3-5-2: `cli/spin.py`'s new `idle_threshold_minutes` resolution step reads the conventional project-policy file directly (mirroring `cli/config.py`'s own `conventional_project_policy_path`/`_read_project_policy` lookup) but, unlike `marshal config`, silently falls back to `core.policy.DEFAULT_POLICY`'s value (25) on a read failure rather than reporting `MRS-POLICY-004` -- an operator whose project policy genuinely tunes `idle_threshold_minutes` lower (e.g. for a fast-moving story) gets the DEFAULT 25-minute threshold instead, with the launch itself still succeeding and no signal anywhere that the tuned value was not applied.
+### DW-FU-3-5-2: `cli/loop_run.py`'s new `idle_threshold_minutes` resolution step reads the conventional project-policy file directly (mirroring `cli/config.py`'s own `conventional_project_policy_path`/`_read_project_policy` lookup) but, unlike `marshal config`, silently falls back to `core.policy.DEFAULT_POLICY`'s value (25) on a read failure rather than reporting `MRS-POLICY-004` -- an operator whose project policy genuinely tunes `idle_threshold_minutes` lower (e.g. for a fast-moving story) gets the DEFAULT 25-minute threshold instead, with the launch itself still succeeding and no signal anywhere that the tuned value was not applied.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-idle-strand-detection-plan.md`
-  summary: `cli/spin.py`'s new `idle_threshold_minutes` resolution step reads the conventional project-policy file directly (mirroring `cli/config.py`'s own `conventional_project_policy_path`/`_read_project_policy` lookup) but, unlike `marshal config`, silently falls back to `core.policy.DEFAULT_POLICY`'s value (25) on a read failure rather than reporting `MRS-POLICY-004` -- an operator whose project policy genuinely tunes `idle_threshold_minutes` lower (e.g. for a fast-moving story) gets the DEFAULT 25-minute threshold instead, with the launch itself still succeeding and no signal anywhere that the tuned value was not applied.
-  evidence: Confirmed by reading `run_spin`'s new composition step: `if project_policy_path.is_file(): try: ... except PolicyIOError: project_policy_data = {}` -- the `except` clause is bare, unlike `run_config`'s identical read, which appends `exc.finding` (`MRS-POLICY-004`) to its own envelope. Deliberate for this pass: `idle_threshold_minutes` is a supplementary soft-ladder value, not a launch precondition, and surfacing a NEW finding here would need `run_spin` to grow a policy-read failure code it does not otherwise have reason to register mid-launch.
+  summary: `cli/loop_run.py`'s new `idle_threshold_minutes` resolution step reads the conventional project-policy file directly (mirroring `cli/config.py`'s own `conventional_project_policy_path`/`_read_project_policy` lookup) but, unlike `marshal config`, silently falls back to `core.policy.DEFAULT_POLICY`'s value (25) on a read failure rather than reporting `MRS-POLICY-004` -- an operator whose project policy genuinely tunes `idle_threshold_minutes` lower (e.g. for a fast-moving story) gets the DEFAULT 25-minute threshold instead, with the launch itself still succeeding and no signal anywhere that the tuned value was not applied.
+  evidence: Confirmed by reading `run_loop`'s new composition step: `if project_policy_path.is_file(): try: ... except PolicyIOError: project_policy_data = {}` -- the `except` clause is bare, unlike `run_config`'s identical read, which appends `exc.finding` (`MRS-POLICY-004`) to its own envelope. Deliberate for this pass: `idle_threshold_minutes` is a supplementary soft-ladder value, not a launch precondition, and surfacing a NEW finding here would need `run_loop` to grow a policy-read failure code it does not otherwise have reason to register mid-launch. Not fixed in this pass: the fix is either accepting the silent degrade as intentional (the launch already reports `MRS-LOOP-002`-class findings for provisioning gaps, never for policy-value degrades) or threading a new low-severity WARN finding through -- a product decision, not a mechanical patch.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: closed
   severity: medium
-  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
-  verified: 2026-10-04 — RESOLVED — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:675 `_compose_spin_policy`, :656 `_warn_spin_policy_compose_findings`; pinned by src/shared/packages/pyforge-marshal/tests/unit/test_spin.py:3931 `test_spin_surfaces_unreadable_project_policy_under_mrs_spin_008`.
-  verified: 2026-10-01 — NEEDS-DECISION — cli/spin.py:399 `except Exception: # noqa: BLE001` around the project-policy read, falling back to project_policy_data = {} with no Finding appended -- contrast run_config's identical read, which appends exc.finding (MRS-POLICY-004). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
+  resolution: 2026-10-04 (marshal Story 86.3) `_compose_loop_policy` returns read failures; callers surface them as WARN MRS-LOOP-008.
+  verified: 2026-10-04 — RESOLVED — src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py::_compose_loop_policy returns the read failures and `_warn_loop_policy_compose_findings` reports them; pinned by src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py::test_loop_surfaces_unreadable_project_policy_under_mrs_loop_008.
+  verified: 2026-10-01 — NEEDS-DECISION — cli/loop_run.py `except Exception: # noqa: BLE001` around the project-policy read, falling back to project_policy_data = {} with no Finding appended -- contrast run_config's identical read, which appends exc.finding (MRS-POLICY-004). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   decision: Should a failed project-policy read for idle_threshold_minutes surface a WARN finding (like `marshal config`'s MRS-POLICY-004), or is silently falling back to the default acceptable since it's a non-blocking, soft-ladder value?
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-5-idle-strand-detection.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS — `cli/spin.py:1098-1125` now uses a deliberately broad `except Exception` around the project-policy read and still sets `project_policy_data = {}` with no finding appended, so a tuned `idle_threshold_minutes` silently degrades to the default on any read failure.
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` now uses a deliberately broad `except Exception` around the project-policy read and still sets `project_policy_data = {}` with no finding appended, so a tuned `idle_threshold_minutes` silently degrades to the default on any read failure.
+
 
 ### DW-FU-3-5-3: `cli/config.py`'s `--set` flag surface (`_INT_SET_KEYS`/`_UNSETTABLE_KEYS`) was not extended for the new `idle_threshold_minutes` key -- per this story's own Code Map, which named only `_FIELD_ORDER` for that file. An operator running `marshal config --set idle_threshold_minutes=10` gets the raw string `"10"` flowing into `compose()`'s flag layer, which `_valid_positive_number` rejects (it is not an `int`/`float`), reporting `MRS-POLICY-003` and silently keeping the DEFAULT value (25) instead of applying the override -- the same "list/mapping key rejected at the flag boundary with a clear usage error" UX the four unsettable keys get, but NOT extended to this new scalar key, which COULD be int-coerced exactly like `max_dev_attempts`/etc.
 
@@ -3844,20 +3949,50 @@ status: open
 
   verified: 2026-09-05 — RESOLVED — `core/policy.py:1523-1570` `compose()` now folds `("repo_defaults", repo_defaults, PolicyLayer.REPO_DEFAULTS)` into the layer list, and `cli/config.py:650`, `cli/seed.py:247-251`, `cli/dispatch.py:328` pass it; the dead-parameter claim no longer holds (the one caller still omitting it, `cli/gate.py:764`, is DW-FU-2-1-3).
 
-### DW-FU-3-6-3: `cli/spin.py::_prior_attempt_history`'s cross-package dependency on bmad-loop's own `state.json` story-key spelling (`task["story_key"]`, matched against Marshal's own `render_feed_key`-rendered dot form) is unpinned by any compatibility test -- a future `bmad_loop` version that changes its own key format would silently break the preflight advisory's matching with no local test positioned to catch it.
+### DW-FU-3-6: FR-14's own AC wording ("declared difficulty") is deliberately not wired as a preflight-advisory input -- `MRS-LOOP-009` warns on spec size and prior-attempt history only, never on a story's declared difficulty class, because no difficulty-classification mechanism exists anywhere in this codebase yet.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
-  summary: `cli/spin.py::_prior_attempt_history`'s cross-package dependency on bmad-loop's own `state.json` story-key spelling (`task["story_key"]`, matched against Marshal's own `render_feed_key`-rendered dot form) is unpinned by any compatibility test -- a future `bmad_loop` version that changes its own key format would silently break the preflight advisory's matching with no local test positioned to catch it.
-  evidence: A dedicated cross-package compatibility test (or a documented assumption comment naming the exact upstream symbol this depends on) would catch a future drift instead of silently degrading the advisory to always-false.
+  summary: FR-14's own AC wording ("declared difficulty") is deliberately not wired as a preflight-advisory input -- `MRS-LOOP-009` warns on spec size and prior-attempt history only, never on a story's declared difficulty class, because no difficulty-classification mechanism exists anywhere in this codebase yet.
+  evidence: Confirmed live by reading `cli/loop_run.py::run_loop` end to end and grepping the whole package for `difficulty`: the only real difficulty vocabulary is `core.policy.EffectivePolicy.model_tier_map` (a difficulty-class name -> `{stage: model}` mapping FR-51's tier-batching would resolve against), and `run_loop` never resolves which difficulty class applies to a given story -- `render_policy_toml`'s own `difficulty` parameter is always called with `difficulty=None` from every real caller in the tree today. Inventing a difficulty-resolution mechanism here, for a single non-blocking advisory's third input, would be speculative surface disproportionate to FR-14's own scope (the spec's own Never clause states this explicitly). Not fixed in this pass: the natural owner is whichever future story first wires FR-51 tier-batching end to end (resolving a story's difficulty class from its spec/epic metadata) -- at that point `MRS-LOOP-009` gains a third signal for free rather than inventing a parallel, throwaway classifier.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: open
+  severity: low
+  verified: 2026-10-01 — STANDS — cli/loop_run.py MRS-LOOP-009 only checks `spec_size >= _LARGE_SPEC_BYTES` and `key in prior_attempts`; comment confirms 'declared difficulty' is deliberately excluded. core/spec_difficulty.py and _resolve_model_tiering (cli/loop_run.py) now exist (Story 6.1) but are not wired into this advisory. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — narrowed and now actionable: a difficulty-classification mechanism exists since Story 6.1 (`core/spec_difficulty.py`, `cli/loop_run.py::_resolve_model_tiering`), but `MRS-LOOP-009` (`cli/loop_run.py`) still takes only spec size and prior attempts.
+
+
+### DW-FU-3-6-2: `cli/loop_run.py::_prior_attempt_history`'s FR-14 preflight scan re-globs and re-parses every historical `.bmad-loop/runs/*/state.json` file, from scratch, for EACH resolved story key on every `marshal factory loop` invocation -- O(resolved-stories x historical-runs) synchronous filesystem I/O and JSON parsing with no caching across the outer loop.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
+  summary: `cli/loop_run.py::_prior_attempt_history`'s FR-14 preflight scan re-globs and re-parses every historical `.bmad-loop/runs/*/state.json` file, from scratch, for EACH resolved story key on every `marshal factory loop` invocation -- O(resolved-stories x historical-runs) synchronous filesystem I/O and JSON parsing with no caching across the outer loop.
+  evidence: Reviewer-identified (Blind Hunter). In practice bounded by bmad-loop's own `_POLICY_TEMPLATE` default (`[cleanup] run_retention = 10`), so a loop home rarely accumulates more than ~10 historical run directories -- the cost is real but small at today's scale. Worth revisiting if an epic-wide or feed-wide run (dozens of resolved stories) against a loop home with retention raised well above the stock default is ever observed to matter in practice; the fix (cache the parsed `state.json` documents once per `run_loop` call, outside the per-story loop) is straightforward when it does.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  resolution: RESOLVED 2026-09-05 — `cli/loop_run.py` `_prior_attempt_keys(home)` is now computed once per invocation (only when a preview exists) and returns the whole key set; the per-story re-glob is gone.
+  status: resolved
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — RESOLVED — `cli/loop_run.py` `_prior_attempt_keys(home)` is now computed once per invocation (only when a preview exists) and returns the whole key set; the per-story re-glob is gone.
+
+
+### DW-FU-3-6-3: `cli/loop_run.py::_prior_attempt_history`'s cross-package dependency on bmad-loop's own `state.json` story-key spelling (`task["story_key"]`, matched against Marshal's own `render_feed_key`-rendered dot form) is unpinned by any compatibility test -- a future `bmad_loop` version that changes its own key format would silently break the preflight advisory's matching with no local test positioned to catch it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
+  summary: `cli/loop_run.py::_prior_attempt_history`'s cross-package dependency on bmad-loop's own `state.json` story-key spelling (`task["story_key"]`, matched against Marshal's own `render_feed_key`-rendered dot form) is unpinned by any compatibility test -- a future `bmad_loop` version that changes its own key format would silently break the preflight advisory's matching with no local test positioned to catch it.
+  evidence: Reviewer-identified (Blind Hunter), verified live against the installed `bmad_loop` 0.9.0 (`stories_engine.py`/`sweep.py` both key `RunState.tasks` by the exact string stored in `StoryTask.story_key`, which currently agrees with `core.identity.render_feed_key`'s dot form) -- correct today, but every fixture in `test_loop_run.py`'s own new MRS-LOOP-009 tests hand-writes `state.json` in that same (currently-correct) format, so nothing exercises a format mismatch. A dedicated cross-package compatibility test (or a documented assumption comment naming the exact upstream symbol this depends on) would catch a future drift instead of silently degrading the advisory to always-false.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: closed
-  resolution: 2026-11-29 — duplicate of DW-FU-3-6-17: Same missing cross-package pin as DW-FU-3-6-17: no test runs cli/spin.py::_prior_attempt_keys against a state.json produced by real bmad_loop (tests/meta holds only test_supervisor_run_path_agreement.py among state-layout pins). _prior_attempt_keys now normalizes both slug and dot spellings (spin.py ~415-440), which removes the narrow key-spelling hazard this row names (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — duplicate of DW-FU-3-6-17: Same missing cross-package pin as DW-FU-3-6-17: no test runs cli/loop_run.py::_prior_attempt_keys against a state.json produced by real bmad_loop (tests/meta holds only test_supervisor_run_path_agreement.py among state-layout pins). _prior_attempt_keys now normalizes both slug and dot spellings (loop_run.py), which removes the narrow key-spelling hazard this row names (deferral burn-down, Story 134.1)
   severity: medium
-  verified: 2026-10-01 — STANDS — tests/meta/ still contains only test_supervisor_run_path_agreement.py and test_no_loop_home_run_state_read.py -- neither is a bmad-loop state.json format-compatibility test for _prior_attempt_keys; the docstring at cli/spin.py:378-388 now notes normalize() accepts both key spellings, which mitigates (but doesn't test-pin) the specific risk originally flagged. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — tests/meta/ still contains only test_supervisor_run_path_agreement.py and test_no_loop_home_run_state_read.py -- neither is a bmad-loop state.json format-compatibility test for _prior_attempt_keys; the docstring at cli/loop_run.py now notes normalize() accepts both key spellings, which mitigates (but doesn't test-pin) the specific risk originally flagged. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — no cross-package test pins bmad-loop's `state.json` story-key spelling (`tests/meta/` has only `test_supervisor_run_path_agreement.py`).
+
 
 ### DW-FU-3-6-4: No test exercises the interaction between the idle ladder's `stop-and-retry` pid swap (Story 3.5) and the per-story wall-clock ceiling (Story 3.6) -- `story_started_monotonic` is set once per observed story-key transition and is never touched by the retry logic, so a story's per-story wall-clock ceiling keeps accumulating straight through a stop-and-retry cycle, including whatever wall-clock time the process spent stopped between `stop()` and `resume()`.
 
@@ -3938,19 +4073,20 @@ status: open
 
   verified: 2026-09-05 — STANDS — `supervisor/__main__.py:1447-1454,2243` a budget breach still mirrors the ladder's terminal `defer` and stops the whole run; no per-story skip exists.
 
-### DW-FU-3-6-9: The FR-14 preflight advisory reads the real filesystem directly (`Path.glob`, `Path.stat`, `Path.read_text`) instead of routing through the `FsPort` that `run_spin` already takes and uses for every other read, so a caller injecting a fake fs still gets an advisory that reads the host filesystem.
+### DW-FU-3-6-9: The FR-14 preflight advisory reads the real filesystem directly (`Path.glob`, `Path.stat`, `Path.read_text`) instead of routing through the `FsPort` that `run_loop` already takes and uses for every other read, so a caller injecting a fake fs still gets an advisory that reads the host filesystem.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
-  summary: The FR-14 preflight advisory reads the real filesystem directly (`Path.glob`, `Path.stat`, `Path.read_text`) instead of routing through the `FsPort` that `run_spin` already takes and uses for every other read, so a caller injecting a fake fs still gets an advisory that reads the host filesystem.
-  evidence: Reviewer-identified (Blind Hunter, review pass 2), read live against `cli/spin.py::_prior_attempt_keys`/`_large_spec_bytes` and `ports/fs.py`. The port genuinely has no glob-like or size/stat-like method, which is what this story's own Code Map anticipates -- but it DOES expose `read_text` and `exists` (`ports/fs.py`), and `LocalFs.read_text` is precisely what translates `OSError`/`UnicodeDecodeError` into `FsError`, so at minimum the prior-attempt scan's file reads could go through the port today. Not fixed in review pass 2: routing the whole advisory needs a port-surface decision (add `glob`/`size`, or accept a partial routing that leaves the discovery half unported), and a half-ported helper is arguably worse than a consistently unported one. The natural owner is whichever story next widens `FsPort`.
+  summary: The FR-14 preflight advisory reads the real filesystem directly (`Path.glob`, `Path.stat`, `Path.read_text`) instead of routing through the `FsPort` that `run_loop` already takes and uses for every other read, so a caller injecting a fake fs still gets an advisory that reads the host filesystem.
+  evidence: Reviewer-identified (Blind Hunter, review pass 2), read live against `cli/loop_run.py::_prior_attempt_keys`/`_large_spec_bytes` and `ports/fs.py`. The port genuinely has no glob-like or size/stat-like method, which is what this story's own Code Map anticipates -- but it DOES expose `read_text` and `exists` (`ports/fs.py`), and `LocalFs.read_text` is precisely what translates `OSError`/`UnicodeDecodeError` into `FsError`, so at minimum the prior-attempt scan's file reads could go through the port today. Visible consequence: the new MRS-LOOP-009 tests must write real files under `tmp_path` while the rest of the module's tests configure `FakeFs`. Not fixed in review pass 2: routing the whole advisory needs a port-surface decision (add `glob`/`size`, or accept a partial routing that leaves the discovery half unported), and a half-ported helper is arguably worse than a consistently unported one. The natural owner is whichever story next widens `FsPort`.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: open
   severity: medium
-  verified: 2026-10-01 — STANDS — cli/spin.py:826 `_large_spec_bytes` still calls `candidate.stat()` directly, bypassing FsPort. `_prior_attempt_keys` (:393-431) now tries `pyforge.core.published_loop.fetch_story_tasks` first (a remote call added since 2026-09-05) and only falls back to the direct `home.glob(...)` scan when that plane is unreachable -- narrowing, but not resolving, the FsPort-bypass claim for that one function; _large_spec_bytes is unaffected by this change and still bypasses FsPort unconditionally. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — cli/loop_run.py `_large_spec_bytes` still calls `candidate.stat()` directly, bypassing FsPort. `_prior_attempt_keys` now tries `pyforge.core.published_loop.fetch_story_tasks` first (a remote call added since 2026-09-05) and only falls back to the direct `home.glob(...)` scan when that plane is unreachable -- narrowing, but not resolving, the FsPort-bypass claim for that one function; _large_spec_bytes is unaffected by this change and still bypasses FsPort unconditionally. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS — `cli/spin.py:391` `_prior_attempt_keys` still uses `home.glob(...)` and `_large_spec_bytes` (`:759`) reads the host filesystem directly, bypassing `FsPort`.
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` `_prior_attempt_keys` still uses `home.glob(...)` and `_large_spec_bytes` reads the host filesystem directly, bypassing `FsPort`.
+
 
 ### DW-FU-3-6-10: `MRS-SUPV-006` (`stale-evidence`) fires on the first tick of essentially every healthy supervised run, because at t+60s `state.json` either does not exist yet or the snapshot read has not succeeded -- so a WARN finding that also signals the genuine "both token ceilings are disabled" condition appears on 100% of normal runs.
 
@@ -3966,19 +4102,20 @@ status: open
 
   verified: 2026-09-05 — STANDS — `tests/unit/test_supervisor.py:591-596,1046-1050,1153` still expect a `budget-usage-stale` entry on the first tick of healthy runs.
 
-### DW-FU-3-6-11: `cli/spin.py::_LARGE_SPEC_BYTES = 40_000` is a hardcoded constant in a distributable package, explicitly calibrated against THIS repo's own story-spec corpus (its own comment says so), with no policy knob and no derivation from the specs actually present in the loop home being advised.
+### DW-FU-3-6-11: `cli/loop_run.py::_LARGE_SPEC_BYTES = 40_000` is a hardcoded constant in a distributable package, explicitly calibrated against THIS repo's own story-spec corpus (its own comment says so), with no policy knob and no derivation from the specs actually present in the loop home being advised.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
-  summary: `cli/spin.py::_LARGE_SPEC_BYTES = 40_000` is a hardcoded constant in a distributable package, explicitly calibrated against THIS repo's own story-spec corpus (its own comment says so), with no policy knob and no derivation from the specs actually present in the loop home being advised.
-  evidence: Reviewer-identified (Blind Hunter, review pass 2), read live against the constant and its comment. A project whose specs run 5-10 KB gets an advisory that can never trip; a project whose specs run 100 KB gets one that trips on every story. Not fixed in review pass 2: the alternatives (a fifth policy key, or deriving a percentile from the loop home's own spec corpus at spin time) both add surface disproportionate to a non-blocking heads-up, and no caller has asked for either. The natural owner is whichever story first runs Marshal against a project whose spec sizes differ materially from this repo's.
+  summary: `cli/loop_run.py::_LARGE_SPEC_BYTES = 40_000` is a hardcoded constant in a distributable package, explicitly calibrated against THIS repo's own story-spec corpus (its own comment says so), with no policy knob and no derivation from the specs actually present in the loop home being advised.
+  evidence: Reviewer-identified (Blind Hunter, review pass 2), read live against the constant and its comment. A project whose specs run 5-10 KB gets an advisory that can never trip; a project whose specs run 100 KB gets one that trips on every story. Bounded in consequence -- MRS-LOOP-009 is a non-blocking WARN that never gates a launch, and this story's own Never clause establishes that the advisory is deliberately simple -- so this is a portability wart rather than a defect. Not fixed in review pass 2: the alternatives (a fifth policy key, or deriving a percentile from the loop home's own spec corpus at launch time) both add surface disproportionate to a non-blocking heads-up, and no caller has asked for either. The natural owner is whichever story first runs Marshal against a project whose spec sizes differ materially from this repo's.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: open
   severity: low
-  verified: 2026-10-01 — STANDS — cli/spin.py:352 `_LARGE_SPEC_BYTES = 40_000` is still a bare module constant with no policy knob. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — cli/loop_run.py `_LARGE_SPEC_BYTES = 40_000` is still a bare module constant with no policy knob. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS — `cli/spin.py:352` `_LARGE_SPEC_BYTES = 40_000` is still a module constant with no knob.
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` `_LARGE_SPEC_BYTES = 40_000` is still a module constant with no knob.
+
 
 ### DW-FU-3-6-12: `tests/unit/test_supervisor.py` uses `_HOME = Path("/home/acme-loop")`, and any test that omits an explicit `harness=` fake now constructs the REAL `BmadLoopHarness`, whose `usage_snapshot` performs a real filesystem read against the `.bmad-loop/runs/.../state.json` of that fake home -- outside the pytest `tmp_path` sandbox the rest of the file is careful to stay inside.
 
@@ -4010,6 +4147,21 @@ status: open
 
   verified: 2026-09-05 — STANDS — only `budget-usage`-shaped entries are schema-checked; grep for `budget-warn`/`budget-stop` in `tests/unit/test_supervisor.py` is empty.
 
+### DW-FU-3-6-14: FR-14's spec-size signal cannot fire for any story that has not already run. A story spec is an OUTPUT of the run `factory loop` is about to launch, not an input to it, so `_large_spec_bytes` returns `0` for every not-yet-run story -- the size half of `MRS-LOOP-009` is reachable only on a re-run of a story a prior run already wrote a spec for.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
+  summary: FR-14's spec-size signal cannot fire for any story that has not already run. A story spec is an OUTPUT of the run `factory loop` is about to launch, not an input to it, so `_large_spec_bytes` returns `0` for every not-yet-run story -- the size half of `MRS-LOOP-009` is reachable only on a re-run of a story a prior run already wrote a spec for.
+  evidence: Reviewer-identified independently by both lenses in review pass 3 and measured live against this factory's own loop home. `bmad_loop/engine.py` sets `task.spec_file` from the DEV session's own `result.json`, so the spec appears mid-run: `spec-3-5-idle-strand-detection.md` was born at 18:05:41 while story 3.5 started at 13:34. All 21 files matching `spec-*.md` in the Tier-3 store belong to stories that are already `done`; running the shipped helper directly against the real home returned `_large_spec_bytes == 0` for all 63 `backlog`/`ready-for-dev` stories -- i.e. for exactly the population `_filter_preview` can select. Review pass 2 saw the qualitative version of this ("unavailable on a story's FIRST run") and rejected it as inherent to the design with the prior-attempt signal as its documented complement; that reasoning still holds for the re-run case the signal DOES cover, but the measurement upgrades the finding from "a first-run limitation" to "silent for the entire currently-launchable population", which is worth a deliberate decision rather than a standing assumption. Note the code conforms exactly to the intent contract, whose own Always bullet specifies "0 if absent" -- so this is a design-reach question for a future story, not a defect in the implementation. Candidate owners: use bmad-loop's own durable `task.tokens` as the predictor (see the sibling entry below), or drop the size half and say so.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: open
+  severity: medium
+  verified: 2026-10-01 — STANDS — cli/loop_run.py `_large_spec_bytes` still reads the Tier-3 spec file via `.stat()`, which is only written mid/after a run; returns 0 for any not-yet-run story, i.e. for the exact population MRS-LOOP-009 is meant to warn about before launch. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` `_large_spec_bytes` still reads the Tier-3 spec file, which exists only after a story has run.
+
+
 ### DW-FU-3-6-15: FR-14's prior-attempt signal reads exactly the fields bmad-loop RESETS on the event that signal most wants to detect. `bmad_loop.runs.rearm_escalation` sets `task.attempt = 0`, `task.phase = Phase.PENDING` and `task.review_cycle = 0`, so a story that escalated and was re-armed by a human `/bmad-loop-resolve` -- the most expensive history a story can accumulate -- leaves no trace in either field `_prior_attempt_keys` matches on.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
@@ -4024,19 +4176,20 @@ status: open
 
   verified: 2026-09-05 — STANDS — `cli/spin.py:361` `_PRIOR_ATTEMPT_PHASES = {deferred, escalated}` and the `attempt` field are still the inputs; `task.tokens` is never read (grep `"tokens"` in spin.py empty).
 
-### DW-FU-3-6-16: `cli/spin.py::_prior_attempt_keys` has no recency window -- it unions every matching task across every retained `.bmad-loop/runs/*/state.json` with no ordering and no latest-run-wins rule, so a story deferred once warns on every future launch forever, including after a later run completed it successfully.
+### DW-FU-3-6-16: `cli/loop_run.py::_prior_attempt_keys` has no recency window -- it unions every matching task across every retained `.bmad-loop/runs/*/state.json` with no ordering and no latest-run-wins rule, so a story deferred once warns on every future launch forever, including after a later run completed it successfully.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-budget-ceilings-and-the-heaviest-story-advisory-plan.md`
-  summary: `cli/spin.py::_prior_attempt_keys` has no recency window -- it unions every matching task across every retained `.bmad-loop/runs/*/state.json` with no ordering and no latest-run-wins rule, so a story deferred once warns on every future launch forever, including after a later run completed it successfully.
-  evidence: Reviewer-identified (Edge Case Hunter, review pass 3), reproduced live: story `1.6` was left `phase=deferred` in run `20260730-180203-f2b7` and is `done` in `tickets.toml` today, yet `_prior_attempt_keys(Path("/home/rxm7706/.bmad-loops/pyforge-marshal"))` returns exactly `{1.6}` right now. Not fixed in review pass 3: choosing a recency rule (latest run wins? only runs since the story last completed? a decay window?) is a semantics decision the intent contract does not make -- its own text says only "a best-effort scan of this SAME loop home's existing `.bmad-loop/runs/*/state.json` files", which the code implements faithfully.
+  summary: `cli/loop_run.py::_prior_attempt_keys` has no recency window -- it unions every matching task across every retained `.bmad-loop/runs/*/state.json` with no ordering and no latest-run-wins rule, so a story deferred once warns on every future launch forever, including after a later run completed it successfully.
+  evidence: Reviewer-identified (Edge Case Hunter, review pass 3), reproduced live: story `1.6` was left `phase=deferred` in run `20260730-180203-f2b7` and is `done` in the story feed today, yet `_prior_attempt_keys(Path("/home/rxm7706/.bmad-loops/pyforge-marshal"))` returns exactly `{1.6}` right now. Bounded in blast radius (MRS-LOOP-009 never blocks a launch) but it is a permanent false positive on the one signal that can fire in practice, which is precisely how an advisory becomes background noise. Not fixed in review pass 3: choosing a recency rule (latest run wins? only runs since the story last completed? a decay window?) is a semantics decision the intent contract does not make -- its own text says only "a best-effort scan of this SAME loop home's existing `.bmad-loop/runs/*/state.json` files", which the code implements faithfully.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: open
   severity: medium
-  verified: 2026-10-01 — STANDS — cli/spin.py:367-431 `_prior_attempt_keys` fallback path still unions every retained .bmad-loop/runs/*/state.json with no recency/latest-run-wins rule (`flagged.add(...)` inside an unbounded glob loop, no ordering). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — cli/loop_run.py `_prior_attempt_keys` fallback path still unions every retained .bmad-loop/runs/*/state.json with no recency/latest-run-wins rule (`flagged.add(...)` inside an unbounded glob loop, no ordering). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `_prior_attempt_keys` still unions every retained run with no recency rule.
+
 
 ### DW-FU-3-6-17: `cli/spin.py` is now a THIRD hand-copy of bmad-loop's on-disk state contract, and the only one with no counterpart to agree with. `_prior_attempt_keys` hardcodes the `runs/*/state.json` layout, the `tasks` map, the `attempt`/`phase`/`story_key` field names and `_PRIOR_ATTEMPT_PHASES` (a hand-copy of `bmad_loop.model.TERMINAL_PHASES` minus `DONE`) -- an upstream layout change makes the advisory silently return nothing while every test and every run stays green.
 
@@ -4135,20 +4288,36 @@ status: open
 
   verified: 2026-09-05 — CLOSED — by-design constraint, no action owed: the spec's Never clause deliberately carries bmad-loop's free-text `defer_reason` verbatim; a taxonomy would have to originate upstream (AD-2). Closed as recorded-limitation.
 
+### DW-FU-3-7-4: `cli/loop_run.py::_latest_run_dir` only ever considers the single most-recent Marshal run directory for a slug; if that latest attempt itself failed to launch (its `harness_run_id` could not be recovered from its own journal), every future `marshal factory resume <slug>` keeps refusing with `MRS-LOOP-011` even though an older, genuinely resumable run exists in the same Tier-3 store -- permanently stranding the slug.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-escalation-deferral-and-resume-plan.md`
+  summary: `cli/loop_run.py::_latest_run_dir` only ever considers the single most-recent Marshal run directory for a slug; if that latest attempt itself failed to launch (its `harness_run_id` could not be recovered from its own journal), every future `marshal factory resume <slug>` keeps refusing with `MRS-LOOP-011` even though an older, genuinely resumable run exists in the same Tier-3 store -- permanently stranding the slug.
+  evidence: Reviewer-identified (Edge Case Hunter, review pass 1), confirmed live against `_latest_run_dir`/`_resolve_harness_run_id_for_resume`'s actual implementation -- both operate on the newest `<tier3>/runs/<slug>-*` entry only, with no fallback to an older candidate. Not fixed in this pass: closing it needs a real design decision (how many older candidates to search; whether an older run is still safe to resume after unbounded elapsed time, since its own paused state could itself be stale) rather than a mechanical patch, and no acceptance criterion in this story's own intent contract asks for multi-candidate resolution.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: open
+  severity: medium
+  verified: 2026-10-01 — STANDS — cli/loop_run.py `_latest_run_dir` still resolves only the single newest `runs/<slug>-*` entry (its one call site is), with no fallback to an older candidate. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-7-escalation-deferral-and-resume.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` `_latest_run_dir` still sorts `runs/<slug>-*` and takes only the newest; no fallback to an older resumable run.
+
+
 ### DW-FU-3-7-5: `marshal factory resume` still reports success (exit 0, a pid, a journaled `run-resume` OUTCOME, a fresh supervisor) when the run is still LIVE, because `HarnessPort.resume` detaches and the child's exit code is never observed -- `bmad-loop resume` itself refuses a provably-live engine ("resuming would double-drive it; stop it first", exit 1) only AFTER the process has started.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-supervised-unattended-runs/tickets/story-escalation-deferral-and-resume-plan.md`
   summary: `marshal factory resume` still reports success (exit 0, a pid, a journaled `run-resume` OUTCOME, a fresh supervisor) when the run is still LIVE, because `HarnessPort.resume` detaches and the child's exit code is never observed -- `bmad-loop resume` itself refuses a provably-live engine ("resuming would double-drive it; stop it first", exit 1) only AFTER the process has started.
-  evidence: Reviewer-identified (Blind Hunter, review pass 2), confirmed live against the installed `bmad_loop` 0.9.0's `cli.py::cmd_resume`, which gates on `runs.engine_liveness(run_dir) == "alive"` and returns 1 post-start. Liveness is not: it requires probing `engine.pid`, which has no `HarnessPort` counterpart and no Marshal-side primitive, and pid-liveness carries its own three-valued (`alive`/`dead`/`unknown`) semantics that would need a policy decision about what Marshal does with `unknown`. Blast radius is bounded -- bmad-loop's own refusal means no double-drive ever actually happens; the damage is a junk run directory plus a `run-resume` entry in an append-only EVIDENCE journal recording a resume that did not take.
+  evidence: Reviewer-identified (Blind Hunter, review pass 2), confirmed live against the installed `bmad_loop` 0.9.0's `cli.py::cmd_resume`, which gates on `runs.engine_liveness(run_dir) == "alive"` and returns 1 post-start. The sibling `state.finished` case WAS fixed in this pass (`RunStatusSnapshot.finished` + an `MRS-LOOP-011` refusal before any spawn), because bmad-loop's answer there is a plain durable flag Marshal can read from the same `state.json` it already reads. Liveness is not: it requires probing `engine.pid`, which has no `HarnessPort` counterpart and no Marshal-side primitive, and pid-liveness carries its own three-valued (`alive`/`dead`/`unknown`) semantics that would need a policy decision about what Marshal does with `unknown`. Blast radius is bounded -- bmad-loop's own refusal means no double-drive ever actually happens; the damage is a junk run directory plus a `run-resume` entry in an append-only EVIDENCE journal recording a resume that did not take. The same detached-launch blind spot is pre-existing and structural (`run_loop` has had it since Story 3.3, mitigated only by `MRS-LOOP-004`'s post-launch `harness_run_id` poll); the natural owner is whichever future story adds a general "confirm the detached child was accepted" primitive, which `supervisor/__main__.py::retry_verify_pending` already prototypes for the stop-and-retry path alone.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: resolved
-  resolution: 2026-11-29 — fixed
+  resolution: 2026-11-29 — already fixed: resume refuses with MRS-LOOP-011 while the engine is alive (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py::run_resume). (deferral burn-down, Story 134.2)
   severity: medium
-  verified: 2026-10-01 — STANDS: Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage) (cli/spin.py:2197-2211)
+  verified: 2026-10-01 — STANDS — cli/loop_run.py resume's gate now checks `status_snapshot.finished` (refusing with MRS-LOOP-011) but still has no engine-liveness probe; a live engine is refused only by the installed bmad_loop's own cmd_resume after Marshal has already spawned and attached a new supervisor. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-7-escalation-deferral-and-resume.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS: (`cli/spin.py:2149-2178`)
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` resume's AD-45 gate now refuses a `finished` run (`MRS-LOOP-011`) but still has no engine-liveness probe; a live engine is still refused only by bmad-loop after the spawn.
+
 
 ### DW-FU-3-8: A story that never ran worktree-isolated (`StoryTask.branch == ""`, the default for the ordinary non-isolation `scm.isolation` mode) never gets a per-story branch push -- only the station branch is pushed at each of its stage boundaries. This is correct, not a gap: there is no separate per-story branch to push in that mode, the story's own commits already live on the station branch. Recorded so a future reader of `"stage-push"` journal entries does not mistake the ABSENCE of a per-story push for a missed one.
 
@@ -4827,6 +4996,22 @@ status: open
 
   verified: 2026-09-05 — STANDS — `cli/check.py:80` `_CHECK_TIMEOUT_S = 900.0` unchanged while the detector registry has grown well past 11 (`scripts/detectors.py --list` now prints 42 lines).
 
+### DW-FU-5-6-2: `cli/main.py`'s module docstring and `core/context.py`'s docstring both state that `factory loop`/`land` "receive a resolved MarshalContext... at the dispatch boundary" -- in practice both identify their project via a positional `slug` argument, not `--project`, so `_resolve_context`'s own `--project`-only trigger never actually populates a non-None context for either command via the real CLI (only via a test calling the handler directly with `context=` explicit). The docstrings overstate what's proven end-to-end for these two specifically; only `status --project`/`check --project` genuinely exercise live context resolution today.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-fleet-visibility/tickets/story-marshal-check-the-detector-registry-through-the-plan.md`
+  summary: `cli/main.py`'s module docstring and `core/context.py`'s docstring both state that `factory loop`/`land` "receive a resolved MarshalContext... at the dispatch boundary" -- in practice both identify their project via a positional `slug` argument, not `--project`, so `_resolve_context`'s own `--project`-only trigger never actually populates a non-None context for either command via the real CLI (only via a test calling the handler directly with `context=` explicit). The docstrings overstate what's proven end-to-end for these two specifically; only `status --project`/`check --project` genuinely exercise live context resolution today.
+  evidence: Adversarial review pass on Story 5.6 (Blind Hunter, finding). Not a functional bug -- both handlers immediately discard the parameter regardless, per this story's own deliberate scope narrowing (see the spec's own Design Notes). Not fixed in this pass: a one-line doc correction, lower priority than the story's own three patched findings.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: resolved
+  resolution: 2026-11-29 — fixed: the context docstring names status and check only. (deferral burn-down, Story 134.2)
+  severity: low
+  verified: 2026-10-01 — STANDS — `core/context.py:18` still reads '`factory loop`/`status`/`land`... receive a resolved `MarshalContext`... at the dispatch boundary too'; `cli/loop_run.py` and `cli/land.py:218` still declare `slug` as a positional argument, confirming `factory loop`/`land` never actually exercise context resolution via the real CLI. `cli/main.py` itself no longer carries the overstated claim (narrowed, matching the 2026-09-05 note). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-6-marshal-check-the-detector-registry-through-the-front-door.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — narrowed: `cli/main.py` no longer carries the 'dispatch boundary' claim, but `core/context.py:18` still does, and `factory loop`/`land` still identify their project by positional slug.
+
+
 ### DW-FU-5-6-3: `_resolve_context`'s own `policy_core.compose(...)` call discards its own `_findings` return value entirely, unlike every other call site of `compose()` in this codebase, which appends those findings to its own reported findings. For `marshal status --project X`/`marshal check --project X`, this is currently low-impact since both handlers ALSO independently compose their own policy (redundant I/O, not a correctness gap -- the handler's own composition still reports its own findings), but the duplication itself is wasted work with no consumer.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-fleet-visibility/tickets/story-marshal-check-the-detector-registry-through-the-plan.md`
@@ -4990,7 +5175,7 @@ status: open
   evidence: Review pass 2, measured directly: **12** patches (not 7) across **7** stations (atlas, doctor, herald, marshal, mason, steward, warden -- adding atlas and steward; only scribe has none), sizes 26,363 bytes to **10,218,067 bytes** (`pyforge-atlas` `12-2-publish-the-real-dag-continuously`), i.e. a 10.2 MB worst case against a quoted 205 KB ceiling. And the "all belonging to stories that later reached done" claim no longer holds: `pyforge-doctor` `6-9-the-scripts-shims-retire` (394,112 bytes) has no landing on `main` at all -- a genuinely unlanded patch, which is the first true positive this signal has. Not fixed in this pass: the numbers live in tracked planning artifacts (`prd.md`, `tickets.toml`) that this story's diff does not touch, and in this spec's own `<intent-contract>`, which a review pass must not modify. Worth re-stamping when either planning artifact is next reconciled -- and worth noting that the motivating claim has now been overtaken by a real instance.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: resolved
-  resolution: 2026-11-29 — fixed: tickets.toml carries the 2026-08-10 re-measurement. (deferral burn-down, Story 134.2)
+  resolution: 2026-11-29 — obsolete: neither the PRD nor a ticket quotes the measurement. The figure stands in the story's own plan alone, as the intent the story was built with; read at 55d48273a149. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md:427` still reads 'measured 2026-08-09: **7 patches on disk, 26 KB to 205 KB**'; `tickets.toml:1291` carries the identical stale figure. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5232,7 +5417,7 @@ status: open
   evidence: Follow-up review pass (Blind Hunter). Verified against the sources: `tickets.toml:1596` states the AC as "GENERATED-DERIVED (the four adapter files, ...)" and the PRD's GENERATED-DERIVED table still lists `CLAUDE.md` as a whole-file derived artifact, while `manifest.yaml` ships exactly three adapter entries (`cursor-rules`, `gemini-md`, `copilot-instructions`) and one `claude-md` HYBRID entry with two named regions. The dedup itself is CORRECT on the merits and is not the finding -- the PRD's own summary sentence ("all **three** inspected: `GEMINI.md`, `.cursor/rules/specs.mdc`, `.github/copilot-instructions.md`") deliberately excludes `CLAUDE.md`, and `test_claude_md_is_hybrid_not_also_generated_derived` pins it. The finding is that AD-55 makes the manifest "the product's actual contract" while the PRD/epics remain the input every LATER story reads, so a future story, `bmad-agent-po`, or drift-check run re-derives four and either re-adds an entry colliding with the hybrid one or reports the manifest as under-covered. Not fixed here: amending the PRD and epics is planning-artifact work outside this story's Surface, and per repo convention the resolution should land as a correct-course pass over the two source documents.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: resolved
-  resolution: 2026-11-29 — fixed: tickets.toml says three adapter files and that CLAUDE.md is HYBRID. (deferral burn-down, Story 134.2)
+  resolution: 2026-11-29 — already fixed: the PRD's table of derived files names three adapter files and no `CLAUDE.md` (_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md:1128), and the shipped manifest classes `CLAUDE.md` as `hybrid-managed-region` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml:293); read at 55d48273a149. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml:1984,2556` both still say 'the four adapter files'; `seed/templates/manifest.yaml` confirms exactly 3 `generated-derived` adapter ids (`cursor-rules:248`, `gemini-md:255`, `copilot-instructions:260`) plus `claude-md:325` as `hybrid-managed-region`, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5253,6 +5438,17 @@ status: open
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-7-5-the-v1-extraction-manifest.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — no detection of pre-existing unmarked content that a region body would duplicate (`seed/verbs/adopt.py` grep `unmarked`/`duplicate` empty).
+
+### DW-FU-7-5-5: A never-write pattern such as `**/implementation-artifacts/**` did not match the folder itself, only paths below it, so an operation on the folder (remove the tree, rename, re-point the link) passed the guard that is meant to protect it.
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-7-5-the-v1-extraction-manifest.md`
+  summary: A never-write pattern such as `**/implementation-artifacts/**` did not match the folder itself, only paths below it, so an operation on the folder (remove the tree, rename, re-point the link) passed the guard that is meant to protect it.
+  evidence: Second follow-up review pass (Edge Case Hunter), run against the shipped list in both matcher dialects: a file below the folder matches under `fnmatch` and `PurePosixPath.match`, the folder matches under neither, because the trailing `/**` asks for one more segment. Resolving a link first (AD-61) does not help, since its target is a bare folder too.
+  severity: high
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
+  status: closed
+  resolved: 2026-10-02 (marshal Story 82.11, spec-pyforge-marshal CAP-15) `never_write_match` also matches a folder's path with a trailing `/`, so a pattern covers the folder itself; a link the manifest declares stays writable through `detect/inventory.py::writable_exemptions` by its id, by declaration and not by a silent miss.
+
 
 ### DW-FU-7-5-6: Two REFERENCED ids (`bmad-installed-skills`, `bmad-skill-forge`) name no package that exists anywhere, because they label content `bmad-method install` delivers rather than a dependency -- yet `id` is the only handle FR-95's presence/floor probe has, so both will report as permanently-missing dependencies in every adopting repo.
 
@@ -5442,7 +5638,7 @@ status: open
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: resolved
   severity: high
-  resolution: 2026-10-01 — Story 50.4 'Landing evidence carries the station in every shape' (spec-pyforge-marshal CAP-247, sprint-status-ledger.yaml:291 done) fixed exactly this: core/policy.py:460 now defaults merge_subject_template to "Merge {slug}/{key} into main" (was "Merge {key} into main"); pyforge-core/landing_evidence.py:234-268 _instantiate_slug/parse_templated_merge_subject fill the new optional {slug} placeholder against project_slug BEFORE the prefix/suffix split, so 'a subject rendered under a foreign slug ... fails the startswith/endswith check ... self-scoping the shape with no separate comparison step' (landing_evidence.py:262-266 docstring). tickets.toml:6372-6430 confirms the Given/Then: 'merged_story_…
+  resolution: 2026-10-01 — Story 50.4, "Landing evidence carries the station in every shape" (spec-pyforge-marshal CAP-247), fixed exactly this. `core/policy.py` defaults `merge_subject_template` to "Merge {slug}/{key} into main" (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py:537; it was "Merge {key} into main"), and `parse_templated_merge_subject` fills `{slug}` with the project's own slug before it splits the prefix from the suffix (src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py:238 and src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py:264), so a subject rendered under a foreign slug fails the comparison.
   verified: 2026-10-01 — RESOLVED — evidence in resolution. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-marshal-land-cross-project-story-key-collision.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -5657,6 +5853,24 @@ status: open
 
   verified: 2026-09-05 — STANDS — `core/dispatch_fleet.py::campaign_complete` is still `all()` over `results`, so an early-return report still says `complete: true`.
 
+### DW-FU-28-2: The bmad-loop engine (`marshal factory loop`) is never wrapped; an enabled wire layer only reports its own inapplicability there.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-wire-compression-at-the-harness-seam-plan.md`
+  summary: The bmad-loop engine (`marshal factory loop`) is never wrapped; an enabled wire layer only reports its own inapplicability there.
+  evidence: Marshal launches `bmad-loop run` on that engine and bmad-loop, not marshal, launches the coding CLI, so this seam has no argv to prefix. Confirmed reachable rather than impossible: bmad-loop's `adapters/profile.py` exposes `binary` / `launch_args` / `env`, `.bmad-loop/profiles/*.toml` is an overlay marshal already reads, and marshal already writes into the loop home at launch time. The missing piece is a loop-home-provisioned launcher shim, which Story 28.3 holds ("Genesis seeds the token-economy kit ... verifies caveman-skill deployment, CCR store dir"). Mitigating: `factory dispatch --fleet` is the drain engine, and it IS wrapped.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
+  origin: spec-deferred a85bfa3d5f05 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-10-01 — Story 33.3 (2026-09-09, 'enable wire layer on factory loop via bmad-loop profile overlay'): cli/loop_run.py resolves wire through attempt_loop_wire_layer, which writes a loop-home bmad-loop profile overlay when headroom resolves (adapters/harness_bmadloop.py); MRS-LOOP-017 now fires only when the layer is enabled and no overlay could be applied.
+  verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` still emits `MRS-LOOP-017` for the bmad-loop engine; no loop-home launcher shim exists in `seed/verbs/kit.py` (grep `launch_args`/shim empty).
+
+
 ### DW-FU-28-2-2: Two concurrent wrapped dispatches share the first launcher's proxy and therefore its CCR store, so the second session's store is not inside its own loop home.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-wire-compression-at-the-harness-seam-plan.md`
@@ -5673,6 +5887,24 @@ status: open
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `data/harness_profiles/claude.toml:59` still carries only the operator caveat; `--port` is not templated per launch.
+
+### DW-FU-28-2-3: `factory loop` composes policy without the repo-defaults layer, so a repo-wide `[context.wire]` is invisible AND unreported there while dispatch acts on it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-wire-compression-at-the-harness-seam-plan.md`
+  summary: `factory loop` composes policy without the repo-defaults layer, so a repo-wide `[context.wire]` is invisible AND unreported there while dispatch acts on it.
+  evidence: `cli/dispatch.py::_compose_policy` folds in `read_repo_policy_defaults()`; `cli/loop_run.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does not. A `[context.wire] enabled = true` in `_bmad-output/policy-defaults.toml` therefore wraps a factory dispatch and produces neither a wrap nor an `MRS-LOOP-017` on `factory loop` — the silent no-op this story set out to eliminate. The asymmetry PRE-DATES this story (the same shape feeds Story 28.1's `render_policy_toml` block); this change is what makes it produce a wrong report. Fixing it properly changes resolution for all 30 policy keys on `factory loop`, which is out of proportion to this seam. No test covers the repo-defaults layer for `[context]` on either engine.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
+  origin: spec-deferred 2186e479f685 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-10-01 — cli/loop_run.py _compose_loop_policy now folds read_repo_policy_defaults() into policy.compose(repo_defaults=...) (Stories 22.8 and 33.3), matching dispatch.
+  verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 1/1 present; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-09-05 — STANDS — `cli/loop_run.py` still composes without `repo_defaults`/`read_repo_policy_defaults` (grep empty; `cli/dispatch.py` folds it).
+
 
 ### DW-FU-28-2-4: A `[wrapper]` may legally declare no store at all, in which case headroom falls back to a user-global `~/.headroom` workspace.
 
@@ -5783,7 +6015,7 @@ status: open
   severity: medium
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-10-01 — Story 28.33 (commit 5363822028; marshal ledger 28-33 done) wired the agent integration through the skill instead of .mcp.json: .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md:54 tells every session to query .codegraph/codegraph.db with `codegraph context` / `codegraph explore` when present. Story 77.1 added codegraph to pyforge-guild (pixi.toml:902) and seeds dispatch worktrees' index.
+  resolution: 2026-10-01 — Story 28.33 wired the agent integration through the dev agent's rules instead of `.mcp.json`: `_bmad/custom/bmad-agent-dev.toml:43` tells every session to query `.codegraph/codegraph.db` with `codegraph context` and `codegraph explore` when it is there. Story 77.1 added codegraph to `pyforge-guild` (`pixi.toml:1021`) and seeds each dispatch worktree's index.
   verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -5910,7 +6142,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-genesis-seeds-the-token-economy-kit-plan.md`
   summary: Kit provisioning takes no lock, so concurrent writers can race one loop home.
-  evidence: Two `codegraph init` runs against one `.codegraph/` or two writers on one `SKILL.md` is the failure. Unreached today because the layers ship disabled; the fix is an advisory lock on the home, whose scope (per-home vs per-item) is a design choice.
+  evidence: `run_kit` acquires nothing, although `FsPort.acquire_advisory_lock` exists and is used elsewhere in this package. `marshal preflight` (during dispatch) and an operator's `marshal seed kit --apply` can run against the same home at once, as can two supervisors — `marshal factory loop` is already known not to serialize, so a second launch starts a concurrent supervisor. Two `codegraph init` runs against one `.codegraph/` or two writers on one `SKILL.md` is the failure. Unreached today because the layers ship disabled; the fix is an advisory lock on the home, whose scope (per-home vs per-item) is a design choice.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
   origin: spec-deferred 8178fd4b3fce — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
@@ -5922,6 +6154,7 @@ status: open
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `seed/verbs/kit.py::run_kit` still acquires no lock (grep empty).
+
 
 ### DW-FU-28-3-11: Creating the CCR store directory is gated on an instrument that a bare `mkdir` does not need.
 
@@ -6098,11 +6331,11 @@ status: open
   summary: tickets.toml's Story 28.15 operational note attributes the real 2026-08-31 stopgap to widening `[epic_surfaces]."28"` to a station-wide wildcard (Story 28.14 territory), directly conflicting with the spec/SPEC.md's claim that the stopgap was `scope_violation_mode = off` (this story's own CAP-17 territory).
   evidence: Two tracked planning documents disagree about which mechanism was actually used for the same named 2026-08-31 operator stopgap.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml (Story 28.15 operational note) vs. this spec's `warnings:` block
-  origin: spec-deferred 97033ed2d534 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred f62f68a5e41f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  resolution: 2026-11-29 — duplicate of DW-FU-28-15-2: Same contradiction as DW-FU-28-15-2: tickets.toml:4639-4642 (stopgap = epic_surfaces 28 widened) vs the 28.15 spec warnings (stopgap = scope_violation_mode off); fixing the spec text closes both (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — duplicate of DW-FU-28-15-2: the same contradiction. The operational note of Story 28.15 says the stopgap widened `epic_surfaces` for epic 28, and the story spec's `warnings:` say it was `scope_violation_mode` off; fixing the spec's text closes both (deferral burn-down, Story 134.1)
   verified: 2026-10-01 — STANDS — tickets.toml's Story 28.15 operational note attributes the 2026-08-31 stopgap to widening [epic_surfaces].'28' to a station-wide wildcard (28.14 territory); the 28.15 spec's warnings: block instead claims it was scope_violation_mode = off (28.15/CAP-17 territory) -- the marshal-policy.toml evidence for DW-FU-28-14-4/DW-FU-28-15-2 above confirms the tickets.toml account (wildcard) is the one actually reflected in the live policy file, while no scope_violation_mode key exists anywhere. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -6681,7 +6914,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
   summary: A retired or cleaned loop-home run leaves `marshal status` reporting that station `unknown` indefinitely -- `latest_run_dir` still selects it, but `harness.run_status_snapshot` returns None for it, so the whole row degrades via `journal_unreadable`.
-  evidence: Diagnosed live 2026-09-08 against pyforge-steward, which `fleet-picture` has reported as "UNKNOWN - 18 left, needs re-spin" with "status unreadable (stale journal)". Traced end to end. `cli/status.py:896` takes `run_dir = latest_run_dir(home, slug)` -- the LOOP HOME's `.bmad-loop/runs/`, not the in-repo dispatch-runs tree -- and `:926` sets `journal_unreadable=True` whenever `harness.run_status_snapshot(home, harness_run_id)` is None. Steward's home had its runs retired on 2026-08-22 (`.bmad-loop/runs/.retired-failed-20260822/` and `.retired-worktrees-20260822/` both present), so the newest surviving entry has no resolvable harness snapshot and the row has degraded ever since. NOT a data-loss problem, and NOT a stale dispatch journal: the dispatch journal itself is complete and well-formed (19 JSONL events, 0 malformed, a full lifecycle ending `dispatch-preserve` with `ok: true`) at `implementation-artifacts/dispatch-runs/pyforge-steward-20260903T135640861Z-9fc8f532/`. Its preserved patch `failed/43.6/changes.patch` is superseded, not lost: Story 43.6 reads `done` in the tracked ledger and its substance is on main (`python = "3.14.*"` on both `python-agent-platform` and `dbgpt-sidecar`, and the 43.6 story spec exists at `main`). The patch no longer applies in either direction simply because main has moved 349 commits since 2026-09-03. Refreshing the loop home (`marshal refresh`, run the same day, fast-forwarded all eight homes to 103b1376d011) did NOT clear it, which rules out staleness of the checkout as the cause.
+  evidence: Diagnosed live 2026-09-08 against pyforge-steward, which `fleet-picture` has reported as "UNKNOWN - 18 left, needs re-run" with "status unreadable (stale journal)". Traced end to end. `cli/status.py:896` takes `run_dir = latest_run_dir(home, slug)` -- the LOOP HOME's `.bmad-loop/runs/`, not the in-repo dispatch-runs tree -- and `:926` sets `journal_unreadable=True` whenever `harness.run_status_snapshot(home, harness_run_id)` is None. Steward's home had its runs retired on 2026-08-22 (`.bmad-loop/runs/.retired-failed-20260822/` and `.retired-worktrees-20260822/` both present), so the newest surviving entry has no resolvable harness snapshot and the row has degraded ever since. NOT a data-loss problem, and NOT a stale dispatch journal: the dispatch journal itself is complete and well-formed (19 JSONL events, 0 malformed, a full lifecycle ending `dispatch-preserve` with `ok: true`) at `implementation-artifacts/dispatch-runs/pyforge-steward-20260903T135640861Z-9fc8f532/`. Its preserved patch `failed/43.6/changes.patch` is superseded, not lost: Story 43.6 reads `done` in the tracked ledger and its substance is on main (`python = "3.14.*"` on both `python-agent-platform` and `dbgpt-sidecar`, and the 43.6 story spec exists at `main`). The patch no longer applies in either direction simply because main has moved 349 commits since 2026-09-03. Refreshing the loop home (`marshal refresh`, run the same day, fast-forwarded all eight homes to 103b1376d011) did NOT clear it, which rules out staleness of the checkout as the cause.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:896
   origin: diagnosed during the 2026-09-08 loop-home refresh pass; recorded rather than patched
   severity: medium
@@ -6689,27 +6922,13 @@ status: open
   status: resolved
   note: The consequence is not cosmetic in one respect worth naming -- a station stuck at `unknown` is a station whose liveness `fleet-picture` cannot assert, which is the precondition for the duplicate-dispatch class already recorded against 2026-08-27. The likely fix is for the derivation to fall back to the dispatch journal's own terminal verdict when the harness snapshot is unresolvable, rather than degrading the whole row; that is a change to Marshal's status contract and wants its own story, not an unscoped patch.
 
-  corrected: 2026-09-08 — the ORIGINAL diagnosis above named the retired-snapshot path, and that path is real and is
-  now FIXED (`run_state_retired` + MRS-STATUS-012: a run whose harness id resolved but whose snapshot is gone reports
-  `idle` with a WARN, while `is_run_live` keeps it conservatively live so no destructive guard is weakened). But it is
-  NOT why pyforge-steward reads `unknown`. Reading steward's own newest loop-home run
-  (`.bmad-loop/runs/20260820-140536-988f`) shows the true cause: its journal carries 32 events of bmad-loop's OWN
-  vocabulary (`run-start`, `story-start`, `session-start`/`session-end`, `story-done`, `run-stop`) and NOT ONE
-  `run-launch`/`run-resume` entry, which is the shape `cli/spin.py` writes and the only shape
-  `_gather_run_journal_facts` folds for a launch pid. So `launch_pid is None`, the FIRST `journal_unreadable` branch
-  fires, and the home degrades — even though the same journal plainly records a graceful terminal `run-stop` ("2 done,
-  0 deferred, 0 escalated ... 8 stories remaining"). Marshal only understands runs it launched itself; a
-  harness-native run is opaque to it, which is exactly what "needs re-spin" has been telling us. residual: The
-  remaining fix is to recognise a harness-native terminal run. Deliberately NOT done here: `cli/status.py` folds only
-  marshal's own kinds, and teaching it bmad-loop's `run-start`/`run-stop` vocabulary directly would couple the CLI to
-  the harness's journal format, bypassing `HarnessPort` — the seam that already abstracts bmad-loop for exactly this
-  reason. The clean shape is a `HarnessPort` capability ("is this run terminal?") that `_gather_run_journal_facts`
-  consults when no launch pid is recoverable. That is a contract change to Marshal's status surface and wants its own
-  story, as this entry said from the start.
+  corrected: 2026-09-08 — the ORIGINAL diagnosis above named the retired-snapshot path, and that path is real and is now FIXED (`run_state_retired` + MRS-STATUS-012: a run whose harness id resolved but whose snapshot is gone reports `idle` with a WARN, while `is_run_live` keeps it conservatively live so no destructive guard is weakened). But it is NOT why pyforge-steward reads `unknown`. Reading steward's own newest loop-home run (`.bmad-loop/runs/20260820-140536-988f`) shows the true cause: its journal carries 32 events of bmad-loop's OWN vocabulary (`run-start`, `story-start`, `session-start`/`session-end`, `story-done`, `run-stop`) and NOT ONE `run-launch`/`run-resume` entry, which is the shape `cli/loop_run.py` writes and the only shape `_gather_run_journal_facts` folds for a launch pid. That run was started by bmad-loop DIRECTLY, not via `marshal factory loop`. So `launch_pid is None`, the FIRST `journal_unreadable` branch fires, and the home degrades — even though the same journal plainly records a graceful terminal `run-stop` ("2 done, 0 deferred, 0 escalated ... 8 stories remaining"). Marshal only understands runs it launched itself; a harness-native run is opaque to it, which is exactly what "needs re-run" has been telling us.
+  residual: The remaining fix is to recognise a harness-native terminal run. Deliberately NOT done here: `cli/status.py` folds only marshal's own kinds, and teaching it bmad-loop's `run-start`/`run-stop` vocabulary directly would couple the CLI to the harness's journal format, bypassing `HarnessPort` — the seam that already abstracts bmad-loop for exactly this reason. The clean shape is a `HarnessPort` capability ("is this run terminal?") that `_gather_run_journal_facts` consults when no launch pid is recoverable. That is a contract change to Marshal's status surface and wants its own story, as this entry said from the start.
 
-  owned: 2026-09-08 — the residual now HAS its story: **Story 5.11, "A harness-native terminal run reads as finished, not `unknown`"** (`tickets.toml` Epic 5, FR-196, ledger `backlog`). Its acceptance criteria bind the seam explicitly — the capability lands in `adapters/harness_bmadloop.py`, `cli/status.py`/`core/status.py` learn no bmad-loop journal kind, an unclassifiable run stays `unknown` with `is_run_live` conservatively live, and `pyforge-steward`'s existing home is the acceptance fixture. This entry stays `open` until that story ships; nothing about the diagnosis changed, it just acquired an owner in a ledger-driven view instead of living only in this note.
+  owned: 2026-09-08 — the residual now HAS its story: **Story 5.11, "A harness-native terminal run reads as finished, not `unknown`"** (marshal's Epic 5, FR-196, `backlog`). Its acceptance criteria bind the seam explicitly — the capability lands in `adapters/harness_bmadloop.py`, `cli/status.py`/`core/status.py` learn no bmad-loop journal kind, an unclassifiable run stays `unknown` with `is_run_live` conservatively live, and `pyforge-steward`'s existing home is the acceptance fixture. This entry stays `open` until that story ships; nothing about the diagnosis changed, it just acquired an owner in a ledger-driven view instead of living only in this note.
 
   verified: 2026-09-12 — Story 5.11 shipped (PR #1102, 2026-09-10; tracked ledger `5-11-...: done`). Confirmed live: `core/status.py`'s `HomeFacts` carries `harness_native_terminal: bool = False` (line 902, docstring names Story 5.11/FR-196 explicitly, distinguishing it from `journal_unreadable` and `run_state_retired`); `_derive_home_state`-adjacent logic at line 1321 branches on `facts.harness_native_terminal` to route a harness-native terminal run through `derive_home_state` instead of degrading to `unknown`. The capability lands exactly where this entry's own `owned:` note said it would (`adapters/harness_bmadloop.py` + `core/status.py`), via `HarnessPort` per the `residual:` note's own stated design (never a direct bmad-loop-journal-kind coupling in `cli/status.py`). **CLOSED.**
+
 
 ### DW-SPRINTPLAN-2026-09-08-1: `sprint_plan.py generate` silently rewrote the operator's `blocked` gate to `backlog` — the fail-OPEN direction — because `blocked` was never in its vocabulary
 
@@ -7095,6 +7314,19 @@ status: open
   status: open
   verified: 2026-10-01 — STANDS — adapters/harness_bmadloop.py:629-640 skips a stage model override only when provider_declaring_model names a DIFFERENT provider; an uncatalogued non-default model under a declared catalog (provider None) is written unchanged. Compare cli/dispatch.py:2247-2300 (Story 51.5 widened guard, MRS-DISP-043 WARN). (2026-09-30 deferral burn-down triage)
 
+### DW-FU-46-7: No detector of doctor's flags a dev session started outside `marshal factory dispatch`. Story 46.7's approach line named one, advisory and never gating.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-spin-the-exec-plan.md`
+  summary: No detector of doctor's flags a dev session started outside `marshal factory dispatch`. Story 46.7's approach line named one, advisory and never gating.
+  evidence: No acceptance criterion asks for it, `pyforge-doctor` has no signal of a bare skill invocation to extend, and finding one from outside that session's own transcript is a design problem of its own. It belongs to a Story with its own capability.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
+  origin: spec-deferred 620ba601a978 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — `git grep -i 'bare invocation' -- src/shared/packages/pyforge-doctor/src` prints nothing (exit 1)
+
+
 ### DW-FU-53-1: reclassify_pre_existing_gate_findings can downgrade a genuine S-13.7 guard failure (MRS-GATE-001) to a non-blocking MRS-GATE-014 WARN when this story's own drift is on a non-.py governed file (invisible to extract_failure_paths_from_verify_output's four .py-only patterns) and the guard's combined output also names an unrelated, genuinely pre-existing drift finding on a .py file elsewhere in the repo -- that unrelated .py path is the only one extracted, it falls outside this story's blast radius,... [truncated, 604 chars total]
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-dispatch-landing-pays-its-own-surface-tax/tickets/story-the-dispatched-session-is-told-and-gated-like-a-plan.md`
@@ -7279,7 +7511,7 @@ status: open
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-11-29 — already fixed: `### DW-FU-53-2-4:` now exists as its own ledger row (deferred-work-ledger.md:7909) and tickets.toml:8219 / spec-79-1 carry it, so the 'never promoted to its own row' gap is closed (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — already fixed: `DW-FU-53-2-4` stands as a row of its own in this ledger, so the gap this row names, that it was never promoted to one, is closed (deferral burn-down, Story 134.1)
   verified: 2026-10-01 — STANDS — grep across the marshal deferred-work ledger finds no `### DW-FU-53-2-4:` heading -- the id is referenced only in prose (spec-53-3's own frontmatter/body, and the spec-pyforge-marshal .memlog.md 53.2 landing note), never promoted to its own ledger row. The underlying capability gap it describes is real per that memlog note. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-46-1: The substrate-nightly publisher is inert: .github/workflows/substrate-nightly.yml is not in actions-policy.toml allow_when_enabled, so it stays off even once GitHub Actions are re-enabled, and no release assets exist yet.
@@ -7569,13 +7801,13 @@ status: open
   resolution: 2026-11-29 — already fixed: .github/workflows/pyforge-station-tests.yml:745 defines job `testing-kit-test` (ci-surfaces: pyforge-station-tests.testing-kit-test, environment pyforge-testing-kit) running the kit suite; added by 083f0eee4a (marshal 19.5) (checked at 29ed526669; deferral burn-down, Story 134.1)
   verified: 2026-10-01 — STANDS — pixi.toml:3070 is the only definition of pyforge-testing-kit-test; pyforge-station-tests.yml's jobs are changes, core-test, the eight station jobs and guild-container (:75-337), none runs the kit suite (the kit path appears only as a shared-surface trigger at :37, :57, :112). (2026-09-30 deferral burn-down triage)
 
-### DW-marshal-74-1-2: spec-pyforge-core's the initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
+### DW-marshal-74-1-2: spec-pyforge-core's initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-every-capability-ships-behind-a-flag-the-fixture/tickets/story-the-testing-kit-runs-a-story-in-both-flag-states-plan.md`
-  summary: spec-pyforge-core's the initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
+  summary: spec-pyforge-core's initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
   evidence: the initiative ticket:152 reads "a stdlib leaf by Q-26" and the initiative ticket:217 reads "Not `pyforge-testing-kit`". The supersession is recorded on the .memlog.md of spec-pyforge-core, spec-pyforge-testing-charter and spec-feature-flag-governance (the sanctioned reconcile path), but this story's Never clause and AGENTS.md forbid a hand edit of the initiative ticket; it is re-derived with bmad-agent-po.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:152
-  origin: spec-deferred 4513bce64f3e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 2ba2be8cb0cd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -9906,6 +10138,32 @@ status: open
   status: open
   verified: 2026-12-18 — still-open — reconcile-completions still writes the `missing_from_ledger` key (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py:2189 and :2243); renaming a key of a verb's JSON data is a contract change of `marshal deploy` that its consumers and contract tests must move with, a requirement change, not a fix (marshal Story 140.3).
 
+### DW-marshal-139-2: The fleet's missing-spec escalation tells the operator to write a `spec-<epic>-<seq>-*.md` file, where a ticket of the tree has a plan.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
+  summary: The fleet's missing-spec escalation tells the operator to write a `spec-<epic>-<seq>-*.md` file, where a ticket of the tree has a plan.
+  evidence: `gather_fleet_missing_spec_escalations` reads the backlog from the ticket tree but asks `expected_story_spec_glob` for the file to name, with no test of whether the station's stories are tickets (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` line 4719, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` line 405). A station of the tree that reached it would be told to author a file no reader reads. In practice the escalation is quiet there: a ticket that is not found is never in the not-started backlog. Fix: name the ticket's plan path, or skip a station whose stories are tickets. Steward's review of its Story 165.9 found the same debt.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4719
+  origin: spec-deferred d8d5f1359811 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the escalation still names the glob (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4719)
+
+
+### DW-marshal-139-2-5: A `dispatch --stories` campaign skips the `<station>:<ref>` form the queue file accepts, without a word.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
+  summary: A `dispatch --stories` campaign skips the `<station>:<ref>` form the queue file accepts, without a word.
+  evidence: `explicit_story_backlog` reads each `--stories` item through `normalize` and drops the ones it refuses (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py` lines 535 to 543), so `marshal:139.2` leaves the campaign with no finding, while the queue file takes that form. Fix: strip the station's own prefix, refuse another station's, and report an item that cannot be read.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:513
+  origin: spec-deferred a43200b7c268 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — `explicit_story_backlog` still skips an item `normalize` refuses (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:538)
+
+
 ### DW-marshal-139-2-6: The declaring-file rule has no test, and the plan fallback it holds cannot be reached from the feed.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
@@ -9954,21 +10212,35 @@ status: open
   status: open
   verified: 2026-12-18 — still-open — `dispatch_policy_path` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:758) and `conventional_project_policy_path` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:599) still repeat the rule; one resolves `canonical_repo_root(repo_root)`, the other `repo_root()`, so joining them changes which root a worktree invocation reads, a behaviour decision, not a mechanical merge (marshal Story 140.3).
 
+### DW-marshal-139-2-10: Ticket mode needs the station's initiative to hold a breakdown, so marshal keeps a second mode, story files in a project folder, that no station uses.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
+  summary: Ticket mode needs the station's initiative to hold a breakdown, so marshal keeps a second mode, story files in a project folder, that no station uses.
+  evidence: `ticket_initiative` returns `None` for an initiative with no `tickets/tickets.toml` and no epic breakdown (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` lines 224 to 237), and its callers then read story files from `planning_specs_dir`. All nine initiatives hold a breakdown; the integration fixtures that lay out a project folder are what keeps the second mode alive. Fix: restate those fixtures as stores the testing kit builds, then remove the mode.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:224
+  origin: spec-deferred 45d66ad9c585 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the second mode still stands (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:224)
+
+
 ### DW-marshal-139-7: `marshal adapters smoke` still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there; it is the one writer of a bmad-loop policy this Story does not park.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
   summary: `marshal adapters smoke` still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there; it is the one writer of a bmad-loop policy this Story does not park.
-  evidence: 2026-12-12, read on `v7-w2-marshal-c` at `5149873414`: `cli/adapters.py:1931` calls `harness.run_smoke(...)`, `adapters/harness_bmadloop.py:1910`. `cli/adapters.py` is not on Story 139.7's Surface. The CAP-309 intent says no verb writes a bmad-loop policy whose `[stories] source` names a feed that no longer exists. The separate review of Story 139.7 (D5, medium) names the same writer at `cli/adapters.py:1753` (`write_policy_toml`) and at `adapters/harness_bmadloop.py:822`. The lead session decided on 2026-12-12 that the smoke stays unparked: the un-park condition (1) is a released bmad-loop whose ticket mode marshal has verified against its harness range, and the smoke is the tool that verifies it. It is named in the operator's wave report.
+  evidence: 2026-12-12, read on `v7-w2-marshal-c` at `5149873414`: `cli/adapters.py:1931` calls `harness.run_smoke(...)`, `adapters/harness_bmadloop.py:1910`. `cli/adapters.py` is not on Story 139.7's Surface. The CAP-309 intent says no verb writes a bmad-loop policy whose `[stories] source` names a feed that no longer exists. Closes when the smoke refuses with `MRS-LOOP-019` while `core.status.LOOP_HOMES_PARKED` holds, shown red first, or when a ruling keeps it as the one probe of a released bmad-loop. The separate review of Story 139.7 (D5, medium) names the same writer at `cli/adapters.py:1753` (`write_policy_toml`) and at `adapters/harness_bmadloop.py:822`. The lead session decided on 2026-12-12 that the smoke stays unparked: the un-park condition (1) is a released bmad-loop whose ticket mode marshal has verified against its harness range, and the smoke is the tool that verifies it. It is named in the operator's wave report.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1931
   origin: spec-deferred 4ad010a137b4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-18 — still-open: (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2101, core/status.py:426)
+  verified: 2026-12-18 — still-open — `marshal adapters smoke` still calls `harness.run_smoke` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2101) while `LOOP_HOMES_PARKED = True` (core/status.py:426); the lead session's decision of 2026-12-12 keeps the smoke unparked as the probe of a released bmad-loop, so parking it is a requirement change of MARSHL-CAP-309 that needs an operator ruling (marshal Story 140.3).
+
 
 ### DW-marshal-139-7-2: Steward reads a parked home's preflight as "ok (with warnings)" and does not read the new `home_state` field.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
   summary: Steward reads a parked home's preflight as "ok (with warnings)" and does not read the new `home_state` field.
   evidence: 2026-12-12. `pyforge.steward.upgrade.run_loop_home_gate` (`upgrade.py:4008` at `b04c01cc82`) passes `clean` and `warn`; `_homes_tally` (`upgrade.py:4123`) counts a parked home as ok with warnings; `MarshalLoopHome` (`upgrade.py:3774`) has no `home_state`. Steward's to decide; marshal's side is built. Closes when steward reports a parked home as parked, or rules that the warning tally is enough. Read again at the close, 2026-12-12: the lines moved when `upgrade.py` was rewritten; `run_loop_home_gate` is at line 2766, `_homes_tally` at line 2881 and `MarshalLoopHome` at line 2532, and none of them reads `home_state`.
   location: src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:2766
@@ -9980,7 +10252,7 @@ status: open
 
 ### DW-marshal-139-7-3: Doctor's test of the Tier-3 shapes no longer sees the `sessions` segment of marshal's scan, because marshal's `_tier3_path` helpers now return through `execution_dir`; doctor's scan must resolve `execution_dir`.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
   summary: Doctor's test of the Tier-3 shapes no longer sees the `sessions` segment of marshal's scan, because marshal's `_tier3_path` helpers now return through `execution_dir`; doctor's scan must resolve `execution_dir`.
   evidence: 2026-12-12, the separate review of Story 139.7 (D1, medium). `test_marshal_ast_scan_covers_expected_segments` in `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py` fails at line 749 with "scan no longer sees: ['sessions']". The cause is the three helpers `_tier3_path` in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (line 1042), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` (line 725) and `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py` (line 192). One new red id in the live half of doctor's suite when this lane lands. Owner: doctor Story 83.8 (its Surface holds the test file; the running notes say the id is also in the brief of its builder).
   location: src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py:749
@@ -9992,7 +10264,7 @@ status: open
 
 ### DW-marshal-139-7-4: The text forms of `marshal homes` and `marshal status` do not show a parked home as parked; only the JSON forms carry `home_state: "parked"`.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
   summary: The text forms of `marshal homes` and `marshal status` do not show a parked home as parked; only the JSON forms carry `home_state: "parked"`.
   evidence: 2026-12-12, the separate review of Story 139.7 (D4, medium). `_render_text_homes` in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py` (from line 1142) prints a home's slug, path, branch, active project and desynced flag (lines 1148 to 1151) and no `home_state`; the state text of `marshal status` is set from `home["state"]`, the run state, at line 2753 of `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`. The Then of this Story asks only for `homes --format json`, which holds. The lead session sent the deferral to Story 139.18 (fleet-picture, watch and status read the ticket tree), whose Then now asks for the text forms.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:1148
@@ -10001,6 +10273,19 @@ status: open
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-18 — obsolete: fixed by marshal Story 139.18: the text form of `marshal homes` prints `home_state` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:1152-1154 read 2026-12-18) and `marshal status` names a parked home (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:2989-2991 read 2026-12-18).
+
+### DW-marshal-139-7-5: The compiled marshal skill still cites `cli/loop_run.py` at lines that moved, and still describes `factory loop` as a launch.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
+  summary: The compiled marshal skill still cites `cli/loop_run.py` at lines that moved, and still describes `factory loop` as a launch.
+  evidence: 2026-12-12, the separate review of Story 139.7 (D7, low). `.agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md` line 119 holds `[SRC:src/pyforge/marshal/cli/loop_run.pyL1249]`, which was not moved, and lines 3, 113 and 114 still describe `factory loop` as a launch. Owner: Story 139.20 (marshal's skill and persona read v7), whose And names both.
+  location: .agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md:119
+  origin: spec-deferred 39d290d3c37a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — already fixed by marshal Story 139.20 (done): the active skill (`.agents/skills/pyforge-marshal/active` names 0.1.5) describes `factory loop`, `attach` and `resume` as parked, each refusing with `MRS-LOOP-019` (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:121), and its `cli/loop_run.py` anchor lands on `run_loop` (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:209; src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py), held by `src/shared/packages/pyforge-marshal/tests/meta/test_skill_follows_the_v7_store.py::test_the_active_skill_describes_the_loop_homes_as_parked` and `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py::test_ast_anchors_land_on_a_def_or_class`.
+
 
 ### DW-marshal-139-18-3: The spec-surface allowlist's reason for fleet_picture.py still says it reads the tracked sprint ledgers; the two scripts move to this Spec's surface in the lead's reconcile, which removes or rewrites both rows
 
@@ -10098,6 +10383,19 @@ status: open
   status: resolved
   resolution: 2026-12-18 — tested (a test-only row; prove-rows judges no commit that changes only tests): `test_a_board_with_no_done_ticket_missing_its_merge_prints_no_count_line` (src/shared/packages/pyforge-marshal/tests/unit/test_status.py:7872) asserts no count line for a count of zero or none; mutant N10 (`unmerged >= 0` at src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:1900) exits 1 under it (marshal Story 140.3).
 
+### DW-marshal-139-18-11: The flag `marshal status --reconcile-ledger` names a ledger, and it reconciles each plan that reads `done` against the merges on main.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-fleet-picture-watch-and-status-read-the-ticket-t-plan.md`
+  summary: The flag `marshal status --reconcile-ledger` names a ledger, and it reconciles each plan that reads `done` against the merges on main.
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` line 531 declares the flag. The lead session kept the name when Story 139.18 moved the read to plans, because renaming a flag changes the contract `contract.md` lists. Fix: a contract Story that renames it, or a decision that the name stays.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:531
+  origin: spec-deferred 00e88bd13a94 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the flag keeps its name (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:531)
+
+
 ### DW-marshal-139-22: Doctor's live-half durations file keeps six keys for the three marshal modules this Story removed.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-planning-chain-regenerate-retires-with-i-plan.md`
@@ -10158,13 +10456,13 @@ status: open
   status: resolved
   resolution: 2026-12-18 — obsolete: `test_the_drain_plan_lands_a_built_plan_only_once_its_follow_up_review_ran` (src/shared/packages/pyforge-marshal/tests/unit/test_needs_holds_a_ticket.py:187 read 2026-12-18) runs the drain plan on the tree before and after the follow-up review and asserts `next_story` then `land_only`, so a `followup_pass_ran` hard-wired either way fails it (marshal Story 140.3).
 
-### DW-marshal-139-9-4: CAP-256's intent and success in marshal's the initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
+### DW-marshal-139-9-4: CAP-256's intent and success in marshal's initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-s-build-session-rules-are-overrides-and-plan.md`
-  summary: CAP-256's intent and success in marshal's the initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
+  summary: CAP-256's intent and success in marshal's initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
   evidence: 2026-12-12, the separate review of Story 139.9, DEFER 3, given as low-medium (the higher is written): the success names `core/spec_low_risk.py::parse_declared_low_risk` and `declared_low_risk: true`, and the review says to re-derive it to `parse_plan_risk` and `risk: low`; the build's memlog line "No capability text moves in this build" was therefore false. No kept file gives the proposed sentence word for word, so the close did not render it. Owner: the lead session's spec-text pass.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:995
-  origin: spec-deferred 474f514827b7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred b30de8a1fb48 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10204,6 +10502,19 @@ status: open
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — `lay_caveman_skill_link` still repoints a link only (src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py:301-310), so a real folder from before the move still fails the item; replacing an operator's real folder in a loop home is a design decision (and the loop homes are parked, core/status.py:426), not a fix (marshal Story 140.3).
+
+### DW-marshal-139-21-2: The slow integration test of `marshal preflight` fails on the parked finding `MRS-LOOP-019`, which Story 139.7 added; it is outside both suites (marked slow).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-s-skill-projection-takes-agents-skills-a-plan.md`
+  summary: The slow integration test of `marshal preflight` fails on the parked finding `MRS-LOOP-019`, which Story 139.7 added; it is outside both suites (marked slow).
+  evidence: 2026-12-16: `test_preflight_end_to_end_converges_seeds_and_acknowledges` in `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py` asserts `findings:` is absent from preflight's text; the only finding is `MRS-LOOP-019 [warn] the loop homes are parked`. This Story changed only its canonical-tree line (`.agents/skills`). Closes when the test expects the parked finding while `LOOP_HOMES_PARKED` holds, or when the homes un-park.
+  location: src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py:253
+  origin: spec-deferred 0d760c0a6714 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — tested (a test-only row; prove-rows judges no commit that changes only tests): `test_preflight_end_to_end_converges_seeds_and_acknowledges` reads past `MRS-LOOP-019` and expects the parked feed line while `LOOP_HOMES_PARKED` holds (src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py:253); `pixi run --frozen -e pyforge-marshal python -m pytest -q -m slow src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py -k test_preflight_end_to_end_converges_seeds_and_acknowledges` exit 1 before, exit 0 after (marshal Story 140.3).
+
 
 ### DW-marshal-139-21-3: The literal meta-test reads a token or a line for the harness folder's spelling, so a prefix built from segments that never holds the whole spelling passes it
 
@@ -10324,6 +10635,19 @@ status: open
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-18 — obsolete: `test_an_unknown_status_yields_a_registered_finding_and_the_unevaluable_exit_code` asserts `classify(finding.code) is Verdict.UNEVALUABLE` for `MRS-STATUS-019` (src/shared/packages/pyforge-marshal/tests/unit/test_ticket_status.py:54-62 read 2026-12-18), so the severity at src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py:1027 is pinned (marshal Story 140.3).
+
+### DW-marshal-139-11-9: Marshal's status table reads four words no plan holds, `review`, `drafted`, `contexted` and `ready`, and two of them widen what a landing moves to `done`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-one-table-maps-every-ticket-status-built-among-t-plan.md`
+  summary: Marshal's status table reads four words no plan holds, `review`, `drafted`, `contexted` and `ready`, and two of them widen what a landing moves to `done`.
+  evidence: `ALIASES` reads `drafted` as `draft` and `contexted` as `ready-for-dev`, both rows a landing advances (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py` lines 58 to 63). No plan of the store holds any of the four. Fix: drop the four words, or end `drafted` and `contexted` as rows a landing advances.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62
+  origin: spec-deferred 900e337ff659 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the table still reads the four words (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62)
+
 
 ### DW-marshal-139-11-10: The live status-vocabulary test hands the repository root to the ticket-script resolver, which steward's trigger map does not declare.
 
@@ -10862,7 +11186,20 @@ status: open
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete
+  resolution: 2026-12-18 — obsolete: the station-tests workflow does not name the launcher (`grep -n -i switch-launcher .github/workflows/pyforge-station-tests.yml` exit 1) (marshal Story 140.3).
+
+### DW-marshal-139-8: A project slug that names no station keeps a policy path of its own, `_bmad-output/projects/<slug>/marshal-policy.toml`, which only fixture slugs such as `acme` use.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-station-policy-lives-in-the-initiative-folde-plan.md`
+  summary: A project slug that names no station keeps a policy path of its own, `_bmad-output/projects/<slug>/marshal-policy.toml`, which only fixture slugs such as `acme` use.
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` line 479 holds `PROJECT_POLICY_RELPATH` and line 578 returns it for a slug with no initiative; every station's policy is in its initiative folder. Making every slug go through `initiative_dir` turned 581 tests red against 8 when it was tried, 504 of them on `acme`. Fix: move the drain and policy fixtures to stores the testing kit builds, then drop the path.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:479
+  origin: spec-deferred e686a1321ad2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the path still stands (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:479)
+
 
 ### DW-marshal-139-8-2: The glob test counts archived files as matches.
 
@@ -10898,6 +11235,19 @@ status: open
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — `memlog_lines_reaching_a_companion` still skips a glob that does not end in `.memlog.md` (src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py:209); reading a glob's tail by match rather than by text is a change to the meta-test's rule with the policy files it reads, which sit under the planning store (marshal Story 140.3).
+
+### DW-marshal-139-4: The ticket feed reads only the primary checkout's working tree, so a checkout that is stale, dirty or on another branch hides a sibling station's landed story from a campaign.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-story-feed-and-the-story-key-come-from-the-t-plan.md`
+  summary: The ticket feed reads only the primary checkout's working tree, so a checkout that is stale, dirty or on another branch hides a sibling station's landed story from a campaign.
+  evidence: `read_station_ticket_feed` runs the ticket tree's script with the canonical checkout as its root (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` lines 5699 to 5711), and nothing reads `origin/main`'s copy of the plans. The separate review of Story 139.4 found it on 2026-12-12. Fix: refuse or warn when that checkout is not a clean, current main, or read the plans at `origin/main`.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5699
+  origin: spec-deferred 17be53b9afb2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the feed still reads the canonical checkout's working tree (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5706)
+
 
 ### DW-marshal-139-4-2: `TicketFeed.total` is `len(reader)`, and no test pins that number.
 
@@ -11281,17 +11631,31 @@ status: open
   status: open
   verified: 2026-12-18 — still-open — `adapters/scribe_cli.py` still words the degradation as compile-on-hunch in its module docstring (:22) and four reason strings (src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/scribe_cli.py:194, :207, :221, :233), one pinned by tests/unit/test_scribe_cli.py:127; the strings belong to `ScribeCli.refresh`, which DW-marshal-139-13 keeps open for removal, so they change with it (marshal Story 140.3).
 
-### DW-marshal-139-20-5: The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_spin`, `run_resume` and `run_attach` as parked.
+### DW-marshal-139-20-4: `marshal watch --fleet` takes its projects from the folders of `_bmad-output/projects/`, not from the station initiatives.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-s-skill-and-persona-read-v7-plan.md`
-  summary: The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_spin`, `run_resume` and `run_attach` as parked.
-  evidence: The listing's first sentences are the source docstrings, which do not say it. Both are generated: the next export or a docstring change closes them.
+  summary: `marshal watch --fleet` takes its projects from the folders of `_bmad-output/projects/`, not from the station initiatives.
+  evidence: The help says so and is true to the code: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` line 180 is the help and lines 694 to 698 list the folders. A station with no project folder is left out, and a stray folder is watched. Fix: take the slugs from `pyforge.core.planning_store`, and say so in the help.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:694
+  origin: spec-deferred 84e98124faca — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — `--fleet` still lists the folders of `_bmad-output/projects/` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:695)
+
+
+### DW-marshal-139-20-5: The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_loop`, `run_resume` and `run_attach` as parked.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-s-skill-and-persona-read-v7-plan.md`
+  summary: The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_loop`, `run_resume` and `run_attach` as parked.
+  evidence: 2026-12-18. `context-snippet.md` carries "run from repo root under -e pyforge-guild; challenge is a paid session behind egm_* switches" (the gotchas the export resolved from the skill): an agent that reads only AGENTS.md's Skill Forge row is not told that `factory loop`, `attach` and `resume` refuse with MRS-LOOP-019. The listing's first sentences are the source docstrings, which do not say it. Both are generated: the next export or a docstring change closes them.
   location: .agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/context-snippet.md:3
   origin: spec-deferred edfe2660ad4b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — the generated snippet still names no park gotcha (.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/context-snippet.md:3); it is written by the Skill Forge export from the skill, under `.agents/**`, a shared file, so the change is a skill rebuild in the lane's shared-file proposals (marshal Story 140.3).
+
 
 ### DW-marshal-139-20-6: The skill test's `[SRC]` citation check holds only that a cited file exists and the cited lines are in range, not that the lines say what the sentence cites.
 
@@ -11375,7 +11739,7 @@ status: open
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-24 — already fixed: The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section; each of the six has cases that fail on the code this row was filed against. The reading of the reason is held by ::test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone. The three forms of a plan's reason read as before Story 142.1 from Story 142.5 until marshal Story 142.6, whose amended design reads a ticket's plan as a result file: an unquoted sentence is read, and `null` and an indented key are not. An empty or null `review` key still owes no verdict where no line of a review section states one (docs/dreams/pyforge-marshal.md:16216, in the entry "A review's verdict is one exact line, and marshal's verification binds to the proof table"). (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:418)
+  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565 and src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:590), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a ticket's plan or result file (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:404). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section; each of the six has cases that fail on the code this row was filed against. The reading of the reason is held by ::test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone. The three forms of a plan's reason read as before Story 142.1 from Story 142.5 until marshal Story 142.6, whose amended design reads a ticket's plan as a result file: an unquoted sentence is read, and `null` and an indented key are not. An empty or null `review` key still owes no verdict where no line of a review section states one (docs/dreams/pyforge-marshal.md, in the entry "A review's verdict is one exact line, and marshal's verification binds to the proof table").
 
 ### DW-marshal-142-2-1: With no active initiative set, a review's deferred findings go to a file the intake does not read.
 

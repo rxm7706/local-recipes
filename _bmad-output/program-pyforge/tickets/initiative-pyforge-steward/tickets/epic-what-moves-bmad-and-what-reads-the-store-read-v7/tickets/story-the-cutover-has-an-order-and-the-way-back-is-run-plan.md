@@ -105,6 +105,14 @@ deferred:
       and the reviewer measured 90 on the Story's head.
     location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:2933
     severity: low
+  - summary: "`is_tracked_story_spec_path` matches only `_bmad-output/projects/<project>/…/specs/spec-…`, so the frontmatter repair that runs before verify (`MRS-GATE-022`, Story 96.1) never runs on a plan of the ticket tree."
+    evidence: "`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_spec_frontmatter.py` lines 20 and 21 hold the prefix and the suffix, and lines 48 to 53 test them; a plan is `_bmad-output/program-pyforge/tickets/…/story-<slug>-plan.md` and matches neither, so a repeated top-level key in a plan reaches verify unrepaired. Found by the separate review of steward Story 165.9 and raised to medium there. Fix: ask `planning_store` whether the path is a plan or a story file."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_spec_frontmatter.py:48"
+    severity: medium
+  - summary: "Two of marshal's test doubles, `ledger_ticket_feed` and `ticket_feed_from`, build a ticket feed by hand where the testing kit can build a store."
+    evidence: "`src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py` lines 578 and 629. A feed a double builds can hold a shape no store gives, so the drain's tests can pass on one. The parsers that fed them are gone. Fix: move their callers onto `pyforge.testing_kit.ticket_store` and drop the two."
+    location: "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py:578"
+    severity: low
 ---
 
 # 165.9: the cutover has an order, and the way back is run before the merge
@@ -227,7 +235,7 @@ either end (package 14014, live 713, as the lane measured).
 
 **Lane G** (merged as `0e861ff425`): the guard's closed list of removed `_bmad/` paths grows from 12 to 29 with the
 Skill Forge files an apply removed (`04d9ccc40c`; `_bmad/render/.gitignore` stays off it, since the v7 render folder
-still holds that file), and a Python file that spells a store path, an `tickets.toml` or a sprint-status file by `+`
+still holds that file), and a Python file that spells a store path, a `tickets.toml` or a sprint-status file by `+`
 of constants is read (`83515e7acb`; every tracked Python file is a candidate, about two seconds more on the real
 tree).
 

@@ -46,6 +46,18 @@ deferred:
       root parameter in the Story that owns `cli/config.py`. No owner Story is named.
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:756
     severity: low
+  - summary: "The fleet's missing-spec escalation tells the operator to write a `spec-<epic>-<seq>-*.md` file, where a ticket of the tree has a plan."
+    evidence: "`gather_fleet_missing_spec_escalations` reads the backlog from the ticket tree but asks `expected_story_spec_glob` for the file to name, with no test of whether the station's stories are tickets (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` line 4719, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` line 405). A station of the tree that reached it would be told to author a file no reader reads. In practice the escalation is quiet there: a ticket that is not found is never in the not-started backlog. Fix: name the ticket's plan path, or skip a station whose stories are tickets. Steward's review of its Story 165.9 found the same debt."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4719"
+    severity: medium
+  - summary: "A `dispatch --stories` campaign skips the `<station>:<ref>` form the queue file accepts, without a word."
+    evidence: "`explicit_story_backlog` reads each `--stories` item through `normalize` and drops the ones it refuses (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py` lines 535 to 543), so `marshal:139.2` leaves the campaign with no finding, while the queue file takes that form. Fix: strip the station's own prefix, refuse another station's, and report an item that cannot be read."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:513"
+    severity: low
+  - summary: "Ticket mode needs the station's initiative to hold a breakdown, so marshal keeps a second mode, story files in a project folder, that no station uses."
+    evidence: "`ticket_initiative` returns `None` for an initiative with no `tickets/tickets.toml` and no epic breakdown (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` lines 224 to 237), and its callers then read story files from `planning_specs_dir`. All nine initiatives hold a breakdown; the integration fixtures that lay out a project folder are what keeps the second mode alive. Fix: restate those fixtures as stores the testing kit builds, then remove the mode."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:224"
+    severity: low
 ---
 
 <intent-contract>

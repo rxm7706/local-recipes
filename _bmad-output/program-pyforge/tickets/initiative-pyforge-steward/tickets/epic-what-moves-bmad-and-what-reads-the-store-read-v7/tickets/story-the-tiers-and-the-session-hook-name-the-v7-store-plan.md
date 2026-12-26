@@ -156,7 +156,7 @@ with `--frozen-lockfile`, and `update` (alias `upgrade`).
 
 **Each Then, with its test** (logs under the lane's scratch folder `red/`):
 
-1. Hook denials of the id map, an archived the initiative ticket, a chain write off the writer under the program tree and a hand
+1. Hook denials of the id map, an archived initiative ticket, a chain write off the writer under the program tree and a hand
    edit of a requirement line with no decision first, each with its roster reason, and the sanctioned form allowed:
    the lead's patch, `tests/scripts/test_pre_shell_hook.py` (`test_direct_write_to_an_archived_spec_md_denied`,
    `..._the_capability_id_map_denied`, `test_chain_write_flipped_tree_denies_on_claude[rel3..rel5]`,
@@ -199,7 +199,7 @@ a denied question again with a bracketed form of the launcher's name, a route ar
 the lead session passed to the operator; no commit of the lane touches `.claude/hooks`, a `scripts/bmad*` file or a
 `session_denials` row. On the hook and roster patch the review's verdict was "advise apply": it applies on the lane's head, the
 hook tests pass with it (763 passed, as the reviewer ran them, and 27 fail on the untouched hook), the planted denials are right
-(the id map, an archived the initiative ticket, an `tickets.toml`, a requirement-line edit with no decision; allowed after a decision
+(the id map, an archived initiative ticket, a `tickets.toml`, a requirement-line edit with no decision; allowed after a decision
 line), the Skills CLI forms are right, nothing is weakened beyond the Story, and the launcher's row, matcher and tests are gone.
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
