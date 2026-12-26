@@ -3,7 +3,7 @@ title: "Herald Pitch Expansion — Moment 1 Orchestration"
 slug: brief-herald-pitch-2026-08-01
 status: ready
 created: 2026-08-01
-updated: "2026-12-07"   # RE-STAMPED 2026-12-07 (the operator's answers on the move to BMAD v7, herald's part): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-12-06: RE-STAMPED 2026-12-06 (herald's part of the move to BMAD v7): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-26: RE-STAMPED 2026-11-26 (the dossier states the present): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-22: RE-STAMPED 2026-11-22 (the Pages site reads as one product): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): the chain closes on what landed; vision, problem, scope and success criteria unchanged. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (research -> brief) for _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md; the product scope does not change. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"
+updated: '2026-12-26'
 context: pyforge-herald
 type: brief
 ---
