@@ -67,6 +67,22 @@ path = "src/shared/packages/pyforge-warden/tests/fixtures/corpus"
 reason = "recorded upstream recipes that warden's tests scan as they were published"
 
 [[check.skip]]
+path = "scripts/.spec-surface-baseline.json"
+reason = "a machine-written list of governed paths and hashes; it names the paths of files inside pinned upstream skill folders"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retired-2026-12-26.md"
+reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/retired-2026-12-26.md"
+reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retired-2026-12-26.md"
+reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
 path = "tests/scripts/fixtures/antigravity_hooks"
 reason = "recorded hook payloads of real sessions, kept byte for byte"
 

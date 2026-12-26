@@ -97,7 +97,7 @@ it, the whole-factory rebuild contract. It is no chain PRD: it has no `FR-n`, `f
 `bmad-drift` governs it.
 
 **Everything else is a section, a CAP, or a Story** — never a new Dream file or Spec. Record files are not new chain
-artifacts and stay permitted: a fold's re-key map (`rekey-<date>.md` in the initiative folder, §7 item 1), a PRD's
+artifacts and stay permitted: a fold's re-key map (`rekey-<date>.md` in the initiative folder, §7 item 1), a retirement map (`retired-<date>.md` in the initiative folder), a PRD's
 `addendum.md` (§2), and a Spec's companions (§7 item 3). A new `docs/dreams/*.md` file, or a new Spec slug under an
 initiative ticket's `owner-dream`, needs `fold-exemption:` from
 `{different-owner, different-lifecycle, cross-station-seam, governance}` (CHNSTN-CAP-1); `chain-sprawl-check` refuses
