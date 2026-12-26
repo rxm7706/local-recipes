@@ -3,8 +3,7 @@
 
 Same-session review is one of the failure classes of PR #2460's deferral burn-down: the rule that an independent
 session audits the run lived only in ``AGENTS.md`` behavioural guideline 8 and the burn-down how-to's step 7, and no
-source read a story spec's audit. ``story-status`` cannot hold it, since it reads the gitignored Tier-3 sprint feeds
-that no CI checkout has. This source reads the planning store's tracked tree only.
+source read a story spec's audit. This source reads the planning store's tracked tree only.
 
 **The subject.** Every plan and story file of the planning store, the list ``frontmatter-duplicate-keys`` reads
 (each initiative's through the store adapter, ``store.ticket_files``; doctor Story 83.6, DOCTOR-CAP-104),

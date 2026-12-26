@@ -2,7 +2,7 @@
 
 Impure edge for the dispatch supervisor: after independent verification
 passes, land through ``cli/land.py``/``deploy`` composition (PR merge with
-FR-187 subject, Story 4.1 spec promotion, Epic 15 ledger). Lives outside
+FR-187 subject, then the ticket's plan marked ``done``). Lives outside
 ``cli/`` so ``dispatch_supervisor`` may import it (AD-9).
 
 Story 80.1 (CAP-284): immediately before ``forge.merge_pr`` the landing waits

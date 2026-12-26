@@ -291,9 +291,8 @@ def evaluate_homes(homes: Sequence[HomeFacts], main_checkout: MainCheckoutFacts)
 # =============================================================================
 # Story 5.1: fleet-wide runtime state (``marshal status``, FR-36/AD-5) -- one
 # row per loop home, derived ENTIRELY from journals/run state, never a
-# hand-maintained file (this story's own Intent: the exact class of gap that
-# let Epic 4's own tracked ledger silently show 4.1-4.7 as ``review`` for
-# hours after they'd merged). ``cli/status.py`` gathers every fact via
+# hand-maintained file (this story's own Intent: a hand-maintained file shows
+# a merged story as ``review`` until someone edits it). ``cli/status.py`` gathers every fact via
 # ``VcsPort``/``FsPort``/``HarnessPort``/``ProcessPort``/``ClockPort`` first
 # -- this module stays pure (AD-4): no I/O, subprocess, or clock read.
 # =============================================================================
@@ -710,9 +709,9 @@ class FleetHomeFacts:
     # fact reported beside the journal's unchanged findings (AD-33), set only
     # on a positive corroborated merge. It does not say the landing's
     # post-merge finalize ran: a finalize failure journals the same
-    # MRS-DISP-020 after the merge, so "nothing owed" also needs the tracked
-    # ledger's `done`, which fleet-picture reads (AD-5 keeps story state out
-    # of this summary).
+    # MRS-DISP-020 after the merge, so "nothing owed" also needs the plan's
+    # `done`, which fleet-picture reads (AD-5 keeps story state out of this
+    # summary).
     dispatch_landing_superseded: bool = False
     # Story 73.1 (CAP-281): the latest dispatch run's follow-up review marker, read off its launch INTENT
     # (``None`` for a normal run). The refused landing's "is its story on main" read
@@ -1670,10 +1669,8 @@ def build_run_detail(facts: RunDetailFacts) -> tuple[dict[str, object], Finding 
 # =============================================================================
 
 #: The two named discrepancy directions (the spec's own Always bullet: BOTH
-#: reported, neither a lesser-supported afterthought). Marshal Story 139.18
-#: renamed them from the ledger's (``done-in-ledger-not-merged``,
-#: ``merged-not-done-in-ledger``) when the report moved to the plans;
-#: ``schemas/status.json`` versions the change.
+#: reported, neither a lesser-supported afterthought); ``schemas/status.json``
+#: versions them.
 DONE_PLAN_NOT_MERGED = "done-plan-not-merged"
 MERGED_NOT_DONE_PLAN = "merged-not-done-plan"
 
@@ -1689,11 +1686,11 @@ MERGED_NOT_DONE_PLAN = "merged-not-done-plan"
 #: blind spot: a GitHub squash-merge commit's subject is free-form human
 #: prose (squash-merging PR #132 made Epic 10's bmad-loop merge subjects
 #: unreachable from main). A live
-#: run against this repo's own real ledger produced 5 `DONE_IN_LEDGER_
-#: NOT_MERGED` rows for stories that ARE genuinely merged (1.2, 1.3, 1.6,
+#: run against this repo's own history produced 5 rows in this direction
+#: for stories that ARE genuinely merged (1.2, 1.3, 1.6,
 #: 1.10, 5.1) -- zero of them real discrepancies. Reporting this direction
 #: with the SAME confidence as the other would train an operator to
-#: distrust the ledger over false alarms, defeating this story's own
+#: distrust the report over false alarms, defeating this story's own
 #: purpose. Both directions are still reported (the AC's own "both
 #: reported" requirement, unchanged) but tagged with `confidence` so a
 #: consumer can weight them correctly.

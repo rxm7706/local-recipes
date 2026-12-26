@@ -24,7 +24,7 @@ deferred:
 
 **Approach:** AGENTS.md, CLAUDE.md, and the bmad-agent-dev skill note; an advisory (never gating) doctor detector may flag a bare dispatch.
 
-Ledger key: `46-7-the-docs-name-marshal-dispatch-and-spin-the-execution-front-door`.
+Ledger key: `46-7-the-docs-name-marshal-dispatch-and-loop-the-execution-front-door`.
 Ledger status (do not edit the ledger): `done`.
 Type / Effort / Deps: docs / S / —.
 

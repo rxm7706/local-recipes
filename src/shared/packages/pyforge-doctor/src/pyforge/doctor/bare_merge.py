@@ -34,7 +34,7 @@ iff BOTH:
    an unrelated fleet-wide commit that also grazes this station's tree.
 
 Neither alone is safe: path-only would attribute a fleet-wide mop commit
-that grazes many packages to EVERY station it touches; ledger-only is
+that grazes many packages to EVERY station it touches; key-only is
 27.3's own reopened collision. Both together resolve the real incident
 (marshal's ``34-3``, whose first-parent diff touches ONLY
 ``pyforge-marshal`` paths — verified live) without reopening either gap.
@@ -43,9 +43,9 @@ that grazes many packages to EVERY station it touches; ledger-only is
 ``load_done_story_keys``. That restriction existed because ledger
 membership was the SOLE gate then, so "known" had to also mean "safe to
 trust" on its own. The diff-path gate above now independently confirms the
-merge's OWN file changes belong to this station; ledger membership only
+merge's OWN file changes belong to this station; the known-key set only
 needs to confirm the key is genuinely one of this station's own (not a
-same-numbered sibling's), which any tracked row already shows. Mirrors
+same-numbered sibling's), which any tracked ticket already shows. Mirrors
 ``pyforge.marshal.dispatch_supervisor.__main__._load_known_story_keys``
 (Story 35.1, spec-marshal-templated-merge-subject-cross-project-collision
 CAP-1), which already treats ANY tracked status as "known" for the
@@ -111,7 +111,7 @@ BARE_MERGE_SUBJECT_TEMPLATE = "Merge {key} into main"
 _PROJECTS_REL = "_bmad-output/projects"
 _PACKAGES_REL = "src/shared/packages"
 
-#: A tracked-ledger key is ``<epic>-<seq>[suffix]-<kebab-title>`` — mirrors
+#: A ``ledger_key`` is ``<epic>-<seq>[suffix]-<kebab-title>`` — mirrors
 #: ``sources/marshal.py``'s own ``_FEED_KEY_RE``. An ``epic-<n>``/``epic-<n>-
 #: retrospective`` aggregate row never matches (no leading digit), so it is
 #: excluded without a separate check.
@@ -122,7 +122,7 @@ _LEDGER_KEY_RE = re.compile(r"^(\d+)-(\d+)([a-z])?-")
 #: ``gather_story_status``/``gather_direction`` invocation and threads it
 #: through every call, so the same merge sha's diff is fetched at most once
 #: even though a run audits many story keys against the same merge history
-#: (``git`` is the one expensive call this module makes; a local ledger read
+#: (``git`` is the one expensive call this module makes; a local ticket read
 #: is not worth caching the same way).
 DiffCache = dict[str, frozenset[str] | None]
 
@@ -224,7 +224,7 @@ class BareMergeAttribution:
 
     ``key`` is the attributed story key, or ``None`` on any miss (including
     "subject is not the bare shape at all"). ``diff_unreadable_sha`` is set
-    only when the shape and ledger gates both passed but the diff query
+    only when the shape and known-key gates both passed but the diff query
     itself failed — the one case a caller must surface as a WARN rather
     than a silent non-match, since it means "not evaluated", not "evaluated
     and did not attribute".
@@ -249,12 +249,12 @@ def attribute_bare_merge(
     — both conditions, never one (see module docstring). ``known_keys`` is
     the caller-supplied result of :func:`known_story_keys` for
     ``project_slug`` — passed in rather than read here so a caller auditing
-    many subjects for the SAME station reads its ledger once, not once per
+    many subjects for the SAME station reads its tickets once, not once per
     subject.
 
     Exclusive touch, not mere membership: a diff touching TWO stations' own
     paths (a fleet-wide mop commit) must attribute to NEITHER when both
-    stations' own ledgers independently know the key (the common case under
+    stations' own tickets independently carry the key (the common case under
     one shared grammar) — `project_slug in slugs` alone would let such a
     commit attribute to every station it grazes, one audit at a time,
     reopening the exact collision the module docstring's "neither alone is

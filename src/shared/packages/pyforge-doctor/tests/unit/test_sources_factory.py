@@ -664,6 +664,23 @@ def test_rekey_map_is_classified_and_not_flagged_uncovered(tmp_path: Path) -> No
     assert factory.classify(factory._plan(repo) / Path("rekey.md"), repo) != "tracked:plan"
 
 
+def test_retirement_map_is_classified_and_not_flagged_uncovered(tmp_path: Path) -> None:
+    """A retirement map, ``retired-YYYY-MM-DD.md`` beside the initiative's ticket, which ``ledger-regression`` reads:
+    a tracked record, as a re-key map is."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    (factory._plan(repo) / "retired-2026-12-26.md").write_text("# Retired\n\n12-2-old-slug\n", encoding="utf-8")
+
+    findings = factory.gather(repo)
+
+    assert len(findings) == 1
+    assert findings[0].check == "bmad-drift"
+    assert findings[0].status is DoctorStatus.OK
+    assert factory.classify(factory._plan(repo) / Path("retired-2026-12-26.md"), repo) == "tracked:plan"
+    # An undated name is not the shape (AGENTS.md § Dates: YYYY-MM-DD only).
+    assert factory.classify(factory._plan(repo) / Path("retired.md"), repo) != "tracked:plan"
+
+
 def test_a_second_spike_index_is_also_classified(tmp_path: Path) -> None:
     """Proves the rule generalizes over the spike index and slug -- not
     hard-coded to ``spike-0`` -- so a future ``spike-1``/``spike-2`` report

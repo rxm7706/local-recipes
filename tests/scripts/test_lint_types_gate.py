@@ -463,7 +463,7 @@ def test_pre_push_hook_passes_the_preflight_scope_through(tmp_path: Path, scope:
 #
 # v7 setup owns `_bmad/scripts/` and the 6.x manifest is gone: `bmad_scripts()` lints what
 # docs/governance/bmad-estate-scripts.toml lists, and refuses a script there that is neither listed nor one of setup's
-# (a file of that name in the `bmad` skill's `scripts/`, found by name through a link as readily as a folder).
+# (a file of that name in the `scripts/` of the `bmad` skill, which is read from the real skill tree).
 
 ESTATE_LIST = "docs/governance/bmad-estate-scripts.toml"
 
@@ -497,20 +497,23 @@ def test_bmad_scripts_are_the_estate_list_s_and_setup_s_are_left_out(tmp_path: P
     assert [p.name for p in _load("lint_types").bmad_scripts(root)] == ["ours.py"]
 
 
+@pytest.mark.parametrize("link_from", [None, ".claude/skills"])
+def test_bmad_scripts_reads_the_bmad_skill_from_the_real_tree(tmp_path: Path, link_from: str | None) -> None:
+    root = _bmad_estate(tmp_path, listed=["ours.py"], in_bmad_scripts=["ours.py", "config_utils.py"],
+                        link_from=link_from)
+    assert [p.name for p in _load("lint_types").bmad_scripts(root)] == ["ours.py"]
+
+
 @pytest.mark.parametrize(
     ("skill_root", "link_from"),
-    [
-        (".agents/skills", None),
-        (".agents/skills", ".claude/skills"),
-        (".claude/skills", ".agents/skills"),
-        ("elsewhere", ".devin/skills"),
-    ],
+    [(".claude/skills", None), ("elsewhere", ".claude/skills"), ("elsewhere", ".devin/skills")],
 )
-def test_bmad_scripts_finds_the_bmad_skill_by_name_through_a_link(tmp_path: Path, skill_root: str,
-                                                                  link_from: str | None) -> None:
+def test_bmad_scripts_reads_no_bmad_skill_through_a_harness_folder(tmp_path: Path, skill_root: str,
+                                                                   link_from: str | None) -> None:
     root = _bmad_estate(tmp_path, listed=["ours.py"], in_bmad_scripts=["ours.py", "config_utils.py"],
                         skill_root=skill_root, link_from=link_from)
-    assert [p.name for p in _load("lint_types").bmad_scripts(root)] == ["ours.py"]
+    with pytest.raises(OSError, match="no `bmad` skill under .agents/skills"):
+        _load("lint_types").bmad_scripts(root)
 
 
 def test_bmad_scripts_without_the_estate_list_raises_naming_it(tmp_path: Path) -> None:

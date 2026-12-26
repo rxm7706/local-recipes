@@ -28,14 +28,14 @@ check itself is shared with ``core/policy.py`` via
 ``marshal init`` is a distinct command with its own envelope),
 ``MRS-INIT-002`` (the slug names no known BMAD project -- no
 ``_bmad-output/projects/<slug>`` in the main checkout),
-``MRS-INIT-003`` (the loop home's active-project marker and its two top-level
-artifact symlinks disagree, or agree on a project other than the one requested,
-or either symlink names another project or carries a target shape this command
-never writes -- a prior partial failure or hand configuration, blocked before the
-links or the marker are written, never repointed), and ``MRS-INIT-004`` (a ``git``/filesystem
-operation failed -- worktree add, marker write, or symlink repoint -- or a
-blocking in-home check found the provisioned tree missing the project the
-symlink would target). 001-002 classify ``Verdict.UNEVALUABLE`` (Marshal
+``MRS-INIT-003`` (the loop home's top-level
+``_bmad-output/implementation-artifacts`` link names a project other than the one
+requested, or carries a target shape this command never writes -- hand
+configuration or scope drift, refused before the link is written, never
+repointed), and ``MRS-INIT-004`` (a ``git``/filesystem operation failed --
+worktree add, symlink repoint, or the ``.mcp.json`` render -- or a blocking
+in-home check found the provisioned tree missing the project the symlink would
+target). 001-002 classify ``Verdict.UNEVALUABLE`` (Marshal
 could not determine what to provision); 003-004 classify ``Verdict.ERROR``
 (a real operation was attempted and failed, or was blocked to avoid
 compounding an existing failure) -- see ``core/verdict.py``. Story 1.5's
@@ -50,12 +50,10 @@ empty or not, at the home's top-level ``_bmad-output/implementation-artifacts``,
 refused before the ``symlink`` step writes. It classifies ``Verdict.ERROR``, the
 tier of 003-004: attempted and blocked, not "could not evaluate". Story 1.6's read-only ``cli/init.py::run_homes``
 (``marshal homes``, FR-4/FR-8) adds the registry's fourth real caller and its
-own three codes: ``MRS-HOMES-001`` (a discovered home's marker slug, symlink
-slug, or branch-derived slug disagree -- the three-way check that closes
-``MRS-INIT-003``'s own narrower two-way blind spot named in deferred-work,
-scoped to this NEW command only; the SAME code also names the main
-checkout's own marker/symlink pair disagreeing, checked by the identical
-two-way rule with no branch-derived third leg), ``MRS-HOMES-002`` (a home's
+own three codes: ``MRS-HOMES-001`` (a discovered home's top-level link
+disagrees with its branch-derived slug, or a real directory or file sits in the
+link's place; the same code covers the main checkout's own link, where only its
+shape is checked, since it is on no ``loop/<slug>`` branch), ``MRS-HOMES-002`` (a home's
 local Tier-3 backlink resolves, BY REALPATH, to a directory other than its
 expected canonical store), and ``MRS-HOMES-003`` (a ``git``/filesystem
 operation failed while gathering state -- the same "real operation attempted
@@ -1061,7 +1059,7 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # broadened to also cover a per-run detail view's own unreadable
 # state.json.
 # Story 5.4 (ledger-vs-git reconciliation, FR-39/FR-40) adds three more
-# MRS-STATUS-* codes: MRS-STATUS-005 (the tracked ledger could not be read)
+# MRS-STATUS-* codes: MRS-STATUS-005 (the station's ticket tree could not be read)
 # at WARN, MRS-STATUS-006 (--reconcile-ledger given without --project) at
 # UNEVALUABLE, and MRS-STATUS-007 (main's own commit history could not be
 # read while gathering merged_story_keys) at UNEVALUABLE.
@@ -1715,7 +1713,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # while every per-dispatch refusal it relays keeps its own MRS-DISP-*
         # code named verbatim in the relay message.
         # 001 missing/unknown campaign mode (ERROR -- never defaulted);
-        # 002 repo root unresolvable (ERROR); 003 a station's tracked ledger
+        # 002 repo root unresolvable (ERROR); 003 a station's ticket feed
         # could not be read (WARN -- that station is reported, the campaign
         # continues); 004 story skipped -- either a hand-declared skip policy
         # (honored under every mode) or a derived block under
@@ -1790,7 +1788,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # not among the live pyforge stations (ERROR); 014 `--stories` was
         # given without `--station` -- an explicit sequence names exactly
         # one station's backlog, never the whole fleet's (ERROR); 015 the
-        # tracked ledger could not be read while validating a FRESH
+        # station's ticket feed could not be read while validating a FRESH
         # `--stories` sequence, before anything was provisioned (ERROR --
         # distinct from MRS-DRAIN-003's per-station WARN relay, since this
         # one stops the whole invocation rather than excluding one station
