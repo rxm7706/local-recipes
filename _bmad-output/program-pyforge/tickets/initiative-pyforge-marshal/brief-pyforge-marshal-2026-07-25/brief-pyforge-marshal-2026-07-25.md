@@ -32,7 +32,7 @@ type: brief
 
 **Marshal** is the orchestration station of the pyforge Ecosystem Crew, productized: a deterministic CLI (`marshal`) that turns an approved spec into merged, verified code through gated, unattended development loops — and escalates to a human anything it cannot safely decide. Autonomy is a gradient, not a leap: attended stories first, then unattended loops wrapped in verify gates and quality gates, with every run visible in a durable journal.
 
-The capability already exists and already shipped real systems. *(Updated 2026-08-01:)* **the product's first epic has now shipped through its own line** — Epic 1 · 10/10, six commands (`init · homes · preflight · config · teardown · --version`), 785 tests, coded `MRS-*` envelopes, one import-linter-enforced harness seam. What remains ahead: the supervisor for the failure modes the raw loop does not catch (Epic 3), gates as objects (Epic 2), the landing paper trail and PR lifecycle (Epic 4, now in charter), fleet status (Epic 5), and the portability layer proven rather than claimed (Epic 6). *(Updated 2026-08-26:)* **none of that remains ahead** — Epics 1–6 closed 50/50 by 2026-08-07 (Epic 4 PRs #266/#274–#282, Epic 5 #283–#288, Epic 6 9/9), and the tracked ledger now reads **165/165 stories done across Epics 1–27**, the folded-in seed installer (Epics 7–12) shipped as `marshal seed`. See § *Currency reconciliation — 2026-08-26* below.
+The capability already exists and already shipped real systems. It rests on the external `bmad-loop` orchestrator plus `scripts/bmad-loop-worktree`, the stack that drove **pyforge-atlas to 57/57 stories** and **pyforge-warden to 43/43**, with **eight concurrent loop homes** on one machine. *(Updated 2026-08-01:)* **the product's first epic has now shipped through its own line** — Epic 1 · 10/10, six commands (`init · homes · preflight · config · teardown · --version`), 785 tests, coded `MRS-*` envelopes, one import-linter-enforced harness seam. What remains ahead: the supervisor for the failure modes the raw loop does not catch (Epic 3), gates as objects (Epic 2), the landing paper trail and PR lifecycle (Epic 4, now in charter), fleet status (Epic 5), and the portability layer proven rather than claimed (Epic 6). *(Updated 2026-08-26:)* **none of that remains ahead** — Epics 1–6 closed 50/50 by 2026-08-07 (Epic 4 PRs #266/#274–#282, Epic 5 #283–#288, Epic 6 9/9), and the tracked ledger now reads **165/165 stories done across Epics 1–27**, the folded-in seed installer (Epics 7–12) shipped as `marshal seed`. See § *Currency reconciliation — 2026-08-26* below.
 
 The market timing remains favourable, but the slot **narrowed between intake and now** — the 2026-07-31 refresh (`market-agent-orchestration-research-2026-07-31.md`) supersedes this paragraph's original framing. Gated-unattended is not the differentiator: "Ralph loops" made overnight autonomy with stop criteria a named industry practice; Claude Code Auto Mode ships layered in-session safety with approval checkpoints first-party; and **Composio AO — the closest competitor — runs worktree-isolated agents that manage their own PR lifecycle behind milestone gates**. The intake-era observations (OpenHands hard-disabling approval headless, Jules auto-approving on a timer, Spec Kit's recommended-not-enforced sequencing) still hold individually. What remains genuinely unclaimed is **four properties in combination**: the spec as an *executable contract* (frozen-surface scope checks — everyone stops on tests, nobody on contract conformance); the supervisor *outside the session*, un-disableable; **never-false-green** as a verdict lattice (unevaluable ≠ pass); and the paper trail that *survives teardown*. Marshal's slot is those four, self-hosted, with first-party run evidence.
 
@@ -170,6 +170,8 @@ Two to three years out, Marshal is the reference answer to a question the indust
 
 ## The seed installer (marshal seed)
 
+The section below is the seed installer's own product brief, folded into this single Marshal-station brief
+(own status/frontmatter preserved below for traceability), per explicit user override.
 Nothing in Marshal's own brief above this line was changed.
 
 **Original frontmatter** (`research/product-brief-pyforge-genesis.md`):
@@ -186,6 +188,7 @@ inputs:
   - "{project-root}/AGENTS.md (tiers + portability contract)"
   - "{project-root}/CLAUDE.md (multi-project pattern, durable story specs, sync loop)"
   - "{project-root}/_bmad-output/PROJECTS.md (multi-project index + registration procedure)"
+  - "{project-root}/scripts/bmad-loop-worktree"
   - "{project-root}/docs/intake/gists/how-we-operate/HOW-WE-OPERATE.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/domain-research-scaffolder-landscape.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/technical-research-installer-implementation.md"
@@ -209,7 +212,12 @@ day zero. **`genesis adopt`** layers that same model onto an existing repository
 disturbing what already runs. Distribution: dist `pyforge-genesis` / module
 `pyforge.genesis` / CLI `genesis`.
 
-The model Genesis installs is not theoretical. The Dream set the gate — *"awaits its own
+The model Genesis installs is not theoretical. It was installed *here*, by hand, from a
+562-line setup plan, and then run hard enough to
+prove it: **pyforge-atlas** shipped 32 stories across waves 0–H through it (PRs #58–#105);
+**pyforge-warden** shipped 31 stories across 6 epics through it (PR #110); the projects
+share one installation, and a no-straggler policy binds each Dream to exactly one project.
+The Dream set the gate — *"awaits its own
 `bmad-agent-po` run when the model stabilizes"* — and the model has stabilized. This brief
 is the beginning of collecting on that.
 
@@ -264,7 +272,13 @@ efforts that must be preserved and *marked* legacy — never removed.
 Genesis is a small Python CLI that wraps a mature engine and adds the three things the
 engine does not know about: the model itself, brownfield safety, and conformance.
 
-**`genesis init <path>`** — greenfield.
+**`genesis init <path>`** — greenfield. Materializes a complete Dream-first repository:
+`docs/dreams/` with the README, frontmatter contract, and one seed Dream; the tier layout
+with its gitignore rules; `AGENTS.md` carrying the portability contract plus the per-tool
+adapter files for whichever agents the user selects; the BMAD multi-project subtree
+(`_bmad-output/projects/<slug>/`, `.bmad-config.toml`, `PROJECTS.md` with the first row);
+`scripts/bmad-loop-worktree`; the drift detector wired
+into CI; and the deck-family scaffolding.
 
 **`genesis adopt`** — brownfield, and the verb that carries the product's risk. It runs
 **detect → plan → confirm → apply**, dry-run by default:
@@ -294,6 +308,7 @@ That last point is the core design idea. Files split into four classes by *who o
 | Class | Example | On update |
 |---|---|---|
 | **Referenced** | `bmad-method`, `copier`, `pixi` | version range only — nothing in the repo changes |
+| **Copied (managed)** | `scripts/bmad-loop-worktree` | regenerated wholesale; hash-guarded against hand-edits |
 | **Copied (seeded)** | a starter Dream, `.bmad-config.toml` | written once, repo-owned forever, never auto-touched |
 | **Generated (derived)** | `.cursor/rules/specs.mdc`, `GEMINI.md`, `PROJECTS.md` rows | recomputed from the neutral contract + repo state |
 
@@ -381,8 +396,17 @@ full Dream → spec → epics → loop-driven build, and **takes a later model u
   test, the pattern warden already established).
 - A simulated breaking model change (v1 → v2) is absorbed by a migration in an installed
   repo with no manual edits.
+- `genesis update` cannot write to `docs/dreams/**` or the planning store — proven
+  by test, not by policy.
 - Time to a working Dream-first repo: **under 5 minutes**, versus the ten-phase manual
   setup plan.
+
+**Kill criteria.** Genesis pauses or rescopes if: the managed-region merge proves
+unreliable on real files (conflicts or corruption in the first two adopters); the empty-plan
+oracle against `local-recipes` cannot be reached without special-casing the model into
+incoherence (meaning the model is not actually extractable and the Dream's stabilization
+gate was called too early); or the model changes so fast that migrations cost more than
+hand-editing each installed repo would.
 
 
 #### Technical Approach
@@ -421,7 +445,10 @@ semver. They move independently — the model is what installed repos track.
 Genesis is a `crew`-owned Dream, and it sits close enough to two siblings that the lines
 must be drawn in the PRD or the products will overlap:
 
-- **Genesis installs that machinery; Marshal runs it.** Proposed rule: Genesis's write
+- **Marshal** owns *operating* the multi-project machinery — `scripts/bmad-loop-worktree`,
+  concurrent loop homes, graduated autonomy — after the 2026-07-23 ownership review, and
+  already advertises `marshal init --spec …`. **Genesis installs that machinery; Marshal
+  runs it.** Proposed rule: Genesis's write
   scope is a repo's *structure and conventions*; Marshal's is a repo's *executions*.
   `marshal init` initializes a build from a spec; `genesis init` initializes the repo the
   spec lives in.
@@ -657,7 +684,8 @@ brief's inputs. What marshal is for does not change. Five facts of its scope do:
 - **One real skill tree.** Every skill is a real folder under `.agents/skills/`, and each harness folder holds only
   tracked links. Marshal's projection stops laying links that git already tracks, and every path marshal matches a
   skill by names the real tree.
-- This plan reads the text under that ruling as: an interactive session selects its initiative the upstream
+- **No project switch script.** The script goes, with no stub, together with its session-hook denial row.
+  This plan reads the text under that ruling as: an interactive session selects its initiative the upstream
   way, and marshal's automation keeps `BMAD_ACTIVE_PROJECT`.
 - **The loop homes stay parked until a proof.** bmad-loop's three skills stay installed and locked at the released
   tag. Provisionally, the homes un-park only after one Story proves `factory loop` in one home, once bmad-loop

@@ -27,6 +27,8 @@ created: '2026-09-05'
 > **Re-grounded 2026-12-06** (`source_pin` → **conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](../SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). Two structural changes to the system this document consolidates: the environment the recipe factory runs in, and the solve groups the environments now share (both below). `src/sentinel/` and `src/prototype/` left the tree in the window, and the cf-graph cache is four files; two `cf-graph-countyfair.tar.gz` rows in the body are corrected in place, and the diagram keeps the old name. The five parts did not move; the MCP registration contract now holds for Claude Code only. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and not in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
 
+It consolidates the four part-specific architecture docs plus the integration doc into one navigable artifact, and adds the fifth part (`pyforge-packages`), which has no part-specific doc of its own — its detail lives in each product's initiative under `_bmad-output/program-pyforge/tickets/`.
+
 This document is the **executive architecture** for the rebuild. Part-specific docs remain authoritative for fine-grained detail (~3,000 lines collectively); this doc is for orientation, decision rationale, and rebuild planning.
 
 ---
@@ -207,7 +209,8 @@ Parts 1–4 are the **factory**: the machinery that turns upstream sources into 
 
 **Key invariants**:
 1. Six-layer TOML config merge in priority order
-2. Marker and symlinks disagreeing means a write-skill silently targets the wrong project
+2. An invocation names its project (CLI flag > `BMAD_ACTIVE_PROJECT` > none), and a write goes to that project's initiative folder by its path
+3. **Parallel agents address projects by physical path and never switch a checkout's project** (HARD rule, 2026-07-25) — per-working-tree global state is a mutex nobody holds
 4. Rule 1: BMAD agents touching conda-forge work MUST invoke the skill
 5. Rule 2: Every conda-forge effort runs a `bmad-retrospective` at closeout
 
@@ -243,6 +246,7 @@ Parts 1–4 are the **factory**: the machinery that turns upstream sources into 
 3. Package edges are **extras-gated and one-directional**: atlas and doctor declare `gate = ["pyforge-warden"]`; nothing imports in reverse, so an external conda install of atlas/doctor is warden-optional. In-repo, warden is default-installed at feature level for atlas (AC-8) but is deliberately **not** a package run-dep
 4. `pyforge-atlas` is a parallel reimplementation of Part 2, verified by `parity/` against frozen fixtures — the `conda_forge_atlas.py` pipeline stays authoritative (ADR-015)
 
+**Detail**: no consolidated part-doc exists; see each product's initiative, `_bmad-output/program-pyforge/tickets/initiative-pyforge-{warden,atlas,herald,scribe,doctor}/`.
 
 ---
 
@@ -346,6 +350,7 @@ Default deny: `Bash(git push --force *)` and variants (`-f`, etc.).
 | Skill release | `.claude/skills/conda-forge-expert/CHANGELOG.md` TL;DR | PATCH (fixes), MINOR (gotchas/sections), MAJOR (breaking) — currently **v8.79.1** |
 | Skill portability | `.claude/skills/conda-forge-expert/MANIFEST.yaml: version` | Install protocol changes (currently v7.0.0) |
 | conda_forge_atlas schema | `SCHEMA_VERSION` in `conda_forge_atlas.py` (line 139) | Every additive migration (currently **v29**) |
+| BMAD modules | `skills-lock.json` (`docs/reference/bmad-estate-llms-full.md` lists the installed versions) | An upgrade of the module set |
 | Part 5 packages | per-package `pyproject.toml: version` (5 independent surfaces) | Product semver, independent of the skill release line |
 | Report schemas | `$id`-carrying `report-schema.json` per product | Frozen contracts — a change is a consumer-visible break |
 | Project-context pin | `_bmad-output/projects/local-recipes/project-context.md:last_synced_skill_version` | Triggers re-sync when skill MINOR exceeds pin |
@@ -571,8 +576,8 @@ ADR-001…012 are **historical records and are preserved as written**; where a s
 ### ADR-012: BMAD multi-project pattern with active-project resolution
 
 - **Context**: this repo hosts 3 BMAD projects (`local-recipes`, `deckcraft`, `presenton-pixi-image`); separate repos would duplicate BMAD installation
-- **Decision**: single BMAD install, multi-project layout under `_bmad-output/projects/<slug>/`, active-project resolution (CLI > env > marker > none)
-- So the marker governs config resolution while the **symlinks govern where every write-skill actually writes**. See ADR-017 for the parallel-agent consequence.
+- **Decision**: single BMAD install, multi-project layout under `_bmad-output/projects/<slug>/`, active-project resolution (CLI > env > none)
+- **Consequence**: one skill catalog benefits all projects; per-project artifact privacy is convention not enforcement. Projects are the nine initiatives of the program (the eight `pyforge-*` stations and the guild). See ADR-017 for the parallel-agent consequence.
 
 ### ADR-013: PEP 420 implicit namespace for the five product packages
 
@@ -596,7 +601,13 @@ ADR-001…012 are **historical records and are preserved as written**; where a s
 
 - **Context**: a spec-driven repo drifts in two directions: new files appear that no spec claims, and governed files change without their spec moving. Neither is visible in review.
 - **Decision**: `scripts/spec_surface_check.py` enforces **coverage** (every tracked file matches a spec `surface:` glob or a reason-tagged entry in `scripts/spec_surface_allowlist.txt`) and **drift** (a governed file cannot change while its spec's `.memlog.md` stays still) against the committed baseline `scripts/.spec-surface-baseline.json`. Exit non-zero on any finding.
-- **Consequence**: "never false-green" is the design rule — the checker fails rather than passes on ambiguity, and there are **no silent exemptions** (every allowlist entry carries a printed reason). Specs are keyed **`<project>/<spec>`**, never the bare directory name, because the same slug legitimately exists in two projects and a bare-name key silently dropped one surface — a bug worth recording, since it is the exact class of failure the checker exists to catch. Live: 22 specs · 7,888 tracked files · 6,323 governed · 1,567 allowlisted.
+- **Consequence**: "never false-green" is the design rule — the checker fails rather than passes on ambiguity, and there are **no silent exemptions** (every allowlist entry carries a printed reason). Specs are keyed **`<project>/<spec>`**, never the bare directory name, because the same slug legitimately exists in two projects and a bare-name key silently dropped one surface — a bug worth recording, since it is the exact class of failure the checker exists to catch. Live: 22 specs · 7,888 tracked files · 6,323 governed · 1,567 allowlisted. Corollary for authors: adding a file to the planning store that no spec surface claims is a HARD `uncovered` finding, so new artifacts must land inside an existing governed surface.
+
+### ADR-017: parallel agents address projects by physical path; switching a checkout's project is forbidden
+
+- **Context**: an active project held in a checkout is per-working-tree **global state**. With one agent that is a convenience. With N agents in one tree it is a mutex nobody holds: agent A switches, agent B writes, and B's artifacts land in A's project.
+- **Decision** (HARD rule, 2026-07-25): parallel agents **address projects by physical path** (`_bmad-output/program-pyforge/tickets/initiative-<slug>/…`), set `BMAD_ACTIVE_PROJECT` per invocation, and **never switch the active project of a checkout**.
+- **Consequence**: reading another project's artifacts never requires switching. The rule is prose-enforced (like ADR-008's Rules 1+2) — there is no lock — so it is stated in `docs/reference/agents-md-on-trigger.md` and in every parallel-agent brief. The 2026-07-14 near-miss is the evidence for why a weaker "check the current project first" convention was insufficient: two halves of a checkout's state disagreed (one on `pyforge-warden`, one on `local-recipes`), and a routine doc re-sync would have overwritten another project's PRD/epics/architecture.
 
 ## 7. Quality Attributes
 
@@ -687,6 +698,7 @@ The workflow re-triggers on `labeled` / `unlabeled` for exactly this reason. Any
 | Recipe corpus growth (now **1,664**) | Out of scope for rebuild; atlas tracks growth automatically |
 | **Cross-env dependency union drops deps** | Env membership is a contract (ADR-014); has broken `main` twice (PRs #113, #115). No automated detector — review manifest unions explicitly |
 | **Namespace collision from a stray `src/pyforge/__init__.py`** | ADR-013: the file's absence is load-bearing; a rebuild must assert it, because the failure is silent shadowing, not an import error |
+| **A write lands in another project's folder** | The project is named per invocation and its folder is written by path. Parallel agents hold no per-checkout state (ADR-017). Near-miss on 2026-07-14 |
 | **Two MCP surfaces get conflated** | Documented as separate and additive (46 legacy + 11 atlas); never quote a combined tool count |
 | **Parity fixtures rot while the `conda_forge_atlas.py` pipeline moves** | `parity/` fixtures are frozen and diffed per node; a change to that pipeline that breaks parity is a finding, not a silent divergence (ADR-015) |
 | **PR reds on the inherited linter** | Pre-empt at PR-open: `maintenance` label for any non-`recipes/` change, and regenerate `environment.yaml` whenever `pixi.toml` moves (§ 7.0) — the env-sync check is ungated by the label |
@@ -805,10 +817,12 @@ Each is a load-bearing separation of concerns; the chain reads forward as *autho
 |---|---|---|---|
 | **0 — Dream** | `docs/dreams/*.md` | tracked, permanent | 26 |
 | **1 — Intake spec (LEGACY)** | `docs/specs/*.md` | tracked, phasing out | 19 |
+| **2 — Spec & planning** | `_bmad-output/program-pyforge/tickets/initiative-<slug>/` | tracked, permanent — **the active contract** | 9 initiatives |
 | **3 — Execution output** | `_bmad-output/projects/<slug>/implementation-artifacts/` | **gitignored; nothing there may be tracked** | n/a |
 
 - **Dream** (Tier 0) is the raw human aspiration and the mandatory starting point: no non-trivial effort begins without one, and BMAD produces the Spec *from* it.
 - **Story specs are durable (tracked), NOT Tier-3** (convention since 2026-07-25). `bmad-loop` drafts one into the run's gitignored `implementation-artifacts/`; after the story merges it is **promoted into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` subdir**. 63 such specs are tracked today. The motivating incident: pyforge-warden lost 13 of 31 story specs to worktree teardown before this convention existed.
+- A tracked file under `implementation-artifacts/` is a HARD `tracked-impl-artifact` finding; a new uncovered file in the planning store is a HARD `uncovered` finding (§ 4.6).
 
 ### 10.4 Terms of art used in this document
 
@@ -828,6 +842,7 @@ Authoritative sources:
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-atlas/architecture-conda-forge-atlas.md](../architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) — Part 2 detail
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md](../architecture-mcp-server/architecture-mcp-server.md) — Part 3 detail
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md](../architecture-bmad-infra/architecture-bmad-infra.md) — Part 4 detail
+- **Part 5 has no consolidated part-doc** — see each product's initiative: `_bmad-output/program-pyforge/tickets/initiative-pyforge-{warden,atlas,herald,scribe,doctor}/`
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/integration-architecture.md](../integration-architecture.md) — contracts (now 5 parts)
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md](../source-tree-analysis.md) — path map
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md](../development-guide.md) — local dev
