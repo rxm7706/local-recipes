@@ -111,10 +111,10 @@ _REMODE_RELPATH = "foundry-capability-ledger/remode-2026-11-10.md"
 _REMODE_HEADING = "The Unifying rename"
 _REMODE_ROW = re.compile(r"^\| pap:CAP-(\d+) \| pyforge-unifying-strategy:UNIFY-CAP-\1 \|$")
 _DATED_FORMS_NOTE = (
-    "# `dated_forms`: forms a dated record cites that no row's `cited_as` can carry (a form there makes the fold's",
-    "# `--repair` rewrite the dated records that hold it). Derived, never typed, by",
+    "# `dated_forms`: forms a dated record cites that no row's `cited_as` carries: `cited_as` holds the forms a rewrite",
+    "# of citations replaces, and a dated record is not rewritten. Derived, never typed, by",
     "# `python scripts/ad_citation_check.py --write-dated-forms` from the remode table's \"The Unifying rename\";",
-    "# `--repair` ignores this key and `write_map` keeps it with the rest of the head (marshal Story 139.19).",
+    "# `scripts/ad_citation_check.py` reads each as the id it names (marshal Story 139.19).",
 )
 
 #: Known-broken bare citations, recorded 2026-09-08 so the debt is visible and

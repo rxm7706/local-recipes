@@ -11,8 +11,8 @@ Produces ``test-architecture.md`` in each station's initiative folder of the pla
 * the initiative's epic table (``tickets/tickets.toml``), for each epic's title
 * the live test inventory under ``src/shared/packages/pyforge-<slug>/tests/``
 * ``docs/foundry/capability-id-map.yaml``, where the tree has one: an epic's or ticket's title that cites a capability
-  by its Spec (``spec-<slug> CAP-n``, ``<qualifier>:CAP-n``) is written with the prefixed id the move gave it
-  (``spec-<slug> STEWRD-CAP-n``; operator ruling 2026-12-17 (ch)), so a regenerated matrix keeps the ids the fold wrote
+  by its Spec (``spec-<slug> CAP-n``, ``<qualifier>:CAP-n``) is written with the prefixed id the map gives it
+  (``spec-<slug> STEWRD-CAP-n``; operator ruling 2026-12-17 (ch)), so a regenerated matrix keeps its prefixed ids
 
 It lives in ``scripts/``, not ``_bmad/scripts/``, where v7 setup deletes every file it does not ship (marshal Story
 139.16, TEST-CAP-2). ``--all`` covers the eight stations and then every other initiative of

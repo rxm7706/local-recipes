@@ -217,7 +217,7 @@ def test_the_fixture_store_is_green(store: Path, capsys: pytest.CaptureFixture[s
 def test_a_folded_id_resolves_bare_or_parenthesised_in_its_initiative(
     store: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """The fold wrote `R<n> (CAP-n)` before its repair: a bare or parenthesised id resolves against the requirement
+    """A record may write `R<n> (CAP-n)`: a bare or parenthesised id resolves against the requirement
     lines of every Spec the table gives the initiative, the second Spec's `CORE-CAP-2` among them."""
     _plan(store, "R1 (CAP-1) and the kernel's CAP-2 resolve; a dated record keeps both as written.\n")
     assert m.main() == 0, capsys.readouterr().out

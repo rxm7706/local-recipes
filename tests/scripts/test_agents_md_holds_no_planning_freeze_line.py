@@ -33,9 +33,7 @@ INSTRUCTION_FILES = (
 CURSOR_RULES = ".cursor/rules"
 
 #: The documents ``scripts/governance_currency_check.py`` governs that no harness loads as an instruction file.
-GOVERNED_BUT_NOT_INSTRUCTIONS = (
-    "docs/reference/test-charter.md",
-)
+GOVERNED_BUT_NOT_INSTRUCTIONS = ("docs/reference/test-charter.md",)
 
 #: A line that states planning is frozen on main: the rule's own words, a paraphrase, or its dated form.
 FREEZE = re.compile(

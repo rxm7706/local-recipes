@@ -153,7 +153,7 @@ LEDGER_PROXY = {"pyforge-unifying-strategy": "steward"}
 ID_MAP_REL = "docs/foundry/capability-id-map.yaml"
 # The ninth initiative, which holds the four governance Specs: in every fleet total, never a station row.
 GUILD = "guild"
-# The facts.yaml shape and source catalog: herald's companion, wherever the fold carried it.
+# The facts.yaml shape and source catalog: herald's companion, wherever its initiative holds it.
 CATALOG_SPEC, CATALOG_NAME = "pyforge-herald", "facts-ledger.md"
 CFE_SKILL_REL = ".agents/skills/conda-forge-expert/SKILL.md"
 GROUNDTRUTH_SOURCE = "pixi run -e pyforge-guild bmad-groundtruth"
@@ -165,9 +165,9 @@ DATE_ROWS = frozenset({"tree_commit_date", "poster_last_commit_date"})
 # editable package first, so the bound is generous.
 HELP_TIMEOUT_S = 600
 
-# A capability line of an initiative ticket, as the fold and its repair leave it (herald Story 74.3):
+# A capability line of an initiative ticket (herald Story 74.3):
 # `- <PREFIX>-CAP-<n>:`. A requirement line a conversion derived from a PRD (`<PREFIX>-REQ-<n>`, or `R<n>`
-# where the fold falls back to it) never matches, nor does a prose mention.
+# where a ticket numbers a line so) never matches, nor does a prose mention.
 _CAP_LINE = re.compile(r"^- (?P<prefix>[A-Z][A-Z0-9]*)-CAP-(?P<n>\d+):", re.MULTILINE)
 # A capability's marker (CHAIN-STANDARD section 4: three, closed): the first `(shipped <date>`,
 # `(ready <date>` or `(retired <date>` of the dated marker the capability id map keeps for it.

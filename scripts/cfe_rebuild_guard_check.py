@@ -131,7 +131,7 @@ import sys
 from types import ModuleType
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# Steward Story 165.11 (STEWRD-CAP-197): the campaign state is a companion of the mason Spec, which the fold left in
+# Steward Story 165.11 (STEWRD-CAP-197): the campaign state is a companion of the mason Spec, in
 # the mason initiative; the store's one resolver gives the folder. The resolver uses only the standard library, so
 # it is loaded from the tree where pyforge-core is not installed.
 _CORE_SRC = ROOT / "src" / "shared" / "packages" / "pyforge-core" / "src"
