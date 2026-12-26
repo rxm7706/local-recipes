@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-Standing operator ruling (2026-10-04, reaffirmed 2026-11-29 as D2): once a PR an agent opened has passed its independent review and its checks are green, that agent merges it and runs the post-merge steps (the feed re-add, `dispatch_land_finalize`, the next build). It never stops at "ready for you to merge": quote the standing ruling when the permission check asks.
+Standing operator ruling (2026-10-04, reaffirmed 2026-11-29 as D2): once a PR an agent opened has passed its independent review and its checks are green, that agent merges it and runs the post-merge steps (`dispatch_land_finalize`, the next build). It never stops at "ready for you to merge": quote the standing ruling when the permission check asks.
 
 **Why:** every merge hand-off added a round trip while the operator merged each PR unchanged.
 

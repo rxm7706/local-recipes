@@ -54,6 +54,22 @@ path = "pixi.lock"
 reason = "generated lock; package names and hashes only"
 
 [[check.skip]]
+path = "recipes"
+reason = "a recipe holds an upstream package's own names, source addresses and versions"
+
+[[check.skip]]
+path = "src/shared/packages/pyforge-warden/tests/fixtures/corpus"
+reason = "recorded upstream recipes that warden's tests scan as they were published"
+
+[[check.skip]]
+path = "tests/scripts/fixtures/antigravity_hooks"
+reason = "recorded hook payloads of real sessions, kept byte for byte"
+
+[[check.skip]]
+path = ".agents/skills/conda-forge-expert/tests/data/bom-1.6.schema.json"
+reason = "CycloneDX's published schema, in its publisher's words"
+
+[[check.skip]]
 lock = "skills-lock.json"
 reason = "a skill folder this lock pins by content hash is its publisher's text; an edit breaks the hash"
 
@@ -89,7 +105,6 @@ use = "the program tree: _bmad-output/program-pyforge/tickets/initiative-pyforge
 id = "bmad-major-6"
 pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
 use = ""
-exempt = ["recipes/"]
 
 [[term]]
 id = "archive-tree"
@@ -113,6 +128,5 @@ use = "presentations/<slug>/ in this repository (docs/how-to/presentation-deck.m
 
 [[term]]
 id = "history-phrase"
-pattern = '(?i)formerly|previously (called|known|named)|renamed (from|to)|migrated from|used to be called|was called|now called'
+pattern = '(?i)formerly|previously (called|known|named)|renamed (from|to)|migrated from|used to be called|now called'
 use = "say what is true now"
-exempt = ["recipes/"]

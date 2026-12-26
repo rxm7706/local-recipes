@@ -1324,7 +1324,7 @@ Dream's direct precedent for "new read-only Source, same Finding shape").
 
 ### The Dream
 
-The fleet's ledgers say 737 of 775 stories are `done`, and the fleet is not switched on.
+The fleet's ledgers say that nearly every story is `done`, and the fleet is not switched on.
 The 2026-09-09 readiness pass found **eighteen** capabilities of one identical shape: a
 `done` epic, merged code, a green suite — and a named success criterion that has never
 been exercised in the running estate. `risk-tiered-review-depth` is `shipped` with zero
@@ -2131,7 +2131,8 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 
 ### Settled 2026-09-14 (Spec `ready`)
 
-1. Keep `in-progress` in place. Move each `workflow` body to
+1. **Workflow specs — stub, not a full move.** A shipped or superseded
+   spec goes. Keep `in-progress` in place. Move each `workflow` body to
    `docs/how-to/`; leave `docs/specs/<name>.md` as a stub with `status:
    workflow` so `bmad_drift_check.py --specs` and the CLAUDE.md filename
    index still see them.
@@ -3440,7 +3441,7 @@ One readiness pass, 2026-09-09, found **six** documents where it does not — an
 them is exotic:
 
 - `docs/dreams/pyforge-scribe.md` reads `status: realized` while its own body says
-  "3 of 9 stories complete overall" (`:69`); its Spec repeats the same stale figure.
+  that a third of its stories are complete (`:69`); its Spec repeats the same stale figure.
 - `docs/dreams/pyforge-herald.md` and `spec-pyforge-herald` both describe a mid-build
   station under `realized`/`shipped`.
 - `docs/governance/spec-pyforge-charter/SPEC.md` declares `open_questions: []` (`:16`)
@@ -3479,7 +3480,7 @@ silent across the rest of the tier. A signal that cannot demonstrate both is not
 
 - One more ambient row in the doctor report and the fleet-picture ATTENTION block,
   beside `dream-vocab` and `spec-status-missing`: *"`pyforge-scribe.md` reads `realized`
-  but its body says 3 of 9 stories complete (`:69`)."*
+  but its body says that a third of its stories are complete (`:69`)."*
 - The finding names the **line** it read, never a verdict on the document. A reader
   disagrees with the check by fixing the prose or the status — never by arguing with a
   score.
@@ -3829,7 +3830,8 @@ and story file of each epic of an initiative, in path order (`ticket_files`); `b
 epic listing could not fail, and the docs-currency detector reds a page the Story adds. A fix session closed both and
 the review's test gaps, and a narrow re-review passed it.
 
-CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
+**Story 83.9** makes the version-drift check read `skills-lock.json` and the `[bmod]` module records under
+`.agents/skills/`. CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
 JSON, empty of a skills table or locked at a ref that is not a release tag is one unevaluable WARN;
 `bmad-method-manifest-divergence` compares the records with the lock. On this tree the check reports one OK row
 (installed 7.2.1 meets the floor `>=7.2.1`). One separate review sent it back on one finding, a class not rooted at

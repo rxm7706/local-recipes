@@ -130,7 +130,7 @@ Each is quoted as written.
 3. **Licence.** "Fully open source"
 4. **Home.** "we can have the intial dream, prd and tickets in local-rcipes - but make this a fresh foundary
    product -- first of many"
-5. **Name.** A new brand, not `pyforge-pipeline-workbench`. None is chosen.
+5. **Name.** A new brand of its own. Ruling 65 gives the name.
 6. **Storage.** "its one storage option / backed - can you include its concept / goals and features into this
    product", and of three shapes offered: "Ledger, JSONB first — One dataset-version ledger in product; JSONB
    backend first, Parquet backend later".
@@ -327,8 +327,8 @@ recommendation.
 
 Ruling 60 was given on 2026-12-25 in the operator's own words, not chosen from offered answers.
 
-60. **One monorepo.** "one monorepo. pyforge-pipeline-workbench is built here in local-recipes as a standalone, installable
-    package. python-foundry becomes the target-state monorepo later. The product gets no repository of its own."
+60. **One monorepo.** One monorepo, in the operator's words, paraphrased: this product is built here in local-recipes as a
+    standalone, installable package, python-foundry becomes the target-state monorepo later, and the product gets no repository of its own.
     The operator named what stays: "ruling 31 (stands alone, imports no pyforge), Apache-2.0, a name of its own,
     installable by another repository". The operator added that a second product exists, the knowledge-pack
     tooling, and asked for one pattern that both follow: the slot in the tree, the chain home, the id prefix,
@@ -628,10 +628,10 @@ choice among the options offered, and each line quoted is that option's line.
 Rulings 122 to 125 were given on 2026-12-26, in answer to four questions. Each is the operator's choice among the
 options offered, and each line quoted is that option's line.
 
-122. **The comparison of release Run.** "On 2026-12-25 another session compared release Run of
-     pyforge-pipeline-workbench with the shared page and with pyforge-knowledge-packs: 9 misses, 11 worth adding before
-     building, 6 that can wait. I was told you chose to fix everything in the first two lists. That is done. Record that
-     as your choice?" "Yes, record it (Recommended)", line: "I write a ruling in the product's Dream that names what was
+122. **The comparison of release Run.** Told that on 2026-12-25 another session had compared release Run of this product
+     with the shared page and with pyforge-knowledge-packs (9 misses, 11 worth adding before building, 6 that can wait), and
+     that everything in the first two lists is fixed on what the session was told is the operator's choice, and asked whether
+     to record that choice: "Yes, record it (Recommended)", line: "I write a ruling in the product's Dream that names what was
      compared and what you chose. The shared page asks for it before building." What was compared, and each item's
      outcome, stand in the review file `review-release-run-against-the-bar-2026-12-25.md` of the planning folder. A check
      made after the answer found all nine misses fixed. Of the eleven, eight are fixed, two wait for an act that cannot

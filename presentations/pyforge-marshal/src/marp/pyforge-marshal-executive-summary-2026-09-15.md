@@ -48,10 +48,10 @@ Run journals written before the act, run state published over one hop, story pla
 
 | Metric | Value |
 | --- | --- |
-| Marshal's own stories, built by the line it runs | <span data-fact="marshal_stories_done_total">614/624</span> |
-| Capabilities shipped on the Marshal Spec | <span data-fact="caps_shipped">301</span> |
-| Stories done fleet-wide, every Guild station | <span data-fact="fleet_stories_done_total">2233/2298</span> |
-| Epics done fleet-wide | <span data-fact="fleet_epics_done_total">623/655</span> |
+| Marshal's own stories, built by the line it runs | <span data-fact="marshal_stories_done_total">628/638</span> |
+| Capabilities shipped on the Marshal Spec | <span data-fact="caps_shipped">307</span> |
+| Stories done fleet-wide, every Guild station | <span data-fact="fleet_stories_done_total">2381/2856</span> |
+| Epics done fleet-wide | <span data-fact="fleet_epics_done_total">656/741</span> |
 
 ---
 
@@ -63,7 +63,7 @@ A story enters as an approved spec and leaves as merged, verified code — or it
 
 **The hand that builds must not be the gate that judges it.**
 
-Marshal · bmad-loop + `bmad-build-auto` · PyForge Guild
+Marshal · `bmad-agent-dev` · PyForge Guild
 
 <!-- herald-ledger-band -->
 
@@ -71,4 +71,4 @@ Marshal · bmad-loop + `bmad-build-auto` · PyForge Guild
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>

@@ -420,16 +420,15 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
 ## DW-6-8-1 — `architecture.md`'s "Project Structure" tree (§ around the `waiver.py`/`report.py`/`verdict.py`…
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-multi-axis-expansion-license-currency-kev-epss-a/tickets/story-baseline-grandfathering-plan.md`
-  summary: `architecture.md`'s "Project Structure" tree (§ around the `waiver.py`/`report.py`/`verdict.py` entries) is
-  stale for the whole of Epic 6 — it lists none of `license.py`, `currency.py`, `feeds.py`, `actuator.py`, or the FR39
-  baseline addition to `waiver.py`, even though 6.2/6.3/6.4/6.7/6.8 have all now shipped. Raised by the Blind Hunter
-  review pass (documentation drift, not a code defect).
+  summary: `architecture.md`'s "Project Structure" tree (§ around the `waiver.py`/`report.py`/`verdict.py` entries) is stale for the whole of Epic 6 — it lists none of `license.py`, `currency.py`, `feeds.py`, `actuator.py`, or the FR39 baseline addition to `waiver.py`, even though 6.2/6.3/6.4/6.7/6.8 have all now shipped. This story's own review corrected the (separate) "Module structure" list and the F8/FR39 prose bullets to reflect the single-module `waiver.py` design (see the same file's Architectural-deltas section, corrected 2026-07-24), but the older "Project Structure" tree was already out of date before this story and stayed out of date after it — a full Epic-6 reconciliation of that specific tree is out of this story's scope.
+  evidence: Raised by the Blind Hunter review pass (documentation drift, not a code defect).
 
   status: open
   severity: low
   owner: warden
 
   verified: 2026-07-30 — CONFIRMED STILL OPEN, decisively — the tree is unchanged. `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md:265-300` still lists `waiver.py` with the exact stale comment this entry quoted ('# FR24-26 — .yaml read (safe_load) + --bypass stanza (safe_dump)', no FR39 baseline mention) and carries NO entry for `license.py`, `currency.py`, `feeds.py` or `actuator.py`. The entry's distinction also still holds: those modules DO appear elsewhere in the same file (the 'Module structure' list — license.py ×1, currency.py ×1, feeds.py ×6, actuator.py ×2), just never in the Project Structure tree. Note `:238` declares that tree 'authoritative' where the two disagree, so the stale copy is the one that wins.
+
 ## Deferred from: follow-up code review of spec-6-8-baseline-grandfathering (2026-07-24, bmad-agent-dev follow-up review pass)
 
 
@@ -991,6 +990,16 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
 
 ### DW-FRR-9-3: Follow-up review still recommended for story 9.3
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md`
+  summary: Story 9.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
+  evidence: Story 9.3 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md
+  origin: dispatch-followup-review
+  owner: warden
+  severity: low
+  promoted: 2026-10-03 — Story 66.2 backfill
+  status: done 2026-11-11
+  verified: 2026-11-11 — done
 
 ### DW-warden-14-1: Default pixi-lock solver seam is not exercised end-to-end in CI; unit tests inject the seam only.
 

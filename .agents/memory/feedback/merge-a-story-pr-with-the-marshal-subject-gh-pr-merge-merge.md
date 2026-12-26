@@ -5,5 +5,7 @@ metadata:
   type: feedback
 ---
 
-Merge a story PR with the marshal subject (gh pr merge --merge --subject 'Merge <station>/<E-S> into main'), never the GitHub UI default, unless the branch is station-named. dispatch_land corroborates a landing from origin/main commit subjects; 'Merge pull request #N from <owner>/<free-form-branch>' matches no shape, so marshal does not corroborate the landing (`corroborated_merged_story_keys`, `dispatch_land.py:1772`) and the ticket's plan is not marked `done`, silently.
+Merge a story PR with the marshal subject (gh pr merge --merge --subject 'Merge <station>/<E-S> into main'), never the GitHub UI default, unless the branch is station-named. dispatch_land corroborates a landing from origin/main commit subjects; 'Merge pull request #N from <owner>/<free-form-branch>' matches no shape, so marshal does not corroborate the landing (`corroborated_merged_story_keys`) and the ticket's plan is not marked `done`, silently. Repair: re-run the landing so its finalize step marks the plan, or mark it with `tickets.py mark <ref> done` in a one-line follow-up PR merged with the marshal subject.
+
+Enforcement: prose — this record
 

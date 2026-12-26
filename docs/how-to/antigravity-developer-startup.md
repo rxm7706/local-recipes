@@ -5,7 +5,7 @@ sources:
   - .agents/hooks.json
   - .agents/mcp_config.json
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml
-verified: 2026-12-21
+verified: 2026-12-26
 ---
 
 # Antigravity developer startup

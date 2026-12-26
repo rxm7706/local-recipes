@@ -1244,7 +1244,7 @@ def test_a_tracked_symlink_to_a_directory_is_skipped_not_fatal(
     port's ``exists()`` follows the symlink, so it hashed to ``None``, probed
     ``True``, and permanently took the whole spec dark -- every drift FAIL it
     owned replaced by one WARN, on every run, forever. This repo tracks
-    exactly such a path today (``.claude/skills/cf-atlas-legacy/active``)."""
+    exactly such a path today (``.agents/skills/pyforge-doctor/active``)."""
     repo = tmp_path / "repo"
     _init_repo(repo)
     sd = _write_spec(repo, "doctor", "foo", surface=["g/**"])

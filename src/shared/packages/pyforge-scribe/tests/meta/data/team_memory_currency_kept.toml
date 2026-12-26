@@ -480,11 +480,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/dream-trim-waits-for-spec.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/du-counts-each-inode-once-per-invocation-and-pixi-hardlinks.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -511,21 +506,6 @@ reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before
 
 [[kept]]
 path = "feedback/fast-forward-primary-main-before-dispatch.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/feed-reports-intent-run-reports-fact.md"
-holds = "enforcement"
-reason = "predates the tier rule, and is held as written until marshal Stories 139.24 and 139.26 retire the Tier-3 feed (deferred-work row DW-scribe-44-9-2); it is archived then, or given its line"
-
-[[kept]]
-path = "feedback/flip-the-story-to-done-before-asking-to-merge.md"
-holds = "enforcement"
-reason = "predates the tier rule, and is held as written until marshal Stories 139.24 and 139.26 retire the Tier-3 feed (deferred-work row DW-scribe-44-9-2); it is archived then, or given its line"
-
-[[kept]]
-path = "feedback/folded-dream-paragraphs-stay-verbatim.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
@@ -590,11 +570,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/historical-prose-keeps-original-names.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/in-a-worktree-isolated-session-switching-the-session-to-anot.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -613,11 +588,6 @@ reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before
 path = "feedback/judge-preflight-load-by-summed-cpu-seconds.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/keep-chain-keys-out-of-the-feed-until-the-chain-merges.md"
-holds = "enforcement"
-reason = "predates the tier rule, and is held as written until marshal Stories 139.24 and 139.26 retire the Tier-3 feed (deferred-work row DW-scribe-44-9-2); it is archived then, or given its line"
 
 [[kept]]
 path = "feedback/keep-line-counts-when-rewording-cited-source.md"
@@ -701,11 +671,6 @@ reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before
 
 [[kept]]
 path = "feedback/measure-pins-in-the-lock-not-pr-text.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/merge-a-story-pr-with-the-marshal-subject-gh-pr-merge-merge.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
@@ -935,11 +900,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/promote-a-dispatch-twin-before-removing-its-worktree.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/prove-a-probe-commit-landed-before-reset-hard.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -1105,11 +1065,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/retiring-a-doctor-source-removes-it-from-every-place-that-na.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/reuse-rendered-pages-only-when-render-reads-only-the-page.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -1200,11 +1155,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/stamp-a-foreign-spec-only-after-three-checks.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/start-a-fresh-worktrees-first-pixi-run-early.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -1270,11 +1220,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/upgrade-bmad-core-and-the-skf-custom-module-only-through-pix.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/use-absolute-paths-and-subshells-for-cd.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -1286,16 +1231,6 @@ reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before
 
 [[kept]]
 path = "feedback/verify-before-destructive-or-debt-claims.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/verify-bmad-ownership-against-current-docs.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/verify-frontmatter-after-edit.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 

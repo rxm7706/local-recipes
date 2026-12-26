@@ -7,6 +7,8 @@ metadata:
 
 Trim an oversized Dream only after its Spec exists to take the mechanism detail (tables, schemas, invariant lists land in Spec companions), and before restructuring any Dream, Spec or PRD flagged as too long, read the document's own tail (Realization log, changelog, latest decisions) for an ordering constraint and follow it over a task list's order.
 
-Trimming first would have meant judging alone which dense sections were safe to cut, the call the author had deferred.
+**Why:** on 2026-08-01 a session plan put "trim the Dream" ahead of "derive its Spec" for a 652-line Dream whose last Realization-log entry said that the trim waits for the Spec, so nothing is dropped before it has a home. Trimming first would have meant judging alone which dense sections were safe to cut, the call the author had deferred.
 
-**How to apply:** read the artifact's tail before acting on a handoff note's "too long" flag, and re-sequence the task list to match what the artifact says. A folded section of a station Dream is never trimmed at all: it must stay a verbatim mirror of its archived Dream (doctor's fold-complete).
+**How to apply:** read the artifact's tail before acting on a handoff note's "too long" flag, and re-sequence the task list to match what the artifact says.
+
+Enforcement: prose — this record
