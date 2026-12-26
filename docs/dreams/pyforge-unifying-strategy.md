@@ -63,7 +63,7 @@ plus eight peer process-hook stories) shipped most of it. Architecture mermaid s
 describes a greenfield `services/` FastAPI farm; **Grounding + the architecture spine win.**
 
 **Operator ruling 2026-09-09 — the line count is not a constraint on this file.** The ≤400-line
-target from Story 43.1 (`the initiative ticket:488`) is retired for the living Dream: a detailed evergreen
+target from Story 43.1 is retired for the living Dream: a detailed evergreen
 strategy that drives the project is worth more than a short one. The archive stays the home for
 *historical* topology only, never for live strategy; `43.1`'s `historical-section-too-long`
 finding keeps that meaning and is not a length cap. `bmad-agent-po` amends the Spec.
@@ -77,8 +77,9 @@ finding keeps that meaning and is not a length cap. `bmad-agent-po` amends the S
 - RFC-5 — contrib + `liquibase` schema + `:17`/`:18`/`:19` are in the changelog and
   **EXECUTED** on CRC. Isolated **`mfa` sqlmigrate** is the only remaining fake.
 - **Q5 measure set** — **published 2026-09-15** on sibling `docs/dreams/build-league-scorecard.md` +
-  `spec-build-league-scorecard` (`ready`, steward Epic 62). Do not invent metrics; cite `on` rows only. Not a
-  Foundry SPEC OQ.
+  `spec-build-league-scorecard` (`ready`, steward Epic 62). Catalog:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/measure-catalog.md`.
+  Do not invent metrics; cite `on` rows only. Not a Foundry SPEC OQ.
 - **Single-Spec merge** — **parked** (Grounding table above). Keep `extends:` until a
   steward story copies `pap:CAP-*` into Unifying SPEC, retargets Epic 10–12, and
   supersedes `spec-python-agent-platform`. Do not rename `[feature.python-agent-platform]`.
@@ -121,7 +122,7 @@ finding keeps that meaning and is not a length cap. `bmad-agent-po` amends the S
   `spec-python-foundry-cutover` (`fnd:CAP-1`..`10`, extends this chain). Steward **Epic 44**.
   Phase 0 is outward and operator-confirmed; R-18..R-22 carry, never block. **Since 2026-09-08:**
   Epic 47 (`spec-bmad-suite-lifecycle` CAP-9) hard-gates 44.3 — *not flipped while any P1–P18
-  readiness line is red* (`tickets.toml:2884`; today P2 = this Spec's own never-re-derive exception,
+  readiness line is red* (today P2 = this Spec's own never-re-derive exception,
   "exception live"; P7 "violated"; P16 "undefined") — and 47.5 added `S-14.9` to 44.5's deps.
 ## How to read this Dream (2026-08-26)
 
@@ -129,7 +130,6 @@ Evergreen Foundry Dream. **Grounding** + **The Dream** (query plane) +
 **High-Leverage matrix** + **Constraints** + **Cutover to `python-foundry`** +
 **Where next** (the unification strategy, 2026-09-09) + `spec-pyforge-unifying-strategy` are
 authoritative. Build-target mermaid only in the living file.
-
 
 ## The Dream
 
@@ -519,8 +519,11 @@ Formula: `python-<role>-<class>`. Destination: **`python-foundry`**; mount **`sr
 
 **Ruling.** The gate on this cutover (Epics 40 → 41 → 42 → 43, Mason 13.1 / 13.2) closed 2026-09-03 — "Then cutover
 Phase 1 may start." Until this section nothing sat downstream of it: the phase table was filed in the archive under
-"do not build", with no Spec capability, epic, or story. Creating the GitHub repo is the first *dispatch*,
-operator-confirmed at that moment, never auto-drained.
+"do not build", with no Spec capability, epic, or story. **The first step is the contract, not the repo:** this
+section → `bmad-agent-po` derives **`spec-python-foundry-cutover`** (`extends: spec-pyforge-unifying-strategy`; CAP
+space **`fnd:CAP-1`..`fnd:CAP-10`** (one per phase, plus 8–10 from iterations 2–4) — a third space beside `pap:`
+and bare Unifying `CAP-*`, never collapsed) and mints steward **Epic 44**. Creating the GitHub repo is the first
+*dispatch*, operator-confirmed at that moment, never auto-drained.
 
 **Decisions (operator, 2026-09-04).** Foundry is a **fresh empty repo**: history stays in
 archived `local-recipes` at a pinned SHA, the move-list records source SHAs, the deferred
@@ -534,7 +537,7 @@ re-derived: its initiative ticket is hand-edited past its memlog and `bmad-agent
 | Phase | Story | Do | Done when | Gate |
 |---|---|---|---|---|
 | — | **44.1** move-list manifest | derive every tracked path → target-tree destination, `stays`, or `dies`, from the spec-surface map; never a hand list | 100 % of tracked files resolve to one destination; source SHA recorded | — |
-| — | **44.2** document fixes | R-23 `readOnlyRootFilesystem` + Windows / free-threading claims aligned to the Containerfile and `pixi.toml` platforms; R-24 Keycloak `26.4.0` pinned once; R-25 "no station-domain models on `django-<station>`"; `stack.md` / `convergence.md` **and `the initiative ticket:73`, `:315`** floor `3.12.*` → `3.14.*` | edits land; `DW-RT-2026-09-02-7/-8/-9` resolved | — |
+| — | **44.2** document fixes | R-23 `readOnlyRootFilesystem` + Windows / free-threading claims aligned to the Containerfile and `pixi.toml` platforms; R-24 Keycloak `26.4.0` pinned once; R-25 "no station-domain models on `django-<station>`"; `stack.md` / `convergence.md` **and the initiative ticket** floor `3.12.*` → `3.14.*` | edits land; `DW-RT-2026-09-02-7/-8/-9` resolved | — |
 | 0 — Open foundry (`fnd:CAP-1`) | **44.3** | create `rxm7706/python-foundry`, workspace `pyforge`, empty of recipes, lean `pixi.toml`, estate-only CI; `environment.yaml` export automated or not carried, never by hand (R-17a) | clone exists; CI green on the empty estate | **outward** — ledger `blocked` until the operator flips |
 | 1a — Fold the packages (`fnd:CAP-2`) | **44.4** | `src/shared/packages/` → `src/packages/`; a `pixi.toml` per `django-*`; drop `sys.path` inserts and Containerfile `COPY` of django src; `five_tier.py` `_packages_root` retargeted; package fold **only** | station envs solve; the host boots in foundry | deps 44.1, 44.3 |
 | 1b — Move the estate (`fnd:CAP-2`) | **44.5** | skills → `skills/` (`stations/`, `personas/`, `domain/`), `.claude/skills/` + `.cursor/skills/` as symlink adapters; BMAD, decks, dreams | adapters are symlinks; the BMAD chain resolves in foundry | deps 44.4; never blended with 44.4 |
@@ -600,6 +603,8 @@ Across the Foundry, capabilities ship as passing mechanism and never take effect
 
 | Where | Ledger says | Reality |
 |---|---|---|
+| Marshal token economy (Epic 28) | 24/24 `done` | Every context layer off; the pinned benchmark never run; three of five layers cannot apply on `marshal factory loop` |
+| Adaptive model tiering (FR-51) | Dream `realized` | Fed on 2 of 8 stations since 2026-08-13 (marshal and atlas carry a `model_tier_map`; 57 story specs declare a `difficulty:`; live dispatch journals resolve a model). Six stations still resolve `model: null`, and the Story 3.12 retry floor-raise runs only on `marshal factory loop`/`resume`, never on `marshal factory dispatch`, the live engine since 2026-08-22. *(Row corrected 2026-09-09; the first draft repeated a stale README claim.)* |
 | Unifying CAP-17 (run state as a service) | `done` | Supervisor built; marshal has zero imports of `django_pyforge` and still reads `~/.bmad-loops` |
 | CAP-7 (analytics behind the front door) | `done` | Isolation test excellent — against a 5-row in-process fixture; the real Vizro board is *asserted absent* from the host |
 | CAP-10 (failure is contained) | `done` | BS-4 circuit breaker and BS-8 reconcile have zero production consumers |
@@ -722,7 +727,10 @@ chain instead of through it: #1563 (rewrite `AGENTS.md` for PyForge + the BMAD A
 dossier as the A→B cutover control plane, with its own Dream file), and *Architectural
 Specification and Execution Paradigms of the BMad Method*. They are folded here in **one PR**,
 which supersedes all three; the PRs close when it lands. This section is that PR's Dream step.
-Nothing is implemented. A full second review on a different model precedes any merge or
+The same PR carries the chain to *ready for execution* — `spec-python-foundry-cutover` gains
+`fnd:CAP-12..15` and retires `fnd:CAP-7` through `bmad-agent-po`; steward Epic 67 decomposes
+them; herald and scribe each take the story on the surface they own — and stops there. Nothing
+is implemented. A full second review on a different model precedes any merge or
 dispatch.
 
 **Why here and not in two new Dream files.** #1564 and #1576 each carried a complete steward-owned
@@ -851,12 +859,13 @@ the writer lock; nothing here edits B.
 
 Kept whole and checked in the research file: 8 of 18 claims hold as stated; it is wrong on
 review-lens naming, persona codes and customization layers. What bears on the strategy: its three
-execution modes are already the estate's (`bmad-agent-dev` = the session path, `bmad-agent-dev` =
-`marshal factory dispatch`, `bmad-loop` = spin and the drains); "deterministic infrastructure over
-model persuasion" is this estate's direction, and the 2026-09-25 drain stop showed where it is
-still missing — `MRS-DISP-041`, and `MRS-GATE-001` reporting two good stories as failed; its
-Frames / Cogs / Ops close corroborates § *What the Foundry becomes* above. It adds no capability,
-and its suite table is this repo's own register echoed back.
+execution modes are already the estate's (`bmad-agent-dev` by hand = the session path,
+`bmad-agent-dev` detached = `marshal factory dispatch`, `bmad-loop` = `marshal factory loop` and
+the drains); "deterministic infrastructure over model persuasion" is this estate's direction, and
+the 2026-09-25 drain stop showed where it is still missing — `MRS-DISP-041`, and `MRS-GATE-001`
+reporting two good stories as failed; its Frames / Cogs / Ops close corroborates § *What the
+Foundry becomes* above. It adds no capability, and its suite table is this repo's own register
+echoed back.
 
 #### Operator rulings (2026-09-25)
 
@@ -908,7 +917,6 @@ factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative)
 ---
 
 ## Realization log
-
 
 - **2026-09-01** — Folded `pyforge-target-monorepo` (tree + phases 0–6) and
   `pyforge-foundry-unifying-architecture` (`python-<role>-<class>`) into this
@@ -1005,10 +1013,10 @@ factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative)
   would silently re-open the 14-row gate); pixi matrix re-measured (`224e8484adcb9ac9`); Kinships
   repaired (three dangling links, three descriptions, nine missing edges incl. the parent
   `python-agent-platform` and `intelligence-hub`). **Not done here — owed to
-  `bmad-agent-po`:** the ≤400-line constraint (this file now exceeds it further; `the initiative ticket:488`
-  and the cutover Spec disagree about it), `open_questions: []` (five `DW-RT` directives open and
-  owner-less; Single-Spec merge unminted), the CAP-axis namespace pass (~185 bare `CAP-n` sites),
-  six CAPs whose named success criterion is unexercised, and the Spec-tier `3.12.*` /
+  `bmad-agent-po`:** the ≤400-line constraint (this file now exceeds it further; the initiative
+  ticket and the cutover Spec disagree about it), `open_questions: []` (five `DW-RT` directives open
+  and owner-less; Single-Spec merge unminted), the CAP-axis namespace pass (~185 bare `CAP-n`
+  sites), six CAPs whose named success criterion is unexercised, and the Spec-tier `3.12.*` /
   obsolete-feedstock / three-false-statement corrections.
 - **2026-09-09 (strategy)** — Operator: the ≤400-line target is retired for this file ("not
   helpful for a detailed evergreen strategy that drives the future of pyforge"); recorded as a
@@ -1157,7 +1165,10 @@ factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative)
   A fifth instruction the same day: the whole effort lands as one PR, with the parallel work inside
   one integration branch (`cutover-readiness-2026-11-10`). Two questions stay with the operator:
   whether the never-built capabilities (atlas's Unity and Wasm satellites, Mason's Presenton set)
-  are `B-only` or `retire`, and what event triggers the flip.
+  are `B-only` or `retire`, and what event triggers the flip. This entry mints no capability.
+  `bmad-agent-po` re-derives `spec-python-foundry-cutover`, `spec-foundry-regenerate-not-fold` and
+  `spec-foundry-capability-ledger` from it, and each station whose code changes (steward, marshal,
+  doctor, mason) takes its own dated Dream entry first.
 - **2026-11-10 (addendum)** — Operator ruling on the first of the two open questions: "Retire both".
   The never-built capabilities are `retire`, not `B-only`: atlas's Unity and Wasm satellites
   (`spec-pyforge-atlas:CAP-18` to `CAP-31`, marked shipped 2026-09-09 while the Spec itself says
@@ -1231,11 +1242,14 @@ factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative)
   `launch-slice.md` (`fnd:CAP-2` amended). Modes follow the written rules of `modes.md`: a never-built
   capability is `B-only` when a live `blocked` or `backlog` Story carries it and `retire` when none
   does, and A-only expiries are judged (`spec-foundry-capability-ledger:CAP-1` and
-  `spec-foundry-capability-ledger:CAP-2` amended). Story 121.5 is minted `blocked` as the expiry anchor
-  `"steward:121.5"` of the host, platform and portal rows; conda-forge-expert's anchor is mason Story
-  39.2. Story 44.1 retires like 44.4 to 44.6: its move-list half is gone, and its ledger half lands in
-  Stories 121.1 to 121.7. This entry mints no capability: the three Specs take memlog entries and one
-  re-derive each, and no requirement (the Epic 44, 54 and 67 precedent).
+  `spec-foundry-capability-ledger:CAP-2` amended). A writes Dreams, Frames, Specs and the ledger until
+  the flip; the seed is Dream plus memlog, and a Frame is a pointer to it
+  (`spec-foundry-regenerate-not-fold:CAP-5`, `spec-pyforge-steward:CAP-53`). Story 121.5 is minted
+  `blocked` as the expiry anchor `"steward:121.5"` of the host, platform and portal rows;
+  conda-forge-expert's anchor is mason Story 39.2. Story 44.1 retires like 44.4 to 44.6: its move-list
+  half is gone, and its ledger half lands in Stories 121.1 to 121.7. This entry mints no capability:
+  the three Specs take memlog entries and one re-derive each, and no requirement (the Epic 44, 54 and
+  67 precedent).
 - **2026-11-10 (mint: steward's Spec, suite and shared surfaces)** — The same mint makes steward's own
   chain tell the truth and lands, on the shared surfaces steward owns, what every station's
   cutover-readiness work needs, as steward Epics 122 to 124. On this Spec: a station persona names the

@@ -12,7 +12,10 @@ fold-exemption: governance   # a gate over every Smith's stories: Charter §5 as
 
 # Every capability ships behind a flag
 
-> The intake is a system prompt for BMAD's Architect, Builder and Test Architect (TEA). It says
+> **Seed Dream.** Triaged on 2026-09-28 from an intake prompt on feature-flag governance, under
+> four operator rulings made the same day. The intake is a system prompt for BMAD's Architect,
+> Builder and Test Architect (TEA). It says
+
 > every new capability must go behind a feature flag, with no exceptions, and it gives a spec
 > section, an implementation rule and an ON/OFF test pattern for each role.
 
@@ -52,8 +55,8 @@ Measured on 2026-09-28 at `306d7563fd`.
   story-spec section is marshal's `gate.check_spec_binding` (MRS-GATE-010/011). It runs at verify
   time, after the session.
 - **No flag carries an owner, a story or a cleanup date, and nothing removes flags.**
-- **Most tracked story specs are features.** 125 declare `type: feature`, 12 `chore`, 4 `docs`
-  and 2 `fix`.
+- **Most tracked story specs are features.** 125 declare `type: feature`, 12 `chore`, 4 `docs` and 2 `fix`. The
+  count comes from the `type:` line of each story spec.
 
 ## Operator rulings (2026-09-28)
 
@@ -88,8 +91,9 @@ These parts do not transfer to this estate:
   `pyforge-testing-kit`, the seam every station already imports.
 - **"Default State in Production: FALSE".** This cannot be expressed until per-environment
   overlays exist.
-- **The `bmad-agent-po.md` file.** The contracts here are the initiative ticket (five fields) and per-story specs.
-  The Pre-Build Gate becomes a story-spec block, and the CAP names the flag it realizes.
+- **Its one spec file for the whole project.** The contracts here are the initiative
+  ticket (five fields) and per-story specs. The Pre-Build Gate becomes a story-spec
+  block, and the CAP names the flag it realizes.
 
 ## What it looks like when real
 
